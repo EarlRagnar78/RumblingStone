@@ -4769,6 +4769,64 @@
       "deterministic": true
     },
     {
+      "name": "misura_contesto",
+      "description": "«Quanti token prende un thread prima ancora di lavorare, e le skill del repo entrano due volte?»\n\nMisura il contesto di un thread di Claude Code dalla tabella di claude -p /context o da una trascrizione, e lo tiene sotto un tetto a cricchetto.",
+      "use_case": "«Quanti token prende un thread prima ancora di lavorare, e le skill del repo entrano due volte?»",
+      "invocation": "python3 scripts/misura_contesto.py (--avvio | --da-file F | --trascrizione F.jsonl | --ultima) [--json] [--check] [--aggiorna-tetto [--forza]]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "avvio": {
+            "type": "boolean",
+            "description": "Lancia claude -p /context (timeout 300 s) e registra claude --version."
+          },
+          "da-file": {
+            "type": "string",
+            "description": "Legge una tabella di /context già salvata."
+          },
+          "trascrizione": {
+            "type": "string",
+            "description": "Legge una trascrizione .jsonl: chiamate, cache, allegati, skill doppie."
+          },
+          "ultima": {
+            "type": "boolean",
+            "description": "La trascrizione più recente in ~/.claude/projects."
+          },
+          "cartella": {
+            "type": "string",
+            "description": "Dove parte claude con --avvio; di default la cartella dei thread se c'è, se no il repo."
+          },
+          "json": {
+            "type": "boolean",
+            "description": "Uscita per le macchine."
+          },
+          "check": {
+            "type": "boolean",
+            "description": "Esce 1 oltre il tetto di plans/contesto/tetto.json (+5%) o con skill doppie."
+          },
+          "aggiorna-tetto": {
+            "type": "boolean",
+            "description": "Abbassa il tetto ai valori misurati."
+          },
+          "forza": {
+            "type": "boolean",
+            "description": "Con --aggiorna-tetto, permette di alzarlo."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "plans/contesto/tetto.json"
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "oltre il tetto o skill doppie (--check)",
+        "2": "tabella di /context illeggibile, claude assente o nessuna trascrizione"
+      },
+      "deterministic": true
+    },
+    {
       "name": "misura_craft",
       "description": "«Lo stile e i congegni nuovi sono arrivati in questa parte, o e' rimasta indietro?»\n\nConta i congegni di mestiere dichiarati (read-aloud, echi, pilastro lead/support, regia, [HDYWTDT]...) in ogni arco e li confronta con i due banchi: Abbazia e Palio.",
       "use_case": "«Lo stile e i congegni nuovi sono arrivati in questa parte, o e' rimasta indietro?»",

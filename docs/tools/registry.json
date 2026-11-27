@@ -12101,6 +12101,143 @@
       ]
     },
     {
+      "id": "misura_contesto",
+      "path": "scripts/misura_contesto.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/misura_contesto.py (--avvio | --da-file F | --trascrizione F.jsonl | --ultima) [--json] [--check] [--aggiorna-tetto [--forza]]",
+      "summary": "Misura il contesto di un thread di Claude Code dalla tabella di claude -p /context o da una trascrizione, e lo tiene sotto un tetto a cricchetto.",
+      "use_case": "«Quanti token prende un thread prima ancora di lavorare, e le skill del repo entrano due volte?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [
+        "claude"
+      ],
+      "args": [
+        {
+          "name": "--avvio",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Lancia claude -p /context (timeout 300 s) e registra claude --version."
+        },
+        {
+          "name": "--da-file",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Legge una tabella di /context già salvata."
+        },
+        {
+          "name": "--trascrizione",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Legge una trascrizione .jsonl: chiamate, cache, allegati, skill doppie."
+        },
+        {
+          "name": "--ultima",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "La trascrizione più recente in ~/.claude/projects."
+        },
+        {
+          "name": "--cartella",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Dove parte claude con --avvio; di default la cartella dei thread se c'è, se no il repo."
+        },
+        {
+          "name": "--json",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Uscita per le macchine."
+        },
+        {
+          "name": "--check",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Esce 1 oltre il tetto di plans/contesto/tetto.json (+5%) o con skill doppie."
+        },
+        {
+          "name": "--aggiorna-tetto",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Abbassa il tetto ai valori misurati."
+        },
+        {
+          "name": "--forza",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Con --aggiorna-tetto, permette di alzarlo."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "plans/contesto/tetto.json",
+          "kind": "json",
+          "required": false,
+          "schema": null
+        }
+      ],
+      "outputs": [
+        {
+          "path": "plans/contesto/tetto.json",
+          "kind": "json",
+          "overwrites": true,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "oltre il tetto o skill doppie (--check)",
+        "2": "tabella di /context illeggibile, claude assente o nessuna trascrizione"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "--avvio dipende dalla versione di Claude Code installata"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_misura_contesto.py"
+      ],
+      "docs": []
+    },
+    {
       "id": "misura_craft",
       "path": "scripts/misura_craft.py",
       "category": "G-orchestration-governance",

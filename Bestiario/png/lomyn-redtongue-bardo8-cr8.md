@@ -33,7 +33,7 @@ voci:
 - 3° — *confusione* (CD 18), *velocità*, *loquacità*
 - 2° — *blocca persone* (CD 17), *invisibilità*, *polvere luccicante* (CD 16), *suggestione* (CD 17)
 - 1° — *charme su persone* (CD 16), *camuffare se stesso*, *cura ferite leggere*, *risata incontenibile* (CD 16)
-- 0 — *apertura/chiusura*, *lettura del magico*, *luce*, *messaggio*, *prestidigitazione*, *suono fantasma*
+- 0 — *aprire/chiudere*, *lettura del magico*, *luce*, *messaggio*, *prestidigitazione*, *suono fantasma*
 
 **Tattiche**
 - *Prima del combattimento*: Lómyn non combatte da Lómyn. Va in giro col cappello del camuffamento e un'altra faccia, e quando sente aria di scontro si mette dietro qualcuno che combatte per lui: un *charme su persone* lanciato giorni prima, o una guardia pagata.

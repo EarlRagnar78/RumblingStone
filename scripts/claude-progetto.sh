@@ -11,6 +11,8 @@
 # Cosa scrive in <cartella> (default: la cartella che contiene il repo):
 #   CLAUDE.md               corto, rimanda al repo (progressive disclosure)
 #   .claude/settings.json   quello del repo, con l'hook a percorso assoluto
+#                           e, dopo una build delle skill riuscita, le copie
+#                           annidate «<repo>:<skill>» spente (skillOverrides)
 #   .mcp.json               rumblingstone-tools a percorso assoluto
 #   .claude/agents          collegamento agli agenti del repo (ADR-0146)
 # Non sovrascrive file che non ha scritto lui (marcatore in
@@ -149,6 +151,23 @@ utente+=("~/.claude.json")
 if [ -z "${RS_SALTA_SKILL:-}" ] && python3 -c "import yaml" 2>/dev/null; then
   if (cd "${REPO}" && ./scripts/build-skills.sh >/tmp/rumblingstone-skill-build.log 2>&1); then
     utente+=("skill")
+    # Con le copie in ~/.claude/skills le skill entrano due volte: anche le
+    # copie annidate «<repo>:<skill>» del clone (18.619 caratteri, -8.420
+    # token a chiamata con queste spente, misura del 27/11). Si spengono solo
+    # dopo una build riuscita, e solo nel settings.json che abbiamo scritto
+    # noi; gli skillOverrides che ci sono già restano come sono.
+    if [[ " ${scritti[*]} " == *" settings.json "* ]]; then
+      python3 - "${REPO}" "${DEST}/.claude/settings.json" << 'EOF'
+import json, sys
+from pathlib import Path
+repo, out = Path(sys.argv[1]), Path(sys.argv[2])
+cfg = json.loads(out.read_text(encoding="utf-8"))
+sostituzioni = cfg.setdefault("skillOverrides", {})
+for cartella in sorted((repo / "skills").glob("*/SKILL.md")):
+    sostituzioni.setdefault(f"{repo.name}:{cartella.parent.name}", "off")
+out.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+EOF
+    fi
   else
     echo "claude-progetto: skill non costruite, vedi /tmp/rumblingstone-skill-build.log"
   fi

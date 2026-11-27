@@ -49,12 +49,12 @@ fonte: ricostruzione del repo, 2026-11-26 — ⚠ Non SRD (orog, Signore della G
 
 **Variante: Grimjaw rianimato (GS 14)** `[CANONE — DM 2026-11-27, card «quale livello perde Grimjaw se lo rianimano»: un livello di Guerriero, Guerriero 10 / Signore della Guerra 3, GS 14]`. Vale solo se Grimjaw muore durante l'assedio e i sacerdoti guerrieri di Tiamat del campo gli lanciano *rianimare morti* prima del finale della Sessione 4 (`ARC08-DEF-2`, §0-bis, «I bonus»). Se era soltanto morente resta la scheda di GS 15, coi pf del finale meno il 20%. Al tavolo si legge il recinto qui sopra, sostituendo le voci di questa tabella; il recinto resta uno solo perché gli strumenti del repo leggono il primo `gs:` del file.
 
-*Che cosa fa l'incantesimo* `[SRD: Raise Dead]`: chi torna perde un livello, come per un risucchio di energia, e quel livello non si recupera in nessun modo; si rialza con tanti pf quanti sono i suoi DV attuali, cioè 13; l'equipaggiamento non cambia; non funziona se è morto per un effetto di morte; il chierico spende diamanti per 5.000 mo. La perdita di incantesimi preparati non lo riguarda, perché Grimjaw non ne lancia. Quale classe perda il livello l'SRD non lo dice: lo ha deciso il DM.
+*Che cosa fa l'incantesimo* `[SRD: Raise Dead]`: chi torna perde un livello, come per un risucchio di energia, e quel livello non si recupera in nessun modo; si rialza con tanti pf quanti sono i suoi DV attuali, cioè 13; l'equipaggiamento non cambia; non funziona se è morto per un effetto di morte; il chierico spende diamanti per 5.000 mo. La perdita di incantesimi preparati non lo riguarda, perché Grimjaw non ne lancia. Quale livello perde l'ha deciso il DM, sulla card citata sopra.
 
 | Voce | GS 15 | GS 14 | Perché |
 |---|---|---|---|
 | Classi e DV | Guerriero 11 / Signore della Guerra 3, 14 DV | Guerriero 10 / Signore della Guerra 3, 13 DV | se ne va l'11° livello di Guerriero |
-| pf massimi | 122 (14d10+45) | **113** (13d10+42) | un d10 in meno (5,5), Cos 2 in meno, Robustezza Migliorata 1 in meno: 71,5 + 26 + 3 + 13 = 113,5, per difetto 113 |
+| pf massimi | 122 (14d10+45) | **113** (13d10+42) | un d10 in meno (5,5), il +2 di Cos di quel DV in meno, Robustezza Migliorata 1 in meno: 71,5 + 26 + 3 + 13 = 113,5, per difetto 113 |
 | pf in Furia (Cos 18) | 150 | **139** | +2 per DV su 13 DV invece di 14 |
 | pf al ritorno | — | **13** | *rianimare morti*: pf pari ai DV attuali |
 | BAB, Lotta | +14, +21 | **+13, +20** | Guerriero 10 dà BAB +10 invece di +11 |

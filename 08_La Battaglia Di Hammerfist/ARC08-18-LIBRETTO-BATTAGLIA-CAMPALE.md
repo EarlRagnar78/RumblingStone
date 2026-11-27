@@ -151,10 +151,10 @@ Ogni round il tuo eroe fa **una** di queste cose.
   nel tuo settore. Il duello si gioca sulla mappa con le regole
   normali, quanti round servono, e vale come un round di battaglia: in quel
   round i tuoi reparti tirano senza di te, e il settore non prende tacche.
-  Sotto metà dei suoi punti ferita un comandante fugge, ferito, e la sua
-  carta esce dal giorno. Se lo portate a zero o meno prima che fugga, è
-  abbattuto: la sua carta esce dall'assedio e non torna. Nei due casi
-  **+2** al morale della rocca (§6), una volta sola. Nella prima battaglia
+  Sotto la metà dei punti ferita un comandante fugge, ferito, e la sua
+  carta esce dal giorno. Se lo porti a 0 punti ferita o meno prima che
+  fugga, è abbattuto: la sua carta esce dall'assedio e non torna. Nei due
+  casi **+2** al morale della rocca (§6), una volta per duello. Nella prima battaglia
   si sfida il sergente dell'avanguardia (§13).
 
 **Gli incantesimi minori e quelli su di te.** Un incantesimo sotto il 3°

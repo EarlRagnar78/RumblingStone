@@ -15,7 +15,7 @@ Scelte di Jfs (canone):
 - Pegno di Artemis: pegno di carne, Tempra CD 20 (supera G2-14 per il solo Artemis).
 - 26/11, card: Gorthak o Grimjaw a 0 pf o meno nell'assedio è ABBATTUTO («può morire, la vittoria conta»): +2 rocca, −3 orda, carta tolta, capitano minore al posto di Grimjaw. Supera «i comandanti non muoiono» (ARC08-10 §5.4-bis del 21/10).
 - 26/11, card: Re Thorek può morire nei tre giorni prima della sfera (resta il canone del 18-22/10; la risposta «arriva a 8 pf» del 25/11 su card posta male è superata).
-- Thorik sceglie la gemma per primo; stagione ARC-08 = Flamerule («autunno» in ARC08-DEF-1 da correggere con la prosa).
+- Thorik sceglie la gemma per primo; stagione ARC-08 = Flamerule (l'«autunno» di ARC08-DEF-1 corretto in «estate» nella #537).
 - Prosa del salto: niente «filo verso l'altare»; luce rossa che strappa anima e corpo attraverso le ere (372 → 1372 DR), sei fasci, sei gemme; chiusa breve di Moradin prima; d20 d'iniziativa con 6/5/4/3 gemme; «corpo nuovo» con stupore; nessuna anticipazione. Testi in sei-schegge-v2/; primo cieco in voto-cieco/ESITO-VOTO-2026-11-25.md; secondo cieco aperto (SCHEDA-2.md, chiave-2-non-aprire). La prosa entra nel repo solo dopo il voto.
 
 Fatti verificati da non rifare:

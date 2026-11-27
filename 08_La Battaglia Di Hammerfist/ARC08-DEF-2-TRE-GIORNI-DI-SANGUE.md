@@ -389,20 +389,20 @@ caduti tutti, o gli otto round di una prova sono finiti prima.
 
 **Il comandante a 0 pf o meno** `[CANONE — DM 2026-11-26, card «comandante a 0 pf nell'assedio»]`.
 Può morire, e la vittoria conta. La card decide quattro cose: a 0 pf il
-comandante è **abbattuto**; la vittoria conta; al finale Grimjaw è
-sostituito dal capitano minore; l'orda prende −3 al morale. Chiede anche la
+comandante è **abbattuto**; la vittoria conta; all'ondata finale della 3A
+Grimjaw è sostituito dal capitano minore; l'orda prende −3 al morale. Chiede anche la
 riga di Gorthak, e non ne detta il contenuto. Il resto di questa voce è
 lettura delle fonti citate riga per riga, e il DM l'ha confermato il
-2026-11-27 con una differenza: Grimjaw la sua guardia lo riporta al campo,
+2026-11-27 con una differenza: Grimjaw, la sua guardia lo riporta al campo,
 e torna al finale indebolito `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`.
 
 Gorthak o Grimjaw a 0 pf o meno è **abbattuto**, e nell'assedio non torna.
 Gorthak resta dov'è caduto, e i suoi non lo portano via
 `[CANONE — DM 2026-11-27, card «la riga di Gorthak abbattuto» e parole del DM alle 11:26 UTC]`;
-Grimjaw lo riporta al campo la guardia nera (sotto, «La scorta») `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`. Per l'SRD a 0 pf è inabile,
+Grimjaw, lo riporta al campo la guardia nera (sotto, «La scorta») `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`. Per l'SRD a 0 pf è inabile,
 da −1 a −9 è morente e a −10 è morto `[SRD: Injury and Death]`; per la
-battaglia i tre casi valgono uguale (chi lo vuole vivo, o lo vuole finire:
-§8). La regola vale per le tabelle di Gorthak (Scena 2), per quelle di
+battaglia nell'assedio i tre casi valgono uguale (chi lo vuole vivo, o lo
+vuole finire: §8); al finale per Grimjaw no (sotto, «I bonus»). La regola vale per le tabelle di Gorthak (Scena 2), per quelle di
 Grimjaw (Scena 4) e per quella del punto eroe (`ARC08-DEF-1`, Scena 8), e
 in qualunque giorno il comandante cada: Gorthak il Giorno 1 o il Giorno 2,
 Grimjaw il Giorno 2 o il Giorno 3, al round 1, prima del corno del drago
@@ -430,8 +430,9 @@ Grimjaw il Giorno 2 o il Giorno 3, al round 1, prima del corno del drago
   Al finale (Sessione 4) Grimjaw c'è, indebolito `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`: è
   il secondo in grado dopo il drago, e i sacerdoti guerrieri di Tiamat del
   campo (chierici di 11° livello, `Bestiario/mostri/tiamat-warpriest-elite-cr11.md`)
-  lo curano se è morente o gli preparano *rianimare morti* se è morto
-  `[SRD: Raise Dead]`. Sotto, «I bonus», con quanti pf e con che scheda.
+  lo curano se è morente o gli preparano *rianimare morti* all'alba
+  seguente, coi diamanti del campo, se è morto `[SRD: Raise Dead]`. Al finale
+  ha con sé solo le guardie che l'hanno portato via `[CANONE — DM 2026-11-27, card «Al finale quante guardie ha Grimjaw tornato dopo l'abbattimento?»: solo i due portatori]`. Sotto, «I bonus», con quanti pf e con che scheda.
   **Conseguenza**: il duello fra Thorik e Grimjaw, che chiudeva la Sessione
   3 (`ARC08-01`, «L'arrivo di Grimjaw»), non si gioca
   `[CANONE — DM 2026-11-26, card «Sessione 3 senza Grimjaw»: niente lo sostituisce: il capitano entra e si ritira, e la serata chiude sulla caverna liberata (ARC08-01, «Risultato della Sessione 3»)]`.
@@ -452,20 +453,20 @@ Grimjaw il Giorno 2 o il Giorno 3, al round 1, prima del corno del drago
   `[CANONE — DM 2026-10-19, D10]`): fino al 2026-11-27 la leggeva come
   «combatte fino alla morte sul suo corpo». Ora la stessa lealtà lo porta
   via: al loro primo turno dopo la caduta due guardie lo sollevano e lo
-  riportano al campo, e le altre coprono la ritirata fino alla morte `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`. Per i due troll nessuna
+  riportano al campo, e le altre coprono la ritirata fino alla morte `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`. Se resta una guardia sola, lo trascina via lo stesso; se non ne resta nessuna, Grimjaw resta dov'è caduto come Gorthak, e al finale manca `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto: chi lo porta via se restano meno di due guardie?»: una lo trascina, nessuna: resta]`. Al loro turno i portatori escono dalla rampa, e si racconta; chi li insegue entra nell'orda da solo, come per la fuga. Per il finale conta lo stato di Grimjaw quando cade `[CANONE — DM 2026-11-27, card «Come lasciano la mappa le guardie che portano via Grimjaw?»: escono al loro turno, conta la caduta]`. Per i due troll nessuna
   fonte lo dice
   `[CANONE — DM 2026-11-26, card «i troll senza Gorthak»: sì: al loro primo turno dopo la caduta lasciano il ponte senza il corpo, e quel giorno, il Giorno 1 o il Giorno 2, il cancello perde 40 pf invece di 80; se Gorthak è caduto il Giorno 1, il Giorno 2 tornano all'ariete]`.
 - **I bonus.** Nella riga «Comandanti logorati» (§7) un comandante abbattuto
   conta come uno fuggito ferito: le due schede di `Bestiario/villain/` lo
   mettono sotto lo stesso bonus («logorato/ucciso», «ucciso già in Sessione
   2-3»). Per Gorthak il «−20% pf» di `ARC08-10` §5.2 non vale: al finale
-  manca. Grimjaw al finale c'è `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`: se era morente (da 0
-  a −9 pf), curato, coi pf del finale meno il 20%, come un comandante
+  manca. Grimjaw al finale c'è `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`: se era inabile o morente (da 0
+  a −9 pf), curato, coi pf del finale meno il 20% (**97**), come un comandante
   fuggito ferito; se era morto (−10 o meno, o finito), rianimato con un
   livello in meno `[SRD: Raise Dead]`
   `[CANONE — DM 2026-11-27, card «quale livello perde Grimjaw se lo rianimano»: un livello di Guerriero, Guerriero 10 / Signore della Guerra 3, GS 14]`
   (numeri: `Bestiario/villain/Generale_Grimjaw.md`, «Variante: Grimjaw rianimato (GS 14)»).
-  Resta da decidere come il suo −3 sta col −2 di quella riga
+  Il suo −3 e il −2 di quella riga stanno così
   `[CANONE — DM 2026-11-26, card «−3 e −2 dei logorati»: lo sostituisce: con un abbattuto l'orda porta −3 e il −2 non si aggiunge, anche se l'altro è fuggito ferito; con due abbattuti −5 e non −6, perché la scala si ferma a −5]`.
 - **Il corpo.** Quello che Grimjaw ha addosso (A.3) se ne va con lui e con
   la guardia `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`. Quello di Gorthak (A.1) resta sul
@@ -475,7 +476,7 @@ Grimjaw il Giorno 2 o il Giorno 3, al round 1, prima del corno del drago
 Il libretto (§5, Sfidare) dice ai giocatori che un comandante portato a
 zero prima della fuga è abbattuto
 `[CANONE — DM 2026-11-27, card «libretto: il comandante che può morire»]`;
-che fine fa il corpo il libretto non lo dice. Il DM la dice ad alta voce nella Scena 1 e all'annuncio di ogni
+che fine fa il corpo il libretto non lo dice. Il DM dice ad alta voce la regola e la sorte del corpo nella Scena 1 e all'annuncio di ogni
 Sfida (Scene 2 e 4).
 
 <!-- storico -->
@@ -897,12 +898,10 @@ nominano loro, il DM conferma.
    (§6), la notte (§8), i modi di gioco (§9) e «Chi tiene cosa» (§1), con la
    riserva. Dieci minuti. La breccia (§7) la conoscono dal pendio: si dice
    solo che alla terza tacca il settore cede, e che la riserva entra lì.
-   **Una correzione al libretto, a voce** (regia, non read-aloud): il
-   libretto stampato dice ancora, al §5, «Un comandante non muore
-   nell'assedio». Il DM dice in chiaro che non vale più: un comandante
-   portato a 0 pf è abbattuto, non torna, e vale +2 al morale della rocca
-   come la fuga `[CANONE — DM 2026-11-26, card «comandante a 0 pf
-   nell'assedio»]`. Chi vuole lo scrive a penna sul suo libretto.
+   Il DM ricorda il §5 del libretto (regia, non read-aloud): un comandante
+   portato a 0 pf prima che fugga è abbattuto, non torna nell'assedio, e
+   vale +2 al morale della rocca come la fuga `[CANONE — DM 2026-11-26, card
+   «comandante a 0 pf nell'assedio»]`.
 3. **Le scelte.** Il gruppo sceglie il modo per il Giorno 1 (B è il
    consigliato), conferma «Chi tiene cosa» o lo cambia, e decide chi gioca il
    capitano se un pregen è morto. Il DM dice la **ferocia**: feroce, se non
@@ -1033,9 +1032,8 @@ Gorthak non sempre fugge: va a 0 pf o meno 43 volte su cento se esce prima
 Borin, 56 se esce prima Yrsa (§0-bis, la tabella e «Le due colonne del
 comandante»). Gli eroi escono dallo sportello uno a round, e accanto a Gorthak ci
 stanno in due (Tattiche, «Gorthak sul ponte»).
-Il DM ripete qui, a voce, la correzione al libretto della Scena 1: Gorthak
-a 0 pf è abbattuto e vale +2 alla rocca, anche se il libretto stampato dice
-ancora che un comandante non muore (regia, non read-aloud).
+Il DM ripete qui il §5 del libretto: Gorthak a 0 pf è abbattuto e vale +2
+alla rocca (regia, non read-aloud).
 Come si gioca il duello mentre gli altri settori aspettano: il round di
 battaglia si tira tutto, anche nei settori degli altri, **prima** del duello;
 poi chi non è nel duello gioca i due troll contro chi è uscito, coi numeri
@@ -2635,7 +2633,7 @@ logorati» è in §0-bis, «I bonus»: per default lo sostituisce.
 |---|---|
 | **vogliono fare una sortita** sul campo dell'orda | il campo è sulla piana, a 500 m-1 km, sotto settecento paia d'occhi. Il DM lo dice in chiaro, una volta. Se escono, il loro settore è senza eroe per il giorno (libretto §9: 1d6, con 1-2 cede), e tornano con quello che hanno visto: i giganti che dormono alla rampa |
 | **vogliono uccidere Gorthak o Grimjaw** | possono `[CANONE — DM 2026-11-26, card «comandante a 0 pf nell'assedio»]`. Sotto metà il comandante fugge (libretto §5); se i dadi lo portano a 0 pf o meno prima della fuga è abbattuto, e la vittoria conta: +2 alla rocca, −3 all'orda (si segna sulla scheda della serata, e per default nell'assedio non tocca i dadi del libretto), la sua carta si toglie subito e non torna nell'assedio; al finale Gorthak manca e Grimjaw torna indebolito (§0-bis, «Il comandante a 0 pf o meno»). Se fugge e un pregen lo insegue oltre il ponte o la rampa, quel pregen entra nell'orda da solo: il DM glielo dice, e lo lascia decidere |
-| **vogliono spogliarlo, prenderlo vivo o finirlo** | a 0 pf esatti il comandante è inabile e cosciente; da −1 a −9 è morente, perde 1 pf a round e può stabilizzarsi da solo o con una cura `[SRD: Injury and Death]`. Per la battaglia è abbattuto in tutti i casi, e i numeri non cambiano `[CANONE — DM 2026-11-26, card «comandante abbattuto ma vivo»: a 0 pf esatti non agisce più, e lo finisce qualunque colpo a segno; morente è indifeso, e lo finisce un colpo di grazia; vivo, la rocca lo tiene legato e stasera non si interroga; morto, finito, prigioniero o lasciato dov'è, la carta non torna e al finale manca]`. Quello che ha addosso si prende solo a scontro chiuso (§0-bis, «Il corpo»). Questo vale per Gorthak: Grimjaw al loro primo turno lo sollevano due guardie e lo riportano al campo, con quello che ha addosso; chi vuole finirlo lo fa prima, col colpo di grazia `[SRD: Coup de Grace]`, e allora i sacerdoti lo rianimano invece di curarlo `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]` |
+| **vogliono spogliarlo, prenderlo vivo o finirlo** | a 0 pf esatti il comandante è inabile e cosciente; da −1 a −9 è morente, perde 1 pf a round e può stabilizzarsi da solo o con una cura `[SRD: Injury and Death]`. Per la battaglia è abbattuto in tutti i casi, e i numeri non cambiano `[CANONE — DM 2026-11-26, card «comandante abbattuto ma vivo»: a 0 pf esatti non agisce più, e lo finisce qualunque colpo a segno; morente è indifeso, e lo finisce un colpo di grazia; vivo, la rocca lo tiene legato e stasera non si interroga; morto, finito, prigioniero o lasciato dov'è, la carta non torna e al finale manca]`. Quello che ha addosso si prende solo a scontro chiuso (§0-bis, «Il corpo»). Questo vale per Gorthak: Grimjaw, al loro primo turno, lo sollevano due guardie e lo riportano al campo, con quello che ha addosso; chi vuole finirlo lo fa prima, col colpo di grazia `[SRD: Coup de Grace]`, e allora i sacerdoti lo rianimano invece di curarlo `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]` |
 | **chiudono il Re al sicuro il Giorno 3** | il Re sale lo stesso: è la decisione del DM. Se lo chiudono a chiave, usa la Corona sulle sue guardie (*comando*, «Lascia!»: lasciano le chiavi) o la sfonda a colpi di martello (una porta di legno rinforzato, 20 pf e durezza 5: il suo martello fa 1d8+12, due o tre round), e arriva sul cancello al round 3 della sequenza, col soffio già in posizione |
 | **esplorano il tunnel prima della ritirata** o mandano qualcuno a vederlo | il tunnel dietro la statua si apre solo spingendo la statua (Scena 7), e il Re non vuole che si apra prima del Giorno 3: chi lo apre di notte lo apre anche per l'orda. Se insistono e il Re cede, Dara in avanscoperta trova le tracce dei bugbear (Sopravvivenza CD 20 con Seguire Tracce): vale come la divinazione (§0), un'azione preparata a testa al round 1 della Scena 8 |
 | **evacuano i feriti e i civili prima** | i civili sono già al Cuore da prima dell'assedio (libretto §1). I feriti restano: il tunnel non si apre (sopra), e i 90 della ritirata li comprendono già |

@@ -4719,6 +4719,69 @@
       "docs": []
     },
     {
+      "id": "scala_modelli",
+      "path": "scripts/scala_modelli.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/scala_modelli.py (--hook | --riepilogo)",
+      "summary": "Hook PreToolUse sul tool Agent che registra quale gradino della scala haiku, sonnet, opus, fable avrebbe scelto per l'agente, senza mai cambiare il modello (unstable).",
+      "use_case": "«Se gli agenti partissero dal modello più basso e salissero solo dopo un errore, quante volte salirebbero?»",
+      "stability": "internal",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [
+        {
+          "name": "--hook",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Legge da stdin il JSON dell'hook PreToolUse e scrive una riga nel registro; esce sempre 0."
+        },
+        {
+          "name": "--riepilogo",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Conti per agente: chiamate e salite."
+        }
+      ],
+      "inputs": [],
+      "outputs": [
+        {
+          "path": ".claude/.scala-modelli.jsonl",
+          "kind": "json",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "sempre"
+      },
+      "determinism": {
+        "deterministic": false,
+        "seed_flag": null,
+        "notes": "la riga porta l'ora"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "idempotent": false,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_scala_modelli.py"
+      ],
+      "docs": []
+    },
+    {
       "id": "regole-claude",
       "path": "scripts/regole_claude.py",
       "category": "G-orchestration-governance",

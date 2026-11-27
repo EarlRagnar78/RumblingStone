@@ -5330,6 +5330,34 @@
       "deterministic": true
     },
     {
+      "name": "scala_modelli",
+      "description": "«Se gli agenti partissero dal modello più basso e salissero solo dopo un errore, quante volte salirebbero?»\n\nHook PreToolUse sul tool Agent che registra quale gradino della scala haiku, sonnet, opus, fable avrebbe scelto per l'agente, senza mai cambiare il modello (unstable).",
+      "use_case": "«Se gli agenti partissero dal modello più basso e salissero solo dopo un errore, quante volte salirebbero?»",
+      "invocation": "python3 scripts/scala_modelli.py (--hook | --riepilogo)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "hook": {
+            "type": "boolean",
+            "description": "Legge da stdin il JSON dell'hook PreToolUse e scrive una riga nel registro; esce sempre 0."
+          },
+          "riepilogo": {
+            "type": "boolean",
+            "description": "Conti per agente: chiamate e salite."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        ".claude/.scala-modelli.jsonl"
+      ],
+      "exit_codes": {
+        "0": "sempre"
+      },
+      "deterministic": false
+    },
+    {
       "name": "sincronia_giocato",
       "description": "«Il ramo di gruppo ha tutto il giocato, e main è dentro?»\n\nMisura se il giocato è arrivato sul ramo di gruppo e se main ci è entrato, senza checkout né scritture: S1 rami campaign-group-* non registrati in plans/rami-di-gruppo.json, S2 commit di main mancanti e da quanti giorni (non misurabile su un clone shallow), S3 patch del canone ferme nelle cartelle scansionate (applicata per apply inverso o patch-id, in altra forma, da verificare, da applicare, in conflitto), S4 campi aperti al DM, S5 serata più recente dell'ultima sessione registrata, S6 campi chiusi senza decisione datata del DM (patch, o REF da spingere con --ref), S7 righe di main perse nel merge (--dopo-merge) (ADR-0007, ADR-0090).",
       "use_case": "«Il ramo di gruppo ha tutto il giocato, e main è dentro?»",

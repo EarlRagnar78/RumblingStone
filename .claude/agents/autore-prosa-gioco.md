@@ -1,6 +1,7 @@
 ---
 name: autore-prosa-gioco
 description: Scrive e riscrive la prosa che un giocatore legge o sente: box read-aloud, handout, recap, dialoghi, introduzioni e appendici dei volumi, echi. Usalo per ogni testo di gioco nuovo o rivisto.
+model: opus
 skills:
   - rumblingstone-narrative-style
   - rumblingstone-campaign

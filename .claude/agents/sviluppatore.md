@@ -1,6 +1,7 @@
 ---
 name: sviluppatore
 description: Lavora sull'infrastruttura fuori dal motore del DM: validatori, renderer, converters, CI, test, hook git e di Claude Code. Usalo per codice, bug e cancelli, mai per il contenuto di gioco. Per dm.py e dmcore c'è integratore-dm.
+model: sonnet
 skills:
   - rumblingstone-debugging
   - rumblingstone-automation

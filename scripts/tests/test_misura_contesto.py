@@ -66,6 +66,13 @@ class TestTabellaContext(unittest.TestCase):
         self.assertEqual(json.loads(uscita.stdout)["totale"], 39400)
 
 
+class TestTettoAltreChiavi(unittest.TestCase):
+    def test_aggiornare_il_tetto_non_cancella_le_chiavi_di_altri_strumenti(self) -> None:
+        dati = {"totale": 10, "categorie": {"Skills": 5}}
+        tetto = {"totale": 20, "categorie": {"Skills": 9}, "regole_fisse_caratteri": 13713}
+        self.assertEqual(mc.nuovo_tetto(dati, tetto, False)["regole_fisse_caratteri"], 13713)
+
+
 class TestTrascrizione(unittest.TestCase):
     def test_conti_della_trascrizione(self) -> None:
         dati = mc.leggi_trascrizione(TRASCRIZIONE)

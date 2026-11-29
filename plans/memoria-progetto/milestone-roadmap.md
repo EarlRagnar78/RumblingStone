@@ -10,4 +10,4 @@ Jfs 2026-11-10: fissare le milestone della roadmap con gli standard di fatto del
 - 3 v1.3.0 Standard del volume e booklet di serata (ADR-0122)
 - 4 v1.4.0 Indice P19-P30 (blocco 2)
 - 5 v1.5.0 Piattaforma (blocco 3)
-Senza date di consegna: una milestone chiude quando i criteri d'uscita sono misurati veri. Definizione di «fatto» comune = [[documentazione-a-ogni-milestone]]. Il thread padre assegna ogni PR alla milestone al merge (`gh api -X PATCH .../issues/N -f milestone=K`). Da verificare nella PR di rilascio: se c'è una rottura della superficie pubblica (docs/RILASCIO.md) la 1.1.0 diventa 2.0.0. Vedi [[thread-padre-pr]].
+Senza date di consegna: una milestone chiude quando i criteri d'uscita sono misurati veri. Definizione di «fatto» comune = [[documentazione-a-ogni-milestone]]. Il thread padre assegna ogni PR alla milestone al merge (`gh api -X PATCH .../issues/N -f milestone=K`). Da verificare nella PR di rilascio: se c'è una rottura della superficie pubblica (docs/RILASCIO.md) la 1.1.0 diventa 2.0.0. Vedi [[chiusura-pr-dai-thread-figli]].

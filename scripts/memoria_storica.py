@@ -282,8 +282,8 @@ def controlla(testo: str, changelog: "str | None") -> "list[str]":
     return errori
 
 
-TETTO_MEMORIA = 12 * 1024
-"""Tetto di MEMORY.md (ADR-0139): 12 KB lasciano 4 KB di margine al limite duro."""
+TETTO_MEMORIA = 6656  # 6,5 KB: indice di soli agganci (lotto 4)
+"""Tetto di MEMORY.md (ADR-0139, ridotto da ADR-0159): 6,5 KB, ben sotto il limite duro."""
 LIMITE_MEMORIA = 16 * 1024
 """Il limite oltre il quale la piattaforma taglia l'indice della memoria delle sessioni."""
 

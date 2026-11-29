@@ -60,3 +60,11 @@ dell'indice (Kaggle, percorsi in `/mnt`). La memoria è stata riscritta a
   lancio del coordinatore non basta e serve un controllo della piattaforma
   alla scrittura della memoria);
 - il limite della piattaforma cambia.
+
+## Aggiunta del 29/11: il tetto scende a 6,5 KB
+
+Il tetto di 12 KB (12.288 byte) della Decisione qui sopra è stato sostituito il
+29/11 da **6.656 byte** (6,5 KB), perché con l'indice a 12.287 byte non mordeva
+più: lo spiega [ADR-0159](ADR-0159-il-contesto-fisso-tiene-agganci-e-le-decisioni-stanno-negli-adr.md),
+con le classi che dicono cosa resta nell'indice. Il testo sopra resta com'era
+alla data. Lo strumento è lo stesso: `TETTO_MEMORIA` in `memoria_storica.py`.

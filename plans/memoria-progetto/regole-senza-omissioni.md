@@ -18,6 +18,6 @@ ADR-0123 è del thread #370 (campi taglia/spazio/portata nei recinti, 205 schede
 
 Jfs 12/11 08:03: il motore deve potersi vincolare, per regole e verifica MCP: parametro unico `motore` = srd35 | dnd35 | pf1e | rumblingstone (variante «più forte», solo su richiesta); con motore vincolato un elemento di un altro sistema è una violazione. Oggi la cascata è cablata in verifica_talenti.risolvi.
 
-**How to apply:** una PR per lotto dopo il merge della #378, ogni lotto con misura prima/dopo. Vedi [[prolog-verificatore-regole]], [[feedback-numeri-piu-forti-calcolati]], [[regole-complete-2026-11-10]].
+**How to apply:** una PR per lotto dopo il merge della #378, ogni lotto con misura prima/dopo. Vedi [[prolog-verificatore-regole]], [[feedback-numeri-piu-forti-calcolati]], [[regole-stato-2026-11-14]].
 Jfs 12/11 08:07: le forme ibride (regole di sistemi diversi nella stessa scheda) sono lecite solo col motore `rumblingstone`, vanno verificate per coerenza e scritte nel registro delle regole custom del DM (D-B-ter del piano; registro previsto in sistemi/rumblingstone/dati/ibride.toml, lotto 11). Non registrata = violazione anche nella variante.
 Lotto 1-bis (dopo merge #380): portare in verifica_scheda i conti dei recinti (CA 27, sensi 10, CD 1 sul Bestiario).

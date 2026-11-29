@@ -1,6 +1,7 @@
 ---
 name: impaginatore
 description: Impagina booklet, volumi e PDF (typst, manifest, riquadri, statblock in stampa) e passa il gate d'uscita prima che qualcosa esca dal repo. Usalo per stampa, PDF e licenze.
+model: haiku
 skills:
   - rumblingstone-editoria
   - rumblingstone-edizione

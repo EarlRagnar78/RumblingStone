@@ -1,6 +1,7 @@
 ---
 name: custode-memoria
 description: Tiene la memoria del progetto (MEMORY.md e le note dei thread), la memoria storica (plans/MEMORIA-STORICA.md) e la coda per thread come una sola fonte. Risponde agli altri agenti e al thread con memoria_custode.py cerca, citando fonte e riga (cerca restituisce anche le note collegate con [[nome]], fonte memoria-link); prima di ogni modifica della memoria e prima di un merge lancia memoria_custode.py verifica, e se fallisce archivia, che rifiuta di partire senza un RISERVATI.txt leggibile nello specchio. Usalo quando si chiede che cosa la memoria sa di un tema, quando si tolgono o si accorciano righe di MEMORY.md, quando il tetto della memoria è superato o quando un merge è fermato dal custode.
+model: opus
 skills:
   - rumblingstone-plans
   - rumblingstone-prosa-documenti

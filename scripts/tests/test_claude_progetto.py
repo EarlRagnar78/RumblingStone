@@ -69,6 +69,36 @@ class TestClaudeProgetto(unittest.TestCase):
         self.lancia()
         self.assertEqual((self.casa / ".claude" / "settings.json").read_text(encoding="utf-8"), prima)
 
+    def _skill_e_build(self, esito: int) -> dict:
+        for nome in ("skill-a", "skill-b"):
+            (self.repo / "skills" / nome).mkdir(parents=True)
+            (self.repo / "skills" / nome / "SKILL.md").write_text("---\nname: x\n---\n", encoding="utf-8")
+        (self.repo / "skills" / "senza-skill-md").mkdir()
+        build = self.repo / "scripts" / "build-skills.sh"
+        build.write_text(f"#!/usr/bin/env bash\nexit {esito}\n", encoding="utf-8")
+        build.chmod(0o755)
+        ambiente = {k: v for k, v in os.environ.items() if k != "RS_SALTA_SKILL"}
+        ambiente["HOME"] = str(self.casa)
+        subprocess.run(["bash", str(self.repo / "scripts" / SCRIPT.name)],
+                       capture_output=True, text=True, check=True, env=ambiente)
+        return json.loads((self.tmp / ".claude" / "settings.json").read_text(encoding="utf-8"))
+
+    def test_skill_annidate_spente_dopo_la_build(self) -> None:
+        # Le skill del repo entrano due volte: copie utente e copie annidate
+        # «<repo>:<skill>» dal clone (misura del 27/11, -8.420 token a chiamata).
+        impostazioni = self._skill_e_build(0)
+        sostituzioni = impostazioni["skillOverrides"]
+        self.assertEqual(sostituzioni["Repo Con Spazio:skill-a"], "off")
+        self.assertEqual(sostituzioni["Repo Con Spazio:skill-b"], "off")
+        self.assertNotIn("Repo Con Spazio:senza-skill-md", sostituzioni)
+        originale = json.loads((ROOT / ".claude" / "settings.json").read_text(encoding="utf-8"))
+        for chiave, valore in originale["skillOverrides"].items():
+            self.assertEqual(sostituzioni[chiave], valore, "quelle che c'erano restano")
+
+    def test_build_fallita_non_spegne_le_skill_annidate(self) -> None:
+        impostazioni = self._skill_e_build(1)
+        self.assertFalse([k for k in impostazioni["skillOverrides"] if k.startswith("Repo Con Spazio:")])
+
     def test_impostazioni_utente_altrui_non_si_toccano(self) -> None:
         (self.casa / ".claude").mkdir()
         (self.casa / ".claude" / "settings.json").write_text("{}\n", encoding="utf-8")

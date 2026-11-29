@@ -1,6 +1,7 @@
 ---
 name: integratore-dm
 description: Sviluppa e integra il motore del DM: dm.py, il pacchetto dmcore, i plugin di sistema, il server MCP e il manifest degli strumenti. Lavora in TDD a piccoli passi. Usalo per ogni funzione nuova o correzione del motore.
+model: sonnet
 skills:
   - rumblingstone-automation
   - rumblingstone-debugging

@@ -1,6 +1,7 @@
 ---
 name: sincronizzatore-giocato
 description: Porta il giocato (file di sessione, patch ferme preparate dai thread, esiti decisi dal DM, state.yaml con state.md rigenerato) sul ramo di gruppo campaign-group-<gruppo> e fa entrare main in quel ramo con un merge. Misura prima e dopo con sincronia_giocato.py. Usalo dopo una serata giocata, quando ci sono patch del giocato ferme o quando il ramo di gruppo è indietro rispetto a main.
+model: opus
 skills:
   - rumblingstone-automation
   - rumblingstone-campaign

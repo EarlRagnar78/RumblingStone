@@ -183,6 +183,12 @@ nella stessa data senza l'eco di quella data, o con un campo mancante. Le
 chiusure di prima di `DATA_INIZIO` nello script (1 ottobre 2026) si contano
 e non bloccano.
 
+**Una card a Jfs porta sempre l'opzione consigliata** (richiesta di Jfs del
+27/11, ADR-0158). La scelta cade su ciò che il problema chiede, sullo storico
+del repo (`memoria_storica.py`) e sulla pratica comune del settore, e la card
+dice in una riga perché. Se le opzioni sono davvero pari, lo si scrive, e si
+indica comunque quella che costa meno tornare indietro.
+
 ### 7 · ⚖️ Regola d'oro (obbligatoria, non opzionale)
 
 **Chi chiude un lotto/piano/iniziativa aggiorna, NELLO STESSO COMMIT:**

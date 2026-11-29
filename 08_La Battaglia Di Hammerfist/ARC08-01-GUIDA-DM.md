@@ -694,12 +694,12 @@ SIMBOLI TATTICI:
 **Attacchi (Orso Crudele):** 2 artigli +19 (2d4+10) e morso +14 (2d8+5); Afferrare Migliorato
 **Attacchi Speciali:** Forma Selvatica 5/giorno (animale fino a Grande), Compagno Animale, Andatura nel Bosco, Passare Senza Tracce, Immunità ai Veleni.
 **Incantesimi da Druido (CL 14°; 6/7/7/6/5/4/4/3 per giorno, con Sag 24):**
-*   7° (CD 24): *Controllare Tempo*, *Guarigione*, *Tempesta di Fuoco*
+*   7° (CD 24): *Controllare Tempo Atmosferico*, *Guarigione*, *Tempesta di Fuoco*
 *   6° (CD 23): *Pelle di Pietra*, *Muro di Pietra*, *Dissolvi Magie Superiore*
-*   5° (CD 22): *Chiamare Tempesta di Fulmini*, *Muro di Spine*, *Crescita Animale*, *Muro di Fuoco*
+*   5° (CD 22): *Invocare Tempesta di Fulmini*, *Muro di Spine*, *Crescita Animale*, *Muro di Fuoco*
     <!-- storico: fino al 2026-11-19 c'era anche Comunione con la Natura, cinque preparati su quattro slot (scelta del DM sulla card del 2026-11-19) -->
 *   4° (CD 21): *Dissolvi Magie*, *Respingere Parassiti*, *Libertà di Movimento*, *Tempesta di Ghiaccio*
-*   3° (CD 20): *Chiamare Fulmini*, *Neutralizzare Veleno*, *Protezione dall'Energia*, *Fondersi nella Pietra*, *Zanna Magica Superiore*
+*   3° (CD 20): *Invocare il Fulmine*, *Neutralizza Veleno*, *Protezione dall'Energia*, *Fondersi nella Pietra*, *Zanna Magica Superiore*
 *   2° (CD 19): *Pelle Coriacea*, *Forza del Toro*, *Resistenza dell'Orso*, *Ristorare Inferiore*, *Sfera Infuocata*, *Ammorbidire Terra e Pietra*
 *   1° (CD 18): *Intralciare*, *Zanna Magica*, *Passo Veloce*, *Produrre Fiamma*, *Shillelagh*
 *   0°: *Creare Acqua*, *Individuazione del Magico*, *Guida*, *Luce*, *Riparare*, *Resistenza*
@@ -738,10 +738,10 @@ SIMBOLI TATTICI:
 **Capacità Speciali:** Musica Bardica (Ispirare Coraggio +2, 15/giorno), Conoscenze Bardiche, Cantata della Tempesta Tonante (1/incontro, Riflessi CD 23), canto della tempesta (*folata di vento* con un uso di musica, LI 18, 20 al freddo o nella tempesta; **colpo di tuono** con un uso di musica, contatto a distanza +13 entro 18 m, danni da elettricità pari a una prova di Esibirsi +29, Riflessi CD 19 dimezza), Stormpower.
 <!-- storico: fino al 2026-11-19 Bardo 12 / Cantore delle tempeste 2, GS 14, 91 pf (14d6+42), Tempra +7, musica 14/giorno, incantatore di 14° (4/5/5/4/4/2), *fulmine* fra gli incantesimi di 3° (non è da bardo: PHB p. 248, stregone e mago), cinque talenti, Esibirsi +21, Concentrazione +11; scelta del DM del 2026-11-19: colpo di tuono -->
 **Incantesimi da Bardo Conosciuti (incantatore di 15° livello; 4/6/5/4/4/3 al giorno):**
-*   5° (CD 21): *Passo nelle Ombre*, *Cura Ferite Leggere di Massa*, *Suggestione di Massa*
-*   4° (CD 20): *Urlo*, *Dominare Persone*, *Porta Dimensionale*, *Invisibilità Superiore*
+*   5° (CD 21): *Camminare nelle Ombre*, *Cura Ferite Leggere di Massa*, *Suggestione di Massa*
+*   4° (CD 20): *Grido*, *Dominare Persone*, *Porta Dimensionale*, *Invisibilità Superiore*
 *   3° (CD 19): *Lentezza*, *Velocità*, *Dissolvi Magie*, *Confusione*
-*   2° (CD 18): *Esplosione Sonora*, *Polvere Luccicante*, *Eroismo*, *Invisibilità*
+*   2° (CD 18): *Suono Dirompente*, *Polvere Luccicante*, *Eroismo*, *Invisibilità*
 *   1° (CD 17): *Cura Ferite Leggere*, *Charme su Persone*, *Risata Incontenibile*, *Sonno*
 *   0°: *Individuazione del Magico*, *Lettura del Magico*, *Luce*, *Mano Magica*, *Prestidigitazione*, *Aprire/Chiudere*
 
@@ -896,8 +896,8 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 <!-- storico: fino al 2026-11-19 Domini Guerra e Terra, Arma Focalizzata dal dominio e martello +14, Colpo Infuocato nello slot di dominio di 5° e Comunione fra gli altri; Scrivere Pergamene fra i talenti (scelta del DM sulla card del 2026-11-19) -->
 *   6° (CD 22): *Guarigione*, *Ferire*, *Barriera di Lame*, *Pelle di Pietra* (D)
 *   5° (CD 21): *Cura Ferite Leggere di Massa*, *Potere della Giustizia*, *Rianimare Morti*, *Colpo Infuocato*, *Muro di Pietra* (D)
-*   4° (CD 20): *Cura Ferite Critiche*, *Potere Divino*, *Libertà di Movimento*, *Neutralizzare Veleno*, *Immunità agli Incantesimi* (D)
-*   3° (CD 19): *Cura Ferite Gravi*, *Preghiera*, *Dissolvi Magie*, *Rimuovere Maledizione*, *Protezione dall'Energia*, *Scolpire Pietra* (D)
+*   4° (CD 20): *Cura Ferite Critiche*, *Potere Divino*, *Libertà di Movimento*, *Neutralizza Veleno*, *Immunità agli Incantesimi* (D)
+*   3° (CD 19): *Cura Ferite Gravi*, *Preghiera*, *Dissolvi Magie*, *Rimuovi Maledizione*, *Protezione dall'Energia*, *Scolpire Pietra* (D)
 *   2° (CD 18): *Cura Ferite Moderate*, *Forza del Toro* (x2), *Resistenza dell'Orso*, *Silenzio*, *Arma Spirituale*, *Scudo Su Altri* (D)
 *   1° (CD 17): *Cura Ferite Leggere* (x4), *Benedizione* (x2), *Favore Divino*, *Santuario* (D)
 *   0°: *Guida*, *Individuazione del Magico*, *Luce*, *Riparare*, *Resistenza*, *Virtù*
@@ -1021,7 +1021,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 *   3° (CD 22/20): *Palla di Fuoco* ×2, *Fulmine*, *Dissolvi Magie*, *Volare*, *Lentezza*, *Chiaroudienza/Chiaroveggenza*
 *   2° (CD 21/19): *Raggio Rovente* ×2, *Sfera Infuocata*, *Resistere all'Energia*, *Forza del Toro*, *Individuazione dei Pensieri*, *Vedere Invisibilità*, *Frantumare*
 *   1° (CD 20/18): *Dardo Incantato* ×2, *Scudo*, *Armatura Magica*, *Mani Brucianti*, *Identificare*, *Comprensione dei Linguaggi*
-*   0° (CD 19/17): *Individuazione del Magico*, *Lettura del Magico*, *Raggio di Gelo*, *Prestidigitazione*, *Sprazzo Acido*
+*   0° (CD 19/17): *Individuazione del Magico*, *Lettura del Magico*, *Raggio di Gelo*, *Prestidigitazione*, *Fiotto Acido*
 
 **Tattiche di Combattimento:**
 - **Prima:** *Pelle di Pietra* e *Resistere all'Energia* prima di uscire sulle mura.
@@ -1572,7 +1572,7 @@ I 90 nani superstiti si barricano nella Caverna Sacra. I PG devono affrontare on
 
 **Prove Mediche/Divine:**
 - **Guarigione CD 25, a ogni round** `[CANONE — DM 2026-10-19, D12]`: pronto soccorso, azione standard (SRD). Si tira a ogni round finché nessuno cura il Re per magia. **Al terzo fallimento, anche non consecutivo, Re Thorek muore**, e la battaglia passa alla vittoria costosa (`ARC08-10-ESITI-E-CONTINGENZE.md` §2). Un round in cui nessuno tenta la prova conta come fallito, e il conto parte dal primo round giocato nel Cuore della Montagna: il round 1 coi pregen, o il round 11 se il flashback non è stato giocato (`ARC08-10` §5.5) `[CANONE — DM 2026-11-04, P16, la ritirata e i tunnel]`
-- **La cura, per l'SRD** `[CANONE — DM 2026-10-19, D12]`: *neutralizzare veleno* (Drd 3, Chr 4, Brd 4, Rgr 3) o *guarigione* fanno finire l'avvelenamento, e da quel momento le prove si fermano; *guarigione* rende anche 10 pf per livello. Le *cure ferite* restituiscono pf ma non fermano le prove. Fra i pregen ce l'ha Harbek Runaforte (*guarigione*, `ARC08-02` §3): se la lancia al round 1, il Re è salvo e la tensione passa alle ondate. Fra i PG, Hella. Dana non può: ha speso quasi tutto sulle mura (sotto, «Madre Superiora Dana»)
+- **La cura, per l'SRD** `[CANONE — DM 2026-10-19, D12]`: *neutralizza veleno* (Drd 3, Chr 4, Brd 4, Rgr 3) o *guarigione* fanno finire l'avvelenamento, e da quel momento le prove si fermano; *guarigione* rende anche 10 pf per livello. Le *cure ferite* restituiscono pf ma non fermano le prove. Fra i pregen ce l'ha Harbek Runaforte (*guarigione*, `ARC08-02` §3): se la lancia al round 1, il Re è salvo e la tensione passa alle ondate. Fra i PG, Hella. Dana non può: ha speso quasi tutto sulle mura (sotto, «Madre Superiora Dana»)
 
 #### **INCONTRO 3B: L'Assalto Finale**
 **Leggere:**
@@ -2091,11 +2091,11 @@ RESA DEI CONTI FINALE (Round 12-15)
 > *"Dal nulla, il vento si alza con forza soprannaturale. Le nubi si rincorrono nel cielo formando spirali e vortici impossibili, mentre lampi di luce argentea illuminano l'oscurità crescente. Non è una tempesta naturale - c'è troppa intelligenza in quei movimenti, troppa precisione in quei fulmini che colpiscono esattamente dove si concentrano maggiormente i nemici. E poi la melodia: fiera e furiosa, echeggia tra i tuoni come la voce degli dei in collera."*
 
 **Effetti Meteorologici:**
-- **Chi la lancia** `[CANONE — DM 2026-10-19, D14]`: Orion Pelleorsa, druido di 14° (scheda più sopra, *Controllare Tempo* fra gli incantesimi di 7°), prima della battaglia. Per l'SRD sono 10 minuti di lancio e altri 10 perché il tempo cambi; da druido dura 8d12 ore e copre un raggio di 3 miglia, circa 4,8 km. In Flamerule è estate: pioggia torrenziale, e il vento lo dirige lui per direzione e forza
+- **Chi la lancia** `[CANONE — DM 2026-10-19, D14]`: Orion Pelleorsa, druido di 14° (scheda più sopra, *Controllare Tempo Atmosferico* fra gli incantesimi di 7°), prima della battaglia. Per l'SRD sono 10 minuti di lancio e altri 10 perché il tempo cambi; da druido dura 8d12 ore e copre un raggio di 3 miglia, circa 4,8 km. In Flamerule è estate: pioggia torrenziale, e il vento lo dirige lui per direzione e forza
 - **Venti a 80 km/h:** vento violento (SRD): TS Tempra CD 15 solo per le creature Piccole o minori, i nani Medi non sono frenati
-- **I fulmini** `[CANONE — DM 2026-10-19, D14]`: *controllare tempo* non li dirige (SRD). Vengono da due fonti: la **Cantata della Tempesta Tonante** di Tempestas (1 per incontro: ostili entro 18 m, 2d6 elettrici a inizio turno per 3 round, Riflessi CD 23 dimezza; `ARC08-02` §2) e *chiamare fulmini* di Orion (3d10 a fulmine nella tempesta, un fulmine per round con un'azione standard, al massimo 10; Riflessi CD 20 dimezza; SRD). Il round in cui Orion è sul dorso del drago non chiama fulmini
+- **I fulmini** `[CANONE — DM 2026-10-19, D14]`: *controllare tempo atmosferico* non li dirige (SRD). Vengono da due fonti: la **Cantata della Tempesta Tonante** di Tempestas (1 per incontro: ostili entro 18 m, 2d6 elettrici a inizio turno per 3 round, Riflessi CD 23 dimezza; `ARC08-02` §2) e *invocare il fulmine* di Orion (3d10 a fulmine nella tempesta, un fulmine per round con un'azione standard, al massimo 10; Riflessi CD 20 dimezza; SRD). Il round in cui Orion è sul dorso del drago non chiama fulmini
 - **Pioggia Torrenziale:** visibilità dimezzata, −4 agli attacchi a distanza (SRD). Con il vento violento è una *tempesta*: gli attacchi a distanza con armi diventano impossibili (SRD), anche per gli arcieri della Mano Rossa
-- **L'occhio della tempesta, sopra i bastioni** — **deroga dichiarata dall'SRD** `[CANONE — DM 2026-10-19, D14]`: l'SRD non dà a *controllare tempo* un occhio; qui Orion lo tiene aperto sopra i bastioni, dove non piove e il vento cala. Chi tira dall'occhio, i balestrieri nanici sui bastioni e i ranger quando ci rientrano coi gufi, tira senza i malus della tempesta. Fuori dall'occhio vale l'SRD
+- **L'occhio della tempesta, sopra i bastioni** — **deroga dichiarata dall'SRD** `[CANONE — DM 2026-10-19, D14]`: l'SRD non dà a *controllare tempo atmosferico* un occhio; qui Orion lo tiene aperto sopra i bastioni, dove non piove e il vento cala. Chi tira dall'occhio, i balestrieri nanici sui bastioni e i ranger quando ci rientrano coi gufi, tira senza i malus della tempesta. Fuori dall'occhio vale l'SRD
 - **Melodia del Bardo:** è la Cantata di Tempestas: +2 di morale agli alleati entro 18 m, per 10 round (`ARC08-02` §2)
 
 #### **INCONTRO 4B: L'Arrivo dei Gufi**
@@ -2178,7 +2178,7 @@ VALLE DELL'AVVISTAMENTO (120m x 80m)
 
 ### **CONDIZIONI METEOROLOGICHE STRAORDINARIE:**
 
-**LA TEMPESTA DI ORION, CON LA MUSICA DI TEMPESTAS** `[CANONE — DM 2026-10-19, D14]`: le regole sono quelle dell'«Arrivo della Tempesta», più sopra. In breve: vento violento (Tempra CD 15 solo per i Piccoli), pioggia (−4 a distanza, +2 Nascondersi), insieme una *tempesta* SRD in cui gli attacchi a distanza con armi sono impossibili, salvo dall'occhio sopra i bastioni (deroga dichiarata); i fulmini sono la Cantata di Tempestas e *chiamare fulmini* di Orion.
+**LA TEMPESTA DI ORION, CON LA MUSICA DI TEMPESTAS** `[CANONE — DM 2026-10-19, D14]`: le regole sono quelle dell'«Arrivo della Tempesta», più sopra. In breve: vento violento (Tempra CD 15 solo per i Piccoli), pioggia (−4 a distanza, +2 Nascondersi), insieme una *tempesta* SRD in cui gli attacchi a distanza con armi sono impossibili, salvo dall'occhio sopra i bastioni (deroga dichiarata); i fulmini sono la Cantata di Tempestas e *invocare il fulmine* di Orion.
 
 
 <div style="page-break-before:always"></div>
@@ -2257,9 +2257,9 @@ Mentre gli alleati aerei ingaggiano il drago, i PG e i nani combattono i resti d
 
 **Cosa fa davvero la «canzone della vendetta»** `[CANONE — DM 2026-10-19, D14]`: il box è quello che il tavolo vede; i numeri sono questi.
 - **Cantata della Tempesta Tonante** (Tempestas, 1 per incontro, `ARC08-02` §2): ostili entro 18 m, 2d6 elettrici a inizio turno per 3 round, Riflessi CD 23 dimezza, +1d6 a chi porta armatura di metallo; alleati entro 18 m +2 di morale ad attacchi, danni e TS per 10 round. Fauci non è immune all'elettricità
-- **Chiamare fulmini** (Orion, SRD): 3d10 a fulmine nella tempesta, un fulmine per round con un'azione standard, al massimo 10; Riflessi CD 20 dimezza, RI sì. Il round in cui Orion è in lotta sul dorso del drago non chiama fulmini
-- **Il vento**: lo dirige Orion con *controllare tempo*, per direzione e forza (SRD); contro il drago resta il vento violento, senza malus alle manovre oltre a quelli dell'SRD
-- Dopo la Cantata, Tempestas scaglia il *colpo di tuono* e lancia *esplosione sonora* (scheda); *velocità* sui ranger o sui PG è la sua mossa migliore
+- **Invocare il fulmine** (Orion, SRD): 3d10 a fulmine nella tempesta, un fulmine per round con un'azione standard, al massimo 10; Riflessi CD 20 dimezza, RI sì. Il round in cui Orion è in lotta sul dorso del drago non chiama fulmini
+- **Il vento**: lo dirige Orion con *controllare tempo atmosferico*, per direzione e forza (SRD); contro il drago resta il vento violento, senza malus alle manovre oltre a quelli dell'SRD
+- Dopo la Cantata, Tempestas scaglia il *colpo di tuono* e lancia *suono dirompente* (scheda); *velocità* sui ranger o sui PG è la sua mossa migliore
 
 
 **AZIONI RUMBLING STONES DA TERRA:**

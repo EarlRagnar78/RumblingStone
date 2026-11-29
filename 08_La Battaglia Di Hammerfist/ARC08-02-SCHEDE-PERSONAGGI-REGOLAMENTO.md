@@ -605,7 +605,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 *   **Forma Selvatica (5/giorno):** Può trasformarsi in animali fino alla taglia Grande. La sua forma preferita è l'Orso Crudele (statistiche come sopra).
 *   **Immunità ai Veleni, Andatura nel Bosco, Passare Senza Tracce.**
 *   **Incantesimi da Druido (CL 14°):**
-    *   **Incantesimi d'Attacco:** *Controllare Tempo*, *Tempesta di Fuoco*, *Chiamare Tempesta di Fulmini*, *Tempesta di Ghiaccio*.
+    *   **Incantesimi d'Attacco:** *Controllare Tempo Atmosferico*, *Tempesta di Fuoco*, *Invocare Tempesta di Fulmini*, *Tempesta di Ghiaccio*.
     *   **Incantesimi di Controllo:** *Muro di Pietra*, *Muro di Spine*, *Intralciare*.
     *   **Incantesimi di Supporto:** *Pelle di Pietra*, *Guarigione*, *Crescita Animale*, *Resistenza dell'Orso*.
 *   **Incantesimi (CL 14°; 6/7/7/6/5/4/4/3 al giorno, CD 17 + livello).**
@@ -648,13 +648,13 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 *   **Cantata della Tempesta Tonante (1/incontro):** alleati entro 18 m +2 morale ad attacchi, danni e TS per 10 round; ostili entro 18 m 2d6 elettrici a inizio turno per 3 round (Riflessi CD 23 dimezza; +1d6 a chi porta armatura di metallo).
 *   **Canto della tempesta** (Cantore delle tempeste): *folata di vento* con un uso di musica, LI 18 (20 al freddo o nella tempesta, Stormpower); **colpo di tuono** con un uso di musica, contatto a distanza +13 entro 18 m, danni da elettricità pari a una prova di Esibirsi +29 (in media 39), Riflessi CD 19 dimezza, chi fallisce resta anche assordato se fallisce Tempra; Stormpower dà +2 a Esibirsi (canto) per i canti della tempesta.
 *   **Incantesimi da Bardo Conosciuti (incantatore di 15° livello):**
-    *   *5° (CD 21):* *Passo nelle Ombre*, *Cura Ferite Leggere di Massa*, *Suggestione di Massa*.
-    *   *4° (CD 20):* *Urlo*, *Dominare Persone*, *Porta Dimensionale*, *Invisibilità Superiore*.
+    *   *5° (CD 21):* *Camminare nelle Ombre*, *Cura Ferite Leggere di Massa*, *Suggestione di Massa*.
+    *   *4° (CD 20):* *Grido*, *Dominare Persone*, *Porta Dimensionale*, *Invisibilità Superiore*.
     *   *3° (CD 19):* *Lentezza*, *Velocità*, *Dissolvi Magie*, *Confusione*.
-    *   *2° (CD 18):* *Esplosione Sonora*, *Polvere Luccicante*, *Eroismo*, *Invisibilità*.
+    *   *2° (CD 18):* *Suono Dirompente*, *Polvere Luccicante*, *Eroismo*, *Invisibilità*.
     *   *1° (CD 17):* *Cura Ferite Leggere*, *Charme su Persone*, *Risata Incontenibile*, *Sonno*.
 
-**Tattiche:** Maestro Tempestas è un cannone di vetro magico. Rimane in aria, usando la sua musica per potenziare gli alleati e scatenando incantesimi devastanti sui nemici. Il suo incantesimo *Velocità* lanciato sui ranger elfici o sui PG è un punto di svolta. Contro Fauci di Palude apre con la Cantata della Tempesta Tonante e poi usa il *colpo di tuono* ed *esplosione sonora*: il drago nero è immune all'acido, non all'elettricità né al suono.
+**Tattiche:** Maestro Tempestas è un cannone di vetro magico. Rimane in aria, usando la sua musica per potenziare gli alleati e scatenando incantesimi devastanti sui nemici. Il suo incantesimo *Velocità* lanciato sui ranger elfici o sui PG è un punto di svolta. Contro Fauci di Palude apre con la Cantata della Tempesta Tonante e poi usa il *colpo di tuono* e *suono dirompente*: il drago nero è immune all'acido, non all'elettricità né al suono.
 
 ---
 <div style="page-break-before:always"></div>

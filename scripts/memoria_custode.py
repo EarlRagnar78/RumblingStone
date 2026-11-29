@@ -22,6 +22,8 @@ di togliere» (ADR-0127) non la misurava nessuno. Questo script le dà una stori
         copia della memoria con le righe riservate sostituite da un'impronta
     python3 scripts/memoria_custode.py --hook-merge       # PreToolUse sul merge (MCP o Bash)
     python3 scripts/memoria_custode.py --hook-scrittura   # PreToolUse su Write/Edit/MultiEdit
+    python3 scripts/memoria_custode.py --hook-compattazione        # PreCompact (auto|manual)
+    python3 scripts/memoria_custode.py --hook-dopo-compattazione   # SessionStart, matcher "compact"
     python3 scripts/memoria_custode.py --riepilogo [--json]
 
 Una riga tolta è archiviata se (a) ogni suo gettone (`memoria_storica._gettoni`:
@@ -47,6 +49,16 @@ e, su Bash, `gh pr merge` (con `-R/--repo`, GH_REPO, un URL della PR, o senza
 repo quando la cartella è il repo o un suo clone) e `gh api -X PUT
 .../repos/gsamuele78/RumblingStone/pulls/N/merge`. Un comando Bash senza le
 parole `gh` e `merge` esce 0 prima di qualunque lettura.
+
+`--hook-compattazione` (PreCompact) lancia `verifica` e, se ci sono righe tolte
+non archiviate, `archivia` (con `--thread`, altrimenti il titolo predefinito;
+se rifiuta per un RISERVATI.txt mancante lo dice su stderr e prosegue), poi
+stampa su stdout (exit 0: per Claude Code diventa istruzioni per il riassunto,
+sotto i 10.000 caratteri) che cosa conservare alla lettera. Non blocca mai: né
+exit 2 né `"decision": "block"`, perché bloccare fa saltare l'autocompattazione
+o fallire la richiesta al limite; ogni errore è un messaggio su stderr e exit 0.
+`--hook-dopo-compattazione` stampa una riga che ricorda di salvare i fatti non
+ancora in memoria o in coda e di chiamare `custode-memoria` solo se ce ne sono.
 
 Le cartelle: `--memoria` / MEMORIA_PROGETTO_DIR (altrimenti
 $CLAUDE_COWORK_MEMORY_PATH_OVERRIDE/team/<mount> dal primo store di
@@ -896,6 +908,71 @@ def hook_scrittura(grezzo: str, a) -> int:
     return 0
 
 
+#: Il limite documentato di Claude Code per lo stdout di PreCompact (exit 0): oltre, si taglia.
+LIMITE_ISTRUZIONI = 10000
+_ISTRUZIONI = (
+    "Istruzioni per il riassunto della compattazione (custode della memoria, " + ADR + "). "
+    "Conserva alla lettera, senza parafrasare: (1) le scelte fatte dal DM sulle card di "
+    "decisione, con l'opzione scelta; (2) i numeri MS, ADR e PR citati e il loro significato; "
+    "(3) le teste dei rami e gli SHA delle PR e dei commit; (4) i fatti verificati in questa "
+    "sessione che non sono ancora scritti in memoria o in coda. Elencali in una sezione "
+    "«Da non perdere» all'inizio del riassunto, con la fonte accanto (comando, file, PR). "
+    "Dopo la compattazione, ciò che non è nella memoria del progetto né in "
+    "/mnt/project-files/memoria-storica-coda/<thread>.md va salvato lì prima di altro lavoro.")
+
+
+def _istruzioni(note: "list[str]") -> str:
+    testo = _ISTRUZIONI + ("\n" + "\n".join(note) if note else "")
+    return testo[:LIMITE_ISTRUZIONI - 1] + ("…" if len(testo) >= LIMITE_ISTRUZIONI else "")
+
+
+def hook_compattazione(grezzo: str, a) -> int:
+    """PreCompact: archivia le righe tolte, poi dà le istruzioni al riassunto. Non blocca mai."""
+    t0 = time.perf_counter()
+    note: "list[str]" = []
+    esito, tolte = "senza memoria", 0
+    try:
+        mem = cartella_memoria(a.memoria)
+        if mem is None or not mem.is_dir():
+            print(f"memoria_custode: cartella della memoria del progetto assente ({mem}), "
+                  "niente da archiviare prima della compattazione", file=sys.stderr)
+        else:
+            v = verifica(mem, a.specchio, a.coda, a.radice)
+            esito, tolte = "passa", len(v["non_archiviate"])
+            if v["esito"] != "passa" and v["non_archiviate"]:
+                try:
+                    r = archivia(mem, a.specchio, a.coda, a.radice, a.thread)
+                except RiservatiAssenti as e:
+                    esito = "senza riservati"
+                    print(f"memoria_custode: {e}", file=sys.stderr)
+                    note.append(f"Attenzione: {tolte} righe tolte dalla memoria del progetto NON sono "
+                                "archiviate (manca RISERVATI.txt nello specchio): citale nel riassunto.")
+                else:
+                    esito = "archivia"
+                    note.append(f"Archiviate {r['righe_scritte']} righe tolte dalla memoria del "
+                                "progetto nella coda della memoria storica.")
+                    verifica(mem, a.specchio, a.coda, a.radice)  # l'istantanea avanza
+            elif v["esito"] != "passa":
+                esito = "sopra limite"
+                note.append("MEMORY.md è oltre il limite: dopo la compattazione togli righe di "
+                            "cronologia, archiviandole prima (ADR-0127).")
+    except Exception as e:  # noqa: BLE001 — un hook rotto non ferma la compattazione
+        esito = "errore"
+        print(f"memoria_custode: errore interno ({e}), compattazione lasciata andare", file=sys.stderr)
+    _registra(a.radice, {"modo": "compattazione", "esito": esito, "non_archiviate": tolte,
+                         "durata_ms": round((time.perf_counter() - t0) * 1000, 1)})
+    print(_istruzioni(note))
+    return 0
+
+
+def hook_dopo_compattazione(grezzo: str, a) -> int:
+    """SessionStart con matcher «compact»: lo stdout entra nel contesto dopo la compattazione."""
+    print("Dopo la compattazione: salva ora in memoria o in coda "
+          "(/mnt/project-files/memoria-storica-coda/<thread>.md) i fatti non ancora salvati, e "
+          "chiama l'agente `custode-memoria` solo se ce ne sono.")
+    return 0
+
+
 def riepilogo(radice: Path) -> dict:
     righe = []
     try:
@@ -950,6 +1027,11 @@ def main(argv: "list[str] | None" = None) -> int:
                     "da MCP o da Bash con gh (evento su stdin): esce 2 se la verifica fallisce.")
     ap.add_argument("--hook-scrittura", action="store_true", help="PreToolUse su Write, Edit e "
                     "MultiEdit (evento su stdin): avvisa, non blocca.")
+    ap.add_argument("--hook-compattazione", action="store_true", help="PreCompact (evento su "
+                    "stdin): archivia le righe tolte e stampa le istruzioni per il riassunto; "
+                    "esce sempre 0.")
+    ap.add_argument("--hook-dopo-compattazione", action="store_true", help="SessionStart con "
+                    "matcher compact: una riga che ricorda di salvare i fatti non salvati.")
     ap.add_argument("--riepilogo", action="store_true", help="I conti del registro degli hook.")
     a = ap.parse_intermixed_args(argv)
     a.specchio, a.coda, a.radice = Path(a.specchio), Path(a.coda), Path(a.radice)
@@ -958,6 +1040,10 @@ def main(argv: "list[str] | None" = None) -> int:
         return hook_scrittura(sys.stdin.read(), a)
     if a.hook_merge:
         return hook_merge(sys.stdin.read(), a)
+    if a.hook_compattazione:
+        return hook_compattazione(sys.stdin.read(), a)
+    if a.hook_dopo_compattazione:
+        return hook_dopo_compattazione(sys.stdin.read(), a)
     if a.riepilogo:
         r = riepilogo(a.radice)
         print(json.dumps(r, ensure_ascii=False, indent=None if a.json else 1))

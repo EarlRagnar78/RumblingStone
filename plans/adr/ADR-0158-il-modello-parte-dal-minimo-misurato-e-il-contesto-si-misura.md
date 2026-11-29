@@ -132,3 +132,45 @@ Quello che si paga:
   togliere il passo dal controllo; il canale testing non blocca la CI.
 - **Il modello di un thread**: lo sceglie il coordinatore; si torna a Opus
   ignorando la classe nel `start_thread`.
+
+## Aggiunta del 29/11: il custode della memoria alla compattazione
+
+Jfs ha chiesto che le righe di memoria non si perdano quando il contesto si
+riduce, chiamando l'agente della memoria storica. Il commit `24c055c1` aggiunge
+l'hook di compattazione e quello di ripresa a `scripts/memoria_custode.py`, registrati in `.claude/settings.json`:
+
+- `--hook-compattazione`, evento PreCompact con matcher `auto|manual` e timeout
+  di 30 secondi. Lancia `verifica`; se ci sono righe tolte non archiviate,
+  lancia `archivia` nella coda predefinita, perché l'evento non porta il titolo
+  del thread. Poi stampa le istruzioni per il riassunto (724 caratteri, tetto
+  9.999): conservare alla lettera le scelte del DM sulle card, i numeri MS, ADR
+  e PR, le teste e gli SHA, i fatti verificati e non ancora salvati. Non blocca
+  mai e ogni errore esce 0. Misura: 0,43 secondi.
+- `--hook-dopo-compattazione`, evento SessionStart con matcher `compact`. Una
+  riga che ricorda di salvare i fatti non salvati in memoria o in coda, e di
+  chiamare `custode-memoria` solo se ce ne sono.
+
+L'agente `custode-memoria` (Opus) non gira a ogni compattazione: costerebbe
+un'esecuzione ogni volta, e la parte che non chiede giudizio la fa lo script,
+che è deterministico. L'agente resta per le domande e per i casi in cui il
+promemoria dopo la compattazione dice che qualcosa non è salvato.
+
+Alternative scartate:
+
+- **L'agente a ogni compattazione.** Una esecuzione Opus a compattazione, anche
+  quando `verifica` non trova niente.
+- **Un hook che blocca la compattazione** finché la memoria non è in ordine
+  (exit 2 o `"decision": "block"`). Alla compattazione automatica farebbe
+  saltare il passo o fallire la richiesta al limite del contesto, cioè nel
+  momento in cui il thread non ha margine.
+
+Non è verificato dal vivo che Claude Code inietti lo stdout dei due hook nel
+riassunto e nel contesto ripreso: ci si basa sulla documentazione
+(https://code.claude.com/docs/en/hooks). Se non lo fa, l'archiviazione delle
+righe tolte avviene comunque, e manca solo il promemoria.
+
+Come si torna indietro: togliere da `.claude/settings.json` il gruppo
+`PreCompact` (spegne archiviazione e istruzioni) e il gruppo SessionStart con
+matcher `compact` (spegne il promemoria); lo script resta, e i modi si
+lanciano a mano con `python3 scripts/memoria_custode.py --hook-compattazione`.
+Il ritorno completo è il revert del commit `24c055c1`.

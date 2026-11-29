@@ -43,7 +43,7 @@ Medium humanoid (goblinoid), Bugbear (Humanoid 3) / Sorcerer 8, LE. Tutto SRD tr
 - 3° (2) — *volare, fulmine*
 - 2° (3) — *cecità/sordità, individuazione dei pensieri, sfera infuocata*
 - 1° (5) — *charme su persone, armatura magica, dardo incantato, raggio di indebolimento, scudo*
-- 0 (8) — *spruzzo acido, suono fantasma, mano magica, messaggio, apri/chiudi, lettura del magico, individuazione del magico*, *raggio di gelo*
+- 0 (8) — *fiotto acido, suono fantasma, mano magica, messaggio, aprire/chiudere, lettura del magico, individuazione del magico*, *raggio di gelo*
 
 **Tattiche**
 - *Prima del combattimento*: *armatura magica* sempre attiva (nel conto). All'allarme lancia *scudo* (CA 23) e beve niente: la pozione è per la fuga.

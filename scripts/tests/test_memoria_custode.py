@@ -558,5 +558,103 @@ class TestLink(Base):
         self.assertIn({"file": "cita.md", "nome": "altro-file"}, rotti)
 
 
+class TestHookCompattazione(Base):
+    """PreCompact e SessionStart(compact): archiviano prima del riassunto, non bloccano mai."""
+
+    RIGA = "- Lavoro aperto: correggere la forgia sommersa entro venerdi con il fabbro anziano."
+    EV = json.dumps({"hook_event_name": "PreCompact", "trigger": "auto", "custom_instructions": ""})
+
+    def prepara(self, riservati: bool = True):
+        if riservati:
+            self.scrivi_riservati()
+        self.gira("specchia")
+        self.togli(self.RIGA)
+
+    def test_con_righe_non_archiviate_archivia_e_istruisce(self):
+        self.prepara()
+        codice, out, err = self.gira("--hook-compattazione", stdin=self.EV)
+        self.assertEqual(codice, 0, err)
+        self.assertLess(len(out), 10000)
+        for parola in ("MS", "ADR", "PR", "SHA", "card"):
+            self.assertIn(parola, out)
+        voci = list(self.coda.glob("*.md"))
+        self.assertEqual(len(voci), 1)
+        self.assertIn("fabbro", voci[0].read_text(encoding="utf-8"))
+        # archiviata: la verifica seguente passa
+        self.assertEqual(self.gira("verifica")[0], 0)
+
+    def test_senza_righe_tolte_non_chiama_archivia(self):
+        self.prepara(riservati=False)
+        (self.mem / "MEMORY.md").write_text(MEMORY, encoding="utf-8")
+        with mock.patch.object(cu, "archivia", side_effect=AssertionError("chiamata")):
+            codice, out, _ = self.gira("--hook-compattazione", stdin=self.EV)
+        self.assertEqual(codice, 0)
+        self.assertIn("alla lettera", out)
+        self.assertEqual(list(self.coda.glob("*.md")), [])
+
+    def test_senza_riservati_lo_dice_su_stderr_e_prosegue(self):
+        self.prepara(riservati=False)
+        codice, out, err = self.gira("--hook-compattazione", stdin=self.EV)
+        self.assertEqual(codice, 0)
+        self.assertIn("RISERVATI.txt", err)
+        self.assertTrue(out.strip())
+        self.assertEqual(list(self.coda.glob("*.md")), [])
+
+    def test_non_blocca_mai_con_errori_simulati(self):
+        self.prepara()
+        for bersaglio in ("verifica", "archivia", "cartella_memoria"):
+            with mock.patch.object(cu, bersaglio, side_effect=RuntimeError("rotto")):
+                codice, out, err = self.gira("--hook-compattazione", stdin=self.EV)
+            self.assertEqual(codice, 0, bersaglio)
+            self.assertNotIn('"block"', out)
+            self.assertIn("rotto", err)
+            self.assertLess(len(out), 10000)
+
+    def test_stdin_malformato_o_vuoto_esce_0(self):
+        for grezzo in ("", "non json", "[1]"):
+            codice, out, _ = self.gira("--hook-compattazione", stdin=grezzo)
+            self.assertEqual(codice, 0)
+            self.assertLess(len(out), 10000)
+
+    def test_cartella_memoria_assente_esce_0(self):
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err), mock.patch("sys.stdin", io.StringIO(self.EV)):
+            codice = cu.main(["--hook-compattazione", "--memoria", str(self.mem / "no"),
+                              "--specchio", str(self.spe), "--coda", str(self.coda),
+                              "--radice", str(self.rad)])
+        self.assertEqual(codice, 0)
+        self.assertIn("assente", err.getvalue())
+        self.assertLess(len(out.getvalue()), 10000)
+
+    def test_memoria_grande_resta_sotto_10000_caratteri(self):
+        self.prepara()
+        with mock.patch.object(cu, "verifica", return_value={
+                "esito": "fallisce", "non_archiviate": [{"file": "MEMORY.md", "riga": i,
+                                                          "testo": "x" * 300} for i in range(400)],
+                "avvisi": ["a" * 500] * 50, "riservati": None}), \
+                mock.patch.object(cu, "archivia", return_value={"righe_scritte": 400, "voce": "v",
+                                                                 "file_coda": "f", "rifiutate": []}):
+            codice, out, _ = self.gira("--hook-compattazione", stdin=self.EV)
+        self.assertEqual(codice, 0)
+        self.assertLess(len(out), 10000)
+
+    def test_dopo_compattazione_una_riga_senza_leggere_la_memoria(self):
+        with mock.patch.object(cu, "leggi_memoria", side_effect=AssertionError("letta")):
+            codice, out, _ = self.gira("--hook-dopo-compattazione",
+                                       stdin=json.dumps({"source": "compact"}))
+        self.assertEqual(codice, 0)
+        self.assertEqual(len(out.strip().splitlines()), 1)
+        self.assertIn("custode-memoria", out)
+        self.assertIn("memoria-storica-coda", out)
+
+    def test_registrati_in_settings(self):
+        cfg = json.loads((Path(__file__).resolve().parents[2] / ".claude" / "settings.json")
+                         .read_text(encoding="utf-8"))
+        pre = cfg["hooks"]["PreCompact"][0]
+        self.assertIn("--hook-compattazione", pre["hooks"][0]["command"])
+        avvio = [g for g in cfg["hooks"]["SessionStart"] if g.get("matcher") == "compact"]
+        self.assertIn("--hook-dopo-compattazione", avvio[0]["hooks"][0]["command"])
+
+
 if __name__ == "__main__":
     unittest.main()

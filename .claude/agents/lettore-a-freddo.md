@@ -1,6 +1,7 @@
 ---
 name: lettore-a-freddo
 description: Legge a freddo un testo di gioco o un master appena scritto, come un DM che non l'ha scritto: tiene al tavolo? La prosa segue le norme? Usalo dopo ogni scrittura di prosa e nel ciclo del master.
+model: haiku
 tools: Read, Grep, Glob, Bash
 skills:
   - rumblingstone-playtest

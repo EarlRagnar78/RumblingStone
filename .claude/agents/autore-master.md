@@ -1,6 +1,7 @@
 ---
 name: autore-master
 description: Consolida o rivede un master definitivo di modulo (ARC*-DEF-*): stanze, incontri, tattiche, bottega, read-aloud, al livello AP. Usalo per il ciclo completo di un master.
+model: opus
 skills:
   - rumblingstone-module-standard
   - rumblingstone-narrative-style

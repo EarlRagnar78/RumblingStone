@@ -1,6 +1,7 @@
 ---
 name: autore-documenti
 description: Scrive i documenti del repo (ADR, piani, guide, README, corpi di PR, commit) e tiene aggiornata la documentazione di tutto il progetto dopo ogni modifica, dal diff e dai resoconti degli altri agenti. Usalo quando il lettore è chi lavora sul repo, e alla fine di ogni lavoro.
+model: sonnet
 skills:
   - rumblingstone-prosa-documenti
   - rumblingstone-plans

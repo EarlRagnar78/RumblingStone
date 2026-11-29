@@ -1,0 +1,44 @@
+## Context Usage
+
+**Model:** claude-fable-5-2  
+**Tokens:** 39.4k / 500k (8%)
+
+### Estimated usage by category
+
+| Category | Tokens | Percentage |
+|----------|--------|------------|
+| System prompt | 10.7k | 2.1% |
+| System tools | 14.7k | 2.9% |
+| MCP server instructions | 87 | 0.0% |
+| MCP tools (deferred) | 75.4k | 15.1% |
+| System tools (deferred) | 21.2k | 4.2% |
+| Custom agents | 3.4k | 0.7% |
+| Memory files | 607 | 0.1% |
+| Skills | 10k | 2.0% |
+| Messages | 10 | 0.0% |
+| Free space | 427.6k | 85.5% |
+| Autocompact buffer | 33k | 6.6% |
+
+### MCP Tools
+
+| Tool | Server | Tokens |
+|------|--------|--------|
+| mcp__plugin_pdf-viewer_pdf__display_pdf | plugin_pdf-viewer_pdf | 649 |
+| mcp__plugin_pdf-viewer_pdf__interact | plugin_pdf-viewer_pdf | 3.6k |
+| mcp__plugin_pdf-viewer_pdf__list_pdfs | plugin_pdf-viewer_pdf | 94 |
+| mcp__rumblingstone-tools__adozioni_in_attesa | rumblingstone-tools | 219 |
+| mcp__rumblingstone-tools__asset_2mtt | rumblingstone-tools | 389 |
+| mcp__rumblingstone-tools__avvia_languagetool | rumblingstone-tools | 189 |
+| mcp__rumblingstone-tools__azzera_partita | rumblingstone-tools | 241 |
+| mcp__rumblingstone-tools__banco_prosa_locale | rumblingstone-tools | 1.2k |
+| mcp__rumblingstone-tools__blender_costruisci_mappa | rumblingstone-tools | 209 |
+| mcp__rumblingstone-tools__blender_rendi_oggetti | rumblingstone-tools | 276 |
+
+### Skills
+
+| Skill | Source | Tokens |
+|-------|--------|--------|
+| dnd-35-rules | User | ~270 |
+| dnd-35-srd | User | ~240 |
+| pdf-viewer:open | Plugin (pdf-viewer) | < 20 |
+| docs | claude.ai sync | < 20 |

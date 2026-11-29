@@ -5,7 +5,7 @@ Claude Code per RumblingStone. Per ognuna dice che cosa cambia, con quale
 misura è entrata e come si torna indietro, tutta o in parte. Le decisioni
 complete stanno negli ADR citati; la storia, nelle voci della memoria storica
 (`python3 scripts/memoria_storica.py --adr 140`, `--adr 141`, `--adr 142`,
-`--adr 143`, `--adr 146`, `--adr 149`, `--adr 153`).
+`--adr 143`, `--adr 146`, `--adr 149`, `--adr 153`, `--adr 158`).
 
 ## 1. La catena: come la configurazione arriva a una sessione
 
@@ -65,7 +65,7 @@ RumblingStone/scripts/claude-progetto.sh
 | 1 | La configurazione del repo arriva nei thread (script, hook che trova il repo dal suo percorso) | ADR-0140, #486, `43be2dce` | hook e `rumblingstone-tools` presenti; contesto iniziale +4.852 token |
 | 2 | Dieci connettori dell'account negati con `permissions.deny` (Gmail, Google Drive, Channel3, Clipkit, Mobbin, Microsoft Learn, MDN, Shutterstock, bioRxiv, pg-aiguide) | ADR-0140 punto 4, #486 | da 84 a 58 tool su un server di prova |
 | 3 | Plugin dell'account mai usati nel repo spenti con `enabledPlugins: false` | ADR-0140 punto 5, #487, `983791d0` | contesto iniziale da 59.670 a 53.965 token (−9,6%) |
-| 4 | Riaccesi i nove plugin di metodo di sviluppo (`sdd`, `sadd`, `engineering`, `reflexion`, `docs`, `fpf`, `ddd`, `recursive-decomposition`, `mcp`) | ADR-0140 punto 5, #488, `a4fbfafd` | costo dichiarato: +2.347 token (+4,3%), scelta del DM |
+| 4 | Riaccesi i nove plugin di metodo di sviluppo (`sdd`, `sadd`, `engineering`, `reflexion`, `docs`, `fpf`, `ddd`, `recursive-decomposition`, `mcp`) | ADR-0140 punto 5, #488, `a4fbfafd` | costo dichiarato: +2.347 token (+4,3%), scelta del DM; **tornati spenti il 27/11 (scelta 15)** |
 | 5 | AGENTS.md diviso in regole `.claude/rules/rs-*.md` che arrivano con i file | ADR-0141, #489, `e1198477` | su uno script −45% di caratteri rispetto ad AGENTS.md intero |
 | 6 | `.claudeignore` tradotto in regole `Read(...)` di `permissions.deny` | ADR-0142, #490, `f36785eb` | righe trovate nelle ricerche fino a −39% |
 | 7 | I gate bloccanti e veloci della CI girano prima del push (`gate_locale --pre-push` con pre-commit, hook locale); nei thread lo installa l'avvio | ADR-0143 | 7 dei 12 rossi recenti presi in locale, 45 s a push |
@@ -74,6 +74,10 @@ RumblingStone/scripts/claude-progetto.sh
 | 10 | Il tredicesimo agente, `sincronizzatore-giocato` (Tecnici), porta il giocato sul ramo di gruppo; l'hook UserPromptSubmit aggiunge l'esito di `sincronia_giocato.py --avviso` quando si parla del giocato; il PreToolUse del push diventa anche cancello del canone (push che riscrive un ramo `campaign-group-*`, canone su main, rami morti di `plans/rami-di-gruppo.json`) e il suo matcher comprende gli strumenti MCP di GitHub che scrivono (`push_files`, `create_or_update_file`, `delete_file`, `create_branch`, `merge_pull_request`, `update_pull_request_branch`; anche `--prune` e i refspec a glob) | ADR-0149 | il 21/11 il ramo di gruppo era fermo al 12/10; su `ce345991` la misura dà 1.398 commit di main mancanti da 41 giorni, sette patch ferme e una serata non registrata |
 | 11 | Il cancello del push legge la riga «Catena:» anche dalla trascrizione: prima il registro scritto dall'hook UserPromptSubmit, poi l'ultima catena nei messaggi a Claude (testo scritto, righe `isMeta` comprese, mai `tool_result` né `isSidechain`). Il messaggio di avvio di un thread arriva come riga `isMeta` e l'hook del prompt non scatta su di lui. In CI, `documentazione_allineata.py --rispetto-a` boccia la PR che aggiunge un agente, uno script, un workflow o un hook senza citarlo nel suo indice | ADR-0153 | il 27/11 un `git push --dry-run` in un thread con `Catena: sviluppatore → autore-documenti` passava con «nessuna catena scritta nelle istruzioni»; sulla #510 il cancello della documentazione avrebbe trovato 15 elementi scoperti |
 | 12 | Il quattordicesimo agente, `custode-memoria` (Tecnici), risponde da memoria del progetto, file storico e coda con `memoria_custode.py cerca`; due hook PreToolUse in testing: `memoria_custode.py --hook-merge` su `Bash\|mcp__github__merge_pull_request` (da Bash solo `gh pr merge` e `gh api .../pulls/N/merge` in `PUT`; il resto esce 0 senza leggere la memoria) esce 2 se una riga tolta dalla memoria del progetto dall'ultima istantanea dello specchio non è archiviata o se `MEMORY.md` supera 16.384 byte, `--hook-scrittura` su Write, Edit e MultiEdit dentro la cartella della memoria avvisa senza bloccare; esiti in `.claude/.custode-memoria.jsonl` | ADR-0151 | il 27/11, togliendo una alla volta le 56 righe di `MEMORY.md`, 12 non erano archiviate; hook di merge con mediana 129 ms (massimo 228), di scrittura 45 ms fuori dalla memoria e 89 ms dentro; con Bash nel matcher (correzione del 27/11) mediana su ogni comando Bash fra 46 e 54 ms, prima 42-47 |
+| 13 | Il primo comando slash del repo, `/lavoro-in-corso`, con lo stesso testo in `.claude/commands/` (Claude Code) e in `.opencode/commands/` (OpenCode): rigenera `plans/LAVORO-IN-CORSO.md` con `lavoro_in_corso.py --fetch` e ne fa un riassunto; il `CLAUDE.md` scritto da `claude-progetto.sh` porta la riga che rimanda alla pagina | ADR-0157 | il 27/11 la pagina vera ha 8 filoni e mostra 4 PR aperte, 3 rami e 28 cartelle condivise recenti che nessun documento elencava |
+| 14 | Il modello minimo misurato: `model:` in ognuna delle quattordici schede di `.claude/agents/` (haiku: `art-director`, `cartografo`, `impaginatore`, `lettore-a-freddo`, `regolista`, `piattaforma`; sonnet: `sviluppatore`, `integratore-dm`, `autore-documenti`; opus: `custode-canone`, `custode-memoria`, `sincronizzatore-giocato`, `autore-master`, `autore-prosa-gioco`); il thread parte su Sonnet 5.5 per le classi M, R e C di ADR-0045 e su Opus 5.5 per G e K, passato dal coordinatore a `start_thread`; `scala_modelli.py` come hook PreToolUse su Agent, solo registro in `.claude/.scala-modelli.jsonl` | ADR-0158 | 127 esecuzioni delle prove degli agenti: punteggio medio 0,95 con haiku, 0,92 con sonnet, 0,93 con opus; costo medio per esecuzione 0,02, 0,14 e 0,36 dollari; due giudici falliscono su ogni modello (difetti del caso) |
+| 15 | Il contesto corretto e misurato: `claude-progetto.sh` spegne le copie annidate «<repo>:<skill>» (18 skill doppie) anche in `~/.claude/settings.json`; restano accesi solo `pdf-viewer`, `review` e `tdd` (spenti `ddd`, `docs`, `engineering`, `fpf`, `mcp`, `recursive-decomposition`, `reflexion`, `sadd`, `sdd`); venti skill `anthropic-skills` da `name-only` a `off`; negati `mcp__Unstructured_Transform`, `mcp__Mem0`, `mcp__draw_io`, `mcp__Context7`; `misura_contesto.py` con tetto a cricchetto in `plans/contesto/tetto.json` | ADR-0158 | contesto all'avvio 39,4k token (tetto di oggi); plugin e connettori spenti da 39,4k a 38,4k; stima sullo storico di 89 thread: lettura di cache meno 2,44 miliardi su 13,84 (18%, compattazione compresa), scrittura meno 8%; sono stime, la misura vera viene dai thread aperti dopo il merge |
+| 16 | Il custode della memoria alla compattazione: `memoria_custode.py --hook-compattazione` come PreCompact (matcher `auto\|manual`, timeout 30) lancia `verifica` e, se ci sono righe tolte non archiviate, `archivia` nella coda predefinita, poi stampa le istruzioni per il riassunto (scelte del DM sulle card, numeri MS, ADR e PR, teste e SHA, fatti verificati non salvati); `--hook-dopo-compattazione` come SessionStart con matcher `compact` ricorda in una riga di salvare i fatti non salvati. Non bloccano mai e ogni errore esce 0; l'agente `custode-memoria` non gira a ogni compattazione | ADR-0158 | PreCompact 0,43 s, istruzioni di 724 caratteri sotto il tetto di 9.999; l'iniezione dello stdout nel riassunto non è verificata dal vivo, ci si basa sulla documentazione degli hook |
 
 ## 3. Tornare indietro
 
@@ -94,6 +98,10 @@ container già partiti e si fa la verifica della colonna a destra.
 | 10 | `git revert` della PR, poi `claude-progetto.sh` nei container già partiti | togliere dal matcher del PreToolUse del push i quattro strumenti `mcp__github__…` (il cancello torna sul solo Bash), togliere `.claude/agents/sincronizzatore-giocato.md` (resta lo script), o disattivare il workflow `sincronia-giocato.yml` dalla scheda Actions | `python3 scripts/sincronia_giocato.py --check`; in una sessione, `/agents` elenca tredici agenti |
 | 11 | `git revert` della PR | togliere `or catena_dalla_trascrizione(...)` in `decidi_cancello` di `scripts/instradamento_agenti.py` (il cancello torna al solo registro), o il passo «Documentazione — la struttura nuova è citata nel suo indice» da `ci.yml` | `python3 -m pytest scripts/tests/test_instradamento_agenti.py scripts/tests/test_documentazione_allineata.py`; `python3 scripts/documentazione_allineata.py --rispetto-a origin/main` |
 | 12 | `git revert` della PR, poi `claude-progetto.sh` nei container già partiti | togliere da `.claude/settings.json` il gruppo PreToolUse con matcher `Bash\|mcp__github__merge_pull_request` (spegne il blocco del merge), o solo `Bash|` dal matcher (il blocco resta sullo strumento MCP) o il comando `memoria_custode.py --hook-scrittura` dal gruppo di Write ed Edit; togliere `.claude/agents/custode-memoria.md` (resta lo script) | `python3 scripts/memoria_custode.py --riepilogo`; in una sessione, `/agents` elenca quattordici agenti |
+| 13 | `git revert` della PR, poi `claude-progetto.sh` nei container già partiti | togliere `.claude/commands/lavoro-in-corso.md` o `.opencode/commands/lavoro-in-corso.md` (spegne il comando in un solo strumento; lo script resta), o la riga «Per il lavoro in corso fuori da main» da `claude-progetto.sh` | `python3 scripts/lavoro_in_corso.py --check`; in una sessione, `/lavoro-in-corso` compare fra i comandi |
+| 14 | `git revert` del commit «agenti: ogni scheda dichiara il modello minimo misurato» | togliere la riga `model:` da una scheda (torna al modello del thread), o dal `settings.json` il gruppo PreToolUse con matcher `Agent` (spegne la scala; il registro e lo script restano); il thread si riporta su Opus ignorando la classe in `start_thread` | `python3 scripts/scala_modelli.py --riepilogo`; in una sessione, `/agents` mostra il modello di ogni agente |
+| 15 | `git revert` della PR, poi `claude-progetto.sh` nei container già partiti | in `enabledPlugins` mettere `true` sulla riga di un plugin, in `skillOverrides` `name-only` su una skill, togliere la riga `mcp__…` da `permissions.deny` per un connettore; togliere da `claude-progetto.sh` il blocco `skillOverrides` per le copie annidate; `misura_contesto.py --aggiorna-tetto --forza` alza il tetto | `python3 scripts/misura_contesto.py --avvio --check`; `claude -p /context` dalla cartella dei thread |
+| 16 | `git revert` del commit «Il custode della memoria archivia prima della compattazione del contesto», poi `claude-progetto.sh` nei container già partiti | togliere da `.claude/settings.json` il gruppo `PreCompact` (spegne archiviazione e istruzioni) o il gruppo SessionStart con matcher `compact` (spegne il promemoria); lo script resta | `python3 scripts/memoria_custode.py --hook-compattazione` a mano esce 0 e stampa le istruzioni; `python3 scripts/memoria_custode.py --riepilogo` |
 
 Due regole valgono per ogni ritorno:
 
@@ -103,12 +111,31 @@ Due regole valgono per ogni ritorno:
 - **Un ritorno è una PR come le altre**, con la sua riga in
   `plans/CHANGELOG.md`, la voce nella memoria storica e la misura prima e dopo.
 
+### I thread già avviati
+
+Settings e hook si leggono all'avvio della sessione: un thread aperto prima del
+merge li prende alla ripresa successiva. Il modello nel frontmatter degli
+agenti vale invece subito, perché `.claude/agents/` si legge a ogni lancio. Per
+portare un thread già avviato alla configurazione di main, dalla cartella del
+repo:
+
+```bash
+git fetch origin main && git merge --no-edit origin/main && bash scripts/claude-progetto.sh
+```
+
+Il merge porta schede, settings e script; `claude-progetto.sh` rigenera le
+regole, spegne le copie annidate delle skill e riscrive i settings di
+`~/.claude`. Poi si riprende la sessione. Il modello di partenza del thread non
+cambia da qui: lo sceglie il coordinatore.
+
 ## 4. Come si misura
 
 | Che cosa | Comando |
 |---|---|
 | contesto iniziale, plugin, server, skill | `cd /home/user && claude -p --max-turns 1 --output-format stream-json --verbose "Rispondi solo: ok"`: evento `init` e `usage` del `result` |
 | ripartizione del contesto | `cd /home/user && claude -p "/context"` |
+| contesto all'avvio contro il tetto, skill doppie | `python3 scripts/misura_contesto.py --avvio --check`; sull'ultimo thread, `--ultima` |
+| quali agenti la scala dei modelli avrebbe fatto salire | `python3 scripts/scala_modelli.py --riepilogo` |
 | regole caricate per compito | `python3 scripts/regole_claude.py --misura` |
 | righe trovate nelle ricerche | `rg -c PAROLA . ` contro la stessa ricerca con le voci di `.claudeignore` come `--ignore-file` |
 | uso delle skill di prosa (blocchi, passaggi, promemoria dell'hook) | `python3 scripts/vincolo_skill.py --riepilogo` |
@@ -131,5 +158,7 @@ un thread vero.
 - **Tutti i gate della CI prima del push** (`gate_locale --rapido`, 3 min 11 s):
   su 100 push costa più tempo dei rossi che evita. Il hook tiene solo i gate
   bloccanti sotto i 15 secondi (ADR-0143).
-- **Le skill del repo «doppie»**: misurate con `/context`, costano circa 0,7k
-  token, non i 5k stimati all'inizio. Niente da correggere.
+- **Le skill del repo «doppie» come non-problema**: la misura del 19/11 con
+  `/context` dava circa 0,7k token, e l'elenco allegato a ogni chiamata ne mostra
+  molti di più (stima 5.500, 8.420 con le copie spente). Dal 27/11 le copie
+  annidate si spengono (scelta 15) e `misura_contesto.py --check` le segnala.

@@ -91,7 +91,7 @@ Misure dopo, stesso ramo:
 
 | Che cosa | Prima | Dopo |
 |---|---|---|
-| `MEMORY.md` | 12.287 byte | 3.618 byte (−8.669) |
+| `MEMORY.md` | 12.287 byte | 3.755 byte (−8.532) |
 | `rs-nucleo`, compiti su script, piani, ADR | 15.490 caratteri | 13.713 (−1.777, −11%) |
 | compito «skill» | 24.352 | 22.575 |
 | compito «configurazione Claude» | 27.265 | 25.488 |

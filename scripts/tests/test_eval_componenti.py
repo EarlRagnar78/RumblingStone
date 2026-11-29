@@ -306,7 +306,7 @@ class TestCricchetto(_Radice):
     def test_una_rimessa_vecchia_non_copre_un_abbassamento_nuovo(self):
         nota = "base " + E.MARCA_RIMESSA + " 2026-11-30, entrati 3 casi."
         self.scrivi_set({"tetto": {"nota": nota, "giusti": 4, "f1": "58/315"}})
-        self.git("commit", "-qam", "rimessa")
+        self.git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qam", "rimessa")
         self.scrivi_set({"tetto": {"nota": nota, "giusti": 2, "f1": "58/315"}})
         self.assertEqual(self.cricchetto()[0], 1)
 

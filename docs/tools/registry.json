@@ -2,7 +2,7 @@
   "generated_by": "scripts/tools_manifest.py",
   "source": "scripts/tools.manifest.json",
   "manifest_version": "1.0.0",
-  "tool_count": 160,
+  "tool_count": 163,
   "tools": [
     {
       "id": "suggest_encounter",
@@ -10995,6 +10995,161 @@
       ]
     },
     {
+      "id": "lavoro_in_corso",
+      "path": "scripts/lavoro_in_corso.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/lavoro_in_corso.py [--fetch] [--offline] [--stdout|--json] | --check",
+      "summary": "L'istantanea dal vivo del lavoro in sviluppo fuori da main, complementare a MEMORIA.md (che resta il cancello deterministico di ciò che è su main). Legge il registro curato plans/lavoro-in-corso.json (filoni con thread, PR, rami, cartelle condivise, che cosa aspettano, il passo dopo), le PR aperte dalla REST di GitHub o da --pr-json (formato REST o gh pr list --json), i rami di origin e le cartelle di primo livello di /mnt/project-files (solo nome, data e primo titolo del LEGGIMI). Attacca una PR a un filone per numero, ramo o thread=cmsg_… nel corpo; segnala PR, rami claude/* recenti e cartelle senza filone, PR del registro non più aperte, PR ferme da oltre 30 giorni e filoni non aggiornati da 14. Conta anche i canali di ADR-0099 (stable, testing, unstable…) dalle tabelle di §2 di plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md, scritte a mano fino al lotto P1, e il campo facoltativo canale dei filoni. Scrive plans/LAVORO-IN-CORSO.md. --check valida solo il registro, offline.",
+      "use_case": "«Che lavoro c'è in sviluppo, dove sta (PR, rami, cartelle dei thread) e che cosa aspetta me?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [
+        "git"
+      ],
+      "external_deps": [],
+      "args": [
+        {
+          "name": "--check",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Valida solo il registro, offline e deterministico; esce 1 sugli errori."
+        },
+        {
+          "name": "--pr-json",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "PR aperte da file (REST /pulls o gh pr list --json number,title,headRefName,isDraft,updatedAt,url,body) invece della rete."
+        },
+        {
+          "name": "--offline",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Niente rete: le PR non si leggono e la pagina lo dice."
+        },
+        {
+          "name": "--fetch",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Prima scarica i rami di origin (rete)."
+        },
+        {
+          "name": "--mnt",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "La cartella condivisa dei thread (default /mnt/project-files se esiste)."
+        },
+        {
+          "name": "--giorni",
+          "type": "int",
+          "required": false,
+          "default": 14,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Finestra di rami e cartelle ed età massima di un filone."
+        },
+        {
+          "name": "--stdout",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "La pagina a video, senza scrivere il file."
+        },
+        {
+          "name": "--json",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Il rapporto in JSON, senza scrivere il file."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "plans/lavoro-in-corso.json",
+          "kind": "json",
+          "required": true,
+          "schema": null
+        },
+        {
+          "path": "plans/contenuti-nei-rami.json",
+          "kind": "json",
+          "required": false,
+          "schema": null
+        },
+        {
+          "path": "plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md",
+          "kind": "markdown",
+          "required": false,
+          "schema": null
+        },
+        {
+          "path": "/mnt/project-files/*/",
+          "kind": "directory",
+          "required": false,
+          "schema": null
+        }
+      ],
+      "outputs": [
+        {
+          "path": "plans/LAVORO-IN-CORSO.md",
+          "kind": "markdown",
+          "overwrites": true,
+          "generated_header": true,
+          "schema": null
+        },
+        {
+          "path": "<stdout>",
+          "kind": "text",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "pagina scritta (anche con la rete giù: lo dice la pagina) o registro valido (--check)",
+        "1": "registro illeggibile o malformato",
+        "2": "uso errato"
+      },
+      "determinism": {
+        "deterministic": false,
+        "seed_flag": "--ora",
+        "notes": "La pagina porta la data UTC e dipende da PR aperte, rami del clone e cartelle della macchina: non è un cancello di CI. --check invece è deterministico e offline."
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": true,
+        "notes": "Scrive plans/LAVORO-IN-CORSO.md (non canone, rigenerabile) salvo con --stdout, --json o --check. Rete: GET della REST /pulls di GitHub (token facoltativo da GITHUB_TOKEN o GH_TOKEN) salvo con --offline o --pr-json, e git fetch con --fetch."
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python scripts/lavoro_in_corso.py --check",
+      "tests": [
+        "scripts/tests/test_lavoro_in_corso.py"
+      ],
+      "docs": []
+    },
+    {
       "id": "lessico_regole",
       "path": "scripts/lessico_regole.py",
       "category": "G-orchestration-governance",
@@ -11490,7 +11645,7 @@
       "path": "scripts/memoria_custode.py",
       "category": "G-orchestration-governance",
       "language": "python",
-      "invocation": "python3 scripts/memoria_custode.py specchia | verifica [--json] | archivia [--thread TITOLO] | cerca PAROLE... [--tema T] [--senza-link] [--json] | redigi --uscita DIR | --hook-merge | --hook-scrittura | --riepilogo",
+      "invocation": "python3 scripts/memoria_custode.py specchia | verifica [--json] | archivia [--thread TITOLO] | cerca PAROLE... [--tema T] [--senza-link] [--json] | redigi --uscita DIR | --hook-merge | --hook-scrittura | --hook-compattazione | --hook-dopo-compattazione | --riepilogo",
       "summary": "ADR-0151: la memoria del progetto dei thread (MEMORY.md e note, cartella fuori dal repo) ha uno specchio e un custode. specchia scrive un'istantanea completa con MANIFEST.json (sha256) in /mnt/project-files/memoria-progetto-specchio/ quando il contenuto cambia, in modo atomico e con un lucchetto. verifica confronta la memoria con l'ultima istantanea: ogni riga tolta deve avere i suoi gettoni nel repo, nel file storico o in coda, e le sue parole sparite (al più 2) in una voce MS o di coda (almeno il 70%); esce 1 se no, o se MEMORY.md supera 16 KB, e se passa fa avanzare l'istantanea; tetto di 12 KB e forma della coda sono avvisi. archivia scrive in coda la voce con le righe tolte (rifiuta le righe con termini riservati o email, che restano nello specchio) e fallisce chiuso, uscita 1 senza toccare la coda, se RISERVATI.txt manca, è vuoto o non si legge; verifica lo dice fra gli avvisi, insieme ai link [[nome]] rotti fra le note (leciti, non cambiano l'uscita). cerca risponde da memoria del progetto, file storico e coda con il campo fonte, e per ogni nota trovata aggiunge le note collegate a un passo con [[nome]], in uscita e in entrata (fonte memoria-link; --senza-link le toglie). redigi copia la memoria con le righe riservate sostituite da un'impronta. --hook-merge (PreToolUse sul merge di gsamuele78/RumblingStone, da mcp__github__merge_pull_request o da Bash con gh pr merge o gh api -X PUT .../pulls/N/merge; ogni altro Bash esce 0 senza leggere niente) esce 2 se la verifica fallisce; --hook-scrittura (Write/Edit/MultiEdit dentro la memoria) avvisa senza bloccare (canale testing). Gli esiti degli hook vanno in .claude/.custode-memoria.jsonl.",
       "use_case": "«Sto per togliere righe dalla memoria del progetto o per fare il merge di un thread: ogni riga tolta è archiviata da qualche parte, e che cosa sanno insieme memoria, file storico e coda di questo tema?»",
       "stability": "beta",
@@ -12063,6 +12218,143 @@
         "plans/milestone.json",
         ".github/workflows/milestone.yml"
       ]
+    },
+    {
+      "id": "misura_contesto",
+      "path": "scripts/misura_contesto.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/misura_contesto.py (--avvio | --da-file F | --trascrizione F.jsonl | --ultima) [--json] [--check] [--aggiorna-tetto [--forza]]",
+      "summary": "Misura il contesto di un thread di Claude Code dalla tabella di claude -p /context o da una trascrizione, e lo tiene sotto un tetto a cricchetto.",
+      "use_case": "«Quanti token prende un thread prima ancora di lavorare, e le skill del repo entrano due volte?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [
+        "claude"
+      ],
+      "args": [
+        {
+          "name": "--avvio",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Lancia claude -p /context (timeout 300 s) e registra claude --version."
+        },
+        {
+          "name": "--da-file",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Legge una tabella di /context già salvata."
+        },
+        {
+          "name": "--trascrizione",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Legge una trascrizione .jsonl: chiamate, cache, allegati, skill doppie."
+        },
+        {
+          "name": "--ultima",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "La trascrizione più recente in ~/.claude/projects."
+        },
+        {
+          "name": "--cartella",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Dove parte claude con --avvio; di default la cartella dei thread se c'è, se no il repo."
+        },
+        {
+          "name": "--json",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Uscita per le macchine."
+        },
+        {
+          "name": "--check",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Esce 1 oltre il tetto di plans/contesto/tetto.json (+5%) o con skill doppie."
+        },
+        {
+          "name": "--aggiorna-tetto",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Abbassa il tetto ai valori misurati."
+        },
+        {
+          "name": "--forza",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Con --aggiorna-tetto, permette di alzarlo."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "plans/contesto/tetto.json",
+          "kind": "json",
+          "required": false,
+          "schema": null
+        }
+      ],
+      "outputs": [
+        {
+          "path": "plans/contesto/tetto.json",
+          "kind": "json",
+          "overwrites": true,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "oltre il tetto o skill doppie (--check)",
+        "2": "tabella di /context illeggibile, claude assente o nessuna trascrizione"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "--avvio dipende dalla versione di Claude Code installata"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_misura_contesto.py"
+      ],
+      "docs": []
     },
     {
       "id": "misura_craft",
@@ -13297,6 +13589,69 @@
         "plans/esperimenti/ricerca-rete-2026-10-23/RICERCA.md",
         "docs/explanation/ARCHITETTURA.md"
       ]
+    },
+    {
+      "id": "scala_modelli",
+      "path": "scripts/scala_modelli.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/scala_modelli.py (--hook | --riepilogo)",
+      "summary": "Hook PreToolUse sul tool Agent che registra quale gradino della scala haiku, sonnet, opus, fable avrebbe scelto per l'agente, senza mai cambiare il modello (unstable).",
+      "use_case": "«Se gli agenti partissero dal modello più basso e salissero solo dopo un errore, quante volte salirebbero?»",
+      "stability": "internal",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [
+        {
+          "name": "--hook",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Legge da stdin il JSON dell'hook PreToolUse e scrive una riga nel registro; esce sempre 0."
+        },
+        {
+          "name": "--riepilogo",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Conti per agente: chiamate e salite."
+        }
+      ],
+      "inputs": [],
+      "outputs": [
+        {
+          "path": ".claude/.scala-modelli.jsonl",
+          "kind": "json",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "sempre"
+      },
+      "determinism": {
+        "deterministic": false,
+        "seed_flag": null,
+        "notes": "la riga porta l'ora"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "idempotent": false,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_scala_modelli.py"
+      ],
+      "docs": []
     },
     {
       "id": "sincronia_giocato",

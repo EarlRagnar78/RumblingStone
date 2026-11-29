@@ -1,0 +1,8 @@
+{"type": "attachment", "attachment": {"type": "skill_listing", "content": "- dnd-35-srd: Regole 3.5\n- rumblingstone-plans: Piani\n- sadd:judge: Giudice", "skillCount": 3, "isInitial": true, "names": ["dnd-35-srd", "rumblingstone-plans", "sadd:judge"]}}
+{"type": "attachment", "attachment": {"type": "mcp_instructions_delta", "addedNames": ["rumblingstone-tools"], "addedBlocks": ["## rumblingstone-tools\nI tool di RumblingStone."], "removedNames": []}}
+{"type": "attachment", "attachment": {"type": "deferred_tools_delta", "addedNames": ["ArtifactData", "WebFetch"], "removedNames": []}}
+{"type": "assistant", "message": {"id": "msg_A", "usage": {"input_tokens": 2, "cache_creation_input_tokens": 23101, "cache_read_input_tokens": 36033, "output_tokens": 84, "cache_creation": {"ephemeral_1h_input_tokens": 23101, "ephemeral_5m_input_tokens": 0}}}}
+{"type": "assistant", "message": {"id": "msg_A", "usage": {"input_tokens": 2, "cache_creation_input_tokens": 23101, "cache_read_input_tokens": 36033, "output_tokens": 84, "cache_creation": {"ephemeral_1h_input_tokens": 23101, "ephemeral_5m_input_tokens": 0}}}}
+{"type": "attachment", "attachment": {"type": "skill_listing", "content": "- RumblingStone:dnd-35-srd: Regole 3.5\n- RumblingStone:rumblingstone-plans: Piani", "skillCount": 2, "isInitial": false}}
+{"type": "user", "message": {"role": "user", "content": "ok"}}
+{"type": "assistant", "message": {"id": "msg_B", "usage": {"input_tokens": 4, "cache_creation_input_tokens": 7101, "cache_read_input_tokens": 59134, "output_tokens": 4, "cache_creation": {"ephemeral_1h_input_tokens": 0, "ephemeral_5m_input_tokens": 7101}}}}

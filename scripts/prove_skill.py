@@ -33,10 +33,10 @@ giudice che non discrimina si vede subito. Sei comandi in più:
     esempi                 valuta buona e cattiva di ogni caso: esce 1 se un
                            giudice non discrimina (gira in CI)
     impronta [--agente A]  l'impronta di agente, skill precaricate e casi
-    esegui --agente A --uscita DIR
+    esegui --agente A --uscita DIR [--modello M] [--effort low|medium|high|xhigh|max]
                            lancia `claude -p --agent A` sui casi (costa token,
                            mai in CI) e registra le esecuzioni
-    registra --agente A --esecuzioni DIR
+    registra --agente A --esecuzioni DIR [--modello M] [--effort E]
                            valuta le esecuzioni e scrive l'esito in ESITI.jsonl
     cricchetto [--base REF] [--rigoroso]
                            un agente la cui impronta è cambiata ha un esito con
@@ -453,6 +453,25 @@ def _esiti(root: Path) -> "list[dict]":
     return [json.loads(r) for r in f.read_text(encoding="utf-8").splitlines() if r.strip()]
 
 
+EFFORT = ("low", "medium", "high", "xhigh", "max")
+
+
+def _comando_claude(agente: str, max_turns, allowed_tools, modello: str = "",
+                    effort: str = "") -> "list[str]":
+    """Il comando `claude -p` di un caso, senza la consegna."""
+    cmd = ["claude", "-p", "--agent", agente, "--output-format", "stream-json", "--verbose",
+           "--max-turns", str(max_turns),
+           "--disallowedTools", "Bash(git push:*)", "Bash(git commit:*)", "Bash(git reset:*)",
+           "Bash(git checkout:*)"]
+    if allowed_tools:
+        cmd += ["--allowedTools", ",".join(allowed_tools)]
+    if modello:
+        cmd += ["--model", modello]
+    if effort:
+        cmd += ["--effort", effort]
+    return cmd
+
+
 def cmd_esegui(args: argparse.Namespace) -> int:  # pragma: no cover - chiama un modello
     import shutil
     import subprocess
@@ -485,16 +504,12 @@ def cmd_esegui(args: argparse.Namespace) -> int:  # pragma: no cover - chiama un
         if ese.exists():
             shutil.rmtree(ese)
         ese.mkdir(parents=True)
-        cmd = ["claude", "-p", "--agent", args.agente, "--output-format", "stream-json", "--verbose",
-               "--max-turns", str(testa.get("max_turns", 20)),
-               "--disallowedTools", "Bash(git push:*)", "Bash(git commit:*)", "Bash(git reset:*)",
-               "Bash(git checkout:*)"]
-        if testa.get("allowed_tools"):
-            cmd += ["--allowedTools", ",".join(testa["allowed_tools"])]
-        if args.modello:
-            cmd += ["--model", args.modello]
+        cmd = _comando_claude(args.agente, testa.get("max_turns", 20), testa.get("allowed_tools"),
+                              args.modello, args.effort)
         (ese / "impronta.txt").write_text(firma + "\n", encoding="utf-8")
         (ese / "cli.txt").write_text(_versione_cli(), encoding="utf-8")
+        if args.effort:
+            (ese / "effort.txt").write_text(args.effort + "\n", encoding="utf-8")
         stdout, rc = "", None
         try:
             r = subprocess.run(cmd + ["--", consegna.strip()], cwd=lavoro, capture_output=True,
@@ -569,7 +584,7 @@ def cmd_registra(args: argparse.Namespace) -> int:
         print("nessuna esecuzione trovata", file=sys.stderr)
         return 1
     voce = {"agente": args.agente, "impronta": firme.pop() if firme else impronta(root, args.agente),
-            "data": args.data, "modello": args.modello, "casi": len(risultati),
+            "data": args.data, "modello": args.modello, "effort": args.effort, "casi": len(risultati),
             "punteggio": round(sum(r["punteggio"] for r in risultati) / len(risultati), 3),
             "per_caso": {r["caso"]: r["punteggio"] for r in risultati}, "nota": args.nota,
             "cli": ", ".join(cli), "saltati": saltati,
@@ -658,6 +673,7 @@ def main(argv: "list[str] | None" = None) -> int:
     g.add_argument("--agente", required=True)
     g.add_argument("--uscita", required=True)
     g.add_argument("--modello")
+    g.add_argument("--effort", choices=EFFORT, help="livello di effort di `claude -p`; scrive effort.txt nel caso")
     g.add_argument("--caso", action="append", help="solo questi casi (ripetibile)")
     g.add_argument("--cartella-lavoro", required=True,
                    help="un git worktree usa e getta dove l'agente lavora: fra un caso e l'altro si ripulisce")
@@ -666,6 +682,7 @@ def main(argv: "list[str] | None" = None) -> int:
     r.add_argument("--esecuzioni", required=True)
     r.add_argument("--data", required=True)
     r.add_argument("--modello", default="")
+    r.add_argument("--effort", choices=EFFORT, default="", help="effort con cui sono state lanciate le esecuzioni")
     r.add_argument("--nota", default="")
     k = sub.add_parser("cricchetto", help="agenti cambiati senza un esito valido")
     k.add_argument("--base", default="origin/main")

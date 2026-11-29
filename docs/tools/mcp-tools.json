@@ -3016,6 +3016,17 @@
             "type": "string",
             "description": "Con esegui e registra: il modello usato."
           },
+          "effort": {
+            "type": "string",
+            "description": "Con esegui e registra: l'effort di claude -p; esegui lo scrive in effort.txt, registra nell'esito.",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ]
+          },
           "cartella-lavoro": {
             "type": "string",
             "description": "Con esegui: il git worktree usa e getta dove l'agente lavora (obbligatorio)."

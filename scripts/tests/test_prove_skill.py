@@ -313,6 +313,32 @@ class TestEseguiERegistra(unittest.TestCase):
                                    "--esecuzioni", str(ese), "--data", "2026-11-20"])
             self.assertEqual(rc, 1, "impronte diverse fra le esecuzioni: non si registra")
 
+    def test_registra_scrive_l_effort_e_di_default_e_vuoto(self):
+        with tempfile.TemporaryDirectory() as t:
+            root = Path(t)
+            self._caso(root, "uno")
+            ese = root / "ese"
+            _ese(ese / "uno", "sì")
+            (ese / "uno" / "impronta.txt").write_text("abc\n", encoding="utf-8")
+            base = ["--repo-root", str(root), "registra", "--agente", "a",
+                    "--esecuzioni", str(ese), "--data", "2026-11-20"]
+            letto = lambda: json.loads((root / P.ESITI).read_text(encoding="utf-8").splitlines()[-1])
+            self.assertEqual(zitto(P.main, base)[0], 0)
+            self.assertEqual(letto()["effort"], "")
+            self.assertEqual(zitto(P.main, base + ["--effort", "high"])[0], 0)
+            self.assertEqual(letto()["effort"], "high")
+            with self.assertRaises(SystemExit):
+                zitto(P.main, base + ["--effort", "enorme"])
+
+    def test_comando_claude_mette_model_ed_effort_solo_se_dati(self):
+        base = P._comando_claude("ag", 5, None, "", "")
+        self.assertNotIn("--model", base)
+        self.assertNotIn("--effort", base)
+        cmd = P._comando_claude("ag", 5, ["Read"], "opus", "xhigh")
+        self.assertEqual(cmd[cmd.index("--model") + 1], "opus")
+        self.assertEqual(cmd[cmd.index("--effort") + 1], "xhigh")
+        self.assertEqual(cmd[cmd.index("--allowedTools") + 1], "Read")
+
     def test_esempi_boccia_un_giudice_che_non_distingue(self):
         with tempfile.TemporaryDirectory() as t:
             root = Path(t)

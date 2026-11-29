@@ -14585,6 +14585,21 @@
           "desc": "Con esegui e registra: il modello usato."
         },
         {
+          "name": "--effort",
+          "type": "choice",
+          "required": false,
+          "default": null,
+          "choices": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "repeatable": false,
+          "desc": "Con esegui e registra: l'effort di claude -p; esegui lo scrive in effort.txt, registra nell'esito."
+        },
+        {
           "name": "--cartella-lavoro",
           "type": "path",
           "required": false,

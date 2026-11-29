@@ -8,6 +8,16 @@
             "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/session-start.sh"
           }
         ]
+      },
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 $CLAUDE_PROJECT_DIR/scripts/memoria_custode.py --hook-dopo-compattazione",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "PreToolUse": [
@@ -45,6 +55,16 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 $CLAUDE_PROJECT_DIR/scripts/scala_modelli.py --hook",
+            "timeout": 5
+          }
+        ]
       }
     ],
     "UserPromptSubmit": [
@@ -68,6 +88,18 @@
           }
         ]
       }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "auto|manual",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 $CLAUDE_PROJECT_DIR/scripts/memoria_custode.py --hook-compattazione",
+            "timeout": 30
+          }
+        ]
+      }
     ]
   },
   "enabledPlugins": {
@@ -80,30 +112,30 @@
     "claude-tag-troubleshoot@synced": false,
     "customer-support@synced": false,
     "data@synced": false,
-    "ddd@synced": true,
+    "ddd@synced": false,
     "design@synced": false,
-    "docs@synced": true,
-    "engineering@synced": true,
+    "docs@synced": false,
+    "engineering@synced": false,
     "enterprise-search@synced": false,
     "finance@synced": false,
-    "fpf@synced": true,
+    "fpf@synced": false,
     "frontend-design@synced": false,
     "google-drive@synced": false,
     "grafana@synced": false,
     "human-resources@synced": false,
     "legal@synced": false,
     "marketing@synced": false,
-    "mcp@synced": true,
+    "mcp@synced": false,
     "operations@synced": false,
     "pdf-viewer@synced": true,
     "product-legal@synced": false,
     "product-management@synced": false,
     "productivity@synced": false,
-    "recursive-decomposition@synced": true,
-    "reflexion@synced": true,
+    "recursive-decomposition@synced": false,
+    "reflexion@synced": false,
     "review@synced": true,
-    "sadd@synced": true,
-    "sdd@synced": true,
+    "sadd@synced": false,
+    "sdd@synced": false,
     "skill-creator@synced": false,
     "small-business@synced": false,
     "superpowers@synced": false,
@@ -126,23 +158,26 @@
     "reflexion:critique": "name-only",
     "reflexion:memorize": "name-only",
     "reflexion:reflect": "name-only",
-    "anthropic-skills:algorithmic-art": "name-only",
-    "anthropic-skills:brand-guidelines": "name-only",
-    "anthropic-skills:canvas-design": "name-only",
-    "anthropic-skills:doc-coauthoring": "name-only",
-    "anthropic-skills:docs": "name-only",
-    "anthropic-skills:docx": "name-only",
-    "anthropic-skills:google-workspace": "name-only",
-    "anthropic-skills:internal-comms": "name-only",
-    "anthropic-skills:mcp-builder": "name-only",
-    "anthropic-skills:morning": "name-only",
-    "anthropic-skills:pdf": "name-only",
-    "anthropic-skills:pptx": "name-only",
-    "anthropic-skills:skill-creator": "name-only",
-    "anthropic-skills:slack-gif-creator": "name-only",
-    "anthropic-skills:theme-factory": "name-only",
-    "anthropic-skills:web-artifacts-builder": "name-only",
-    "anthropic-skills:xlsx": "name-only"
+    "anthropic-skills:algorithmic-art": "off",
+    "anthropic-skills:brand-guidelines": "off",
+    "anthropic-skills:canvas-design": "off",
+    "anthropic-skills:doc-coauthoring": "off",
+    "anthropic-skills:docs": "off",
+    "anthropic-skills:docx": "off",
+    "anthropic-skills:google-workspace": "off",
+    "anthropic-skills:internal-comms": "off",
+    "anthropic-skills:mcp-builder": "off",
+    "anthropic-skills:morning": "off",
+    "anthropic-skills:pdf": "off",
+    "anthropic-skills:pptx": "off",
+    "anthropic-skills:skill-creator": "off",
+    "anthropic-skills:slack-gif-creator": "off",
+    "anthropic-skills:theme-factory": "off",
+    "anthropic-skills:web-artifacts-builder": "off",
+    "anthropic-skills:xlsx": "off",
+    "anthropic-skills:deep-research": "off",
+    "anthropic-skills:learn": "off",
+    "anthropic-skills:import-memory": "off"
   },
   "enabledMcpjsonServers": [
     "rumblingstone-tools"
@@ -159,6 +194,10 @@
       "mcp__Shutterstock",
       "mcp__bioRxiv",
       "mcp__pg-aiguide",
+      "mcp__Unstructured_Transform",
+      "mcp__Mem0",
+      "mcp__draw_io",
+      "mcp__Context7",
       "Read(**/.git/**)",
       "Read(**/.codegraph/**)",
       "Read(/.serena/cache/**)",

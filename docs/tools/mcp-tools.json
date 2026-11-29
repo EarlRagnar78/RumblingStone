@@ -4553,7 +4553,7 @@
       "name": "memoria_custode",
       "description": "«Sto per togliere righe dalla memoria del progetto o per fare il merge di un thread: ogni riga tolta è archiviata da qualche parte, e che cosa sanno insieme memoria, file storico e coda di questo tema?»\n\nADR-0151: la memoria del progetto dei thread (MEMORY.md e note, cartella fuori dal repo) ha uno specchio e un custode. specchia scrive un'istantanea completa con MANIFEST.json (sha256) in /mnt/project-files/memoria-progetto-specchio/ quando il contenuto cambia, in modo atomico e con un lucchetto. verifica confronta la memoria con l'ultima istantanea: ogni riga tolta deve avere i suoi gettoni nel repo, nel file storico o in coda, e le sue parole sparite (al più 2) in una voce MS o di coda (almeno il 70%); esce 1 se no, o se MEMORY.md supera 16 KB, e se passa fa avanzare l'istantanea; tetto di 12 KB e forma della coda sono avvisi. archivia scrive in coda la voce con le righe tolte (rifiuta le righe con termini riservati o email, che restano nello specchio) e fallisce chiuso, uscita 1 senza toccare la coda, se RISERVATI.txt manca, è vuoto o non si legge; verifica lo dice fra gli avvisi, insieme ai link [[nome]] rotti fra le note (leciti, non cambiano l'uscita). cerca risponde da memoria del progetto, file storico e coda con il campo fonte, e per ogni nota trovata aggiunge le note collegate a un passo con [[nome]], in uscita e in entrata (fonte memoria-link; --senza-link le toglie). redigi copia la memoria con le righe riservate sostituite da un'impronta. --hook-merge (PreToolUse sul merge di gsamuele78/RumblingStone, da mcp__github__merge_pull_request o da Bash con gh pr merge o gh api -X PUT .../pulls/N/merge; ogni altro Bash esce 0 senza leggere niente) esce 2 se la verifica fallisce; --hook-scrittura (Write/Edit/MultiEdit dentro la memoria) avvisa senza bloccare (canale testing). Gli esiti degli hook vanno in .claude/.custode-memoria.jsonl.",
       "use_case": "«Sto per togliere righe dalla memoria del progetto o per fare il merge di un thread: ogni riga tolta è archiviata da qualche parte, e che cosa sanno insieme memoria, file storico e coda di questo tema?»",
-      "invocation": "python3 scripts/memoria_custode.py specchia | verifica [--json] | archivia [--thread TITOLO] | cerca PAROLE... [--tema T] [--senza-link] [--json] | redigi --uscita DIR | --hook-merge | --hook-scrittura | --riepilogo",
+      "invocation": "python3 scripts/memoria_custode.py specchia | verifica [--json] | archivia [--thread TITOLO] | cerca PAROLE... [--tema T] [--senza-link] [--json] | redigi --uscita DIR | --hook-merge | --hook-scrittura | --hook-compattazione | --hook-dopo-compattazione | --riepilogo",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4765,6 +4765,64 @@
       "exit_codes": {
         "0": "registro integro (qualunque sia lo stato delle milestone)",
         "2": "registro rotto o errore d'uso"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "misura_contesto",
+      "description": "«Quanti token prende un thread prima ancora di lavorare, e le skill del repo entrano due volte?»\n\nMisura il contesto di un thread di Claude Code dalla tabella di claude -p /context o da una trascrizione, e lo tiene sotto un tetto a cricchetto.",
+      "use_case": "«Quanti token prende un thread prima ancora di lavorare, e le skill del repo entrano due volte?»",
+      "invocation": "python3 scripts/misura_contesto.py (--avvio | --da-file F | --trascrizione F.jsonl | --ultima) [--json] [--check] [--aggiorna-tetto [--forza]]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "avvio": {
+            "type": "boolean",
+            "description": "Lancia claude -p /context (timeout 300 s) e registra claude --version."
+          },
+          "da-file": {
+            "type": "string",
+            "description": "Legge una tabella di /context già salvata."
+          },
+          "trascrizione": {
+            "type": "string",
+            "description": "Legge una trascrizione .jsonl: chiamate, cache, allegati, skill doppie."
+          },
+          "ultima": {
+            "type": "boolean",
+            "description": "La trascrizione più recente in ~/.claude/projects."
+          },
+          "cartella": {
+            "type": "string",
+            "description": "Dove parte claude con --avvio; di default la cartella dei thread se c'è, se no il repo."
+          },
+          "json": {
+            "type": "boolean",
+            "description": "Uscita per le macchine."
+          },
+          "check": {
+            "type": "boolean",
+            "description": "Esce 1 oltre il tetto di plans/contesto/tetto.json (+5%) o con skill doppie."
+          },
+          "aggiorna-tetto": {
+            "type": "boolean",
+            "description": "Abbassa il tetto ai valori misurati."
+          },
+          "forza": {
+            "type": "boolean",
+            "description": "Con --aggiorna-tetto, permette di alzarlo."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "plans/contesto/tetto.json"
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "oltre il tetto o skill doppie (--check)",
+        "2": "tabella di /context illeggibile, claude assente o nessuna trascrizione"
       },
       "deterministic": true
     },
@@ -5270,6 +5328,34 @@
         "130": "interruzione utente"
       },
       "deterministic": true
+    },
+    {
+      "name": "scala_modelli",
+      "description": "«Se gli agenti partissero dal modello più basso e salissero solo dopo un errore, quante volte salirebbero?»\n\nHook PreToolUse sul tool Agent che registra quale gradino della scala haiku, sonnet, opus, fable avrebbe scelto per l'agente, senza mai cambiare il modello (unstable).",
+      "use_case": "«Se gli agenti partissero dal modello più basso e salissero solo dopo un errore, quante volte salirebbero?»",
+      "invocation": "python3 scripts/scala_modelli.py (--hook | --riepilogo)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "hook": {
+            "type": "boolean",
+            "description": "Legge da stdin il JSON dell'hook PreToolUse e scrive una riga nel registro; esce sempre 0."
+          },
+          "riepilogo": {
+            "type": "boolean",
+            "description": "Conti per agente: chiamate e salite."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        ".claude/.scala-modelli.jsonl"
+      ],
+      "exit_codes": {
+        "0": "sempre"
+      },
+      "deterministic": false
     },
     {
       "name": "sincronia_giocato",

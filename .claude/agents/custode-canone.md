@@ -1,6 +1,7 @@
 ---
 name: custode-canone
 description: Controlla la coerenza con il canone della campagna e dei Reami al 1372 DR: PG, artefatti, eventi delle sessioni, PNG, date. Usalo prima di consegnare contenuto che tocca la storia.
+model: opus
 tools: Read, Grep, Glob, Bash
 skills:
   - rumblingstone-campaign

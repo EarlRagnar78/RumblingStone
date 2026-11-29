@@ -189,14 +189,16 @@ entrano ognuna con la sua voce.
 | Passi CI per le due misure | 2, ognuno con il suo cricchetto | 1 runner (testing) più il passo bloccante delle skill finché il runner non è stable |
 | Agenti, test | 4/17, 4/17, 58/315 | gli stessi, dal runner |
 | Skill | 17 omissioni, 1 violazione | le stesse, più 0 conflitti fra le L1 |
-| Tetto abbassato a mano | nessun controllo | esce 1 rispetto al ramo di base, salvo la rimessa di `applica` |
+| Tetto abbassato a mano | nessun controllo | esce 1 rispetto al punto in cui il ramo si stacca dal ramo di base (`git merge-base`), salvo la rimessa di `applica` |
 | Tempo | — | 1,5 s per le due voci |
 
-Test: 43 in `test_eval_componenti.py`, scritti prima del codice.
+Test: 45 in `test_eval_componenti.py`, scritti prima del codice.
 
 Limiti: ogni comando deve stampare JSON con le metriche a un percorso fisso;
 il controllo contro il ramo di base chiede la storia completa e in un clone
-shallow passa dicendolo; il primo resoconto dell'agente sviluppatore si è
+shallow passa dicendolo; i quattro limiti noti del cricchetto (una voce tolta non si
+vede, la rimessa si può scrivere a mano, in locale `BASE` manca, due errori di git
+escono col codice sbagliato) sono in ADR-0155; il primo resoconto dell'agente sviluppatore si è
 interrotto per il limite d'uso, e il thread ha finito e verificato il lavoro.
 
 ### M3 · Un modello classico di scikit-learn contro le regole ⬜ PR 3

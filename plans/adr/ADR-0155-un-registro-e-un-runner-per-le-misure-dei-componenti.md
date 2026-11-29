@@ -34,10 +34,13 @@ comando, metriche e aggregazione, OpenAI evals un registro YAML per eval.
    sopra, 1 sotto il tetto, 2 se un comando fallisce o una voce è malformata.
    `--json`, `--solo ID`, `--check-registro`.
 4. **Il cricchetto contro il tetto abbassato a mano.** Con `--rispetto-a REF`
-   (in CI il ramo di base) ogni tetto si confronta con quello su REF: se è
-   peggiorato esce 1, salvo che la nota del tetto nel set porti una rimessa di
-   `applica` nuova rispetto a REF, perché allora è cambiato il set e non il
-   componente.
+   (in CI il ramo di base) ogni tetto si confronta con quello che aveva dove
+   HEAD si stacca da REF, cioè a `git merge-base REF HEAD`, non alla punta di
+   REF: un tetto alzato su main dopo la nascita del ramo non è un
+   abbassamento del ramo. Se è peggiorato esce 1, salvo che la nota del tetto
+   nel set porti una rimessa di `applica` nuova rispetto a quel punto, perché
+   allora è cambiato il set e non il componente. Se REF o l'antenato comune
+   non ci sono (clone shallow), il runner lo dice e il controllo passa.
 5. **Un componente nuovo entra con la sua voce**, non con un passo CI suo.
 6. **Canale testing** dal merge, non bloccante; stable non prima di 14 giorni
    e 10 run su main. Il passo bloccante di `instradamento_skill.py --check`
@@ -52,9 +55,34 @@ comando, metriche e aggregazione, OpenAI evals un registro YAML per eval.
   1 violazione, 0 conflitti fra le L1. Il runner gira in 1,5 s.
 - I lotti che seguono (E2-E11) aggiungono una voce e il loro set, non un
   passo CI.
+- La voce `instradamento_skill` dichiara il canale `stable` perché lo è il
+  componente; il runner che la misura è in testing, e per questo il passo
+  bloccante delle skill resta.
 - **Quello che si paga.** Ogni comando deve stampare JSON con le metriche a
   un percorso fisso: un componente che oggi stampa solo testo va adattato
   prima di entrare. Il controllo contro REF chiede la storia completa
   (`fetch-depth: 0`); in un clone shallow il runner lo dice e quel controllo
   passa. Finché il runner è testing, il passo bloccante delle skill misura due
   volte la stessa cosa.
+
+## Limiti noti
+
+Il verificatore li ha trovati su `f6324c8a` e restano aperti: l'ADR li
+registra, non li corregge.
+
+1. **Una voce tolta non si vede.** Il cricchetto scorre le voci e le metriche
+   di oggi. Togliere dal registro una metrica, o una voce intera col suo
+   tetto, non lo fa uscire 1: il tetto che sparisce non è un tetto peggiorato.
+2. **La rimessa si può scrivere a mano.** Un abbassamento passa se la nota del
+   tetto nel set porta una riga «Ultima rimessa (raccogli_casi_agenti.py
+   applica): …» diversa da quella sul punto di confronto. Il runner non
+   distingue la riga che ha scritto `applica` da una scritta a mano: oggi
+   la protegge solo la revisione della PR.
+3. **In locale il passo si salta.** `gate_locale.py` legge `ci.yml` e non
+   imposta `BASE`: `"origin/$BASE"` diventa `origin/`, il ref non esiste e il
+   cricchetto passa dicendo «controllo saltato» (provato: `--rispetto-a
+   origin/`, esito 0). Correzione proposta: `origin/${BASE:-main}` nel passo.
+4. **Due errori escono col codice sbagliato.** Un JSON rotto su REF fa uscire
+   1 con un traceback, non 2; senza `git` nel PATH il runner solleva
+   `FileNotFoundError`. Il contratto dei codici d'uscita vale per i comandi
+   delle voci e per il registro di oggi, non per ciò che arriva da git.

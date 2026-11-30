@@ -108,10 +108,9 @@ In mezzo, il drago si mostra (1C) e la notte porta i presagi (1E).
 Con poco tempo per leggere: §0, §0-bis, Scena 4 (la ricognizione), Scena 8
 (l'avanguardia), §7.
 
-- Le **quattro schede** con le **carte dei poteri** (Handout 1-4 e 1-4 bis);
-  l'**Handout 0**, se non l'avete dato la settimana prima. Ragnhild e Yrsa
-  non hanno ancora la scheda da tavolo né le carte in `ARC08-15`: si offrono
-  ai giocatori solo se il DM ha stampato le loro schede da `ARC08-02` §3.
+- Le **sei schede** con le **carte dei poteri** (Handout 1-4b e 1-4b bis):
+  i giocatori ne scelgono quattro, le altre due restano al DM con i loro eroi;
+  l'**Handout 0**, se non l'avete dato la settimana prima.
 - Il **libretto** (`ARC08-18`), che si spiega a pezzi: stasera §1, §3, §4,
   Combattere e Comandare del §5, la tacca del §7 e il §13 (libretto §12 e §5
   di questo master). Il mazzo, le carte e la ferocia sono del DM (`ARC08-19` §4).
@@ -126,7 +125,7 @@ Con poco tempo per leggere: §0, §0-bis, Scena 4 (la ricognizione), Scena 8
 | ✉ Cosa si consegna | Quando |
 |---|---|
 | Handout 0, «Tre giorni dalla parte delle mura» | la settimana prima, o in apertura, dopo il box della visione (Scena 1) |
-| Handout 1-4 e le carte dei poteri, una scheda per giocatore; per Ragnhild e Yrsa lo statblocco stampato da `ARC08-02` §3, se il DM le offre | in apertura (Scena 1) |
+| Handout 1-4b e le carte dei poteri, una scheda per giocatore | in apertura (Scena 1) |
 | il libretto, da spiegare a pezzi | dopo il drago, prima dell'avanguardia (§5) |
 | il foglio dei reparti, una riga a testa | dopo il drago, prima dell'avanguardia (§5) |
 
@@ -407,7 +406,7 @@ la vede solo Dara, dal torrione (Scena 4).
 
 | Occhi | Orecchie | Pelle e naso | Cosa NON dire |
 |---|---|---|---|
-| la polvere che non si posa, i fuochi a sud, il cielo d'estate | il vento d'alta quota, un tamburo ogni tanto | il freddo della pietra, la brina sulle merlature | quanti sono: lo dice Dara, dopo |
+| la polvere che non si posa, i fuochi a sud, il cielo d'estate | il vento d'alta quota, un tamburo ogni tanto | il freddo della pietra, la rugiada fredda sulle merlature | quanti sono: lo dice Dara, dopo |
 
 ### ZONA 2 — La Porta Interna e la targa annerita
 
@@ -577,7 +576,7 @@ come un re che ha già deciso.
 
 | Chi | Com'è | Come parla |
 |---|---|---|
-| le sentinelle | due nani della torre est, giovani, con la brina ancora sulle barbe; uno ha contato i fuochi tutta la notte e ha perso il conto a trecento | a scatti, uno sopra l'altro, finché il Re alza la mano |
+| le sentinelle | due nani della torre est, giovani, con la rugiada ancora sulle barbe; uno ha contato i fuochi tutta la notte e ha perso il conto a trecento | a scatti, uno sopra l'altro, finché il Re alza la mano |
 | i capitani | i comandanti dei reparti delle mura e delle torri, nani di mezza età con le cicatrici dell'ultima guerra; alla porta ce ne sono due, al Consiglio tutti | parlano di pietra, di frecce e di turni, mai di paura |
 
 La prima battuta, dopo il rapporto:
@@ -650,8 +649,8 @@ contrapposte le tira il DM, o il giocatore dell'orda se c'è.
 > **Read-aloud (Salvatore lead) — il sentiero.** *Il canyon sale verso nord
 > fra due pareti che si stringono, e il sentiero è una cengia di ghiaia larga
 > quanto due nani. Le rocce cadute nei secoli fanno da riparo, grosse come
-> carri; fra l'una e l'altra c'è solo terra aperta. La brina non si è ancora
-> sciolta e ogni passo la rompe con un rumore piccolo, di vetro. Più in alto,
+> carri; fra l'una e l'altra c'è solo terra aperta. La rugiada non si è ancora
+> asciugata sulla ghiaia, e ogni passo la fa scricchiolare sotto gli stivali. Più in alto,
 > dove il canyon gira, l'aria porta odore di pelo bagnato e di carne vecchia.*
 
 **La finestra.** Con Sopravvivenza CD 15, Dara legge il vento e il giro della
@@ -1857,8 +1856,8 @@ scena alla fine della Sessione 3, con quello che hanno addosso
 | Handout | Dove | Quando |
 |---|---|---|
 | **Handout 0** — Tre giorni dalla parte delle mura | `ARC08-15` | la settimana prima, o in apertura |
-| **Handout 1-4** — le schede dei pregen | `ARC08-15` | in apertura |
-| **Handout 1-4 bis** — le carte dei poteri | `ARC08-15` | in apertura, con la scheda |
+| **Handout 1-4b** — le schede dei sei pregen | `ARC08-15` | in apertura |
+| **Handout 1-4b bis** — le carte dei poteri | `ARC08-15` | in apertura, con la scheda |
 | **il libretto**, da spiegare a pezzi | `ARC08-18` | dopo il drago, prima dell'avanguardia (§5) |
 | **il foglio dei reparti** | `ARC08-18` §14 | dopo il drago, prima dell'avanguardia |
 

@@ -81,20 +81,23 @@
 
 ---
 
-## HANDOUT 1-4 — Le schede dei 4 "Eroi di Hammerfist" (pregen)
+## HANDOUT 1-4b — Le schede dei sei Eroi di Hammerfist (pregen)
 
 > **Quando darli**: all'**inizio della Sessione 1**, con la loro carta dei
-> poteri. Il libretto della battaglia campale (`ARC08-18`) si dà più tardi,
-> prima della battaglia. I giocatori impersonano questi quattro fino al
-> passaggio di testimone (`ARC08-11-PONTE-ARRIVO.md`), poi riprendono i loro
-> Rumbling Stones. Una scheda per giocatore, una pagina l'una, e con ogni
-> scheda la sua **carta dei poteri** (sotto), una pagina, quella di Harbek
-> due: ogni incantesimo e ogni capacità con i numeri già calcolati, così
-> nessuno deve aprire un manuale.
-> I numeri sono quelli corretti del Bestiario (2026-10-16; schede in
-> `ARC08-02` §3). La riga **Abilità** ha le abilità che la Sessione 1 chiede,
-> già con il totale; per un'altra abilità si tira la caratteristica, se
-> l'abilità si usa senza gradi. Il conto, grado per grado, è in
+> poteri. Gli eroi sono sei (Borin, Dara, Harbek, Nala, Ragnhild, Yrsa): i
+> giocatori ne scelgono quattro, e i due che restano li muove il DM. Il
+> libretto della battaglia campale (`ARC08-18`) si dà più tardi, prima della
+> battaglia. Una scheda per giocatore, una pagina l'una, e con ogni scheda la
+> sua **carta dei poteri** (sotto), una pagina, quelle di Harbek e di
+> Ragnhild due: ogni incantesimo e ogni capacità con i numeri già calcolati,
+> così nessuno deve aprire un manuale.
+> I numeri di Borin, Dara, Harbek e Nala sono quelli corretti del Bestiario
+> (2026-10-16); quelli di Ragnhild e Yrsa vengono dalle loro schede
+> `[CANONE — DM 2026-11-15]`. Tutte le schede sono in `ARC08-02` §3, la
+> lista degli incantesimi di Ragnhild in `ARC08-01`. La riga **Abilità** ha
+> le abilità che la Sessione 1 chiede, già con il totale; per un'altra
+> abilità si tira la caratteristica, se l'abilità si usa senza gradi. Il
+> conto dei primi quattro, grado per grado, è in
 > `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`.
 
 ### HANDOUT 1 — BORIN GIURAFERRO, *Colui che non arretra*
@@ -173,9 +176,44 @@
 - **Componenti**: una perla da 100 mo (*identificare*)
 - **Battaglia campale**: Combattere **+13**; il suo canto vale di più (carta dei poteri).
 
+### HANDOUT 4a — RAGNHILD MANTOFERRO, *la Mano che Scrive il Fuoco*
+*Nana Maga Invocatrice 10° / Maestra del Sapere 3° — GS 13*
+> *Hai passato quarant'anni a ricopiare le rune che i chierici non sanno
+> più leggere. Parli poco e scrivi molto. In battaglia sei l'artiglieria di
+> Hammerfist: dove indichi col bastone, la pietra prende fuoco.*
+
+- **PF** 84 · **CA** 18 (Bracciali dell'Armatura +4, Anello di Protezione +2, Des +2) · **Velocità** 6m
+- **TS**: Tempra +11, Riflessi +9, Volontà +14 (+2 contro incantesimi e veleni)
+- **Attacco** +5/+0 in mischia — *Bastone del Fuoco* (1d6−1)
+- **For** 8, **Des** 14, **Cos** 18, **Int** 25, **Sag** 12, **Car** 6
+- **Abilità**: Conoscenze (arcane) **+26**, Sapienza Magica **+25**,
+  Conoscenze (storia) **+23**, Concentrazione **+20**, Decifrare Scritture
+  +17, Conoscenze (piani) +17, Conoscenze (religioni) +17, Conoscenze
+  (dungeon) +15, Ascoltare +1, Osservare +1
+- **Sapere** +10: come la conoscenza bardica, su leggende, persone e luoghi
+- **Lingue**: Comune, Nanico, Draconico, Gigante, Orchesco, Terran
+- **Battaglia campale**: Combattere **+5**; i suoi incantesimi migliori sono
+  gesti a sé (carta dei poteri).
+
+### HANDOUT 4b — YRSA PORTASTENDARDO, *lo Stendardo dei Novanta*
+*Nana Cavaliera 12°, Ordine del Drago — GS 12 (classe di Pathfinder 1e)*
+> *Sei uno dei dieci capi dei novanta, e da vent'anni porti lo stendardo di
+> Hammerfist. Quando gridi il nome della fortezza, i nani ti vanno dietro.
+> Non sei tu che uccidi il campione nemico: sei tu che fai reggere la fila
+> mentre gli altri lo fanno.*
+
+- **PF** 114 · **CA** 32 (Arm. Completa +3, Scudo Pesante +2 e Scudo Focalizzato, Des +1, Deviazione +2, Naturale +2) · **Velocità** 6m
+- **TS**: Tempra +14, Riflessi +8, Volontà +10 (+2 contro veleni, incantesimi e capacità magiche)
+- **Attacco** +23/+18/+13 in mischia — *Ascia da Guerra Nanica +3* (1d10+10, ×3)
+- **For** 24, **Des** 12, **Cos** 16, **Int** 10, **Sag** 12, **Car** 14
+- **Abilità**: Diplomazia **+17**, Intimidire **+17**, Percezione **+16**
+  (vale per Ascoltare e Osservare), Cavalcare +16
+- **Lingue**: Comune, Nanico
+- **Battaglia campale**: Combattere **+23**.
+
 ---
 
-## HANDOUT 1-4 bis — Le carte dei poteri
+## HANDOUT 1-4b bis — Le carte dei poteri
 
 > **Per chi**: ogni giocatore riceve la carta del suo pregen insieme alla
 > scheda. Una riga per potere: quando si usa, cosa fa con i numeri già fatti,
@@ -201,6 +239,8 @@
 | **Postura Difensiva** | 3 volte al giorno, azione standard, dura 3 round | For e Cos 24: attacco +23/+18/+13, danni 1d8+11, **+26 pf** (168 in tutto), Tempra +15, Volontà +10 | no: dura meno di un round di battaglia |
 | **Presenza Comandante** | sempre | gli alleati entro 9 m hanno **+2** ai tiri salvezza | è già dentro il gesto Comandare |
 
+> **Punto eroe** (uno per tutto l'assedio, nasce all'alba del Giorno 1, escluse la ricognizione e la serata contro il sergente). Spendilo in una di queste forme: **+8** a un tiro prima che si conosca l'esito, o **+4** dopo; **ripeti** un tiro; **azione in più** in un turno; **richiama** l'incantesimo del gesto appena lanciato. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima, +4 dopo, oppure ritiro) o per **richiamare** l'incantesimo del gesto Incantesimo. Gli eroi mossi dal DM non spendono il punto.
+
 ### Carta di Dara — l'arco e tre incantesimi da ranger
 
 | Potere | Quando | Cosa fa, già calcolato | In battaglia campale |
@@ -221,6 +261,8 @@ La scheda non elenca gli incantesimi di Dara. Un ranger di 8° con Saggezza
 scelti dalla lista del ranger dell'SRD 3.5, quelli che le servono di più:
 due per l'avvistamento e uno per l'arco, che è la versione più forte di una
 cecchina. `[CANONE — DM 2026-10-21]`
+
+> **Punto eroe** (uno per tutto l'assedio, nasce all'alba del Giorno 1, escluse la ricognizione e la serata contro il sergente). Spendilo in una di queste forme: **+8** a un tiro prima che si conosca l'esito, o **+4** dopo; **ripeti** un tiro; **azione in più** in un turno; **richiama** l'incantesimo del gesto appena lanciato. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima, +4 dopo, oppure ritiro) o per **richiamare** l'incantesimo del gesto Incantesimo. Gli eroi mossi dal DM non spendono il punto.
 
 ### Carta di Harbek — il chierico di 12° livello
 
@@ -265,6 +307,8 @@ livelli più alto: si può fare solo con incantesimi fino al 4°.
 | **Scacciare Non Morti** | 9 volte al giorno | prova 1d20+4 (Carisma +2, +2 da Conoscenze religione); danni di scacciare 2d6+14 | no |
 | **Rune di Potere** | 3 volte al giorno, round completo | un'arma ottiene +1 per un'ora | no |
 
+> **Punto eroe** (uno per tutto l'assedio, nasce all'alba del Giorno 1, escluse la ricognizione e la serata contro il sergente). Spendilo in una di queste forme: **+8** a un tiro prima che si conosca l'esito, o **+4** dopo; **ripeti** un tiro; **azione in più** in un turno; **richiama** l'incantesimo del gesto appena lanciato. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima, +4 dopo, oppure ritiro) o per **richiamare** l'incantesimo del gesto Incantesimo. Gli eroi mossi dal DM non spendono il punto.
+
 ### Carta di Nala — il canto e la lama
 
 Nala conosce gli incantesimi sotto e ne lancia **2 di 3°, 4 di 2°, 4 di 1°**
@@ -290,6 +334,80 @@ al giorno, scegliendo al momento. CD **14 + livello** dell'incantesimo.
 | Trucchetti | 3 al giorno | *Suono Fantasma*, *Prestidigitazione*, *Mano Magica*, *Messaggio*, *Lettura del Magico*, *Individuazione del Magico* | no |
 | **Spia Maestra** | sempre | la classe del *Complete Adventurer* (⚠️ non SRD): le sue capacità le applica il DM. Per te contano già i numeri della riga Abilità | no |
 | **L'inganno** (libretto §13) | nell'avanguardia, un gesto | *immagine silenziosa* o *affascinare* sul reparto nemico davanti alla tua squadra: se fallisce il TS, per quel round non tira il bianco | sì, solo nell'avanguardia |
+
+> **Punto eroe** (uno per tutto l'assedio, nasce all'alba del Giorno 1, escluse la ricognizione e la serata contro il sergente). Spendilo in una di queste forme: **+8** a un tiro prima che si conosca l'esito, o **+4** dopo; **ripeti** un tiro; **azione in più** in un turno; **richiama** l'incantesimo del gesto appena lanciato. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima, +4 dopo, oppure ritiro) o per **richiamare** l'incantesimo del gesto Incantesimo. Gli eroi mossi dal DM non spendono il punto.
+
+### Carta di Ragnhild — la maga invocatrice di 13° livello
+
+Ragnhild prepara ogni mattina gli incantesimi sotto dal suo libro. CD del
+tiro salvezza **19 + livello** dell'incantesimo in Invocazione, **17 +
+livello** nelle altre scuole. Un incantesimo con un talento di metamagia
+(*rapida*, *potenziata*, *massimizzato*) occupa uno spazio più alto, ma la
+CD resta quella del suo livello vero: la *palla di fuoco* rapida ha CD 22.
+Gli attacchi di contatto a distanza (*raggio rovente*, *disintegrazione*) si
+tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
+*lungo* 276 m. Al giorno: **3** di 7°, **4** di 6°, **5** di 5°, **6** di 4°,
+**7** di 3°, **8** di 2°, **7** di 1°, **5** trucchetti.
+
+| Incantesimo (quanti) | Quando | Cosa fa, già calcolato | In battaglia campale |
+|---|---|---|---|
+| ***Palla di Fuoco Ritardata*** (7°) | fino a 276 m | **13d6** di fuoco in 6 m di raggio (in media 45; TS Riflessi CD 26, metà); puoi farla scoppiare fino a 5 round dopo | **1d4+1 PFU** a un reparto |
+| ***Mano Stringente di Bigby*** (7°) | fino a 69 m, dura 13 round | una mano di forza Grande (CA 20, 84 pf) afferra un nemico: contatto **+29**, lotta **+34**; oppure lo spinge con **+16**, o ti fa da riparo (+4 CA contro di lui) | no |
+| ***Palla di Fuoco*** rapida (7°) | azione gratuita, una per round, fino a 276 m | **10d6** in 6 m di raggio (in media 35; TS Riflessi CD 22, metà), e nello stesso turno lanci anche un altro incantesimo | **1d4+1 PFU**; nel round di battaglia è comunque un gesto solo |
+| ***Catena di Fulmini*** (6°) | fino a 276 m | **13d6** di elettricità al primo bersaglio, poi fino a 13 altri a non più di 9 m da lui, con metà danni (TS Riflessi CD 25, metà) | no: non è d'area |
+| ***Disintegrazione*** (6°) | fino a 69 m, contatto a distanza a +8 | **26d6** (in media 91; TS Tempra CD 23: 5d6); chi scende a 0 pf diventa polvere. Abbatte un *muro di forza* | no |
+| ***Dissolvi Magie Superiore*** (6°) | fino a 69 m | tira 1d20+13 contro 11 + livello dell'incantatore nemico; su un'area, toglie un incantesimo per creatura | no |
+| ***Globo di Invulnerabilità*** (6°) | su di te, dura 13 round | in 3 m di raggio non entra nessun incantesimo fino al 4° | no |
+| ***Cono di Freddo*** (5°) | cono di 18 m | **13d6** di freddo (in media 45; TS Riflessi CD 24, metà) | **1d4+1 PFU** a un reparto |
+| ***Muro di Forza*** (5°) | fino a 16,5 m, dura 13 round | un muro invisibile di 13 riquadri da 3 m: niente lo attraversa e niente lo danneggia; lo abbatte solo *disintegrazione* | no |
+| ***Muro di Pietra*** (5°) | fino a 69 m, permanente | 13 riquadri da 1,5 m di pietra spessa 7,5 cm (o il doppio della superficie, spessa la metà): chiude una breccia | no |
+| ***Teletrasporto*** (5°) | tocco | porti te e fino a 4 compagni in un luogo che conosci, anche lontano | no |
+| ***Palla di Fuoco*** potenziata (5°) | fino a 276 m | **10d6 +50%** (in media 52; TS Riflessi CD 22, metà) | **1d4+1 PFU** a un reparto |
+| ***Muro di Fuoco*** (4°) | fino a 69 m, finché ti concentri e 13 round dopo | un muro di fiamme: chi lo attraversa prende **2d6+13**; dal lato caldo 2d4 entro 3 m, 1d4 fra 3 e 6 m | **1d4+1 PFU** a un reparto |
+| ***Tempesta di Ghiaccio*** (4°) | fino a 276 m | grandine in un cilindro di 6 m di raggio: **3d6** più **2d6** di freddo, senza TS | **1d4+1 PFU** a un reparto |
+| ***Pelle di Pietra*** (4°) | tocco, dura 130 minuti | riduzione del danno **10/adamantio** finché non ha assorbito 130 danni. Serve polvere di diamante da 250 mo, che nel tuo equipaggiamento non c'è | no |
+| ***Porta Dimensionale*** (4°) | fino a 276 m | ti sposti all'istante, con fino a 4 compagni che tocchi | no |
+| ***Scrutare*** (4°) | un'ora di rituale | vedi e senti una persona lontana (TS Volontà CD 21) | no |
+| ***Dardo Incantato*** massimizzato (4°) | fino a 69 m | 5 dardi che non sbagliano, **5 danni** l'uno: **25** in tutto | no |
+| ***Palla di Fuoco*** (3°, ×2) | fino a 276 m | **10d6** in 6 m di raggio (in media 35; TS Riflessi CD 22, metà) | **1d4+1 PFU** a un reparto |
+| ***Fulmine*** (3°) | linea di 36 m | **10d6** di elettricità (TS Riflessi CD 22, metà) | **1d4+1 PFU** a un reparto |
+| ***Dissolvi Magie*** (3°) | fino a 69 m | tira 1d20+10 contro 11 + livello dell'incantatore nemico | no |
+| ***Volare*** (3°) | tocco, dura 13 minuti | vola a 18 m per round | no |
+| ***Lentezza*** (3°) | fino a 16,5 m, dura 13 round | fino a 13 creature a non più di 9 m fra loro (TS Volontà CD 20): un'azione sola per turno, **−1** a colpire, CA e Riflessi, metà velocità | no |
+| ***Chiaroudienza/Chiaroveggenza*** (3°) | fino a 276 m, dura 13 minuti | vedi o senti in un luogo che conosci o che indichi | no |
+| ***Raggio Rovente*** (2°, ×2) | fino a 16,5 m, contatto a distanza a +8 | **3 raggi** da **4d6** di fuoco (in media 14 l'uno) | no |
+| ***Sfera Infuocata*** (2°) | fino a 69 m, dura 13 round | una palla di fuoco rotola di 9 m per round: **2d6** a chi tocca (TS Riflessi CD 21, nega) | no |
+| ***Resistere all'Energia*** (2°) | tocco, dura 130 minuti | ignora i primi **30** danni di un'energia a ogni colpo | no |
+| ***Forza del Toro*** (2°) | tocco, dura 13 minuti | **+4 Forza**: un guerriero colpisce a +2 e fa +2 danni | no |
+| ***Individuazione dei Pensieri*** (2°) | cono di 18 m, finché ti concentri | senti i pensieri di chi è davanti a te (TS Volontà CD 19) | no |
+| ***Vedere Invisibilità*** (2°) | su di te, dura 130 minuti | vedi le creature invisibili ed eteree | no |
+| ***Frantumare*** (2°) | fino a 16,5 m | spezza gli oggetti fragili in 1,5 m di raggio; contro una creatura di cristallo **10d6** (TS Tempra CD 21, metà) | no |
+| ***Dardo Incantato*** (1°, ×2) | fino a 69 m | 5 dardi che non sbagliano, **1d4+1** l'uno | no |
+| ***Scudo*** (1°) | su di te, dura 13 minuti | **+4** alla CA (CA 22), e i *dardi incantati* non ti toccano | no |
+| ***Armatura Magica*** (1°) | tocco, dura 13 ore | +4 alla CA per chi non ha armatura; non si somma ai tuoi bracciali | no |
+| ***Mani Brucianti*** (1°) | cono di 4,5 m | **5d6** di fuoco (TS Riflessi CD 20, metà) | no |
+| ***Identificare*** (1°) | un'ora | dice cosa fa un oggetto magico; serve una perla da 100 mo, che nel tuo equipaggiamento non c'è | no |
+| ***Comprensione dei Linguaggi*** (1°) | su di te, dura 130 minuti | capisci ogni lingua parlata e scritta | no |
+| Trucchetti | i 5 preparati | *Individuazione del Magico*, *Lettura del Magico*, *Raggio di Gelo* (1d3), *Prestidigitazione*, *Fiotto Acido* (1d3) | no |
+| ***Bastone del Fuoco*** (50 cariche) | quando gli spazi finiscono | *mani brucianti* (1 carica), *palla di fuoco* **10d6**, CD 22 (1 carica), *muro di fuoco* (2 cariche) | la *palla di fuoco* vale come gesto Incantesimo |
+| **Perla del Potere** | una volta al giorno | ti ridà un incantesimo di 3° già lanciato | no |
+| **Pergamene** (2) e **pozioni** (3) | — | 2 *palle di fuoco ritardate*, come sopra; 3 *cure ferite moderate*, **2d8+3** | — |
+
+> **Punto eroe** (uno per tutto l'assedio, nasce all'alba del Giorno 1, escluse la ricognizione e la serata contro il sergente). Spendilo in una di queste forme: **+8** a un tiro prima che si conosca l'esito, o **+4** dopo; **ripeti** un tiro; **azione in più** in un turno; **richiama** l'incantesimo del gesto appena lanciato. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima, +4 dopo, oppure ritiro) o per **richiamare** l'incantesimo del gesto Incantesimo. Gli eroi mossi dal DM non spendono il punto.
+
+### Carta di Yrsa — lo stendardo e l'ascia
+
+| Potere | Quando | Cosa fa, già calcolato | In battaglia campale |
+|---|---|---|---|
+| **Attacco base** | sempre | +23/+18/+13, danni 1d10+10 (×3 sul critico) | Combattere +23 |
+| **Attacco Poderoso** | prima di tirare | togli 4: **+19/+14/+9**, danni **1d10+18**. Con lo scudo la Concentrazione Furiosa non vale | no |
+| **Sfida** | 4 volte al giorno, azione veloce | scegli un nemico: contro di lui fai **+18** danni in mischia, e i tuoi alleati hanno **+4** a colpirlo finché lo minacci; finché resta vicino a te, lui ha **−2** alla CA contro gli attacchi degli altri. Tu hai **−2** alla CA contro tutti tranne lui | sì, nel duello del gesto **Sfidare** |
+| **Stendardo** | finché si vede | gli alleati entro 18 m hanno **+3** ai TS contro la paura e **+2** a colpire in carica | è già dentro il gesto Comandare |
+| **Tattico** | 3 volte al giorno, azione veloce | per 9 round gli alleati entro 9 m che ti vedono e ti sentono hanno un talento di squadra a tua scelta: **Muro di Scudi** (accanto a un alleato con lo scudo, il tuo scudo vale +1, o +2 se il suo è pesante o torre) o **Difesa Coordinata** (accanto a un alleato, **+2** alla difesa dalle manovre, +4 contro chi è più grande di voi) | no: dura meno di un round di battaglia |
+| **Strategia** | azione standard, una volta per alleato per combattimento | a ogni alleato entro 9 m, te compresa, dai **+2** alla CA per 1 round, o **+2** a colpire per 1 round, o un movimento subito | no: dura meno di un round di battaglia |
+| **Aiutare gli Alleati** | quando usi aiutare un altro | l'alleato prende **+4** invece di +2 | no |
+
+> **Punto eroe** (uno per tutto l'assedio, nasce all'alba del Giorno 1, escluse la ricognizione e la serata contro il sergente). Spendilo in una di queste forme: **+8** a un tiro prima che si conosca l'esito, o **+4** dopo; **ripeti** un tiro; **azione in più** in un turno; **richiama** l'incantesimo del gesto appena lanciato. Nel round di battaglia vale solo sul d20 del gesto **Combattere** (+8 prima, +4 dopo, oppure ritiro) o per **richiamare** l'incantesimo del gesto Incantesimo. Gli eroi mossi dal DM non spendono il punto.
 
 ---
 

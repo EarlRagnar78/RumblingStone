@@ -415,6 +415,10 @@ Grimjaw il Giorno 2 o il Giorno 3, al round 1, prima del corno del drago
   `Bestiario/villain/Generale_Grimjaw.md`. Il libretto dà un morale solo
   alla rocca (§6)
   `[CANONE — DM 2026-11-26, card «−3 sui dadi del libretto»: no, sui dadi del libretto non entra: si segna sulla scheda della serata (§7) e vale dove l'orda ha un morale, con la regola di massa di ARC08-02]`.
+  Finché Grimjaw è in campo, quel −3 vale **−1**: Gorthak abbattuto con
+  Grimjaw vivo in campo porta −1; Grimjaw tornato al finale (sotto, «I
+  bonus») fa scendere il suo −3 a −1; senza Grimjaw resta −3
+  `[CANONE — DM 2026-11-30, card «Quanto pesa il −3 all'orda per un comandante abbattuto quando il generale Grimjaw è in campo?»: −1 finché Grimjaw è in campo]`.
 - **La carta.** Si toglie subito e non torna, né quel giorno né nei giorni
   dopo.
 - **Grimjaw abbattuto.** Il Giorno 3 la carta **Grimjaw e la guardia nera**
@@ -1141,7 +1145,7 @@ recupera 15 pf, SRD: 1 per DV).
 anche nel round in Furia: è **abbattuto**, e la fuga non c'è. Resta sul
 ponte, e i troll non lo portano via: al loro turno, per default, lasciano
 il ponte (§0-bis, «La scorta»). **+2** al morale della rocca e **−3**
-all'orda, che si segna sulla scheda della serata e per default nell'assedio non
+all'orda (−1 se Grimjaw è in campo, §0-bis, «Il morale»), che si segna sulla scheda della serata e per default nell'assedio non
 tocca i dadi del libretto (§0-bis, «Il morale»). La sua carta si toglie
 subito e non torna, né oggi né il Giorno 2, e al finale Gorthak manca
 (§0-bis, «Il comandante a 0 pf o meno»).
@@ -1306,7 +1310,7 @@ duelli sono tutta la battaglia dei pregen.
   strada, coi troll a coprirlo. Chi lo insegue oltre il ponte è nell'orda.
 - *A 0 pf o meno*: è abbattuto e resta sul ponte; i troll non lo portano
   via, e al loro turno, per default, lasciano il ponte (§0-bis, «La
-  scorta»). +2 alla rocca; −3 all'orda, che si segna sulla scheda della
+  scorta»). +2 alla rocca; −3 all'orda (−1 se Grimjaw è in campo), che si segna sulla scheda della
   serata e per default nell'assedio non tocca i dadi del libretto. La sua carta si
   toglie subito e non torna (§0-bis, «Il comandante a 0 pf o meno»).
 - *Lo sportello*. Lo sportello è in BG73 (Appendice B); Gorthak sta in
@@ -1816,7 +1820,7 @@ reparto», al singolare). Quando entra, il morale sale di **2** `[CANONE — DM 
 ritmo è quello della MAPPA 2A), il morale, le Cantitrici, e se Grimjaw e
 Gorthak sono fuggiti feriti o sono stati abbattuti. Se Gorthak è stato
 abbattuto oggi, il −40 al posto del −80 è il default di §0-bis, «La
-scorta», e sulla scheda va la riga ORDA col suo −3. Poi la notte (Scena 5).
+scorta», e sulla scheda va la riga ORDA col suo −3 (−1 se Grimjaw è in campo). Poi la notte (Scena 5).
 
 ### Scalare lo scontro
 
@@ -2582,7 +2586,7 @@ REPARTI VIVI       alla ritirata ___ su 8 (più la riserva entrata)
 MORALE             alba G1 ___   notte G1 ___   notte G2 ___   ritirata ___
 GORTHAK            fuggito ferito il Giorno ___ □     abbattuto il Giorno ___ □   mai sfidato □
 GRIMJAW            fuggito ferito il Giorno ___ □     abbattuto il Giorno ___ □   ricacciato dal Re □   mai □
-ORDA               −3 al morale per ogni comandante abbattuto: ___
+ORDA               −3 al morale per ogni comandante abbattuto (−1 finché Grimjaw è in campo): ___
 CANTITRICI         Mura non cedute il G2 □   cedute al round 4-5 □   entro il 3 □
                    Cantitrici cadute ___  il Coro c'è ancora □
 CANCELLO           pf a sera G1 ___ (+20 la notte)   a sera G2 ___   crollato il G3 □
@@ -2619,7 +2623,7 @@ arriva coi pf del finale meno il 20%. Se è stato abbattuto non c'è, e il
 meno 20% per lui non vale: al round 12 entra al suo posto il capitano
 minore con le dieci guardie, che si ritira da solo, il duello con Thorik
 non si gioca, e l'orda porta il suo −3 (§0-bis, «Il comandante a 0 pf o
-meno»). Al finale della Sessione 4, invece, Grimjaw c'è, indebolito
+meno»), che al finale, con Grimjaw di nuovo in campo, scende a −1. Al finale della Sessione 4, invece, Grimjaw c'è, indebolito
 `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`. Gorthak abbattuto al finale manca. Come il −3 sta col −2 dei «Comandanti
 logorati» è in §0-bis, «I bonus»: per default lo sostituisce.
 
@@ -2709,7 +2713,7 @@ Il tesoro non conta verso il WBL dei Rumbling Stones (`ARC08-13`).
 
 | Handout | Dove | Quando |
 |---|---|---|
-| **Handout 1-4** e le carte dei poteri, aggiornate | `ARC08-15` | in apertura |
+| **Handout 1-4b** e le carte dei poteri, aggiornate | `ARC08-15` | in apertura |
 | **il libretto**, §6, §8 e §9 | `ARC08-18` | all'alba del Giorno 1 |
 | **il foglio dei reparti** | `ARC08-18` §14 | all'alba del Giorno 1 |
 | **Handout 7** — la mappa giocatore della fortezza | `ARC08-15` | all'alba del Giorno 1, se il tavolo la vuole per i settori |

@@ -109,6 +109,12 @@ hanno scelto la sera del duello (`ARC07-DEF-4` Scena 13-bis;
 `ARC08-15-HANDOUTS-GIOCATORE.md`, handout 0) `[CANONE — DM 2026-10-21, D4;
 DM 2026-11-30]`.
 
+<!-- storico -->
+*Fino al 30/11 i tre giorni erano una visione della Corona, letta dal box
+dell'Handout 0, e i quattro pregen erano fissi (Borin, Dara, Harbek, Nala).
+Il salto del Rubino e le sei gemme lo superano (decisione di Jfs del 30/11).*
+<!-- /storico -->
+
 I Rumbling Stones **non hanno vissuto** l'assedio — ma **arrivano
 informati**, perché il salto del Rubino porta con sé la memoria della
 battaglia antica *e* perché i bonus del flashback maturano come

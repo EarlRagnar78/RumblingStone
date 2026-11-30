@@ -5,8 +5,9 @@
 <!-- apparato -->
 > ⭐ MASTER DEFINITIVO — la prima delle tre serate coi pregen. I giocatori non
 > giocano i loro personaggi: giocano quattro dei sei eroi di Hammerfist
-> (Borin, Dara, Harbek, Nala, Ragnhild, Yrsa) dentro la visione della Corona, fra la Scena 1 e la Scena 2 di
-> `07_il Portale Della Forgia Eterna/ARC07-DEF-5-RITORNO-HAMMERFIST.md`.
+> (Borin, Dara, Harbek, Nala, Ragnhild, Yrsa), scelti con le sei gemme del
+> salto del Rubino (`07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md`,
+> Scena 13-bis), prima dell'arrivo al Cuore della Montagna (`ARC07-DEF-5`, Scena 1).
 > La serata è l'avvistamento (ricognizione, consiglio, preparativi, il drago,
 > i presagi) e la prima battaglia campale, la scaramuccia dell'avanguardia sul
 > pendio. Gli esiti della serata non sono PX: sono **leve** del libretto della
@@ -68,11 +69,13 @@
 
 ## §0 — QUICKSTART DM
 
-**Dove siete.** I giocatori hanno appena letto, coi loro personaggi, lo
-strappo del Rubino (`ARC07-DEF-5`, Scena 1). La Corona li trattiene: per tre
-serate guardano Hammerfist con gli occhi di quattro nani che c'erano. Quello
-che i quattro fanno è accaduto, e i Rumbling Stones lo trovano fatto quando
-arrivano al Cuore della Montagna (Handout 0).
+**Dove siete.** La sera del duello la luce del Rubino ha portato i quattro
+avanti di mille anni, e il suo ultimo fuoco si è diviso in sei gemme
+(`ARC07-DEF-4`, Scena 13-bis). Ogni giocatore ne ha scelta una, e con lei il
+corpo di uno dei sei eroi di Hammerfist: per tre serate guardano e agiscono
+con quegli occhi. Quello che i quattro fanno è accaduto, e i Rumbling Stones
+lo trovano fatto quando arrivano al Cuore della Montagna (`ARC07-DEF-5`,
+Scena 1) `[CANONE — DM 2026-11-30]`.
 
 **Cosa fa questa serata.** Tre cose, in ordine di tempo:
 
@@ -109,8 +112,8 @@ Con poco tempo per leggere: §0, §0-bis, Scena 4 (la ricognizione), Scena 8
 (l'avanguardia), §7.
 
 - Le **sei schede** con le **carte dei poteri** (Handout 1-4b e 1-4b bis):
-  i giocatori ne scelgono quattro, le altre due restano al DM con i loro eroi;
-  l'**Handout 0**, se non l'avete dato la settimana prima.
+  i giocatori le hanno già, scelte con le gemme la sera del duello; le altre
+  due restano al DM con i loro eroi. L'**Handout 0**, in apertura.
 - Il **libretto** (`ARC08-18`), che si spiega a pezzi: stasera §1, §3, §4,
   Combattere e Comandare del §5, la tacca del §7 e il §13 (libretto §12 e §5
   di questo master). Il mazzo, le carte e la ferocia sono del DM (`ARC08-19` §4).
@@ -124,8 +127,8 @@ Con poco tempo per leggere: §0, §0-bis, Scena 4 (la ricognizione), Scena 8
 
 | ✉ Cosa si consegna | Quando |
 |---|---|
-| Handout 0, «Tre giorni dalla parte delle mura» | la settimana prima, o in apertura, dopo il box della visione (Scena 1) |
-| Handout 1-4b e le carte dei poteri, una scheda per giocatore | in apertura (Scena 1) |
+| Handout 0, «Tre giorni dalla parte delle mura» | in apertura (Scena 1) |
+| Handout 1-4b e le carte dei poteri, una scheda per giocatore | la sera del duello, al passo 9 del salto (`ARC07-DEF-4` Scena 13-bis) |
 | il libretto, da spiegare a pezzi | dopo il drago, prima dell'avanguardia (§5) |
 | il foglio dei reparti, una riga a testa | dopo il drago, prima dell'avanguardia (§5) |
 
@@ -329,9 +332,9 @@ numerazione della prima stesura, per chi legge un file d'archivio.
 
 ### 🏹 DARA OCCHIOLESTO — Morte dai Picchi (LotR lead)
 - È la serata di Dara: conosce il crinale, ha il cannocchiale, e quello che
-  conta dal torrione decide il Giorno 1 (Scena 4, Fase 3). Se nessuno la
-  gioca, la si dà a un altro giocatore: la ricognizione senza di lei non
-  regge.
+  conta dal torrione decide il Giorno 1 (Scena 4, Fase 3). Se nessuno ha
+  preso la gemma viola, la muove il DM come guida della ricognizione: porta
+  il gruppo, e dove andare lo decidono i giocatori `[CANONE — DM 2026-11-30]`.
 - Sul pendio la sua squadra è la più fragile (balestrieri, PFU 9) e il suo
   arco il più lungo: è lei che può vedere il corno sulla cresta, e sapere che
   è fuori tiro.
@@ -456,7 +459,7 @@ Il box è nella **Scena 8**. La griglia è la MAPPA 1D (Appendice B).
 
 ### SCENA 1 — Apertura, fuori gioco
 
-**In scena** — Dove: la visione della Corona — Chi: nessuno
+**In scena** — Dove: fuori gioco — Chi: nessuno
 
 **Durata**: 15 minuti.
 
@@ -466,13 +469,12 @@ Si comincia con i giocatori, non coi personaggi. Un minuto in chiaro:
    Giocate quattro nani di Hammerfist, nei giorni in cui la fortezza si
    prepara all'assedio. I vostri personaggi non rischiano niente, e quello
    che fate resta fatto.»
-2. Si legge il box qui sotto, che è la stessa visione dell'Handout 0. Se
-   l'Handout 0 l'avete dato la settimana prima, lo si rilegge lo stesso: è
-   il passaggio fra le due storie.
-3. Le **schede** e le **carte dei poteri** sul tavolo. Le sceglie il
-   gruppo, o le dà il DM con la proposta dell'Handout 0: Borin a chi gioca
-   Thorik, Harbek a chi gioca Hella, Dara a chi gioca Tordek, Nala a chi gioca
-   Artemis.
+2. Si dà l'**Handout 0** (`ARC08-15`). Il box della visione della Corona non si
+   legge più: il passaggio l'ha già fatto il salto della sera del duello, con
+   la caduta, le sei gemme e i quattro corpi nuovi (`ARC07-DEF-4`, Scena
+   13-bis) `[CANONE — DM 2026-11-30]`.
+3. Le **schede** e le **carte dei poteri** i giocatori le hanno già: le ha
+   date la gemma. Le due schede rimaste restano al DM.
 4. **Chi non vuole un pregen lo dice adesso.** Non si obbliga nessuno: ha due
    posti (libretto §9). Il **capitano**: nella ricognizione guida due
    esploratori nani di scorta, con prove di gruppo a **+8** e nessuna scheda;
@@ -480,25 +482,19 @@ Si comincia con i giocatori, non coi personaggi. Un minuto in chiaro:
    scava e non combatte. L'**orda**: nella ricognizione tira Osservare e
    Ascoltare della Mano Rossa; sull'avanguardia pesca le carte e decide su
    quale squadra cadono i lupi. Gli si dà solo `ARC08-19` §2, la parte
-   dell'avanguardia. Se a non volere un pregen è chi doveva giocare Dara,
-   Dara passa a un altro.
+   dell'avanguardia. Se lascia la gemma viola, Dara la muove il DM come
+   guida del gruppo di ricognizione (§0-bis).
 5. **Trenta secondi sul libretto** `[CANONE — DM 2026-10-21]`: «Stasera c'è
    anche una battaglia, l'ultima cosa della serata. Si gioca a reparti, con
    due dadi a testa: il rosso per colpire, il bianco per difendersi. Vi
    spiego le regole quando servono, prima della battaglia.» Il resto è al §5.
 
-> **Read-aloud (Tolkien lead) — la visione della Corona.** *La Corona vi tira
-> attraverso mille anni, e mille anni passano in un respiro. Pochi giorni no:
-> quelli la Corona li trattiene, i giorni in cui Hammerfist si è preparata e
-> ha tenuto le mura senza di voi. Quei giorni li ha visti qualcun altro.
-> Quattro nani, uno a testa: un campione col martello del nonno,
-> un'esploratrice che conta i fuochi del nemico dal crinale, un vecchio
-> sacerdote con la polvere delle rune sotto le unghie, una cantastorie che
-> ascolta dietro le porte. Le loro mani fanno quello che decidete voi, e
-> quello che fanno resta fatto. Quando il filo vi lascia andare, la battaglia
-> è come l'avete lasciata.*
-
-Il testo è quello dell'Handout 0 (`ARC08-15`): se cambia lì, si cambia qui.
+<!-- storico -->
+*Fino al 30/11 la serata si apriva col box «la visione della Corona», uguale
+all'Handout 0, e le schede si davano qui, con la proposta Borin a chi gioca
+Thorik, Harbek a chi gioca Hella, Dara a chi gioca Tordek, Nala a chi gioca
+Artemis. Il salto del Rubino e le sei gemme lo superano.*
+<!-- /storico -->
 
 **Sviluppi.** Con le schede in mano, si passa alla Scena 2 senza pausa: la
 prima cosa che i quattro sentono è un odore.
@@ -1211,8 +1207,9 @@ che il DM legge al tavolo.
 | il capitano, se c'è | veterani, senza eroe: scava e non combatte | 10 | 21 | 11 |
 
 **Sei eroi, quattro giocatori.** Vale in `ARC08-DEF-1` e in `ARC08-DEF-2`.
-Dara gioca sempre: se il suo giocatore non c'è, la prende un altro (libretto
-§9). Chi prende Ragnhild o Yrsa prende la squadra, e nell'assedio il
+Dara gioca sempre: se nessuno ha preso la gemma viola, la muove il DM come
+guida del gruppo di ricognizione. Porta il gruppo sul crinale, e dove andare
+lo decidono i giocatori `[CANONE — DM 2026-11-30]`. Chi prende Ragnhild o Yrsa prende la squadra, e nell'assedio il
 settore, di Borin, Harbek o Nala, quello che nessuno ha scelto, coi suoi
 reparti e i suoi numeri; quella di Dara mai.
 
@@ -1241,6 +1238,11 @@ guadagna dadi per loro, e non scendono al duello col sergente `[CANONE —
 DM 2026-11-25, card «i due eroi non scelti»]`: la Scena 4 ha due scontri a
 griglia e prove di furtività contati su quattro eroi (libretto §9, il
 pregen del capitano).
+L'eccezione è Dara: se nessuno ha preso la gemma viola, va in ricognizione
+come guida, mossa dal DM `[CANONE — DM 2026-11-30]`. Non ruba la scena: le
+prove di furtività restano quelle dei quattro eroi scelti, e Dara non tira
+`[INFERRED — domanda: Dara guida tira anche lei le prove di gruppo? base: le
+prove della Scena 4 sono contate su quattro eroi]`.
 I loro posti nell'assedio sono in `ARC08-DEF-2`, §0-bis.
 
 Nella battaglia campale Yrsa combatte a **+23**, il suo bonus senza Attacco
@@ -1855,9 +1857,9 @@ scena alla fine della Sessione 3, con quello che hanno addosso
 
 | Handout | Dove | Quando |
 |---|---|---|
-| **Handout 0** — Tre giorni dalla parte delle mura | `ARC08-15` | la settimana prima, o in apertura |
-| **Handout 1-4b** — le schede dei sei pregen | `ARC08-15` | in apertura |
-| **Handout 1-4b bis** — le carte dei poteri | `ARC08-15` | in apertura, con la scheda |
+| **Handout 0** — Tre giorni dalla parte delle mura | `ARC08-15` | in apertura |
+| **Handout 1-4b** — le schede dei sei pregen | `ARC08-15` | la sera del duello, con la gemma |
+| **Handout 1-4b bis** — le carte dei poteri | `ARC08-15` | la sera del duello, con la scheda |
 | **il libretto**, da spiegare a pezzi | `ARC08-18` | dopo il drago, prima dell'avanguardia (§5) |
 | **il foglio dei reparti** | `ARC08-18` §14 | dopo il drago, prima dell'avanguardia |
 

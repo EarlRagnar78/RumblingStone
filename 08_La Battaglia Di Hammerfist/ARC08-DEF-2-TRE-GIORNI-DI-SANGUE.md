@@ -5,7 +5,8 @@
 <!-- apparato -->
 > ⭐ MASTER DEFINITIVO — la seconda delle tre serate coi pregen. I giocatori
 > giocano ancora quattro dei sei eroi di Hammerfist (Borin, Dara, Harbek,
-> Nala, Ragnhild, Yrsa) dentro la visione della Corona.
+> Nala, Ragnhild, Yrsa), nei cui corpi li ha portati il salto del Rubino
+> (`ARC07-DEF-4` Scena 13-bis).
 > La serata è l'assedio: tre giorni di battaglia campale col libretto, i duelli
 > coi comandanti dell'orda, il soffio del drago sul Re, la ritirata dentro la
 > montagna e l'imboscata nei tunnel, fino alla porta di mithral del Cuore
@@ -127,9 +128,10 @@
 > mostra ai Rumbling Stones (Handout 0). Chi tiene cosa: §0-bis.
 >
 > **Quando si gioca**: la serata dopo `ARC08-DEF-1`, con la scheda della
-> Sessione 1 compilata. Il flashback coi pregen sta fra la Scena 1 e la
-> Scena 2 di `07_il Portale Della Forgia Eterna/ARC07-DEF-5-RITORNO-HAMMERFIST.md`
-> `[CANONE — DM 2026-10-21]`.
+> Sessione 1 compilata. Il flashback coi pregen sta fra il salto della sera del duello
+> (`07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md`, Scena 13-bis)
+> e l'arrivo al Cuore della Montagna (`ARC07-DEF-5`, Scena 1)
+> `[CANONE — DM 2026-10-21; DM 2026-11-30]`.
 >
 > **Party**: quattro dei sei pregen, livello 12-13 (Borin e Ragnhild 13;
 > Dara, Harbek, Nala e Yrsa 12). Non guadagnano PX e non ne fanno perdere ai Rumbling Stones.

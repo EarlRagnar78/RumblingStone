@@ -195,7 +195,7 @@ del duello). **VINTO SPORCO**: il drago l'hanno ricacciato gli avi, non i PG
 | Cosa | Prova | Dove |
 |---|---|---|
 | lo strappo fra le ere | Volontà **CD 15** o frastornati 1 round | Scena 1 |
-| il pegno di carne, solo per Artemis | Tempra **CD 20**: fallita, un livello negativo fino all'alba successiva; affaticato in ogni caso | Scena 1 |
+| il pegno di carne, solo per Artemis | Tempra **CD 20**, tirata alla partenza: fallita, un livello negativo fino all'alba successiva all'arrivo; affaticato in ogni caso. Si segna sulla scheda di Artemis | `DEF-4` Scena 13-bis; pesa dalla Scena 1 |
 | l'aura, per ogni orco | Volontà **CD 25**: passa solo col 20, e resta scosso | Scena 2 |
 | salire sull'altare | Scalare **CD 15**, un round | Scena 2 |
 | scendere dall'altare | salto di 3 m: 1d6, o niente con Saltare o Acrobazia **CD 15** | Scena 2 |
@@ -256,7 +256,8 @@ drago sulle mura.
 ### 🐾 Supporto Pathfinder 1e (dove il 3.5 è vago) — opzionale, dichiarato
 > - **Il ritorno nel tempo**: nessun costo meccanico a Thorik, Tordek e Hella
 >   (il Rubino paga, ed è speso). Artemis, l'unico che non è un nano, paga il
->   pegno di carne della Scena 1: Tempra CD 20 `[CANONE — DM 2026-11-25, card «pegno di Artemis»]`.
+>   pegno di carne: Tempra CD 20 alla partenza (`DEF-4` Scena 13-bis), e lo porta
+>   addosso dall'arrivo (Scena 1) `[CANONE — DM 2026-11-25, card «pegno di Artemis»; DM 2026-11-30]`.
 >   Torna tutto quello che portano addosso, comprato al banco della
 >   fucina compreso: pozioni, pergamene, bacchette, rune (Scena 1)
 >   `[CANONE — DM 2026-10-18, G2-14]`. Il Sigillo di Ossidiana, se l'hanno
@@ -328,7 +329,8 @@ riga e vai avanti.
   lo ha segnato o derubato, la **sincronizzazione** lo aspetta in ARC-09 (Sal).
 - L'Anello, all'arrivo, pulsa fra luce e ombra. Non è un dono divino: è la sua
   natura riforgiata che riconosce di essere **tornata a casa** nel tempo giusto.
-- All'arrivo paga il pegno di carne, lui solo: Tempra CD 20 (Scena 1).
+- Paga il pegno di carne, lui solo: la Tempra CD 20 si tira alla partenza
+  (`DEF-4` Scena 13-bis), e il pegno pesa dall'arrivo (Scena 1).
 
 ---
 
@@ -342,7 +344,7 @@ Il box è nella **Scena 1**.
 scuote la mente, e si resiste con la Volontà; frastornato e non stordito, così
 nessuno lascia cadere quello che ha in mano `[CANONE — DM 2026-10-15, D90]`.
 Il beat chiede ai PG Volontà (lo strappo) e Riflessi (le stalattiti), e la
-Tempra solo ad Artemis, per il pegno di carne (Scena 1): è voluto, perché è una transizione e non uno scontro pieno.
+Tempra solo ad Artemis, per il pegno di carne (tirata alla partenza, `DEF-4` Scena 13-bis): è voluto, perché è una transizione e non uno scontro pieno.
 
 ### ZONA 2 — Il Cuore della Montagna (la caverna sacra sotto Hammerfist, 1372)
 I box sono nella **Scena 2**.
@@ -385,9 +387,11 @@ della Forgia deserta** <!-- apparato -->(correzione D16 su P5-DEF §4.3)<!-- /ap
 
 **In scena** — Dove: lo strappo — Chi: nessuno
 
-Si legge subito dopo l'ultimo box di `DEF-4`, quello in cui la luce comincia a
-tirare: l'accensione del Rubino e la voce di Moradin stanno là, nelle tre
-battute della Scena 13. Qui c'è solo il filo, e nessuna azione.
+Si legge all'arrivo, in apertura della serata che segue le tre coi pregen
+(da `ARC08-DEF-1` in poi): i giocatori lasciano i sei eroi di
+Hammerfist e tornano nei loro personaggi. L'accensione del Rubino, la voce di
+Moradin, la caduta e le sei gemme stanno in `DEF-4`, Scene 13 e 13-bis. Qui
+c'è solo il filo, e nessuna azione `[CANONE — DM 2026-11-30]`.
 
 > **Read-aloud (Salvatore lead) — lo strappo, il filo.** *Il rosso vi stringe in
 > un filo tirato attraverso mille anni, e non fa male: è una vertigine calda, in
@@ -404,13 +408,15 @@ rende immune agli effetti mentali, e la pagina a tre gemme che il giocatore ha
 in mano lo dice. Il suo primo ordine da portatore della Corona arriva sempre
 col primo gesto della Scena 2, nel giro dei gesti `[CANONE — DM 2026-10-19, giro 4 DEF-5 n. 2]`.
 
-**Il pegno di carne** `[CANONE — DM 2026-11-25, card «pegno di Artemis»]`. All'arrivo
-Artemis, l'unico dei quattro che non è un nano, tira anche **Tempra CD 20**.
-Se la fallisce prende **un livello negativo** fino all'alba successiva, ed è
-**affaticato**; se la supera è solo affaticato. L'alba successiva è la prima
-dopo l'arrivo: i quattro arrivano il Giorno 3 dell'assedio (`ARC08-11`), ed è
-quella del giorno dopo. Tutto quello che si gioca il giorno dell'arrivo,
-Artemis lo gioca col pegno addosso.
+**Il pegno di carne** `[CANONE — DM 2026-11-25, card «pegno di Artemis»; DM
+2026-11-30]`. Artemis, l'unico dei quattro che non è un nano, ha tirato
+**Tempra CD 20** alla partenza, la sera del duello (`DEF-4` Scena 13-bis). Il
+pegno si è segnato sulla sua scheda, rimasta coperta per le tre serate coi
+pregen, e pesa da adesso: è **affaticato** in ogni caso, e se la Tempra è
+fallita ha anche **un livello negativo** fino all'alba successiva. L'alba
+successiva è la prima dopo l'arrivo: i quattro arrivano il Giorno 3
+dell'assedio (`ARC08-11`), ed è quella del giorno dopo. Tutto quello che si
+gioca il giorno dell'arrivo, Artemis lo gioca col pegno addosso.
 
 - *Il livello negativo* `[SRD: Energy Drained]`: −1 ai tiri per colpire, ai
   tiri salvezza, alle prove di abilità e alle prove di caratteristica; 5

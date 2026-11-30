@@ -127,5 +127,26 @@ class TestPromozioniDelCanaleTesting(unittest.TestCase):
         self.assertFalse(self._passo("validate_lingua.py")["avviso"])
 
 
+class TestRifBaseSenzaBase(unittest.TestCase):
+    """ADR-0155, limite 3: in locale BASE non c'è, e `origin/$BASE` diventava `origin/`."""
+
+    def _rif(self, **env):
+        import os
+        import subprocess
+        voce = next(v for v in G.passi() if "eval_componenti.py" in v["run"])
+        # il comando vero è lo stesso del passo, con l'interprete sostituito da printf
+        cmd = voce["run"].replace("python scripts/eval_componenti.py --rispetto-a", "printf '%s' ")
+        e = {k: v for k, v in os.environ.items() if k != "BASE"}
+        e.update(env)
+        r = subprocess.run(["bash", "-eo", "pipefail", "-c", cmd], capture_output=True, text=True, env=e)
+        return r.stdout.strip()
+
+    def test_senza_base_il_ref_e_origin_main(self):
+        self.assertEqual(self._rif(), "origin/main")
+
+    def test_con_base_il_ref_segue_il_ramo(self):
+        self.assertEqual(self._rif(BASE="sviluppo"), "origin/sviluppo")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -17,7 +17,7 @@
 # correzioni di sicurezza, e propone il 14 quando esce. Con `bookworm-slim` non
 # lo faceva, ed era rimasta su oldstable. Ogni sua PR costruisce l'immagine e
 # stampa un PDF di prova in `.github/workflows/dipendenze.yml`.
-FROM debian:13-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2
+FROM debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         chromium \

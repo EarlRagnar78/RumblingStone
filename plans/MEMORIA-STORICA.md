@@ -2924,7 +2924,7 @@ repo scritto con altre parole.
 ### MS-0259 · 2026-11-30 · Il salto del Rubino sostituisce la visione della Corona
 
 - **Data:** 2026-11-30
-- **PR:** —
+- **PR:** #555
 - **ADR:** ADR-0093 ADR-0109 ADR-0146
 - **Temi:** arc07 arc08 salto rubino gemme pregen tempra artemis livello-negativo affaticato dara visione-corona handout-0
 - **Origine:** riga del 2026-11-30 «Il salto del Rubino entra nei master» in `plans/CHANGELOG.md`

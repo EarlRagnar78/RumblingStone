@@ -3882,7 +3882,7 @@ si inginocchia. Il resto non si tocca.*
 di mille anni, e il suo ultimo fuoco si divide in sei gemme. Ogni gemma porta
 a uno dei sei eroi di Hammerfist del 1372 (Borin, Dara, Harbek, Nala,
 Ragnhild, Yrsa): l'essenza di chi la sceglie entra nel corpo di quel nano, e
-ci resta per le tre serate di «Il Piano della Terra & Terros l'Antico», «Il Ritorno e gli Affreschi» e «La Resurrezione di Hella». Il ritorno nei
+ci resta per le tre serate di `ARC08-DEF-1`, `ARC08-DEF-2` e `ARC08-DEF-3`. Il ritorno nei
 corpi dei PG è al Cuore della Montagna («Il Ritorno a Hammerfist», Scena 1). La regia stampabile,
 con le pietre di vetro e i tempi, è il fascicolo `SALTO-DM` della serata.
 
@@ -3911,7 +3911,7 @@ con le pietre di vetro e i tempi, è il fascicolo `SALTO-DM` della serata.
 9. Ognuno riceve la scheda e la carta del nano della sua gemma
    (`ARC08-15`); le schede si girano insieme, e ognuno dice il nome che legge.
 10. Il DM gira le schede delle due gemme rimaste e dice i due nomi. Quei due
-    eroi li muove lui, sullo sfondo («Il Piano della Terra & Terros l'Antico» §0-bis, «Sei eroi, quattro
+    eroi li muove lui, sullo sfondo (`ARC08-DEF-1` §0-bis, «Sei eroi, quattro
     giocatori»). **Se nessuno prende la viola**, Dara la muove il DM come
     guida del gruppo di ricognizione: porta il gruppo sul crinale, ma dove
     andare lo decidono i giocatori.
@@ -4004,7 +4004,7 @@ nell'ordine in cui hanno scelto.
 - **Attivazione gemme**: portale aperto da Topazio+Smeraldo; il **Rubino
   si accende SOLO ORA** e diventa il motore del ritorno al 1372.
 - **Raccordo**: → il salto e le sei gemme (Scena 13-bis), le tre serate coi
-  pregen («Il Piano della Terra & Terros l'Antico», «Il Ritorno e gli Affreschi», «La Resurrezione di Hella»), poi la riemersione al **Cuore
+  pregen (`ARC08-DEF-1`, `ARC08-DEF-2`, `ARC08-DEF-3`), poi la riemersione al **Cuore
   della Montagna**, Giorno 3 dell'assedio del 1372. La **cucitura** è il **«Il Ritorno a Hammerfist»**.
 - ► **Esito**: il **tono del Rubino** dipende da come è finito il duello (§7).
   Corona ora a **3 gemme accese**.

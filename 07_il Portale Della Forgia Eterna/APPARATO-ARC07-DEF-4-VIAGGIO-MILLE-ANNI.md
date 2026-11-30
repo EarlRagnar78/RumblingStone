@@ -148,6 +148,8 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 11 | Presenza | 26 |
 | SCENA 11 | m, pungiglione +10 con veleno Tempra | 17 |
 | SCENA 12 | Volontà | 20 |
+| SCENA 13 | non è un nano, tira Tempra | 20 |
+| SCENA 13 | La Volontà | 15 |
 
 ## L'indice dei read-aloud, in ordine di gioco
 
@@ -189,4 +191,11 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 12 | il torque | Casa di Davide lead | 5 |
 | SCENA 13 | l'incudine, 1 di 3: la profezia compiuta | Casa di Davide lead | 5 |
 | SCENA 13 | l'incudine, 2 di 3: il canto | Salvatore | 7 |
-| SCENA 13 | l'incudine, 3 di 3: la voce | LotR lead | 5 |
+| SCENA 13 | l'incudine, 3 di 3: la voce | LotR lead | 6 |
+| SCENA 13 | la caduta, 1 di 3: la piena | LotR lead | 9 |
+| SCENA 13 | Hammerfist, quella che avete difeso stamattina, cresce come cresce una | — | 7 |
+| SCENA 13 | la caduta, 3 di 3: sei | LotR lead | 8 |
+| SCENA 13 | Per te il viaggio finisce di colpo, Thorik. La tua essenza è attirata | — | 7 |
+| SCENA 13 | Tordek. Tre respiri. Il primo è ancora tuo, nella luce rossa. Il secon | — | 9 |
+| SCENA 13 | il corpo nuovo, Hella come un seme | BG3 lead | 8 |
+| SCENA 13 | il corpo nuovo, Artemis buttato giù | Salvatore lead | 7 |

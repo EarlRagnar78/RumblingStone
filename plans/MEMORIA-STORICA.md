@@ -2920,3 +2920,15 @@ repo scritto con altre parole.
 - **Trovato nel repo:** `08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md` · `08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` · `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md` · `08_La Battaglia Di Hammerfist/ARC08-DEF-1-OMBRA-SULLA-MONTAGNA.md` · `08_La Battaglia Di Hammerfist/ARC08-DEF-2-TRE-GIORNI-DI-SANGUE.md`
 - **Fuori dal repo:** `/mnt/project-files/pregen-arc08/cieco-brina-def1-box-sentiero.md` · `/mnt/project-files/memoria-storica-coda/rendere-epica-la-parte-dei-pregen.md`
 - **Solo qui:** Misure su `ARC08-15`: `validate_prosa` 2 rilievi e `ciclo_prosa segnala` 2 segnalazioni, gli stessi di main (r.33 «Le loro mani», box della litania con parentesi), nessuno nelle schede nuove. Termini ufficiali (ADR-0110): sconosciuti 0. Lezione: prima di una card sui numeri di un pregen si legge la Guida del DM dove la scheda li ricava.
+
+### MS-0259 · 2026-11-30 · Il salto del Rubino sostituisce la visione della Corona
+
+- **Data:** 2026-11-30
+- **PR:** —
+- **ADR:** ADR-0093 ADR-0109 ADR-0146
+- **Temi:** arc07 arc08 salto rubino gemme pregen tempra artemis livello-negativo affaticato dara visione-corona handout-0
+- **Origine:** riga del 2026-11-30 «Il salto del Rubino entra nei master» in `plans/CHANGELOG.md`
+- **Testo:** Fino al 30/11 la serata dei pregen si apriva con il box «la visione della Corona» e le schede si davano con una proposta fissa (Borin a Thorik, Harbek a Hella, Dara a Tordek, Nala ad Artemis). Jfs ha scelto il salto: la luce del Rubino si divide in sei gemme, ogni giocatore ne sceglie una (Thorik per primo, poi l'iniziativa, frasi rilette senza le gemme prese) e l'essenza del suo personaggio entra nel nano di quella gemma per le tre serate di ARC08. La Tempra CD 20 di Artemis si tira alla partenza; affaticato comunque, il livello negativo se fallisce, segnati sulla scheda di Artemis e non sul nano, fino all'alba successiva all'arrivo (la durata è quella del master, la lettura «all'arrivo» è un'inferenza). Se nessuno prende la viola, Dara la muove il DM come guida della ricognizione.
+- **Trovato nel repo:** `07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md` (Scena 13-bis) · `07_il Portale Della Forgia Eterna/ARC07-DEF-5-RITORNO-HAMMERFIST.md` · `08_La Battaglia Di Hammerfist/ARC08-DEF-1-OMBRA-SULLA-MONTAGNA.md` · `08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md` · `08_La Battaglia Di Hammerfist/ARC08-11-PONTE-ARRIVO.md`
+- **Fuori dal repo:** `/mnt/project-files/sessione-2026-11-30/` · `/mnt/project-files/memoria-storica-coda/preparare-la-sessione-del-30-novembre.md`
+- **Solo qui:** Residui lasciati a Jfs perché toccano testo votato o canone: il box dello strappo «Il rosso vi stringe» in `ARC07-DEF-5` racconta ancora il viaggio; in `ARC08-15` la nota sulla Mente Vuota di Thorik parla della visione della Corona e «lo trovano nel finale» anticipa il ritorno; `ARC08-DEF-1` Scena 2 nomina ancora i quattro fissi; domanda INFERRED su Dara guida e prove di gruppo. `misura_ripetizioni_frasi --check` non girato: manca sentence-transformers nel container.

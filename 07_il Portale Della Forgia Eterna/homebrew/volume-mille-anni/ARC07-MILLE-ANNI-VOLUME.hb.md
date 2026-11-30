@@ -3845,7 +3845,8 @@ che si toglie l'elmo nella prima battuta è l'eco di questo gesto.*
 
 **In scena** — Dove: l'incudine — Chi: nessuno
 
-L'accensione si legge in tre battute, di fila, senza fermarsi per i tiri.
+L'accensione si legge in tre battute, di fila, senza fermarsi per i tiri. La
+terza è la chiusa di Moradin, votata alla cieca da Jfs il 25/11; subito dopo viene il salto (Scena 13-bis).
 
 > **Read-aloud — l'incudine, 1 di 3: la profezia compiuta.** *L'orda,
 > senza generale e senza drago a spronarla, si sfalda come sabbia, e
@@ -3861,22 +3862,150 @@ L'accensione si legge in tre battute, di fila, senza fermarsi per i tiri.
 > momento in cui ognuno di voi ha scelto. La pietra li tiene tutti, uno per
 > uno, come si tiene una cosa che servirà.*
 
-> **Read-aloud — l'incudine, 3 di 3: la voce.** *Poi una voce, come
-> una campana che batte una volta sola: «Ben fatto, figli miei. Avete salvato
-> la fortezza come doveva accadere. Avete chiuso il cerchio.» Nessuno ha visto muoversi una bocca:
-> la voce è nei denti, e ci resta. La luce comincia a tirare e vi porta via, verso
-> casa, verso una fortezza che brucia mille anni più in là.*
+> **Read-aloud — l'incudine, 3 di 3: la voce.** *Poi una voce,
+> come una campana che batte una volta sola: «Ben fatto, figli miei. Avete
+> salvato la fortezza come doveva accadere. Avete chiuso il cerchio. Questo
+> ferro l'ho messo io sul fuoco, e stamattina l'avete battuto voi, davanti a
+> tutti. Quello che è battuto non torna minerale. Ora andate: la luce del Rubino non ha finito.» Nessuno ha visto muoversi una bocca. La voce è nei
+> denti, e ci resta.*
 
 ✏️ *I lampi della battuta 2 si adattano a quello che il tavolo ha fatto davvero:
 gli alberi in marcia sono i Treant di Hella, e se non hanno caricato il lampo è
 un'altra scelta sua. Se Zog'tar è uscito vivo dalla tenda, il generale non cade:
 si inginocchia. Il resto non si tocca.*
 
+### SCENA 13-bis — Il salto: la caduta e le sei gemme
+
+**In scena** — Dove: la caduta — Chi: nessuno
+
+ Il Rubino porta i quattro avanti
+di mille anni, e il suo ultimo fuoco si divide in sei gemme. Ogni gemma porta
+a uno dei sei eroi di Hammerfist del 1372 (Borin, Dara, Harbek, Nala,
+Ragnhild, Yrsa): l'essenza di chi la sceglie entra nel corpo di quel nano, e
+ci resta per le tre serate di «Il Piano della Terra & Terros l'Antico», «Il Ritorno e gli Affreschi» e «La Resurrezione di Hella». Il ritorno nei
+corpi dei PG è al Cuore della Montagna («Il Ritorno a Hammerfist», Scena 1). La regia stampabile,
+con le pietre di vetro e i tempi, è il fascicolo `SALTO-DM` della serata.
+
+**La regia, in dieci passi.**
+
+1. Box 1 e 2 della Scena 13.
+2. La chiusa di Moradin (box 3 della Scena 13).
+3. **Il pegno di carne, alla partenza**. Artemis,
+   l'unico che non è un nano, tira **Tempra CD 20**. Se la fallisce prende
+   **un livello negativo**; affaticato lo è **in ogni caso**. Tutti e due si
+   segnano **sulla scheda di Artemis**, che resta coperta, non sul nano che
+   il giocatore muove nelle serate dei pregen. Durano fino all'alba
+   successiva all'arrivo al Cuore della Montagna («Il Ritorno a Hammerfist», Scena 1).
+4. I tre box della caduta, di fila.
+5. Le schede dei PG si girano a faccia in giù; sei pietre di vetro in mezzo
+   al tavolo, una per colore.
+6. **Thorik sceglie per primo**, con tutte e sei le gemme davanti: il Rubino
+   è sulla sua fronte. Gli altri tre tirano l'iniziativa del loro PG e
+   scelgono in quell'ordine (a parità il modificatore più alto, poi si
+   ritira; SRD).
+7. A chi è di turno il DM legge le frasi delle gemme **ancora sul tavolo**,
+   toccando la pietra: sei al primo, cinque al secondo, quattro al terzo, tre
+   al quarto. Non si ritira la mano.
+8. Quando tutti hanno scelto, ognuno sente il suo box del corpo nuovo,
+   nell'ordine di scelta.
+9. Ognuno riceve la scheda e la carta del nano della sua gemma
+   (`ARC08-15`); le schede si girano insieme, e ognuno dice il nome che legge.
+10. Il DM gira le schede delle due gemme rimaste e dice i due nomi. Quei due
+    eroi li muove lui, sullo sfondo («Il Piano della Terra & Terros l'Antico» §0-bis, «Sei eroi, quattro
+    giocatori»). **Se nessuno prende la viola**, Dara la muove il DM come
+    guida del gruppo di ricognizione: porta il gruppo sul crinale, ma dove
+    andare lo decidono i giocatori.
+
+La Volontà CD 15 dello strappo resta all'arrivo («Il Ritorno a Hammerfist», Scena 1). Non si
+dice quante serate dura, che cosa trovano i PG dopo, né chi c'è dietro una
+gemma prima del passo 8.
+
+
+> **Read-aloud — la caduta, 1 di 3: la piena.** *Prima viene il
+> caldo, sulla faccia, come quando si apre la bocca di una fornace. La luce
+> del Rubino riempie il cortile fino ai merli, rossa, e dentro quella luce i
+> piedi non toccano più. Poi la montagna trema dalle radici, e la luce parte.
+> Vi porta con sé come una piena porta i tronchi: gli alberi del bosco si
+> piegano fino a terra al vostro passaggio, le voci dei nani restano
+> indietro, e non c'è niente a cui tenersi. Sotto di voi le stagioni girano
+> come i raggi di una ruota. Un nano posa una pietra, e suo nipote ne posa
+> cento sopra la sua.*
+
+> **Read-aloud — la caduta, 2 di 3: la fortezza che cresce.**
+> *Hammerfist, quella che avete difeso stamattina, cresce come cresce una
+> cosa viva. Mette torri. Perde un bastione e lo rifà più largo; scava, si
+> alza, butta fuori guglie dalla roccia. I cortili si riempiono e si vuotano
+> di gente che ha appena il tempo di invecchiare. La targa di bronzo accanto
+> alla porta, lucida un momento fa, si fa bruna, poi nera, e le lettere non
+> si leggono più. Gli inverni le passano sopra a centinaia, e fanno un rumore
+> solo, lungo, di vento.*
+
+> **Read-aloud — la caduta, 3 di 3: sei.** *Poi la luce del
+> Rubino rallenta, o siete voi. Il suo potere vi ha portati tutti e quattro
+> attraverso tutto questo, e adesso si consuma. Davanti a voi la luce si
+> assottiglia, trema, e si divide. Sei fasci, aperti a ventaglio, a distanza
+> uguale: uno bianco, uno azzurro, uno viola, uno color del rame, uno grigio
+> come il fumo, uno bruno. A guardarli bene, ogni fascio finisce in un punto
+> fermo e duro, che la luce attraversa. Sei gemme. È l'ultimo fuoco del
+> Rubino, spartito in sei, e ognuna brucia per conto suo.*
+
+**Le sei gemme.** Si leggono a chi è di turno, toccando la pietra.
+
+| Gemma | Frase |
+|---|---|
+| bianca | *Fuliggine sulle dita, e l'umido che esce dai muri: una stanza sotto terra, piena di cose scritte che nessuno scende più a leggere. Dopo il buio, la luce del giorno fa male come un rumore.* |
+| azzurra | *Una sala piena che ride, e il caldo di tanta gente vicina. Una delle risate arriva un momento dopo le altre: è di chi, mentre rideva, ascoltava il tavolo accanto.* |
+| viola | *Roccia fredda sotto gli stivali, in cima a una cresta, e vento sugli zigomi. Sotto c'è tutta la valle, lontana e piccola. Due occhi la guardano da ore, e non hanno fretta.* |
+| color rame | *Qualcosa di alto legato alla schiena, da così tanti anni che, senza, la schiena non sa più stare dritta. Dietro, rumore di passi in una fila: sono molti, e tengono il tempo dei tuoi.* |
+| grigia come il fumo | *Ferro caldo e pietra bagnata, sotto un arco. I piedi sono piantati larghi, e stanno bene così. Di qui non è mai passato nessuno che non dovesse.* |
+| bruna | *Polvere sotto le unghie, e odore di lucerne. Ginocchia che sentono la pioggia in anticipo, consumate sempre sulla stessa pietra; si alzano lo stesso, senza appoggiarsi.* |
+
+**Il corpo nuovo.** Ogni box va al giocatore del suo PG, davanti a tutti,
+nell'ordine in cui hanno scelto.
+
+> **Read-aloud — il corpo nuovo, Thorik e l'ascia.**
+> *Per te il viaggio finisce di colpo, Thorik. La tua essenza è attirata
+> verso un altro corpo, e ci arriva come un martello che trova l'incudine:
+> un colpo solo, e sei fermo. La prima cosa che manca è un suono. L'ascia
+> non canta. Non c'è, e la destra, chiusa per abitudine, stringe aria. Poi
+> manca il resto: la Corona sulla fronte, il Peso nel petto. Quello che c'è,
+> invece, è di qualcun altro. Un altro fiato. Un'altra schiena. In bocca, il
+> sapore di una cena che non hai mangiato. Quel corpo ha un nome suo. Qualcuno, lì accanto, lo dice.*
+
+> **Read-aloud — il corpo nuovo, Tordek in tre respiri.**
+> *Tordek. Tre respiri. Il primo è ancora tuo, nella luce rossa. Il secondo non lo è
+> già più: il respiro entra
+> in un petto fatto in un altro modo, dove c'è già un fiato che ha il suo
+> passo. Al terzo sei in piedi su una pietra vera, ma le gambe hanno
+> un'altra misura e il pavimento non è dove l'hai sempre trovato. Barcolli,
+> e per restare in piedi ti appoggi a un muro. La mano contro il muro non è
+> la tua: altre nocche, altri calli, nessun Braciere al polso. Di un corpo
+> solo avevi fatto un attrezzo che conoscevi a occhi chiusi. Questo non lo
+> conosci. È di un altro, è vivo, è caldo, e adesso lo abiti tu.*
+
+> **Read-aloud — il corpo nuovo, Hella come un seme.** *Sei già
+> morta una volta, Hella, e ti sei già svegliata in una carne rifatta. Questo
+> è diverso. Tu scendi piano, come scende un seme, e dove ti fermi c'è già
+> qualcuno: un corpo intero, caldo, che respirava da prima di te. E ci entri, piano. Poi lo stupore, tutto
+> insieme. Lungo le braccia non risponde nessuna radice. Sul petto non pesa
+> la Collana, e accanto alla gamba non c'è Durik. C'è un altro sangue, più
+> svelto. Altre mani. Addosso, l'odore di una vita che non è la tua. Non sei
+> più tu, e sei sveglia.*
+
+> **Read-aloud — il corpo nuovo, Artemis buttato giù.** *Tu
+> non sei di questa pietra, Artemis, e la luce del Rubino se n'è accorta. Gli altri li ha lasciati posare; te la luce tiene un momento di più, ti rigira, e poi ti butta giù di traverso, come si butta un osso. La
+> tua essenza è attirata verso un altro corpo, che non è fatto come il tuo.
+> Il pavimento è troppo vicino. Le spalle sono larghe, le gambe corte e
+> piantate, e ogni passo ha un peso che i tuoi non hanno mai avuto. Sul dito
+> l'Anello non c'è: c'è il dito, nudo, per la prima volta da quando si è
+> legato a te. Qui non hai ali. Hai due mani forti, che non hai mai visto.*
+
 
 - **Attivazione gemme**: portale aperto da Topazio+Smeraldo; il **Rubino
   si accende SOLO ORA** e diventa il motore del ritorno al 1372.
-- **Raccordo**: → riemersione al **Cuore della Montagna**, Giorno 3
-  dell'assedio del 1372. La **cucitura** è il **«Il Ritorno a Hammerfist»**.
+- **Raccordo**: → il salto e le sei gemme (Scena 13-bis), le tre serate coi
+  pregen («Il Piano della Terra & Terros l'Antico», «Il Ritorno e gli Affreschi», «La Resurrezione di Hella»), poi la riemersione al **Cuore
+  della Montagna**, Giorno 3 dell'assedio del 1372. La **cucitura** è il **«Il Ritorno a Hammerfist»**.
 - ► **Esito**: il **tono del Rubino** dipende da come è finito il duello (§7).
   Corona ora a **3 gemme accese**.
 

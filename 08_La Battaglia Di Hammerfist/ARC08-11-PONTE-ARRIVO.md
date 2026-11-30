@@ -99,14 +99,15 @@ P6-INTEGRAZIONE-Completa.md` r.621-753)**:
 ## 3. La regia del passaggio pregen→PG (D6) — momento più delicato dell'arco
 
 Fino a questo istante i giocatori hanno impersonato i **pregen "Eroi di
-Hammerfist"** (Borin, Dara, Harbek Runaforte, Nala). Qui li lasciano e
+Hammerfist"**, quattro dei sei scelti con le gemme. Qui li lasciano e
 riprendono i loro **PG reali** (Rumbling Stones).
 
 ### 3.1 Cosa sanno i PG di ciò che i pregen hanno visto
 
-I giocatori hanno vissuto i tre giorni dentro lo strappo del Rubino, come
-visione della Corona (`ARC08-15-HANDOUTS-GIOCATORE.md`, handout 0)
-`[CANONE — DM 2026-10-21, D4]`.
+I giocatori hanno vissuto i tre giorni nei corpi dei nani delle gemme che
+hanno scelto la sera del duello (`ARC07-DEF-4` Scena 13-bis;
+`ARC08-15-HANDOUTS-GIOCATORE.md`, handout 0) `[CANONE — DM 2026-10-21, D4;
+DM 2026-11-30]`.
 
 I Rumbling Stones **non hanno vissuto** l'assedio — ma **arrivano
 informati**, perché il salto del Rubino porta con sé la memoria della
@@ -139,7 +140,8 @@ Round dell'apparizione):
   volo con le Ali d'Ombra e trasforma l'imbuto delle porte in un
   killbox di *Eldritch Blast*. Arriva col pegno di carne addosso:
   affaticato, e con un livello negativo fino all'alba successiva se ha
-  fallito la Tempra CD 20 (`ARC07-DEF-5`, Scena 1) `[CANONE — DM 2026-11-25, card «pegno di Artemis»]`.
+  fallito la Tempra CD 20, tirata alla partenza (`ARC07-DEF-4` Scena 13-bis;
+  `ARC07-DEF-5`, Scena 1) `[CANONE — DM 2026-11-25, card «pegno di Artemis»; DM 2026-11-30]`.
 - **Hella** (druida, template Ibrido Treant, Collana coi Semi): emerge
   già in forma potenziata, evoca i primi Treant; **Durik** (terzo seme
   della Collana) si materializza al suo fianco — è il suo spotlight

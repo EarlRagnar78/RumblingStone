@@ -15,38 +15,28 @@
 
 ## HANDOUT 0 — Tre giorni dalla parte delle mura
 
-> **Quando darlo**: la settimana prima della Sessione 1, perché i giocatori
-> arrivino sapendo cosa li aspetta, o in apertura della serata, dopo il box
-> dello strappo (`07_il Portale Della Forgia Eterna/ARC07-DEF-5-RITORNO-HAMMERFIST.md`,
-> Scena 1). Le schede 1-4 si danno in apertura, in tutti e due i casi.
-> Il DM ha deciso di giocare il flashback prima del 3B e di presentarlo
-> come una visione della Corona `[CANONE — DM 2026-10-21]`.
-
-**Visione della Corona.**
-
-> *La Corona vi tira attraverso mille anni, e mille anni passano in un
-> respiro. Pochi giorni no: quelli la Corona li trattiene, i giorni in cui
-> Hammerfist si è preparata e ha tenuto le mura senza di voi. Quei giorni
-> li ha visti qualcun altro. Quattro nani, uno a testa: un campione col martello del nonno, un'esploratrice che conta i
-> fuochi del nemico dal crinale, un vecchio sacerdote con la polvere delle
-> rune sotto le unghie, una cantastorie che ascolta dietro le porte.
-> Le loro mani fanno quello che decidete voi, e quello che fanno resta
-> fatto. Quando il filo vi lascia andare, la battaglia è come l'avete
-> lasciata.*
+> **Quando darlo**: in apertura della Sessione 1, dopo che la sera del
+> duello i giocatori hanno scelto le gemme e ricevuto le schede
+> (`07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md`,
+> Scena 13-bis). Fino al 30/11 il flashback era presentato come una visione
+> della Corona `[CANONE — DM 2026-10-21]`; dal 30/11 è il salto del Rubino:
+> l'ultimo fuoco della pietra si divide in sei gemme, e l'essenza di ogni PG
+> entra nel corpo del nano della gemma che ha scelto `[CANONE — DM 2026-11-30]`.
+> Il box della visione non si legge più: i testi della caduta, delle gemme e
+> dei corpi nuovi sono nella Scena 13-bis.
 
 **Al tavolo, in chiaro.**
 
-- Per le prossime serate ognuno gioca uno dei quattro nani, dalla
-  Sessione 1 fino a quando i vostri personaggi arrivano al Cuore della
-  Montagna. Poi si torna a loro.
+- Per le prossime serate ognuno gioca il nano della gemma che ha scelto.
+  Gli altri due eroi di Hammerfist li muove il DM.
 - I vostri personaggi non rischiano niente: non perdono punti ferita,
   incantesimi né oggetti, e non guadagnano PE.
 - Quello che i quattro ottengono, i vostri personaggi lo trovano nel
   finale: chi è ancora vivo, quali difese reggono, quanto sono stanchi i
   comandanti nemici. Quello che i quattro perdono, lo trovano perso.
-- Le schede dei quattro sono gli handout 1-4. Sceglietele fra voi, o
-  lasciate che sia il DM ad assegnarle.
-- Se il tuo eroe muore, per il resto della visione giochi da capitano
+- Le schede e le carte dei sei sono gli handout 1-4b; avete già quella
+  della vostra gemma.
+- Se il tuo eroe muore, per il resto delle serate giochi da capitano
   (libretto, §9, modo C). Nella Sessione 1, dopo la ricognizione, guidi
   nell'avanguardia la squadra di guastatori del caduto, senza gesto.
 - Alla fine della Sessione 1 c'è una battaglia a reparti, col libretto della
@@ -59,12 +49,14 @@
   Sessione 2.
 
 > **Nota DM (non da dare)**
-> - **Dove sta nel tempo.** Fra la Scena 1 e la Scena 2 di `ARC07-DEF-5`.
+> - **Dove sta nel tempo.** Fra il salto della sera del duello (`ARC07-DEF-4`,
+>   Scena 13-bis) e l'arrivo al Cuore della Montagna (`ARC07-DEF-5`, Scena 1)
+>   `[CANONE — DM 2026-11-30]`.
 >   Per il mondo lo strappo dura un istante; per il tavolo dura le tre
 >   serate dei pregen. Il tempo è auto-coerente (`ARC07-DEF-5` §6, «è già
 >   accaduto così»): quello che il tavolo fa con i pregen è quello che è
 >   accaduto, e gli esiti restano aperti finché non si giocano. Si esce
->   alla fine della 3A con la Scena 2 di `ARC07-DEF-5`, poi
+>   alla fine della 3A con le Scene 1 e 2 di `ARC07-DEF-5`, poi
 >   `ARC08-11-PONTE-ARRIVO.md` §3.
 > - **La Mente Vuota di Thorik non blocca la visione**, perché la visione
 >   viene dalla Corona stessa `[CANONE — DM 2026-11-04, P16, dopo la battaglia]`.

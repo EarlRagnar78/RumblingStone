@@ -5,8 +5,8 @@
 > l'orda sa fare e i giocatori non devono sapere sta in un file a parte, solo
 > per il DM (`ARC08-19-SEGRETI-DELL-ORDA.md`).
 > **Dove si usa**: la scaramuccia dell'avanguardia nella Sessione 1 (§13), poi
-> i tre giorni dell'assedio di Hammerfist, giocati con i quattro eroi della
-> visione della Corona (`ARC08-15`, handout 0-4).
+> i tre giorni dell'assedio di Hammerfist, giocati con i quattro eroi scelti
+> con le sei gemme del salto (`ARC07-DEF-4` Scena 13-bis; `ARC08-15`).
 > **Fonte delle regole**: il sistema canonico di `mass_combat_guide_Dm.md`
 > (1d20 + AU contro DU, PFU, morale), con le stesse probabilità, ma con i
 > dadi in mano ai giocatori. Perché e come è stato provato:
@@ -268,8 +268,9 @@ Nella Sessione 1 la battaglia campale c'è solo nell'avanguardia (§13).
   esploratori della Mano Rossa. Nell'avanguardia pesca le carte e decide su
   quale squadra cadono i lupi. Dei segreti dell'orda gli si dà solo la parte
   dell'avanguardia (`ARC08-19` §2).
-- Se a non volere un pregen è chi doveva giocare Dara, Dara passa a un altro
-  giocatore: la ricognizione senza di lei non regge.
+- Se nessuno ha preso la gemma viola, Dara la muove il DM come guida del
+  gruppo di ricognizione: porta il gruppo sul crinale, e dove andare lo
+  decidono i giocatori `[CANONE — DM 2026-11-30]`.
 
 **Soli o insieme.** Due o più eroi possono tenere lo stesso settore: ognuno
 porta i suoi reparti e il suo gesto, e il fronte si allarga di **un** reparto

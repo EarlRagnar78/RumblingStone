@@ -90,8 +90,8 @@ Hammerfist si gioca su **due livelli di personaggi**:
 11. `ARC08-16-CUE-SONORI.md` — i suoni della serata (si legge una
     volta, prima della Sessione 1; sono quattro cue per sessione).
 
-**Cosa stampare per il tavolo**: la **visione della Corona** e i **4 pregen**
-(`ARC08-15`, handout 0 e 1-4), il **libretto della battaglia campale**
+**Cosa stampare per il tavolo**: le **sei schede dei pregen** con le loro carte
+(`ARC08-15`, handout 0 e le schede), scelte con le sei gemme la sera del duello (`ARC07-DEF-4` Scena 13-bis), il **libretto della battaglia campale**
 (`ARC08-18`, una copia per giocatore; `ARC08-19` resta al DM), il **registro perdite** (`ARC08-03`), le **mappe
 master** rilevanti alla sessione.
 

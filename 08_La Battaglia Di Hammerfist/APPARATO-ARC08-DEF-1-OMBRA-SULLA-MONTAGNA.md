@@ -68,7 +68,6 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 
 | Scena | Luogo o momento | Pilastro | Righe |
 |---|---|---|---:|
-| SCENA 1 | la visione della Corona | Tolkien lead | 10 |
 | SCENA 2 | le mura, di notte | Salvatore lead | 5 |
 | SCENA 2 | le mura, all'alba | LotR lead | 7 |
 | SCENA 3 | la Porta Interna | Casa di Davide lead | 6 |

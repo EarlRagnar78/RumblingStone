@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 |---|---|---|---|
 | 2026-11-29 | PIATTAFORMA-DI-SVILUPPO | Il contesto fisso tiene agganci, e le decisioni definitive stanno negli ADR (AD… | 🟡 gate verdi; il lotto 3 resta aperto |
 | 2026-11-29 | PIATTAFORMA-DI-SVILUPPO | Il modello parte dal minimo misurato e il contesto si misura (ADR-0158, card di… | 🟡 stima sullo storico di 89 thread: lettura di cache −2,44 miliardi su 13,84 (18%, compattazione compresa), scrittura −8%; prove degli agenti 127 esecuzioni, p… |
+| 2026-11-27 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Le ultime scelte di ARC-08 dopo la #525, su card e parole di Jfs del 27/11: il… | Contraddizioni di canone fra libretto, master e state.md: 3 → 0; righe provvisorie in DEF-2: 1 → 0; INFERRED aperti 29 → 29; nuova variante «Grimjaw rianimato… |
 | 2026-11-27 | REGOLE-SENZA-OMISSIONI | Nomi degli incantesimi (card di Jfs del 27/11 «Nomi degli incantesimi»):… | ✅ |
 | 2026-11-27 | STATO-E-ORDINE · sette piani fermi | Lotto 0 della revisione settimanale (scelta di Jfs del 27/11, card una per voce… | ✅ 18 voci chiuse con la prova (ARC07 B1, che porta il piano al 100%; TRASVERSALE T8 con l'avviso, T9, P13 di STATO, SVG di ARC-09; BANCHI S0a, S0b, S1, S2, S4,… |
 | 2026-11-27 | TRASVERSALE | T9-bis, i box di rimando T9 seguono i Doni v4-bis (audit settimanale del 27/11… | ✅ contro main `21906369`: file vivi con termini dei Doni v1 4 → 0, col rimando al master P3B archiviato 11 → 7 (4 storici legittimi, 3 residui aperti);… |
@@ -95,12 +96,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-11-27 | PIATTAFORMA-DI-SVILUPPO | Il lavoro fuori da main ha una pagina dal vivo (ADR-0157, domande di Jfs del 27… | 🟡 25 test; pagina del 27/11: 8 filoni, canali 36 stable · 19 testing · 11 unstable, 4 PR senza filone (#543 #537 #519 #459), 3 rami `claude/*` senza posto, 28… |
 | 2026-11-27 | LEVEL-DESIGN-E-INQUADRATURA | D4, igiene IP dei prompt versionati (scelta di Jfs sulla card dell'audit settim… | 🟡 57 righe con opere protette in 12 file → 0 (l'audit ne contava 31, il piano 10 in 7: artisti e compositori non contati); 128 righe aggiunte e 91 tolte; resta… |
 | 2026-11-27 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Le due frasi oscure che il DM aveva segnalato nel cieco A sul ritmo (MS-0231),… | ✅ `cricchetto_prosa --rispetto-a origin/main` 0 peggiorati; `ciclo_prosa misura` 1 → 1 (DEF-1) e 0 → 0 (DEF-2). Non controllate fedeltà NLI e ripetizioni con e… |
-| 2026-11-27 | REGOLE-SENZA-OMISSIONI | Palio: un solo rapimento del fantino a notte (card di Jfs del 27/11 «Si escludo… | ✅ misura_stampa del Palio entro i tetti |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 1 aperte, 325 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 256 voci, l'ultima MS-0256 del 2026-11-29 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 257 voci, l'ultima MS-0257 del 2026-11-27 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

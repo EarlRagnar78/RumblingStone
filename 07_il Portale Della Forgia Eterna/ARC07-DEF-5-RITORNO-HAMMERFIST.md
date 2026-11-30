@@ -388,7 +388,7 @@ della Forgia deserta** <!-- apparato -->(correzione D16 su P5-DEF §4.3)<!-- /ap
 **In scena** — Dove: lo strappo — Chi: nessuno
 
 Si legge all'arrivo, in apertura della serata che segue le tre coi pregen
-(`ARC08-DEF-1`, `ARC08-DEF-2`, `ARC08-DEF-3`): i giocatori lasciano i sei eroi di
+(da `ARC08-DEF-1` in poi): i giocatori lasciano i sei eroi di
 Hammerfist e tornano nei loro personaggi. L'accensione del Rubino, la voce di
 Moradin, la caduta e le sei gemme stanno in `DEF-4`, Scene 13 e 13-bis. Qui
 c'è solo il filo, e nessuna azione `[CANONE — DM 2026-11-30]`.

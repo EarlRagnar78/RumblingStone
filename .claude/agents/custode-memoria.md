@@ -59,7 +59,7 @@ scrivi codice e non scrivi canone di campagna (ADR-0007): quello è di altri.
 6. **La coda è di tutti.** Scrivi solo in coda al file del tuo thread (o a
    quello che `archivia` sceglie); non togli e non riscrivi voci altrui, e non
    svuoti un file di coda.
-7. **Il tetto.** MEMORY.md sta sotto i 12 KB (ADR-0139); sopra i 16 KB la
+7. **Il tetto.** MEMORY.md sta sotto i 6,5 KB (ADR-0159; 12 KB in ADR-0139); sopra i 16 KB la
    piattaforma taglia l'indice e la verifica fallisce. Per stare sotto si
    tolgono righe di cronologia, dopo averle archiviate (regole 2 e 3).
 

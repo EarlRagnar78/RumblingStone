@@ -84,6 +84,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-11-29 | PIATTAFORMA-DI-SVILUPPO | Il contesto fisso tiene agganci, e le decisioni definitive stanno negli ADR (AD… | 🟡 gate verdi; il lotto 3 resta aperto |
 | 2026-11-29 | PIATTAFORMA-DI-SVILUPPO | Il modello parte dal minimo misurato e il contesto si misura (ADR-0158, card di… | 🟡 stima sullo storico di 89 thread: lettura di cache −2,44 miliardi su 13,84 (18%, compattazione compresa), scrittura −8%; prove degli agenti 127 esecuzioni, p… |
 | 2026-11-27 | REGOLE-SENZA-OMISSIONI | Nomi degli incantesimi (card di Jfs del 27/11 «Nomi degli incantesimi»):… | ✅ |
 | 2026-11-27 | STATO-E-ORDINE · sette piani fermi | Lotto 0 della revisione settimanale (scelta di Jfs del 27/11, card una per voce… | ✅ 18 voci chiuse con la prova (ARC07 B1, che porta il piano al 100%; TRASVERSALE T8 con l'avviso, T9, P13 di STATO, SVG di ARC-09; BANCHI S0a, S0b, S1, S2, S4,… |
@@ -95,12 +96,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-11-27 | LEVEL-DESIGN-E-INQUADRATURA | D4, igiene IP dei prompt versionati (scelta di Jfs sulla card dell'audit settim… | 🟡 57 righe con opere protette in 12 file → 0 (l'audit ne contava 31, il piano 10 in 7: artisti e compositori non contati); 128 righe aggiunte e 91 tolte; resta… |
 | 2026-11-27 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Le due frasi oscure che il DM aveva segnalato nel cieco A sul ritmo (MS-0231),… | ✅ `cricchetto_prosa --rispetto-a origin/main` 0 peggiorati; `ciclo_prosa misura` 1 → 1 (DEF-1) e 0 → 0 (DEF-2). Non controllate fedeltà NLI e ripetizioni con e… |
 | 2026-11-27 | REGOLE-SENZA-OMISSIONI | Palio: un solo rapimento del fantino a notte (card di Jfs del 27/11 «Si escludo… | ✅ misura_stampa del Palio entro i tetti |
-| 2026-11-27 | MISURA-AGENTI-E-AUTOMATISMI | M2-bis, emendamento «raccolta settimanale e annotatore cieco» di ADR-0154 (scel… | 🟡 script fatto; la routine del lunedì non lo chiama ancora; il tetto di dieci a settimana non è nel codice; 24/27 sopravvaluta l'accordo; la cecità dell'annota… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 1 aperte, 325 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 255 voci, l'ultima MS-0255 del 2026-11-27 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 256 voci, l'ultima MS-0256 del 2026-11-29 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

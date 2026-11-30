@@ -76,3 +76,14 @@ d'oro e la tabella delle skill valgono per ogni compito. Ridurlo vuol dire
 riscrivere AGENTS.md, che è un'altra decisione. Le regole arrivano al primo
 file letto: una risposta data senza aprire file non le vede, come prima non
 vedeva AGENTS.md. Gli altri agenti non cambiano.
+
+## Aggiunta del 29/11: una sesta regola e un cricchetto
+
+[ADR-0159](ADR-0159-il-contesto-fisso-tiene-agganci-e-le-decisioni-stanno-negli-adr.md)
+aggiunge la regola `rs-contenuti-gioco` (percorsi di campagna, archi e
+bestiario), che prende dal nucleo la tabella della self-check G4 e il «Key DO /
+DON'T». Il nucleo scende da 15.490 a 13.713 caratteri; il master d'arco sale di
+395. Le regole senza `paths:` hanno ora un tetto a cricchetto,
+`regole_claude.py --check-tetto`, con la chiave `regole_fisse_caratteri` di
+`plans/contesto/tetto.json`. La tabella delle cinque regole qui sopra è quella
+del 19/11.

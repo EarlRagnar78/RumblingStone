@@ -7577,6 +7577,21 @@
           "desc": "Con esegui e registra: il modello usato."
         },
         {
+          "name": "--effort",
+          "type": "choice",
+          "required": false,
+          "default": null,
+          "choices": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "repeatable": false,
+          "desc": "Con esegui e registra: l'effort di claude -p; esegui lo scrive in effort.txt, registra nell'esito."
+        },
+        {
           "name": "--cartella-lavoro",
           "type": "path",
           "required": false,
@@ -13176,7 +13191,7 @@
       "path": "scripts/regole_claude.py",
       "category": "G-orchestration-governance",
       "language": "python",
-      "invocation": "python3 scripts/regole_claude.py [--check | --misura]",
+      "invocation": "python3 scripts/regole_claude.py [--check | --misura | --check-tetto | --aggiorna-tetto [--forza]]",
       "summary": "Ricava da AGENTS.md le regole .claude/rules/rs-*.md di Claude Code, ognuna caricata solo con i file a cui serve (ADR-0141).",
       "use_case": "«Ho modificato AGENTS.md: le regole di Claude Code sono ancora allineate?»",
       "stability": "beta",
@@ -13200,6 +13215,33 @@
           "choices": null,
           "repeatable": false,
           "desc": "Caratteri caricati per compito tipo, contro AGENTS.md intero."
+        },
+        {
+          "name": "--check-tetto",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Esce 1 se i caratteri delle regole senza paths: superano il tetto in plans/contesto/tetto.json."
+        },
+        {
+          "name": "--aggiorna-tetto",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Abbassa il tetto delle regole sempre caricate alla misura di oggi."
+        },
+        {
+          "name": "--forza",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Con --aggiorna-tetto permette di alzare il tetto."
         }
       ],
       "inputs": [],
@@ -13214,7 +13256,7 @@
       ],
       "exit_codes": {
         "0": "ok",
-        "1": "regole non allineate (--check)"
+        "1": "regole non allineate (--check) o oltre il tetto (--check-tetto)"
       },
       "determinism": {
         "deterministic": true,

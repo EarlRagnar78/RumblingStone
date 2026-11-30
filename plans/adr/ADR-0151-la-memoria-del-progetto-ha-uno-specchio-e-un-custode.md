@@ -55,7 +55,7 @@ suoi, che nessun hook del repo intercetta.
    più due oppure una sola voce ne contiene almeno il 70%. Una riga con un
    termine riservato o un'email resta solo nello specchio e conta come
    archiviata lì. Esce 1 se una riga non è archiviata o se `MEMORY.md` supera
-   16.384 byte; il tetto di 12 KB, i difetti della coda, un `RISERVATI.txt`
+   16.384 byte; il tetto di 6,5 KB (ADR-0159, era 12 KB), i difetti della coda, un `RISERVATI.txt`
    che manca o è vuoto e i link `[[nome]]` rotti fra le note sono avvisi. Se
    passa, l'istantanea avanza.
 3. **Il rimedio.** `archivia` scrive in coda una voce con le righe tolte,

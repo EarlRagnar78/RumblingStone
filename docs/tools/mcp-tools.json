@@ -3016,6 +3016,17 @@
             "type": "string",
             "description": "Con esegui e registra: il modello usato."
           },
+          "effort": {
+            "type": "string",
+            "description": "Con esegui e registra: l'effort di claude -p; esegui lo scrive in effort.txt, registra nell'esito.",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ]
+          },
           "cartella-lavoro": {
             "type": "string",
             "description": "Con esegui: il git worktree usa e getta dove l'agente lavora (obbligatorio)."
@@ -5209,7 +5220,7 @@
       "name": "regole_claude",
       "description": "«Ho modificato AGENTS.md: le regole di Claude Code sono ancora allineate?»\n\nRicava da AGENTS.md le regole .claude/rules/rs-*.md di Claude Code, ognuna caricata solo con i file a cui serve (ADR-0141).",
       "use_case": "«Ho modificato AGENTS.md: le regole di Claude Code sono ancora allineate?»",
-      "invocation": "python3 scripts/regole_claude.py [--check | --misura]",
+      "invocation": "python3 scripts/regole_claude.py [--check | --misura | --check-tetto | --aggiorna-tetto [--forza]]",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5220,6 +5231,18 @@
           "misura": {
             "type": "boolean",
             "description": "Caratteri caricati per compito tipo, contro AGENTS.md intero."
+          },
+          "check-tetto": {
+            "type": "boolean",
+            "description": "Esce 1 se i caratteri delle regole senza paths: superano il tetto in plans/contesto/tetto.json."
+          },
+          "aggiorna-tetto": {
+            "type": "boolean",
+            "description": "Abbassa il tetto delle regole sempre caricate alla misura di oggi."
+          },
+          "forza": {
+            "type": "boolean",
+            "description": "Con --aggiorna-tetto permette di alzare il tetto."
           }
         },
         "required": [],
@@ -5230,7 +5253,7 @@
       ],
       "exit_codes": {
         "0": "ok",
-        "1": "regole non allineate (--check)"
+        "1": "regole non allineate (--check) o oltre il tetto (--check-tetto)"
       },
       "deterministic": true
     },

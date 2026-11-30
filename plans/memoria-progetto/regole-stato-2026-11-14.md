@@ -29,7 +29,12 @@ Stato del thread delle regole (ADR-0126, regole senza omissioni) al 2026-11-18 0
 - Dopo una modifica fatta con uno script guardare `git diff --stat` prima del push (un replace su stringa vuota ha gonfiato un ADR di 373.000 righe e la CI era verde).
 - Dopo il merge il ramo si riallinea con reset su origin/main e push semplice (il ramo remoto viene cancellato dal merge).
 
-Vedi [[regole-senza-omissioni]], [[equipaggiamento-standard-codex]], [[regole-lotti-archivio-1]], [[regole-lotti-archivio-2]].
+Vedi [[regole-senza-omissioni]], [[equipaggiamento-standard-codex]]. Le note regole-lotti-archivio-1 e -2 (PR #397-#414, tutte su main con voce MS) sono state tolte il 29/11: originali redatti in `plans/memoria-progetto/archivio/`; le lezioni ancora utili sono qui sotto.
+- Il push forzato sul ramo è negato: si riallinea con un commit di unione.
+- `misura_stampa --tutti --check` dopo ogni riga cambiata in ARC07-DEF-4 (una riga più lunga ha spezzato la scheda di Balvar).
+- `sistemi/pf1e/dati/creature.toml` è generato dal PRD: i dati scritti a mano vanno in un file a parte.
+- Il controllo cerca i nomi dei talenti in tutto il testo: le note non nominano il talento tolto. I tagli di testo spettano a Jfs anche quando servono a un cancello: card prima.
+- Per misurare main con un banco nuovo: stash a suite ferma, copiare il banco, rilanciare, ripristinare. `muta_tattiche.py` dura circa 4 minuti: in background.
 - Da guardare (segnalato dal thread del volume il 19/11, #478 su main 2ebb687c, MS-0188): verifica_scheda conta una sola perla del potere per grado a Therysol.
 - 19/11 revisione storica su dnd.arkalseif.info: #498 unita il 19/11 (main 2af972cd, MS-0207), ventidue card applicate, Tempestas GS 15 anche in state.yaml/state.md (flusso nel playbook §4.3-bis), 34 → 2 violazioni. Registro in /mnt/project-files/revisione-arkalseif-2026-11-19/. Fulmine e chierica di Lolth chiusi su card.
 - 20/11 lotto «razze coi dadi vita razziali» (sì di Jfs 14:37): parte abilità fatta su ramo locale `lavoro/razze-dv` (commit 4f6c2e1f su main 696448ac; patch in /mnt/project-files/regole-razze-dv-2026-11-20/), più 7587e171 (verifica caratteristiche_dalla_fonte contro il .pcg; Bothor For 18 per card del 20/11), patch 0001-0002, da portare sul ramo del thread dopo il merge di #509: [razze_dv] in gradi.toml (31 creature), banco muta_abilita +1 su due casi, 0 violazioni nuove. Caratteristiche razziali: misura in /mnt/project-files/regole-razze-dv-2026-11-20/ (serie DMG 49/64 scarti, non è una regola), scelta di Jfs: contro il .pcg (fatto). Card aperta: dove bocciare chi non rientra in serie DMG o acquisto a punti (21 su 64; consigliata: solo i generici di mostri/).

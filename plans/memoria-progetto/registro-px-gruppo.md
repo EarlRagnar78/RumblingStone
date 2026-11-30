@@ -10,7 +10,7 @@ Il registro PX vero è `00_Red Hand Of Doom/CalcoloPuntiEperienza-current.ods` (
 
 Dopo: solo sessione 4 del 25/09 sul ramo di gruppo, 2.500 a testa a tutti e quattro. `update_xp.py`/xp-ledger non esistono su main.
 
-Conto del 2026-11-05: con i PX scritti nei master ARC-07 i tre PG vivi superano già il 14° (anche nel minimo); Hella 21-50% verso il 14°, passa solo a fine DEF-5 nel conto minimo. Domande D1-D14 in /mnt/project-files/px-arc07-2026-11-05/PX-ARC07-DOMANDE.md; card al DM sul limite di un livello (consigliato: 14° al primo riposo, stop a 104.999). Serve per chiudere la riga del 14° in DEF-4 r. 3825. → [[p16-marcature-inferred]]
+Conto del 2026-11-05: con i PX scritti nei master ARC-07 i tre PG vivi superano già il 14° (anche nel minimo); Hella 21-50% verso il 14°, passa solo a fine DEF-5 nel conto minimo. Domande D1-D14 in /mnt/project-files/px-arc07-2026-11-05/PX-ARC07-DOMANDE.md; card al DM sul limite di un livello (consigliato: 14° al primo riposo, stop a 104.999). Serve per chiudere la riga del 14° in DEF-4 r. 3825. → [[standard-marcature-inferred]]
 
 Mappa righe foglio (2026-11-05): 74-96 = Cittadella/Tomba (archi 03-04: cavalieri, retriever, palude, beholder, torrette, xorn, rinascita/cerebromorfosi), 97 = ARC-05 gemma, 98 = ARC-06 Corona (vuota). Riga 41 CD 14 = cubo gelatinoso nella torre dei funghi, non la cerebromorfosi. Nota «Duergar Ambush sul ponte» in r.100 col. I, fuori tabella. Risposte DM: Tordek 500 PX mai versati (chiusa); foglio + copia in testo; Hella 0 PX da morta fino al rito.
 Fuoco (DM 2026-11-05): Therysol liberata dalle salamandre condivide i PX, divisione per 4; giocati corridoio ricalibrato + Piramide = 7.700 a testa (Thorik, Tordek, Artemis).

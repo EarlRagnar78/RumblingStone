@@ -1,19 +1,21 @@
 ---
 name: standard-marcature-inferred
-description: Thread 2026-11-07 standard unico marcature INFERRED/CANONE: misura sulla storia git (18% delle ipotesi cambiate dal DM), 8 schede a Jfs
+description: Marcature INFERRED e CANONE (ADR-0109) e regola della versione più forte; fonde p16-marcature-inferred e scelte-inferred-versione-piu-forte (29/11)
 metadata:
   type: project
-  modified: 2026-11-07T07:47:24.442Z
 ---
 
-Thread «Standardizzare marcatura INFERRED e skill vincolate» (2026-11-07). Proposta in /mnt/project-files/marcature-inferred-2026-11-07/PROPOSTA-STANDARD-MARCATURE.md, script misura_transizioni.py accanto.
+Nota fusa il 29/11/2026 (thread «Ridurre consumo token cache»): qui confluiscono p16-marcature-inferred e scelte-inferred-versione-piu-forte. Originali redatti in `plans/memoria-progetto/archivio/`.
 
-Misura su git log -p (462 commit): 171 righe uniche INFERRED→CANONE, 141 (82%) confermate identiche, 30 (18%) cambiate, 16 (9%) con un numero cambiato (es. quota piana ARC-07 870→520 m). 61 marche tolte senza marca nella riga: campione 10/10 = volumi .hb.md o commit «scelte del DM» con file DECISIONI (tracciate fuori riga). 86% delle marche (761/883) senza domanda. Forme: 4 di INFERRED, 5 di canone (ACCEPTED di ADR-0091, «decisione DM», CANONE senza data). Regola scritta in 6 posti diversi. Ratchet inventory_inferred in CI è continue-on-error.
+**Standard (ADR-0109, PR #314, novembre 2026).** Forma `[INFERRED — domanda; base: …]`, canone unico `[CANONE — DM data, codice]`, guida unica docs/reference/GUIDA-MARCATURE.md, blocco «Vincoli sui fatti» in 10 skill, `scripts/controlla_marche.py --base`, contatore `scripts/inventory_inferred.py --check` (baseline docs/audit/inferred-baseline.json; righe di regola, skill, template = «meta»). Il numero da usare è quello dello strumento, mai un grep sul marcatore nudo. Misura che lo ha motivato: sulla storia git il 18% delle ipotesi è stato cambiato dal DM, il 9% con un numero diverso.
 
-Scelte Jfs: scheda 1 = A, scheda 2 = A, scheda 3 = A, scheda 4 = A, scheda 5 = A, scheda 6 = A, scheda 7 = B (prova A/B grande: 30 consegne × 2 versioni, ~60 agenti, autorizzata da Jfs) (2026-11-07). Proposta (★ = A in tutte le 8 card): `[INFERRED — domanda; base: …]`, canone unico `[CANONE — DM data, codice]`, guida unica docs/guides/GUIDA-MARCATURE.md richiamata, cancelli non bloccanti 2 settimane poi bloccanti, blocco vincoli in ~10 skill di contenuto, 25 righe P16 → meta, prova A/B 10×2 agenti, niente grado di fiducia (LLM non calibrati). Partire solo dopo il merge della PR #313 (thread P16 tocca inventory_inferred.py e baseline). ADR da prenotare all'avvio.
+**Regola della versione più forte (Jfs, 18/10 e 9/11).** Fra più versioni la proposta consigliata è la più potente e terrificante, ma calcolata e legale: fonti nell'ordine D&D 3.5 completo (anche manuali non SRD), PF1e, SRD; quello che esce dall'SRD si segna nel file. Un numero più alto da una fonte esterna entra solo se si ricostruisce da una scheda legale, altrimenti si scarta col conto scritto. Se la versione forte rompe un prerequisito, si aggiunge il prerequisito invece di togliere il talento. Vedi [[feedback-numeri-piu-forti-calcolati]].
 
-[riga riservata · sha256:520f6eb7]
+**How to apply:**
+- I dubbi vanno in card con la consigliata, parole semplici e senza sigle; si chiude solo ciò che è fatto, risolto o superato, con la prova, mai in blocco ([[decisioni-superate-regressione]], [[card-solo-se-risolte]]).
+- Il ratchet conta anche le citazioni nella prosa: quando se ne parla scrivere «marcatori INFERRED» senza parentesi.
+- In un master stampato niente marca INFERRED né data in chiaro: la scelta si scrive come canone, la domanda aperta va nella voce MS ([[regole-lotto-caratteristiche-2026-11-25]]).
+- I volumi .hb.md si rigenerano dai manifest, mai a mano. Dopo un edit al Bestiario: `impronta_creature.py --scrivi`.
+- Caratteristiche dei PG solo dalle schede del DM (foto della carta in /mnt/project-files/schede-pg-2026-11-05/).
 
-Avanzamento 2026-11-07: PR #314 (bozza, ramo claude/project-thread-ldjnwk, CI verde su 258a9ca) con ADR-0109, GUIDA-MARCATURE, blocco «Vincoli sui fatti» in 10 skill, test_vincoli_delle_skill. Prova A/B lanciata come workflow (consegne in plans/esperimenti/marcature-2026-11-07/consegne.json; worktree scratchpad ab/w7=main, ab/w3=nuova; risposte in ab/out/Cnn-p|q.md, p=vecchia per indici pari). Jfs (via coordinatore) chiede anche vincoli su termini/regole ufficiali 3.5 e PF1e: 4 card aperte (fonti, tabella it→SRD, passata sui moduli, dove). Difetto trovato: riscontro_srd.py `regola "Improved Trip"` non trova la voce 3.5 per il suffisso «<small>[General]</small>» nei titoli di feats.md.
-
-2026-11-07 dopo la #313: sulla #314 anche contatore (meta = skill, templates, README, fixture, AGENTS.md, GUIDA-MARCATURE, schema `<domanda>`; forma nuova/vecchia/nuda), P16 25→0 e baseline 0, migrazione ACCEPTED→CANONE (138 righe, commit a sé, migra_marche.py), `scripts/controlla_marche.py --base` (2 cancelli non bloccanti in CI, testing). Residuo: rethmar.py «needs DM confirmation» nella pianta stampata. Resta la card sugli statblock potenziati.
+**Storia.** P16 (lotti per arco ARC-08, ARC-07, ARC-09, campagna, PG, Bestiario, PR #310-#314, 4-7/11) ha portato le marcature aperte da 240 a 0 su main; dopo, nuove marcature aperte sono nate col lavoro sui pregen (vedi [[pregen-ciechi-arc08]]).

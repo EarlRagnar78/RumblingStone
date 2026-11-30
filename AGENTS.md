@@ -125,16 +125,7 @@ Perché esistono: [ADR-0056](plans/adr/ADR-0056-una-norma-senza-misura-non-esist
    domanda. Dove la domanda è misurabile, la risposta è un **comando**, non
    un'impressione.
 
-   | Domanda della self-check | Come si risponde |
-   |---|---|
-   | 1 · Quale pilastro guida la scena? *(se «tutti» → riscrivi)* | `misura_craft` → `PILASTRO dichiarato (lead/support)` |
-   | 2 · Almeno un PG agisce, sceglie o riceve un'eco? | `--spotlight` (indicatore) |
-   | 3 · Ho scritto o fatto riemergere un'eco? | congegno `eco / conseguenze a distanza` |
-   | 4 · Sopravvive senza i numeri di serie — niente nomi presi in prestito? | **giudizio**, nessuna misura |
-   | 5 · Ogni PNG nominato ha un *Want* che non riguarda i PG? | congegno `grigio politico` |
-   | 6 · La rete d'indizi è ridondante, e la risposta sbagliata porta comunque da qualche parte? | congegni `nodo d'indizio` + `modi di fallimento` |
-   | 7 · **Qualche box è oltre il tetto?** *(→ taglia; vince il tetto)* | `misura_craft --box`, colonna `>12 righe` |
-   | 8 · Ho corretto ciò che la misura segnala, e rimisurato? Su un file che c'era già, il DM approva le modifiche una per una? | `ciclo_prosa.py segnala` (o `lotto`) → `misura` a ogni giro → `revisione` → `applica [--auto]` ([ADR-0077](plans/adr/ADR-0077-revisione-a-due-giri.md)) |
+   La tabella delle otto domande è sotto «La self-check della prosa (G4)» ed entra coi file di gioco.
 
 5. **`G5` · Prima di caricare, applica l'algoritmo a cinque domande di
    [`skills/ORCHESTRAZIONE.md`](skills/ORCHESTRAZIONE.md)**: canone (L0, sempre),
@@ -156,6 +147,19 @@ Perché esistono: [ADR-0056](plans/adr/ADR-0056-una-norma-senza-misura-non-esist
    `plans/contenuti-nei-rami.json`; (4) da che numero parto? `misura_craft` sui
    bersagli veri, non su un campione. `fase1.py --check` **esce 1** se stai per
    modificare un archivio che il repo dichiara tale.
+
+### La self-check della prosa (G4)
+
+   | Domanda della self-check | Come si risponde |
+   |---|---|
+   | 1 · Quale pilastro guida la scena? *(se «tutti» → riscrivi)* | `misura_craft` → `PILASTRO dichiarato (lead/support)` |
+   | 2 · Almeno un PG agisce, sceglie o riceve un'eco? | `--spotlight` (indicatore) |
+   | 3 · Ho scritto o fatto riemergere un'eco? | congegno `eco / conseguenze a distanza` |
+   | 4 · Sopravvive senza i numeri di serie — niente nomi presi in prestito? | **giudizio**, nessuna misura |
+   | 5 · Ogni PNG nominato ha un *Want* che non riguarda i PG? | congegno `grigio politico` |
+   | 6 · La rete d'indizi è ridondante, e la risposta sbagliata porta comunque da qualche parte? | congegni `nodo d'indizio` + `modi di fallimento` |
+   | 7 · **Qualche box è oltre il tetto?** *(→ taglia; vince il tetto)* | `misura_craft --box`, colonna `>12 righe` |
+   | 8 · Ho corretto ciò che la misura segnala, e rimisurato? Su un file che c'era già, il DM approva le modifiche una per una? | `ciclo_prosa.py segnala` (o `lotto`) → `misura` a ogni giro → `revisione` → `applica [--auto]` ([ADR-0077](plans/adr/ADR-0077-revisione-a-due-giri.md)) |
 
 ### Cosa carico, in base a cosa sto per fare
 

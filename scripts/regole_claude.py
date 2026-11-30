@@ -15,11 +15,18 @@ Uso:
   python3 scripts/regole_claude.py            # scrive .claude/rules/
   python3 scripts/regole_claude.py --check    # esce 1 se le regole non sono allineate
   python3 scripts/regole_claude.py --misura   # caratteri caricati per compito tipo
+  python3 scripts/regole_claude.py --check-tetto     # esce 1 se le regole sempre caricate superano il tetto
+  python3 scripts/regole_claude.py --aggiorna-tetto  # abbassa il tetto (alzarlo: con --forza)
+
+Il tetto è la chiave `regole_fisse_caratteri` di plans/contesto/tetto.json, lo
+stesso file di misura_contesto.py: conta i caratteri delle regole senza `paths:`,
+che entrano a ogni compito. Un cricchetto: scende, non risale senza --forza.
 """
 from __future__ import annotations
 
 import argparse
 import fnmatch
+import json
 import re
 import sys
 from pathlib import Path
@@ -28,6 +35,8 @@ ROOT = Path(__file__).resolve().parent.parent
 AGENTS = ROOT / "AGENTS.md"
 DEST = ROOT / ".claude" / "rules"
 PREFISSO = "rs-"
+TETTO = ROOT / "plans" / "contesto" / "tetto.json"
+CHIAVE_TETTO = "regole_fisse_caratteri"
 
 CONTENUTI = ["0[0-9]_*/**", "10-stand-alone/**", "campaign/**", "Bestiario/**", "PG/**"]
 SKILL = ["skills/**", "scripts/build-skills.sh", "scripts/sync-skills.sh",
@@ -42,8 +51,8 @@ SEZIONI: list[tuple[str, list[str] | None, list[str]]] = [
         "", "## What This Repo Contains", "## Skills",
         "### 🥇 REGOLA D'ORO DELLA PROSA — una skill non è il suo `SKILL.md`",
         "### Cosa carico, in base a cosa sto per fare", "### Quando un agente risponde",
-        "## For AI Agents: Key DO / DON'T",
     ]),
+    ("contenuti-gioco", CONTENUTI, ["### La self-check della prosa (G4)", "## For AI Agents: Key DO / DON'T"]),
     ("inventario-skill", SKILL, ["### Inventario completo"]),
     ("campagna", CONTENUTI, ["## Campaign-Specific Conventions", "## Rules Adjudication Policy"]),
     ("strumenti-esterni", CONFIG, ["## Strumenti esterni: server MCP e skill dei plugin"]),
@@ -111,13 +120,50 @@ def carica(file: str) -> list[str]:
     return caricate
 
 
+def caratteri_fissi(nuove: dict[str, str]) -> int:
+    """Caratteri delle regole senza `paths:`: entrano a ogni compito."""
+    return sum(len(c) for c in nuove.values() if not c.startswith("---\npaths:"))
+
+
+def oltre_il_tetto(misura: int, tetto: dict) -> bool:
+    return CHIAVE_TETTO in tetto and misura > tetto[CHIAVE_TETTO]
+
+
+def nuovo_tetto(misura: int, tetto: dict, forza: bool) -> dict:
+    """Il tetto con la chiave aggiornata: scende, sale solo con `forza`; le altre chiavi restano."""
+    vecchio = tetto.get(CHIAVE_TETTO)
+    valore = misura if vecchio is None or forza or misura < vecchio else vecchio
+    return {**tetto, CHIAVE_TETTO: valore}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--check", action="store_true", help="esce 1 se .claude/rules/ non è allineata")
     ap.add_argument("--misura", action="store_true", help="caratteri caricati per compito tipo")
+    ap.add_argument("--check-tetto", action="store_true",
+                    help="esce 1 se i caratteri delle regole senza paths superano il tetto")
+    ap.add_argument("--aggiorna-tetto", action="store_true", help="abbassa il tetto")
+    ap.add_argument("--forza", action="store_true", help="con --aggiorna-tetto, permette di alzarlo")
+    ap.add_argument("--tetto-file", type=Path, default=TETTO, help=argparse.SUPPRESS)
     a = ap.parse_args()
     testo = AGENTS.read_text(encoding="utf-8")
     nuove = regole(testo)
+    if a.check_tetto or a.aggiorna_tetto:
+        misura = caratteri_fissi(nuove)
+        tetto = json.loads(a.tetto_file.read_text(encoding="utf-8")) if a.tetto_file.is_file() else {}
+        if a.aggiorna_tetto:
+            a.tetto_file.parent.mkdir(parents=True, exist_ok=True)
+            nuovo = nuovo_tetto(misura, tetto, a.forza)
+            a.tetto_file.write_text(json.dumps(nuovo, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            print(f"regole_claude: tetto delle regole sempre caricate {nuovo[CHIAVE_TETTO]} (misura {misura})")
+            return 0
+        if oltre_il_tetto(misura, tetto):
+            print(f"✗ regole_claude: le regole senza paths sono {misura} caratteri, il tetto {tetto[CHIAVE_TETTO]}\n"
+                  "  sposta la sezione che non serve a ogni compito sotto un paths: (SEZIONI), poi --aggiorna-tetto",
+                  file=sys.stderr)
+            return 1
+        print(f"✓ regole_claude: regole sempre caricate {misura} caratteri, tetto {tetto.get(CHIAVE_TETTO, '—')}")
+        return 0
     if a.misura:
         tot = len(testo)
         print(f"AGENTS.md intero: {tot} caratteri")

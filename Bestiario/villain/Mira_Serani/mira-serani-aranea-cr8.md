@@ -55,13 +55,13 @@ Rifl +7, Vol +9** (Ferrea Volontà).
 **Incantesimi noti** (Stregone 6 sommato all'innato dell'aranea, che lancia come uno stregone di 3° livello: **LI 9**, conosciuti e al giorno da stregone 9 (era la scelta lasciata al DM fra LI 6 e LI 9: vince la più forte, canone del DM 2026-10-18); al giorno 6/7/7/7/4 con Car 16):
 - **4° (CD 17)**: *invisibilità superiore*, *porta dimensionale*
 - **3° (CD 16)**: *suggestione*, *dissolvi magie*, *sfera di invisibilità*
-- **2° (CD 15)**: *immagine speculare*, *invisibilità*, *polvere scintillante*, *ragnatela*
-- **1° (CD 14)**: *armatura magica*, *charme sulla persona*, *immagine silente*, *dardo incantato*, *camuffare se stesso*
+- **2° (CD 15)**: *immagine speculare*, *invisibilità*, *polvere luccicante*, *ragnatela*
+- **1° (CD 14)**: *armatura magica*, *charme su persone*, *immagine silenziosa*, *dardo incantato*, *camuffare se stesso*
 - **0 (CD 13)**: *individuazione del magico*, *messaggio*, *mano magica*, *prestidigitazione*, *raggio di gelo*, *lettura del magico*, *luci danzanti*, *resistenza*
 
 **Tattiche**
 - *Prima del combattimento*: entra pre-buffata (armatura magica, immagine speculare).
-- *Durante il combattimento*: usa *charme*/*suggestione* per seminare zizzania; *polvere scintillante* contro i
+- *Durante il combattimento*: usa *charme*/*suggestione* per seminare zizzania; *polvere luccicante* contro i
   furtivi; morde e avvelena un bersaglio isolato.
 - *Morale*: **fugge (invisibilità superiore, porta dimensionale o mutare
   forma) appena la situazione si mette male** — è una spia, non un boss.

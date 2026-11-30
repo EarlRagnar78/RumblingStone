@@ -37,11 +37,11 @@ Medium humanoid (dwarf), Cleric 11 di Abbathor (domini Inganno/Male), LE.
 
 **Attacco** Vel 6 m · **Mischia** morning star +1 +12/+7 (1d8+4) · **Incantesimi da chierico** (LI 11°, 12° per quelli del Male; CD 14 + livello; D = dominio):
 - 6° (1+D) — *ferire*; *fuorviare* (D)
-- 5° (2+D) — *colpo infuocato, uccidere i vivi*; *visione del vero* (D)
+- 5° (2+D) — *colpo infuocato, distruggere viventi*; *visione del vero* (D)
 - 4° (4+D) — *potere divino, libertà di movimento, infondere capacità magiche, interdizione alla morte*; *veleno* (D)
 - 3° (5+D) — *dissolvi magie, epurare invisibilità, cerchio magico contro il bene, scagliare maledizione, preghiera*; *animare morti* (D)
-- 2° (5+D) — *blocca persone, silenzio, forza del toro, arma spirituale, dissacrare*; *celare allineamento* (D)
-- 1° (6+D) — *scudo della fede, favore divino, comando, protezione dal bene, benedizione, causare paura*; *camuffare sé stesso* (D)
+- 2° (5+D) — *blocca persone, silenzio, forza del toro, arma spirituale, dissacrare*; *allineamento imperscrutabile* (D)
+- 1° (6+D) — *scudo della fede, favore divino, comando, protezione dal bene, benedizione, incuti paura*; *camuffare sé stesso* (D)
 - 0 (6) — *individuazione del magico, lettura del magico, resistenza, guida, luce, creare acqua*
 
 **Tattiche** Le dà l'incontro epico della scala di ossa, nell'arco 02 (il testo dell'incontro coi duergar di Abbathor, «Tactical Overview», dove il chierico è «the evil cleric»): *Prima del combattimento* in «Initial Setup» (*benedizione*, *scudo della fede* e *protezione dal bene* su di sé e sugli alleati), *Durante il combattimento* in «Combat Tactics» (*blocca persone*, *scagliare maledizione* e *comando superiore* da pergamena, cure agli alleati), l'escalation quando il gruppo prende il sopravvento in «Mid-Combat Adjustments» (*ferire* e *colpo infuocato*). Incantesimi Rapidi gli dà un secondo incantesimo per round: *favore divino* o *scudo della fede* rapidi in uno slot di 5°.

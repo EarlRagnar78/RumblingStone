@@ -21,4 +21,4 @@ Per le tabelle dei termini (ADR-0110, ramo `regole-ufficiali`, scripts/lessico_i
 - PDF di Jfs (2026-11-07): prontuario abilità (35/35 concordi) e condizioni (Blown Away = Portato via).
 - miniaturefantasy.com: liste 3.5 italiane, alcune pagine sono regole della casa: usare solo i nomi. dandwiki «Pianura dei Draghi» è homebrew.
 
-Vedi [[standard-marcature-inferred]], [[ricerca-web-senza-firecrawl]].
+Vedi [[standard-marcature-inferred]], [[rete-e-fonti-web]].

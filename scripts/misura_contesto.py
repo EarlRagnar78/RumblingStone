@@ -214,6 +214,9 @@ def confronta(dati: dict, tetto: dict) -> list[str]:
     return oltre
 
 
+CHIAVI_SUE = {"_cos_e", "claude", "data", "totale", "categorie"}
+
+
 def nuovo_tetto(dati: dict, tetto: dict, forza: bool) -> dict:
     def scegli(vecchio: int | None, nuovo: int) -> int:
         return nuovo if vecchio is None or forza or nuovo < vecchio else vecchio
@@ -225,6 +228,7 @@ def nuovo_tetto(dati: dict, tetto: dict, forza: bool) -> dict:
         "data": date.today().isoformat(),
         "totale": scegli(tetto.get("totale"), dati["totale"]),
         "categorie": categorie,
+        **{k: v for k, v in tetto.items() if k not in CHIAVI_SUE},
     }
 
 

@@ -3016,6 +3016,17 @@
             "type": "string",
             "description": "Con esegui e registra: il modello usato."
           },
+          "effort": {
+            "type": "string",
+            "description": "Con esegui e registra: l'effort di claude -p; esegui lo scrive in effort.txt, registra nell'esito.",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ]
+          },
           "cartella-lavoro": {
             "type": "string",
             "description": "Con esegui: il git worktree usa e getta dove l'agente lavora (obbligatorio)."
@@ -3987,6 +3998,48 @@
         "0": "ok",
         "1": "eco mancante o incompleta (con --check)",
         "2": "errore d'uso"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "eval_componenti",
+      "description": "«Le misure di tutti i componenti sono ancora al loro tetto, e nessuno l'ha abbassato a mano?»\n\nLotto E1 (scelta di Jfs del 2026-11-27): il runner unico delle misure dei componenti sul registro plans/eval/componenti.json, sul modello del registro dei task di lm-eval-harness e OpenAI evals. Ogni voce dichiara componente, set, comando (argv senza shell), metriche (percorso nel JSON d'uscita e verso), tetto e canale di ADR-0099; il tetto che il set scrive già si punta con dal_set e non si copia. Esegue ogni voce, confronta interi e frazioni «a/b» esatte con fractions.Fraction e stampa la tabella componente, metrica, valore, tetto, esito. Cricchetto: un tetto peggiorato rispetto a REF (default origin/main, se esiste) esce 1, salvo la riga di rimessa di raccogli_casi_agenti.py applica nella nota del tetto. Prime voci: instradamento_agenti (giusti, indulgenti, macro-F1 sul test) e instradamento_skill (omissioni, violazioni, conflitti L1). Solo stdlib: scikit-learn lo importa il componente, nel suo processo.",
+      "use_case": "«Le misure di tutti i componenti sono ancora al loro tetto, e nessuno l'ha abbassato a mano?»",
+      "invocation": "python3 scripts/eval_componenti.py [--json] [--solo ID] [--check-registro] [--rispetto-a REF]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "json": {
+            "type": "boolean",
+            "description": "Il rapporto macchina."
+          },
+          "solo": {
+            "type": "string",
+            "description": "Esegue una voce sola, per id."
+          },
+          "check-registro": {
+            "type": "boolean",
+            "description": "Valida la forma del registro (campi, canali, file, tetti) senza eseguire niente."
+          },
+          "rispetto-a": {
+            "type": "string",
+            "description": "Il ref git dei tetti di confronto per il cricchetto; se non esiste il controllo si salta."
+          },
+          "registro": {
+            "type": "string",
+            "description": "Il registro delle voci."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "stdout"
+      ],
+      "exit_codes": {
+        "0": "tutte le metriche al tetto o sopra, nessun tetto peggiorato",
+        "1": "una metrica sotto il tetto, o un tetto peggiorato rispetto a REF",
+        "2": "comando fallito, uscita non JSON o senza il percorso, voce o registro malformati"
       },
       "deterministic": true
     },
@@ -5167,7 +5220,7 @@
       "name": "regole_claude",
       "description": "«Ho modificato AGENTS.md: le regole di Claude Code sono ancora allineate?»\n\nRicava da AGENTS.md le regole .claude/rules/rs-*.md di Claude Code, ognuna caricata solo con i file a cui serve (ADR-0141).",
       "use_case": "«Ho modificato AGENTS.md: le regole di Claude Code sono ancora allineate?»",
-      "invocation": "python3 scripts/regole_claude.py [--check | --misura]",
+      "invocation": "python3 scripts/regole_claude.py [--check | --misura | --check-tetto | --aggiorna-tetto [--forza]]",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5178,6 +5231,18 @@
           "misura": {
             "type": "boolean",
             "description": "Caratteri caricati per compito tipo, contro AGENTS.md intero."
+          },
+          "check-tetto": {
+            "type": "boolean",
+            "description": "Esce 1 se i caratteri delle regole senza paths: superano il tetto in plans/contesto/tetto.json."
+          },
+          "aggiorna-tetto": {
+            "type": "boolean",
+            "description": "Abbassa il tetto delle regole sempre caricate alla misura di oggi."
+          },
+          "forza": {
+            "type": "boolean",
+            "description": "Con --aggiorna-tetto permette di alzare il tetto."
           }
         },
         "required": [],
@@ -5188,7 +5253,7 @@
       ],
       "exit_codes": {
         "0": "ok",
-        "1": "regole non allineate (--check)"
+        "1": "regole non allineate (--check) o oltre il tetto (--check-tetto)"
       },
       "deterministic": true
     },

@@ -649,8 +649,8 @@ contrapposte le tira il DM, o il giocatore dell'orda se c'è.
 > **Read-aloud (Salvatore lead) — il sentiero.** *Il canyon sale verso nord
 > fra due pareti che si stringono, e il sentiero è una cengia di ghiaia larga
 > quanto due nani. Le rocce cadute nei secoli fanno da riparo, grosse come
-> carri; fra l'una e l'altra c'è solo terra aperta. La brina non si è ancora
-> sciolta e ogni passo la rompe con un rumore piccolo, di vetro. Più in alto,
+> carri; fra l'una e l'altra c'è solo terra aperta. La rugiada non si è ancora
+> asciugata sulla ghiaia, e ogni passo la fa scricchiolare sotto gli stivali. Più in alto,
 > dove il canyon gira, l'aria porta odore di pelo bagnato e di carne vecchia.*
 
 **La finestra.** Con Sopravvivenza CD 15, Dara legge il vento e il giro della

@@ -106,6 +106,7 @@
 - ✅ _(2026-11-27, M2, PR 2: `testo_di_lavoro()` e `OMONIMI`; macro-F1 del test 41/252 → 58/315, esatti 4/17 invariati, suggerimenti sui prompt veri 57/103 → 1/103)_
 - ✅ _(2026-11-27, M2-bis: `raccogli_casi_agenti.py`, raccolta settimanale con `proponi`, `cieco`, `annota`, `applica`; 19 test, 92 con `test_instradamento_agenti`)_
 - ✅ _(2026-11-27, E1, PR 5: registro `plans/eval/componenti.json` e runner `eval_componenti.py`, ADR-0155; stessi numeri dei due passi di prima, in 1,5 s; il tetto abbassato a mano esce 1)_
+- ✅ _(2026-11-29, E0: i dieci comandi degli hook citano `"$CLAUDE_PROJECT_DIR/…"`, `claude-progetto.sh` non usa più `shlex.quote`; test con lo spazio nel percorso rosso prima (20 subtest falliti) e verde dopo; provato con `bash -c`, non con Claude Code vero)_
 - ⬜ _(la routine del lunedì chiama `raccogli_casi_agenti.py`: lo chiede il thread al coordinatore dopo il merge; il tetto di dieci casi per componente a settimana lo tiene la routine)_
 - ⬜ _(un set di prompt grezzi, con le buste, nella raccolta settimanale: il set conserva ancora il testo nudo e la tecnica 1 di M2 non ha cricchetto)_
 - ⬜ _(M3, PR 3: TF-IDF con MultinomialNB o LogisticRegression di scikit-learn, validazione incrociata sul dev, entra solo se batte M2 sul test)_

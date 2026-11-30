@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 |---|---|---|---|
 | 2026-11-30 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Il salto del Rubino entra nei master: `ARC07-DEF-4` ha la Scena 13-bis (chiusa… | ✅ |
 | 2026-11-30 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Le schede dei sei pregen per la serata del 30/11: `ARC08-15` ha l'Handout 4a (R… | ✅ fatto |
+| 2026-11-29 | MISURA-AGENTI-E-AUTOMATISMI | E0, le virgolette attorno a `$CLAUDE_PROJECT_DIR` in `.claude/settings.json`: i… | 🟢 E0 chiuso; non provato con Claude Code vero |
 | 2026-11-29 | MISURA-AGENTI-E-AUTOMATISMI | E1, correzione del limite noto 3 di… | 🟢 limite 3 corretto; restano 1, 2 e 4 |
 | 2026-11-29 | PIATTAFORMA-DI-SVILUPPO | Il contesto fisso tiene agganci, e le decisioni definitive stanno negli ADR (AD… | 🟡 gate verdi; il lotto 3 resta aperto |
 | 2026-11-29 | PIATTAFORMA-DI-SVILUPPO | Il modello parte dal minimo misurato e il contesto si misura (ADR-0158, card di… | 🟡 stima sullo storico di 89 thread: lettura di cache −2,44 miliardi su 13,84 (18%, compattazione compresa), scrittura −8%; prove degli agenti 127 esecuzioni, p… |
@@ -95,12 +96,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-11-27 | TRASVERSALE | T9-bis, i box di rimando T9 seguono i Doni v4-bis (audit settimanale del 27/11… | ✅ contro main `21906369`: file vivi con termini dei Doni v1 4 → 0, col rimando al master P3B archiviato 11 → 7 (4 storici legittimi, 3 residui aperti);… |
 | 2026-11-27 | MISURA-AGENTI-E-AUTOMATISMI | E1,… | 🟡 runner in testing; il passo bloccante delle skill resta finché non è stable |
 | 2026-11-27 | PIATTAFORMA-DI-SVILUPPO | Il contesto dei thread si compatta intorno ai 200.000 token (card di Jfs del 27… | ✅ `claude -p /context` mostra la finestra nuova; stima sullo storico di 89 thread −22% di lettura dalla cache |
-| 2026-11-27 | P16 · REGOLE | DEF-4 di ARC-07 allineato alla scheda A.1-bis di Skullcrusher il Vecchio (canon… | 🟡 numeri allineati alla scheda; aperti al DM: C.3 contro CA 43 dà «fuggito» nel 99,9% dei casi (misura del regolista, problema dichiarato e non risolto), quand… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 1 aperte, 325 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 260 voci, l'ultima MS-0260 del 2026-11-30 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 261 voci, l'ultima MS-0261 del 2026-11-29 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

@@ -175,6 +175,30 @@ cieco), 92 su `test_raccogli_casi_agenti` e `test_instradamento_agenti`;
 - Il set conserva ancora il testo nudo e non la busta: la tecnica 1 di M2
   resta senza cricchetto.
 
+### E0 · Le virgolette attorno a `$CLAUDE_PROJECT_DIR` ✅ (2026-11-29)
+
+Con uno spazio nel percorso del repo nessun hook partiva: la shell spezzava
+`$CLAUDE_PROJECT_DIR/scripts/x.py` in due parole. I comandi sono **dieci**, non
+sette come diceva il censimento. Ora ognuno cita `"$CLAUDE_PROJECT_DIR/…"` fra
+virgolette in `.claude/settings.json`.
+
+`scripts/claude-progetto.sh` sostituiva la variabile con `shlex.quote(repo)`:
+con le virgolette nuove il percorso finiva fra apici dentro le virgolette e si
+rompeva. Ora mette il percorso senza quote di shell, con l'escape di barra rovesciata, virgolette, dollaro e apice inverso,
+sia nel file del progetto sia in quello dell'utente. L'asserzione di
+`test_claude_progetto.py` cerca `vincolo_skill.py" --hook`.
+
+| | Prima | Dopo |
+|---|---|---|
+| `test_hook_settings_percorso_con_spazio.py` | 20 subtest falliti, 3 test passati; errore `python3: can't open file '/tmp/…/Repo'` | 3 test passati, 20 subtest |
+| con i due test vicini | | 33 passati, 25 subtest |
+| `gate_locale.py --pre-push` | | 57 passi, 0 rossi |
+
+Test scritto prima della correzione. Limite: il test esegue i comandi con
+`bash -c` e uno stub al posto degli script; non prova come Claude Code
+espande la variabile e lancia il comando, e la prova con Claude Code vero non
+è stata fatta.
+
 ### E1 · Un registro e un runner per tutti i componenti ✅ PR 5 (2026-11-27)
 
 Scelta di Jfs del 27/11 su card, la consigliata: ogni componente che decide

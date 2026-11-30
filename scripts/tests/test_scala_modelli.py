@@ -143,7 +143,7 @@ class TestScalaModelli(unittest.TestCase):
             self.skipTest("scala_modelli non ancora agganciato in .claude/settings.json")
         self.assertEqual(len(gruppi), 1)
         comando = gruppi[0]["hooks"][0]
-        self.assertIn("scala_modelli.py --hook", comando["command"])
+        self.assertIn('scala_modelli.py" --hook', comando["command"])
         self.assertLessEqual(comando["timeout"], 5)
 
     def test_registro_ignorato_da_git(self) -> None:

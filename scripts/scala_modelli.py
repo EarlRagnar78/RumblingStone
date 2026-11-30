@@ -25,7 +25,7 @@ Uso:
 Blocco in `.claude/settings.json`, sotto `hooks.PreToolUse`:
   {"matcher": "Agent",
    "hooks": [{"type": "command",
-              "command": "python3 $CLAUDE_PROJECT_DIR/scripts/scala_modelli.py --hook",
+              "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/scala_modelli.py\" --hook",
               "timeout": 5}]}
 Solo stdlib.
 """

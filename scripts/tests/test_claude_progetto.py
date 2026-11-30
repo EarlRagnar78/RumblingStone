@@ -159,7 +159,7 @@ class TestClaudeProgetto(unittest.TestCase):
         impostazioni = json.loads((self.tmp / ".claude" / "settings.json").read_text(encoding="utf-8"))
         comando = impostazioni["hooks"]["PreToolUse"][0]["hooks"][0]["command"]
         self.assertNotIn("$CLAUDE_PROJECT_DIR", comando)
-        self.assertIn("vincolo_skill.py --hook", comando)
+        self.assertIn('vincolo_skill.py" --hook', comando)
         claude_md = (self.tmp / "CLAUDE.md").read_text(encoding="utf-8")
         self.assertIn("rumblingstone-narrative-style", claude_md)
         self.assertIn("ADR-0146", claude_md)

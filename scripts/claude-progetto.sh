@@ -62,7 +62,7 @@ fi
 
 if scrivibile "${DEST}/.claude/settings.json"; then
   python3 - "${REPO}" "${DEST}/.claude/settings.json" << 'EOF'
-import json, os, shlex, sys
+import json, os, re, sys
 from pathlib import Path
 repo, out = Path(sys.argv[1]), Path(sys.argv[2])
 cfg = json.loads((repo / ".claude" / "settings.json").read_text(encoding="utf-8"))
@@ -70,7 +70,7 @@ for gruppi in cfg.get("hooks", {}).values():
     for gruppo in gruppi:
         for h in gruppo.get("hooks", []):
             if h.get("type") == "command":
-                h["command"] = h["command"].replace("$CLAUDE_PROJECT_DIR", shlex.quote(str(repo)))
+                h["command"] = h["command"].replace("$CLAUDE_PROJECT_DIR", re.sub(r'([\\"$`])', r"\\\1", str(repo)))
 # Le regole Read ancorate («/x») valgono dalla cartella del progetto: qui il
 # progetto è la cartella che contiene il repo, quindi si aggiunge il suo nome
 # (ADR-0142). Quelle «**/x» valgono a ogni livello e restano come sono.
@@ -110,7 +110,7 @@ MARCA_UTENTE="${CASA_CLAUDE}/.generato-da-rumblingstone"
 mkdir -p "${CASA_CLAUDE}"
 if [ ! -e "${CASA_CLAUDE}/settings.json" ] || { [ -f "${MARCA_UTENTE}" ] && grep -qxF settings.json "${MARCA_UTENTE}"; }; then
   python3 - "${REPO}" "${CASA_CLAUDE}/settings.json" << 'EOF'
-import json, shlex, sys
+import json, re, sys
 from pathlib import Path
 repo, out = Path(sys.argv[1]), Path(sys.argv[2])
 cfg = json.loads((repo / ".claude" / "settings.json").read_text(encoding="utf-8"))
@@ -118,7 +118,7 @@ for gruppi in cfg.get("hooks", {}).values():
     for gruppo in gruppi:
         for h in gruppo.get("hooks", []):
             if h.get("type") == "command":
-                h["command"] = h["command"].replace("$CLAUDE_PROJECT_DIR", shlex.quote(str(repo)))
+                h["command"] = h["command"].replace("$CLAUDE_PROJECT_DIR", re.sub(r'([\\"$`])', r"\\\1", str(repo)))
 # A livello utente «/x» varrebbe dalla cartella ~/.claude: le regole ancorate
 # diventano assolute, «//percorso/del/repo/x».
 perm = cfg.get("permissions", {})

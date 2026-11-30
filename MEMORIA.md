@@ -85,6 +85,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
 | 2026-11-30 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Le schede dei sei pregen per la serata del 30/11: `ARC08-15` ha l'Handout 4a (R… | ✅ fatto |
+| 2026-11-29 | MISURA-AGENTI-E-AUTOMATISMI | E1, correzione del limite noto 3 di… | 🟢 limite 3 corretto; restano 1, 2 e 4 |
 | 2026-11-29 | PIATTAFORMA-DI-SVILUPPO | Il contesto fisso tiene agganci, e le decisioni definitive stanno negli ADR (AD… | 🟡 gate verdi; il lotto 3 resta aperto |
 | 2026-11-29 | PIATTAFORMA-DI-SVILUPPO | Il modello parte dal minimo misurato e il contesto si misura (ADR-0158, card di… | 🟡 stima sullo storico di 89 thread: lettura di cache −2,44 miliardi su 13,84 (18%, compattazione compresa), scrittura −8%; prove degli agenti 127 esecuzioni, p… |
 | 2026-11-27 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Le ultime scelte di ARC-08 dopo la #525, su card e parole di Jfs del 27/11: il… | Contraddizioni di canone fra libretto, master e state.md: 3 → 0; righe provvisorie in DEF-2: 1 → 0; INFERRED aperti 29 → 29; nuova variante «Grimjaw rianimato… |
@@ -95,12 +96,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-11-27 | PIATTAFORMA-DI-SVILUPPO | Il contesto dei thread si compatta intorno ai 200.000 token (card di Jfs del 27… | ✅ `claude -p /context` mostra la finestra nuova; stima sullo storico di 89 thread −22% di lettura dalla cache |
 | 2026-11-27 | P16 · REGOLE | DEF-4 di ARC-07 allineato alla scheda A.1-bis di Skullcrusher il Vecchio (canon… | 🟡 numeri allineati alla scheda; aperti al DM: C.3 contro CA 43 dà «fuggito» nel 99,9% dei casi (misura del regolista, problema dichiarato e non risolto), quand… |
 | 2026-11-27 | PIATTAFORMA-DI-SVILUPPO | Il lavoro fuori da main ha una pagina dal vivo (ADR-0157, domande di Jfs del 27… | 🟡 25 test; pagina del 27/11: 8 filoni, canali 36 stable · 19 testing · 11 unstable, 4 PR senza filone (#543 #537 #519 #459), 3 rami `claude/*` senza posto, 28… |
-| 2026-11-27 | LEVEL-DESIGN-E-INQUADRATURA | D4, igiene IP dei prompt versionati (scelta di Jfs sulla card dell'audit settim… | 🟡 57 righe con opere protette in 12 file → 0 (l'audit ne contava 31, il piano 10 in 7: artisti e compositori non contati); 128 righe aggiunte e 91 tolte; resta… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 1 aperte, 325 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 258 voci, l'ultima MS-0258 del 2026-11-30 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 259 voci, l'ultima MS-0259 del 2026-11-29 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

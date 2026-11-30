@@ -67,8 +67,8 @@ comando, metriche e aggregazione, OpenAI evals un registro YAML per eval.
 
 ## Limiti noti
 
-Il verificatore li ha trovati su `f6324c8a` e restano aperti: l'ADR li
-registra, non li corregge.
+Il verificatore li ha trovati su `f6324c8a`: l'ADR li
+registra; il 3 è stato corretto dopo.
 
 1. **Una voce tolta non si vede.** Il cricchetto scorre le voci e le metriche
    di oggi. Togliere dal registro una metrica, o una voce intera col suo
@@ -78,10 +78,13 @@ registra, non li corregge.
    applica): …» diversa da quella sul punto di confronto. Il runner non
    distingue la riga che ha scritto `applica` da una scritta a mano: oggi
    la protegge solo la revisione della PR.
-3. **In locale il passo si salta.** `gate_locale.py` legge `ci.yml` e non
-   imposta `BASE`: `"origin/$BASE"` diventa `origin/`, il ref non esiste e il
-   cricchetto passa dicendo «controllo saltato» (provato: `--rispetto-a
-   origin/`, esito 0). Correzione proposta: `origin/${BASE:-main}` nel passo.
+3. **In locale il passo si saltava. Corretto il 2026-11-29.** `gate_locale.py`
+   legge `ci.yml` e non imposta `BASE`: `"origin/$BASE"` diventava `origin/`,
+   il ref non esisteva e il cricchetto passava dicendo «controllo saltato».
+   Il passo ora usa `"origin/${BASE:-main}"`: bash espande il default, in CI
+   `BASE` resta il ramo della PR, in locale vale `origin/main`. Test in
+   `test_gate_locale.py` (`TestRifBaseSenzaBase`). Un ref che manca davvero
+   (clone shallow) resta un passaggio dichiarato, non un errore.
 4. **Due errori escono col codice sbagliato.** Un JSON rotto su REF fa uscire
    1 con un traceback, non 2; senza `git` nel PATH il runner solleva
    `FileNotFoundError`. Il contratto dei codici d'uscita vale per i comandi

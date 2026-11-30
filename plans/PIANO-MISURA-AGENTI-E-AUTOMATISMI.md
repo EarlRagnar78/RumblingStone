@@ -196,9 +196,10 @@ Test: 45 in `test_eval_componenti.py`, scritti prima del codice.
 
 Limiti: ogni comando deve stampare JSON con le metriche a un percorso fisso;
 il controllo contro il ramo di base chiede la storia completa e in un clone
-shallow passa dicendolo; i quattro limiti noti del cricchetto (una voce tolta non si
-vede, la rimessa si può scrivere a mano, in locale `BASE` manca, due errori di git
-escono col codice sbagliato) sono in ADR-0155; il primo resoconto dell'agente sviluppatore si è
+shallow passa dicendolo; dei quattro limiti noti del cricchetto, che stanno in ADR-0155, restano tre
+(una voce tolta non si vede, la rimessa si può scrivere a mano, due errori di
+git escono col codice sbagliato); il terzo, `BASE` che mancava in locale, è
+corretto con `${BASE:-main}`; il primo resoconto dell'agente sviluppatore si è
 interrotto per il limite d'uso, e il thread ha finito e verificato il lavoro.
 
 ### M3 · Un modello classico di scikit-learn contro le regole ⬜ PR 3

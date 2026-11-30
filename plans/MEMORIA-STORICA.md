@@ -2920,3 +2920,15 @@ repo scritto con altre parole.
 - **Trovato nel repo:** `08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md` · `08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` · `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md` · `08_La Battaglia Di Hammerfist/ARC08-DEF-1-OMBRA-SULLA-MONTAGNA.md` · `08_La Battaglia Di Hammerfist/ARC08-DEF-2-TRE-GIORNI-DI-SANGUE.md`
 - **Fuori dal repo:** `/mnt/project-files/pregen-arc08/cieco-brina-def1-box-sentiero.md` · `/mnt/project-files/memoria-storica-coda/rendere-epica-la-parte-dei-pregen.md`
 - **Solo qui:** Misure su `ARC08-15`: `validate_prosa` 2 rilievi e `ciclo_prosa segnala` 2 segnalazioni, gli stessi di main (r.33 «Le loro mani», box della litania con parentesi), nessuno nelle schede nuove. Termini ufficiali (ADR-0110): sconosciuti 0. Lezione: prima di una card sui numeri di un pregen si legge la Guida del DM dove la scheda li ricava.
+
+### MS-0259 · 2026-11-29 · Il cricchetto dei tetti non salta più in locale
+
+- **Data:** 2026-11-29
+- **PR:** —
+- **ADR:** ADR-0155
+- **Temi:** eval componenti cricchetto gate_locale ci base ref origin locale
+- **Origine:** riga del 2026-11-29 «correzione del limite noto 3» in `plans/CHANGELOG.md`
+- **Testo:** Causa radice del limite 3 di ADR-0155: il passo CI dava il ramo di base con `env: BASE`, e `gate_locale.py` esegue `run:` con `bash -c` senza impostare `BASE` (sostituisce solo `${{ github.base_ref }}` nel testo), quindi `"origin/$BASE"` diventava `origin/`. Correzione: `"origin/${BASE:-main}"` nel comando; in CI `BASE` è sempre impostato e non cambia niente, in locale vale `origin/main`. Nessun codice nuovo in `gate_locale.py`: la shell espande il default. Il runner già stampa «il ref … non esiste qui, controllo saltato» ed esce 0 (test `test_un_ref_che_non_esiste_lo_dice_ed_esce_0`), e non si è toccato.
+- **Questioni aperte:** restano i limiti 1, 2 e 4 di ADR-0155. Un clone senza `origin/main` continua a passare dicendolo, per scelta: in un clone shallow il controllo non è possibile.
+- **Trovato nel repo:** `.github/workflows/ci.yml` · `scripts/tests/test_gate_locale.py` · `plans/adr/ADR-0155-un-registro-e-un-runner-per-le-misure-dei-componenti.md`
+- **Solo qui:** Il numero MS-0259 è il successivo a MS-0258, ultima di main `76d9c018`; si rinumera al merge se un'altra PR prende prima lo stesso numero.

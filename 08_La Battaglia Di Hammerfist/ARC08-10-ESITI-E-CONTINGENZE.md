@@ -57,7 +57,7 @@ annientata/dispersa.
 | Orda avanguardia in campo | 900 | E8 |
 | Perdite orda | **−900 effettivi** (~500 morti + ~400 dispersi in rotta, non si ricongiungono) | D11; state.md §2.2 |
 | Fine battaglia | **Day 19** del March Clock (= caduta di Terrelton, sync ARC-09) | E3 |
-| Livello party | 13 in ingresso, **13 consolidato** in uscita (D9 — mai il 14° qui) | E4/D9 |
+| Livello party | 13 alla partenza, **14 dall'arrivo** (salto del Rubino, `ARC08-11` §3.2-bis); i PX dell'arco non fanno scattare il 15° (un livello alla volta) | E4/D9; DM 2026-12-01 |
 
 **Conseguenze immediate**:
 

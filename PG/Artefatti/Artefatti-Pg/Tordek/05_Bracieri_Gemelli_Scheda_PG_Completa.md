@@ -68,7 +68,7 @@ La presenza della Terra stabilizza la furia del Fuoco, mentre il Fuoco infonde e
     *   1/giorno, dopo un **critico confermato** puoi lanciare *Shatter* (CL 13, CD 16) sul nemico colpito — **azione gratuita**. Devastante contro strutture e oggetti fragili (danno doppio al cristallo); 1d6 sonoro/CL contro creature con parti cristalline.
     *   *(potere presente nella scheda HTML della Forgia, assente dalla vecchia bozza `.md` — aggiunto in riconciliazione 2026-07-04.)*
 *   **Passo di Brace (Ember Step) (Su):**
-    *   Ottieni un bonus di potenziamento di **+3 m** alla velocità base di movimento a terra finquando hai a disposizione almeno 1 uso di **Salto Fiammegiante**.
+    *   Ottieni un bonus di potenziamento di **+3 m** alla velocità base di movimento a terra finquando hai a disposizione almeno 1 uso di **Salto Fiammeggiante**.
 *   **Vista della Galleria (Ex):**
     *   I tuoi occhi percepiscono le tensioni strutturali nella roccia.
     *   Entro 9m, noti automaticamente crepe, passaggi segreti in pietra o instabilità (+4 alle prove di Cercare pertinenti).
@@ -116,7 +116,7 @@ La presenza della Terra stabilizza la furia del Fuoco, mentre il Fuoco infonde e
     *   Ignori il movimento forzato.
     *   +4 TS contro l'effetto scatenante.
 
-#### 6. Salto Fiammegiante (Su) (3/Giorno)
+#### 6. Salto Fiammeggiante (Su) (3/Giorno)
 *   **Azione:** Movimento.
 *   **Descrizione:** Salti oltre i limiti normali ed esplodi in un anello di fuoco all'atterraggio. (Vedi Dettagli in basso).
 
@@ -163,24 +163,32 @@ allargano, e tu sai già cosa fare.
 ##### Dettagli del Potere: Salto Fiammeggiante
 
 **1) Attivazione e Tiro**
-Ignora regole normali. Unico tiro: **1d20 + Mod. Forza + Gradi in Saltare**.
+Ignora le regole normali. Unico tiro: **1d20 + Mod. Forza + Gradi in Saltare**. Saggezza, velocità, sinergie e il +10 qui sotto non entrano nel tiro.
 
 **2) Calcolo della Distanza**
-*   **Salto Verticale:** `(1,5 m × ⌊tiro/10⌋) + (1,5 m × Mod. Sag) + (1,5 m x ( per ogni 3m di velocità oltre i 12m))`
-*   **Salto Orizzontale:** `(3 m × ⌊tiro/10⌋) + (3 m × Mod. Sag) + (1,5 m x ( per ogni 3m di velocità oltre i 12m))`
+Si contano i **punti**: le decine del tiro (`⌊tiro/10⌋`) + Mod. Sag + 1 punto ogni 3 m interi di velocità oltre i 12 m.
+*   **Salto Verticale:** `punti × 1,5 m`
+*   **Salto Orizzontale:** `punti × 3 m`
+*   **Salto in diagonale:** sale di `(punti − ⌈punti/4⌉) × 1,5 m` e avanza di `(punti + ⌊punti/2⌋) × 1,5 m`, cioè tre quarti dell'alto e tre quarti del lungo `[CANONE — DM 2026-12-01]`.
 
 **3) Anello di Fuoco all’Arrivo**
 *   **Area:** Raggio di 3 m.
-*   **Danni:** **2d6 Fuoco** (Riflessi dimezza CD = 10 + 1/2 Livello + Mod. Sag).
+*   **Danni:** **2d6 Fuoco** (Riflessi dimezza, CD = 10 + 1/2 Livello + Mod. Sag).
+
+**4) Il +10 alle prove normali di Saltare**
+Finché resta almeno un uso del Salto Fiammeggiante, +10 di competenza alle prove **normali** di Saltare. Non vale nel Salto Fiammeggiante.
 
 ---
 
 **Esempio Pratico:**
-*   **Livello:** Monaco - Livello 10 - velocita 9 + 6 metri di incremento
-*   **Dati:** Tiro Totale (1d20+For+Saltare) = **27** (quindi 2 blocchi completi da 10). Mod. Saggezza = **+3**.
-*   **Salto Verticale:** (1,5m × 2) + (1,5m × 3) + (1,5m x ((15-12)/3)) = 3m + 4,5m + 1,5m  = **9 m**
-*   **Salto Orizzontale:** (3m × 2) + (3m × 3) + (3m x ((15-12)/3)) = 6m + 9m + 3m = **18 m**
-*   **Impatto:** Atterrando, infliggi 2d6 fuoco in un raggio di 3m **CD = 10 + (10 Livello)/2 + 3 Mod. Saggezza**.
+*   **Livello:** Monaco nano di 10°: velocità 6 m + 9 m di movimento veloce = 15 m (il Passo di Brace non si somma al movimento veloce).
+*   **Dati:** Tiro Totale (1d20+For+Saltare) = **27**, quindi 2 punti dalle decine. Mod. Saggezza = **+3**, 3 punti. Velocità 15 m, 1 punto. Totale **6 punti**.
+*   **Salto Verticale:** 6 × 1,5 m = **9 m**
+*   **Salto Orizzontale:** 6 × 3 m = **18 m**
+*   **Salto in diagonale:** sale di (6 − 2) × 1,5 m = **6 m** e avanza di (6 + 3) × 1,5 m = **13,5 m**
+*   **Impatto:** Atterrando, infliggi 2d6 fuoco in un raggio di 3 m, **CD = 10 + metà del livello + Mod. Saggezza** (al 10° con Saggezza +3: CD 18).
+
+Il foglio con la tabella completa, i casi al tavolo e il confronto col salto normale: [`05b_Bracieri_Salto_Fiammeggiante.md`](05b_Bracieri_Salto_Fiammeggiante.md).
 
 ## Sinergie Elementali (Fuoco + Terra)
 
@@ -242,7 +250,7 @@ Se soddisfatto, i guanti possono occasionalmente agire di propria volontà per p
 | **Colpi del Fuoco** | (Su) | Std | 3/gg | +4d6 Fuoco, Spinta 1,5m, AoE 2d6 Fuoco. |
 | **Tremore Forgiatore** | (Su) | Std | 1/gg | AoE 6m: 2d6 danni + Prono (Rif CD 18). |
 | **Ancoraggio** | (Su) | Imm | 2/gg | Nega movimento forzato, +4 TS vs effetto. |
-| **Salto Fiammegiante** | (Su) | Mov | 3/gg | Super Salto (Tiro Unico) + AoE 3m Fuoco all'arrivo. |
+| **Salto Fiammeggiante** | (Su) | Mov | 3/gg | Super Salto (Tiro Unico) + AoE 3m Fuoco all'arrivo. |
 | **Martello (Sinergia)** | (Su) | Free | 1/rnd | Su **Critico**: attiva *Colpi del Fuoco* o *Pugno Frana* gratis. |
 | **Cariche Devastazione**| (Su) | Free | 3/gg (**4** benedetto) | Su **Critico**: 1C→+2d6F / 2C→+3d6F / 3C→+4d6F. Su 18-20 nat: 1 carica gratis. |
 | **Frantumare (Shatter)**| (Su) | Free | 1/gg | Dopo critico: *Shatter* CL 13 CD 16 sul nemico. Devastante vs strutture/cristallo. |

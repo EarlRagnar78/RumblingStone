@@ -26,10 +26,12 @@ Le soglie sono quelle dell'SRD 3.5: 13° = 78.000, 14° = 91.000, 15° = 105.000
 | Livello dai PX | 14° | 14° | 14° | 13° | 8° |
 | Livello al tavolo | 13° | 13° | 13° | 13° | — |
 
-Il 14° si prende al primo riposo dopo la battaglia di Hammerfist
-(`ARC07-DEF-5` §8, D90). Thorik, Tordek e Artemis ci arrivano con i PX già
+Il 14° si prende nel salto del Rubino, che vale come una notte di sonno
+(`ARC07-DEF-5` §8, `ARC08-11` §3.2-bis, DM 2026-12-01; prima era il primo
+riposo dopo la battaglia, D90). Thorik, Tordek e Artemis ci arrivano con i PX già
 fermi al massimo (riga 108). Hella è al 64% della strada fra il 13° e il 14°:
-le mancano 4.646 PX, cioè la tenda di Zog'tar, Vatore e le mura di `ARC07-DEF-4`.
+le mancano 4.646 PX, cioè la tenda di Zog'tar, Vatore e le mura di `ARC07-DEF-4`; i PX del duello
+con Skullcrusher si sommano a lei, non agli altri tre.
 
 
 ## Partenza (8° livello)
@@ -189,4 +191,4 @@ le mancano 4.646 PX, cioè la tenda di Zog'tar, Vatore e le mura di `ARC07-DEF-4
 
 | Riga | Scontro o evento | Th | To | Ar | He | Jo |
 |---:|---|---:|---:|---:|---:|---:|
-| 108 | Regola 3.5, un livello alla volta (DM 2026-11-05): al primo riposo dopo Hammerfist si sale al 14° e i PX si fermano a 104.999; l'eccedenza è persa | -4.968 | -6.784 | -2.333 |  |  |
+| 108 | Regola 3.5, un livello alla volta (DM 2026-11-05): nel salto del Rubino si sale al 14° (DM 2026-12-01; prima: al primo riposo dopo Hammerfist) e i PX si fermano a 104.999; l'eccedenza è persa | -4.968 | -6.784 | -2.333 |  |  |

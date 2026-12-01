@@ -1446,6 +1446,7 @@ CERIMONIA DELLE ASCE - TRAMONTO
 - **TOTALE:** 4.600 XP (1.150 per PG) (stessa riserva)
 
 ### **GRAN TOTALE PX REALE (solo Rumbling Stones):** 7.200 XP (1.800 per PG)
+*Dal 2026-12-01 il gruppo arriva al 14° (salto del Rubino, `ARC08-11` §3.2-bis), e i PX dell'arco non fanno scattare il 15°. Prima:*
 *Party APL 13 in ingresso (ARC-07 D8) → resta saldamente 13° a fine
 arco (D9: "Hammerfist consolida il 13°"). Il grosso dell'esperienza
 matura nelle quest personali di ARC-09, non qui. **Nessun passaggio

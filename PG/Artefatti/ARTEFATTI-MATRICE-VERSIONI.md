@@ -204,6 +204,7 @@ file numerati che raccontano la progressione, un file = uno stadio.
 | `03_Risveglio_Completo_Bracieri_Terra.md` | stadio Terra (giocato ✅) | *annesso-stadio* |
 | `04_..._Scheda_PG_Fuoco.md/html` | HANDOUT giocatore (Fuoco) | superato dallo stadio Terra |
 | `05_..._Scheda_PG_Completa.md` (+ `.html` canonico) | HANDOUT giocatore attuale | ⭐ HANDOUT — allineato al formato STATO-ATTUALE + registro sblocchi (**T7** 2026-07-04) |
+| `05b_Bracieri_Salto_Fiammeggiante.md` | foglio del Salto Fiammeggiante: punti, tabella, diagonale, confronto col salto normale (DM 2026-12-01) | *annesso* dell'HANDOUT 05 |
 | `05_..._Scheda_PG_Completa Final.html`, `05_..._Scheda_PG_Completa copy 2.html` | copie duplicate dell'HANDOUT | 📸 deprecate (T6a: banner in testa, non cancellate) |
 | `apply_styles.py`, `rewrite_table.py`, `generate_therysol.py`, `b64_20pct.txt` | tooling locale usa-e-getta (path hardcoded) | 📸 marcato in T6a — vedi `README-tooling-locale.md` nella stessa cartella |
 

@@ -84,6 +84,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-01 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | coda post-piano | Il salto del Rubino vale come una notte di sonno e il 14° si prende lì (`ARC08-11` §3.2-bis, `ARC07-DEF-5` §8, `ARC07-DEF-4`, `REGISTRO-PX`); il foglio del Sal… |
 | 2026-11-30 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Il salto del Rubino entra nei master: `ARC07-DEF-4` ha la Scena 13-bis (chiusa… | ✅ |
 | 2026-11-30 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Le schede dei sei pregen per la serata del 30/11: `ARC08-15` ha l'Handout 4a (R… | ✅ fatto |
 | 2026-11-29 | MISURA-AGENTI-E-AUTOMATISMI | E0, le virgolette attorno a `$CLAUDE_PROJECT_DIR` in `.claude/settings.json`: i… | 🟢 E0 chiuso; non provato con Claude Code vero |
@@ -95,12 +96,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-11-27 | STATO-E-ORDINE · sette piani fermi | Lotto 0 della revisione settimanale (scelta di Jfs del 27/11, card una per voce… | ✅ 18 voci chiuse con la prova (ARC07 B1, che porta il piano al 100%; TRASVERSALE T8 con l'avviso, T9, P13 di STATO, SVG di ARC-09; BANCHI S0a, S0b, S1, S2, S4,… |
 | 2026-11-27 | TRASVERSALE | T9-bis, i box di rimando T9 seguono i Doni v4-bis (audit settimanale del 27/11… | ✅ contro main `21906369`: file vivi con termini dei Doni v1 4 → 0, col rimando al master P3B archiviato 11 → 7 (4 storici legittimi, 3 residui aperti);… |
 | 2026-11-27 | MISURA-AGENTI-E-AUTOMATISMI | E1,… | 🟡 runner in testing; il passo bloccante delle skill resta finché non è stable |
-| 2026-11-27 | PIATTAFORMA-DI-SVILUPPO | Il contesto dei thread si compatta intorno ai 200.000 token (card di Jfs del 27… | ✅ `claude -p /context` mostra la finestra nuova; stima sullo storico di 89 thread −22% di lettura dalla cache |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 1 aperte, 325 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 261 voci, l'ultima MS-0261 del 2026-11-29 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 262 voci, l'ultima MS-0262 del 2026-12-01 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

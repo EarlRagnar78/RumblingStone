@@ -16,6 +16,10 @@
 
 A differenza degli altri archi, Hammerfist **non fa salire di livello**:
 il party arriva ED esce al **13°** (D9, "Hammerfist consolida il 13°").
+> Dal 2026-12-01 il gruppo arriva al **14°** (salto del Rubino,
+> `ARC08-11` §3.2-bis) e i PX dell'arco non fanno scattare il 15°. Se il
+> WBL di riferimento diventa quello del 14° lo decide il DM: finché non lo
+> dice, i numeri qui sotto restano quelli del 13°.
 Quindi il tesoro dell'arco **non** deve spingere verso il WBL del 14°/15°
 — deve **consolidare il WBL del 13°**.
 

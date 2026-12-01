@@ -4078,8 +4078,8 @@ della Corona.
 > gruppo, non in questo
 > master. Vale la regola 3.5 di un livello alla volta: chi con i PX del beat
 > passerebbe due soglie si ferma a un PX sotto la seconda, e l'eccedenza è
-> persa. Il livello si prende al primo riposo, dopo la battaglia
-> («Il Ritorno a Hammerfist» §8). Le parti giocate non si ritoccano.
+> persa. Il livello si prende nel salto del Rubino, che vale
+> come una notte di sonno («Il Ritorno a Hammerfist» §8, `ARC08-11` §3.2-bis). Le parti giocate non si ritoccano.
 >
 > 
 

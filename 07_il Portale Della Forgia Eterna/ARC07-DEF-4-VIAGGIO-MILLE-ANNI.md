@@ -4286,8 +4286,9 @@ della Corona `[CANONE — DM 2026-09-30, D16]`.
 > gruppo<!-- apparato --> (`campaign/REGISTRO-PX.md` sul ramo `campaign-group-…`)<!-- /apparato -->, non in questo
 > master. Vale la regola 3.5 di un livello alla volta: chi con i PX del beat
 > passerebbe due soglie si ferma a un PX sotto la seconda, e l'eccedenza è
-> persa `[CANONE — DM 2026-11-27, serata-30-11 n. 14]`. Il livello si prende al primo riposo, dopo la battaglia
-> (`DEF-5` §8) `[CANONE — DM 2026-10-15, D90]`. Le parti giocate non si ritoccano.
+> persa `[CANONE — DM 2026-11-27, serata-30-11 n. 14]`. Il livello si prende nel salto del Rubino, che vale
+> come una notte di sonno (`DEF-5` §8, `ARC08-11` §3.2-bis) `[CANONE — DM 2026-12-01]`.<!-- storico --> Fino al 2026-12-01 si
+> prendeva al primo riposo dopo la battaglia `[CANONE — DM 2026-10-15, D90]`.<!-- /storico --> Le parti giocate non si ritoccano.
 >
 > <!-- storico -->Fino al 2026-11-05 qui c'era scritto che il gruppo arrivava al 14°
 > dopo `DEF-5` (D40), e che se ci arrivasse prima dipendeva dai PX di partenza,

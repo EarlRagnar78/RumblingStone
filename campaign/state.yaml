@@ -82,7 +82,7 @@ archi:
   tempo: in_corso
   stato: '**in corso**'
   march_clock: null
-  pg_livello: 13 (14 dai PX, al primo riposo dopo Hammerfist)
+  pg_livello: 13 (14 dai PX, si prende nel salto del Rubino, DM 2026-12-01)
   note: 'Giocati: Forgia (P1-P2), Piano del Fuoco/Topazio (P3), viaggio spirituale Hella+Durik (P3B-spirito); **in corso: Piano della Terra (P4)**'
 - arco: 07 P3B Resurrezione di Hella + P5 Viaggio 1.000 anni
   tempo: preparato
@@ -94,7 +94,7 @@ archi:
   tempo: preparato
   stato: '**pianificato — canone preparato, NON giocato**'
   march_clock: '**Day 19 (target sync)**'
-  pg_livello: 13 (consolida, D9)
+  pg_livello: "14 dall'arrivo (salto del Rubino); D9 vale per i PX, non per il livello"
   note: 'Esito atteso: vittoria, Cerimonia 100 Asce, Custodi Eterni (piano ARC-08 §0, E1-E8)'
 - arco: 09 P1A Quest Hella (Cerchio Sacro)
   tempo: preparato

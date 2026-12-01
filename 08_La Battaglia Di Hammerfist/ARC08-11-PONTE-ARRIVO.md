@@ -35,7 +35,7 @@ duplicare qui.**
 | **Cuore di Moradin** | **Speso** (catalizzatore della resurrezione — uso singolo bruciato). Non entra nel salto del Rubino `[CANONE — DM 2026-09-30, D32]` |
 | **Corona di Adamantio** | **Topazio** (Tempo) e **Smeraldo** (Terra) accesi; il **Rubino** (la Possanza Nanica) si accende alla vittoria della battaglia antica e **si consuma** nel salto che li riporta qui (uso singolo, D16). Dal Rituale 4: Corona +3, Senzienza, *Aura della Forgia Eterna* 1/settimana, che la prima volta dura fino all'alba della battaglia antica (`PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md` del ramo di gruppo) |
 | **Carry-over B4** | Quello che il duello del −1000 lascia a Fauci, registrato al `ARC07-DEF-4` (esito di Skullcrusher e ferite). Il duello è col **Vecchio** e le 2 wyvern, EL 17 (`ARC07-DEF-4` Appendice A.1-bis e A.6) `[CANONE — DM 2026-10-19]`; l'Adulto di A.1 resta per i gruppi più deboli |
-| **Party** | APL **13** (D8), tutti gli artefatti nello stato di `state.md` §6 |
+| **Party** | APL **13** alla partenza (D8), **14** all'arrivo se i PX lo hanno pagato (§3.2-bis); tutti gli artefatti nello stato di `state.md` §6 |
 
 ---
 
@@ -152,6 +152,33 @@ Round dell'apparizione):
   già in forma potenziata, evoca i primi Treant; **Durik** (terzo seme
   della Collana) si materializza al suo fianco — è il suo spotlight
   personale, il compagno che il viaggio le ha restituito.
+
+### 3.2-bis Il salto vale come una notte di sonno
+
+L'ultima notte dormita è quella prima della tenda di Zog'tar: poi vengono la
+tenda, le mura, Skullcrusher, il Cuore e Fauci, senza riposo. Per questo il
+salto del Rubino conta come **una notte di riposo** `[CANONE — DM 2026-12-01]`.
+All'arrivo nel Cuore della Montagna:
+
+- tornano gli incantesimi, gli usi giornalieri e le cariche che si rinnovano
+  col riposo, e chi era affaticato non lo è più, tranne Artemis col suo pegno
+  (sotto). Ciò che il canone lega all'alba del 1372 (i semi della Collana,
+  Durik, l'Aura della Forgia: `ARC07-DEF-5`, D17 e D91) aspetta l'alba vera;
+- i punti ferita **non** tornano al massimo: ciascuno parte dai pf con cui ha
+  lasciato il −1000 e recupera quelli di una notte, 1 per livello, più 1
+  punto in ogni caratteristica danneggiata (SRD, *Natural Healing*);
+- si prende il livello che i PX hanno già pagato. Il dado vita nuovo si somma
+  ai pf massimi e a quelli attuali. Vale la regola di un livello alla volta
+  (`ARC07-DEF-5` §8; `campaign/REGISTRO-PX.md`, riga 108): si sale di un solo
+  livello, i PX si fermano un punto sotto la soglia del livello dopo e
+  l'eccedenza si perde. Il salto non dà PX. Per il gruppo di oggi Thorik,
+  Tordek e Artemis prendono il 14° e restano a 104.999, un punto sotto il 15°
+  (105.000), e i PX dei beat giocati prima del salto per loro sono persi.
+  Hella prende il 14° se il registro del ramo di gruppo le dà almeno 91.000
+  PX: le mancavano 4.646 PX, quelli della tenda, di Vatore e delle mura;
+- il pegno di Artemis **non** passa col salto: resta fino all'alba dopo
+  l'arrivo (§3.2);
+- i bonus del §3.3 restano tutti: pagano il lavoro dei pregen, non il livello.
 
 ### 3.3 Bonus maturati → applicali ORA
 

@@ -64,8 +64,14 @@ def matrice_confusione(oro: Sequence[str], pred: Sequence[str],
     classi = list(classi) if classi is not None else etichette(oro, pred)
     if not oro:
         return classi, [[0] * len(classi) for _ in classi]
+    import warnings
     from sklearn.metrics import confusion_matrix
-    return classi, confusion_matrix(oro, pred, labels=classi).tolist()
+    with warnings.catch_warnings():
+        # Con una sola classe la matrice 1x1 è la forma giusta: ``labels=`` è già
+        # passato, e l'avviso di sklearn ne suggerisce l'uso a chi non l'ha fatto.
+        # Il filtro è stretto: solo questo messaggio, solo dentro questa chiamata.
+        warnings.filterwarnings("ignore", message="A single label was found", category=UserWarning)
+        return classi, confusion_matrix(oro, pred, labels=classi).tolist()
 
 
 def per_classe(oro: Sequence[str], pred: Sequence[str]) -> "dict[str, dict]":

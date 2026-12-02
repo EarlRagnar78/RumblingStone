@@ -1,6 +1,9 @@
 <!-- Modello delle PR (D7 di plans/PIANO-RECUPERO-DECISIONI-E-REVISIONI-INCOMPIUTE-2026-10.md).
      Le sezioni che non c'entrano si tolgono, non si lasciano vuote. -->
 
+Nodo: R-nnn
+<!-- Il punto del piano (plans/PIANO-RIPRESA-ORCHESTRATA.md) che questa PR fa avanzare. Lavoro non ancora nel piano: «Nodo: nuovo» e aggiungi il punto. Nessun nodo: «Nodo: nessuno (motivo)». Per chiudere il nodo al merge aggiungi la riga «Chiude: sì». -->
+
 **Prima:** cosa vedeva il DM (o chi usa il repo) prima di questa PR.
 
 **Dopo:** cosa vede adesso.

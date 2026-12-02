@@ -16036,6 +16036,109 @@
         "plans/milestone.json",
         ".github/workflows/milestone.yml"
       ]
+    },
+    {
+      "id": "piano_ripresa",
+      "path": "scripts/piano_ripresa.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/piano_ripresa.py --json",
+      "summary": "Legge il registro plans/PIANO-RIPRESA-ORCHESTRATA.md (punti R-nnn con casella, responsabile, dipendenze, data, chiusura e misura) e dà percentuale di chiusi, età dei punti aperti, punti non verificabili, fermi e pronti a partire, e le PR aperte non citate. Con --check esce 1 se il registro è rotto (id doppio, dipendenza inesistente o in ciclo, campo mancante, WIP superato). Misura, non scrive niente, salvo --visto e --aggiorna-readme. Altri modi: --ordine, --rientro, --ramo, --stato, --potatura, --ricostruisci, --cruscotto, --check-readme, --nodo-in, --diff-nodo, --misura-mensile, --hook (ADR-0161).",
+      "use_case": "«Che cosa resta del lavoro rimasto e che punto tocca adesso?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [
+        {
+          "name": "--json",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Metriche, deriva, errori e punti in JSON."
+        },
+        {
+          "name": "--check",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Esce 1 se il registro è rotto, 0 altrimenti."
+        },
+        {
+          "name": "--github",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Deriva dalle PR aperte via gh; senza gh, non misurata."
+        },
+        {
+          "name": "--oggi",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Data AAAA-MM-GG per misure ripetibili."
+        },
+        {
+          "name": "--piano",
+          "type": "path",
+          "required": false,
+          "default": "plans/PIANO-RIPRESA-ORCHESTRATA.md",
+          "choices": null,
+          "repeatable": false,
+          "desc": "Il registro dei punti."
+        },
+        {
+          "name": "--radice",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Radice del repo (per i test)."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "plans/PIANO-RIPRESA-ORCHESTRATA.md",
+          "kind": "markdown",
+          "required": true,
+          "schema": null
+        }
+      ],
+      "outputs": [],
+      "exit_codes": {
+        "0": "registro integro, o misura senza --check",
+        "1": "registro rotto sotto --check",
+        "2": "errore d'uso o file mancante"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "con --oggi; --github dipende dalla rete"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": true
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python scripts/piano_ripresa.py --check",
+      "tests": [
+        "scripts/tests/test_piano_ripresa.py"
+      ],
+      "docs": [
+        "plans/PIANO-RIPRESA-ORCHESTRATA.md",
+        "plans/adr/ADR-0161-il-lavoro-rimasto-ha-un-registro-con-caselle-e-una-misura.md"
+      ]
     }
   ]
 }

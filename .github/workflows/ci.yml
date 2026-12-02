@@ -642,8 +642,9 @@ jobs:
           pip install "uv==0.11.32"
           uv pip install --system -r requirements-dev.txt
 
-      - name: Unit tests — pytest su 3.14
-        run: python -m pytest scripts/tests -q
+      - name: Unit tests — pytest su 3.14, gli UserWarning sono errori (testing)
+        # 3920 test, 0 UserWarning dopo la correzione di eval_metriche (misura del 2/12).
+        run: python -m pytest scripts/tests -q -W error::UserWarning
 
   # D6 di PIANO-PIATTAFORMA (DM, 2026-10-23: «D6 b»): i convertitori entrano
   # nella piattaforma. STABLE dal 2026-11-08 (P9): 81 run di main dal 23/10
@@ -662,6 +663,62 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
+
+      - name: Installa uv (versione fissata)
+        run: pip install "uv==0.11.32"
+
+      - name: Dipendenze dei convertitori (torch per CPU)
+        run: |
+          uv pip install --system \
+            --extra-index-url https://download.pytorch.org/whl/cpu \
+            --index-strategy unsafe-best-match \
+            -r converters/pdf-to-md-engine/requirements.txt \
+            -r converters/Html_to_markdown/requirements.txt
+
+      - name: Ogni modulo del motore PDF si importa
+        working-directory: converters/pdf-to-md-engine
+        # src/config.py legge le due cartelle all'import (pydantic-settings,
+        # di solito da .env): qui bastano due cartelle qualsiasi.
+        env:
+          INPUT_DIR: /tmp/convertitori-in
+          OUTPUT_DIR: /tmp/convertitori-out
+        run: |
+          python - <<'EOF'
+          import importlib, pathlib, sys
+          sys.path.insert(0, ".")
+          rotti = []
+          moduli = sorted(pathlib.Path("src").glob("*.py"))
+          for f in moduli:
+              try:
+                  importlib.import_module("src." + f.stem)
+              except Exception as e:
+                  rotti.append(f"src.{f.stem}: {type(e).__name__}: {e}")
+          print(f"{len(moduli) - len(rotti)} moduli su {len(moduli)} si importano")
+          for r in rotti:
+              print("  ✗", r)
+          sys.exit(1 if rotti else 0)
+          EOF
+
+      - name: Il convertitore HTML parte
+        run: python converters/Html_to_markdown/html_to_markdown_converter.py --help > /dev/null
+
+  # Gli stessi import dei convertitori su Python 3.14, canale TESTING dal
+  # 2026-12-02 (ADR-0099). Il 3.13 del job sopra non dipende dalle librerie:
+  # `pip install --dry-run --python-version 3.14 --only-binary=:all:` risolve
+  # tutte le dipendenze con ruote binarie (torch 2.15 cp314, numba 0.68,
+  # opencv, docling). Resta 3.13 per scelta, la Python di Debian stable
+  # (ADR-0099 §7); sale con R-121 e R-128 quando 3.14 diventa stable.
+  # canale: testing dal 2026-12-02
+  convertitori-314:
+    name: Convertitori su 3.14 in prova — non bloccante
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
 
       - name: Installa uv (versione fissata)
         run: pip install "uv==0.11.32"
@@ -761,6 +818,7 @@ jobs:
   # discordanze le decide il DM, quindi niente --strict: il passo diventa
   # rosso solo se lo strumento si rompe (1 sha256 sbagliato, 2 file dei
   # riscontri rotto, 3 rete assente). Sale a stable dopo 14 giorni e 10 run.
+  # canale: testing dal 2026-10-23 (ADR-0103: la promozione chiede l'ok del DM)
   riscontro-srd:
     name: Riscontro SRD in prova (ARC-08) — non bloccante
     runs-on: ubuntu-24.04

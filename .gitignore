@@ -413,3 +413,4 @@ docs/audit/INFERRED-INVENTARIO.md
 # ADR-0116): restano ignorate per chi le ha ancora, si possono cancellare.
 .strumenti/
 .strumenti-cache/
+.piano-off

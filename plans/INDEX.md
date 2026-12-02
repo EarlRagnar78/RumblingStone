@@ -15,6 +15,7 @@
 
 | Piano | Ambito | Stato | % | Lotti/task rimanenti | Gate |
 |---|---|---|---|---|---|
+| [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | Registro unico del lavoro rimasto, con automatismi (hook, workflow, cruscotto nel README) (thread, casi in sospeso, milestone, piattaforma, revisione della documentazione a ogni rilascio), punti R-nnn con Resp, Dip, Chiusura e Misura; ADR-0161 | 🟡 in corso (proposta, attende il sì di Jfs) | 3% (3 di 103 punti chiusi al 2026-12-02) | 96 punti; misura: `python3 scripts/piano_ripresa.py --check` | `piano_ripresa.py --check`, `check_plans_discipline.py` |
 | [PIANO-REVISIONE-ARC07](PIANO-REVISIONE-ARC07-COERENZA-E-QUALITA.md) | Arco 07 — Portale della Forgia Eterna | ✅ completo (2026-11-27) | 100% | — (B1 chiusa: log accettati senza verbale il 2026-10-18, `7d437bcfb`; PX nel registro il 2026-11-05, `87afeb193`; il giocato sta sul ramo di gruppo) | — |
 | [PIANO-REVISIONE-ARC08](PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA.md) | Arco 08 — Battaglia di Hammerfist | ✅ completo · **coda post-piano 2026-08-23**: apparato sonoro (`ARC08-16-CUE-SONORI.md`, ADR-0018 §5) + brief musicale in 5 movimenti (`ai-media-prompts/09` §4) + `ERRATA-ARC08-DESCRIZIONE-EPICA.md`, con le sue 3 righe **importate nel canone** (read-aloud 65 → 68) | 100% | ⬜ riscrittura dei 65 read-aloud al metro dell'Incontro 2F (**non autorizzata**) · ⬜ gli altri 8 elementi dell'apparato ADR-0018 per ARC-08 | — (l'arco resta ⬜ da giocare: il *piano* è chiuso, il *gioco* no) |
 | [PIANO-REVISIONE-ARC09](PIANO-REVISIONE-ARC09-COERENZA-E-QUALITA.md) | Arco 09 — post-Hammerfist | ✅ completo | 100% | — | — (idem) |
@@ -94,6 +95,9 @@
 | VERIFICA LEGALE-IP (P2D "Palio") — [ADR-0005](adr/ADR-0005-confini-ip-uso-non-commerciale.md) · [rapporto](../09_Continuazione%20Arco%20Narrativo%20dopo%20Battaglia%20di%20Hammerfist/Arco-Post-Hammerfist-P2D-PALIO-VERIFICA-LEGALE-IP.md) | Conformità IP: Regolamento/Consorzio Palio di Siena + blocco WotC/Forgotten Realms | ✅ verifica completata (PR #47) | 100% | bonifica §7 (rinomina contrade/livree/motti, "Piazza il Campo", riambientazione fuori FR) — **solo se** si punta a edizione commerciale. 🔎 **Dal 2026-08-14 la bonifica è dimostrata su un modulo a parte**: `10-stand-alone/Il-Drappo-di-Tarsilia/` chiude 8 punti su 8 del §7 (resta aperta la sola sostituzione delle figure degli stemmi) — l'arco P2D di Channathgate **resta invariato** | decisione DM su uso commerciale (non presa) |
 
 ## Prossimi passaggi (volutamente in bianco — si riempiono al tavolo / su decisione DM)
+
+### PIANO-RIPRESA-ORCHESTRATA
+- ⬜ _(ADR-0161 attende il merge della #560 col via del coordinatore; canali R-119..R-127; le card su TRASVERSALE/BANCHI, #548 e ordine delle ondate sono aperte; ondata H: revisione di README e documentazione a ogni rilascio, prima volta sul rilascio 1.1.0)_
 
 ### PIANO-PIATTAFORMA-DI-SVILUPPO
 - ⬜ _(ADR-0152, card a Jfs chiusa il 2026-11-27: routine del lunedì. Il coordinatore cambia il prompt della routine dopo il merge, fuori dal repo. Promozione di `milestone_pronte.py` a stable non prima di 14 giorni dal merge, con 10 run su main senza falsi allarmi)_

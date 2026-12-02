@@ -1,0 +1,482 @@
+"""piano_ripresa.py: il registro dei punti con caselle (ADR-0161).
+
+Ogni prova costruisce un piano finto in una cartella temporanea e chiama lo
+script per processo. L'ultima classe controlla che il piano vero sia integro.
+Solo `unittest` (parità dei due corridori).
+"""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+SCRIPT = REPO / "scripts" / "piano_ripresa.py"
+
+
+def punto(i, casella=" ", dip="—", dal="2026-12-01", misura="`true`", resp="Jfs", chiusura="fatto"):
+    campi = [f"Resp: {resp}", f"Dip: {dip}"]
+    if dal:
+        campi.append(f"Dal: {dal}")
+    righe = [f"- [{casella}] **{i}** Titolo {i}", "  - " + " · ".join(campi) + " · Fonte: prova"]
+    if chiusura:
+        righe.append(f"  - Chiusura: {chiusura}.")
+    if misura:
+        righe.append(f"  - Misura: {misura}")
+    return "\n".join(righe) + "\n"
+
+
+def esegui(testo, *args, schema=True):
+    if schema and "**Schema**" not in testo:
+        testo = "**Schema**: 1\n\n" + testo
+    with tempfile.TemporaryDirectory() as d:
+        radice = Path(d)
+        (radice / "plans").mkdir()
+        (radice / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md").write_text(testo, encoding="utf-8")
+        return subprocess.run([sys.executable, str(SCRIPT), "--radice", d, "--oggi", "2026-12-02", *args],
+                              capture_output=True, text=True, timeout=60)
+
+
+class Forma(unittest.TestCase):
+    def test_piano_integro(self):
+        r = esegui("# P\n\n" + punto("R-001", "x") + "\n" + punto("R-002", " ", "R-001"), "--check")
+        self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_id_doppio(self):
+        r = esegui(punto("R-001") + punto("R-001"), "--check")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("id doppio", r.stdout)
+
+    def test_dipendenza_inesistente(self):
+        r = esegui(punto("R-001", dip="R-099"), "--check")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("inesistente", r.stdout)
+
+    def test_ciclo(self):
+        r = esegui(punto("R-001", dip="R-002") + punto("R-002", dip="R-001"), "--check")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("ciclo", r.stdout)
+
+    def test_campo_mancante(self):
+        r = esegui(punto("R-001", chiusura=""), "--check")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("manca il campo Chiusura", r.stdout)
+
+    def test_data_non_valida(self):
+        r = esegui(punto("R-001", dal="ieri"), "--check")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("non è una data", r.stdout)
+
+    def test_misura_senza_comando(self):
+        r = esegui(punto("R-001", misura="si vede a occhio"), "--check")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("Misura senza comando", r.stdout)
+
+    def test_non_verificabile_basta(self):
+        r = esegui(punto("R-001", misura="non verificabile: manca l'esportazione"), "--check")
+        self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_wip_superato(self):
+        r = esegui(punto("R-001", "~") + punto("R-002", "~"), "--check")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("WIP 2", r.stdout)
+
+    def test_fatto_con_dipendenza_aperta(self):
+        r = esegui(punto("R-001") + punto("R-002", "x", "R-001"), "--check")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("non lo è", r.stdout)
+
+    def test_nessun_punto(self):
+        r = esegui("# vuoto\n", "--check")
+        self.assertEqual(r.returncode, 1)
+
+
+class Metriche(unittest.TestCase):
+    def test_json(self):
+        testo = (punto("R-001", "x") + punto("R-002", "!", dal="2026-10-01", misura="non verificabile: x")
+                 + punto("R-003", " ", "R-001"))
+        r = esegui(testo, "--json")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        m = json.loads(r.stdout)["metriche"]
+        self.assertEqual(m["punti"], 3)
+        self.assertEqual(m["chiusi_percento"], 33.3)
+        self.assertEqual(m["fermi_id"], ["R-002"])
+        self.assertEqual(m["non_verificabili"], 1)
+        self.assertEqual(m["oltre_30_giorni"], 1)
+        self.assertEqual(m["pronti_a_partire_id"], ["R-003"])
+
+    def test_misura_senza_check_esce_0_anche_se_rotto(self):
+        r = esegui(punto("R-001", dip="R-099"))
+        self.assertEqual(r.returncode, 0)
+        self.assertIn("Registro rotto", r.stdout)
+
+    def test_file_mancante_esce_2(self):
+        with tempfile.TemporaryDirectory() as d:
+            r = subprocess.run([sys.executable, str(SCRIPT), "--radice", d], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 2)
+
+
+class PianoVero(unittest.TestCase):
+    def test_il_piano_del_repo_e_integro(self):
+        r = subprocess.run([sys.executable, str(SCRIPT), "--check"], capture_output=True, text=True,
+                           cwd=REPO, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stdout)
+
+
+
+PIANO_DAG = """**Schema**: 1
+
+## 3. Ondata A · prova
+
+- [x] **R-001** Fatto
+  - Padre: A · Visto: {visto}
+  - Resp: Jfs · Dip: — · Dal: 2026-11-01 · Fonte: prova
+  - Chiusura: fatto.
+  - Misura: `true`
+- [ ] **R-002** Aperto{extra}
+  - Padre: {padre}
+  - Resp: Jfs · Dip: R-001 · Dal: 2026-11-01 · Fonte: prova
+  - Chiusura: fatto.
+  - Misura: `true`
+"""
+
+
+def dag(visto="#12 · abcdef1", padre="A", extra=""):
+    return PIANO_DAG.format(visto=visto, padre=padre, extra=extra)
+
+
+class Grafo(unittest.TestCase):
+    def test_integro(self):
+        self.assertEqual(esegui(dag(), "--check").returncode, 0)
+
+    def test_visto_senza_prova(self):
+        r = esegui(dag(visto="a voce"), "--check")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("Visto", r.stdout)
+
+    def test_orfano(self):
+        self.assertEqual(esegui(dag(padre="Z"), "--check").returncode, 1)
+
+    def test_ondate_calcolate(self):
+        r = esegui(dag(), "--json")
+        self.assertEqual(json.loads(r.stdout)["ondate"]["A"]["fatti"], 1)
+
+    def test_mermaid(self):
+        r = esegui(dag(), "--mermaid")
+        self.assertIn("R001 --> R002", r.stdout)
+
+    def test_thread_non_agganciato_e_rientro(self):
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump(["Un thread che non c'è"], f)
+        r = esegui(dag(), "--check", "--thread", f.name)
+        self.assertEqual(r.returncode, 1)
+        r = esegui(dag(), "--rientro", "--thread", f.name)
+        self.assertIn("Thread: Un thread che non c'è", r.stdout)
+
+    def test_thread_non_elenco_di_stringhe_esce_2(self):
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump([{"titolo": "a"}], f)
+        r = esegui(dag(), "--check", "--thread", f.name)
+        self.assertEqual(r.returncode, 2)
+        self.assertNotIn("Traceback", r.stderr)
+
+    def test_check_con_mermaid_o_rientro_esce_1_se_rotto(self):
+        for flag in ("--mermaid", "--rientro"):
+            self.assertEqual(esegui(dag(padre="Z"), "--check", flag).returncode, 1, flag)
+            self.assertEqual(esegui(dag(), "--check", flag).returncode, 0, flag)
+
+    def test_ordine_elenca_pronti_e_bloccati(self):
+        r = esegui(dag(extra="\n" + punto("R-003", dip="R-009")), "--ordine")
+        self.assertEqual(r.returncode, 0)
+        self.assertIn("Pronti a partire", r.stdout)
+        self.assertIn("Bloccati da una dipendenza aperta", r.stdout)
+
+    def test_ordine_check_esce_1_se_rotto(self):
+        self.assertEqual(esegui(dag(padre="Z"), "--ordine", "--check").returncode, 1)
+
+    def test_rientro_card_mancante(self):
+        r = esegui(dag(extra="\n" + punto("R-004", casella="!", resp="Jfs").replace("Resp: Jfs", "Padre: A · Resp: Jfs")), "--rientro")
+        self.assertIn("R-004 attende Jfs e non ha una card", r.stdout)
+        r = esegui(dag(extra="\n" + punto("R-004", casella="!", resp="Jfs").replace("Resp: Jfs", "Padre: A · Resp: Jfs").replace("Fonte: prova", "Card: cmsg_x · Fonte: prova")), "--rientro")
+        self.assertNotIn("non ha una card", r.stdout)
+
+
+def esegui_file(testo, *args, readme=None):
+    with tempfile.TemporaryDirectory() as d:
+        radice = Path(d)
+        (radice / "plans").mkdir()
+        (radice / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md").write_text(testo, encoding="utf-8")
+        if readme is not None:
+            (radice / "README.md").write_text(readme, encoding="utf-8")
+        r = subprocess.run([sys.executable, str(SCRIPT), "--radice", d, "--oggi", "2026-12-02", *args],
+                           capture_output=True, text=True, timeout=60)
+        piano = (radice / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md").read_text(encoding="utf-8")
+        rd = (radice / "README.md").read_text(encoding="utf-8") if readme is not None else None
+        return r, piano, rd
+
+
+class Automatismi(unittest.TestCase):
+    def test_ciclo_con_graphlib(self):
+        fig = lambda i, d: punto(i, dip=d).replace("Resp: Jfs", "Padre: A · Resp: Jfs")
+        r = esegui(dag() + "\n" + fig("R-003", "R-004") + "\n" + fig("R-004", "R-003"), "--check")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("ciclo", r.stdout)
+
+    def test_campagna_non_blocca_la_piattaforma(self):
+        extra = "\n" + punto("R-003").replace("Resp: Jfs", "Padre: A · Ramo: campagna · Resp: Jfs")
+        extra += "\n" + punto("R-004", dip="R-003").replace("Resp: Jfs", "Padre: A · Resp: Jfs")
+        r = esegui(dag() + extra, "--check")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("ramo campagna", r.stdout)
+
+    def test_canali_si_sale_di_uno(self):
+        base = punto("R-003").replace("Resp: Jfs", "Padre: A · Canale: unstable · Resp: Jfs")
+        testing = punto("R-004", dip="R-003").replace("Resp: Jfs", "Padre: A · Canale: testing · Resp: Jfs")
+        senza = punto("R-005", dip="R-003").replace("Resp: Jfs", "Padre: A · Canale: stable · Resp: Jfs")
+        r = esegui(dag() + "\n" + base + "\n" + senza, "--check")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("da un nodo testing", r.stdout)
+        giusto = punto("R-005", dip="R-004").replace("Resp: Jfs", "Padre: A · Canale: stable · Resp: Jfs")
+        self.assertEqual(esegui(dag() + "\n" + base + "\n" + testing + "\n" + giusto, "--check").returncode, 0)
+        senza_misura = punto("R-005", dip="R-004", misura="non verificabile: a occhio").replace(
+            "Resp: Jfs", "Padre: A · Canale: stable · Resp: Jfs")
+        r = esegui(dag() + "\n" + base + "\n" + testing + "\n" + senza_misura, "--check")
+        self.assertIn("senza una Misura con comando", r.stdout)
+        strano = punto("R-006").replace("Resp: Jfs", "Padre: A · Canale: beta · Resp: Jfs")
+        self.assertIn("non è unstable", esegui(dag() + "\n" + strano, "--check").stdout)
+
+    def test_ordine_di_costruzione(self):
+        a = punto("R-003")
+        b = punto("R-004", casella="~", dip="R-003")
+        r = esegui(dag() + "\n" + a + "\n" + b, "--check")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("ordine di costruzione", r.stdout)
+        ok = punto("R-003", casella="x").replace("Fonte: prova", "Visto: #1 · abcdef01 · 2026-12-01 · a · Fonte: prova")
+        self.assertNotIn("ordine di costruzione", esegui(dag() + "\n" + ok + "\n" + b, "--check").stdout)
+
+    def test_diff_nodo_nessuno_e_nuovo(self):
+        base = dag()
+        def f(t):
+            h = tempfile.NamedTemporaryFile("w", suffix=".md", delete=False)
+            h.write(t)
+            h.close()
+            return h.name
+        toccato = base.replace("Aperto", "Aperto modificato")
+        self.assertEqual(esegui(dag(), "--diff-nodo", f(base), f(toccato), "nessuno (refuso)").returncode, 1)
+        self.assertEqual(esegui(dag(), "--diff-nodo", f(base), f(base), "nuovo").returncode, 0)
+
+    def _catena(self, visto="2026-11-20", urgenza="", ok="", casella_sotto="x"):
+        sotto = punto("R-003", casella=casella_sotto).replace("Resp: Jfs", "Padre: A · Canale: unstable · Resp: Jfs")
+        if casella_sotto == "x":
+            sotto = sotto.replace("Fonte: prova", f"Visto: #1 · abcdef01 · {visto} · a · Fonte: prova")
+        extra = (f" · Urgenza: {urgenza}" if urgenza else "") + (f" · Ok: {ok}" if ok else "")
+        su = punto("R-004", dip="R-003").replace("Resp: Jfs", f"Padre: A · Canale: testing{extra} · Resp: Jfs")
+        return dag() + "\n" + sotto + "\n" + su
+
+    def test_promozione_unstable_testing_per_urgenza(self):
+        # entrato in unstable il 2026-11-20: a 12 giorni passano tutte le urgenze, a 3 solo «high» no
+        piano = self._catena()
+        r = esegui(piano, "--promozioni", "--oggi", "2026-12-02")
+        self.assertIn("R-004 unstable → testing: PRONTO", r.stdout)
+        r = esegui(piano, "--promozioni", "--oggi", "2026-11-23")
+        self.assertIn("età 3 giorni su 5 (urgenza medium)", r.stdout)
+        r = esegui(self._catena(urgenza="low"), "--promozioni", "--oggi", "2026-11-28")
+        self.assertIn("età 8 giorni su 10 (urgenza low)", r.stdout)
+        r = esegui(self._catena(urgenza="high"), "--promozioni", "--oggi", "2026-11-23")
+        self.assertIn("PRONTO", r.stdout)
+
+    def test_promozione_ferma_per_blocchi_e_sotto_aperto(self):
+        r = esegui(self._catena(), "--promozioni", "--oggi", "2026-12-02", "--blocchi", "R-004")
+        self.assertIn("🔴", r.stdout)
+        self.assertNotIn("PRONTO", r.stdout)
+        r = esegui(self._catena(casella_sotto=" "), "--promozioni", "--oggi", "2026-12-02")
+        self.assertIn("R-003 (unstable) non è chiuso", r.stdout)
+
+    def test_promozione_a_stable_vuole_corse_e_visto_di_jfs(self):
+        test = punto("R-003", casella="x").replace("Resp: Jfs", "Padre: A · Canale: testing · Resp: Jfs").replace(
+            "Fonte: prova", "Visto: #1 · abcdef01 · 2026-11-01 · a · Fonte: prova")
+        st = punto("R-004", dip="R-003").replace("Resp: Jfs", "Padre: A · Canale: stable · Ok: Jfs · Resp: Jfs")
+        piano = dag() + "\n" + test + "\n" + st
+        r = esegui(piano, "--promozioni", "--oggi", "2026-12-02", "--corse", "10")
+        self.assertIn("R-004 testing → stable: PRONTO", r.stdout)
+        self.assertIn("corse su main 9 su 10", esegui(piano, "--promozioni", "--oggi", "2026-12-02", "--corse", "9").stdout)
+        self.assertIn("corse su main non misurate", esegui(piano, "--promozioni", "--oggi", "2026-12-02").stdout)
+        senza_ok = piano.replace(" · Ok: Jfs", "")
+        self.assertIn("manca il visto di Jfs", esegui(senza_ok, "--promozioni", "--oggi", "2026-12-02", "--corse", "10").stdout)
+        giovane = piano.replace("2026-11-01", "2026-11-25")
+        self.assertIn("età 7 giorni su 14", esegui(giovane, "--promozioni", "--oggi", "2026-12-02", "--corse", "10").stdout)
+
+    def test_proponi_scrive_solo_il_nodo_e_non_due_volte(self):
+        piano = self._catena()
+        r, nuovo, _ = esegui_file(piano, "--proponi", "R-004", "--oggi", "2026-12-02")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("Promozione: 2026-12-02", nuovo)
+        self.assertEqual(esegui(nuovo, "--check").returncode, 0)
+        self.assertIn("promozione già proposta", esegui(nuovo, "--promozioni", "--oggi", "2026-12-03").stdout)
+        r, _, _ = esegui_file(self._catena(casella_sotto=" "), "--proponi", "R-004", "--oggi", "2026-12-02")
+        self.assertEqual(r.returncode, 1)
+
+    def test_schema_versionato(self):
+        r = esegui(dag().replace("**Schema**: 1", "**Schema**: 9"), "--check")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("serve la migrazione", r.stdout)
+        r = esegui(dag().replace("**Schema**: 1\n\n", ""), "--check", schema=False)
+        self.assertIn("manca la riga", r.stdout)
+
+    def test_interruttore_spegne_l_hook(self):
+        import importlib.util, os
+        spec = importlib.util.spec_from_file_location("pr", Path(__file__).resolve().parent.parent / "piano_ripresa.py")
+        m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        os.environ["PIANO_RIPRESA_OFF"] = "1"
+        try:
+            self.assertTrue(m.spento())
+            self.assertEqual(m.esegui_hook('{"tool_input": {"command": "git push"}}'), 0)
+        finally:
+            del os.environ["PIANO_RIPRESA_OFF"]
+        with tempfile.TemporaryDirectory() as d:
+            m.RADICE = Path(d)
+            self.assertFalse(m.spento())
+            (Path(d) / ".piano-off").write_text("")
+            self.assertTrue(m.spento())
+
+    def test_il_workflow_chiama_solo_modi_che_esistono(self):
+        """Ordine di costruzione: piano.yml non usa un'opzione che lo script non ha ancora; e le azioni sono fissate per SHA."""
+        import re as _re
+        wf = (SCRIPT.parent.parent / ".github" / "workflows" / "piano.yml").read_text(encoding="utf-8")
+        modi = set(_re.findall(r"piano_ripresa\.py((?:\s+--[a-z-]+)+)", wf))
+        usati = {o for m in modi for o in m.split()}
+        sorgente = SCRIPT.read_text(encoding="utf-8")
+        self.assertTrue(usati, "il workflow non chiama lo script")
+        for o in usati:
+            self.assertIn(f'"{o}"', sorgente, f"piano.yml usa {o}, che lo script non ha")
+        for riga in _re.findall(r"uses: (\S+)", wf):
+            self.assertRegex(riga, r"@[0-9a-f]{40}$", f"azione non fissata per SHA: {riga}")
+
+    def test_avviso_budget_solo_conteggio(self):
+        r = esegui(dag(), "--check")
+        self.assertEqual(r.returncode, 0)
+        self.assertIn("avvisi: 1", r.stdout)
+
+    def test_ramo_nodo_e_ondata(self):
+        r = esegui(dag(), "--ramo", "R-002")
+        self.assertIn("Dipende da:", r.stdout)
+        self.assertIn("R-001", r.stdout)
+        r = esegui(dag(), "--ramo", "A")
+        self.assertIn("Ondata A: 2 punti", r.stdout)
+        self.assertNotEqual(esegui(dag(), "--ramo", "R-999").stdout.find("non è un punto"), -1)
+
+    def test_potatura(self):
+        r = esegui(dag().replace("Dal: 2026-11-01 · Fonte: prova\n  - Chiusura: fatto.\n  - Misura: `true`\n", "Dal: 2026-09-01 · Fonte: prova\n  - Chiusura: fatto.\n  - Misura: `true`\n", 2).replace("[x]", "[ ]"), "--potatura")
+        self.assertIn("giorni", r.stdout)
+
+    def test_stato_formato_stabile(self):
+        r = esegui(dag(), "--stato")
+        for riga in ("## Stato del piano al 2026-12-02", "| Ondata | Titolo | Fatti | % |", "| A | prova | 1/2 | 50% |",
+                     "In corso:", "Attendono Jfs:", "Prossimi pronti: R-002"):
+            self.assertIn(riga, r.stdout)
+
+    def test_sospeso_non_blocca_gli_altri(self):
+        sosp = punto("R-003", casella="!").replace("Resp: Jfs", "Padre: A · Resp: Jfs")
+        dip = punto("R-004", dip="R-003").replace("Resp: Jfs", "Padre: A · Resp: Jfs")
+        libero = punto("R-005").replace("Resp: Jfs", "Padre: A · Resp: Jfs")
+        r = esegui(dag() + "\n" + sosp + "\n" + dip + "\n" + libero, "--ordine")
+        self.assertIn("R-005", r.stdout.split("Attendono Jfs")[0])
+        self.assertIn("Fermi solo per un nodo in sospeso: 1", r.stdout)
+
+    def test_stato_con_thread(self):
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump(["Aperto"], f)
+        r = esegui(dag(), "--stato", "--thread", f.name)
+        self.assertIn("Thread attivi:", r.stdout)
+
+    def test_nodo_in_testo(self):
+        for testo, rc in (("Nodo: R-002\n", 0), ("Nodo: nuovo\n", 0), ("Nodo: nessuno (solo refuso)\n", 0),
+                          ("niente\n", 1), ("Nodo: R-777\n", 1)):
+            with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as f:
+                f.write(testo)
+            self.assertEqual(esegui(dag(), "--nodo-in", f.name).returncode, rc, testo)
+
+    def test_diff_nodo(self):
+        base = dag()
+        testa_ok = base.replace("Aperto", "Aperto modificato")
+        testa_male = testa_ok.replace("Fatto", "Fatto toccato")
+        def f(t):
+            h = tempfile.NamedTemporaryFile("w", suffix=".md", delete=False)
+            h.write(t)
+            h.close()
+            return h.name
+        self.assertEqual(esegui(dag(), "--diff-nodo", f(base), f(testa_ok), "R-002").returncode, 0)
+        r = esegui(dag(), "--diff-nodo", f(base), f(testa_male), "R-002")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("R-001 cambiato", r.stdout)
+
+    def test_visto_al_merge(self):
+        r, piano, _ = esegui_file(dag(), "--visto", "R-002", "77", "abcdef0123456789", "action")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("- [x] **R-002**", piano)
+        self.assertIn("Visto: #77 · abcdef01", piano)
+        self.assertEqual(esegui(piano, "--check").returncode, 0)
+        self.assertEqual(esegui_file(dag(), "--visto", "R-999", "1", "abcdef0", "a")[0].returncode, 2)
+
+    def test_cruscotto_readme(self):
+        marc = "# R\n<!-- piano:inizio -->\nvecchio\n<!-- piano:fine -->\nfine\n"
+        r, _, _ = esegui_file(dag(), "--check-readme", readme=marc)
+        self.assertEqual(r.returncode, 1)
+        r, _, rd = esegui_file(dag(), "--aggiorna-readme", readme=marc)
+        self.assertEqual(r.returncode, 0)
+        self.assertIn("```mermaid", rd)
+        self.assertIn("A · prova", rd)
+        self.assertTrue(rd.endswith("fine\n"))
+        r, _, _ = esegui_file(dag(), "--check-readme", readme=rd)
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertEqual(esegui_file(dag(), "--check-readme", readme="# senza\n")[0].returncode, 2)
+
+    def test_misura_mensile(self):
+        r = esegui(dag(), "--misura-mensile")
+        self.assertIn("2026-12 · pezzi persi", r.stdout)
+
+    def test_ricostruisci_non_scrive(self):
+        r = esegui(dag(), "--ricostruisci")
+        self.assertEqual(r.returncode, 0)
+
+
+class Hook(unittest.TestCase):
+    def _repo(self, messaggio):
+        d = tempfile.mkdtemp()
+        def g(*a):
+            return subprocess.run(["git", "-c", "user.email=a@b", "-c", "user.name=t", *a], cwd=d, capture_output=True, text=True)
+        g("init", "-q", "-b", "main")
+        (Path(d) / "f").write_text("1")
+        g("add", "."); g("commit", "-qm", "base")
+        g("update-ref", "refs/remotes/origin/main", "HEAD")
+        g("checkout", "-qb", "lavoro")
+        (Path(d) / "f").write_text("2")
+        g("commit", "-qam", messaggio)
+        return d
+
+    def _hook(self, d, comando):
+        r = subprocess.run([sys.executable, str(SCRIPT), "--hook"], input=json.dumps({"tool_input": {"command": comando}}),
+                           capture_output=True, text=True, cwd=d, timeout=60)
+        return r
+
+    def test_push_senza_nodo_si_ferma(self):
+        d = self._repo("modifica")
+        r = self._hook(d, "git push -u origin lavoro")
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("Nodo: R-nnn", r.stderr)
+
+    def test_push_con_nodo_passa(self):
+        d = self._repo("modifica\n\nNodo: R-042")
+        self.assertEqual(self._hook(d, "git push -u origin lavoro").returncode, 0)
+
+    def test_altri_comandi_passano(self):
+        d = self._repo("modifica")
+        self.assertEqual(self._hook(d, "git status").returncode, 0)
+        self.assertEqual(self._hook(d, "echo git push").returncode, 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

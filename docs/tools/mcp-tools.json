@@ -5030,6 +5030,50 @@
       "deterministic": true
     },
     {
+      "name": "piano_ripresa",
+      "description": "«Che cosa resta del lavoro rimasto e che punto tocca adesso?»\n\nLegge il registro plans/PIANO-RIPRESA-ORCHESTRATA.md (punti R-nnn con casella, responsabile, dipendenze, data, chiusura e misura) e dà percentuale di chiusi, età dei punti aperti, punti non verificabili, fermi e pronti a partire, e le PR aperte non citate. Con --check esce 1 se il registro è rotto (id doppio, dipendenza inesistente o in ciclo, campo mancante, WIP superato). Misura, non scrive niente, salvo --visto e --aggiorna-readme. Altri modi: --ordine, --rientro, --ramo, --stato, --potatura, --ricostruisci, --cruscotto, --check-readme, --nodo-in, --diff-nodo, --misura-mensile, --hook (ADR-0161).",
+      "use_case": "«Che cosa resta del lavoro rimasto e che punto tocca adesso?»",
+      "invocation": "python3 scripts/piano_ripresa.py --json",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "json": {
+            "type": "boolean",
+            "description": "Metriche, deriva, errori e punti in JSON."
+          },
+          "check": {
+            "type": "boolean",
+            "description": "Esce 1 se il registro è rotto, 0 altrimenti."
+          },
+          "github": {
+            "type": "boolean",
+            "description": "Deriva dalle PR aperte via gh; senza gh, non misurata."
+          },
+          "oggi": {
+            "type": "string",
+            "description": "Data AAAA-MM-GG per misure ripetibili."
+          },
+          "piano": {
+            "type": "string",
+            "description": "Il registro dei punti."
+          },
+          "radice": {
+            "type": "string",
+            "description": "Radice del repo (per i test)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "registro integro, o misura senza --check",
+        "1": "registro rotto sotto --check",
+        "2": "errore d'uso o file mancante"
+      },
+      "deterministic": true
+    },
+    {
       "name": "punteggio_mqm",
       "description": "«Questo documento e' sopra o sotto la soglia di qualita' dichiarata per la sua classe, e per quali errori pesati?»\n\nIl punteggio di qualita' editoriale, MQM adattato (ISO 5060): severita' pesate minore 1 / maggiore 5 / critico 25 col critico pass-fail assoluto, soglia per classe di documento, e specifiche in un YAML fuori dal codice. Non scrive rilevatori: riusa misura_craft e validate_prosa, e dichiara quante norme del registro restano fuori. --distribuzione stampa P10/P25/P50/P75 per classe, che e' da dove nascono le soglie.",
       "use_case": "«Questo documento e' sopra o sotto la soglia di qualita' dichiarata per la sua classe, e per quali errori pesati?»",

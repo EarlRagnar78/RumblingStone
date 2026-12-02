@@ -58,6 +58,13 @@ class TestMatrice(unittest.TestCase):
         with self.assertRaises(ValueError):
             em.matrice_confusione(["a"], ["a", "b"])
 
+    def test_una_sola_classe_non_da_avvisi(self) -> None:
+        import warnings
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")  # ogni avviso diventa un errore
+            etich, m = em.matrice_confusione(["a", "a"], ["a", "a"])
+        self.assertEqual((etich, m), (["a"], [[2]]))
+
 
 @unittest.skipUnless(LIBRERIE, SENZA)
 class TestPerClasse(unittest.TestCase):

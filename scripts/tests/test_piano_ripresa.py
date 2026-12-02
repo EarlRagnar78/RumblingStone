@@ -478,5 +478,89 @@ class Hook(unittest.TestCase):
         self.assertEqual(self._hook(d, "echo git push").returncode, 0)
 
 
+class TestGuida(unittest.TestCase):
+    """La guida (riferimento + spiegazione) non perde i pezzi."""
+
+    RIF = REPO / "docs" / "reference" / "RIFERIMENTO-PIANO-DI-RIPRESA.md"
+    PERCHE = REPO / "docs" / "explanation" / "PIANO-DI-RIPRESA-PERCHE.md"
+    INDICE = REPO / "docs" / "INDEX.md"
+    WORKFLOW = REPO / ".github" / "workflows" / "piano.yml"
+    PAROLE_MERMAID = ("graph", "flowchart", "sequenceDiagram", "classDiagram", "stateDiagram-v2",
+                      "stateDiagram", "erDiagram", "gantt", "journey", "pie", "mindmap", "timeline",
+                      "gitGraph", "quadrantChart", "requirementDiagram", "C4Context")
+
+    @staticmethod
+    def _modi():
+        import ast
+        albero = ast.parse(SCRIPT.read_text(encoding="utf-8"))
+        modi = set()
+        for n in ast.walk(albero):
+            if isinstance(n, ast.Call) and getattr(n.func, "attr", "") == "add_argument":
+                for a in n.args:
+                    if isinstance(a, ast.Constant) and isinstance(a.value, str) and a.value.startswith("--"):
+                        modi.add(a.value)
+        return modi
+
+    @staticmethod
+    def _blocchi_mermaid(testo):
+        import re
+        return re.findall(r"```mermaid\n(.*?)```", testo, flags=re.S)
+
+    def test_ogni_modo_e_nel_riferimento(self):
+        modi = self._modi()
+        self.assertGreater(len(modi), 10, "il parser non e' stato letto")
+        testo = self.RIF.read_text(encoding="utf-8")
+        import re
+        # parola intera: «--check» non deve essere soddisfatto da «--check-readme»
+        mancanti = sorted(m for m in modi if not re.search(rf"(?<![\w-]){re.escape(m)}(?![\w-])", testo))
+        self.assertEqual(mancanti, [], f"modi non citati nel riferimento: {mancanti}")
+
+    def test_ogni_job_e_nel_riferimento(self):
+        import re
+        flusso = self.WORKFLOW.read_text(encoding="utf-8")
+        blocco = flusso.split("\njobs:", 1)[1]
+        jobs = re.findall(r"^  ([A-Za-z0-9_-]+):\s*$", blocco, flags=re.M)
+        self.assertTrue(jobs, "nessun job trovato in piano.yml")
+        testo = self.RIF.read_text(encoding="utf-8")
+        mancanti = [j for j in jobs if j not in testo]
+        self.assertEqual(mancanti, [], f"job non citati nel riferimento: {mancanti}")
+
+    def test_mermaid_valido(self):
+        trovati = 0
+        for pagina in (self.RIF, self.PERCHE):
+            for i, blocco in enumerate(self._blocchi_mermaid(pagina.read_text(encoding="utf-8")), 1):
+                trovati += 1
+                nome = f"{pagina.name} blocco {i}"
+                righe = [r for r in blocco.splitlines() if r.strip() and not r.strip().startswith("%%")]
+                if righe and righe[0].strip() == "---":  # front matter
+                    righe = righe[righe.index(next(r for r in righe[1:] if r.strip() == "---")) + 1:]
+                self.assertTrue(righe, f"{nome}: vuoto")
+                prima = righe[0].split()[0]
+                self.assertIn(prima, self.PAROLE_MERMAID, f"{nome}: parola chiave {prima!r}")
+                codice = "\n".join(righe)
+                self.assertEqual(codice.count('"') % 2, 0, f"{nome}: virgolette dispari")
+                pila = []
+                coppie = {")": "(", "]": "[", "}": "{"}
+                in_str = False
+                for c in codice:
+                    if c == '"':
+                        in_str = not in_str
+                    elif not in_str and c in "([{":
+                        pila.append(c)
+                    elif not in_str and c in coppie:
+                        self.assertTrue(pila and pila.pop() == coppie[c], f"{nome}: {c!r} senza apertura")
+                self.assertEqual(pila, [], f"{nome}: parentesi non chiuse {pila}")
+        self.assertGreater(trovati, 0, "nessun blocco mermaid nelle due pagine")
+
+    def test_pagine_collegate_e_nell_indice(self):
+        rif = self.RIF.read_text(encoding="utf-8")
+        perche = self.PERCHE.read_text(encoding="utf-8")
+        self.assertIn(self.PERCHE.name, rif)
+        self.assertIn(self.RIF.name, perche)
+        indice = self.INDICE.read_text(encoding="utf-8")
+        for pagina in (self.RIF, self.PERCHE):
+            self.assertIn(pagina.name, indice, f"{pagina.name} non e' in docs/INDEX.md")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -97,7 +97,7 @@
 ## Prossimi passaggi (volutamente in bianco — si riempiono al tavolo / su decisione DM)
 
 ### PIANO-RIPRESA-ORCHESTRATA
-- ⬜ _(ADR-0161 attende il merge della #560 col via del coordinatore; canali R-119..R-127; le card su TRASVERSALE/BANCHI, #548 e ordine delle ondate sono aperte; ondata H: revisione di README e documentazione a ogni rilascio, prima volta sul rilascio 1.1.0)_
+- ⬜ _(ADR-0161 accettata il 2026-12-02 (#560 unita); canali R-119..R-127; le card su TRASVERSALE/BANCHI, #548 e ordine delle ondate sono aperte; ondata H: revisione di README e documentazione a ogni rilascio, prima volta sul rilascio 1.1.0)_
 
 ### PIANO-PIATTAFORMA-DI-SVILUPPO
 - ⬜ _(ADR-0152, card a Jfs chiusa il 2026-11-27: routine del lunedì. Il coordinatore cambia il prompt della routine dopo il merge, fuori dal repo. Promozione di `milestone_pronte.py` a stable non prima di 14 giorni dal merge, con 10 run su main senza falsi allarmi)_

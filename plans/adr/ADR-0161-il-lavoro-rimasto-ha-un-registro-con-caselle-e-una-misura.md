@@ -1,6 +1,6 @@
 # ADR-0161 — Il lavoro rimasto ha un registro con caselle e una misura
 
-**Stato**: proposta (2026-12-02), in attesa del sì di Jfs
+**Stato**: accettata (2026-12-02): sì di Jfs sul piano e sul merge della #560, 2026-12-02 (via di Jfs in thread, rilanciato dal coordinatore 11:06Z)
 **Data**: 2026-12-02
 **Decisione-fonte**: la richiesta di Jfs del 2/12 nel thread «Scrivere il piano di ripresa unificato»: un piano in `plans/`, da completare punto per punto, che tenga insieme thread, casi aperti, milestone e piattaforma, «migliorabile e misurabile come gli altri standard».
 **Rapporti**: estende `plans/STATO-E-ORDINE-DEI-PIANI.md` §0 e `plans/INDEX.md` senza sostituirli; segue il modello di [ADR-0152](ADR-0152-la-milestone-pronta-si-misura-su-main.md) (registro più script che misura, exit 0/2, solo stdlib); la regola «una norma senza misura non esiste» è [ADR-0056](ADR-0056-una-norma-senza-misura-non-esiste.md). Il numero 0160 è già usato dalla #548 nel suo ramo; questo ADR prende 0161 e lo prenota in `plans/adr-prenotati.json`.

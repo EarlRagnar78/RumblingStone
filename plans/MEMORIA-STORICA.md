@@ -3001,3 +3001,16 @@ repo scritto con altre parole.
 - **Trovato nel repo:** R-128 elencava il riscontro SRD come primo caso; `# canale: testing dal 2026-10-23` era l'unico commento di canale con data oltre a quello dei convertitori su 3.14.
 - **Fuori dal repo:** `/mnt/project-files/memoria-storica-coda/scrivere-il-piano-di-ripresa-unificato.md`
 - **Solo qui:** il numero segue MS-0263; si rinumera al merge se un'altra PR lo prende prima.
+### MS-0265 · 2026-12-02 · La guida di riferimento al piano di ripresa
+
+- **Data:** 2026-12-02
+- **PR:** #562 (bozza)
+- **ADR:** ADR-0161
+- **Nodo:** R-132
+- **Temi:** piani documentazione diataxis mermaid test rilascio
+- **Origine:** richiesta del coordinatore del 2/12: una guida che dica com'è fatto il piano di ripresa, che cosa fa ogni modo dello script e ogni job del workflow, e dove il sistema si ferma, scritta dopo la verifica di 17 richieste con file e riga.
+- **Testo:** due pagine nuove, `docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md` (formato del registro, modi di `piano_ripresa.py` con il test che li prova, controlli di `--check`, hook, job di `piano.yml`, soglie dei canali, limiti, stato per punto) e `docs/explanation/PIANO-DI-RIPRESA-PERCHE.md` (le ragioni delle scelte). Rimandi nel README e in `docs/INDEX.md`. ADR-0161 passa da proposta ad accettata: sì di Jfs sul piano e sul merge della #560, 2026-12-02 (via di Jfs in thread, rilanciato dal coordinatore alle 11:06Z). Nodo R-132 nell'ondata H, aperto: si chiude col Visto della PR.
+- **Verifica:** la classe `TestGuida` in `scripts/tests/test_piano_ripresa.py` (4 prove) porta i test del piano a 57. Il test dei diagrammi controlla la parola chiave e le parentesi, non la sintassi di Mermaid; la guida lo dichiara.
+- **Questioni aperte:** la sintassi Mermaid non è compilata da nessuno (R-081); le due pagine non hanno una misura prima e dopo (manca `misura_documentazione.py`); i job `lunedi` e `promozioni` non sono mai girati e la guida lo dice, ma non l'ha riletto su GitHub; `plans/INDEX.md` riga 100 dice ancora che ADR-0161 attende il merge della #560.
+- **Trovato nel repo:** main `2975f898`; registro a 104 punti col nodo nuovo, 2,9% chiusi.
+- **Solo qui:** il numero #562 è provvisorio (la PR non è ancora aperta); il coordinatore indicava MS-0265, ma `memoria_storica.py --check` esige la sequenza e l'ultima voce è MS-0263, quindi qui è MS-0264; si rinumera al merge se un'altra PR lo prende prima.

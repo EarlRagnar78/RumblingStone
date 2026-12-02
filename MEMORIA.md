@@ -84,6 +84,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-143, il piano senza falsi allarmi, cron separati e riepilogo nella issue | «Piano contro git» legge i trailer: 5 falsi positivi tolti. Riconciliazione lunedì 06:30 UTC e promozione ogni giorno 05:00 UTC, riepiloghi nella issue «Stato… |
 | 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-142, Visti in ordine e README con un solo scrittore | `--visto` esce 3 se una dipendenza è aperta; una PR di Visto alla volta; il blocco del README lo riscrive il job `readme` su main e non si controlla più nelle… |
 | 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-100, il cancello degli agenti chiede il nodo | Push e PR di un thread con la catena scritta si fermano (uscita 2) se nessun messaggio ha la riga «Nodo:», con il messaggio di rientro e `--rientro`; rilevator… |
 | 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-138, il ramo di archivio sta su EarlRagnar78 | Correzione di un'attribuzione: i 1.254 commit sono di gsamuele78 e non si spostano; ciò che la prima PR toglie dall'albero di EarlRagnar78 sono i suoi 15 commi… |
@@ -95,12 +96,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | apertura | Registro unico di 103 punti in nove ondate (A-I), come DAG con Padre e Visto con casella, responsabile, dipendenze, chiusura e misura; WIP 1; l'ondata H porta… |
 | 2026-12-01 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | coda post-piano | Il salto del Rubino vale come una notte di sonno e il 14° si prende lì (`ARC08-11` §3.2-bis, `ARC07-DEF-5` §8, `ARC07-DEF-4`, `REGISTRO-PX`); il foglio del Sal… |
 | 2026-11-30 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Il salto del Rubino entra nei master: `ARC07-DEF-4` ha la Scena 13-bis (chiusa… | ✅ |
-| 2026-11-30 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Le schede dei sei pregen per la serata del 30/11: `ARC08-15` ha l'Handout 4a (R… | ✅ fatto |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 1 aperte, 325 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 271 voci, l'ultima MS-0271 del 2026-12-02 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 272 voci, l'ultima MS-0272 del 2026-12-02 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

@@ -455,6 +455,18 @@ class Automatismi(unittest.TestCase):
             h.append(f.name)
         self.assertEqual(esegui(dag(), "--diff-nodo", h[0], h[1], "nuovo").returncode, 0)
 
+    def test_diff_nodo_ignora_il_campo_card(self):
+        base = dag()
+        con_card = base.replace("  - Padre: A", "  - Padre: A · Card: cmsg_x", 1)
+        self.assertNotEqual(base, con_card)
+        h = []
+        for t in (base, con_card):
+            f = tempfile.NamedTemporaryFile("w", suffix=".md", delete=False)
+            f.write(t)
+            f.close()
+            h.append(f.name)
+        self.assertEqual(esegui(dag(), "--diff-nodo", h[0], h[1], "nuovo").returncode, 0)
+
     def test_diff_nodo_boccia_ancora_il_contenuto_di_un_altro_nodo(self):
         """Allentato per `Ordine` (MS-0268): una modifica vera a un altro nodo, anche insieme a `Ordine`, resta bocciata."""
         base = dag()
@@ -516,6 +528,51 @@ class Automatismi(unittest.TestCase):
     def test_ricostruisci_non_scrive(self):
         r = esegui(dag(), "--ricostruisci")
         self.assertEqual(r.returncode, 0)
+
+
+class Trailer(unittest.TestCase):
+    """`trailer_nodi` e il motivo di promozione di un nodo senza dipendenza (R-143, misurato il 2/12)."""
+
+    @staticmethod
+    def _mod():
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("piano_ripresa_t", SCRIPT)
+        m = importlib.util.module_from_spec(spec)
+        sys.modules["piano_ripresa_t"] = m
+        spec.loader.exec_module(m)
+        return m
+
+    @staticmethod
+    def _log(*commit):
+        return "".join(f"{s}\x1f{o}\x1f{c}\x1e" for s, o, c in commit)
+
+    def test_chiude_no_e_testo_citato_non_contano(self):
+        m = self._mod()
+        squash = "Corpo di una PR.\n\nNodo: R-128\nChiude: no\n\nAltro commit\n\nNodo: R-133\nChiude: sì\n"
+        t = m.trailer_nodi(self._log(("abc1234", "squash", squash), ("def5678", "cita", "Vedi anche Nodo: R-200 nel testo")))
+        self.assertEqual(t["R-128"][1], "no")
+        self.assertEqual(t["R-133"][1], "sì")
+        self.assertNotIn("R-200", t)
+
+    def test_con_piu_trailer_vince_si(self):
+        m = self._mod()
+        t = m.trailer_nodi(self._log(("a1", "uno", "Nodo: R-010\nChiude: no"), ("b2", "due", "Nodo: R-010\nChiude: sì")))
+        self.assertEqual(t["R-010"][1], "sì")
+
+    def test_i_gradini_di_un_canale_non_sono_duplicati(self):
+        a = punto("R-003").replace("Resp: Jfs", "Padre: A · Canale: testing · Resp: Jfs")
+        b = punto("R-004", dip="R-003").replace("Resp: Jfs", "Padre: A · Canale: stable · Resp: Jfs")
+        c = punto("R-005").replace("Resp: Jfs", "Padre: A · Resp: Jfs").replace("Titolo R-005", "Titolo R-003")
+        r = esegui(dag() + "\n" + a + "\n" + b.replace("Titolo R-004", "Titolo R-003"), "--potatura")
+        self.assertNotIn("quasi uguali", r.stdout)
+        r = esegui(dag() + "\n" + a + "\n" + c, "--potatura")
+        self.assertIn("R-003 e R-005 hanno titoli quasi uguali", r.stdout)
+
+    def test_motivo_nodo_non_implementato_senza_dipendenza(self):
+        piano = dag() + "\n" + punto("R-003").replace("Resp: Jfs", "Padre: A · Canale: testing · Resp: Jfs")
+        r = esegui(piano, "--promozioni", "--oggi", "2026-12-02")
+        self.assertIn("non ancora implementato", r.stdout)
+        self.assertNotIn("nessuna dipendenza dal canale unstable", r.stdout)
 
 
 class Hook(unittest.TestCase):

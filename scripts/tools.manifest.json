@@ -4508,6 +4508,54 @@
       ]
     },
     {
+      "id": "piano-issue",
+      "path": "scripts/piano_issue.sh",
+      "category": "G-orchestration-governance",
+      "language": "bash",
+      "invocation": "MARCA=piano:lunedi bash scripts/piano_issue.sh FILE.md",
+      "summary": "Scrive un riepilogo del piano in un commento della issue fissa «Stato del piano» (R-143), con il GITHUB_TOKEN del workflow.",
+      "use_case": "«Dove leggo le excuses della promozione e la riconciliazione del lunedì, senza aprire il riepilogo del job?»",
+      "stability": "stable",
+      "stdlib_only": false,
+      "external_bins": [
+        "bash",
+        "gh"
+      ],
+      "args": [],
+      "inputs": [],
+      "outputs": [
+        {
+          "path": ".git/hooks/*",
+          "kind": "directory",
+          "overwrites": true,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "errore"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": ""
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [],
+      "docs": [
+        "scripts/README-automation.md"
+      ]
+    },
+    {
       "id": "claude-progetto",
       "path": "scripts/claude-progetto.sh",
       "category": "G-orchestration-governance",

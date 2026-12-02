@@ -237,9 +237,20 @@ def thread_non_agganciati(titoli: list[str], punti: list[dict]) -> list[str]:
     return [t for t in titoli if t.lower() not in agganciati]
 
 
-def rientri(punti: list[dict], oggi: dt.date, d: dict, titoli: list[str] | None) -> list[str]:
-    """Per ogni deviazione, il messaggio che dice come riportare il lavoro nel piano."""
+def rientri(punti: list[dict], oggi: dt.date, d: dict, titoli: list[str] | None,
+            lavoro: dict[str, tuple[str, str]] | None = None) -> list[str]:
+    """Per ogni deviazione, il messaggio che dice come riportare il lavoro nel piano.
+
+    `lavoro` è l'uscita di `lavoro_in_git`: se c'è, un nodo non [x] con una PR entrata senza
+    «Chiude: sì» (il Visto al merge l'ha saltata) riceve la proposta di Visto, da dare solo
+    se il criterio della sua Misura è soddisfatto."""
     out: list[str] = []
+    for n, (dove, chiude) in sorted((lavoro or {}).items()):
+        p = next((x for x in punti if x["id"] == n), None)
+        if p and p["stato"] != "x" and chiude != "sì":
+            out.append(f"{n} ha una PR entrata senza «Chiude: sì» ({dove}): se il criterio della sua Misura è soddisfatto, "
+                       f"aggiungi «Visto: #PR · data · chi» e [x] con `piano_ripresa.py --visto {n} PR SHA CHI`; "
+                       "se no, resta com'è.")
     for n in (d.get("non_citate") or []) if d.get("misurata") else []:
         out.append(f"PR #{n} non ha un nodo. Aggiungi sotto un'ondata: «- [~] **R-nnn** Titolo» con "
                    f"«Padre: X · Resp: … · Dip: …», «Chiusura:», «Misura:» e cita #{n} nel titolo; "
@@ -287,7 +298,10 @@ def promozioni(punti: list[dict], oggi: dt.date, corse: int | None = None, blocc
         sotto = [per_id[d] for d in dipendenze(p) if d in per_id and per_id[d]["campi"].get("Canale", "").strip() == da]
         giorni = None
         if not sotto:
-            motivi.append(f"nessuna dipendenza dal canale {da}")
+            if p["stato"] == " ":
+                motivi.append("non ancora implementato: la promozione aspetta il lavoro (casella [ ])")
+            else:
+                motivi.append(f"non dipende da nessun nodo del canale {da}: scrivi «Dip:» con il nodo da cui sale")
         else:
             aperti = [x["id"] for x in sotto if x["stato"] != "x"]
             if aperti:
@@ -552,32 +566,63 @@ def potatura(punti: list[dict], oggi: dt.date) -> list[str]:
             out.append(f"{p['id']} aperto da {eta} giorni: prendilo, chiudilo come superato (con la riga Chiusura) o toglilo con card")
     for i, a in enumerate(punti):
         for b in punti[i + 1:]:
+            # i gradini di un canale (testing, stable) hanno titoli uguali per costruzione: ADR-0099
+            if a["id"] in dipendenze(b) or b["id"] in dipendenze(a):
+                continue
             if difflib.SequenceMatcher(None, a["titolo"].lower(), b["titolo"].lower()).ratio() > 0.85:
                 out.append(f"{a['id']} e {b['id']} hanno titoli quasi uguali: duplicati?")
     return out
 
 
-def ricostruisci(punti: list[dict]) -> list[str]:
-    """Rilegge git: i commit con «Nodo: R-nnn» nel messaggio dicono quali nodi hanno lavoro entrato (regola 15). Non scrive."""
+def lavoro_in_git(n_commit: int = 2000) -> dict[str, tuple[str, str]] | str:
+    """Per ogni nodo con un trailer «Nodo: R-nnn», lo SHA e il suo «Chiude:» (sì, no o vuoto).
+
+    Conta solo il trailer: un paragrafo del messaggio (separato da una riga vuota) che comincia con
+    «Nodo: R-nnn», non una citazione dentro il testo. Un squash porta i paragrafi di tutti i
+    commit: vale ogni paragrafo per conto suo. Se lo stesso nodo ha più trailer, vince «sì».
+    Ritorna il motivo come stringa se git non si può leggere."""
     try:
-        r = subprocess.run(["git", "log", "--format=%h%x1f%s%x1f%b%x1e", "-n", "2000"], capture_output=True,
+        r = subprocess.run(["git", "log", "--format=%h%x1f%s%x1f%b%x1e", "-n", str(n_commit)], capture_output=True,
                            text=True, timeout=60, cwd=RADICE)
     except (OSError, subprocess.TimeoutExpired) as e:
-        return [f"non misurato: {e}"]
+        return f"non misurato: {e}"
     if r.returncode != 0:
-        return [f"non misurato: git esce {r.returncode}"]
-    trovati: dict[str, str] = {}
-    for blocco in r.stdout.split("\x1e"):
+        return f"non misurato: git esce {r.returncode}"
+    return trailer_nodi(r.stdout)
+
+
+def trailer_nodi(grezzo: str) -> dict[str, tuple[str, str]]:
+    """Il cuore di `lavoro_in_git`, separato per provarlo senza git: `grezzo` è l'uscita di git log."""
+    trovati: dict[str, tuple[str, str]] = {}
+    for blocco in grezzo.split("\x1e"):
         parti = blocco.strip().split("\x1f")
         if len(parti) < 3:
             continue
-        for n in re.findall(r"^Nodo: (R-\d+)", parti[2], re.M):
-            trovati.setdefault(n, f"{parti[0]} {parti[1][:60]}")
+        for par in re.split(r"\n\s*\n", parti[2]):
+            m = re.match(r"\W*Nodo:\s*(R-\d+)", par)
+            if not m:
+                continue
+            ch = re.search(r"^\W*Chiude:\s*(s[iì]|no)\s*$", par, re.M | re.I)
+            chiude = ("sì" if ch.group(1).lower().startswith("s") else "no") if ch else ""
+            prima = trovati.get(m.group(1))
+            if prima is None or (chiude == "sì" and prima[1] != "sì"):
+                trovati[m.group(1)] = (f"{parti[0]} {parti[1][:60]}", chiude)
+    return trovati
+
+
+def ricostruisci(punti: list[dict]) -> list[str]:
+    """Rilegge git: i trailer «Nodo: R-nnn» dicono quali nodi hanno lavoro entrato (regola 15). Non scrive.
+
+    Un nodo non [x] è una differenza solo se un trailer dice «Chiude: sì»: «Chiude: no» è lavoro a
+    pezzi e un nodo solo citato nel testo non conta (misurato il 2/12: quattro falsi positivi)."""
+    trovati = lavoro_in_git()
+    if isinstance(trovati, str):
+        return [trovati]
     per_id = {p["id"]: p for p in punti}
     out = []
-    for n, dove in sorted(trovati.items()):
-        if n in per_id and per_id[n]["stato"] != "x":
-            out.append(f"{n} ha lavoro in git ({dove}) ma nel piano non è [x]: aggiungi il Visto se è chiuso")
+    for n, (dove, chiude) in sorted(trovati.items()):
+        if n in per_id and per_id[n]["stato"] != "x" and chiude == "sì":
+            out.append(f"{n} ha una PR «Chiude: sì» in git ({dove}) ma nel piano non è [x]: aggiungi il Visto")
         elif n not in per_id:
             out.append(f"{n} è citato in git ({dove}) e non esiste nel piano")
     for p in punti:
@@ -587,7 +632,7 @@ def ricostruisci(punti: list[dict]) -> list[str]:
                 rr = subprocess.run(["git", "cat-file", "-e", m.group(1) + "^{commit}"], capture_output=True, cwd=RADICE)
                 if rr.returncode != 0:
                     out.append(f"{p['id']}: lo SHA del Visto ({m.group(1)}) non è nella storia di questo clone")
-    return out or [f"nessuna differenza fra il piano e la storia ({len(trovati)} nodi citati nei commit)"]
+    return out or [f"nessuna differenza fra il piano e la storia ({len(trovati)} nodi con un trailer)"]
 
 
 def stato(punti: list[dict], ondate: set[str], titoli_o: dict[str, str], titoli: list[str] | None, oggi: dt.date) -> str:
@@ -704,8 +749,8 @@ def chiude_mancante(testo: str) -> str | None:
 
 
 def _senza_ordine(campi: dict) -> dict:
-    """Il campo Ordine è la sequenza concordata (regola 19), non il contenuto del nodo: cambiarlo non tocca il nodo."""
-    return {k: v for k, v in campi.items() if k != "Ordine"}
+    """Ordine (regola 19) e Card (puntatore alla decisione di Jfs, regola 9) non sono il contenuto del nodo: cambiarli non lo tocca."""
+    return {k: v for k, v in campi.items() if k not in ("Ordine", "Card")}
 
 
 def diff_nodo(base: str, testa: str, nodo: str) -> list[str]:
@@ -905,7 +950,8 @@ def main(argv: list[str] | None = None) -> int:
         print("\n".join(ordine(punti)))
         return 1 if (a.check and errori) else 0
     if a.rientro:
-        r = rientri(punti, oggi, deriva(testo, a.github), titoli)
+        lav = lavoro_in_git()
+        r = rientri(punti, oggi, deriva(testo, a.github), titoli, lav if isinstance(lav, dict) else None)
         print("\n".join(f"- {x}" for x in r) if r else "Nessuna deviazione: ogni lavoro ha il suo nodo.")
         return 1 if a.check and errori else 0
     if a.mermaid:

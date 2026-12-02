@@ -194,7 +194,7 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
 
 - [!] **R-016** Serena e Headroom (#548): il thread «Valutare Serena e Headroom per il contesto» è fallito, la PR in bozza è in conflitto e il titolo dice ADR-0159 mentre il file è ADR-0160
   - Padre: B · Ordine: 40
-  - Resp: Jfs (riprendere o chiudere) poi thread di contesto · Dip: — · Dal: 2026-11-29 · Fonte: audit 30/11 §1
+  - Resp: Jfs (riprendere o chiudere) poi thread di contesto · Dip: — · Dal: 2026-11-29 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGH36hfVn98AvKd1r4yMiFms · Fonte: audit 30/11 §1
   - Chiusura: o la PR è riallineata, con titolo e numero concordi (ADR-0159 è già su main con un altro testo), e unita con la misura di ADR-0160, oppure è chiusa con la voce di coda che dice perché.
   - Misura: `gh api repos/gsamuele78/RumblingStone/pulls/548 --jq '.state+" "+(.merged|tostring)'` non risponde più «open false».
 
@@ -262,13 +262,13 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
 
 - [!] **R-033** Milestone v1.3.0: criteri `volume-letto-dm` e `serata-letta-dm` falsi
   - Padre: D
-  - Resp: Jfs (lettura del DM, conferma con data e luogo) · Dip: R-030 · Dal: 2026-11-27 · Fonte: audit 30/11 §5
+  - Resp: Jfs (lettura del DM, conferma con data e luogo) · Dip: R-030 · Dal: 2026-11-27 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGJsgDHwotye7a9TmUPTec1P · Fonte: audit 30/11 §5
   - Chiusura: il DM conferma la lettura del volume e della serata, e la conferma entra in `plans/milestone.json` con data e luogo.
   - Misura: `python3 scripts/milestone_pronte.py --pronte` elenca v1.3.0.
 
 - [!] **R-034** Milestone v1.4.0: criteri `voci-chiuse` e `aperte-solo-tavolo` falsi
   - Padre: D
-  - Resp: Jfs per le voci di tavolo, `custode-memoria` per le altre · Dip: R-030, R-054, R-056, R-057 · Dal: 2026-11-27 · Fonte: audit 30/11 §5
+  - Resp: Jfs per le voci di tavolo, `custode-memoria` per le altre · Dip: R-030, R-054, R-056, R-057 · Dal: 2026-11-27 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGJsgDHwotye7a9TmUPTec1P · Fonte: audit 30/11 §5
   - Chiusura: le voci del blocco 2 (indice P19-P30) sono chiuse e restano aperte solo quelle che toccano il tavolo.
   - Misura: `python3 scripts/milestone_pronte.py --pronte` elenca v1.4.0.
 
@@ -300,7 +300,7 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
 
 - [!] **R-042** Card Fauci: CA e pf
   - Padre: E · Ramo: campagna
-  - Resp: Jfs · Dip: R-040 · Dal: 2026-12-01 · Fonte: istruzione del coordinatore
+  - Resp: Jfs · Dip: R-040 · Dal: 2026-12-01 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGCnUAKcWNw5U7ViX3VjvTyR · Fonte: istruzione del coordinatore
   - Chiusura: Jfs sceglie su card, con la proposta consigliata del thread.
   - Misura: non verificabile: non ho trovato la card, e il coordinatore dice che manca.
 
@@ -312,19 +312,19 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
 
 - [!] **R-044** Il libretto `ARC08-18` (r.154-156) e il §6 dicono ancora che il comandante non muore
   - Padre: E · Ramo: campagna
-  - Resp: Jfs per il canone, poi `autore-prosa-gioco` · Dip: — · Dal: 2026-11-25 · Fonte: memoria, stato-aperto
+  - Resp: Jfs per il canone, poi `autore-prosa-gioco` · Dip: — · Dal: 2026-11-25 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGCnUAKcWNw5U7ViX3VjvTyR · Fonte: memoria, stato-aperto
   - Chiusura: le due righe dicono come stanno le cose dopo le scelte di Jfs (il PR #537 dice che un comandante può morire).
   - Misura: `grep -n "non muore" "08_La Battaglia Di Hammerfist/ARC08-18-LIBRETTO.md"` non trova più la frase.
 
 - [!] **R-045** Quattro riletture post-serata: box dello strappo in DEF-5, Mente Vuota di Thorik in ARC08-15, quattro nani in DEF-1 Scena 2, Dara nelle prove di gruppo
   - Padre: E · Ramo: campagna
-  - Resp: Jfs sceglie, poi `lettore-a-freddo`, `custode-canone`, `autore-prosa-gioco` · Dip: — · Dal: 2026-11-30 · Fonte: DIMENTICATI punto 9, `MEMORIA-STORICA.md:2946`
+  - Resp: Jfs sceglie, poi `lettore-a-freddo`, `custode-canone`, `autore-prosa-gioco` · Dip: — · Dal: 2026-11-30 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGCnUAKcWNw5U7ViX3VjvTyR · Fonte: DIMENTICATI punto 9, `MEMORIA-STORICA.md:2946`
   - Chiusura: le quattro sono un lotto del piano ARC-08 con la scelta di Jfs registrata.
   - Misura: `grep -n "riletture post-serata" plans/PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA.md` trova il lotto.
 
 - [!] **R-046** Voto cieco sulla prosa del salto
   - Padre: E · Ramo: campagna
-  - Resp: Jfs · Dip: R-040 · Dal: 2026-11-25 · Fonte: memoria, stato-aperto
+  - Resp: Jfs · Dip: R-040 · Dal: 2026-11-25 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGVsoLXcfqM6q7aPXoRUoNdA · Fonte: memoria, stato-aperto
   - Chiusura: il voto sta in `plans/` o nella coda con data.
   - Misura: non verificabile: la memoria dice «voti ciechi scelti il 30/11» e non so se sono stati letti.
 
@@ -342,7 +342,7 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
 
 - [!] **R-049** D2 del Drappo: guardare i confronti FLUX di Kaggle (21/11) o lanciare `scripts/prove-4050/drappo-flux.sh`, poi scegliere A o B
   - Padre: E · Ramo: campagna
-  - Resp: Jfs · Dip: — · Dal: 2026-11-21 · Fonte: memoria, drappo-flux-d2; `/mnt/project-files/drappo-flux-kaggle-2026-11-21/`
+  - Resp: Jfs · Dip: — · Dal: 2026-11-21 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGVsoLXcfqM6q7aPXoRUoNdA · Fonte: memoria, drappo-flux-d2; `/mnt/project-files/drappo-flux-kaggle-2026-11-21/`
   - Chiusura: Jfs sceglie A o B su card e D2 è chiusa in `PIANO-RIPRESA-PR-ABBANDONATE.md`.
   - Misura: `python3 scripts/decisioni_dm.py --check` mostra zero decisioni aperte (oggi una, D2).
 
@@ -350,43 +350,43 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
 
 - [!] **R-050** #519 (il prompt d'immagine si scrive per il modello che lo esegue, ADR-0150): attende il cieco A/B
   - Padre: F
-  - Resp: Jfs per il cieco, poi `art-director` · Dip: — · Dal: 2026-11-27 · Fonte: audit 30/11 §1
+  - Resp: Jfs per il cieco, poi `art-director` · Dip: — · Dal: 2026-11-27 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGH36hfVn98AvKd1r4yMiFms · Fonte: audit 30/11 §1
   - Chiusura: il cieco è fatto, la PR è riallineata a main e unita o chiusa.
   - Misura: `gh api repos/gsamuele78/RumblingStone/pulls/519 --jq .state` risponde closed.
 
 - [!] **R-051** #424 (ADR-0135, trascrizione locale della serata): decidere se unire
   - Padre: F
-  - Resp: Jfs · Dip: — · Dal: 2026-11-14 · Fonte: audit 30/11 §1, DIMENTICATI
+  - Resp: Jfs · Dip: — · Dal: 2026-11-14 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGH36hfVn98AvKd1r4yMiFms · Fonte: audit 30/11 §1, DIMENTICATI
   - Chiusura: unita dopo il riallineamento, o chiusa; il numero 0135 esce da `adr-prenotati.json` nello stesso commit.
   - Misura: `python3 -c "import json;print(json.load(open('plans/adr-prenotati.json'))['prenotati'])"` stampa una lista vuota.
 
 - [!] **R-052** Card a Jfs: fantino PG o fuggito
   - Padre: F
-  - Resp: Jfs · Dip: — · Dal: 2026-11-27 · Fonte: memoria, stato-aperto
+  - Resp: Jfs · Dip: — · Dal: 2026-11-27 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGCnUAKcWNw5U7ViX3VjvTyR · Fonte: memoria, stato-aperto
   - Chiusura: la card ha risposta e il canone è aggiornato.
   - Misura: non verificabile: non ho accesso all'esito delle card dal repo.
 
 - [!] **R-053** Card a Jfs: etichette degli agenti
   - Padre: F
-  - Resp: Jfs · Dip: — · Dal: 2026-11-27 · Fonte: memoria, stato-aperto
+  - Resp: Jfs · Dip: — · Dal: 2026-11-27 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGJsgDHwotye7a9TmUPTec1P · Fonte: memoria, stato-aperto
   - Chiusura: la card ha risposta. Per la parte `catena_attesa` a due etichette la risposta c'è già (30/11), vedi R-007.
   - Misura: non verificabile: non ho accesso all'esito delle card dal repo.
 
 - [!] **R-054** Schede giocatore della Corona (#526) da far rileggere a Jfs
   - Padre: F
-  - Resp: Jfs · Dip: — · Dal: 2026-11-29 · Fonte: memoria, stato-aperto
+  - Resp: Jfs · Dip: — · Dal: 2026-11-29 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGCnUAKcWNw5U7ViX3VjvTyR · Fonte: memoria, stato-aperto
   - Chiusura: Jfs rilegge e dice sì o corregge, con la data in una voce di coda.
   - Misura: non verificabile: lo dice la memoria, non ho letto le schede.
 
 - [!] **R-055** Rilievi di stile sui box X e XIII nel corpo della #508, senza card
   - Padre: F
-  - Resp: Jfs sceglie, poi `autore-prosa-gioco` · Dip: — · Dal: 2026-11-27 · Fonte: DIMENTICATI
+  - Resp: Jfs sceglie, poi `autore-prosa-gioco` · Dip: — · Dal: 2026-11-27 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGVsoLXcfqM6q7aPXoRUoNdA · Fonte: DIMENTICATI
   - Chiusura: i rilievi sono su una card con la soluzione consigliata e hanno risposta.
   - Misura: `gh api repos/gsamuele78/RumblingStone/pulls/508 --jq .body` contiene l'elenco dei rilievi, da portare su card.
 
 - [!] **R-056** Chiusura piano STANDARD-STAMPA (proposta dell'audit W49)
   - Padre: F
-  - Resp: Jfs dà il sì, poi thread «Chiusura piano…» con `impaginatore` · Dip: — · Dal: 2026-11-30 · Fonte: audit 30/11 §4 punto 1
+  - Resp: Jfs dà il sì, poi thread «Chiusura piano…» con `impaginatore` · Dip: — · Dal: 2026-11-30 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGJsgDHwotye7a9TmUPTec1P · Fonte: audit 30/11 §4 punto 1
   - Chiusura: intestazione, `INDEX.md` e `CHANGELOG.md` dicono ✅ nello stesso commit, o il piano dichiara cosa resta.
   - Misura: `grep -n "STANDARD-STAMPA" plans/INDEX.md` mostra ✅ (oggi ~40% e fermo dal 13/11).
 
@@ -398,7 +398,7 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
 
 - [!] **R-058** BANCHI: la cifra ~92% è una scelta di Jfs
   - Padre: F
-  - Resp: Jfs · Dip: — · Dal: 2026-11-29 · Fonte: DIMENTICATI punto 8
+  - Resp: Jfs · Dip: — · Dal: 2026-11-29 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGVsoLXcfqM6q7aPXoRUoNdA · Fonte: DIMENTICATI punto 8
   - Chiusura: Jfs conferma o sostituisce la cifra su card.
   - Misura: non verificabile: dipende da una risposta non scritta.
 
@@ -428,13 +428,13 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
 
 - [!] **R-063** «Fuga di Fauci a 50 pf» in `campaign/state.md:219` del ramo di gruppo: qual è il valore giusto?
   - Padre: F · Ramo: campagna
-  - Resp: Jfs; poi `sincronizzatore-giocato`, `custode-canone`, `autore-documenti` · Dip: R-042 · Dal: 2026-11-21 · Fonte: DIMENTICATI punto 4(c)
+  - Resp: Jfs; poi `sincronizzatore-giocato`, `custode-canone`, `autore-documenti` · Dip: R-042 · Dal: 2026-11-21 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGCnUAKcWNw5U7ViX3VjvTyR · Fonte: DIMENTICATI punto 4(c)
   - Chiusura: Jfs dice il valore e il ramo di gruppo lo riporta.
   - Misura: `git show origin/campaign-group-rumblingstone:campaign/state.md` alla riga 219 non dice 50 pf, se il valore è cambiato.
 
 - [!] **R-064** Quali pergamene il gruppo ha comprato nella sessione 4
   - Padre: F
-  - Resp: Jfs (canone del tavolo); poi `sincronizzatore-giocato` · Dip: — · Dal: 2026-11-26 · Fonte: DIMENTICATI punto 10
+  - Resp: Jfs (canone del tavolo); poi `sincronizzatore-giocato` · Dip: — · Dal: 2026-11-26 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGCnUAKcWNw5U7ViX3VjvTyR · Fonte: DIMENTICATI punto 10
   - Chiusura: il file di sessione 4 sul ramo di gruppo elenca le pergamene.
   - Misura: non verificabile: il grep sul ramo di gruppo non ha dato una risposta netta.
 
@@ -458,7 +458,7 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
 
 - [!] **R-068** Aperti al DM dal 13/11: pose D1 e D3 delle immagini, domande 28-33 del giro 4 non verificate, inventario Gemini D6 che aspetta l'esportazione
   - Padre: F
-  - Resp: Jfs · Dip: — · Dal: 2026-11-13 · Fonte: memoria, stato-aperto (pf di Terros, Virare e quinta domanda risultano decise)
+  - Resp: Jfs · Dip: — · Dal: 2026-11-13 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGVsoLXcfqM6q7aPXoRUoNdA · Fonte: memoria, stato-aperto (pf di Terros, Virare e quinta domanda risultano decise)
   - Chiusura: ognuno ha una risposta o è chiuso come superato.
   - Misura: `python3 scripts/decisioni_dm.py --check` elenca le decisioni aperte; D6 non verificabile finché manca l'esportazione.
 
@@ -470,13 +470,13 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
 
 - [!] **R-070** Thread falliti o bloccati da riprendere o chiudere: «Preparare la sessione del 30 novembre», «Completare le regole senza omissioni», «Valutare Serena e Headroom» (falliti); «Audit settimanale PR e decisioni», «Scrivere lo script FLUX per il 4050», «Riscrivere i prompt senza opere protette», «Ridurre il consumo di contesto» (bloccati)
   - Padre: F
-  - Resp: coordinatore con Jfs · Dip: — · Dal: 2026-12-02 · Fonte: elenco dei thread del progetto, 2026-12-02
+  - Resp: coordinatore con Jfs · Dip: — · Dal: 2026-12-02 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGH36hfVn98AvKd1r4yMiFms · Fonte: elenco dei thread del progetto, 2026-12-02
   - Chiusura: ogni thread ha una decisione: riprendere, risolvere con la voce di coda, o chiudere con un perché.
   - Misura: l'elenco dei thread non mostra più `failed` o `blocked` senza una decisione scritta in `/mnt/project-files/memoria-storica-coda/`.
 
 - [!] **R-071** Piani fermi da più di 30 giorni: EDITOR-VISUALE-MAPPE, MISURA-EDITORIALE-STANDARD, AGENT-SKILLS-ESTERNE, PRATICHE-DI-INGEGNERIA
   - Padre: F
-  - Resp: Jfs decide se riprenderli o archiviarli · Dip: — · Dal: 2026-11-30 · Fonte: audit 30/11 §2
+  - Resp: Jfs decide se riprenderli o archiviarli · Dip: — · Dal: 2026-11-30 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGH36hfVn98AvKd1r4yMiFms · Fonte: audit 30/11 §2
   - Chiusura: ogni piano è ripreso con un lotto o archiviato con un ADR breve.
   - Misura: `python3 scripts/check_plans_discipline.py` non segnala più piani fermi da più di 30 giorni.
 
@@ -796,6 +796,11 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: I · Ordine: 5 · Canale: unstable · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-02 · Fonte: Jfs 2/12 (15:19) e coordinatore (15:21) · Budget: 40
   - Chiusura: (1) `--visto` esce 3 e non scrive niente se una dipendenza del nodo non è `[x]`; il job `visto` lo tratta come attesa, non come errore, e riparte al merge del Visto che sblocca. (2) Una sola PR `piano/visto-*` aperta alla volta (concurrency `piano-visto`). (3) Il blocco `piano:inizio`/`piano:fine` del README lo riscrive solo il job `readme` su push a main, con una PR a ramo fisso `piano/readme` e auto-merge, nel modo in cui il gestore degli ADR prenotati assegna il numero; `--check-readme` esce dalle PR e resta come misura dello stato di main. Il job `controlli` non lo chiede più. Limite dichiarato: il job `visto` guarda le ultime 30 PR unite, e una PR con «Chiude: sì» fuori da quella finestra va aperta a mano.
   - Misura: `python3 -m pytest scripts/tests/test_piano_ripresa.py -q -k fuori_ordine` passa; dopo il merge la prima corsa su main di `readme` e di `visto` è verde (da leggere con `gh api repos/gsamuele78/RumblingStone/actions/workflows/piano.yml/runs?event=push`).
+
+- [ ] **R-143** Il piano non dà falsi allarmi, i cron sono due, il riepilogo ha una casa e le scelte di Jfs sono su card
+  - Padre: I · Ordine: 6 · Canale: unstable · Resp: `sviluppatore` con `autore-documenti` · Dip: R-142 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (15:28, 15:59) e coordinatore (15:29) · Budget: 50
+  - Chiusura: (1) «Piano contro git» legge il trailer «Nodo:» e «Chiude:» e non il testo: segnala solo un «Chiude: sì» senza `[x]`. (2) `--rientro` propone il Visto di un nodo con PR entrata, se il criterio è soddisfatto. (3) Un nodo `[ ]` senza dipendenza dal canale di sotto non è candidato: il motivo lo dice. (4) I gradini di un canale non contano come duplicati. (5) `create-github-app-token` usa `client-id` (variabile `PIANO_APP_CLIENT_ID`, ripiego su `PIANO_APP_ID`, non provato). (6) La riconciliazione gira il lunedì alle 06:30 UTC e la promozione ogni giorno alle 05:00 UTC; scrivono nella issue «Stato del piano» con `GITHUB_TOKEN`; la riconciliazione fallisce se main è fermo da più di 45 giorni (GitHub spegne i cron a 60). (7) I 21 nodi che attendono Jfs hanno una card, in quattro gruppi. Resta fuori il lancio a mano di Jfs, che si chiede dopo il merge.
+  - Misura: `python3 -m pytest scripts/tests/test_piano_ripresa.py -q` passa; `python3 scripts/piano_ripresa.py --ricostruisci` non segnala R-128, R-133, R-136, R-138, R-142; dopo il merge un lancio a mano di Piano scrive due commenti nella issue «Stato del piano».
 
 Il **Canale** (`Canale: unstable | testing | stable`) è il canale di arrivo del nodo, secondo ADR-0099. `--check` boccia un valore sconosciuto e un nodo `stable` che non dipende da uno `testing` o che ha una Misura senza comando: si arriva a stable solo da testing. Che un componente sia prima passato da unstable non lo vede nessun controllo, lo dichiara la Chiusura del nodo testing. Le **release** sono quelle di ADR-0100: solo da `main`, con `release.yml` che rifiuta un commit fuori dalla storia di `main`, e Sigstore sulla provenienza. Il ramo `main` è il canale stable del repo; i canali sono dei componenti, non dei rami di git.
 

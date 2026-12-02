@@ -3089,3 +3089,15 @@ repo scritto con altre parole.
 - **Testo:** nessun deadlock. Le PR #569..#572 erano ferme sul controllo richiesto ancora in corso. I rossi di «Piano» (15 corse su 53 delle PR) venivano dal blocco del README, che cambia a ogni Visto. Il Visto di R-100 dichiara giusto che R-093 non è fatto: l'auto-merge non rispetta l'ordine delle dipendenze. `--visto` esce 3 senza scrivere se una dipendenza non è `[x]`; il job `visto` apre una PR di Visto alla volta e riparte al merge della precedente; il blocco del README lo scrive solo il job `readme` su main, con una PR a ramo fisso e auto-merge. `--check-readme` non gira più nelle PR.
 - **Verifica:** 65 test del file, uno nuovo (`test_visto_fuori_ordine_resta_in_attesa`). Non eseguito: i due job non sono mai girati su GitHub. Riconciliazione del lunedì e promozione dei canali non hanno nessuna corsa: serve un lancio manuale di Piano.
 - **Questioni aperte:** il job `visto` guarda le ultime 30 PR unite; «Piano» come controllo richiesto solo dopo la promozione a testing; le tre PR #570..#572 hanno l'auto-merge spento e vanno riaccese in ordine R-093, R-101, R-100.
+
+### MS-0272 · 2026-12-02 · Il piano non dà falsi allarmi e il riepilogo ha una casa
+
+- **Data:** 2026-12-02
+- **PR:** #575
+- **ADR:** ADR-0161
+- **Nodo:** R-143
+- **Temi:** piani automazioni cron riepilogo issue client-id
+- **Origine:** Jfs, 2/12 alle 15:28 e 15:59, dopo il primo lancio a mano di Piano; il coordinatore alle 15:29 con gli otto difetti.
+- **Testo:** i falsi positivi di «Piano contro git» (R-128, R-133, R-136, R-138, R-142) venivano da `^Nodo: R-nnn` cercato in tutto il corpo, compresi i corpi concatenati di uno squash (#566) e i commit con «Chiude: no». Ora conta il paragrafo che comincia con «Nodo:» e il suo «Chiude:». Due cron separati (lunedì 06:30, ogni giorno 05:00 UTC), i riepiloghi in due commenti della issue «Stato del piano» con `GITHUB_TOKEN` (permesso `issues: write`, non l'App), e un passo che fallisce se main è fermo da più di 45 giorni. R-120 e R-124 restano due nodi: sono i gradini testing e stable di ADR-0099 e il rilevatore dei duplicati li salta. Le anomalie della #573 (solo CodeQL sul push) non si sono ripetute: sul push della #571 i job `visto` e `readme` sono girati e il bot ha aperto la #574. `create-github-app-token` v3.3.0 ha `client-id` e dichiara `app-id` deprecato; il Client ID non si ricava da qui (le API `apps/...` rispondono 403), va letto dalla pagina dell'App. Non provato: se l'`iss` del JWT accetta l'ID numerico nel campo `client-id`.
+- **Verifica:** 68 test del file (3 senza il codice nuovo falliscono). Non eseguito: i due cron e lo script `piano_issue.sh` non sono mai girati su GitHub.
+- **Questioni aperte:** variabili `PIANO_APP_CLIENT_ID` e `DISTRIB_APP_CLIENT_ID` da impostare (Jfs); quattro card con i 21 nodi che attendono Jfs (consegnate dal coordinatore); R-069: Sourcery è tornato, resta Codex.

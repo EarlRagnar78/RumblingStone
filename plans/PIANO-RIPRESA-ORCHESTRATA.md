@@ -574,8 +574,8 @@ Mermaid fra quelli di `docs/`, `plans/` e README (1 nel README), 31 file in `doc
   - Chiusura: la voce MS del rilascio 1.1.0 riporta link rotti, pagine non raggiunte, età mediana, Gulpease medio e diagrammi per area, prima e dopo; un numero che peggiora è dichiarato con il motivo.
   - Misura: `python3 scripts/memoria_storica.py --tema documentazione` mostra la voce del rilascio con le due colonne.
 
-- [ ] **R-132** Guida di riferimento al piano di ripresa: registro, comandi, workflow, soglie e limiti, con la spiegazione delle scelte
-  - Padre: H
+- [x] **R-132** Guida di riferimento al piano di ripresa: registro, comandi, workflow, soglie e limiti, con la spiegazione delle scelte
+  - Padre: H · Visto: #562 · 8d26e5a9 · 2026-12-02 · azione piano
   - Resp: `autore-documenti` con `sviluppatore` per il test · Dip: — · Dal: 2026-12-02 · Fonte: richiesta del coordinatore del 2/12 dopo la verifica del piano (tabella di 17 richieste); forma Diátaxis di ADR-0123
   - Chiusura: `docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md` e `docs/explanation/PIANO-DI-RIPRESA-PERCHE.md` sono su `main`, rimandate dal README e da `docs/INDEX.md`; ogni modo di `piano_ripresa.py` e ogni job di `piano.yml` vi è nominato (lo prova la classe `TestGuida`). La guida dichiara che il test dei diagrammi Mermaid controlla parola chiave e parentesi e non la sintassi: finché R-081 non compila i diagrammi, il limite resta scritto. Si chiude con il Visto della PR che la porta su `main`.
   - Misura: `python3 -m pytest scripts/tests/test_piano_ripresa.py -q -k TestGuida` passa (4 prove).

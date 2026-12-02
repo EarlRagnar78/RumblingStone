@@ -80,7 +80,7 @@ STATI = {" ": "aperto", "~": "in corso", "!": "fermo", "x": "fatto"}
 
 RE_PUNTO = re.compile(r"^- \[(.)\] \*\*(R-\d+)\*\* (.+)$")
 RE_RIGA = re.compile(r"^  - (.+)$")
-RE_CAMPO = re.compile(r"(?:^|\s·\s)(Resp|Dip|Dal|Fonte|Padre|Visto|Thread|Card|Budget|Ramo|Canale|Urgenza|Ok|Promozione): ")
+RE_CAMPO = re.compile(r"(?:^|\s·\s)(Resp|Dip|Dal|Fonte|Padre|Visto|Thread|Card|Budget|Ramo|Canale|Urgenza|Ok|Promozione|Ordine): ")
 RE_ONDATA = re.compile(r"^## .*Ondata ([A-Z])\b")
 RE_PROVA = re.compile(r"(?:#\d+|\b[0-9a-f]{7,40}\b)")
 RE_CHIUSURA = re.compile(r"^(Chiusura|Misura): (.*)$")
@@ -140,6 +140,9 @@ def controlla(punti: list[dict], ondate: set[str] | None = None) -> list[str]:
         mis = p["campi"].get("Misura", "")
         if mis and "`" not in mis and "non verificabile" not in mis:
             errori.append(f"{i}: Misura senza comando fra apici né «non verificabile»")
+        ordn = p["campi"].get("Ordine", "")
+        if ordn and not ordn.strip().isdigit():
+            errori.append(f"{i}: Ordine «{ordn}» non è un numero intero (la sequenza concordata, ADR-0161)")
         canale = p["campi"].get("Canale", "")
         if canale:
             if canale not in CANALI:
@@ -339,10 +342,30 @@ def metti_promozione(testo: str, nodo: str, oggi: dt.date) -> str | None:
     return None
 
 
+def chiave_ordine(p: dict) -> tuple:
+    """Prima i punti con `Ordine:` (la sequenza concordata con Jfs), poi gli altri per ondata e numero."""
+    o = p["campi"].get("Ordine", "").strip()
+    return (int(o) if o.isdigit() else 10**6, p["campi"].get("Padre", "~"), p["id"])
+
+
+def sequenza(punti: list[dict]) -> list[str]:
+    """La sequenza concordata: ogni punto non chiuso con `Ordine:`, in ordine, e che cosa lo ferma."""
+    per_id = {p["id"]: p for p in punti}
+    righe = []
+    for p in sorted((p for p in punti if p["campi"].get("Ordine", "").strip().isdigit() and p["stato"] != "x"), key=chiave_ordine):
+        aperte = [d for d in dipendenze(p) if not d_ok(punti, d) and d in per_id]
+        if p["stato"] == "!":
+            esito = "attende una scelta di Jfs"
+        else:
+            esito = "pronto" if not aperte else "attende " + ", ".join(aperte)
+        righe.append(f"  {p['campi']['Ordine'].strip():>3}. {p['id']} {p['titolo'][:60]} · {esito}")
+    return ["Sequenza concordata (campo Ordine; il primo pronto è il prossimo):"] + (righe or ["  nessun punto con Ordine"])
+
+
 def ordine(punti: list[dict]) -> list[str]:
     """Ordine di ripresa: i punti non chiusi i cui Dip sono tutti [x], per ondata e numero; poi i fermi con la loro card."""
     righe = []
-    for p in sorted(punti, key=lambda p: (p["campi"].get("Padre", "~"), p["id"])):
+    for p in sorted(punti, key=chiave_ordine):
         if p["stato"] in (" ", "~") and all(d_ok(punti, d) for d in dipendenze(p)):
             righe.append(f"{p['id']} [{p['campi'].get('Padre', '?')}] {p['titolo'][:70]} · Resp: {p['campi'].get('Resp', '')[:40]}")
     attesa = [f"{p['id']} attende: {p['campi'].get('Card') or 'card da aprire'}" for p in punti if p["stato"] == "!"
@@ -353,6 +376,7 @@ def ordine(punti: list[dict]) -> list[str]:
     bloccati = [p["id"] for p in non_pronti if p["id"] not in in_sospeso]
     # un nodo in sospeso (attende una scelta) ferma solo ciò che ne dipende: i rami indipendenti proseguono (regola 17)
     return ["Pronti a partire (uno alla volta, WIP 1), indipendenti dai nodi in sospeso:"] + [f"  {r}" for r in righe] + \
+           sequenza(punti) + \
            ["Attendono Jfs (non bloccano gli altri rami):"] + [f"  {r}" for r in attesa] + \
            [f"Fermi solo per un nodo in sospeso: {len(in_sospeso)}", f"Bloccati da una dipendenza aperta: {len(bloccati)}"]
 
@@ -679,6 +703,11 @@ def chiude_mancante(testo: str) -> str | None:
     return None
 
 
+def _senza_ordine(campi: dict) -> dict:
+    """Il campo Ordine è la sequenza concordata (regola 19), non il contenuto del nodo: cambiarlo non tocca il nodo."""
+    return {k: v for k, v in campi.items() if k != "Ordine"}
+
+
 def diff_nodo(base: str, testa: str, nodo: str) -> list[str]:
     """La PR tocca solo il proprio nodo (regola 10): confronta i punti letti da base e testa."""
     a = {p["id"]: p for p in leggi(base)}
@@ -689,7 +718,7 @@ def diff_nodo(base: str, testa: str, nodo: str) -> list[str]:
             continue
         if i in a and i not in b:
             out.append(f"{i} tolto dal piano ma la PR dichiara {nodo}")
-        elif i in a and (a[i]["stato"], a[i]["titolo"], a[i]["campi"]) != (b[i]["stato"], b[i]["titolo"], b[i]["campi"]):
+        elif i in a and (a[i]["stato"], a[i]["titolo"], _senza_ordine(a[i]["campi"])) != (b[i]["stato"], b[i]["titolo"], _senza_ordine(b[i]["campi"])):
             out.append(f"{i} cambiato ma la PR dichiara {nodo}")
     if nodo in ("nuovo", "nessuno") or nodo.startswith("nessuno"):
         out = [x for x in out if "cambiato" in x or "tolto" in x]

@@ -98,6 +98,8 @@ salvo le dipendenze. Un thread alla volta, con il via del coordinatore.
 | I | Automatismi del grafo e messaggi di rientro | thread dell'ondata G, poi la routine del lunedì | `sviluppatore`, `custode-memoria`, `autore-documenti` |
 | H | Documentazione e README a ogni rilascio di piattaforma | thread di rilascio, poi ogni rilascio | `sviluppatore` (controlli nuovi), `piattaforma`, `autore-documenti` |
 
+La sequenza che Jfs ha concordato il 2/12 sta nel campo `Ordine:` e `--ordine` la stampa per intero. La fase A (da 1) è il bootstrap: chiudere con il Visto R-090, R-093, R-100, R-101 e R-119, poi R-136 e le prove R-125, R-126 e R-127. La fase B (da 10) è R-137 (ritiro dei passi CI), R-138 (EarlRagnar78), R-140 (thread), R-139 (`--colloca`), R-128..R-131, R-081, R-133 e R-134. La fase C (da 30) segue le ondate: R-004, R-005, R-006, R-030, R-048, R-057, R-059, il lotto A, il contesto, Serena, la piattaforma e ARC-08. I nodi nuovi di B dipendono da R-127, così non partono prima della prova a freddo. Un nodo con `Ordine` che non è pronto dice quale dipendenza lo ferma.
+
 Le ondate A, B e C toccano file contesi (`ci.yml`, `PIANO-PIATTAFORMA-DI-SVILUPPO.md`, `plans/adr/`), per
 questo non girano insieme. Il numero ADR si prende con `validate_docs.py --prossimo-adr` e si prenota in
 `plans/adr-prenotati.json` prima di aprire il ramo.
@@ -123,25 +125,25 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Misura: `gh api repos/gsamuele78/RumblingStone/pulls/551 --jq .merged` risponde true, e lo stesso per 544 e 556 (verificato il 2026-12-02).
 
 - [ ] **R-004** #550 (shapely a stable, riga di `converters/` corretta, ADR-0099): riallineare a main e unire
-  - Padre: A
+  - Padre: A · Ordine: 30
   - Resp: thread «Comporre le catene…» con `piattaforma`; merge del coordinatore · Dip: R-003, R-125, R-126, R-127 · Dal: 2026-11-27 · Fonte: audit 30/11 §1; prove dei job, del permesso e della ripresa a freddo prima di ogni altro lavoro (coordinatore 2/12)
   - Chiusura: la PR è verde, mergeable clean, dichiara com'è andata la revisione di Sourcery e Codex, ed è unita.
   - Misura: `gh api repos/gsamuele78/RumblingStone/pulls/550 --jq .merged` risponde true.
 
 - [ ] **R-005** P1 (#533): l'hook di merge si aggira con `export GH_REPO=…; gh pr merge N`
-  - Padre: A
+  - Padre: A · Ordine: 31
   - Resp: thread «Comporre le catene…» con `sviluppatore` poi `autore-documenti` · Dip: R-003 · Dal: 2026-11-27 · Fonte: DIMENTICATI punto 1, `scripts/memoria_custode.py:743`
   - Chiusura: `export` entra fra le assegnazioni che l'hook legge, con un test che prova il caso e uno che prova che un `export` innocuo non blocca.
   - Misura: `python3 -m pytest scripts/tests/test_memoria_custode.py -q` esce 0 con il test nuovo.
 
 - [ ] **R-006** P2 (#510): `PROSA_PURA` non contiene HINT, ECHI, INDIZI, e il cricchetto perde il contesto PF1e
-  - Padre: A
+  - Padre: A · Ordine: 32
   - Resp: thread «Comporre le catene…» con `sviluppatore` poi `autore-documenti`; `custode-canone` in sola lettura · Dip: R-003 · Dal: 2026-11-21 · Fonte: DIMENTICATI punto 2, `scripts/vincolo_skill.py:68-74`, `scripts/cricchetto_prosa.py:44-50`
   - Chiusura: i file di indizi, echi e hint cadono nel blocco della prosa pura e il file temporaneo del cricchetto porta il contesto del modulo PF1e, ognuno con un test.
   - Misura: `python3 -m pytest scripts/tests/test_vincolo_skill.py scripts/tests/test_cricchetto_prosa.py -q` esce 0.
 
 - [ ] **R-007** Lotto A delle catene: lo script delle catene (da creare) con `segnali()` e `componi()`, regole D1 e D2 come dati
-  - Padre: A
+  - Padre: A · Ordine: 37
   - Resp: thread «Comporre le catene…» con `sviluppatore` poi `autore-documenti` · Dip: R-004, R-005, R-006 · Dal: 2026-11-30 · Fonte: `/mnt/project-files/agenti-pipeline-2026-11-30/PIANO-PIPELINE-AGENTI.md`
   - Chiusura: `instradamento_agenti.py --prompt` e `--cancello` chiamano `catena_agenti.py`, `catena_attesa` è nell'`agenti-oro.json` a due etichette (`primo` e `catena_attesa`, scelta di Jfs del 30/11), il confine D3 (`autore-master` struttura e tattiche, `autore-prosa-gioco` box, `regolista` dopo) è nei dati, e nessun tetto di ADR-0155 peggiora.
   - Misura: `python3 scripts/eval_componenti.py --check` non peggiora contro main; il caso 1 («Preparare la sessione del 30 novembre») dà la catena attesa. Il thread è `review_ready` dal 30/11: non verificabile da qui quanto del lotto sia già scritto.
@@ -155,19 +157,19 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
 ## 4. Ondata B · Piattaforma
 
 - [ ] **R-010** P1 della piattaforma: il canale di ogni componente sta nel registro e la tabella si genera
-  - Padre: B
+  - Padre: B · Ordine: 42
   - Resp: thread «Chiudere il piano PIATTAFORMA-DI-SVILUPPO» con `piattaforma`, `sviluppatore`, `autore-documenti` · Dip: R-004 · Dal: 2026-11-25 · Fonte: `PIANO-PIATTAFORMA-DI-SVILUPPO.md` checklist P1
   - Chiusura: la tabella dei canali del piano si rigenera dal registro e un cancello la confronta.
   - Misura: `grep -n "P1" plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md` mostra la casella spuntata con la prova.
 
 - [ ] **R-011** P2 della piattaforma: `misura_piattaforma.py`, che spiega il passo pytest quadruplicato
-  - Padre: B
+  - Padre: B · Ordine: 43
   - Resp: stesso thread, stessa catena · Dip: R-010 · Dal: 2026-11-25 · Fonte: DIMENTICATI punto 5
   - Chiusura: lo script misura i canali e i passi della CI e dice perché pytest gira quattro volte.
   - Misura: `python3 scripts/misura_piattaforma.py --check` esce 0 dopo la sua introduzione (script oggi assente).
 
 - [ ] **R-012** P6: una sola Python, controllata (con A2 del piano AMBIENTE)
-  - Padre: B
+  - Padre: B · Ordine: 44
   - Resp: stesso thread · Dip: R-011 · Dal: 2026-11-25 · Fonte: checklist P6
   - Chiusura: un cancello fallisce se due versioni di Python compaiono nel repo o nella CI senza canale dichiarato.
   - Misura: `grep -n "P6" plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md` mostra la casella spuntata con la prova.
@@ -191,7 +193,7 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Misura: `python3 scripts/check_plans_discipline.py` esce 0 e `grep -n "✅" plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md` trova l'intestazione.
 
 - [!] **R-016** Serena e Headroom (#548): il thread «Valutare Serena e Headroom per il contesto» è fallito, la PR in bozza è in conflitto e il titolo dice ADR-0159 mentre il file è ADR-0160
-  - Padre: B
+  - Padre: B · Ordine: 40
   - Resp: Jfs (riprendere o chiudere) poi thread di contesto · Dip: — · Dal: 2026-11-29 · Fonte: audit 30/11 §1
   - Chiusura: o la PR è riallineata, con titolo e numero concordi (ADR-0159 è già su main con un altro testo), e unita con la misura di ADR-0160, oppure è chiusa con la voce di coda che dice perché.
   - Misura: `gh api repos/gsamuele78/RumblingStone/pulls/548 --jq '.state+" "+(.merged|tostring)'` non risponde più «open false».
@@ -199,13 +201,13 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
 ## 5. Ondata C · Contesto
 
 - [!] **R-020** Lotto 3 effort del thread «Ridurre il consumo di contesto nei thread»
-  - Padre: C
+  - Padre: C · Ordine: 38
   - Resp: thread omonimo · Dip: — · Dal: 2026-11-27 · Fonte: memoria del progetto, stato-aperto
   - Chiusura: il lotto è in una PR con la misura del consumo contro main (ADR-0158).
   - Misura: non verificabile: il thread è «blocked, need_input» dal 2026-12-02 07:31 e non ho letto cosa gli manca.
 
 - [ ] **R-021** Misura di Serena contro il lavoro senza Serena, prima di adottarla (ADR-0160)
-  - Padre: C
+  - Padre: C · Ordine: 41
   - Resp: thread di contesto · Dip: R-016, R-020 · Dal: 2026-11-29 · Fonte: #548
   - Chiusura: una misura sullo stesso compito con e senza Serena, con il numero nella PR.
   - Misura: `python3 scripts/misura_contesto.py --help` esiste; il numero della prova sta nella voce MS della PR. Non verificabile oggi: la misura non è stata fatta.
@@ -223,7 +225,7 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Misura: `python3 scripts/misura_contesto.py --help` esiste; i token del contesto principale su un compito di lettura, con e senza delega, non sono ancora misurati.
 
 - [ ] **R-117** Uscita compatta degli script usati dai thread
-  - Padre: C · Resp: `sviluppatore` · Dip: — · Dal: 2026-12-02 · Fonte: Jfs 2/12 09:05 · Budget: 40
+  - Padre: C · Ordine: 39 · Resp: `sviluppatore` · Dip: — · Dal: 2026-12-02 · Fonte: Jfs 2/12 09:05 · Budget: 40
   - Chiusura: gli script che i thread lanciano più spesso hanno `--json` o un riepilogo e un tetto di righe; l'elenco viene da `misura_contesto.py`, non a occhio.
   - Misura: `python3 scripts/misura_contesto.py --help` esiste; i byte di uscita dei dieci script più stampati, prima e dopo, non sono ancora misurati.
 
@@ -241,7 +243,7 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
 `milestone_pronte.py` le dà tutte «non pronte»; i criteri falsi sono quelli sotto.
 
 - [ ] **R-030** Criteri comuni falsi in quasi tutte le milestone: `fatto-guide`, `fatto-adr-stato`, `fatto-canali`
-  - Padre: D
+  - Padre: D · Ordine: 33
   - Resp: thread di rilascio con `autore-documenti` · Dip: — · Dal: 2026-11-27 · Fonte: `plans/milestone.json`
   - Chiusura: i tre criteri sono veri con la documentazione allineata, non perché si è cambiata la regex.
   - Misura: `python3 scripts/milestone_pronte.py --json` non elenca più questi tre id fra i falsi.
@@ -285,13 +287,13 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
 ## 7. Ondata E · ARC-08 e gioco
 
 - [ ] **R-040** #559 (ARC-08 al 14° e Fauci di Palude Vecchio da GS 15 a GS 16, proposta non ancora su main): revisione e merge
-  - Padre: E · Ramo: campagna
+  - Padre: E · Ordine: 45 · Ramo: campagna
   - Resp: thread dell'arco con `regolista`, `custode-canone`, `autore-prosa-gioco`; merge del coordinatore · Dip: R-044 · Dal: 2026-12-01 · Fonte: #559, MS-0262
   - Chiusura: la PR è verde, dichiara com'è andata la revisione e le questioni aperte di MS-0262, ed è unita.
   - Misura: `gh api repos/gsamuele78/RumblingStone/pulls/559 --jq .merged` risponde true.
 
 - [ ] **R-041** La classe dei PG al 14° e al 15° nei master ARC-08
-  - Padre: E · Ramo: campagna
+  - Padre: E · Ordine: 46 · Ramo: campagna
   - Resp: thread dell'arco con `regolista` · Dip: R-040 · Dal: 2026-12-01 · Fonte: istruzione del coordinatore
   - Chiusura: i quattro PG hanno la scheda al 14° (e al 15° dove il master la richiede) con fonte.
   - Misura: non verificabile: l'ho avuto dal coordinatore e non ho letto la #559.
@@ -327,13 +329,13 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
   - Misura: non verificabile: la memoria dice «voti ciechi scelti il 30/11» e non so se sono stati letti.
 
 - [ ] **R-047** Questioni aperte di MS-0262: diagonale minima con 1 punto, WBL di ARC08-13 al 14° o al 13°, EL dell'ARC-08 con APL 14 (tetto APL+4), PX di Hella sul ramo di gruppo, «Salto Infuocato» contro «Fiammegiante» nelle copie deprecate
-  - Padre: E · Ramo: campagna
+  - Padre: E · Ordine: 47 · Ramo: campagna
   - Resp: thread dell'arco con `regolista`; PX di Hella sul ramo di gruppo con `sincronizzatore-giocato` · Dip: R-040 · Dal: 2026-12-01 · Fonte: `plans/MEMORIA-STORICA.md` MS-0262
   - Chiusura: cinque risposte con fonte, o INFERRED con domanda e base (ADR-0109).
   - Misura: `python3 scripts/memoria_storica.py MS-0262` non elenca più le questioni aperte come tali.
 
 - [ ] **R-048** I 23 INFERRED restanti di altri archi e di Fauci
-  - Padre: E · Ramo: campagna
+  - Padre: E · Ordine: 34 · Ramo: campagna
   - Resp: thread dell'arco con `regolista` · Dip: — · Dal: 2026-11-25 · Fonte: memoria, stato-aperto
   - Chiusura: ogni INFERRED è risolto con fonte o ha domanda e base.
   - Misura: `python3 scripts/inventory_inferred.py` mostra il conteggio sceso.
@@ -389,7 +391,7 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
   - Misura: `grep -n "STANDARD-STAMPA" plans/INDEX.md` mostra ✅ (oggi ~40% e fermo dal 13/11).
 
 - [ ] **R-057** TRASVERSALE: la percentuale giusta è ~96, non ~98, e l'intestazione dice «restano due voci: T9-bis» mentre la riga 429 dice FATTO
-  - Padre: F
+  - Padre: F · Ordine: 35
   - Resp: `custode-memoria` alla piega, `autore-documenti` · Dip: — · Dal: 2026-11-30 · Fonte: DIMENTICATI punto 8, memoria
   - Chiusura: intestazione, riga di INDEX e audit dicono lo stesso numero, e la cifra l'ha scelta Jfs.
   - Misura: `grep -n "T9-bis" plans/PIANO-REVISIONE-TRASVERSALE-COERENZA-E-QUALITA.md` non dà più «restano».
@@ -401,7 +403,7 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
   - Misura: non verificabile: dipende da una risposta non scritta.
 
 - [ ] **R-059** LEVEL-DESIGN: `plans/INDEX.md` righe 34 e 298 dicono «pianificato 0%» e il piano dice «in corso»
-  - Padre: F
+  - Padre: F · Ordine: 36
   - Resp: `autore-documenti` · Dip: — · Dal: 2026-11-30 · Fonte: DIMENTICATI, già segnato dal coordinatore
   - Chiusura: INDEX e intestazione concordano.
   - Misura: `grep -n "LEVEL-DESIGN" plans/INDEX.md` non dice più «pianificato 0%».
@@ -493,7 +495,7 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
 ## 9. Ondata G · Questo piano e la sua misura
 
 - [~] **R-090** Scrivere il piano, ADR-0161 e `scripts/piano_ripresa.py`, in una PR in bozza
-  - Padre: G
+  - Padre: G · Ordine: 1
   - Resp: thread «Scrivere il piano di ripresa unificato» con `autore-documenti` · Dip: — · Dal: 2026-12-02 · Fonte: richiesta di Jfs del 2026-12-02
   - Chiusura: la PR è verde in CI, in bozza, con piano, ADR, script, test, INDEX, CHANGELOG e voce MS.
   - Misura: `python3 scripts/piano_ripresa.py --check` esce 0.
@@ -511,7 +513,7 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
   - Misura: `python3 scripts/piano_ripresa.py` fra quattro settimane, confrontato con la riga di partenza del §10.
 
 - [ ] **R-093** Il piano come DAG: `Padre`, `Visto`, `Thread`, stato delle ondate calcolato e `--mermaid`
-  - Padre: G · Resp: questo thread (`sviluppatore` poi `autore-documenti`) · Dip: R-090 · Dal: 2026-12-02 · Fonte: richiesta di Jfs del 2026-12-02, ADR-0161 regola 8
+  - Padre: G · Ordine: 2 · Resp: questo thread (`sviluppatore` poi `autore-documenti`) · Dip: R-090 · Dal: 2026-12-02 · Fonte: richiesta di Jfs del 2026-12-02, ADR-0161 regola 8
   - Chiusura: `piano_ripresa.py` rifiuta orfani, cicli nei Padre e nelle Dip, `[x]` senza prova nel Visto e thread non agganciati; calcola lo stato delle ondate dai punti; stampa il grafo in Mermaid; i test lo coprono.
   - Misura: `python3 scripts/piano_ripresa.py --check` esce 0 e `python3 scripts/piano_ripresa.py --json` ha la chiave `ondate`.
 
@@ -547,7 +549,7 @@ Mermaid fra quelli di `docs/`, `plans/` e README (1 nel README), 31 file in `doc
   - Misura: `grep -n "revisione della documentazione" docs/how-to/RILASCIO.md` trova il passo; la PR di rilascio riporta le due colonne di misure.
 
 - [ ] **R-081** Un solo comando misura la documentazione: link rotti, pagine non raggiunte dall'indice, età delle pagine, leggibilità (Gulpease), diagrammi Mermaid per cartella, README aggiornato rispetto a roadmap e milestone
-  - Padre: H
+  - Padre: H · Ordine: 18
   - Resp: `sviluppatore` poi `autore-documenti` · Dip: — · Dal: 2026-12-02 · Fonte: richiesta di Jfs; riusa `validate_docs.py --sorgenti`, `documentazione_allineata.py --debito`, `misura_craft.py --stile` (una norma, un rilevatore)
   - Chiusura: uno script di misura della documentazione (da creare) (solo stdlib, `--json`, `--check`) richiama i tre rilevatori esistenti, aggiunge solo ciò che manca (conteggio dei diagrammi, età dalla data dell'ultimo commit, rimandi del README a roadmap e milestone) e scrive la riga di misura; ha test, voce nel manifest e la norma nel registro delle norme (G3).
   - Misura: `python3 scripts/misura_documentazione.py --check` esce 0 (script oggi assente).
@@ -606,12 +608,12 @@ un file, e la riconciliazione la trova solo se qualcuno ha scritto la card o la 
 si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da venti giorni risulta scaduto.
 
 - [ ] **R-100** Hook all'avvio del thread: senza la riga «Nodo: R-nnn» (o «Nodo: nuovo») nelle istruzioni il lavoro non parte
-  - Padre: I · Resp: `sviluppatore` · Dip: R-093 · Dal: 2026-12-02 · Fonte: proposta del coordinatore approvata da Jfs, ADR-0161 regola 9
+  - Padre: I · Ordine: 3 · Resp: `sviluppatore` · Dip: R-093 · Dal: 2026-12-02 · Fonte: proposta del coordinatore approvata da Jfs, ADR-0161 regola 9
   - Chiusura: l'hook rifiuta push e PR di un thread senza la riga, come fa per «Catena:» (`instradamento_agenti.py --cancello`); il rifiuto stampa il messaggio di rientro con il comando di `--rientro`.
   - Misura: `python3 scripts/instradamento_agenti.py --cancello` esce 1 su un thread di prova senza la riga (oggi assente).
 
 - [ ] **R-101** La PR dichiara il nodo che chiude, e al merge una action scrive il Visto con lo SHA
-  - Padre: I · Resp: `sviluppatore` · Dip: R-093 · Dal: 2026-12-02 · Fonte: proposta del coordinatore approvata da Jfs
+  - Padre: I · Ordine: 4 · Resp: `sviluppatore` · Dip: R-093 · Dal: 2026-12-02 · Fonte: proposta del coordinatore approvata da Jfs
   - Chiusura: il corpo della PR ha «Nodo: R-nnn» (la CI lo esige e, se manca, scrive il messaggio di rientro); al merge un workflow mette `[x]` e `Visto: #PR · SHA · data · action` e apre una PR di sola riga, perché main non si scrive di nascosto. Se la action non può scrivere su main, resta il passo manuale con lo stesso comando.
   - Misura: `grep -n "Nodo:" .github/workflows/*.yml` trova il passo.
 
@@ -681,7 +683,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Misura: una riga al mese in `plans/CHANGELOG.md` con i due numeri, a partire da gennaio 2027 (oggi nessuna misura).
 
 - [ ] **R-119** Gli automatismi del piano (`piano_ripresa.py`, hook, `piano.yml`) entrano in unstable con la #560
-  - Padre: I · Canale: unstable · Resp: coordinatore con `piattaforma` · Dip: R-100, R-101 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (09:26), ADR-0099
+  - Padre: I · Ordine: 5 · Canale: unstable · Resp: coordinatore con `piattaforma` · Dip: R-100, R-101 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (09:26), ADR-0099
   - Chiusura: dopo il merge della #560 una riga in `plans/CHANGELOG.md` dichiara gli automatismi in unstable con la data di partenza; il job `controlli` blocca già la PR, quindi il periodo di prova serve a contare i falsi allarmi, non a tenerlo spento (l'interruttore `PIANO_OFF` c'è per questo).
   - Misura: `python3 scripts/piano_ripresa.py --ramo R-119` mostra il canale, e `gh run list --workflow piano.yml --branch main --limit 10` elenca le corse di `visto` e `lunedi`.
 
@@ -696,17 +698,17 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Misura: `gh run list --workflow piano.yml --branch main --limit 10 --json conclusion` conta dieci corse e nessuna rossa non spiegata.
 
 - [ ] **R-125** Prova dei job `visto`, `lunedi` e `promozioni` lanciati una volta su GitHub
-  - Padre: I · Resp: coordinatore con `sviluppatore` · Dip: R-119 · Dal: 2026-12-02 · Fonte: coordinatore 2/12 (09:47), difetto dichiarato in ADR-0161 regole 17 e 18
+  - Padre: I · Ordine: 7 · Resp: coordinatore con `sviluppatore` · Dip: R-119 · Dal: 2026-12-02 · Fonte: coordinatore 2/12 (09:47), difetto dichiarato in ADR-0161 regole 17 e 18
   - Chiusura: dopo il merge della #560 il workflow `piano.yml` gira a mano con `workflow_dispatch` (`lunedi` e `promozioni`) e il job `visto` si prova su una PR di prova che dichiara `Chiude: sì` su un nodo di prova; ogni job termina verde, o il difetto è corretto in una PR con il suo nodo. Nessuna PR di promozione vera deve nascere dalla prova: se `--promozioni` dice PRONTO per un nodo reale, lo si registra e non si lascia aperta la bozza.
   - Misura: `gh run list --workflow piano.yml --event workflow_dispatch --limit 5 --json conclusion` mostra le corse a mano tutte `success`; la prova di `visto` è una corsa su main con la sua PR chiusa.
 
 - [ ] **R-126** Il permesso «Allow GitHub Actions to create and approve pull requests» è acceso
-  - Padre: I · Resp: Jfs su card (opzione consigliata: accenderlo solo se R-125 mostra che serve) · Dip: R-119 · Dal: 2026-12-02 · Fonte: coordinatore 2/12 (09:47)
+  - Padre: I · Ordine: 8 · Resp: Jfs su card (opzione consigliata: accenderlo solo se R-125 mostra che serve) · Dip: R-119 · Dal: 2026-12-02 · Fonte: coordinatore 2/12 (09:47)
   - Chiusura: il permesso è letto dalle impostazioni del repository e il suo stato è scritto qui; se è spento, i job `visto` e `promozioni` non possono aprire PR e Jfs sceglie su card se accenderlo o lasciare quei due passi a mano. Da questa sessione non si può leggere: l'accesso a quel percorso passa da un proxy che lo nega.
   - Misura: `gh api repos/gsamuele78/RumblingStone/actions/permissions/workflow --jq .can_approve_pull_request_reviews` risponde `true`, o la card di Jfs dice di lasciarlo spento.
 
 - [ ] **R-127** Ripresa a freddo: un coordinatore nuovo riparte usando solo il repo
-  - Padre: I · Resp: coordinatore nuovo (thread senza memoria della sessione) con `custode-memoria` · Dip: R-119 · Dal: 2026-12-02 · Fonte: coordinatore 2/12 (09:47), ADR-0161 regola 17.6
+  - Padre: I · Ordine: 9 · Resp: coordinatore nuovo (thread senza memoria della sessione) con `custode-memoria` · Dip: R-119 · Dal: 2026-12-02 · Fonte: coordinatore 2/12 (09:47), ADR-0161 regola 17.6
   - Chiusura: un thread nuovo, con solo il repo e `MEMORIA.md`, esegue `--stato` e `--rientro`, dice qual è il prossimo punto pronto e perché, e il risultato coincide con `--ordine`; le lacune trovate diventano nodi o correzioni con la loro PR. Una prova a freddo che riesce al primo colpo vale un dato, non una garanzia.
   - Misura: la risposta del thread nuovo è allegata alla voce di coda del nodo e il primo punto che nomina è quello che `python3 scripts/piano_ripresa.py --ordine` stampa per primo.
 
@@ -716,7 +718,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Misura: `python3 -m pytest scripts/tests/test_piano_ripresa.py -q -k chiude` passa; sulla PR che porta il nodo il passo gira e dà l'esito atteso (la PR ha «Chiude: sì», quindi passa).
 
 - [ ] **R-136** Le PR del bot partono con il token di una GitHub App
-  - Padre: I · Resp: `sviluppatore` con `piattaforma` e `autore-documenti` · Dip: R-135 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (12:35 e 12:45), causa misurata sulla #563 (corse `action_required`)
+  - Padre: I · Ordine: 6 · Resp: `sviluppatore` con `piattaforma` e `autore-documenti` · Dip: R-135 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (12:35 e 12:45), causa misurata sulla #563 (corse `action_required`)
   - Chiusura: i job `visto` e `promozioni` di `piano.yml` ottengono il token con `actions/create-github-app-token` fissato per SHA (v3.3.0) e lo usano per checkout, push e creazione della PR; senza variabile o segreto il passo fallisce senza fermare il job e il ripiego lancia `ci.yml` sul ramo con `gh workflow run`, scrivendolo nel riepilogo. La guida dice come configurare l'App. Prova reale: la PR del Visto di R-135 (o la prima PR del bot) ha i quattro controlli richiesti avviati senza «Approve and run».
   - Misura: `grep -c "create-github-app-token" .github/workflows/piano.yml` dà 2; sulla PR del bot `gh api repos/{o}/{r}/commits/{sha}/check-runs` elenca i quattro controlli richiesti in corso o conclusi, non `action_required`.
 
@@ -736,24 +738,59 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Misura: `grep -rnE "uses: [^ ]+@v[0-9]" .github/workflows` non trova righe.
 
 - [ ] **R-128** I controlli della CI sui canali: un passo non bloccante ha il suo canale e la sua data
-  - Padre: I · Canale: testing · Resp: `piattaforma` con `sviluppatore` · Dip: R-119, R-120 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (10:00), ADR-0099 §2-3
+  - Padre: I · Ordine: 14 · Canale: testing · Resp: `piattaforma` con `sviluppatore` · Dip: R-119, R-120 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (10:00), ADR-0099 §2-3
   - Chiusura: ogni passo con `continue-on-error: true` o «non bloccante» in `ci.yml` porta un commento `# canale: testing dal AAAA-MM-GG` (oggi ne hanno una data uno su quindici); `piano_ripresa.py --promozioni` li legge come gli altri componenti (età, corse verdi su `main`, nessun 🔴) e, quando sono pronti, la PR in bozza toglie `continue-on-error` e porta il commento a `stable`; un passo in testing oltre 30 giorni senza decisione compare nelle «excuses» del lunedì. Il passo che si promuove è bloccante solo dopo il merge, con la card a Jfs. Primi tre casi: «Riscontro SRD» (testing dal 2026-10-23, ADR-0103, verde in tutte le corse lette su main; promosso a stable il 2026-12-02 con l'ok di Jfs su card, rete assente tollerata), «Convertitori su 3.14» (testing dal 2026-12-02) e il passo pytest 3.14 con `-W error::UserWarning` (testing dal 2026-12-02).
   - Misura: `grep -c "continue-on-error: true" .github/workflows/ci.yml` (15 il 2/12) uguale al numero di commenti `# canale: testing`; `python3 scripts/piano_ripresa.py --promozioni` elenca i passi con età e motivo.
 
 - [ ] **R-129** Ogni passo CI e ogni test nuovo entra in unstable, sale a testing e poi a stable
-  - Padre: I · Canale: unstable · Resp: `piattaforma` con `sviluppatore` · Dip: R-128 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (10:36), ADR-0099, R-128 · Parte dopo il merge della #560
+  - Padre: I · Ordine: 15 · Canale: unstable · Resp: `piattaforma` con `sviluppatore` · Dip: R-128 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (10:36), ADR-0099, R-128 · Parte dopo il merge della #560
   - Chiusura: R-128 vale per tutta la CI e per i test, non solo per i passi non bloccanti. Un passo o un test nuovo dichiara il canale (`# canale: unstable dal AAAA-MM-GG`; per i test un marcatore pytest). La promozione è automatica dove il criterio è oggettivo (età, corse verdi su `main`, nessun 🔴, tempo del job non peggiorato oltre il 5%); dove serve una scelta, scaduto il periodo e chiusi i fix, il lunedì apre una card con la promozione consigliata, come per l'SRD, così le situazioni si sbloccano una alla volta.
   - Misura: `python3 scripts/piano_ripresa.py --promozioni` elenca anche passi CI e test con canale, età e motivo; ogni passo `continue-on-error` e ogni test marcato ha la data.
 
 - [ ] **R-130** Freschezza dei test e della CI: i rilievi vecchi finiscono nelle «excuses» del lunedì
-  - Padre: I · Canale: unstable · Resp: `sviluppatore` · Dip: R-128 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (10:36)
+  - Padre: I · Ordine: 16 · Canale: unstable · Resp: `sviluppatore` · Dip: R-128 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (10:36)
   - Chiusura: un controllo del lunedì segnala, con il messaggio di rientro di `--rientro`: test saltati da oltre N giorni; test instabili in quarantena con scadenza (primo caso `test_validate_pg`, che fallisce in xdist per gara e passa da solo); test che puntano a file o funzioni rimossi; script in `scripts/` senza test; azioni e versioni fissate scadute. N parte da 30 giorni, come i passi in testing, e si corregge dalla misura delle prime tre corse.
   - Misura: `python3 scripts/piano_ripresa.py --promozioni` (o il suo comando fratello) stampa i rilievi con conteggio; oggi 17 test saltati e 1 instabile in xdist sulla suite di 3.919.
 
 - [ ] **R-131** Audit una tantum della CI attuale: passi vecchi, parziali o non più validi
-  - Padre: I · Resp: `piattaforma` con `sviluppatore` · Dip: R-128 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (10:36)
+  - Padre: I · Ordine: 17 · Resp: `piattaforma` con `sviluppatore` · Dip: R-128 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (10:36)
   - Chiusura: ogni job di `ci.yml` e degli altri workflow è letto contro lo standard della comunità (versioni, cache, permessi minimi, matrice, copertura di ciò che il repo ha davvero); ogni passo vecchio o parziale diventa un nodo con la sua misura, senza correzioni dentro l'audit. L'esito è una tabella nel piano con job, difetto e nodo.
   - Misura: `grep -c "^- \[.\] \*\*R-" plans/PIANO-RIPRESA-ORCHESTRATA.md` cresce di un nodo per difetto; nessun job resta senza riga nella tabella.
+
+- [ ] **R-133** Riscontro SRD per tutti gli archi e gli stand-alone, secondo `sistemi.toml`, con il glossario italiano-inglese leggibile da macchina
+  - Padre: I · Ordine: 19 · Canale: testing · Resp: `sviluppatore` con `regolista` · Dip: R-128, R-127 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (11:15), domanda SRD, e coordinatore 2/12 (allargamento) · Budget: 60
+  - Chiusura: il riscontro SRD (`riscontro_srd.py`, oggi solo ARC-08, ADR-0103) legge `sistemi.toml` e copre ogni arco e ogni stand-alone nel sistema che dichiara, 3.5 contro SRD 3.5 e PF1e contro il Reference Document; i nomi italiani degli incantesimi, dei talenti e dei mostri passano per un glossario italiano-inglese in un file dati, validato dal test e non scritto dentro lo script; il passo in `ci.yml` per gli altri archi nasce in testing con `# canale: testing dal AAAA-MM-GG`, non bloccante, e la promozione segue R-129. Dove manca la rete il riscontro non blocca (card di Jfs del 2/12), ma il riepilogo lo dice.
+  - Misura: `python3 scripts/riscontro_srd.py --tutti` stampa per ogni arco e stand-alone i riscontri trovati, mancanti e fuori glossario; `python3 -m pytest scripts/tests -q -k riscontro` passa.
+
+- [ ] **R-134** Riscontro PF1e: prima i due stand-alone PF1e, poi il rinforzo PF1e nei moduli 3.5
+  - Padre: I · Ordine: 20 · Canale: testing · Resp: `regolista` con `sviluppatore` · Dip: R-133 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (11:15), domanda PF1e; censimento del 2/12 · Budget: 50
+  - Chiusura: `sistemi.toml` dichiara PF1e il Drappo di Tarsilia (60 file) e il Giardino di Sale e Calce (16 file): questi due si riscontrano per primi contro il Pathfinder Reference Document, con CMB e CMD (9 file nel Drappo). Poi il rinforzo PF1e dentro i moduli 3.5, dove il censimento ne trova: ARC-07 31 file, ARC-09 19, ARC-08 8, Bestiario 26 mostri, 24 villain e 14 PNG, `sistemi/` 38, `scripts/dmcore` 15. Ogni difetto è una riga con file e riga, non una correzione dentro il riscontro.
+  - Misura: `python3 scripts/riscontro_srd.py --sistema pf1e` elenca i file riscontrati e quelli senza fonte; il conto dei file PF1e coincide con quello di `sistemi.toml` (76 negli stand-alone, più i rinforzi del censimento).
+
+- [ ] **R-137** Il ritiro automatico dei passi CI superati: `deprecated`, poi `removed`
+  - Padre: I · Ordine: 10 · Canale: unstable · Resp: `piattaforma` con `sviluppatore` · Dip: R-127, R-128 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (12:51 e 13:16) · Budget: 50
+  - Chiusura: il ciclo dei canali di ADR-0099 si estende a `deprecated` e `removed`. Un passo di CI è candidato se duplica un altro, se testa file o funzioni che non esistono più, se è saltato o non bloccante da oltre N giorni senza una decisione, o se la dipendenza che lo giustificava è stata rimossa. N parte da 60 giorni e si corregge dalle prime corse. La routine del lunedì lo mette nelle eccezioni; una PR in bozza lo marca `# canale: deprecated dal AAAA-MM-GG`; dopo N giorni senza obiezioni un'altra PR lo toglie; dove serve una scelta, card con la soluzione consigliata. Vale per `ci.yml`, per gli altri workflow e per i test. Il primo passaggio è sui 14 passi `continue-on-error` senza data. Va unito a R-129..R-131, non scritto accanto.
+  - Misura: `python3 scripts/piano_ripresa.py --promozioni` stampa tre numeri, passi ritirati nel mese, durata media della CI sulle ultime dieci corse e passi senza canale; il terzo scende a zero.
+
+- [ ] **R-138** Allineamento con EarlRagnar78/Rumblingstone a ogni release stable, in PR con merge automatico (ADR-0162)
+  - Padre: I · Ordine: 11 · Canale: unstable · Resp: `piattaforma` con `sviluppatore`, ok di Jfs su card per l'installazione dell'App · Dip: R-127 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (13:16, 13:26, 13:30) · Budget: 60
+  - Chiusura: EarlRagnar78/Rumblingstone, account di Jfs, tiene solo l'ultima release stable; gsamuele78 tiene tutto lo sviluppo e tutte le release, e in caso di conflitto vince gsamuele78. A ogni release stable un job apre su EarlRagnar78 una PR il cui albero è quello del tag, costruito come un commit sopra il main di EarlRagnar78 (fast-forward, senza conflitti), con merge automatico. Prima della prima PR si misura la divergenza (commit avanti e indietro, storia in comune) e la PR dichiara in anticipo i file che sovrascrive; il job rifiuta di partire se il tag contiene dati personali (stesso controllo del repo pubblico). Servono: l'App installata su EarlRagnar78/Rumblingstone con Contents e Pull requests in scrittura, un ruleset con i controlli minimi e l'auto-merge acceso in Settings, General; i passi stanno in una card di Jfs con l'opzione consigliata. ADR-0162 scrive la regola e la nota `fork-e-upstream` della memoria si aggiorna.
+  - Misura: `gh api repos/EarlRagnar78/Rumblingstone/compare/main...<tag>` (con il token dell'App) dà `behind_by` 0 dopo l'allineamento; `grep -c "EarlRagnar78" .github/workflows/*.yml` trova il job.
+
+- [ ] **R-139** Ogni richiesta nuova entra nel piano da sola: `piano_ripresa.py --colloca`
+  - Padre: I · Ordine: 13 · Canale: unstable · Resp: `sviluppatore` · Dip: R-127 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (13:42) · Budget: 50
+  - Chiusura: `--colloca "<testo>"` confronta il testo con titoli e Chiusure dei nodi (BM25 o TF-IDF, senza dipendenze nuove; si riusa `instradamento_agenti.py` dove può servire) e risponde con il padre consigliato, il tipo (foglia sotto un nodo, ramo nuovo sotto un'ondata, espansione di un nodo) e un punteggio di fiducia. Sopra la soglia l'hook all'avvio del thread aggiunge il nodo; sotto la soglia una card propone le prime tre posizioni con la consigliata. La soglia si fissa sulle misure, non a occhio.
+  - Misura: `python3 -m pytest scripts/tests/test_piano_ripresa.py -q -k colloca` passa su un corpus di prova fatto con le richieste del 2/12; la percentuale di collocazioni accettate senza correzioni è scritta nel riepilogo del lunedì.
+
+- [ ] **R-140** Il piano tiene conto dei thread del progetto, con `thread.tsv` confrontato dalla routine del lunedì
+  - Padre: I · Ordine: 12 · Resp: coordinatore con `sviluppatore` · Dip: R-127 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (12:51) · Budget: 40
+  - Chiusura: ognuno dei dodici thread aperti ha un nodo e il campo `Thread:`: «Ridurre il consumo di contesto nei thread», «Preparare la sessione del 30 novembre», «Misurare e migliorare agenti, skill e automatismi», «Chiudere il piano PIATTAFORMA-DI-SVILUPPO», «Comporre le catene degli agenti per richieste miste», «Audit settimanale PR e decisioni», «Completare le regole senza omissioni», «Valutare Serena e Headroom per il contesto», «Rendere visibile il lavoro in corso», «Provare la trascrizione locale della serata», «Scrivere lo script FLUX per il 4050», «Riscrivere i prompt senza opere protette». Il coordinatore esporta `thread.tsv` (titolo, stato, ultimo movimento) in `/mnt/project-files/`; il lunedì `--thread` lo confronta con il piano e scrive nelle eccezioni i thread senza nodo, i nodi `[~]` senza thread aperto, le sovrapposizioni e il messaggio di rientro. Il thread non scrive agli altri thread: la proposta di chiudere, fondere o riprendere va al coordinatore, che decide l'ordine. Sovrapposizioni note da verificare: contesto, Serena e Headroom; piattaforma, canali e catene.
+  - Misura: `python3 scripts/piano_ripresa.py --thread /mnt/project-files/thread.tsv --check` esce 0 e non elenca thread senza nodo.
+
+- [ ] **R-141** Che cosa succede al grafo quando un nodo si chiude: propagazione, sblocco, avvio, retrospettiva, e card nei casi dubbi
+  - Padre: I · Ordine: 21 · Canale: unstable · Resp: `sviluppatore` con `autore-documenti` · Dip: R-127, R-139 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (13:51) · Budget: 60
+  - Chiusura: dopo il Visto di un nodo il job `visto` e la routine del lunedì fanno sei cose, tutte idempotenti e reversibili. (1) Propagazione: un padre si chiude da solo, con Visto proprio, quando tutti i figli sono `[x]` con prova, e la regola risale fino alla milestone. (2) Sblocco: i nodi che dipendevano dal chiuso risultano pronti in `--ordine`. (3) Avvio: `--ordine` indica il prossimo nodo e il coordinatore lo riceve dal riepilogo o dalle eccezioni. (4) Cruscotto e README si rigenerano. (5) Retrospettiva: per ogni nodo chiuso si scrivono token stimati (Budget) contro reali, durata e rientri in un file dati etichettato; quei dati ricalibrano i Budget e la soglia di `--colloca`, con un insieme di validazione tenuto separato, nessuna perdita fra addestramento e prova e la metrica tracciata nel tempo. (6) Dubbi: con prova debole (solo un commit, nessun comando di Misura eseguito), figli chiusi in parte o misura peggiorata non si chiude niente da soli, e si apre una card con la soluzione consigliata. Un nodo chiuso colpito da una regressione si riapre con il motivo scritto.
+  - Misura: `python3 -m pytest scripts/tests/test_piano_ripresa.py -q -k chiusura_nodo` passa; la retrospettiva mensile (`--misura-mensile`) stampa errore medio del Budget e tasso di card aperte per dubbio.
 
 Il **Canale** (`Canale: unstable | testing | stable`) è il canale di arrivo del nodo, secondo ADR-0099. `--check` boccia un valore sconosciuto e un nodo `stable` che non dipende da uno `testing` o che ha una Misura senza comando: si arriva a stable solo da testing. Che un componente sia prima passato da unstable non lo vede nessun controllo, lo dichiara la Chiusura del nodo testing. Le **release** sono quelle di ADR-0100: solo da `main`, con `release.yml` che rifiuta un commit fuori dalla storia di `main`, e Sigstore sulla provenienza. Il ramo `main` è il canale stable del repo; i canali sono dei componenti, non dei rami di git.
 

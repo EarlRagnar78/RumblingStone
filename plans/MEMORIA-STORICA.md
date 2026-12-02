@@ -3040,3 +3040,17 @@ repo scritto con altre parole.
 - **Verifica:** il workflow è YAML valido e i 58 test del piano passano; variabile, segreto e installazione dell'App non sono leggibili dal token di sessione (403), quindi la prova vera è la PR del Visto di R-135.
 - **Questioni aperte:** la prova reale; la v3.4.0 dell'azione (18 novembre) si valuta dopo l'anzianità; `release.yml` non apre PR e non cambia.
 - **Trovato nel repo:** main `9c39ea9b`.
+
+### MS-0268 · 2026-12-02 · Il piano ha la sequenza concordata e i nodi che mancavano
+
+- **Data:** 2026-12-02
+- **PR:** #566
+- **ADR:** ADR-0162, ADR-0161
+- **Nodo:** R-133, R-134, R-137, R-138, R-139, R-140, R-141
+- **Temi:** piani ordine sequenza earlragnar78 ritiro-ci colloca thread
+- **Origine:** Jfs ha chiesto se le tante aggiunte del 2/12 avessero fatto perdere passi e ordine, e un elenco completo con i test mai provati.
+- **Testo:** R-133 e R-134 erano citati ma non esistevano come nodi; R-125..R-127 dipendono da R-119, che dipende da R-100 e R-101 senza Visto (la misura di R-100 dice «oggi assente»: `instradamento_agenti.py` non conosce «Nodo:»). `ordine()` ordinava per `(Padre, id)` e non poteva rendere la sequenza A, B, C. Nuovo campo `Ordine:` con ordinamento e blocco «Sequenza concordata»; sette nodi nuovi (R-141: che cosa fa il grafo alla chiusura di un nodo, con card nei casi dubbi); ADR-0162 per EarlRagnar78.
+- **Verifica:** 63 test del piano; `--check` integro a 112 punti. La sequenza stampa R-090 pronto e il resto fermo dal bootstrap.
+- **Questioni aperte:** R-128 dipende da R-120 (card di Jfs); la divergenza con EarlRagnar78 non si legge da qui; le Dip di A vanno chiuse con i Visti reali, non riscritte.
+- **Allentamento di un controllo (13:57, via il coordinatore):** il controllo «La PR tocca solo il proprio nodo» bocciò la PR perché `Ordine` cambiava su 40 nodi; `--diff-nodo` ora ignora solo `Ordine`. Test negativo (5 sottoprove): stato, Visto, Dip, testo e titolo di un altro nodo restano bocciati anche insieme a `Ordine`. R-120 sale a testing per scelta di Jfs su card.
+- **Trovato nel repo:** main `4a87947f`.

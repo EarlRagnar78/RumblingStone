@@ -194,6 +194,29 @@ class Grafo(unittest.TestCase):
         self.assertIn("Pronti a partire", r.stdout)
         self.assertIn("Bloccati da una dipendenza aperta", r.stdout)
 
+    def test_ordine_segue_il_campo_ordine(self):
+        a = punto("R-003").replace("Resp: Jfs", "Padre: A · Ordine: 20 · Resp: Jfs")
+        b = punto("R-004").replace("Resp: Jfs", "Padre: B · Ordine: 10 · Resp: Jfs")
+        c = punto("R-005").replace("Resp: Jfs", "Padre: A · Resp: Jfs")
+        r = esegui(dag() + "\n" + a + "\n" + b + "\n" + c, "--ordine")
+        pronti = r.stdout.split("Sequenza concordata")[0]
+        self.assertLess(pronti.index("R-004"), pronti.index("R-003"))
+        self.assertLess(pronti.index("R-003"), pronti.index("R-005"))
+        seq = r.stdout.split("Sequenza concordata")[1].split("Attendono Jfs")[0]
+        self.assertIn("10. R-004", seq)
+        self.assertNotIn("R-005", seq)
+
+    def test_sequenza_dice_che_cosa_ferma(self):
+        a = punto("R-003").replace("Resp: Jfs", "Padre: A · Ordine: 1 · Resp: Jfs")
+        b = punto("R-004", dip="R-003").replace("Resp: Jfs", "Padre: A · Ordine: 2 · Resp: Jfs")
+        r = esegui(dag() + "\n" + a + "\n" + b, "--ordine")
+        self.assertIn("R-004", r.stdout)
+        self.assertIn("attende R-003", r.stdout)
+
+    def test_ordine_non_numerico_boccia_il_check(self):
+        a = punto("R-003").replace("Resp: Jfs", "Padre: A · Ordine: primo · Resp: Jfs")
+        self.assertEqual(esegui(dag() + "\n" + a, "--check").returncode, 1)
+
     def test_ordine_check_esce_1_se_rotto(self):
         self.assertEqual(esegui(dag(padre="Z"), "--ordine", "--check").returncode, 1)
 
@@ -419,6 +442,42 @@ class Automatismi(unittest.TestCase):
         r = esegui(dag(), "--diff-nodo", f(base), f(testa_male), "R-002")
         self.assertEqual(r.returncode, 1)
         self.assertIn("R-001 cambiato", r.stdout)
+
+    def test_diff_nodo_ignora_il_campo_ordine(self):
+        base = dag()
+        con_ordine = base.replace("  - Padre: A", "  - Padre: A · Ordine: 3", 1)
+        self.assertNotEqual(base, con_ordine)
+        h = []
+        for t in (base, con_ordine):
+            f = tempfile.NamedTemporaryFile("w", suffix=".md", delete=False)
+            f.write(t)
+            f.close()
+            h.append(f.name)
+        self.assertEqual(esegui(dag(), "--diff-nodo", h[0], h[1], "nuovo").returncode, 0)
+
+    def test_diff_nodo_boccia_ancora_il_contenuto_di_un_altro_nodo(self):
+        """Allentato per `Ordine` (MS-0268): una modifica vera a un altro nodo, anche insieme a `Ordine`, resta bocciata."""
+        base = dag()
+        con_ordine = base.replace("  - Padre: A · Visto", "  - Padre: A · Ordine: 3 · Visto", 1)
+        varianti = {
+            "stato": con_ordine.replace("- [x] **R-001**", "- [ ] **R-001**"),
+            "Visto": con_ordine.replace("#12 · abcdef1", "#13 · 1234567"),
+            "Dip": con_ordine.replace("Dip: —", "Dip: R-002", 1),
+            "testo": con_ordine.replace("Fonte: prova", "Fonte: altra", 1),
+            "titolo": con_ordine.replace("**R-001** Fatto", "**R-001** Fatto e rifatto"),
+        }
+        for nome, testa in varianti.items():
+            with self.subTest(modifica=nome):
+                self.assertNotEqual(testa, con_ordine)
+                h = []
+                for x in (base, testa):
+                    f = tempfile.NamedTemporaryFile("w", suffix=".md", delete=False)
+                    f.write(x)
+                    f.close()
+                    h.append(f.name)
+                r = esegui(dag(), "--diff-nodo", h[0], h[1], "nuovo")
+                self.assertEqual(r.returncode, 1, r.stdout)
+                self.assertIn("R-001 cambiato", r.stdout)
 
     def test_visto_al_merge(self):
         r, piano, _ = esegui_file(dag(), "--visto", "R-002", "77", "abcdef0123456789", "action")

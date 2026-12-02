@@ -3077,3 +3077,15 @@ repo scritto con altre parole.
 - **Testo:** `decidi_cancello` ferma un thread con la catena scritta e senza la riga «Nodo:», con il rilevatore di CI `piano_ripresa.RE_NODO`. La Misura del nodo diceva «esce 1»: il protocollo degli hook blocca con 2, quindi la Misura è stata corretta, non il codice. Un thread senza catena scritta passa, per non fermare lavoro su un riconoscimento sbagliato. Le fixture dei test esistenti hanno ora una riga «Nodo: nuovo».
 - **Verifica:** 83 test del file (80 prima, 3 falliscono senza il codice nuovo); gate locale in PR.
 - **Questioni aperte:** il Visto di R-100 va scritto dopo il merge; un thread avviato prima di oggi, senza «Nodo:», dovrà usare `--deroga`.
+
+### MS-0271 · 2026-12-02 · I Visti escono in ordine e il README ha un solo scrittore
+
+- **Data:** 2026-12-02
+- **PR:** #573
+- **ADR:** ADR-0161
+- **Nodo:** R-142
+- **Temi:** piani visto readme automazioni conflitti
+- **Origine:** Jfs, 2/12 alle 15:12 e 15:19: molte PR del piano falliscono, il Visto di R-100 dice che R-093 non è fatto, il README dovrebbe prendere il numero dal gestore come gli ADR prenotati.
+- **Testo:** nessun deadlock. Le PR #569..#572 erano ferme sul controllo richiesto ancora in corso. I rossi di «Piano» (15 corse su 53 delle PR) venivano dal blocco del README, che cambia a ogni Visto. Il Visto di R-100 dichiara giusto che R-093 non è fatto: l'auto-merge non rispetta l'ordine delle dipendenze. `--visto` esce 3 senza scrivere se una dipendenza non è `[x]`; il job `visto` apre una PR di Visto alla volta e riparte al merge della precedente; il blocco del README lo scrive solo il job `readme` su main, con una PR a ramo fisso e auto-merge. `--check-readme` non gira più nelle PR.
+- **Verifica:** 65 test del file, uno nuovo (`test_visto_fuori_ordine_resta_in_attesa`). Non eseguito: i due job non sono mai girati su GitHub. Riconciliazione del lunedì e promozione dei canali non hanno nessuna corsa: serve un lancio manuale di Piano.
+- **Questioni aperte:** il job `visto` guarda le ultime 30 PR unite; «Piano» come controllo richiesto solo dopo la promozione a testing; le tre PR #570..#572 hanno l'auto-merge spento e vanno riaccese in ordine R-093, R-101, R-100.

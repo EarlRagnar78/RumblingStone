@@ -837,6 +837,13 @@ def main(argv: list[str] | None = None) -> int:
         return 1 if err else 0
     if a.visto:
         nodo, pr, sha, chi = a.visto
+        per = {q["id"]: q for q in punti}
+        if nodo in per:
+            attese = [d for d in dipendenze(per[nodo]) if d in per and not d_ok(punti, d)]
+            if attese:
+                # un Visto fuori ordine non è un errore: aspetta la dipendenza, main non diventa rosso
+                print(f"{nodo} in attesa di {', '.join(attese)}: il Visto non è scritto")
+                return 3
         nuovo = metti_visto(testo, nodo, pr, sha, oggi, chi)
         if nuovo is None:
             print(f"piano_ripresa: {nodo} non trovato", file=sys.stderr)

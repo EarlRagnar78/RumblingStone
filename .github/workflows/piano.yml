@@ -1,10 +1,12 @@
 name: Piano
 
 # ADR-0161: il registro plans/PIANO-RIPRESA-ORCHESTRATA.md si controlla da solo.
-#  - su ogni PR: il registro è integro, il blocco del README è allineato, il corpo
-#    dichiara «Nodo:» e la PR tocca solo quel nodo (regole 8 e 10);
+#  - su ogni PR: il registro è integro, il corpo dichiara «Nodo:» e la PR tocca solo
+#    quel nodo (regole 8 e 10); il blocco del README non si controlla più qui;
 #  - al merge su main: se il corpo dice «Chiude: sì» apre una PR che mette [x] e
-#    il Visto sul nodo (l'unico scrittore del piano sul visto è questa azione);
+#    il Visto sul nodo, una alla volta e dopo i nodi da cui dipende (R-142);
+#  - al merge su main, il job «readme» riallinea il blocco del README con una sola
+#    PR a ramo fisso (R-142);
 #  - il lunedì: riconciliazione con git, nodi oltre soglia e misura del mese, nel
 #    riepilogo del job;
 #  - il lunedì, la promozione dei canali (ADR-0099): chi è pronto a salire di canale
@@ -37,8 +39,6 @@ jobs:
           python-version: "3.13"
       - name: Il registro è integro
         run: python3 scripts/piano_ripresa.py --check
-      - name: Il blocco del README è allineato
-        run: python3 scripts/piano_ripresa.py --check-readme
       - name: Il corpo dichiara il nodo
         if: github.actor != 'dependabot[bot]'
         env:
@@ -74,6 +74,9 @@ jobs:
     # Ambiente «piano»: se il segreto sta qui e l'ambiente ammette solo main,
     # un ramo con un workflow modificato non lo legge (rilievo Sourcery, #565).
     environment: piano
+    concurrency:
+      group: piano-visto
+      cancel-in-progress: false
     permissions:
       contents: write
       pull-requests: write
@@ -98,55 +101,110 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.13"
-      - name: Cerca la PR e il suo nodo
-        id: pr
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          n=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '.[0].number // empty')
-          [ -n "$n" ] || { echo "nessuna PR per questo commit"; exit 0; }
-          gh api "repos/$GITHUB_REPOSITORY/pulls/$n" --jq '.body // ""' > "$RUNNER_TEMP/corpo.txt"
-          nodo=$(sed -n 's/^Nodo:[[:space:]]*\(R-[0-9]*\)[[:space:]]*$/\1/p' "$RUNNER_TEMP/corpo.txt" | head -1)
-          chiude=$(grep -ciE '^Chiude:[[:space:]]*s[iì]' "$RUNNER_TEMP/corpo.txt" || true)
-          echo "pr=$n" >> "$GITHUB_OUTPUT"
-          [ -n "$nodo" ] && [ "$chiude" != "0" ] && echo "nodo=$nodo" >> "$GITHUB_OUTPUT" || true
-          if [ -n "$nodo" ] && [ "$chiude" = "0" ]; then
-            echo "La PR #$n dichiara $nodo ma non ha «Chiude: sì»: nessun Visto per $nodo. Se lo chiudeva, apri la PR del Visto a mano o aggiungi la riga e rilancia." | tee -a "$GITHUB_STEP_SUMMARY"
-          fi
-      - name: Scrive il Visto e apre la PR
-        if: steps.pr.outputs.nodo != ''
+      # R-142: un solo Visto aperto alla volta e nell'ordine delle dipendenze. Il job
+      # guarda le PR unite di recente con «Nodo:» e «Chiude: sì» il cui nodo non è
+      # ancora [x]: se una PR di Visto è già aperta aspetta, se una dipendenza non è
+      # [x] il Visto resta in attesa (uscita 3, nessun errore) e riparte al merge del
+      # Visto che la sblocca. Il README non si scrive qui: lo scrive il job «readme».
+      - name: Sceglie il Visto da scrivere e apre la PR
         env:
           GH_TOKEN: ${{ steps.app.outputs.token || github.token }}
           CON_APP: ${{ steps.app.outputs.token != '' }}
-          NODO: ${{ steps.pr.outputs.nodo }}
-          PR: ${{ steps.pr.outputs.pr }}
         run: |
-          python3 scripts/piano_ripresa.py --visto "$NODO" "$PR" "$GITHUB_SHA" "azione piano"
-          python3 scripts/piano_ripresa.py --aggiorna-readme
-          python3 scripts/piano_ripresa.py --check
-          ramo="piano/visto-$NODO-$PR"
-          if git ls-remote --exit-code --heads origin "$ramo" >/dev/null 2>&1; then
-            echo "il ramo $ramo esiste già: nessuna seconda PR"
-            if [ "$CON_APP" != "true" ] && [ "$(gh run list --workflow ci.yml --branch "$ramo" --limit 1 --json databaseId --jq length)" = "0" ]; then
-              gh workflow run ci.yml --ref "$ramo" </dev/null && echo "Ramo $ramo senza corse di CI: ho lanciato ci.yml." | tee -a "$GITHUB_STEP_SUMMARY" || true
-            fi
+          aperte=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq '[.[] | select(.head.ref | startswith("piano/visto-"))] | length')
+          if [ "$aperte" != "0" ]; then
+            echo "Una PR di Visto è già aperta: ne apro una alla volta, il prossimo parte al suo merge." | tee -a "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b "$ramo"
-          git commit -am "Piano: Visto di $NODO dalla PR #$PR" -m "Nodo: $NODO"
-          git push origin "$ramo"
-          gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="Piano: Visto di $NODO (PR #$PR)" \
-            -f head="$ramo" -f base=main -F draft=true \
-            -f body="Generata dall'azione Piano al merge della #$PR. Mette [x] e il Visto su $NODO e riallinea il README.
+          while IFS=$'\t' read -r pr sha corpo64; do
+            printf '%s' "$corpo64" | base64 -d > "$RUNNER_TEMP/corpo.txt"
+            nodo=$(sed -n 's/^Nodo:[[:space:]]*\(R-[0-9]*\)[[:space:]]*$/\1/p' "$RUNNER_TEMP/corpo.txt" | head -1)
+            [ -n "$nodo" ] || continue
+            grep -qiE '^Chiude:[[:space:]]*s[iì]' "$RUNNER_TEMP/corpo.txt" || continue
+            grep -q "^- \[x\] \*\*$nodo\*\*" plans/PIANO-RIPRESA-ORCHESTRATA.md && continue
+            rc=0
+            python3 scripts/piano_ripresa.py --visto "$nodo" "$pr" "$sha" "azione piano" || rc=$?
+            if [ "$rc" = "3" ]; then
+              echo "Visto di $nodo (PR #$pr) in attesa di una dipendenza: riparte quando la dipendenza ha il suo Visto." | tee -a "$GITHUB_STEP_SUMMARY"
+              git checkout -q -- plans/PIANO-RIPRESA-ORCHESTRATA.md
+              continue
+            fi
+            [ "$rc" = "0" ] || { git checkout -q -- plans/PIANO-RIPRESA-ORCHESTRATA.md; continue; }
+            python3 scripts/piano_ripresa.py --check
+            ramo="piano/visto-$nodo-$pr"
+            git checkout -q -b "$ramo"
+            git commit -qam "Piano: Visto di $nodo dalla PR #$pr" -m "Nodo: $nodo"
+            git push origin "$ramo"
+            gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="Piano: Visto di $nodo (PR #$pr)" \
+              -f head="$ramo" -f base=main -F draft=true \
+              -f body="Generata dall'azione Piano al merge della #$pr. Mette [x] e il Visto su $nodo. Il README lo riallinea il job «readme» dopo il merge.
 
-          Nodo: $NODO"
-          if [ "$CON_APP" != "true" ]; then
-            gh workflow run ci.yml --ref "$ramo" </dev/null \
-              && echo "Senza token dell'App ho lanciato ci.yml sul ramo $ramo: i controlli richiesti partono, ma imposta PIANO_APP_ID e PIANO_APP_PRIVATE_KEY (docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md)." | tee -a "$GITHUB_STEP_SUMMARY" \
-              || echo "Senza token dell'App il lancio di ci.yml su $ramo è fallito: la PR resta con i controlli in attesa di «Approve and run»." | tee -a "$GITHUB_STEP_SUMMARY"
+          Nodo: $nodo"
+            if [ "$CON_APP" != "true" ]; then
+              gh workflow run ci.yml --ref "$ramo" </dev/null \
+                && echo "Senza token dell'App ho lanciato ci.yml sul ramo $ramo: i controlli richiesti partono, ma imposta PIANO_APP_ID e PIANO_APP_PRIVATE_KEY (docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md)." | tee -a "$GITHUB_STEP_SUMMARY" \
+                || echo "Senza token dell'App il lancio di ci.yml su $ramo è fallito: la PR resta con i controlli in attesa di «Approve and run»." | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+            break
+          done < <(gh api "repos/$GITHUB_REPOSITORY/pulls?state=closed&sort=updated&direction=desc&per_page=30" \
+            --jq '[.[] | select(.merged_at != null)] | sort_by(.number) | .[] | [.number, .merge_commit_sha, (.body // "" | @base64)] | @tsv')
+
+  readme:
+    name: Blocco del README
+    # R-142: il blocco piano:inizio/fine cambia a ogni Visto e a ogni promozione. Lo scrive
+    # un solo job, su main, con una sola PR a ramo fisso (come il gestore degli ADR
+    # prenotati prende il numero): niente conflitti fra PR parallele.
+    if: github.event_name == 'push' && vars.PIANO_OFF != '1'
+    runs-on: ubuntu-24.04
+    environment: piano
+    concurrency:
+      group: piano-readme
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Token della GitHub App
+        id: app
+        if: vars.PIANO_APP_ID != ''
+        continue-on-error: true
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          app-id: ${{ vars.PIANO_APP_ID }}
+          private-key: ${{ secrets.PIANO_APP_PRIVATE_KEY }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          token: ${{ steps.app.outputs.token || github.token }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.13"
+      - name: Riallinea il blocco e apre o aggiorna la PR
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token || github.token }}
+        run: |
+          python3 scripts/piano_ripresa.py --aggiorna-readme
+          if git diff --quiet; then
+            echo "Il blocco del README è già allineato." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
           fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ramo="piano/readme"
+          git checkout -q -B "$ramo"
+          git commit -qam "Piano: riallinea il blocco del README" -m "Nodo: nessuno (blocco generato)"
+          git push --force origin "$ramo"
+          n=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=${GITHUB_REPOSITORY_OWNER}:${ramo}" --jq '.[0].number // empty')
+          if [ -z "$n" ]; then
+            n=$(gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="Piano: riallinea il blocco del README" \
+              -f head="$ramo" -f base=main -F draft=false --jq .number \
+              -f body="Blocco piano:inizio/fine rigenerato da \`piano_ripresa.py --aggiorna-readme\`. Lo scrive solo il job «readme», con questa PR a ramo fisso.
+
+          Nodo: nessuno (blocco generato)")
+          fi
+          gh pr merge "$n" --auto --squash --repo "$GITHUB_REPOSITORY" \
+            || echo "Auto-merge non attivato sulla PR #$n: la unisce il coordinatore." | tee -a "$GITHUB_STEP_SUMMARY"
 
   lunedi:
     name: Riconciliazione del lunedì
@@ -245,7 +303,6 @@ jobs:
               git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
               git checkout -q -B "$ramo" origin/main 2>/dev/null || git checkout -q -B "$ramo"
               python3 scripts/piano_ripresa.py --proponi "$nodo" ${CORSE:+--corse "$CORSE"} --blocchi "$BLOCCHI"
-              python3 scripts/piano_ripresa.py --aggiorna-readme
               python3 scripts/piano_ripresa.py --check
               git commit -qam "Piano: promozione di $nodo da $da a $a" -m "Nodo: $nodo"
               git push origin "$ramo"

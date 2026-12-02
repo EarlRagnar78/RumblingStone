@@ -487,6 +487,15 @@ class Automatismi(unittest.TestCase):
         self.assertEqual(esegui(piano, "--check").returncode, 0)
         self.assertEqual(esegui_file(dag(), "--visto", "R-999", "1", "abcdef0", "a")[0].returncode, 2)
 
+    def test_visto_fuori_ordine_resta_in_attesa(self):
+        # R-002 dipende da R-001: se R-001 non è [x], il Visto di R-002 non si scrive e l'uscita è 3
+        piano = dag().replace("- [x] **R-001**", "- [ ] **R-001**").replace("Visto: #12 · abcdef1", "—")
+        piano = piano.replace("- [ ] **R-002** Aperto", "- [ ] **R-002** Aperto")
+        r, dopo, _ = esegui_file(piano, "--visto", "R-002", "77", "abcdef0123456789", "action")
+        self.assertEqual(r.returncode, 3, r.stdout + r.stderr)
+        self.assertIn("in attesa di R-001", r.stdout)
+        self.assertEqual(dopo, piano)
+
     def test_cruscotto_readme(self):
         marc = "# R\n<!-- piano:inizio -->\nvecchio\n<!-- piano:fine -->\nfine\n"
         r, _, _ = esegui_file(dag(), "--check-readme", readme=marc)

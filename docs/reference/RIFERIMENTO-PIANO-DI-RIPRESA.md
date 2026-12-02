@@ -122,7 +122,7 @@ Opzioni generali: `--piano FILE` (predefinito il piano di `plans/`), `--oggi AAA
 | `--chiude-in FILE` (o `-`) | Controlla che un corpo con `Nodo: R-nnn` abbia anche `Chiude: sì` o `Chiude: no`, e stampa la riga da aggiungere. `Nodo: nuovo` e `Nodo: nessuno` non la vogliono. | 1 se manca | `test_chiude_in_testo` |
 | `--nodo-in FILE` (o `-` per stdin) | Controlla che un testo (il corpo di una PR) contenga una riga `Nodo: R-nnn`, `Nodo: nuovo` o `Nodo: nessuno (motivo)`, e che l'id esista. | 1 se manca o l'id non esiste | `test_nodo_in_testo` |
 | `--diff-nodo BASE TESTA NODO` | Confronta due versioni del piano e segnala ogni punto diverso da NODO che è cambiato (casella, titolo o campi) o è stato tolto. Con `nuovo` o `nessuno` non segnala i punti aggiunti. Il campo `Ordine` non conta come modifica del nodo (è la sequenza concordata, regola 19 di ADR-0161). | 1 se la PR tocca altri nodi | `test_diff_nodo`, `test_diff_nodo_nessuno_e_nuovo`, `test_diff_nodo_ignora_il_campo_ordine` |
-| `--visto NODO PR SHA CHI` | Mette `[x]` sul nodo e scrive `Visto: #PR · SHA a 8 caratteri · data · CHI`. Scrive il file. Non controlla da sé le dipendenze: il job `visto` lancia `--check` subito dopo e fallisce se una dipendenza è aperta. | 0; 2 se il nodo non c'è | `test_visto_al_merge` |
+| `--visto NODO PR SHA CHI` | Mette `[x]` sul nodo e scrive `Visto: #PR · SHA a 8 caratteri · data · CHI`. Scrive il file. Se una dipendenza del nodo non è `[x]` non scrive niente e stampa «in attesa di R-nnn» (R-142): il job `visto` lo tratta come attesa. | 0; 2 se il nodo non c'è; 3 se attende una dipendenza | `test_visto_al_merge`, `test_visto_fuori_ordine_resta_in_attesa` |
 | `--promozioni` | Per ogni nodo `testing` o `stable` ancora aperto: `PRONTO` o i motivi per cui è fermo (le «excuses»). Accetta `--corse N` e `--blocchi R-001,R-002`. | sempre 0 | `test_promozione_unstable_testing_per_urgenza`, `test_promozione_ferma_per_blocchi_e_sotto_aperto`, `test_promozione_a_stable_vuole_corse_e_visto_di_jfs` |
 | `--proponi NODO` | Se il nodo è pronto scrive `Promozione: data` e basta; non cambia canale. | 1 se non è pronto | `test_proponi_scrive_solo_il_nodo_e_non_due_volte` |
 | `--hook` | Legge su stdin l'evento dell'hook e decide se fermare un `git push` (sezione 5). | 0 passa, 2 blocca | classe `Hook` (tre test), `test_interruttore_spegne_l_hook` |
@@ -189,10 +189,11 @@ Tutte le azioni sono fissate per SHA con il tag in commento, e `test_il_workflow
 
 | Job | Evento | Permessi | Passi |
 |---|---|---|---|
-| `controlli` | `pull_request` (aperta, modificata, nuovo commit, riaperta) | `contents: read` | `--check`; `--check-readme`; `--nodo-in` sul corpo della PR; `--chiude-in` (testing dal 2026-12-02, non bloccante); `--diff-nodo` fra il piano della base e quello della testa. Gli ultimi due si saltano per `dependabot[bot]`. Il quarto esce senza errore se il corpo non ha una riga `Nodo:` o se la base non ha il piano. |
-| `visto` | `push` su `main` | `contents: write`, `pull-requests: write`, `actions: write` | Ottiene il token dell'App (passo in testing dal 2026-12-02, `continue-on-error`). Cerca con `gh api` la PR del commit; legge dal suo corpo `Nodo: R-nnn` e `Chiude: sì`; se ci sono entrambi lancia `--visto`, `--aggiorna-readme`, `--check`, crea il ramo `piano/visto-NODO-PR` e apre una PR in bozza. Se il ramo esiste già non fa niente. |
+| `controlli` | `pull_request` (aperta, modificata, nuovo commit, riaperta) | `contents: read` | `--check`; `--nodo-in` sul corpo della PR; `--chiude-in` (testing dal 2026-12-02, non bloccante); `--diff-nodo` fra il piano della base e quello della testa. Gli ultimi due si saltano per `dependabot[bot]`. Il quarto esce senza errore se il corpo non ha una riga `Nodo:` o se la base non ha il piano. |
+| `visto` | `push` su `main` | `contents: write`, `pull-requests: write`, `actions: write` | Ottiene il token dell'App (passo in testing dal 2026-12-02, `continue-on-error`). Una corsa alla volta (`concurrency: piano-visto`). Se è già aperta una PR `piano/visto-*` aspetta. Altrimenti scorre le ultime 30 PR unite, in ordine di numero, e per la prima che ha `Nodo: R-nnn` e `Chiude: sì` con il nodo non ancora `[x]` lancia `--visto`: uscita 3 vuol dire «in attesa di una dipendenza» e passa alla successiva; uscita 0 lancia `--check`, crea il ramo `piano/visto-NODO-PR` e apre una PR in bozza. Non scrive il README. |
+| `readme` | `push` su `main` | `contents: write`, `pull-requests: write` | Una corsa alla volta (`concurrency: piano-readme`). Lancia `--aggiorna-readme`; se il blocco cambia lo scrive sul ramo fisso `piano/readme`, apre (o riusa) la PR e attiva l'auto-merge. È l'unico scrittore del blocco (R-142). |
 | `lunedi` | `schedule` (`47 5 * * 1`, lunedì 05:47 UTC) e `workflow_dispatch` | `contents: read` | Scrive nel riepilogo del job: `--stato`, `--potatura`, `--ricostruisci`, `--misura-mensile`, `--rientro`. Non passa `--github` né `--thread`: la deriva viene da `lavoro-in-corso.json` e i thread non si controllano. |
-| `promozioni` | `schedule` e `workflow_dispatch` | `contents: write`, `pull-requests: write`, `actions: write` | Ottiene il token dell'App come `visto`. Conta le corse riuscite di `piano.yml` su `main` (al più 100) e i titoli delle issue con etichetta `bloccante` che citano un `R-nnn`; stampa `--promozioni` nel riepilogo; per ogni nodo `PRONTO` crea il ramo `piano/promozione-NODO`, lancia `--proponi`, `--aggiorna-readme`, `--check` e apre una PR in bozza. |
+| `promozioni` | `schedule` e `workflow_dispatch` | `contents: write`, `pull-requests: write`, `actions: write` | Ottiene il token dell'App come `visto`. Conta le corse riuscite di `piano.yml` su `main` (al più 100) e i titoli delle issue con etichetta `bloccante` che citano un `R-nnn`; stampa `--promozioni` nel riepilogo; per ogni nodo `PRONTO` crea il ramo `piano/promozione-NODO`, lancia `--proponi`, `--check` e apre una PR in bozza. |
 
 Punti da sapere:
 
@@ -210,13 +211,12 @@ flowchart TD
   H -->|no| S["Push fermo, uscita 2"]
   H -->|si, o interruttore spento| PR["PR aperta"]
   PR --> C1["controlli: --check"]
-  C1 --> C2["--check-readme"]
-  C2 --> C3["--nodo-in sul corpo"]
+  C1 --> C3["--nodo-in sul corpo"]
   C3 --> C4["--diff-nodo: solo il proprio nodo"]
   C4 --> M["Merge del coordinatore, uno alla volta"]
   M --> V{"Corpo con Nodo R-nnn e Chiude: si?"}
   V -->|no| F1["Nessuna scrittura sul piano"]
-  V -->|si| V2["Job visto: --visto, README, --check"]
+  V -->|si| V2["Job visto: una PR alla volta, --visto, --check"]
   V2 --> PV["PR in bozza con il Visto"]
   PV --> M2["Merge del coordinatore"]
   L["Lunedi 05:47 UTC"] --> R["Job lunedi: stato, potatura, ricostruisci, misura, rientro"]
@@ -295,7 +295,7 @@ Stato per punto, dalla verifica del 2/12 su `main` 2975f898. «Codice e test» v
 | Visto al merge | codice e test | `--visto` r.687, job `visto` r.60 | Una corsa reale, scrittura non provata (R-125). |
 | Nodi scaduti | codice e test | `rientri` r.237, `--rientro`, job `lunedi` r.109 | Il job del lunedì non è mai girato. |
 | Riconciliazione | parziale | `deriva` r.417, `--ricostruisci` r.536 | Confronta con git e PR, non con thread e card (R-104). |
-| Cruscotto nel README | codice e test, in CI | `cruscotto` r.638, README r.224, `--check-readme` in `piano.yml` r.41 | |
+| Cruscotto nel README | codice e test, in CI | `cruscotto` r.638, README r.224, `--check-readme` non più in `piano.yml` (R-142) | |
 | Messaggi di rientro | codice e test per ciò che si legge da file | §9-quater, `rientri` r.237 | Thread all'avvio (R-100), deroghe come nodi (R-106). |
 | Card al coordinatore e merge serializzati | codice e test per l'ordine e il controllo «solo il proprio nodo» | `ordine` r.342, `diff_nodo` r.670 | La coda di merge e le card per nodo generate dal registro (R-108) non ci sono. |
 | Sei limiti | codice e test per tutti e sei | Budget r.83 e r.476, `--ramo` r.491, `Ramo: campagna` r.178, `--potatura` r.517, `--ricostruisci` r.536, `--misura-mensile` r.704 | Il budget non misura i token; avviso su 17 punti pronti senza campo. |

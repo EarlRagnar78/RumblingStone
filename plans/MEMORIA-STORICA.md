@@ -3004,7 +3004,7 @@ repo scritto con altre parole.
 ### MS-0265 · 2026-12-02 · La guida di riferimento al piano di ripresa
 
 - **Data:** 2026-12-02
-- **PR:** #562 (bozza)
+- **PR:** #562
 - **ADR:** ADR-0161
 - **Nodo:** R-132
 - **Temi:** piani documentazione diataxis mermaid test rilascio
@@ -3013,4 +3013,17 @@ repo scritto con altre parole.
 - **Verifica:** la classe `TestGuida` in `scripts/tests/test_piano_ripresa.py` (4 prove) porta i test del piano a 57. Il test dei diagrammi controlla la parola chiave e le parentesi, non la sintassi di Mermaid; la guida lo dichiara.
 - **Questioni aperte:** la sintassi Mermaid non è compilata da nessuno (R-081); le due pagine non hanno una misura prima e dopo (manca `misura_documentazione.py`); i job `lunedi` e `promozioni` non sono mai girati e la guida lo dice, ma non l'ha riletto su GitHub; `plans/INDEX.md` riga 100 dice ancora che ADR-0161 attende il merge della #560.
 - **Trovato nel repo:** main `2975f898`; registro a 104 punti col nodo nuovo, 2,9% chiusi.
-- **Solo qui:** il numero #562 è provvisorio (la PR non è ancora aperta); il coordinatore indicava MS-0265, ma `memoria_storica.py --check` esige la sequenza e l'ultima voce è MS-0263, quindi qui è MS-0264; si rinumera al merge se un'altra PR lo prende prima.
+- **Solo qui:** la voce nasceva come MS-0264 e si è rinumerata in MS-0265 perché la #561 aveva preso 0264; il merge della #562 è del 2/12 (SHA 8d26e5a9) e ha aperto da solo la PR del Visto #563, la prima prova reale del job `visto` e del permesso Actions.
+
+### MS-0266 · 2026-12-02 · Il merge non passa in silenzio: «Chiude:» e auto-merge
+
+- **Data:** 2026-12-02
+- **PR:** #564
+- **ADR:** ADR-0161, ADR-0099
+- **Nodo:** R-135
+- **Temi:** piani ci visto merge automatismi
+- **Origine:** al merge della #560 il passo «Scrive il Visto e apre la PR» è risultato saltato (corsa 46867975890 su `2975f898`); Jfs e il coordinatore hanno chiesto di evitare il silenzio prima e dopo il merge e di far unire da sole le PR del piano verdi.
+- **Testo:** il passo salta per progetto, perché parte solo con «Nodo: R-nnn» e «Chiude: sì», e il corpo della #560 non aveva la seconda riga; non era un guasto del workflow. Nuovo modo `--chiude-in` e passo nel job `controlli` (canale testing dal 2026-12-02, non bloccante) che mostra la riga da aggiungere; il job `visto` scrive nel riepilogo quando c'è il nodo e manca «Chiude: sì». Regola 17 del piano e riga nella guida: messa pronta, una PR del piano verde si unisce con l'auto-merge di GitHub in squash.
+- **Verifica:** `test_chiude_in_testo` (5 casi) porta i test del piano a 58. Misura reale: sul merge della #562, con «Chiude: sì» nel corpo, il passo è partito e ha aperto la PR #563 come bozza, quindi il permesso «create pull requests» c'è.
+- **Questioni aperte:** il passo nuovo non è mai girato su una PR vera prima di questa; la promozione a stable va misurata con `--promozioni` (14 giorni, 10 corse); il merge della #562 è avvenuto con stato «unstable» sul via del coordinatore e non deve ripetersi: con l'auto-merge lo stato lo decide GitHub.
+- **Trovato nel repo:** main `8d26e5a9`; la riga del changelog della #562 portava ancora MS-0264, corretta qui.

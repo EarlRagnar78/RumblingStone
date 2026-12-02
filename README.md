@@ -224,7 +224,7 @@ La situazione della proprietà intellettuale è in
 Come funziona il registro, i canali e gli automatismi, con i limiti: [riferimento](docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md) e [spiegazione](docs/explanation/PIANO-DI-RIPRESA-PERCHE.md).
 
 <!-- piano:inizio -->
-Registro del lavoro rimasto: 104 punti, 3.8% chiusi ([piano](plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --cruscotto`).
+Registro del lavoro rimasto: 105 punti, 3.8% chiusi ([piano](plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --cruscotto`).
 
 ```mermaid
 graph LR
@@ -236,7 +236,7 @@ graph LR
   F["F · Casi in sospeso e…<br/>0/24"]:::aperto
   G["G · Questo piano e la sua…<br/>0/7"]:::aperto
   H["H · Documentazione e README a…<br/>1/7"]:::incorso
-  I["I · Gli automatismi del grafo…<br/>0/28"]:::aperto
+  I["I · Gli automatismi del grafo…<br/>0/29"]:::aperto
   classDef fatto fill:#2e7d32,color:#fff
   classDef incorso fill:#f9a825
   classDef aperto fill:#eceff1,color:#000
@@ -252,7 +252,7 @@ graph LR
 | F · Casi in sospeso e disciplina | 0/24 | aperta |
 | G · Questo piano e la sua misura | 0/7 | aperta |
 | H · Documentazione e README a ogni rilascio di piattaforma | 1/7 | iniziata |
-| I · Gli automatismi del grafo e i messaggi di rientro | 0/28 | aperta |
+| I · Gli automatismi del grafo e i messaggi di rientro | 0/29 | aperta |
 <!-- piano:fine -->
 
 ## Versioni e rilasci

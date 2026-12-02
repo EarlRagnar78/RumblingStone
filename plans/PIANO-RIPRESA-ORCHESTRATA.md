@@ -78,6 +78,7 @@ Regole di esercizio:
 14. **Una volta al mese si pota il grafo**: nodi fermi o duplicati, con card e voce in coda (R-112).
 15. **Il piano si ricostruisce da git e dalle PR** (R-113).
 16. **Ogni mese si misurano i pezzi persi** e i blocchi delle regole; se i primi non scendono o i secondi crescono, si rivede il sistema, per contenere la burocrazia (R-114).
+17. **Una PR del piano verde e completa si unisce da sola** (Jfs, 2/12): messa pronta, si attiva l'auto-merge di GitHub in squash (`PUT repos/{o}/{r}/pulls/{n}/ccr/auto_merge`), che unisce solo quando i controlli richiesti sono verdi; nessun merge a mano con lo stato diverso da «clean». Il corpo della PR dice sempre «Nodo:» e «Chiude: sì|no» (R-135). Dopo ogni merge il thread manda lo SHA e i file condivisi al coordinatore.
 
 ## 2. Come si legge l'ordine
 
@@ -707,6 +708,11 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: I · Resp: coordinatore nuovo (thread senza memoria della sessione) con `custode-memoria` · Dip: R-119 · Dal: 2026-12-02 · Fonte: coordinatore 2/12 (09:47), ADR-0161 regola 17.6
   - Chiusura: un thread nuovo, con solo il repo e `MEMORIA.md`, esegue `--stato` e `--rientro`, dice qual è il prossimo punto pronto e perché, e il risultato coincide con `--ordine`; le lacune trovate diventano nodi o correzioni con la loro PR. Una prova a freddo che riesce al primo colpo vale un dato, non una garanzia.
   - Misura: la risposta del thread nuovo è allegata alla voce di coda del nodo e il primo punto che nomina è quello che `python3 scripts/piano_ripresa.py --ordine` stampa per primo.
+
+- [ ] **R-135** Il merge non passa in silenzio: «Chiude:» obbligatorio sul nodo e merge automatico delle PR del piano
+  - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: R-125 · Dal: 2026-12-02 · Fonte: caso della #560 (Visto saltato, 2/12) e regola di Jfs del 2/12 sul merge automatico (coordinatore 12:05Z)
+  - Chiusura: `piano.yml` ha il passo `--chiude-in` nel job `controlli` (canale testing dal 2026-12-02, non bloccante) che mostra la riga da aggiungere quando c'è «Nodo: R-nnn» e manca «Chiude: sì|no»; il job `visto` scrive nel riepilogo quando un nodo dichiarato non ha «Chiude: sì»; la regola 17 e la guida dicono che una PR del piano, messa pronta, si unisce con l'auto-merge di GitHub in squash.
+  - Misura: `python3 -m pytest scripts/tests/test_piano_ripresa.py -q -k chiude` passa; sulla PR che porta il nodo il passo gira e dà l'esito atteso (la PR ha «Chiude: sì», quindi passa).
 
 - [ ] **R-121** Python 3.14: da testing a stable
   - Padre: I · Canale: stable · Resp: `piattaforma` · Dip: R-014 · Dal: 2026-12-02 · Fonte: ADR-0099, misura del 2/12

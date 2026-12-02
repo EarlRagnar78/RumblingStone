@@ -84,6 +84,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-135, il merge non passa in silenzio | Nuovo modo `--chiude-in` e passo del job `controlli` (testing dal 2026-12-02, non bloccante): un corpo con «Nodo: R-nnn» senza «Chiude:» mostra la riga da aggi… |
 | 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-132, guida di riferimento | Due pagine in forma Diátaxis: il riferimento descrive il formato del registro, ogni modo di `piano_ripresa.py`, i quattro job di `piano.yml`, le soglie dei can… |
 | 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-128, primo caso | Il riscontro SRD di ARC-08 sale da testing a stable con l'ok di Jfs su card: il job perde `continue-on-error`, resta rosso per sha256 sbagliato e file dei risc… |
 | 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | apertura | Registro unico di 103 punti in nove ondate (A-I), come DAG con Padre e Visto con casella, responsabile, dipendenze, chiusura e misura; WIP 1; l'ondata H porta… |
@@ -95,12 +96,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-11-29 | PIATTAFORMA-DI-SVILUPPO | Il contesto fisso tiene agganci, e le decisioni definitive stanno negli ADR (AD… | 🟡 gate verdi; il lotto 3 resta aperto |
 | 2026-11-29 | PIATTAFORMA-DI-SVILUPPO | Il modello parte dal minimo misurato e il contesto si misura (ADR-0158, card di… | 🟡 stima sullo storico di 89 thread: lettura di cache −2,44 miliardi su 13,84 (18%, compattazione compresa), scrittura −8%; prove degli agenti 127 esecuzioni, p… |
 | 2026-11-27 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Le ultime scelte di ARC-08 dopo la #525, su card e parole di Jfs del 27/11: il… | Contraddizioni di canone fra libretto, master e state.md: 3 → 0; righe provvisorie in DEF-2: 1 → 0; INFERRED aperti 29 → 29; nuova variante «Grimjaw rianimato… |
-| 2026-11-27 | REGOLE-SENZA-OMISSIONI | Nomi degli incantesimi (card di Jfs del 27/11 «Nomi degli incantesimi»):… | ✅ |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 1 aperte, 325 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 265 voci, l'ultima MS-0265 del 2026-12-02 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 266 voci, l'ultima MS-0266 del 2026-12-02 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

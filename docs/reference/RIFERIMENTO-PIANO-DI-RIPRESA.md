@@ -96,7 +96,7 @@ Due scritture dipendono dalla posizione: `--visto` e `--proponi` aggiungono il l
 
 ## 3. I modi di `piano_ripresa.py`
 
-Un solo modo agisce per chiamata, ed è il primo che trova nell'ordine in cui `main()` li controlla: `--hook`, `--nodo-in`, `--diff-nodo`, `--visto`, `--promozioni` e `--proponi`, `--ramo`, `--potatura`, `--ricostruisci`, `--stato`, `--misura-mensile`, la famiglia del README, `--ordine`, `--rientro`, `--mermaid`, `--check`, e infine la tabella. Conseguenza pratica: `--stato --check` stampa lo stato e non controlla niente. Solo `--ordine`, `--rientro` e `--mermaid` si comportano diversamente con `--check` (vedi la tabella).
+Un solo modo agisce per chiamata, ed è il primo che trova nell'ordine in cui `main()` li controlla: `--hook`, `--chiude-in`, `--nodo-in`, `--diff-nodo`, `--visto`, `--promozioni` e `--proponi`, `--ramo`, `--potatura`, `--ricostruisci`, `--stato`, `--misura-mensile`, la famiglia del README, `--ordine`, `--rientro`, `--mermaid`, `--check`, e infine la tabella. Conseguenza pratica: `--stato --check` stampa lo stato e non controlla niente. Solo `--ordine`, `--rientro` e `--mermaid` si comportano diversamente con `--check` (vedi la tabella).
 
 Opzioni generali: `--piano FILE` (predefinito il piano di `plans/`), `--oggi AAAA-MM-GG` per misure ripetibili, `--radice DIR` per i test, `--thread FILE.json` (elenco JSON di titoli). Uscite comuni: 0 integro o solo misura, 1 registro rotto o controllo fallito, 2 errore d'uso (file mancante, data o JSON illeggibili, `--visto` su nodo inesistente, marcatori del README assenti).
 
@@ -118,6 +118,7 @@ Opzioni generali: `--piano FILE` (predefinito il piano di `plans/`), `--oggi AAA
 | `--cruscotto` | Stampa il blocco del README (un diagramma e una tabella per ondata). | 0 | `test_cruscotto_readme` |
 | `--aggiorna-readme` | Riscrive il blocco fra i marcatori. È l'unica scrittura sul README. | 0; 2 se mancano i marcatori | `test_cruscotto_readme` |
 | `--check-readme` | Confronta il blocco del README con quello che sarebbe generato. | 1 se sfasato; 2 se mancano i marcatori | `test_cruscotto_readme` |
+| `--chiude-in FILE` (o `-`) | Controlla che un corpo con `Nodo: R-nnn` abbia anche `Chiude: sì` o `Chiude: no`, e stampa la riga da aggiungere. `Nodo: nuovo` e `Nodo: nessuno` non la vogliono. | 1 se manca | `test_chiude_in_testo` |
 | `--nodo-in FILE` (o `-` per stdin) | Controlla che un testo (il corpo di una PR) contenga una riga `Nodo: R-nnn`, `Nodo: nuovo` o `Nodo: nessuno (motivo)`, e che l'id esista. | 1 se manca o l'id non esiste | `test_nodo_in_testo` |
 | `--diff-nodo BASE TESTA NODO` | Confronta due versioni del piano e segnala ogni punto diverso da NODO che è cambiato (casella, titolo o campi) o è stato tolto. Con `nuovo` o `nessuno` non segnala i punti aggiunti. | 1 se la PR tocca altri nodi | `test_diff_nodo`, `test_diff_nodo_nessuno_e_nuovo` |
 | `--visto NODO PR SHA CHI` | Mette `[x]` sul nodo e scrive `Visto: #PR · SHA a 8 caratteri · data · CHI`. Scrive il file. Non controlla da sé le dipendenze: il job `visto` lancia `--check` subito dopo e fallisce se una dipendenza è aperta. | 0; 2 se il nodo non c'è | `test_visto_al_merge` |
@@ -185,7 +186,7 @@ Tutte le azioni sono fissate per SHA con il tag in commento, e `test_il_workflow
 
 | Job | Evento | Permessi | Passi |
 |---|---|---|---|
-| `controlli` | `pull_request` (aperta, modificata, nuovo commit, riaperta) | `contents: read` | `--check`; `--check-readme`; `--nodo-in` sul corpo della PR; `--diff-nodo` fra il piano della base e quello della testa. Gli ultimi due si saltano per `dependabot[bot]`. Il quarto esce senza errore se il corpo non ha una riga `Nodo:` o se la base non ha il piano. |
+| `controlli` | `pull_request` (aperta, modificata, nuovo commit, riaperta) | `contents: read` | `--check`; `--check-readme`; `--nodo-in` sul corpo della PR; `--chiude-in` (testing dal 2026-12-02, non bloccante); `--diff-nodo` fra il piano della base e quello della testa. Gli ultimi due si saltano per `dependabot[bot]`. Il quarto esce senza errore se il corpo non ha una riga `Nodo:` o se la base non ha il piano. |
 | `visto` | `push` su `main` | `contents: write`, `pull-requests: write` | Cerca con `gh api` la PR del commit; legge dal suo corpo `Nodo: R-nnn` e `Chiude: sì`; se ci sono entrambi lancia `--visto`, `--aggiorna-readme`, `--check`, crea il ramo `piano/visto-NODO-PR` e apre una PR in bozza. Se il ramo esiste già non fa niente. |
 | `lunedi` | `schedule` (`47 5 * * 1`, lunedì 05:47 UTC) e `workflow_dispatch` | `contents: read` | Scrive nel riepilogo del job: `--stato`, `--potatura`, `--ricostruisci`, `--misura-mensile`, `--rientro`. Non passa `--github` né `--thread`: la deriva viene da `lavoro-in-corso.json` e i thread non si controllano. |
 | `promozioni` | `schedule` e `workflow_dispatch` | `contents: write`, `pull-requests: write` | Conta le corse riuscite di `piano.yml` su `main` (al più 100) e i titoli delle issue con etichetta `bloccante` che citano un `R-nnn`; stampa `--promozioni` nel riepilogo; per ogni nodo `PRONTO` crea il ramo `piano/promozione-NODO`, lancia `--proponi`, `--aggiorna-readme`, `--check` e apre una PR in bozza. |
@@ -222,6 +223,8 @@ flowchart TD
 ```
 
 Il diagramma mostra la catena di cancelli, non quello che è già stato eseguito: i rami con `lunedi`, `promozioni` e la scrittura del Visto non hanno ancora una corsa riuscita.
+
+Una PR del piano verde e completa si unisce da sola (regola 17): messa pronta, si attiva l'auto-merge di GitHub in squash, e GitHub aspetta i controlli obbligatori. Il corpo porta «Nodo: R-nnn» e «Chiude: sì» o «Chiude: no»; senza la seconda riga il Visto non parte, e il passo `--chiude-in` lo dice prima del merge. La scrittura del Visto ha girato per la prima volta sul merge della #562, che ha aperto la #563.
 
 ## 7. Le soglie di promozione dei canali
 

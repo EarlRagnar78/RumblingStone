@@ -46,6 +46,16 @@ jobs:
         run: |
           printf '%s\n' "$CORPO" > "$RUNNER_TEMP/corpo.txt"
           python3 scripts/piano_ripresa.py --nodo-in "$RUNNER_TEMP/corpo.txt"
+      - name: Il corpo dice se chiude il nodo (testing dal 2026-12-02)
+        # canale: testing dal 2026-12-02 (R-135). Senza «Chiude:» il Visto non parte e il
+        # merge passa in silenzio (caso della #560). Si promuove con --promozioni.
+        if: github.actor != 'dependabot[bot]'
+        continue-on-error: true
+        env:
+          CORPO: ${{ github.event.pull_request.body }}
+        run: |
+          printf '%s\n' "$CORPO" > "$RUNNER_TEMP/corpo.txt"
+          python3 scripts/piano_ripresa.py --chiude-in "$RUNNER_TEMP/corpo.txt"
       - name: La PR tocca solo il proprio nodo
         if: github.actor != 'dependabot[bot]'
         env:
@@ -81,6 +91,9 @@ jobs:
           chiude=$(grep -ciE '^Chiude:[[:space:]]*s[iì]' "$RUNNER_TEMP/corpo.txt" || true)
           echo "pr=$n" >> "$GITHUB_OUTPUT"
           [ -n "$nodo" ] && [ "$chiude" != "0" ] && echo "nodo=$nodo" >> "$GITHUB_OUTPUT" || true
+          if [ -n "$nodo" ] && [ "$chiude" = "0" ]; then
+            echo "La PR #$n dichiara $nodo ma non ha «Chiude: sì»: nessun Visto per $nodo. Se lo chiudeva, apri la PR del Visto a mano o aggiungi la riga e rilancia." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Scrive il Visto e apre la PR
         if: steps.pr.outputs.nodo != ''
         env:

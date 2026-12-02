@@ -399,6 +399,13 @@ class Automatismi(unittest.TestCase):
                 f.write(testo)
             self.assertEqual(esegui(dag(), "--nodo-in", f.name).returncode, rc, testo)
 
+    def test_chiude_in_testo(self):
+        for testo, rc in (("Nodo: R-002\nChiude: sì\n", 0), ("Nodo: R-002\nChiude: no\n", 0), ("Nodo: nuovo\n", 0),
+                          ("Nodo: nessuno (refuso)\n", 0), ("Nodo: R-002\n", 1)):
+            with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as f:
+                f.write(testo)
+            self.assertEqual(esegui(dag(), "--chiude-in", f.name).returncode, rc, testo)
+
     def test_diff_nodo(self):
         base = dag()
         testa_ok = base.replace("Aperto", "Aperto modificato")

@@ -667,6 +667,18 @@ def nodo_dichiarato(testo: str) -> str | None:
     return m.group(1).strip() if m else None
 
 
+RE_CHIUDE = re.compile(r"^Chiude:\s*(s[iì]|no)\s*$", re.M | re.I)
+
+
+def chiude_mancante(testo: str) -> str | None:
+    """Una PR che dichiara un nodo R-nnn dice anche se lo chiude: senza «Chiude:» il Visto non parte e nessuno lo sa."""
+    n = nodo_dichiarato(testo)
+    if n and re.fullmatch(r"R-\d+", n) and not RE_CHIUDE.search(testo):
+        return (f"«Nodo: {n}» senza «Chiude:». Aggiungi «Chiude: sì» se il merge chiude {n} (parte il Visto), "
+                f"altrimenti «Chiude: no».")
+    return None
+
+
 def diff_nodo(base: str, testa: str, nodo: str) -> list[str]:
     """La PR tocca solo il proprio nodo (regola 10): confronta i punti letti da base e testa."""
     a = {p["id"]: p for p in leggi(base)}
@@ -725,6 +737,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--aggiorna-readme", action="store_true", help="riscrive il blocco del README")
     ap.add_argument("--check-readme", action="store_true", help="esce 1 se il blocco del README non è allineato")
     ap.add_argument("--misura-mensile", action="store_true", help="la riga del mese per il CHANGELOG")
+    ap.add_argument("--chiude-in", default=None, metavar="FILE", help="controlla che un «Nodo: R-nnn» abbia «Chiude: sì|no»")
     ap.add_argument("--nodo-in", default=None, metavar="FILE", help="controlla che il testo dichiari «Nodo:»")
     ap.add_argument("--diff-nodo", nargs=3, metavar=("BASE", "TESTA", "NODO"), help="file base e testa del piano e nodo dichiarato")
     ap.add_argument("--visto", nargs=4, metavar=("NODO", "PR", "SHA", "CHI"), help="scrive [x] e Visto sul nodo (l'action al merge)")
@@ -773,6 +786,10 @@ def main(argv: list[str] | None = None) -> int:
         errori += [f"thread non agganciato: «{t}»" for t in thread_non_agganciati(titoli, punti)]
     if not punti:
         errori.append("nessun punto letto")
+    if a.chiude_in:
+        m = chiude_mancante(Path(a.chiude_in).read_text(encoding="utf-8") if a.chiude_in != "-" else sys.stdin.read())
+        print(m or "la riga «Chiude:» c'è, o il nodo non è un R-nnn")
+        return 1 if m else 0
     if a.nodo_in:
         n = nodo_dichiarato(Path(a.nodo_in).read_text(encoding="utf-8") if a.nodo_in != "-" else sys.stdin.read())
         if not n:

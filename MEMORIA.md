@@ -84,6 +84,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-128, primo caso | Il riscontro SRD di ARC-08 sale da testing a stable con l'ok di Jfs su card: il job perde `continue-on-error`, resta rosso per sha256 sbagliato e file dei risc… |
 | 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | apertura | Registro unico di 103 punti in nove ondate (A-I), come DAG con Padre e Visto con casella, responsabile, dipendenze, chiusura e misura; WIP 1; l'ondata H porta… |
 | 2026-12-01 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | coda post-piano | Il salto del Rubino vale come una notte di sonno e il 14° si prende lì (`ARC08-11` §3.2-bis, `ARC07-DEF-5` §8, `ARC07-DEF-4`, `REGISTRO-PX`); il foglio del Sal… |
 | 2026-11-30 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Il salto del Rubino entra nei master: `ARC07-DEF-4` ha la Scena 13-bis (chiusa… | ✅ |
@@ -95,12 +96,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-11-27 | PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA | Le ultime scelte di ARC-08 dopo la #525, su card e parole di Jfs del 27/11: il… | Contraddizioni di canone fra libretto, master e state.md: 3 → 0; righe provvisorie in DEF-2: 1 → 0; INFERRED aperti 29 → 29; nuova variante «Grimjaw rianimato… |
 | 2026-11-27 | REGOLE-SENZA-OMISSIONI | Nomi degli incantesimi (card di Jfs del 27/11 «Nomi degli incantesimi»):… | ✅ |
 | 2026-11-27 | STATO-E-ORDINE · sette piani fermi | Lotto 0 della revisione settimanale (scelta di Jfs del 27/11, card una per voce… | ✅ 18 voci chiuse con la prova (ARC07 B1, che porta il piano al 100%; TRASVERSALE T8 con l'avviso, T9, P13 di STATO, SVG di ARC-09; BANCHI S0a, S0b, S1, S2, S4,… |
-| 2026-11-27 | TRASVERSALE | T9-bis, i box di rimando T9 seguono i Doni v4-bis (audit settimanale del 27/11… | ✅ contro main `21906369`: file vivi con termini dei Doni v1 4 → 0, col rimando al master P3B archiviato 11 → 7 (4 storici legittimi, 3 residui aperti);… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 1 aperte, 325 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 263 voci, l'ultima MS-0263 del 2026-12-02 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 264 voci, l'ultima MS-0264 del 2026-12-02 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

@@ -811,18 +811,18 @@ jobs:
           python scripts/misura_mappe_schede.py --booklet 2>/dev/null | tail -1 | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
-  # ADR-0103, canale TESTING: le regole dei master ARC-08 riscontrate sull'SRD
+  # ADR-0103, canale STABLE dal 2026-12-02: le regole dei master ARC-08 riscontrate sull'SRD
   # 3.5 e sul PRD PF1e (OGL), scaricati da raw.githubusercontent.com a commit
   # fissato con lo sha256 di ogni file (circa 50 MB, nessuna azione di cache:
   # sarebbe un componente nuovo). Il rapporto va nel riepilogo del run. Le
   # discordanze le decide il DM, quindi niente --strict: il passo diventa
-  # rosso solo se lo strumento si rompe (1 sha256 sbagliato, 2 file dei
-  # riscontri rotto, 3 rete assente). Sale a stable dopo 14 giorni e 10 run.
-  # canale: testing dal 2026-10-23 (ADR-0103: la promozione chiede l'ok del DM)
+  # rosso se lo strumento si rompe (1 sha256 sbagliato, 2 file dei riscontri
+  # rotto); 3, rete assente, è un avviso. In testing dal 2026-10-23, 30 corse
+  # su main verdi lette dal 27/11.
+  # canale: stable dal 2026-12-02 (ADR-0103, ok del DM su card il 2026-12-02)
   riscontro-srd:
-    name: Riscontro SRD in prova (ARC-08) — non bloccante
+    name: Riscontro SRD (ARC-08)
     runs-on: ubuntu-24.04
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v7
 
@@ -833,15 +833,27 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      # Bloccante per sha256 sbagliato (1) e file dei riscontri rotto (2). La rete
+      # assente (3) è un avviso: la corsa dice che non ha riscontrato niente.
       - name: Scarica le fonti a commit fissato
-        run: python scripts/riscontro_srd.py --cache "$RUNNER_TEMP/srd" scarica
+        run: |
+          rc=0
+          python scripts/riscontro_srd.py --cache "$RUNNER_TEMP/srd" scarica || rc=$?
+          if [ "$rc" -eq 3 ]; then
+            echo "::warning title=Riscontro SRD::fonti non raggiungibili, il riscontro di questa corsa è saltato"
+            echo "SRD_RETE_ASSENTE=1" >> "$GITHUB_ENV"
+            echo "## Riscontro SRD di ARC-08: saltato, rete assente (uscita 3)" >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$rc" -ne 0 ]; then
+            exit "$rc"
+          fi
 
       - name: Riscontra DEF-1 e DEF-2
+        if: env.SRD_RETE_ASSENTE != '1'
         run: |
           python scripts/riscontro_srd.py --cache "$RUNNER_TEMP/srd" --offline riscontra \
             plans/esperimenti/ricerca-rete-2026-10-23/riscontri-arc08.yaml \
             --md "$RUNNER_TEMP/riscontro.md"
-          { echo "## Riscontro SRD di ARC-08 (ADR-0103, testing)"; echo; cat "$RUNNER_TEMP/riscontro.md"; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "## Riscontro SRD di ARC-08 (ADR-0103, stable)"; echo; cat "$RUNNER_TEMP/riscontro.md"; } >> "$GITHUB_STEP_SUMMARY"
 
   # ADR-0110, canale STABLE (bloccante da subito, su richiesta del DM dopo la
   # misura 13/40 → 40/40): i nomi dei talenti nelle schede sono quelli della

@@ -2987,3 +2987,17 @@ repo scritto con altre parole.
 - **Fuori dal repo:** `/mnt/project-files/memoria-storica-coda/scrivere-il-piano-di-ripresa-unificato.md`
 - **Solo qui:** il numero segue MS-0262; si rinumera al merge se un'altra PR lo prende prima.
 
+
+### MS-0264 · 2026-12-02 · Il riscontro SRD sale a stable, bloccante, rete assente tollerata
+
+- **Data:** 2026-12-02
+- **PR:** #561 (bozza), nodo R-128
+- **ADR:** ADR-0103 (stato: accettata, stable dal 2026-12-02)
+- **Temi:** piattaforma canali stable srd ci promozione
+- **Origine:** domanda di Jfs del 2026-12-02 («come ci perché c'è l'SRD in prova e mai definitivo?») e risposta su card, scelta «Sì, bloccante, rete assente tollerata».
+- **Testo:** il job `riscontro-srd` di `ci.yml` perde `continue-on-error` e il «non bloccante» nel nome. Resta rosso per sha256 sbagliato (uscita 1) e file dei riscontri rotto (2); la rete assente (3) è un avviso e il passo di riscontro si salta, dicendolo nel riepilogo. Le discordanze restano al DM, senza `--strict`.
+- **Verifica:** 30 corse su `main` lette dal 27/11 (15, 6, 8 e 1 per il 27/11, il 29/11, il 30/11 e l'1/12), tutte `success`; job nato in `982395d3` (2026-10-23); 0 falsi allarmi. La promozione del 14° giorno e delle 10 corse di ADR-0099 era già maturata: mancava l'ok del DM.
+- **Questioni aperte:** il job «Riscontro SRD (ARC-08)» va aggiunto ai controlli richiesti del ruleset di `main`, lo fa Jfs dal web; il nome del job è cambiato.
+- **Trovato nel repo:** R-128 elencava il riscontro SRD come primo caso; `# canale: testing dal 2026-10-23` era l'unico commento di canale con data oltre a quello dei convertitori su 3.14.
+- **Fuori dal repo:** `/mnt/project-files/memoria-storica-coda/scrivere-il-piano-di-ripresa-unificato.md`
+- **Solo qui:** il numero segue MS-0263; si rinumera al merge se un'altra PR lo prende prima.

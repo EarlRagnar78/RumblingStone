@@ -494,8 +494,8 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
 
 ## 9. Ondata G · Questo piano e la sua misura
 
-- [~] **R-090** Scrivere il piano, ADR-0161 e `scripts/piano_ripresa.py`, in una PR in bozza
-  - Padre: G · Ordine: 1
+- [x] **R-090** Scrivere il piano, ADR-0161 e `scripts/piano_ripresa.py`, in una PR in bozza
+  - Padre: G · Ordine: 1 · Visto: #560 · 2975f898 · 2026-12-02 · thread piano
   - Resp: thread «Scrivere il piano di ripresa unificato» con `autore-documenti` · Dip: — · Dal: 2026-12-02 · Fonte: richiesta di Jfs del 2026-12-02
   - Chiusura: la PR è verde in CI, in bozza, con piano, ADR, script, test, INDEX, CHANGELOG e voce MS.
   - Misura: `python3 scripts/piano_ripresa.py --check` esce 0.

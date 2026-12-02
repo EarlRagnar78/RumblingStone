@@ -610,7 +610,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
 - [ ] **R-100** Hook all'avvio del thread: senza la riga «Nodo: R-nnn» (o «Nodo: nuovo») nelle istruzioni il lavoro non parte
   - Padre: I · Ordine: 3 · Resp: `sviluppatore` · Dip: R-093 · Dal: 2026-12-02 · Fonte: proposta del coordinatore approvata da Jfs, ADR-0161 regola 9
   - Chiusura: l'hook rifiuta push e PR di un thread senza la riga, come fa per «Catena:» (`instradamento_agenti.py --cancello`); il rifiuto stampa il messaggio di rientro con il comando di `--rientro`.
-  - Misura: `python3 scripts/instradamento_agenti.py --cancello` esce 1 su un thread di prova senza la riga (oggi assente).
+  - Misura: `python3 scripts/instradamento_agenti.py --cancello` esce 2 (il codice con cui un hook di Claude Code blocca; con 1 non fermerebbe nulla) su un thread di prova con la catena e senza la riga; `test_il_cancello_da_riga_di_comando_esce_2_senza_nodo` lo prova.
 
 - [ ] **R-101** La PR dichiara il nodo che chiude, e al merge una action scrive il Visto con lo SHA
   - Padre: I · Ordine: 4 · Resp: `sviluppatore` · Dip: R-093 · Dal: 2026-12-02 · Fonte: proposta del coordinatore approvata da Jfs

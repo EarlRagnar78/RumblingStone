@@ -12,7 +12,8 @@ repo (ADR-0140):
 - ``--cancello`` (PreToolUse su ``git push``, ``gh pr create|ready`` e sulla
   creazione di una PR via MCP): **blocca** se le istruzioni del thread hanno
   scritto una catena (una riga «Catena: a → b → c») e nella sessione manca la
-  chiamata Agent di uno di quegli agenti, o di ``autore-documenti``. La catena
+  chiamata Agent di uno di quegli agenti, o di ``autore-documenti``; e **blocca**
+  se in quel thread nessun messaggio ha la riga «Nodo: R-nnn» (R-100). La catena
   si prende dal registro scritto da ``--prompt``; se lì manca (l'hook non scatta
   sul primo messaggio del thread, quello di avvio), dall'ultima riga «Catena:»
   dei messaggi a Claude nella trascrizione (anche quello di avvio, che la
@@ -427,6 +428,32 @@ def catena_dalla_trascrizione(trascrizione: "str | None") -> "list[str]":
     return ultima
 
 
+def nodo_dalla_trascrizione(trascrizione: "str | None") -> bool:
+    """Un messaggio scritto a Claude ha la riga «Nodo: R-nnn» (o «Nodo: nuovo»)?
+
+    Il rilevatore è ``piano_ripresa.RE_NODO``, lo stesso della CI (*una norma,
+    un rilevatore*, R-100). Come per la catena, conta solo il testo scritto a
+    Claude, mai un ``tool_result`` né un sottoagente. Se la trascrizione o il
+    modulo non si leggono si dice di sì: un hook rotto non ferma il lavoro."""
+    if not trascrizione:
+        return True
+    try:
+        import piano_ripresa
+        righe = Path(trascrizione).read_text(encoding="utf-8", errors="replace").splitlines()
+    except (OSError, ImportError):
+        return True
+    for r in righe:
+        if "Nodo:" not in r or '"user"' not in r:
+            continue
+        try:
+            d = json.loads(r)
+        except ValueError:
+            continue
+        if isinstance(d, dict) and piano_ripresa.RE_NODO.search(_testo_del_prompt(d)):
+            return True
+    return False
+
+
 def storia_sessione(trascrizione: "str | None") -> "tuple[set[str], list[str]]":
     """Tutti gli agenti chiamati nella sessione e le deroghe scritte, con il motivo."""
     agenti: "set[str]" = set()
@@ -680,6 +707,16 @@ def cancello_pr(strumento: str, inp: dict) -> "str | None":
     return None
 
 
+_SENZA_NODO = (
+    "Push e PR fermati (R-100, ADR-0161 regola 9): nelle istruzioni del thread manca la riga "
+    "«Nodo: R-nnn» (o «Nodo: nuovo»), quindi il lavoro non ha un nodo nel piano. Chiedi al "
+    "coordinatore la riga e metti lo stesso «Nodo:» nel corpo della PR. Per vedere dove il "
+    "lavoro ha deviato e come riportarlo nel piano: `python3 scripts/piano_ripresa.py "
+    "--rientro`. Se il thread non fa parte del piano, `python3 scripts/instradamento_agenti.py "
+    "--deroga \"motivo di almeno 15 caratteri\"`: resta nella trascrizione e va scritta nel "
+    "resoconto.")
+
+
 def decidi_cancello(ev: dict) -> dict:
     """Passa, o blocca con il motivo, un push o una PR (ADR-0146, punto 7)."""
     strumento = ev.get("tool_name", "")
@@ -705,6 +742,8 @@ def decidi_cancello(ev: dict) -> dict:
         return {"esito": "passa", "motivo": "nessuna catena scritta nelle istruzioni"}
     richiesti = catena + ([] if "autore-documenti" in catena else ["autore-documenti"])
     chiamati, deroghe = storia_sessione(ev.get("transcript_path"))
+    if not deroghe and not nodo_dalla_trascrizione(ev.get("transcript_path")):
+        return {"esito": "blocca", "catena": catena, "motivo": _SENZA_NODO}
     mancanti = [a for a in richiesti if a not in chiamati]
     if not mancanti:
         return {"esito": "passa", "catena": catena}

@@ -3066,3 +3066,14 @@ repo scritto con altre parole.
 - **Testo:** `git rev-list --count HEAD..FETCH_HEAD` dà 15 e `FETCH_HEAD..HEAD` dà 1.255 (1.254 commit più un merge). I commit in più sono di gsamuele78. La PR di allineamento mette l'albero del tag sopra il `main` di EarlRagnar78: quello che lassù si perde sono i suoi 15 commit e lo stato attuale. Il job crea quindi `archivio/pre-allineamento` su EarlRagnar78 prima della prima PR e si ferma se non ci riesce.
 - **Verifica:** i due conteggi rifatti oggi con `git fetch`.
 - **Questioni aperte:** la card a Jfs va riaperta con il testo giusto; la configurazione dell'App resta di Jfs.
+### MS-0270 · 2026-12-02 · Il cancello degli agenti chiede la riga «Nodo:»
+
+- **Data:** 2026-12-02
+- **PR:** #568
+- **ADR:** ADR-0161
+- **Nodo:** R-100
+- **Temi:** piani cancello nodo hook instradamento
+- **Origine:** bootstrap della fase A: R-119, R-120 e R-128 attendono R-100.
+- **Testo:** `decidi_cancello` ferma un thread con la catena scritta e senza la riga «Nodo:», con il rilevatore di CI `piano_ripresa.RE_NODO`. La Misura del nodo diceva «esce 1»: il protocollo degli hook blocca con 2, quindi la Misura è stata corretta, non il codice. Un thread senza catena scritta passa, per non fermare lavoro su un riconoscimento sbagliato. Le fixture dei test esistenti hanno ora una riga «Nodo: nuovo».
+- **Verifica:** 83 test del file (80 prima, 3 falliscono senza il codice nuovo); gate locale in PR.
+- **Questioni aperte:** il Visto di R-100 va scritto dopo il merge; un thread avviato prima di oggi, senza «Nodo:», dovrà usare `--deroga`.

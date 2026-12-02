@@ -3054,3 +3054,15 @@ repo scritto con altre parole.
 - **Questioni aperte:** R-128 dipende da R-120 (card di Jfs); la divergenza con EarlRagnar78 non si legge da qui; le Dip di A vanno chiuse con i Visti reali, non riscritte.
 - **Allentamento di un controllo (13:57, via il coordinatore):** il controllo «La PR tocca solo il proprio nodo» bocciò la PR perché `Ordine` cambiava su 40 nodi; `--diff-nodo` ora ignora solo `Ordine`. Test negativo (5 sottoprove): stato, Visto, Dip, testo e titolo di un altro nodo restano bocciati anche insieme a `Ordine`. R-120 sale a testing per scelta di Jfs su card.
 - **Trovato nel repo:** main `4a87947f`.
+
+### MS-0269 · 2026-12-02 · Il ramo di archivio sta su EarlRagnar78, non sul fork
+
+- **Data:** 2026-12-02
+- **PR:** #567
+- **ADR:** ADR-0162
+- **Nodo:** R-138
+- **Temi:** earlragnar78 archivio divergenza
+- **Origine:** il coordinatore ha corretto la card a Jfs: avevo scritto che il ramo di archivio andava sul fork.
+- **Testo:** `git rev-list --count HEAD..FETCH_HEAD` dà 15 e `FETCH_HEAD..HEAD` dà 1.255 (1.254 commit più un merge). I commit in più sono di gsamuele78. La PR di allineamento mette l'albero del tag sopra il `main` di EarlRagnar78: quello che lassù si perde sono i suoi 15 commit e lo stato attuale. Il job crea quindi `archivio/pre-allineamento` su EarlRagnar78 prima della prima PR e si ferma se non ci riesce.
+- **Verifica:** i due conteggi rifatti oggi con `git fetch`.
+- **Questioni aperte:** la card a Jfs va riaperta con il testo giusto; la configurazione dell'App resta di Jfs.

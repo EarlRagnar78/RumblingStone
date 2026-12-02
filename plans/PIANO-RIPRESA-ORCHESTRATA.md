@@ -79,6 +79,7 @@ Regole di esercizio:
 15. **Il piano si ricostruisce da git e dalle PR** (R-113).
 16. **Ogni mese si misurano i pezzi persi** e i blocchi delle regole; se i primi non scendono o i secondi crescono, si rivede il sistema, per contenere la burocrazia (R-114).
 17. **Una PR del piano verde e completa si unisce da sola** (Jfs, 2/12): messa pronta, si attiva l'auto-merge di GitHub in squash (`PUT repos/{o}/{r}/pulls/{n}/ccr/auto_merge`), che unisce solo quando i controlli richiesti sono verdi; nessun merge a mano con lo stato diverso da «clean». Il corpo della PR dice sempre «Nodo:» e «Chiude: sì|no» (R-135). Dopo ogni merge il thread manda lo SHA e i file condivisi al coordinatore.
+18. **Le PR del bot si aprono con il token di una GitHub App** (Jfs, 2/12): con `GITHUB_TOKEN` le PR del Visto e della promozione restano ferme con i controlli in `action_required` (misurato sulla #563). `piano.yml` crea il token con `actions/create-github-app-token` (variabile `PIANO_APP_ID`, segreto `PIANO_APP_PRIVATE_KEY`) e lo usa per push e PR; se l'App manca, ripiega sul lancio di `ci.yml` sul ramo e lo scrive nel riepilogo (R-136).
 
 ## 2. Come si legge l'ordine
 
@@ -713,6 +714,11 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: R-125 · Dal: 2026-12-02 · Fonte: caso della #560 (Visto saltato, 2/12) e regola di Jfs del 2/12 sul merge automatico (coordinatore 12:05Z)
   - Chiusura: `piano.yml` ha il passo `--chiude-in` nel job `controlli` (canale testing dal 2026-12-02, non bloccante) che mostra la riga da aggiungere quando c'è «Nodo: R-nnn» e manca «Chiude: sì|no»; il job `visto` scrive nel riepilogo quando un nodo dichiarato non ha «Chiude: sì»; la regola 17 e la guida dicono che una PR del piano, messa pronta, si unisce con l'auto-merge di GitHub in squash.
   - Misura: `python3 -m pytest scripts/tests/test_piano_ripresa.py -q -k chiude` passa; sulla PR che porta il nodo il passo gira e dà l'esito atteso (la PR ha «Chiude: sì», quindi passa).
+
+- [ ] **R-136** Le PR del bot partono con il token di una GitHub App
+  - Padre: I · Resp: `sviluppatore` con `piattaforma` e `autore-documenti` · Dip: R-135 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (12:35 e 12:45), causa misurata sulla #563 (corse `action_required`)
+  - Chiusura: i job `visto` e `promozioni` di `piano.yml` ottengono il token con `actions/create-github-app-token` fissato per SHA (v3.3.0) e lo usano per checkout, push e creazione della PR; senza variabile o segreto il passo fallisce senza fermare il job e il ripiego lancia `ci.yml` sul ramo con `gh workflow run`, scrivendolo nel riepilogo. La guida dice come configurare l'App. Prova reale: la PR del Visto di R-135 (o la prima PR del bot) ha i quattro controlli richiesti avviati senza «Approve and run».
+  - Misura: `grep -c "create-github-app-token" .github/workflows/piano.yml` dà 2; sulla PR del bot `gh api repos/{o}/{r}/commits/{sha}/check-runs` elenca i quattro controlli richiesti in corso o conclusi, non `action_required`.
 
 - [ ] **R-121** Python 3.14: da testing a stable
   - Padre: I · Canale: stable · Resp: `piattaforma` · Dip: R-014 · Dal: 2026-12-02 · Fonte: ADR-0099, misura del 2/12

@@ -71,11 +71,30 @@ jobs:
     name: Visto al merge
     if: github.event_name == 'push' && vars.PIANO_OFF != '1'
     runs-on: ubuntu-24.04
+    # Ambiente «piano»: se il segreto sta qui e l'ambiente ammette solo main,
+    # un ramo con un workflow modificato non lo legge (rilievo Sourcery, #565).
+    environment: piano
     permissions:
       contents: write
       pull-requests: write
+      actions: write
     steps:
+      # ADR-0161, regola 18: le PR del bot si aprono con il token di una GitHub App,
+      # così i loro push fanno partire i controlli richiesti dal ruleset. Senza App
+      # (variabile PIANO_APP_ID o segreto PIANO_APP_PRIVATE_KEY mancanti) il passo
+      # fallisce senza fermare il job e resta il ripiego: lancio di ci.yml sul ramo.
+      # canale: testing dal 2026-12-02
+      - name: Token della GitHub App
+        id: app
+        if: vars.PIANO_APP_ID != ''
+        continue-on-error: true
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          app-id: ${{ vars.PIANO_APP_ID }}
+          private-key: ${{ secrets.PIANO_APP_PRIVATE_KEY }}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          token: ${{ steps.app.outputs.token || github.token }}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.13"
@@ -97,7 +116,8 @@ jobs:
       - name: Scrive il Visto e apre la PR
         if: steps.pr.outputs.nodo != ''
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.app.outputs.token || github.token }}
+          CON_APP: ${{ steps.app.outputs.token != '' }}
           NODO: ${{ steps.pr.outputs.nodo }}
           PR: ${{ steps.pr.outputs.pr }}
         run: |
@@ -106,7 +126,11 @@ jobs:
           python3 scripts/piano_ripresa.py --check
           ramo="piano/visto-$NODO-$PR"
           if git ls-remote --exit-code --heads origin "$ramo" >/dev/null 2>&1; then
-            echo "il ramo $ramo esiste già: nessuna seconda PR"; exit 0
+            echo "il ramo $ramo esiste già: nessuna seconda PR"
+            if [ "$CON_APP" != "true" ] && [ "$(gh run list --workflow ci.yml --branch "$ramo" --limit 1 --json databaseId --jq length)" = "0" ]; then
+              gh workflow run ci.yml --ref "$ramo" </dev/null && echo "Ramo $ramo senza corse di CI: ho lanciato ci.yml." | tee -a "$GITHUB_STEP_SUMMARY" || true
+            fi
+            exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -118,6 +142,11 @@ jobs:
             -f body="Generata dall'azione Piano al merge della #$PR. Mette [x] e il Visto su $NODO e riallinea il README.
 
           Nodo: $NODO"
+          if [ "$CON_APP" != "true" ]; then
+            gh workflow run ci.yml --ref "$ramo" </dev/null \
+              && echo "Senza token dell'App ho lanciato ci.yml sul ramo $ramo: i controlli richiesti partono, ma imposta PIANO_APP_ID e PIANO_APP_PRIVATE_KEY (docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md)." | tee -a "$GITHUB_STEP_SUMMARY" \
+              || echo "Senza token dell'App il lancio di ci.yml su $ramo è fallito: la PR resta con i controlli in attesa di «Approve and run»." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
 
   lunedi:
     name: Riconciliazione del lunedì
@@ -156,11 +185,30 @@ jobs:
     name: Promozione dei canali
     if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && vars.PIANO_OFF != '1'
     runs-on: ubuntu-24.04
+    # Ambiente «piano»: se il segreto sta qui e l'ambiente ammette solo main,
+    # un ramo con un workflow modificato non lo legge (rilievo Sourcery, #565).
+    environment: piano
     permissions:
       contents: write
       pull-requests: write
+      actions: write
     steps:
+      # ADR-0161, regola 18: le PR del bot si aprono con il token di una GitHub App,
+      # così i loro push fanno partire i controlli richiesti dal ruleset. Senza App
+      # (variabile PIANO_APP_ID o segreto PIANO_APP_PRIVATE_KEY mancanti) il passo
+      # fallisce senza fermare il job e resta il ripiego: lancio di ci.yml sul ramo.
+      # canale: testing dal 2026-12-02
+      - name: Token della GitHub App
+        id: app
+        if: vars.PIANO_APP_ID != ''
+        continue-on-error: true
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          app-id: ${{ vars.PIANO_APP_ID }}
+          private-key: ${{ secrets.PIANO_APP_PRIVATE_KEY }}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          token: ${{ steps.app.outputs.token || github.token }}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.13"
@@ -179,14 +227,19 @@ jobs:
           } | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Apre una PR in bozza per ogni nodo pronto
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.app.outputs.token || github.token }}
+          CON_APP: ${{ steps.app.outputs.token != '' }}
         run: |
           python3 scripts/piano_ripresa.py --promozioni ${CORSE:+--corse "$CORSE"} --blocchi "$BLOCCHI" |
             sed -n 's/^\(R-[0-9]*\) \([a-z]*\) → \([a-z]*\): PRONTO$/\1 \2 \3/p' |
             while read -r nodo da a; do
               ramo="piano/promozione-$nodo"
               if git ls-remote --exit-code --heads origin "$ramo" >/dev/null 2>&1; then
-                echo "il ramo $ramo esiste già"; continue
+                echo "il ramo $ramo esiste già"
+                if [ "$CON_APP" != "true" ] && [ "$(gh run list --workflow ci.yml --branch "$ramo" --limit 1 --json databaseId --jq length)" = "0" ]; then
+                  gh workflow run ci.yml --ref "$ramo" </dev/null && echo "Ramo $ramo senza corse di CI: ho lanciato ci.yml." | tee -a "$GITHUB_STEP_SUMMARY" || true
+                fi
+                continue
               fi
               git config user.name "github-actions[bot]"
               git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -201,4 +254,9 @@ jobs:
                 -f body="Le condizioni di ADR-0099 sono soddisfatte (età, canale di sotto chiuso, nessun blocco). La PR scrive solo la data della proposta; passa dalla coda di merge del coordinatore e il lavoro vero resta nella Chiusura del nodo.
 
           Nodo: $nodo"
+              if [ "$CON_APP" != "true" ]; then
+                gh workflow run ci.yml --ref "$ramo" </dev/null \
+                  && echo "Senza token dell'App ho lanciato ci.yml sul ramo $ramo: i controlli richiesti partono, ma imposta PIANO_APP_ID e PIANO_APP_PRIVATE_KEY (docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md)." | tee -a "$GITHUB_STEP_SUMMARY" \
+                  || echo "Senza token dell'App il lancio di ci.yml su $ramo è fallito: la PR resta con i controlli in attesa di «Approve and run»." | tee -a "$GITHUB_STEP_SUMMARY"
+              fi
             done

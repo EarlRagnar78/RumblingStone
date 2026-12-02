@@ -3027,3 +3027,16 @@ repo scritto con altre parole.
 - **Verifica:** `test_chiude_in_testo` (5 casi) porta i test del piano a 58. Misura reale: sul merge della #562, con «Chiude: sì» nel corpo, il passo è partito e ha aperto la PR #563 come bozza, quindi il permesso «create pull requests» c'è.
 - **Questioni aperte:** il passo nuovo non è mai girato su una PR vera prima di questa; la promozione a stable va misurata con `--promozioni` (14 giorni, 10 corse); il merge della #562 è avvenuto con stato «unstable» sul via del coordinatore e non deve ripetersi: con l'auto-merge lo stato lo decide GitHub.
 - **Trovato nel repo:** main `8d26e5a9`; la riga del changelog della #562 portava ancora MS-0264, corretta qui.
+
+### MS-0267 · 2026-12-02 · Le PR del bot partono con il token di una GitHub App
+
+- **Data:** 2026-12-02
+- **PR:** #565
+- **ADR:** ADR-0161
+- **Nodo:** R-136
+- **Temi:** piani ci visto github-app action-required
+- **Origine:** la PR del Visto di R-132 (#563) è rimasta con i controlli richiesti fermi; Jfs ha scelto la GitHub App al posto del lancio di CI dal passo, del PAT e del bypass del ruleset.
+- **Testo:** le corse esistono, aperte da github-actions[bot] con evento pull_request, ma finiscono in `action_required` (CI 46877084207, Piano 46877084057); non è la regola anti-ricorsione. Il ruleset 23944256 richiede quattro controlli di `ci.yml`. `piano.yml` crea ora il token con `actions/create-github-app-token` v3.3.0 (SHA 64ab729a), da variabile `PIANO_APP_ID` e segreto `PIANO_APP_PRIVATE_KEY`; senza App il passo fallisce senza fermare il job e il ripiego lancia `ci.yml` sul ramo (`actions: write`). Regola 18 del piano.
+- **Verifica:** il workflow è YAML valido e i 58 test del piano passano; variabile, segreto e installazione dell'App non sono leggibili dal token di sessione (403), quindi la prova vera è la PR del Visto di R-135.
+- **Questioni aperte:** la prova reale; la v3.4.0 dell'azione (18 novembre) si valuta dopo l'anzianità; `release.yml` non apre PR e non cambia.
+- **Trovato nel repo:** main `9c39ea9b`.

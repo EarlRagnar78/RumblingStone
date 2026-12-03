@@ -259,6 +259,16 @@ class TestContatoreToken(unittest.TestCase):
         out = capsys.readouterr().out
         assert out.startswith("AVVIA 3 thread insieme") and "non una lettura della quota" in out
 
+    def test_soglia_70_dei_300_da_k4_a_k3(self):
+        tmp_path, capsys = self.tmp, self.cap  # noqa: F841
+        for i, (spesa, k) in enumerate([(0, 4), (90, 3)]):  # 90 + 3*31,6 = 184,8 <= 210 < 90 + 4*31,6 = 216,4
+            with self.subTest(spesa=spesa, k=k):
+                reg = registra(tmp_path, sessione("a", costo=spesa, creata="2026-12-02T09:00:00Z", rl=fresco()),
+                               ADESSO, nome=f"s{i}.jsonl")
+                rc, v = verdetto(tmp_path, capsys, 4, reg=reg)
+                self.assertEqual((rc, v["k"], v["soglia"]), (0, k, 0.70))
+                self.assertIn("70%", v["soglia_fonte"])
+
     def test_verdetto_n_non_valido(self):
         tmp_path, capsys = self.tmp, self.cap  # noqa: F841
         assert ct.main(["verdetto", "0", "--registro", str(tmp_path / "r.jsonl")]) == 2

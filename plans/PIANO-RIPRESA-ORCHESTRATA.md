@@ -237,7 +237,7 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
 - [~] **R-144** Il contatore dei token prima di avviare thread in parallelo
   - Padre: C · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-03 · Fonte: Jfs 3/12 (05:15) e coordinatore · Budget: 40 · Thread: Ridurre il consumo di contesto nei thread
   - Chiusura: il coordinatore, prima di avviare da 2 a 4 thread insieme, somma il consumo suo e dei thread aperti con `scripts/contatore_token.py` e segue il verdetto (ADR-0163); la copia installata in `/mnt/project-files/consumi/` combacia con il sorgente.
-  - Misura: `python3 -m pytest scripts/tests/test_contatore_token.py -q` passa (35 test); `python3 scripts/contatore_token.py verdetto 4 --registro <registro>` stampa AVVIA k o ATTENDI con il motivo; `--check-copia` esce 0. Il budget settimanale è INFERRED finché `calibra` non vede un limite vero.
+  - Misura: `python3 -m pytest scripts/tests/test_contatore_token.py -q` passa (32 test); `python3 scripts/contatore_token.py verdetto 4 --registro <registro>` stampa AVVIA k o ATTENDI con il motivo; `--check-copia` esce 0. Il verdetto usa il 70% del budget settimanale (Jfs, 3/12 10:58; la finestra di 5 ore al 75% entra con R-152), e il budget è INFERRED finché `calibra` non vede un limite vero.
 
 - [ ] **R-146** Il coordinatore sceglie i nodi da avviare insieme: `piano_ripresa.py --paralleli N`
   - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: R-144 · Dal: 2026-12-03 · Fonte: coordinatore 3/12 05:46 e Jfs 3/12 05:42 · Budget: 40

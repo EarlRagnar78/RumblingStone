@@ -3,6 +3,7 @@
   "budget_settimanale_usd": 300,
   "budget_fonte": "INFERRED: stima, da ricalibrare con `calibra` al primo limite registrato",
   "soglia": 0.7,
+  "soglia_fonte": "Jfs 3/12 10:58: la settimana sotto il 70% e la finestra di 5 ore sotto il 75% (questa con R-152); il resto della quota ad altri progetti",
   "max_thread": 4,
   "costo_medio_thread_usd": 31.6,
   "costo_medio_fonte": "mediana del costo cumulativo degli 89 thread di contesto-2026-11-27/thread.tsv (31.61 $)",

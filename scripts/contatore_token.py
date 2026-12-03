@@ -57,6 +57,7 @@ DEFAULT = {
     "budget_settimanale_usd": 300,
     "budget_fonte": "INFERRED: stima, da ricalibrare con `calibra` al primo limite registrato",
     "soglia": 0.70,
+    "soglia_fonte": "Jfs 3/12 10:58: la settimana sotto il 70% e la finestra di 5 ore sotto il 75% (questa con R-152); il resto della quota ad altri progetti",
     "max_thread": 4,
     "costo_medio_thread_usd": 31.6,
     "reset_settimanale": "mercoledì 07:00 UTC",
@@ -402,7 +403,7 @@ def decidi(sp: dict, cfg: dict, n: int) -> dict:
     return {"decisione": decisione, "k": k, "richiesti": n, "motivo": motivo, "riga": riga,
             "spesa_usd": round(spesa, 2), "budget_usd": budget, "soglia": soglia,
             "costo_medio_thread_usd": costo, "margine_usd": round(soglia * budget - spesa, 2),
-            "avvertenza": EURISTICA}
+            "soglia_fonte": cfg.get("soglia_fonte"), "avvertenza": EURISTICA}
 
 
 def cmd_verdetto(a) -> int:
@@ -416,6 +417,8 @@ def cmd_verdetto(a) -> int:
         print(v["riga"])
         print(f"Spesa della settimana {v['spesa_usd']} $, margine alla soglia {v['margine_usd']} $, "
               f"costo medio per thread {v['costo_medio_thread_usd']} $.")
+        if v["soglia_fonte"]:
+            print(f"Soglia: {v['soglia_fonte']}")
         print(v["avvertenza"])
     return 0 if v["decisione"] == "AVVIA" else 3
 

@@ -3125,3 +3125,15 @@ repo scritto con altre parole.
 - **Testo:** `get_session` dà per ogni sessione dell'account i token (ingresso, uscita, cache letta e scritta), il costo e il contesto usato; solo sulla sessione chiamante dà lo stato della finestra di 5 ore e il suo reset. Non si legge la quota residua: il costo è il prezzo equivalente dell'API e il limite settimanale si vede solo dopo che è scattato. `ccusage` e `/cost` leggono i transcript locali e ogni thread è un container a sé, quindi non bastano. `usage` è cumulativo: la spesa della settimana è la differenza dall'ultima istantanea prima del reset, dove manca la base conta per intero ed è «sovrastima». Regola, scritta come euristica: ATTENDI con finestra non «allowed», istantanea oltre 30 minuti o limite settimanale dopo il reset; altrimenti k thread sotto il 70% del budget a 31,6 $ l'uno (mediana degli 89 thread di `thread.tsv`), al più 4 e al più N. Budget 300 $ INFERRED; `calibra` lo ricava solo da un'istantanea presa mentre il limite è attivo. Il coordinatore non ha il repo: usa la copia di `--installa /mnt/project-files/consumi/`, verificata con `--check-copia`.
 - **Verifica:** 31 test unittest, 35 casi con i sottotest (`scripts/tests/test_contatore_token.py`), visti da pytest e da `unittest discover`. Prova su due record reali del 3/12: 76,98 $ su 300 $ (25,7%), entrambi sovrastimati, finestra «allowed», `verdetto 4` dà AVVIA 4.
 - **Questioni aperte:** mai girato nel flusso del coordinatore; il budget va ricalibrato al primo limite registrato; la mediana di 31,6 $ viene da un mese di thread; la copia in `/mnt` può restare indietro rispetto a `main`; il numero 0163 non è in `plans/adr-prenotati.json` perché questo ramo non scrive su main (lo dichiara la PR).
+
+### MS-0275 · 2026-12-03 · INDEX e piano LEVEL-DESIGN tornano a dire lo stesso stato
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-059
+- **Temi:** level-design index percentuali allineamento piani
+- **Origine:** audit del 30/11 (DIMENTICATI), nodo R-059 del piano di ripresa.
+- **Testo:** dopo la revisione del 27/11 (MS-0253) la riga di `plans/INDEX.md` diceva «pianificato 0%», la testa del piano «in corso» con «gli altri sei lotti da fare», la riga di stato «0%, nessun lotto chiuso su sette», mentre la checklist in fondo dava C1 e D2 ☒ e C3 spostato. Ora tutti dicono 🟡 in corso, 43%: 3 lotti su 7 chiusi o spostati (C1, D2 superati, C3 a COLLAUDO-MAPPE V3). Il conto è una scelta di lettura: C3 non è fatto, ma il piano non lo possiede più. D4 è riscritto (cancello `test_prompt_media_senza_ip.py`) ma non conta finché il DM non verifica a occhio.
+- **Verifica:** nessun lotto è avanzato dopo il 27/11 (`git log` su piano e `campaign/ai-media-prompts/` dal 27/11: solo allineamenti). Nessuna misura di codice.
+- **Questioni aperte:** la verifica a occhio di D4 (DM); C2 sul Torrione di Vedetta prima che si giochi ARC-08. Il numero MS va riverificato al merge.

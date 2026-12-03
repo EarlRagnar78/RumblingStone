@@ -5,7 +5,7 @@
 > `PIANO-RIPRESA-PR-ABBANDONATE`. ADR-0048 lo nominava come fonte del proprio
 > lotto A1, e il file non c'era.
 >
-> **Stato oggi**: 🟡 **in corso**, rami C e D: D4 🟡 riscritto il 2026-11-27, si chiude dopo la verifica a occhio del DM; gli altri sei lotti da fare. Rimisurati il 2026-09-24:
+> **Stato oggi**: 🟡 **in corso**, rami C e D: C1 e D2 superati, C3 spostato, D4 🟡 riscritto il 2026-11-27 (si chiude dopo la verifica a occhio del DM), C2 ⬜, D1 e D3 ⏸ (tabella e checklist più sotto). Rimisurati il 2026-09-24:
 >
 > | Lotto | Oggi | Cosa cambia |
 > |---|---|---|
@@ -22,7 +22,7 @@
 > I link agli ADR della #72 portano ai numeri di oggi; quelli a file mai
 > arrivati portano all'ultimo commit della PR su GitHub.
 
-> **Stato (2026-11-27)**: 🔵 0%, **ridotto a due lotti** dalla revisione dei
+> **Stato (2026-11-27, riallineato il 2026-12-03)**: 🟡 in corso, 43% (3 lotti su 7 chiusi o spostati), **ridotto a due lotti** dalla revisione dei
 > piani fermi (verifica su `main` `21906369`; card di Jfs del 27/11).
 >
 > | Lotto | Stato | Prova |
@@ -48,7 +48,7 @@
 > [ADR-0014, oggi ADR-0048](adr/ADR-0048-legenda-funzionale-fonte-unica.md) · [ADR-0015, rifiutato](https://github.com/gsamuele78/RumblingStone/blob/960c62185bb24e82da0de251228bbbd027c3d5a9/plans/adr/ADR-0015-dipendenze-a-livelli-e-pacchettizzazione.md)
 > · [ADR-0016, oggi ADR-0039](adr/ADR-0039-profili-regole-multisistema.md) · [ADR-0017, oggi ADR-0040](adr/ADR-0040-separazione-prodotto-e-toolkit-estraibile.md)
 > — **tutte accettate** (decisioni DM 2026-07-26).
-> **Stato**: 🟡 in corso · **Data**: 2026-07-26, D4 riscritto il 2026-11-27, aperto finché il DM non verifica a occhio i prompt · **% completamento**: 0% (nessun lotto chiuso su sette; D4 🟡)
+> **Stato**: 🟡 in corso · **Data**: 2026-07-26, D4 riscritto il 2026-11-27, aperto finché il DM non verifica a occhio i prompt · **% completamento**: 43% (3 lotti su 7 chiusi o spostati: C1 e D2 superati, C3 passato a COLLAUDO-MAPPE V3; D4 riscritto ma aperto, C2 ⬜, D1 e D3 ⏸; conto sulla checklist in fondo, aggiornato il 2026-12-03)
 > **Rev. 2** (2026-07-26): aggiunti §0-bis (architettura bersaglio) e §2-bis
 > (integrare invece di riscrivere) + **Ramo 0** su richiesta DM.
 > **Rev. 3 — CONSOLIDAMENTO** (2026-07-26): i rami **0, A, B sono delegati** a

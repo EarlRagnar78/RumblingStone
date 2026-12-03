@@ -3174,3 +3174,14 @@ repo scritto con altre parole.
 - **Cosa cambia:** scheda «stato attuale» della Corona, matrice versioni e alcune pagine HTML. Corretti il dono a Hella (+3 base, +2 col dono), il futuro della Senzienza e l'Intuito di Moradin duplicato. Decisioni di Jfs del 3/12: la Corona non si toglie mai, nemmeno a tre gemme (la scena del Dono a Hella resta com'è, è passata); Aegis stadio 1 vale dal Rituale 4, già oggi. «Deviazione» uniforme nella serie Corona (traduzione 3.5 di deflection). Valore Aegis stadio 1: 128.330 mo (equivalente +8 con Dragondoom, base 330 compresa), 98.330 al conto completo a +7; Dragondoom (MIC p. 33) non verificato, prezzo di Condotto e Senzienza INFERRED.
 - **Verifica:** `test_versioni_artefatti.py` 5 passati; `validate_pg.py` 4 schede coerenti. Il contenuto delle pagine HTML non è stato riletto riga per riga.
 - **Questioni aperte (card a Jfs):** quando arriva il +4 CAR di Thorik (`campaign/state.md` r.93 dice al rito dello Smeraldo, le pagine «Quando l'hai indossata»); se la Corona si toglie a tre gemme; correzione di `state.yaml` sul ramo di gruppo con quattro domande INFERRED; conflitto di `campaign/REGISTRO-PX.md` nel merge di main sul ramo di gruppo. La matrice §2 di Aegis ha ancora righe stantie (lotto T10-e, «pre-risveglio pieno») e la nota T4-a.
+
+### MS-0279 · 2026-12-03 · R-054 ondata 1b: hook e collegamenti di Corona e Aegis
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0071
+- **Nodo:** R-054
+- **Temi:** corona aegis-fang artefatti hook pagine-dm
+- **Origine:** Jfs, 3/12 (schede DM con hook e collegamenti per tutti gli artefatti)
+- **Testo:** sezioni «Hook e collegamenti» solo DM nelle pagine `03_Corona_3_Gemme_DM.html` e `01_Aegis_Fang_Stadio1_DM.html`. Contro Fauci vale il Bane (+2 tiro, +3d6, ×4, Scosso) più il Taglio del Cacciatore; la Dragondoom vale contro gli altri draghi Enormi; il cumulo con il Bane è INFERRED. Fonti per percorso, state.md citato per sezione e chiave, mai per riga. Restano aperti: CONSEGUENZE-ECHI r.31 dà +1 alla Corona dopo il dono, D5 e DEF-5 +2; «deflessione» in state.md e in ARC07/ARC09; Aegis «+2» o «pre-risveglio» in ARC09 P2 e P3; DEF-5 §3 citato al posto di §4 nella parte DM già esistente della Corona (r.271, r.275).
+

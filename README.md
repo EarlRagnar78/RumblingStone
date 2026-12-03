@@ -224,7 +224,7 @@ La situazione della proprietà intellettuale è in
 Come funziona il registro, i canali e gli automatismi, con i limiti: [riferimento](docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md) e [spiegazione](docs/explanation/PIANO-DI-RIPRESA-PERCHE.md).
 
 <!-- piano:inizio -->
-Registro del lavoro rimasto: 120 punti, 7.5% chiusi ([piano](plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --cruscotto`).
+Registro del lavoro rimasto: 120 punti, 8.3% chiusi ([piano](plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --cruscotto`).
 
 ```mermaid
 graph LR
@@ -233,7 +233,7 @@ graph LR
   C["C · Contesto<br/>0/7"]:::aperto
   D["D · Milestone e rilascio<br/>0/7"]:::aperto
   E["E · ARC-08 e gioco<br/>0/10"]:::aperto
-  F["F · Casi in sospeso e…<br/>0/25"]:::aperto
+  F["F · Casi in sospeso e…<br/>1/25"]:::incorso
   G["G · Questo piano e la sua…<br/>2/7"]:::incorso
   H["H · Documentazione e README a…<br/>1/7"]:::incorso
   I["I · Gli automatismi del grafo…<br/>3/42"]:::incorso
@@ -249,7 +249,7 @@ graph LR
 | C · Contesto | 0/7 | aperta |
 | D · Milestone e rilascio | 0/7 | aperta |
 | E · ARC-08 e gioco | 0/10 | aperta |
-| F · Casi in sospeso e disciplina | 0/25 | aperta |
+| F · Casi in sospeso e disciplina | 1/25 | iniziata |
 | G · Questo piano e la sua misura | 2/7 | iniziata |
 | H · Documentazione e README a ogni rilascio di piattaforma | 1/7 | iniziata |
 | I · Gli automatismi del grafo e i messaggi di rientro | 3/42 | iniziata |

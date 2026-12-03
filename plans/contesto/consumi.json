@@ -1,0 +1,11 @@
+{
+  "_cos_e": "Configurazione di scripts/contatore_token.py: budget e soglie con cui decide se il coordinatore può avviare da 2 a 4 thread insieme. È un'euristica sul costo equivalente API, non sulla quota del piano. `calibra` propone il budget dal primo limite settimanale registrato.",
+  "budget_settimanale_usd": 300,
+  "budget_fonte": "INFERRED: stima, da ricalibrare con `calibra` al primo limite registrato",
+  "soglia": 0.7,
+  "max_thread": 4,
+  "costo_medio_thread_usd": 31.6,
+  "costo_medio_fonte": "mediana del costo cumulativo degli 89 thread di contesto-2026-11-27/thread.tsv (31.61 $)",
+  "reset_settimanale": "mercoledì 07:00 UTC",
+  "rate_limit_max_eta_minuti": 30
+}

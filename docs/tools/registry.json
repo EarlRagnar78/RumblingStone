@@ -2,7 +2,7 @@
   "generated_by": "scripts/tools_manifest.py",
   "source": "scripts/tools.manifest.json",
   "manifest_version": "1.0.0",
-  "tool_count": 166,
+  "tool_count": 167,
   "tools": [
     {
       "id": "suggest_encounter",
@@ -9371,6 +9371,160 @@
         "plans/adr/ADR-0074-il-master-come-componenti.md",
         "skills/rumblingstone-module-standard/SKILL.md"
       ]
+    },
+    {
+      "id": "contatore_token",
+      "path": "scripts/contatore_token.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/contatore_token.py (registra FILE... | stato | verdetto N | calibra [--scrivi]) [--registro R] [--ora ISO] [--config F] [--json] | --installa DIR | --check-copia FILE",
+      "summary": "Tiene un registro delle istantanee di get_session, somma token e costo della settimana su tutti i thread e dice al coordinatore se può avviare da 2 a 4 thread insieme (euristica sul costo equivalente API).",
+      "use_case": "«Posso avviare altri thread adesso, o la settimana e la finestra di 5 ore sono troppo avanti?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [
+        {
+          "name": "registra",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Aggiunge al registro JSONL le istantanee di get_session (FILE o - per stdin)."
+        },
+        {
+          "name": "stato",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Spesa della settimana corrente per sessione, token per tipo, finestra di 5 ore, budget."
+        },
+        {
+          "name": "verdetto",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Quanti dei N thread avviare: AVVIA k insieme, AVVIA 1 o ATTENDI."
+        },
+        {
+          "name": "calibra",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Propone il budget dalla spesa della settimana del primo limite settimanale registrato."
+        },
+        {
+          "name": "--registro",
+          "type": "path",
+          "required": false,
+          "default": "/mnt/project-files/consumi/registro.jsonl",
+          "choices": null,
+          "repeatable": false,
+          "desc": "Registro JSONL."
+        },
+        {
+          "name": "--ora",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Istante ISO invece di adesso (test)."
+        },
+        {
+          "name": "--config",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Configurazione; default plans/contesto/consumi.json."
+        },
+        {
+          "name": "--json",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Uscita per le macchine."
+        },
+        {
+          "name": "--scrivi",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Con calibra, scrive il budget nella configurazione."
+        },
+        {
+          "name": "--installa",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Copia lo script in DIR con sha256 in testa (per il coordinatore, senza repo)."
+        },
+        {
+          "name": "--check-copia",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Esce 1 se la copia non corrisponde al sorgente."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "plans/contesto/consumi.json",
+          "kind": "json",
+          "required": false,
+          "schema": null
+        }
+      ],
+      "outputs": [
+        {
+          "path": "/mnt/project-files/consumi/registro.jsonl",
+          "kind": "text",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "ok, o verdetto AVVIA",
+        "1": "copia non corrispondente (--check-copia)",
+        "2": "input illeggibile",
+        "3": "verdetto ATTENDI, o calibra senza segnali di limite"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "senza --ora dipende dall'orologio"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "idempotent": false,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_contatore_token.py"
+      ],
+      "docs": []
     },
     {
       "id": "contenuti_nei_rami",

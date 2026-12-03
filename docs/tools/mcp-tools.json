@@ -3695,6 +3695,73 @@
       "deterministic": true
     },
     {
+      "name": "contatore_token",
+      "description": "«Posso avviare altri thread adesso, o la settimana e la finestra di 5 ore sono troppo avanti?»\n\nTiene un registro delle istantanee di get_session, somma token e costo della settimana su tutti i thread e dice al coordinatore se può avviare da 2 a 4 thread insieme (euristica sul costo equivalente API).",
+      "use_case": "«Posso avviare altri thread adesso, o la settimana e la finestra di 5 ore sono troppo avanti?»",
+      "invocation": "python3 scripts/contatore_token.py (registra FILE... | stato | verdetto N | calibra [--scrivi]) [--registro R] [--ora ISO] [--config F] [--json] | --installa DIR | --check-copia FILE",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "registra": {
+            "type": "string",
+            "description": "Aggiunge al registro JSONL le istantanee di get_session (FILE o - per stdin)."
+          },
+          "stato": {
+            "type": "string",
+            "description": "Spesa della settimana corrente per sessione, token per tipo, finestra di 5 ore, budget."
+          },
+          "verdetto": {
+            "type": "string",
+            "description": "Quanti dei N thread avviare: AVVIA k insieme, AVVIA 1 o ATTENDI."
+          },
+          "calibra": {
+            "type": "string",
+            "description": "Propone il budget dalla spesa della settimana del primo limite settimanale registrato."
+          },
+          "registro": {
+            "type": "string",
+            "description": "Registro JSONL."
+          },
+          "ora": {
+            "type": "string",
+            "description": "Istante ISO invece di adesso (test)."
+          },
+          "config": {
+            "type": "string",
+            "description": "Configurazione; default plans/contesto/consumi.json."
+          },
+          "json": {
+            "type": "boolean",
+            "description": "Uscita per le macchine."
+          },
+          "scrivi": {
+            "type": "boolean",
+            "description": "Con calibra, scrive il budget nella configurazione."
+          },
+          "installa": {
+            "type": "string",
+            "description": "Copia lo script in DIR con sha256 in testa (per il coordinatore, senza repo)."
+          },
+          "check-copia": {
+            "type": "string",
+            "description": "Esce 1 se la copia non corrisponde al sorgente."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "/mnt/project-files/consumi/registro.jsonl"
+      ],
+      "exit_codes": {
+        "0": "ok, o verdetto AVVIA",
+        "1": "copia non corrispondente (--check-copia)",
+        "2": "input illeggibile",
+        "3": "verdetto ATTENDI, o calibra senza segnali di limite"
+      },
+      "deterministic": true
+    },
+    {
       "name": "contenuti_nei_rami",
       "description": "«Si e' perso qualcosa nelle PR chiuse o nei commit spinti dopo un merge, che su main non e' mai arrivato?»\n\nI file che esistono in un ramo o in una PR, chiuse comprese, e mai su main ne' per nome ne' per contenuto. Ogni riga deve avere un posto nel registro plans/contenuti-nei-rami.json; quelle senza posto sono il lavoro perso che si cerca (lotto 4i-2). Con --righe confronta riga per riga i rami nominati: vede le correzioni a file che main ha gia', che il controllo sui file non vede (lotto 4j-5).",
       "use_case": "«Si e' perso qualcosa nelle PR chiuse o nei commit spinti dopo un merge, che su main non e' mai arrivato?»",

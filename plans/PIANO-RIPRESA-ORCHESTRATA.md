@@ -417,8 +417,8 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
   - Chiusura: Jfs conferma o sostituisce la cifra su card.
   - Misura: non verificabile: dipende da una risposta non scritta.
 
-- [ ] **R-059** LEVEL-DESIGN: `plans/INDEX.md` righe 34 e 298 dicono «pianificato 0%» e il piano dice «in corso»
-  - Padre: F · Ordine: 36
+- [x] **R-059** LEVEL-DESIGN: `plans/INDEX.md` righe 34 e 298 dicono «pianificato 0%» e il piano dice «in corso»
+  - Padre: F · Ordine: 36 · Visto: #578 · bf4803a7 · 2026-12-03 · azione piano
   - Resp: `autore-documenti` · Dip: — · Dal: 2026-11-30 · Fonte: DIMENTICATI, già segnato dal coordinatore
   - Chiusura: INDEX e intestazione concordano.
   - Misura: `grep -n "LEVEL-DESIGN" plans/INDEX.md` non dice più «pianificato 0%».

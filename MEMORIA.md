@@ -83,6 +83,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-152, seguito: la sveglia legge le PR e propone «dai il via / riavvia» | Ingresso `--prs` (JSON di `list_prs`) e azione `via` con gesto merge o riavvia; `manca` per PR senza `session_id`, thread bloccato con PR verde e `list_prs` tr… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-152, le finestre dell'abbonamento si leggono misurate, tre gradini di pausa e… | Il verdetto legge settimana e cinque ore dal `rate_limit_event` di `claude -p` (non avvia da 0,70 e 0,75, soglie di Jfs); `gradino` dà a, b, c; la sveglia prop… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-151, cronologia ARC-09: arrivo Day 42, Fase 1 al Day 43, assedio in tre giorn… | Allinea le date dell'arco 09 alle scelte di Jfs del 3/12; state.yaml e i file armate aspettano la #591. |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-020, `effort: low` sui cinque agenti haiku misurati pari alla baseline | Banco 2026-11-29, 3 casi per cella: i cinque agenti a low fanno 1,00 come la baseline, a 0,021-0,029 $ contro 0,031-0,112 $; `lettore-a-freddo` a low scende a… |
@@ -94,12 +95,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-03 | IMMAGINI-PROMPT | #519 chiusa: entra solo il fix dei pesi vietati, ADR-0150 e la norma P1-P9 no | `PESI_VIETATI` nomina anche `klein-base-9b` e `klein_base_9b`, che il cancello sui pesi non vedeva: il… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-033, volume dell'arco 07 rigenerato per la lettura | Colophon del volume da v1 (19/11) a v1.4 (3/12), HTML rigenerato da main; PDF di volume (293 pp) e serata «Resurrezione» (182 pp) in… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-119, gli automatismi del piano dichiarati in unstable | Gli automatismi del piano (`piano_ripresa.py`, l'hook del Nodo, `piano.yml`) sono in unstable dal 2026-12-02, data del merge della #560. Sulle ultime dieci cor… |
-| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-054 ondata 1b, «Hook e collegamenti» nelle pagine DM di Corona S3 e Aegis S1 | Due sezioni solo DM con agganci per avventure future e collegamenti agli archi, ognuno con file di fonte; 6 punti INFERRED dichiarati. Letta a freddo, rilievi… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 291 voci, l'ultima MS-0291 del 2026-12-03 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 292 voci, l'ultima MS-0292 del 2026-12-03 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

@@ -586,5 +586,278 @@ class TestCopia(Base):
         self.assertEqual(r.returncode, 1)
 
 
+def pr(num, titolo, stato="draft", ci="SUCCESS", sid=None, **extra):
+    sid = f"session_P{num}" if sid is None else sid
+    d = {"repo": "x/y", "number": num, "title": titolo, "state": stato,
+         "url": f"https://github.com/x/y/pull/{num}", "head_ref": "b", "base_ref": "main"}
+    if ci is not None:
+        d["ci_rollup_state"] = ci
+    if sid:
+        d["session_id"] = sid
+    d.update(extra)
+    return d
+
+
+MIN25 = "2026-12-03T11:35:00Z"   # ORA 12:00: 25 minuti prima
+MIN10 = "2026-12-03T11:50:00Z"   # 10 minuti prima
+
+
+class TestVia(Base):
+    def via(self, threads, prs, piano=None, extra=(), coda=None):
+        codice, esito, err = self.lancia(threads, piano=piano, coda=coda,
+                                         extra=["--prs", str(self.scrivi("prs.json", prs)), *extra])
+        self.assertNotIsInstance(esito, str, err)
+        return codice, esito, [a for a in esito["azioni"] if a["tipo"] == "via"]
+
+    def test_abbina_cse_e_session_sul_suffisso(self):
+        self.assertEqual(sv.suffisso_sessione("cse_01KdRg4J"), sv.suffisso_sessione("session_01KdRg4J"))
+        self.assertIsNone(sv.suffisso_sessione(None))
+        self.assertNotEqual(sv.suffisso_sessione("cse_AAA"), sv.suffisso_sessione("session_BBB"))
+
+    def test_list_threads_reale_usa_thread_id_e_conserva_i_campi(self):
+        reale = {"next_cursor": "x", "total": 1, "sessions": [{
+            "created_at": "2026-11-29T09:45:14Z", "last_activity_at": "2026-12-03T16:52:38Z",
+            "session_id": "cse_01KdRg4JMYnuttFd9J7XWZYP", "state": "working", "status": "active",
+            "status_bucket": "working", "status_category": "review_ready", "thread_id": "cmsg_019syk",
+            "title": "Valutare Serena"}]}
+        t = sv.leggi_thread(json.dumps(reale))[0]
+        self.assertEqual(t["id"], "cmsg_019syk")
+        self.assertEqual(t["session_id"], "cse_01KdRg4JMYnuttFd9J7XWZYP")
+        self.assertEqual(t["status_bucket"], "working")
+        self.assertEqual(t["status_category"], "review_ready")
+        self.assertEqual(t["ultima_attivita"], "2026-12-03T16:52:38Z")
+
+    def test_pr_verde_senza_thread_e_del_piano(self):
+        c, e, v = self.via([thread("c1", "Altro", "working")], {"pull_requests": [pr(610, "R-151: cifre", sid="session_ZZZ")]})
+        self.assertEqual(c, 1)
+        self.assertEqual(len(v), 1)
+        a = v[0]
+        self.assertEqual((a["thread"], a["thread_id"], a["pr"], a["ci"], a["nodo"]), ("(nessun thread)", None, 610, "SUCCESS", "R-151"))
+        self.assertEqual(a["url"], "https://github.com/x/y/pull/610")
+        self.assertEqual(a["posizione"], 1)
+        self.assertIn("list_prs: #610 draft SUCCESS", a["prove"])
+        self.assertIsNone(a["messaggio"])
+        self.assertEqual(a["gesto"], "merge")
+        self.assertFalse(a["consuma"])
+        self.assertIn("PR verde senza thread: va in merge dal coordinatore (nessun messaggio)", a["motivo"])
+
+    def test_pr_non_del_piano_senza_thread_e_saltata(self):
+        c, e, v = self.via([thread("c1", "Altro", "working")], [pr(7, "Correzione refuso")])
+        self.assertEqual(v, [])
+        self.assertTrue(any("#7" in s["thread"] or "#7" in s["motivo"] for s in e["saltati"]))
+
+    def test_pr_verde_con_thread_attivo_non_da_azione(self):
+        t = thread("c1", "Attivo", "working", session_id="cse_AAA", last_activity=MIN10, status_bucket="working")
+        c, e, v = self.via([t], [pr(5, "R-120: x", sid="session_AAA")])
+        self.assertEqual(v, [])
+        self.assertEqual(c, 0)
+        self.assertTrue(any("#5" in s["motivo"] or "#5" in s["thread"] for s in e["saltati"]))
+
+    def test_review_ready_fermo_25_min_con_ci_pending(self):
+        t = thread("c1", "Fermo", "review_ready", session_id="cse_AAA", last_activity=MIN25)
+        c, e, v = self.via([t], [pr(5, "R-120: x", ci="PENDING", sid="session_AAA")])
+        self.assertEqual(len(v), 1)
+        self.assertEqual(v[0]["thread"], "Fermo")
+        self.assertEqual(v[0]["thread_id"], "c1")
+        self.assertEqual(v[0]["attesa_min"], 25)
+        self.assertEqual(v[0]["gesto"], "riavvia")
+        self.assertIn("La tua PR è verde", v[0]["messaggio"])
+        self.assertIn("25 minuti", v[0]["motivo"])
+        self.assertIn("PENDING", v[0]["motivo"])
+
+    def test_fermo_10_min_con_ci_pending_niente(self):
+        t = thread("c1", "Fermo", "review_ready", session_id="cse_AAA", last_activity=MIN10)
+        c, e, v = self.via([t], [pr(5, "R-120: x", ci="PENDING", sid="session_AAA")])
+        self.assertEqual(v, [])
+        self.assertEqual([a for a in e["azioni"] if a["tipo"] in ("risolvi", "manca")], [])
+
+    def test_thread_blocked_con_ci_non_verde_resta_saltato(self):
+        t = thread("c1", "Fermo", "blocked", session_id="cse_AAA", last_activity=MIN25)
+        c, e, v = self.via([t], [pr(5, "R-120: x", ci="PENDING", sid="session_AAA")])
+        self.assertEqual(v, [])
+        self.assertEqual(c, 0)
+        self.assertTrue(any("#5" in s["thread"] for s in e["saltati"]))
+
+    def test_thread_blocked_con_pr_verde_manca(self):
+        t = thread("c1", "Fermo", "blocked", session_id="cse_AAA", last_activity=MIN25)
+        c, e, v = self.via([t], [pr(5, "R-120: x", sid="session_AAA")])
+        self.assertEqual(v, [])
+        m = [a for a in e["azioni"] if a["tipo"] == "manca"]
+        self.assertEqual(len(m), 1)
+        self.assertEqual((m[0]["pr"], m[0]["url"]), (5, "https://github.com/x/y/pull/5"))
+        self.assertIn("thread bloccato con PR verde: guarda tu se aspetta solo il via", " ".join(m[0]["mancano"]))
+        self.assertEqual(c, 1)
+
+    def test_pr_merged_e_closed_ignorate_anche_maiuscole(self):
+        for stato in ("merged", "CLOSED", "Merged"):
+            c, e, v = self.via([thread("c1", "Altro", "working")], [pr(9, "R-130: x", stato=stato)])
+            self.assertEqual(v, [], stato)
+
+    def test_stato_open_maiuscolo_vale(self):
+        c, e, v = self.via([thread("c1", "Altro", "working")], [pr(9, "R-130: x", stato="OPEN", ci="success")])
+        self.assertEqual(len(v), 1)
+
+    def test_review_ready_con_pr_aperta_e_via_non_risolvi(self):
+        t = thread("c1", "Nodo chiuso", "review_ready", session_id="cse_AAA", last_activity=MIN25)
+        c, e, v = self.via([t], [pr(200, "R-101: x", sid="session_AAA")], piano=PIANO)
+        self.assertEqual(len(v), 1)
+        self.assertEqual([a for a in e["azioni"] if a["tipo"] in ("risolvi", "manca")], [])
+        # con la PR chiusa, invece, il thread si risolve come prima
+        c, e, v = self.via([t], [pr(200, "R-101: x", stato="merged", sid="session_AAA")], coda=["nodo-chiuso"])
+        self.assertEqual(v, [])
+        self.assertTrue(any(a["tipo"] == "risolvi" for a in e["azioni"]))
+
+    def test_ordine_per_ordine_del_nodo_poi_per_numero(self):
+        piano = PIANO + "- [ ] **R-150** Primo\n  - Thread: Primo · Ordine: 1\n- [ ] **R-199** Senza ordine\n  - Thread: Senza ordine\n"
+        prs = [pr(30, "R-106: a"), pr(20, "R-105: b"), pr(40, "R-150: c"), pr(10, "R-199: d")]
+        c, e, v = self.via([thread("c1", "Altro", "working")], prs, piano=piano)
+        self.assertEqual([a["pr"] for a in v], [40, 20, 10, 30])  # Ordine 1, 2, poi senza ordine per numero
+        self.assertEqual([a["posizione"] for a in v], [1, 2, 3, 4])
+
+    def test_testo_marca_la_prima_in_coda(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            sv.main(["--threads", str(self.scrivi("t.json", [thread("c1", "Altro", "working")])), "--ora", ORA,
+                     "--prs", str(self.scrivi("p.json", [pr(1, "R-1: a"), pr(2, "R-2: b")]))])
+        t = out.getvalue()
+        self.assertIn("prima in coda", t)
+        self.assertEqual(t.count("prima in coda"), 1)
+        self.assertIn("dai il via / riavvia", t)
+
+    def test_senza_prs_nulla_cambia(self):
+        t = thread("c1", "Nodo chiuso", "review_ready", session_id="cse_AAA")
+        c, e, _ = self.lancia([t], coda=["nodo-chiuso"])
+        self.assertTrue(any(a["tipo"] == "risolvi" for a in e["azioni"]))
+        self.assertFalse(any(a["tipo"] == "via" for a in e["azioni"]))
+
+    def test_config_attesa_via_min(self):
+        t = thread("c1", "Fermo", "review_ready", session_id="cse_AAA", last_activity=MIN10)
+        cfg = self.scrivi("cfg.json", {"attesa_via_min": 5, "messaggio_via": "vai"})
+        c, e, v = self.via([t], [pr(5, "R-120: x", ci="PENDING", sid="session_AAA")], extra=["--config", str(cfg)])
+        self.assertEqual(len(v), 1)
+        self.assertEqual(v[0]["messaggio"], "vai")
+
+    def riavvia(self, **kw):
+        t = thread("c1", "Fermo", "working", session_id="cse_AAA", last_activity=MIN25)
+        return self.via([t], [pr(9, "R-130: x", ci="PENDING", sid="session_AAA")], **kw)
+
+    def test_riavvia_a_gradino_b_consuma(self):
+        c, e, v = self.riavvia(extra=["--registro", str(self.registro(0.80, 0.10))])
+        self.assertEqual((v[0]["gesto"], v[0]["consuma"]), ("riavvia", True))
+        self.assertIn("consuma: gradino b", v[0]["motivo"])
+
+    def test_riavvia_con_gradino_non_valutabile_consuma(self):
+        c, e, v = self.riavvia()
+        self.assertTrue(v[0]["consuma"])
+        self.assertIn("consuma: gradino non valutabile", v[0]["motivo"])
+
+    def test_riavvia_a_gradino_0_non_consuma(self):
+        c, e, v = self.riavvia(extra=["--registro", str(self.registro(0.10, 0.10))])
+        self.assertFalse(v[0]["consuma"])
+        self.assertNotIn("consuma:", v[0]["motivo"])
+
+    def test_merge_non_consuma_anche_a_gradino_b(self):
+        reg = self.registro(0.80, 0.10)
+        c, e, v = self.via([thread("c1", "Altro", "working")], [pr(9, "R-130: x")], extra=["--registro", str(reg)])
+        self.assertEqual((v[0]["gesto"], v[0]["consuma"]), ("merge", False))
+
+    def test_riavvia_su_working_fermo_avverte_del_comando_lungo(self):
+        c, e, v = self.riavvia()
+        self.assertIn("controlla prima che non stia eseguendo un comando lungo", v[0]["motivo"])
+        t = thread("c1", "Fermo", "review_ready", session_id="cse_AAA", last_activity=MIN25)
+        c, e, v = self.via([t], [pr(9, "R-130: x", ci="PENDING", sid="session_AAA")])
+        self.assertNotIn("comando lungo", v[0]["motivo"])
+
+    def test_contenitore_vuoto_e_valido(self):
+        for contenuto in ({"pull_requests": []}, []):
+            c, e, v = self.via([thread("c1", "Altro", "working")], contenuto)
+            self.assertEqual((c, v), (0, []))
+        self.assertEqual(sv.leggi_prs("[]"), ([], False))
+        with self.assertRaises(sv.ErroreInput):
+            sv.leggi_prs('{"foo": 1}')
+
+    def test_pr_senza_session_id_del_piano_manca(self):
+        c, e, _ = self.lancia([thread("c1", "Altro", "working")], piano=None,
+                              extra=["--prs", str(self.scrivi("p.json", [pr(9, "R-130: x", ci="SUCCESS", sid="")]))])
+        self.assertFalse(any(a["tipo"] == "via" for a in e["azioni"]))
+        m = [a for a in e["azioni"] if a["tipo"] == "manca" and a.get("pr") == 9]
+        self.assertEqual(len(m), 1)
+        self.assertIn("PR senza session_id: non so se un thread ci lavora", " ".join(m[0]["mancano"]))
+        self.assertEqual(m[0]["url"], "https://github.com/x/y/pull/9")
+
+    def test_nodo_con_confini(self):
+        for titolo in ("PR-12: x", "R-12abc: x", "Fix R-1500x", "senza nodo"):
+            c, e, v = self.via([thread("c1", "Altro", "working")], [pr(9, titolo, sid="session_ZZZ")])
+            self.assertEqual(v, [], titolo)
+        c, e, v = self.via([thread("c1", "Altro", "working")], [pr(9, "Fix (R-12) x", sid="session_ZZZ")])
+        self.assertEqual(v[0]["nodo"], "R-12")
+
+    def test_con_piano_il_nodo_deve_esistere(self):
+        prs = [pr(9, "R-777: nodo che non c'e", sid="session_ZZZ"), pr(10, "R-106: nodo del piano", sid="session_YYY")]
+        c, e, v = self.via([thread("c1", "Altro", "working")], prs, piano=PIANO)
+        self.assertEqual([a["pr"] for a in v], [10])
+        self.assertTrue(any("#9" in s["thread"] for s in e["saltati"]))
+        # abbinata a un thread, la PR non del piano resta in gioco (specifica)
+        t = thread("c2", "Fermo", "review_ready", session_id="cse_QQQ", last_activity=MIN25)
+        c, e, v = self.via([t], [pr(11, "R-888: fuori piano", sid="session_QQQ")], piano=PIANO)
+        self.assertEqual([a["pr"] for a in v], [11])
+
+    def test_thread_con_category_review_ready_non_e_attivo(self):
+        t = thread("c1", "Finito", "working", session_id="cse_AAA", last_activity=MIN10, status_bucket="working",
+                   status_category="review_ready")
+        c, e, v = self.via([t], [pr(5, "R-120: x", sid="session_AAA")])
+        self.assertEqual(len(v), 1)
+
+    def test_via_escluso_per_limite_d_uso(self):
+        t = thread("c1", "Fermo", "failed", session_id="cse_AAA", last_activity=MIN25,
+                   rate_limit_info={"status": "rejected", "resetsAt": PASSATO})
+        c, e, v = self.via([t], [pr(5, "R-120: x", sid="session_AAA")])
+        self.assertEqual(v, [])
+        self.assertEqual([a["tipo"] for a in e["azioni"]], ["riprendi"])
+
+    def test_troncato_thread_finito_senza_pr_visibile_manca(self):
+        t = thread("c1", "Nodo chiuso", "review_ready", session_id="cse_AAA", last_activity=MIN25)
+        altro = thread("c2", "Lavora", "working", session_id="cse_BBB", last_activity=MIN10)
+        cat = thread("c3", "Categoria", "working", session_id="cse_CCC", last_activity=MIN25, status_category="review_ready")
+        visibile = thread("c4", "Con PR", "done", session_id="cse_DDD", last_activity=MIN25)
+        prs = {"pull_requests": [pr(5, "R-120: x", ci="PENDING", sid="session_DDD", state="merged")], "truncated": True}
+        c, e, v = self.via([t, altro, cat, visibile], prs, piano=PIANO, coda=["nodo-chiuso", "con-pr"])
+        m = {a["thread"]["title"]: a for a in e["azioni"] if a["tipo"] == "manca"}
+        self.assertEqual(set(m), {"Nodo chiuso", "Categoria"})
+        for a in m.values():
+            self.assertIn("PR non visibile: list_prs troncato, rilancia list_prs con limit più alto", " ".join(a["mancano"]))
+        self.assertFalse(any(a["tipo"] == "risolvi" and a["thread"]["title"] == "Nodo chiuso" for a in e["azioni"]))
+        self.assertTrue(any(a["tipo"] == "risolvi" and a["thread"]["title"] == "Con PR" for a in e["azioni"]))
+        # non troncato: nessun manca per PR non visibile
+        prs["truncated"] = False
+        c, e, v = self.via([t, cat], prs, piano=PIANO, coda=["nodo-chiuso"])
+        self.assertFalse(any("non visibile" in " ".join(a.get("mancano", [])) for a in e["azioni"]))
+
+    def test_help_porta_le_regole_del_via(self):
+        r = subprocess.run([sys.executable, "-I", str(ROOT / "scripts" / "sveglia_coordinatore.py"), "--help"],
+                           capture_output=True, text=True)
+        for frase in ("limit 100", "20 minuti", "SUCCESS", "blocked", "troncato", "merge", "riavvia", "uno alla volta"):
+            self.assertIn(frase, r.stdout, frase)
+        self.assertIn("via", sv.__doc__.split("Uso:")[0])
+
+    def test_pr_troncata_da_avviso(self):
+        c, e, v = self.via([thread("c1", "Altro", "working")],
+                           {"pull_requests": [pr(9, "R-130: x")], "truncated": True})
+        self.assertTrue(any("troncat" in a for a in e["avvisi"]))
+
+    def test_dati_reali_alle_17_20(self):
+        threads = {"next_cursor": "x", "total": 1, "sessions": [{
+            "created_at": "2026-11-29T09:45:14Z", "last_activity_at": "2026-12-03T16:52:38Z",
+            "session_id": "cse_01KdRg4JfjBsscNFcrNiUehY", "state": "working", "status": "active",
+            "status_bucket": "working", "status_category": "review_ready", "thread_id": "cmsg_019syk",
+            "title": "R-151 cifre"}]}
+        prs = {"pull_requests": [pr(610, "R-151: cifre delle armate allineate alle card di Jfs",
+                                    sid="session_01KdRg4JfjBsscNFcrNiUehY", additions=49, deletions=28)], "truncated": True}
+        c, e, v = self.via(threads, prs, extra=["--ora", "2026-12-03T17:20:00Z"])
+        self.assertEqual(c, 1)
+        self.assertEqual(v[0]["thread_id"], "cmsg_019syk")
+        self.assertEqual(v[0]["attesa_min"], 27)
+
+
 if __name__ == "__main__":
     unittest.main()

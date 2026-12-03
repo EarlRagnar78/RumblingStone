@@ -3399,3 +3399,13 @@ repo scritto con altre parole.
 - **Testo:** Jfs ha scelto, per ognuna, il valore di ARMATE-SYNC: Starsong +120 (100 ranger e 20 gufi, dal TESTO dell'alleanza), Dauth +300 (tre file), Ghostlord +1.000. Armate-CALCOLI e COMPOSIZIONE si allineano. Derivati: Worst ~11.300 (5,1:1), difensori Ottimale 3.220 e Leggendario 3.820, massimo dei condizionali 1.620. La rivolta dei loxo non era un conflitto: −480 è la taglia del contingente, l'effetto è −150.
 - **Verifica:** `python3 scripts/gate_locale.py --pre-push`, 58 passi verdi.
 - **Questioni aperte:** il 9.940 contro 9.400 è risolto con il ricalcolo degli scenari di CALCOLI §6 dalla base 8.390 del ledger (la card diceva 8.490: da dire a Jfs); `state.yaml`, state.md e il dossier hanno ancora le cifre vecchie, in attesa della card; Fase 0 «T-1» in ARMATE-SYNC; convoglio Dauth Day 33/36 e Torre Day 30/35. Il numero MS-0297 è provvisorio fino al merge.
+
+### MS-0298 · 2026-12-03 · Gli indizi e gli echi per PG entrano nella prosa pura dell'hook (R-006, prima metà)
+
+- **Data:** 2026-12-03
+- **PR:** #510
+- **ADR:** ADR-0146 ADR-0158
+- **Temi:** vincolo skill hook prosa pura HINT ECHI schede PG indizi echi
+- **Origine:** card cmsg_019sykApdKEBBe8D8NJyiFEG8p46Es2vSw8cEZTqs8mFiY, risposta di Jfs del 3/12
+- **Testo:** Il P2 che Codex aveva trovato sulla #510: l'hook `vincolo_skill.py` non fermava la scrittura di file di indizi ed echi senza la skill di stile, perché `PROSA_PURA` non li nominava. Su card Jfs ha scelto «Solo le schede per PG», la consigliata: il modello copre `homebrew/sessione-*/NN-HINT-*.md` e `NN-ECHI-*.md`, cioè i 12 file letti dal giocatore. Le tre tabelle DM `CONSEGUENZE-ECHI` restano file misti, dove l'hook guarda solo se il testo nuovo ha un box. Misura: `git ls-files | grep -E "HINT|ECHI"` dà 15 file.
+- **Questioni aperte:** la seconda metà di R-006, il file temporaneo di `cricchetto_prosa.py` che perde il contesto del modulo PF1e.

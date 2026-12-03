@@ -68,6 +68,7 @@ ESCLUSI_NOME = ("DEPRECATO", "ERRATA-", "APPARATO-", ".hb.md")
 PROSA_PURA = (
     r"/homebrew/volume-[^/]+/\d\d-[^/]+\.md$",   # introduzioni e capitoli del volume
     r"HANDOUT",                                   # handout ai giocatori
+    r"/homebrew/sessione-[^/]+/\d\d-(HINT|ECHI)-[^/]+\.md$",  # indizi ed echi per PG, letti dal giocatore
     r"(^|/)campaign/recaps/",                     # recap della serata
     r"(^|/)appendice[_-][^/]+\.md$",              # appendici dei moduli
     r"TEASER",

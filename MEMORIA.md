@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-006, prima metà: le schede di indizi ed echi per PG cadono nel blocco della p… | Jfs ha scelto su card «Solo le schede per PG» (3/12): `PROSA_PURA` riceve il modello `homebrew/sessione-*/NN-(HINT\\|ECHI)-*.md`, 12 file su 15 che hanno HINT… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-151, cifre delle armate: Starsong +120, Dauth +300, Ghostlord +1.000, scenari… | Tre card di Jfs del 3/12 (ARMATE-SYNC vince). Derivati: Worst ~11.300 (5,1:1), Ottimale difensori 3.220 (2,1:1), Leggendario 3.820 (1,7:1), massimo condizional… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-153, l'ingresso al piano da `AGENTS.md`, `MEMORIA.md` e il CLAUDE.md dei thre… | La prova a freddo di R-127 non trovava il piano da nessuna delle tre porte (0 occorrenze di `piano_ripresa` in `AGENTS.md`). Ora le tre nominano il registro e… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-054 ondata 2, «Hook e collegamenti» nelle quattro pagine DM dell'Anello | Quattro sezioni solo DM con agganci e fonti, stato del gruppo dai log; 15 punti INFERRED dichiarati. Letta a freddo e dal custode del canone, rilievi applicati… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-03 | PIATTAFORMA-DI-SVILUPPO | shapely sale da testing a stable, e la riga di `converters/` nel §2 passa a sta… | Scelta di Jfs sulla card del 27/11. Misura del 29/11: 263 run di `main` dal 23/10 con il passo delle piante attivo, tutti allineati, nessun rosso del passo (i… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-144, la soglia del contatore dei token ha la sua fonte: Jfs, 70% della settim… | Jfs ha fissato il 3/12 le soglie: la settimana sotto il 70%, la finestra di 5 ore sotto il 75%, il resto della quota ad altri progetti. La soglia del verdetto… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-149, un solo job alla volta scrive nella issue «Stato del piano» | I job `lunedi` e `promozioni` hanno lo stesso gruppo `concurrency: piano-issue`, così `piano_issue.sh` li vede uno dopo l'altro e non crea due issue (le #584 e… |
-| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-150, il drago rosso dell'altare si chiama Abithriax | Il modulo (pag. 115) dice Abithriax; «Arbitrax» era il nome del file PCGen. Scheda rinominata, catalogo rigenerato, «Arbitrax» resta alias dichiarato e nei fil… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 297 voci, l'ultima MS-0297 del 2026-12-03 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 298 voci, l'ultima MS-0298 del 2026-12-03 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

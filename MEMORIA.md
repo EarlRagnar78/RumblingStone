@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-117, secondo lotto: la classifica delle uscite e il tetto di… | `misura_contesto.py --uscite` ordina gli script per caratteri di uscita nelle trascrizioni, contando solo i segmenti che li eseguono.… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-006, seconda metà: il cricchetto della prosa vede il sistema del file, anche… | Il file temporaneo di `conteggi` stava in una cartella di sistema e i rilevatori che leggono il percorso (il sistema di regole di… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-016, prova «parti da grep» per il confronto Serena di ADR-0160: una frase nel… | 40 run (5 ripetizioni × 4 compiti × 2 bracci, sonnet, senza Serena): totale -1,9%, IC95 -10,1%..+5,6%, 20/20 corretti per braccio; T4 +23,9% di mediana con la… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-154, `--stato` allineato a `--ordine`, con i pronti già su main esclusi | «Prossimi pronti» di `--stato` segue l'ordine di `--ordine`, salta i nodi… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-03 | PIATTAFORMA-DI-SVILUPPO | Prova A/B di Serena in Claude Code (ADR-0168, chiude il punto 2 di ADR-0160): t… | ✅ chiusa la prova; aperta la sola frase di istruzione, senza Serena, da provare con 5 ripetizioni |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-153, l'ingresso al piano da `AGENTS.md`, `MEMORIA.md` e il CLAUDE.md dei thre… | La prova a freddo di R-127 non trovava il piano da nessuna delle tre porte (0 occorrenze di `piano_ripresa` in `AGENTS.md`). Ora le tre nominano il registro e… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-054 ondata 2, «Hook e collegamenti» nelle quattro pagine DM dell'Anello | Quattro sezioni solo DM con agganci e fonti, stato del gruppo dai log; 15 punti INFERRED dichiarati. Letta a freddo e dal custode del canone, rilievi applicati… |
-| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-152, seguito: la sveglia legge le PR e propone «dai il via / riavvia» | Ingresso `--prs` (JSON di `list_prs`) e azione `via` con gesto merge o riavvia; `manca` per PR senza `session_id`, thread bloccato con PR verde e `list_prs` tr… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 306 voci, l'ultima MS-0306 del 2026-12-03 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 307 voci, l'ultima MS-0307 del 2026-12-03 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

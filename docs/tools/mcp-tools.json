@@ -3590,7 +3590,7 @@
       "name": "coerenza_campagna",
       "description": "«Lo stesso PNG ha due GS in due file dell'arco? Gli orologi di questo arco hanno 4, 6 o 8 segmenti e un presagio scritto? Questo master contraddice state.yaml sul giorno d'arrivo dell'orda o su chi porta l'ascia?»\n\nLotto 7c, coerenza. `fronti`: un file di fronti e orologi contro scripts/schemas/fronti_orologi.schema.json e le regole del mestiere (2-3 pericoli, presagi 1-3 o 3-5 scritti in un master, 1-3 domande, segmenti 4/6/8, riempiti <= totale, quando si riempie), e conta i campi che il master scrive contro quelli dedotti; con --state misura gli orologi dei villain di state.yaml. `fatti`: il rilevatore prudente di contraddizioni fra scene e archi (GS, pf, CA, TS, CD, classi, titolo, eta', anni DR, vivo/morto, portatore d'artefatto, giorno del March Clock), con file:riga di ogni valore. Con `fatti --state` (ADR-0125, canale testing) aggiunge le regole con l'atteso in campaign/state.yaml: S1 giorno d'arrivo dell'orda a Rethmar, S5 chi porta quale artefatto, S6 modifiche permanenti di un PG, S7 echi armati senza un file che li cita; ogni violazione dice regola, atteso, ha e file:riga, e \"chi sa cosa\" senza tempo esce fra i non verificabili. Misura, non cancello.",
       "use_case": "«Lo stesso PNG ha due GS in due file dell'arco? Gli orologi di questo arco hanno 4, 6 o 8 segmenti e un presagio scritto? Questo master contraddice state.yaml sul giorno d'arrivo dell'orda o su chi porta l'ascia?»",
-      "invocation": "python3 scripts/coerenza_campagna.py {fronti FILE.yaml... [--state] | fatti DIR... [--bestiario] [--tutti] [--state] | tutto --fronti F... --archi D... --out DIR}",
+      "invocation": "python3 scripts/coerenza_campagna.py {fronti FILE.yaml... [--state] | fatti DIR... [--bestiario] [--tutti] [--state] [--limite N] | tutto --fronti F... --archi D... --out DIR}",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3634,6 +3634,10 @@
           "json": {
             "type": "boolean",
             "description": "(fronti, fatti) Uscita machine-readable."
+          },
+          "limite": {
+            "type": "integer",
+            "description": "(fatti) Quante contraddizioni mostrare (default 10 in testo, nessun tetto con --json; 0 = tutte). Taglia solo i blocchi di dettaglio: intestazione coi conti, violazioni di --state e --tattiche, --check e codice d'uscita restano interi."
           }
         },
         "required": [
@@ -4767,7 +4771,7 @@
       "name": "memoria_custode",
       "description": "«Sto per togliere righe dalla memoria del progetto o per fare il merge di un thread: ogni riga tolta è archiviata da qualche parte, e che cosa sanno insieme memoria, file storico e coda di questo tema?»\n\nADR-0151: la memoria del progetto dei thread (MEMORY.md e note, cartella fuori dal repo) ha uno specchio e un custode. specchia scrive un'istantanea completa con MANIFEST.json (sha256) in /mnt/project-files/memoria-progetto-specchio/ quando il contenuto cambia, in modo atomico e con un lucchetto. verifica confronta la memoria con l'ultima istantanea: ogni riga tolta deve avere i suoi gettoni nel repo, nel file storico o in coda, e le sue parole sparite (al più 2) in una voce MS o di coda (almeno il 70%); esce 1 se no, o se MEMORY.md supera 16 KB, e se passa fa avanzare l'istantanea; tetto di 12 KB e forma della coda sono avvisi. archivia scrive in coda la voce con le righe tolte (rifiuta le righe con termini riservati o email, che restano nello specchio) e fallisce chiuso, uscita 1 senza toccare la coda, se RISERVATI.txt manca, è vuoto o non si legge; verifica lo dice fra gli avvisi, insieme ai link [[nome]] rotti fra le note (leciti, non cambiano l'uscita). cerca risponde da memoria del progetto, file storico e coda con il campo fonte, e per ogni nota trovata aggiunge le note collegate a un passo con [[nome]], in uscita e in entrata (fonte memoria-link; --senza-link le toglie). redigi copia la memoria con le righe riservate sostituite da un'impronta. --hook-merge (PreToolUse sul merge di gsamuele78/RumblingStone, da mcp__github__merge_pull_request o da Bash con gh pr merge o gh api -X PUT .../pulls/N/merge; ogni altro Bash esce 0 senza leggere niente) esce 2 se la verifica fallisce; --hook-scrittura (Write/Edit/MultiEdit dentro la memoria) avvisa senza bloccare (canale testing). Gli esiti degli hook vanno in .claude/.custode-memoria.jsonl.",
       "use_case": "«Sto per togliere righe dalla memoria del progetto o per fare il merge di un thread: ogni riga tolta è archiviata da qualche parte, e che cosa sanno insieme memoria, file storico e coda di questo tema?»",
-      "invocation": "python3 scripts/memoria_custode.py specchia | verifica [--json] | archivia [--thread TITOLO] | cerca PAROLE... [--tema T] [--senza-link] [--json] | redigi --uscita DIR | --hook-merge | --hook-scrittura | --hook-compattazione | --hook-dopo-compattazione | --riepilogo",
+      "invocation": "python3 scripts/memoria_custode.py specchia | verifica [--json] | archivia [--thread TITOLO] | cerca PAROLE... [--tema T] [--senza-link] [--limite N] [--json] | redigi --uscita DIR | --hook-merge | --hook-scrittura | --hook-compattazione | --hook-dopo-compattazione | --riepilogo",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4797,6 +4801,10 @@
           "json": {
             "type": "boolean",
             "description": "Uscita per un agente."
+          },
+          "limite": {
+            "type": "integer",
+            "description": "Con cerca: al più N voci per fonte (default 5 in testo, nessun tetto con --json; 0 = tutte). L'avviso «Mostrate X di Y» è in testa al testo, su stderr con --json; i conti per fonte restano veri."
           }
         },
         "required": [],
@@ -4992,9 +5000,9 @@
     },
     {
       "name": "misura_contesto",
-      "description": "«Quanti token prende un thread prima ancora di lavorare, e le skill del repo entrano due volte?»\n\nMisura il contesto di un thread di Claude Code dalla tabella di claude -p /context o da una trascrizione, e lo tiene sotto un tetto a cricchetto.",
+      "description": "«Quanti token prende un thread prima ancora di lavorare, e le skill del repo entrano due volte?»\n\nMisura il contesto di un thread di Claude Code dalla tabella di claude -p /context o da una trascrizione, e lo tiene sotto un tetto a cricchetto; con --uscite classifica gli script per caratteri di uscita entrati nel contesto (limite inferiore: Claude Code tronca Bash; conta solo gli script eseguiti, in catena va al primo; avvisa se taglia o scarta righe).",
       "use_case": "«Quanti token prende un thread prima ancora di lavorare, e le skill del repo entrano due volte?»",
-      "invocation": "python3 scripts/misura_contesto.py (--avvio | --da-file F | --trascrizione F.jsonl | --ultima) [--json] [--check] [--aggiorna-tetto [--forza]]",
+      "invocation": "python3 scripts/misura_contesto.py (--avvio | --da-file F | --trascrizione F.jsonl | --ultima | --uscite [DIR|F.jsonl] [--limite N]) [--json] [--check] [--aggiorna-tetto [--forza]]",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5013,6 +5021,14 @@
           "ultima": {
             "type": "boolean",
             "description": "La trascrizione più recente in ~/.claude/projects."
+          },
+          "uscite": {
+            "type": "string",
+            "description": "Classifica degli script per caratteri di uscita (tool_result) nelle trascrizioni; senza argomento ~/.claude/projects ricorsivo, o una cartella o un .jsonl."
+          },
+          "limite": {
+            "type": "integer",
+            "description": "Con --uscite: al più N script (default 10 in testo, tutti con --json; 0 = tutti). Se taglia, l'avviso «Mostrati N di M script» è in testa e in coda al testo e su stderr con --json."
           },
           "cartella": {
             "type": "string",

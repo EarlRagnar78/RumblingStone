@@ -1265,14 +1265,23 @@ def testo_fronti(esiti: list[dict], state: list[dict] | None) -> str:
     return "\n".join(out)
 
 
-def testo_fatti(r: dict) -> str:
-    out = [f"== Fatti: {len(r['file_letti'])} file d'arco, {len(r['bestiario_letti'])} del Bestiario, "
+LIMITE_FATTI = 10
+"""Quanti blocchi di contraddizione stampa `fatti` in testo (0 = tutti); il JSON non si taglia da solo."""
+
+
+def testo_fatti(r: dict, limite: int = 0) -> str:
+    """`limite` taglia i blocchi di dettaglio, mai l'intestazione coi conti."""
+    tutte = r["contraddizioni"]
+    mostrate = tutte[:limite] if limite > 0 else tutte
+    out = ([f"Mostrate {len(mostrate)} di {len(tutte)} contraddizioni: --limite 0 per tutte"]
+           if len(mostrate) < len(tutte) else [])
+    out += [f"== Fatti: {len(r['file_letti'])} file d'arco, {len(r['bestiario_letti'])} del Bestiario, "
            f"{r['entita']} entità, {r['attributi_estratti']} occorrenze, "
            f"{len(r['contraddizioni'])} contraddizioni candidate",
            f"   occorrenze per attributo: {r['occorrenze_per_attributo']}",
            f"   attributi letti in 2+ posti (confrontati): {r['confrontati_per_attributo']}",
            f"   contraddizioni per attributo: {r['per_attributo']}"]
-    for c in r["contraddizioni"]:
+    for c in mostrate:
         out.append(f"-- {c['id']} {c['entita']} · {c['attributo']}")
         for v in c["valori"]:
             o = v["occorrenze"][0]
@@ -1321,6 +1330,9 @@ def main(argv: list[str] | None = None) -> int:
                         "maiuscole) che le «Tattiche» di una scheda del Bestiario nominano e la "
                         "scheda non ha. Misura in sola lettura (ADR-0125)")
     b.add_argument("--json", action="store_true")
+    b.add_argument("--limite", type=int, metavar="N",
+                   help=f"quante contraddizioni mostrare (default {LIMITE_FATTI} in testo, "
+                        "nessun tetto con --json; 0 = tutte). Non cambia il codice d'uscita né --check")
     b.add_argument("--check", type=Path, metavar="RESIDUI",
                    help="cancello: exit 1 se c'è una contraddizione che RESIDUI non "
                         "dichiara, o un residuo che non c'è più")
@@ -1353,15 +1365,24 @@ def main(argv: list[str] | None = None) -> int:
         return 1 if any(e["violazioni"] for e in esiti) else 0
 
     if args.cmd == "fatti":
+        if args.limite is not None and args.limite < 0:
+            print(f"✗ --limite deve essere 0 o più (hai scritto {args.limite})", file=sys.stderr)
+            return 2
         r = rileva_contraddizioni(args.archi, args.bestiario, args.tutti)
         if args.state:
             r["storia"] = verifica_storia(file_degli_archi(args.archi, args.tutti), ancore_state())
         if args.tattiche:
             r["tattiche"] = verifica_tattiche(schede_con_tattiche())
+        limite = args.limite if args.limite is not None else (0 if args.json else LIMITE_FATTI)
         if args.json:
-            print(json.dumps(r, ensure_ascii=False, indent=2))
+            visibile = {**r, "contraddizioni_totali": len(r["contraddizioni"])}
+            if 0 < limite < len(r["contraddizioni"]):
+                visibile["contraddizioni"] = r["contraddizioni"][:limite]
+                print(f"Mostrate {limite} di {len(r['contraddizioni'])} contraddizioni: "
+                      "--limite 0 per tutte", file=sys.stderr)
+            print(json.dumps(visibile, ensure_ascii=False, indent=2))
         else:
-            print(testo_fatti(r) + ("\n" + testo_storia(r["storia"]) if args.state else "")
+            print(testo_fatti(r, limite) + ("\n" + testo_storia(r["storia"]) if args.state else "")
                   + ("\n" + testo_tattiche(r["tattiche"]) if args.tattiche else ""))
         return controlla_residui(r, args.check) if args.check else 0
 

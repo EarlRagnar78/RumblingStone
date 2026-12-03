@@ -611,6 +611,23 @@ def cerca(memoria_dir: "Path | None", coda: "Path | None", radice: Path,
     return {"parole": chiavi, "tema": tema, "per_fonte": dove, "risultati": risultati}
 
 
+LIMITE_CERCA = 5
+"""Quante voci per fonte mostra `cerca` in testo (0 = tutte). Il JSON non si taglia da solo."""
+
+
+def taglia_cerca(r: dict, limite: int) -> "tuple[dict, int]":
+    """Al più `limite` voci per fonte, nell'ordine; i conti (`per_fonte`) restano veri."""
+    if limite <= 0:
+        return r, len(r["risultati"])
+    viste: "dict[str, int]" = {}
+    tenute = []
+    for x in r["risultati"]:
+        viste[x["fonte"]] = viste.get(x["fonte"], 0) + 1
+        if viste[x["fonte"]] <= limite:
+            tenute.append(x)
+    return {**r, "risultati": tenute, "risultati_totali": len(r["risultati"])}, len(r["risultati"])
+
+
 def stampa_cerca(r: dict) -> None:
     for x in r["risultati"]:
         if x["fonte"] == "memoria":
@@ -1020,6 +1037,9 @@ def main(argv: "list[str] | None" = None) -> int:
     ap.add_argument("--senza-link", action="store_true", help="Con cerca: non aggiungere le note "
                     "collegate a un passo con [[nome]] (fonte memoria-link).")
     ap.add_argument("--json", action="store_true", help="Uscita per un agente.")
+    ap.add_argument("--limite", type=int, metavar="N",
+                    help=f"Con cerca: al più N voci per fonte (default {LIMITE_CERCA} in testo, "
+                         "nessun tetto con --json; 0 = tutte).")
     ap.add_argument("--thread", default=THREAD_PREDEFINITO,
                     help=f"Con archivia: il titolo del thread, cioè il file di coda "
                          f"(predefinito «{THREAD_PREDEFINITO}»).")
@@ -1065,8 +1085,23 @@ def main(argv: "list[str] | None" = None) -> int:
         if not a.parole and not a.tema:
             print("cerca vuole almeno una parola o --tema", file=sys.stderr)
             return 2
+        if a.limite is not None and a.limite < 0:
+            print(f"--limite deve essere 0 o più (hai scritto {a.limite})", file=sys.stderr)
+            return 2
         r = cerca(mem, a.coda, a.radice, a.parole, a.tema, link=not a.senza_link)
-        print(json.dumps(r, ensure_ascii=False, indent=1)) if a.json else stampa_cerca(r)
+        limite = a.limite if a.limite is not None else (0 if a.json else LIMITE_CERCA)
+        r, totale = taglia_cerca(r, limite)
+        mostrate = len(r["risultati"])
+        avviso = (f"Mostrate {mostrate} di {totale} voci (al più {limite} per fonte): "
+                  "--limite 0 per tutte") if mostrate < totale else None
+        if a.json:
+            print(json.dumps(r, ensure_ascii=False, indent=1))
+            if avviso:
+                print(avviso, file=sys.stderr)
+        else:
+            if avviso:
+                print(avviso)
+            stampa_cerca(r)
         return 0
     if mem is None or not mem.is_dir():
         print(f"cartella della memoria del progetto assente: {mem} (--memoria o "

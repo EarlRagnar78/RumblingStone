@@ -576,5 +576,92 @@ class TestResidui(unittest.TestCase):
         self.assertEqual(cc.controlla_residui(self.R, p), 1)
 
 
+def _fatti_finti(n: int) -> dict:
+    return {
+        "file_letti": ["a.md"], "bestiario_letti": [], "entita": n, "attributi_estratti": 2 * n,
+        "occorrenze_per_attributo": {"GS": 2 * n}, "confrontati_per_attributo": {"GS": n},
+        "per_attributo": {"GS": n},
+        "contraddizioni": [{"id": f"C{i:03d}", "entita": f"Orog{i}", "chiave": f"orog{i}", "attributo": "GS",
+                            "valori": [{"valore": "8", "n": 1, "occorrenze": [{"file": "a.md", "riga": 1}]},
+                                       {"valore": "9", "n": 1, "occorrenze": [{"file": "b.md", "riga": 2}]}]}
+                           for i in range(1, n + 1)],
+    }
+
+
+class TestLimiteFatti(unittest.TestCase):
+    """Il tetto taglia i blocchi delle contraddizioni, mai l'intestazione coi conti."""
+
+    def lancia(self, *argv: str, n: int = 14):
+        import contextlib
+        import io
+        out, err = io.StringIO(), io.StringIO()
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        orig = cc.rileva_contraddizioni
+        cc.rileva_contraddizioni = lambda *a, **k: _fatti_finti(n)
+        try:
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                rc = cc.main(["fatti", d.name, *argv])
+        finally:
+            cc.rileva_contraddizioni = orig
+        return rc, out.getvalue(), err.getvalue()
+
+    def test_testo_taglia_e_avvisa_in_testa(self):
+        rc, out, _ = self.lancia()
+        righe = out.splitlines()
+        self.assertEqual(rc, 0)
+        self.assertEqual(righe[0], f"Mostrate {cc.LIMITE_FATTI} di 14 contraddizioni: --limite 0 per tutte")
+        self.assertEqual(sum(r.startswith("-- C") for r in righe), cc.LIMITE_FATTI)
+        self.assertIn("14 contraddizioni candidate", out, "l'intestazione coi conti resta")
+
+    def test_limite_zero_e_sotto_il_tetto_non_avvisano(self):
+        self.assertNotIn("Mostrate", self.lancia("--limite", "0")[1])
+        self.assertEqual(self.lancia("--limite", "0")[1].count("-- C"), 14)
+        self.assertNotIn("Mostrate", self.lancia(n=3)[1])
+
+    def test_json_default_intero_e_con_limite_valido_con_avviso_su_stderr(self):
+        import json
+        self.assertEqual(len(json.loads(self.lancia("--json")[1])["contraddizioni"]), 14)
+        rc, out, err = self.lancia("--json", "--limite", "4")
+        dati = json.loads(out)
+        self.assertEqual(len(dati["contraddizioni"]), 4)
+        self.assertEqual(dati["contraddizioni_totali"], 14)
+        self.assertIn("Mostrate 4 di 14", err)
+
+    def test_check_vede_tutte_anche_se_il_testo_e_tagliato(self):
+        import json
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        residui = Path(d.name) / "r.json"
+        residui.write_text(json.dumps({"residui": []}), encoding="utf-8")
+        rc, out, _ = self.lancia("--check", str(residui), "--limite", "2")
+        self.assertEqual(rc, 1)
+        self.assertEqual(out.count("✗ contraddizione nuova"), 14, "gli errori non si tagliano")
+
+    def test_limite_negativo_esce_2(self):
+        self.assertEqual(self.lancia("--limite", "-1")[0], 2)
+
+    def test_limite_negativo_esce_prima_di_ogni_verifica(self):
+        orig = cc.verifica_storia
+        cc.verifica_storia = lambda *a, **k: self.fail("verifica_storia non doveva partire")
+        try:
+            self.assertEqual(self.lancia("--state", "--limite", "-1")[0], 2)
+        finally:
+            cc.verifica_storia = orig
+
+    def test_json_ha_sempre_contraddizioni_totali(self):
+        import json
+        for argv in (["--json"], ["--json", "--limite", "0"], ["--json", "--limite", "50"],
+                     ["--json", "--limite", "4"]):
+            dati = json.loads(self.lancia(*argv)[1])
+            self.assertEqual(dati["contraddizioni_totali"], 14, argv)
+
+    def test_tutto_resta_invariato(self):
+        r = _fatti_finti(14)
+        self.assertEqual(cc.testo_fatti(r, 0), cc.testo_fatti(r))
+        self.assertNotIn("Mostrate", cc.testo_fatti(r, 0))
+        self.assertEqual(cc.testo_fatti(r, 0).count("-- C"), 14)
+
+
 if __name__ == "__main__":
     unittest.main()

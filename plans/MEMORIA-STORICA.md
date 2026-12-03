@@ -3508,3 +3508,16 @@ repo scritto con altre parole.
 - **Origine:** secondo P2 trovato da Codex sulla #510, riga 44-50 di `scripts/cricchetto_prosa.py`
 - **Testo:** `conteggi(rel, testo)` scriveva il testo in una cartella temporanea fuori dal repo. I rilevatori di `punteggio_mqm.RILEVATORI` leggono il percorso, e `validate_prosa.controlla_caratteristiche` usa `sistema_di(rel)` solo se la radice del repo è fra i genitori del file: per il Drappo di Tarsilia (PF1e) le abilità come «Percezione» venivano contate contro il 3.5, e il cricchetto poteva dare un falso rosso o un falso verde. Ora il file temporaneo sta nella cartella di `rel`, con prefisso `.cricchetto-`, e si toglie in ogni caso; se la cartella non esiste (file nuovo in cartella nuova) resta la cartella temporanea. Misura: `test_il_contesto_pf1e_arriva_al_rilevatore` rosso prima (0 contro 1), verde dopo.
 - **Questioni aperte:** nessuna per R-006.
+
+### MS-0307 · 2026-12-03 · R-117, secondo lotto: la classifica delle uscite e due tetti in più
+
+- **Data:** 2026-12-03
+- **PR:** #625
+- **ADR:** ADR-0127
+- **Nodo:** R-117
+- **Temi:** uscita tetto limite token contesto thread misura_contesto memoria_custode coerenza_campagna trascrizioni
+- **Origine:** il primo lotto (MS-0300, PR #617) lasciava aperto quali altri script pesassero sul contesto; la chiusura di R-117 chiede che l'elenco venga da `misura_contesto.py`, non a occhio.
+- **Testo:** `misura_contesto.py --uscite` legge le trascrizioni locali e ordina gli script per caratteri di uscita. Attribuisce l'uscita solo ai segmenti di comando che eseguono lo script, ha la colonna `in_catena`, avvisa se una trascrizione è tagliata e conta i file e le righe scartati. `memoria_custode.py cerca` in testo mostra 5 risultati per fonte; `--json` resta intero, perché l'agente `custode-memoria` lo legge. `coerenza_campagna.py fatti` mostra 10 blocchi e mette sempre `contraddizioni_totali` nel JSON. Codici d'uscita invariati; `--limite` negativo esce 2. `sveglia_coordinatore` e `contatore_token` restano fuori di proposito: la loro uscita la consuma il coordinatore.
+- **Verifica:** 438 trascrizioni locali di questa sandbox. Prima della correzione dell'attribuzione la classifica era sovrastimata: `sveglia_coordinatore` 266.000 caratteri, tutti da `cat` del sorgente (ora fuori dai primi quindici), `verifica_px` da 162.000 a 58.000. Primi dieci corretti: `memoria_custode` 195.898, `fase1` 151.005, `coerenza_campagna` 123.482, `validate_docs` 77.002, `memoria_storica` 76.897, `sincronia_giocato` 66.695, `misura_craft` 60.571, `verifica_px` 58.150, `tools_manifest` 43.796, `gate_locale` 33.169. `memoria_custode cerca tetto` 14.069 → 3.344 caratteri; `coerenza_campagna fatti` 10.990 → 4.683. 153 test passati nei tre file di test; `tools_manifest.py --check` verde.
+- **Decisioni:** il tetto riguarda l'uscita in testo; dove un agente legge il JSON, il JSON resta intero. Nessun ADR nuovo: l'aggiornamento resta nell'ADR-0127.
+- **Questioni aperte:** lo split dei comandi è testuale e non un parser di shell; `xargs`, `find -exec` e `-m` non sono riconosciuti; una catena è attribuita intera al primo script. La misura viene da una sola sandbox, non da trascrizioni di tavolo. Senza tetto restano `fase1`, `validate_docs`, `sincronia_giocato` e `misura_craft` (lotto 3); R-117 resta `[ ]`. Il primo lotto è MS-0300 (PR #617, su main).

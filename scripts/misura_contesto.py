@@ -17,6 +17,12 @@ Uso:
   python3 scripts/misura_contesto.py --avvio [--cartella DIR]   # lancia claude -p /context
   python3 scripts/misura_contesto.py --da-file context.txt      # la stessa tabella, salvata
   python3 scripts/misura_contesto.py --trascrizione F.jsonl | --ultima
+  python3 scripts/misura_contesto.py --uscite [DIR|F.jsonl] [--limite N]
+      # classifica degli script per caratteri messi nel contesto (default: ~/.claude/projects).
+      # Attribuisce solo gli script ESEGUITI (python3/bash/diretto, dopo cd, VAR=, timeout);
+      # in una catena l'uscita è di tutta la catena e va al primo script («in_catena»).
+      # Testo: tetto 10 con avviso «Mostrati N di M» in testa e in coda; --json: tutti.
+      # JSON: avvertenza, file_letti, file_scartati, righe_scartate, script_totali, mostrati, uscite.
   ... --json                 uscita per le macchine
   ... --check                esce 1 oltre il tetto (+5%) o con skill doppie
   ... --aggiorna-tetto       abbassa il tetto; lo alza solo con --forza
@@ -30,6 +36,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -172,6 +179,168 @@ def leggi_trascrizione(percorso: Path) -> dict:
     }
 
 
+AVVERTENZA_USCITE = ("Claude Code tronca già l'uscita di Bash nel contesto: il massimo misurato "
+                     "è un limite inferiore della stampa vera. Uno script è attribuito solo se il "
+                     "comando lo esegue (python3/bash/diretto), non se lo nomina. In una catena "
+                     "(a && b, a; b, a | b) l'uscita è di tutta la catena e va al primo script "
+                     "eseguito: «in_catena» conta quelle chiamate.")
+LIMITE_USCITE = 10
+_SCRIPT_PERCORSO = re.compile(r"(?:^|/)scripts/([A-Za-z0-9_]+)\.py$")
+_SEPARATORI = re.compile(r"&&|\|\||;|\||\n")
+_INTERPRETI = re.compile(r"python(?:3(?:\.\d+)?)?|bash|sh")
+_ASSEGNAZIONE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*=")
+_PREFISSO_MCP = "mcp__rumblingstone-tools__"
+
+
+def trascrizioni_sotto(base: Path) -> list[Path]:
+    """Tutte le .jsonl sotto `base`, sottoagenti compresi."""
+    return sorted(p for p in base.rglob("*.jsonl") if p.is_file())
+
+
+def _parole(segmento: str) -> list[str]:
+    segmento = segmento.strip().lstrip("({ ").rstrip(") }")
+    try:
+        return shlex.split(segmento)
+    except ValueError:
+        return segmento.split()
+
+
+def _script_eseguito(segmento: str) -> str | None:
+    """Il nome dello script che il segmento ESEGUE, o None (lo legge, lo nomina soltanto)."""
+    t = _parole(segmento)
+    while t:
+        if t[0] == "cd" or _ASSEGNAZIONE.match(t[0]) or t[0] in ("env", "time"):
+            # `cd X` consuma un argomento; assegnazioni e prefissi nessuno
+            t = t[2:] if t[0] == "cd" else t[1:]
+        elif t[0] == "timeout":
+            t = t[1:]
+            while t and t[0].startswith("-"):
+                t = t[1:]
+            t = t[1:]  # la durata
+        else:
+            break
+    if not t:
+        return None
+    if _INTERPRETI.fullmatch(Path(t[0]).name):
+        t = t[1:]
+        while t and t[0].startswith("-"):
+            if t[0] in ("-m", "-c"):
+                return None
+            t = t[1:]
+        t = t[:1]
+        return (m.group(1) if (m := _SCRIPT_PERCORSO.search(t[0])) else None) if t else None
+    m = _SCRIPT_PERCORSO.search(t[0])
+    return m.group(1) if m else None
+
+
+def script_eseguiti(comando: str) -> list[str]:
+    """Gli script eseguiti da un comando Bash, nell'ordine, segmento per segmento."""
+    eseguiti = [_script_eseguito(seg) for seg in _SEPARATORI.split(comando)]
+    return [n for n in eseguiti if n]
+
+
+def _script_di(blocco: dict) -> tuple[str | None, bool]:
+    """(script a cui va l'uscita, la chiamata è una catena di più script)."""
+    nome = blocco.get("name") or ""
+    if nome.startswith(_PREFISSO_MCP):
+        return nome[len(_PREFISSO_MCP):], False
+    if nome == "Bash":
+        eseguiti = script_eseguiti((blocco.get("input") or {}).get("command") or "")
+        # fase1 è il preambolo di ogni modifica: conta solo se è da sola.
+        altri = [n for n in eseguiti if n != "fase1"]
+        if altri:
+            return altri[0], len(altri) > 1
+        if eseguiti:
+            return "fase1", len(eseguiti) > 1
+    return None, False
+
+
+def _lunghezza(contenuto) -> int:
+    if isinstance(contenuto, str):
+        return len(contenuto)
+    if isinstance(contenuto, list):
+        return sum(len(b.get("text", "")) if isinstance(b, dict) else len(str(b)) for b in contenuto)
+    return 0
+
+
+def leggi_uscite(percorsi: list[Path], stato: dict | None = None) -> list[dict]:
+    """Per script: caratteri totali, chiamate, in_catena, media, massimo, ~token; dal più pesante.
+
+    `stato`, se dato, si riempie con `file_letti`, `file_scartati` (illeggibili) e
+    `righe_scartate` (JSON non valido o non un oggetto, fra le righe di strumenti).
+    """
+    stato = stato if stato is not None else {}
+    stato.update(file_letti=0, file_scartati=0, righe_scartate=0)
+    script_di: dict[str, tuple[str, bool]] = {}
+    lunghezze: dict[str, int] = {}
+    for percorso in percorsi:
+        try:
+            with percorso.open(encoding="utf-8", errors="replace") as f:
+                for riga in f:
+                    if '"tool_' not in riga:
+                        continue
+                    try:
+                        d = json.loads(riga)
+                    except json.JSONDecodeError:
+                        d = None
+                    if not isinstance(d, dict):
+                        stato["righe_scartate"] += 1
+                        continue
+                    msg = d.get("message")
+                    blocchi = msg.get("content") if isinstance(msg, dict) else None
+                    if not isinstance(blocchi, list):
+                        continue
+                    for b in blocchi:
+                        if not isinstance(b, dict):
+                            continue
+                        if b.get("type") == "tool_use":
+                            nome, catena = _script_di(b)
+                            if nome and b.get("id"):
+                                script_di[b["id"]] = (nome, catena)
+                        elif b.get("type") == "tool_result" and b.get("tool_use_id"):
+                            lunghezze[b["tool_use_id"]] = _lunghezza(b.get("content"))
+        except OSError:
+            stato["file_scartati"] += 1
+            continue
+        stato["file_letti"] += 1
+    per_script: dict[str, list[tuple[int, bool]]] = {}
+    for uid, (nome, catena) in script_di.items():
+        if uid in lunghezze:
+            per_script.setdefault(nome, []).append((lunghezze[uid], catena))
+    righe = []
+    for n, voci in per_script.items():
+        v = [x[0] for x in voci]
+        righe.append({"script": n, "caratteri": sum(v), "chiamate": len(v),
+                      "in_catena": sum(1 for x in voci if x[1]), "media": round(sum(v) / len(v)),
+                      "massimo": max(v), "token": round(sum(v) / 4)})
+    return sorted(righe, key=lambda r: (-r["caratteri"], r["script"]))
+
+
+def avviso_taglio(mostrati: int, totale: int) -> str | None:
+    return f"Mostrati {mostrati} di {totale} script (--limite 0 per tutti)" if mostrati < totale else None
+
+
+def riga_scarti(stato: dict) -> str:
+    return (f"Letti {stato['file_letti']} file; scartati {stato['file_scartati']} file illeggibili "
+            f"e {stato['righe_scartate']} righe scartate (JSON non valido)")
+
+
+def stampa_uscite(righe: list[dict], totale: int | None = None, stato: dict | None = None) -> None:
+    totale = len(righe) if totale is None else totale
+    avviso = avviso_taglio(len(righe), totale)
+    print(f"Avvertenza: {AVVERTENZA_USCITE}")
+    if stato:
+        print(riga_scarti(stato))
+    if avviso:
+        print(avviso)
+    print(f"{'script':<28}{'caratteri':>11}{'chiamate':>10}{'in_catena':>11}{'media':>9}{'massimo':>10}{'~token':>9}")
+    for r in righe:
+        print(f"{r['script']:<28}{r['caratteri']:>11}{r['chiamate']:>10}{r['in_catena']:>11}{r['media']:>9}"
+              f"{r['massimo']:>10}{r['token']:>9}")
+    if avviso:
+        print(avviso)
+
+
 def ultima_trascrizione(casa: Path | None = None) -> Path | None:
     base = (casa or Path.home()) / ".claude" / "projects"
     file = [p for p in base.glob("*/*.jsonl") if p.is_file()]
@@ -256,6 +425,13 @@ def main(argv: list[str] | None = None) -> int:
     fonte.add_argument("--da-file", type=Path, help="tabella di /context già salvata")
     fonte.add_argument("--trascrizione", type=Path, help="trascrizione .jsonl")
     fonte.add_argument("--ultima", action="store_true", help="la trascrizione più recente")
+    fonte.add_argument("--uscite", nargs="?", const="", metavar="DIR|F.jsonl",
+                       help="classifica degli script per caratteri di uscita; senza argomento "
+                            "legge ~/.claude/projects (ricorsivo)")
+    ap.add_argument("--limite", type=int, default=None, metavar="N",
+                    help=f"con --uscite: quanti script (testo: default {LIMITE_USCITE}; --json: "
+                         "default tutti; 0 = tutti). Se taglia, l'avviso «Mostrati N di M» sta in testa e in "
+                         "coda al testo e su stderr con --json")
     ap.add_argument("--cartella", type=Path, help="dove parte claude (default: cartella dei thread o repo)")
     ap.add_argument("--json", action="store_true", help="uscita per le macchine")
     ap.add_argument("--check", action="store_true", help="esce 1 oltre il tetto o con skill doppie")
@@ -263,6 +439,28 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--forza", action="store_true", help="con --aggiorna-tetto, permette di alzarlo")
     ap.add_argument("--tetto", type=Path, default=TETTO, help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
+
+    if a.limite is not None and a.limite < 0:
+        print(f"misura_contesto: --limite deve essere 0 o più (hai scritto {a.limite})", file=sys.stderr)
+        return 2
+    if a.uscite is not None:
+        base = Path(a.uscite) if a.uscite else Path.home() / ".claude" / "projects"
+        file = [base] if base.is_file() else trascrizioni_sotto(base)
+        if not file:
+            print(f"misura_contesto: nessuna trascrizione sotto {base}", file=sys.stderr)
+            return 2
+        stato: dict = {}
+        tutte = leggi_uscite(file, stato)
+        limite = a.limite if a.limite is not None else (0 if a.json else LIMITE_USCITE)
+        righe = tutte[:limite] if limite > 0 else tutte
+        if a.json:
+            print(json.dumps({"avvertenza": AVVERTENZA_USCITE, **stato, "script_totali": len(tutte),
+                              "mostrati": len(righe), "uscite": righe}, indent=2, ensure_ascii=False))
+            if avviso_taglio(len(righe), len(tutte)):
+                print(avviso_taglio(len(righe), len(tutte)), file=sys.stderr)
+        else:
+            stampa_uscite(righe, len(tutte), stato)
+        return 0
 
     try:
         if a.avvio:

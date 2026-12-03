@@ -659,5 +659,59 @@ class TestHookCompattazione(Base):
         self.assertIn("--hook-dopo-compattazione", avvio[0]["hooks"][0]["command"])
 
 
+class TestCercaLimite(Base):
+    """Il tetto di `cerca` taglia i dettagli per fonte, mai i conti; il JSON non si taglia da solo."""
+
+    def setUp(self):
+        super().setUp()
+        righe = "".join(f"- riga lampone numero {i}\n" for i in range(12))
+        (self.mem / "MEMORY.md").write_text(MEMORY + righe, encoding="utf-8")
+
+    def test_testo_ha_un_tetto_per_fonte_e_lo_dice_in_testa(self):
+        codice, out, err = self.gira("cerca", "lampone", "--senza-link")
+        self.assertEqual(codice, 0)
+        righe = out.splitlines()
+        self.assertEqual(sum(r.startswith("[memoria]") for r in righe), cu.LIMITE_CERCA)
+        self.assertTrue(righe[0].startswith(f"Mostrate {cu.LIMITE_CERCA} di 12"), righe[0])
+        self.assertIn("--limite 0 per tutte", righe[0])
+
+    def test_limite_zero_le_mostra_tutte_senza_avviso(self):
+        out = self.gira("cerca", "lampone", "--senza-link", "--limite", "0")[1]
+        self.assertEqual(sum(r.startswith("[memoria]") for r in out.splitlines()), 12)
+        self.assertNotIn("Mostrate", out)
+
+    def test_limite_esplicito_e_i_conti_restano(self):
+        out = self.gira("cerca", "lampone", "--senza-link", "--limite", "2")[1]
+        self.assertEqual(sum(r.startswith("[memoria]") for r in out.splitlines()), 2)
+        self.assertIn("Mostrate 2 di 12", out)
+        self.assertIn("○ coda: nessun risultato", out)
+
+    def test_sotto_il_tetto_nessun_avviso(self):
+        out = self.gira("cerca", "cisterna")[1]
+        self.assertNotIn("Mostrate", out)
+
+    def test_json_senza_limite_non_si_taglia(self):
+        out = json.loads(self.gira("cerca", "lampone", "--senza-link", "--json")[1])
+        self.assertEqual(len(out["risultati"]), 12)
+        self.assertEqual(out["per_fonte"]["memoria"], 12)
+
+    def test_json_con_limite_resta_valido_e_avvisa_su_stderr(self):
+        codice, out, err = self.gira("cerca", "lampone", "--senza-link", "--json", "--limite", "3")
+        dati = json.loads(out)
+        self.assertEqual(codice, 0)
+        self.assertEqual(len(dati["risultati"]), 3)
+        self.assertEqual(dati["per_fonte"]["memoria"], 12, "i conti sono quelli veri")
+        self.assertEqual(dati["risultati_totali"], 12)
+        self.assertIn("Mostrate 3 di 12", err)
+
+    def test_limite_negativo_esce_2(self):
+        self.assertEqual(self.gira("cerca", "lampone", "--limite", "-1")[0], 2)
+
+    def test_verifica_non_cambia(self):
+        self.scrivi_riservati()
+        self.gira("specchia")
+        self.assertEqual(self.gira("verifica")[0], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

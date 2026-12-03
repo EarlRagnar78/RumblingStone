@@ -95,7 +95,7 @@ NOTE PER IL DM (non per i giocatori; non compaiono nel PDF)
 6. Passo di Brace (+3 m) e movimento veloce del monaco sono bonus di potenziamento alla velocità: non si sommano, vale il più alto (SRD, Monk, «Fast Movement»; Basics, bonus dello stesso tipo).
 7. +10 a Saltare: nelle schede HTML (r.762 e r.918 della Completa); aggiunto al .md il 2026-12-01. Vale solo nel salto normale.
 8. Altezza del colpo: 3 m da Medio, 4,5 m da Grande, regola della casa presa dalla scheda; è quanto arriva in alto il braccio armato, non la portata SRD (Reach). Vale anche nel Fiammeggiante. Altezze misurate dal punto di partenza.
-9. Nome del potere: «Salto Fiammeggiante», unificato il 2026-12-01 nelle schede 04, 05 e 06 (.md e .html). Restano «Salto Infuocato» nel file 01, Versione 1 superata, e le copie deprecate della 05 («Final», «copy 2»).
+9. Nome del potere: «Salto Fiammeggiante», unificato il 2026-12-01 nelle schede 04, 05 e 06 (.md e .html). Restano «Salto Infuocato» nel file 01, Versione 1 superata, e le copie della 05 («Final», «copy 2»), archiviate il 2026-12-03 in `_ARCHIVIO/duplicati-05-2026-12-03/`.
 10. Il Fiammeggiante non ha tetto di distanza: ignora le regole normali di Saltare. Il PDF del giocatore è la verità; questo foglio lo spiega (Jfs, 11:21Z).
 -->
 

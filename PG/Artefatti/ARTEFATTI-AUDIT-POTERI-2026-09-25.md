@@ -251,7 +251,7 @@ difetto, un talento bonus, anello non rimovibile 30 giorni). Nessuna delle due
 | `01_Bracieri_Gemelli_di_Moradin.md` | master di struttura e parte DM (il Dono sta qui) |
 | `02_`, `03_` | scene dei due risvegli, giocate |
 | `04_…Fuoco` | superata dallo stadio Terra |
-| `05_…Final.html`, `05_…copy 2.html` | copie deprecate |
+| `05_…Final.html`, `05_…copy 2.html` | copie deprecate, poi archiviate il 2026-12-03 in `Tordek/_ARCHIVIO/duplicati-05-2026-12-03/` |
 | `00_Cintura_della_Devastazione.md` | master della Cintura |
 
 | Voce | Fonti | Vince |

@@ -4771,8 +4771,8 @@
       "path": "scripts/contatore_token.py",
       "category": "G-orchestration-governance",
       "language": "python",
-      "invocation": "python3 scripts/contatore_token.py (registra FILE... | stato | verdetto N | calibra [--scrivi]) [--registro R] [--ora ISO] [--config F] [--json] | --installa DIR | --check-copia FILE",
-      "summary": "Tiene un registro delle istantanee di get_session, somma token e costo della settimana su tutti i thread e dice al coordinatore se può avviare da 2 a 4 thread insieme (euristica sul costo equivalente API).",
+      "invocation": "python3 scripts/contatore_token.py (registra FILE... | finestre FILE... | sonda [--comando CMD] | stato | verdetto N | gradino | calibra [--scrivi]) [--registro R] [--ora ISO] [--config F] [--json] | --installa DIR | --check-copia FILE",
+      "summary": "Tiene un registro delle istantanee di get_session e delle finestre d'uso misurate (rate_limit_event di claude -p), e dice al coordinatore quanti thread avviare (settimana < 0,70, cinque ore < 0,75) e a che gradino di pausa si è.",
       "use_case": "«Posso avviare altri thread adesso, o la settimana e la finestra di 5 ore sono troppo avanti?»",
       "stability": "beta",
       "stdlib_only": true,
@@ -4813,6 +4813,42 @@
           "choices": null,
           "repeatable": false,
           "desc": "Propone il budget dalla spesa della settimana del primo limite settimanale registrato."
+        },
+        {
+          "name": "finestre",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Registra la lettura delle finestre (utilization di settimana e cinque ore) da stream-json di claude -p o da get_session."
+        },
+        {
+          "name": "sonda",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Lancia claude -p con modello piccolo, legge il rate_limit_event e registra le finestre; uscita 2 se claude manca o non risponde."
+        },
+        {
+          "name": "gradino",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Gradino di pausa dalla lettura valida: 0, a (sopra soglia), b (soglia + 0,05, send_later), c (cinque ore >= 0,90, interrupt_session)."
+        },
+        {
+          "name": "--comando",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Con sonda, il comando al posto di quello in configurazione."
         },
         {
           "name": "--registro",
@@ -4896,10 +4932,12 @@
         }
       ],
       "exit_codes": {
-        "0": "ok, o verdetto AVVIA",
+        "0": "ok, verdetto AVVIA, gradino 0",
         "1": "copia non corrispondente (--check-copia)",
-        "2": "input illeggibile",
-        "3": "verdetto ATTENDI, o calibra senza segnali di limite"
+        "2": "input illeggibile, sonda fallita, gradino non valutabile",
+        "3": "verdetto ATTENDI, calibra senza segnali di limite, o gradino a",
+        "4": "gradino b",
+        "5": "gradino c"
       },
       "determinism": {
         "deterministic": true,
@@ -4917,6 +4955,162 @@
       "ci_smoke": null,
       "tests": [
         "scripts/tests/test_contatore_token.py"
+      ],
+      "docs": []
+    },
+    {
+      "id": "sveglia_coordinatore",
+      "path": "scripts/sveglia_coordinatore.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/sveglia_coordinatore.py --threads FILE [--sessioni FILE...] [--piano FILE] [--memoria-storica FILE] [--coda DIR] [--registro FILE] [--urgenti LISTA] [--non-urgenti LISTA] [--config F] [--ora ISO] [--json] | --installa DIR | --check-copia FILE",
+      "summary": "Dai thread aperti ricava le azioni per il coordinatore (risolvi con prove, riprendi, attendi o programma dopo un limite d'uso, pausa ed emergenza ai non urgenti) e dice se si può avviare un thread nuovo (avvio), senza eseguire nulla.",
+      "use_case": "«Quali thread posso chiudere, quali riprendere dopo il limite, quali fermare perché la quota è alta?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [
+        {
+          "name": "--threads",
+          "type": "path",
+          "required": true,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Elenco dei thread (JSON: id, title, state, ultima attività)."
+        },
+        {
+          "name": "--sessioni",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Istantanee get_session per il limite d'uso."
+        },
+        {
+          "name": "--piano",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Registro a caselle con Thread e Visto per nodo."
+        },
+        {
+          "name": "--memoria-storica",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "File con le voci MS (PR e Nodo)."
+        },
+        {
+          "name": "--coda",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Cartella dei file di coda, uno per thread."
+        },
+        {
+          "name": "--registro",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Registro delle finestre di contatore_token.py, per il gradino."
+        },
+        {
+          "name": "--urgenti",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Id o titoli (o R-nnn) che non si fermano mai."
+        },
+        {
+          "name": "--non-urgenti",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": true,
+          "desc": "Id o titoli (o R-nnn) che si possono fermare, anche senza nodo nel piano; --urgenti vince."
+        },
+        {
+          "name": "--config",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Configurazione JSON (anche quella di contatore_token): soglie, nomi dei campi del piano, registro."
+        },
+        {
+          "name": "--ora",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Istante ISO invece di adesso (test)."
+        },
+        {
+          "name": "--json",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Uscita per le macchine."
+        },
+        {
+          "name": "--installa",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Copia lo script in DIR con sha256 in testa."
+        },
+        {
+          "name": "--check-copia",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Esce 1 se la copia non corrisponde al sorgente."
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {
+        "0": "nessuna azione",
+        "1": "almeno un'azione (attendi e manca comprese), o copia vecchia o modificata",
+        "2": "input illeggibile, o copia non verificabile contro il sorgente"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "senza --ora dipende dall'orologio"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "idempotent": false,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_sveglia_coordinatore.py"
       ],
       "docs": []
     },

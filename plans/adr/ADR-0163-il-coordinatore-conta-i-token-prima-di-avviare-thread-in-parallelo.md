@@ -3,7 +3,7 @@
 **Stato**: proposta (2026-12-03): approvata a voce da Jfs il 3/12 (05:15), da accettare dopo la prima settimana di uso
 **Data**: 2026-12-03
 **Decisione-fonte**: richiesta di Jfs del 3/12: avviare da 2 a 4 thread insieme quando, sommati con il coordinatore, stanno dentro i token; un contatore totale che il coordinatore possa richiamare; attivato in automatico sul piano e sull'avvio dei thread
-**Rapporti**: nodo R-144 di `plans/PIANO-RIPRESA-ORCHESTRATA.md`; misura del contesto di [ADR-0158](ADR-0158-il-modello-parte-dal-minimo-misurato-e-il-contesto-si-misura.md); [ADR-0161](ADR-0161-il-lavoro-rimasto-ha-un-registro-con-caselle-e-una-misura.md); canali di [ADR-0099](ADR-0099-la-piattaforma-ha-tre-canali-come-debian.md)
+**Rapporti**: nodo R-144 di `plans/PIANO-RIPRESA-ORCHESTRATA.md`; misura del contesto di [ADR-0158](ADR-0158-il-modello-parte-dal-minimo-misurato-e-il-contesto-si-misura.md); [ADR-0161](ADR-0161-il-lavoro-rimasto-ha-un-registro-con-caselle-e-una-misura.md); canali di [ADR-0099](ADR-0099-la-piattaforma-ha-tre-canali-come-debian.md); superato in parte da [ADR-0166](ADR-0166-la-soglia-si-legge-dalla-finestra-misurata-e-la-sveglia-propone-senza-eseguire.md) (le soglie si leggono dalle finestre misurate; il budget stimato resta il ripiego)
 
 ## Contesto
 

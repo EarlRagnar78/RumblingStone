@@ -344,5 +344,280 @@ class TestContatoreToken(unittest.TestCase):
         assert r.returncode == 0 and r.stdout.startswith("AVVIA 4")
 
 
+FIXTURE = ROOT / "scripts" / "tests" / "fixtures" / "stream_json_rate_limit.jsonl"
+RESET_5H = 1796291400   # 2026-12-03T09:50:00Z
+RESET_7D = 1796799600   # 2026-12-09T07:00:00Z
+OSSERVATA = "2026-12-03T06:00:00Z"
+PRESTO = "2026-12-03T06:10:00Z"
+
+
+def evento(w, f, scritto=OSSERVATA, reset5=RESET_5H, reset7=RESET_7D, stato="allowed"):
+    return json.dumps({"type": "rate_limit_event", "rate_limit_info": {
+        "status": stato, "resetsAt": reset5, "rateLimitType": "five_hour", "isUsingOverage": False,
+        "unifiedWindows": {"five_hour": {"utilization": f, "resetsAt": reset5, "status": stato},
+                           "seven_day": {"utilization": w, "resetsAt": reset7, "status": stato}}},
+        "session_id": "x", "written_at": scritto})
+
+
+class TestFinestre(unittest.TestCase):
+    """R-152: le due finestre del piano, il verdetto sulle soglie e il gradino di pausa."""
+
+    def setUp(self):
+        cartella = tempfile.TemporaryDirectory()
+        self.addCleanup(cartella.cleanup)
+        self.tmp = Path(cartella.name)
+        self.cap = _Cattura(self)
+        self.reg = self.tmp / "r.jsonl"
+
+    def leggi(self, w, f, scritto=OSSERVATA, ora=PRESTO, **kw):
+        sorgente = self.tmp / f"ev-{w}-{f}-{scritto}.jsonl".replace(":", "")
+        sorgente.write_text(evento(w, f, scritto, **kw) + "\n", encoding="utf-8")
+        self.cap.readouterr()
+        self.assertEqual(ct.main(["finestre", str(sorgente), "--registro", str(self.reg), "--ora", ora]), 0)
+
+    def verdetto(self, n=4, ora=PRESTO):
+        self.cap.readouterr()
+        rc = ct.main(["verdetto", str(n), "--registro", str(self.reg), "--ora", ora, "--json"])
+        return rc, json.loads(self.cap.readouterr().out)
+
+    def gradino(self, ora=PRESTO):
+        self.cap.readouterr()
+        rc = ct.main(["gradino", "--registro", str(self.reg), "--ora", ora, "--json"])
+        return rc, json.loads(self.cap.readouterr().out)
+
+    # ------------------------------------------------------------ lettura
+
+    def test_lettura_da_trace_reale_ridotta(self):
+        l = ct.leggi_finestre(FIXTURE.read_text(encoding="utf-8"))
+        self.assertEqual((l["five_hour"], l["seven_day"]), (0.31, 0.11))  # l'ultimo evento, non il primo (0,27)
+        self.assertEqual((l["five_hour_reset"], l["seven_day_reset"]), ("2026-12-03T09:50:00Z", "2026-12-09T07:00:00Z"))
+        self.assertEqual(l["osservata"], "2026-12-03T06:46:03.246Z")
+
+    def test_finestre_scrive_la_riga_del_registro(self):
+        self.assertEqual(ct.main(["finestre", str(FIXTURE), "--registro", str(self.reg), "--ora", "2026-12-03T06:50:00Z"]), 0)
+        riga = json.loads(self.reg.read_text(encoding="utf-8"))
+        self.assertEqual({k: riga[k] for k in ("ora", "tipo", "five_hour", "five_hour_reset", "seven_day", "seven_day_reset", "fonte")},
+                         {"ora": "2026-12-03T06:50:00Z", "tipo": "finestre", "five_hour": 0.31,
+                          "five_hour_reset": "2026-12-03T09:50:00Z", "seven_day": 0.11,
+                          "seven_day_reset": "2026-12-09T07:00:00Z", "fonte": "stream_json_rate_limit.jsonl"})
+
+    def test_lettura_da_testo_con_json_dentro_e_da_get_session(self):
+        testo = "log del thread\nrisposta: " + evento(0.4, 0.5) + " fine\n"
+        self.assertEqual(ct.leggi_finestre(testo)["seven_day"], 0.4)
+        rl = json.loads(evento(0.2, 0.3))["rate_limit_info"]
+        snap = json.dumps(sessione("a", rl=rl))
+        l = ct.leggi_finestre(snap)
+        self.assertEqual((l["seven_day"], l["five_hour"]), (0.2, 0.3))
+
+    def test_get_session_senza_utilization_non_e_una_lettura(self):
+        self.assertIsNone(ct.leggi_finestre(json.dumps(sessione("a", rl=RESET))))
+
+    def test_file_senza_evento_esce_2_e_non_scrive(self):
+        vuoto = self.tmp / "v.jsonl"
+        vuoto.write_text('{"type":"result"}\n', encoding="utf-8")
+        self.assertEqual(ct.main(["finestre", str(FIXTURE), str(vuoto), "--registro", str(self.reg)]), 2)
+        self.assertFalse(self.reg.exists())  # tutto o niente
+        self.assertIn("rate_limit_event", self.cap.readouterr().err)
+
+    def test_le_righe_finestre_non_rompono_le_sessioni(self):
+        reg = registra(self.tmp, sessione("a", costo=50, creata="2026-12-02T09:00:00Z", rl=fresco()), ADESSO, nome="r.jsonl")
+        with reg.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"ora": ADESSO, "tipo": "finestre", "five_hour": 0.1, "seven_day": 0.1}) + "\n")
+        self.cap.readouterr()
+        self.assertEqual(ct.main(["stato", "--registro", str(reg), "--ora", ADESSO, "--json"]), 0)
+        d = json.loads(self.cap.readouterr().out)
+        self.assertEqual(d["totale"]["cost_usd"], 50)
+        self.assertEqual(ct.main(["calibra", "--registro", str(reg)]), 3)
+
+    # ------------------------------------------------------------ sonda
+
+    def comando_fixture(self, uscita=0):
+        return f"{sys.executable} -c \"import sys;sys.stdout.write(open(sys.argv[1]).read());sys.exit({uscita})\" {FIXTURE}"
+
+    def test_sonda_simulata_registra(self):
+        rc = ct.main(["sonda", "--registro", str(self.reg), "--ora", PRESTO, "--comando", self.comando_fixture()])
+        self.assertEqual(rc, 0)
+        self.assertEqual(json.loads(self.reg.read_text(encoding="utf-8"))["five_hour"], 0.31)
+        self.assertTrue(list(self.tmp.glob("sonda-*.jsonl")))  # l'uscita grezza resta accanto al registro
+
+    def test_sonda_claude_manca(self):
+        rc = ct.main(["sonda", "--registro", str(self.reg), "--comando", "claude-che-non-esiste -p x"])
+        self.assertEqual(rc, 2)
+        self.assertIn("non trovato", self.cap.readouterr().err)
+        self.assertFalse(self.reg.exists())
+
+    def test_sonda_fallisce_senza_lettura(self):
+        rc = ct.main(["sonda", "--registro", str(self.reg), "--comando", f"{sys.executable} -c \"import sys;sys.exit(3)\""])
+        self.assertEqual(rc, 2)
+        self.assertIn("senza rate_limit_event", self.cap.readouterr().err)
+
+    def test_sonda_uscita_non_zero_ma_con_lettura_registra(self):
+        rc = ct.main(["sonda", "--registro", str(self.reg), "--ora", PRESTO, "--comando", self.comando_fixture(uscita=1)])
+        self.assertEqual(rc, 0)
+        self.assertIn("uscito con 1", self.cap.readouterr().err)
+
+    def test_sonda_timeout(self):
+        rc = ct.main(["sonda", "--registro", str(self.reg), "--timeout", "0.3",
+                      "--comando", f"{sys.executable} -c \"import time;time.sleep(5)\""])
+        self.assertEqual(rc, 2)
+        self.assertIn("non ha risposto", self.cap.readouterr().err)
+
+    # ------------------------------------------------------------ verdetto
+
+    def test_verdetto_decide_sulle_finestre(self):
+        self.leggi(0.11, 0.31)
+        rc, v = self.verdetto(4)
+        self.assertEqual((rc, v["ramo"], v["decisione"]), (0, "finestre", "AVVIA"))
+        self.assertEqual(v["k"], 2)  # cinque ore: floor((0,75-0,31)/0,15) = 2
+        self.assertEqual(v["tetti"], {"richiesti": 4, "max_thread": 4, "settimana": 19, "cinque_ore": 2})
+
+    def test_verdetto_testo_dice_il_ramo(self):
+        self.leggi(0.11, 0.31)
+        self.cap.readouterr()
+        self.assertEqual(ct.main(["verdetto", "4", "--registro", str(self.reg), "--ora", PRESTO]), 0)
+        self.assertIn("Ramo: finestre misurate", self.cap.readouterr().out)
+
+    def test_lettura_vecchia_ricade_sull_euristica_e_lo_dice(self):
+        self.leggi(0.95, 0.95)  # una lettura che da sola direbbe ATTENDI
+        rc, v = self.verdetto(4, ora="2026-12-03T06:31:00Z")  # 31 minuti dopo
+        self.assertEqual(v["ramo"], "euristica")
+        self.assertIn("lettura delle finestre assente o vecchia: euristica sul costo", v["motivo"])
+        self.assertIn("Euristica", v["avvertenza"])
+
+    def test_lettura_assente_euristica_anche_se_avvia(self):
+        reg = registra(self.tmp, sessione("a", costo=0, creata="2026-12-02T09:00:00Z", rl=fresco()), ADESSO, nome="s.jsonl")
+        self.cap.readouterr()
+        self.assertEqual(ct.main(["verdetto", "2", "--registro", str(reg), "--ora", ADESSO, "--json"]), 0)
+        v = json.loads(self.cap.readouterr().out)
+        self.assertEqual((v["ramo"], v["k"]), ("euristica", 2))
+        self.assertIn("assente o vecchia", v["motivo"])
+
+    def test_lettura_con_finestra_gia_azzerata_non_comanda(self):
+        self.leggi(0.95, 0.95)
+        rc, v = self.verdetto(4, ora="2026-12-03T10:00:00Z")  # dopo il reset delle 09:50
+        self.assertEqual(v["ramo"], "euristica")
+
+    def test_verdetto_bordi_delle_soglie(self):
+        # (settimana, cinque ore, richiesti, k atteso): 0,70 e 0,75 sono già ATTENDI
+        casi = [(0.69, 0.10, 4, 0), (0.67, 0.10, 4, 1), (0.64, 0.10, 4, 2), (0.10, 0.60, 4, 0),
+                (0.10, 0.45, 4, 1), (0.10, 0.74, 4, 0), (0.10, 0.30, 4, 2), (0.0, 0.15, 4, 3),
+                (0.0, 0.0, 9, 3), (0.0, 0.0, 1, 1), (0.70, 0.10, 4, 0), (0.10, 0.75, 4, 0),
+                # B4: costo a 5 ore 0,20, bordo esatto: 0,55 -> (0,75-0,55)/0,20 = 1, 0,56 -> 0
+                (0.0, 0.55, 4, 1), (0.0, 0.56, 4, 0), (0.0, 0.35, 4, 2), (0.0, 0.1501, 4, 2)]
+        for i, (w, f, n, k) in enumerate(casi):
+            with self.subTest(w=w, f=f, n=n):
+                self.reg.unlink(missing_ok=True)
+                self.leggi(w, f)
+                rc, v = self.verdetto(n)
+                self.assertEqual((v["k"], rc), (k, 0 if k else 3), v["motivo"])
+                self.assertEqual(v["ramo"], "finestre")
+
+    def test_attendi_alle_soglie_dice_motivo_e_reset_in_utc(self):
+        self.leggi(0.70, 0.80)
+        rc, v = self.verdetto(4)
+        self.assertEqual(rc, 3)
+        self.assertIn("settimana è a 0.70", v["motivo"])
+        self.assertIn("reset 2026-12-09T07:00:00Z", v["motivo"])
+        self.assertIn("finestra di 5 ore è a 0.80", v["motivo"])
+        self.assertIn("reset 2026-12-03T09:50:00Z", v["motivo"])
+
+    def test_attendi_se_una_finestra_non_e_allowed(self):
+        self.leggi(0.10, 0.10, stato="rejected")
+        rc, v = self.verdetto(4)
+        self.assertEqual(rc, 3)
+        self.assertIn("rejected", v["motivo"])
+
+    # ------------------------------------------------------------ gradino
+
+    def test_gradini_ai_bordi(self):
+        casi = [(0.69, 0.74, "0", 0), (0.70, 0.10, "a", 3), (0.10, 0.75, "a", 3), (0.74, 0.79, "a", 3),
+                (0.75, 0.10, "b", 4), (0.10, 0.80, "b", 4), (0.10, 0.89, "b", 4),
+                (0.10, 0.90, "c", 5), (0.99, 0.90, "c", 5), (0.0, 0.0, "0", 0)]
+        for w, f, g, rc_atteso in casi:
+            with self.subTest(w=w, f=f):
+                self.reg.unlink(missing_ok=True)
+                self.leggi(w, f)
+                rc, d = self.gradino()
+                self.assertEqual((d["gradino"], rc), (g, rc_atteso))
+
+    def test_gradino_b_stampa_il_reset_da_usare_per_send_later(self):
+        self.leggi(0.10, 0.80)
+        rc, d = self.gradino()
+        self.assertEqual(d["reset"], "2026-12-03T09:50:00Z")
+        self.cap.readouterr()
+        self.assertEqual(ct.main(["gradino", "--registro", str(self.reg), "--ora", PRESTO]), 4)
+        self.assertIn("fino a 2026-12-03T09:50:00Z UTC", self.cap.readouterr().out)
+        self.reg.unlink()
+        self.leggi(0.76, 0.80)  # tutte e due a b: si aspetta la più lontana (la settimana)
+        self.assertEqual(self.gradino()[1]["reset"], "2026-12-09T07:00:00Z")
+
+    def test_gradino_senza_lettura_valida_esce_2(self):
+        self.assertEqual(ct.main(["gradino", "--registro", str(self.reg)]), 2)
+        self.leggi(0.9, 0.9)
+        self.assertEqual(self.gradino(ora="2026-12-03T07:00:00Z")[0], 2)  # 60 minuti: vecchia
+
+    # ------------------------------------------------------------ configurazione e copia
+
+    def test_configurazione_con_fonte_per_ogni_chiave_nuova(self):
+        cfg = json.loads((ROOT / "plans" / "contesto" / "consumi.json").read_text(encoding="utf-8"))
+        for k, v in {"soglia_settimana": 0.70, "soglia_cinque_ore": 0.75, "gradino_b_margine": 0.05,
+                     "gradino_c_cinque_ore": 0.90, "finestre_eta_max_min": 30, "costo_thread_settimana": 0.03,
+                     "costo_thread_cinque_ore": 0.20, "margine_reset_s": 60,
+                     "sonda_timeout_s": 120}.items():
+            self.assertEqual(cfg[k], v, k)
+            self.assertTrue(cfg[k + "_fonte"] if k != "finestre_eta_max_min" else cfg["finestre_eta_max_fonte"], k)
+        self.assertIn("INFERRED", cfg["costo_thread_settimana_fonte"])
+        self.assertIn("INFERRED", cfg["costo_thread_cinque_ore_fonte"])
+        self.assertEqual(cfg["soglia"], 0.70)  # quella dell'euristica resta
+        for k in ("margine_reset_s", "sonda_timeout_s", "sonda_comando", "costo_thread_cinque_ore", "registro"):
+            self.assertIn("INFERRED", cfg[k + "_fonte"], k)
+            self.assertGreater(len(cfg[k + "_fonte"]), 40, k)
+        self.assertIn("0,0225", cfg["costo_thread_settimana_fonte"])
+        self.assertEqual(ct.DEFAULT["costo_thread_cinque_ore"], 0.20)
+
+    def test_la_copia_gira_con_i_comandi_nuovi(self):
+        import subprocess
+        dest = self.tmp / "mnt"
+        self.assertEqual(ct.main(["--installa", str(dest)]), 0)
+        cp = str(dest / "contatore_token.py")
+        self.assertEqual(ct.main(["--check-copia", cp]), 0)
+        env = [sys.executable, "-I", cp]
+        r = subprocess.run(env + ["finestre", str(FIXTURE), "--registro", str(self.reg), "--ora", "2026-12-03T06:50:00Z"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        r = subprocess.run(env + ["gradino", "--registro", str(self.reg), "--ora", "2026-12-03T06:55:00Z"], capture_output=True, text=True)
+        self.assertEqual((r.returncode, r.stdout.startswith("gradino 0")), (0, True), r.stderr)
+
+    # ---------------------------------------------------------------- correzioni della lettura a freddo
+
+    def test_osservata_nel_futuro_si_scarta(self):
+        self.leggi(0.95, 0.95, scritto="2026-12-03T08:30:00Z", ora=PRESTO)  # registrata alle 06:50 con osservata alle 08:30
+        rc, v = self.verdetto(4, ora="2026-12-03T06:55:00Z")
+        self.assertEqual(v["ramo"], "euristica")
+        self.assertIn("futuro", v["motivo"])
+        rc, g = self.gradino(ora="2026-12-03T06:55:00Z")
+        self.assertEqual(rc, 2)
+
+    def test_check_copia_da_una_copia_non_e_verificabile(self):
+        import subprocess
+        dest = self.tmp / "mnt"
+        self.assertEqual(ct.main(["--installa", str(dest)]), 0)
+        copia = dest / "contatore_token.py"
+        r = subprocess.run([sys.executable, "-I", str(copia), "--check-copia", str(copia)], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 2, r.stdout)
+        self.assertIn("non verificabile", r.stdout + r.stderr)
+        copia.write_text(copia.read_text(encoding="utf-8") + "\n# a mano\n", encoding="utf-8")
+        r = subprocess.run([sys.executable, "-I", str(copia), "--check-copia", str(copia)], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 1, r.stdout)  # la modifica a mano si vede anche senza sorgente
+
+    def test_aiuto_con_sequenza_e_sonda_che_consuma(self):
+        import subprocess
+        sc = str(ROOT / "scripts" / "contatore_token.py")
+        r = subprocess.run([sys.executable, "-I", sc, "-h"], capture_output=True, text=True)
+        for parola in ("list_threads", "get_session", "sonda", "gradino", "sveglia", "Codici d'uscita"):
+            self.assertIn(parola, r.stdout)
+        r = subprocess.run([sys.executable, "-I", sc, "sonda", "-h"], capture_output=True, text=True)
+        self.assertIn("consuma", r.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

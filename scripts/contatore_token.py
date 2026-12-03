@@ -17,6 +17,9 @@ Uso:
   python3 scripts/contatore_token.py stato [--registro R] [--ora ISO] [--json]
   python3 scripts/contatore_token.py verdetto N [--registro R] [--ora ISO] [--json]
   python3 scripts/contatore_token.py calibra [--registro R] [--scrivi]
+  python3 scripts/contatore_token.py finestre FILE... [--registro R] [--ora ISO]
+  python3 scripts/contatore_token.py sonda [--registro R] [--comando CMD] [--timeout S]
+  python3 scripts/contatore_token.py gradino [--registro R] [--ora ISO] [--json]
   python3 scripts/contatore_token.py --installa DIR      # copia per il coordinatore
   python3 scripts/contatore_token.py --check-copia FILE  # esce 1 se la copia è vecchia
 
@@ -26,7 +29,21 @@ default /mnt/project-files/consumi/registro.jsonl. La configurazione sta in
 plans/contesto/consumi.json (o accanto allo script, o con --config); se manca
 valgono i valori incorporati.
 
+Le due finestre del piano (R-152). Lo stream-json di `claude -p` porta un
+`rate_limit_event` con `unifiedWindows.five_hour` e `.seven_day`, ciascuna con
+`utilization` (0-1): è l'unica misura vera dell'uso del piano. `finestre FILE`
+ne registra l'ultimo evento; `sonda` lo ottiene lanciando una chiamata minima
+a `claude -p` e lo registra. Con una lettura più giovane di
+`finestre_eta_max_min` `verdetto` decide su quella (soglie: settimana 0,70,
+cinque ore 0,75, di Jfs); senza, ricade sull'euristica sul costo e lo dice.
+`gradino` dice la pausa: 0 sotto soglia, a sopra soglia (nessun avvio), b a
+soglia+0,05 (pausa ai thread non urgenti fino al reset), c cinque ore ≥ 0,90
+(freno d'emergenza). I costi per thread (0,03 della settimana, 0,15 delle
+cinque ore) sono INFERRED da un solo banco a 4 corsie.
+
 Codici d'uscita: `verdetto` 0 avvia, 3 attendi, 2 errore di input;
+`gradino` 0 sotto soglia, 3 a, 4 b, 5 c, 2 senza lettura valida;
+`sonda` 2 se `claude` manca o fallisce senza lettura;
 `calibra` 3 se il registro non ha segnali di limite; `--check-copia` 1 se la
 copia non corrisponde al sorgente. Per tutti 2 = input illeggibile.
 Canale: unstable (ADR-0099). Solo stdlib.
@@ -36,7 +53,10 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import re
+import shlex
+import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -62,6 +82,29 @@ DEFAULT = {
     "costo_medio_thread_usd": 31.6,
     "reset_settimanale": "mercoledì 07:00 UTC",
     "rate_limit_max_eta_minuti": 30,
+    "soglia_settimana": 0.70,
+    "soglia_settimana_fonte": "Jfs 3/12 10:58: la settimana (seven_day) sotto il 70%",
+    "soglia_cinque_ore": 0.75,
+    "soglia_cinque_ore_fonte": "Jfs 3/12 10:58: la finestra di 5 ore (five_hour) sotto il 75%",
+    "gradino_b_margine": 0.05,
+    "gradino_b_margine_fonte": "INFERRED: il gradino b scatta a soglia + 0,05 su una delle due finestre (R-152, da confermare con Jfs)",
+    "gradino_c_cinque_ore": 0.90,
+    "gradino_c_cinque_ore_fonte": "INFERRED: freno d'emergenza con la finestra di 5 ore al 90% (R-152, da confermare con Jfs)",
+    "finestre_eta_max_min": 30,
+    "finestre_eta_max_fonte": "come rate_limit_max_eta_minuti: una lettura più vecchia di 30 minuti non comanda",
+    "costo_thread_settimana": 0.03,
+    "costo_thread_settimana_fonte": "INFERRED: un banco a 4 corsie ha preso 0,09 della settimana, cioè 0,0225 a thread (0,09/4), arrotondato per eccesso a 0,03 (un solo banco)",
+    "costo_thread_cinque_ore": 0.20,
+    "costo_thread_cinque_ore_fonte": "INFERRED: la misura di un solo banco a 4 corsie: 0,81 della finestra di 5 ore, cioè 0,20 a thread (0,81/4 = 0,2025); il brief iniziale diceva 0,15, sotto la misura, e la lettura a freddo l'ha alzato: da ricalibrare con più letture",
+    "margine_reset_s": 60,
+    "margine_reset_s_fonte": "INFERRED: un minuto dopo l'ora di reset dichiarata, perché il testo del reset ha la granularità dell'ora e l'orologio del thread può essere indietro; nessuna misura",
+    "sonda_comando": ["claude", "-p", "--model", "haiku", "--output-format", "stream-json",
+                      "--verbose", "--max-turns", "1", "Rispondi solo: ok"],
+    "sonda_comando_fonte": "INFERRED: la chiamata più piccola che fa emettere il rate_limit_event (modello piccolo, un solo turno); provata solo sulla trace di un lancio, non su una sonda reale",
+    "sonda_timeout_s": 120,
+    "sonda_timeout_s_fonte": "INFERRED: due minuti, larghi per una chiamata da un turno; nessuna misura dei tempi reali",
+    "registro": "/mnt/project-files/consumi/registro.jsonl",
+    "registro_fonte": "il registro dei consumi del coordinatore (ADR-0163); lo legge anche sveglia_coordinatore.py quando manca --registro. INFERRED: il percorso è quello del progetto, altrove si cambia qui",
 }
 
 
@@ -215,6 +258,161 @@ def leggi_registro(percorso: Path) -> list[dict]:
     return sorted(righe, key=lambda d: d["_t"])
 
 
+def _sessioni(righe: list[dict]) -> list[dict]:
+    """Le righe del registro che sono istantanee di sessione (non le letture `finestre`)."""
+    return [r for r in righe if r.get("tipo") != "finestre"]
+
+
+# ---------------------------------------------------------------- finestre (R-152)
+
+def _cerca_finestre(v, trovati: list[dict], scritto: str | None = None) -> None:
+    """Raccoglie in `trovati` ogni dict `rate_limit_info` con `unifiedWindows` dentro `v`."""
+    if isinstance(v, dict):
+        scritto = v.get("written_at") if isinstance(v.get("written_at"), str) else scritto
+        rl = v.get("rate_limit_info")
+        if isinstance(rl, dict) and isinstance(rl.get("unifiedWindows"), dict):
+            trovati.append({"rl": rl, "scritto": scritto})
+        elif isinstance(v.get("unifiedWindows"), dict):
+            trovati.append({"rl": v, "scritto": scritto})
+        for x in v.values():
+            if isinstance(x, (dict, list)):
+                _cerca_finestre(x, trovati, scritto)
+    elif isinstance(v, list):
+        for x in v:
+            _cerca_finestre(x, trovati, scritto)
+
+
+def leggi_finestre(testo: str) -> dict | None:
+    """L'ultima lettura delle due finestre nel testo (stream-json, JSONL, JSON puro o testo con JSON dentro).
+
+    Ritorna {five_hour, five_hour_reset, seven_day, seven_day_reset, osservata, stati} o None."""
+    trovati: list[dict] = []
+    dec = json.JSONDecoder()
+    for riga in testo.splitlines():
+        if "unifiedWindows" not in riga:
+            continue
+        try:
+            _cerca_finestre(json.loads(riga), trovati)
+            continue
+        except json.JSONDecodeError:
+            pass
+        i = riga.find("{")
+        while i >= 0:  # testo con JSON in mezzo: il primo oggetto bilanciato di ogni punto di partenza
+            try:
+                v, fine = dec.raw_decode(riga, i)
+                _cerca_finestre(v, trovati)
+                i = riga.find("{", fine)
+            except json.JSONDecodeError:
+                i = riga.find("{", i + 1)
+    if not trovati:  # JSON puro su più righe
+        try:
+            _cerca_finestre(json.loads(testo), trovati)
+        except json.JSONDecodeError:
+            pass
+    letture = []
+    for t in trovati:
+        w = t["rl"]["unifiedWindows"]
+        f, sd = w.get("five_hour"), w.get("seven_day")
+        if not (isinstance(f, dict) and isinstance(sd, dict)):
+            continue
+        if not all(isinstance(x.get("utilization"), (int, float)) for x in (f, sd)):
+            continue
+
+        def reset(x):
+            r = x.get("resetsAt")
+            return _iso(datetime.fromtimestamp(r, timezone.utc)) if isinstance(r, (int, float)) else None
+
+        letture.append({"five_hour": float(f["utilization"]), "five_hour_reset": reset(f),
+                        "seven_day": float(sd["utilization"]), "seven_day_reset": reset(sd),
+                        "osservata": t["scritto"], "stati": {"five_hour": f.get("status"), "seven_day": sd.get("status")}})
+    if not letture:
+        return None
+    # l'ultima per orario scritto (se c'è), a parità l'ultima nel file
+    return sorted(enumerate(letture), key=lambda iv: (iv[1]["osservata"] or "", iv[0]))[-1][1]
+
+
+def riga_finestre(lettura: dict, ora: datetime, fonte: str) -> dict:
+    riga = {"ora": _iso(ora), "tipo": "finestre",
+            "five_hour": lettura["five_hour"], "five_hour_reset": lettura["five_hour_reset"],
+            "seven_day": lettura["seven_day"], "seven_day_reset": lettura["seven_day_reset"],
+            "fonte": fonte, "stati": lettura["stati"]}
+    if lettura["osservata"]:
+        riga["osservata"] = lettura["osservata"]
+    return riga
+
+
+def registra_finestre(files: list[Path], registro: Path, ora: datetime) -> list[dict]:
+    """Legge `files`, aggiunge al registro una riga per file. Tutto o niente."""
+    righe = []
+    for f in files:
+        if not f.is_file():
+            raise ErroreInput(f"file non trovato: {f}")
+        lettura = leggi_finestre(f.read_text(encoding="utf-8", errors="replace"))
+        if lettura is None:
+            raise ErroreInput(f"{f}: nessun rate_limit_event con unifiedWindows (five_hour e seven_day con utilization)")
+        righe.append(riga_finestre(lettura, ora, f.name))
+    registro.parent.mkdir(parents=True, exist_ok=True)
+    with registro.open("a", encoding="utf-8") as fh:
+        for r in righe:
+            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+    return righe
+
+
+def lettura_valida(righe: list[dict], ora: datetime, cfg: dict) -> tuple[dict | None, str | None]:
+    """L'ultima lettura `finestre` e, se non può comandare, il perché. (None, perché) se assente."""
+    cand = [r for r in righe if r.get("tipo") == "finestre" and r["_t"] <= ora]
+    if not cand:
+        return None, "nessuna lettura delle finestre nel registro"
+
+    def quando(r):
+        return _ora(r["osservata"]) if r.get("osservata") else r["_t"]
+
+    r = max(cand, key=quando)
+    eta = round((ora - quando(r)).total_seconds() / 60, 1)
+    lettura = {"five_hour": r["five_hour"], "five_hour_reset": r.get("five_hour_reset"),
+               "seven_day": r["seven_day"], "seven_day_reset": r.get("seven_day_reset"),
+               "stati": r.get("stati") or {}, "osservata": _iso(quando(r)), "eta_minuti": eta,
+               "fonte": r.get("fonte")}
+    massimo = float(cfg["finestre_eta_max_min"])
+    if eta < -1:  # più di un minuto avanti all'orologio: non è una lettura che si possa dire «recente»
+        return lettura, f"la lettura delle finestre è osservata nel futuro ({lettura['osservata']}, {-eta:.0f} minuti oltre l'ora)"
+    if eta > massimo:
+        return lettura, f"la lettura delle finestre ha {eta:.0f} minuti, oltre {massimo:.0f}"
+    for nome in ("five_hour", "seven_day"):
+        if lettura[f"{nome}_reset"] and _ora(lettura[f"{nome}_reset"]) <= ora:
+            return lettura, f"la finestra {nome} si è già azzerata dopo la lettura"
+    return lettura, None
+
+
+def sul_gradino(lettura: dict, cfg: dict) -> dict:
+    """Il gradino di pausa da una lettura valida: 0, a, b, c (soglie in config)."""
+    eps = 1e-9
+    sw, sf = float(cfg["soglia_settimana"]), float(cfg["soglia_cinque_ore"])
+    m, c5 = float(cfg["gradino_b_margine"]), float(cfg["gradino_c_cinque_ore"])
+    w, f = lettura["seven_day"], lettura["five_hour"]
+    sopra = {"seven_day": w >= sw - eps, "five_hour": f >= sf - eps}
+    sopra_b = {"seven_day": w >= sw + m - eps, "five_hour": f >= sf + m - eps}
+    if f >= c5 - eps:
+        g, reset_di = "c", ["five_hour"]
+    elif any(sopra_b.values()):
+        g, reset_di = "b", [k for k, v in sopra_b.items() if v]
+    elif any(sopra.values()):
+        g, reset_di = "a", [k for k, v in sopra.items() if v]
+    else:
+        g, reset_di = "0", []
+    resets = [lettura[f"{k}_reset"] for k in reset_di if lettura.get(f"{k}_reset")]
+    reset = max(resets) if resets else None
+    codice = {"0": 0, "a": 3, "b": 4, "c": 5}[g]
+    nomi = {"seven_day": "la settimana", "five_hour": "la finestra di 5 ore"}
+    quali = ", ".join(f"{nomi[k]} a {lettura[k]:.2f}" for k in reset_di)
+    frasi = {"0": f"settimana {w:.2f} (soglia {sw:.2f}), cinque ore {f:.2f} (soglia {sf:.2f}): sotto soglia",
+             "a": f"sopra soglia: {quali} (soglie {sw:.2f} e {sf:.2f}): nessun nuovo avvio",
+             "b": f"{quali}, a soglia + {m:.2f}: pausa ai thread non urgenti fino al reset",
+             "c": f"finestra di 5 ore a {f:.2f}, da {c5:.2f}: freno d'emergenza, interrompere i non urgenti"}
+    return {"gradino": g, "codice": codice, "reset": reset, "motivo": frasi[g],
+            "seven_day": w, "five_hour": f}
+
+
 def cmd_registra(a) -> int:
     ora = _ora(a.ora)
     righe = []
@@ -238,7 +436,7 @@ def spesa_settimana(righe: list[dict], ora: datetime) -> dict:
     """Spesa dall'ultimo reset a `ora`, per sessione, con i token per tipo."""
     inizio = ultimo_reset(ora)
     per_id: dict[str, list[dict]] = {}
-    for r in righe:
+    for r in _sessioni(righe):
         if r["_t"] <= ora:
             per_id.setdefault(r["id"], []).append(r)
     sessioni, tot = [], dict.fromkeys(CAMPI_USAGE, 0)
@@ -276,7 +474,7 @@ def limite_settimanale(righe: list[dict], ora: datetime) -> dict | None:
     """L'ultima riga con segnale di limite settimanale dopo l'ultimo reset, se non è già scaduto."""
     inizio = ultimo_reset(ora)
     trovate = []
-    for r in righe:
+    for r in _sessioni(righe):
         if not r.get("limite_settimanale") or not (inizio <= r["_t"] <= ora):
             continue
         if r.get("limite_reset") and _ora(r["limite_reset"]) <= inizio:
@@ -286,7 +484,7 @@ def limite_settimanale(righe: list[dict], ora: datetime) -> dict | None:
 
 
 def finestra(righe: list[dict], ora: datetime) -> dict | None:
-    cand = [r for r in righe if r.get("rate_limit") and r["_t"] <= ora]
+    cand = [r for r in _sessioni(righe) if r.get("rate_limit") and r["_t"] <= ora]
     if not cand:
         return None
     r = cand[-1]
@@ -344,6 +542,9 @@ def _stato(a) -> tuple[dict, dict, datetime, list[dict]]:
     sp["limite_settimanale"] = ({"istantanea": _iso(lim["_t"]), "sessione": lim["id"],
                                  "dettaglio": lim.get("limite_dettaglio")} if lim else None)
     sp["avvertenza"] = EURISTICA
+    lettura, non_valida = lettura_valida(righe, ora, cfg)
+    sp["lettura_finestre"] = lettura
+    sp["lettura_finestre_non_valida"] = non_valida  # None se può comandare
     return sp, cfg, ora, righe
 
 
@@ -372,8 +573,69 @@ def cmd_stato(a) -> int:
     return 0
 
 
+def _fra(reset: str | None) -> str:
+    return f"reset {reset}" if reset else "reset sconosciuto"
+
+
+def decidi_finestre(lettura: dict, cfg: dict, n: int) -> dict:
+    """Il verdetto sulla lettura misurata delle due finestre (R-152)."""
+    eps = 1e-9
+    sw, sf = float(cfg["soglia_settimana"]), float(cfg["soglia_cinque_ore"])
+    cw, cf = float(cfg["costo_thread_settimana"]), float(cfg["costo_thread_cinque_ore"])
+    w, f = lettura["seven_day"], lettura["five_hour"]
+    stati = lettura.get("stati") or {}
+    motivi = []
+    if w >= sw - eps:
+        motivi.append(f"la settimana è a {w:.2f}, soglia {sw:.2f} ({_fra(lettura['seven_day_reset'])})")
+    if f >= sf - eps:
+        motivi.append(f"la finestra di 5 ore è a {f:.2f}, soglia {sf:.2f} ({_fra(lettura['five_hour_reset'])})")
+    for nome, st in (("seven_day", stati.get("seven_day")), ("five_hour", stati.get("five_hour"))):
+        if st and st != "allowed":
+            motivi.append(f"la finestra {nome} è «{st}»")
+    tetti = {"richiesti": n, "max_thread": int(cfg["max_thread"]),
+             "settimana": math.floor((sw - w) / cw + eps) if cw > 0 else 0,
+             "cinque_ore": math.floor((sf - f) / cf + eps) if cf > 0 else 0}
+    k = 0 if motivi else max(0, min(tetti.values()))
+    if not motivi and k == 0:
+        stretto = "settimana" if tetti["settimana"] <= tetti["cinque_ore"] else "cinque ore"
+        motivi.append(f"margine troppo corto per un thread: settimana {w:.2f}/{sw:.2f}, cinque ore {f:.2f}/{sf:.2f} "
+                      f"({stretto} per prima; costo per thread {cw} e {cf}, INFERRED)")
+    motivo = "; ".join(motivi) if motivi else None
+    if k >= 2:
+        decisione, riga = "AVVIA", f"AVVIA {k} thread insieme"
+    elif k == 1:
+        decisione, riga = "AVVIA", "AVVIA 1 thread, uno alla volta"
+    else:
+        decisione, riga = "ATTENDI", f"ATTENDI: {motivo}"
+    return {"decisione": decisione, "k": k, "richiesti": n, "motivo": motivo, "riga": riga,
+            "ramo": "finestre", "tetti": tetti, "finestre": lettura,
+            "soglia_settimana": sw, "soglia_cinque_ore": sf,
+            "costo_thread_settimana": cw, "costo_thread_cinque_ore": cf,
+            "costi_fonte": {"settimana": cfg.get("costo_thread_settimana_fonte"),
+                            "cinque_ore": cfg.get("costo_thread_cinque_ore_fonte")},
+            "soglia_fonte": cfg.get("soglia_settimana_fonte"),
+            "avvertenza": ("Lettura misurata delle due finestre del piano (rate_limit_event); "
+                           "i costi per thread sono INFERRED da un solo banco.")}
+
+
 def decidi(sp: dict, cfg: dict, n: int) -> dict:
-    """Il verdetto, senza stampare: usato da `verdetto` e dai test."""
+    """Il verdetto, senza stampare: usato da `verdetto` e dai test.
+
+    Con una lettura valida delle finestre decide su quella; senza, sull'euristica sul costo."""
+    lettura = sp.get("lettura_finestre")
+    if lettura is not None and sp.get("lettura_finestre_non_valida") is None:
+        return decidi_finestre(lettura, cfg, n)
+    v = decidi_euristica(sp, cfg, n)
+    v["ramo"] = "euristica"
+    perche = sp.get("lettura_finestre_non_valida") or "nessuna lettura delle finestre nel registro"
+    nota = f"lettura delle finestre assente o vecchia: euristica sul costo ({perche})"
+    v["motivo"] = nota if not v["motivo"] else f"{v['motivo']} [{nota}]"
+    if v["decisione"] == "ATTENDI":
+        v["riga"] = f"ATTENDI: {v['motivo']}"
+    return v
+
+
+def decidi_euristica(sp: dict, cfg: dict, n: int) -> dict:
     budget, soglia = float(cfg["budget_settimanale_usd"]), float(cfg["soglia"])
     costo, tetto = float(cfg["costo_medio_thread_usd"]), min(n, int(cfg["max_thread"]))
     spesa = sp["totale"]["cost_usd"]
@@ -413,14 +675,87 @@ def cmd_verdetto(a) -> int:
     v = decidi(sp, cfg, a.n)
     if a.json:
         print(json.dumps(v, indent=2, ensure_ascii=False))
+    elif v["ramo"] == "finestre":
+        w = v["finestre"]
+        print(v["riga"])
+        print(f"Ramo: finestre misurate (letta {w['osservata']}, {w['eta_minuti']:.0f} min fa). "
+              f"Settimana {w['seven_day']:.2f} su {v['soglia_settimana']:.2f}, "
+              f"cinque ore {w['five_hour']:.2f} su {v['soglia_cinque_ore']:.2f}.")
+        t = v["tetti"]
+        print(f"k = min(richiesti {t['richiesti']}, tetto {t['max_thread']}, settimana {t['settimana']}, "
+              f"cinque ore {t['cinque_ore']}); costo per thread {v['costo_thread_settimana']} e "
+              f"{v['costo_thread_cinque_ore']} (INFERRED).")
+        print(v["avvertenza"])
     else:
         print(v["riga"])
+        print("Ramo: euristica sul costo (nessuna lettura valida delle finestre).")
         print(f"Spesa della settimana {v['spesa_usd']} $, margine alla soglia {v['margine_usd']} $, "
               f"costo medio per thread {v['costo_medio_thread_usd']} $.")
         if v["soglia_fonte"]:
             print(f"Soglia: {v['soglia_fonte']}")
         print(v["avvertenza"])
     return 0 if v["decisione"] == "AVVIA" else 3
+
+
+def cmd_finestre(a) -> int:
+    righe = registra_finestre([Path(f) for f in a.file], a.registro, _ora(a.ora))
+    for r in righe:
+        print(f"finestre da {r['fonte']}: cinque ore {r['five_hour']:.2f} (reset {r['five_hour_reset']}), "
+              f"settimana {r['seven_day']:.2f} (reset {r['seven_day_reset']})")
+    print(f"registrate {len(righe)} letture in {a.registro}")
+    return 0
+
+
+def cmd_sonda(a) -> int:
+    cfg = carica_config(a.config)
+    comando = shlex.split(a.comando) if a.comando else list(cfg["sonda_comando"])
+    timeout = a.timeout if a.timeout else float(cfg["sonda_timeout_s"])
+    ora = _ora(a.ora)
+    try:
+        r = subprocess.run(comando, capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL)
+    except FileNotFoundError:
+        raise ErroreInput(f"sonda: comando non trovato: {comando[0]}. Serve la CLI `claude` nel PATH "
+                          "(o --comando); senza, la lettura delle finestre non si può ottenere.") from None
+    except subprocess.TimeoutExpired:
+        raise ErroreInput(f"sonda: «{comando[0]}» non ha risposto entro {timeout:.0f} s") from None
+    except OSError as e:
+        raise ErroreInput(f"sonda: «{comando[0]}» non parte ({e})") from e
+    a.registro.parent.mkdir(parents=True, exist_ok=True)
+    uscita = a.registro.parent / f"sonda-{ora.strftime('%Y%m%dT%H%M%SZ')}.jsonl"
+    uscita.write_text(r.stdout, encoding="utf-8")
+    if leggi_finestre(r.stdout) is None:
+        coda = (r.stderr or r.stdout).strip().splitlines()[-1:] or ["nessuna uscita"]
+        raise ErroreInput(f"sonda: uscita {r.returncode} senza rate_limit_event con unifiedWindows "
+                          f"(uscita salvata in {uscita}; ultima riga: {coda[0][:160]})")
+    if r.returncode != 0:
+        print(f"sonda: «{comando[0]}» è uscito con {r.returncode}, ma la lettura c'è e la registro", file=sys.stderr)
+    a.file = [str(uscita)]
+    return cmd_finestre(a)
+
+
+def cmd_gradino(a) -> int:
+    ora, cfg = _ora(a.ora), carica_config(a.config)
+    lettura, non_valida = lettura_valida(leggi_registro(a.registro), ora, cfg)
+    if lettura is None or non_valida:
+        msg = f"nessuna lettura valida delle finestre: {non_valida or 'registro senza letture'}; lancia `sonda`"
+        if a.json:
+            print(json.dumps({"gradino": None, "motivo": msg}, ensure_ascii=False))
+        else:
+            print(msg, file=sys.stderr)
+        return 2
+    g = sul_gradino(lettura, cfg)
+    g["lettura"] = {"osservata": lettura["osservata"], "eta_minuti": lettura["eta_minuti"]}
+    if a.json:
+        print(json.dumps(g, indent=2, ensure_ascii=False))
+    else:
+        print(f"gradino {g['gradino']}: {g['motivo']}")
+        if g["gradino"] == "b":
+            print(f"Pausa ai thread non urgenti fino a {g['reset']} UTC (da usare come ora di send_later).")
+        elif g["gradino"] == "c":
+            print(f"Interrompere i thread non urgenti (interrupt_session); reset della finestra di 5 ore: {g['reset']} UTC.")
+        elif g["gradino"] == "a" and g["reset"]:
+            print(f"Nessun avvio fino al reset ({g['reset']} UTC) della finestra sopra soglia.")
+    return g["codice"]
 
 
 def cmd_calibra(a) -> int:
@@ -463,6 +798,11 @@ def _corpo(dati: bytes) -> bytes:
     return resto if prima.decode("utf-8", "replace").startswith(INTESTAZIONE) else dati
 
 
+def _e_copia(percorso: Path) -> bool:
+    prima = percorso.read_bytes().partition(b"\n")[0].decode("utf-8", "replace")
+    return prima.startswith(INTESTAZIONE)
+
+
 def cmd_installa(cartella: Path) -> int:
     corpo = _corpo(QUI.read_bytes())
     h = hashlib.sha256(corpo).hexdigest()
@@ -487,9 +827,11 @@ def cmd_check_copia(copia: Path) -> int:
     if dichiarato != reale:
         print(f"{copia}: modificata a mano (intestazione {dichiarato[:12]}, contenuto {reale[:12]})")
         return 1
-    sorgente = ROOT / "scripts" / NOME
-    if not sorgente.is_file():
-        sorgente = QUI  # girando da una copia, il sorgente disponibile è lei stessa
+    sorgente = QUI if not _e_copia(QUI) else ROOT / "scripts" / NOME
+    if not sorgente.is_file() or _e_copia(sorgente):
+        print(f"{copia}: integra (sha256 {dichiarato[:12]}) ma non verificabile contro il sorgente: "
+              f"questo script è una copia e accanto non c'è scripts/{NOME}; rilancia dal repo")
+        return 2
     atteso = hashlib.sha256(_corpo(sorgente.read_bytes())).hexdigest()
     if atteso != dichiarato:
         print(f"{copia}: vecchia, il sorgente è {atteso[:12]} e la copia {dichiarato[:12]}: "
@@ -501,8 +843,35 @@ def cmd_check_copia(copia: Path) -> int:
 
 # ---------------------------------------------------------------- main
 
+EPILOGO = """\
+La sequenza del coordinatore:
+  list_threads -> get_session (per ogni thread) -> `sonda` (o `finestre FILE` su una trace già
+  fatta) -> `gradino` -> sveglia_coordinatore.py -> esecuzione delle azioni con gli strumenti
+  del coordinatore (set_thread_resolved, message_thread, send_later, interrupt_session).
+
+Sottocomandi:
+  registra FILE...   istantanee di get_session nel registro (spesa in dollari, euristica)
+  finestre FILE...   la lettura delle due finestre da stream-json di `claude -p`
+  sonda              lancia `claude -p` (CONSUMA una chiamata) e registra le finestre
+  stato              la spesa della settimana corrente
+  verdetto N         AVVIA k thread insieme, o ATTENDI (finestre misurate, se recenti)
+  gradino            0, a, b o c: quando pausare i thread non urgenti
+  calibra            propone il budget dal primo limite settimanale registrato
+
+Codici d'uscita:
+  0 ok, AVVIA, gradino 0       1 copia non corrispondente (--check-copia)
+  2 input illeggibile, sonda fallita, gradino non valutabile; con --check-copia, copia non verificabile
+  3 ATTENDI, o gradino a       4 gradino b       5 gradino c
+
+Fonti dei file: registro JSONL (default /mnt/project-files/consumi/registro.jsonl), configurazione
+plans/contesto/consumi.json (soglie, costi per thread, comando della sonda; ogni valore ha la sua fonte).
+Soglie: settimana sotto 0,70, cinque ore sotto 0,75 (Jfs 3/12). Canale unstable (ADR-0099, ADR-0163).
+"""
+
+
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0], epilog=EPILOGO,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--installa", type=Path, metavar="DIR", help="copia lo script in DIR con l'hash in testa")
     ap.add_argument("--check-copia", type=Path, metavar="FILE", help="esce 1 se la copia non corrisponde al sorgente")
     sub = ap.add_subparsers(dest="cmd")
@@ -524,6 +893,20 @@ def main(argv: list[str] | None = None) -> int:
     comuni(p)
     p.add_argument("--config", type=Path)
     p.add_argument("--json", action="store_true", help="uscita per le macchine")
+    p = sub.add_parser("finestre", help="registra l'ultima lettura delle due finestre da stream-json di claude -p")
+    p.add_argument("file", nargs="+", help="stream-json/JSONL (o testo con JSON dentro) con un rate_limit_event")
+    comuni(p)
+    p = sub.add_parser("sonda", help="lancia una chiamata minima a claude -p e registra le finestre (consuma una chiamata)",
+                       description="Lancia una chiamata minima a `claude -p` e registra le finestre. "
+                                   "Ogni lancio consuma una chiamata della quota: non metterla in un ciclo stretto.")
+    comuni(p)
+    p.add_argument("--config", type=Path)
+    p.add_argument("--comando", help="comando al posto di quello in configurazione (stringa, per i test)")
+    p.add_argument("--timeout", type=float, help="secondi (default: sonda_timeout_s)")
+    p = sub.add_parser("gradino", help="gradino di pausa dall'ultima lettura: 0, a, b, c")
+    comuni(p)
+    p.add_argument("--config", type=Path)
+    p.add_argument("--json", action="store_true", help="uscita per le macchine")
     p = sub.add_parser("calibra", help="propone il budget dal primo limite settimanale registrato")
     comuni(p, ora=False)
     p.add_argument("--config", type=Path)
@@ -539,7 +922,8 @@ def main(argv: list[str] | None = None) -> int:
             ap.print_help()
             return 2
         return {"registra": cmd_registra, "stato": cmd_stato, "verdetto": cmd_verdetto,
-                "calibra": cmd_calibra}[a.cmd](a)
+                "calibra": cmd_calibra, "finestre": cmd_finestre, "sonda": cmd_sonda,
+                "gradino": cmd_gradino}[a.cmd](a)
     except ErroreInput as e:
         print(f"errore: {e}", file=sys.stderr)
         return 2

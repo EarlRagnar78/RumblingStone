@@ -3696,9 +3696,9 @@
     },
     {
       "name": "contatore_token",
-      "description": "«Posso avviare altri thread adesso, o la settimana e la finestra di 5 ore sono troppo avanti?»\n\nTiene un registro delle istantanee di get_session, somma token e costo della settimana su tutti i thread e dice al coordinatore se può avviare da 2 a 4 thread insieme (euristica sul costo equivalente API).",
+      "description": "«Posso avviare altri thread adesso, o la settimana e la finestra di 5 ore sono troppo avanti?»\n\nTiene un registro delle istantanee di get_session e delle finestre d'uso misurate (rate_limit_event di claude -p), e dice al coordinatore quanti thread avviare (settimana < 0,70, cinque ore < 0,75) e a che gradino di pausa si è.",
       "use_case": "«Posso avviare altri thread adesso, o la settimana e la finestra di 5 ore sono troppo avanti?»",
-      "invocation": "python3 scripts/contatore_token.py (registra FILE... | stato | verdetto N | calibra [--scrivi]) [--registro R] [--ora ISO] [--config F] [--json] | --installa DIR | --check-copia FILE",
+      "invocation": "python3 scripts/contatore_token.py (registra FILE... | finestre FILE... | sonda [--comando CMD] | stato | verdetto N | gradino | calibra [--scrivi]) [--registro R] [--ora ISO] [--config F] [--json] | --installa DIR | --check-copia FILE",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3717,6 +3717,22 @@
           "calibra": {
             "type": "string",
             "description": "Propone il budget dalla spesa della settimana del primo limite settimanale registrato."
+          },
+          "finestre": {
+            "type": "string",
+            "description": "Registra la lettura delle finestre (utilization di settimana e cinque ore) da stream-json di claude -p o da get_session."
+          },
+          "sonda": {
+            "type": "string",
+            "description": "Lancia claude -p con modello piccolo, legge il rate_limit_event e registra le finestre; uscita 2 se claude manca o non risponde."
+          },
+          "gradino": {
+            "type": "string",
+            "description": "Gradino di pausa dalla lettura valida: 0, a (sopra soglia), b (soglia + 0,05, send_later), c (cinque ore >= 0,90, interrupt_session)."
+          },
+          "comando": {
+            "type": "string",
+            "description": "Con sonda, il comando al posto di quello in configurazione."
           },
           "registro": {
             "type": "string",
@@ -3754,10 +3770,12 @@
         "/mnt/project-files/consumi/registro.jsonl"
       ],
       "exit_codes": {
-        "0": "ok, o verdetto AVVIA",
+        "0": "ok, verdetto AVVIA, gradino 0",
         "1": "copia non corrispondente (--check-copia)",
-        "2": "input illeggibile",
-        "3": "verdetto ATTENDI, o calibra senza segnali di limite"
+        "2": "input illeggibile, sonda fallita, gradino non valutabile",
+        "3": "verdetto ATTENDI, calibra senza segnali di limite, o gradino a",
+        "4": "gradino b",
+        "5": "gradino c"
       },
       "deterministic": true
     },
@@ -5700,6 +5718,80 @@
         "0": "ok",
         "1": "--check: problemi nella configurazione, nei plugin o nel manifest",
         "2": "configurazione illeggibile"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "sveglia_coordinatore",
+      "description": "«Quali thread posso chiudere, quali riprendere dopo il limite, quali fermare perché la quota è alta?»\n\nDai thread aperti ricava le azioni per il coordinatore (risolvi con prove, riprendi, attendi o programma dopo un limite d'uso, pausa ed emergenza ai non urgenti) e dice se si può avviare un thread nuovo (avvio), senza eseguire nulla.",
+      "use_case": "«Quali thread posso chiudere, quali riprendere dopo il limite, quali fermare perché la quota è alta?»",
+      "invocation": "python3 scripts/sveglia_coordinatore.py --threads FILE [--sessioni FILE...] [--piano FILE] [--memoria-storica FILE] [--coda DIR] [--registro FILE] [--urgenti LISTA] [--non-urgenti LISTA] [--config F] [--ora ISO] [--json] | --installa DIR | --check-copia FILE",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "threads": {
+            "type": "string",
+            "description": "Elenco dei thread (JSON: id, title, state, ultima attività)."
+          },
+          "sessioni": {
+            "type": "string",
+            "description": "Istantanee get_session per il limite d'uso."
+          },
+          "piano": {
+            "type": "string",
+            "description": "Registro a caselle con Thread e Visto per nodo."
+          },
+          "memoria-storica": {
+            "type": "string",
+            "description": "File con le voci MS (PR e Nodo)."
+          },
+          "coda": {
+            "type": "string",
+            "description": "Cartella dei file di coda, uno per thread."
+          },
+          "registro": {
+            "type": "string",
+            "description": "Registro delle finestre di contatore_token.py, per il gradino."
+          },
+          "urgenti": {
+            "type": "string",
+            "description": "Id o titoli (o R-nnn) che non si fermano mai."
+          },
+          "non-urgenti": {
+            "type": "string",
+            "description": "Id o titoli (o R-nnn) che si possono fermare, anche senza nodo nel piano; --urgenti vince."
+          },
+          "config": {
+            "type": "string",
+            "description": "Configurazione JSON (anche quella di contatore_token): soglie, nomi dei campi del piano, registro."
+          },
+          "ora": {
+            "type": "string",
+            "description": "Istante ISO invece di adesso (test)."
+          },
+          "json": {
+            "type": "boolean",
+            "description": "Uscita per le macchine."
+          },
+          "installa": {
+            "type": "string",
+            "description": "Copia lo script in DIR con sha256 in testa."
+          },
+          "check-copia": {
+            "type": "string",
+            "description": "Esce 1 se la copia non corrisponde al sorgente."
+          }
+        },
+        "required": [
+          "threads"
+        ],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "nessuna azione",
+        "1": "almeno un'azione (attendi e manca comprese), o copia vecchia o modificata",
+        "2": "input illeggibile, o copia non verificabile contro il sorgente"
       },
       "deterministic": true
     },

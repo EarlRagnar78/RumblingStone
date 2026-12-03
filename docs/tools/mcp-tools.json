@@ -3851,6 +3851,34 @@
       "deterministic": true
     },
     {
+      "name": "distribuzione_dry_run",
+      "description": "«EarlRagnar78 è pronto a ricevere la PR di allineamento?»\n\nProva a secco della distribuzione su EarlRagnar78/Rumblingstone (R-138, ADR-0162): con il token della seconda App legge il repo, verifica auto-merge, squash e regole di main, misura commit e file che separano i due alberi. Non scrive niente; esce 1 se una condizione manca.",
+      "use_case": "«EarlRagnar78 è pronto a ricevere la PR di allineamento?»",
+      "invocation": "DISTRIB_TOKEN=... python3 scripts/distribuzione_dry_run.py",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "Token dell'App su EarlRagnar78; meglio la variabile DISTRIB_TOKEN (su argv si vede nei processi)."
+          },
+          "dest": {
+            "type": "string",
+            "description": "Repo di destinazione."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "condizioni di merge e regole di main a posto",
+        "1": "una condizione manca o la lettura è fallita",
+        "2": "token assente"
+      },
+      "deterministic": false
+    },
+    {
       "name": "dm",
       "description": "«Devo fare una cosa con il repo e non ricordo quale script: da dove passo?»\n\nEntrypoint unico: orchestra tutti gli script per fase del Playbook (prep/post/session/recap/handout/maps/hype/dossier/skills/doctor/bestiario/prosa/sistemi). ADR-0002. Il sottocomando «volume» (ADR-0031) esegue la catena editoriale in ordine da un manifest a un volume, e chiude ricordando il cancello d'uscita IP: non e' automatizzabile, ma e' il momento in cui va detto. «corredo» fa lo stesso per tutti i volumi e i fogli di una serata.",
       "use_case": "«Devo fare una cosa con il repo e non ricordo quale script: da dove passo?»",

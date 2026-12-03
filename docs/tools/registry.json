@@ -2,7 +2,7 @@
   "generated_by": "scripts/tools_manifest.py",
   "source": "scripts/tools.manifest.json",
   "manifest_version": "1.0.0",
-  "tool_count": 165,
+  "tool_count": 166,
   "tools": [
     {
       "id": "suggest_encounter",
@@ -9744,6 +9744,65 @@
         "network": false
       },
       "idempotent": true
+    },
+    {
+      "id": "distribuzione_dry_run",
+      "path": "scripts/distribuzione_dry_run.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "DISTRIB_TOKEN=... python3 scripts/distribuzione_dry_run.py",
+      "summary": "Prova a secco della distribuzione su EarlRagnar78/Rumblingstone (R-138, ADR-0162): con il token della seconda App legge il repo, verifica auto-merge, squash e regole di main, misura commit e file che separano i due alberi. Non scrive niente; esce 1 se una condizione manca.",
+      "use_case": "«EarlRagnar78 è pronto a ricevere la PR di allineamento?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [
+        {
+          "name": "--token",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Token dell'App su EarlRagnar78; meglio la variabile DISTRIB_TOKEN (su argv si vede nei processi)."
+        },
+        {
+          "name": "--dest",
+          "type": "str",
+          "required": false,
+          "default": "EarlRagnar78/Rumblingstone",
+          "choices": null,
+          "repeatable": false,
+          "desc": "Repo di destinazione."
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {
+        "0": "condizioni di merge e regole di main a posto",
+        "1": "una condizione manca o la lettura è fallita",
+        "2": "token assente"
+      },
+      "determinism": {
+        "deterministic": false,
+        "seed_flag": null,
+        "notes": "legge lo stato del repo di destinazione dalla rete"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": true
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python scripts/distribuzione_dry_run.py --help",
+      "tests": [
+        "scripts/tests/test_distribuzione_dry_run.py"
+      ],
+      "docs": [
+        ".github/workflows/distribuzione.yml"
+      ]
     },
     {
       "id": "dm",

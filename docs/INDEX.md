@@ -54,6 +54,7 @@ Contratto macchina e vista umana — **generati** dal manifest, sempre allineati
 | [`dipendenze.yml`](../.github/workflows/dipendenze.yml) | Sulle PR che toccano le dipendenze e il lunedì: `pip-audit` bloccante, test sulle versioni minime, immagine del container dei booklet |
 | [`release.yml`](../.github/workflows/release.yml) | Quando su main arriva una versione nuova in `CHANGELOG.md`: CI sul commit scelto, pacchetti delle skill, tag e rilascio (ADR-0100) |
 | [`piano.yml`](../.github/workflows/piano.yml) | Sulle PR: registro, blocco del README e «Nodo:» del piano di ripresa; al merge scrive il Visto; il lunedì la riconciliazione e ogni giorno la promozione dei canali, con i riepiloghi nella issue «Stato del piano» (ADR-0161); `scripts/piano_issue.sh` scrive la issue |
+| [`distribuzione.yml`](../.github/workflows/distribuzione.yml) con [`scripts/distribuzione_dry_run.py`](../scripts/distribuzione_dry_run.py) | Solo a mano e solo a secco: con il token della seconda App legge EarlRagnar78/Rumblingstone, verifica auto-merge, squash e regole di main, misura commit e file che separano i due alberi; non scrive niente (R-138, ADR-0162) |
 | [`sincronia-giocato.yml`](../.github/workflows/sincronia-giocato.yml) | Il lunedì alle 06:30 UTC: `sincronia_giocato.py` guarda se il ramo di gruppo è indietro (ADR-0149); non gira sulle PR |
 
 ## 3. Guide, riferimento, spiegazioni (Diátaxis)

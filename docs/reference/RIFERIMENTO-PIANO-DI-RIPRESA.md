@@ -36,7 +36,7 @@ flowchart LR
 
 | Parte | File | Che cosa fa |
 |---|---|---|
-| Registro | `plans/PIANO-RIPRESA-ORCHESTRATA.md` | I punti `R-nnn` con casella e campi, divisi in ondate A-I. È la sola fonte di stato. |
+| Registro | `plans/PIANO-RIPRESA-ORCHESTRATA.md` | I punti `R-nnn` con casella e campi, divisi in ondate A-I. È la sola fonte di stato. Ci si arriva da `AGENTS.md`, da `MEMORIA.md` e dal `CLAUDE.md` dei thread (`claude-progetto.sh`). |
 | Misura e cancelli | `scripts/piano_ripresa.py` (883 righe, stdlib) | Legge il registro, lo controlla, calcola metriche e scrive solo quattro cose: la casella e il Visto (`--visto`), la data di promozione (`--proponi`), il blocco del README (`--aggiorna-readme`). |
 | Prove | `scripts/tests/test_piano_ripresa.py` | 57 test, tutti verdi il 2/12 (`python3 -m pytest scripts/tests/test_piano_ripresa.py`): 53 sul registro e sullo script, 4 nella classe `TestGuida` sulle due pagine di questa guida (sezione 8). |
 | Hook | `.claude/settings.json`, `PreToolUse`, blocco con matcher `Bash\|mcp__github__merge_pull_request` | Esegue `piano_ripresa.py --hook` su ogni comando Bash. |

@@ -75,6 +75,10 @@ regenerate via `dm.py recap --hype` / `dm.py handout`, never edit by hand.
 > `custode-memoria` risponde da memoria del progetto, file storico e coda
 > ([ADR-0151](plans/adr/ADR-0151-la-memoria-del-progetto-ha-uno-specchio-e-un-custode.md)).
 
+> **Il piano di ripresa** (nodi R-nnn, fonte unica, ADR-0161):
+> [`plans/PIANO-RIPRESA-ORCHESTRATA.md`](plans/PIANO-RIPRESA-ORCHESTRATA.md).
+> Si riparte da `python3 scripts/piano_ripresa.py --rientro`, `--ordine`, `--stato`.
+
 > **DMs: start with `campaign/DM-CAMPAIGN-PLAYBOOK.md`**: session workflow,
 > worked examples, the `§0` dashboard and the new-group reset
 > (`python3 scripts/dm.py gruppo nuovo`).

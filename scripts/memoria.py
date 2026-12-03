@@ -165,9 +165,16 @@ def rendi() -> str:
          "python3 scripts/decisioni_dm.py --check # le decisioni aperte",
          "python3 scripts/fase1.py <file>         # sempre, prima di toccare",
          "python3 scripts/memoria_storica.py --pr N  # la storia di una PR, di un ADR, di un tema",
+         "python3 scripts/piano_ripresa.py --rientro # dove il lavoro ha deviato dal piano",
+         "python3 scripts/piano_ripresa.py --ordine  # il prossimo nodo pronto (l'ordine di Jfs)",
+         "python3 scripts/piano_ripresa.py --stato   # lo specchietto: ondate, in corso, fermi",
          "```", "",
          "Poi si legge questa pagina dall'alto: prima cosa aspetta il DM, poi da dove "
-         "riparte l'agente. Le regole di lavoro stanno in [`AGENTS.md`](AGENTS.md).", "",
+         "riparte l'agente. Le regole di lavoro stanno in [`AGENTS.md`](AGENTS.md). "
+         "Lo stato dei nodi di ripresa sta nel registro "
+         "[`PIANO-RIPRESA-ORCHESTRATA.md`](plans/PIANO-RIPRESA-ORCHESTRATA.md) "
+         "([ADR-0161](plans/adr/ADR-0161-il-lavoro-rimasto-ha-un-registro-con-caselle-e-una-misura.md)), "
+         "non nelle sezioni qui sotto.", "",
          f"## Aspetta il DM: {len(aperte)} decisioni aperte", "",
          "Fonte: le tabelle `decisioni-dm` dei piani, aggregate in "
          "[STATO-E-ORDINE §4](plans/STATO-E-ORDINE-DEI-PIANI.md). Si risponde col "

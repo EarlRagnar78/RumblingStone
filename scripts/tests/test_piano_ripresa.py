@@ -922,5 +922,16 @@ class Paralleli(unittest.TestCase):
         self.assertEqual(self.mod.file_del_nodo(punti[0]), {"scripts/a.py", "docs/x.md"})
 
 
+class Ingresso(unittest.TestCase):
+    """R-153: chi riparte con solo il repo arriva al piano da tre porte."""
+
+    def test_le_tre_porte_nominano_il_piano(self):
+        for f in ("AGENTS.md", "MEMORIA.md", "scripts/claude-progetto.sh"):
+            testo = (REPO / f).read_text(encoding="utf-8")
+            self.assertIn("piano_ripresa.py", testo, f)
+            self.assertIn("--rientro", testo, f)
+            self.assertIn("--ordine", testo, f)
+
+
 if __name__ == "__main__":
     unittest.main()

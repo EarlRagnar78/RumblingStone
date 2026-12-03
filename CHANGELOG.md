@@ -18,6 +18,7 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 ## [Non rilasciato]
 
 ### Aggiunto
+- Le tre porte portano al piano di ripresa (R-153, ADR-0161). `AGENTS.md`, `MEMORIA.md` (da `scripts/memoria.py`) e il `CLAUDE.md` dei thread (da `scripts/claude-progetto.sh`) nominano il registro e `piano_ripresa.py --rientro`, `--ordine`, `--stato`. Il tetto delle regole sempre caricate sale da 13.713 a 13.940 caratteri.
 - Il merge del piano non passa in silenzio (R-135). `scripts/piano_ripresa.py --chiude-in` e un passo di `piano.yml` (testing dal 2026-12-02, non bloccante) dicono quando una PR dichiara «Nodo: R-nnn» senza «Chiude:»; il job `visto` scrive nel riepilogo quando salta. Una PR del piano verde si unisce con l'auto-merge di GitHub.
 - Le PR del bot del piano partono con il token di una GitHub App (R-136). `piano.yml` usa `actions/create-github-app-token` per push e PR; senza App lancia `ci.yml` sul ramo e lo scrive nel riepilogo. Così i controlli richiesti da `main` non restano in `action_required`.
 - La guida al piano di ripresa (ADR-0161, accettata). `docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md` descrive il registro, ogni modo di `scripts/piano_ripresa.py`, i job di `.github/workflows/piano.yml`, le soglie dei canali e i limiti; `docs/explanation/PIANO-DI-RIPRESA-PERCHE.md` dice perché è fatto così. La classe `TestGuida` fa fallire i test se un modo o un job non è nella pagina.

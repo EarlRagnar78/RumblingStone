@@ -189,7 +189,7 @@ class Modelli(unittest.TestCase):
 
 class Bestiario(unittest.TestCase):
     #: scarti veri in attesa della decisione del DM (card del thread delle regole): oggi nessuno.
-    #: Arbitrax e Tyrgarun sono chiusi dalle risposte del DM del 2026-11-14 (RC-002; molto vecchio, GS 19)
+    #: Abithriax (Arbitrax nel PCGen) e Tyrgarun sono chiusi dalle risposte del DM del 2026-11-14 (RC-002; molto vecchio, GS 19)
     #: Skeletal Dire Lion chiuso dalla risposta del DM del 2026-11-14 (16 dadi vita, GS 7)
     IN_ATTESA: "set[str]" = set()
 

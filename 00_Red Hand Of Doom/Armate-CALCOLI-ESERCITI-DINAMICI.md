@@ -64,7 +64,7 @@
 
 | Drago | Ruolo campagna | Arco | Stato |
 |---|---|---|---|
-| **Abithriax** (Red adult) | Skull Gorge guardian → Rethmar Fase 1 | AP canon | Vivo |
+| **Abithriax** (Red young adult) | Skull Gorge guardian → Rethmar Fase 1 | AP canon | Vivo |
 | **Regiarix** (Black young adult) | Lhesper/Saarvith, P2 Arco-09 | AP canon | **A rischio PG** (P2-LHESPER-FASE4) |
 | **Ozyrrandion** (Green adult, CR 14) | Torre Invisibile / Wyrmlord Tower | AP canon | **A rischio PG** (P2A-Torre-Zalkatar) |
 | **Tyrgarun** (Black adult, hell-themed reserve) | Riserva aerea Rethmar | AP upscaled | Vivo |

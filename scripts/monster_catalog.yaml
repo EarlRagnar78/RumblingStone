@@ -646,13 +646,13 @@ monsters:
     role: flier-boss
     environment: swamp
     source_file: "Bestiario/villain/ozyrrandion-drago-verde-cr14.md"
-  - id: arbitrax-drago-rosso-young-adult-56cd2f
-    name: "Arbitrax, Drago Rosso (Young Adult)"
+  - id: abithriax-drago-rosso-young-adult-555e49
+    name: "Abithriax, Drago Rosso (Young Adult)"
     cr: 15.0
     faction: dragon
     role: flier-boss
     environment: mountain
-    source_file: "Bestiario/villain/arbitrax-drago-rosso-cr15.md"
+    source_file: "Bestiario/villain/abithriax-drago-rosso-cr15.md"
   - id: b4-la-forgia-ricorda-le-ferite-tabella-di-carry-over-7302c8
     name: "B4 — \"LA FORGIA RICORDA LE FERITE\" (tabella di carry-over)"
     cr: 15.0

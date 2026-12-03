@@ -3242,3 +3242,16 @@ repo scritto con altre parole.
 - **Trovato nel repo:** `plans/PIANO-RIPRESA-PR-ABBANDONATE.md` (riga D2)
 - **Solo qui:** confronti e conto in `/mnt/project-files/drappo-flux-kaggle-2026-11-21/` e `/mnt/project-files/drappo-flux-kaggle-2026-11-29/`
 - **Questioni aperte:** nessuna sulla D2.
+
+### MS-0285 · 2026-12-03 · Il drago rosso dell'altare è Abithriax
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-150
+- **Temi:** abithriax arbitrax drago-rosso nomi canone
+- **Origine:** Jfs, 3/12, card «Abithriax ovunque, Arbitrax alias»
+- **Testo:** il nome del modulo Red Hand of Doom è Abithriax («Male Juvenile Red Dragon», 184 pf, scheda a pag. 115, Rampage a Brindol); «Arbitrax» non compare nel modulo né nelle pagine della community: è il nome del file PCGen storico.
+- **Cosa cambia:** `Bestiario/villain/arbitrax-drago-rosso-cr15.md` diventa `abithriax-drago-rosso-cr15.md`; aggiornati RC-002, censimento, Tyrgarun, catalogo, fixture e baseline. Restano «Arbitrax» il file PCGen (archivio di sola lettura), la tabella degli eserciti che ne cita il percorso, la lista alias di `build_monster_catalog.py` e le voci storiche. RC-002 riguarda i numeri (CA +24, GS 15), non il nome: invariata.
+- **Verifica:** catalogo rigenerato e `verifica_scheda` senza violazioni; test del catalogo e dell'impronta (vedi PR).
+- **Decisione di Jfs (card, 3/12):** la categoria resta «young adult» di RC-002; allineati `state.md`, Armate-CALCOLI, Armate-COMPOSIZIONE e P3-ARMATE-SYNC (il modulo ha un «juvenile» da 184 pf). La card GGrz9 non l'ho trovata nel repo né nei thread letti; se esiste va allineata.

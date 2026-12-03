@@ -91,7 +91,7 @@
 
 | Entità | Sorgenti | CR | Azione |
 |---|---|---|---|
-| Arbitrax, Drago Rosso (= Abithriax RHoD) | pcg + htm | ~8-10 | 🔁 L1 |
+| Abithriax, Drago Rosso (nel PCGen «Arbitrax»; RHoD) | pcg + htm | 15 | ✅ trascritto in `villain/abithriax-drago-rosso-cr15.md` |
 | Bothor-Malvur (underdark) | pcg | 6 | 🔁 L1 |
 | Koth, bugbear draconico → «Signore dei Dragoni» | 2 pcg + htm | — | 🔁 L1 (2 stadi) |
 | Capitan «Loranna Anitah» | pcg + htm | 7 | ✅ già a catalogo `png/Lorana/capitana-lorana-cr7.md` — L1 verifica valori PCGen↔scheda |

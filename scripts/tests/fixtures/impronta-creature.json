@@ -24278,7 +24278,7 @@
     ]
    }
   },
-  "Bestiario/villain/arbitrax-drago-rosso-cr15.md": {
+  "Bestiario/villain/abithriax-drago-rosso-cr15.md": {
    "controlla": [],
    "genera": [
     {
@@ -24359,7 +24359,7 @@
      ],
      "pf_media": 237
     },
-    "file": "Bestiario/villain/arbitrax-drago-rosso-cr15.md",
+    "file": "Bestiario/villain/abithriax-drago-rosso-cr15.md",
     "provenienza": "copiate",
     "scarti": {},
     "template": null,
@@ -24435,7 +24435,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "copiate",
-    "senza_note": 6037,
+    "senza_note": 6096,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/Arbitrax Drago Rosso.htm",
@@ -24497,7 +24497,7 @@
      133,
      342
     ],
-    "file": "Bestiario/villain/arbitrax-drago-rosso-cr15.md",
+    "file": "Bestiario/villain/abithriax-drago-rosso-cr15.md",
     "legale": true,
     "media": 237,
     "motivo": null,
@@ -44953,7 +44953,7 @@
     "scritta": "attributi: For 17 Des 15 Cos 15 Int 6 Sag 14 Car 10"
    },
    {
-    "file": "Bestiario/villain/arbitrax-drago-rosso-cr15.md",
+    "file": "Bestiario/villain/abithriax-drago-rosso-cr15.md",
     "marca": "> [GENERATO] `attributi` copiati dalla riga delle caratteristiche di questa stessa scheda da `scripts/genera_attributi.py`.",
     "note": [
      "letta dalla riga delle caratteristiche della scheda stessa"
@@ -45976,7 +45976,7 @@
       }
      ],
      [
-      "arbitrax-drago-rosso-cr15.md",
+      "abithriax-drago-rosso-cr15.md",
       {
        "Car": 20,
        "Cos": 23,

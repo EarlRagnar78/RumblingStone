@@ -224,13 +224,13 @@ La situazione della proprietà intellettuale è in
 Come funziona il registro, i canali e gli automatismi, con i limiti: [riferimento](docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md) e [spiegazione](docs/explanation/PIANO-DI-RIPRESA-PERCHE.md).
 
 <!-- piano:inizio -->
-Registro del lavoro rimasto: 115 punti, 7.0% chiusi ([piano](plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --cruscotto`).
+Registro del lavoro rimasto: 116 punti, 6.9% chiusi ([piano](plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --cruscotto`).
 
 ```mermaid
 graph LR
   A["A · Debito di infrastruttura<br/>3/8"]:::incorso
   B["B · Piattaforma<br/>0/7"]:::aperto
-  C["C · Contesto<br/>0/6"]:::aperto
+  C["C · Contesto<br/>0/7"]:::aperto
   D["D · Milestone e rilascio<br/>0/7"]:::aperto
   E["E · ARC-08 e gioco<br/>0/10"]:::aperto
   F["F · Casi in sospeso e…<br/>0/24"]:::aperto
@@ -246,7 +246,7 @@ graph LR
 |---|---|---|
 | A · Debito di infrastruttura | 3/8 | iniziata |
 | B · Piattaforma | 0/7 | aperta |
-| C · Contesto | 0/6 | aperta |
+| C · Contesto | 0/7 | aperta |
 | D · Milestone e rilascio | 0/7 | aperta |
 | E · ARC-08 e gioco | 0/10 | aperta |
 | F · Casi in sospeso e disciplina | 0/24 | aperta |

@@ -3486,3 +3486,15 @@ repo scritto con altre parole.
 - **Trovato nel repo:** `plans/adr/ADR-0168-serena-non-si-adotta-in-claude-code.md` · `plans/esperimenti/serena-ab-2026-12-03/MISURE.md` · `AGENTS.md` · `plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md`
 - **Solo qui:** i jsonl grezzi (2,7 MB) stanno in `/mnt/project-files/serena-ab-2026-12-03/grezzi/`, non nel repo; i 6 run del C sovrascritti non hanno traccia oltre il conteggio degli strumenti; le soglie del contatore durante la prova (settimana 0,36-0,37, cinque ore 0,39-0,46).
 - **Questioni aperte:** l'effetto della sola frase «non leggere file interi» sul consumo, senza Serena, con almeno 5 ripetizioni per braccio; qualità dei risultati non confrontata; file piccoli e un solo modello.
+
+### MS-0305 · 2026-12-03 · «Parti da grep» non fa risparmiare token: nessun effetto misurabile, la frase non si adotta
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0160
+- **Nodo:** R-016
+- **Temi:** serena grep contesto token prova ab prompt-di-sistema misura
+- **Origine:** richiesta del coordinatore, come controllo senza Serena al confronto di ADR-0160.
+- **Testo:** due bracci senza Serena, A di controllo e G con la frase «cerca con Grep il nome del simbolo e leggi solo l'intervallo di righe che serve». Quaranta run su quattro compiti di codice in `scripts/misura_contesto.py`, sonnet, stesso commit `6f038ac6`. Totale A 4.812.630, G 4.721.647 token (-1,9%), IC95 bootstrap da -10,1% a +5,6%: nessun effetto affidabile. Venti run su venti corretti per braccio. T1 e T2 pari (+0,1% e +0,2% di mediana), T3 -1,2% di mediana (la media -15,7% viene da un valore di A a 540.900), T4 +23,9% di mediana, peggio con G. La frase non si adotta come regola; non si conclude che `grep` sia peggio di altro.
+- **Verifica:** tabella, distribuzioni e comando di rilancio in `plans/esperimenti/serena-ab-2026-12-03/grep/MISURE.md`; grezzi (4,9 MB) in `/mnt/project-files/serena-ab-2026-12-03/grep/grezzi/`, fuori dal repo.
+- **Questioni aperte:** cinque ripetizioni, un solo modello, compiti sintetici su un file; la causa del +23,9% di T4 non è cercata (due run a campione non confermano l'ipotesi del `sed`). Il confronto con Serena è nell'esperimento della #620, non qui. Il numero MS-0305 è provvisorio fino al merge.

@@ -4230,6 +4230,54 @@
       "deterministic": true
     },
     {
+      "name": "gpu_orchestra",
+      "description": "«Su quale motore gratuito lancio questo lavoro GPU, e le quote dei motori sono cambiate?»\n\nSceglie il motore GPU gratuito (Kaggle, Modal, Lightning, ZeroGPU) per VRAM, durata e quota, lancia sul primo adatto e ripiega sul successivo; il controllo settimanale rilegge le pagine di quote e propone su card, senza cambiare niente.",
+      "use_case": "«Su quale motore gratuito lancio questo lavoro GPU, e le quote dei motori sono cambiate?»",
+      "invocation": "python3 scripts/gpu_orchestra.py [--dir DIR] [--motori LISTA] stato [--senza-rete] | scegli [--nome N] [--vram GB] [--durata-min M] [--motore M] [--cieco] | lancia --kernel F [--attesa-coda-minuti N] [--intervallo-secondi S] [--ricomincia] | scarica [--dest D] [--attendi-minuti N] | controllo-settimanale [--salva] [--con-cautela]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dir": {
+            "type": "string",
+            "description": "Cartella di stato, fuori dal repo (default RS_GPU_DIR)."
+          },
+          "motori": {
+            "type": "string",
+            "description": "Ordine di preferenza dei motori, separati da virgola (default RS_GPU_MOTORI)."
+          },
+          "motore": {
+            "type": "string",
+            "description": "Motore fisso: nessun ripiego sugli altri."
+          },
+          "cieco": {
+            "type": "boolean",
+            "description": "Confronto cieco: richiede --motore."
+          },
+          "kernel": {
+            "type": "string",
+            "description": "Script da eseguire sul motore (lancia)."
+          },
+          "salva": {
+            "type": "boolean",
+            "description": "Salva le osservazioni come base della prossima lettura (controllo-settimanale)."
+          },
+          "con-cautela": {
+            "type": "boolean",
+            "description": "Legge anche le fonti da verificare (GPU Finder)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "fatto",
+        "1": "controllo-settimanale: ci sono proposte per una card; scarica: non completo o scarico fallito",
+        "2": "nessun motore adatto, o errore d'uso o di configurazione"
+      },
+      "deterministic": false
+    },
+    {
       "name": "gruppo_nuovo",
       "description": "«Un altro gruppo rigioca la campagna: come parto dal materiale che c'e' senza aprire un file YAML?»\n\nIl gruppo nuovo da un modulo a domande, senza YAML a mano (D19, lotto 4f-4): deriva lo stato dal prodotto di oggi, chiede gruppo, arco, PG e le righe con tracce del primo tavolo una alla volta (tieni/svuota/rivedi), valida prima di scrivere, crea il ramo campaign-group-<nome>, azzera la partita e committa.",
       "use_case": "«Un altro gruppo rigioca la campagna: come parto dal materiale che c'e' senza aprire un file YAML?»",

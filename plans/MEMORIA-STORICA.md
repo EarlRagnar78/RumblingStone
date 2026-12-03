@@ -3409,3 +3409,17 @@ repo scritto con altre parole.
 - **Origine:** card cmsg_019sykApdKEBBe8D8NJyiFEG8p46Es2vSw8cEZTqs8mFiY, risposta di Jfs del 3/12
 - **Testo:** Il P2 che Codex aveva trovato sulla #510: l'hook `vincolo_skill.py` non fermava la scrittura di file di indizi ed echi senza la skill di stile, perché `PROSA_PURA` non li nominava. Su card Jfs ha scelto «Solo le schede per PG», la consigliata: il modello copre `homebrew/sessione-*/NN-HINT-*.md` e `NN-ECHI-*.md`, cioè i 12 file letti dal giocatore. Le tre tabelle DM `CONSEGUENZE-ECHI` restano file misti, dove l'hook guarda solo se il testo nuovo ha un box. Misura: `git ls-files | grep -E "HINT|ECHI"` dà 15 file.
 - **Questioni aperte:** la seconda metà di R-006, il file temporaneo di `cricchetto_prosa.py` che perde il contesto del modulo PF1e.
+
+### MS-0299 · 2026-12-03 · R-155: i motori GPU gratuiti si orchestrano con uno scheduler piccolo e nostro
+
+- **Data:** 2026-12-03
+- **PR:** #614
+- **ADR:** ADR-0167
+- **Temi:** gpu orchestratore kaggle modal lightning zerogpu scheduler failover token skypilot dstack controllo settimanale
+- **Origine:** riga del 2026-12-03 «R-155 (proposto come «R-050b»)» in `plans/CHANGELOG.md`
+- **Testo:** Il confronto cieco di R-050 ha bisogno di una GPU e i motori gratuiti hanno regole diverse (Kaggle 30 ore a settimana, Modal 30 $ al mese con carta, Lightning 5 crediti, ZeroGPU 5 minuti al giorno). Jfs ha scelto un orchestratore con adattatori dietro una sola interfaccia e uno scheduler piccolo nostro, non SkyPilot né dstack: SkyPilot non ha Kaggle né Lightning e lavora su VM, dstack chiede un server con stato. Lo scheduler filtra per VRAM, durata e quota, ordina per costo e coda e ripiega sul motore successivo; un confronto cieco ha il motore fisso e non ripiega mai. I token stanno in un file di Jfs fuori dal repo. Il controllo settimanale rilegge poche pagine di quote e propone su card, senza cambiare niente.
+- **Trovato nel repo:** `scripts/gpu_orchestra.py` · `scripts/tests/test_gpu_orchestra.py` · `plans/adr/ADR-0167-i-motori-gpu-gratuiti-si-orchestrano-con-uno-scheduler-piccolo-e-nostro.md`
+- **Solo qui:** il nome «R-050b» non è leggibile dal registro del piano (`RE_NODO` vuole `R-\d+`), quindi il nodo è R-155 con `Dip: R-050`. Le quote nei profili sono stime scritte nel codice: Modal 2.430 minuti dal listino (30 $ a 0,74 $ l'ora) e Lightning 380 minuti con un credito a un dollaro, non verificato.
+- **Verifica:** `python3 -m pytest scripts/tests/test_gpu_orchestra.py -q` passa (42 test, senza rete, con adattatori finti e un guardiano sul socket).
+- **Questioni aperte:** nessun adattatore è mai stato eseguito su un servizio vero; Kaggle è letto dall'aiuto della CLI 2.2.5; Modal è scritto dalla conoscenza dell'SDK; Lightning è scheletro e ZeroGPU bozza; nessun tempo GPU misurato; il controllo settimanale non è agganciato a un job pianificato (comando pronto: `python3 scripts/gpu_orchestra.py controllo-settimanale --salva`).
+

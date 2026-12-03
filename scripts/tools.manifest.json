@@ -16603,6 +16603,108 @@
       "docs": [
         ".github/workflows/distribuzione.yml"
       ]
+    },
+    {
+      "id": "gpu_orchestra",
+      "path": "scripts/gpu_orchestra.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/gpu_orchestra.py [--dir DIR] [--motori LISTA] stato [--senza-rete] | scegli [--nome N] [--vram GB] [--durata-min M] [--motore M] [--cieco] | lancia --kernel F [--attesa-coda-minuti N] [--intervallo-secondi S] [--ricomincia] | scarica [--dest D] [--attendi-minuti N] | controllo-settimanale [--salva] [--con-cautela]",
+      "summary": "Sceglie il motore GPU gratuito (Kaggle, Modal, Lightning, ZeroGPU) per VRAM, durata e quota, lancia sul primo adatto e ripiega sul successivo; il controllo settimanale rilegge le pagine di quote e propone su card, senza cambiare niente.",
+      "use_case": "«Su quale motore gratuito lancio questo lavoro GPU, e le quote dei motori sono cambiate?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [
+        {
+          "name": "--dir",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Cartella di stato, fuori dal repo (default RS_GPU_DIR)."
+        },
+        {
+          "name": "--motori",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Ordine di preferenza dei motori, separati da virgola (default RS_GPU_MOTORI)."
+        },
+        {
+          "name": "--motore",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Motore fisso: nessun ripiego sugli altri."
+        },
+        {
+          "name": "--cieco",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Confronto cieco: richiede --motore."
+        },
+        {
+          "name": "--kernel",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Script da eseguire sul motore (lancia)."
+        },
+        {
+          "name": "--salva",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Salva le osservazioni come base della prossima lettura (controllo-settimanale)."
+        },
+        {
+          "name": "--con-cautela",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Legge anche le fonti da verificare (GPU Finder)."
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {
+        "0": "fatto",
+        "1": "controllo-settimanale: ci sono proposte per una card; scarica: non completo o scarico fallito",
+        "2": "nessun motore adatto, o errore d'uso o di configurazione"
+      },
+      "determinism": {
+        "deterministic": false,
+        "seed_flag": null,
+        "notes": "dipende dall'orologio, dallo stato locale e dai motori"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": true
+      },
+      "idempotent": false,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_gpu_orchestra.py"
+      ],
+      "docs": []
     }
   ]
 }

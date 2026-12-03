@@ -2,6 +2,7 @@
 name: regolista
 description: Scrive e verifica statblock, schede di PNG, villain e mostri, potenziamenti e arbitrati di regola 3.5 e PF1e. Usalo per numeri, regole e schede.
 model: haiku
+effort: low
 skills:
   - dnd-35-srd
   - pathfinder-1e-srd

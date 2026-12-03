@@ -2,6 +2,7 @@
 name: piattaforma
 description: Tiene la piattaforma di sviluppo: canali unstable, testing e stable (ADR-0099), versioni fissate di librerie, binari e CI, promozioni, rilasci e roadmap. Usalo per adottare, promuovere o far scendere un componente e per preparare un rilascio.
 model: haiku
+effort: low
 skills:
   - rumblingstone-plans
   - rumblingstone-edizione

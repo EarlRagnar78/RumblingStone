@@ -1,6 +1,7 @@
 """Gli agenti di `.claude/agents/`: tre classi, skill che esistono, verificatori in sola lettura (ADR-0146)."""
 from __future__ import annotations
 
+import json
 import re
 import sys
 import unittest
@@ -38,6 +39,21 @@ class TestAgenti(unittest.TestCase):
                 self.assertFalse({"rumblingstone-narrative-style",
                                   "rumblingstone-prosa-documenti"} <= precaricate,
                                  "le due prose non si mescolano (ADR-0035)")
+
+    def test_effort_valido_e_mai_max(self) -> None:
+        """`effort:` ammette low|medium|high|xhigh; `max` non ha mai migliorato e costa 10-20 volte medium."""
+        for f in AGENTI:
+            effort = _frontmatter(f).get("effort")
+            if effort is None:
+                continue
+            with self.subTest(agente=f.stem):
+                self.assertIn(effort.strip(), {"low", "medium", "high", "xhigh"})
+
+    def test_effort_e_misura_coincidono(self) -> None:
+        """Ogni agente con `effort:` ha la sua voce in plans/contesto/effort.json, con lo stesso valore, e viceversa."""
+        voci = json.loads((ROOT / "plans" / "contesto" / "effort.json").read_text(encoding="utf-8"))["agenti"]
+        dichiarati = {f.stem: _frontmatter(f)["effort"].strip() for f in AGENTI if "effort" in _frontmatter(f)}
+        self.assertEqual(dichiarati, {a: v["effort"] for a, v in voci.items()})
 
     def test_i_verificatori_non_scrivono(self) -> None:
         for f in AGENTI:

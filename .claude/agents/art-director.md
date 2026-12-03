@@ -2,6 +2,7 @@
 name: art-director
 description: Genera, valuta o rigenera immagini: ritratti, tavole, copertine, hero map, prompt e set coerenti, con il gate di rifiuto. Usalo per ogni immagine.
 model: haiku
+effort: low
 skills:
   - rumblingstone-art-direction
 ---

@@ -2,6 +2,7 @@
 name: cartografo
 description: Crea, modifica, rende ed esporta le mappe tattiche: master a griglia, contratto JSON, legenda, render SVG, Watabou, export UVTT. Usalo per ogni lavoro su mappe.
 model: haiku
+effort: low
 skills:
   - rumblingstone-mapmaking
 ---

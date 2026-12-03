@@ -200,11 +200,11 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
 
 ## 5. Ondata C · Contesto
 
-- [!] **R-020** Lotto 3 effort del thread «Ridurre il consumo di contesto nei thread»
+- [ ] **R-020** Lotto 3 effort del thread «Ridurre il consumo di contesto nei thread»
   - Padre: C · Ordine: 38
   - Resp: thread omonimo · Dip: — · Dal: 2026-11-27 · Fonte: memoria del progetto, stato-aperto
-  - Chiusura: il lotto è in una PR con la misura del consumo contro main (ADR-0158).
-  - Misura: non verificabile: il thread è «blocked, need_input» dal 2026-12-02 07:31 e non ho letto cosa gli manca.
+  - Chiusura: soddisfatta nel codice: `effort: low` nel frontmatter dei cinque agenti haiku misurati pari alla baseline (ADR-0165), con il test e la misura in `plans/contesto/effort.json`. Manca solo la PR, e con lei il Visto per il [x].
+  - Misura: banco 2026-11-29 con `prove_skill.py esegui --effort`, 3 casi per cella (5 per `sincronizzatore-giocato`; tabella in `plans/contesto/effort-banco-2026-11-29.tsv`). I cinque agenti a low (`art-director`, `cartografo`, `impaginatore`, `piattaforma`, `regolista`) fanno 1,00 come la baseline a effort di default, a 0,021-0,029 $ per 3 casi contro 0,031-0,112 $. `lettore-a-freddo` a low scende da 1,00 a 0,83 e resta senza effort. `max` non ha mai migliorato su haiku e costa da 10 a 20 volte medium: `autore-documenti` 0,63 per 0,76 $, `custode-canone` 0,00, `sviluppatore` 0,50, `autore-master` 0,67. Gli agenti sonnet e opus non sono stati misurati sul proprio modello a effort diversi e non cambiano. `python3 -m pytest scripts/tests/test_agenti.py scripts/tests/test_agents_conf.py scripts/tests/test_scala_modelli.py -q` passa (23); `gate_locale.py --pre-push` 57 passi, 0 rossi. Limite: n=3, rumore alto. Questione aperta: haiku a medium ha dato 1,00 su `autore-prosa-gioco` e 0,92 su `autore-master`, sotto il loro modello attuale; serve un banco più grande prima di toccare i modelli (R-021 o un nodo successivo).
 
 - [ ] **R-021** Misura di Serena contro il lavoro senza Serena, prima di adottarla (ADR-0160)
   - Padre: C · Ordine: 41

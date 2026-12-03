@@ -83,6 +83,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-149, un solo job alla volta scrive nella issue «Stato del piano» | I job `lunedi` e `promozioni` hanno lo stesso gruppo `concurrency: piano-issue`, così `piano_issue.sh` li vede uno dopo l'altro e non crea due issue (le #584 e… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-150, il drago rosso dell'altare si chiama Abithriax | Il modulo (pag. 115) dice Abithriax; «Arbitrax» era il nome del file PCGen. Scheda rinominata, catalogo rigenerato, «Arbitrax» resta alias dichiarato e nei fil… |
 | 2026-12-03 | RIPRESA-PR-ABBANDONATE | D2 chiusa con A: le diciotto Gemini restano canone del Drappo (card del DM del… | Confronti FLUX contro Gemini dal 21/11 al 29/11: FLUX si avvicina solo ricalcando l'immagine di Gemini. Il DM sceglie A, Vanna compresa; la D2 era l'ultima ape… |
 | 2026-12-03 | IMMAGINI-PROMPT | #519 chiusa: entra solo il fix dei pesi vietati, ADR-0150 e la norma P1-P9 no | `PESI_VIETATI` nomina anche `klein-base-9b` e `klein_base_9b`, che il cancello sui pesi non vedeva: il… |
@@ -94,12 +95,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-03 | LEVEL-DESIGN-E-INQUADRATURA | R-059, INDEX e piano dicono lo stesso stato | La riga di INDEX diceva «pianificato 0%», il piano «in corso» in testa e «0%» nella riga di stato: ora tutti e tre dicono 🟡 in corso, 43% (3 lotti su 7 chiusi… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-144, il contatore dei token prima di avviare thread in parallelo | Il coordinatore registra le istantanee di `get_session`, ricava la spesa della settimana (reset mercoledì 07:00 UTC) e ha il verdetto `AVVIA k` o `ATTENDI` per… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-054, la Corona allo stadio 3 e Aegis Fang allo stadio 1 nelle schede del gioc… | La scheda «stato attuale» della Corona passa allo stadio 3 con il Rubino speso e i poteri dei Rituali 3-4, ricavata da `03_Corona_3_Gemme.html`. La matrice seg… |
-| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-138, prova a secco della distribuzione su EarlRagnar78 | Workflow a mano con `dry_run` obbligatoriamente vero: legge il repo di destinazione con il token della seconda App, controlla auto-merge, squash e regole di ma… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 285 voci, l'ultima MS-0285 del 2026-12-03 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 286 voci, l'ultima MS-0286 del 2026-12-03 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

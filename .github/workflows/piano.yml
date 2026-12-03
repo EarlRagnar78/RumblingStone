@@ -216,6 +216,11 @@ jobs:
     name: Riconciliazione del lunedì
     if: (github.event.schedule == '30 6 * * 1' || github.event_name == 'workflow_dispatch') && vars.PIANO_OFF != '1'
     runs-on: ubuntu-24.04
+    # R-149: i due job che scrivono nella issue «Stato del piano» non corrono
+    # insieme, altrimenti entrambi non la trovano e ne creano una ciascuno.
+    concurrency:
+      group: piano-issue
+      cancel-in-progress: false
     permissions:
       contents: read
       issues: write
@@ -277,6 +282,11 @@ jobs:
     # Ambiente «piano»: se il segreto sta qui e l'ambiente ammette solo main,
     # un ramo con un workflow modificato non lo legge (rilievo Sourcery, #565).
     environment: piano
+    # R-149: i due job che scrivono nella issue «Stato del piano» non corrono
+    # insieme, altrimenti entrambi non la trovano e ne creano una ciascuno.
+    concurrency:
+      group: piano-issue
+      cancel-in-progress: false
     permissions:
       contents: write
       pull-requests: write

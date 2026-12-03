@@ -679,6 +679,23 @@ class TestGuida(unittest.TestCase):
         mancanti = [j for j in jobs if j not in testo]
         self.assertEqual(mancanti, [], f"job non citati nel riferimento: {mancanti}")
 
+    def test_job_che_scrivono_nella_issue_hanno_lo_stesso_gruppo(self):
+        """R-149: due job che chiamano piano_issue.sh non corrono insieme, o creano due issue."""
+        import re
+        flusso = self.WORKFLOW.read_text(encoding="utf-8")
+        blocco = flusso.split("\njobs:", 1)[1]
+        pezzi = re.split(r"^  (?=[A-Za-z0-9_-]+:\s*$)", blocco, flags=re.M)
+        gruppi = {}
+        for pezzo in pezzi:
+            if "piano_issue.sh" not in pezzo:
+                continue
+            nome = pezzo.split(":", 1)[0]
+            m = re.search(r"concurrency:\s*\n\s+group:\s*(\S+)", pezzo)
+            gruppi[nome] = m.group(1) if m else None
+        self.assertGreaterEqual(len(gruppi), 2, f"job che scrivono nella issue: {gruppi}")
+        self.assertNotIn(None, gruppi.values(), f"job senza concurrency: {gruppi}")
+        self.assertEqual(len(set(gruppi.values())), 1, f"gruppi diversi: {gruppi}")
+
     def test_mermaid_valido(self):
         trovati = 0
         for pagina in (self.RIF, self.PERCHE):

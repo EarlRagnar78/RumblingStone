@@ -7,13 +7,13 @@ consumano quando la quota è alta non si fermano. Questo script legge lo stato
 (l'elenco dei thread, le istantanee delle sessioni, il piano, la memoria storica,
 la coda, il registro delle finestre) e stampa una lista di azioni. Non chiama
 nessuno strumento: le azioni (`risolvi`, `riprendi`, `programma`, `pausa`,
-`emergenza`) le esegue chi lo lancia, con i suoi strumenti. Non conosce nessun
+`emergenza`, `via`) le esegue chi lo lancia, con i suoi strumenti. Non conosce nessun
 progetto: percorsi e regole arrivano da argomenti o da un JSON di configurazione.
 
 Uso:
   python3 sveglia_coordinatore.py --threads FILE [--sessioni FILE...] [--piano FILE]
         [--memoria-storica FILE] [--coda DIR] [--registro FILE] [--urgenti ID_O_TITOLO,...]
-        [--non-urgenti ID_O_TITOLO,...] [--config FILE] [--ora ISO] [--json]
+        [--non-urgenti ID_O_TITOLO,...] [--prs FILE] [--config FILE] [--ora ISO] [--json]
   python3 sveglia_coordinatore.py --installa DIR      # copia autonoma con l'hash in testa
   python3 sveglia_coordinatore.py --check-copia FILE  # esce 1 se la copia è vecchia
 
@@ -22,6 +22,10 @@ Ingressi (tutti accettano JSON puro, JSONL o testo con JSON dentro):
                       title, state (working, blocked, review_ready, done, failed, stopped)
                       e l'ultima attività. Facoltativi: session_id, last_error, status_detail,
                       rate_limit_info, resolved.
+  --prs FILE          le PR (list_prs): lista o {pull_requests: [...]}; ogni PR ha number, title, state
+                      (draft, open, merged, closed, anche maiuscolo), url e, facoltativi, ci_rollup_state
+                      (SUCCESS, PENDING, FAILURE, ERROR) e session_id. Si abbinano al thread sul suffisso
+                      del session_id («session_X» e «cse_X» hanno lo stesso X). Facoltativo: senza, nulla cambia.
   --sessioni FILE...  istantanee di una sessione ({ccr: {...}}): servono per il limite d'uso
                       (rate_limit_info.status/resetsAt, post_turn_summary.status_detail).
                       Si abbinano al thread per session_id, per id o per titolo.
@@ -45,6 +49,21 @@ Azioni (testo e --json), ognuna con tipo, thread, motivo e prove:
              fra il reset del thread e quello della finestra sopra soglia.
   pausa      gradino b: i thread working non urgenti, fino al reset (`quando`).
   emergenza  gradino c (cinque ore da 0,90): i thread working non urgenti da interrompere.
+  via        (solo con --prs) «dai il via / riavvia». Una PR aperta (draft/open), del piano (il titolo ha un
+             id di nodo, con confini, e con --piano il nodo esiste nel piano) o abbinata a un thread, quando:
+             (a) il thread manca, è risolto o non è attivo e la CI è SUCCESS: `gesto` = merge; oppure (b) il
+             thread non è attivo da più di `attesa_via_min` minuti, anche con CI non verde: `gesto` = riavvia.
+             Attivo = non risolto, working, status_category ≠ review_ready, ultima attività entro
+             `attesa_via_min` minuti. Mai `via` per un thread blocked (con PR verde: `manca`, serve una
+             persona), per PR merged/closed, né per un thread failed/stopped per un limite d'uso
+             (riprendi/programma/attendi). Una PR senza session_id non si abbina: `manca`. Un thread
+             done/review_ready con la PR ancora aperta non si risolve: è `via`. Con list_prs troncato, un
+             thread finito senza PR visibile è `manca` («rilancia list_prs con limit più alto»).
+             Campi: gesto, consuma, thread, thread_id, pr, url, ci, nodo, attesa_min, motivo, prove,
+             messaggio (`messaggio_via`; null senza thread) e posizione. Un «riavvia» a gradino ≠ 0 o non
+             valutabile ha consuma=true. Il merge lo fa il coordinatore col suo strumento, nell'ordine di
+             `posizione` (prima `Ordine:` del nodo nel piano, poi il numero di PR), uno alla volta: la
+             prima è «prima in coda». `via` non avvia thread nuovi: non dipende dal gradino.
   manca      una prova o un dato non c'è o non torna (reset di testo e JSON discordi, reset senza fuso,
              titolo di sessione ambiguo, reset della finestra assente): nessun gesto.
 Il reset di un thread fermo viene dalla finestra che limita: una con status ≠ allowed, poi rateLimitType,
@@ -68,7 +87,7 @@ I DEFAULT sono quelli di questo repo (id dei nodi `R-nnn`, campi `Thread`/`Visto
 voci `MS-nnnn`): un altro progetto li cambia con id_nodo_regex, campo_thread, campo_visto,
 campo_urgenza, campo_ordine, prefisso_ms, campi_piano. Altre chiavi: soglia_settimana, soglia_cinque_ore,
 gradino_b_margine, gradino_c_cinque_ore, finestre_eta_max_min, stati_risolvibili, messaggio_ripresa,
-margine_reset_s, registro (il registro delle finestre, se manca --registro). Il file di
+attesa_via_min (20), messaggio_via, margine_reset_s, registro (il registro delle finestre, se manca --registro). Il file di
 contatore_token.py va bene com'è.
 
 Codici d'uscita: 0 nessuna azione, 1 almeno un'azione, 2 input illeggibile (o copia non verificabile).
@@ -99,6 +118,9 @@ DEFAULT = {
     "messaggio_ripresa": "Il limite d'uso è passato: riprendi il lavoro da dove ti eri fermato, senza rifare i passi già fatti.",
     "margine_reset_s": 60,
     "registro": None,
+    "attesa_via_min": 20,  # minuti oltre i quali un thread fermo con la PR aperta aspetta il via
+    "messaggio_via": ("La tua PR è verde e aspetta il via: allinea il ramo a main se serve, controlla la CI e, "
+                      "se il piano lo prevede, mettila in auto-merge; altrimenti dimmi che cosa manca."),
     "tolleranza_testo_s": 300,  # testo e JSON dello stesso reset: il testo arriva all'ora o al minuto
     # i default di questo repo (RumblingStone): un altro progetto li cambia in --config
     "id_nodo_regex": r"R-\d+",
@@ -222,10 +244,10 @@ def _dict_thread(v, fuori: list) -> None:
         for x in v:
             _dict_thread(x, fuori)
     elif isinstance(v, dict):
-        if "state" in v and ("title" in v or "id" in v):
+        if "state" in v and ("title" in v or "id" in v or "thread_id" in v):
             fuori.append(v)
         else:
-            for chiave in ("threads", "items", "data", "result"):
+            for chiave in ("threads", "sessions", "items", "data", "result"):
                 if chiave in v:
                     _dict_thread(v[chiave], fuori)
 
@@ -241,12 +263,50 @@ def leggi_thread(testo: str) -> list[dict]:
         stato = str(g.get("state") or "").strip().lower()
         if stato not in STATI:
             raise ErroreInput(f"stato di thread sconosciuto: {g.get('state')!r} (id {g.get('id')})")
-        thread.append({"id": g.get("id"), "title": str(g.get("title") or g.get("name") or g.get("id") or ""),
-                       "state": stato,
+        tid = g.get("id") or g.get("thread_id")
+        thread.append({"id": tid, "title": str(g.get("title") or g.get("name") or tid or ""),
+                       "state": stato, "session_id": g.get("session_id"),
+                       "status_bucket": g.get("status_bucket"), "status_category": g.get("status_category"),
                        "ultima_attivita": g.get("last_activity") or g.get("lastActivity") or g.get("last_activity_at")
                        or g.get("updated_at"),
                        "resolved": bool(g.get("resolved")), "grezzo": g})
     return thread
+
+
+def leggi_prs(testo: str) -> tuple[list[dict], bool]:
+    """(PR, troncato): da list_prs, lista o {pull_requests: [...]}; `truncated: true` è riportato."""
+    prs, troncato, contenitore = [], False, False
+
+    def cerca(v):
+        nonlocal troncato, contenitore
+        if isinstance(v, list):
+            contenitore = True
+            for x in v:
+                cerca(x)
+        elif isinstance(v, dict):
+            if "number" in v and "state" in v:
+                prs.append(v)
+                return
+            if v.get("truncated"):
+                troncato = True
+            for chiave in ("pull_requests", "prs", "items", "data", "result"):
+                if chiave in v:
+                    contenitore = True
+                    cerca(v[chiave])
+
+    for v in estrai_json(testo):
+        cerca(v)
+    if not contenitore:  # una lista o {pull_requests: []} vuoti sono validi: nessuna PR
+        raise ErroreInput("nessun elenco di PR riconoscibile (una lista, o {pull_requests: [...]})")
+    return prs, troncato
+
+
+def suffisso_sessione(sid) -> str | None:
+    """«cse_X» e «session_X» hanno lo stesso suffisso X: è quello che abbina PR e thread."""
+    if not sid or not str(sid).strip():
+        return None
+    s = str(sid).strip()
+    return s.split("_", 1)[1] if "_" in s else s
 
 
 def leggi_sessioni(testi: list[str]) -> list[dict]:
@@ -548,9 +608,142 @@ def abbina_sessione(t: dict, sessioni: list[dict]) -> tuple[dict | None, list[di
     return (uguali[0] if uguali else None), []
 
 
+MANCA_PR_NON_VISIBILE = "PR non visibile: list_prs troncato, rilancia list_prs con limit più alto"
+
+
+def _minuti(ultima, ora: datetime) -> int | None:
+    if not ultima:
+        return None
+    try:
+        return int((ora - _ora(str(ultima))).total_seconds() // 60)
+    except ErroreInput:
+        return None
+
+
+def thread_attivo(t: dict, ora: datetime, cfg: dict) -> bool:
+    """Non risolto, working (anche per status_bucket) e attivo da meno di attesa_via_min minuti."""
+    if t["resolved"] or t["state"] != "working" or t.get("status_bucket") not in (None, "working"):
+        return False
+    if t.get("status_category") == "review_ready":  # ha finito il turno
+        return False
+    m = _minuti(t["ultima_attivita"], ora)
+    return m is not None and m <= float(cfg["attesa_via_min"])
+
+
+def _manca_pr(p: dict, t: dict | None, motivo: str, mancano: list[str], prove: list[str]) -> dict:
+    t = t or {"id": None, "title": f"PR #{p.get('number')}", "state": "(nessun thread)", "ultima_attivita": None}
+    return _azione("manca", t, motivo, prove, mancano=mancano, pr=p.get("number"), url=p.get("url"))
+
+
+def azioni_via(a_thread: list[dict], prs: list[dict], piano: list[dict], con_piano: bool, da_limite: set,
+               gradino: dict | None, troncato: bool, cfg: dict, ora: datetime) -> tuple[list[dict], list[dict]]:
+    """«Dai il via / riavvia»: PR aperte del piano o abbinate a un thread che non lavora. Mai eseguite.
+    Torna (azioni, saltati): le azioni sono `via`, poi gli eventuali `manca`."""
+    per_suffisso: dict[str, list[dict]] = {}
+    for t in a_thread:
+        k = suffisso_sessione(t.get("session_id"))
+        if k:
+            per_suffisso.setdefault(k, []).append(t)
+    attesa = float(cfg["attesa_via_min"])
+    ordine_nodo = {n["id"]: int(n["campi"][cfg["campo_ordine"]]) for n in piano
+                   if n["campi"].get(cfg["campo_ordine"], "").strip().isdigit()}
+    nodi_piano = {n["id"] for n in piano}
+    re_nodo = re.compile(r"(?<![A-Za-z0-9])(?:" + cfg["id_nodo_regex"] + r")\b")
+    if gradino is None:
+        g_testo = "non valutabile"
+    else:
+        g_testo = gradino["gradino"]
+    consuma_gradino = gradino is None or gradino["gradino"] != "0"
+    trovate, manca, saltati = [], [], []
+    for p in sorted(prs, key=lambda x: x.get("number") or 0):
+        stato = str(p.get("state") or "").strip().lower()
+        if stato not in ("draft", "open"):
+            continue
+        num = p.get("number")
+        etichetta = f"PR #{num}"
+        ci = str(p.get("ci_rollup_state") or "").strip().upper() or "assente"
+        verde = ci == "SUCCESS"
+        prove = [f"list_prs: #{num} {stato} {ci}"]
+        m = re_nodo.search(str(p.get("title") or ""))
+        nodo = m.group(0) if m else None
+        del_piano = nodo is not None and (not con_piano or nodo in nodi_piano)
+        chiave = suffisso_sessione(p.get("session_id"))
+        if chiave is None:
+            if del_piano:
+                manca.append(_manca_pr(p, None, "PR del piano senza session_id: non si abbina a nessun thread",
+                                       ["PR senza session_id: non so se un thread ci lavora"], prove))
+            else:
+                saltati.append({"thread": etichetta, "motivo": "non del piano e senza session_id: nessun thread da abbinare"})
+            continue
+        cand = per_suffisso.get(chiave, [])
+        t = next((c for c in cand if not c["resolved"]), cand[0] if cand else None)
+        if t is None and not del_piano:
+            saltati.append({"thread": etichetta, "motivo": "non del piano (nessun nodo del piano nel titolo) e senza thread"})
+            continue
+        if t is not None and id(t) in da_limite:
+            saltati.append({"thread": etichetta, "motivo": f"il thread «{t['title']}» segue la logica del limite d'uso"})
+            continue
+        if t is not None and t["state"] == "blocked" and not t["resolved"]:
+            if verde:
+                manca.append(_manca_pr(p, t, "thread bloccato con PR aperta e verde",
+                                       ["thread bloccato con PR verde: guarda tu se aspetta solo il via"], prove))
+            else:
+                saltati.append({"thread": etichetta, "motivo": f"il thread «{t['title']}» è bloccato, serve una persona"})
+            continue
+        if t is not None and thread_attivo(t, ora, cfg):
+            saltati.append({"thread": etichetta, "motivo": f"il thread «{t['title']}» è attivo"})
+            continue
+        vivo = t is not None and not t["resolved"]
+        if vivo and t["state"] == "working" and _minuti(t["ultima_attivita"], ora) is None:
+            saltati.append({"thread": etichetta, "motivo": f"il thread «{t['title']}» lavora, ma l'ultima attività non si legge"})
+            continue
+        m_att = _minuti(t["ultima_attivita"], ora) if vivo else None
+        prove.append(f"list_threads: ultima attività {t['ultima_attivita']} (stato {t['state']}"
+                     + (", risolto" if t["resolved"] else "") + ")" if t is not None
+                     else "list_threads: nessun thread con la sessione di questa PR")
+        if verde:
+            gesto = "merge"
+            if not vivo:
+                motivo = ("PR verde senza thread: va in merge dal coordinatore (nessun messaggio)" if t is None else
+                          "PR verde, thread risolto: va in merge dal coordinatore (nessun messaggio)")
+                messaggio = None
+            else:
+                motivo = ("PR verde, il thread non lavora: va in merge dal coordinatore, nell'ordine di posizione "
+                          "(o riavvia il thread col messaggio)")
+                messaggio = cfg["messaggio_via"]
+        elif vivo and m_att is not None and m_att > attesa:
+            gesto = "riavvia"
+            motivo = f"aspetta da {m_att} minuti: dai il via o riavvia per controllare la CI (CI {ci})"
+            if t["state"] == "working":
+                motivo += ". Se il thread è working, controlla prima che non stia eseguendo un comando lungo"
+            messaggio = cfg["messaggio_via"]
+        else:
+            saltati.append({"thread": etichetta, "motivo": f"CI {ci} e il thread non aspetta da più di {attesa:.0f} minuti"
+                            if t is not None else f"CI {ci} e nessun thread: niente da avviare"})
+            continue
+        consuma = gesto == "riavvia" and consuma_gradino
+        if consuma:
+            motivo += f". Riavviare consuma: gradino {g_testo}"
+        trovate.append({"tipo": "via", "gesto": gesto, "consuma": consuma,
+                        "thread": t["title"] if t is not None else "(nessun thread)",
+                        "thread_id": t["id"] if t is not None else None, "pr": num, "url": p.get("url"), "ci": ci,
+                        "nodo": nodo, "attesa_min": m_att, "motivo": motivo, "prove": prove, "messaggio": messaggio})
+    trovate.sort(key=lambda a: (ordine_nodo.get(a["nodo"], 10 ** 9), a["pr"] or 0))
+    for i, a in enumerate(trovate, 1):
+        a["posizione"] = i
+    if troncato:  # un thread working con category review_ready ha finito il turno: la sua PR potrebbe essere fuori elenco
+        visibili = {suffisso_sessione(p.get("session_id")) for p in prs}
+        for t in a_thread:
+            if (t["state"] == "working" and t.get("status_category") == "review_ready" and not t["resolved"]
+                    and not thread_attivo(t, ora, cfg) and suffisso_sessione(t.get("session_id")) not in visibili):
+                manca.append(_azione("manca", t, "list_prs è troncato e il thread ha finito il turno", [],
+                                     mancano=[MANCA_PR_NON_VISIBILE]))
+    return trovate + manca, saltati
+
+
 def calcola(a_thread: list[dict], sessioni: list[dict], piano: list[dict], ms: list[dict], coda: set[str],
             gradino: dict | None, urgenti: set[str], non_urgenti: set[str], cfg: dict, ora: datetime,
-            con_piano: bool) -> tuple[list[dict], list[dict]]:
+            con_piano: bool, prs: list[dict] | None = None, troncato: bool = False) -> tuple[list[dict], list[dict]]:
     per_thread: dict[str, list[dict]] = {}
     for p in piano:
         if p["campi"].get(cfg["campo_thread"]):
@@ -577,12 +770,24 @@ def calcola(a_thread: list[dict], sessioni: list[dict], piano: list[dict], ms: l
     sopra = gradino is not None and gradino["gradino"] != "0"
     g_reset = _ora(gradino["reset"]) if sopra and gradino["reset"] else None
     ripartenza = _iso(g_reset + margine) if g_reset else None
+    aperte = {suffisso_sessione(p.get("session_id")): p for p in (prs or [])
+              if str(p.get("state") or "").strip().lower() in ("draft", "open") and suffisso_sessione(p.get("session_id"))}
+    da_limite: set = set()
     for t in a_thread:
         nodi = per_thread.get(slug(t["title"]), [])
         if t["resolved"]:
             saltati.append({"thread": t["title"], "motivo": "già risolto"})
         elif t["state"] in cfg["stati_risolvibili"]:
-            azioni.append(azione_risolvi(t, nodi, ms, coda, con_piano, cfg))
+            pr_aperta = aperte.get(suffisso_sessione(t.get("session_id")))
+            visibili = {suffisso_sessione(p.get("session_id")) for p in (prs or [])}
+            if prs is not None and troncato and pr_aperta is None and suffisso_sessione(t.get("session_id")) not in visibili:
+                azioni.append(_azione("manca", t, "list_prs è troncato: la PR del thread potrebbe essere aperta",
+                                      [], mancano=[MANCA_PR_NON_VISIBILE]))
+            elif pr_aperta is not None:
+                saltati.append({"thread": t["title"], "motivo": f"PR #{pr_aperta.get('number')} ancora aperta: "
+                                "non si chiude il thread (vedi `via`)"})
+            else:
+                azioni.append(azione_risolvi(t, nodi, ms, coda, con_piano, cfg))
         elif t["state"] == "blocked":
             saltati.append({"thread": t["title"], "motivo": "bloccato, serve una persona"})
         elif t["state"] in ("failed", "stopped"):
@@ -595,6 +800,8 @@ def calcola(a_thread: list[dict], sessioni: list[dict], piano: list[dict], ms: l
                 continue
             info = limite_d_uso(t, sess, ora, cfg)
             reset, fonti = info["reset"], info["fonti"]
+            if info["limite"]:
+                da_limite.add(id(t))
             if not info["limite"]:
                 saltati.append({"thread": t["title"], "motivo": f"{t['state']} senza un limite d'uso riconoscibile"})
             elif info["problemi"]:
@@ -644,6 +851,10 @@ def calcola(a_thread: list[dict], sessioni: list[dict], piano: list[dict], ms: l
             else:
                 azioni.append(_azione("emergenza", t, f"gradino c: cinque ore a {gradino['five_hour']:.2f}; "
                                       f"non urgente ({perche})", prova, quando=ripartenza))
+    if prs is not None:
+        via, saltati_via = azioni_via(a_thread, prs, piano, con_piano, da_limite, gradino, troncato, cfg, ora)
+        azioni.extend(via)
+        saltati.extend(saltati_via)
     return azioni, saltati
 
 
@@ -659,6 +870,18 @@ def stampa(esito: dict) -> None:
     if not esito["azioni"]:
         print("Nessuna azione.")
     for az in esito["azioni"]:
+        if az["tipo"] == "via":
+            coda_txt = "  <- prima in coda (il merge è uno alla volta)" if az["posizione"] == 1 else ""
+            print(f"{'via':<10} dai il via / riavvia ({az['gesto']}): {az['thread']}  [PR #{az['pr']}, CI {az['ci']}, "
+                  f"posizione {az['posizione']}]{coda_txt}")
+            print(f"  motivo: {az['motivo']}")
+            print(f"  prove: " + "; ".join(az["prove"]))
+            if az.get("url"):
+                print(f"  url: {az['url']}")
+            if az.get("thread_id"):
+                print(f"  thread_id: {az['thread_id']}")
+            print(f"  messaggio: {az['messaggio']}" if az["messaggio"] else "  messaggio: nessuno")
+            continue
         t = az["thread"]
         print(f"{az['tipo']:<10} {t['title']}  [{t['id']}, {t['state']}]")
         print(f"  motivo: {az['motivo']}")
@@ -668,6 +891,8 @@ def stampa(esito: dict) -> None:
             print("  prove: " + "; ".join(az["prove"]))
         if az.get("quando"):
             print(f"  quando (UTC, per send_later): {az['quando']}")
+        if az.get("pr"):
+            print(f"  PR #{az['pr']}: {az.get('url')}")
         if az.get("messaggio"):
             print(f"  messaggio: {az['messaggio']}")
     if esito["saltati"]:
@@ -686,13 +911,17 @@ def esegui(a) -> int:
     piano = leggi_piano(_leggi(a.piano, "piano"), cfg) if a.piano else []
     ms = leggi_ms(_leggi(a.memoria_storica, "memoria storica"), cfg) if a.memoria_storica else []
     coda = file_di_coda(a.coda)
+    prs, troncato = leggi_prs(_leggi(a.prs, "elenco delle PR")) if a.prs else (None, False)
     registro = a.registro or (Path(cfg["registro"]) if cfg.get("registro") else None)
     gradino, avviso = gradino_dal_registro(registro, ora, cfg)
     avvio, avvio_motivo = avvio_dal_gradino(gradino, avviso)
     azioni, saltati = calcola(thread, sessioni, piano, ms, coda, gradino, _chiavi(a.urgenti), _chiavi(a.non_urgenti),
-                              cfg, ora, a.piano is not None)
+                              cfg, ora, a.piano is not None, prs, troncato)
+    avvisi = [avviso] if avviso else []
+    if troncato:
+        avvisi.append("list_prs è troncato: ci sono PR non viste, e per quelle nessun «via» è possibile")
     esito = {"ora": _iso(ora), "gradino": gradino, "avvio": avvio, "avvio_motivo": avvio_motivo,
-             "avvisi": [avviso] if avviso else [], "azioni": azioni, "saltati": saltati}
+             "avvisi": avvisi, "azioni": azioni, "saltati": saltati}
     if a.json:
         print(json.dumps(esito, indent=2, ensure_ascii=False, default=str))
     else:
@@ -762,8 +991,23 @@ Azioni e strumento che le esegue:
   pausa      -> message_thread «pausa» e send_later al reset (`quando`): gradino b, thread non urgenti
   emergenza  -> interrupt_session: gradino c (cinque ore da 0,90), thread non urgenti
   manca      -> nessuno: non c'è la prova o il dato; l'elenco `mancano` dice quale. Mai un gesto al buio.
+  via        -> (solo con --prs; list_prs con limit 100) gesto «merge»: il merge lo fa il coordinatore col suo
+                strumento, nell'ordine di `posizione`, uno alla volta (la prima è «prima in coda»), col
+                `messaggio` al thread se c'è; gesto «riavvia»: message_thread col `messaggio` (consuma se il
+                gradino non è 0).
 Un thread blocked è in `saltati` («serve una persona»). Un thread senza nodo nel piano è urgente
 (non si ferma): `--non-urgenti` lo dichiara fermabile, `--urgenti` vince su `--non-urgenti`.
+
+Regole del via (solo con --prs; usare list_prs con limit 100, un elenco troncato lascia PR non viste):
+  - una PR è del piano se il titolo ha un id di nodo (con --piano: che esiste nel piano); le altre si
+    saltano, salvo che siano abbinate a un thread (suffisso del session_id: «session_X» = «cse_X»);
+  - la CI deve essere SUCCESS per il gesto «merge»; con CI non verde si «riavvia» solo se il thread non è
+    attivo da più di 20 minuti (`attesa_via_min`); un thread working fermo: controlla che non stia
+    eseguendo un comando lungo;
+  - un thread blocked non ha mai `via`: con PR verde è `manca`; un thread fermo per limite d'uso segue
+    riprendi/programma/attendi;
+  - list_prs troncato (avviso): un thread finito senza PR visibile è `manca`, non `risolvi`;
+  - il merge è uno alla volta, nell'ordine di `posizione`; un «riavvia» consuma se il gradino non è 0.
 
 Avvio di thread nuovi: l'esito ha `avvio` true/false e `avvio_motivo`; il testo stampa «NESSUN AVVIO: ...»
 quando è false. Si avvia solo a gradino 0; col gradino non valutabile (registro assente, vecchio, osservato
@@ -772,7 +1016,7 @@ nel futuro) non si avvia: fallisce chiuso. Il codice d'uscita non lo dice: legge
 Codici d'uscita: 0 nessuna azione, 1 almeno un'azione (attendi e manca comprese), 2 input illeggibile
 (con --check-copia: 2 = copia non verificabile contro il sorgente).
 
-File letti: --threads (list_threads), --sessioni (get_session), --piano, --memoria-storica, --coda,
+File letti: --threads (list_threads), --prs (list_prs), --sessioni (get_session), --piano, --memoria-storica, --coda,
 --registro (scritto da contatore_token.py; se manca, «registro» di --config), --config (di questo repo:
 plans/contesto/consumi.json, lo stesso di contatore_token.py). Nessun file è letto da solo.
 I nomi del piano (R-nnn, Thread, Visto, Urgenza, Ordine, MS-) sono quelli di questo repo: si cambiano in --config.
@@ -786,6 +1030,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--check-copia", type=Path, metavar="FILE")
     ap.add_argument("--threads", type=Path, help="l'elenco dei thread (JSON)")
     ap.add_argument("--sessioni", type=Path, nargs="*", default=[], help="istantanee di sessione")
+    ap.add_argument("--prs", type=Path, help="le PR (list_prs): per il caso «dai il via / riavvia»")
     ap.add_argument("--piano", type=Path)
     ap.add_argument("--memoria-storica", type=Path)
     ap.add_argument("--coda", type=Path)

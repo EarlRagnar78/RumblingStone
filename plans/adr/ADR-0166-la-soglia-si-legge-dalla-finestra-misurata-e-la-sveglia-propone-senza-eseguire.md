@@ -39,3 +39,29 @@ Due cose restavano scoperte. Una soglia sul budget stimato non dice nulla sui th
 - **La sveglia non è mai girata sui thread veri**, e non c'è una regola su ogni quanto lanciarla.
 
 Se la prima settimana di letture vere mostra un limite scattato con un verdetto AVVIA, si ricalibrano i costi per thread o si abbassano le soglie; poi ADR-0163 e questa passano ad accettate.
+
+## Aggiornamento del 2026-12-03
+
+### Contesto
+
+Il giorno stesso della prima versione Jfs ha scritto due volte al coordinatore: i thread in attesa del suo risveglio non si svegliano da soli, e come mai se ne erano persi, non c'erano automatismi? La risposta è nei fatti. Il controllo orario del coordinatore portava un elenco fisso di PR, già superato, e non eseguiva niente. Al cambio di coordinatore delle 14:29 nessuno ha ricostruito la coda. La sveglia di questa ADR leggeva i thread ma non le PR, e comunque nessuno la lanciava.
+
+Il caso che sfuggiva è questo: un thread ha finito il turno, la sua PR è aperta e verde, e aspetta solo il via. Per `list_threads` è fermo, per `risolvi` non ha ancora la prova (la PR non è unita), e non compare in nessun elenco.
+
+### Decisione
+
+1. **La sveglia legge anche le PR.** Un ingresso nuovo, `--prs FILE`, prende il JSON di `list_prs`. Le PR si abbinano ai thread sul suffisso del `session_id` (`session_X` e `cse_X` sono lo stesso X). Senza `--prs` il comportamento non cambia.
+2. **Chi aspetta il via non resta invisibile.** Un'azione nuova, `via`, per le PR aperte del piano o abbinate a un thread. Con la CI verde e il thread non attivo il gesto è `merge`; con la CI non verde, o il thread fermo da più di `attesa_via_min` minuti (20), il gesto è `riavvia`, col testo di `messaggio_via`. Un riavvio a gradino diverso da 0, o non valutabile, porta `consuma=true`. Un thread bloccato con la PR verde è `manca`: serve una persona. Un thread fermo per un limite d'uso resta a `riprendi`, `programma` o `attendi`. Un thread finito con la PR ancora aperta non si risolve: gli tocca il `via`.
+3. **Mai una prova inventata.** Una PR del piano senza `session_id`, un thread bloccato con PR verde e un thread finito la cui PR non si vede perché `list_prs` è troncato danno `manca`, con la prova mancante nominata.
+4. **Il controllo programmato lancia la sveglia.** Il prompt del coordinatore non porta più un elenco di PR: salva `list_threads` e `list_prs` (limit 100), lancia la sveglia ed esegue ciò che esce. Il prompt standard sta in `/mnt/project-files/consumi/CONTROLLO-PROGRAMMATO.md`, fuori dal repo.
+5. **Al cambio di coordinatore la coda si ricostruisce dalla sveglia**, non da un riassunto né da un elenco scritto prima.
+6. `leggi_thread` legge ora il formato vero di `list_threads` (`thread_id`, `sessions`, `status_bucket`, `status_category`).
+
+### Conseguenze
+
+- Una PR verde senza chi la guardi esce come `via` al primo controllo, con la sua `posizione` nella coda dei merge.
+- La sveglia continua a non eseguire. Il merge resta del coordinatore, uno alla volta, nell'ordine di `posizione`; la prima è «prima in coda». `via` non avvia thread nuovi e non dipende dal gradino.
+- Il coordinatore deve ricordarsi di lanciare `list_prs` con limit 100: con l'elenco troncato qualche PR non si vede, e la sveglia lo scrive fra gli avvisi invece di tacere.
+- La copia in `/mnt/project-files/consumi/` non conosce `--prs` finché non viene reinstallata con `--installa` dopo il merge. Nel frattempo si lancia la sveglia dal sorgente di un checkout aggiornato.
+- Prova: 149 test (contatore e sveglia), erano 118.
+- Resta aperto: la sveglia non è ancora girata per un ciclo intero in produzione, e una PR senza `session_id` non si abbina a nessun thread, per quante cure ci si metta nel titolo.

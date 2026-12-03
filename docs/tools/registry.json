@@ -14408,8 +14408,8 @@
       "path": "scripts/sveglia_coordinatore.py",
       "category": "G-orchestration-governance",
       "language": "python",
-      "invocation": "python3 scripts/sveglia_coordinatore.py --threads FILE [--sessioni FILE...] [--piano FILE] [--memoria-storica FILE] [--coda DIR] [--registro FILE] [--urgenti LISTA] [--non-urgenti LISTA] [--config F] [--ora ISO] [--json] | --installa DIR | --check-copia FILE",
-      "summary": "Dai thread aperti ricava le azioni per il coordinatore (risolvi con prove, riprendi, attendi o programma dopo un limite d'uso, pausa ed emergenza ai non urgenti) e dice se si può avviare un thread nuovo (avvio), senza eseguire nulla.",
+      "invocation": "python3 scripts/sveglia_coordinatore.py --threads FILE [--sessioni FILE...] [--piano FILE] [--memoria-storica FILE] [--coda DIR] [--registro FILE] [--urgenti LISTA] [--non-urgenti LISTA] [--prs FILE] [--config F] [--ora ISO] [--json] | --installa DIR | --check-copia FILE",
+      "summary": "Dai thread aperti ricava le azioni per il coordinatore (risolvi con prove, riprendi, attendi o programma dopo un limite d'uso, pausa ed emergenza ai non urgenti), con --prs dice a quali PR aperte dare il via (merge) o quali thread riavviare, e dice se si può avviare un thread nuovo (avvio), senza eseguire nulla.",
       "use_case": "«Quali thread posso chiudere, quali riprendere dopo il limite, quali fermare perché la quota è alta?»",
       "stability": "beta",
       "stdlib_only": true,
@@ -14486,6 +14486,15 @@
           "choices": null,
           "repeatable": true,
           "desc": "Id o titoli (o R-nnn) che si possono fermare, anche senza nodo nel piano; --urgenti vince."
+        },
+        {
+          "name": "--prs",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Elenco delle PR (list_prs con limit 100): abilita l'azione via (dai il via / riavvia)."
         },
         {
           "name": "--config",

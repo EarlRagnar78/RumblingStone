@@ -3339,3 +3339,16 @@ repo scritto con altre parole.
 - **Testo:** Codex, cinque minuti dopo il merge della #533, aveva trovato che `export GH_REPO=…; gh pr merge N` sfuggiva alla verifica di `memoria_custode.py` perché `GH_REPO` si leggeva solo dentro il segmento di `gh`. La correzione promessa non era stata aperta e l'audit del 30/11 la contava fra i dimenticati. Ora un segmento che esporta `GH_REPO` (o lo assegna da solo) lo lascia ai segmenti dopo, e tre casi nuovi nel test lo coprono. La stessa PR scrive le due righe di CHANGELOG che il 30/11 mancavano, le #552 e #553, bump di Dependabot senza altro dentro.
 - **Trovato nel repo:** `scripts/memoria_custode.py` · `scripts/tests/test_memoria_custode.py` · `/mnt/project-files/audit-settimanale/DIMENTICATI-2026-11-30.md` riga 22
 - **Solo qui:** `GH_REPO=x; gh …` con il punto e virgola vale ora per i segmenti seguenti, come in bash dove l'assegnazione senza `export` non passa ai figli: la scelta è prudente (l'hook segnala un merge in più, mai uno in meno).
+
+### MS-0293 · 2026-12-03 · R-152, seguito: la sveglia legge le PR e chi aspetta il via non resta invisibile
+
+- **Data:** 2026-12-03
+- **PR:** #612
+- **ADR:** ADR-0166
+- **Nodo:** R-152
+- **Temi:** sveglia coordinatore list_prs via merge riavvia controllo programmato cambio coordinatore
+- **Origine:** Jfs, 3/12, due messaggi al coordinatore: «quelli in attesa del tuo risveglio non si svegliano da soli» e «come mai li hai persi, non c'erano automatismi?». Il controllo orario aveva un elenco fisso di PR ormai superato e non eseguiva niente; al cambio di coordinatore delle 14:29 nessuno ha ricostruito la coda.
+- **Testo:** `sveglia_coordinatore.py` ha l'ingresso `--prs FILE` (il JSON di `list_prs`) e l'azione `via`, con i campi gesto (merge o riavvia), consuma, posizione, pr, url, ci, nodo, attesa_min e messaggio. Config nuova: `attesa_via_min` (20) e `messaggio_via`. Le PR si abbinano ai thread sul suffisso del `session_id`. Nuovi `manca`: PR del piano senza `session_id`, thread bloccato con PR verde, PR non visibile perché `list_prs` è troncato. `leggi_thread` legge il formato vero di `list_threads` (`thread_id`, `sessions`, `status_bucket`, `status_category`). Il manifest e `docs/tools/` sono rigenerati con `--prs`. L'aggiornamento è nell'ADR-0166, senza ADR nuovo.
+- **Verifica:** 149 test passati fra sveglia e contatore, erano 118. `tools_manifest.py --check` verde.
+- **Decisioni:** la sveglia legge anche le PR; il controllo programmato del coordinatore lancia la sveglia al posto di un elenco fisso; al cambio di coordinatore la coda si ricostruisce dalla sveglia; la sveglia continua a proporre senza eseguire, e il merge resta del coordinatore, uno alla volta nell'ordine di `posizione`.
+- **Questioni aperte:** `list_prs` troncato lascia PR fuori vista (la sveglia lo avvisa, non lo risolve); una PR senza `session_id` non si abbina a nessun thread; la sveglia propone e non esegue; la copia in `/mnt/project-files/consumi/` non conosce `--prs` finché non è reinstallata col merge (`--installa`); MS-0293 è prenotato da un'altra PR in coda, chi unisce per secondo rinumera.

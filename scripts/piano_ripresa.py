@@ -38,6 +38,15 @@ dei thread) rifiuta i thread non agganciati.
     python3 scripts/piano_ripresa.py --thread titoli.json --check
     python3 scripts/piano_ripresa.py --rientro [--thread titoli.json]   # dove il lavoro ha deviato e come riportarlo
     python3 scripts/piano_ripresa.py --ordine       # i punti pronti, le card che attendono Jfs, i bloccati (per il coordinatore)
+    python3 scripts/piano_ripresa.py --paralleli N [--json]   # fino a N nodi da avviare insieme, col tetto di contatore_token
+
+`--paralleli N` sceglie fra i pronti di `--ordine`, nell'ordine di `--ordine`, fino a N nodi da avviare insieme (R-146).
+Scarta il nodo `[~]` o con `Thread:` (già preso), quello che dipende, anche da lontano, da un nodo già scelto, e quello che
+dichiara un file (percorsi fra apici inversi in titolo, Fonte, Chiusura e Misura) in comune con un nodo scelto o con un filone
+non fermo di `plans/lavoro-in-corso.json` (campo `repo`; senza il file lo dice: «rami aperti non misurati»). Il piano, il CHANGELOG,
+l'INDEX e la memoria storica non contano: li tocca ogni PR, e le PR le serializza il coordinatore. Il tetto lo dà `contatore_token`
+(`decidi`): con ATTENDI stampa «ATTENDI: motivo» ed esce 3, con AVVIA k ne propone min(N, k); senza registro leggibile è ATTENDI.
+Esce 0 con almeno un nodo, 3 con ATTENDI o senza nodi; `--json` stampa verdetto, scelti, scartati e rami.
 
 Un punto `!` che attende Jfs porta `Card: cmsg_…`; senza, `--rientro` lo segnala (regola 9).
 
@@ -393,6 +402,187 @@ def ordine(punti: list[dict]) -> list[str]:
            sequenza(punti) + \
            ["Attendono Jfs (non bloccano gli altri rami):"] + [f"  {r}" for r in attesa] + \
            [f"Fermi solo per un nodo in sospeso: {len(in_sospeso)}", f"Bloccati da una dipendenza aperta: {len(bloccati)}"]
+
+
+# ---------------------------------------------------------------- paralleli (R-146)
+
+# Condivisi per costruzione: ogni PR li tocca, e il coordinatore serializza le PR (ADR-0161, regola 10).
+FILE_COMUNI = {"plans/PIANO-RIPRESA-ORCHESTRATA.md", "plans/CHANGELOG.md", "plans/INDEX.md",
+               "plans/MEMORIA-STORICA.md", "README.md", "MEMORIA.md"}
+RE_APICI = re.compile(r"`([^`\s]+)`")
+RE_LINEE = re.compile(r":\d+(?:-\d+)?$")
+RE_ESTENSIONE = re.compile(r"\.(py|md|json|yml|yaml|typ|toml|txt|sh|html|css|svg)$")
+
+
+def _contatore():
+    """Importa `contatore_token` dalla cartella dello script, ovunque si lanci."""
+    aqui = str(Path(__file__).resolve().parent)
+    messo = aqui not in sys.path
+    if messo:
+        sys.path.insert(0, aqui)
+    try:
+        import contatore_token
+        return contatore_token
+    finally:
+        if messo:
+            sys.path.remove(aqui)
+
+
+def verdetto_token(n: int) -> dict:
+    """Il verdetto di `contatore_token` per N thread (la sua `_stato` e la sua `decidi`, non una copia).
+
+    Qualunque cosa vada storta (modulo, registro o configurazione illeggibili) è ATTENDI: non si azzarda."""
+    try:
+        ct = _contatore()
+        sp, cfg, _, _ = ct._stato(argparse.Namespace(ora=None, config=None, registro=ct.REGISTRO))
+        return ct.decidi(sp, cfg, n)
+    except Exception as e:  # noqa: BLE001 - il verdetto non deve mai far cadere il coordinatore
+        motivo = f"verdetto non calcolabile ({type(e).__name__}: {str(e)[:120]})"
+        return {"decisione": "ATTENDI", "k": 0, "richiesti": n, "motivo": motivo, "riga": f"ATTENDI: {motivo}"}
+
+
+def file_del_nodo(p: dict) -> set[str]:
+    """I percorsi che un nodo dichiara: i token fra apici inversi, senza spazi, che sembrano file o cartelle.
+
+    Si leggono titolo, Fonte, Chiusura e Misura; un comando con spazi (`python3 …`) non è un percorso."""
+    testo = " ".join([p["titolo"]] + [p["campi"].get(c, "") for c in ("Fonte", "Chiusura", "Misura")])
+    trovati = set()
+    for t in RE_APICI.findall(testo):
+        t = RE_LINEE.sub("", t).rstrip(",.;")
+        if t.startswith(("-", "http", "~", "/")) or any(c in t for c in "*<>…=$|"):
+            continue
+        if ("/" in t or RE_ESTENSIONE.search(t)) and t not in FILE_COMUNI:
+            trovati.add(t)
+    return trovati
+
+
+def _si_toccano(a: str, b: str) -> bool:
+    """Due percorsi coincidono, o uno è una cartella che contiene l'altro."""
+    a, b = a.rstrip("/"), b.rstrip("/")
+    return a == b or a.startswith(b + "/") or b.startswith(a + "/")
+
+
+def _antenati(punti: list[dict], i: str) -> set[str]:
+    per_id = {p["id"]: p for p in punti}
+    visti: set[str] = set()
+    pila = list(dipendenze(per_id[i])) if i in per_id else []
+    while pila:
+        d = pila.pop()
+        if d not in visti:
+            visti.add(d)
+            if d in per_id:
+                pila.extend(dipendenze(per_id[d]))
+    return visti
+
+
+def file_dei_rami(radice: Path) -> tuple[dict[str, set[str]] | None, str]:
+    """I file (campo `repo`) dei filoni non fermi di `plans/lavoro-in-corso.json`, per filone; None se non si legge."""
+    f = radice / LAVORO
+    if not f.is_file():
+        return None, f"rami aperti non misurati: {LAVORO.as_posix()} assente"
+    try:
+        dati = json.loads(f.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        return None, f"rami aperti non misurati: {LAVORO.as_posix()} illeggibile ({e})"
+    out = {fi.get("id", "?"): {x for x in fi.get("repo", []) if isinstance(x, str)}
+           for fi in dati.get("filoni", []) if fi.get("stato") != "fermo"}
+    return out, f"rami aperti: {sum(1 for v in out.values() if v)} filoni non fermi con file dichiarati in {LAVORO.as_posix()}"
+
+
+def pronti_per_paralleli(punti: list[dict]) -> tuple[list[dict], list[tuple[str, str]]]:
+    """I pronti di `--ordine` (stesso criterio e stesso ordine) divisi in liberi e già presi (nodo `[~]` o con `Thread:`)."""
+    liberi, presi = [], []
+    for p in sorted(punti, key=chiave_ordine):
+        if p["stato"] in (" ", "~") and all(d_ok(punti, d) for d in dipendenze(p)):
+            thread = p["campi"].get("Thread", "").strip()
+            if p["stato"] == "~" or thread:
+                presi.append((p["id"], "già preso" + (f" dal thread «{thread}»" if thread else " (è in corso)")))
+            else:
+                liberi.append(p)
+    return liberi, presi
+
+
+def scegli_paralleli(punti: list[dict], candidati: list[str], tetto: int,
+                     rami: dict[str, set[str]] | None) -> tuple[list[dict], list[tuple[str, str]]]:
+    """Dai candidati, nell'ordine dato, sceglie fino a `tetto` nodi senza dipendenze fra loro né file in comune.
+
+    Ritorna (scelti, scartati con il motivo). Si ferma quando il tetto è pieno: i candidati dopo non sono giudicati."""
+    per_id = {p["id"]: p for p in punti}
+    scelti: list[dict] = []
+    scartati: list[tuple[str, str]] = []
+    occupati: dict[str, str] = {}  # file -> chi lo tiene
+    for filone, files in (rami or {}).items():
+        for x in files:
+            occupati.setdefault(x, f"ramo aperto «{filone}»")
+    for i in candidati:
+        if len(scelti) >= tetto:
+            break
+        p = per_id[i]
+        motivo = None
+        for s in scelti:
+            if s["id"] in _antenati(punti, i):
+                motivo = f"dipende da {s['id']}"
+            elif i in _antenati(punti, s["id"]):
+                motivo = f"{s['id']} dipende da lui, anche indirettamente"
+            if motivo:
+                break
+        if motivo is None:
+            for x in sorted(file_del_nodo(p)):
+                chi = next((c for f, c in occupati.items() if _si_toccano(x, f)), None)
+                if chi:
+                    motivo = f"conflitto di file con {chi}: {x}"
+                    break
+        if motivo:
+            scartati.append((i, motivo))
+            continue
+        scelti.append(p)
+        for x in file_del_nodo(p):
+            occupati.setdefault(x, p["id"])
+    return scelti, scartati
+
+
+def paralleli(punti: list[dict], n: int, radice: Path, come_json: bool = False) -> int:
+    """`--paralleli N`: il verdetto prima, poi la scelta. 0 con almeno un nodo, 3 con ATTENDI o nessun nodo."""
+    v = verdetto_token(n)
+    rami, nota_rami = file_dei_rami(radice)
+    scelti: list[dict] = []
+    scartati: list[tuple[str, str]] = []
+    esito_vuoto = None
+    if v["decisione"] != "AVVIA":
+        esito_vuoto = v["riga"] if v["riga"].startswith("ATTENDI") else f"ATTENDI: {v.get('motivo')}"
+    else:
+        liberi, presi = pronti_per_paralleli(punti)
+        scelti, scartati = scegli_paralleli(punti, [p["id"] for p in liberi], min(n, int(v["k"])), rami)
+        # i già presi stanno fra i pronti: a tetto pieno si citano quelli che precedono l'ultimo scelto, altrimenti tutti
+        pieno = len(scelti) >= min(n, int(v["k"]))
+        ultimo = max((chiave_ordine(p) for p in scelti), default=None) if pieno else None
+        per_id = {p["id"]: p for p in punti}
+        scartati = [(i, m) for i, m in presi if ultimo is None or chiave_ordine(per_id[i]) <= ultimo] + scartati
+        if not scelti:
+            esito_vuoto = "nessun nodo da avviare insieme: i pronti sono presi, in conflitto o finiti"
+    if come_json:
+        print(json.dumps({"richiesti": n, "verdetto": {k: v.get(k) for k in ("decisione", "k", "motivo", "riga")},
+                          "scelti": [{"id": p["id"], "titolo": p["titolo"]} for p in scelti],
+                          "scartati": [{"id": i, "motivo": m} for i, m in scartati],
+                          "rami": nota_rami, "esito": esito_vuoto}, ensure_ascii=False, indent=2))
+        return 3 if esito_vuoto else 0
+    if v["decisione"] != "AVVIA":
+        print(esito_vuoto)
+        return 3
+    print(f"Nodi da avviare insieme (chiesti {n}, tetto {v['k']}):")
+    for p in scelti:
+        print(f"  {p['id']} [{p['campi'].get('Padre', '?')}] {p['titolo'][:70]}")
+    if not scelti:
+        print("  nessuno")
+    print("Scartati:")
+    for i, m in scartati or [("—", "nessuno")]:
+        print(f"  {i}: {m}")
+    print(nota_rami)
+    print(f"File dei nodi: percorsi in apici inversi nel testo; non contano {', '.join(sorted(FILE_COMUNI))}.")
+    print(f"Verdetto: {v['riga']}")
+    if esito_vuoto:
+        print(esito_vuoto)
+    return 3 if esito_vuoto else 0
 
 
 def mermaid(punti: list[dict], ondate: set[str]) -> str:
@@ -802,6 +992,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--github", action="store_true")
     ap.add_argument("--mermaid", action="store_true", help="stampa il grafo in Mermaid")
     ap.add_argument("--ordine", action="store_true", help="l'ordine con cui riprendere i punti e le card che attendono Jfs")
+    ap.add_argument("--paralleli", type=int, default=None, metavar="N", help="fino a N nodi da avviare insieme, col tetto di contatore_token")
     ap.add_argument("--hook", action="store_true", help="evento PreToolUse su stdin: ferma un push senza «Nodo:»")
     ap.add_argument("--ramo", default=None, help="legge solo un nodo (R-nnn) o un'ondata (lettera)")
     ap.add_argument("--potatura", action="store_true", help="candidati alla potatura mensile")
@@ -946,6 +1137,14 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         print("README allineato")
         return 0
+    if a.paralleli is not None:
+        if a.paralleli < 1:
+            print("piano_ripresa: --paralleli vuole N almeno 1", file=sys.stderr)
+            return 2
+        if a.check and errori:
+            print("piano_ripresa: registro rotto, niente da avviare (python3 scripts/piano_ripresa.py --check)")
+            return 1
+        return paralleli(punti, a.paralleli, RADICE, a.json)
     if a.ordine:
         print("\n".join(ordine(punti)))
         return 1 if (a.check and errori) else 0

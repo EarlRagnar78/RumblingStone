@@ -39,6 +39,8 @@ Il diagramma mostra un esempio dei due livelli: i riquadri sono le ondate (l'alb
 
 I cicli li cerca `graphlib.TopologicalSorter` della libreria standard: non scriviamo un algoritmo che esiste già. Un punto non può partire, cioè passare a `[~]`, se una sua dipendenza non è chiusa. È la regola «ordine di costruzione», e `--check` la applica.
 
+Quando i nodi pronti sono più d'uno, `--ordine` li elenca e il coordinatore ne avvia uno alla volta. Per avviarne più insieme c'è `--paralleli N`: riprende i pronti nello stesso ordine e ne tiene fino a N che non si pestano i piedi, cioè senza un thread già attivo, senza dipendenze fra loro e senza file in comune. Il tetto non lo decide il piano ma `contatore_token.py`: se il verdetto è ATTENDI, o non si riesce a calcolare, la risposta è «niente» e l'uscita è 3. I file del registro (piano, CHANGELOG, INDEX, memoria storica, README) li toccano tutte le PR e non contano, perché il coordinatore le serializza. L'estrazione dei file è un'euristica sugli apici inversi, quindi la proposta si legge prima di avviare.
+
 ## La chiusura vuole una prova
 
 La casella `[x]` vale solo con un `Visto`: il numero della PR, lo SHA, la data e chi l'ha chiuso. Senza prova il registro è rotto. Qui serve onestà sul limite: il controllo cerca nel testo un numero di PR o un esadecimale, e non verifica che quella PR esista o sia stata unita. È una prova testuale, che impedisce la chiusura distratta e non quella in malafede.

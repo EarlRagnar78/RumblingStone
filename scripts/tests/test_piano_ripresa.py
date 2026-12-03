@@ -716,5 +716,194 @@ class TestGuida(unittest.TestCase):
             self.assertIn(pagina.name, indice, f"{pagina.name} non e' in docs/INDEX.md")
 
 
+def _carica_modulo():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("piano_ripresa_paralleli", SCRIPT)
+    mod = importlib.util.module_from_spec(spec)
+    sys.path.insert(0, str(SCRIPT.parent))
+    try:
+        spec.loader.exec_module(mod)
+    finally:
+        sys.path.remove(str(SCRIPT.parent))
+    return mod
+
+
+def verdetto_finto(k, motivo=None):
+    """Quello che restituisce contatore_token.decidi, senza leggere nessun registro."""
+    if k:
+        riga = f"AVVIA {k} thread insieme" if k > 1 else "AVVIA 1 thread, uno alla volta"
+        return {"decisione": "AVVIA", "k": k, "motivo": None, "riga": riga}
+    return {"decisione": "ATTENDI", "k": 0, "motivo": motivo or "finestra chiusa",
+            "riga": f"ATTENDI: {motivo or 'finestra chiusa'}"}
+
+
+def nodo(i, casella=" ", dip="—", file="", thread="", ordine=None):
+    """Un punto sintetico: `file` finisce in Chiusura, in backtick come nel piano vero."""
+    campi = ["Padre: A", f"Resp: Jfs", f"Dip: {dip}", "Dal: 2026-12-01", "Fonte: prova"]
+    if thread:
+        campi.append(f"Thread: {thread}")
+    if ordine is not None:
+        campi.append(f"Ordine: {ordine}")
+    chiusura = "fatto" + "".join(f" `{f}`" for f in file.split()) + "."
+    return (f"- [{casella}] **{i}** Titolo {i}\n  - " + " · ".join(campi) + "\n"
+            f"  - Chiusura: {chiusura}\n  - Misura: `true`\n")
+
+
+class Paralleli(unittest.TestCase):
+    """`--paralleli N`: fino a N nodi da avviare insieme (R-146). Il verdetto è simulato."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.mod = _carica_modulo()
+
+    def esegui(self, nodi, n=3, verdetto=None, lavoro=None, extra=()):
+        import contextlib
+        import io
+        from unittest import mock
+        testo = "**Schema**: 1\n\n## Ondata A · prova\n\n" + "\n".join(nodi)
+        verdetto = verdetto if verdetto is not None else verdetto_finto(5)
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "plans").mkdir()
+            (Path(d) / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md").write_text(testo, encoding="utf-8")
+            if lavoro is not None:
+                (Path(d) / "plans" / "lavoro-in-corso.json").write_text(json.dumps(lavoro), encoding="utf-8")
+            chiamate = []
+
+            def finto(richiesti):
+                chiamate.append(richiesti)
+                return verdetto
+
+            out = io.StringIO()
+            vecchia = self.mod.RADICE
+            try:
+                with mock.patch.object(self.mod, "verdetto_token", finto), contextlib.redirect_stdout(out):
+                    rc = self.mod.main(["--radice", d, "--oggi", "2026-12-02", "--paralleli", str(n), *extra])
+            finally:
+                self.mod.RADICE = vecchia
+        self.chiamate = chiamate
+        return rc, out.getvalue()
+
+    def test_sceglie_fino_a_n_indipendenti(self):
+        rc, out = self.esegui([nodo("R-001", file="scripts/a.py"), nodo("R-002", file="scripts/b.py"),
+                               nodo("R-003", file="scripts/c.py")], n=2)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("R-001", out)
+        self.assertIn("R-002", out)
+        self.assertNotIn("R-003", out.split("Scartati")[0])
+        self.assertEqual(self.chiamate, [2])
+
+    def test_conflitto_di_file(self):
+        rc, out = self.esegui([nodo("R-001", file="scripts/a.py"), nodo("R-002", file="scripts/a.py scripts/b.py"),
+                               nodo("R-003", file="scripts/c.py")])
+        self.assertEqual(rc, 0)
+        scelti, scartati = out.split("Scartati")
+        self.assertIn("R-001", scelti)
+        self.assertIn("R-003", scelti)
+        self.assertNotIn("R-002", scelti)
+        self.assertIn("R-002", scartati)
+        self.assertIn("scripts/a.py", scartati)
+
+    def test_una_cartella_confligge_con_i_suoi_file(self):
+        rc, out = self.esegui([nodo("R-001", file="scripts/"), nodo("R-002", file="scripts/b.py")])
+        self.assertIn("conflitto di file con R-001", out)
+
+    def test_i_file_del_registro_non_sono_conflitti(self):
+        piano = "plans/PIANO-RIPRESA-ORCHESTRATA.md plans/CHANGELOG.md"
+        rc, out = self.esegui([nodo("R-001", file=piano + " scripts/a.py"), nodo("R-002", file=piano + " scripts/b.py")])
+        self.assertEqual(rc, 0)
+        self.assertNotIn("conflitto", out)
+
+    def test_file_dei_rami_aperti(self):
+        lavoro = {"filoni": [{"id": "x", "stato": "in-corso", "rami": ["claude/x"], "repo": ["scripts/a.py"]},
+                             {"id": "y", "stato": "fermo", "rami": [], "repo": ["scripts/b.py"]}]}
+        rc, out = self.esegui([nodo("R-001", file="scripts/a.py"), nodo("R-002", file="scripts/b.py")], lavoro=lavoro)
+        scelti, scartati = out.split("Scartati")
+        self.assertNotIn("R-001", scelti)
+        self.assertIn("R-001", scartati)
+        self.assertIn("ramo aperto", scartati)
+        self.assertIn("R-002", scelti, "un filone fermo non tiene i suoi file")
+
+    def test_senza_lavoro_in_corso_lo_dice(self):
+        rc, out = self.esegui([nodo("R-001", file="scripts/a.py")])
+        self.assertEqual(rc, 0)
+        self.assertIn("rami aperti non misurati", out)
+
+    def test_thread_attivo_esclude_il_nodo(self):
+        rc, out = self.esegui([nodo("R-001", thread="Un thread vivo"), nodo("R-002"),
+                               nodo("R-003", casella="~")])
+        scelti, scartati = out.split("Scartati")
+        self.assertIn("R-002", scelti)
+        self.assertNotIn("R-001", scelti)
+        self.assertIn("già preso", scartati)
+        self.assertIn("Un thread vivo", scartati)
+        self.assertIn("R-003", scartati)
+
+    def test_dipendenza_non_fatta_non_e_pronta(self):
+        rc, out = self.esegui([nodo("R-001"), nodo("R-002", dip="R-001")])
+        self.assertIn("R-001", out.split("Scartati")[0])
+        self.assertNotIn("R-002", out.split("Scartati")[0])
+
+    def test_dipendenza_reciproca_anche_transitiva(self):
+        punti = self.mod.leggi("**Schema**: 1\n\n" + "\n".join(
+            [nodo("R-001"), nodo("R-002", dip="R-001"), nodo("R-003", dip="R-002"), nodo("R-004")]))
+        scelti, scartati = self.mod.scegli_paralleli(punti, ["R-003", "R-001", "R-004"], 3, {})
+        self.assertEqual([p["id"] for p in scelti], ["R-003", "R-004"])
+        self.assertEqual(scartati, [("R-001", "R-003 dipende da lui, anche indirettamente")])
+
+    def test_tetto_k_minore_di_n(self):
+        rc, out = self.esegui([nodo("R-001"), nodo("R-002"), nodo("R-003")], n=3, verdetto=verdetto_finto(1))
+        self.assertEqual(rc, 0)
+        self.assertIn("R-001", out)
+        self.assertNotIn("R-002", out.split("Scartati")[0])
+        self.assertIn("AVVIA 1 thread", out)
+
+    def test_n_minore_di_k(self):
+        rc, out = self.esegui([nodo("R-001"), nodo("R-002"), nodo("R-003")], n=1, verdetto=verdetto_finto(4))
+        self.assertNotIn("R-002", out.split("Scartati")[0])
+
+    def test_attendi_esce_3(self):
+        rc, out = self.esegui([nodo("R-001")], verdetto=verdetto_finto(0, "limite settimanale segnalato"))
+        self.assertEqual(rc, 3)
+        self.assertIn("ATTENDI: limite settimanale segnalato", out)
+        self.assertNotIn("R-001", out)
+
+    def test_nessun_nodo_esce_3(self):
+        rc, out = self.esegui([nodo("R-001", casella="x")])
+        self.assertEqual(rc, 3)
+        self.assertIn("nessun nodo", out)
+
+    def test_json(self):
+        rc, out = self.esegui([nodo("R-001", file="scripts/a.py"), nodo("R-002", file="scripts/a.py")],
+                              extra=("--json",))
+        d = json.loads(out)
+        self.assertEqual([x["id"] for x in d["scelti"]], ["R-001"])
+        self.assertEqual(d["scartati"][0]["id"], "R-002")
+        self.assertEqual(d["verdetto"]["decisione"], "AVVIA")
+        self.assertIn("rami", d)
+
+    def test_senza_registro_il_verdetto_e_attendi(self):
+        """Il verdetto vero, con un registro che non c'è: ATTENDI, mai un azzardo."""
+        from unittest import mock
+        ct = self.mod._contatore()
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(ct, "REGISTRO", Path(d) / "manca.jsonl"):
+            v = self.mod.verdetto_token(3)
+        self.assertEqual(v["decisione"], "ATTENDI")
+        self.assertTrue(v["riga"].startswith("ATTENDI: "))
+
+    def test_verdetto_illeggibile_e_attendi(self):
+        from unittest import mock
+        ct = self.mod._contatore()
+        with tempfile.TemporaryDirectory() as d:
+            reg = Path(d) / "r.jsonl"
+            reg.write_text("non json\n", encoding="utf-8")
+            with mock.patch.object(ct, "REGISTRO", reg):
+                v = self.mod.verdetto_token(3)
+        self.assertEqual(v["decisione"], "ATTENDI")
+
+    def test_estrae_i_percorsi_dal_testo(self):
+        punti = self.mod.leggi("**Schema**: 1\n\n" + nodo("R-001", file="scripts/a.py:12-20 docs/x.md"))
+        self.assertEqual(self.mod.file_del_nodo(punti[0]), {"scripts/a.py", "docs/x.md"})
+
+
 if __name__ == "__main__":
     unittest.main()

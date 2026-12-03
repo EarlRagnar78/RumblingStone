@@ -3196,3 +3196,15 @@ repo scritto con altre parole.
 - **Testo:** `piano_ripresa.py`, l'hook del Nodo e `piano.yml` stanno in unstable dal 2026-12-02, merge della #560. Il job `controlli` blocca già la PR: il periodo di prova conta i falsi allarmi e non tiene spento il controllo; l'interruttore è `PIANO_OFF`.
 - **Verifica:** `python3 scripts/piano_ripresa.py --ramo R-119` mostra il canale unstable. `gh run list --workflow piano.yml --branch main --limit 10` al 3/12 alle 07:35 UTC: nove corse verdi e una rossa, la manuale 47054628196 («Issues has been disabled in this repository», HTTP 410, in `piano_issue.sh`). Sulla #581 il controllo «Registro, README e nodo della PR» è rosso una volta, giustamente: la PR cambiava R-144 e dichiarava R-146.
 - **Questioni aperte:** la conta dei falsi allarmi parte oggi da zero e non ha ancora una misura mensile (R-114). Le issue disattivate rompono due passi di `piano.yml` finché Jfs non risponde alla card.
+### MS-0281 · 2026-11-30 · Il lavoro rimasto dopo E2 ha un elenco solo
+
+- **Data:** 2026-11-30
+- **PR:** #557
+- **ADR:** ADR-0155 ADR-0154 ADR-0148
+- **Temi:** misura agenti eval componenti piano e2 e3 e4 limiti audit
+- **Origine:** riga del 2026-11-30 «Un elenco unico del lavoro rimasto dopo E2» in `plans/CHANGELOG.md`
+- **Testo:** Jfs ha chiesto un piano con tutto ciò che resta dopo E2, perché non si perdesse nulla. Il §3-ter di `PIANO-MISURA-AGENTI-E-AUTOMATISMI.md` raccoglie i lotti E2-E11 con la misura di uscita, i limiti 1, 2 e 4 di ADR-0155, i difetti P1 (#533) e P2 (#510) dell'audit, le date fisse (2/12 per le prove con `claude -p`, che è un'assunzione del thread sulle catene e il 3/12 è già passata, e 2026-12-04 per `verifica_rimandi`) e i rimandi ai thread degli altri. La riga di CHANGELOG della #552 (af914cbe), e quella della #553 (878ab3d8, unita il 30/11), entrano nella PR del fix P1, per ordine del coordinatore: non si spinge sui rami di Dependabot.
+- **Questioni aperte:** le card a Jfs di E3, E6 ed E10 non sono ancora fatte; E2 non è iniziato.
+- **Trovato nel repo:** `plans/PIANO-MISURA-AGENTI-E-AUTOMATISMI.md` · `plans/adr/ADR-0155-un-registro-e-un-runner-per-le-misure-dei-componenti.md`
+- **Fuori dal repo:** `/mnt/project-files/agenti-eval-2026-11-27/CANALE-MIGLIORAMENTO.md` · `/mnt/project-files/audit-settimanale/DIMENTICATI-2026-11-30.md` · `/mnt/project-files/agenti-pipeline-2026-11-30/PIANO-PIPELINE-AGENTI.md`
+- **Solo qui:** il coordinatore aveva scritto che questa PR non serviva; Jfs l'ha chiesta il 30/11 alle 15:53 e prevale. Il 3/12 il §3-ter è stato riletto contro main f2cbc0b7 (nessun commit sul piano da allora): corretti il «14 file» di E3 (sono 15, misurati con `git ls-files`), la #553 ormai unita, il lotto 3 di ADR-0158 già su main dal 29/11, la #548 (la riprende Jfs) e le tappe di PIATTAFORMA (P5 e P8 oltre a P1, P2, P6); la data del 2/12 è passata senza conferma che le prove con `claude -p` siano tornate.

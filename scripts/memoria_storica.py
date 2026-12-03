@@ -20,6 +20,8 @@ e non si riassume: si aggiunge in coda. Questo script lo **legge**:
     python3 scripts/memoria_storica.py --da 2026-10-19 --a 2026-10-20
     python3 scripts/memoria_storica.py --elenco          # id, data e titolo
     python3 scripts/memoria_storica.py --json ...        # per un agente
+    python3 scripts/memoria_storica.py --pagina 2        # le voci prima delle più recenti
+    python3 scripts/memoria_storica.py --limite 0        # tutte, senza tetto
     python3 scripts/memoria_storica.py --check           # il cancello della CI
     python3 scripts/memoria_storica.py --confronta-memoria DIR   # cosa della memoria
                                                          # delle sessioni non è nel repo
@@ -28,6 +30,13 @@ e non si riassume: si aggiunge in coda. Questo script lo **legge**:
 `--pr N` trova anche le voci che la PR ha aggiunto senza scriversi il numero
 (campo PR «—», perché il numero nasce dopo il commit): lo ricava da git, dal
 merge «Merge pull request #N» che ha portato la voce su main (ADR-0137).
+
+Come `gh ... list --limit` e `git log -n`, l'uscita ha un tetto: si mostrano
+le 10 voci più recenti (50 con `--elenco`), in ordine crescente, e in coda una
+riga dice quante ce n'erano. `--pagina P` va alle voci prima, `--limite 0`
+toglie il tetto. Con `--json` il tetto è 10 anche con `--elenco` e l'uscita è
+solo l'array, senza avviso (come `gh ... --json`): un array lungo quanto il
+limite vuol dire che ce ne sono altre, e `--pagina` le porta.
 
 I filtri si sommano (tutti devono valere). `--check` controlla la forma
 (numeri consecutivi, date valide, campi obbligatori) e che il CHANGELOG dei
@@ -305,6 +314,24 @@ def misura_memoria(cartella: Path, tetto: int = TETTO_MEMORIA) -> dict:
     }
 
 
+LIMITE_TESTO = 10    # voci per il testo intero e per --json
+LIMITE_ELENCO = 50   # voci per --elenco
+
+
+def pagina_di(trovate: list, limite: int, pagina: int) -> "tuple[list, int]":
+    """Le `limite` voci della pagina `pagina` (1 = le più recenti), in ordine crescente,
+    e il numero di pagine. limite 0 = nessun tetto."""
+    if limite == 0 or len(trovate) <= limite:
+        return (trovate if pagina == 1 or limite == 0 else []), 1
+    pagine = -(-len(trovate) // limite)
+    fine = len(trovate) - (pagina - 1) * limite
+    return (trovate[max(0, fine - limite):fine] if fine > 0 else []), pagine
+
+
+def _n(n: int, uno: str, molti: str) -> str:
+    return f"{n} {uno if n == 1 else molti}"
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("parole", nargs="*", help="Parole che devono comparire tutte nella voce "
@@ -317,6 +344,11 @@ def main(argv=None) -> int:
     ap.add_argument("--id", dest="ident", help="Una voce sola, per esempio MS-0042.")
     ap.add_argument("--elenco", action="store_true", help="Solo id, data e titolo delle voci trovate.")
     ap.add_argument("--json", action="store_true", help="Uscita per un agente: le voci coi loro campi.")
+    ap.add_argument("--limite", type=int, metavar="N",
+                    help=f"Quante voci mostrare, le più recenti (predefinito {LIMITE_TESTO}, "
+                         f"{LIMITE_ELENCO} con --elenco senza --json; 0 = tutte).")
+    ap.add_argument("--pagina", type=int, default=1, metavar="P",
+                    help="Pagina da mostrare: 1 = le più recenti, 2 = la pagina prima, più vecchia, e così via.")
     ap.add_argument("--check", action="store_true", help="Il cancello: esce 1 se il file è "
                     "scritto male o il CHANGELOG dei piani non lo collega.")
     ap.add_argument("--confronta-memoria", type=Path, metavar="DIR",
@@ -387,6 +419,16 @@ def main(argv=None) -> int:
               "Le righe senza gettoni (regole in prosa) non si controllano così.")
         return 0
 
+    if a.limite is not None and a.limite < 0:
+        print(f"--limite deve essere 0 o più (hai scritto {a.limite})", file=sys.stderr)
+        return 2
+    if a.pagina < 1:
+        print(f"--pagina parte da 1 (hai scritto {a.pagina})", file=sys.stderr)
+        return 2
+    if a.limite == 0 and a.pagina > 1:
+        print("--pagina vale solo con un tetto (--limite N)", file=sys.stderr)
+        return 2
+
     voci = leggi(testo)
     if a.pr is not None and not a.senza_git:
         mappa = pr_dai_merge(file=a.file)
@@ -396,17 +438,50 @@ def main(argv=None) -> int:
             if not re.search(r"#\d", v.campi.get("PR", "")) and "CHANGELOG" in v.campi.get("Origine", ""):
                 v.pr_merge = mappa.get(v.id, set())
     trovate = filtra(voci, a.parole, a.pr, a.adr, a.tema, a.da, a.a, a.ident)
+    limite = a.limite if a.limite is not None else (LIMITE_ELENCO if a.elenco and not a.json else LIMITE_TESTO)
+    totale = len(trovate)
+    trovate, pagine = pagina_di(trovate, limite, a.pagina)
+    fuori = limite > 0 and totale > 0 and not trovate
+    tagliato = limite > 0 and totale > limite and bool(trovate)
+    if fuori:
+        coda = (f"— pagina {a.pagina} oltre la fine: le voci trovate sono {totale}, "
+                f"{_n(pagine, 'pagina', 'pagine')} da {limite}; --pagina 1 per le più recenti")
+        testa = ""
+    elif tagliato:
+        vecchie = (f"--pagina {a.pagina + 1} per le precedenti" if a.pagina < pagine
+                   else "nessuna voce più vecchia")
+        resto = [vecchie, "--limite 0 per tutte"]
+        coda = (f"— mostrate {len(trovate)} di {totale} voci trovate (pagina {a.pagina} di {pagine}, "
+                f"le più recenti prima); " + ", ".join(resto + ([] if a.elenco else
+                ["--elenco per l'indice"])))
+        quali = "le più recenti" if a.pagina == 1 else f"pagina {a.pagina} di {pagine}"
+        testa = f"Mostrate {len(trovate)} di {totale} voci ({quali}): " + ", ".join(resto) + "."
+    else:
+        coda = testa = ""
     if a.json:
         print(json.dumps([{k: (sorted(v) if isinstance(v, set) else v)
                            for k, v in asdict(x).items() if k != "numero"} for x in trovate],
                          ensure_ascii=False, indent=1))
+        # Niente avviso, nemmeno su stderr: il server MCP lo accoderebbe allo
+        # stdout e il JSON non si leggerebbe più (come gh --json, il segnale del
+        # taglio è un array lungo quanto il limite).
     elif a.elenco:
+        if testa:
+            print(f"{testa}\n")
         for v in trovate:
             print(f"{v.id}  {v.data}  {v.titolo}")
+        if coda:
+            print(f"\n{coda}")
+        elif not trovate:
+            print("Nessuna voce trovata.")
     else:
-        print("\n\n".join(v.testo_md for v in trovate) if trovate else "Nessuna voce trovata.")
-        if trovate:
-            print(f"\n— {len(trovate)} voci (plans/MEMORIA-STORICA.md)")
+        if testa:
+            print(f"{testa}\n")
+        print("\n\n".join(v.testo_md for v in trovate) if trovate or coda else "Nessuna voce trovata.")
+        if coda:
+            print(f"\n{coda}")
+        elif trovate:
+            print(f"\n— {_n(len(trovate), 'voce', 'voci')} (plans/MEMORIA-STORICA.md)")
     return 0
 
 

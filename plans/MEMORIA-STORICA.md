@@ -3423,3 +3423,15 @@ repo scritto con altre parole.
 - **Verifica:** `python3 -m pytest scripts/tests/test_gpu_orchestra.py -q` passa (42 test, senza rete, con adattatori finti e un guardiano sul socket).
 - **Questioni aperte:** nessun adattatore è mai stato eseguito su un servizio vero; Kaggle è letto dall'aiuto della CLI 2.2.5; Modal è scritto dalla conoscenza dell'SDK; Lightning è scheletro e ZeroGPU bozza; nessun tempo GPU misurato; il controllo settimanale non è agganciato a un job pianificato (comando pronto: `python3 scripts/gpu_orchestra.py controllo-settimanale --salva`).
 
+### MS-0300 · 2026-12-03 · R-117, primo lotto: `memoria_storica.py` ha un tetto di default sull'uscita
+
+- **Data:** 2026-12-03
+- **PR:** #617
+- **ADR:** ADR-0127
+- **Nodo:** R-117
+- **Temi:** memoria storica uscita tetto limite pagina token contesto thread mcp json
+- **Origine:** richiesta del coordinatore del 3/12, dopo la misura del thread Serena: lanciare `memoria_storica.py` senza argomenti costava circa 135.000 token di contesto.
+- **Testo:** `--limite N` mostra le N voci più recenti (10 per il testo e per `--json`, 50 per `--elenco`, 0 = tutte); `--pagina P` va alle voci prima (1 = le più recenti). Quando taglia, una riga in testa e una in coda dicono quante voci ci sono; in `--json` l'uscita è solo l'array, tetto 10 anche con `--elenco`, senza avviso nemmeno su stderr perché il server MCP accoda lo stderr allo stdout e il JSON non si leggerebbe più (trovato dalla revisione di Sourcery); `--limite` e `--pagina` entrano negli argomenti del manifest, così anche il server MCP può sfogliare. `--limite 0 --pagina 2` esce 2. `--check`, `--confronta-memoria`, `--tetto-memoria` e le funzioni importate da altri moduli non cambiano. Lo standard seguito è quello di `gh ... list --limit`, `journalctl -n`, `git log -n`. L'aggiornamento è nell'ADR-0127, senza ADR nuovo perché i numeri da 0167 sono presi da PR aperte.
+- **Verifica:** caratteri d'uscita prima e dopo: nessun argomento 548.662 → 16.341, `--json` 1.131.465 → 33.477, parola `memoria` 154.407 → 23.888, `--elenco` 23.481 → 4.495, `--tema memoria` 25.570 invariato (non taglia). 40 test in `test_memoria_storica.py` (erano 18), 110 con custode e coda, 42 su manifest e MCP.
+- **Decisioni:** il tetto è di default e si alza con `--limite 0`; il tetto del server MCP (`TETTO_OUTPUT`, 256 KiB) non si tocca in questo lotto.
+- **Questioni aperte:** il tetto MCP: un `--limite 0 --json` oltre 256 KiB arriva ancora troncato e non valido. Il nodo R-117 resta `[ ]`: gli altri nove script dell'elenco di `misura_contesto.py` non sono fatti.

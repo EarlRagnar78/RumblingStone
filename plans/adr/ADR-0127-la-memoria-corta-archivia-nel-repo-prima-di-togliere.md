@@ -98,3 +98,28 @@ e mostra solo ciò che è aperto.
   due e controllare davvero la regola del punto 3;
 - l'addendum produce voci che ripetono la riga del changelog senza
   aggiungere nulla (allora si misura se tenerlo bloccante).
+
+## Aggiornamento del 2026-12-03
+
+### Contesto
+
+La misura del thread Serena, chiesta dal coordinatore, ha trovato che `python3 scripts/memoria_storica.py` senza argomenti stampa 548.662 caratteri (circa 135.000 token), `--json` 1.131.465, una ricerca per la parola `memoria` 154.407, `--elenco` 23.481. Un thread che la lancia per cercare una voce si mangia il contesto. Il server MCP taglia a 256 KiB (`TETTO_OUTPUT` in `scripts/mcp_server.py`), e un `--json` arrivava quindi troncato a metà e non più valido.
+
+### Decisione
+
+1. **Un tetto di default sull'uscita.** Il testo e `--json` mostrano le 10 voci più recenti, `--elenco` le 50. Lo standard di fatto è quello di `gh ... list --limit`, `journalctl -n` e `git log -n`: un tetto di default, un'opzione per alzarlo.
+2. **`--limite N` e `--pagina P`.** `--limite 0` stampa tutte le voci; `--pagina 1` sono le più recenti, `--pagina 2` quelle prima. `--limite 0 --pagina 2` esce 2, perché senza tetto una seconda pagina non esiste.
+3. **Il taglio si dichiara.** Quando taglia, una riga in testa e una in coda dicono quante voci ci sono e come vedere le altre. In `--json` l'uscita è solo l'array, con tetto 10 anche con `--elenco` e senza avviso nemmeno su stderr, che il server MCP accoderebbe allo stdout rompendo il JSON: come in `gh --json`, un array lungo quanto il limite vuol dire che c'è altro.
+4. **Il resto non cambia.** `--check`, `--confronta-memoria` e `--tetto-memoria` escono come prima, come le funzioni che altri moduli importano da `memoria_storica.py`. Il tetto del server MCP resta com'è.
+
+### Conseguenze
+
+Uscita dopo il cambio, in caratteri: nessun argomento 16.341 (era 548.662), `--json` 33.477 (1.131.465), parola `memoria` 23.888 (154.407), `--elenco` 4.495 (23.481). `--tema memoria` resta a 25.570 perché trova meno di 10 voci e non taglia. I test passano da 18 a 40.
+
+Quello che si paga: chi voleva tutto deve scrivere `--limite 0`, e uno script che contava le voci dall'uscita completa ne vede dieci. Nessuno lo fa nel repo (misurato con `grep` sugli script e sui test); il rischio resta per i consumatori fuori dal repo.
+
+### Limiti
+
+- Il tetto del server MCP non è cambiato: un `--limite 0 --json` oltre 256 KiB arriva ancora troncato. Se serva abbassarlo o paginare lato server è una questione aperta.
+- Il lavoro copre uno script dei dieci più stampati (nodo R-117 del piano di ripresa); gli altri nove, da `misura_contesto.py`, non sono fatti.
+- Nessun ADR nuovo: i numeri da 0167 sono presi da PR aperte.

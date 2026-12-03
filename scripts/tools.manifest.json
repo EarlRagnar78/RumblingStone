@@ -2324,8 +2324,8 @@
       "path": "scripts/memoria_storica.py",
       "category": "G-orchestration-governance",
       "language": "python",
-      "invocation": "python3 scripts/memoria_storica.py [PAROLE ...] [--pr N] [--adr N] [--tema T] [--da DATA] [--a DATA] [--id MS-NNNN] [--elenco] [--json] [--check] [--confronta-memoria DIR]",
-      "summary": "ADR-0127: la storia del lavoro che esce dalla memoria corta delle sessioni. Legge plans/MEMORIA-STORICA.md (una voce MS-NNNN per riga tolta dalla memoria del progetto, con data, PR, ADR, temi, testo intero, dove il fatto si ritrova nel repo e cosa c'è solo lì) e restituisce le voci che passano tutti i filtri: PR, ADR, tema, intervallo di date, id, parole (senza badare a maiuscole e accenti). --json è l'uscita per un agente. --check è il cancello della CI: numeri consecutivi, date valide, campi obbligatori, collegamento da plans/CHANGELOG.md. --pr trova anche le voci col campo PR «—», dal merge che le ha portate su main (git). --confronta-memoria DIR dice quali righe della memoria delle sessioni hanno numeri o percorsi che il repo non ha (ADR-0137). Sola lettura.",
+      "invocation": "python3 scripts/memoria_storica.py [PAROLE ...] [--pr N] [--adr N] [--tema T] [--da DATA] [--a DATA] [--id MS-NNNN] [--elenco] [--json] [--limite N] [--pagina P] [--check] [--confronta-memoria DIR]",
+      "summary": "ADR-0127: la storia del lavoro che esce dalla memoria corta delle sessioni. Legge plans/MEMORIA-STORICA.md (una voce MS-NNNN per riga tolta dalla memoria del progetto, con data, PR, ADR, temi, testo intero, dove il fatto si ritrova nel repo e cosa c'è solo lì) e restituisce le voci che passano tutti i filtri: PR, ADR, tema, intervallo di date, id, parole (senza badare a maiuscole e accenti). Per default l'uscita mostra le 10 voci più recenti (50 con --elenco), con una riga in testa e in coda che dice quante ce n'erano; --pagina P va alle precedenti e --limite 0 toglie il tetto (--limite negativo o --pagina sotto 1 escono 2). --json è l'uscita per un agente: solo l'array, tetto 10 anche con --elenco e nessun avviso (come gh --json): un array lungo quanto il limite vuol dire che ce ne sono altre. --check è il cancello della CI: numeri consecutivi, date valide, campi obbligatori, collegamento da plans/CHANGELOG.md. --pr trova anche le voci col campo PR «—», dal merge che le ha portate su main (git). --confronta-memoria DIR dice quali righe della memoria delle sessioni hanno numeri o percorsi che il repo non ha (ADR-0137). Sola lettura.",
       "use_case": "«Sto rivedendo una soluzione già adottata o cercando la causa di una regressione: che cosa si sapeva allora di questa PR, di questo ADR, di questo tema?»",
       "stability": "beta",
       "stdlib_only": true,
@@ -2405,6 +2405,24 @@
           "choices": null,
           "repeatable": false,
           "desc": "Solo id, data e titolo delle voci trovate."
+        },
+        {
+          "name": "--limite",
+          "type": "int",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Quante voci mostrare, le più recenti (10, 50 con --elenco senza --json; 0 = tutte)."
+        },
+        {
+          "name": "--pagina",
+          "type": "int",
+          "required": false,
+          "default": 1,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Pagina da mostrare: 1 = le più recenti, 2 = la pagina prima, e così via."
         },
         {
           "name": "--json",

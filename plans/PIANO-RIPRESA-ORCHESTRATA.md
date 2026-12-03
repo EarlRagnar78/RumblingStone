@@ -228,6 +228,7 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Padre: C · Ordine: 39 · Resp: `sviluppatore` · Dip: — · Dal: 2026-12-02 · Fonte: Jfs 2/12 09:05 · Budget: 40
   - Chiusura: gli script che i thread lanciano più spesso hanno `--json` o un riepilogo e un tetto di righe; l'elenco viene da `misura_contesto.py`, non a occhio.
   - Misura: `python3 scripts/misura_contesto.py --help` esiste; i byte di uscita dei dieci script più stampati, prima e dopo, non sono ancora misurati.
+  - Primo lotto (2026-12-03): `memoria_storica.py` ha un tetto di default (10 voci per testo e `--json`, 50 per `--elenco`; `--limite N`, `--pagina P`, `--limite 0` = tutte). Byte d'uscita prima e dopo: nessun argomento 548.662 → 16.341, `--json` 1.131.465 → 33.477, parola `memoria` 154.407 → 23.888, `--elenco` 23.481 → 4.495; `--tema` non taglia. Limiti: il tetto del server MCP (256 KiB) non cambia; gli altri nove script dell'elenco di `misura_contesto.py` non sono fatti, quindi il nodo resta aperto. Decisione nell'ADR-0127, «Aggiornamento del 2026-12-03».
 
 - [ ] **R-118** Misura dei token per nodo, a chiusura
   - Padre: C · Resp: `sviluppatore` · Dip: R-109 · Dal: 2026-12-02 · Fonte: Jfs 2/12 09:05 · Budget: 30

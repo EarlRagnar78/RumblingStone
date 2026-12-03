@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import io
+import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -142,7 +144,7 @@ class TestPrDalMerge(unittest.TestCase):
         out = io.StringIO()
         with redirect_stdout(out):
             ms.main(["--file", str(self.f), "--pr", "501", "--elenco", "--senza-git"])
-        self.assertEqual(out.getvalue(), "")
+        self.assertEqual(out.getvalue().strip(), "Nessuna voce trovata.")
 
     def test_senza_git_la_mappa_e_vuota(self):
         self.assertEqual(ms.pr_dai_merge(self.d / "non-esiste", self.f), {})
@@ -204,6 +206,203 @@ class TestTettoMemoria(unittest.TestCase):
     def test_manca_memory_md(self):
         with tempfile.TemporaryDirectory() as t:
             self.assertEqual(ms.main(["--tetto-memoria", t]), 2)
+
+
+def _file_finto(cartella: Path, n: int) -> Path:
+    """Un file di n voci MS-0001... con titoli «Voce k» e una parola comune."""
+    righe = ["# Memoria storica\n", "## Voci\n"]
+    for k in range(1, n + 1):
+        righe.append(
+            f"### MS-{k:04d} · 2026-10-19 · Voce {k}\n\n- **Data:** 2026-10-19\n- **PR:** —\n"
+            f"- **ADR:** —\n- **Temi:** prova{' rara' if k == 3 else ''}\n"
+            f"- **Origine:** memoria del progetto\n- **Testo:** comune {k}.\n")
+    f = cartella / "storica.md"
+    f.write_text("\n".join(righe), encoding="utf-8")
+    return f
+
+
+def _lancia(*argv):
+    """(codice, stdout, stderr) di main()."""
+    from contextlib import redirect_stderr
+    out, err = io.StringIO(), io.StringIO()
+    with redirect_stdout(out), redirect_stderr(err):
+        codice = ms.main(list(argv))
+    return codice, out.getvalue(), err.getvalue()
+
+
+class TestTettoDiUscita(unittest.TestCase):
+    """R-117: un tetto di default sul numero di voci, con paginazione semplice."""
+
+    def setUp(self):
+        self._t = tempfile.TemporaryDirectory()
+        self.addCleanup(self._t.cleanup)
+        self.dir = Path(self._t.name)
+        self.f25 = _file_finto(self.dir, 25)
+        self.base = ["--file", str(self.f25), "--senza-git"]
+
+    def test_il_testo_mostra_le_dieci_piu_recenti_in_ordine_crescente(self):
+        c, out, _ = _lancia(*self.base)
+        self.assertEqual(c, 0)
+        ids = re.findall(r"^### (MS-\d{4})", out, re.M)
+        self.assertEqual(ids, [f"MS-{k:04d}" for k in range(16, 26)])
+        self.assertIn("mostrate 10 di 25 voci trovate (pagina 1 di 3, le più recenti prima)", out)
+        self.assertIn("--pagina 2", out)
+        self.assertIn("--limite 0", out)
+
+    def test_limite_zero_le_mostra_tutte_senza_riga_di_taglio(self):
+        c, out, _ = _lancia(*self.base, "--limite", "0")
+        self.assertEqual(len(re.findall(r"^### MS-", out, re.M)), 25)
+        self.assertIn("— 25 voci (plans/MEMORIA-STORICA.md)", out)
+        self.assertNotIn("mostrate", out)
+
+    def test_pagina_due(self):
+        c, out, _ = _lancia(*self.base, "--pagina", "2")
+        ids = re.findall(r"^### (MS-\d{4})", out, re.M)
+        self.assertEqual(ids, [f"MS-{k:04d}" for k in range(6, 16)])
+        self.assertIn("pagina 2 di 3", out)
+
+    def test_ultima_pagina_ha_il_resto(self):
+        c, out, _ = _lancia(*self.base, "--pagina", "3")
+        ids = re.findall(r"^### (MS-\d{4})", out, re.M)
+        self.assertEqual(ids, [f"MS-{k:04d}" for k in range(1, 6)])
+        self.assertIn("mostrate 5 di 25", out)
+
+    def test_pagina_oltre_la_fine(self):
+        c, out, _ = _lancia(*self.base, "--pagina", "9")
+        self.assertEqual(c, 0)
+        self.assertNotIn("### MS-", out)
+        self.assertIn("oltre la fine", out)
+        self.assertIn("3 pagine", out)
+
+    def test_elenco_di_default_50(self):
+        f = _file_finto(self.dir, 60)
+        c, out, _ = _lancia("--file", str(f), "--senza-git", "--elenco")
+        righe = [r for r in out.splitlines() if r.startswith("MS-")]
+        self.assertEqual(len(righe), 50)
+        self.assertTrue(righe[0].startswith("MS-0011"))
+        self.assertTrue(righe[-1].startswith("MS-0060"))
+        self.assertIn("mostrate 50 di 60 voci trovate (pagina 1 di 2", out)
+
+    def test_json_valido_tagliato_e_senza_avviso(self):
+        # Il server MCP accoda lo stderr allo stdout: un avviso lì romperebbe il
+        # JSON. Come gh --json, il segnale del taglio è la lunghezza dell'array.
+        c, out, err = _lancia(*self.base, "--json")
+        dati = json.loads(out)
+        self.assertEqual(len(dati), 10)
+        self.assertEqual(dati[0]["id"], "MS-0016")
+        self.assertEqual(dati[-1]["id"], "MS-0025")
+        self.assertEqual(err, "")
+
+    def test_json_con_elenco_ha_il_tetto_del_json(self):
+        c, out, err = _lancia(*self.base, "--json", "--elenco")
+        self.assertEqual(len(json.loads(out)), 10)
+        self.assertEqual(err, "")
+
+    def test_json_senza_taglio_non_avvisa(self):
+        c, out, err = _lancia(*self.base, "--json", "--limite", "0")
+        self.assertEqual(len(json.loads(out)), 25)
+        self.assertEqual(err, "")
+
+    def test_limite_negativo_o_pagina_zero_escono_due(self):
+        c, _, err = _lancia(*self.base, "--limite", "-1")
+        self.assertEqual(c, 2)
+        self.assertIn("limite", err)
+        c, _, err = _lancia(*self.base, "--pagina", "0")
+        self.assertEqual(c, 2)
+        self.assertIn("pagina", err)
+
+    def test_un_filtro_sotto_il_tetto_non_taglia(self):
+        c, out, _ = _lancia(*self.base, "rara")
+        self.assertEqual(len(re.findall(r"^### MS-", out, re.M)), 1)
+        self.assertIn("— 1 voce (plans/MEMORIA-STORICA.md)", out)
+        self.assertNotIn("mostrate", out)
+        c, out, _ = _lancia(*self.base, "rara", "--elenco")
+        self.assertNotIn("mostrate", out)
+        righe = [r for r in out.splitlines() if r.startswith("MS-")]
+        self.assertEqual(len(righe), 1)
+        self.assertTrue(righe[0].startswith("MS-0003"))
+
+    def test_il_limite_si_sceglie(self):
+        c, out, _ = _lancia(*self.base, "--elenco", "--limite", "3")
+        self.assertEqual([r[:7] for r in out.splitlines() if r.startswith("MS-")],
+                         ["MS-0023", "MS-0024", "MS-0025"])
+        self.assertIn("pagina 1 di 9", out)
+        self.assertNotIn("--elenco per l'indice", out)
+
+    def test_ultima_pagina_non_suggerisce_la_successiva(self):
+        c, out, _ = _lancia(*self.base, "--pagina", "3")
+        self.assertIn("— mostrate 5 di 25 voci trovate (pagina 3 di 3, le più recenti prima); "
+                      "nessuna voce più vecchia, --limite 0 per tutte, --elenco per l'indice", out)
+        self.assertNotIn("--pagina 4", out)
+
+    def test_la_coda_intera_della_prima_pagina(self):
+        c, out, _ = _lancia(*self.base)
+        self.assertIn("— mostrate 10 di 25 voci trovate (pagina 1 di 3, le più recenti prima); "
+                      "--pagina 2 per le precedenti, --limite 0 per tutte, --elenco per l'indice", out)
+
+    def test_limite_zero_con_pagina_due_esce_due(self):
+        c, out, err = _lancia(*self.base, "--limite", "0", "--pagina", "2")
+        self.assertEqual(c, 2)
+        self.assertIn("--pagina vale solo con un tetto (--limite N)", err)
+        self.assertEqual(out, "")
+
+    def test_avviso_in_testa_nel_testo_e_nell_elenco(self):
+        c, out, _ = _lancia(*self.base)
+        self.assertTrue(out.startswith("Mostrate 10 di 25 voci (le più recenti): "
+                                       "--pagina 2 per le precedenti, --limite 0 per tutte.\n"))
+        c, out, _ = _lancia(*self.base, "--elenco", "--limite", "5")
+        self.assertTrue(out.startswith("Mostrate 5 di 25 voci (le più recenti): "))
+        c, out, _ = _lancia(*self.base, "--pagina", "3")
+        self.assertTrue(out.startswith("Mostrate 5 di 25 voci (pagina 3 di 3): nessuna voce più vecchia"))
+
+    def test_json_non_ha_avviso_in_testa(self):
+        c, out, _ = _lancia(*self.base, "--json")
+        self.assertTrue(out.startswith("["))
+
+    def test_il_plurale(self):
+        f = _file_finto(self.dir, 3)
+        c, out, _ = _lancia("--file", str(f), "--senza-git", "--limite", "1", "--pagina", "3")
+        self.assertIn("mostrate 1 di 3 voci trovate (pagina 3 di 3", out)
+        self.assertIn("Mostrate 1 di 3 voci", out)
+        c, out, _ = _lancia("--file", str(f), "--senza-git", "--limite", "1", "--pagina", "9")
+        self.assertIn("3 pagine da 1", out)
+        c, out, _ = _lancia("--file", str(f), "--senza-git", "--limite", "3", "--pagina", "2")
+        self.assertIn("1 pagina da 3", out)
+
+    def test_limite_uguale_al_totale_non_taglia(self):
+        c, out, _ = _lancia(*self.base, "--limite", "25")
+        self.assertEqual(len(re.findall(r"^### MS-", out, re.M)), 25)
+        self.assertIn("— 25 voci (plans/MEMORIA-STORICA.md)", out)
+        self.assertNotIn("ostrate", out)
+
+    def test_json_pagina_oltre_la_fine_e_array_vuoto(self):
+        c, out, err = _lancia(*self.base, "--json", "--pagina", "9")
+        self.assertEqual(c, 0)
+        self.assertEqual(json.loads(out), [])
+        self.assertEqual(err, "")
+
+    def test_id_con_il_tetto(self):
+        c, out, _ = _lancia(*self.base, "--id", "MS-0003", "--limite", "1")
+        self.assertEqual(re.findall(r"^### (MS-\d+)", out, re.M), ["MS-0003"])
+        self.assertNotIn("ostrate", out)
+
+    def test_elenco_con_zero_voci(self):
+        c, out, _ = _lancia(*self.base, "--elenco", "parolachenonce")
+        self.assertEqual(c, 0)
+        self.assertEqual(out.strip(), "Nessuna voce trovata.")
+
+    def test_check_e_gli_altri_rami_non_vedono_limite_e_pagina(self):
+        f = _file_finto(self.dir, 2)
+        # --check non confronta col changelog su un file finto: esce 0 o 1 ma mai 2.
+        c, _, err = _lancia("--file", str(f), "--check", "--pagina", "0", "--limite", "-1")
+        self.assertNotEqual(c, 2, err)
+        mem = self.dir / "mem"
+        mem.mkdir()
+        (mem / "MEMORY.md").write_text("- riga\n", encoding="utf-8")
+        c, _, err = _lancia("--file", str(f), "--tetto-memoria", str(mem), "--pagina", "0")
+        self.assertEqual(c, 0, err)
+        c, _, err = _lancia("--file", str(f), "--confronta-memoria", str(mem), "--limite", "-3")
+        self.assertEqual(c, 0, err)
 
 
 if __name__ == "__main__":

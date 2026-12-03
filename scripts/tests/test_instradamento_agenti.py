@@ -473,6 +473,40 @@ def _risultato(testo: str) -> dict:
         {"type": "tool_result", "tool_use_id": "t1", "content": testo}]}}
 
 
+class TestNodoDallaTrascrizione(unittest.TestCase):
+    """«Nodo: R-nnn» indentato dentro la nota di un relay (thread del coordinatore)."""
+
+    def _trascr(self, *righe: dict) -> str:
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, True)
+        f = Path(d) / "t.jsonl"
+        f.write_text("\n".join(json.dumps(r) for r in righe), encoding="utf-8")
+        return str(f)
+
+    @staticmethod
+    def _user(contenuto, **extra) -> dict:
+        return dict({"type": "user", "message": {"role": "user", "content": contenuto}}, **extra)
+
+    NOTA = ('<relay from="coordinator">\n  <note>\n      Tipo di lavoro: hook.\n'
+            "      Nodo: R-059\n  </note>\n</relay>")
+
+    def test_nodo_indentato_nella_nota_isMeta_stringa(self) -> None:
+        self.assertTrue(ia.nodo_dalla_trascrizione(self._trascr(self._user(self.NOTA, isMeta=True))))
+
+    def test_nodo_indentato_in_blocchi_text(self) -> None:
+        riga = self._user([{"type": "text", "text": self.NOTA}])
+        self.assertTrue(ia.nodo_dalla_trascrizione(self._trascr(riga)))
+
+    def test_senza_nodo_o_con_nodo_citato_nel_testo_no(self) -> None:
+        for testo in ("niente", "il Nodo: R-100 è il mio", "  Nodo: R-100, R-101", "  Nodo: boh"):
+            self.assertFalse(ia.nodo_dalla_trascrizione(self._trascr(self._user(testo))), testo)
+
+    def test_tool_result_e_sottoagente_non_contano(self) -> None:
+        tr = self._user([{"type": "tool_result", "content": "  Nodo: R-059"}])
+        self.assertFalse(ia.nodo_dalla_trascrizione(self._trascr(tr)))
+        self.assertFalse(ia.nodo_dalla_trascrizione(self._trascr(self._user(self.NOTA, isSidechain=True))))
+
+
 class TestCatenaDallaTrascrizione(_BaseCancello):
     """L'hook del prompt non scatta sul primo messaggio del thread: la catena si
     legge dalla trascrizione (audit del 27/11/2026, §2)."""

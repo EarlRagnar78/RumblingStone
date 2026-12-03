@@ -728,7 +728,7 @@ def sostituisci_blocco(testo: str, blocco: str) -> str | None:
     return testo[:i] + blocco + testo[j + len(FINE):]
 
 
-RE_NODO = re.compile(r"^Nodo:\s*(R-\d+|nuovo|nessuno\b.*)\s*$", re.M)
+RE_NODO = re.compile(r"^[ \t]*Nodo:\s*(R-\d+|nuovo|nessuno\b.*)\s*$", re.M)
 
 
 def nodo_dichiarato(testo: str) -> str | None:

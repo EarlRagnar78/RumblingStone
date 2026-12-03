@@ -530,6 +530,28 @@ class Automatismi(unittest.TestCase):
         self.assertEqual(r.returncode, 0)
 
 
+class NodoConRientro(unittest.TestCase):
+    """RE_NODO accetta il rientro: la nota del coordinatore arriva indentata dentro un relay."""
+
+    def test_rientro_di_spazi_e_tab(self):
+        m = Trailer._mod()
+        for testo, atteso in (("Nodo: R-059", "R-059"), ("      Nodo: R-059", "R-059"),
+                              ("<note>\n      Nodo: R-059\n</note>", "R-059"), ("\tNodo: nuovo", "nuovo"),
+                              ("  Nodo: nessuno (refuso)", "nessuno (refuso)")):
+            self.assertEqual(m.nodo_dichiarato(testo), atteso, testo)
+
+    def test_i_rifiuti_restano(self):
+        m = Trailer._mod()
+        for testo in ("il Nodo: R-100 è il mio", "  Nodo: R-100, R-101", "Nodo: boh", "  Nodo: boh",
+                      "x Nodo: R-100", "Nodo: R-100 e altro"):
+            self.assertIsNone(m.nodo_dichiarato(testo), testo)
+
+    def test_trailer_nodi_invariato(self):
+        m = Trailer._mod()
+        t = m.trailer_nodi(Trailer._log(("a1", "uno", "Corpo\n\n  Nodo: R-010\nChiude: sì")))
+        self.assertEqual(t["R-010"][1], "sì")
+
+
 class Trailer(unittest.TestCase):
     """`trailer_nodi` e il motivo di promozione di un nodo senza dipendenza (R-143, misurato il 2/12)."""
 

@@ -182,6 +182,12 @@ class TestCancelloSuiPesi(unittest.TestCase):
                 uscita = cb.main(["--checkpoint", nome, "--solo", "il-drappo"])
                 self.assertEqual(uscita, 1)
 
+    def test_klein_base_9b_e_nei_pesi_vietati(self):
+        """Il [klein] base 9B e' non commerciale come il 9B: il cancello lo nomina."""
+        for nome in ("flux-2-klein-base-9b.safetensors", "flux_2_klein_base_9b_fp8.safetensors"):
+            with self.subTest(nome=nome):
+                self.assertTrue(any(v in nome.lower() for v in cb.PESI_VIETATI))
+
     def test_modelli_ammessi_dichiarano_la_licenza(self):
         for nome, mod in cb.MODELLI.items():
             with self.subTest(modello=nome):

@@ -3352,3 +3352,15 @@ repo scritto con altre parole.
 - **Verifica:** 149 test passati fra sveglia e contatore, erano 118. `tools_manifest.py --check` verde.
 - **Decisioni:** la sveglia legge anche le PR; il controllo programmato del coordinatore lancia la sveglia al posto di un elenco fisso; al cambio di coordinatore la coda si ricostruisce dalla sveglia; la sveglia continua a proporre senza eseguire, e il merge resta del coordinatore, uno alla volta nell'ordine di `posizione`.
 - **Questioni aperte:** `list_prs` troncato lascia PR fuori vista (la sveglia lo avvisa, non lo risolve); una PR senza `session_id` non si abbina a nessun thread; la sveglia propone e non esegue; la copia in `/mnt/project-files/consumi/` non conosce `--prs` finché non è reinstallata col merge (`--installa`); MS-0293 è prenotato da un'altra PR in coda, chi unisce per secondo rinumera.
+
+### MS-0294 · 2026-12-03 · R-054 ondata 2: hook e collegamenti delle quattro pagine DM dell'Anello
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0071
+- **Nodo:** R-054
+- **Temi:** anello artefatti hook pagine-dm
+- **Origine:** Jfs, 3/12 (schede DM con hook e collegamenti per tutti gli artefatti)
+- **Testo:** sezioni «Hook e collegamenti» solo DM in `01_Anello_S0_Originale_DM.html`, `02_Anello_S1_Due_Divinita_DM.html`, `00_Ring_Riforgiato_DM.html` (S2) e `04_Anello_S3_Caos_Ultimo_DM.html`. Le pagine dicono lo stato del gruppo dai log delle sessioni 4-6 (dono versato, Seme dissolto, Vatore non incontrato) e il caso di un gruppo nuovo, senza citare rami. 15 punti INFERRED dichiarati, fra cui il caso Armonia (D13) al Mythal, che nessuna variante di MYTHAL-FOCUS §8 copre. Nessuna pagina giocatore creata per S1 (D11).
+- **Verifica:** validate_prosa, validate_lingua, ciclo_prosa, validate_pg, controlla_marche e cricchetto_prosa senza peggioramenti. Letta a freddo e controllata dal custode del canone, rilievi applicati.
+- **Questioni aperte:** `PG/schede/artemis.yaml` non ha la Fortezza Mentale; `campaign/state.md` del ramo di gruppo ha ancora le voci §7 su Vatore/Sal, Sigillo e Marchio di Varis in contrasto con i log; provenienza dell'anello, Sfida dell'Alba contro il Seme, Zalkatar in fuga e il dono sul piè di pagina di S2 aspettano il DM. I piè di pagina e la matrice non cambiano.

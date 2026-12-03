@@ -81,7 +81,7 @@ Se i PG falliscono:
 
 Basata sulla struttura di ondate di Brindol (Red Hand of Doom), ma potenziata.[web:86][web:92]
 
-> **Al tavolo (C7)**: queste ondate sono **sfondo**. Le scene giocate del Day 42
+> **Al tavolo (C7)**: queste ondate sono **sfondo**. Le scene giocate dei tre giorni d'assedio (Day 43 e seguenti)
 > sono le carte **7-14** dell'EVENT-DECK (Breccia Porta Ovest, Tyrgarun,
 > Combattimenti di strada, Leoni del Ghostlord, Difesa dell'Ospedale, Duello di
 > Karruk, Il Falso Segnale). Vedi `...EVENT-DECK.md` §2.
@@ -239,7 +239,7 @@ Tutto questo può essere gestito come bonus tattici o “Victory Points” che a
 > **motore che il DM tiene nascosto** dietro le carte. Il **prototipo giocato** di
 > tutto questo è già l'assedio di Dauth
 > (`Arco-Post-Hammerfist-P2B-Torneo-DAUTH-DAY3-CITY-SIEGE.md`): a Rethmar si usa
-> lo stesso schema, amplificato sui 3 giorni (Day 40-42).
+> lo stesso schema, amplificato sui 3 giorni d'assedio (Giorno 1 = Day 43, poi Giorno 2 e 3; l'arrivo è al Day 42).
 
 ### 9.1 — (a) Victory Points nascosti → check di Morale per ondata
 

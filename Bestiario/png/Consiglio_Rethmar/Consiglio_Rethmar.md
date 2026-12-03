@@ -123,7 +123,7 @@ Il suo voto non è formalmente vincolante ma ha peso morale. Quando parla nelle 
 
 Il Consiglio si riunisce tre volte prima della Battaglia di Rethmar:
 
-### Seduta 1 — Day 30 (Arrivo del Party)
+### Seduta 1 — Day 29 (Arrivo del Party, prima del Torneo)
 *Argomento: misure di emergenza e allocazione fondi militari*
 
 Voto rilevante: se sbloccare i fondi militari di emergenza (utili per Fase 1) o tenerli in riserva per "eventuali trattative".
@@ -134,8 +134,12 @@ Voto rilevante: se sbloccare i fondi militari di emergenza (utili per Fase 1) o 
 | Fondi bloccati | Nessun intervento → Kaal + Halveth votano riserva |
 | Fondi parziali | Party convince solo Thornwall o Pyriel |
 
-### Seduta 2 — Day 33 (Pre-assedio)
+### Seduta 2 — Day 33 (Pre-assedio, i PG sono via)
 *Argomento: piano di difesa vs apertura trattative con Saarvith*
+
+**Si risolve da sola.** Col gruppo unito al Torneo e al Palio (Day 30-38, ADR-0164), i PG non siedono in Consiglio. L'esito dipende da ciò che hanno già toccato prima del Day 30, non da un tiro libero. Conta le azioni della Tabella Impatti compiute fino a quel giorno (Halveth smascherato, Kaal convinta, Lorana integrata, statue rivelate a Sorvane, mappe di Pyriel, Thornwall convinto), più la reputazione e i favori accumulati a Rethmar e gli esiti del Torneo di Dauth già giocati. Con 3 o più azioni: **Difesa approvata**. Con 1 o 2: **Stallo**. Con nessuna: **Resa approvata**. Se i PG hanno già vinto a Dauth, +1 azione; se Dauth è stato un disastro, −1. Soglie e +1/−1 sono INFERRED, regolabili dal DM.
+
+**Al ritorno** (Day 39 o prima, appena rientrano) li cerca **Maester Pyriel**, il sapiente neutrale: li informa dell'esito, di chi ha votato come e di cosa è cambiato in città. Lo fa perché a lui conta che la verità arrivi a chi decide, non per schierarsi.
 
 Voto determinante per tutta la campagna. Questo è il momento Kaal.
 
@@ -145,8 +149,8 @@ Voto determinante per tutta la campagna. Questo è il momento Kaal.
 | **Stallo** | Solo 2+1 vs 2+1 | Fase 1 CR standard; milizia divisa |
 | **Resa approvata** | Nessun intervento party | Fase 0 e 1 al CR massimo; milizia demoralizzata |
 
-### Seduta 3 — Day 35 (Notte dei Drow, emergenza)
-*Argomento: risposta alla Fase 0 — difesa del tempio, evacuazione civile, allocazione riserve*
+### Seduta 3 — Day 39 (Rientro dei PG, vigilia della Notte dei Drow)
+*Argomento: preparazione alla Fase 0 — difesa del tempio, evacuazione civile, allocazione riserve*
 
 Se Halveth è ancora al seggio: fa in modo che la risposta al commando drow sia ritardata di 2 round (avvisa le guardie false). **Questo è il veto di Halveth** — se non rimosso prima, la Fase 0 diventa più difficile.
 

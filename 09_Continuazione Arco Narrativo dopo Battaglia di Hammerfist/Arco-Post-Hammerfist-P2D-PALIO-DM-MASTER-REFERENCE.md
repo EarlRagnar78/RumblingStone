@@ -193,7 +193,7 @@ grigie**: nessuna contrada è del tutto pulita, nemmeno quella dei PG.
 4. Aggiorna le **quote delle scommesse** (GIORNO2 §1.3) — il libro di Sal *anticipa* i
    sabotaggi.
 5. Verifica il **timer** (staffette coerenti col March Clock, INTEGRAZIONE §3.1), il
-   **calendario consigliato Day 27-31** (rientro per la Seduta 2 del Day 33) e la
+   **calendario Day 34-38** (gruppo unito, Seduta 2 del Consiglio saltata) e la
    **deadline Day 38** per i rinforzi.
 6. In corsa: traccia le **Lunghezze** (GIORNO3-4 §4.1), un **evento di giro** (d10, §8) e
    **un'azione da bordo pista per PG per giro** (§7).

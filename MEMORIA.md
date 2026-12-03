@@ -83,6 +83,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-151, cronologia ARC-09: arrivo Day 42, Fase 1 al Day 43, assedio in tre giorn… | Allinea le date dell'arco 09 alle scelte di Jfs del 3/12; state.yaml e i file armate aspettano la #591. |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-020, `effort: low` sui cinque agenti haiku misurati pari alla baseline | Banco 2026-11-29, 3 casi per cella: i cinque agenti a low fanno 1,00 come la baseline, a 0,021-0,029 $ contro 0,031-0,112 $; `lettore-a-freddo` a low scende a… |
 | 2026-12-03 | PIATTAFORMA-DI-SVILUPPO | shapely sale da testing a stable, e la riga di `converters/` nel §2 passa a sta… | Scelta di Jfs sulla card del 27/11. Misura del 29/11: 263 run di `main` dal 23/10 con il passo delle piante attivo, tutti allineati, nessun rosso del passo (i… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-144, la soglia del contatore dei token ha la sua fonte: Jfs, 70% della settim… | Jfs ha fissato il 3/12 le soglie: la settimana sotto il 70%, la finestra di 5 ore sotto il 75%, il resto della quota ad altri progetti. La soglia del verdetto… |
@@ -94,12 +95,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-119, gli automatismi del piano dichiarati in unstable | Gli automatismi del piano (`piano_ripresa.py`, l'hook del Nodo, `piano.yml`) sono in unstable dal 2026-12-02, data del merge della #560. Sulle ultime dieci cor… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-054 ondata 1b, «Hook e collegamenti» nelle pagine DM di Corona S3 e Aegis S1 | Due sezioni solo DM con agganci per avventure future e collegamenti agli archi, ognuno con file di fonte; 6 punti INFERRED dichiarati. Letta a freddo, rilievi… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-146, i nodi da avviare insieme con `--paralleli N` | `--paralleli N` sceglie fino a N nodi pronti nell'ordine di `--ordine`, senza nodi già presi, dipendenze reciproche o file in comune, col tetto del verdetto di… |
-| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-145, l'hook del Nodo legge anche la riga rientrata | Correzione di R-100: `RE_NODO` diventa… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 289 voci, l'ultima MS-0289 del 2026-12-03 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 290 voci, l'ultima MS-0290 del 2026-12-03 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

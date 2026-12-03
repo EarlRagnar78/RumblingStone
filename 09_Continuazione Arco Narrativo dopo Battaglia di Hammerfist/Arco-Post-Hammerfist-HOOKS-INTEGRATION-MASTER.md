@@ -119,8 +119,9 @@ Giorno 33-35  Hella completa rituale Sacred Forest;
 Giorno 36  Convoglio dei superstiti del Torneo parte per Rethmar.
 Giorno 37  Convergenza dei PG verso Rethmar.
 Giorno 40  Notte dei Drow (Phase 0).
-Giorno 41  Orda in vista, ultimi preparativi (interludio, 1 riposo lungo).
-Giorno 42  Assedio, Riti & Avatar, Mythal & finale (Phase 1-4).
+Giorno 41  Orda in vista, ultimi preparativi (interludio).
+Giorno 42  L'orda arriva e si accampa (1 riposo lungo).
+Giorno 43-45  Assedio (Fase 1 al Giorno 43), Riti & Avatar, Mythal & finale (Phase 1-4).
 ```
 
 > **Nota DM:** la Vanguard del Red Hand è una **forza distaccata** (~600 effettivi). NON è l'orda principale di Azarr Kul. È un **diversivo** mandato a colpire Dauth.
@@ -265,7 +266,8 @@ Giorno 28  Distaccamento Vanguard di Wyrmlord Karruk a Dauth.
 Giorno 32  Vanguard assalta Dauth (Day 3 Torneo).
 Giorno 40  Notte dei Drow (Phase 0) — infiltrazione drow.
 Giorno 41  Orda in vista, ultimi preparativi (interludio).
-Giorno 42  Azarr Kul arriva a Rethmar. Battaglia finale (Phase 1-4).
+Giorno 42  Azarr Kul arriva a Rethmar e si accampa.
+Giorno 43-45  Battaglia finale (Phase 1-4), Fase 1 al Giorno 43.
 ```
 
 ### 6.2 Cosa il DM deve ricordarsi
@@ -342,7 +344,7 @@ Sintesi rapida per i 4 PG:
 - **Battle of Hammerfist final phase:** `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md`
 - **Sacred Forest (P1) quest:** `Arco-Post-Hammerfist-P1A-Timeline-Quest-Hellas-COMPLETA.md`
 - **Tournament (P2B) arc:** HUB in `Arco-Post-Hammerfist-P2B-Torneo-DAUTH-DM-MASTER-REFERENCE.md` (dettaglio in `...Tordek-PARTE1-Giorno1-Preliminari.md` + `PARTE2-Giorno2-Semifinali.md` + `PARTE3-Giorno3-Finale-e-Invasione.md`)
-- **Palio di Channathgate (P2D) arc:** HUB in `Arco-Post-Hammerfist-P2D-PALIO-CHANNATHGATE-INTEGRAZIONE.md` (opzionale, parallelo al Torneo, Day 27-36; il Drappellone = Matrice del Mythal alimenta la Fase 4; muove il voto del Consiglio di Rethmar)
+- **Palio di Channathgate (P2D) arc:** HUB in `Arco-Post-Hammerfist-P2D-PALIO-CHANNATHGATE-INTEGRAZIONE.md` (opzionale, dopo il Torneo, Day 34-38; il Drappellone = Matrice del Mythal alimenta la Fase 4; muove il voto del Consiglio di Rethmar)
 - **Torre Invisibile (P2A) arc:** `Arco-Post-Hammerfist-P2A-Torre-PARTE*.md`
 - **Ghostlord arc files:** `Arco-Post-Hammerfist-P3-Ghostlord-LICH-ALLEANZA-TESTO.md`
 - **Ramo del rifiuto P3B (echi del rituale Hella → slot-dono Collana):** `07_il Portale Della Forgia Eterna/ARC07-DEF-3-RESURREZIONE-HELLA.md` §5

@@ -31,7 +31,7 @@ coordinati**:
 
 **Chiarezza sull'ordine di battaglia (coerenza con state.md §2):** questo **non è
 l'orda principale** (10.000 anime, 5 draghi, Teschio Nero) — quella marcia su
-**Rethmar** (Day 42). Il Vanguard di Dauth è una **colonna di ricognizione
+**Rethmar** (arrivo Day 42). Il Vanguard di Dauth è una **colonna di ricognizione
 armata**: un pugno di reggimenti hobgoblin, servi draconici e cavalcatori, mandata
 a (a) **testare** le difese del Vale prima di Rethmar, (b) **coprire col caos**
 l'infiltrazione illithid nell'arena, (c) **spezzare il morale** di una città-chiave.

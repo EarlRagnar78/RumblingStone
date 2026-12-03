@@ -86,7 +86,7 @@ Riferimento struttura: `Arco-Post-Hammerfist-P3-BATTAGLIA-FINALE-RETHMAR-STRUTTU
 - **Non conteggiata** nell'Orda principale: commando drow (~15-25 unità) + 1 Aberrazione Fungina Alfa + 4 Drow Fungal Minions + 1 High Priestess.
 - **Se Sabotaggio Drow Arc-09/P3 eseguito**: ridurre a 5-8 drow, rimuovere Alfa.
 
-### Fase 1 — Assedio Esterno (Day 42, alba → tramonto)
+### Fase 1 — Assedio Esterno (Day 43, alba → tramonto)
 
 Compie **~60%** dell'Orda presente. Distribuzione tipica (scenario C):
 

@@ -17,7 +17,7 @@ Tre vincoli di coerenza, risolti a monte:
 
 1. **TIMING — il Palio è PRIMA dell'assedio.** Se i PG fossero a Channathgate *durante*
    la battaglia, non potrebbero difendere Rethmar (Fasi 0–4). Quindi il Palio è
-   **P2D**, una quest della finestra PG **Giorni 27–36**. I PG lo vincono, mettono al
+   **P2D**, una quest della finestra PG **Giorni 34–38** (dopo il Torneo). I PG lo vincono, mettono al
    sicuro rinforzi + **Matrice del Mythal**, e **tornano a Rethmar in tempo per il Day
    42**. La struttura canonica dell'assedio **non cambia**.
 
@@ -105,42 +105,38 @@ diventano *patroni di contrada*. Mappatura definitiva:
 
 ### 3.1 Collocazione sul March Clock
 
-Il Palio occupa la **finestra Giorni 27–36** (dentro la finestra PG 20–41), **parallelo**
-a P2A Torre / P2B Dauth / P2C Salvatore. **Deadline dura: Day 40.** I rinforzi sbloccati
-devono partire da Channathgate **entro Day 37–38** per coprire ~1,5 gg di marcia e
-schierarsi a Rethmar entro il **Day 42** (Fase 1). Se i PG vincono **dopo** il Day 38,
-i rinforzi **arrivano a Fase 2–3** (metà effetto) invece che a Fase 1.
+**Scelta del DM (3 dicembre): Palio dopo il Torneo, gruppo unito.** Il Torneo di Dauth si gioca
+**Day 30-32**; il Palio **Day 34-38** (apre il 34 se il viaggio dura 2 giorni, il 35 se ne dura 3). La distanza Dauth–Channathgate non è dichiarata in
+nessun file: si fissa a **2-3 giorni** di viaggio (INFERRED). **Deadline dura: Day 38.**
+I rinforzi sbloccati devono partire da Channathgate **entro Day 38** per coprire ~1,5 gg di
+marcia: arrivano a Rethmar al Day 40 e hanno tempo fino al **Day 43** (Giorno d'assedio 1,
+Fase 1; l'orda arriva al Day 42) per schierarsi. Se i PG vincono **dopo** il Day 38, i rinforzi **arrivano a
+Giorno 2-3** (metà effetto) invece che al Giorno 1.
 
-**⚠️ Calendario consigliato (per non perdere le Sedute del Consiglio).** Le sedute
-canoniche del Consiglio di Rethmar cadono **Day 30 / 33 / 35** (`Consiglio_Rethmar.md`),
-e Channathgate dista **1,5 giorni**. Il calendario che tiene insieme tutto:
+**⚠️ Costo del calendario.** Le sedute del Consiglio di Rethmar cadono ai **Day 29 / 33 / 39** (`Consiglio_Rethmar.md`, scelta di Jfs del 3/12). Il Torneo (Day 30-32) e il Palio (Day 34-38) stanno in mezzo: i PG giocano la Seduta 1 (Day 29) e la Seduta 3 (Day 39) e **saltano solo la Seduta 2 (Day 33)**, quella del voto difesa/resa. La Seduta 2 **si risolve da sola** da ciò che i PG hanno già toccato (azioni della Tabella Impatti, reputazione, favori, esiti di Dauth; regola in `Consiglio_Rethmar.md`). Al ritorno **Maester Pyriel** li cerca e li informa. L'**esito del Palio** resta la leva che riapre il voto. Senza Palio il voto va a RESA e c'è il 35% di rottura del Mythal.
 
-```
- Day 27 ── Day 28 ── Day 29 ──── Day 30-31 ── Day 31-32 ── Day 33 ────► Day 42
- (Giorno 0:  (Giorno 1:  (Giorno 2:   (Giorni 3-4:   (viaggio di    (PG a Rethmar:  (Assedio
-  arrivo +    Tratta +    Partiti +    Corsa, Decreto, ritorno sulla  SEDUTA 2 del    Fasi 0-4)
-  emissari)   batterie)   Cena + Drow) Drappellone)    Dawn Way)      Consiglio!)
-```
+| Giorni | Che cosa succede |
+|---|---|
+| Day 30-32 | Torneo di Dauth |
+| Day 33 | Viaggio (2-3 giorni); Seduta 2 del Consiglio, senza i PG |
+| Day 34-38 | Palio: Tratta, Partiti, Corsa |
+| Day 38 | Partenza dei rinforzi |
+| Day 42 | Arrivo dell'orda a Rethmar |
+| Day 43 | Giorno d'assedio 1, Fase 1 |
 
-- Con questo schema i PG **mancano solo la Seduta 1 (Day 30)** — poco grave: possono
-  farsi rappresentare (Lorana/Thorik via lettera) o accettarne l'esito interlocutorio —
-  e **rientrano in tempo per la Seduta 2 (Day 33), quella decisiva** (voto difesa/resa),
-  **con in mano** l'esito del Palio: la leva politica perfetta.
-- Se i PG ritardano (Palio giocato Day 30-34), avvisali del costo: **Seduta 2 persa** =
-  vale la regola "nessun intervento" del Consiglio, salvo delegati.
-- **Split-party** lecito: metà gruppo al Palio, metà alle sedute (stile P2B Dauth).
+- Il gruppo resta unito (scelta di Jfs). Uno split-party è una variante del DM, non il caso base.
 
 > **Le staffette dal fronte (coerenti col March Clock)**: ogni giorno del Palio arriva un
-> messaggero sfinito lungo la Dawn Way — pressione senza falsi allarmi. Ai Giorni 27–31
+> messaggero sfinito lungo la Dawn Way: pressione, senza falsi allarmi. Ai Giorni 34–38
 > l'orda **non è ancora a Rethmar** (arriva al Day 42): le notizie giuste sono l'avanzata,
 > non l'assedio. Esempi calibrati:
-> - **Day 27-28**: *"Terrelton è caduta da giorni — i suoi profughi intasano la Dawn Way."*
-> - **Day 29-30**: *"I casali del Channath centrale bruciano; i razziatori worg colpiscono i convogli."*
-> - **Day 30-31**: *"L'orda converge sul Crocevia del Channath — sarà lì entro due giorni."* (canone: Day 33)
+> - **Day 34-35**: *"Terrelton è caduta da giorni; i suoi profughi intasano la Dawn Way."*
+> - **Day 36-37**: *"I casali del Channath centrale bruciano; i razziatori worg colpiscono i convogli."*
+> - **Day 37-38**: *"L'orda ha passato il Crocevia del Channath e marcia su Rethmar."* (canone: Crocevia al Day 33)
 > - **Colore**: *"Dicono che a Witchcross i druidi preparino una resistenza disperata."* (cade ~Day 35)
 > **Non usare** "le mura cadono / Rethmar brucia": contraddice il clock. E il drago **verde**
 > è **Ozyrrandion** (impegnato alla Torre Invisibile, P2A); **Tyrgarun è blu e in riserva**
-> fino alla Fase 3 — nessuno dei due bombarda granai durante il Palio.
+> fino alla Fase 3: nessuno dei due bombarda granai durante il Palio.
 
 ### 3.2 Impatto sui Clock dei Villain
 
@@ -212,11 +208,7 @@ L'esito del Palio entra nella **matrice VP canonica** delle Fasi 0–4 così:
 
 ### 4.4 Nota di allineamento canone (Day-42 shift)
 
-`Consiglio_Rethmar.md` chiama ancora la **Seduta 3 "Day 35 (Notte dei Drow)"** — è un
-residuo pre-shift: col March Clock aggiornato la **Notte dei Drow è al Day 40** e
-l'assalto al **Day 42**. Leggi la Seduta 3 come **"Day 35 — emergenza pre-assedio"**
-(razionamenti, evacuazioni, riserve) e sposta la risposta alla Notte dei Drow alla sera
-del **Day 40**. Il veto di Halveth e il bonus Lorana (+4 guardie) si applicano lì.
+`Consiglio_Rethmar.md` ora mette la **Seduta 3 al Day 39** (rientro dei PG, vigilia della Notte dei Drow), la Seduta 1 al **Day 29** e la Seduta 2 al Day 33 senza i PG. La **Notte dei Drow è al Day 40**, l'arrivo dell'orda al **Day 42** e il primo assalto al **Day 43**. La risposta alla Notte dei Drow si gioca la sera del **Day 40**. Il veto di Halveth e il bonus Lorana (+4 guardie) si applicano lì.
 
 ---
 
@@ -346,7 +338,7 @@ Da aggiungere quando il DM adotta il modulo (non applicata automaticamente):
 
 **§ Arc tracker (nuova riga quest, finestra PG):**
 ```
-| 09 P2D Palio di Channathgate | ⬜ | non iniziato | Day 27-36 | 13 | esito → voto Consiglio + Meraviglia + Matrice Mythal |
+| 09 P2D Palio di Channathgate | ⬜ | non iniziato | Day 34-38 | 13 | esito → voto Consiglio + Meraviglia + Matrice Mythal |
 ```
 
 **§2 Clock dei villain (nuovo clock evento):**
@@ -379,7 +371,7 @@ Da aggiungere quando il DM adotta il modulo (non applicata automaticamente):
 | **Oca** | **RESA** | branch disastro (~5,8:1) | guerriglia urbana | nessuna |
 | **Ignorato** | RESA di misura (default) | nessuno sblocco | Mythal a rischio (35% rottura) | nessuna |
 
-> **Bottom line**: il Palio è una **quest ad alto impatto della finestra Day 27–36** che
+> **Bottom line**: il Palio è una **quest ad alto impatto della finestra Day 34–38 (dopo il Torneo)** che
 > può spostare i difensori di **+150 a +900** e regalare una **Meraviglia** d'assedio,
 > il tutto **senza toccare** la struttura canonica delle Fasi 0–4. Coerente con
 > RumblingStone; ampliante, non stravolgente.

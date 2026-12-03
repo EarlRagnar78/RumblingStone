@@ -297,11 +297,11 @@ File dedicati in `Bestiario/villain/` e `Bestiario/png/`. Ogni cartella contiene
 
 ### PARTE 2D: Il Palio di Channathgate (attività di città — canonica, opzionale)
 
-**Durata:** 3–4 sessioni (Day 27–36, **parallela** a P2A Torre / P2B Dauth /
-P2C Salvatore; finestra PG 20–41). **Deadline dura Day 40**: i rinforzi
-sbloccati devono partire da Channathgate **entro Day 37–38** (~1,5 gg sulla
-Dawn Way) per schierarsi a Rethmar entro il **Day 42** (Fase 1). Split-party
-lecito (metà al Palio, metà alle sedute del Consiglio).
+**Durata:** 3–4 sessioni (Day 34–38, **dopo** il Torneo di Dauth, gruppo unito;
+finestra PG 20–42). **Deadline Day 38**: i rinforzi sbloccati partono da
+Channathgate entro il Day 38 (2–3 gg sulla Dawn Way, INFERRED) e sono a
+Rethmar al Day 40, con tempo fino alla Fase 1 del **Day 43**. Seduta 2 del
+Consiglio saltata. Split-party solo come variante.
 
 > **Status:** side-arc **canonico ma opzionale** (regola anti-railroad: se
 > ignorato, Channathgate resta neutrale, i +150 non si sbloccano, il Consiglio
@@ -326,7 +326,7 @@ lecito (metà al Palio, metà alle sedute del Consiglio).
 - **Le 8 contrade ↔ il Consiglio di Rethmar**: vincere/allearsi con una contrada muove il voto del corrispondente seggio del Consiglio (default = **RESA**; l'appoggio dei PG lo ribalta in **DIFESA**).
 - **Clock dei villain**: notte del Giorno 2, **Sonjak** manda assassini drow ad avvelenare il cavallo/rapire il fantino — respingerli e **catturare un drow vivo = −1 clock Sonjak** + intel Fase 0; esporre i registri della **Civetta (Valerius)** = **−1 Il Collezionista**.
 - **Il Drappellone = la Matrice del Mythal** (canone): il premio del Palio è l'antica Meraviglia di Rethmar, la **Tessitura** che alimenta il **Circolo degli Otto** nella **Fase 4** (Mythal anti-drago). Vincerlo rinforza il Mythal della battaglia finale.
-- **Rinforzi**: +150 truppe di Channathgate + il Drappellone, instradati a Rethmar per il Day 42 (rotte Dawn Way / Fiume Cannath, vedi `...P2D-PALIO-MAPPE.md` §3).
+- **Rinforzi**: +150 truppe di Channathgate + il Drappellone, instradati a Rethmar (arrivo Day 40, Fase 1 al Day 43) (rotte Dawn Way / Fiume Cannath, vedi `...P2D-PALIO-MAPPE.md` §3).
 
 ---
 
@@ -629,7 +629,7 @@ Tutte mappe tattiche nei file `*-MAPPE*.md` usano scala 1.5m/sq.
 ### Timeline Tracking
 
 - **Day Corrente:** _____
-- **Giorni Rimanenti a Rethmar (Day 42):** _____
+- **Giorni Rimanenti a Rethmar (arrivo Day 42, Fase 1 al Day 43):** _____
 - **Orda Progress:** Terrelton → Nimon's Gap → Talar → Rethmar
 - **Forza Orda Ridotta:** ____% (sabotaggio effects)
 

@@ -88,6 +88,7 @@ beneficio estetico.
 | Palio di Channathgate | Palio of Channathgate | ⚠️ *Palio* **DNT**: è un prestito culturale, non si traduce |
 | Hammerfist Holds | Hammerfist Holds | **DNT** |
 | Rethmar · Dauth · Drellin's Ferry | invariati | **DNT** |
+| Terrelton · Witchcross · Dawn Way | invariati | **DNT**, toponimi della Cannath Vale; *Dawn Way* è la strada fra Channathgate e Rethmar, femminile come *via*: *sulla Dawn Way* |
 | Lhesper | Lhesper | **DNT**, femminile: *la Lhesper*, *a Lhesper*. La città in rovina nella palude, al posto della *Rhest* di RHoD (decisione del DM, 2026-11-25) |
 | Lhespenbog | Lhespenbog | **DNT**, maschile singolare: *il Lhespenbog*, *nel Lhespenbog*. La palude, al posto delle *Blackfens* di RHoD |
 | Lake Lhespen · lago Lhespen | Lake Lhespen | **DNT**. Il lago, al posto di *Lake Rhestin*; dove si parla della città si scrive *Lhesper* |

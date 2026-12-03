@@ -99,7 +99,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 294 voci, l'ultima MS-0294 del 2026-12-03 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 295 voci, l'ultima MS-0295 del 2026-11-29 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

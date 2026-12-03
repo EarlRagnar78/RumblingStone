@@ -60,6 +60,8 @@ colonna lo dice e il lotto che la fissa è A1 o A3 di AMBIENTE.
 | uv | 0.11.32 | sì (in `ci.yml`) | installazione 33 s → 4 s a freddo; in CI 24 s → 6 s, stessi pacchetti di pip 81 run su 81 | **stable** per installare in CI dal 2026-11-08 (P5); il lock di A3 resta da fare |
 | mypy | 2.3.1 | — | 328 rilievi, 0 bug nel campione di 41 | **unstable**, non si adotta |
 | pyright | — | — | non misurato | unstable |
+| Serena (navigazione simbolica del codice, ADR-0160) | 2.1.0 | no | costo fisso circa 3,6k token (4.406 caratteri di tool più 10.018 di istruzioni); `get_symbols_overview` di un file da 13.203 caratteri ne restituisce 414; +1,9% di lettura dei thread di classe C se sempre caricata (stima); GPL-3.0-or-later dalla v2 | **unstable**, non adottata: A/B con `misura_contesto.py --avvio` dopo il 2/12 alle 07:00 UTC, adozione solo con almeno -5% sui compiti di codice |
+| Headroom (compressione dei risultati dei tool, ADR-0160) | 0.45.0 | no | grep -25%, JSON -28%, codice, prosa, `git log`, `ls` e `pytest --collect-only` 0%; proxy locale, non applicabile al processo che l'harness lancia nei thread | **scartata** per i thread; si riapre solo con un `ANTHROPIC_BASE_URL` proprio per il processo principale |
 | pre-commit (framework) | — | — | non misurato; A4 ha già deciso hook senza dipendenze | **non si adotta** |
 | cancello dei numeri (`conformita_statblocchi.py --cancello-numeri`, ADR-0118) | del repo | — | 146 run su `main` senza rossi; 3 rossi su 384 run di PR, 2 veri e 1 del lettore, spiegato | **stable** dal 2026-11-25 (D8) |
 | 14 conti PF1e `in_prova` (`--cancello-moduli`, ADR-0119) | del repo | — | 0 avvisi in 145 run su `main` e in 420 run di PR | **stable** dal 2026-11-25 (D8): passano in `fatti`, e lo scarto porta sempre il suo conto |

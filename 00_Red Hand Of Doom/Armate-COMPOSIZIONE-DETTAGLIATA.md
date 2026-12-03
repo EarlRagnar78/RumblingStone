@@ -303,11 +303,11 @@ Per l'uso in Rethmar Fase 1-4 (difensori) o encounter di supporto.
 | Rethmar Militia (Warrior 1) | 1/2 | [CANONE — DM 2026-05-05] `Bestiario/mostri/rethmar-militia-cr05.md` | 1.200 guarnigione |
 | Rethmar City Guard (Fighter 2) | 2 | [CANONE — DM 2026-05-05] `Bestiario/mostri/rethmar-city-guard-cr2.md` | Guardia |
 | Conte Valerius (Captain Ftr 10) | 10 | `Bestiario/villain/Conte_Valerius/` | NPC nominato |
-| Starsong Elf Ranger 6 | 7 | `09_…/Arco-Post-Hammerfist-P3-Starsong-Hill-ALLEANZA-ELFI-STATBLOCCHI.md` | +500 alleanza |
+| Starsong Elf Ranger 6 | 7 | `09_…/Arco-Post-Hammerfist-P3-Starsong-Hill-ALLEANZA-ELFI-STATBLOCCHI.md` | +120 alleanza |
 | Starsong Owl Cavalry (celestial) | — | Idem | Aerial |
 | Maewen (Ranger/Scout) | 9 | `Bestiario/png/Maewen/` | NPC |
 | Lythiel | — | `Bestiario/png/Lythiel/` | NPC |
-| Dauth Dwarf Defender (Ftr 6) | 6 | [CANONE — DM 2026-05-05] `Bestiario/mostri/dauth-dwarf-defender-cr6.md` | +400 Dauth |
+| Dauth Dwarf Defender (Ftr 6) | 6 | [CANONE — DM 2026-05-05] `Bestiario/mostri/dauth-dwarf-defender-cr6.md` | +300 Dauth |
 | Morlin Coalhewer (dwarf cr12) | 12 | `Bestiario/pregen-pcgen/png_La_mano_rossa_del_destino/nano Morlin Coalhewer cr12.htm` | NPC |
 | Rurik Gorunn (Martello di Moradin 10) | 10 | `Bestiario/pregen-pcgen/png_La_mano_rossa_del_destino/Rurik Gorunn martello di moradin 10 liv.htm` | NPC |
 | Jorr Natherson (Ranger 8) | 8 | `Bestiario/pregen-pcgen/png_La_mano_rossa_del_destino/Jorr Natherson 8liv.htm` | NPC |

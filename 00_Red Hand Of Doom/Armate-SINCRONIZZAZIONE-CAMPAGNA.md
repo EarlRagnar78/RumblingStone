@@ -93,12 +93,12 @@ Numeri baseline partendo da **9.940 iniziali** (vedi
 **+ Additivi condizionali** (vedi `Armate-CALCOLI-ESERCITI-DINAMICI.md`
 §4):
 
-- Ghostlord ostile: +2.400 → 10.750
+- Ghostlord ostile: +1.000 → 9.390
 - Xal'thor allea: +400
 - Collezionista: +300
 - PG sabotaggi: −200 a −800
 
-**Range a Rethmar**: **6.800 (PG ottimali) ↔ 12.700 (worst case)**.
+**Range a Rethmar**: **7.990 (PG ottimali) ↔ 9.790 (worst case)**.
 
 ---
 
@@ -154,7 +154,7 @@ logistico, +rischio igiene/cibo).
 | **Ritual Clock `/18 ≥ 15` + Collezionista alleato** | Il Collezionista (CR 18) interviene | Rethmar interno (politica) | **Climax shadow**: non encounter ordinario — social/stealth |
 
 **Regola di scheduling**: il DM può anticipare/ritardare di ±2 giorni
-per ragioni di pacing, ma i *fixed* (Day 30-32 Dauth, arrivo a Rethmar Day 42, Abithriax Giorno d'assedio 1,
+per ragioni di pacing, ma i *fixed* (Day 30-32 Dauth, arrivo a Rethmar Day 42, Fase 1 Day 43, Abithriax Giorno d'assedio 1,
 Azarr Kul Giorno d'assedio 3) sono sync-canon e non vanno spostati senza
 aggiornare anche `campaign/state.md` §2.
 

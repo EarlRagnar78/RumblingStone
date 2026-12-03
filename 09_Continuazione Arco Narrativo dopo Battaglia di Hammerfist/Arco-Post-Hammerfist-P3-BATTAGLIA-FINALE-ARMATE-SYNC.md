@@ -81,7 +81,7 @@ Riferimento dettagliato: `00_Red Hand Of Doom/Armate-CALCOLI-ESERCITI-DINAMICI.m
 
 Riferimento struttura: `Arco-Post-Hammerfist-P3-BATTAGLIA-FINALE-RETHMAR-STRUTTURA.md` §2-§7.
 
-### Fase 0 — Notte dei Drow (pre-assedio, T-1)
+### Fase 0 — Notte dei Drow (pre-assedio, Day 40)
 
 - **Non conteggiata** nell'Orda principale: commando drow (~15-25 unità) + 1 Aberrazione Fungina Alfa + 4 Drow Fungal Minions + 1 High Priestess.
 - **Se Sabotaggio Drow Arc-09/P3 eseguito**: ridurre a 5-8 drow, rimuovere Alfa.
@@ -148,8 +148,10 @@ Compie **~60%** dell'Orda presente. Distribuzione tipica (scenario C):
 | 28 | Checkpoint logistico | **Kormul** (Dwarfroad) | -200 attrito | Rethmar chiude porte |
 | 32 | Avanguardia a 2 giorni | Dawn Way, 40mi da Rethmar | -400 imboscate Lions of Rethmar | Ultimo convoglio civile |
 | 35 | Witchcross cade | **Witchcross** (east Shaarcah) | -150 (difensori elfici se Tiri-Kitor alleati) | — |
-| 36 | Accampamento assedio | Pianura N-O di Rethmar | -150 malattie | Fase 0 Notte dei Drow (se innescata) |
-| **40** | **Arrivo a Rethmar = Fase 1 Assedio** | **Rethmar** (Dawn Way) | Totale in §3 | Battaglia finale |
+| 36 | Accampamento assedio | Pianura N-O di Rethmar | -150 malattie | — |
+| 40 | Avanguardia drow | **Rethmar** (cripte) | — | Fase 0 Notte dei Drow (se innescata) |
+| 42 | Arrivo a Rethmar, accampamento | **Rethmar** (Dawn Way) | Totale in §3 | Orda in vista |
+| **43** | **Fase 1 Assedio (Giorno d'assedio 1)** | **Rethmar** | — | Battaglia finale |
 
 ---
 

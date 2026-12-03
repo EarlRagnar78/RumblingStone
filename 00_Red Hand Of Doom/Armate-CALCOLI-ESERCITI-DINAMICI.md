@@ -21,7 +21,7 @@
    la devastazione narrativa richiesta.
 2. **Defender ratio**: prendiamo come riferimento il rapporto canonico
    della **Battaglia di Hammerfist (900/300 = 3:1)**. A Rethmar, lo
-   spettro va da ~5.8:1 (disastro garantito, PG inattivi) a ~1.36:1
+   spettro va da ~4.4:1 (disastro garantito, PG inattivi) a ~2.0:1
    (leggendario, tutte le quest PG completate con successo).
 3. **PG-driven**: le scelte dei PG devono **materialmente** cambiare la
    bilancia delle forze. Senza di loro, Rethmar cade. Con loro al
@@ -119,7 +119,7 @@ guardie dei Wyrmlord upscaled.
 > laboratorio brucia — perdita di **75 unità aberranti** (45 Servitori +
 > 30 Sporeborn); gli **8 Guardiani Neri sopravvivono** (deployati con la
 > scorta di Sonjak) **e** +1 giorno di ritardo per Sonjak (morale blow).
-> L'assalto rimane a Day 42 ma la Fase 0 (Notte dei Drow) è indebolita.
+> L'assalto rimane al Day 43 (Fase 1) ma la Fase 0 (Notte dei Drow) è indebolita.
 
 ### 2.5 Totale Baseline
 
@@ -200,7 +200,7 @@ Trigger ⇒ modifica al totale orda a Rethmar:
 
 | Condizione | Modifica |
 |---|---|
-| **Ghostlord NON neutralizzato** (default AP) | +2.400 non-morti Fase 2 |
+| **Ghostlord NON neutralizzato** (default AP) | +1.000 non-morti Fase 2 (scelta di Jfs 2026-12-03, come ARMATE-SYNC) |
 | **Ghostlord neutralizzato dai PG** | solo +400 non-morti (piccolo distaccamento pre-inviato) |
 | **Ghostlord redento** (branch raro) | 0 non-morti ostili; +600 non-morti "buoni" fra i difensori |
 | **Xal'thor allea con Mano Rossa** | +400 Illithid thralls |
@@ -222,12 +222,12 @@ Trigger ⇒ modifica al totale orda a Rethmar:
 | Rifugiati armati da villaggi caduti (Vraath/Drellin/Terrelton ecc.) | 600 |
 | Truppe Consiglio Rethmar (se Thorik/Brenna hook OK) | 400 |
 
-### 5.2 Condizionali (max +2.250)
+### 5.2 Condizionali (max +1.620, somma della tabella)
 
 | Alleanza | Contributo | Condizione (file Arc-09) |
 |---|---|---|
-| Elfi Starsong Hill | +500 | `Arco-Post-Hammerfist-P3-Starsong-Hill-ALLEANZA-ELFI-*.md` — quest completata |
-| Nani di Dauth | +400 | `Arco-Post-Hammerfist-P2B-Torneo-*.md` — Tordek vince |
+| Elfi Starsong Hill | +120 (100 ranger + 20 gufi, scelta di Jfs 2026-12-03) | `Arco-Post-Hammerfist-P3-Starsong-Hill-ALLEANZA-ELFI-*.md` — quest completata |
+| Nani di Dauth | +300 (scelta di Jfs 2026-12-03) | `Arco-Post-Hammerfist-P2B-Torneo-*.md` — Tordek vince |
 | Druidi Cerchio Sacro + Treant | +150 | `Arco-Post-Hammerfist-P1B-Cerchio-Treant-*.md` — Hella ritual OK |
 | Ghostlord alleato (branch raro) | +600 non-morti buoni | `Arco-Post-Hammerfist-P3-Ghostlord-LICH-ALLEANZA-*.md` — redenzione |
 | Mercenari Salvatore (rischio) | ±300 | Salvatore smascherato → ±0 (tradisce), non smascherato → +300 instabili |
@@ -239,11 +239,13 @@ Trigger ⇒ modifica al totale orda a Rethmar:
 
 | Scenario | Orda | Difensori | Rapporto | Esito probabile |
 |---|---|---|---|---|
-| **Worst** (Ghostlord ostile, Xal'thor allea, 0 quest) | ~12.700 | 2.200 | **5.8:1** | Rethmar cade |
-| **Baseline** (Ghostlord morto/neutrale, 0 quest) | ~9.400 | 2.200 | **4.3:1** | Sconfitta quasi certa |
-| **Medio** (2-3 quest + sabotaggi parziali) | ~8.000 | 3.100 | **2.6:1** | Difficile ma vincibile con PG eroici |
-| **Ottimale** (tutte quest + Lhesper + Tower) | ~6.800 | 4.100 | **1.66:1** | Vittoria con perdite |
-| **Leggendario** (ottimale + Ghostlord redento + Collezionista stop) | ~6.400 | 4.700 | **1.36:1** | Vittoria decisiva |
+| **Worst** (Ghostlord ostile, Xal'thor allea, 0 quest) | ~9.790 | 2.200 | **4.4:1** | Rethmar cade |
+| **Baseline** (Ghostlord morto/neutrale, 0 quest) | ~8.790 | 2.200 | **4.0:1** | Sconfitta quasi certa |
+| **Medio** (2-3 quest + sabotaggi parziali) | ~8.140 | 3.100 | **2.6:1** | Difficile ma vincibile con PG eroici |
+| **Ottimale** (tutte quest + Lhesper + Tower) | ~7.990 | 3.220 | **2.5:1** | Vittoria con perdite |
+| **Leggendario** (ottimale + Ghostlord redento + Collezionista stop) | ~7.590 | 3.820 | **2.0:1** |
+
+Derivazione (ADR-0118): base 8.390 = orda all'arrivo del Day 42 nel ledger di SINCRONIZZAZIONE §3, poi i trigger di §4: Worst +1.000 +400; Baseline +400 (Ghostlord neutralizzato); Medio +400 −200 −150 −300; Ottimale +400 −200 −150 −150 −300; Leggendario −200 −150 −150 −300 (Ghostlord redento, nessun additivo). Vittoria decisiva |
 
 **Baseline narrativo**: Hammerfist = 900/300 = **3:1**, vinta con
 sacrifici (210 nani caduti su 300). Rethmar deve essere percepita come
@@ -274,8 +276,8 @@ Wyrmbones. Questo ritardo è tattico oltre che logistico: il comandante
 supremo vuole presentarsi a Rethmar alla massima potenza.
 
 **Day 42**: orda arriva a Rethmar e si accampa. Fase 0 (Notte dei Drow)
-parte nella notte del Giorno 40-41, anticipo tattico. L'assalto
-principale inizia al **Giorno 42**.
+parte al Day 40, anticipo tattico. L'assalto principale (Fase 1) inizia
+al **Day 43**, primo Giorno d'assedio (ADR-0164).
 
 ---
 
@@ -289,3 +291,7 @@ principale inizia al **Giorno 42**.
   manuale o script a parte).
 - La refugee flow table in v1 è integrata qui (§5.1) e in
   `Armate-SINCRONIZZAZIONE-CAMPAGNA.md` con waypoint AP corretti.
+
+<!-- storico -->
+R-151, 3/12/2026 (ADR-0164): assalto spostato al Day 43 (arrivo Day 42), cifre di Starsong +120, Dauth +300 e Ghostlord +1.000 dalle scelte di Jfs; §6 ricalcolato (Worst ~9.790). Baseline e scenari ricalcolati da 8.390 (card di Jfs 3/12).
+<!-- /storico -->

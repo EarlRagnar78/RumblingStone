@@ -172,11 +172,11 @@ Dal `Armate-CALCOLI-ESERCITI-DINAMICI.md` §6:
 
 | Scenario | Orda | Difensori | Rapporto | Esito |
 |---|---|---|---|---|
-| Worst | 12.700 | 2.200 | 5.8:1 | Rethmar cade |
-| Baseline | 9.400 | 2.200 | 4.3:1 | Sconfitta |
-| Medio | 8.000 | 3.100 | 2.6:1 | Difficile ma vincibile |
-| Ottimale | 6.800 | 4.100 | 1.66:1 | Vittoria con perdite |
-| Leggendario | 6.400 | 4.700 | 1.36:1 | Vittoria decisiva |
+| Worst | 9.790 | 2.200 | 4.4:1 | Rethmar cade |
+| Baseline | 8.790 | 2.200 | 4.0:1 | Sconfitta |
+| Medio | 8.140 | 3.100 | 2.6:1 | Difficile ma vincibile |
+| Ottimale | 7.990 | 3.220 | 2.5:1 | Vittoria con perdite |
+| Leggendario | 7.590 | 3.820 | 2.0:1 | Vittoria decisiva |
 
 Il DM controlla lo scenario dai **trigger PG** (Lhesper, Torre, Ghostlord,
 Loxo revolt, Collezionista stop, Starsong/Dauth/Druidi alleanze) —

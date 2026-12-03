@@ -2,9 +2,9 @@
 
 > Forma: **riferimento** ([Diátaxis](../../plans/adr/ADR-0123-la-documentazione-segue-diataxis.md)). Descrive com'è fatto il registro `plans/PIANO-RIPRESA-ORCHESTRATA.md`, che cosa fa ogni modo di `scripts/piano_ripresa.py`, che cosa esegue `.github/workflows/piano.yml` e dove il sistema si ferma. Il perché delle scelte sta in [PIANO-DI-RIPRESA-PERCHE](../explanation/PIANO-DI-RIPRESA-PERCHE.md). Scritto il 2026-12-02 su `main` 2975f898, sulla base della verifica fatta quel giorno (tabella di 17 richieste, ogni riga con file e riga). I conteggi (103 punti, 17 senza `Budget`) sono quelli di `main`; col nodo R-132, che registra questa guida, il registro ne ha 104 e i punti pronti senza `Budget` sono 18.
 
-**Stato della decisione.** [ADR-0161](../../plans/adr/ADR-0161-il-lavoro-rimasto-ha-un-registro-con-caselle-e-una-misura.md) è «accettata»: sì di Jfs sul piano e sul merge della #560, 2026-12-02 (via di Jfs in thread, rilanciato dal coordinatore alle 11:06Z). Il piano, lo script e il workflow sono su `main`. L'accettazione riguarda la scelta, non la prova: i job `lunedi` e `promozioni` non sono mai girati, e quanto segue dice per ogni parte che cosa è eseguito e che cosa no.
+**Stato della decisione.** [ADR-0161](../../plans/adr/ADR-0161-il-lavoro-rimasto-ha-un-registro-con-caselle-e-una-misura.md) è «accettata»: sì di Jfs sul piano e sul merge della #560, 2026-12-02 (via di Jfs in thread, rilanciato dal coordinatore alle 11:06Z). Il piano, lo script e il workflow sono su `main`. L'accettazione riguarda la scelta, non la prova: i job `lunedi` e `promozioni` sono girati solo a mano, e quanto segue dice per ogni parte che cosa è eseguito e che cosa no.
 
-**Che cosa ha girato davvero.** Il workflow `piano.yml` è partito su GitHub solo per due job. `controlli` è risultato verde sulla #560 e sulla #561. `visto` è girato al merge della #560 (corsa 46867975890): ha cercato la PR e il suo nodo, e il passo che scrive il Visto è stato saltato; il motivo non è stato verificato. I job `lunedi` e `promozioni` non sono mai partiti. Il permesso «Allow GitHub Actions to create and approve pull requests» non si legge da una sessione di lavoro (il percorso dell'API risponde 403), quindi non si sa se i job che aprono PR possano farlo. Queste informazioni vengono dalla verifica del 2/12 e non sono state rilette qui.
+**Che cosa ha girato davvero.** Il workflow `piano.yml` è partito su GitHub solo per due job. `controlli` è risultato verde sulla #560 e sulla #561. `visto` è girato al merge della #560 (corsa 46867975890): ha cercato la PR e il suo nodo, e il passo che scrive il Visto è stato saltato; il motivo non è stato verificato. Il 3/12 `lunedi` e `promozioni` sono partiti due volte a mano (`workflow_dispatch` su `main`). La corsa 47054628196, alle 07:01Z, è rossa: in entrambi i job il passo che scrive nella issue «Stato del piano» ha fallito con «Issues has been disabled in this repository» (HTTP 410). La corsa 47058910066, alle 07:33Z, è verde per entrambi, e da questo lancio nascono le issue #584 e #585. Nessuna corsa da `schedule` risulta tra le ultime 100 (non verificato se il cron sia mai scattato prima). Sul resto di R-119 vedi MS-0280 in `plans/MEMORIA-STORICA.md`. Il permesso «Allow GitHub Actions to create and approve pull requests» non si legge da una sessione di lavoro (il percorso dell'API risponde 403), quindi non si sa se i job che aprono PR possano farlo. Queste informazioni vengono dalla verifica del 2/12 e non sono state rilette qui.
 
 ## 1. Dove sta ogni parte
 
@@ -222,13 +222,13 @@ flowchart TD
   V -->|si| V2["Job visto: una PR alla volta, --visto, --check"]
   V2 --> PV["PR in bozza con il Visto"]
   PV --> M2["Merge del coordinatore"]
-  L["Lunedi 05:47 UTC"] --> R["Job lunedi: stato, potatura, ricostruisci, misura, rientro"]
+  L["Lunedì 06:30 UTC"] --> R["Job lunedi: stato, potatura, ricostruisci, misura, rientro"]
   L --> PRO["Job promozioni: --promozioni, poi --proponi"]
   PRO --> PB["PR in bozza per ogni nodo pronto"]
   PB --> M2
 ```
 
-Il diagramma mostra la catena di cancelli, non quello che è già stato eseguito: i rami con `lunedi`, `promozioni` e la scrittura del Visto non hanno ancora una corsa riuscita.
+Il diagramma mostra la catena di cancelli, non quello che è già stato eseguito: `lunedi` e `promozioni` hanno una corsa riuscita solo da lancio manuale, senza cron, e la scrittura del Visto non ha ancora una corsa riuscita.
 
 Una PR del piano verde e completa si unisce da sola (regola 17): messa pronta, si attiva l'auto-merge di GitHub in squash, e GitHub aspetta i controlli obbligatori. Il corpo porta «Nodo: R-nnn» e «Chiude: sì» o «Chiude: no»; senza la seconda riga il Visto non parte, e il passo `--chiude-in` lo dice prima del merge. La scrittura del Visto ha girato per la prima volta sul merge della #562, che ha aperto la #563.
 
@@ -296,7 +296,7 @@ Stato per punto, dalla verifica del 2/12 su `main` 2975f898. «Codice e test» v
 | Documentazione e README a ogni rilascio, con misura | solo regola e nodi | ADR reg. 7; piano §9-bis, R-080..R-085 | Codice: solo il cruscotto (r.638). Manca lo script di misura della documentazione (R-081, non esiste ancora), quindi nessuna misura prima e dopo; manca il passo «revisione della documentazione» in `docs/how-to/RILASCIO.md` (R-080). |
 | Hook «Nodo:» | codice e test | `esegui_hook` r.610, `.claude/settings.json` r.49, classe `Hook` | L'avvio del thread senza «Nodo:» (R-100): nessun hook lo vede. |
 | Visto al merge | codice e test | `--visto` r.687, job `visto` r.60 | Una corsa reale, scrittura non provata (R-125). |
-| Nodi scaduti | codice e test | `rientri` r.237, `--rientro`, job `lunedi` r.109 | Il job del lunedì non è mai girato. |
+| Nodi scaduti | codice e test | `rientri` r.237, `--rientro`, job `lunedi` r.109 | Il job è girato solo a mano il 3/12: rosso alle 07:01Z (issue disattivate, HTTP 410), verde alle 07:33Z. Il cron non ha ancora una corsa. |
 | Riconciliazione | parziale | `deriva` r.417, `--ricostruisci` r.536 | Confronta con git e PR, non con thread e card (R-104). |
 | Cruscotto nel README | codice e test, in CI | `cruscotto` r.638, README r.224, `--check-readme` non più in `piano.yml` (R-142) | |
 | Messaggi di rientro | codice e test per ciò che si legge da file | §9-quater, `rientri` r.237 | Thread all'avvio (R-100), deroghe come nodi (R-106). |
@@ -308,9 +308,9 @@ Stato per punto, dalla verifica del 2/12 su `main` 2975f898. «Codice e test» v
 | Tecniche per i token | solo regola e nodi | ADR reg. 15; R-115..R-118 | Nessun codice. Fatti a parte: `--ramo`, `--stato` compatto, avviso `Budget`. |
 | Nodi in sospeso che non bloccano | codice e test | `ordine` r.342, `test_sospeso_non_blocca_gli_altri` | |
 | Thread per nuovi tool, agenti, skill | solo regola | ADR reg. 14 | Nessun controllo. |
-| Canali e promozione (Debian, Bodhi, «excuses») | codice e test | `promozioni` r.267, `metti_promozione` r.326, job `promozioni` r.142 | Il job non è mai girato. Etichette `bloccante` e misura peggiore le passa chi lo lancia. |
+| Canali e promozione (Debian, Bodhi, «excuses») | codice e test | `promozioni` r.267, `metti_promozione` r.326, job `promozioni` r.142 | Il job è girato solo a mano il 3/12 (rosso per le issue disattivate, poi verde alle 07:33Z); il cron non ha una corsa. Etichette `bloccante` e misura peggiore le passa chi lo lancia. |
 | Sei difese | codice e test per le prime cinque | interruttore r.605-607 e `PIANO_OFF`, `test_ordine_di_costruzione`, schema, `--diff-nodo`, `contents: read`, azioni per SHA | La sesta (stato nel repo) è provata solo dai comandi, non da un coordinatore nuovo (R-127). |
-| Tre prove dopo il merge (R-125, R-126, R-127) | mancanti | piano r.690-702 | Evidenza parziale: `controlli` verde sulla #560 e sulla #561, `visto` verde su `main` senza scrivere. `lunedi` e `promozioni` non sono partiti. Il permesso delle Actions non si legge da qui. |
+| Tre prove dopo il merge (R-125, R-126, R-127) | mancanti | piano r.690-702 | Evidenza parziale: `controlli` verde sulla #560 e sulla #561, `visto` verde su `main` senza scrivere. `lunedi` e `promozioni` solo a mano il 3/12: rosso alle 07:01Z (HTTP 410), verde alle 07:33Z. Il permesso delle Actions non si legge da qui. |
 | CI e test nei canali | R-128 solo convenzione; R-129, R-130, R-131 solo nodi | `ci.yml` r.711 e r.821 | Nessuno script legge `# canale:`. |
 | Le tre correzioni CI | lettura del verificatore | `eval_metriche.py` r.73 (filtro sklearn, su `main`); `ci.yml` r.645 e r.713 (3.14); `ci.yml` r.823 (riscontro SRD, nella #561 secondo la verifica; non riletto qui) | Il verificatore ha letto «tre correzioni» a modo suo e ha chiesto conferma a Jfs. |
 | Decisione | accettata | ADR-0161, riga 3 | Sì di Jfs del 2/12. Il titolo della #560 dice 86 punti, il registro ne ha 103. |

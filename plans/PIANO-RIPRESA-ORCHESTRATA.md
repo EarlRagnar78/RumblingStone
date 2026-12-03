@@ -697,8 +697,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Chiusura: ogni mese la riconciliazione registra quanti pezzi persi (thread, PR o casi senza nodo) ha trovato e quanti blocchi le regole hanno causato; se i pezzi persi non scendono verso zero in tre mesi, o i blocchi crescono, il sistema si rivede con una card a Jfs.
   - Misura: una riga al mese in `plans/CHANGELOG.md` con i due numeri, a partire da gennaio 2027 (oggi nessuna misura).
 
-- [ ] **R-119** Gli automatismi del piano (`piano_ripresa.py`, hook, `piano.yml`) entrano in unstable con la #560
-  - Padre: I · Ordine: 5 · Canale: unstable · Resp: coordinatore con `piattaforma` · Dip: R-100, R-101 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (09:26), ADR-0099
+- [x] **R-119** Gli automatismi del piano (`piano_ripresa.py`, hook, `piano.yml`) entrano in unstable con la #560
+  - Padre: I · Ordine: 5 · Canale: unstable · Resp: coordinatore con `piattaforma` · Dip: R-100, R-101 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (09:26), ADR-0099 · Visto: #587 · a5a2ec6b · 2026-12-03 · thread piano
   - Chiusura: dopo il merge della #560 una riga in `plans/CHANGELOG.md` dichiara gli automatismi in unstable con la data di partenza; il job `controlli` blocca già la PR, quindi il periodo di prova serve a contare i falsi allarmi, non a tenerlo spento (l'interruttore `PIANO_OFF` c'è per questo).
   - Misura: `python3 scripts/piano_ripresa.py --ramo R-119` mostra il canale, e `gh run list --workflow piano.yml --branch main --limit 10` elenca le corse di `visto` e `lunedi`.
 

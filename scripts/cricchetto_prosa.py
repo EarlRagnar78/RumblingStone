@@ -41,13 +41,34 @@ def _git(*argomenti: str) -> str:
 
 
 def conteggi(rel: str, testo: str) -> "dict[str, int]":
-    """I difetti di ogni norma MQM in `testo`, come se stesse in `rel`."""
+    """I difetti di ogni norma MQM in `testo`, come se stesse in `rel`.
+
+    I rilevatori leggono il **percorso** (il sistema di gioco, quindi le abilita'
+    di PF1e o della 3.5, si ricava da dove sta il file): il file temporaneo sta
+    perciò accanto a `rel`, nella stessa cartella del repo, e si toglie sempre.
+    Se la cartella non esiste (file nuovo in una cartella nuova) ripiega sulla
+    cartella temporanea di sistema, dove il contesto del modulo non c'e'.
+    """
+    cartella = (ROOT / rel).parent
+    if cartella.is_dir():
+        with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=cartella, prefix=".cricchetto-",
+                                         suffix=Path(rel).suffix or ".md", delete=False) as t:
+            t.write(testo)
+        f = Path(t.name)
+        try:
+            return _rileva(testo, f)
+        finally:
+            f.unlink(missing_ok=True)
     with tempfile.TemporaryDirectory() as d:
         f = Path(d) / Path(rel).name
         f.write_text(testo, encoding="utf-8")
-        out: "dict[str, int]" = {}
-        for rilevatore in pm.RILEVATORI:
-            out.update(rilevatore(testo, f))
+        return _rileva(testo, f)
+
+
+def _rileva(testo: str, f: Path) -> "dict[str, int]":
+    out: "dict[str, int]" = {}
+    for rilevatore in pm.RILEVATORI:
+        out.update(rilevatore(testo, f))
     return out
 
 

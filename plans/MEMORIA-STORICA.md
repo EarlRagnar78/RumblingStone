@@ -3498,3 +3498,13 @@ repo scritto con altre parole.
 - **Testo:** due bracci senza Serena, A di controllo e G con la frase «cerca con Grep il nome del simbolo e leggi solo l'intervallo di righe che serve». Quaranta run su quattro compiti di codice in `scripts/misura_contesto.py`, sonnet, stesso commit `6f038ac6`. Totale A 4.812.630, G 4.721.647 token (-1,9%), IC95 bootstrap da -10,1% a +5,6%: nessun effetto affidabile. Venti run su venti corretti per braccio. T1 e T2 pari (+0,1% e +0,2% di mediana), T3 -1,2% di mediana (la media -15,7% viene da un valore di A a 540.900), T4 +23,9% di mediana, peggio con G. La frase non si adotta come regola; non si conclude che `grep` sia peggio di altro.
 - **Verifica:** tabella, distribuzioni e comando di rilancio in `plans/esperimenti/serena-ab-2026-12-03/grep/MISURE.md`; grezzi (4,9 MB) in `/mnt/project-files/serena-ab-2026-12-03/grep/grezzi/`, fuori dal repo.
 - **Questioni aperte:** cinque ripetizioni, un solo modello, compiti sintetici su un file; la causa del +23,9% di T4 non è cercata (due run a campione non confermano l'ipotesi del `sed`). Il confronto con Serena è nell'esperimento della #620, non qui. Il numero MS-0305 è provvisorio fino al merge.
+
+### MS-0306 · 2026-12-03 · Il cricchetto della prosa legge il file nel suo sistema, anche PF1e (R-006, seconda metà)
+
+- **Data:** 2026-12-03
+- **PR:** #510
+- **ADR:** ADR-0146 ADR-0155
+- **Temi:** cricchetto prosa PF1e contesto file temporaneo rilevatori sistema
+- **Origine:** secondo P2 trovato da Codex sulla #510, riga 44-50 di `scripts/cricchetto_prosa.py`
+- **Testo:** `conteggi(rel, testo)` scriveva il testo in una cartella temporanea fuori dal repo. I rilevatori di `punteggio_mqm.RILEVATORI` leggono il percorso, e `validate_prosa.controlla_caratteristiche` usa `sistema_di(rel)` solo se la radice del repo è fra i genitori del file: per il Drappo di Tarsilia (PF1e) le abilità come «Percezione» venivano contate contro il 3.5, e il cricchetto poteva dare un falso rosso o un falso verde. Ora il file temporaneo sta nella cartella di `rel`, con prefisso `.cricchetto-`, e si toglie in ogni caso; se la cartella non esiste (file nuovo in cartella nuova) resta la cartella temporanea. Misura: `test_il_contesto_pf1e_arriva_al_rilevatore` rosso prima (0 contro 1), verde dopo.
+- **Questioni aperte:** nessuna per R-006.

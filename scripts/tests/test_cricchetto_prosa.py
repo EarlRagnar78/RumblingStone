@@ -18,7 +18,20 @@ SCHEDA = "Bestiario/mostri/x.md"
 RECAP = "campaign/recaps/r.md"
 
 
+PF1E = "10-stand-alone/Il-Drappo-di-Tarsilia/01-GIORNO-1-LA-SORTE.md"
+
+
 class TestCricchetto(unittest.TestCase):
+    def test_il_contesto_pf1e_arriva_al_rilevatore(self) -> None:
+        # «percezione» e' un'abilita' di PF1e, non della 3.5: se il file temporaneo
+        # perde il percorso del modulo, la forma «abilita' col modificatore» non la vede.
+        self.assertEqual(cp.conteggi(PF1E, "Ha percezione +5.\n")["caratteristica_minuscola"], 1)
+
+    def test_il_file_temporaneo_non_resta_nel_repo(self) -> None:
+        cp.conteggi(PF1E, "testo\n")
+        residui = [p for p in (cp.ROOT / Path(PF1E).parent).iterdir() if p.name.startswith(".cricchetto-")]
+        self.assertEqual(residui, [])
+
     def test_box_oltre_tetto_aggiunto_peggiora(self) -> None:
         self.assertIn("box_oltre_12_righe",
                       cp.confronta(SCHEDA, STATBLOCK, STATBLOCK + "\n" + BOX_LUNGO))

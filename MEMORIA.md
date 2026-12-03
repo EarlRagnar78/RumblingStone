@@ -88,6 +88,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-145, l'hook del Nodo legge anche la riga rientrata | Correzione di R-100: `RE_NODO` diventa… |
 | 2026-12-03 | LEVEL-DESIGN-E-INQUADRATURA | R-059, INDEX e piano dicono lo stesso stato | La riga di INDEX diceva «pianificato 0%», il piano «in corso» in testa e «0%» nella riga di stato: ora tutti e tre dicono 🟡 in corso, 43% (3 lotti su 7 chiusi… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-144, il contatore dei token prima di avviare thread in parallelo | Il coordinatore registra le istantanee di `get_session`, ricava la spesa della settimana (reset mercoledì 07:00 UTC) e ha il verdetto `AVVIA k` o `ATTENDI` per… |
+| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-054, la Corona allo stadio 3 e Aegis Fang allo stadio 1 nelle schede del gioc… | La scheda «stato attuale» della Corona passa allo stadio 3 con il Rubino speso e i poteri dei Rituali 3-4, ricavata da `03_Corona_3_Gemme.html`. La matrice seg… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-138, prova a secco della distribuzione su EarlRagnar78 | Workflow a mano con `dry_run` obbligatoriamente vero: legge il repo di destinazione con il token della seconda App, controlla auto-merge, squash e regole di ma… |
 | 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-143, il piano senza falsi allarmi, cron separati e riepilogo nella issue | «Piano contro git» legge i trailer: 5 falsi positivi tolti. Riconciliazione lunedì 06:30 UTC e promozione ogni giorno 05:00 UTC, riepiloghi nella issue «Stato… |
 | 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-142, Visti in ordine e README con un solo scrittore | `--visto` esce 3 se una dipendenza è aperta; una PR di Visto alla volta; il blocco del README lo riscrive il job `readme` su main e non si controlla più nelle… |
@@ -95,12 +96,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-138, il ramo di archivio sta su EarlRagnar78 | Correzione di un'attribuzione: i 1.254 commit sono di gsamuele78 e non si spostano; ciò che la prima PR toglie dall'albero di EarlRagnar78 sono i suoi 15 commi… |
 | 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-133, R-134, R-137..R-141 e campo Ordine | Sette nodi nuovi (riscontro SRD e PF1e per tutti i sistemi, ritiro dei passi CI, allineamento con EarlRagnar78, `--colloca`, thread e piano, chiusura di un nod… |
 | 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-136, le PR del bot partono con il token di una GitHub App | I job `visto` e `promozioni` ottengono il token con `actions/create-github-app-token` (v3.3.0, per SHA) e lo usano per checkout, push e PR; senza App il ripieg… |
-| 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-135, il merge non passa in silenzio | Nuovo modo `--chiude-in` e passo del job `controlli` (testing dal 2026-12-02, non bloccante): un corpo con «Nodo: R-nnn» senza «Chiude:» mostra la riga da aggi… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 1 aperte, 325 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 277 voci, l'ultima MS-0277 del 2026-12-03 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 278 voci, l'ultima MS-0278 del 2026-12-03 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

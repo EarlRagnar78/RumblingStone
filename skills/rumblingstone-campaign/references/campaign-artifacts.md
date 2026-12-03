@@ -62,7 +62,7 @@ When Corona di Adamantio is fully awakened and Thorik completes all Legacy Ritua
 - Telepathy with dwarves (90 m); dwarves near Thorik (18 m) are immune to fear
 - **When:** at Ritual 4 (`ARC07-DEF-4` Scene 12, Moment 3), as a scene. The player's crown sheet of 22/10/2025 already said «after completing Ritual: Siege of the Eternal Forge»
 - **Pages (2026-09-25):** `Aegis Fang/01_Aegis_Fang_Stadio1{,_DM}.html` (S1 r1), handed over after the scene
-- **Decided (D15, DM 2026-09-25):** Stage 1 keeps Dragondoom and the Stage 0 lesser powers (a stage adds, never removes): +8 equivalent, 128,000 gp. Vs a dragon, Hunter's Cut (+2d6 holy, always) and the Dragondoom smite stack
+- **Decided (D15, DM 2026-09-25):** Stage 1 keeps Dragondoom and the Stage 0 lesser powers (a stage adds, never removes): +8 equivalent, 128,330 gp (base 330 included). Vs a dragon, Hunter's Cut (+2d6 holy, always) and the Dragondoom smite stack
 
 ### Synergies
 

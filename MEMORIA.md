@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-154, `--stato` allineato a `--ordine`, con i pronti già su main esclusi | «Prossimi pronti» di `--stato` segue l'ordine di `--ordine`, salta i nodi… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-054 ondata 4, «Hook e collegamenti» nelle quattro pagine DM dei Bracieri e i… | Quattro sezioni solo DM con agganci e fonti, 12 punti INFERRED dichiarati. «Final» e «copy 2» spostati con `git mv`, rimandi corretti in matrice, 05b e audit p… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-054 ondata 3, «Hook e collegamenti» nelle cinque pagine DM di Collana e Durik | Cinque sezioni solo DM con agganci e fonti; 10 punti INFERRED dichiarati come domande per il DM. La S0 resta solo DM (la Collana allo stadio 0 non esisteva). R… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-117, primo lotto: `memoria_storica.py` stampa per default le 10 voci più rece… | Senza argomenti l'uscita era di 548.662 caratteri (circa 135.000 token) e un `--json` di 1.131.465 arrivava troncato e non valido dal server MCP. Ora… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-03 | MISURA-AGENTI-E-AUTOMATISMI | `export GH_REPO=…; gh pr merge N` non aggira più l'hook di verifica del merge (… | Il P1 che Codex trovò sulla #533 il 27/11: l'hook leggeva `GH_REPO` solo nello stesso segmento di `gh`, quindi… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-155 (proposto come «R-050b»), l'orchestratore dei motori GPU gratuiti: adatta… | Quattro adattatori (Kaggle, Modal, Lightning, ZeroGPU) con la stessa interfaccia; lo scheduler filtra per VRAM, durata e quota, ordina per costo e coda e ripie… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-152, le finestre dell'abbonamento si leggono misurate, tre gradini di pausa e… | Il verdetto legge settimana e cinque ore dal `rate_limit_event` di `claude -p` (non avvia da 0,70 e 0,75, soglie di Jfs); `gradino` dà a, b, c; la sveglia prop… |
-| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-151, cronologia ARC-09: arrivo Day 42, Fase 1 al Day 43, assedio in tre giorn… | Allinea le date dell'arco 09 alle scelte di Jfs del 3/12; state.yaml e i file armate aspettano la #591. |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 302 voci, l'ultima MS-0302 del 2026-12-03 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 303 voci, l'ultima MS-0303 del 2026-12-03 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

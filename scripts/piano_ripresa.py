@@ -371,7 +371,17 @@ def chiave_ordine(p: dict) -> tuple:
     return (int(o) if o.isdigit() else 10**6, p["campi"].get("Padre", "~"), p["id"])
 
 
-def sequenza(punti: list[dict]) -> list[str]:
+def con_pr_entrata(punti: list[dict], lavoro: dict[str, tuple[str, str]] | None) -> dict[str, str]:
+    """I nodi non [x] con una PR già entrata senza «Chiude: sì» (serve il Visto, non una partenza): id → dove."""
+    out = {}
+    for n, (dove, chiude) in (lavoro or {}).items():
+        p = next((x for x in punti if x["id"] == n), None)
+        if p and p["stato"] != "x" and chiude != "sì":
+            out[n] = dove
+    return out
+
+
+def sequenza(punti: list[dict], entrati: dict[str, str] | None = None) -> list[str]:
     """La sequenza concordata: ogni punto non chiuso con `Ordine:`, in ordine, e che cosa lo ferma."""
     per_id = {p["id"]: p for p in punti}
     righe = []
@@ -381,16 +391,20 @@ def sequenza(punti: list[dict]) -> list[str]:
             esito = "attende una scelta di Jfs"
         else:
             esito = "pronto" if not aperte else "attende " + ", ".join(aperte)
+            if not aperte and p["id"] in (entrati or {}):
+                esito = "pronto, ma ha già una PR su main: serve il Visto (--rientro)"
         righe.append(f"  {p['campi']['Ordine'].strip():>3}. {p['id']} {p['titolo'][:60]} · {esito}")
     return ["Sequenza concordata (campo Ordine; il primo pronto è il prossimo):"] + (righe or ["  nessun punto con Ordine"])
 
 
-def ordine(punti: list[dict]) -> list[str]:
+def ordine(punti: list[dict], lavoro: dict[str, tuple[str, str]] | None = None) -> list[str]:
     """Ordine di ripresa: i punti non chiusi i cui Dip sono tutti [x], per ondata e numero; poi i fermi con la loro card."""
     righe = []
+    entrati = con_pr_entrata(punti, lavoro)
     for p in sorted(punti, key=chiave_ordine):
         if p["stato"] in (" ", "~") and all(d_ok(punti, d) for d in dipendenze(p)):
-            righe.append(f"{p['id']} [{p['campi'].get('Padre', '?')}] {p['titolo'][:70]} · Resp: {p['campi'].get('Resp', '')[:40]}")
+            nota = " · PR già su main: serve il Visto" if p["id"] in entrati else ""
+            righe.append(f"{p['id']} [{p['campi'].get('Padre', '?')}] {p['titolo'][:70]} · Resp: {p['campi'].get('Resp', '')[:40]}{nota}")
     attesa = [f"{p['id']} attende: {p['campi'].get('Card') or 'card da aprire'}" for p in punti if p["stato"] == "!"
               and "Jfs" in (p["campi"].get("Resp", "") + p["campi"].get("Chiusura", ""))]
     sospesi = {p["id"] for p in punti if p["stato"] == "!"}
@@ -399,7 +413,7 @@ def ordine(punti: list[dict]) -> list[str]:
     bloccati = [p["id"] for p in non_pronti if p["id"] not in in_sospeso]
     # un nodo in sospeso (attende una scelta) ferma solo ciò che ne dipende: i rami indipendenti proseguono (regola 17)
     return ["Pronti a partire (uno alla volta, WIP 1), indipendenti dai nodi in sospeso:"] + [f"  {r}" for r in righe] + \
-           sequenza(punti) + \
+           sequenza(punti, entrati) + \
            ["Attendono Jfs (non bloccano gli altri rami):"] + [f"  {r}" for r in attesa] + \
            [f"Fermi solo per un nodo in sospeso: {len(in_sospeso)}", f"Bloccati da una dipendenza aperta: {len(bloccati)}"]
 
@@ -825,7 +839,8 @@ def ricostruisci(punti: list[dict]) -> list[str]:
     return out or [f"nessuna differenza fra il piano e la storia ({len(trovati)} nodi con un trailer)"]
 
 
-def stato(punti: list[dict], ondate: set[str], titoli_o: dict[str, str], titoli: list[str] | None, oggi: dt.date) -> str:
+def stato(punti: list[dict], ondate: set[str], titoli_o: dict[str, str], titoli: list[str] | None, oggi: dt.date,
+          lavoro: dict[str, tuple[str, str]] | None = None) -> str:
     """Lo specchietto: formato stabile, generato, mai scritto a mano (richiesta di Jfs del 2/12)."""
     per_id = {p["id"]: p for p in punti}
     so = stato_ondate(punti, ondate)
@@ -850,7 +865,14 @@ def stato(punti: list[dict], ondate: set[str], titoli_o: dict[str, str], titoli:
     righe += ["", "Attendono Jfs:"]
     att = [p for p in punti if p["stato"] == "!" and "Jfs" in (p["campi"].get("Resp", "") + p["campi"].get("Chiusura", ""))]
     righe += [f"- {p['id']} {p['campi'].get('Card') or 'senza card'}" for p in att] or ["- nessuno"]
-    righe += ["", "Prossimi pronti: " + (", ".join(m["pronti_a_partire_id"][:6]) or "—")]
+    entrati = con_pr_entrata(punti, lavoro)
+    pronti = sorted((per_id[i] for i in m["pronti_a_partire_id"] if per_id[i]["stato"] == " " and i not in entrati), key=chiave_ordine)
+    righe += ["", "Prossimi pronti: " + (", ".join(p["id"] for p in pronti[:6]) or "—")]
+    visto = sorted(i for i in entrati if i in m["pronti_a_partire_id"] and per_id[i]["stato"] == " ")
+    if visto:
+        righe.append("Pronti ma con una PR già su main, serve il Visto (`--rientro`): " + ", ".join(visto))
+    if lavoro is None:
+        righe.append("Git non letto: i nodi con una PR già su main non sono esclusi dai pronti.")
     return "\n".join(righe)
 
 
@@ -1113,7 +1135,8 @@ def main(argv: list[str] | None = None) -> int:
         print("\n".join(ricostruisci(punti)))
         return 0
     if a.stato:
-        print(stato(punti, ondate, titoli_ondate(testo), titoli, oggi))
+        lav = lavoro_in_git()
+        print(stato(punti, ondate, titoli_ondate(testo), titoli, oggi, lav if isinstance(lav, dict) else None))
         return 0
     if a.misura_mensile:
         print(misura_mensile(punti, oggi, titoli))
@@ -1146,7 +1169,8 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         return paralleli(punti, a.paralleli, RADICE, a.json)
     if a.ordine:
-        print("\n".join(ordine(punti)))
+        lav = lavoro_in_git()
+        print("\n".join(ordine(punti, lav if isinstance(lav, dict) else None)))
         return 1 if (a.check and errori) else 0
     if a.rientro:
         lav = lavoro_in_git()

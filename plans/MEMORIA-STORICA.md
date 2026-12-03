@@ -3462,3 +3462,14 @@ repo scritto con altre parole.
 - **Questioni aperte:** il dono versato (DEF-4 r.3797-3798 e log della sessione 4 dicono sì, `campaign/state.md` r.380 no); requisito di attacco dei Bracieri con BAB +10 (Guerriero 4/Monaco 9) contro +11; Rihan, ex githzerai o umano della cella Zhentarim di Dauth; l'offerta di Varis contro il requisito della fede (sigillo); chi ha letto Xal'thor; Clock dell'Orbe e orologio della Chiave, un contatore o due; chi prende l'orologio in ARC-10, che non ha ancora un file. Le incongruenze fuori perimetro sono nel file di coda `memoria-storica-coda/Allineare la scheda della Corona allo stadio 3.md`.
 - **Trovato nel repo:** `PG/Artefatti/Artefatti-Pg/Tordek/_ARCHIVIO/duplicati-05-2026-12-03/` · `PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md` · `PG/Artefatti/Artefatti-Pg/Tordek/05b_Bracieri_Salto_Fiammeggiante.md`
 - **Solo qui:** il confronto dei duplicati con la «Completa» (58 righe diverse per «Final», 843 per «copy 2») è stato fatto nel thread; il numero MS è provvisorio fino al merge della #618, che usa MS-0295 già occupato su main.
+### MS-0303 · 2026-12-03 · R-154: `--stato` e `--ordine` nominano lo stesso prossimo nodo
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-154
+- **Temi:** piano_ripresa stato ordine pronti rientro visto
+- **Origine:** prova a freddo R-127 (3/12), lacune 2 e 3: `--stato` nominava R-005, `--ordine` R-142; R-142 e R-143 risultavano pronti con la PR già su main.
+- **Testo:** i «Prossimi pronti» di `--stato` erano la lista di `metriche()` in ordine di id e troncata a 6, con R-144 già `[~]`. Ora sono ordinati con `chiave_ordine` (il campo `Ordine`), senza i `[~]`, e i nodi con una PR entrata senza «Chiude: sì» stanno in una riga a parte. `--ordine` li marca nella sequenza concordata. `stato()` e `ordine()` prendono `lavoro` da `lavoro_in_git`; senza git (clone non leggibile) si comportano come prima.
+- **Verifica:** due test nuovi (classe `StatoEOrdine`); sul registro vero `--stato` dà R-125, R-126, R-127, R-081, R-005, R-006 e `--ordine` ha lo stesso inizio, con R-142 marcato «serve il Visto».
+- **Questioni aperte:** il numero MS-0303 è provvisorio (MS-0296 è di R-153, #602, su main): chi unisce per secondo rinumera. L'elenco di `--stato` mostra ancora R-081, R-005 e R-006 oltre R-127: seguono `Ordine`, non sono un errore.

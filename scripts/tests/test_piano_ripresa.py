@@ -933,5 +933,50 @@ class Ingresso(unittest.TestCase):
             self.assertIn("--ordine", testo, f)
 
 
+class StatoEOrdine(unittest.TestCase):
+    """`--stato` e `--ordine` danno lo stesso prossimo punto, e non mandano a rifare ciò che è già su main (R-154)."""
+
+    @staticmethod
+    def _mod():
+        return Trailer._mod()
+
+    def _registro(self):
+        m = self._mod()
+        testo = (punto("R-001", "~") + punto("R-002") + punto("R-003") + punto("R-004", dip="R-002")).replace(
+            "- [ ] **R-002** Titolo R-002\n  - Resp: Jfs", "- [ ] **R-002** Titolo R-002\n  - Resp: Jfs · Ordine: 9").replace(
+            "- [ ] **R-003** Titolo R-003\n  - Resp: Jfs", "- [ ] **R-003** Titolo R-003\n  - Resp: Jfs · Ordine: 2")
+        return m, m.leggi("**Schema**: 1\n\n" + testo)
+
+    def test_i_pronti_di_stato_seguono_l_ordine(self):
+        m, punti = self._registro()
+        out = m.stato(punti, set(), {}, None, m.dt.date(2026, 12, 2))
+        riga = next(r for r in out.splitlines() if r.startswith("Prossimi pronti"))
+        self.assertLess(riga.index("R-003"), riga.index("R-002"))
+        self.assertNotIn("R-001", riga)  # già [~]: è in corso, non parte
+
+    def test_una_pr_entrata_toglie_il_nodo_dai_pronti_e_chiede_il_visto(self):
+        m, punti = self._registro()
+        lavoro = {"R-003": ("abc1234 PR", ""), "R-002": ("def5678 PR", "sì")}
+        out = m.stato(punti, set(), {}, None, m.dt.date(2026, 12, 2), lavoro)
+        riga = next(r for r in out.splitlines() if r.startswith("Prossimi pronti"))
+        self.assertNotIn("R-003", riga)
+        self.assertIn("R-002", riga)  # «Chiude: sì» non è questo caso: qui lo decide il Visto
+        self.assertIn("serve il Visto", out)
+        sequenza = "\n".join(m.ordine(punti, lavoro))
+        self.assertIn("R-003", sequenza)
+        self.assertRegex(sequenza, r"R-003.*già una PR su main")
+        self.assertRegex("\n".join(m.ordine(punti, lavoro)), r"R-003 .*PR già su main")
+
+    def test_la_riga_del_visto_elenca_solo_i_pronti(self):
+        m, punti = self._registro()
+        lavoro = {"R-001": ("abc1234 PR", ""), "R-004": ("def5678 PR", "")}  # [~] e con Dip aperta
+        out = m.stato(punti, set(), {}, None, m.dt.date(2026, 12, 2), lavoro)
+        self.assertNotIn("serve il Visto", out)
+
+    def test_senza_git_lo_dice(self):
+        m, punti = self._registro()
+        self.assertIn("Git non letto", m.stato(punti, set(), {}, None, m.dt.date(2026, 12, 2)))
+
+
 if __name__ == "__main__":
     unittest.main()

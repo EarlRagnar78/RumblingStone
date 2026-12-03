@@ -3208,3 +3208,16 @@ repo scritto con altre parole.
 - **Trovato nel repo:** `plans/PIANO-MISURA-AGENTI-E-AUTOMATISMI.md` · `plans/adr/ADR-0155-un-registro-e-un-runner-per-le-misure-dei-componenti.md`
 - **Fuori dal repo:** `/mnt/project-files/agenti-eval-2026-11-27/CANALE-MIGLIORAMENTO.md` · `/mnt/project-files/audit-settimanale/DIMENTICATI-2026-11-30.md` · `/mnt/project-files/agenti-pipeline-2026-11-30/PIANO-PIPELINE-AGENTI.md`
 - **Solo qui:** il coordinatore aveva scritto che questa PR non serviva; Jfs l'ha chiesta il 30/11 alle 15:53 e prevale. Il 3/12 il §3-ter è stato riletto contro main f2cbc0b7 (nessun commit sul piano da allora): corretti il «14 file» di E3 (sono 15, misurati con `git ls-files`), la #553 ormai unita, il lotto 3 di ADR-0158 già su main dal 29/11, la #548 (la riprende Jfs) e le tappe di PIATTAFORMA (P5 e P8 oltre a P1, P2, P6); la data del 2/12 è passata senza conferma che le prove con `claude -p` siano tornate.
+
+### MS-0282 · 2026-12-03 · R-033: volume dell'arco 07 rigenerato da main, colophon a v1.4
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-033
+- **Temi:** volume arco07 stampa colophon v1.3.0 milestone lettura
+- **Origine:** Jfs, 3/12 alle 07:32: per chiudere `volume-letto-dm` e `serata-letta-dm` della v1.3.0 doveva avere i PDF aggiornati; quelli del 19/11 erano superati.
+- **Testo:** il volume d'arco 07 è rigenerato da main 75e54218 con `dm.py volume --stampa` (293 pagine, 25 segnalibri). Il colophon del manifest passa da v1 del 19/11 a v1.4 del 3/12; il PDF del 19/11 si chiamava v1.3 ma il manifest non era mai stato aggiornato. Il booklet della serata «Resurrezione dei mille anni», scelto da Jfs su card il 3/12, è rigenerato senza modificare il manifest (182 pagine, colophon v3 del 25/09). I PDF stanno in `/mnt/project-files/booklet-arc07-2026-12-03/`. La lettura di Jfs non è ancora confermata: `plans/milestone.json` resta con `confermato: null`.
+- **Verifica:** prosa, lingua, manifest, schermo e stampa passano per entrambi. Il gate d'uscita non scatta: lettura privata del DM.
+- **Questioni aperte:** cinque misure sotto le soglie degli AP (ADR-0122, canale testing) in entrambi i volumi: introduzioni di capitolo 1/12 e 1/6, chiavi testo-mappa 0/8, descrizioni a una pagina dalla mappa 12% e 8%, appendice regione assente. Il numero MS-0282 è provvisorio fino al merge.
+

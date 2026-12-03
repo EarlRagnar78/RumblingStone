@@ -3435,3 +3435,15 @@ repo scritto con altre parole.
 - **Verifica:** caratteri d'uscita prima e dopo: nessun argomento 548.662 → 16.341, `--json` 1.131.465 → 33.477, parola `memoria` 154.407 → 23.888, `--elenco` 23.481 → 4.495, `--tema memoria` 25.570 invariato (non taglia). 40 test in `test_memoria_storica.py` (erano 18), 110 con custode e coda, 42 su manifest e MCP.
 - **Decisioni:** il tetto è di default e si alza con `--limite 0`; il tetto del server MCP (`TETTO_OUTPUT`, 256 KiB) non si tocca in questo lotto.
 - **Questioni aperte:** il tetto MCP: un `--limite 0 --json` oltre 256 KiB arriva ancora troncato e non valido. Il nodo R-117 resta `[ ]`: gli altri nove script dell'elenco di `misura_contesto.py` non sono fatti.
+
+### MS-0301 · 2026-12-03 · R-054 ondata 3: hook e collegamenti di Collana e Durik
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0071
+- **Nodo:** R-054
+- **Temi:** collana durik artefatti hook pagine-dm
+- **Origine:** Jfs, 3/12 (schede DM con hook e collegamenti per tutti gli artefatti)
+- **Testo:** sezioni «Hook e collegamenti» solo DM in `00_Collana_S0_I_Semi_DM.html`, `01_Collana_Radicata_DM.html`, `02_Durik_Guardiano_di_Pietra_DM.html`, `03_Collana_S2_Fiorita_DM.html` e `04_Collana_S3_Foresta_che_Cammina_DM.html` (cartella `PG/Artefatti/Artefatti-Pg/Hella/`). La S0 resta solo DM per scelta: la matrice dice che allo stadio 0 la Collana non esisteva (r.77-78), quindi niente pagina giocatore. Le revisioni dei piè di pagina (r3, r6, r3, r4, r4) non sono alzate, come nella #583; se alzarle è una decisione aperta con il coordinatore. 10 punti INFERRED, due per pagina, scritti come domande per il DM. Fonti: i log delle sessioni 4-6 e `state.md` stanno solo sul ramo di gruppo, la scheda del prezzo del debito sta fuori dal repo (`/mnt/project-files`). Deroga R-100 dichiarata come nelle PR precedenti.
+- **Verifica:** misure uguali prima e dopo: validate_prosa, validate_lingua (13 avvisi di virgolette dritte, già presenti), ciclo_prosa 0 segnalazioni su 5 pagine, validate_pg, controlla_marche, cricchetto_prosa, `test_versioni_artefatti.py` 5 passed. Il cricchetto non vede prosa nuova in questi HTML. Prosa passata da autore, lettore a freddo e custode del canone.
+- **Questioni aperte:** fuori perimetro, non toccate. `state.md` di main è indietro (Hella morta, E-07g assente); `state.md` del ramo di gruppo cita «DEF-4 §1-bis», che non esiste (le sezioni vere sono la Scena 5 e il §7). P1A §4 contro D17 (1d4 Treant, GS 8). P2B §4.1 contro §2-bis (il rito viene prima di Dauth). P3-MYTHAL-FOCUS, PG 1 e PG 4, contro il log 4 (dono di deflessione, −1 CA, slot pieni). P1B e P1C hanno ancora quattro semi, e «Damarath» è il vecchio nome di Rethmar. La sezione «Ramo C» di Durik è superata dal quarto ramo. Un riferimento a `P1B-COMPLETO.md`, che sta in `-maps.md`. HOOKS-Hella §2.5, giorno 25.

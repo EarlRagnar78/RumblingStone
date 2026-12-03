@@ -376,7 +376,7 @@ per nome: si invocano con `Skill` quando il compito lo chiede, e le skill
 | Firecrawl | ricerche di lore e regole sul web |
 | Hugging Face | modelli e licenze dei pesi per la hero map ([ADR-0019](plans/adr/ADR-0019-licenza-dei-pesi-non-del-software.md)) |
 | tldraw | diagrammi |
-| Serena | navigazione del codice |
+| Serena | navigazione del codice, solo in OpenCode; in Claude Code non è attiva ([ADR-0168](plans/adr/ADR-0168-serena-non-si-adotta-in-claude-code.md)) |
 
 **Spenti in questo progetto**: Gmail, Google Drive, Tavily, arxiv, bioRxiv,
 r-btw. Gmail, Google Drive, Channel3, Clipkit, Mobbin, Microsoft Learn, MDN,

@@ -92,17 +92,17 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-117, primo lotto: `memoria_storica.py` stampa per default le 10 voci più rece… | Senza argomenti l'uscita era di 548.662 caratteri (circa 135.000 token) e un `--json` di 1.131.465 arrivava troncato e non valido dal server MCP. Ora… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-006, prima metà: le schede di indizi ed echi per PG cadono nel blocco della p… | Jfs ha scelto su card «Solo le schede per PG» (3/12): `PROSA_PURA` riceve il modello `homebrew/sessione-*/NN-(HINT\\|ECHI)-*.md`, 12 file su 15 che hanno HINT… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-151, cifre delle armate: Starsong +120, Dauth +300, Ghostlord +1.000, scenari… | Tre card di Jfs del 3/12 (ARMATE-SYNC vince). Derivati: Worst ~11.300 (5,1:1), Ottimale difensori 3.220 (2,1:1), Leggendario 3.820 (1,7:1), massimo condizional… |
+| 2026-12-03 | PIATTAFORMA-DI-SVILUPPO | Prova A/B di Serena in Claude Code (ADR-0168, chiude il punto 2 di ADR-0160): t… | ✅ chiusa la prova; aperta la sola frase di istruzione, senza Serena, da provare con 5 ripetizioni |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-153, l'ingresso al piano da `AGENTS.md`, `MEMORIA.md` e il CLAUDE.md dei thre… | La prova a freddo di R-127 non trovava il piano da nessuna delle tre porte (0 occorrenze di `piano_ripresa` in `AGENTS.md`). Ora le tre nominano il registro e… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-054 ondata 2, «Hook e collegamenti» nelle quattro pagine DM dell'Anello | Quattro sezioni solo DM con agganci e fonti, stato del gruppo dai log; 15 punti INFERRED dichiarati. Letta a freddo e dal custode del canone, rilievi applicati… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-152, seguito: la sveglia legge le PR e propone «dai il via / riavvia» | Ingresso `--prs` (JSON di `list_prs`) e azione `via` con gesto merge o riavvia; `manca` per PR senza `session_id`, thread bloccato con PR verde e `list_prs` tr… |
 | 2026-12-03 | MISURA-AGENTI-E-AUTOMATISMI | `export GH_REPO=…; gh pr merge N` non aggira più l'hook di verifica del merge (… | Il P1 che Codex trovò sulla #533 il 27/11: l'hook leggeva `GH_REPO` solo nello stesso segmento di `gh`, quindi… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-155 (proposto come «R-050b»), l'orchestratore dei motori GPU gratuiti: adatta… | Quattro adattatori (Kaggle, Modal, Lightning, ZeroGPU) con la stessa interfaccia; lo scheduler filtra per VRAM, durata e quota, ordina per costo e coda e ripie… |
-| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-152, le finestre dell'abbonamento si leggono misurate, tre gradini di pausa e… | Il verdetto legge settimana e cinque ore dal `rate_limit_event` di `claude -p` (non avvia da 0,70 e 0,75, soglie di Jfs); `gradino` dà a, b, c; la sveglia prop… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 303 voci, l'ultima MS-0303 del 2026-12-03 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 304 voci, l'ultima MS-0304 del 2026-12-03 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

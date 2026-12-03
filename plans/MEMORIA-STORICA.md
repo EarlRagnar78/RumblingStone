@@ -3376,6 +3376,7 @@ repo scritto con altre parole.
 - **Trovato nel repo:** `plans/adr/ADR-0160-serena-si-prova-prima-di-adottarla-e-headroom-si-scarta-per-i-thread.md` · `plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md` · `.serena/project.yml` · `AGENTS.md` · `scripts/misura_contesto.py`
 - **Solo qui:** le misure di Serena e Headroom sono state fatte nel thread, fuori dal repo; la prova di Headroom non ha usato il modello di testo e non ha misurato l'effetto sui prefissi di cache; `LICENSES.md` dell'addestramento dei pesi di Headroom non è stato letto (ADR-0019); la discussione #969 di Headroom (token non compressi con abbonamento Pro) è riportata, non verificata; i 23.800 chiamate dei thread C sono una stima.
 
+
 ### MS-0296 · 2026-12-03 · R-153: l'ingresso al piano da AGENTS.md, MEMORIA.md e il CLAUDE.md dei thread
 
 - **Data:** 2026-12-03
@@ -3473,3 +3474,15 @@ repo scritto con altre parole.
 - **Testo:** i «Prossimi pronti» di `--stato` erano la lista di `metriche()` in ordine di id e troncata a 6, con R-144 già `[~]`. Ora sono ordinati con `chiave_ordine` (il campo `Ordine`), senza i `[~]`, e i nodi con una PR entrata senza «Chiude: sì» stanno in una riga a parte. `--ordine` li marca nella sequenza concordata. `stato()` e `ordine()` prendono `lavoro` da `lavoro_in_git`; senza git (clone non leggibile) si comportano come prima.
 - **Verifica:** due test nuovi (classe `StatoEOrdine`); sul registro vero `--stato` dà R-125, R-126, R-127, R-081, R-005, R-006 e `--ordine` ha lo stesso inizio, con R-142 marcato «serve il Visto».
 - **Questioni aperte:** il numero MS-0303 è provvisorio (MS-0296 è di R-153, #602, su main): chi unisce per secondo rinumera. L'elenco di `--stato` mostra ancora R-081, R-005 e R-006 oltre R-127: seguono `Ordine`, non sono un errore.
+
+### MS-0304 · 2026-12-03 · Serena non si adotta in Claude Code, resta in OpenCode
+
+- **Data:** 2026-12-03
+- **PR:** #620
+- **ADR:** ADR-0168 ADR-0160 ADR-0158 ADR-0099
+- **Temi:** contesto serena mcp piattaforma prova misura thread
+- **Origine:** riga del 2026-12-03 «Prova A/B di Serena in Claude Code» in `plans/CHANGELOG.md`
+- **Testo:** Prova prevista dal punto 2 di ADR-0160, eseguita il 3/12 con Claude Code 2.1.335, sonnet, `claude -p` in stream-json, tre bracci su worktree di main (A senza Serena, B con Serena 2.1.0, C con Serena e un'istruzione a usarla, `ToolSearch` consentito) e quattro compiti sul codice. Esecuzioni 28, jsonl conservati 22 (A 8, B 6, C 8); i 6 del braccio C mancanti sono stati sovrascritti. Medie in token sui conservati, T1 A 113.996, B 114.182, C 114.296; T2 229.438, 229.688, 172.085; T3 357.681, 355.031, 360.080; T4 A 268.580, C 204.786. B contro A tra -0,7% e +0,2%; C contro A +0,3%, -25,0%, +0,7%, -23,8%. Nessun tool di Serena chiamato, quindi i cali del C sono variazione di percorso (T2 quattro turni invece di cinque, T4 scarto doppio dentro A). Costo di avvio identico (36.400 token), istruzioni MCP da 87 a 140 token, tool differiti: +53 token fissi, non 3,6k. Serena riscrive `.serena/project.yml` a ogni avvio. Costo della prova 2,95 dollari sui 22 jsonl. Verdetto: regola di ADR-0160 non soddisfatta, Serena resta in OpenCode. Il titolo della squash di #548 dice ADR-0159 ma il file è ADR-0160.
+- **Trovato nel repo:** `plans/adr/ADR-0168-serena-non-si-adotta-in-claude-code.md` · `plans/esperimenti/serena-ab-2026-12-03/MISURE.md` · `AGENTS.md` · `plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md`
+- **Solo qui:** i jsonl grezzi (2,7 MB) stanno in `/mnt/project-files/serena-ab-2026-12-03/grezzi/`, non nel repo; i 6 run del C sovrascritti non hanno traccia oltre il conteggio degli strumenti; le soglie del contatore durante la prova (settimana 0,36-0,37, cinque ore 0,39-0,46).
+- **Questioni aperte:** l'effetto della sola frase «non leggere file interi» sul consumo, senza Serena, con almeno 5 ripetizioni per braccio; qualità dei risultati non confrontata; file piccoli e un solo modello.

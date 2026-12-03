@@ -14,13 +14,12 @@ python3 scripts/memoria_storica.py --pr N  # la storia di una PR, di un ADR, di 
 
 Poi si legge questa pagina dall'alto: prima cosa aspetta il DM, poi da dove riparte l'agente. Le regole di lavoro stanno in [`AGENTS.md`](AGENTS.md).
 
-## Aspetta il DM: 1 decisioni aperte
+## Aspetta il DM: 0 decisioni aperte
 
 Fonte: le tabelle `decisioni-dm` dei piani, aggregate in [STATO-E-ORDINE §4](plans/STATO-E-ORDINE-DEI-PIANI.md). Si risponde col numero e il piano: *«CODA-SECONDO-LETTORE D2 sì»*.
 
 | Piano | # | Ambito | Domanda |
 |---|---|---|---|
-| `RIPRESA-PR` | D2 | F3 · 3d | **Riformulata il 2026-09-11: la domanda di prima partiva da un fatto falso.** Diceva *«i diciotto raster si generano sulla tua macchina — quando?»*, ma **esistono tutti e diciotto** (più le due extra), generati dal DM *… |
 
 ### Revisioni della prosa da approvare: 0
 
@@ -84,6 +83,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-03 | RIPRESA-PR-ABBANDONATE | D2 chiusa con A: le diciotto Gemini restano canone del Drappo (card del DM del… | Confronti FLUX contro Gemini dal 21/11 al 29/11: FLUX si avvicina solo ricalcando l'immagine di Gemini. Il DM sceglie A, Vanna compresa; la D2 era l'ultima ape… |
 | 2026-12-03 | IMMAGINI-PROMPT | #519 chiusa: entra solo il fix dei pesi vietati, ADR-0150 e la norma P1-P9 no | `PESI_VIETATI` nomina anche `klein-base-9b` e `klein_base_9b`, che il cancello sui pesi non vedeva: il… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-033, volume dell'arco 07 rigenerato per la lettura | Colophon del volume da v1 (19/11) a v1.4 (3/12), HTML rigenerato da main; PDF di volume (293 pp) e serata «Resurrezione» (182 pp) in… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-119, gli automatismi del piano dichiarati in unstable | Gli automatismi del piano (`piano_ripresa.py`, l'hook del Nodo, `piano.yml`) sono in unstable dal 2026-12-02, data del merge della #560. Sulle ultime dieci cor… |
@@ -95,12 +95,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-054, la Corona allo stadio 3 e Aegis Fang allo stadio 1 nelle schede del gioc… | La scheda «stato attuale» della Corona passa allo stadio 3 con il Rubino speso e i poteri dei Rituali 3-4, ricavata da `03_Corona_3_Gemme.html`. La matrice seg… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-138, prova a secco della distribuzione su EarlRagnar78 | Workflow a mano con `dry_run` obbligatoriamente vero: legge il repo di destinazione con il token della seconda App, controlla auto-merge, squash e regole di ma… |
 | 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-143, il piano senza falsi allarmi, cron separati e riepilogo nella issue | «Piano contro git» legge i trailer: 5 falsi positivi tolti. Riconciliazione lunedì 06:30 UTC e promozione ogni giorno 05:00 UTC, riepiloghi nella issue «Stato… |
-| 2026-12-02 | PIANO-RIPRESA-ORCHESTRATA | R-142, Visti in ordine e README con un solo scrittore | `--visto` esce 3 se una dipendenza è aperta; una PR di Visto alla volta; il blocco del README lo riscrive il job `readme` su main e non si controlla più nelle… |
 
 ## Le misure che si portano dietro
 
-- **Decisioni**: 1 aperte, 325 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 283 voci, l'ultima MS-0283 del 2026-12-03 (`memoria_storica.py`, ADR-0127).
+- **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
+- **Memoria storica**: 284 voci, l'ultima MS-0284 del 2026-12-03 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

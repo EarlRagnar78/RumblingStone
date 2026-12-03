@@ -435,7 +435,10 @@ class TestHookMergeDaBash(Base):
                   "GH_REPO=gsamuele78/RumblingStone gh pr merge 3",
                   "gh pr merge https://github.com/gsamuele78/RumblingStone/pull/3",
                   f"cd {self.rad} && gh pr merge 3",
-                  "bash -c 'gh pr merge 3 -R gsamuele78/RumblingStone'"):
+                  "bash -c 'gh pr merge 3 -R gsamuele78/RumblingStone'",
+                  "export GH_REPO=gsamuele78/RumblingStone && gh pr merge 3",
+                  "export GH_REPO=gsamuele78/RumblingStone; gh pr merge 3",
+                  "GH_REPO=gsamuele78/RumblingStone; gh pr merge 3"):
             with self.subTest(c=c):
                 self.assertEqual(self.bash(c, cwd=self.fuori)[0], 2)
 

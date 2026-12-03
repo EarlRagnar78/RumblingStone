@@ -3328,3 +3328,14 @@ repo scritto con altre parole.
 - **Valori INFERRED:** costo per thread 0,03 della settimana e 0,20 delle 5 ore, da un banco a 4 corsie che ha preso 0,09 e 0,81 (il brief diceva 0,15 per le 5 ore, sotto la misura); margine del gradino b (0,05) e soglia del gradino c (0,90) da confermare con Jfs; comando e timeout della sonda.
 - **Decisioni:** la soglia si legge dalla finestra misurata e non dal budget stimato; la pausa è a gradini e solo il gradino c interrompe; la sveglia propone, il coordinatore esegue; il campo `avvio` fallisce chiuso. Il nodo resta `[ ]` e non `[~]` nel piano: R-144 è l'unico `[~]` ammesso (WIP 1) e R-152 ne dipende.
 - **Questioni aperte:** ricalibrare i costi per thread con letture vere (oggi un solo banco); verificare se lo stato `allowed_warning` esiste (il codice tratta come non permesso ogni stato diverso da `allowed`); decidere se la sveglia va lanciata a ogni sveglia oraria del coordinatore; la sonda non è stata provata con un vero `claude -p` e il registro reale non ha ancora righe `finestre`; le copie di `contatore_token.py` e `sveglia_coordinatore.py` in `/mnt/project-files/consumi/` si installano dopo il merge (oggi la copia del contatore è vecchia). I numeri ADR-0166 e MS-0291 possono collidere con altri rami (ADR-0165 e MS-0291 sono usati su `r020-effort`): chi unisce per secondo rinumera.
+
+### MS-0292 · 2026-12-03 · «export GH_REPO=…» non aggira più l'hook del merge (P1 della #533)
+
+- **Data:** 2026-12-03
+- **PR:** #533
+- **ADR:** ADR-0151
+- **Temi:** memoria custode hook merge gh GH_REPO aggira test correzione dependabot
+- **Origine:** riga del 2026-12-03 «`export GH_REPO=…; gh pr merge N` non aggira più l'hook» in `plans/CHANGELOG.md`
+- **Testo:** Codex, cinque minuti dopo il merge della #533, aveva trovato che `export GH_REPO=…; gh pr merge N` sfuggiva alla verifica di `memoria_custode.py` perché `GH_REPO` si leggeva solo dentro il segmento di `gh`. La correzione promessa non era stata aperta e l'audit del 30/11 la contava fra i dimenticati. Ora un segmento che esporta `GH_REPO` (o lo assegna da solo) lo lascia ai segmenti dopo, e tre casi nuovi nel test lo coprono. La stessa PR scrive le due righe di CHANGELOG che il 30/11 mancavano, le #552 e #553, bump di Dependabot senza altro dentro.
+- **Trovato nel repo:** `scripts/memoria_custode.py` · `scripts/tests/test_memoria_custode.py` · `/mnt/project-files/audit-settimanale/DIMENTICATI-2026-11-30.md` riga 22
+- **Solo qui:** `GH_REPO=x; gh …` con il punto e virgola vale ora per i segmenti seguenti, come in bash dove l'assegnazione senza `export` non passa ai figli: la scelta è prudente (l'hook segnala un merge in più, mai uno in meno).

@@ -739,12 +739,20 @@ def merge_da_bash(comando: str, cwd: "str | None", radice: Path, _prof: int = 0)
     import re
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from instradamento_agenti import _PREFISSI_COMANDO, _segmenti
+    sessione_repo = os.environ.get("GH_REPO")  # quello che un segmento precedente ha esportato
     for tok in _segmenti(comando):
-        gh_repo = os.environ.get("GH_REPO")
+        gh_repo = sessione_repo
+        if tok and tok[0] == "export":
+            tok = tok[1:]
+            esporta = True
+        else:
+            esporta = False
         while tok and (re.fullmatch(r"[A-Za-z_]\w*=.*", tok[0]) or tok[0] in _PREFISSI_COMANDO
                        or re.fullmatch(r"-\S*|\d+(?:\.\d+)?[smhd]?", tok[0])):
             if tok[0].startswith("GH_REPO="):
                 gh_repo = tok[0].split("=", 1)[1]
+                if esporta or len(tok) == 1:  # «export GH_REPO=x» o «GH_REPO=x;» durano oltre il segmento
+                    sessione_repo = gh_repo
             tok = tok[1:]
         if not tok:
             continue

@@ -1,6 +1,6 @@
 # PIANO — La piattaforma di sviluppo: una versione stabile, componenti misurati
 
-> **Stato**: 🟡 in corso (2026-10-23). Fatti P0, P3, P4, P7, P9, P10, P11 e P12 (P10, P11 e P12 con il loro componente ancora in testing); P5 a metà (uv installa, manca il lock di A3); P8 avviata (job 3.14 non bloccante dal 2026-11-09). Restano P1, P2, P5, P6 e P8. D1-D8 decise. Il 2026-11-08 ruff, uv e `converters/` salgono a stable ([misura](esperimenti/promozioni-2026-11-08/MISURE.md)); il 2026-11-25 salgono pytest-xdist e cinque cancelli del repo (ADR-0109, 0114, 0118, 0119, 0120), scelta del DM D8 ([misura](esperimenti/promozioni-2026-11-25/MISURE.md)); il 2026-11-29 `misura_contesto.py` entra in testing e `scala_modelli.py` in unstable (ADR-0158, §2); lo stesso giorno il contesto fisso passa a classi A-D con due cricchetti, regole sempre caricate e memoria (ADR-0159) · **Classe**: G per la regola, C per i lotti
+> **Stato**: 🟡 in corso (2026-10-23). Fatti P0, P3, P4, P7, P9, P10, P11 e P12 (P10, P11 e P12 con il loro componente ancora in testing); P5 a metà (uv installa, manca il lock di A3); P8 avviata (job 3.14 non bloccante dal 2026-11-09). Restano P1, P2, P5, P6 e P8. D1-D8 decise. Il 2026-11-08 ruff, uv e `converters/` salgono a stable ([misura](esperimenti/promozioni-2026-11-08/MISURE.md)); il 2026-11-25 salgono pytest-xdist e cinque cancelli del repo (ADR-0109, 0114, 0118, 0119, 0120), scelta del DM D8 ([misura](esperimenti/promozioni-2026-11-25/MISURE.md)); il 2026-11-29 `misura_contesto.py` entra in testing e `scala_modelli.py` in unstable (ADR-0158, §2); lo stesso giorno il contesto fisso passa a classi A-D con due cricchetti, regole sempre caricate e memoria (ADR-0159); il 2026-12-03 (#550) shapely sale a stable, scelta di Jfs sulla card del 2026-11-27, misura del 2026-11-29 ([misura](esperimenti/promozioni-2026-11-27/MISURE.md)) · **Classe**: G per la regola, C per i lotti
 > **Nasce da**: tre messaggi del DM del 2026-10-23 (citati in
 > [ADR-0099](adr/ADR-0099-la-piattaforma-ha-tre-canali-come-debian.md)): una
 > versione sola di Python, stabile e supportata, scelta come Debian sceglie il
@@ -91,7 +91,7 @@ colonna lo dice e il lotto che la fissa è A1 o A3 di AMBIENTE.
 | scipy | ≥ 1.18.1 | collaudo delle mappe | **stable** |
 | scikit-image | ≥ 0.25 | resa delle mappe | **stable** |
 | fonttools | ≥ 4.66.1 | font delle mappe | **stable** |
-| shapely | = 2.2.0 | piante delle città, `scripts/piante/` (ADR-0102) | **testing** dal 2026-10-23 |
+| shapely | = 2.2.0 | piante delle città, `scripts/piante/` (ADR-0102) | **stable** dal 2026-12-03 (#550; scelta di Jfs sulla card del 27/11): misura del 29/11, 263 run su `main` dal 23/10 con il passo attivo, 263 allineati, 0 rossi del passo, passo 11 s su 751 s di job ([misura](esperimenti/promozioni-2026-11-27/MISURE.md)); in testing dal 2026-10-23 |
 | scikit-learn | = 1.9.1 | metriche dei classificatori (`eval_metriche.py`) e baseline statistica di M3 (ADR-0154); porta joblib, threadpoolctl (BSD-3-Clause) e narwhals (MIT). BSD-3-Clause. Import a freddo 1,2 s, solo fuori dall'hook | **testing** dal 2026-11-27 (Jfs: «le librerie standard de facto della community») |
 | bpy, torch, piq | `requirements-completo.txt` | 3D e seconda misura della resa, fuori CI | **testing** locale (non girano in CI: ADR-0084) |
 | spaCy, Stanza | — | `misura_sintassi` (PR #264, #270) | **unstable** |
@@ -124,7 +124,7 @@ tutti i componenti che la fanno passare in CI.
 | libretto imposto | typst, pdfcpu | testing |
 | mappe: SVG, contratto JSON, UVTT | Python | stable |
 | mappe: collaudo, qualità, resa | tcod, numpy, scipy, scikit-image | stable |
-| mappe: piante delle città | shapely, numpy, scipy | testing |
+| mappe: piante delle città | shapely, numpy, scipy | stable |
 | mappe: 3D e immagini | Blender, ComfyUI, torch, piq | unstable |
 | prosa: lingua, MQM, foglio di stile | Python | stable |
 | prosa: sintassi | spaCy, Stanza | unstable |
@@ -133,7 +133,7 @@ tutti i componenti che la fanno passare in CI.
 | agenti: instradamento misurato (`--eval`, `--check`) | Python, scikit-learn, scipy | testing |
 | piani e documenti | Python, git | stable |
 | server MCP | Python | stable |
-| `converters/` | PyMuPDF, docling, torch, EasyOCR, magika | **testing** dal 2026-10-23 (D6, P9): Python 3.13, ruff, Dependabot, import di ogni modulo in CI |
+| `converters/` | PyMuPDF, docling, torch, EasyOCR, magika | **stable** dal 2026-11-08 (D6, P9): Python 3.13, ruff, Dependabot, import di ogni modulo in CI; in testing dal 2026-10-23 |
 
 ## §3 · Lotti
 

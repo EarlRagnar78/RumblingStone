@@ -5173,8 +5173,8 @@
       "path": "scripts/scala_modelli.py",
       "category": "G-orchestration-governance",
       "language": "python",
-      "invocation": "python3 scripts/scala_modelli.py (--hook | --riepilogo)",
-      "summary": "Hook PreToolUse sul tool Agent che registra quale gradino della scala haiku, sonnet, opus, fable avrebbe scelto per l'agente, senza mai cambiare il modello (unstable).",
+      "invocation": "python3 scripts/scala_modelli.py (--hook | --riepilogo | --coordinamento GIRI [--errori F] [--taglio ORA] [--json])",
+      "summary": "Hook PreToolUse sul tool Agent che registra quale gradino di sforzo (low, medium, high) e di modello (haiku, sonnet, opus, fable) la scala avrebbe scelto: sale di uno per errore di fila, torna al minimo dopo una riuscita; misura anche gli errori di coordinamento della sveglia (unstable).",
       "use_case": "«Se gli agenti partissero dal modello più basso e salissero solo dopo un errore, quante volte salirebbero?»",
       "stability": "internal",
       "stdlib_only": true,
@@ -5196,13 +5196,49 @@
           "default": false,
           "choices": null,
           "repeatable": false,
-          "desc": "Conti per agente: chiamate e salite."
+          "desc": "Conti per agente: chiamate, salite e, dopo un fallimento, riuscite senza salire o fallite di nuovo."
+        },
+        {
+          "name": "--coordinamento",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Registro dei giri della sveglia (giri.jsonl): giri saltati, pendenti, giri non segnati, minuti alla segnatura."
+        },
+        {
+          "name": "--errori",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Errori segnati a mano, JSONL con ora e tipo (card, rimando, altro)."
+        },
+        {
+          "name": "--taglio",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Ora ISO: divide il conto in prima e dopo."
+        },
+        {
+          "name": "--json",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Con --coordinamento: uscita JSON."
         }
       ],
       "inputs": [],
       "outputs": [
         {
-          "path": ".claude/.scala-modelli.jsonl",
+          "path": "/mnt/project-files/consumi/scala-modelli.jsonl",
           "kind": "json",
           "overwrites": false,
           "generated_header": false,
@@ -5210,7 +5246,8 @@
         }
       ],
       "exit_codes": {
-        "0": "sempre"
+        "0": "sempre con --hook; altrimenti esito riuscito",
+        "2": "--taglio non è un'ora ISO"
       },
       "determinism": {
         "deterministic": false,

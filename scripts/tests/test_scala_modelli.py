@@ -151,5 +151,143 @@ class TestScalaModelli(unittest.TestCase):
         self.assertEqual(esito.returncode, 0)
 
 
+
+class TestScalaDoppia(TestScalaModelli):
+    """Sforzo prima del modello, un gradino per errore di fila, giù al minimo dopo una riuscita."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        (self.agenti / "cartografo.md").write_text(
+            "---\nname: cartografo\nmodel: haiku\neffort: low\n---\n", encoding="utf-8")
+
+    def test_sali_sforzo_poi_modello(self) -> None:
+        self.assertEqual(sm.sali("haiku", "low", 0), ("haiku", "low"))
+        self.assertEqual(sm.sali("haiku", "low", 1), ("haiku", "medium"))
+        self.assertEqual(sm.sali("haiku", "low", 2), ("haiku", "high"))
+        self.assertEqual(sm.sali("haiku", "low", 3), ("sonnet", "high"))
+        self.assertEqual(sm.sali("haiku", None, 2), ("opus", None))
+        self.assertEqual(sm.sali("fable", "high", 5), ("fable", "high"))
+
+    def test_due_errori_di_fila_due_gradini(self) -> None:
+        t = self.trascrizione(uso("a", "cartografo"), risultato("a", "x", errore=True),
+                              uso("b", "cartografo"), risultato("b", "🔴 rotto"))
+        self.assertEqual(self.hook("cartografo", t).returncode, 0)
+        r = self.righe()[-1]
+        self.assertEqual((r["scelto"], r["sforzo_scelto"]), ("haiku", "high"))
+        self.assertEqual(r["fallimenti_di_fila"], 2)
+        self.assertEqual(r["esito_precedente"], "fallita")
+
+    def test_riuscita_torna_al_minimo(self) -> None:
+        t = self.trascrizione(uso("a", "cartografo"), risultato("a", "x", errore=True),
+                              uso("b", "cartografo"), risultato("b", "fatto"))
+        self.hook("cartografo", t)
+        r = self.righe()[-1]
+        self.assertEqual((r["scelto"], r["sforzo_scelto"]), ("haiku", "low"))
+        self.assertEqual(r["fallimenti_di_fila"], 0)
+
+    def test_registro_condiviso(self) -> None:
+        cond = self.tmp / "consumi"
+        self.assertEqual(sm.registro_predefinito({}, cond), sm.REGISTRO_LOCALE)
+        cond.mkdir()
+        self.assertEqual(sm.registro_predefinito({}, cond), cond / "scala-modelli.jsonl")
+        self.assertEqual(sm.registro_predefinito({"SCALA_MODELLI_REGISTRO": "/x/y"}, cond), Path("/x/y"))
+
+    def test_riepilogo_misura_il_miglioramento(self) -> None:
+        righe = [
+            {"sessione": "s", "agente": "a", "partenza": "haiku", "scelto": "haiku",
+             "esito_precedente": None},
+            {"sessione": "s", "agente": "a", "partenza": "haiku", "scelto": "sonnet",
+             "esito_precedente": "fallita"},
+            {"sessione": "s", "agente": "a", "partenza": "haiku", "scelto": "haiku",
+             "esito_precedente": "riuscita"},
+            {"sessione": "s", "agente": "b", "partenza": "haiku", "scelto": "sonnet",
+             "esito_precedente": "fallita"},
+            {"sessione": "s", "agente": "b", "partenza": "haiku", "scelto": "sonnet",
+             "esito_precedente": "fallita"},
+        ]
+        self.registro.write_text("".join(json.dumps(r) + "\n" for r in righe), encoding="utf-8")
+        c = sm.riepilogo(self.registro)
+        self.assertEqual(c["a"]["ripresa_senza_salire"], 1)
+        self.assertEqual(c["a"]["fallita_di_nuovo"], 0)
+        self.assertEqual(c["b"]["fallita_di_nuovo"], 1)
+
+
+class TestCoordinamento(unittest.TestCase):
+    def test_conti(self) -> None:
+        giri = [
+            {"tipo": "giro", "ora": "2026-12-04T00:00:00+00:00", "trovate": ["k"], "pendenti": []},
+            {"tipo": "eseguite", "giro": "2026-12-04T00:00:00+00:00",
+             "ora": "2026-12-04T00:04:00+00:00", "chiavi": ["k"]},
+            {"tipo": "giro", "ora": "2026-12-04T00:20:00+00:00", "trovate": ["j"], "pendenti": []},
+            {"tipo": "giro", "ora": "2026-12-04T01:20:00+00:00", "trovate": [], "pendenti": ["j"]},
+        ]
+        c = sm.coordinamento(giri, [{"ora": "2026-12-04T00:30:00+00:00", "tipo": "card"}])
+        self.assertEqual(c["giri"], 3)
+        self.assertEqual(c["giri_saltati"], 2)
+        self.assertEqual(c["pendenti"], 1)
+        self.assertEqual(c["giri_non_segnati"], 1)
+        self.assertEqual(c["minuti_alla_segnatura"], 4.0)
+        self.assertEqual(c["errori_a_mano"], {"card": 1})
+        self.assertEqual(c["errori"], 5)
+
+    def test_taglio(self) -> None:
+        giri = [{"tipo": "giro", "ora": "2026-12-04T00:00:00+00:00", "trovate": [], "pendenti": ["x"]},
+                {"tipo": "giro", "ora": "2026-12-04T09:00:00+00:00", "trovate": [], "pendenti": []}]
+        t = sm.coordinamento_tagliato(giri, [], sm._quando("2026-12-04T08:00:00Z"))
+        self.assertEqual(t["prima"]["pendenti"], 1)
+        self.assertEqual(t["dopo"]["pendenti"], 0)
+
+    def test_cli_json(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "giri.jsonl"
+            f.write_text('{"tipo":"giro","ora":"2026-12-04T00:00:00Z","trovate":[],"pendenti":[]}\n',
+                         encoding="utf-8")
+            out = subprocess.run([sys.executable, str(SCRIPT), "--coordinamento", str(f), "--json"],
+                                 capture_output=True, text=True, timeout=30)
+            self.assertEqual(out.returncode, 0, out.stderr)
+            self.assertEqual(json.loads(out.stdout)["tutto"]["giri"], 1)
+
+
+class TestCorrezioniVerificatore(unittest.TestCase):
+    def test_rosso_a_zero_non_e_fallimento(self) -> None:
+        self.assertFalse(sm.ha_rosso("tutto bene\n🔴 aperti: 0"))
+        self.assertTrue(sm.ha_rosso("🔴 rotto\n🔴 aperti: 1"))
+        self.assertTrue(sm.ha_rosso("🔴 aperti: 10"))
+
+    def test_mount_che_solleva_ripiega_sul_locale(self) -> None:
+        class Rotto(type(Path())):
+            def is_dir(self) -> bool:  # type: ignore[override]
+                raise PermissionError("EACCES")
+        self.assertEqual(sm.registro_predefinito({}, Rotto("/x")), sm.REGISTRO_LOCALE)
+
+    def test_hook_con_registro_non_scrivibile_esce_zero(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            muro = Path(d) / "file"
+            muro.write_text("", encoding="utf-8")
+            out = subprocess.run([sys.executable, str(SCRIPT), "--hook", "--registro",
+                                  str(muro / "sotto" / "r.jsonl")],
+                                 input='{"tool_input": {"subagent_type": "x"}}',
+                                 capture_output=True, text=True, timeout=30)
+            self.assertEqual(out.returncode, 0)
+            self.assertEqual(out.stdout, "")
+
+    def test_saltati_coerenti(self) -> None:
+        def giri(minuti: int) -> list[dict]:
+            return [{"tipo": "giro", "ora": "2026-12-04T00:00:00+00:00", "trovate": [], "pendenti": []},
+                    {"tipo": "giro", "ora": f"2026-12-04T{minuti // 60:02d}:{minuti % 60:02d}:00+00:00",
+                     "trovate": [], "pendenti": []}]
+        self.assertEqual(sm.coordinamento(giri(25), [])["giri_saltati"], 0)
+        self.assertEqual(sm.coordinamento(giri(50), [])["giri_saltati"], 1)
+        self.assertEqual(sm.coordinamento(giri(70), [])["giri_saltati"], 2)
+
+    def test_ultimo_giro_non_ancora_dovuto(self) -> None:
+        g = [{"tipo": "giro", "ora": "2026-12-04T00:00:00+00:00", "trovate": ["k"], "pendenti": []}]
+        self.assertEqual(sm.coordinamento(g, [])["giri_non_segnati"], 0)
+
+    def test_opzioni_senza_coordinamento(self) -> None:
+        out = subprocess.run([sys.executable, str(SCRIPT), "--riepilogo", "--json"],
+                             capture_output=True, text=True, timeout=30)
+        self.assertEqual(out.returncode, 2)
+
 if __name__ == "__main__":
     unittest.main()

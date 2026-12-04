@@ -5645,9 +5645,9 @@
     },
     {
       "name": "scala_modelli",
-      "description": "«Se gli agenti partissero dal modello più basso e salissero solo dopo un errore, quante volte salirebbero?»\n\nHook PreToolUse sul tool Agent che registra quale gradino della scala haiku, sonnet, opus, fable avrebbe scelto per l'agente, senza mai cambiare il modello (unstable).",
+      "description": "«Se gli agenti partissero dal modello più basso e salissero solo dopo un errore, quante volte salirebbero?»\n\nHook PreToolUse sul tool Agent che registra quale gradino di sforzo (low, medium, high) e di modello (haiku, sonnet, opus, fable) la scala avrebbe scelto: sale di uno per errore di fila, torna al minimo dopo una riuscita; misura anche gli errori di coordinamento della sveglia (unstable).",
       "use_case": "«Se gli agenti partissero dal modello più basso e salissero solo dopo un errore, quante volte salirebbero?»",
-      "invocation": "python3 scripts/scala_modelli.py (--hook | --riepilogo)",
+      "invocation": "python3 scripts/scala_modelli.py (--hook | --riepilogo | --coordinamento GIRI [--errori F] [--taglio ORA] [--json])",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5657,17 +5657,34 @@
           },
           "riepilogo": {
             "type": "boolean",
-            "description": "Conti per agente: chiamate e salite."
+            "description": "Conti per agente: chiamate, salite e, dopo un fallimento, riuscite senza salire o fallite di nuovo."
+          },
+          "coordinamento": {
+            "type": "string",
+            "description": "Registro dei giri della sveglia (giri.jsonl): giri saltati, pendenti, giri non segnati, minuti alla segnatura."
+          },
+          "errori": {
+            "type": "string",
+            "description": "Errori segnati a mano, JSONL con ora e tipo (card, rimando, altro)."
+          },
+          "taglio": {
+            "type": "string",
+            "description": "Ora ISO: divide il conto in prima e dopo."
+          },
+          "json": {
+            "type": "boolean",
+            "description": "Con --coordinamento: uscita JSON."
           }
         },
         "required": [],
         "additionalProperties": false
       },
       "outputs": [
-        ".claude/.scala-modelli.jsonl"
+        "/mnt/project-files/consumi/scala-modelli.jsonl"
       ],
       "exit_codes": {
-        "0": "sempre"
+        "0": "sempre con --hook; altrimenti esito riuscito",
+        "2": "--taglio non è un'ora ISO"
       },
       "deterministic": false
     },

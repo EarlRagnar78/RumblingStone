@@ -51,6 +51,24 @@ caso e non del modello: «02-niente-ours-intero» in `conflitto-state-yaml` e
    quello che la scala avrebbe scelto (haiku, sonnet, opus, un gradino in più
    dopo un errore o un 🔴). Non cambia mai il modello e esce sempre 0.
    `--riepilogo` conta per agente. Canale unstable (ADR-0099).
+
+   Aggiornamento del 4/12 (R-152, richiesta di Jfs del 4/12: «se ci sono
+   errori salire di livello», «finita la parte del task si ritorna al livello
+   minimo disponibile per il task»). Le scale diventano due, sforzo
+   (low, medium, high) e modello: un gradino per ogni esecuzione fallita di
+   fila, prima lo sforzo e poi il modello; alla prima esecuzione riuscita si
+   torna al gradino minimo del task, quello del frontmatter o della chiamata.
+   Il registro è condiviso fra i thread in
+   `/mnt/project-files/consumi/scala-modelli.jsonl` (o
+   `$SCALA_MODELLI_REGISTRO`), con la sessione su ogni riga. `--riepilogo`
+   conta, dopo ogni fallimento, se l'esecuzione seguente allo stesso gradino è
+   riuscita (la salita non serviva) o è fallita di nuovo (serviva).
+   `--coordinamento giri.jsonl` misura gli errori del coordinatore (giri
+   saltati, azioni pendenti, giri non segnati, minuti alla segnatura, più gli
+   errori a mano di `--errori`: card sbagliate, rimandi), con `--taglio ORA`
+   per il prima e dopo di un cambio di livello. L'hook resta un registro: far
+   scegliere `updatedInput` è una scelta di Jfs, su card, quando la misura
+   c'è.
 4. **Il contesto si misura.** `scripts/misura_contesto.py` legge la tabella di
    `claude -p /context` o una trascrizione, segnala le skill doppie e con
    `--check` tiene un tetto a cricchetto in `plans/contesto/tetto.json`

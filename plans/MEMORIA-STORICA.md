@@ -3549,3 +3549,27 @@ repo scritto con altre parole.
 - **Scorciatoia di Tempestas (22:46 UTC, seconda card):** Hella più tre compagni, come HOOKS-Hella-SacredForest r.106 e `01_Collana_Radicata_DM.html`; `Bestiario/png/Tempestas/Tempestas.md` r.85 dice «fino a 4 alleati» come limite dell'incantesimo: resta come tetto tecnico, non come offerta.
 - **Questioni aperte:** la +4 CAR resta su card; `_ARCHIVIO/pagine-v1-2026-09-25/02_Corona_2_Gemme_DM.html` dice ancora 10 di partenza, non toccato (archivio).
 - **Trovato nel repo:** `PG/schede/thorik.yaml` r.13-16 · `plans/esperimenti/p16-inferred-2026-11-04/SCHEDE-PG-CARTA.md`
+
+### MS-0310 · 2026-12-03 · R-155: il controllo settimanale dei motori GPU entra nel job del lunedì
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0167
+- **Nodo:** R-155
+- **Temi:** gpu orchestra controllo settimanale piano lunedi workflow
+- **Origine:** card a Jfs (3/12 22:36), scelta «Sì, nel job del lunedì» (consigliata); le altre erano «Solo a comando» e «Ogni due settimane».
+- **Testo:** il job `lunedi` di `piano.yml` lancia `python3 scripts/gpu_orchestra.py controllo-settimanale` dopo il riepilogo di inattività e ne aggiunge rapporto e proposte a `riepilogo.md`, che finisce nella issue «Stato del piano». Senza `--salva`: nel runner non scrive nel repo. L'uscita 1 (ci sono proposte) non fa fallire il job.
+- **Verifica:** `test_piano_ripresa.py` verde (95); YAML valido. Il passo non è provato su un runner vero: gira al primo lunedì dopo il merge.
+- **Questioni aperte:** il controllo usa un euristico a righe sulle pagine di quote e sul feed di SkyPilot; GPU Finder e computeprices non sono ancora fonti verificate. R-155 resta aperto fino alla prova su Kaggle.
+
+### MS-0311 · 2026-12-03 · R-155: Modal e Lightning escono dall'orchestratore, Kaggle provato
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0167
+- **Nodo:** R-155
+- **Temi:** gpu orchestra kaggle modal lightning carta di credito
+- **Origine:** Jfs, 3/12 22:52: «non voglio motori che vogliono la mia carta di credito». Il kernel R-050 non era in coda: era completo (6 immagini su 6, 1.220 s su due T4 da 15 GB; 25-50 s a 1536x864 e 42-47 s a 2304x1296 con il distillato, 358-376 s con il base; picco 9,4-13,3 GB).
+- **Testo:** tolti dall'orchestratore le classi `Modal` e `Lightning` e la cartella delle app Modal; restano Kaggle e ZeroGPU (bozza). Un test esige `costo=0` per ogni motore predefinito. ADR-0167 emendata (regola 8), piano, indici e manifest aggiornati.
+- **Verifica:** 43 test verdi. `lancia`, `stato`, `scarica` su Kaggle con un kernel minimo e il token di Jfs: esito completo, `prova.txt` scaricato, stato `scaricato`. Il kernel R-050 grande era stato inviato a mano con la CLI, non da `lancia`.
+- **Questioni aperte:** `usato_min` nello stato è la durata stimata, non misurata; ZeroGPU non provato; il numero MS-0311 è provvisorio, chi unisce per secondo rinumera.

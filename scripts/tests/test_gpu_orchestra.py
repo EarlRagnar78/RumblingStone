@@ -1,7 +1,7 @@
 """`scripts/gpu_orchestra.py`: l'orchestratore dei motori GPU, provato a secco.
 
 Nessuna rete e nessun servizio: adattatori finti, un esecutore finto al posto
-dei comandi `kaggle` e `modal`, token finti in una cartella temporanea. Un
+dei comandi `kaggle`, token finti in una cartella temporanea. Un
 guardiano rompe ogni socket, cosi' una chiamata di rete per sbaglio fa fallire
 il test invece di partire.
 """
@@ -97,10 +97,16 @@ class Interfaccia(Base):
             for f in ("invia", "stato", "scarica", "annulla", "configurato"):
                 self.assertTrue(callable(getattr(m, f)), (nome, f))
             self.assertIsInstance(m.profilo, go.Profilo)
-        self.assertEqual(set(go.motori_predefiniti()), {"kaggle", "lightning", "modal", "zerogpu"})
+        self.assertEqual(set(go.motori_predefiniti()), {"kaggle", "zerogpu"})
 
-    def test_lightning_e_zerogpu_non_lanciano_niente(self):
-        for nome in ("lightning", "zerogpu"):
+    def test_nessun_motore_predefinito_chiede_la_carta(self):
+        """Jfs 03/12/2026: niente motori che chiedono la carta di credito (Modal e Lightning tolti)."""
+        for nome, m in go.motori_predefiniti().items():
+            self.assertEqual(m.profilo.costo, 0, nome)
+        self.assertEqual(go.PREFERENZA, ["kaggle", "zerogpu"])
+
+    def test_zerogpu_non_lancia_niente(self):
+        for nome in ("zerogpu",):
             m = go.motori_predefiniti()[nome]
             r = m.invia(lavoro(), {"dir": self.dir, "env": {}, "esegui": None})
             self.assertEqual(r.esito, "non_implementato", nome)
@@ -357,7 +363,7 @@ class Controllo(Base):
     <p>Welcome to our site</p><p>10 GPU concurrency</p></body></html>"""
 
     def fonti(self):
-        return [go.Fonte(id="modal-prezzi", motore="modal", url="https://esempio.invalid/prezzi", tipo="pagina"),
+        return [go.Fonte(id="kaggle-quote", motore="kaggle", url="https://esempio.invalid/prezzi", tipo="pagina"),
                 go.Fonte(id="skypilot-release", motore=None, url="https://esempio.invalid/release", tipo="release"),
                 go.Fonte(id="gpufinder", motore=None, url="https://esempio.invalid/api", tipo="catalogo",
                          cautela="API pubblica, affidabilita e licenza dei dati da verificare")]
@@ -374,7 +380,7 @@ class Controllo(Base):
                                         "https://esempio.invalid/release": json.dumps({"tag_name": "v0.10.0"})}),
                                         {}, oggi="2026-12-07")
         self.assertEqual(rapp["proposte"], [])
-        self.assertIn("modal-prezzi", rapp["osservazioni"])
+        self.assertIn("kaggle-quote", rapp["osservazioni"])
         self.assertEqual(rapp["osservazioni"]["skypilot-release"]["versione"], "v0.10.0")
 
     def test_un_cambio_di_quota_diventa_una_proposta_su_card(self):
@@ -385,9 +391,9 @@ class Controllo(Base):
                                         "https://esempio.invalid/release": json.dumps({"tag_name": "v0.11.0"})}),
                                         prima, oggi="2026-12-07")
         tipi = {p["fonte"]: p for p in dopo["proposte"]}
-        self.assertIn("modal-prezzi", tipi)
-        self.assertIn("$20", " ".join(tipi["modal-prezzi"]["aggiunte"]))
-        self.assertIn("$30", " ".join(tipi["modal-prezzi"]["rimosse"]))
+        self.assertIn("kaggle-quote", tipi)
+        self.assertIn("$20", " ".join(tipi["kaggle-quote"]["aggiunte"]))
+        self.assertIn("$30", " ".join(tipi["kaggle-quote"]["rimosse"]))
         self.assertIn("skypilot-release", tipi)
         for p in dopo["proposte"]:
             self.assertEqual(p["azione"], "card")
@@ -401,7 +407,7 @@ class Controllo(Base):
 
     def test_fonte_irraggiungibile_e_detta_non_letta(self):
         rapp = go.controllo_settimanale(self.fonti(), self.fetch({}), {}, oggi="a")
-        self.assertEqual(set(rapp["non_lette"]), {"modal-prezzi", "skypilot-release"})
+        self.assertEqual(set(rapp["non_lette"]), {"kaggle-quote", "skypilot-release"})
         self.assertIn("gpufinder", rapp["saltate"])
 
     def test_il_catalogo_con_cautela_e_letto_solo_su_richiesta(self):
@@ -417,7 +423,7 @@ class Controllo(Base):
         stato = go.stato_vuoto()
         copia = json.dumps(stato, sort_keys=True)
         go.controllo_settimanale(self.fonti(), self.fetch({"https://esempio.invalid/prezzi": self.PAGINA_B}),
-                                 {"modal-prezzi": {"righe": []}}, oggi="a")
+                                 {"kaggle-quote": {"righe": []}}, oggi="a")
         self.assertEqual(json.dumps(stato, sort_keys=True), copia)
 
     def test_cli_senza_salva_non_scrive_il_file_delle_osservazioni(self):

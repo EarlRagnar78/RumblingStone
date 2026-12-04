@@ -4235,7 +4235,7 @@
     },
     {
       "name": "gpu_orchestra",
-      "description": "«Su quale motore gratuito lancio questo lavoro GPU, e le quote dei motori sono cambiate?»\n\nSceglie il motore GPU gratuito (Kaggle, Modal, Lightning, ZeroGPU) per VRAM, durata e quota, lancia sul primo adatto e ripiega sul successivo; il controllo settimanale rilegge le pagine di quote e propone su card, senza cambiare niente.",
+      "description": "«Su quale motore gratuito lancio questo lavoro GPU, e le quote dei motori sono cambiate?»\n\nSceglie il motore GPU gratuito (Kaggle, ZeroGPU) per VRAM, durata e quota, lancia sul primo adatto e ripiega sul successivo; il controllo settimanale rilegge le pagine di quote e propone su card, senza cambiare niente.",
       "use_case": "«Su quale motore gratuito lancio questo lavoro GPU, e le quote dei motori sono cambiate?»",
       "invocation": "python3 scripts/gpu_orchestra.py [--dir DIR] [--motori LISTA] stato [--senza-rete] | scegli [--nome N] [--vram GB] [--durata-min M] [--motore M] [--cieco] | lancia --kernel F [--attesa-coda-minuti N] [--intervallo-secondi S] [--ricomincia] | scarica [--dest D] [--attendi-minuti N] | controllo-settimanale [--salva] [--con-cautela]",
       "inputSchema": {

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""gpu_orchestra.py — orchestratore dei motori GPU gratuiti (R-050b, ADR-0167).
+"""gpu_orchestra.py — orchestratore dei motori GPU gratuiti (R-155, ADR-0167).
 
-Un adattatore per ogni motore (Kaggle, Modal, Lightning, ZeroGPU) con la stessa
+Un adattatore per ogni motore (Kaggle, ZeroGPU) con la stessa
 interfaccia `invia / stato / scarica` (piu' `annulla` e `configurato`); sopra,
 uno scheduler piccolo che sceglie per VRAM richiesta, quota residua e coda e
 ripiega sul motore successivo (l'idea del failover di SkyPilot, senza cluster
@@ -27,18 +27,19 @@ un solo account per servizio) o nell'ambiente; non si stampano ne' si scrivono
 mai, e anche l'output dei comandi esterni viene ripulito dai loro valori. Lo
 stato (stato.json) sta fuori dal repo: `RS_GPU_DIR` o ~/.local/state/rumblingstone/gpu-orchestra.
 
-STATO DI PROVA: nessun adattatore e' stato eseguito su un servizio vero.
-Kaggle: comandi letti dall'`--help` della CLI 2.2.5. Modal: scritto dalla
-conoscenza dell'SDK. Lightning e ZeroGPU: non implementati, restituiscono
-`non_implementato` e lo scheduler passa oltre. Vedi ADR-0167.
+Motori: solo quelli che non chiedono una carta di credito (Jfs, 03/12/2026). Modal e
+Lightning sono stati tolti: chiedono la carta.
+
+STATO DI PROVA: Kaggle e' provato su un servizio vero con il kernel R-050 (6 immagini su
+T4 x2, 1220 s di kernel, 03/12/2026), ma non attraverso `lancia`: l'invio e' stato fatto
+con la CLI a mano. ZeroGPU e' una bozza e restituisce `non_implementato`: lo scheduler
+passa oltre. Vedi ADR-0167.
 """
 from __future__ import annotations
 
 import argparse
-import contextlib
 import hashlib
 import html
-import importlib.util
 import json
 import os
 import re
@@ -53,12 +54,10 @@ from typing import Callable, Optional
 
 QUI = Path(__file__).resolve().parent
 RADICE_REPO = QUI.parent
-APP_MODAL = QUI / "gpu_orchestra_apps" / "modal_app.py"
-PREFERENZA = ["kaggle", "lightning", "modal", "zerogpu"]  # Modal dopo: chiede la carta
+PREFERENZA = ["kaggle", "zerogpu"]  # solo motori che non chiedono la carta (Jfs, 03/12/2026)
 
 # Variabili che contengono segreti: i valori non escono mai.
-VARIABILI_SEGRETE = ["KAGGLE_API_TOKEN", "KAGGLE_KEY", "MODAL_TOKEN_ID",
-                     "MODAL_TOKEN_SECRET", "LIGHTNING_API_KEY"]
+VARIABILI_SEGRETE = ["KAGGLE_API_TOKEN", "KAGGLE_KEY", "HF_TOKEN"]
 # Variabili ammesse nel file dei token: i segreti e il nome utente di Kaggle.
 VARIABILI_AMMESSE = VARIABILI_SEGRETE + ["KAGGLE_USERNAME", "RS_KAGGLE_USERNAME"]
 
@@ -240,30 +239,8 @@ def classifica(testo):
     return "ignoto"
 
 
-def ha_modulo(nome):
-    try:
-        return importlib.util.find_spec(nome) is not None
-    except Exception:
-        return False
-
-
 def _slug(nome):
     return re.sub(r"[^a-z0-9]+", "-", nome.lower()).strip("-") or "prova"
-
-
-@contextlib.contextmanager
-def _con_env(env):
-    """Per l'SDK Modal, che legge i token da os.environ: li mette per il tempo della chiamata."""
-    vecchi = {k: os.environ.get(k) for k in env}
-    os.environ.update({k: v for k, v in env.items() if v})
-    try:
-        yield
-    finally:
-        for k, v in vecchi.items():
-            if v is None:
-                os.environ.pop(k, None)
-            else:
-                os.environ[k] = v
 
 
 # ---------------------------------------------------------------- adattatori
@@ -351,72 +328,6 @@ class Kaggle(Motore):
         return cod == 0, out.strip()[-300:]
 
 
-class Modal(Motore):
-    """Scritto dalla conoscenza dell'SDK, MAI eseguito. Da verificare al primo uso:
-    add_local_file, Volume.from_name(create_if_missing), Function.from_name().spawn(),
-    FunctionCall.from_id().get(timeout=0), .cancel()."""
-    nome = "modal"
-    # $30 al mese su L4 a $0.74/h = circa 2430 minuti: calcolo sul listino, non misurato.
-    profilo = Profilo(vram_gb=24, costo=1, ha_coda=False, quota_tipo="mensile", quota_totale_min=2430)
-    APP, FUNZIONE = "rs-gpu-orchestra", "genera"
-
-    def variabili(self, env):
-        return {"MODAL_TOKEN_ID": bool(env.get("MODAL_TOKEN_ID")),
-                "MODAL_TOKEN_SECRET": bool(env.get("MODAL_TOKEN_SECRET"))}
-
-    def configurato(self, env):
-        env = env or {}
-        motivi = []
-        if not ha_modulo("modal"):
-            motivi.append("SDK non installato (pip install modal)")
-        if not shutil.which("modal", path=env.get("PATH")):
-            motivi.append("CLI 'modal' non nel PATH")
-        for k, v in self.variabili(env).items():
-            if not v:
-                motivi.append("manca " + k)
-        return (not motivi, motivi)
-
-    def invia(self, lavoro, ctx):
-        env = dict(ctx["env"], RS_GPU_KERNEL=str(Path(lavoro.kernel).resolve()))
-        cod, out = esegui_comando(env)(["modal", "deploy", str(APP_MODAL)], timeout=1800)
-        if cod != 0:
-            return Risposta("quota" if classifica(out) == "quota" else "errore", nota=out.strip()[-400:])
-        try:
-            import modal  # opzionale, solo qui
-            with _con_env(ctx["env"]):
-                fc = modal.Function.from_name(self.APP, self.FUNZIONE).spawn()
-            return Risposta("lanciato", handle={"function_call_id": fc.object_id})
-        except Exception as e:
-            return Risposta("errore", nota="spawn: " + ripulisci(repr(e), segreti_di(ctx["env"])))
-
-    def stato(self, handle, ctx):
-        try:
-            import modal
-            with _con_env(ctx["env"]):
-                fc = modal.FunctionCall.from_id(handle["function_call_id"])
-                try:
-                    fc.get(timeout=0)
-                    return "completo", ""
-                except TimeoutError:
-                    return "in_corso", "in coda o in esecuzione (Modal non distingue)"
-        except Exception as e:
-            return "errore", ripulisci(repr(e), segreti_di(ctx["env"]))[-300:]
-
-    def annulla(self, handle, ctx):
-        try:
-            import modal
-            with _con_env(ctx["env"]):
-                modal.FunctionCall.from_id(handle["function_call_id"]).cancel()
-            return True, ""
-        except Exception as e:
-            return False, ripulisci(repr(e), segreti_di(ctx["env"]))[-200:]
-
-    def scarica(self, handle, dest, ctx):
-        cod, out = ctx["esegui"](["modal", "volume", "get", "rs-gpu-orchestra-out", "uscite", str(dest)],
-                                 timeout=1800)
-        return cod == 0, out.strip()[-300:]
-
-
 class _Scheletro(Motore):
     """Un motore le cui chiamate non sono state verificate: non lancia niente."""
     motivo = ""
@@ -429,29 +340,6 @@ class _Scheletro(Motore):
 
     def scarica(self, handle, dest, ctx):
         return False, "scheletro"
-
-
-class Lightning(_Scheletro):
-    """SCHELETRO. L'API dell'SDK non e' stata verificata (la pagina docs dava 404).
-    Letto e non provato: Studio(...), studio.start(machine=Machine.L4), studio.run(...),
-    studio.stop(). Mancano: invio del kernel, esecuzione in background, scarico, coda,
-    creazione della chiave. T4 16 GB, L4 24 GB; 5 crediti una tantum (circa 380 minuti
-    di L4 a 0.79 $/h se un credito vale un dollaro: NON verificato)."""
-    nome = "lightning"
-    profilo = Profilo(vram_gb=16, costo=0, ha_coda=False, quota_tipo="una_tantum", quota_totale_min=380)
-    motivo = "adattatore Lightning solo scheletro: da verificare al primo uso"
-
-    def variabili(self, env):
-        return {"LIGHTNING_API_KEY": bool(env.get("LIGHTNING_API_KEY"))}
-
-    def configurato(self, env):
-        env = env or {}
-        motivi = []
-        if not ha_modulo("lightning_sdk"):
-            motivi.append("SDK non installato (pip install lightning-sdk)")
-        if not env.get("LIGHTNING_API_KEY"):
-            motivi.append("manca LIGHTNING_API_KEY")
-        return (not motivi, motivi)
 
 
 class ZeroGPU(_Scheletro):
@@ -471,7 +359,7 @@ class ZeroGPU(_Scheletro):
 
 
 def motori_predefiniti():
-    return {m.nome: m for m in (Kaggle(), Lightning(), Modal(), ZeroGPU())}
+    return {m.nome: m for m in (Kaggle(), ZeroGPU())}
 
 
 # ---------------------------------------------------------------- scheduler
@@ -621,8 +509,6 @@ def scarica(st, motori, cartella, env, dormi=time.sleep, attendi_min=0.0, interv
 
 FONTI = [
     Fonte("kaggle-quote", "kaggle", "https://www.kaggle.com/docs/efficient-gpu-usage", "pagina"),
-    Fonte("modal-prezzi", "modal", "https://modal.com/pricing", "pagina"),
-    Fonte("lightning-prezzi", "lightning", "https://lightning.ai/pricing", "pagina"),
     Fonte("zerogpu-quote", "zerogpu", "https://huggingface.co/docs/hub/spaces-zerogpu", "pagina"),
     Fonte("skypilot-release", None, "https://api.github.com/repos/skypilot-org/skypilot/releases/latest",
           "release"),
@@ -832,7 +718,7 @@ def cmd_controllo(args, d, env):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--dir", help="cartella di stato, fuori dal repo (default RS_GPU_DIR)")
-    p.add_argument("--motori", help="ordine di preferenza, es. kaggle,modal (o RS_GPU_MOTORI)")
+    p.add_argument("--motori", help="ordine di preferenza, es. kaggle,zerogpu (o RS_GPU_MOTORI)")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     def lavoro_args(s):

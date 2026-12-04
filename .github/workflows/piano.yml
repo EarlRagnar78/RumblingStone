@@ -265,6 +265,15 @@ jobs:
               echo "**Rischio:** GitHub spegne i cron di un repo pubblico dopo 60 giorni senza attività. Un commit su main, anche piccolo, li tiene accesi."
             fi
           } | tee -a riepilogo.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Motori GPU, controllo settimanale (R-155)
+        # Stampa rapporto e proposte, non scrive nel repo (senza --salva) e non
+        # blocca: esce 1 quando ci sono proposte, e le proposte sono un avviso.
+        run: |
+          {
+            echo
+            echo "### Motori GPU: controllo settimanale"
+            python3 scripts/gpu_orchestra.py controllo-settimanale || echo "(il controllo ha segnalato proposte o non ha raggiunto le fonti)"
+          } 2>&1 | tee -a riepilogo.md >> "$GITHUB_STEP_SUMMARY"
       - name: Riepilogo nella issue «Stato del piano»
         env:
           GH_TOKEN: ${{ github.token }}

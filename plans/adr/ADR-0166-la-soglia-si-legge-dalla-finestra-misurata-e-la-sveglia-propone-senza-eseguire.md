@@ -65,3 +65,37 @@ Il caso che sfuggiva è questo: un thread ha finito il turno, la sua PR è apert
 - La copia in `/mnt/project-files/consumi/` non conosce `--prs` finché non viene reinstallata con `--installa` dopo il merge. Nel frattempo si lancia la sveglia dal sorgente di un checkout aggiornato.
 - Prova: 149 test (contatore e sveglia), erano 118.
 - Resta aperto: la sveglia non è ancora girata per un ciclo intero in produzione, e una PR senza `session_id` non si abbina a nessun thread, per quante cure ci si metta nel titolo.
+
+## Secondo aggiornamento del 2026-12-03: i buchi trovati sull'arco 07, e i controlli che li forzano
+
+### Contesto
+
+La sera del 3/12 Jfs ha chiesto al coordinatore perché l'arco 07 non si completasse mai, e poi se le promesse sulla sveglia fossero «solo parole». Sui dati di quella sera (fixture `scripts/tests/fixtures/sveglia-2026-12-03/`) i buchi erano tre:
+
+- il thread dell'arco 07 risultava attivo perché scriveva messaggi, ma il ramo della sua PR (#601) non riceveva commit da più di nove ore: per la sveglia era «working» e la PR veniva saltata;
+- la #623 era verde e aspettava il via da oltre due ore, ma non compariva in `list_prs`, troncato;
+- Jfs aveva risposto alle card dell'arco 07 (visione ad A6, Bane da scheda, CD 25, niente benedizione duale) e quelle scelte non erano mai arrivate al thread.
+
+Nessuno di questi casi lasciava traccia: la sveglia non sapeva se il coordinatore eseguisse ciò che proponeva, e nessun controllo si accorgeva di una sveglia ferma.
+
+### Decisione
+
+1. **I rami contano più dei messaggi.** Un ingresso nuovo, `--git FILE`, porta per ogni PR l'ultimo commit, la CI, la bozza e i commit avanti e indietro rispetto a main, letti con `gh api`. Una PR che c'è solo lì entra lo stesso (il `session_id` viene da una PR di `list_prs` con lo stesso ramo).
+2. **Azioni nuove**: `riavvia` per un thread working il cui ramo non riceve commit da più di `attesa_commit_min` minuti (90), salvo chi aspetta una risposta; `chiudi` per una PR senza commit fuori da main, mai un merge; `inoltra` per le risposte a card che il thread non ha ricevuto; `riproponi` per una card senza risposta da più di 20 minuti. Un `via` che aspetta da più di 20 minuti porta l'etichetta «via o rispondi». Le card si leggono da `--letture`, l'uscita di `read_thread`.
+3. **Il registro dei giri.** Con `--giri FILE --scrivi-giro` ogni giro scrive le chiavi delle azioni trovate (`tipo:#pr`, `tipo:id`), mai titoli o testo; chi esegue un'azione la segna con `--eseguite`. Il giro dopo mette fra le azioni `non_eseguita` quelle rimaste senza segno, e `allarme` se l'ultimo giro ha più di 40 minuti. Il registro della routine sta in `/mnt/project-files/consumi/giri.jsonl`.
+4. **Un controllo fuori dal coordinatore** (scelta di Jfs, card delle 22:59). La routine manda la coda del registro a `sveglia-giro.yml` con un `repository_dispatch`; il workflow valida le righe con `--accetta-giri` e le tiene come artefatto per sette giorni, senza commit su main. `sveglia-controllo.yml` ogni ora scarica l'ultimo artefatto e lancia `--check-giri`: se manca, se è fermo da più di 40 minuti o porta azioni non eseguite, apre la issue «Sveglia del coordinatore ferma» o commenta quella aperta.
+5. **Una routine del progetto ogni 20 minuti**, creata dopo il merge, esegue `/mnt/project-files/consumi/CONTROLLO-PROGRAMMATO.md`: sveglia su tutti i thread, gesti, `--eseguite`, dispatch.
+
+### Conseguenze
+
+- Sulla fixture del 3/12 la sveglia trova i tre casi: `riavvia` per la #601 (573 minuti senza commit), `via` «via o rispondi» per la #623, `inoltra` con le quattro scelte di Jfs. Un test di CI lo tiene fermo.
+- La sveglia continua a non eseguire. Cambia che ora un'azione non eseguita si vede: al giro dopo nel registro, entro un'ora nella issue.
+- Prova: 170 test fra sveglia e contatore, erano 149.
+- Si paga un giro più lungo: `gh api` per ogni ramo e un `read_thread` per ogni thread aperto.
+
+### I limiti
+
+- Le card della chat di progetto, di cui non si sa a quale thread rispondono, non sono coperte da `inoltra`.
+- Il permesso del token della routine per `repository_dispatch` non è verificato. Se manca, il controllo orario non trova artefatti e apre la issue ogni ora: fallisce chiuso, e dà fastidio finché non si sistema.
+- Il `riavvia` per i commit mancanti salta i thread `need_input` e `review_ready`: un thread che dichiara di aspettare una risposta e non la aspetta davvero resta fuori.
+- Il controllo orario vede le azioni non eseguite solo al giro successivo, quindi con fino a un'ora e venti di ritardo.

@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-152, secondo seguito: la sveglia legge rami e card, tiene il registro dei gir… | Azioni `riavvia` (ramo senza commit da 90 minuti), `chiudi` (mai un merge), `inoltra`, `riproponi`, etichetta «via o rispondi»; registro dei giri con… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-117, secondo lotto: la classifica delle uscite e il tetto di… | `misura_contesto.py --uscite` ordina gli script per caratteri di uscita nelle trascrizioni, contando solo i segmenti che li eseguono.… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-006, seconda metà: il cricchetto della prosa vede il sistema del file, anche… | Il file temporaneo di `conteggi` stava in una cartella di sistema e i rilevatori che leggono il percorso (il sistema di regole di… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-016, prova «parti da grep» per il confronto Serena di ADR-0160: una frase nel… | 40 run (5 ripetizioni × 4 compiti × 2 bracci, sonnet, senza Serena): totale -1,9%, IC95 -10,1%..+5,6%, 20/20 corretti per braccio; T4 +23,9% di mediana con la… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-151, cifre delle armate: Starsong +120, Dauth +300, Ghostlord +1.000, scenari… | Tre card di Jfs del 3/12 (ARMATE-SYNC vince). Derivati: Worst ~11.300 (5,1:1), Ottimale difensori 3.220 (2,1:1), Leggendario 3.820 (1,7:1), massimo condizional… |
 | 2026-12-03 | PIATTAFORMA-DI-SVILUPPO | Prova A/B di Serena in Claude Code (ADR-0168, chiude il punto 2 di ADR-0160): t… | ✅ chiusa la prova; aperta la sola frase di istruzione, senza Serena, da provare con 5 ripetizioni |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-153, l'ingresso al piano da `AGENTS.md`, `MEMORIA.md` e il CLAUDE.md dei thre… | La prova a freddo di R-127 non trovava il piano da nessuna delle tre porte (0 occorrenze di `piano_ripresa` in `AGENTS.md`). Ora le tre nominano il registro e… |
-| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-054 ondata 2, «Hook e collegamenti» nelle quattro pagine DM dell'Anello | Quattro sezioni solo DM con agganci e fonti, stato del gruppo dai log; 15 punti INFERRED dichiarati. Letta a freddo e dal custode del canone, rilievi applicati… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 307 voci, l'ultima MS-0307 del 2026-12-03 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 308 voci, l'ultima MS-0308 del 2026-12-03 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

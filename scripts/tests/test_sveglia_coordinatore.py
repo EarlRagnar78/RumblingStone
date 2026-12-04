@@ -678,8 +678,8 @@ class TestVia(Base):
         self.assertEqual(c, 0)
         self.assertTrue(any("#5" in s["thread"] for s in e["saltati"]))
 
-    def test_thread_blocked_con_pr_verde_manca(self):
-        t = thread("c1", "Fermo", "blocked", session_id="cse_AAA", last_activity=MIN25)
+    def test_thread_blocked_da_poco_con_pr_verde_manca(self):
+        t = thread("c1", "Fermo", "blocked", session_id="cse_AAA", last_activity=MIN10)
         c, e, v = self.via([t], [pr(5, "R-120: x", sid="session_AAA")])
         self.assertEqual(v, [])
         m = [a for a in e["azioni"] if a["tipo"] == "manca"]
@@ -687,6 +687,13 @@ class TestVia(Base):
         self.assertEqual((m[0]["pr"], m[0]["url"]), (5, "https://github.com/x/y/pull/5"))
         self.assertIn("thread bloccato con PR verde: guarda tu se aspetta solo il via", " ".join(m[0]["mancano"]))
         self.assertEqual(c, 1)
+
+    def test_thread_blocked_da_oltre_20_minuti_con_pr_verde_e_via_o_rispondi(self):
+        # Jfs, 3/12 22:56: un thread che aspetta il via da più di 20 minuti non è «serve una persona»
+        t = thread("c1", "Fermo", "blocked", session_id="cse_AAA", last_activity=MIN25)
+        c, e, v = self.via([t], [pr(5, "R-120: x", sid="session_AAA")])
+        self.assertEqual([(a["pr"], a["gesto"], a["etichetta"], a["attesa_min"]) for a in v], [(5, "merge", "via o rispondi", 25)])
+        self.assertFalse([a for a in e["azioni"] if a["tipo"] == "manca"])
 
     def test_pr_merged_e_closed_ignorate_anche_maiuscole(self):
         for stato in ("merged", "CLOSED", "Merged"):
@@ -857,6 +864,215 @@ class TestVia(Base):
         self.assertEqual(c, 1)
         self.assertEqual(v[0]["thread_id"], "cmsg_019syk")
         self.assertEqual(v[0]["attesa_min"], 27)
+
+
+FIX = ROOT / "scripts" / "tests" / "fixtures" / "sveglia-2026-12-03"
+ARCO07 = "cmsg_019sykApdKEBBe8D8NJyiFEGPY5CVYjvyFjbJqxCZvFTXh"
+MISURARE = "cmsg_019sykApdKEBBe8D8NJyiFEGBL6zH6jvBhBcJwVn6DWXuU"
+
+
+class TestDatiVeri3Dicembre(Base):
+    """I dati della sera del 3/12: l'arco 07 fermo da nove ore con le scelte di Jfs, la #623 verde in attesa del via.
+    La sveglia di prima non trovava nessuno dei due: l'arco 07 scriveva messaggi (quindi «attivo») e la #623 non
+    era nell'elenco troncato di list_prs."""
+
+    def esito(self, ora):
+        argv = ["--threads", str(FIX / "threads.json"), "--prs", str(FIX / "prs.json"), "--git", str(FIX / "git.json"),
+                "--letture", str(FIX / "letture"), "--ora", ora, "--json"]
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            codice = sv.main(argv)
+        return codice, json.loads(out.getvalue())
+
+    def test_alle_22_57_arco_07_si_riavvia_e_la_623_aspetta_il_via(self):
+        codice, e = self.esito("2026-12-03T22:57:00Z")
+        self.assertEqual(codice, 1)
+        riavvia = [a for a in e["azioni"] if a["tipo"] == "riavvia"]
+        self.assertEqual([(a["pr"], a["thread"]["id"]) for a in riavvia], [(601, ARCO07)])
+        via = [a for a in e["azioni"] if a["tipo"] == "via"]
+        self.assertEqual([(a["pr"], a["thread_id"], a["gesto"], a["etichetta"]) for a in via],
+                         [(623, MISURARE, "merge", "via o rispondi")])
+        self.assertEqual(via[0]["posizione"], 1)
+        self.assertNotIn(601, [a["pr"] for a in via])  # niente via per la PR di un thread da riavviare
+        # alle 22:50 l'arco 07 ha scritto al coordinatore: la risposta di Jfs gli è arrivata
+        self.assertFalse([a for a in e["azioni"] if a["tipo"] in ("inoltra", "chiudi")])
+
+    def test_alle_20_le_scelte_di_jfs_non_erano_arrivate(self):
+        _, e = self.esito("2026-12-03T20:00:00Z")
+        inoltra = [a for a in e["azioni"] if a["tipo"] == "inoltra"]
+        self.assertEqual(len(inoltra), 1)
+        self.assertEqual(inoltra[0]["thread"]["id"], ARCO07)
+        self.assertEqual(len(inoltra[0]["scelte"]), 4)
+        self.assertIn("CD 25", inoltra[0]["messaggio"])
+        self.assertEqual(inoltra[0]["chiave"], f"inoltra:{ARCO07}")
+        self.assertFalse([a for a in e["azioni"] if a["tipo"] == "riproponi"])  # tutte e quattro hanno risposta
+
+
+def msg(mid, quando, corpo, tid="cmsg_T"):
+    return {"id": mid, "thread_id": tid, "created_at": quando,
+            "body": corpo if isinstance(corpo, str) else json.dumps(corpo)}
+
+
+def domanda(mid, quando, testo="Quale?", etichette=("Uno", "Due")):
+    return msg(mid, quando, {"kind": "activity", "tool": "ask_decision",
+                             "decision": {"question": testo, "options": [{"label": x} for x in etichette]}})
+
+
+def risposta(mid, quando, card, i=1, **chi):
+    return msg(mid, quando, {"kind": "activity", "tool": "decide", "decision_id": card, "option_index": i,
+                             **(chi or {"chosen_by": "user_X"})})
+
+
+class TestCarte(Base):
+    def carte(self, messaggi, ora=ORA):
+        t = [thread("cmsg_T", "Un thread", "working", last_activity="2026-12-03T11:55:00Z")]
+        lett = self.scrivi("l.json", {"thread_id": "cmsg_T", "messages": messaggi})
+        return self.lancia(t, piano=None, ms=None, extra=["--letture", str(lett), "--ora", ora])
+
+    def test_card_senza_risposta_vecchia_si_ripropone(self):
+        _, e, _ = self.carte([domanda("cmsg_A", "2026-12-03T11:00:00Z"), domanda("cmsg_B", "2026-12-03T11:50:00Z")])
+        rip = [a for a in e["azioni"] if a["tipo"] == "riproponi"]
+        self.assertEqual([a["card"] for a in rip], ["cmsg_A"])  # la B ha 10 minuti
+        self.assertEqual(rip[0]["chiave"], "riproponi:cmsg_A")
+
+    def test_card_chiusa_dal_thread_conta_come_risposta_ma_non_si_inoltra(self):
+        _, e, _ = self.carte([domanda("cmsg_A", "2026-12-03T11:00:00Z"),
+                              risposta("cmsg_R", "2026-12-03T11:05:00Z", "cmsg_A", closed_by="agent")])
+        self.assertFalse([a for a in e["azioni"] if a["tipo"] in ("riproponi", "inoltra")])
+
+    def test_risposta_recente_ha_ancora_tempo(self):
+        _, e, _ = self.carte([domanda("cmsg_A", "2026-12-03T11:00:00Z"), risposta("cmsg_R", "2026-12-03T11:50:00Z", "cmsg_A")])
+        self.assertFalse([a for a in e["azioni"] if a["tipo"] == "inoltra"])
+
+    def test_dopo_la_risposta_il_thread_ha_scritto(self):
+        _, e, _ = self.carte([domanda("cmsg_A", "2026-12-03T10:00:00Z"), risposta("cmsg_R", "2026-12-03T10:05:00Z", "cmsg_A"),
+                              msg("cmsg_S", "2026-12-03T10:10:00Z", "Applico la scelta.")])
+        self.assertFalse([a for a in e["azioni"] if a["tipo"] == "inoltra"])
+
+    def test_un_messaggio_ricevuto_non_vale_come_ripartenza(self):
+        _, e, _ = self.carte([domanda("cmsg_A", "2026-12-03T10:00:00Z"), risposta("cmsg_R", "2026-12-03T10:05:00Z", "cmsg_A", i=1),
+                              msg("cmsg_C", "2026-12-03T11:00:00Z",
+                                  {"kind": "activity", "tool": "send_message", "direction": "received", "content": "?"})])
+        inoltra = [a for a in e["azioni"] if a["tipo"] == "inoltra"]
+        self.assertEqual(len(inoltra), 1)
+        self.assertEqual(inoltra[0]["scelte"][0]["scelta"], "Due")
+
+    def test_i_messaggi_dopo_ora_non_esistono(self):
+        _, e, _ = self.carte([domanda("cmsg_A", "2026-12-03T10:00:00Z"), risposta("cmsg_R", "2026-12-03T10:05:00Z", "cmsg_A"),
+                              msg("cmsg_S", "2026-12-03T13:00:00Z", "Dopo.")])
+        self.assertEqual(len([a for a in e["azioni"] if a["tipo"] == "inoltra"]), 1)
+
+
+def ramo(pr, ultimo, avanti=3, ci="PENDING", **extra):
+    return {"pr": pr, "head_ref": f"claude/r{pr}", "draft": True, "ci": ci, "ultimo_commit": ultimo,
+            "avanti_di": avanti, "indietro_di": 0, **extra}
+
+
+class TestRami(Base):
+    def rami(self, threads, prs, rami):
+        return self.lancia(threads, piano=None, ms=None,
+                           extra=["--prs", str(self.scrivi("p.json", prs)), "--git", str(self.scrivi("g.json", {"rami": rami}))])
+
+    def test_ramo_gia_su_main_si_chiude_mai_merge(self):
+        t = [thread("cmsg_T", "T", "working", session_id="cse_X", last_activity="2026-12-03T11:00:00Z")]
+        p = [{"number": 9, "state": "draft", "title": "R-104: x", "session_id": "session_X", "ci_rollup_state": "SUCCESS"}]
+        _, e, _ = self.rami(t, p, [ramo(9, "2026-12-03T11:00:00Z", avanti=0, ci="SUCCESS")])
+        self.assertEqual([(a["tipo"], a.get("pr")) for a in e["azioni"]], [("chiudi", 9)])
+        self.assertIn("mai un merge", e["azioni"][0]["motivo"])
+
+    def test_commit_recente_non_riavvia_e_resta_il_caso_ci_non_verde(self):
+        t = [thread("cmsg_T", "T", "working", session_id="cse_X", last_activity="2026-12-03T11:00:00Z")]
+        p = [{"number": 9, "state": "draft", "title": "R-104: x", "session_id": "session_X", "ci_rollup_state": "FAILURE"}]
+        _, e, _ = self.rami(t, p, [ramo(9, "2026-12-03T11:30:00Z")])
+        self.assertEqual([(a["tipo"], a.get("gesto")) for a in e["azioni"]], [("via", "riavvia")])
+
+    def test_thread_che_aspetta_una_risposta_non_si_riavvia_per_i_commit(self):
+        t = [thread("cmsg_T", "T", "working", session_id="cse_X", status_category="need_input",
+                    last_activity="2026-12-03T11:55:00Z")]
+        p = [{"number": 9, "state": "draft", "title": "R-104: x", "session_id": "session_X", "ci_rollup_state": "PENDING"}]
+        _, e, _ = self.rami(t, p, [ramo(9, "2026-12-03T08:00:00Z")])
+        self.assertFalse([a for a in e["azioni"] if a["tipo"] == "riavvia"])
+
+    def test_pr_solo_in_git_prende_la_sessione_da_una_pr_chiusa_dello_stesso_ramo(self):
+        t = [thread("cmsg_T", "T", "blocked", session_id="cse_X", last_activity="2026-12-03T11:59:00Z")]
+        p = [{"number": 8, "state": "merged", "title": "R-104: a", "session_id": "session_X", "head_ref": "claude/r9"}]
+        _, e, _ = self.rami(t, p, [ramo(9, "2026-12-03T11:00:00Z", ci="SUCCESS", title="R-104: b")])
+        via = [a for a in e["azioni"] if a["tipo"] == "via"]
+        self.assertEqual([(a["pr"], a["etichetta"]) for a in via], [(9, "via o rispondi")])
+
+    def test_thread_bloccato_da_poco_resta_manca(self):
+        t = [thread("cmsg_T", "T", "blocked", session_id="cse_X", last_activity="2026-12-03T11:59:00Z")]
+        p = [{"number": 9, "state": "draft", "title": "R-104: x", "session_id": "session_X", "ci_rollup_state": "SUCCESS"}]
+        _, e, _ = self.rami(t, p, [ramo(9, "2026-12-03T11:50:00Z", ci="SUCCESS")])
+        self.assertEqual([a["tipo"] for a in e["azioni"]], ["manca"])
+
+
+class TestGiri(Base):
+    def giro(self, giri, ora=ORA, threads=None, *altro):
+        t = threads or [thread("cmsg_T", "Finito", "done", last_activity="2026-12-03T11:00:00Z")]
+        return self.lancia(t, piano=None, ms=None, coda=["finito"],
+                           extra=["--giri", str(giri), "--scrivi-giro", "--ora", ora, *altro])
+
+    def righe(self, giri):
+        return [json.loads(r) for r in giri.read_text().splitlines()]
+
+    def test_primo_giro_scrive_la_riga_senza_titoli(self):
+        giri = self.d / "giri.jsonl"
+        codice, e, _ = self.giro(giri)
+        self.assertEqual(codice, 1)
+        self.assertIn("primo giro", " ".join(e["avvisi"]))
+        r = self.righe(giri)
+        self.assertEqual(r, [{"tipo": "giro", "ora": "2026-12-03T12:00:00Z", "trovate": ["risolvi:cmsg_T"], "pendenti": []}])
+        self.assertNotIn("Finito", giri.read_text())
+
+    def test_azione_non_segnata_eseguita_torna_al_giro_dopo(self):
+        giri = self.d / "giri.jsonl"
+        self.giro(giri)
+        _, e, _ = self.giro(giri, "2026-12-03T12:20:00Z")
+        ne = [a for a in e["azioni"] if a["tipo"] == "non_eseguita"]
+        self.assertEqual([a["chiave"] for a in ne], ["risolvi:cmsg_T"])
+        self.assertEqual(self.righe(giri)[-1]["pendenti"], ["risolvi:cmsg_T"])
+        self.assertEqual(sv.main(["--check-giri", str(giri), "--ora", "2026-12-03T12:25:00Z"]), 1)
+
+    def test_azione_segnata_eseguita_non_torna(self):
+        giri = self.d / "giri.jsonl"
+        self.giro(giri)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(sv.main(["--giri", str(giri), "--eseguite", "risolvi:cmsg_T", "--ora", "2026-12-03T12:01:00Z"]), 0)
+            self.assertEqual(sv.main(["--check-giri", str(giri), "--ora", "2026-12-03T12:30:00Z"]), 0)
+        _, e, _ = self.giro(giri, "2026-12-03T12:20:00Z")
+        self.assertFalse([a for a in e["azioni"] if a["tipo"] == "non_eseguita"])
+
+    def test_eseguite_rifiuta_una_chiave_che_il_giro_non_ha(self):
+        giri = self.d / "giri.jsonl"
+        self.giro(giri)
+        with contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(sv.main(["--giri", str(giri), "--eseguite", "via:#1"]), 2)
+
+    def test_oltre_40_minuti_fra_due_giri_e_allarme(self):
+        giri = self.d / "giri.jsonl"
+        self.giro(giri)
+        _, e, _ = self.giro(giri, "2026-12-03T12:41:00Z")
+        self.assertEqual(e["azioni"][0]["tipo"], "allarme")
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(sv.main(["--check-giri", str(giri), "--ora", "2026-12-03T13:30:00Z"]), 1)
+
+    def test_check_giri_registro_vuoto_esce_1(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(sv.main(["--check-giri", str(self.d / "nessuno.jsonl")]), 1)
+
+    def test_accetta_giri_rifiuta_testo_e_campi_estranei(self):
+        giri = self.d / "ricevuti.jsonl"
+        buona = json.dumps({"tipo": "giro", "ora": ORA, "trovate": ["via:#623"], "pendenti": []})
+        cattive = [json.dumps({"tipo": "giro", "ora": ORA, "trovate": ["via di Mario Rossi"], "pendenti": []}),
+                   json.dumps({"tipo": "giro", "ora": ORA, "trovate": [], "pendenti": [], "email": "x@y"}),
+                   "non json"]
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            for c in cattive:
+                self.assertEqual(sv.main(["--giri", str(giri), "--accetta-giri", buona + "\n" + c]), 2)
+            self.assertFalse(giri.exists())
+            self.assertEqual(sv.main(["--giri", str(giri), "--accetta-giri", buona]), 0)
+            self.assertEqual(sv.main(["--check-giri", str(giri), "--ora", "2026-12-03T12:10:00Z"]), 0)
 
 
 if __name__ == "__main__":

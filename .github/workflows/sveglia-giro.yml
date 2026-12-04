@@ -1,0 +1,38 @@
+name: Sveglia, giro
+
+# ADR-0166: la routine del coordinatore, dopo ogni giro della sveglia, manda qui le
+# ultime righe del registro dei giri (repository_dispatch, tipo giro-sveglia).
+# Il registro contiene solo chiavi (tipo:#pr, tipo:id) e orari: niente titoli, nomi
+# o testo. Le righe si validano con --accetta-giri e restano come artefatto per
+# sette giorni: nessun commit su main. Le legge sveglia-controllo.yml.
+# Solo `stdlib`.
+
+on:
+  repository_dispatch:
+    types: [giro-sveglia]
+
+permissions:
+  contents: read
+
+jobs:
+  giro:
+    name: Registra il giro
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.13"
+      - name: Valida e scrive le righe
+        env:
+          RIGHE: ${{ github.event.client_payload.righe }}
+        run: |
+          python3 scripts/sveglia_coordinatore.py --giri giro.jsonl --accetta-giri "$RIGHE"
+          python3 scripts/sveglia_coordinatore.py --check-giri giro.jsonl || true
+      - uses: actions/upload-artifact@v7
+        with:
+          name: giro-sveglia
+          path: giro.jsonl
+          retention-days: 7

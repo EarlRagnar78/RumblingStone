@@ -1,0 +1,61 @@
+name: Sveglia, controllo
+
+# ADR-0166 (scelta di Jfs del 2026-12-03): ogni ora si legge l'ultimo artefatto
+# giro-sveglia scritto da sveglia-giro.yml. Se manca, se l'ultimo giro ha più di
+# 40 minuti o se restano azioni non eseguite, si apre la issue «Sveglia del
+# coordinatore ferma» (o si commenta quella aperta). La issue riporta solo chiavi e
+# orari, mai dati personali. Fallisce chiuso: senza artefatto, la issue si apre.
+# Solo `stdlib` più gh, già sul runner.
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
+jobs:
+  controllo:
+    name: Registro dei giri vivo
+    if: vars.SVEGLIA_OFF != '1'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.13"
+      - name: Scarica l'ultimo giro e controlla
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
+        run: |
+          set -u
+          esito=0
+          url=$(gh api "repos/$R/actions/artifacts?name=giro-sveglia&per_page=1" \
+                --jq '.artifacts[0] | select(.expired == false) | .archive_download_url' || true)
+          if [ -z "$url" ]; then
+            echo "nessun artefatto giro-sveglia valido" > esito.txt
+            esito=1
+          else
+            gh api "$url" > giro.zip && python3 -c "import zipfile; zipfile.ZipFile('giro.zip').extractall('giro')"
+            python3 scripts/sveglia_coordinatore.py --check-giri giro/giro.jsonl > esito.txt 2>&1 || esito=$?
+          fi
+          cat esito.txt
+          if [ "$esito" -ne 0 ]; then
+            titolo="Sveglia del coordinatore ferma"
+            corpo=$(printf 'Controllo orario della sveglia (ADR-0166), esito %s:\n\n```\n%s\n```\n\nRun: %s/%s/actions/runs/%s' \
+              "$esito" "$(head -c 3000 esito.txt)" "$GITHUB_SERVER_URL" "$R" "$GITHUB_RUN_ID")
+            n=$(gh api "repos/$R/issues?state=open&per_page=100" \
+                --jq "[.[] | select(.pull_request == null and .title == \"$titolo\")][0].number // empty")
+            if [ -n "$n" ]; then
+              gh api -X POST "repos/$R/issues/$n/comments" -f body="$corpo" > /dev/null
+            else
+              gh api -X POST "repos/$R/issues" -f title="$titolo" -f body="$corpo" > /dev/null
+            fi
+            exit 1
+          fi

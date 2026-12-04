@@ -13,7 +13,11 @@ progetto: percorsi e regole arrivano da argomenti o da un JSON di configurazione
 Uso:
   python3 sveglia_coordinatore.py --threads FILE [--sessioni FILE...] [--piano FILE]
         [--memoria-storica FILE] [--coda DIR] [--registro FILE] [--urgenti ID_O_TITOLO,...]
-        [--non-urgenti ID_O_TITOLO,...] [--prs FILE] [--config FILE] [--ora ISO] [--json]
+        [--non-urgenti ID_O_TITOLO,...] [--prs FILE] [--git FILE] [--letture FILE_O_DIR...]
+        [--giri FILE [--scrivi-giro]] [--config FILE] [--ora ISO] [--json]
+  python3 sveglia_coordinatore.py --giri FILE --eseguite CHIAVE,...   # azioni del giro eseguite
+  python3 sveglia_coordinatore.py --check-giri FILE   # esce 1 se il registro è fermo o ha pendenti
+  python3 sveglia_coordinatore.py --giri FILE --accetta-giri JSONL    # righe da fuori, validate
   python3 sveglia_coordinatore.py --installa DIR      # copia autonoma con l'hash in testa
   python3 sveglia_coordinatore.py --check-copia FILE  # esce 1 se la copia è vecchia
 
@@ -26,6 +30,12 @@ Ingressi (tutti accettano JSON puro, JSONL o testo con JSON dentro):
                       (draft, open, merged, closed, anche maiuscolo), url e, facoltativi, ci_rollup_state
                       (SUCCESS, PENDING, FAILURE, ERROR) e session_id. Si abbinano al thread sul suffisso
                       del session_id («session_X» e «cse_X» hanno lo stesso X). Facoltativo: senza, nulla cambia.
+  --git FILE          i rami delle PR letti con gh api: {rami: [{pr, head_ref, draft, ci, ultimo_commit,
+                      avanti_di, indietro_di, title?, url?, session_id?}]}. Una PR che c'è solo qui (list_prs
+                      troncato) entra lo stesso: il session_id viene da una PR di list_prs con lo stesso ramo.
+  --letture FILE...   read_thread di un thread ({thread_id, messages}), file o cartelle di .json: per le card.
+  --giri FILE         il registro dei giri (JSONL): righe {tipo: giro, ora, trovate, pendenti} e
+                      {tipo: eseguite, giro, ora, chiavi}. Solo chiavi (tipo:#pr, tipo:id), mai titoli o testo.
   --sessioni FILE...  istantanee di una sessione ({ccr: {...}}): servono per il limite d'uso
                       (rate_limit_info.status/resetsAt, post_turn_summary.status_detail).
                       Si abbinano al thread per session_id, per id o per titolo.
@@ -64,6 +74,20 @@ Azioni (testo e --json), ognuna con tipo, thread, motivo e prove:
              valutabile ha consuma=true. Il merge lo fa il coordinatore col suo strumento, nell'ordine di
              `posizione` (prima `Ordine:` del nodo nel piano, poi il numero di PR), uno alla volta: la
              prima è «prima in coda». `via` non avvia thread nuovi: non dipende dal gradino.
+             Un thread blocked con PR verde da più di `attesa_via_min` minuti (dall'ultimo commit, se --git
+             lo dà) è `via` con `etichetta` «via o rispondi»; così ogni `merge` che aspetta da più di
+             `attesa_via_min`. Con --git: niente `via` per una PR il cui thread va riavviato o chiuso.
+  riavvia    (con --git) il thread è working, non aspetta una risposta (status_category ≠ need_input,
+             review_ready) e il ramo della PR non riceve commit da più di `attesa_commit_min` (90) minuti,
+             anche se il thread scrive messaggi. Campi: pr, url, attesa_min, consuma, messaggio_commit.
+  chiudi     (con --git) il ramo della PR non ha commit fuori da main (avanti_di 0): si chiude la PR o
+             si risolve il thread. Mai un merge.
+  inoltra    (con --letture) l'utente ha risposto a card (decide con chosen_by) e da allora il thread
+             non ha scritto niente di suo (un messaggio ricevuto non conta) per più di `attesa_via_min`
+             minuti: `scelte` (domanda, etichetta scelta) e `messaggio` da mandare al thread.
+  riproponi  (con --letture) una card senza risposta da più di `attesa_via_min` minuti: `card`, `domanda`.
+  allarme    (con --giri) l'ultimo giro è più vecchio di `giri_max_min` (40) minuti.
+  non_eseguita (con --giri) un'azione dell'ultimo giro che nessuno ha segnato con --eseguite.
   manca      una prova o un dato non c'è o non torna (reset di testo e JSON discordi, reset senza fuso,
              titolo di sessione ambiguo, reset della finestra assente): nessun gesto.
 Il reset di un thread fermo viene dalla finestra che limita: una con status ≠ allowed, poi rateLimitType,
@@ -87,10 +111,16 @@ I DEFAULT sono quelli di questo repo (id dei nodi `R-nnn`, campi `Thread`/`Visto
 voci `MS-nnnn`): un altro progetto li cambia con id_nodo_regex, campo_thread, campo_visto,
 campo_urgenza, campo_ordine, prefisso_ms, campi_piano. Altre chiavi: soglia_settimana, soglia_cinque_ore,
 gradino_b_margine, gradino_c_cinque_ore, finestre_eta_max_min, stati_risolvibili, messaggio_ripresa,
-attesa_via_min (20), messaggio_via, margine_reset_s, registro (il registro delle finestre, se manca --registro). Il file di
+attesa_via_min (20), messaggio_via, attesa_commit_min (90), messaggio_commit, messaggio_inoltra,
+giri_max_min (40), margine_reset_s, registro (il registro delle finestre, se manca --registro). Il file di
 contatore_token.py va bene com'è.
 
+Ogni azione ha `chiave` (tipo:#pr o tipo:id). Con --scrivi-giro le chiavi delle azioni con un gesto
+(non manca, attendi, allarme, non_eseguita) vanno nel registro come `trovate`, e le `non_eseguita` del
+giro prima come `pendenti`; chi esegue un'azione la segna con --eseguite.
+
 Codici d'uscita: 0 nessuna azione, 1 almeno un'azione, 2 input illeggibile (o copia non verificabile).
+--check-giri: 0 registro vivo e senza pendenti, 1 vuoto, fermo da più di giri_max_min o con pendenti.
 Canale: unstable (ADR-0099). Solo stdlib; un file solo, gira con `python3 -I` da una copia.
 """
 from __future__ import annotations
@@ -121,6 +151,11 @@ DEFAULT = {
     "attesa_via_min": 20,  # minuti oltre i quali un thread fermo con la PR aperta aspetta il via
     "messaggio_via": ("La tua PR è verde e aspetta il via: allinea il ramo a main se serve, controlla la CI e, "
                       "se il piano lo prevede, mettila in auto-merge; altrimenti dimmi che cosa manca."),
+    "attesa_commit_min": 90,  # minuti senza commit sul ramo della PR oltre i quali un thread working si riavvia
+    "messaggio_commit": ("Il tuo ramo non riceve commit da troppo tempo, anche se scrivi messaggi: fai commit e "
+                         "push del lavoro fatto, oppure dimmi che cosa ti blocca."),
+    "messaggio_inoltra": "Jfs ha risposto alle tue card, ma da allora non sei ripartito. Le scelte:",
+    "giri_max_min": 40,  # minuti oltre i quali il registro dei giri è fermo: allarme
     "tolleranza_testo_s": 300,  # testo e JSON dello stesso reset: il testo arriva all'ora o al minuto
     # i default di questo repo (RumblingStone): un altro progetto li cambia in --config
     "id_nodo_regex": r"R-\d+",
@@ -299,6 +334,51 @@ def leggi_prs(testo: str) -> tuple[list[dict], bool]:
     if not contenitore:  # una lista o {pull_requests: []} vuoti sono validi: nessuna PR
         raise ErroreInput("nessun elenco di PR riconoscibile (una lista, o {pull_requests: [...]})")
     return prs, troncato
+
+
+def leggi_git(testo: str) -> dict[int, dict]:
+    """I rami delle PR, letti con gh api: {rami: [{pr, head_ref, draft, ci, ultimo_commit, avanti_di, ...}]}."""
+    rami: dict[int, dict] = {}
+    for v in estrai_json(testo):
+        voci = v.get("rami") if isinstance(v, dict) else v
+        if not isinstance(voci, list):
+            continue
+        for r in voci:
+            if isinstance(r, dict) and str(r.get("pr", "")).isdigit():
+                rami[int(r["pr"])] = r
+    if not rami:
+        raise ErroreInput("nessun ramo riconoscibile in --git (serve {rami: [{pr, ultimo_commit, avanti_di}]})")
+    return rami
+
+
+def _corpo_messaggio(m: dict) -> dict:
+    b = m.get("body")
+    if isinstance(b, dict):
+        return b
+    if isinstance(b, str) and b.lstrip().startswith("{"):
+        try:
+            v = json.loads(b)
+            return v if isinstance(v, dict) else {}
+        except json.JSONDecodeError:
+            return {}
+    return {}
+
+
+def leggi_letture(percorsi: list[Path]) -> dict[str, list[dict]]:
+    """read_thread per thread: {thread_id: [messaggi]}; un percorso può essere una cartella di .json."""
+    fuori: dict[str, list[dict]] = {}
+    file = []
+    for p in percorsi:
+        file.extend(sorted(p.glob("*.json")) if p.is_dir() else [p])
+    for f in file:
+        for v in estrai_json(_leggi(f, "lettura di thread")):
+            if not isinstance(v, dict) or not isinstance(v.get("messages"), list):
+                continue
+            for m in v["messages"]:
+                tid = m.get("thread_id") or v.get("thread_id")
+                if tid and m.get("created_at"):
+                    fuori.setdefault(tid, []).append(m)
+    return fuori
 
 
 def suffisso_sessione(sid) -> str | None:
@@ -635,10 +715,30 @@ def _manca_pr(p: dict, t: dict | None, motivo: str, mancano: list[str], prove: l
     return _azione("manca", t, motivo, prove, mancano=mancano, pr=p.get("number"), url=p.get("url"))
 
 
+def prs_con_git(prs: list[dict], git: dict[int, dict]) -> list[dict]:
+    """Le PR di list_prs più quelle che ci sono solo in --git (list_prs troncato): il session_id arriva da una PR
+    di list_prs con lo stesso ramo (una PR chiusa dello stesso thread)."""
+    numeri = {p.get("number") for p in prs}
+    per_ramo = {p.get("head_ref"): p.get("session_id") for p in prs if p.get("head_ref") and p.get("session_id")}
+    fuori = list(prs)
+    for num, r in sorted(git.items()):
+        if num in numeri:
+            continue
+        fuori.append({"number": num, "state": "draft" if r.get("draft") else "open", "title": r.get("title") or "",
+                      "url": r.get("url"), "head_ref": r.get("head_ref"), "ci_rollup_state": r.get("ci"),
+                      "session_id": r.get("session_id") or per_ramo.get(r.get("head_ref")), "da_git": True})
+    return fuori
+
+
 def azioni_via(a_thread: list[dict], prs: list[dict], piano: list[dict], con_piano: bool, da_limite: set,
-               gradino: dict | None, troncato: bool, cfg: dict, ora: datetime) -> tuple[list[dict], list[dict]]:
+               gradino: dict | None, troncato: bool, cfg: dict, ora: datetime,
+               git: dict[int, dict] | None = None) -> tuple[list[dict], list[dict]]:
     """«Dai il via / riavvia»: PR aperte del piano o abbinate a un thread che non lavora. Mai eseguite.
-    Torna (azioni, saltati): le azioni sono `via`, poi gli eventuali `manca`."""
+    Torna (azioni, saltati): `via`, poi `riavvia` e `chiudi` (con --git), poi gli eventuali `manca`."""
+    git = git or {}
+    prs = prs_con_git(prs, git)
+    attesa_commit = float(cfg["attesa_commit_min"])
+    altre: list[dict] = []
     per_suffisso: dict[str, list[dict]] = {}
     for t in a_thread:
         k = suffisso_sessione(t.get("session_id"))
@@ -663,7 +763,8 @@ def azioni_via(a_thread: list[dict], prs: list[dict], piano: list[dict], con_pia
         etichetta = f"PR #{num}"
         ci = str(p.get("ci_rollup_state") or "").strip().upper() or "assente"
         verde = ci == "SUCCESS"
-        prove = [f"list_prs: #{num} {stato} {ci}"]
+        prove = [("git: " if p.get("da_git") else "list_prs: ") + f"#{num} {stato} {ci}"]
+        ramo = git.get(num)
         m = re_nodo.search(str(p.get("title") or ""))
         nodo = m.group(0) if m else None
         del_piano = nodo is not None and (not con_piano or nodo in nodi_piano)
@@ -683,7 +784,34 @@ def azioni_via(a_thread: list[dict], prs: list[dict], piano: list[dict], con_pia
         if t is not None and id(t) in da_limite:
             saltati.append({"thread": etichetta, "motivo": f"il thread «{t['title']}» segue la logica del limite d'uso"})
             continue
+        vivo = t is not None and not t["resolved"]
+        tf = t or {"id": None, "title": f"PR #{num}", "state": "(nessun thread)", "ultima_attivita": None}
+        if ramo is not None and str(ramo.get("avanti_di", "")).strip() == "0":
+            prove.append(f"git: il ramo {ramo.get('head_ref')} non ha commit fuori da main")
+            altre.append(_azione("chiudi", tf, "il ramo è già tutto su main: chiudi la PR o risolvi il thread, "
+                                 "mai un merge", prove, pr=num, url=p.get("url")))
+            continue
+        m_commit = _minuti(ramo.get("ultimo_commit"), ora) if ramo is not None else None
+        if (vivo and t["state"] == "working" and m_commit is not None and m_commit > attesa_commit
+                and t.get("status_category") not in ("review_ready", "need_input")):
+            prove.append(f"git: ultimo commit {ramo.get('ultimo_commit')} ({m_commit} minuti fa)")
+            prove.append(f"list_threads: ultima attività {t['ultima_attivita']} (stato working)")
+            altre.append(_azione("riavvia", t, f"il thread è working ma il ramo non riceve commit da {m_commit} minuti "
+                                 f"(soglia {attesa_commit:.0f}): i messaggi non sono lavoro, riavvialo",
+                                 prove, pr=num, url=p.get("url"), attesa_min=m_commit,
+                                 consuma=consuma_gradino, messaggio=cfg["messaggio_commit"]))
+            continue
         if t is not None and t["state"] == "blocked" and not t["resolved"]:
+            m_blocco = m_commit if m_commit is not None else _minuti(t["ultima_attivita"], ora)
+            if verde and m_blocco is not None and m_blocco > attesa:
+                prove.append(f"thread bloccato con PR verde da {m_blocco} minuti"
+                             + (" (dall'ultimo commit)" if m_commit is not None else ""))
+                trovate.append({"tipo": "via", "gesto": "merge", "etichetta": "via o rispondi", "consuma": False,
+                                "thread": t["title"], "thread_id": t["id"], "pr": num, "url": p.get("url"), "ci": ci,
+                                "nodo": nodo, "attesa_min": m_blocco,
+                                "motivo": f"il thread aspetta il via da {m_blocco} minuti: dai il via o rispondigli",
+                                "prove": prove, "messaggio": cfg["messaggio_via"]})
+                continue
             if verde:
                 manca.append(_manca_pr(p, t, "thread bloccato con PR aperta e verde",
                                        ["thread bloccato con PR verde: guarda tu se aspetta solo il via"], prove))
@@ -693,7 +821,6 @@ def azioni_via(a_thread: list[dict], prs: list[dict], piano: list[dict], con_pia
         if t is not None and thread_attivo(t, ora, cfg):
             saltati.append({"thread": etichetta, "motivo": f"il thread «{t['title']}» è attivo"})
             continue
-        vivo = t is not None and not t["resolved"]
         if vivo and t["state"] == "working" and _minuti(t["ultima_attivita"], ora) is None:
             saltati.append({"thread": etichetta, "motivo": f"il thread «{t['title']}» lavora, ma l'ultima attività non si legge"})
             continue
@@ -725,6 +852,7 @@ def azioni_via(a_thread: list[dict], prs: list[dict], piano: list[dict], con_pia
         if consuma:
             motivo += f". Riavviare consuma: gradino {g_testo}"
         trovate.append({"tipo": "via", "gesto": gesto, "consuma": consuma,
+                        "etichetta": "via o rispondi" if gesto == "merge" and m_att is not None and m_att > attesa else None,
                         "thread": t["title"] if t is not None else "(nessun thread)",
                         "thread_id": t["id"] if t is not None else None, "pr": num, "url": p.get("url"), "ci": ci,
                         "nodo": nodo, "attesa_min": m_att, "motivo": motivo, "prove": prove, "messaggio": messaggio})
@@ -738,12 +866,78 @@ def azioni_via(a_thread: list[dict], prs: list[dict], piano: list[dict], con_pia
                     and not thread_attivo(t, ora, cfg) and suffisso_sessione(t.get("session_id")) not in visibili):
                 manca.append(_azione("manca", t, "list_prs è troncato e il thread ha finito il turno", [],
                                      mancano=[MANCA_PR_NON_VISIBILE]))
-    return trovate + manca, saltati
+    return trovate + altre + manca, saltati
+
+
+def azioni_carte(a_thread: list[dict], letture: dict[str, list[dict]], ora: datetime,
+                 cfg: dict) -> tuple[list[dict], list[dict]]:
+    """Le card dei thread letti (read_thread): `riproponi` per una domanda senza risposta da più di
+    `attesa_via_min` minuti, `inoltra` per risposte dell'utente dopo le quali il thread non ha più scritto."""
+    attesa = float(cfg["attesa_via_min"])
+    per_id = {t["id"]: t for t in a_thread}
+    azioni, saltati = [], []
+    for tid, messaggi in sorted(letture.items()):
+        t = per_id.get(tid) or {"id": tid, "title": tid, "state": "(non in elenco)", "ultima_attivita": None,
+                                "resolved": False}
+        if t.get("resolved"):
+            saltati.append({"thread": t["title"], "motivo": "risolto: le sue card non contano"})
+            continue
+        domande: dict[str, dict] = {}
+        risposte: list[tuple[datetime, dict, dict]] = []
+        ultimo_agente: datetime | None = None
+        for m in messaggi:
+            try:
+                quando = _ora(str(m["created_at"]))
+            except ErroreInput:
+                continue
+            if quando > ora:
+                continue
+            c = _corpo_messaggio(m)
+            strumento = c.get("tool")
+            if strumento == "decide":
+                risposte.append((quando, m, c))
+                continue
+            if strumento == "send_message" and c.get("direction") == "received":
+                continue
+            if strumento == "ask_decision":
+                domande[m.get("id")] = {"quando": quando, "id": m.get("id"), "decisione": c.get("decision") or {}}
+            ultimo_agente = quando if ultimo_agente is None or quando > ultimo_agente else ultimo_agente
+        decise = {c.get("decision_id") for _, _, c in risposte}
+        for d in sorted(domande.values(), key=lambda x: x["quando"]):
+            eta = int((ora - d["quando"]).total_seconds() // 60)
+            if d["id"] not in decise and eta > attesa:
+                azioni.append(_azione("riproponi", t, f"card senza risposta da {eta} minuti: riproponila a Jfs",
+                                      [f"read_thread: ask_decision {d['id']} del {_iso(d['quando'])}"],
+                                      card=d["id"], domanda=d["decisione"].get("question")))
+        utente = [(q, m, c) for q, m, c in risposte if c.get("chosen_by") and not c.get("closed_by")
+                  and (ultimo_agente is None or q > ultimo_agente)]
+        if not utente:
+            continue
+        eta = int((ora - max(q for q, _, _ in utente)).total_seconds() // 60)
+        if eta <= attesa:
+            saltati.append({"thread": t["title"], "motivo": f"risposta alle card da {eta} minuti: ha ancora tempo"})
+            continue
+        scelte = []
+        for q, m, c in sorted(utente, key=lambda x: x[0]):
+            dom = domande.get(c.get("decision_id"), {}).get("decisione") or {}
+            opzioni = dom.get("options") or []
+            i = c.get("option_index")
+            etich = opzioni[i].get("label") if isinstance(i, int) and 0 <= i < len(opzioni) and isinstance(opzioni[i], dict) else None
+            scelte.append({"card": c.get("decision_id"), "domanda": dom.get("question"), "scelta": etich,
+                           "indice": i, "quando": _iso(q)})
+        testo = " ".join(f"«{s['domanda'] or s['card']}»: {s['scelta'] or 'opzione ' + str(s['indice'])}." for s in scelte)
+        azioni.append(_azione("inoltra", t, f"{len(scelte)} risposte alle card da {eta} minuti e il thread non è "
+                              "ripartito: inoltragli le scelte", [f"read_thread: decide {s['card']} del {s['quando']}"
+                                                                   for s in scelte],
+                              scelte=scelte, messaggio=f"{cfg['messaggio_inoltra']} {testo}"))
+    return azioni, saltati
 
 
 def calcola(a_thread: list[dict], sessioni: list[dict], piano: list[dict], ms: list[dict], coda: set[str],
             gradino: dict | None, urgenti: set[str], non_urgenti: set[str], cfg: dict, ora: datetime,
-            con_piano: bool, prs: list[dict] | None = None, troncato: bool = False) -> tuple[list[dict], list[dict]]:
+            con_piano: bool, prs: list[dict] | None = None, troncato: bool = False,
+            git: dict[int, dict] | None = None, letture: dict[str, list[dict]] | None = None) -> tuple[list[dict], list[dict]]:
+    prs_tutte = prs_con_git(prs, git or {}) if prs is not None else None
     per_thread: dict[str, list[dict]] = {}
     for p in piano:
         if p["campi"].get(cfg["campo_thread"]):
@@ -770,7 +964,7 @@ def calcola(a_thread: list[dict], sessioni: list[dict], piano: list[dict], ms: l
     sopra = gradino is not None and gradino["gradino"] != "0"
     g_reset = _ora(gradino["reset"]) if sopra and gradino["reset"] else None
     ripartenza = _iso(g_reset + margine) if g_reset else None
-    aperte = {suffisso_sessione(p.get("session_id")): p for p in (prs or [])
+    aperte = {suffisso_sessione(p.get("session_id")): p for p in (prs_tutte or [])
               if str(p.get("state") or "").strip().lower() in ("draft", "open") and suffisso_sessione(p.get("session_id"))}
     da_limite: set = set()
     for t in a_thread:
@@ -779,7 +973,7 @@ def calcola(a_thread: list[dict], sessioni: list[dict], piano: list[dict], ms: l
             saltati.append({"thread": t["title"], "motivo": "già risolto"})
         elif t["state"] in cfg["stati_risolvibili"]:
             pr_aperta = aperte.get(suffisso_sessione(t.get("session_id")))
-            visibili = {suffisso_sessione(p.get("session_id")) for p in (prs or [])}
+            visibili = {suffisso_sessione(p.get("session_id")) for p in (prs_tutte or [])}
             if prs is not None and troncato and pr_aperta is None and suffisso_sessione(t.get("session_id")) not in visibili:
                 azioni.append(_azione("manca", t, "list_prs è troncato: la PR del thread potrebbe essere aperta",
                                       [], mancano=[MANCA_PR_NON_VISIBILE]))
@@ -789,7 +983,7 @@ def calcola(a_thread: list[dict], sessioni: list[dict], piano: list[dict], ms: l
             else:
                 azioni.append(azione_risolvi(t, nodi, ms, coda, con_piano, cfg))
         elif t["state"] == "blocked":
-            saltati.append({"thread": t["title"], "motivo": "bloccato, serve una persona"})
+            saltati.append({"thread": t["title"], "motivo": "bloccato, serve una persona (con una PR verde in attesa: vedi `via`)"})
         elif t["state"] in ("failed", "stopped"):
             sess, ambigue = abbina_sessione(t, sessioni)
             if ambigue:
@@ -852,10 +1046,158 @@ def calcola(a_thread: list[dict], sessioni: list[dict], piano: list[dict], ms: l
                 azioni.append(_azione("emergenza", t, f"gradino c: cinque ore a {gradino['five_hour']:.2f}; "
                                       f"non urgente ({perche})", prova, quando=ripartenza))
     if prs is not None:
-        via, saltati_via = azioni_via(a_thread, prs, piano, con_piano, da_limite, gradino, troncato, cfg, ora)
+        via, saltati_via = azioni_via(a_thread, prs, piano, con_piano, da_limite, gradino, troncato, cfg, ora, git)
         azioni.extend(via)
         saltati.extend(saltati_via)
+    if letture:
+        carte, saltati_carte = azioni_carte(a_thread, letture, ora, cfg)
+        azioni.extend(carte)
+        saltati.extend(saltati_carte)
     return azioni, saltati
+
+
+# ---------------------------------------------------------------- il registro dei giri
+
+NON_GESTI = {"manca", "attendi", "allarme", "non_eseguita"}  # azioni senza un gesto da eseguire: non entrano nel giro
+RE_CHIAVE = re.compile(r"^[a-z_]+:[#A-Za-z0-9_.-]{1,80}$")
+
+
+def chiave(a: dict) -> str:
+    """Una chiave senza titoli né testo: tipo e numero di PR, o tipo e id (card o thread)."""
+    if a.get("pr") is not None and a["tipo"] in ("via", "riavvia", "chiudi"):
+        return f"{a['tipo']}:#{a['pr']}"
+    if a.get("card"):
+        return f"{a['tipo']}:{a['card']}"
+    tid = a.get("thread_id") if a["tipo"] == "via" else (a.get("thread") or {}).get("id")
+    return f"{a['tipo']}:{tid or 'nessuno'}"
+
+
+def leggi_giri(percorso: Path) -> tuple[list[dict], list[str]]:
+    """(righe valide, problemi). Un file che non c'è è un registro vuoto."""
+    if not percorso.is_file():
+        return [], []
+    righe, problemi = [], []
+    for n, riga in enumerate(percorso.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+        if not riga.strip():
+            continue
+        try:
+            righe.append(valida_riga_giro(json.loads(riga)))
+        except (json.JSONDecodeError, ErroreInput) as e:
+            problemi.append(f"riga {n}: {e}")
+    return righe, problemi
+
+
+def valida_riga_giro(v) -> dict:
+    """Una riga del registro: {tipo: giro, ora, trovate, pendenti} o {tipo: eseguite, giro, ora, chiavi}.
+    Solo chiavi (tipo:#pr, tipo:id): niente titoli, testo o dati personali."""
+    if not isinstance(v, dict) or v.get("tipo") not in ("giro", "eseguite"):
+        raise ErroreInput("riga del registro dei giri senza tipo giro/eseguite")
+    _ora(str(v.get("ora")))
+    campi = ("trovate", "pendenti") if v["tipo"] == "giro" else ("chiavi",)
+    if v["tipo"] == "eseguite":
+        _ora(str(v.get("giro")))
+    ammessi = {"tipo", "ora", "giro", *campi}
+    if set(v) - ammessi:
+        raise ErroreInput(f"campi non ammessi nel registro dei giri: {sorted(set(v) - ammessi)}")
+    for c in campi:
+        if not isinstance(v.get(c), list) or not all(isinstance(x, str) and RE_CHIAVE.match(x) for x in v[c]):
+            raise ErroreInput(f"«{c}» deve essere una lista di chiavi tipo:#pr o tipo:id")
+    return v
+
+
+def stato_giri(righe: list[dict]) -> tuple[dict | None, set[str]]:
+    """(ultimo giro, chiavi eseguite per quel giro)."""
+    giri = [r for r in righe if r["tipo"] == "giro"]
+    if not giri:
+        return None, set()
+    ultimo = max(giri, key=lambda r: _ora(r["ora"]))
+    eseguite = {c for r in righe if r["tipo"] == "eseguite" and _ora(r["giro"]) == _ora(ultimo["ora"])
+                for c in r["chiavi"]}
+    return ultimo, eseguite
+
+
+def azioni_giri(righe: list[dict], ora: datetime, cfg: dict) -> tuple[list[dict], list[str]]:
+    """`allarme` se l'ultimo giro è più vecchio di giri_max_min; `non_eseguita` per ogni azione dell'ultimo giro
+    che nessuno ha segnato con --eseguite."""
+    ultimo, eseguite = stato_giri(righe)
+    registro = {"id": None, "title": "registro dei giri", "state": "-", "ultima_attivita": None}
+    if ultimo is None:
+        return [], ["registro dei giri vuoto: questo è il primo giro"]
+    azioni = []
+    m = int((ora - _ora(ultimo["ora"])).total_seconds() // 60)
+    if m > float(cfg["giri_max_min"]):
+        azioni.append(_azione("allarme", {**registro, "ultima_attivita": ultimo["ora"]},
+                              f"l'ultimo giro è di {m} minuti fa (soglia {cfg['giri_max_min']}): la sveglia si è fermata",
+                              [f"registro: giro del {ultimo['ora']}"]))
+    for c in ultimo["trovate"]:
+        if c not in eseguite:
+            azioni.append(_azione("non_eseguita", registro, f"l'azione {c} del giro del {ultimo['ora']} non è stata "
+                                  "eseguita: eseguila ora o spiega perché no", [f"registro: giro del {ultimo['ora']}"],
+                                  chiave_giro=c))
+    return azioni, []
+
+
+def scrivi_riga(percorso: Path, riga: dict) -> None:
+    valida_riga_giro(riga)
+    percorso.parent.mkdir(parents=True, exist_ok=True)
+    with percorso.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(riga, ensure_ascii=False, separators=(",", ":")) + "\n")
+
+
+def cmd_eseguite(giri: Path, chiavi: str, ora: datetime) -> int:
+    righe, problemi = leggi_giri(giri)
+    ultimo, _ = stato_giri(righe)
+    if ultimo is None:
+        raise ErroreInput(f"nessun giro in {giri}: --eseguite segna le azioni dell'ultimo giro")
+    elenco = [c.strip() for c in chiavi.split(",") if c.strip()]
+    ignote = [c for c in elenco if c not in ultimo["trovate"]]
+    if ignote:
+        raise ErroreInput(f"chiavi non nell'ultimo giro ({ultimo['ora']}): {', '.join(ignote)}")
+    scrivi_riga(giri, {"tipo": "eseguite", "giro": ultimo["ora"], "ora": _iso(ora), "chiavi": elenco})
+    print(f"segnate {len(elenco)} azioni eseguite del giro del {ultimo['ora']}")
+    return 0
+
+
+def cmd_check_giri(giri: Path, ora: datetime, cfg: dict) -> int:
+    """Esce 1 se il registro è vuoto, fermo da più di giri_max_min o se l'ultimo giro porta azioni pendenti."""
+    righe, problemi = leggi_giri(giri)
+    for pr in problemi:
+        print(f"{giri}: {pr}")
+    ultimo, _ = stato_giri(righe)
+    if ultimo is None:
+        print(f"{giri}: nessun giro registrato")
+        return 1
+    m = int((ora - _ora(ultimo["ora"])).total_seconds() // 60)
+    esito = 0
+    if m > float(cfg["giri_max_min"]):
+        print(f"{giri}: l'ultimo giro è del {ultimo['ora']}, {m} minuti fa (soglia {cfg['giri_max_min']})")
+        esito = 1
+    if ultimo["pendenti"]:
+        print(f"{giri}: il giro del {ultimo['ora']} ha trovato azioni del giro prima non eseguite: "
+              + ", ".join(ultimo["pendenti"]))
+        esito = 1
+    if problemi:
+        esito = 1
+    if esito == 0:
+        print(f"{giri}: ultimo giro del {ultimo['ora']} ({m} minuti fa), nessuna azione pendente")
+    return esito
+
+
+def cmd_accetta_giri(testo: str, giri: Path) -> int:
+    """Valida righe JSONL arrivate da fuori (repository_dispatch) e le scrive: rifiuta tutto alla prima riga storta."""
+    righe = []
+    for n, riga in enumerate(testo.splitlines(), 1):
+        if riga.strip():
+            try:
+                righe.append(valida_riga_giro(json.loads(riga)))
+            except json.JSONDecodeError as e:
+                raise ErroreInput(f"riga {n} non è JSON: {e}") from e
+    if not righe:
+        raise ErroreInput("nessuna riga di giro ricevuta")
+    for r in righe:
+        scrivi_riga(giri, r)
+    print(f"{len(righe)} righe accettate in {giri}")
+    return 0
 
 
 # ---------------------------------------------------------------- uscita
@@ -872,7 +1214,8 @@ def stampa(esito: dict) -> None:
     for az in esito["azioni"]:
         if az["tipo"] == "via":
             coda_txt = "  <- prima in coda (il merge è uno alla volta)" if az["posizione"] == 1 else ""
-            print(f"{'via':<10} dai il via / riavvia ({az['gesto']}): {az['thread']}  [PR #{az['pr']}, CI {az['ci']}, "
+            nome = az.get("etichetta") or "dai il via / riavvia"
+            print(f"{'via':<10} {nome} ({az['gesto']}): {az['thread']}  [PR #{az['pr']}, CI {az['ci']}, "
                   f"posizione {az['posizione']}]{coda_txt}")
             print(f"  motivo: {az['motivo']}")
             print(f"  prove: " + "; ".join(az["prove"]))
@@ -893,6 +1236,10 @@ def stampa(esito: dict) -> None:
             print(f"  quando (UTC, per send_later): {az['quando']}")
         if az.get("pr"):
             print(f"  PR #{az['pr']}: {az.get('url')}")
+        if az.get("domanda"):
+            print(f"  domanda: {az['domanda']}")
+        if az.get("chiave_giro"):
+            print(f"  chiave: {az['chiave_giro']}")
         if az.get("messaggio"):
             print(f"  messaggio: {az['messaggio']}")
     if esito["saltati"]:
@@ -912,12 +1259,28 @@ def esegui(a) -> int:
     ms = leggi_ms(_leggi(a.memoria_storica, "memoria storica"), cfg) if a.memoria_storica else []
     coda = file_di_coda(a.coda)
     prs, troncato = leggi_prs(_leggi(a.prs, "elenco delle PR")) if a.prs else (None, False)
+    git = leggi_git(_leggi(a.git, "rami delle PR")) if a.git else None
+    if git is not None and prs is None:
+        prs = []
+    letture = leggi_letture(a.letture) if a.letture else None
     registro = a.registro or (Path(cfg["registro"]) if cfg.get("registro") else None)
     gradino, avviso = gradino_dal_registro(registro, ora, cfg)
     avvio, avvio_motivo = avvio_dal_gradino(gradino, avviso)
     azioni, saltati = calcola(thread, sessioni, piano, ms, coda, gradino, _chiavi(a.urgenti), _chiavi(a.non_urgenti),
-                              cfg, ora, a.piano is not None, prs, troncato)
+                              cfg, ora, a.piano is not None, prs, troncato, git, letture)
     avvisi = [avviso] if avviso else []
+    if a.giri:
+        righe, problemi = leggi_giri(a.giri)
+        avvisi.extend(f"registro dei giri, {pr}" for pr in problemi)
+        da_giri, avvisi_giri = azioni_giri(righe, ora, cfg)
+        azioni = da_giri + azioni
+        avvisi.extend(avvisi_giri)
+    for az in azioni:
+        az["chiave"] = az.get("chiave_giro") or chiave(az)
+    if a.scrivi_giro:
+        trovate = sorted({az["chiave"] for az in azioni if az["tipo"] not in NON_GESTI})
+        pendenti = sorted({az["chiave_giro"] for az in azioni if az["tipo"] == "non_eseguita"})
+        scrivi_riga(a.giri, {"tipo": "giro", "ora": _iso(ora), "trovate": trovate, "pendenti": pendenti})
     if troncato:
         avvisi.append("list_prs è troncato: ci sono PR non viste, e per quelle nessun «via» è possibile")
     esito = {"ora": _iso(ora), "gradino": gradino, "avvio": avvio, "avvio_motivo": avvio_motivo,
@@ -980,7 +1343,9 @@ def cmd_check_copia(copia: Path) -> int:
 EPILOGO = """\
 La sequenza del coordinatore:
   list_threads -> get_session (per ogni thread) -> `contatore_token.py sonda` (o `finestre FILE` su una
-  trace già fatta) -> `contatore_token.py gradino` -> sveglia_coordinatore.py -> esecuzione delle azioni.
+  trace già fatta) -> `contatore_token.py gradino` -> list_prs (limit 100) -> gh api dei rami (--git)
+  -> read_thread dei thread aperti (--letture) -> sveglia_coordinatore.py --giri FILE --scrivi-giro
+  -> esecuzione delle azioni -> --eseguite.
   Questo script non chiama nessuno strumento: stampa le azioni, le esegue chi lo lancia.
 
 Azioni e strumento che le esegue:
@@ -991,6 +1356,13 @@ Azioni e strumento che le esegue:
   pausa      -> message_thread «pausa» e send_later al reset (`quando`): gradino b, thread non urgenti
   emergenza  -> interrupt_session: gradino c (cinque ore da 0,90), thread non urgenti
   manca      -> nessuno: non c'è la prova o il dato; l'elenco `mancano` dice quale. Mai un gesto al buio.
+  riavvia    -> message_thread col `messaggio` (thread working senza commit da attesa_commit_min minuti)
+  chiudi     -> chiusura della PR (gh api PATCH state=closed) o set_thread_resolved: mai un merge
+  inoltra    -> message_thread col `messaggio`, che contiene le scelte dell'utente
+  riproponi  -> una card nuova all'utente con la stessa `domanda` (o il link alla card del thread)
+  allarme    -> nessuno: dirlo all'utente; la sveglia è stata ferma
+  non_eseguita -> eseguire l'azione indicata da `chiave`, o dire all'utente perché no
+Dopo ogni gesto: --giri FILE --eseguite CHIAVE,... (la `chiave` dell'azione).
   via        -> (solo con --prs; list_prs con limit 100) gesto «merge»: il merge lo fa il coordinatore col suo
                 strumento, nell'ordine di `posizione`, uno alla volta (la prima è «prima in coda»), col
                 `messaggio` al thread se c'è; gesto «riavvia»: message_thread col `messaggio` (consuma se il
@@ -1039,6 +1411,13 @@ def main(argv: list[str] | None = None) -> int:
                     help="thread (titolo, id) o nodi che non si fermano mai")
     ap.add_argument("--non-urgenti", action="append", default=[], metavar="ID_O_TITOLO,...",
                     help="thread (titolo, id) o nodi che si possono fermare, anche senza nodo nel piano")
+    ap.add_argument("--git", type=Path, help="i rami delle PR letti con gh api: {rami: [...]}")
+    ap.add_argument("--letture", type=Path, nargs="*", default=[], help="read_thread per thread (file o cartelle)")
+    ap.add_argument("--giri", type=Path, help="il registro dei giri (JSONL)")
+    ap.add_argument("--scrivi-giro", action="store_true", help="aggiunge questo giro a --giri")
+    ap.add_argument("--eseguite", metavar="CHIAVE,...", help="segna eseguite azioni dell'ultimo giro di --giri")
+    ap.add_argument("--check-giri", type=Path, metavar="FILE", help="esce 1 se il registro è fermo o ha pendenti")
+    ap.add_argument("--accetta-giri", metavar="JSONL", help="valida righe di giro arrivate da fuori e le scrive in --giri")
     ap.add_argument("--config", type=Path)
     ap.add_argument("--ora", help="istante ISO (default: adesso, UTC), per i test")
     ap.add_argument("--json", action="store_true")
@@ -1048,6 +1427,14 @@ def main(argv: list[str] | None = None) -> int:
             return cmd_installa(a.installa)
         if a.check_copia:
             return cmd_check_copia(a.check_copia)
+        if a.check_giri:
+            return cmd_check_giri(a.check_giri, _ora(a.ora), carica_config(a.config))
+        if (a.eseguite or a.accetta_giri is not None or a.scrivi_giro) and not a.giri:
+            raise ErroreInput("--eseguite, --accetta-giri e --scrivi-giro vogliono --giri FILE")
+        if a.eseguite:
+            return cmd_eseguite(a.giri, a.eseguite, _ora(a.ora))
+        if a.accetta_giri is not None:
+            return cmd_accetta_giri(a.accetta_giri, a.giri)
         if not a.threads:
             ap.print_help()
             return 2

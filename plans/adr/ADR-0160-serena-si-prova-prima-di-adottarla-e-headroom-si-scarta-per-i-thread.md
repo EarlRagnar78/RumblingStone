@@ -1,9 +1,9 @@
 # ADR-0160 — Serena si prova prima di adottarla, Headroom si scarta per i thread
 
-**Stato**: proposta (2026-11-29)
+**Stato**: superata in parte da [ADR-0168](ADR-0168-serena-non-si-adotta-in-claude-code.md) (2026-12-03)
 **Data**: 2026-11-29
 **Decisione-fonte**: richiesta di Jfs del 29/11 di valutare Serena e Headroom per ridurre il contesto dei thread, dopo ADR-0158. Le scelte qui sotto sono una proposta: Jfs le conferma o le cambia.
-**Rapporti**: continua [ADR-0158](ADR-0158-il-modello-parte-dal-minimo-misurato-e-il-contesto-si-misura.md) (il contesto si misura, baseline 125.000 token a thread); la prova di Serena usa `misura_contesto.py` e il canale unstable di [ADR-0099](ADR-0099-la-piattaforma-ha-tre-canali-come-debian.md); la licenza dei pesi di Headroom è un caso di [ADR-0019](ADR-0019-licenza-dei-pesi-non-del-software.md); `headroom learn` si sovrapporrebbe alla memoria di [ADR-0151](ADR-0151-la-memoria-del-progetto-ha-uno-specchio-e-un-custode.md).
+**Rapporti**: superata in parte da [ADR-0168](ADR-0168-serena-non-si-adotta-in-claude-code.md). Restano validi il punto 3 (Headroom scartata per i thread, con le sue misure) e il punto 4 (la finestra di compattazione da verificare). Sono superati il punto 1 e il punto 2, cioè il piano A/B di Serena, e la stima di 3,6k token fissi: il costo reale misurato è circa +53 token (ADR-0168). Continua [ADR-0158](ADR-0158-il-modello-parte-dal-minimo-misurato-e-il-contesto-si-misura.md) (il contesto si misura, baseline 125.000 token a thread); la prova di Serena usa `misura_contesto.py` e il canale unstable di [ADR-0099](ADR-0099-la-piattaforma-ha-tre-canali-come-debian.md); la licenza dei pesi di Headroom è un caso di [ADR-0019](ADR-0019-licenza-dei-pesi-non-del-software.md); `headroom learn` si sovrapporrebbe alla memoria di [ADR-0151](ADR-0151-la-memoria-del-progetto-ha-uno-specchio-e-un-custode.md).
 
 ## Contesto
 

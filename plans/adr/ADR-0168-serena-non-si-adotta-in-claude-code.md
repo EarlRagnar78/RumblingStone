@@ -24,9 +24,9 @@ La prova è in [`plans/esperimenti/serena-ab-2026-12-03/MISURE.md`](../esperimen
 3. **Il −25% e il −24% non sono un risultato di Serena.** Sono variazione di percorso (T2: quattro turni invece di cinque, una `Read` saltata; T4: scarto di due volte dentro il braccio A) e non sono verificati sulla qualità del risultato. Non si citano come guadagno.
 4. **La stima di ADR-0160 sul costo fisso era troppo pessimistica** per Claude Code 2.1.x: i tool differiti non pesano finché nessuno li carica. Il +1,9% sulla lettura dei thread di classe C non si realizza.
 
-## Questione aperta
+## Questione aperta (chiusa)
 
-L'effetto della sola frase di istruzione («non leggere file interi, parti dal panorama dei simboli o da grep») sul consumo va provato da solo, senza Serena, con almeno cinque ripetizioni per braccio. Nessuna decisione: la prova non è stata fatta e quella di oggi non la sostituisce.
+L'effetto della sola frase di istruzione («non leggere file interi, parti dal panorama dei simboli o da grep») sul consumo va provato da solo, senza Serena, con almeno cinque ripetizioni per braccio. Chiusa dalla #622: la prova è stata fatta e non mostra un effetto affidabile (−1,9%, intervallo da −10,1% a +5,6%), vedi [MISURE.md](../esperimenti/serena-ab-2026-12-03/grep/MISURE.md). La frase non si adotta come regola.
 
 ## Alternative considerate
 

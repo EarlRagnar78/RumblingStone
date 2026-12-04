@@ -3585,3 +3585,14 @@ repo scritto con altre parole.
 - **Trovato nel repo:** `campaign/ai-media-prompts/` · `skills/REGISTRO-NORME-EDITORIALI.md` · `plans/PIANO-LEVEL-DESIGN-E-INQUADRATURA-SCENICA.md` D4
 - **Solo qui:** restano in vigore ADR-0015 §5 riga 93 («mai `by <nome>` né in the style of <artista vivente>»), `skills/rumblingstone-art-direction/SKILL.md` riga 70 e `skills/rumblingstone-mapmaking/references/stile-illustrazione-handout.md` riga 71, preesistenti a D4: non toccate, da decidere con Jfs se vanno allentate.
 - **Questioni aperte:** la prova a occhio che motivava D4 (resa dei prompt riscritti) cade con l'annullamento. Il numero MS è definitivo dopo il riallineo a main.
+### MS-0313 · 2026-12-03 · ADR-0160 è superata in parte da ADR-0168
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0160
+- **Nodo:** R-016
+- **Temi:** serena headroom contesto adr stato
+- **Origine:** richiesta di Jfs via coordinatore: segnare ADR-0160 come superata in parte dall'ADR-0168.
+- **Testo:** lo stato di ADR-0160 passa da «proposta» a «superata in parte da ADR-0168 (2026-12-03)». Restano validi il punto 3 (Headroom scartata per i thread, con le sue misure) e il punto 4 (la finestra di compattazione da verificare). Sono superati i punti 1 e 2, cioè il piano A/B di Serena, e la stima di 3,6k token fissi: il costo reale misurato è circa +53 token. La questione aperta di ADR-0168 sulla sola frase di istruzione è segnata chiusa dalla #622 (-1,9%, IC95 da -10,1% a +5,6%, nessun effetto affidabile). Le righe di `docs/INDEX.md` e `plans/INDEX.md` sono allineate.
+- **Trovato nel repo:** `plans/adr/ADR-0160-serena-si-prova-prima-di-adottarla-e-headroom-si-scarta-per-i-thread.md` · `plans/adr/ADR-0168-serena-non-si-adotta-in-claude-code.md` · `plans/esperimenti/serena-ab-2026-12-03/grep/MISURE.md`
+- **Questioni aperte:** resta da guardare la finestra di compattazione effettiva (`misura_contesto.py --ultima`).

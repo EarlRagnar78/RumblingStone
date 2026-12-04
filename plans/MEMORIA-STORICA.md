@@ -3610,3 +3610,15 @@ repo scritto con altre parole.
 - **Decisioni:** l'elenco è un dato di configurazione, non una lettura delle card: una PR uscita dalla bozza riprende il `via` da sola, una bozza nuova va aggiunta a mano.
 - **Questioni aperte:** il numero MS-0314 è provvisorio, chi unisce dopo altre PR rinumera; la copia in `/mnt/project-files/consumi/` va reinstallata con `--installa` dopo il merge.
 
+### MS-0315 · 2026-12-04 · Deroga ad ADR-0019 per FLUX 3 Image Klein, provata con i riquadri
+
+- **Data:** 2026-12-04
+- **PR:** —
+- **ADR:** ADR-0019
+- **Temi:** flux 3 klein riquadri bbox posizionamento licenza deroga kaggle fogli ciechi
+- **Origine:** messaggio di Jfs del 2026-12-04 05:21 UTC (cmsg_019sykApdKEBBe8D8NJyiFEG53xpguZFPrTAYgrfd5ffwK): «provalo tanto non faremo mai 5 milioni di ricavi quindi vai in deroga alla adr in questo caso grazie»
+- **Testo:** FLUX 3 Image Klein accetta nel prompt una tabella di elementi con `bbox` `[y_min, x_min, y_max, x_max]` su griglia 0-1000 (nodo `Flux3LayoutPrompt` di ComfyUI: didascalia con `<id>` più array JSON, scrivibile a mano senza upsampler). Licenza FLUX Kommunity v1.0, in conflitto con ADR-0019 §1: deroga scritta come §1-bis, solo per questo modello, con gli obblighi della licenza. Prova su Kaggle T4 (kernel rs-r050-f3k, ComfyUI master, pesi int8-convrot dal mirror aperto `ml-resources/flux-3-image-klein-comfy`, sha256 verificati): 12 su 12, 45-55 s a immagine a 1536x864, picco 11,4 GB; bf16 gira ma 330-390 s.
+- **Trovato nel repo:** `plans/adr/ADR-0019-licenza-dei-pesi-non-del-software.md` §1-bis
+- **Solo qui:** il repo ufficiale dei pesi chiede l'accettazione con account (HF_TOKEN non usato); lettura non cieca: mercato centrato, anello, fiume a destra e otto cavalieri in tutte le 12, anche nei due testi senza riquadri; script e fogli in `/mnt/project-files/ambienti-flux-r050-2026-12-03/f3k/`.
+- **Questioni aperte:** il giudizio dei fogli ciechi è di Jfs; resta da vedere se i riquadri aggiungono qualcosa a FLUX 3 nudo. Il numero MS è provvisorio fino al riallineo.
+

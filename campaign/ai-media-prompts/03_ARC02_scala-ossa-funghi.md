@@ -20,8 +20,7 @@
 
 ```
 [STILE] Cinematic horror-fantasy underground, sickly green-amber 
-lighting, 4K, film grain, dark fairy-tale creature design with a 
-practical-prosthetic look: pale wrinkled skin, elongated fingers.
+lighting, 4K, film grain, Guillermo del Toro creature design influence.
 
 [SCENA] Inside a vast vertical shaft, an impossible structure of bone 
 platforms and walkways descends into darkness. The platforms are 
@@ -49,7 +48,7 @@ unsettling. The bones are real — not decorative.
 
 ### 🎵 NOTE MUSICA/MOOD
 - Strumenti: Organo a canne distorto + ossa percorse come xilofono + sussurri
-- Riferimento: ninna nanna in minore canticchiata da una voce femminile sola, valzer lento in 3/4, archi e celesta in pianissimo dove si insinuano dissonanze
+- Riferimento: Colonna sonora "Pan's Labyrinth" (Javier Navarrete)
 - Tono: Inquietante ma con grandiosità malata
 
 ---
@@ -72,7 +71,7 @@ another platform, four dwarven warriors in dark plate armor sit playing
 cards at a table made of bones. The void of the shaft stretches both 
 above and below into darkness.
 
-[STILE] Dark fantasy engineering illustration, biomechanical, ribbed organic 
+[STILE] Dark fantasy engineering illustration, Giger-inspired organic 
 architecture, emphasizing the grotesque precision of bone construction.
 
 [PALETTE] Bone white, necromantic green glow, amber sinew, 
@@ -101,8 +100,7 @@ bioluminescent algae. The overall impression is of alien beauty
 and peaceful intelligence in a world of stone and darkness.
 
 [STILE] Fantastical bioluminescent underground ecosystem, 
-night-glowing rainforest colors (saturated cyan, violet and magenta 
-bioluminescence against deep blue darkness), serene yet alien atmosphere.
+Avatar (James Cameron) inspired colors, serene yet alien atmosphere.
 
 [PALETTE] Electric blue, soft violet, pale green bioluminescence, 
 golden spore clouds, dark earth tones for myconid skin, 
@@ -130,8 +128,7 @@ atmosphere is one of ancient, corrupted dwarven royalty — Moradin's
 children turned to undeath and evil.
 
 [STILE] Dark fantasy villain portrait, dramatic low-angle composition, 
-vampire horror meets dwarven craftsmanship. Victorian gothic vampire 
-aristocrat enthroned in a mythic Northern European dwarven hall.
+vampire horror meets dwarven craftsmanship. Bram Stoker meets Tolkien.
 
 [PALETTE] Pale luminescent bone, absorbing-black armor, 
 porcelain white skin, blood red eyes, green necromantic 

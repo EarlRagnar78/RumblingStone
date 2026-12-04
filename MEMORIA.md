@@ -72,7 +72,7 @@ Fonte: [STATO-E-ORDINE §0](plans/STATO-E-ORDINE-DEI-PIANI.md), la lista viva.
 | **P25 · Il Drappo L9, la lettura a freddo**: lettore e playtester che non vedono il piano sul §2-bis, e un dry-run cronometrato | [DRAPPO](plans/PIANO-DRAPPO-DI-TARSILIA-STANDALONE-PF1E.md) Lotto 9 | due agenti a freddo, poi P11 |
 | **P27 · I nomi dell'Elsir Vale rimasti nel testo di gioco**: il triage delle chat dice «sostituiti da Cannath», ma «Elsir» compare ancora in ~30 file di contenuto. Molte righe sono note d'adattamento e vanno tenute (REA… | triage chat 2026-10-23, chat 15 | censire le righe, separare note d'adattamento e finzione, correggere solo la finzione |
 | **P30 · Gli altri archi senza testo, e cosa si è perso nell'import**: 06, 07, 10 senza perdite. D7-D12 decise dal DM il 2026-10-23 e la cronaca corretta (P30-b: partenza all'8° livello, appunti d'apertura giocati, chier… | [ARCHI-SENZA-TESTO](plans/RICERCA-ARCHI-SENZA-TESTO-2026-10.md) §5 | P30-a, le schede che mancano nel Bestiario |
-| **P31 · I lotti ripresi dei sette piani fermi** (revisione del 27/11, uno alla volta): T9-bis (in corso nella #539) · D4 l'igiene dei prompt, riscritto il 27/11, verifica a occhio del DM aperta · M2.1 i 7 master marcati… | INDEX, righe dei sette piani · `/mnt/project-files/audit-settimanale/piani-fermi-2026-11-27/SINTESI.md` | T9-bis, poi M2.1 |
+| **P31 · I lotti ripresi dei sette piani fermi** (revisione del 27/11, uno alla volta): T9-bis (in corso nella #539) · D4 l'igiene dei prompt, annullato il 4/12 per scelta di Jfs (MS-0312) · M2.1 i 7 master marcati e il… | INDEX, righe dei sette piani · `/mnt/project-files/audit-settimanale/piani-fermi-2026-11-27/SINTESI.md` | T9-bis, poi M2.1 |
 
 ## 🟡 Fatto a metà: 0
 
@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-04 | LEVEL-DESIGN-E-INQUADRATURA | D4 annullato per scelta di Jfs: i 12 file di `campaign/ai-media-prompts/` torna… | Jfs, 4/12: «ripristina tutto altrimenti allucini di più». Revert del solo commit 76d76b8b. Restano com'erano ADR-0015 §5 (divieto di `by <nome>` e artisti vive… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-155, Modal e Lightning escono dall'orchestratore (chiedono la carta), Kaggle… | Restano Kaggle e ZeroGPU; cancellata la cartella delle app Modal; 43 test verdi; prova vera su Kaggle con un kernel minimo, esito completo |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-155, il controllo settimanale dei motori GPU entra nel job del lunedì | Jfs ha scelto su card «Sì, nel job del lunedì»: `gpu_orchestra.py controllo-settimanale` gira nel job `lunedi`, mette rapporto e proposte nel riepilogo della i… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-054, DES di Thorik 14 → 12 → 10 nelle pagine Corona a due e tre gemme | Scelta di Jfs del 3/12: base 14, ora 10; corrette quattro righe e una nota. |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-054 ondata 4, «Hook e collegamenti» nelle quattro pagine DM dei Bracieri e i… | Quattro sezioni solo DM con agganci e fonti, 12 punti INFERRED dichiarati. «Final» e «copy 2» spostati con `git mv`, rimandi corretti in matrice, 05b e audit p… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-054 ondata 3, «Hook e collegamenti» nelle cinque pagine DM di Collana e Durik | Cinque sezioni solo DM con agganci e fonti; 10 punti INFERRED dichiarati come domande per il DM. La S0 resta solo DM (la Collana allo stadio 0 non esisteva). R… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-117, primo lotto: `memoria_storica.py` stampa per default le 10 voci più rece… | Senza argomenti l'uscita era di 548.662 caratteri (circa 135.000 token) e un `--json` di 1.131.465 arrivava troncato e non valido dal server MCP. Ora… |
-| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-006, prima metà: le schede di indizi ed echi per PG cadono nel blocco della p… | Jfs ha scelto su card «Solo le schede per PG» (3/12): `PROSA_PURA` riceve il modello `homebrew/sessione-*/NN-(HINT\\|ECHI)-*.md`, 12 file su 15 che hanno HINT… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 311 voci, l'ultima MS-0311 del 2026-12-03 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 312 voci, l'ultima MS-0312 del 2026-12-04 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

@@ -5,7 +5,7 @@
 > `PIANO-RIPRESA-PR-ABBANDONATE`. ADR-0048 lo nominava come fonte del proprio
 > lotto A1, e il file non c'era.
 >
-> **Stato oggi**: 🟡 **in corso**, rami C e D: C1 e D2 superati, C3 spostato, D4 🟡 riscritto il 2026-11-27 (si chiude dopo la verifica a occhio del DM), C2 ⬜, D1 e D3 ⏸ (tabella e checklist più sotto). Rimisurati il 2026-09-24:
+> **Stato oggi**: 🟡 **in corso**, rami C e D: C1 e D2 superati, C3 spostato, D4 ⛔ annullato il 2026-12-04 per scelta di Jfs (MS-0312), C2 ⬜, D1 e D3 ⏸ (tabella e checklist più sotto). Rimisurati il 2026-09-24:
 >
 > | Lotto | Oggi | Cosa cambia |
 > |---|---|---|
@@ -17,7 +17,7 @@
 > | D1 scheda-inquadratura | la skill `rumblingstone-art-direction` ha un **brief d'inquadratura** (§5: cosa c'è e perché), ma nessun prompt dichiara focale, altezza di camera o figura di scala | valido, **dentro la skill** e non come template a parte |
 > | D2 ordine percettivo nel read-aloud | 0 occorrenze nelle skill | valido; è una norma nuova, quindi va registrata (G3) |
 > | D3 modalità 4, blockout 3D | non c'è `scripts/blockout/`; c'è `render_map_blender.py`, che estrude la pianta e la riprende in ortografica (per le mappe, non per le illustrazioni) | valido; la pipeline Blender esistente è la base <!-- validate-docs: ignore --> |
-> | D4 igiene IP dei prompt | 10 riferimenti a film e marchi in 7 file di `campaign/ai-media-prompts/`; il 2026-11-27, contando anche artisti e compositori, 57 righe in 12 file | 🟡 **riscritto il 2026-11-27**, verifica a occhio del DM aperta: 0 righe, cancello `scripts/tests/test_prompt_media_senza_ip.py` |
+> | D4 igiene IP dei prompt | 10 riferimenti a film e marchi in 7 file di `campaign/ai-media-prompts/`; il 2026-11-27, contando anche artisti e compositori, 57 righe in 12 file | 🟡 **riscritto il 2026-11-27**, verifica a occhio del DM aperta: 0 righe, cancello il test test_prompt_media_senza_ip.py (tolto il 4/12) |
 >
 > I link agli ADR della #72 portano ai numeri di oggi; quelli a file mai
 > arrivati portano all'ultimo commit della PR su GitHub.
@@ -33,7 +33,7 @@
 > | D1 | ⏸ in attesa | diventa un campo facoltativo `Inquadratura` nella scheda di ADR-0015 (`<arco>/Immagini/PROMPT-IMMAGINI-*.md`), non un template; pilota su 3 scene solo se il DM vuole immagini nuove |
 > | D2 | 🔀 superato | `read-aloud-adulti.md` §2-bis (F2.10, `ca33d7d9`, 2026-10-01): l'ordine di rivelazione di *Dungeon*/Paizo. La regola 2 di D2 andrebbe contro ADR-0014 e `misura_craft --metrature` |
 > | D3 | ⏸ in attesa | fino al collaudo della hero map; `render_map_blender.py --profondita` dà già il passo depth |
-> | D4 | 🟡 riscritto il 2026-11-27, verifica a occhio del DM aperta | 31 righe con titoli o autori protetti in 12 file di `campaign/ai-media-prompts/` (il piano ne contava 10 in 7); il DM ha scelto di riscriverli in linguaggio descrittivo (27/11, 11:51 UTC) |
+> | D4 | ⛔ annullato il 2026-12-04 per scelta di Jfs (MS-0312): i prompt tornano come prima del 27/11 | 31 righe con titoli o autori protetti in 12 file di `campaign/ai-media-prompts/` (il piano ne contava 10 in 7); il DM ha scelto di riscriverli in linguaggio descrittivo (27/11, 11:51 UTC) |
 > | §2-bis | 🔀 superato | la regola vigente è ADR-0084 (STATO-E-ORDINE §2-bis), non ADR-0037 |
 >
 > Il rimando di §3 ai check `framing/*` di P2.6 non porta a niente: né
@@ -369,7 +369,7 @@ fuori da `validate_maps.py`; script a manifest se committato.
 **Gate**: GPU e Blender sulla macchina del DM. ⚠️ I nomi dei modelli ControlNet
 cambiano rapidamente: verificare licenza e nome **al momento del download**.
 
-#### 🟡 D4 — Igiene IP dei prompt versionati (riscritto il 2026-11-27, verifica a occhio del DM aperta)
+#### ⛔ D4 — Igiene IP dei prompt versionati (annullato il 2026-12-04 per scelta di Jfs: i riferimenti di stile alle opere sono tornati nei prompt; MS-0312)
 
 *Rimedia*: audit §4.4. I prompt contengono riferimenti in chiaro a IP protette
 («visual style of Doctor Strange», «Lord of the Rings dwarven aesthetics»,
@@ -404,7 +404,7 @@ fuori dal repo), ha scelto «Riscriverli» invece di archiviare i prompt.
   «in the style of Alan Lee» è diventata la regola contraria, con il rimando
   ad ADR-0015 §5; in testata c'è il promemoria sull'etichetta di contenuto
   generato da IA per ciò che esce dal repo.
-- **Cancello.** `scripts/tests/test_prompt_media_senza_ip.py`, 6 prove, nella
+- **Cancello.** il test test_prompt_media_senza_ip.py (tolto il 4/12), 6 prove, nella
   suite pytest della CI: l'elenco chiuso e sensibile alle maiuscole non trova
   niente nella cartella, scatta sui casi veri e non sulle parole comuni
   («alien biology», il «warhammer» arma, «Avatar of Tiamat»), l'indice cita

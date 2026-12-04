@@ -1007,6 +1007,77 @@ class TestRami(Base):
         self.assertEqual([a["tipo"] for a in e["azioni"]], ["manca"])
 
 
+class TestBozzePerScelta(Base):
+    """ADR-0166, terzo aggiornamento: PR in bozza per scelta del DM e CI letta dal ramo."""
+
+    def giro(self, threads, prs, rami=None, cfg=None):
+        extra = ["--prs", str(self.scrivi("p.json", prs))]
+        if rami is not None:
+            extra += ["--git", str(self.scrivi("g.json", {"rami": rami}))]
+        if cfg is not None:
+            extra += ["--config", str(self.scrivi("cfg.json", cfg))]
+        codice, esito, err = self.lancia(threads, piano=None, ms=None, extra=extra)
+        self.assertNotIsInstance(esito, str, err)
+        return esito
+
+    def fermo(self, stato="review_ready"):
+        return [thread("c1", "Fermo", stato, session_id="cse_AAA", last_activity=MIN25)]
+
+    def test_default_contiene_le_tre_bozze_di_jfs(self):
+        self.assertEqual(sv.DEFAULT["bozze_per_scelta"], [424, 559, 601])
+
+    def test_bozza_per_scelta_non_riceve_il_via_e_finisce_nei_saltati(self):
+        e = self.giro(self.fermo(), [pr(601, "R-147: arco 07", sid="session_AAA")])
+        self.assertEqual([a for a in e["azioni"] if a["tipo"] == "via"], [])
+        self.assertTrue(any("bozze_per_scelta" in s["motivo"] for s in e["saltati"]))
+
+    def test_bozza_per_scelta_senza_thread_non_va_in_merge(self):
+        e = self.giro([thread("c9", "Altro", "working")], [pr(424, "R-051: serata", sid="session_ZZZ")])
+        self.assertEqual([a for a in e["azioni"] if a["tipo"] == "via"], [])
+
+    def test_bozza_per_scelta_ferma_si_riavvia_lo_stesso(self):
+        # il riavvia dei rami (working senza commit da 90 minuti) resta; il `via` con gesto riavvia no
+        t = [thread("cmsg_T", "T", "working", session_id="cse_X", last_activity="2026-12-03T11:00:00Z")]
+        p = [{"number": 601, "state": "draft", "title": "R-147: x", "session_id": "session_X", "ci_rollup_state": "PENDING"}]
+        e = self.giro(t, p, rami=[ramo(601, "2026-12-03T08:00:00Z")])
+        self.assertEqual([(a["tipo"], a.get("pr")) for a in e["azioni"]], [("riavvia", 601)])
+
+    def test_bozza_per_scelta_gia_su_main_si_chiude_lo_stesso(self):
+        t = [thread("cmsg_T", "T", "working", session_id="cse_X", last_activity="2026-12-03T11:00:00Z")]
+        p = [{"number": 559, "state": "draft", "title": "R-104: x", "session_id": "session_X", "ci_rollup_state": "SUCCESS"}]
+        e = self.giro(t, p, rami=[ramo(559, "2026-12-03T11:00:00Z", avanti=0, ci="SUCCESS")])
+        self.assertEqual([(a["tipo"], a.get("pr")) for a in e["azioni"]], [("chiudi", 559)])
+
+    def test_uscita_dalla_bozza_riporta_il_via(self):
+        e = self.giro(self.fermo(), [pr(601, "R-147: arco 07", stato="open", sid="session_AAA")])
+        via = [a for a in e["azioni"] if a["tipo"] == "via"]
+        self.assertEqual([(a["pr"], a["gesto"]) for a in via], [(601, "merge")])
+
+    def test_elenco_vuoto_in_config_riporta_il_via(self):
+        e = self.giro(self.fermo(), [pr(601, "R-147: arco 07", sid="session_AAA")], cfg={"bozze_per_scelta": []})
+        self.assertEqual([a["pr"] for a in e["azioni"] if a["tipo"] == "via"], [601])
+
+    def test_ci_del_ramo_vince_su_list_prs(self):
+        p = [pr(5, "R-120: x", ci="SUCCESS", sid="session_AAA")]
+        e = self.giro(self.fermo(), p, rami=[ramo(5, "2026-12-03T08:00:00Z", ci="FAILURE")])
+        via = [a for a in e["azioni"] if a["tipo"] == "via"]
+        self.assertFalse([a for a in via if a.get("gesto") == "merge"])
+        prove = [x for a in e["azioni"] for x in a.get("prove", [])]
+        self.assertIn("git: CI FAILURE (list_prs diceva SUCCESS): vale quella del ramo", prove)
+
+    def test_ci_del_ramo_verde_promuove_list_prs_vecchia(self):
+        p = [pr(5, "R-120: x", ci="PENDING", sid="session_AAA")]
+        e = self.giro(self.fermo(), p, rami=[ramo(5, "2026-12-03T08:00:00Z", ci="SUCCESS")])
+        via = [a for a in e["azioni"] if a["tipo"] == "via"]
+        self.assertEqual([(a["pr"], a["ci"], a["gesto"]) for a in via], [(5, "SUCCESS", "merge")])
+
+    def test_ramo_senza_ci_lascia_quella_di_list_prs(self):
+        p = [pr(5, "R-120: x", ci="SUCCESS", sid="session_AAA")]
+        e = self.giro(self.fermo(), p, rami=[ramo(5, "2026-12-03T08:00:00Z", ci="")])
+        via = [a for a in e["azioni"] if a["tipo"] == "via"]
+        self.assertEqual([(a["pr"], a["ci"]) for a in via], [(5, "SUCCESS")])
+
+
 class TestGiri(Base):
     def giro(self, giri, ora=ORA, threads=None, *altro):
         t = threads or [thread("cmsg_T", "Finito", "done", last_activity="2026-12-03T11:00:00Z")]
@@ -1048,6 +1119,23 @@ class TestGiri(Base):
         self.giro(giri)
         with contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(sv.main(["--giri", str(giri), "--eseguite", "via:#1"]), 2)
+
+    def test_una_pendente_si_segna_eseguita_e_il_check_torna_0(self):
+        giri = self.d / "giri.jsonl"
+        self.giro(giri)
+        self.giro(giri, "2026-12-03T12:20:00Z")
+        self.assertEqual(self.righe(giri)[-1]["pendenti"], ["risolvi:cmsg_T"])
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(sv.main(["--giri", str(giri), "--eseguite", "risolvi:cmsg_T", "--ora", "2026-12-03T12:21:00Z"]), 0)
+            self.assertEqual(sv.main(["--check-giri", str(giri), "--ora", "2026-12-03T12:25:00Z"]), 0)
+
+    def test_eseguite_fuori_da_trovate_e_pendenti_resta_rifiutata(self):
+        giri = self.d / "giri.jsonl"
+        self.giro(giri)
+        self.giro(giri, "2026-12-03T12:20:00Z")
+        with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(sv.main(["--giri", str(giri), "--eseguite", "risolvi:cmsg_T,via:#1"]), 2)
+        self.assertEqual(self.righe(giri)[-1]["tipo"], "giro")
 
     def test_oltre_40_minuti_fra_due_giri_e_allarme(self):
         giri = self.d / "giri.jsonl"

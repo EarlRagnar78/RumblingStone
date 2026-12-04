@@ -112,12 +112,14 @@ voci `MS-nnnn`): un altro progetto li cambia con id_nodo_regex, campo_thread, ca
 campo_urgenza, campo_ordine, prefisso_ms, campi_piano. Altre chiavi: soglia_settimana, soglia_cinque_ore,
 gradino_b_margine, gradino_c_cinque_ore, finestre_eta_max_min, stati_risolvibili, messaggio_ripresa,
 attesa_via_min (20), messaggio_via, attesa_commit_min (90), messaggio_commit, messaggio_inoltra,
-giri_max_min (40), margine_reset_s, registro (il registro delle finestre, se manca --registro). Il file di
+giri_max_min (40), bozze_per_scelta (PR in bozza per scelta: niente `via` finché restano bozze),
+margine_reset_s, registro (il registro delle finestre, se manca --registro). Il file di
 contatore_token.py va bene com'è.
 
 Ogni azione ha `chiave` (tipo:#pr o tipo:id). Con --scrivi-giro le chiavi delle azioni con un gesto
 (non manca, attendi, allarme, non_eseguita) vanno nel registro come `trovate`, e le `non_eseguita` del
-giro prima come `pendenti`; chi esegue un'azione la segna con --eseguite.
+giro prima come `pendenti`; chi esegue un'azione la segna con --eseguite, che accetta sia le
+trovate sia le pendenti dell'ultimo giro.
 
 Codici d'uscita: 0 nessuna azione, 1 almeno un'azione, 2 input illeggibile (o copia non verificabile).
 --check-giri: 0 registro vivo e senza pendenti, 1 vuoto, fermo da più di giri_max_min o con pendenti.
@@ -156,6 +158,7 @@ DEFAULT = {
                          "push del lavoro fatto, oppure dimmi che cosa ti blocca."),
     "messaggio_inoltra": "Jfs ha risposto alle tue card, ma da allora non sei ripartito. Le scelte:",
     "giri_max_min": 40,  # minuti oltre i quali il registro dei giri è fermo: allarme
+    "bozze_per_scelta": [424, 559, 601],  # PR in bozza per scelta del DM: nessun `via` finché restano bozze
     "tolleranza_testo_s": 300,  # testo e JSON dello stesso reset: il testo arriva all'ora o al minuto
     # i default di questo repo (RumblingStone): un altro progetto li cambia in --config
     "id_nodo_regex": r"R-\d+",
@@ -762,9 +765,13 @@ def azioni_via(a_thread: list[dict], prs: list[dict], piano: list[dict], con_pia
         num = p.get("number")
         etichetta = f"PR #{num}"
         ci = str(p.get("ci_rollup_state") or "").strip().upper() or "assente"
-        verde = ci == "SUCCESS"
         prove = [("git: " if p.get("da_git") else "list_prs: ") + f"#{num} {stato} {ci}"]
         ramo = git.get(num)
+        ci_git = str((ramo or {}).get("ci") or "").strip().upper()
+        if ci_git and ci_git != ci:  # la CI letta dal ramo vince su quella di list_prs, che può essere vecchia
+            prove.append(f"git: CI {ci_git} (list_prs diceva {ci}): vale quella del ramo")
+            ci = ci_git
+        verde = ci == "SUCCESS"
         m = re_nodo.search(str(p.get("title") or ""))
         nodo = m.group(0) if m else None
         del_piano = nodo is not None and (not con_piano or nodo in nodi_piano)
@@ -800,6 +807,9 @@ def azioni_via(a_thread: list[dict], prs: list[dict], piano: list[dict], con_pia
                                  f"(soglia {attesa_commit:.0f}): i messaggi non sono lavoro, riavvialo",
                                  prove, pr=num, url=p.get("url"), attesa_min=m_commit,
                                  consuma=consuma_gradino, messaggio=cfg["messaggio_commit"]))
+            continue
+        if stato == "draft" and num in {int(x) for x in cfg["bozze_per_scelta"]}:
+            saltati.append({"thread": etichetta, "motivo": "in bozza per scelta (bozze_per_scelta): non aspetta il via; `chiudi` e `riavvia` valgono lo stesso"})
             continue
         if t is not None and t["state"] == "blocked" and not t["resolved"]:
             m_blocco = m_commit if m_commit is not None else _minuti(t["ultima_attivita"], ora)
@@ -1150,9 +1160,11 @@ def cmd_eseguite(giri: Path, chiavi: str, ora: datetime) -> int:
     if ultimo is None:
         raise ErroreInput(f"nessun giro in {giri}: --eseguite segna le azioni dell'ultimo giro")
     elenco = [c.strip() for c in chiavi.split(",") if c.strip()]
-    ignote = [c for c in elenco if c not in ultimo["trovate"]]
+    ammesse = set(ultimo["trovate"]) | set(ultimo["pendenti"])  # una pendente del giro prima si chiude qui
+    ignote = [c for c in elenco if c not in ammesse]
     if ignote:
-        raise ErroreInput(f"chiavi non nell'ultimo giro ({ultimo['ora']}): {', '.join(ignote)}")
+        raise ErroreInput(f"chiavi non nell'ultimo giro ({ultimo['ora']}), né fra le trovate né fra le pendenti: "
+                          f"{', '.join(ignote)}")
     scrivi_riga(giri, {"tipo": "eseguite", "giro": ultimo["ora"], "ora": _iso(ora), "chiavi": elenco})
     print(f"segnate {len(elenco)} azioni eseguite del giro del {ultimo['ora']}")
     return 0
@@ -1163,7 +1175,7 @@ def cmd_check_giri(giri: Path, ora: datetime, cfg: dict) -> int:
     righe, problemi = leggi_giri(giri)
     for pr in problemi:
         print(f"{giri}: {pr}")
-    ultimo, _ = stato_giri(righe)
+    ultimo, eseguite = stato_giri(righe)
     if ultimo is None:
         print(f"{giri}: nessun giro registrato")
         return 1
@@ -1172,9 +1184,10 @@ def cmd_check_giri(giri: Path, ora: datetime, cfg: dict) -> int:
     if m > float(cfg["giri_max_min"]):
         print(f"{giri}: l'ultimo giro è del {ultimo['ora']}, {m} minuti fa (soglia {cfg['giri_max_min']})")
         esito = 1
-    if ultimo["pendenti"]:
+    aperte = [c for c in ultimo["pendenti"] if c not in eseguite]
+    if aperte:
         print(f"{giri}: il giro del {ultimo['ora']} ha trovato azioni del giro prima non eseguite: "
-              + ", ".join(ultimo["pendenti"]))
+              + ", ".join(aperte))
         esito = 1
     if problemi:
         esito = 1
@@ -1362,7 +1375,7 @@ Azioni e strumento che le esegue:
   riproponi  -> una card nuova all'utente con la stessa `domanda` (o il link alla card del thread)
   allarme    -> nessuno: dirlo all'utente; la sveglia è stata ferma
   non_eseguita -> eseguire l'azione indicata da `chiave`, o dire all'utente perché no
-Dopo ogni gesto: --giri FILE --eseguite CHIAVE,... (la `chiave` dell'azione).
+Dopo ogni gesto: --giri FILE --eseguite CHIAVE,... (la `chiave` dell'azione, trovata o pendente).
   via        -> (solo con --prs; list_prs con limit 100) gesto «merge»: il merge lo fa il coordinatore col suo
                 strumento, nell'ordine di `posizione`, uno alla volta (la prima è «prima in coda»), col
                 `messaggio` al thread se c'è; gesto «riavvia»: message_thread col `messaggio` (consuma se il

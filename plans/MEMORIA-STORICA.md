@@ -3534,3 +3534,18 @@ repo scritto con altre parole.
 - **Decisioni:** il registro della routine sta in `/mnt/project-files/consumi/giri.jsonl`; verso GitHub va solo la coda, come artefatto, mai un commit su main; il controllo orario fallisce chiuso (senza artefatto apre la issue).
 - **Questioni aperte:** permesso di `repository_dispatch` verificato con il token di questo thread (POST di prova, 204), non ancora dalla routine; card della chat di progetto non coperte da `inoltra`; routine ogni 20 minuti da creare dopo il merge, con `--installa` della sveglia.
 
+
+### MS-0309 · 2026-12-03 · R-054: DES di Thorik, base 14 → 12 con la Corona → 10 dopo il rito
+
+- **Data:** 2026-12-03
+- **PR:** —
+- **ADR:** ADR-0071
+- **Nodo:** R-054
+- **Temi:** thorik des corona smeraldo artefatti schede
+- **Origine:** Jfs, 3/12 22:39 UTC, scelta A sulla card «Quale DES ha Thorik dopo Corona e rito dello Smeraldo?».
+- **Testo:** le pagine Corona a due e tre gemme (giocatore e DM) dicevano «DES 10 di partenza, 8 con la Corona, 6 dopo il rito»; sulla carta del DM la base è 14 e `PG/schede/thorik.yaml` r.16 ha già base 14, attuale 10. Corrette le quattro righe in `02_Corona_2_Gemme*.html` e `03_Corona_3_Gemme*.html` («14 di partenza, 12 con la Corona, 10 dopo il rito»); i −4 al punteggio e i −2 al modificatore restano. In `00_SCHEDA-GIOCATORE-STATO-ATTUALE.md` r.153 il «10 → 8» citato da P1 resta come storia, con una nota sui numeri della carta.
+- **Verifica:** `test_versioni_artefatti.py` 5 passati; `validate_lingua` 0 refusi.
+- **Altre scelte di Jfs, 3/12 22:41-22:42 UTC:** Lythiel e due ranger a Rethmar con rituale completato e ringraziamento diretto, senza amicizia (`04_Collana_S3_Foresta_che_Cammina_DM.html`); divinazione di Saraah la mattina dopo l'arrivo, Giorno 23 con Tempestas e 26 a piedi (già nella pagina 03).
+- **Scorciatoia di Tempestas (22:46 UTC, seconda card):** Hella più tre compagni, come HOOKS-Hella-SacredForest r.106 e `01_Collana_Radicata_DM.html`; `Bestiario/png/Tempestas/Tempestas.md` r.85 dice «fino a 4 alleati» come limite dell'incantesimo: resta come tetto tecnico, non come offerta.
+- **Questioni aperte:** la +4 CAR resta su card; `_ARCHIVIO/pagine-v1-2026-09-25/02_Corona_2_Gemme_DM.html` dice ancora 10 di partenza, non toccato (archivio).
+- **Trovato nel repo:** `PG/schede/thorik.yaml` r.13-16 · `plans/esperimenti/p16-inferred-2026-11-04/SCHEDE-PG-CARTA.md`

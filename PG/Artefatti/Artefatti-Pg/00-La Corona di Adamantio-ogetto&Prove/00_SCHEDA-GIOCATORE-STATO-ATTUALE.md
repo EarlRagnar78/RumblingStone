@@ -150,7 +150,7 @@ nell'audit del 2026-09-25: questa nota era rimasta alla stesura v1.)*
 **3-quater. Il −2 DES «di quando l'ha indossata» esiste, e s'era perso.**
 `PortaleForgia-P1-REVISED-Corretta.md` — il beat in cui Thorik prende la Corona
 dal trono — elenca fra le **Limitazioni**: *«−2 Destrezza (peso e restrizione
-movimenti testa)»*, e sotto scrive perfino il ricalcolo: **DES 10 → 8**,
+movimenti testa)»*, e sotto scrive perfino il ricalcolo: **DES 10 → 8** (numeri di quella stesura; sulla carta del DM, scelta di Jfs del 3/12, Thorik ha base 14, 12 con la Corona e 10 dopo il rito dello Smeraldo),
 **CA 22 → 21**, **CAR 8 → 12**. Quel blocco **non è mai stato riportato** in
 nessuna delle schede successive (né qui, né nella `02_Corona_2_Gemme*.html`, né
 nella matrice delle versioni), che elencano solo i bonus. Reintegrato nella

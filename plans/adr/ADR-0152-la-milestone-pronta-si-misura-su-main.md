@@ -111,8 +111,8 @@ quando una milestone è pronta, perché niente sa che lo è.
   criterio che li chiede diventa uno script a parte.
 - **I criteri `dm` con `misura_mancante` sono misure da costruire**, e finché
   mancano bloccano la milestone in attesa di una conferma scritta nel
-  registro: il controllo del numero di ADR del README in `validate_docs`, un
-  `--check` con soglia in `misura_plugin_regole.py`, il test di
+  registro: il controllo del numero di ADR del README in `validate_docs`, il
+  test di
   `render_map_svg` senza `--strict`, il campo «del tavolo» nelle decisioni.
   Il criterio «documentazione completa» potrà usare
   `python3 scripts/documentazione_allineata.py --debito --json` del thread
@@ -132,3 +132,22 @@ quando una milestone è pronta, perché niente sa che lo è.
 hook; dopo 14 giorni il rilevatore ha dato un «pronta» falso; una milestone
 nuova si apre su GitHub senza la sua voce nel registro; ADR-0153 porta su main
 la misura della documentazione, che sostituisce `fatto-guide`.
+
+### Addendum 2026-12-05: il `--check` di `misura_plugin_regole.py` esiste
+
+R-032 ha costruito la misura che il criterio `misura-plugin-100` aspettava.
+`misura_plugin_regole.py --check [--soglia N]` esce 1 sotto N% (100 di
+default), con il conto esatto e non arrotondato, e anche quando le fonti SRD e
+PRD non sono in cache. Il criterio passa da `dm` a `comando` e oggi è vero:
+791 righe giuste su 791 per il 3.5, 217 su 217 per PF1e. Prima il «100%» era
+790 su 791 arrotondato, con la riga dell'umanoide in elenco e nessun cancello.
+
+Tre voci sono scelte scritte e non errori: il tiro salvezza buono
+dell'umanoide, «seguire tracce» come talento Track, «utilizzare congegni
+magici» come alias di Utilizzare Oggetti Magici. Stanno in `SCELTE_DICHIARATE`
+con il motivo e la misura le elenca ancora. In `ci.yml` il passo è non
+bloccante, nel job `riscontro-srd` (canale testing). Il criterio, per misurarsi,
+vuole la cache: `python3 scripts/riscontro_srd.py scarica` prima del comando.
+Resta aperto un doppione nei dati del 3.5: «utilizzare congegni magici» e
+«utilizzare oggetti magici» sono entrambe in
+`sistemi/dnd35/dati/abilita.toml`.

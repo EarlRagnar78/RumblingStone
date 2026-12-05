@@ -25,7 +25,7 @@
 | i nomi dei talenti sono quelli ufficiali | `python3 scripts/lessico_regole.py controlla --tutto --check` | 0110 | bloccante |
 | un master dice quello che dice l'SRD | `python3 scripts/riscontro_srd.py riscontra FILE.yaml` | 0103 | rapporto |
 | la lingua non ha refusi, *ad* e *ed* compresi | `python3 scripts/validate_lingua.py` | 0079, 0120 | bloccante |
-| le tabelle di un plugin sono complete e giuste | `python3 plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py` | 0121 | no, in prova |
+| le tabelle di un plugin sono complete e giuste | `python3 plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py --check` | 0121, 0152 | non bloccante (testing) |
 | una creatura nuova nasce in regola | `python3 scripts/genera_creatura.py --gs 5 --sistema pf1e` | 0112, 0121 | no |
 
 Quasi tutti si lanciano dalla radice del repo. Quelli che confrontano con
@@ -363,20 +363,24 @@ cartella che non sia quella del repo, se non vuoi generare file.
 
 ```bash
 python3 plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py --md /tmp/mpr.md
+python3 plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py --check
 python3 plans/esperimenti/regole-complete-2026-11-10/misura_regole_complete.py --md /tmp/mrc.md
 ```
 
 | Misura | Tempo | dnd35 | pf1e |
 |---|---|---|---|
-| `misura_plugin_regole`: classi, armature, abilità, incantesimi al giorno, tipi, soglie PE | 29 s | 791/791 coperte, 790 giuste | 217/217 coperte, 217 giuste |
+| `misura_plugin_regole`: classi, armature, abilità, incantesimi al giorno, tipi, soglie PE | 29 s | 791/791 coperte, 791 giuste | 217/217 coperte, 217 giuste |
 | `misura_regole_complete`: tesoro, PE, talenti dei PNG, nomi italiani di talenti, condizioni, incantesimi | 35 s | 243/243 coperte, 243 giuste | 1882/1882 coperte, 1881 giuste, 1 non verificabile |
 
 Le colonne sono Fonte, Coperte, Giuste, Sbagliate, Non verificabili e Campi
 assenti. Sulla riga rossa si legge il nome della tabella e la voce che non
-torna. L'unica sbagliata di `misura_plugin_regole` è il tiro salvezza buono
-dell'umanoide (`humanoid · ts_buoni: plugin ['temp'] ≠ fonte [] (Varies (any
-one))`): nell'SRD è «uno a scelta», il plugin ne scrive uno, e ADR-0121 la
-tiene come scelta da scrivere. L'unica non verificabile della seconda è il
+torna. `--check` esce 1 sotto il 100% (`--soglia N` cambia il limite) e se le fonti
+non sono in cache. Tre voci non contano come sbagliate e restano elencate, con
+il motivo, in `SCELTE_DICHIARATE`: il tiro salvezza buono dell'umanoide
+(nell'SRD è «uno a scelta», il plugin ne scrive uno), «seguire tracce» (il
+talento Track) e «utilizzare congegni magici» (alias di Utilizzare Oggetti
+Magici). Prima di `--check` la riga dell'umanoide era l'unica sbagliata e il
+conto arrotondava a 100%. L'unica non verificabile della seconda è il
 nome italiano dell'incantesimo APG *tamburi tonanti*, assente dal PRD in cache.
 
 Se una riga diventa sbagliata dopo una modifica al plugin, non si ritocca la

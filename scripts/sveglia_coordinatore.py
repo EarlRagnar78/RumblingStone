@@ -7,11 +7,11 @@ consumano quando la quota è alta non si fermano. Questo script legge lo stato
 (l'elenco dei thread, le istantanee delle sessioni, il piano, la memoria storica,
 la coda, il registro delle finestre) e stampa una lista di azioni. Non chiama
 nessuno strumento: le azioni (`risolvi`, `riprendi`, `programma`, `pausa`,
-`emergenza`, `via`) le esegue chi lo lancia, con i suoi strumenti. Non conosce nessun
+`emergenza`, `via`, `prosegui`, `sbloccato`, `fermo_da`) le esegue chi lo lancia, con i suoi strumenti. Non conosce nessun
 progetto: percorsi e regole arrivano da argomenti o da un JSON di configurazione.
 
 Uso:
-  python3 sveglia_coordinatore.py --threads FILE [--sessioni FILE...] [--piano FILE]
+  python3 sveglia_coordinatore.py --threads FILE... [--sessioni FILE...] [--piano FILE]
         [--memoria-storica FILE] [--coda DIR] [--registro FILE] [--urgenti ID_O_TITOLO,...]
         [--non-urgenti ID_O_TITOLO,...] [--prs FILE] [--git FILE] [--letture FILE_O_DIR...]
         [--stato-compito FILE] [--giri FILE [--scrivi-giro]] [--config FILE] [--ora ISO] [--json]
@@ -22,10 +22,11 @@ Uso:
   python3 sveglia_coordinatore.py --check-copia FILE  # esce 1 se la copia è vecchia
 
 Ingressi (tutti accettano JSON puro, JSONL o testo con JSON dentro):
-  --threads FILE      l'elenco dei thread: lista, o {threads: [...]}; ogni thread ha id,
+  --threads FILE...   l'elenco dei thread: lista, o {threads: [...]}; ogni thread ha id,
                       title, state (working, blocked, review_ready, done, failed, stopped)
                       e l'ultima attività. Facoltativi: session_id, last_error, status_detail,
-                      rate_limit_info, resolved.
+                      rate_limit_info, resolved. Più file si uniscono per id: vince l'ultima
+                      attività più recente, a pari attività il file dato dopo.
   --prs FILE          le PR (list_prs): lista o {pull_requests: [...]}; ogni PR ha number, title, state
                       (draft, open, merged, closed, anche maiuscolo), url e, facoltativi, ci_rollup_state
                       (SUCCESS, PENDING, FAILURE, ERROR) e session_id. Si abbinano al thread sul suffisso
@@ -33,7 +34,9 @@ Ingressi (tutti accettano JSON puro, JSONL o testo con JSON dentro):
   --git FILE          i rami delle PR letti con gh api: {rami: [{pr, head_ref, draft, ci, ultimo_commit,
                       avanti_di, indietro_di, title?, url?, session_id?}]}. Una PR che c'è solo qui (list_prs
                       troncato) entra lo stesso: il session_id viene da una PR di list_prs con lo stesso ramo.
-  --letture FILE...   read_thread di un thread ({thread_id, messages}), file o cartelle di .json: per le card.
+  --letture FILE...   read_thread di un thread ({thread_id, messages}), file o cartelle di .json: per le card,
+                      per il lavoro dichiarato («Resta:», «Stato:»), per la PR attesa e per la riga «Nodo:».
+                      Date le letture, un thread risolvibile senza la sua dà `manca`, non `risolvi`.
   --stato-compito FILE il registro di stato_compito.py (JSONL: ora, sessione, evento stato|eluso|...):
                       per l'azione `stato` (R-160). Un file che non c'è è un registro vuoto.
   --giri FILE         il registro dei giri (JSONL): righe {tipo: giro, ora, trovate, pendenti} e
@@ -98,6 +101,23 @@ Azioni (testo e --json), ognuna con tipo, thread, motivo e prove:
              fra le azioni trovate del giro.
   allarme    (con --giri) l'ultimo giro è più vecchio di `giri_max_min` (40) minuti.
   non_eseguita (con --giri) un'azione dell'ultimo giro che nessuno ha segnato con --eseguite.
+  prosegui   (R-140) un thread done/review_ready senza card aperte e senza PR aperta che ha dichiarato
+             lavoro che resta: nell'ultimo messaggio di testo una riga «Resta:» non vuota (niente, nessuno,
+             nulla contano vuoti) o una riga «Stato:» che dice che prosegue, resta, manca, è in corso; oppure
+             l'ultimo evento «stato» della sua sessione in --stato-compito ha `resta` non vuoto. Vince su
+             `risolvi`: un thread con lavoro dichiarato non si chiude. Solo se fermo da più di
+             `attesa_via_min`. Una card senza risposta: il thread va in `saltati`, mai `risolvi`.
+  sbloccato  (R-140) un thread done/review_ready che non si può risolvere, o blocked senza card aperte, e
+             fermo da più di `attesa_via_min`, quando quello che aspettava è arrivato: negli ultimi tre
+             messaggi di testo aspetta una PR #N che è unita (citata da una voce di memoria storica o merged
+             in --prs), oppure il suo nodo è aperto e tutte le sue Dip sono [x]. `messaggio_sbloccato`.
+  riprendi   (R-070) anche un failed/stopped senza limite d'uso riconoscibile, fermo da più di
+             `ripresa_senza_limite_ore` (2): `perche` = senza_limite, `r070` = true,
+             `messaggio_ripresa_senza_limite`. Più giovane: in `saltati`.
+  fermo_da   (R-070) un thread non risolto e non working, fermo da più di `fermo_da_ore` (24), che non ha
+             nessuna azione con un gesto: `eta_ore`, `nodi`, `fonte_nodo`, `aspetta`. È un gesto.
+             Il nodo di un thread viene dal campo Thread del piano, poi da una riga «Nodo: R-xxx» nei suoi
+             messaggi (--letture), poi dall'id di nodo nel titolo di una PR abbinata per sessione.
   manca      una prova o un dato non c'è o non torna (reset di testo e JSON discordi, reset senza fuso,
              titolo di sessione ambiguo, reset della finestra assente): nessun gesto.
 Il reset di un thread fermo viene dalla finestra che limita: una con status ≠ allowed, poi rateLimitType,
@@ -122,7 +142,9 @@ voci `MS-nnnn`): un altro progetto li cambia con id_nodo_regex, campo_thread, ca
 campo_urgenza, campo_ordine, prefisso_ms, campi_piano. Altre chiavi: soglia_settimana, soglia_cinque_ore,
 gradino_b_margine, gradino_c_cinque_ore, finestre_eta_max_min, stati_risolvibili, messaggio_ripresa,
 attesa_via_min (20), messaggio_via, attesa_commit_min (90), messaggio_commit, messaggio_inoltra,
-giri_max_min (40), stato_max_min (120), messaggio_stato, eluso_ore (24), messaggio_eluso, bozze_per_scelta (PR in bozza per scelta: niente `via` finché restano bozze),
+giri_max_min (40), stato_max_min (120), messaggio_stato, eluso_ore (24), messaggio_eluso,
+ripresa_senza_limite_ore (2), messaggio_ripresa_senza_limite, messaggio_prosegui, messaggio_sbloccato,
+fermo_da_ore (24), bozze_per_scelta (PR in bozza per scelta: niente `via` finché restano bozze),
 margine_reset_s, registro (il registro delle finestre, se manca --registro). Il file di
 contatore_token.py va bene com'è.
 
@@ -178,6 +200,15 @@ DEFAULT = {
                         "finché non lo saneremo con `stato_compito.py sana ID --motivo ...`. Dichiara ora il tuo Stato."),
     "bozze_per_scelta": [424, 559, 601],  # PR in bozza per scelta del DM: nessun `via` finché restano bozze
     "tolleranza_testo_s": 300,  # testo e JSON dello stesso reset: il testo arriva all'ora o al minuto
+    # i thread fermi di qualunque età (R-140, R-070): nessuno resta ad aspettare in eterno
+    "ripresa_senza_limite_ore": 2,  # ore oltre le quali un failed/stopped senza limite d'uso riceve `riprendi`
+    "messaggio_ripresa_senza_limite": ("Il tuo thread è fermo da ore e non per un limite d'uso: riprendi da dove ti "
+                                       "eri fermato, senza rifare i passi già fatti; se ti blocca qualcosa, dimmi che cosa."),
+    "messaggio_prosegui": ("Hai dichiarato lavoro che resta, ma il thread è fermo: prosegui con quello che hai "
+                           "scritto in «Resta», oppure dimmi che cosa ti blocca."),
+    "messaggio_sbloccato": ("Quello che aspettavi è arrivato: riprendi il lavoro da dove ti eri fermato, senza "
+                            "rifare i passi già fatti."),
+    "fermo_da_ore": 24,  # ore oltre le quali un thread fermo senza nessun gesto diventa `fermo_da`
     # i default di questo repo (RumblingStone): un altro progetto li cambia in --config
     "id_nodo_regex": r"R-\d+",
     "campo_thread": "Thread",
@@ -308,10 +339,14 @@ def _dict_thread(v, fuori: list) -> None:
                     _dict_thread(v[chiave], fuori)
 
 
-def leggi_thread(testo: str) -> list[dict]:
+def leggi_thread(testo: str, vuoto_ok: bool = False) -> list[dict]:
+    """I thread di un elenco. Con `vuoto_ok` un elenco senza thread dà [] (una delle istantanee da unire può
+    essere vuota): il controllo «almeno un thread» lo fa allora chi unisce."""
     grezzi: list[dict] = []
     for v in estrai_json(testo):
         _dict_thread(v, grezzi)
+    if not grezzi and vuoto_ok:
+        return []
     if not grezzi:
         raise ErroreInput("nessun thread riconoscibile (servono i campi state e title o id)")
     thread = []
@@ -408,6 +443,20 @@ def suffisso_sessione(sid) -> str | None:
         return None
     s = str(sid).strip()
     return s.split("_", 1)[1] if "_" in s else s
+
+
+def della_sessione(v: dict, sid) -> bool:
+    """Una voce del registro stato-compito appartiene al thread di session_id ``sid``?
+
+    Il registro scrive in «sessione» l'uuid locale di Claude Code e in «sessione_remota» il cse_ della
+    sessione remota; la lista dei thread porta il cse_ (o session_). Si abbina sull'uguaglianza esatta
+    o sul suffisso comune, come per le PR."""
+    if not sid:
+        return False
+    if v.get("sessione") == sid:
+        return True
+    suf = suffisso_sessione(sid)
+    return any(suffisso_sessione(v.get(k)) == suf for k in ("sessione_remota", "sessione") if v.get(k))
 
 
 def leggi_sessioni(testi: list[str]) -> list[dict]:
@@ -961,15 +1010,235 @@ def azioni_carte(a_thread: list[dict], letture: dict[str, list[dict]], ora: date
     return azioni, saltati
 
 
+# ---------------------------------------------------------------- i thread fermi (R-140, R-070)
+
+RE_RESTA = re.compile(r"^\s*(?:[-*]\s*)?\**\s*(Resta|Stato|In lavorazione)[ \t]*\**[ \t]*:[ \t]*\**[ \t]*(.*)$", re.I | re.M)
+RE_VUOTO = re.compile(r"^\W*(niente|nessuno|nessuna|nulla|nothing|none|-|—)?\W*$", re.I)
+RE_PENDENTE = re.compile(r"prosegu|resta|manca|da fare|in corso|in lavorazione|continu|prossim", re.I)
+RE_ATTESA_PR = re.compile(r"(?:aspett|attend|attes|dopo (?:il merge|l'unione) d)\w*[^.\n]{0,60}?#(\d+)", re.I)
+RE_IMPEGNO = re.compile(r"\b(?:continuo a|ti scrivo|ti mando|ti aggiorno|riprendo|torno a|controllo ogni)\b", re.I)
+RE_NODO_RIGA = re.compile(r"^\s*Nodo:\s*(\S+)\s*$", re.M)
+
+
+MANCA_LETTURA = ("la read_thread del thread (--letture): senza, il lavoro che dichiara di avere ancora "
+                 "non si vede e il thread non si chiude")
+
+
+def unisci_thread(liste: list[list[dict]]) -> list[dict]:
+    """Più elenchi di thread (istantanee diverse) in uno: per id vince l'ultima attività più recente, a pari
+    attività l'elenco dato dopo. Così un thread fermo da giorni resta visibile anche se `list_threads since`
+    non lo restituisce più."""
+    per_id: dict = {}
+    senza_id: list[dict] = []
+    for lista in liste:
+        for t in lista:
+            if t["id"] is None:
+                senza_id.append(t)
+                continue
+            prima = per_id.get(t["id"])
+            if prima is None:
+                per_id[t["id"]] = t
+                continue
+            nuova, vecchia = _ora_o_none(t["ultima_attivita"]), _ora_o_none(prima["ultima_attivita"])
+            if nuova is None:
+                piu_nuovo = vecchia is None  # un'ora illeggibile non scalza una leggibile
+            else:
+                piu_nuovo = vecchia is None or nuova >= vecchia
+            if piu_nuovo:
+                per_id[t["id"]] = t
+    return list(per_id.values()) + senza_id
+
+
+def _ora_o_none(v) -> datetime | None:
+    if v in (None, ""):
+        return None
+    try:
+        return _ora(str(v))
+    except ErroreInput:
+        return None
+
+
+def _testi_agente(messaggi: list[dict], ora: datetime) -> list[tuple[datetime, str]]:
+    """I messaggi di testo del thread (non le chiamate di strumento), dal più recente."""
+    fuori = []
+    for m in messaggi or []:
+        b = m.get("body")
+        if not isinstance(b, str) or not b.strip() or _corpo_messaggio(m):
+            continue
+        if m.get("author") not in (None, "agent", "assistant"):
+            continue
+        try:
+            quando = _ora(str(m["created_at"]))
+        except (ErroreInput, KeyError):
+            continue
+        if quando <= ora:
+            fuori.append((quando, b))
+    return sorted(fuori, key=lambda x: x[0], reverse=True)
+
+
+def card_aperte(messaggi: list[dict]) -> list[str]:
+    """Le card (ask_decision) del thread a cui nessuno ha risposto (decide)."""
+    domande, decise = [], set()
+    for m in messaggi or []:
+        c = _corpo_messaggio(m)
+        if c.get("tool") == "ask_decision":
+            domande.append(m.get("id"))
+        elif c.get("tool") == "decide":
+            decise.add(c.get("decision_id"))
+    return [d for d in domande if d not in decise]
+
+
+def lavoro_dichiarato(t: dict, messaggi: list[dict], voci_stato: list[dict], ora: datetime) -> str | None:
+    """La prova che il thread ha dichiarato lavoro che resta, o None. Dall'ultimo messaggio di testo: una riga
+    «In lavorazione:» o «Resta:» non vuota (una «Resta:» vuota chiude, senza guardare il registro), una riga «Stato:» che dice che si prosegue o, senza nessuna delle due, un impegno detto
+    («continuo a…», «ti scrivo…», RE_IMPEGNO); poi dall'ultimo evento «stato» della sua
+    sessione nel registro stato-compito, se ha `resta` non vuoto."""
+    testi = _testi_agente(messaggi, ora)
+    if testi:
+        quando, testo = testi[0]
+        righe = {k.lower(): v.strip() for k, v in RE_RESTA.findall(testo)}
+        lav = righe.get("in lavorazione", "")
+        if lav and not RE_VUOTO.match(lav):
+            return f"read_thread del {_iso(quando)}: «In lavorazione: {lav[:80]}»"
+        if "resta" in righe:
+            if not RE_VUOTO.match(righe["resta"]):
+                return f"read_thread del {_iso(quando)}: «Resta: {righe['resta'][:80]}»"
+            return None  # «Resta:» vuoto nel messaggio più recente: vale più del registro, che è più vecchio
+        elif "stato" in righe and RE_PENDENTE.search(righe["stato"]):
+            return f"read_thread del {_iso(quando)}: «Stato: {righe['stato'][:80]}»"
+        elif not righe and (m := RE_IMPEGNO.search(testo)):
+            # nessuna riga Resta/Stato, ma un impegno detto («continuo a controllare», «ti scrivo appena…»)
+            return f"read_thread del {_iso(quando)}: impegno «{testo[max(0, m.start() - 20):m.end() + 60].strip()}»"
+    sid = t.get("session_id")
+    if sid:
+        sue = sorted((v for v in voci_stato if della_sessione(v, sid) and v.get("evento") == "stato"),
+                     key=lambda v: v["_ora"])
+        if sue:
+            resta = sue[-1].get("resta")
+            testo = " ".join(map(str, resta)) if isinstance(resta, list) else str(resta or "")
+            if testo.strip() and not RE_VUOTO.match(testo):
+                return f"registro stato-compito del {_iso(sue[-1]['_ora'])}: resta «{testo[:80]}»"
+    return None
+
+
+def pr_unite(ms: list[dict], prs: list[dict] | None) -> set[int]:
+    """Le PR unite che si possono provare: citate da una voce di memoria storica (che sta su main) o merged in
+    list_prs."""
+    unite = {n for v in ms for n in v["prs"]}
+    for p in prs or []:
+        if str(p.get("state") or "").strip().lower() == "merged" and str(p.get("number") or "").isdigit():
+            unite.add(int(p["number"]))
+    return unite
+
+
+def pr_attese(messaggi: list[dict], ora: datetime) -> list[int]:
+    """Le PR che gli ultimi tre messaggi di testo del thread dicono di aspettare («aspetta la #673»): un
+    messaggio più recente che non ripete l'attesa non la cancella."""
+    viste: list[int] = []
+    for _, testo in _testi_agente(messaggi, ora)[:3]:
+        for n in RE_ATTESA_PR.findall(testo):
+            if int(n) not in viste:
+                viste.append(int(n))
+    return viste
+
+
+def sblocco(t: dict, nodi: list[dict], per_id_nodo: dict, messaggi: list[dict], unite: set[int],
+            ora: datetime) -> str | None:
+    """La prova che quello che il thread aspettava è arrivato, o None: una PR che dice di aspettare (negli
+    ultimi tre messaggi di testo) è unita, oppure il suo nodo è aperto e tutte le sue Dip sono [x]. Le Dip
+    valgono solo con un nodo solo (con più nodi non si sa quale riprendere) e solo se il thread non aspetta
+    anche una PR non ancora unita."""
+    attese_non_unite = False
+    for quando, testo in _testi_agente(messaggi, ora)[:3]:
+        for n in RE_ATTESA_PR.findall(testo):
+            if int(n) in unite:
+                return f"read_thread del {_iso(quando)}: aspettava la PR #{n}, che è unita"
+            attese_non_unite = True
+    if attese_non_unite or len(nodi) != 1:
+        return None
+    for nodo in nodi:
+        dip = re.findall(r"R-\d+", nodo["campi"].get("Dip", ""))
+        if nodo["stato"] != "x" and dip and all(per_id_nodo.get(d, {}).get("stato") == "x" for d in dip):
+            return f"nodo {nodo['id']} aperto con tutte le Dip chiuse ({', '.join(dip)})"
+    return None
+
+
+def nodi_del_thread(t: dict, per_thread: dict, per_id_nodo: dict, messaggi: list[dict],
+                    prs: list[dict] | None, cfg: dict) -> tuple[list[dict], str | None]:
+    """(nodi, fonte): dal campo Thread del piano; poi da una riga «Nodo: R-xxx» nei messaggi del thread; poi
+    dall'id di nodo nel titolo di una PR abbinata per suffisso di sessione."""
+    nodi = per_thread.get(slug(t["title"]), [])
+    if nodi:
+        return nodi, f"campo {cfg['campo_thread']} del piano"
+    def _quando(m: dict) -> str:
+        return str(m.get("created_at") or "")
+    for m in sorted(messaggi or [], key=_quando, reverse=True):  # la riga «Nodo:» più recente vince
+        b = m.get("body")
+        testo = b if isinstance(b, str) else ""
+        trovati = [nid for nid in RE_NODO_RIGA.findall(testo) if nid in per_id_nodo]
+        if trovati:
+            return [per_id_nodo[trovati[-1]]], "riga «Nodo:» nei messaggi del thread"
+    suf = suffisso_sessione(t.get("session_id"))
+    if suf:
+        for p in prs or []:
+            if suffisso_sessione(p.get("session_id")) == suf:
+                for nid in re.findall(r"\b" + cfg["id_nodo_regex"] + r"\b", str(p.get("title") or "")):
+                    if nid in per_id_nodo:
+                        return [per_id_nodo[nid]], f"titolo della PR #{p.get('number')}"
+    return [], None
+
+
+def _eta_ore(t: dict, ora: datetime) -> float | None:
+    m = _minuti(t.get("ultima_attivita"), ora)
+    return None if m is None else round(m / 60, 1)
+
+
+def azioni_fermi(a_thread: list[dict], azioni: list[dict], ora: datetime, cfg: dict) -> tuple[list[dict], list[dict]]:
+    """(azioni `fermo_da`, censimento `fermi`). Ogni thread non risolto e non working: età, nodo, fonte del nodo
+    e azione che lo muove. Uno fermo da più di `fermo_da_ore` senza nessun gesto riceve `fermo_da`, che è un
+    gesto: dirlo a una persona e collegarlo a un nodo. Nessun thread resta in attesa senza che lo si dica."""
+    gesti: dict = {}
+    for az in azioni:
+        tid = az.get("thread_id") if az["tipo"] == "via" else (az.get("thread") or {}).get("id")
+        if tid is not None:
+            gesti.setdefault(tid, []).append(az["tipo"])
+    nuove, fermi = [], []
+    for t in a_thread:
+        if t.get("resolved") or t["state"] == "working":
+            continue
+        eta = _eta_ore(t, ora)
+        sue = gesti.get(t["id"], [])
+        mosse = [g for g in sue if g not in NON_GESTI]
+        nodi = [n["id"] for n in t.get("_nodi", [])]
+        voce = {"id": t["id"], "title": t["title"], "state": t["state"], "eta_ore": eta, "nodi": nodi,
+                "fonte_nodo": t.get("_fonte_nodo"), "azioni": list(sue)}
+        fermi.append(voce)
+        if not mosse and eta is not None and eta >= float(cfg["fermo_da_ore"]):
+            voce["azioni"].append("fermo_da")
+            nuove.append(_azione("fermo_da", t, f"{t['state']} da {eta} ore senza nessun gesto che lo muova: dillo "
+                                 "a una persona e collegalo a un nodo (R-070)",
+                                 [f"ultima attività {t['ultima_attivita']}"] + ([f"azioni: {', '.join(sue)}"] if sue else []),
+                                 eta_ore=eta, nodi=nodi, fonte_nodo=t.get("_fonte_nodo"),
+                                 aspetta="una persona" if t["state"] == "blocked" else "un gesto o una prova"))
+    return nuove, fermi
+
+
 def calcola(a_thread: list[dict], sessioni: list[dict], piano: list[dict], ms: list[dict], coda: set[str],
             gradino: dict | None, urgenti: set[str], non_urgenti: set[str], cfg: dict, ora: datetime,
             con_piano: bool, prs: list[dict] | None = None, troncato: bool = False,
-            git: dict[int, dict] | None = None, letture: dict[str, list[dict]] | None = None) -> tuple[list[dict], list[dict]]:
+            git: dict[int, dict] | None = None, letture: dict[str, list[dict]] | None = None,
+            voci_stato: list[dict] | None = None) -> tuple[list[dict], list[dict]]:
     prs_tutte = prs_con_git(prs, git or {}) if prs is not None else None
     per_thread: dict[str, list[dict]] = {}
     for p in piano:
         if p["campi"].get(cfg["campo_thread"]):
             per_thread.setdefault(slug(p["campi"][cfg["campo_thread"]]), []).append(p)
+    per_id_nodo = {p["id"]: p for p in piano}
+    letture_date = letture is not None
+    letture = letture or {}
+    voci_stato = voci_stato or []
+    unite = pr_unite(ms, prs_tutte)
+    attesa = float(cfg["attesa_via_min"])
 
     def urgente(t: dict, nodi: list[dict]) -> tuple[bool, str]:
         chiavi = {slug(t["title"]), slug(str(t["id"]))}
@@ -996,22 +1265,58 @@ def calcola(a_thread: list[dict], sessioni: list[dict], piano: list[dict], ms: l
               if str(p.get("state") or "").strip().lower() in ("draft", "open") and suffisso_sessione(p.get("session_id"))}
     da_limite: set = set()
     for t in a_thread:
-        nodi = per_thread.get(slug(t["title"]), [])
+        messaggi = letture.get(t["id"], [])
+        nodi, fonte_nodo = nodi_del_thread(t, per_thread, per_id_nodo, messaggi, prs_tutte, cfg)
+        t["_nodi"], t["_fonte_nodo"] = nodi, fonte_nodo
+        prova_nodo = [f"nodo da {fonte_nodo}"] if fonte_nodo and not fonte_nodo.startswith("campo ") else []
+        fermo_min = _minuti(t["ultima_attivita"], ora)
+        quieto = fermo_min is None or fermo_min > attesa
         if t["resolved"]:
             saltati.append({"thread": t["title"], "motivo": "già risolto"})
         elif t["state"] in cfg["stati_risolvibili"]:
             pr_aperta = aperte.get(suffisso_sessione(t.get("session_id")))
             visibili = {suffisso_sessione(p.get("session_id")) for p in (prs_tutte or [])}
+            aperte_card = card_aperte(messaggi)
             if prs is not None and troncato and pr_aperta is None and suffisso_sessione(t.get("session_id")) not in visibili:
                 azioni.append(_azione("manca", t, "list_prs è troncato: la PR del thread potrebbe essere aperta",
                                       [], mancano=[MANCA_PR_NON_VISIBILE]))
             elif pr_aperta is not None:
                 saltati.append({"thread": t["title"], "motivo": f"PR #{pr_aperta.get('number')} ancora aperta: "
                                 "non si chiude il thread (vedi `via`)"})
+            elif aperte_card:
+                saltati.append({"thread": t["title"], "motivo": f"card senza risposta ({', '.join(map(str, aperte_card))}): "
+                                "non si chiude (vedi `riproponi`)"})
+            elif attese_aperte := [n for n in pr_attese(messaggi, ora) if n not in unite]:
+                saltati.append({"thread": t["title"], "motivo": "aspetta la PR " + ", ".join(f"#{n}" for n in attese_aperte)
+                                + ", non ancora unita: non si chiude"})
+            elif (resta := lavoro_dichiarato(t, messaggi, voci_stato, ora)) is not None:
+                if quieto:
+                    azioni.append(_azione("prosegui", t, "ha dichiarato lavoro che resta: non si chiude, si fa proseguire",
+                                          [resta] + prova_nodo, messaggio=cfg["messaggio_prosegui"]))
+                else:
+                    saltati.append({"thread": t["title"], "motivo": f"lavoro dichiarato, fermo da {fermo_min} minuti: ha ancora tempo"})
+            elif letture_date and t["id"] not in letture:
+                azioni.append(_azione("manca", t, "letture date, ma non quella di questo thread", [],
+                                      mancano=[MANCA_LETTURA]))
             else:
-                azioni.append(azione_risolvi(t, nodi, ms, coda, con_piano, cfg))
+                r = azione_risolvi(t, nodi, ms, coda, con_piano, cfg)
+                sb = sblocco(t, nodi, per_id_nodo, messaggi, unite, ora) if r["tipo"] != "risolvi" else None
+                if sb and quieto:
+                    azioni.append(_azione("sbloccato", t, "quello che aspettava è arrivato: riparte",
+                                          [sb] + prova_nodo, messaggio=cfg["messaggio_sbloccato"]))
+                else:
+                    r["prove"].extend(prova_nodo)
+                    if r["tipo"] == "risolvi" and not letture_date:
+                        r["prove"].append("senza --letture: lavoro dichiarato, card e PR attese non controllati, "
+                                          "leggi il thread prima di chiuderlo")
+                    azioni.append(r)
         elif t["state"] == "blocked":
-            saltati.append({"thread": t["title"], "motivo": "bloccato, serve una persona (con una PR verde in attesa: vedi `via`)"})
+            sb = sblocco(t, nodi, per_id_nodo, messaggi, unite, ora)
+            if sb and quieto and not card_aperte(messaggi):
+                azioni.append(_azione("sbloccato", t, "bloccato, ma quello che aspettava è arrivato: riparte",
+                                      [sb] + prova_nodo, messaggio=cfg["messaggio_sbloccato"]))
+            else:
+                saltati.append({"thread": t["title"], "motivo": "bloccato, serve una persona (con una PR verde in attesa: vedi `via`)"})
         elif t["state"] in ("failed", "stopped"):
             sess, ambigue = abbina_sessione(t, sessioni)
             if ambigue:
@@ -1025,7 +1330,15 @@ def calcola(a_thread: list[dict], sessioni: list[dict], piano: list[dict], ms: l
             if info["limite"]:
                 da_limite.add(id(t))
             if not info["limite"]:
-                saltati.append({"thread": t["title"], "motivo": f"{t['state']} senza un limite d'uso riconoscibile"})
+                soglia = float(cfg["ripresa_senza_limite_ore"]) * 60
+                if fermo_min is not None and fermo_min >= soglia:
+                    azioni.append(_azione("riprendi", t, f"{t['state']} da {fermo_min // 60} ore senza un limite d'uso "
+                                          "riconoscibile: si riprende (R-070)",
+                                          [f"ultima attività {t['ultima_attivita']}"] + prova_nodo,
+                                          perche="senza_limite", r070=True,
+                                          messaggio=cfg["messaggio_ripresa_senza_limite"]))
+                else:
+                    saltati.append({"thread": t["title"], "motivo": f"{t['state']} senza un limite d'uso riconoscibile"})
             elif info["problemi"]:
                 azioni.append(_azione("manca", t, "fermo per un limite d'uso, ma l'ora di reset non è affidabile",
                                       fonti, mancano=info["problemi"]))
@@ -1116,7 +1429,7 @@ def azioni_stato(a_thread: list[dict], voci: list[dict], ora: datetime, cfg: dic
         if t.get("resolved"):
             continue
         if t.get("session_id"):
-            recenti = [v for v in voci if v.get("sessione") == t["session_id"] and v["evento"] == "eluso"
+            recenti = [v for v in voci if della_sessione(v, t["session_id"]) and v["evento"] == "eluso"
                        and v["_ora"] >= finestra_elusi]
             if recenti:
                 ids = [v.get("id") or "senza id" for v in recenti]
@@ -1129,7 +1442,7 @@ def azioni_stato(a_thread: list[dict], voci: list[dict], ora: datetime, cfg: dic
         if not t.get("session_id"):
             saltati.append({"thread": t["title"], "motivo": "stato del compito non verificabile: manca session_id"})
             continue
-        sue = [v for v in voci if v.get("sessione") == t["session_id"]]
+        sue = [v for v in voci if della_sessione(v, t["session_id"])]
         stati = [v["_ora"] for v in sue if v["evento"] == "stato"]
         ultimo = max(stati) if stati else None
         elusi = sum(1 for v in sue if v["evento"] == "eluso" and (ultimo is None or v["_ora"] > ultimo))
@@ -1338,6 +1651,11 @@ def stampa(esito: dict) -> None:
             print(f"  chiave: {az['chiave_giro']}")
         if az.get("messaggio"):
             print(f"  messaggio: {az['messaggio']}")
+    fermi = esito.get("fermi") or []
+    if fermi:
+        print(f"Thread fermi ({len(fermi)}): " + "; ".join(
+            f"{f['title']} ({f['state']}, {f['eta_ore']} ore, nodo {', '.join(f['nodi']) or 'nessuno'}, "
+            f"azioni {', '.join(f['azioni']) or 'nessuna'})" for f in fermi))
     if esito["saltati"]:
         print(f"Lasciati stare ({len(esito['saltati'])}): " + "; ".join(f"{s['thread']} ({s['motivo']})" for s in esito["saltati"]))
 
@@ -1349,7 +1667,10 @@ def _chiavi(gruppi: list[str]) -> set[str]:
 
 def esegui(a) -> int:
     ora, cfg = _ora(a.ora), carica_config(a.config)
-    thread = leggi_thread(_leggi(a.threads, "elenco dei thread"))
+    piu = len(a.threads) > 1
+    thread = unisci_thread([leggi_thread(_leggi(f, "elenco dei thread"), vuoto_ok=piu) for f in a.threads])
+    if not thread:
+        raise ErroreInput("nessun thread riconoscibile in nessuna delle istantanee date")
     sessioni = leggi_sessioni([_leggi(f, "istantanea") for f in a.sessioni]) if a.sessioni else []
     piano = leggi_piano(_leggi(a.piano, "piano"), cfg) if a.piano else []
     ms = leggi_ms(_leggi(a.memoria_storica, "memoria storica"), cfg) if a.memoria_storica else []
@@ -1362,15 +1683,17 @@ def esegui(a) -> int:
     registro = a.registro or (Path(cfg["registro"]) if cfg.get("registro") else None)
     gradino, avviso = gradino_dal_registro(registro, ora, cfg)
     avvio, avvio_motivo = avvio_dal_gradino(gradino, avviso)
+    voci, problemi_stato = leggi_stato_compito(a.stato_compito) if a.stato_compito else ([], [])
     azioni, saltati = calcola(thread, sessioni, piano, ms, coda, gradino, _chiavi(a.urgenti), _chiavi(a.non_urgenti),
-                              cfg, ora, a.piano is not None, prs, troncato, git, letture)
+                              cfg, ora, a.piano is not None, prs, troncato, git, letture, voci)
     avvisi = [avviso] if avviso else []
     if a.stato_compito:
-        voci, problemi = leggi_stato_compito(a.stato_compito)
-        avvisi.extend(f"registro stato-compito, {pr}" for pr in problemi)
+        avvisi.extend(f"registro stato-compito, {pr}" for pr in problemi_stato)
         da_stato, saltati_stato = azioni_stato(thread, voci, ora, cfg)
         azioni.extend(da_stato)
         saltati.extend(saltati_stato)
+    da_fermi, fermi = azioni_fermi(thread, azioni, ora, cfg)
+    azioni.extend(da_fermi)
     if a.giri:
         righe, problemi = leggi_giri(a.giri)
         avvisi.extend(f"registro dei giri, {pr}" for pr in problemi)
@@ -1386,7 +1709,7 @@ def esegui(a) -> int:
     if troncato:
         avvisi.append("list_prs è troncato: ci sono PR non viste, e per quelle nessun «via» è possibile")
     esito = {"ora": _iso(ora), "gradino": gradino, "avvio": avvio, "avvio_motivo": avvio_motivo,
-             "avvisi": avvisi, "azioni": azioni, "saltati": saltati}
+             "avvisi": avvisi, "azioni": azioni, "saltati": saltati, "fermi": fermi}
     if a.json:
         print(json.dumps(esito, indent=2, ensure_ascii=False, default=str))
     else:
@@ -1465,12 +1788,18 @@ Azioni e strumento che le esegue:
   stato      -> message_thread col `messaggio`: il thread dichiari il suo Stato (R-160)
   allarme    -> nessuno: dirlo all'utente; la sveglia è stata ferma
   non_eseguita -> eseguire l'azione indicata da `chiave`, o dire all'utente perché no
+  prosegui   -> message_thread col `messaggio`: il thread ha dichiarato lavoro che resta (R-140)
+  sbloccato  -> message_thread col `messaggio`: quello che il thread aspettava è arrivato (R-140)
+  fermo_da   -> dirlo all'utente e collegare il thread a un nodo: fermo da più di `fermo_da_ore` senza gesti (R-070)
 Dopo ogni gesto: --giri FILE --eseguite CHIAVE,... (la `chiave` dell'azione, trovata o pendente).
   via        -> (solo con --prs; list_prs con limit 100) gesto «merge»: il merge lo fa il coordinatore col suo
                 strumento, nell'ordine di `posizione`, uno alla volta (la prima è «prima in coda»), col
                 `messaggio` al thread se c'è; gesto «riavvia»: message_thread col `messaggio` (consuma se il
                 gradino non è 0).
-Un thread blocked è in `saltati` («serve una persona»). Un thread senza nodo nel piano è urgente
+Un thread blocked è in `saltati` («serve una persona»), salvo `sbloccato` o, dopo `fermo_da_ore`, `fermo_da`.
+L'esito ha `fermi`: ogni thread non risolto e non working, con età, nodo, fonte del nodo e azioni.
+--threads accetta più file: si passa anche l'istantanea completa (list_threads senza since, paginato), perché
+un thread fermo da giorni non torna in `list_threads since`. Un thread senza nodo nel piano è urgente
 (non si ferma): `--non-urgenti` lo dichiara fermabile, `--urgenti` vince su `--non-urgenti`.
 
 Regole del via (solo con --prs; usare list_prs con limit 100, un elenco troncato lascia PR non viste):
@@ -1503,7 +1832,8 @@ def main(argv: list[str] | None = None) -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--installa", type=Path, metavar="DIR")
     ap.add_argument("--check-copia", type=Path, metavar="FILE")
-    ap.add_argument("--threads", type=Path, help="l'elenco dei thread (JSON)")
+    ap.add_argument("--threads", type=Path, nargs="+",
+                    help="l'elenco dei thread (JSON); più file si uniscono per id (vince l'attività più recente)")
     ap.add_argument("--sessioni", type=Path, nargs="*", default=[], help="istantanee di sessione")
     ap.add_argument("--prs", type=Path, help="le PR (list_prs): per il caso «dai il via / riavvia»")
     ap.add_argument("--piano", type=Path)

@@ -3914,7 +3914,57 @@ repo scritto con altre parole.
 - **Questioni aperte:** i file binari non sono controllati e non si leggono EXIF né metadati dei PDF; i conteggi dei commit su storie non imparentate non sono significativi; l'auto-merge può essere bloccato da controlli o approvazioni obbligatorie su EarlRagnar78. Restano fuori, per scelta, la concorrenza `distribuzione` e il filtro `ESCLUSI`/`*license*` del guardiano; il ripiego sul merge dipende ancora dalla parola «clean» nell'errore GraphQL (coperto da test). L'esecuzione sulla v1.1.0 aspetta il merge e il via del coordinatore; il nodo si chiude dopo il primo allineamento con `behind_by` 0.
 
 
-### MS-0338 · 2026-12-05 · R-179: i nomi degli incantesimi rimasti in ARC-08, Salvatore e Abbathor passano al nome ufficiale
+### MS-0338 · 2026-12-05 · R-138: il primo run su GitHub si ferma su `git rm --cached` e si corregge con --force
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0162
+- **Nodo:** R-138
+- **Temi:** distribuzione allineamento earlragnar78 workflow_dispatch git rm cached primo run
+- **Origine:** Jfs ha lanciato a mano il workflow sulla v1.1.0 a secco dopo il merge della #668 (508971fe); il coordinatore ha chiesto l'esito.
+- **Testo:** il run ha superato Decisione, token della seconda App e checkout, poi `albero_allineato` è fallito: `git rm -r --cached .github` sull'indice temporaneo letto dal tag diceva che `.github/pull_request_template.md`, `ci.yml` e `piano.yml` avevano contenuto in indice diverso dal file e da HEAD, perché il working tree del runner è main e non il tag. Con `--force` la rimozione riesce; il test nuovo ricrea un checkout di main diverso dal tag e fallisce senza la correzione. `scrive` era false: nessuna scrittura su EarlRagnar78.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_distribuzione_allinea.py` passa (48 test). Il nuovo run a secco su GitHub è ancora da fare.
+- **Questioni aperte:** dopo la correzione restano da vedere sul run vero i passi successivi (fetch della destinazione, PR, auto-merge); il nodo R-138 resta aperto fino a `behind_by` 0.
+### MS-0339 · 2026-12-05 · R-032: la misura dei plugin ha un `--check` e il criterio della v1.2.0 è vero
+
+- **Data:** 2026-12-05
+- **PR:** #670
+- **ADR:** ADR-0152 (addendum)
+- **Nodo:** R-032
+- **Temi:** misura plugin regole check soglia milestone v1.2.0 scelte dichiarate riscontro srd
+- **Origine:** audit del 30/11 §5: il criterio `misura-plugin-100` era `dm` con la misura mancante, perché lo script usciva 0 sempre. Richiesta del coordinatore con la soluzione consigliata dalla card di Jfs.
+- **Testo:** `misura_plugin_regole.py` ha `--check [--soglia N]`: esce 1 sotto N% (100 di default, conto esatto) e se mancano le fonti in cache. Le percentuali sono a pavimento, non arrotondate. `SCELTE_DICHIARATE` tiene tre voci che non contano come sbagliate ma restano elencate: `ts_buoni` dell'umanoide («Varies (any one)»), «seguire tracce» come talento Track, «utilizzare congegni magici» come alias di Utilizzare Oggetti Magici. Passo non bloccante nel job `riscontro-srd` di `ci.yml`; il criterio di `plans/milestone.json` passa a `comando`.
+- **Verifica:** prima su main il «100%» del 3.5 era 790/791 giuste arrotondate, tre voci in elenco, nessun cancello; dopo 791/791 giuste e 217/217 PF1e, `--check` esce 0 con la cache e 1 senza. Nessun dato di plugin è cambiato.
+- **Decisioni:** le tre voci sono scelte scritte e non errori, per non alzare la misura toccando i dati; il passo in CI resta in testing come il resto del riscontro SRD.
+- **Questioni aperte:** «utilizzare congegni magici» e «utilizzare oggetti magici» sono entrambe in `sistemi/dnd35/dati/abilita.toml` (righe 17 e 24), lasciate così per non toccare `validate_prosa`. Dove il criterio si misura serve la cache: senza `riscontro_srd.py scarica` esce 1.
+
+### MS-0340 · 2026-12-05 · R-004: il criterio della #595 è soddisfatto e il controllo del corpo delle PR ha il token per `gh`
+
+- **Data:** 2026-12-05
+- **PR:** #676
+- **ADR:** ADR-0161
+- **Nodo:** R-004
+- **Temi:** r-004 595 550 criterio visto gh token stato compito esegui
+- **Origine:** la #550 non fu mai unita; la #595 («shapely sale a stable») la sostituì ed è su main dal 3/12 (merge 30475565). Decisione del coordinatore del 5/12: il nodo vale 100% (1/1), il Visto non si forza a mano.
+- **Testo:** il criterio di R-004 cita la #595 con la misura `gh api repos/gsamuele78/RumblingStone/pulls/595 --jq .merged` ed è spuntato. Il passo «Il corpo porta lo stato del compito» di `piano.yml` lancia `stato_compito.py verifica --esegui`, che esegue i criteri con comando: senza `GH_TOKEN` la chiamata `gh` falliva e la percentuale calcolata era 0% contro il 100% dichiarato. Ora il passo ha `GH_TOKEN: ${{ github.token }}`.
+- **Verifica:** in locale `stato_compito.py calcola R-004` dà 100% (1/1); il fallimento in CI sul 9dfd0bd1 era «dichiarata 100%, calcolata 0%».
+- **Decisioni:** il Visto di R-004 resta aperto finché R-125, R-126 e R-127 sono aperti (`--visto` rifiuta). R-007 non dipende più da R-004.
+- **Questioni aperte:** il Visto di R-004, quando le tre Dip chiudono.
+
+### MS-0341 · 2026-12-05 · R-140: nessun thread resta fermo per sempre, e chi aspetta una PR non si risolve
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-140
+- **Temi:** sveglia thread fermi riprendi prosegui sbloccato fermo_da letture risolvi censimento
+- **Origine:** Jfs, 5/12 19:01: «non ti scordare dei thread lasciati lì ad attendere in eterno che qualcosa li risvegli»; il coordinatore ha chiesto i sei punti del censimento su R-140, con R-070, in una PR.
+- **Testo:** la sveglia unisce più istantanee dei thread, legge l'ultimo messaggio dell'agente (`--letture`) e collega ogni thread fermo al suo nodo. Failed e stopped ricevono `riprendi` a qualunque età; chi dichiara lavoro nel blocco «Stato:» o un impegno («continuo a», «ti mando») riceve `prosegui`; chi aspetta una PR che risulta unita riceve `sbloccato`; oltre 24 ore senza via d'uscita arriva `fermo_da` al coordinatore. `risolvi` arriva solo dopo questi controlli: un thread che aspetta una PR non ancora unita resta aperto, e con le letture date un thread senza la sua dà `manca`. Il registro stato-compito scrive anche `sessione_remota` (il cse_ di `CLAUDE_CODE_REMOTE_SESSION_ID`) accanto all'uuid locale, e la sveglia abbina le voci al thread su quel campo o sul suffisso: prima l'uuid non coincideva mai con il cse_ della lista dei thread, e ogni thread che aveva dichiarato lo Stato riceveva lo stesso `stato`.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_sveglia_coordinatore.py` passa e `scripts/tests/test_stato_compito.py` passano (215 test insieme, 92 subtest). Sul giro delle 20:14 la sveglia dava `stato` a 4 thread che lo avevano dichiarato, per l'abbinamento uuid/cse_. Sul giro delle 18:50: main 5 risolvi, 0 riprendi, 0 fermo_da; versione nuova con letture 2 risolvi, 2 prosegui, 2 riprendi, 4 fermo_da.
+- **Decisioni:** Jfs, 5/12 19:01; per «Dare una tattica al re» niente risolvi (coordinatore, 19:01).
+- **Questioni aperte:** senza `--letture` la sveglia vede solo il registro e può ancora proporre risolvi; `CONTROLLO-PROGRAMMATO.md` va aggiornato dopo il merge. `RE_IMPEGNO` è un'euristica: un falso positivo dà prosegui invece di risolvi, la direzione sicura. `prosegui` e `sbloccato` si ripetono a ogni giro finché la condizione resta, frenati solo dalla quiete di 20 minuti. Le voci scritte prima di questa PR non hanno `sessione_remota`: i falsi `stato` spariscono solo quando ogni thread dichiara di nuovo.
+
+### MS-0342 · 2026-12-05 · R-179: i nomi degli incantesimi rimasti in ARC-08, Salvatore e Abbathor passano al nome ufficiale
 
 - **Data:** 2026-12-05
 - **PR:** #681

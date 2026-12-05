@@ -887,6 +887,16 @@ jobs:
             --md "$RUNNER_TEMP/riscontro.md"
           { echo "## Riscontro SRD di ARC-08 (ADR-0103, stable)"; echo; cat "$RUNNER_TEMP/riscontro.md"; } >> "$GITHUB_STEP_SUMMARY"
 
+      # R-032, ADR-0152: la misura dei plugin di sistema contro le stesse fonti. Esce 1
+      # sotto il 100% delle righe coperte e giuste (conto esatto), e senza fonti in cache.
+      # canale: testing dal 2026-12-05, non bloccante finché non ha 30 corse verdi su main.
+      - name: Misura dei plugin 3.5 e PF1e (--check)
+        if: env.SRD_RETE_ASSENTE != '1'
+        continue-on-error: true
+        env:
+          RUMBLINGSTONE_SRD_CACHE: ${{ runner.temp }}/srd
+        run: python plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py --check
+
   # ADR-0110, canale STABLE (bloccante da subito, su richiesta del DM dopo la
   # misura 13/40 → 40/40): i nomi dei talenti nelle schede sono quelli della
   # tabella o delle fonti, o portano una marca. Varianti e nomi 3.5 nei moduli

@@ -603,7 +603,7 @@ push. I 🟡 delle regole S4 e S6 sono domande per te: un campo aperto (PX,
 bottino, esito, presenti) si chiude solo con la tua decisione, scritta nella
 riga con la marca `[CANONE — DM 2026-11-21, <codice>]` di
 `docs/reference/GUIDA-MARCATURE.md`. Nei thread questo lavoro lo fa l'agente
-`sincronizzatore-giocato`; ogni lunedì alle 06:30 UTC il workflow
+`sincronizzatore-giocato`; ogni lunedì alle 06:23 UTC il workflow
 `sincronia-giocato.yml` rifà la misura che basta a git.
 
 ---

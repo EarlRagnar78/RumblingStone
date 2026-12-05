@@ -68,13 +68,40 @@ class Misura(unittest.TestCase):
     def test_oggi_escluso(self):
         jobs = [job("promozioni", "success", "2026-12-08T05:20:00Z")]
         r = m.misura(jobs, dt.date(2026, 12, 8), 1)
-        self.assertEqual(r["job"]["promozioni"]["saltate"], ["2026-12-07"])
+        self.assertEqual((r["dal"], r["al"]), ("2026-12-07", "2026-12-07"))
+        p = r["job"]["promozioni"]
+        self.assertEqual((p["attese"], p["riuscite"], p["saltate"]), (1, 0, ["2026-12-07"]))
 
     def test_markdown_segnala_il_buco(self):
         r = m.misura([], dt.date(2026, 12, 8), 2)
         testo = m.misura_md(r)
         self.assertIn("**Buco:**", testo)
         self.assertIn("2026-12-06, 2026-12-07", testo)
+
+
+class Scarica(unittest.TestCase):
+    def test_legge_tutte_le_pagine(self):
+        chiamate = []
+
+        def finto(percorso):
+            chiamate.append(percorso)
+            if "/jobs?" in percorso:
+                return {"jobs": [{"name": NOME, "conclusion": "success", "started_at": "2026-12-05T05:20:00Z"}]}
+            if "event=workflow_dispatch" in percorso:
+                return {"workflow_runs": []}
+            pagina = int(percorso.rsplit("page=", 1)[1])
+            n = 100 if pagina == 1 else 3
+            return {"workflow_runs": [{"id": pagina * 1000 + k} for k in range(n)]}
+
+        NOME = m.NOMI_JOB["promozioni"]
+        vecchio, m.gh_json = m.gh_json, finto
+        try:
+            jobs = m.scarica("o/r", dt.date(2026, 11, 28))
+        finally:
+            m.gh_json = vecchio
+        self.assertEqual(len(jobs), 103)
+        self.assertTrue(any("event=schedule" in c and c.endswith("page=2") for c in chiamate))
+        self.assertFalse(any(c.endswith("page=3") for c in chiamate))
 
 
 class Cli(unittest.TestCase):

@@ -124,16 +124,27 @@ def gh_json(percorso: str) -> dict:
 
 
 def scarica(repo: str, dal: dt.date) -> list[dict]:
-    """I job delle corse di `piano.yml` su main, create dal giorno `dal`."""
+    """I job delle corse di `piano.yml` su main, create dal giorno `dal`.
+
+    Le corse si leggono a pagine di 100 fino all'ultima: con quattro cron al
+    giorno, i push e i lanci a mano, una finestra lunga supera la prima pagina.
+    """
     jobs: list[dict] = []
     for evento in EVENTI:
-        corse = gh_json(f"repos/{repo}/actions/workflows/piano.yml/runs"
-                        f"?branch=main&event={evento}&created=%3E%3D{dal.isoformat()}&per_page=100")
-        for corsa in corse.get("workflow_runs", []):
-            dati = gh_json(f"repos/{repo}/actions/runs/{corsa['id']}/jobs?per_page=100")
-            for j in dati.get("jobs", []):
-                jobs.append({"run_id": corsa["id"], "evento": evento, "job": j.get("name"),
-                             "esito": j.get("conclusion"), "inizio": j.get("started_at")})
+        pagina = 1
+        while True:
+            corse = gh_json(f"repos/{repo}/actions/workflows/piano.yml/runs"
+                            f"?branch=main&event={evento}&created=%3E%3D{dal.isoformat()}"
+                            f"&per_page=100&page={pagina}")
+            lotto = corse.get("workflow_runs", [])
+            for corsa in lotto:
+                dati = gh_json(f"repos/{repo}/actions/runs/{corsa['id']}/jobs?per_page=100")
+                for j in dati.get("jobs", []):
+                    jobs.append({"run_id": corsa["id"], "evento": evento, "job": j.get("name"),
+                                 "esito": j.get("conclusion"), "inizio": j.get("started_at")})
+            if len(lotto) < 100:
+                break
+            pagina += 1
     return jobs
 
 

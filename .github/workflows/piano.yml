@@ -253,6 +253,8 @@ jobs:
         run: sleep $((RANDOM % 300))
       - name: La corsa di oggi serve ancora?
         id: turno
+        # pipefail: se piano_corse.py fallisce, tee non deve nasconderlo.
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/piano_corse.py --turno | tee -a "$GITHUB_STEP_SUMMARY"
@@ -264,6 +266,10 @@ jobs:
     runs-on: ubuntu-24.04
     # R-149: i due job che scrivono nella issue «Stato del piano» non corrono
     # insieme, altrimenti entrambi non la trovano e ne creano una ciascuno.
+    # R-157: GitHub tiene un solo job in attesa per gruppo. Dato che in ogni
+    # corsa «promozioni» entra nel gruppo solo dopo «lunedi», un job in attesa
+    # che ne scarta un altro è il «lunedi» di una corsa più nuova, o una
+    # promozione di una corsa il cui turno ha già visto il «lunedi» riuscito.
     concurrency:
       group: piano-issue
       cancel-in-progress: false
@@ -332,14 +338,20 @@ jobs:
 
   promozioni:
     name: Promozione dei canali
-    needs: turno
-    if: needs.turno.outputs.promozioni == 'true' && vars.PIANO_OFF != '1'
+    # Dopo «lunedi» nella stessa corsa (R-149: i due job non scrivono insieme
+    # nella issue); !cancelled() perché un «lunedi» saltato o fallito non la fermi.
+    needs: [turno, lunedi]
+    if: ${{ !cancelled() && needs.turno.outputs.promozioni == 'true' && vars.PIANO_OFF != '1' }}
     runs-on: ubuntu-24.04
     # Ambiente «piano»: se il segreto sta qui e l'ambiente ammette solo main,
     # un ramo con un workflow modificato non lo legge (rilievo Sourcery, #565).
     environment: piano
     # R-149: i due job che scrivono nella issue «Stato del piano» non corrono
     # insieme, altrimenti entrambi non la trovano e ne creano una ciascuno.
+    # R-157: GitHub tiene un solo job in attesa per gruppo. Dato che in ogni
+    # corsa «promozioni» entra nel gruppo solo dopo «lunedi», un job in attesa
+    # che ne scarta un altro è il «lunedi» di una corsa più nuova, o una
+    # promozione di una corsa il cui turno ha già visto il «lunedi» riuscito.
     concurrency:
       group: piano-issue
       cancel-in-progress: false
@@ -395,6 +407,9 @@ jobs:
           MARCA: piano:promozioni
         run: bash scripts/piano_issue.sh promozioni.md
       - name: Apre una PR in bozza per ogni nodo pronto
+        # R-157: il turno salta i tentativi seguenti se questo job riesce, quindi
+        # un errore di piano_ripresa.py non deve sparire dentro la pipeline.
+        shell: bash
         env:
           GH_TOKEN: ${{ steps.app.outputs.token || github.token }}
           CON_APP: ${{ steps.app.outputs.token != '' }}
@@ -405,6 +420,16 @@ jobs:
               ramo="piano/promozione-$nodo"
               if git ls-remote --exit-code --heads origin "$ramo" >/dev/null 2>&1; then
                 echo "il ramo $ramo esiste già"
+                # R-157: un tentativo fallito dopo il push lascia il ramo senza PR;
+                # il tentativo seguente la apre invece di saltare il nodo.
+                if [ -z "$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=${GITHUB_REPOSITORY_OWNER}:${ramo}" --jq '.[0].number // empty' </dev/null)" ]; then
+                  gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="Piano: promozione di $nodo da $da a $a" \
+                    -f head="$ramo" -f base=main -F draft=true \
+                    -f body="Le condizioni di ADR-0099 sono soddisfatte (età, canale di sotto chiuso, nessun blocco). La PR scrive solo la data della proposta; passa dalla coda di merge del coordinatore e il lavoro vero resta nella Chiusura del nodo. Aperta da un tentativo seguente: il ramo era già stato spinto senza PR.
+
+          Nodo: $nodo" </dev/null >/dev/null
+                  echo "Il ramo $ramo non aveva una PR aperta: l'ho aperta." | tee -a "$GITHUB_STEP_SUMMARY"
+                fi
                 if [ "$CON_APP" != "true" ] && [ "$(gh run list --workflow ci.yml --branch "$ramo" --limit 1 --json databaseId --jq length)" = "0" ]; then
                   gh workflow run ci.yml --ref "$ramo" </dev/null && echo "Ramo $ramo senza corse di CI: ho lanciato ci.yml." | tee -a "$GITHUB_STEP_SUMMARY" || true
                 fi

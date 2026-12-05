@@ -2,7 +2,7 @@ name: Sincronia del giocato
 
 # Il 2026-11-21 il ramo `campaign-group-rumblingstone` era fermo al 12/10,
 # 1.387 commit dietro main, e nessuno se n'era accorto. Questo workflow lo
-# guarda ogni lunedì alle 06:37 UTC, prima della routine delle 06:47, con le
+# guarda ogni lunedì alle 06:23 UTC, prima di milestone.yml (06:35), con le
 # regole che bastano a git: S1 (rami registrati in plans/rami-di-gruppo.json),
 # S2 (main indietro), S4 (campi aperti al DM, solo giallo), S5 (ultima
 # sessione). Le patch ferme (S3) stanno nella cartella del progetto, che qui
@@ -14,7 +14,7 @@ name: Sincronia del giocato
 
 on:
   schedule:
-    - cron: "37 6 * * 1"
+    - cron: "23 6 * * 1"
   workflow_dispatch:
 
 permissions:

@@ -375,8 +375,8 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
   - Chiusura: ogni INFERRED è risolto con fonte o ha domanda e base.
   - Misura: `python3 scripts/inventory_inferred.py` mostra il conteggio sceso.
 
-- [!] **R-049** D2 del Drappo: guardare i confronti FLUX di Kaggle (21/11) o lanciare `scripts/prove-4050/drappo-flux.sh`, poi scegliere A o B
-  - Padre: E · Ramo: campagna
+- [x] **R-049** D2 del Drappo: guardare i confronti FLUX di Kaggle (21/11) o lanciare `scripts/prove-4050/drappo-flux.sh`, poi scegliere A o B
+  - Padre: E · Ramo: campagna · Visto: #590 · 352c2178 · 2026-12-03 · azione piano
   - Resp: Jfs · Dip: — · Dal: 2026-11-21 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGVsoLXcfqM6q7aPXoRUoNdA · Fonte: memoria, drappo-flux-d2; `/mnt/project-files/drappo-flux-kaggle-2026-11-21/`
   - Chiusura: Jfs sceglie A o B su card e D2 è chiusa in `PIANO-RIPRESA-PR-ABBANDONATE.md`.
   - Misura: `python3 scripts/decisioni_dm.py --check` mostra zero decisioni aperte (oggi una, D2).

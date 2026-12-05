@@ -6,6 +6,15 @@
 > il perché nell'[architettura §19](../explanation/ARCHITETTURA.md#19-il-motore-delle-regole-e-i-sistemi-di-gioco)
 > e negli ADR [0111](../../plans/adr/ADR-0111-il-sistema-di-gioco-e-un-plugin-di-dati.md)
 > e [0112](../../plans/adr/ADR-0112-il-motore-e-agnostico-e-le-regole-d20-sono-dati-e-formule.md).
+> I controlli che dicono se le regole di un sistema sono rispettate (conti
+> delle schede, nomi ufficiali, riscontro con l'SRD e il PRD, misura delle
+> tabelle del plugin) hanno la loro guida:
+> [cancelli delle regole](GUIDA-CANCELLI-DELLE-REGOLE.md), con gli ADR
+> [0110](../../plans/adr/ADR-0110-i-termini-ufficiali-hanno-una-tabella-e-un-cancello.md),
+> [0118](../../plans/adr/ADR-0118-un-numero-entra-solo-se-la-regola-lo-calcola.md),
+> [0119](../../plans/adr/ADR-0119-le-regole-pf1e-del-cancello-vengono-dal-prd.md),
+> [0120](../../plans/adr/ADR-0120-la-d-eufonica-si-misura-con-una-regex-tarata-su-languagetool.md) e
+> [0121](../../plans/adr/ADR-0121-un-plugin-di-regole-si-misura-contro-la-fonte.md).
 
 ## 0 · In breve
 
@@ -84,6 +93,12 @@ Le scelte di campagna che il PRD lascia al GM stanno in `[opzioni.pf1e]` di
 `sistemi.toml`. `genera_creatura --in CARTELLA` senza `--sistema` genera nel
 sistema della cartella.
 
+Le schede delle creature hanno i loro conti: `conformita_statblocchi.py`
+(`--check`, `--cancello-moduli`, `--cancello-numeri`), `verifica_scheda.py`
+(anche `--fatti`) e `verifica_talenti.py`. Come si lanciano e come si leggono
+sta nella [guida ai cancelli delle regole](GUIDA-CANCELLI-DELLE-REGOLE.md) §2.
+`genera_creatura --sistema pf1e` costruisce con il PRD (guida ai cancelli §8).
+
 Uno strumento scritto sulle tabelle 3.5 che incontra un file di un sistema
 con regole diverse **salta il file e dice quali regole mancano**, invece di
 contarlo con le regole sbagliate. La tabella «Cosa sa fare ogni strumento con
@@ -108,7 +123,9 @@ strumenti, 3 in parte (`suggest_encounter`, `genera_creatura`,
 1. **Prima la misura.** Scrivi da dove vengono le regole (SRD, PRD, un
    documento con licenza aperta) e scaricale in cache con
    `riscontro_srd.py` se si può. Ogni tabella del plugin si misura poi contro
-   quella fonte (ADR-0121), non contro un valore scritto a mano.
+   quella fonte ([ADR-0121](../../plans/adr/ADR-0121-un-plugin-di-regole-si-misura-contro-la-fonte.md)),
+   non contro un valore scritto a mano; i comandi sono nella
+   [guida ai cancelli §7](GUIDA-CANCELLI-DELLE-REGOLE.md#7--le-tabelle-dei-plugin-le-due-misure-di-plansesperimenti).
 2. **La cartella.** Crea `sistemi/<id>/sistema.toml` con `id`, `nome`,
    `tipo = "sistema"`, `famiglia = "d20"`, `licenza`, `fonti`, `riconosci`,
    `skill`. Parti copiando `sistemi/pf1e/sistema.toml`.
@@ -135,7 +152,9 @@ strumenti, 3 in parte (`suggest_encounter`, `genera_creatura`,
    ```
 
    Le uscite 3.5 devono restare identiche: i test con le impronte lo
-   controllano.
+   controllano. Poi le due misure delle tabelle contro la fonte
+   (`misura_plugin_regole.py`, `misura_regole_complete.py`): righe coperte e
+   giuste devono salire, mai scendere.
 7. **ADR e card.** Un sistema nuovo è una decisione di campagna: va a Jfs con
    una card e un ADR, come PF1e con ADR-0111.
 
@@ -154,4 +173,6 @@ strumenti, 3 in parte (`suggest_encounter`, `genera_creatura`,
 | `[moduli] nome: … non è in sistemi/X/codice/` | un modulo di codice punta fuori dalla cartella del plugin | sposta il file in `codice/` o correggi `modulo:funzione` |
 
 Il caricatore è `scripts/dmcore/sistemi.py`, funzione `problemi()`: l'elenco
-completo dei messaggi è lì.
+completo dei messaggi è lì. Se a essere rosso è il conto di una scheda, un
+nome di talento o la lingua, la tabella è nella
+[guida ai cancelli §9](GUIDA-CANCELLI-DELLE-REGOLE.md#9--se-il-cancello-è-rosso).

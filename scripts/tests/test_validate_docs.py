@@ -502,3 +502,70 @@ class TestIlNumeroDiUnAdrEUnico(unittest.TestCase):
             self.assertIn("ADR-0051", esito.stderr)
         finally:
             gemello.unlink()
+
+
+class TestNumeroAdrNelReadme(unittest.TestCase):
+    """Il «N ADR» del README deve essere il numero dei file ADR-NNNN-*.md.
+
+    Conteggio: i file `plans/adr/ADR-NNNN-*.md`, con il template ADR-0000
+    escluso; i file che non hanno quella forma non contano.
+    """
+
+    def _radice(self, tmp, nadr, readme, extra=()):
+        adr = Path(tmp) / "plans" / "adr"
+        adr.mkdir(parents=True)
+        (adr / "ADR-0000-template.md").write_text("# t\n", encoding="utf-8")
+        for i in range(1, nadr + 1):
+            (adr / f"ADR-{i:04d}-x.md").write_text("# a\n", encoding="utf-8")
+        for nome in extra:
+            (adr / nome).write_text("# n\n", encoding="utf-8")
+        if readme is not None:
+            (Path(tmp) / "README.md").write_text(readme, encoding="utf-8")
+        return Path(tmp)
+
+    def test_conta_senza_template_e_senza_file_non_adr(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            r = self._radice(tmp, 3, "x\n", extra=("README.md", "ADR-12-corto.md"))
+            self.assertEqual(vd.conta_adr(r), 3)
+
+    def test_una_cartella_con_nome_da_adr_non_conta(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            r = self._radice(tmp, 3, "x\n")
+            (r / "plans" / "adr" / "ADR-0099-cartella.md").mkdir()
+            self.assertEqual(vd.conta_adr(r), 3)
+
+    def test_verde_quando_il_numero_torna(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            r = self._radice(tmp, 3, "| 🧭 | Piani, 3 ADR, decisioni |\n")
+            self.assertEqual(vd.adr_nel_readme(r), [])
+
+    def test_rosso_quando_il_numero_non_torna(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            r = self._radice(tmp, 5, "| 🧭 | Piani, 3 ADR, decisioni |\n")
+            fuori = vd.adr_nel_readme(r)
+            self.assertEqual(len(fuori), 1)
+            self.assertEqual(fuori[0]["source"], "readme-adr")
+            self.assertEqual(fuori[0]["line"], 1)
+            self.assertIn("3", fuori[0]["reason"])
+            self.assertIn("5", fuori[0]["reason"])
+
+    def test_rosso_quando_il_readme_non_ha_il_numero(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            r = self._radice(tmp, 2, "| 🧭 | Piani e decisioni |\n")
+            fuori = vd.adr_nel_readme(r)
+            self.assertEqual(len(fuori), 1)
+            self.assertIn("non scrive", fuori[0]["reason"])
+
+    def test_il_readme_vero_dice_il_numero_vero(self):
+        self.assertEqual(vd.adr_nel_readme(), [])
+
+    def test_il_comando_da_solo_esce_zero_sul_repo(self):
+        esito = subprocess.run(
+            [sys.executable, "scripts/validate_docs.py", "--readme-adr"],
+            cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(esito.returncode, 0, esito.stderr)

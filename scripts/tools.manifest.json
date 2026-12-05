@@ -7689,7 +7689,7 @@
       "category": "G-orchestration-governance",
       "language": "python",
       "invocation": "python3 scripts/tools_manifest.py",
-      "summary": "Fonte di verita' -> artefatti: valida scripts/tools.manifest.json contro lo schema, verifica la copertura degli script e genera registry.json, README.md e mcp-tools.json.",
+      "summary": "Fonte di verita' -> artefatti: valida scripts/tools.manifest.json contro lo schema, verifica la copertura degli script e genera registry.json, README.md e mcp-tools.json. Con --ci dice quali verificatori non girano in CI né nel registro delle misure.",
       "use_case": "«Il manifest dice ancora la verità sugli script, o qualcuno ha aggiunto un flag senza dichiararlo?»",
       "stability": "stable",
       "stdlib_only": true,
@@ -7730,6 +7730,15 @@
           "choices": null,
           "repeatable": false,
           "desc": "Rigenera docs/tools/mcp-tools.json."
+        },
+        {
+          "name": "--ci",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Verificatori (--check o canale testing/stable) fuori da ogni workflow e dal registro delle misure, con le eccezioni motivate di ESENTI_CI; esce 1 se ce ne sono."
         }
       ],
       "inputs": [
@@ -8381,6 +8390,15 @@
           "choices": null,
           "repeatable": false,
           "desc": "Stampa l'ultimo ADR sul disco e il primo numero libero. Da eseguire PRIMA di scrivere un ADR nuovo: quinta voce della regola d'oro (ADR-0009). Esce 1 se una collisione esiste gia'."
+        },
+        {
+          "name": "--readme-adr",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Controlla che il README dica il numero vero di ADR (ADR-0121). Gira da solo; con --json dà il rapporto."
         }
       ],
       "inputs": [

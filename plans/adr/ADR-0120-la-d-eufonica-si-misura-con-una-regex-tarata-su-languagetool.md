@@ -1,10 +1,12 @@
 # ADR-0120 — La *d* eufonica si misura con una regex tarata su LanguageTool
 
-**Stato**: proposta (2026-11-09)
+**Stato**: accettata (2026-12-05; proposta del 2026-11-09)
 **Data**: 2026-11-09
 **Canale (ADR-0099)**: stable dal 2026-11-25, scelta del DM sulla card del 2026-11-25 (*«Tutti e sei, con il codice»*, D8 di [PIANO-PIATTAFORMA-DI-SVILUPPO](../PIANO-PIATTAFORMA-DI-SVILUPPO.md)). 141 run su `main` e 369 run di PR senza rossi; la forma fuori norma è un errore di `validate_lingua.py`, e l'opzione `--d-eufonica` e il suo passo separato escono ([misura](../esperimenti/promozioni-2026-11-25/MISURE.md)).
 **Decisione-fonte**: il DM (Jfs), 2026-11-08, card D3 di PIANO-CODA-DEL-SECONDO-LETTORE: *ad* solo davanti alla stessa vocale, scritta in `editorial-standards.md` e misurata. Il 2026-11-09, Blocco 1 della roadmap: «fai tutte e 3 in ordine di importanza».
 **Rapporti**: applica la regola del DM «si parte dallo standard di fatto, decide la misura». Segue [ADR-0079](ADR-0079-un-secondo-rilevatore-per-la-prosa.md) (LanguageTool come secondo lettore, l'apostrofo come regex del repo) e [ADR-0056](ADR-0056-una-norma-senza-misura-non-esiste.md) (una norma senza misura non esiste). Resta dentro [ADR-0037](ADR-0037-stdlib-only-e-le-sue-eccezioni.md): nessuna dipendenza nuova.
+
+**Verifica (2026-12-05)**: `python3 scripts/validate_lingua.py` dà nessun refuso, con la regola della d eufonica nel rilevatore; `python3 scripts/conformita_statblocchi.py --cancello-moduli` esce 0; `python3 scripts/sistemi.py --check` dà 0 problemi; `pytest` sui test di conformità, sistemi e lingua dà 198 passati, 1 saltato.
 
 ## Contesto
 

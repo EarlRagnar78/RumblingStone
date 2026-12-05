@@ -1,9 +1,11 @@
 # ADR-0121 — Un plugin di regole si misura contro la fonte, non contro la sua dichiarazione
 
-**Stato**: proposta (2026-11-09)
+**Stato**: accettata (2026-12-05; proposta del 2026-11-09)
 **Data**: 2026-11-09
 **Decisione-fonte**: il DM (Jfs), 2026-11-09: *«controllare che le regole plugin per d20srd d&d 3.5 e pf1e siano davvero complete funzionanti ed utilizzate e correggile se necessario misurando il miglioramento»*.
 **Rapporti**: completa [ADR-0111](ADR-0111-il-sistema-di-gioco-e-un-plugin-di-dati.md) e [ADR-0112](ADR-0112-il-motore-e-agnostico-e-le-regole-d20-sono-dati-e-formule.md). Misure e rapporto in [plans/esperimenti/plugin-regole-2026-11-09/](../esperimenti/plugin-regole-2026-11-09/RAPPORTO.md).
+
+**Verifica (2026-12-05)**: `python3 scripts/sistemi.py --check` dà 0 problemi; `python3 scripts/conformita_statblocchi.py --cancello-moduli` esce 0; `pytest` sui test di conformità, sistemi e lingua dà 198 passati, 1 saltato.
 
 ## Contesto
 

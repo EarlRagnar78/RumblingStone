@@ -249,5 +249,55 @@ class TestCampi(unittest.TestCase):
                 self.assertGreaterEqual(len(tpf.get(tipo, {})), minimo)
 
 
+class TestCasiConFileSbagliato(unittest.TestCase):
+    """`casi` su un file che non è il suo JSON: messaggio chiaro, niente traceback."""
+
+    def lancia(self, contenuto: str | None):
+        import contextlib
+        import io
+        d = Path(tempfile.mkdtemp())
+        f = d / "casi.json"
+        if contenuto is not None:
+            f.write_text(contenuto, encoding="utf-8")
+        err, out = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(out):
+            codice = L.main(["--offline", "--cache", str(d), "casi", str(f)])
+        return codice, err.getvalue() + out.getvalue()
+
+    def test_un_file_non_json_esce_con_codice_2_e_un_messaggio(self):
+        codice, testo = self.lancia("questo non è un json\n")
+        self.assertEqual(codice, 2)
+        self.assertIn("non è un JSON", testo)
+        self.assertNotIn("Traceback", testo)
+
+    def test_un_json_senza_la_chiave_casi_si_dice(self):
+        codice, testo = self.lancia('{"altro": []}')
+        self.assertEqual(codice, 2)
+        self.assertIn("«casi»", testo)
+
+    def test_un_caso_che_non_e_un_oggetto_dice_quale(self):
+        codice, testo = self.lancia('{"casi": [1, "a", null]}')
+        self.assertEqual(codice, 2)
+        self.assertIn("caso 0", testo)
+        self.assertNotIn("Traceback", testo)
+
+    def test_un_caso_senza_termine_dice_quale(self):
+        codice, testo = self.lancia('{"casi": [{"termine": "ok"}, {}]}')
+        self.assertEqual(codice, 2)
+        self.assertIn("caso 1", testo)
+        self.assertIn("termine", testo)
+        self.assertNotIn("Traceback", testo)
+
+    def test_un_termine_non_stringa_si_dice(self):
+        codice, testo = self.lancia('{"casi": [{"termine": 5}]}')
+        self.assertEqual(codice, 2)
+        self.assertIn("caso 0", testo)
+
+    def test_un_file_che_non_esiste_si_dice(self):
+        codice, testo = self.lancia(None)
+        self.assertEqual(codice, 2)
+        self.assertIn("non esiste", testo)
+
+
 if __name__ == "__main__":
     unittest.main()

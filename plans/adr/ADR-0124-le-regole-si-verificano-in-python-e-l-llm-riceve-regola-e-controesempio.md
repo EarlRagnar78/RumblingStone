@@ -1,9 +1,11 @@
 # ADR-0124 — Le regole si verificano in Python, e l'LLM riceve la regola violata e il controesempio via MCP
 
-**Stato**: proposta (2026-11-11); punti 3-5 scelti dal DM il 2026-11-11 («Strumento talenti in Python via MCP»)
+**Stato**: accettata (2026-12-05; proposta del 2026-11-11). Punti 3-5 scelti dal DM il 2026-11-11 («Strumento talenti in Python via MCP»)
 **Data**: 2026-11-11
 **Decisione-fonte**: il DM (Jfs), 2026-11-11: valutare lo stack «grafo di eventi + regole in Prolog + regola che fallisce o controesempio restituiti all'LLM perché si corregga», chiamato via server MCP, e misurare se l'adozione nel repo è possibile.
 **Rapporti**: applica [ADR-0067](ADR-0067-il-confine-dichiarato-fra-codice-e-llm.md) (l'LLM è client, i verificatori sono deterministici) e [ADR-0030](ADR-0030-server-mcp-sui-tool.md) (server MCP); segue la regola dello standard di fatto del 2026-11-08. Misure in [plans/esperimenti/prolog-verificatore-2026-11-11/ESITO.md](../esperimenti/prolog-verificatore-2026-11-11/ESITO.md).
+
+**Verifica (2026-12-05)**: `python3 scripts/verifica_talenti.py Bestiario --check` esce 0 (74 schede, 0 violazioni); `python3 scripts/verifica_scheda.py Bestiario --check` esce 0 (133 schede, 0 violazioni, circa 4 minuti); i due passi girano in CI nel job `verificatori-regole` (canale testing, non bloccante, ADR-0099); `python3 scripts/tools_manifest.py --ci` dice quanti verificatori restano fuori da CI e dal registro (oggi 11 su 43, tutti da decidere). `pytest` su `test_verifica_talenti.py` e `test_verifica_scheda.py` passa.
 
 ## Contesto
 

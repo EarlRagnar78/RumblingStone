@@ -3,9 +3,17 @@
 > Forma: **riferimento** (Diátaxis). Descrive com'è fatto un plugin e cosa
 > controlla il cancello, verificato sul codice di main al 2026-11-10. I
 > compiti (mettere un modulo in PF1e, aggiungere un sistema) sono nella
-> [guida ai sistemi di gioco](../how-to/GUIDA-SISTEMI-DI-GIOCO.md); il perché in
+> [guida ai sistemi di gioco](../how-to/GUIDA-SISTEMI-DI-GIOCO.md); come si
+> lanciano e si leggono i cancelli delle regole (§9 qui), nella
+> [guida ai cancelli](../how-to/GUIDA-CANCELLI-DELLE-REGOLE.md); il perché in
 > [ADR-0111](../../plans/adr/ADR-0111-il-sistema-di-gioco-e-un-plugin-di-dati.md)
-> e [ADR-0112](../../plans/adr/ADR-0112-il-motore-e-agnostico-e-le-regole-d20-sono-dati-e-formule.md).
+> e [ADR-0112](../../plans/adr/ADR-0112-il-motore-e-agnostico-e-le-regole-d20-sono-dati-e-formule.md);
+> i cancelli di §9 vengono da
+> [ADR-0110](../../plans/adr/ADR-0110-i-termini-ufficiali-hanno-una-tabella-e-un-cancello.md),
+> [0118](../../plans/adr/ADR-0118-un-numero-entra-solo-se-la-regola-lo-calcola.md),
+> [0119](../../plans/adr/ADR-0119-le-regole-pf1e-del-cancello-vengono-dal-prd.md),
+> [0120](../../plans/adr/ADR-0120-la-d-eufonica-si-misura-con-una-regex-tarata-su-languagetool.md) e
+> [0121](../../plans/adr/ADR-0121-un-plugin-di-regole-si-misura-contro-la-fonte.md).
 > Fonte di verità del comportamento: `scripts/dmcore/sistemi.py` e
 > `scripts/dmcore/formule.py`. Se questo documento e il codice divergono, ha
 > ragione il codice e va corretto il documento.
@@ -207,8 +215,12 @@ albero, stesso risultato, nessuna rete, nessuna scrittura.
 | Un plugin non d20 finto: chi lo lavora e chi lo rifiuta | `scripts/tests/test_prova_non_d20.py` | suite |
 | `verifica_scheda` dichiara nel manifest ogni capacità che legge | `scripts/tests/test_capacita_verifica_scheda.py` | suite |
 | Il §5 di questo file dice quello che dicono catalogo, manifest e plugin | `scripts/tests/test_riferimento_plugin.py` | suite |
-| Le schede PF1e tornano con le regole PF1e | `python3 scripts/conformita_statblocchi.py --cancello-moduli` | bloccante sui conti fatti |
+| Le schede PF1e tornano con le regole PF1e | `python3 scripts/conformita_statblocchi.py --cancello-moduli` (`--severo` blocca anche i conti `in_prova`) | bloccante sui conti fatti (ADR-0119) |
+| Nessun numero di combattimento che la regola non ricostruisce | `python3 scripts/conformita_statblocchi.py --cancello-numeri` | bloccante, a cricchetto su `docs/audit/numeri-baseline.json` (ADR-0118) |
+| I nomi dei talenti sono quelli ufficiali | `python3 scripts/lessico_regole.py controlla --tutto --volumi --check --massimo-sconosciuti 0` | bloccante (ADR-0110) |
+| *ad* ed *ed* solo davanti alla stessa vocale | `python3 scripts/validate_lingua.py` | bloccante (ADR-0120) |
 | Le tabelle dei plugin contro SRD e PRD | `plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py` | no, in prova (ADR-0121) |
+| Le parti che la misura precedente non guarda: tesoro, PE, talenti dei PNG, nomi italiani | `plans/esperimenti/regole-complete-2026-11-10/misura_regole_complete.py` | no, in prova (ADR-0121) |
 
 ## 10 · Limiti noti
 

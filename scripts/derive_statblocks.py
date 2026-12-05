@@ -370,9 +370,23 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
 
     elenco = [f if f.is_absolute() else ROOT / f for f in a.file] or schede()
+    # Lo strumento prende file, non cartelle: lo si dice prima di leggere,
+    # invece di morire a metà con un IsADirectoryError.
+    for f in elenco:
+        if f.is_dir():
+            print(f"derive_statblocks: {f} è una cartella; dare uno o più file di scheda "
+                  f"(senza argomenti legge tutte le schede del Bestiario)", file=sys.stderr)
+            return 2
+        if not f.is_file():
+            print(f"derive_statblocks: {f} non esiste", file=sys.stderr)
+            return 2
     fatti, fermi, saltate, scrivibili = [], {}, 0, []
     for f in elenco:
-        t = f.read_text(encoding="utf-8")
+        try:
+            t = f.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError) as e:
+            print(f"derive_statblocks: {f} non si legge ({e})", file=sys.stderr)
+            return 2
         if APERTURA in t or e_non_creatura(t):
             saltate += 1
             continue

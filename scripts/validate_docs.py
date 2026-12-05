@@ -467,6 +467,44 @@ def adr_duplicati() -> list[dict]:
             for f in file]
 
 
+# --- IL «N ADR» DEL README (dal 2026-12-05, R-030) ---------------------------
+# Il README dice quanti ADR ci sono («Piani, 123 ADR, ...») e il numero si era
+# fermato mentre la cartella cresceva (123 contro 164). Si conta da `plans/adr/`
+# (quarta regola di ADR-0045): i file `ADR-NNNN-*.md`, con il template
+# ADR-0000 escluso. Un file che non ha quella forma non e' un ADR.
+README_ADR = re.compile(r"\b(\d+)\s+ADR\b(?!-)")
+FILE_ADR = re.compile(r"ADR-(\d{4})-.+\.md$")
+
+
+def conta_adr(root: "Path | None" = None) -> int:
+    cartella = (root or ROOT) / CARTELLA_ADR
+    if not cartella.is_dir():
+        return 0
+    return sum(1 for f in cartella.iterdir()
+               if f.is_file() and (m := FILE_ADR.match(f.name)) and m.group(1) != "0000")
+
+
+def adr_nel_readme(root: "Path | None" = None) -> list[dict]:
+    """Il «N ADR» del README e' il numero dei file ADR sul disco? Se il README
+    non scrive il numero, lo segnala: il controllo non tace su un'assenza."""
+    base = root or ROOT
+    readme = base / "README.md"
+    if not readme.is_file():
+        return [{"doc": "README.md", "line": 0, "path": "README.md",
+                 "source": "readme-adr", "reason": "README assente"}]
+    vero = conta_adr(base)
+    for n, riga in enumerate(readme.read_text(encoding="utf-8").splitlines(), 1):
+        m = README_ADR.search(riga)
+        if m:
+            if int(m.group(1)) == vero:
+                return []
+            return [{"doc": "README.md", "line": n, "path": m.group(0),
+                     "source": "readme-adr",
+                     "reason": f"il README dice {m.group(1)} ADR, sul disco ce ne sono {vero}"}]
+    return [{"doc": "README.md", "line": 0, "path": "N ADR", "source": "readme-adr",
+             "reason": f"il README non scrive il numero di ADR (sul disco: {vero})"}]
+
+
 # --- PERCORSI FRA BACKTICK SU TUTTI I SORGENTI (dal 2026-09-24) -------------
 # 🐛 Fino a questa data `--sorgenti` controllava solo i LINK markdown: un
 # percorso citato fra backtick, `campaign/lore/campaign-history.md`, restava
@@ -620,6 +658,9 @@ def main(argv=None) -> int:
                          "Esclude generati, mirror per-agente e pacchetti vendored.")
     ap.add_argument("--verbose", action="store_true", help="Elenca anche i percorsi verificati con successo.")
     ap.add_argument("--json", action="store_true", help="Report in JSON (opt-in).")
+    ap.add_argument("--readme-adr", action="store_true",
+                    help="Solo il controllo del «N ADR» del README contro i file di plans/adr/ "
+                         "(template ADR-0000 escluso).")
     ap.add_argument("--prossimo-adr", action="store_true",
                     help="Stampa l'ultimo ADR sul disco, i numeri prenotati in plans/adr-prenotati.json e il primo numero libero. "
                          "Da eseguire PRIMA di scrivere un ADR nuovo: e' la regola "
@@ -647,6 +688,20 @@ def main(argv=None) -> int:
     tops = _toplevel_dirs()
     problems: list[dict] = []
 
+    if args.readme_adr:
+        if args.doc or args.sorgenti:
+            ap.error("--readme-adr gira da solo")
+        problems = adr_nel_readme()
+        if args.json:
+            print(json.dumps({"report_version": 1, "docs": ["README.md"], "problems": problems},
+                             indent=2, ensure_ascii=False, sort_keys=False))
+            return 1 if problems else 0
+        for p in problems:
+            print(f"  {p['doc']}:{p['line']}  [{p['source']}]  {p['reason']}", file=sys.stderr)
+        if not problems:
+            print(f"✓ validate_docs: il README dice il numero vero di ADR ({conta_adr()})")
+        return 1 if problems else 0
+
     if args.sorgenti:
         docs = sorgenti(".md")
         runtime = _uscite_a_runtime()
@@ -659,10 +714,13 @@ def main(argv=None) -> int:
         problems.extend(indice_adr())
         problems.extend(adr_duplicati())
         problems.extend(adr_prenotati_in_conflitto())
+        problems.extend(adr_nel_readme())
     else:
         docs = args.doc or DEFAULT_DOCS
         for d in docs:
             problems.extend(check_doc(d, tops))
+        if not args.doc:
+            problems.extend(adr_nel_readme())
 
     problems.sort(key=lambda p: (p["doc"], p["line"], p["path"]))
 
@@ -676,7 +734,8 @@ def main(argv=None) -> int:
     duplicati = [p for p in problems if p["source"] == "duplicato"]
     prenotati = [p for p in problems if p["source"] == "prenotazione"]
     inesistenti = [p for p in problems
-                   if p["source"] not in {"assoluto", "indice", "futuro", "prenotazione"}]
+                   if p["source"] not in {"assoluto", "indice", "futuro", "prenotazione",
+                                           "readme-adr"}]
     futuri = [p for p in problems if p["source"] == "futuro"]
 
     if not problems:
@@ -689,7 +748,8 @@ def main(argv=None) -> int:
 
     print(f"✗ validate_docs: {len(problems)} percorsi da correggere\n", file=sys.stderr)
     for p in problems:
-        print(f"  {p['doc']}:{p['line']}  [{p['source']}]  {p['path']}", file=sys.stderr)
+        dettaglio = p["reason"] if p["source"] == "readme-adr" else p["path"]
+        print(f"  {p['doc']}:{p['line']}  [{p['source']}]  {dettaglio}", file=sys.stderr)
     if inesistenti:
         print("\nLa documentazione asserisce una struttura che il filesystem non ha.",
               file=sys.stderr)

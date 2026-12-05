@@ -68,6 +68,14 @@ jobs:
       - name: Tool manifest conformance gate (ADR-0012)
         run: python scripts/tools_manifest.py --check
 
+      # ADR-0124 e ADR-0099: un verificatore (un --check, o uno che dichiara il
+      # canale testing o stable) deve stare in un workflow o in
+      # plans/eval/componenti.json, o avere in ESENTI_CI la sua ragione. Testing:
+      # non bloccante finché non si misura quanti ne restano fuori.
+      - name: Verificatori fuori da CI e dal registro (tools_manifest --ci) — testing, non bloccante
+        continue-on-error: true
+        run: python scripts/tools_manifest.py --ci
+
       - name: Shell scripts lint (shellcheck) — non-blocking
         continue-on-error: true
         run: shellcheck -S warning scripts/*.sh || true
@@ -886,6 +894,28 @@ jobs:
           # Incantesimi, abilità e oggetti delle schede: per ora solo il conto, non blocca (ADR-0110, lotto 2).
           $L controlla --tutto --volumi --campi | grep '^lessico campi' | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+  # ADR-0124 (accettata il 2026-12-05): i due verificatori delle schede, nel
+  # canale TESTING di ADR-0099. Misura, non cancello: il job non blocca e dice
+  # quante violazioni ci sono. Sul Bestiario: talenti 0 violazioni in 74 schede
+  # (3 s); schede 0 violazioni in 133 schede (circa 4 minuti, perciò un job a parte).
+  verificatori-regole:
+    name: Verificatori delle regole sulle schede (ADR-0124, testing)
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Prerequisiti dei talenti (verifica_talenti)
+        run: python scripts/verifica_talenti.py Bestiario --check
+
+      - name: Regole di ogni scheda (verifica_scheda)
+        if: always()
+        run: python scripts/verifica_scheda.py Bestiario --check
 
   build:
     name: Build skill packages

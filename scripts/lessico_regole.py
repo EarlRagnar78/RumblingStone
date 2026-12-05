@@ -557,6 +557,41 @@ def file_da(percorsi: list[str], volumi: bool = False) -> list[Path]:
     return [f for f in out if f.is_file() and (volumi or ".hb.md" not in f.name)]
 
 
+def carica_casi(file: Path) -> list[dict] | None:
+    """I casi di un file JSON con la chiave «casi»; se il file non va, dice perché e dà None."""
+    if not file.is_file():
+        print(f"lessico: {file} non esiste o non è un file", file=sys.stderr)
+        return None
+    try:
+        dati = json.loads(file.read_text(encoding="utf-8"))
+    except OSError as e:
+        print(f"lessico: {file} non si legge ({e})", file=sys.stderr)
+        return None
+    except (json.JSONDecodeError, UnicodeDecodeError) as e:
+        print(f"lessico: {file} non è un JSON leggibile ({e}); `casi` vuole un file JSON "
+              f"con la chiave «casi»", file=sys.stderr)
+        return None
+    if not isinstance(dati, dict) or not isinstance(dati.get("casi"), list):
+        print(f"lessico: {file} è un JSON ma manca la chiave «casi» (una lista di casi)",
+              file=sys.stderr)
+        return None
+    for i, c in enumerate(dati["casi"]):
+        if not isinstance(c, dict):
+            print(f"lessico: {file}, caso {i}: non è un oggetto (ogni caso è un oggetto JSON "
+                  f"con almeno «termine»)", file=sys.stderr)
+            return None
+        if not isinstance(c.get("termine"), str) or not c["termine"].strip():
+            print(f"lessico: {file}, caso {i}: manca «termine» o non è una stringa",
+                  file=sys.stderr)
+            return None
+        for chiave in ("srd35", "pf1"):
+            if c.get(chiave) is not None and not isinstance(c[chiave], str):
+                print(f"lessico: {file}, caso {i}: «{chiave}» deve essere una stringa o null",
+                      file=sys.stderr)
+                return None
+    return dati["casi"]
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--cache", help="cartella della cache dell'SRD (vedi riscontro_srd.py)")
@@ -588,6 +623,12 @@ def main(argv: list[str] | None = None) -> int:
         idx = carica_indice(cache, rete=not a.offline)
         print(f"lessico: {len(idx)} termini in {cache / 'lessico-indice.json'}")
         return 0
+    if a.cmd == "casi":
+        # Il file dei casi si legge prima dell'indice: se è sbagliato non serve
+        # scaricare niente, e si dice cos'è che non va.
+        casi = carica_casi(Path(a.file))
+        if casi is None:
+            return 2
     idx = carica_indice(cache, rete=not a.offline)
     # Le voci curate di lessico_it.yaml prevalgono su quelle generate di lessico_it_35.tsv.
     ita = {**mappa_italiana(tabella_35()), **mappa_italiana(carica_tabella())}
@@ -596,7 +637,6 @@ def main(argv: list[str] | None = None) -> int:
         print("\n".join(errori) or f"lessico: tabella ok, {len(carica_tabella())} voci tutte nelle fonti")
         return 1 if errori else 0
     if a.cmd == "casi":
-        casi = json.loads(Path(a.file).read_text(encoding="utf-8"))["casi"]
         esiti = misura_casi(casi, idx, ita)
         for e in esiti:
             if not e["giusto"]:

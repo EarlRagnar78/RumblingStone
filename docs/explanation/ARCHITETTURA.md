@@ -28,6 +28,7 @@ Chi cerca **perché** una cosa è fatta così trova la decisione negli ADR
 13. [La catena delle skill](#13-la-catena-delle-skill)
 14. [Il giro di una modifica: dal thread al merge](#14-il-giro-di-una-modifica-dal-thread-al-merge)
     - 14.1 [Agenti, hook e cancelli del thread](#141-agenti-hook-e-cancelli-del-thread)
+    - 14.2 [Il registro dei nodi, il consumo e la sveglia del coordinatore](#142-il-registro-dei-nodi-il-consumo-e-la-sveglia-del-coordinatore)
 15. [Le decisioni del DM](#15-le-decisioni-del-dm)
 16. [La piattaforma e i suoi tre canali](#16-la-piattaforma-e-i-suoi-tre-canali)
 17. [Il rilascio](#17-il-rilascio)
@@ -707,6 +708,15 @@ sequenceDiagram
     J->>BA: esito (Wilson, κ col giudice automatico)
 ```
 
+Il confronto cieco di R-050 chiede una GPU che il repo non ha.
+`scripts/gpu_orchestra.py`, in sola libreria standard, dà a ogni motore
+gratuito (oggi Kaggle e ZeroGPU) un adattatore con la stessa interfaccia, e
+uno scheduler filtra per VRAM, durata e quota residua, ordina per costo e passa
+al motore successivo se uno dà errore o resta in coda. Il confronto cieco vuole
+un motore fisso e non ripiega mai. I token stanno in un file di Jfs fuori dal
+repo, e il controllo settimanale delle quote propone senza cambiare niente
+(ADR-0167).
+
 ### 10.5 Come dipendono fra loro
 
 Chi importa chi, e le tre dipendenze di fuori. Le frecce vanno da chi usa a
@@ -978,6 +988,49 @@ Lo raccoglie `scripts/lavoro_in_corso.py` in `plans/LAVORO-IN-CORSO.md`, dal
 registro curato `plans/lavoro-in-corso.json`; la pagina dipende da rete e
 macchina, e in CI entra solo la validazione del registro (ADR-0157).
 
+### 14.2 Il registro dei nodi, il consumo e la sveglia del coordinatore
+
+Il lavoro che resta da fare sta in un registro solo,
+`plans/PIANO-RIPRESA-ORCHESTRATA.md`, e lo legge `scripts/piano_ripresa.py`
+(ADR-0161). Ogni punto ha un id `R-nnn` che non si riusa, una casella, un
+padre e le dipendenze: il piano è un grafo senza cicli, e `--check` esce 1 se
+un id è doppio, una dipendenza non esiste o c'è più di un punto in corso. Dove
+lo stato non si può verificare, la Misura del punto lo dice, e non lo
+inventa. `--ordine` separa i punti pronti da quelli che aspettano Jfs o una
+dipendenza, `--rientro` dice come riportare nel piano un thread o una PR senza
+nodo, `--paralleli N` sceglie quanti nodi avviare insieme. Un hook sul
+`git push` ferma i commit senza la riga «Nodo:», e il job `controlli` di
+`.github/workflows/piano.yml` esegue `--check` e `--diff-nodo`, che confronta
+il piano della base con quello della testa e boccia una PR che cambia un nodo
+diverso dal suo. Verso un ramo `campaign-group-*` quel confronto riceve anche
+il piano di main (`--main`): un nodo identico alla copia di main è arrivato dal
+riallineo e non conta (ADR-0169).
+
+Il costo del lavoro si fissa su modello, effort e contesto. Il modello di ogni agente sta
+nel frontmatter `model:` di `.claude/agents/`, al minimo che la misura non
+boccia, e il modello di partenza di un thread segue la classe di ADR-0045
+(ADR-0158); `scripts/scala_modelli.py`, hook sul lancio degli agenti, per ora
+registra soltanto. L'`effort:` si scrive solo dove il banco lo ha misurato pari
+alla baseline: oggi cinque agenti haiku a `low`, con le misure in
+`plans/contesto/effort.json`, e `scripts/tests/test_agenti.py` rifiuta `max` e
+ogni valore senza riga misurata (ADR-0165). Il contesto fisso tiene una riga di
+aggancio per regola, e le regole per compito vanno in `.claude/rules/`, che
+`scripts/regole_claude.py` genera da `AGENTS.md`; le decisioni definitive
+stanno negli ADR (ADR-0159). `scripts/misura_contesto.py` misura il costo di
+avvio, e con quella misura Serena è rimasta fuori da Claude Code, dove nessun
+suo strumento è stato chiamato nella prova, e dentro OpenCode (ADR-0160,
+ADR-0168).
+
+Prima di avviare più thread insieme il coordinatore interroga
+`scripts/contatore_token.py`, che legge dalle tracce di `claude -p` l'utilizzo
+misurato delle due finestre dell'abbonamento: `verdetto N` non avvia con la
+settimana a 0,70 o più o le cinque ore a 0,75 o più, e `gradino` indica quando
+mettere in pausa i thread non urgenti (ADR-0163, rivisto da ADR-0166).
+`scripts/sveglia_coordinatore.py` legge i thread, il piano e la memoria storica
+e stampa le azioni da compiere (risolvere, riprendere dopo il reset, attendere,
+fermare); propone e non esegue. Entrambi sono file unici in sola libreria
+standard, che il coordinatore, senza il repo, installa con `--installa`.
+
 ## 15. Le decisioni del DM
 
 ```mermaid
@@ -1052,6 +1105,14 @@ sequenceDiagram
     REL->>GHR: tag vX.Y.Z, archivio, note dal CHANGELOG
     note over REL,GHR: a ogni push che tocca il CHANGELOG<br/>le note pubblicate si riallineano
 ```
+
+A ogni release stable il workflow `.github/workflows/distribuzione.yml` apre
+una PR su EarlRagnar78/Rumblingstone, con auto-merge in squash, che porta
+l'albero del tag sopra il `main` di quel repository: un fast-forward, in un
+senso solo. Alla prima PR misura la divergenza e rifiuta di partire se
+l'albero contiene dati personali; lo stato precedente dell'altro repository
+resta nel ramo `archivio/pre-allineamento`. Gira nel canale unstable e con
+permessi minimi, e `PIANO_OFF` lo ferma (ADR-0162).
 
 ## 18. Il flusso della qualità: mappe, moduli, regole, stampa
 

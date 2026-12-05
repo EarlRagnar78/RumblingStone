@@ -5,15 +5,145 @@
         "hooks": [
           {
             "type": "command",
-            "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/session-start.sh"
+            "command": "\"$CLAUDE_PROJECT_DIR/.claude/hooks/session-start.sh\""
+          }
+        ]
+      },
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/memoria_custode.py\" --hook-dopo-compattazione",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/vincolo_skill.py\" --hook",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/memoria_custode.py\" --hook-scrittura",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|mcp__github__merge_pull_request",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/memoria_custode.py\" --hook-merge",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/piano_ripresa.py\" --hook",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|mcp__github__create_pull_request|mcp__github__push_files|mcp__github__create_or_update_file|mcp__github__delete_file|mcp__github__create_branch|mcp__github__merge_pull_request|mcp__github__update_pull_request_branch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/instradamento_agenti.py\" --cancello",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/scala_modelli.py\" --hook",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/instradamento_agenti.py\" --prompt",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/instradamento_agenti.py\" --stop",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "auto|manual",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/memoria_custode.py\" --hook-compattazione",
+            "timeout": 30
           }
         ]
       }
     ]
   },
   "enabledPlugins": {
+    "agentic-council@synced": false,
+    "ai-governance-legal@synced": false,
+    "ai-mentor@synced": false,
+    "bio-research@synced": false,
+    "claude-for-msft-365-install@synced": false,
+    "claude-tag-data-viz@synced": false,
+    "claude-tag-troubleshoot@synced": false,
+    "customer-support@synced": false,
+    "data@synced": false,
+    "ddd@synced": false,
+    "design@synced": false,
+    "docs@synced": false,
+    "engineering@synced": false,
+    "enterprise-search@synced": false,
+    "finance@synced": false,
+    "fpf@synced": false,
+    "frontend-design@synced": false,
+    "google-drive@synced": false,
+    "grafana@synced": false,
+    "human-resources@synced": false,
+    "legal@synced": false,
+    "marketing@synced": false,
+    "mcp@synced": false,
+    "operations@synced": false,
     "pdf-viewer@synced": true,
+    "product-legal@synced": false,
+    "product-management@synced": false,
+    "productivity@synced": false,
+    "recursive-decomposition@synced": false,
+    "reflexion@synced": false,
     "review@synced": true,
+    "sadd@synced": false,
+    "sdd@synced": false,
+    "skill-creator@synced": false,
+    "small-business@synced": false,
+    "superpowers@synced": false,
     "tdd@synced": true
   },
   "skillOverrides": {
@@ -33,25 +163,120 @@
     "reflexion:critique": "name-only",
     "reflexion:memorize": "name-only",
     "reflexion:reflect": "name-only",
-    "anthropic-skills:algorithmic-art": "name-only",
-    "anthropic-skills:brand-guidelines": "name-only",
-    "anthropic-skills:canvas-design": "name-only",
-    "anthropic-skills:doc-coauthoring": "name-only",
-    "anthropic-skills:docs": "name-only",
-    "anthropic-skills:docx": "name-only",
-    "anthropic-skills:google-workspace": "name-only",
-    "anthropic-skills:internal-comms": "name-only",
-    "anthropic-skills:mcp-builder": "name-only",
-    "anthropic-skills:morning": "name-only",
-    "anthropic-skills:pdf": "name-only",
-    "anthropic-skills:pptx": "name-only",
-    "anthropic-skills:skill-creator": "name-only",
-    "anthropic-skills:slack-gif-creator": "name-only",
-    "anthropic-skills:theme-factory": "name-only",
-    "anthropic-skills:web-artifacts-builder": "name-only",
-    "anthropic-skills:xlsx": "name-only"
+    "anthropic-skills:algorithmic-art": "off",
+    "anthropic-skills:brand-guidelines": "off",
+    "anthropic-skills:canvas-design": "off",
+    "anthropic-skills:doc-coauthoring": "off",
+    "anthropic-skills:docs": "off",
+    "anthropic-skills:docx": "off",
+    "anthropic-skills:google-workspace": "off",
+    "anthropic-skills:internal-comms": "off",
+    "anthropic-skills:mcp-builder": "off",
+    "anthropic-skills:morning": "off",
+    "anthropic-skills:pdf": "off",
+    "anthropic-skills:pptx": "off",
+    "anthropic-skills:skill-creator": "off",
+    "anthropic-skills:slack-gif-creator": "off",
+    "anthropic-skills:theme-factory": "off",
+    "anthropic-skills:web-artifacts-builder": "off",
+    "anthropic-skills:xlsx": "off",
+    "anthropic-skills:deep-research": "off",
+    "anthropic-skills:learn": "off",
+    "anthropic-skills:import-memory": "off"
   },
   "enabledMcpjsonServers": [
     "rumblingstone-tools"
-  ]
+  ],
+  "permissions": {
+    "deny": [
+      "mcp__Gmail",
+      "mcp__Google_Drive",
+      "mcp__Channel3_MCP",
+      "mcp__Clipkit",
+      "mcp__Mobbin",
+      "mcp__Microsoft_Learn",
+      "mcp__Mozilla_MDN",
+      "mcp__Shutterstock",
+      "mcp__bioRxiv",
+      "mcp__pg-aiguide",
+      "mcp__Unstructured_Transform",
+      "mcp__Mem0",
+      "mcp__draw_io",
+      "mcp__Context7",
+      "Read(**/.git/**)",
+      "Read(**/.codegraph/**)",
+      "Read(/.serena/cache/**)",
+      "Read(**/.kilo/**)",
+      "Read(**/.pr-body.md)",
+      "Read(**/rami-cancellati.log)",
+      "Read(/.agents/skills/**)",
+      "Read(/.cursor/skills/**)",
+      "Read(/.windsurf/skills/**)",
+      "Read(/.chatgpt/skills/**)",
+      "Read(/.gemini/skills/**)",
+      "Read(/.github/copilot/skills/**)",
+      "Read(**/build/**)",
+      "Read(**/*.hb.md)",
+      "Read(**/homebrew/**/*.html)",
+      "Read(**/homebrew/**/*.typ)",
+      "Read(**/rendered/**)",
+      "Read(**/rendered-*/**)",
+      "Read(/scripts/typst/packages/**)",
+      "Read(/scripts/homebrew-local/homebrewery/**)",
+      "Read(/scripts/comfyui-local/ComfyUI/**)",
+      "Read(/scripts/blender/texture/*/**)",
+      "Read(/converters/pdf-to-md-engine/data/**)",
+      "Read(/converters/Pdf_To_extract/**)",
+      "Read(/converters/SoundTrack/**)",
+      "Read(/converters/avventura_con_modifiche/**)",
+      "Read(/converters/ImageBackup/**)",
+      "Read(**/node_modules/**)",
+      "Read(**/*_files/**)",
+      "Read(/Bestiario/pregen-pcgen/**/*.js)",
+      "Read(/Bestiario/pregen-pcgen/**/*.css)",
+      "Read(**/__pycache__/**)",
+      "Read(**/*.py[cod])",
+      "Read(**/.venv/**)",
+      "Read(**/venv/**)",
+      "Read(**/env/**)",
+      "Read(**/.pytest_cache/**)",
+      "Read(**/.mypy_cache/**)",
+      "Read(**/.ruff_cache/**)",
+      "Read(**/.hypothesis/**)",
+      "Read(**/.coverage)",
+      "Read(**/htmlcov/**)",
+      "Read(**/*.egg-info/**)",
+      "Read(**/*.ttf)",
+      "Read(**/*.otf)",
+      "Read(**/*.woff)",
+      "Read(**/*.woff2)",
+      "Read(**/*.mp3)",
+      "Read(**/*.wav)",
+      "Read(**/*.ogg)",
+      "Read(**/*.flac)",
+      "Read(**/*.mp4)",
+      "Read(**/*.mkv)",
+      "Read(**/*.webm)",
+      "Read(**/*.mov)",
+      "Read(**/*.zip)",
+      "Read(**/*.tar)",
+      "Read(**/*.gz)",
+      "Read(**/*.7z)",
+      "Read(**/*.rar)",
+      "Read(**/*.blend)",
+      "Read(**/*.blend1)",
+      "Read(**/.DS_Store)",
+      "Read(**/Thumbs.db)",
+      "Read(**/*~)",
+      "Read(**/*.tmp)",
+      "Read(**/*.bak)",
+      "Read(**/*.log)",
+      "Read(**/.vscode/**)",
+      "Read(**/.idea/**)",
+      "Read(**/.env)"
+    ]
+  },
+  "env": {
+    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "250000"
+  }
 }

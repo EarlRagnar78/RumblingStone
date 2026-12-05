@@ -1,0 +1,8 @@
+{"rami": [
+ {"pr": 627, "head_ref": "claude/project-thread-md0dky", "draft": true, "ci": "PENDING", "ultimo_commit": "2026-12-03T22:42:57Z", "stato": "diverged", "avanti_di": 2, "indietro_di": 1},
+ {"pr": 626, "head_ref": "claude/r054-des-thorik", "draft": true, "ci": "PENDING", "ultimo_commit": "2026-12-03T22:49:27Z", "stato": "ahead", "avanti_di": 9, "indietro_di": 0},
+ {"pr": 625, "head_ref": "claude/project-thread-rb5scb", "draft": true, "ci": "PENDING", "ultimo_commit": "2026-12-03T22:50:32Z", "stato": "ahead", "avanti_di": 16, "indietro_di": 0},
+ {"pr": 623, "head_ref": "claude/project-thread-2yp4ga", "draft": true, "ci": "SUCCESS", "title": "R-006, seconda metà: il cricchetto della prosa vede il sistema del file (PF1e)", "url": "https://github.com/gsamuele78/RumblingStone/pull/623", "ultimo_commit": "2026-12-03T20:31:20Z", "stato": "diverged", "avanti_di": 2, "indietro_di": 6},
+ {"pr": 622, "head_ref": "claude/serena-ab-grep", "draft": true, "ci": "PENDING", "ultimo_commit": "2026-12-03T22:48:54Z", "stato": "ahead", "avanti_di": 2, "indietro_di": 0},
+ {"pr": 601, "head_ref": "claude/project-thread-vyf28r", "draft": true, "ci": "SUCCESS", "ultimo_commit": "2026-12-03T13:23:19Z", "stato": "diverged", "avanti_di": 4, "indietro_di": 41}
+]}

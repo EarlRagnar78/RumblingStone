@@ -37,7 +37,7 @@ Day 24  SACRED FOREST arrival (for those who go).
         └─ Optional: drow scout encounter for Artemis if heading to Tower
 
 Day 25  Saraah's RITO DI DIVINAZIONE.
-        ├─ Hella   → 3 visions: Rhest base / Mother of Fungi / Talar in fiamme
+        ├─ Hella   → 3 visions: Lhesper base / Mother of Fungi / Talar in fiamme
         ├─ Hella   → optional EL-11 descent under Quercia Vecchia
         └─ Artemis → optional 4th confirmation of Tower direction
 
@@ -97,7 +97,7 @@ Giorno 24  ARRIVO AL SACRED FOREST (per chi ci va).
              come "Pugno di Pietra del Nord" sulla sua lista. Offre
              invito al Torneo di Dauth.
 Giorno 25  RITO DRUIDICO DI HELLA + DIVINAZIONE DI SARAAH.
-           - Saraah rivela: base Red Hand a Rhest + ombra scura
+           - Saraah rivela: base Red Hand a Lhesper + ombra scura
              sul Cerchio + visione Talar in fiamme.
            - Opzionale: encounter Mother of Fungi sotto la Quercia.
 Giorno 23-28 Possibili incontri sulla strada:
@@ -115,12 +115,13 @@ Giorno 31  Day 2 Torneo.
 Giorno 32  Day 3 Torneo + assedio Vanguard a Dauth.
 Giorno 33-35  Hella completa rituale Sacred Forest;
               Artemis affronta Zalkatar nella Torre Invisibile
-              (se entro Mirtul = ~Day 30, altrimenti Torre cammina).
+              (se entro Flamerule = ~Day 30, altrimenti Torre cammina).
 Giorno 36  Convoglio dei superstiti del Torneo parte per Rethmar.
 Giorno 37  Convergenza dei PG verso Rethmar.
 Giorno 40  Notte dei Drow (Phase 0).
-Giorno 41  Orda in vista, ultimi preparativi (interludio, 1 riposo lungo).
-Giorno 42  Assedio, Riti & Avatar, Mythal & finale (Phase 1-4).
+Giorno 41  Orda in vista, ultimi preparativi (interludio).
+Giorno 42  L'orda arriva e si accampa (1 riposo lungo).
+Giorno 43-45  Assedio (Fase 1 al Giorno 43), Riti & Avatar, Mythal & finale (Phase 1-4).
 ```
 
 > **Nota DM:** la Vanguard del Red Hand è una **forza distaccata** (~600 effettivi). NON è l'orda principale di Azarr Kul. È un **diversivo** mandato a colpire Dauth.
@@ -148,17 +149,21 @@ Giorno 42  Assedio, Riti & Avatar, Mythal & finale (Phase 1-4).
 > **Confronto con v1 (deprecata):** la v1 prevedeva 4 lettere consegnate da Tempestas. La v2 distribuisce gli hook in **fonti diverse e plausibili**, riducendo Tempestas alla **sua reale funzione** (intel agent + lettera Brenna).
 
 > **↩ Hook condizionale — Slot-dono della Collana (T9, dal ramo del rifiuto
-> P3B)**: **solo se** al rituale di resurrezione di Hella il party ha scelto
-> il **rifiuto totale** (nessun dono concesso), Hella torna in vita con la
-> **Collana dei Semi Eterni a 3 slot-dono vuoti**. Questi slot diventano
-> **3 quest personali opzionali** in ARC-09 — *un atto di sacrificio per
-> slot* — che riusano poteri già canonici (vedi sinergie future F1-F4,
-> canone dal 2026-09-25, in `PG/Artefatti/SINERGIE-ARTEFATTI-MASTER.md`). Innesti
-> naturali: il **rito druidico di Saraah** (Giorno 25) e il **Cerchio del
-> Sacred Forest** (P1). Se il rituale non è stato giocato o i doni sono stati
-> concessi, questo hook **non esiste** (Collana già completa). Fonte:
-> `07_il Portale Della Forgia Eterna/_ARCHIVIO/PortaleForgia-P3B-ResurrezioneHella-COMPLETO.md`
-> §2-BIS «Il ramo del rifiuto» → *Tabella echi*, riga «Rifiuto totale».
+> P3B; Doni v4-bis, DM 2026-09-12)**: **per ogni PG** che al rituale di
+> resurrezione di Hella ha **rifiutato** il suo dono, il seme corrispondente
+> della **Collana dei Semi Eterni** resta dormiente: niente Scudo del Custode
+> se ha rifiutato Thorik, niente Pelle di Adamantio se Tordek, niente Rovo
+> Eldritch se Artemis. Ogni seme dormiente diventa **una quest personale
+> opzionale** in ARC-09 per quel PG, *un atto di sacrificio per seme*; quando
+> il seme si colma, **il dono si attiva all'indietro**. Con il **rifiuto
+> totale** le quest sono tre. Riusano poteri già canonici (vedi sinergie
+> future F1-F4, canone dal 2026-09-25, in
+> `PG/Artefatti/SINERGIE-ARTEFATTI-MASTER.md`). Innesti naturali: il **rito
+> druidico di Saraah** (Giorno 25) e il **Cerchio del Sacred Forest** (P1).
+> Se il rituale non è stato giocato o tutti i doni sono stati concessi, questo
+> hook **non esiste** (Collana già completa). Fonte: `07_il Portale Della
+> Forgia Eterna/ARC07-DEF-3-RESURREZIONE-HELLA.md` §5, «Il rifiuto — e cosa
+> succede alla Collana».
 
 ---
 
@@ -211,7 +216,7 @@ Il party **resta unito**. Va a Sacred Forest per primo (Giorno 23-26 — rito + 
 
 **Costo:**
 - **Tempo:** Hella + Sacred Forest + viaggio = il party arriva a Dauth solo Giorno 30-31. **Probabilmente perde Day 1 o Day 2 del Torneo.** Tordek deve fare le preliminari da solo o saltare.
-- **Artemis ha finestra Mirtul stretta** (Day 30 = fine Mirtul). Se parte solo Giorno 26 dal Sacred Forest, arriva Torre Giorno 28-29. Stretto ma fattibile.
+- **Artemis ha finestra Flamerule stretta** (Day 30 = fine Flamerule). Se parte solo Giorno 26 dal Sacred Forest, arriva Torre Giorno 28-29. Stretto ma fattibile.
 - **Niente sub-quest Beriah/Mask cult al Torneo** se Artemis va alla Torre invece di a Dauth.
 
 ### 4.3 PATH-C — *Hybrid* (2+2 o 3+1)
@@ -229,7 +234,7 @@ Compromesso: il party si divide in **2 gruppi**.
 | Path | Hella ritual | Tordek invito | Artemis Torre | Thorik politica | Drama RP |
 |---|---|---|---|---|---|
 | A (split) | Solo, CD ↑ | NO sigillo (–150 lance) | OK ma alla cieca | Solo |  Diviso |
-| B (together) | Pieno, CD ↓ | Sigillo via Maewen | Stretto Mirtul | Pieno |  Unito |
+| B (together) | Pieno, CD ↓ | Sigillo via Maewen | Stretto Flamerule | Pieno |  Unito |
 | C (hybrid) | Variabile | Variabile | Variabile | Variabile | Misto |
 
 > **DM nota:** non spingere il party verso una path. Lascialo emergere dalla discussione di tavolo. Qualunque scelta sia gestibile narrativamente.
@@ -261,7 +266,8 @@ Giorno 28  Distaccamento Vanguard di Wyrmlord Karruk a Dauth.
 Giorno 32  Vanguard assalta Dauth (Day 3 Torneo).
 Giorno 40  Notte dei Drow (Phase 0) — infiltrazione drow.
 Giorno 41  Orda in vista, ultimi preparativi (interludio).
-Giorno 42  Azarr Kul arriva a Rethmar. Battaglia finale (Phase 1-4).
+Giorno 42  Azarr Kul arriva a Rethmar e si accampa.
+Giorno 43-45  Battaglia finale (Phase 1-4), Fase 1 al Giorno 43.
 ```
 
 ### 6.2 Cosa il DM deve ricordarsi
@@ -308,7 +314,7 @@ Sintesi rapida per i 4 PG:
 | Lythiel + 2 ranger Phase 1 | +1 squadrone aerea (CR 8 each) |
 | Mother of Fungi spore distrutta sotto Quercia | Sonjak Phase 0 –1 CR effettivo |
 | Mother of Fungi ignorata | Sonjak Phase 0 +1 CR effettivo |
-| Saarvith disturbato a Rhest | Saarvith Phase 1 –1 CR (drago meno preparato) |
+| Saarvith disturbato a Lhesper | Saarvith Phase 1 –1 CR (drago meno preparato) |
 | Saarvith ignorato | Saarvith Phase 1 al CR pieno |
 | Lorana mobilita Riserva volontari | +30 a +150 difensori (depending on relationship) |
 | Lorana ignorata | +0 |
@@ -338,9 +344,9 @@ Sintesi rapida per i 4 PG:
 - **Battle of Hammerfist final phase:** `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md`
 - **Sacred Forest (P1) quest:** `Arco-Post-Hammerfist-P1A-Timeline-Quest-Hellas-COMPLETA.md`
 - **Tournament (P2B) arc:** HUB in `Arco-Post-Hammerfist-P2B-Torneo-DAUTH-DM-MASTER-REFERENCE.md` (dettaglio in `...Tordek-PARTE1-Giorno1-Preliminari.md` + `PARTE2-Giorno2-Semifinali.md` + `PARTE3-Giorno3-Finale-e-Invasione.md`)
-- **Palio di Channathgate (P2D) arc:** HUB in `Arco-Post-Hammerfist-P2D-PALIO-CHANNATHGATE-INTEGRAZIONE.md` (opzionale, parallelo al Torneo, Day 27-36; il Drappellone = Matrice del Mythal alimenta la Fase 4; muove il voto del Consiglio di Rethmar)
+- **Palio di Channathgate (P2D) arc:** HUB in `Arco-Post-Hammerfist-P2D-PALIO-CHANNATHGATE-INTEGRAZIONE.md` (opzionale, dopo il Torneo, Day 34-38; il Drappellone = Matrice del Mythal alimenta la Fase 4; muove il voto del Consiglio di Rethmar)
 - **Torre Invisibile (P2A) arc:** `Arco-Post-Hammerfist-P2A-Torre-PARTE*.md`
 - **Ghostlord arc files:** `Arco-Post-Hammerfist-P3-Ghostlord-LICH-ALLEANZA-TESTO.md`
-- **Ramo del rifiuto P3B (echi del rituale Hella → slot-dono Collana):** `07_il Portale Della Forgia Eterna/_ARCHIVIO/PortaleForgia-P3B-ResurrezioneHella-COMPLETO.md` §2-BIS
+- **Ramo del rifiuto P3B (echi del rituale Hella → slot-dono Collana):** `07_il Portale Della Forgia Eterna/ARC07-DEF-3-RESURREZIONE-HELLA.md` §5
 - **Sinergie future Collana (F1-F4, canone dal 2026-09-25):** `PG/Artefatti/SINERGIE-ARTEFATTI-MASTER.md`
 - **Stato campagna:** `campaign/state.md`

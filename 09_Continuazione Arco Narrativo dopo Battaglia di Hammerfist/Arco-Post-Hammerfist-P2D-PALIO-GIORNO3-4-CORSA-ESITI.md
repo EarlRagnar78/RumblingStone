@@ -120,7 +120,7 @@ la piazza impazzire per un cavallo senza cavaliere che taglia il traguardo.
 Se il DM vuole massima tensione: mentre i cavalli corrono, una **staffetta** irrompe —
 *"I casali del Channath centrale bruciano! L'orda sarà al Crocevia in due giorni!"* — e a
 ovest, oltre il fiume, si indovina il fumo dei razziatori worg. **Coerenza col March Clock**:
-al giorno della corsa (Day 30-31) l'orda NON è a Rethmar (arriva al Day 42) — il fumo è
+al giorno della corsa (Day 36-37) l'orda NON è a Rethmar (arriva al Day 42) — il fumo è
 delle fattorie del Channath, non della città. Non cambia le regole, ma ogni tiro pesa il
 doppio: i PG corrono **letteralmente** per decidere chi difenderà il fronte.
 
@@ -165,7 +165,7 @@ degli Otto** a Rethmar (INTEGRAZIONE §4).
 > il fumo e sussurra il nome di chi ha perso a Drellin's Ferry. Il Palio finisce; la guerra
 > comincia.
 
-**→ Esiti dettagliati e echi: `...P2D-PALIO-CONSEGUENZE-ECHI.md`.**
+**→ Esiti dettagliati ed echi: `...P2D-PALIO-CONSEGUENZE-ECHI.md`.**
 
 ---
 

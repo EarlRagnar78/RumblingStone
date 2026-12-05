@@ -1,0 +1,334 @@
+# Riferimento del piano di ripresa: registro, comandi, workflow, soglie e limiti
+
+> Forma: **riferimento** ([Diátaxis](../../plans/adr/ADR-0123-la-documentazione-segue-diataxis.md)). Descrive com'è fatto il registro `plans/PIANO-RIPRESA-ORCHESTRATA.md`, che cosa fa ogni modo di `scripts/piano_ripresa.py`, che cosa esegue `.github/workflows/piano.yml` e dove il sistema si ferma. Il perché delle scelte sta in [PIANO-DI-RIPRESA-PERCHE](../explanation/PIANO-DI-RIPRESA-PERCHE.md). Scritto il 2026-12-02 su `main` 2975f898, sulla base della verifica fatta quel giorno (tabella di 17 richieste, ogni riga con file e riga). I conteggi (103 punti, 17 senza `Budget`) sono quelli di `main`; col nodo R-132, che registra questa guida, il registro ne ha 104 e i punti pronti senza `Budget` sono 18.
+
+**Stato della decisione.** [ADR-0161](../../plans/adr/ADR-0161-il-lavoro-rimasto-ha-un-registro-con-caselle-e-una-misura.md) è «accettata»: sì di Jfs sul piano e sul merge della #560, 2026-12-02 (via di Jfs in thread, rilanciato dal coordinatore alle 11:06Z). Il piano, lo script e il workflow sono su `main`. L'accettazione riguarda la scelta, non la prova: i job `lunedi` e `promozioni` sono girati solo a mano, e quanto segue dice per ogni parte che cosa è eseguito e che cosa no.
+
+**Che cosa ha girato davvero.** Il workflow `piano.yml` è partito su GitHub solo per due job. `controlli` è risultato verde sulla #560 e sulla #561. `visto` è girato al merge della #560 (corsa 46867975890): ha cercato la PR e il suo nodo, e il passo che scrive il Visto è stato saltato; il motivo non è stato verificato. Il 3/12 `lunedi` e `promozioni` sono partiti due volte a mano (`workflow_dispatch` su `main`). La corsa 47054628196, alle 07:01Z, è rossa: in entrambi i job il passo che scrive nella issue «Stato del piano» ha fallito con «Issues has been disabled in this repository» (HTTP 410). La corsa 47058910066, alle 07:33Z, è verde per entrambi, e da questo lancio nascono le issue #584 e #585. Nessuna corsa da `schedule` risulta tra le ultime 100 (non verificato se il cron sia mai scattato prima). Sul resto di R-119 vedi MS-0280 in `plans/MEMORIA-STORICA.md`. Il permesso «Allow GitHub Actions to create and approve pull requests» non si legge da una sessione di lavoro (il percorso dell'API risponde 403), quindi non si sa se i job che aprono PR possano farlo. Queste informazioni vengono dalla verifica del 2/12 e non sono state rilette qui.
+
+## 1. Dove sta ogni parte
+
+Il diagramma mostra i contenitori del sistema e chi parla con chi: il registro è un file, lo script è l'unico che lo interpreta, l'hook e i workflow chiamano lo script, e le scelte che chiedono un'opinione passano da Jfs al coordinatore.
+
+```mermaid
+flowchart LR
+  jfs["Jfs<br/>decide su card"]
+  coord["Coordinatore<br/>serializza piano e merge"]
+  thread["Thread di lavoro<br/>un nodo per thread"]
+  hook["Hook PreToolUse<br/>.claude/settings.json"]
+  reg["Registro<br/>plans/PIANO-RIPRESA-ORCHESTRATA.md"]
+  scr["scripts/piano_ripresa.py<br/>solo stdlib"]
+  readme["README<br/>blocco generato"]
+  wf["Workflow piano.yml<br/>controlli, visto, lunedi, promozioni"]
+  gh["git e GitHub<br/>PR, main, Actions"]
+  jfs -->|card con opzione consigliata| coord
+  coord -->|via al nodo| thread
+  thread -->|git push| hook
+  hook -->|chiama --hook| scr
+  scr -->|legge| reg
+  scr -->|riscrive il blocco| readme
+  thread -->|PR con riga Nodo| gh
+  gh -->|evento| wf
+  wf -->|chiama i modi| scr
+  wf -->|PR in bozza| gh
+  coord -->|unisce una PR alla volta| gh
+```
+
+| Parte | File | Che cosa fa |
+|---|---|---|
+| Registro | `plans/PIANO-RIPRESA-ORCHESTRATA.md` | I punti `R-nnn` con casella e campi, divisi in ondate A-I. È la sola fonte di stato. Ci si arriva da `AGENTS.md`, da `MEMORIA.md` e dal `CLAUDE.md` dei thread (`claude-progetto.sh`). |
+| Misura e cancelli | `scripts/piano_ripresa.py` (883 righe, stdlib) | Legge il registro, lo controlla, calcola metriche e scrive solo quattro cose: la casella e il Visto (`--visto`), la data di promozione (`--proponi`), il blocco del README (`--aggiorna-readme`). |
+| Prove | `scripts/tests/test_piano_ripresa.py` | 95 test, tutti verdi il 3/12 (`python3 -m pytest scripts/tests/test_piano_ripresa.py`): 90 sul registro e sullo script, 5 nella classe `TestGuida` sulle due pagine di questa guida (sezione 8). |
+| Hook | `.claude/settings.json`, `PreToolUse`, blocco con matcher `Bash\|mcp__github__merge_pull_request` | Esegue `piano_ripresa.py --hook` su ogni comando Bash. |
+| Workflow | `.github/workflows/piano.yml` | Quattro job: `controlli`, `visto`, `lunedi`, `promozioni`. |
+| Cruscotto | `README.md`, fra `<!-- piano:inizio -->` e `<!-- piano:fine -->` | Un diagramma e una tabella per ondata, generati. Non si modificano a mano. |
+| Decisione | ADR-0161 (piano e script), [ADR-0099](../../plans/adr/ADR-0099-la-piattaforma-ha-tre-canali-come-debian.md) (canali), [ADR-0100](../../plans/adr/ADR-0100-il-rilascio-e-una-pr.md) (rilascio) | Tutte e tre accettate: ADR-0099 e ADR-0100 dal DM, ADR-0161 da Jfs il 2/12. |
+
+## 2. Il formato del registro
+
+### 2.1 Un punto
+
+```text
+- [ ] **R-004** Titolo del punto
+  - Padre: B · Resp: thread «Titolo» · Dip: R-001, R-002 · Dal: 2026-11-30 · Fonte: dove nasce
+  - Chiusura: la frase che dice quando è fatto.
+  - Misura: `comando che lo prova` oppure non verificabile: il motivo.
+```
+
+La prima riga ha la casella, l'id e il titolo. Le righe che seguono, rientrate di due spazi e precedute da `- `, portano i campi. `Chiusura` e `Misura` stanno ciascuna su una riga propria; tutti gli altri campi si scrivono sulla stessa riga separati da ` · `. Lo script riconosce questi nomi: `Resp`, `Dip`, `Dal`, `Fonte`, `Padre`, `Visto`, `Thread`, `Card`, `Budget`, `Ramo`, `Canale`, `Urgenza`, `Ok`, `Promozione`. Un nome non in elenco non viene letto.
+
+Due scritture dipendono dalla posizione: `--visto` e `--proponi` aggiungono il loro campo in coda alla riga che comincia con `  - Padre:`. Un punto senza quella riga non si può chiudere o promuovere con i comandi, e i due modi rispondono che non lo trovano o che non è pronto.
+
+### 2.2 Le caselle
+
+| Casella | Nome nello script | Significato |
+|---|---|---|
+| `[ ]` | aperto | Non lo porta nessuno. |
+| `[~]` | in corso | Un thread ci lavora adesso. Al più uno in tutto il registro (WIP = 1). |
+| `[!]` | fermo | Attende una scelta di Jfs o una prova esterna. Se attende Jfs porta `Card:`. |
+| `[x]` | fatto | Vale solo con un `Visto` che contiene una prova. |
+
+### 2.3 I campi
+
+| Campo | Obbligatorio | Contenuto e controllo |
+|---|---|---|
+| `Resp` | sì | Chi chiude: `Jfs`, `coordinatore`, un thread con la sua catena di agenti. La parola «Jfs» in `Resp` o `Chiusura` fa contare il punto fra quelli che attendono Jfs. |
+| `Dip` | sì | I punti che devono essere `[x]` prima, o `—`. Un id inesistente, una dipendenza da sé e un ciclo sono errori. |
+| `Dal` | sì | Data `AAAA-MM-GG` in cui il punto si è aperto. Da qui si calcolano le età. Non è la data dell'ultima attività. |
+| `Chiusura` | sì | La frase che dice quando il punto è fatto. |
+| `Misura` | sì | Un comando fra apici inversi, oppure la formula «non verificabile» con il motivo. Se manca l'una e l'altra, errore. |
+| `Padre` | sì, se il piano ha ondate | Un'ondata (lettera maiuscola da un titolo `## … Ondata X`) o un altro punto. Un punto senza padre è orfano. |
+| `Visto` | sì, sui `[x]` | `#PR · sha · data · chi`. Il controllo cerca nel testo `#numero` oppure una parola esadecimale da 7 a 40 caratteri. |
+| `Thread` | no | Titolo del thread che porta il punto. Serve a `--thread` per riconoscere i thread agganciati. |
+| `Card` | no | `cmsg_…`, la card aperta su un punto `[!]` che attende Jfs. |
+| `Budget` | no | Stima in migliaia di token. Lo script controlla solo che ci sia sui punti pronti. |
+| `Ramo` | no | `campagna` per i punti del sottografo della campagna. |
+| `Canale` | no | `unstable`, `testing` o `stable`: il canale di arrivo del nodo (ADR-0099). |
+| `Urgenza` | no | `low`, `medium` (predefinito) o `high`: sceglie l'età minima per salire di canale. |
+| `Ok` | no | Se contiene «Jfs» (maiuscole indifferenti), vale come visto di Jfs per la promozione a `stable`. |
+| `Promozione` | no | Data scritta da `--proponi` quando la promozione è stata proposta. |
+| `Ordine` | no | Numero intero: la posizione del nodo nella sequenza concordata con Jfs (A, bootstrap, da 1; B, da 10; C, da 30). `--ordine` ordina i pronti per `Ordine`, poi per padre e id; `--check` boccia un valore non numerico. |
+
+### 2.4 Schema, ondate e id
+
+- L'intestazione del piano porta `**Schema**: 1`. Una riga assente, o un numero diverso da quello dello script, rende il registro «rotto» e dice che serve la migrazione. Oggi esiste solo lo schema 1, quindi nessuna migrazione è scritta.
+- Un'ondata è un titolo `## … Ondata X · Titolo`. Lo stato di un'ondata si calcola dai punti che stanno sotto di lei (fatti su totale): `fatta` se sono tutti fatti, `iniziata` se almeno uno, `aperta` altrimenti. Non si scrive.
+- L'id `R-nnn` non cambia e non si riusa. Un punto superato resta, spuntato, con la `Chiusura` che dice da che cosa è superato.
+
+## 3. I modi di `piano_ripresa.py`
+
+Un solo modo agisce per chiamata, ed è il primo che trova nell'ordine in cui `main()` li controlla: `--hook`, `--chiude-in`, `--nodo-in`, `--diff-nodo`, `--visto`, `--promozioni` e `--proponi`, `--ramo`, `--potatura`, `--ricostruisci`, `--stato`, `--misura-mensile`, la famiglia del README, `--paralleli`, `--ordine`, `--rientro`, `--mermaid`, `--check`, e infine la tabella. Conseguenza pratica: `--stato --check` stampa lo stato e non controlla niente. Solo `--ordine`, `--rientro` e `--mermaid` si comportano diversamente con `--check` (vedi la tabella).
+
+Opzioni generali: `--piano FILE` (predefinito il piano di `plans/`), `--oggi AAAA-MM-GG` per misure ripetibili, `--radice DIR` per i test, `--thread FILE.json` (elenco JSON di titoli). Uscite comuni: 0 integro o solo misura, 1 registro rotto o controllo fallito, 2 errore d'uso (file mancante, data o JSON illeggibili, `--visto` su nodo inesistente, marcatori del README assenti).
+
+| Comando | Che cosa fa | Esito | Test che lo prova |
+|---|---|---|---|
+| `piano_ripresa.py` | Tabella: punti, % chiusi, caselle, età (mediana, massima, oltre 30 giorni), non verificabili, fermi, pronti, in corso, deriva. | 0 anche se il registro è rotto (è una misura) | `Metriche::test_misura_senza_check_esce_0_anche_se_rotto` |
+| `--json` | Stesso contenuto in JSON: chiavi `metriche`, `ondate`, `deriva`, `errori`, `punti`. | 0 | `Metriche::test_json` |
+| `--check` | Il cancello di forma (sezione 4). Stampa `ERRORE …`, poi `integro` o `rotto` e gli avvisi. | 1 se c'è un errore, altrimenti 0 | `Forma` (dieci test), `PianoVero::test_il_piano_del_repo_e_integro`, `test_schema_versionato`, `test_ordine_di_costruzione`, `test_canali_si_sale_di_uno`, `test_campagna_non_blocca_la_piattaforma`, `test_ciclo_con_graphlib`, `test_avviso_budget_solo_conteggio` |
+| `--github` | Con la tabella, `--json` o `--rientro`: legge le PR aperte con `gh api` e dice quali non sono citate nel piano. Senza `--github` la deriva si legge da `plans/lavoro-in-corso.json`. Con `gh` assente o in errore scrive «non misurata». | non cambia l'uscita | nessun test lo esercita (verificato cercando `github` nel file di test: compare solo nel percorso di `piano.yml`) |
+| `--mermaid` | Stampa il grafo dei punti per ondata, con le dipendenze come archi e le caselle come classi di colore. | 0; con `--check` esce 1 se rotto | `Grafo::test_mermaid`, `test_check_con_mermaid_o_rientro_esce_1_se_rotto` |
+| `--ordine` | Cinque blocchi: pronti a partire (aperti o in corso con tutte le `Dip` fatte, per `Ordine`), la sequenza concordata (ogni nodo con `Ordine` non chiuso, pronto o con le dipendenze che lo fermano), punti che attendono Jfs con la loro card, conteggio dei fermi solo per un nodo in sospeso, conteggio dei bloccati da una dipendenza aperta. Un pronto con una PR già su main senza «Chiude: sì» (letta da `git log`) è marcato «serve il Visto». | 0; con `--check` 1 se rotto | `test_ordine_elenca_pronti_e_bloccati`, `test_ordine_check_esce_1_se_rotto`, `test_sospeso_non_blocca_gli_altri`, `test_ordine_segue_il_campo_ordine`, `test_sequenza_dice_che_cosa_ferma`, `test_ordine_non_numerico_boccia_il_check` |
+| `--paralleli N` | Sceglie fino a N nodi da avviare insieme (R-146). Parte dai pronti di `--ordine`, nello stesso ordine; scarta il nodo `[~]` o con `Thread:` (già preso), quello che dipende da un nodo scelto (anche indirettamente) e quello che dichiara un file in comune con un nodo scelto o con un filone non fermo di `plans/lavoro-in-corso.json` (campo `repo`; senza il file lo dice). I file di un nodo sono i percorsi fra apici inversi in titolo, `Fonte`, `Chiusura` e `Misura`; piano, CHANGELOG, INDEX, memoria storica e README non contano. Il tetto è il verdetto di `contatore_token.decidi`: ATTENDI stampa «ATTENDI: motivo»; AVVIA k propone min(N, k); senza registro leggibile è ATTENDI. Con una lettura delle finestre di meno di 30 minuti il verdetto viene dalla settimana (sotto 0,70) e dalle 5 ore (sotto 0,75); senza, dall'euristica sul costo di ADR-0163 (R-152, ADR-0166). Con `--json`: `verdetto`, `scelti`, `scartati`, `rami`, `esito`. | 0 con almeno un nodo; 3 con ATTENDI o nessun nodo; 1 con `--check` se rotto; 2 se N < 1 | `Paralleli` (conflitto di file, dipendenza anche indiretta, thread attivo, tetto k minore di N, ATTENDI, `--json`) |
+| `--rientro` | Per ogni deviazione, la riga o il comando per riportarla nel piano: PR aperta senza nodo, thread non agganciato, `[x]` senza prova, `[!]` che attende Jfs senza card, `[ ]` aperto da oltre 14 giorni, `[~]` senza thread (solo se si passa `--thread`). | 0; con `--check` 1 se rotto | `test_thread_non_agganciato_e_rientro`, `test_rientro_card_mancante` |
+| `--thread FILE.json` | Insieme a un altro modo: ogni titolo che non compare in `Thread` né nel titolo di un punto diventa un errore. | 2 se il file non è un elenco di stringhe | `test_thread_non_elenco_di_stringhe_esce_2`, `test_stato_con_thread` |
+| `--ramo R-nnn` o `--ramo X` | Stampa un nodo con `Chiusura`, `Misura`, dipendenze dirette e figli, oppure tutti i punti di un'ondata. Serve a un thread per leggere solo il proprio ramo. | 0, anche per un nome sconosciuto (lo dice in una riga) | `test_ramo_nodo_e_ondata` |
+| `--stato` | Lo specchietto in markdown con formato fisso: punti e %, tabella per ondata, punti in corso, thread attivi (con `--thread`), punti che attendono Jfs, prossimi pronti (nell'ordine del campo `Ordine`, senza i `[~]`), con una riga a parte per i pronti che hanno già una PR su main e aspettano il Visto. | 0 | `test_stato_formato_stabile`, `test_stato_con_thread`, la classe `StatoEOrdine` |
+| `--potatura` | Candidati: punti non chiusi da oltre 30 giorni, e coppie di titoli con somiglianza superiore a 0,85. | 0 | `test_potatura` |
+| `--ricostruisci` | Rilegge gli ultimi 2000 commit di `git log`, cerca righe `Nodo: R-nnn` nel corpo, segnala i nodi con lavoro in git ma non `[x]`, i nodi citati e inesistenti, gli SHA del Visto assenti dal clone. Non scrive. | 0 | `test_ricostruisci_non_scrive` |
+| `--misura-mensile` | Una riga per il CHANGELOG: mese, «pezzi persi» (il numero di righe di `--rientro` calcolato senza deriva da PR), punti oltre 30 giorni, punti. | 0 | `test_misura_mensile` |
+| `--cruscotto` | Stampa il blocco del README (un diagramma e una tabella per ondata). | 0 | `test_cruscotto_readme` |
+| `--aggiorna-readme` | Riscrive il blocco fra i marcatori. È l'unica scrittura sul README. | 0; 2 se mancano i marcatori | `test_cruscotto_readme` |
+| `--check-readme` | Confronta il blocco del README con quello che sarebbe generato. | 1 se sfasato; 2 se mancano i marcatori | `test_cruscotto_readme` |
+| `--chiude-in FILE` (o `-`) | Controlla che un corpo con `Nodo: R-nnn` abbia anche `Chiude: sì` o `Chiude: no`, e stampa la riga da aggiungere. `Nodo: nuovo` e `Nodo: nessuno` non la vogliono. | 1 se manca | `test_chiude_in_testo` |
+| `--nodo-in FILE` (o `-` per stdin) | Controlla che un testo (il corpo di una PR) contenga una riga `Nodo: R-nnn`, `Nodo: nuovo` o `Nodo: nessuno (motivo)`, e che l'id esista. | 1 se manca o l'id non esiste | `test_nodo_in_testo` |
+| `--diff-nodo BASE TESTA NODO` | Confronta due versioni del piano e segnala ogni punto diverso da NODO che è cambiato (casella, titolo o campi) o è stato tolto. Con `nuovo` o `nessuno` non segnala i punti aggiunti. Il campo `Ordine` non conta come modifica del nodo (è la sequenza concordata, regola 19 di ADR-0161). Con `--main FILE` (il piano di main) un punto uguale alla sua copia su main non conta: è arrivato da main, ed è il caso del riallineo del ramo di gruppo ([ADR-0169](../../plans/adr/ADR-0169-il-riallineo-del-ramo-di-gruppo-non-risponde-dei-nodi-di-main.md)). | 1 se la PR tocca altri nodi | `test_diff_nodo`, `test_diff_nodo_nessuno_e_nuovo`, `test_diff_nodo_ignora_il_campo_ordine`, `test_diff_nodo_con_main_ignora_i_nodi_arrivati_da_main` |
+| `--visto NODO PR SHA CHI` | Mette `[x]` sul nodo e scrive `Visto: #PR · SHA a 8 caratteri · data · CHI`. Scrive il file. Se una dipendenza del nodo non è `[x]` non scrive niente e stampa «in attesa di R-nnn» (R-142): il job `visto` lo tratta come attesa. | 0; 2 se il nodo non c'è; 3 se attende una dipendenza | `test_visto_al_merge`, `test_visto_fuori_ordine_resta_in_attesa` |
+| `--promozioni` | Per ogni nodo `testing` o `stable` ancora aperto: `PRONTO` o i motivi per cui è fermo (le «excuses»). Accetta `--corse N` e `--blocchi R-001,R-002`. | sempre 0 | `test_promozione_unstable_testing_per_urgenza`, `test_promozione_ferma_per_blocchi_e_sotto_aperto`, `test_promozione_a_stable_vuole_corse_e_visto_di_jfs` |
+| `--proponi NODO` | Se il nodo è pronto scrive `Promozione: data` e basta; non cambia canale. | 1 se non è pronto | `test_proponi_scrive_solo_il_nodo_e_non_due_volte` |
+| `--hook` | Legge su stdin l'evento dell'hook e decide se fermare un `git push` (sezione 5). | 0 passa, 2 blocca | classe `Hook` (tre test), `test_interruttore_spegne_l_hook` |
+
+Nota sul Visto. Il controllo sul `Visto` verifica che nel testo ci sia un numero di PR o una parola esadecimale lunga abbastanza; non verifica che la PR esista né che sia unita. Lo dice anche il piano (§9-ter, limiti dichiarati). `--ricostruisci` controlla solo che lo SHA sia nella storia del clone locale.
+
+Nota sulla ricostruzione. `--ricostruisci` legge i messaggi di commit, non i corpi delle PR e non i thread. Un commit con `Nodo: R-nnn` su un nodo ancora aperto produce comunque la segnalazione «ha lavoro in git ma non è [x]»: è un promemoria, non una prova di errore.
+
+Nota sulla misura mensile. I «pezzi persi» sono una stima: contano le righe di `--rientro` senza la deriva da PR e senza i thread, quindi comprendono `[x]` senza prova, `[!]` senza card e punti aperti da oltre 14 giorni, ma non il lavoro che il registro non può vedere.
+
+## 4. I controlli di `--check`
+
+Ogni voce è un errore e fa uscire 1. Gli errori che dipendono dalle ondate valgono solo se il piano ne contiene almeno una.
+
+| Controllo | Errore segnalato |
+|---|---|
+| Id | id doppio; casella diversa da spazio, `~`, `!`, `x` |
+| Campi | manca uno fra `Resp`, `Dip`, `Dal`, `Chiusura`, `Misura`; `Dal` non è una data |
+| Misura | né un comando fra apici inversi né «non verificabile» |
+| Canale | valore diverso da `unstable`, `testing`, `stable`; un nodo `stable` che non dipende da almeno un nodo `testing`; un nodo `stable` con una `Misura` senza comando |
+| Albero | `Padre` mancante (orfano), che non è un'ondata né un punto, o uguale al punto stesso; ciclo nei `Padre` |
+| Visto | un punto `[x]` il cui `Visto` non ha una prova |
+| Dipendenze | id inesistente; dipendenza da se stesso; punto `[x]` con una dipendenza non `[x]`; punto `[~]` con una dipendenza non `[x]` (ordine di costruzione); ciclo, cercato con `graphlib.TopologicalSorter` della stdlib |
+| Campagna | un punto senza `Ramo: campagna` che dipende da uno con `Ramo: campagna` |
+| WIP | più di un punto `[~]` |
+| Schema | riga `**Schema**: 1` assente o diversa |
+| Contenuto | nessun punto letto |
+| Thread | con `--thread`: titolo non agganciato a nessun punto |
+
+C'è un solo **avviso**, che non cambia l'uscita: i punti pronti senza `Budget` (il 2/12, 17). `--check` stampa il conteggio e i primi sei id.
+
+Che cosa `--check` non vede: la verità del contenuto. Una casella `[x]` con un `Visto` di forma giusta e una `Misura` falsa passa. Che un nodo sia passato da `unstable` prima di `testing` lo dichiara la `Chiusura`, nessun controllo lo legge. Le ondate non hanno controlli propri: sono calcolate.
+
+## 5. L'hook e l'interruttore
+
+L'hook è registrato in `.claude/settings.json` come `PreToolUse`, nello stesso blocco di `memoria_custode.py --hook-merge`, con timeout di 10 secondi. Lo script riceve su stdin l'evento e ne legge `tool_input.command`.
+
+Si ferma (uscita 2, con il messaggio di rientro su stderr) solo se **tutte** queste condizioni sono vere:
+
+1. il comando contiene un `git push` (cercato con un'espressione regolare, a inizio comando o dopo `;`, `&` o `|`);
+2. il ramo corrente non è `main`, non è un `HEAD` staccato e non comincia per `campaign-group`;
+3. `git log origin/main..HEAD` ha almeno un commit;
+4. nessuno di quei commit ha una riga `Nodo: R-nnn`, `Nodo: nuovo` o `Nodo: nessuno (motivo)`.
+
+Un solo commit con la riga basta a far passare il push. Il messaggio dice quale riga aggiungere e rimanda a `--ordine`.
+
+Quello che l'hook non vede, per come è scritto: un push fatto con gli strumenti `mcp__github__push_files` o `mcp__github__create_or_update_file`, che non hanno un campo `command`; il thread che parte senza «Nodo:» nelle istruzioni sfugge a questo hook, ma lo ferma il cancello degli agenti descritto sotto; un ramo senza `origin/main` (passa). Un errore interno lascia passare il push e lo scrive su stderr.
+
+**Il cancello degli agenti (R-100).** `instradamento_agenti.py --cancello`, registrato come `PreToolUse` su `git push`, `gh pr create|ready` e la creazione di una PR via MCP, ferma con l'uscita 2 un thread che ha una catena scritta (una riga «Catena:») e in cui nessun messaggio a Claude ha la riga «Nodo: R-nnn», «Nodo: nuovo» o «Nodo: nessuno …». Il rilevatore è `piano_ripresa.RE_NODO`, lo stesso della CI. Contano solo i messaggi scritti a Claude: la riga dentro un `tool_result` o in un sottoagente non vale, e un elenco di id («R-100, R-101») nemmeno. Il messaggio dice di chiedere la riga al coordinatore, rimanda a `python3 scripts/piano_ripresa.py --rientro` e alla via d'uscita `--deroga "motivo"`, che resta nella trascrizione. Un thread senza catena scritta passa, come per la catena: un riconoscimento che sbaglia non ferma mai il lavoro. Provato da sette test in `test_instradamento_agenti.py`, fra cui `test_senza_la_riga_nodo_il_push_si_blocca_col_rientro` e `test_il_cancello_da_riga_di_comando_esce_2_senza_nodo`. Limite: la riga si cerca nella trascrizione, quindi un thread la cui trascrizione non si legge passa.
+
+**Interruttore di emergenza.** Tre modi, indipendenti:
+
+| Dove | Come | Che cosa spegne |
+|---|---|---|
+| Ambiente locale | `PIANO_RIPRESA_OFF=1` | L'hook. Provato da `test_interruttore_spegne_l_hook`. |
+| Radice del repo | un file `.piano-off`, ignorato da git (riga 416 di `.gitignore`) | L'hook. Provato dallo stesso test. |
+| Repository GitHub | variabile `PIANO_OFF` uguale a `1` | I cinque job di `piano.yml`: ognuno ha nel proprio `if` la condizione `vars.PIANO_OFF != '1'`. Non c'è un test per questa variabile. |
+
+Il rollback previsto è: spegnere, aprire una PR che corregge, riaccendere.
+
+## 6. I cinque job di `piano.yml`
+
+Tutte le azioni sono fissate per SHA con il tag in commento, e `test_il_workflow_chiama_solo_modi_che_esistono` fa fallire la CI se il workflow chiama un'opzione che lo script non ha o un'azione non fissata. Gli altri workflow del repo usano ancora i tag (nodo R-123, aperto). Il workflow parte con `permissions: contents: read`; i due job che scrivono alzano i permessi da sé. Python 3.13, nessuna dipendenza da installare.
+
+| Job | Evento | Permessi | Passi |
+|---|---|---|---|
+| `controlli` | `pull_request` (aperta, modificata, nuovo commit, riaperta) | `contents: read` | `--check`; `--nodo-in` sul corpo della PR; `--chiude-in` (testing dal 2026-12-02, non bloccante); `--diff-nodo` fra il piano della base e quello della testa, con `--main` (il piano al `merge-base` con `origin/main`) quando la base è un ramo `campaign-group-*` (ADR-0169). Gli ultimi due si saltano per `dependabot[bot]`. Il quarto esce senza errore se il corpo non ha una riga `Nodo:` o se la base non ha il piano. |
+| `visto` | `push` su `main` | `contents: write`, `pull-requests: write`, `actions: write` | Ottiene il token dell'App (passo in testing dal 2026-12-02, `continue-on-error`). Una corsa alla volta (`concurrency: piano-visto`). Se è già aperta una PR `piano/visto-*` aspetta. Altrimenti scorre le ultime 30 PR unite, in ordine di numero, e per la prima che ha `Nodo: R-nnn` e `Chiude: sì` con il nodo non ancora `[x]` lancia `--visto`: uscita 3 vuol dire «in attesa di una dipendenza» e passa alla successiva; uscita 0 lancia `--check`, crea il ramo `piano/visto-NODO-PR` e apre una PR in bozza. Non scrive il README. |
+| `readme` | `push` su `main` | `contents: write`, `pull-requests: write` | Una corsa alla volta (`concurrency: piano-readme`). Lancia `--aggiorna-readme`; se il blocco cambia lo scrive sul ramo fisso `piano/readme`, apre (o riusa) la PR e attiva l'auto-merge. È l'unico scrittore del blocco (R-142). |
+| `turno` | `schedule` (`17 5`, `43 6`, `11 8` e `29 10` ogni giorno, UTC) e `workflow_dispatch` | `contents: read`, `actions: read` | Con il cron aspetta da 0 a 299 secondi a caso, poi `scripts/piano_corse.py --turno` legge dall'API le corse di `piano.yml` su `main` di oggi e scrive due uscite: `promozioni` è `true` se oggi non c'è ancora una promozione riuscita, `lunedi` se è lunedì e la riconciliazione non è ancora riuscita. La corsa corrente non conta. Con `workflow_dispatch` entrambe sono `true`; con l'API muta valgono `true` nei giorni in calendario, per non saltare (R-157). |
+| `lunedi` | dopo `turno`, se la sua uscita `lunedi` è `true` | `contents: read`, `issues: write` | Gruppo `concurrency: piano-issue`, lo stesso di `promozioni`, senza annullare la corsa in coda (R-149): i due job non creano due issue «Stato del piano». GitHub tiene un solo job in coda per gruppo; poiché nella stessa corsa `promozioni` entra nel gruppo solo dopo `lunedi`, un `lunedi` in coda può essere scartato solo dal `lunedi` di una corsa più nuova o da una promozione il cui turno ha già visto il `lunedi` riuscito (R-157). Scrive nel riepilogo del job e nel commento `piano:lunedi` della issue «Stato del piano»: `--stato`, `--potatura`, `--ricostruisci`, `--misura-mensile`, `--rientro`. Non passa `--github` né `--thread`: la deriva viene da `lavoro-in-corso.json` e i thread non si controllano. Ultimo passo: fallisce se l'ultimo commit su `main` ha più di 45 giorni, perché GitHub spegne i cron di un repo pubblico dopo 60 giorni senza attività. |
+| `promozioni` | dopo `turno`, se la sua uscita `promozioni` è `true` | `contents: write`, `pull-requests: write`, `actions: write`, `issues: write` | Ottiene il token dell'App come `visto`. Gruppo `concurrency: piano-issue`, lo stesso di `lunedi`; nella stessa corsa parte dopo `lunedi` (`needs: [turno, lunedi]` con `!cancelled()`), così i due job non scrivono insieme nella issue (R-149). Se il ramo `piano/promozione-NODO` esiste già senza una PR aperta, la apre (R-157: un tentativo fallito dopo il push non lascia il nodo fermo); la pipeline gira con `pipefail`, perché un errore di `--promozioni` faccia fallire il job e il tentativo seguente riprovi. Conta le corse riuscite di `piano.yml` su `main` (al più 100) e i titoli delle issue con etichetta `bloccante` che citano un `R-nnn`; stampa `--promozioni` nel riepilogo e nel commento `piano:promozioni` della issue «Stato del piano» (le «excuses»), con in coda `piano_corse.py --misura --giorni 7`: corse attese, riuscite e giorni saltati nei sette giorni prima di oggi; per ogni nodo `PRONTO` crea il ramo `piano/promozione-NODO`, lancia `--proponi`, `--check` e apre una PR in bozza. |
+
+Punti da sapere:
+
+- **Una PR aperta con il token del workflow non fa partire altri workflow.** Misurato sulla #563: le corse di CI e Piano esistono ma finiscono in `action_required`, e il ruleset di `main` chiede quattro controlli di `ci.yml`. Dal nodo R-136 (regola 18) i job `visto` e `promozioni` usano il token di una GitHub App, che non ha questo limite. Per attivarla: crea l'App (solo Contents e Pull requests in scrittura: il ripiego usa il permesso `actions: write` del job, non l'App), installala solo su questo repo, salva l'ID nella variabile di repo `PIANO_APP_ID` e la chiave privata nel segreto `PIANO_APP_PRIVATE_KEY`, meglio come segreto dell'ambiente `piano` (Settings, Environments) con «Deployment branches» limitato a `main`: chi scrive su un ramo e lancia `piano.yml` a mano con un workflow modificato altrimenti legge la chiave (rilievo di Sourcery, vero per ogni segreto di repo). I job dichiarano `environment: piano`, e un segreto di repo continua a funzionare finché non lo sposti. Un'App con permessi insufficienti fa fallire il push o la PR con un errore visibile nel job, senza ripiego: è voluto, una configurazione sbagliata non va coperta. Se manca la variabile o il segreto il passo fallisce senza fermare il job e il ripiego lancia `ci.yml` sul ramo (permesso `actions: write`), con un avviso nel riepilogo. L'azione è fissata per SHA alla v3.3.0 (12 ottobre) e non alla v3.4.0 (18 novembre, di soli 14 giorni), per tenere un margine di anzianità. Un `ci.yml` lanciato a mano salta i passi con `if: github.event_name == 'pull_request'`: i quattro controlli richiesti risultano verdi sul commit, ma quei passi solo da PR non girano nel ripiego. Che variabile, segreto e installazione siano corretti si vede solo da una corsa: la prova è la PR del bot successiva.
+- **Il Visto lo scrive una PR, non un commit su `main`.** Il merge di quella PR spetta al coordinatore, che le unisce una alla volta.
+- **Le «corse su main» del job `promozioni` sono le corse di `piano.yml` stesso**, quelle di `visto`. Per un componente che non tocca il piano il numero è un indizio e non una prova.
+- **La etichetta `bloccante` è un contratto con chi apre le issue**: il job guarda solo i titoli e l'etichetta. Che la lettura funzioni non è provato.
+- **Quattro tentativi al giorno, al più una corsa riuscita.** I cron sono 05:17, 06:43, 08:11 e 10:29 UTC (in Italia un'ora dopo d'inverno, due d'estate), mai al minuto 0: a inizio ora GitHub può ritardare o scartare le corse programmate, e una corsa scartata non lascia nessun errore a cui reagire. Il 5/12 la promozione delle 05:00 non è partita (R-157). Il job `turno` rende i tentativi successivi innocui: se la corsa di oggi è già riuscita, i due job si saltano. Se un tentativo in ritardo parte mentre un altro è a metà, entrambi passano il turno e la promozione gira due volte; il danno è nullo perché il commento della issue si riscrive e la PR di promozione si riusa, e la misura lo conta nella colonna `doppie` del JSON. Un giorno senza nessuna corsa riuscita compare il giorno dopo nella tabella «Corse programmate» del commento `piano:promozioni`. Si rilancia a mano con `workflow_dispatch`, che avvia entrambi i job.
+- **La issue «Stato del piano»** la crea `scripts/piano_issue.sh` alla prima corsa e la riscrive in due commenti con una marca invisibile; usa il `GITHUB_TOKEN` del workflow, mai l'App. Non si chiude e non si commenta a mano.
+- **`client-id` al posto di `app-id`.** La v3.3.0 dell'azione dichiara `app-id` deprecato. Il passo legge `PIANO_APP_CLIENT_ID` e, se manca, ripiega su `PIANO_APP_ID`; il Client ID (comincia con `Iv`) si legge dalla pagina dell'App e non si ricava dall'API con questo token. Che il ripiego sull'ID numerico basti non è provato.
+
+La catena completa, dall'hook al lunedì, e dove ogni cancello può fermare un lavoro:
+
+```mermaid
+flowchart TD
+  P["git push dal thread"] --> H{"Hook: un commit ha la riga Nodo?"}
+  H -->|no| S["Push fermo, uscita 2"]
+  H -->|si, o interruttore spento| PR["PR aperta"]
+  PR --> C1["controlli: --check"]
+  C1 --> C3["--nodo-in sul corpo"]
+  C3 --> C4["--diff-nodo: solo il proprio nodo"]
+  C4 --> M["Merge del coordinatore, uno alla volta"]
+  M --> V{"Corpo con Nodo R-nnn e Chiude: si?"}
+  V -->|no| F1["Nessuna scrittura sul piano"]
+  V -->|si| V2["Job visto: una PR alla volta, --visto, --check"]
+  V2 --> PV["PR in bozza con il Visto"]
+  PV --> M2["Merge del coordinatore"]
+  L["Cron: 4 tentativi al giorno"] --> T{"Job turno: oggi già riuscita?"}
+  T -->|"no, ed è lunedì"| R["Job lunedi: stato, potatura, ricostruisci, misura, rientro"]
+  T -->|no| PRO["Job promozioni: --promozioni, corse saltate, poi --proponi"]
+  T -->|si| F2["Tentativo saltato"]
+  PRO --> PB["PR in bozza per ogni nodo pronto"]
+  PB --> M2
+```
+
+Il diagramma mostra la catena di cancelli, non quello che è già stato eseguito: `lunedi` e `promozioni` hanno una corsa riuscita solo da lancio manuale, senza cron, e la scrittura del Visto non ha ancora una corsa riuscita.
+
+Una PR del piano verde e completa si unisce da sola (regola 17): messa pronta, si attiva l'auto-merge di GitHub in squash, e GitHub aspetta i controlli obbligatori. Il corpo porta «Nodo: R-nnn» e «Chiude: sì» o «Chiude: no»; senza la seconda riga il Visto non parte, e il passo `--chiude-in` lo dice prima del merge. La scrittura del Visto ha girato per la prima volta sul merge della #562, che ha aperto la #563.
+
+## 7. Le soglie di promozione dei canali
+
+Le soglie vivono nello script come costanti (`ETA_URGENZA`, `ETA_STABLE`, `CORSE_STABLE`) e vengono da ADR-0099 e dalle età di Debian. Valgono solo per i nodi che hanno `Canale: testing` o `Canale: stable` e non sono `[x]`.
+
+| Passaggio | Condizioni che `--promozioni` controlla |
+|---|---|
+| `unstable` → `testing` | Almeno un nodo del canale di sotto da cui il nodo dipende; tutti i nodi `unstable` da cui dipende sono `[x]`; sono passati almeno N giorni dal Visto più recente fra loro, con N per urgenza: `low` 10, `medium` 5, `high` 2; il nodo non è `[!]`; né il nodo né i nodi di sotto compaiono in `--blocchi`. |
+| `testing` → `stable` | Le stesse, con N uguale al maggiore fra quello dell'urgenza e 14 (`ETA_STABLE`); inoltre `--corse` presente e almeno 10 (`CORSE_STABLE`); inoltre `Ok:` che contiene «Jfs». |
+| Già proposta | Se il nodo ha `Promozione: data` e nessun altro motivo, risulta fermo con «promozione già proposta». |
+
+Che cosa **non** controlla, rispetto a ADR-0099:
+
+- per `testing`, nessun controllo su licenza, misura prima e dopo, guadagno nominato e ok del DM; vale solo l'età;
+- per `stable`, la regola dei falsi allarmi non spiegati, del tempo del job non oltre +5% e dei test non in meno: lo script riceve solo l'elenco `--blocchi`, e non c'è codice che calcoli la misura peggiore (la dichiara chi apre la PR);
+- non cambia il canale e non unisce: `--proponi` scrive una data, e l'ok del DM resta una decisione umana.
+
+Il 2/12 e anche oggi `--promozioni` non dà nessun nodo pronto: R-014 non ha una dipendenza del canale di sotto, R-120 e R-128 aspettano R-119 (ancora `[ ]`), R-124 e R-121 aspettano nodi `testing` aperti, e per entrambi mancano le corse misurate e `Ok: Jfs`.
+
+**I canali dentro la CI.** La convenzione dice che ogni passo non bloccante di `ci.yml` porta un commento `# canale: testing dal AAAA-MM-GG`. Oggi i commenti sono due (righe 711 e 821 di `ci.yml`: convertitori su 3.14 e riscontro SRD), contro 16 occorrenze di `continue-on-error: true` nello stesso file. **Nessuno script legge quei commenti**: `--promozioni` lavora solo sui nodi del registro, quindi nessun passo CI sale di canale da solo. I nodi R-128 (il lettore), R-129 (ogni passo e test con il suo canale), R-130 (freschezza di test e CI) e R-131 (audit della CI attuale) sono aperti e sono solo nodi: non c'è codice.
+
+## 8. I limiti dichiarati
+
+I sei limiti dell'automatismo approvati da Jfs il 2/12 (nodi R-109..R-114) e la loro realizzazione:
+
+| Limite | Realizzazione | Dove è corto |
+|---|---|---|
+| Budget di token per nodo | Campo `Budget`, avviso in `--check` sui punti pronti | È un avviso. Non misura i token letti, e il blocco a due volte il budget non esiste. Solo 4 punti su 103 hanno il campo. |
+| Un thread legge solo il proprio ramo | `--ramo` | Nessun controllo che il thread lo usi. |
+| Campagna in un sottografo | `Ramo: campagna`, errore se la piattaforma ne dipende | Vale solo per i punti che portano il campo. |
+| Potatura mensile | `--potatura` | Elenca i candidati; la potatura vera è una PR con card, a mano. |
+| Ricostruzione da git | `--ricostruisci` | Non scrive, non legge le PR. |
+| Misura mensile della burocrazia | `--misura-mensile` | È una stima dei pezzi persi. La riga nel CHANGELOG va scritta a mano da gennaio 2027 e non esiste ancora; i blocchi causati dalle regole non li conta nessuno. |
+
+Altri limiti, dichiarati dal piano o trovati leggendo il codice:
+
+- `--thread` confronta titoli: un thread rinominato risulta non agganciato finché il campo non si aggiorna.
+- L'età di un punto parte da `Dal`: un punto toccato ieri e aperto da venti giorni risulta scaduto.
+- Le PR e i thread non sono confrontati: la riconciliazione legge git e `lavoro-in-corso.json`; le card e i thread vivono fuori dal repo.
+- Il registro è un solo file con scrittore unico (il coordinatore). Se la misura mensile mostrasse conflitti, il punto si riapre con una card; non è mai successo perché il sistema non ha ancora un mese di vita.
+- Il registro del 2/12: 103 punti, 3 chiusi (2,9%), 19 non verificabili, 22 fermi, un punto in corso (R-090), nessun punto aperto da oltre 30 giorni. Sono misure di partenza, non obiettivi.
+
+### I test di questa guida
+
+La classe `TestGuida`, in `scripts/tests/test_piano_ripresa.py`, impedisce che le due pagine perdano i pezzi quando lo script o il workflow cambiano:
+
+| Test | Che cosa prova |
+|---|---|
+| `test_ogni_modo_e_nel_riferimento` | Ogni opzione `--xxx` che `piano_ripresa.py` dichiara con `add_argument` compare in questa pagina come parola intera (`--check` non è soddisfatta da `--check-readme`). |
+| `test_ogni_job_e_nel_riferimento` | Ogni job di `piano.yml` è nominato in questa pagina. |
+| `test_mermaid_valido` | Ogni blocco `mermaid` delle due pagine comincia con una parola chiave di diagramma ammessa e ha virgolette pari e parentesi tonde, quadre e graffe bilanciate fuori dalle stringhe. |
+| `test_pagine_collegate_e_nell_indice` | Le due pagine si rimandano a vicenda e sono elencate in `docs/INDEX.md`. |
+
+**Il limite.** `test_mermaid_valido` non valida la sintassi di Mermaid. Controlla la parola chiave e le parentesi: un diagramma con una freccia scritta male o un nodo duplicato passa. Compilare i diagrammi davvero (con `mermaid-cli`, che vuole Node) è il controllo che il nodo R-081 lascia da decidere. Anche gli altri due test sono meno stretti di quanto sembri: provano che un modo o un job sia *nominato*, non che la riga che lo descrive sia vera.
+
+## 9. Che cosa è codice e che cosa no
+
+Stato per punto, dalla verifica del 2/12 su `main` 2975f898. «Codice e test» vuol dire che esiste un comando e un test che lo prova; «solo regola» che il piano o l'ADR lo scrive e nessun controllo lo vede; «mancante» che non c'è né regola né codice, o c'è soltanto il nodo. I numeri di riga sono quelli della verifica.
+
+| Punto | Stato | Dove | Che cosa manca o non è provato |
+|---|---|---|---|
+| DAG con Visto e prova | codice e test | `leggi` r.90, `controlla` r.122, `stato_ondate` r.217, `mermaid` r.360, `metti_visto` r.687, `graphlib` r.55 e r.172 | R-093 resta `[ ]`: manca il Visto. Il passo che lo scrive è stato saltato al merge della #560 e non si sa perché. |
+| Documentazione e README a ogni rilascio, con misura | solo regola e nodi | ADR reg. 7; piano §9-bis, R-080..R-085 | Codice: solo il cruscotto (r.638). Manca lo script di misura della documentazione (R-081, non esiste ancora), quindi nessuna misura prima e dopo; manca il passo «revisione della documentazione» in `docs/how-to/RILASCIO.md` (R-080). |
+| Hook «Nodo:» | codice e test | `esegui_hook` r.610, `.claude/settings.json` r.49, classe `Hook` | L'avvio del thread senza «Nodo:» (R-100): nessun hook lo vede. |
+| Visto al merge | codice e test | `--visto` r.687, job `visto` r.60 | Una corsa reale, scrittura non provata (R-125). |
+| Nodi scaduti | codice e test | `rientri` r.237, `--rientro`, job `lunedi` r.109 | Il job è girato solo a mano il 3/12: rosso alle 07:01Z (issue disattivate, HTTP 410), verde alle 07:33Z. Il cron non ha ancora una corsa. |
+| Riconciliazione | parziale | `deriva` r.417, `--ricostruisci` r.536 | Confronta con git e PR, non con thread e card (R-104). |
+| Cruscotto nel README | codice e test, in CI | `cruscotto` r.638, README r.224, `--check-readme` non più in `piano.yml` (R-142) | |
+| Messaggi di rientro | codice e test per ciò che si legge da file | §9-quater, `rientri` r.237 | Thread all'avvio (R-100), deroghe come nodi (R-106). |
+| Card al coordinatore e merge serializzati | codice e test per l'ordine e il controllo «solo il proprio nodo» | `ordine` r.342, `diff_nodo` r.670 | La coda di merge e le card per nodo generate dal registro (R-108) non ci sono. |
+| Sei limiti | codice e test per tutti e sei | Budget r.83 e r.476, `--ramo` r.491, `Ramo: campagna` r.178, `--potatura` r.517, `--ricostruisci` r.536, `--misura-mensile` r.704 | Il budget non misura i token; avviso su 17 punti pronti senza campo. |
+| Python 3.14 e 3.15 | 3.14 codice in CI non bloccante; 3.15 solo regola | `ci.yml` r.645 (pytest su 3.14, UserWarning come errori), r.713 (convertitori) | 3.15 mai misurata: l'installazione era stata bloccata. 3.14 non è promossa. |
+| `graphlib` e Projects | `graphlib` codice e test; Projects nodo senza card | r.55 e r.172; R-096 | La scelta fra file e GitHub Projects è di Jfs. |
+| Specchietto di stato | codice e test | `stato` r.569, `piano.yml` r.127 | Lo pubblica il coordinatore a richiesta. |
+| Tecniche per i token | solo regola e nodi | ADR reg. 15; R-115..R-118 | Nessun codice. Fatti a parte: `--ramo`, `--stato` compatto, avviso `Budget`. |
+| Nodi in sospeso che non bloccano | codice e test | `ordine` r.342, `test_sospeso_non_blocca_gli_altri` | |
+| Thread per nuovi tool, agenti, skill | solo regola | ADR reg. 14 | Nessun controllo. |
+| Canali e promozione (Debian, Bodhi, «excuses») | codice e test | `promozioni` r.267, `metti_promozione` r.326, job `promozioni` r.142 | Il job è girato solo a mano il 3/12 (rosso per le issue disattivate, poi verde alle 07:33Z); il cron non ha una corsa. Etichette `bloccante` e misura peggiore le passa chi lo lancia. |
+| Sei difese | codice e test per le prime cinque | interruttore r.605-607 e `PIANO_OFF`, `test_ordine_di_costruzione`, schema, `--diff-nodo`, `contents: read`, azioni per SHA | La sesta (stato nel repo) è provata solo dai comandi, non da un coordinatore nuovo (R-127). |
+| Tre prove dopo il merge (R-125, R-126, R-127) | mancanti | piano r.690-702 | Evidenza parziale: `controlli` verde sulla #560 e sulla #561, `visto` verde su `main` senza scrivere. `lunedi` e `promozioni` solo a mano il 3/12: rosso alle 07:01Z (HTTP 410), verde alle 07:33Z. Il permesso delle Actions non si legge da qui. |
+| CI e test nei canali | R-128 solo convenzione; R-129, R-130, R-131 solo nodi | `ci.yml` r.711 e r.821 | Nessuno script legge `# canale:`. |
+| Le tre correzioni CI | lettura del verificatore | `eval_metriche.py` r.73 (filtro sklearn, su `main`); `ci.yml` r.645 e r.713 (3.14); `ci.yml` r.823 (riscontro SRD, nella #561 secondo la verifica; non riletto qui) | Il verificatore ha letto «tre correzioni» a modo suo e ha chiesto conferma a Jfs. |
+| Decisione | accettata | ADR-0161, riga 3 | Sì di Jfs del 2/12. Il titolo della #560 dice 86 punti, il registro ne ha 103. |
+
+## 10. Che cosa resta da fare, in ordine di peso
+
+1. R-128 senza lettore: il comando che dica quali passi CI sono in testing e da quanto.
+2. R-129, R-130, R-131: solo nodi.
+3. R-081: manca lo script che misura la documentazione. Questa pagina e la sua pagina gemella non hanno una misura prima e dopo per lo stesso motivo.
+4. R-100, R-104, R-106, R-108: la parte che dipende da thread, card e coordinatore.
+5. Le tre prove dopo il merge (R-125, R-126, R-127).
+
+## 11. Collegamenti
+
+- Perché è fatto così: [PIANO-DI-RIPRESA-PERCHE](../explanation/PIANO-DI-RIPRESA-PERCHE.md).
+- Il registro: [`plans/PIANO-RIPRESA-ORCHESTRATA.md`](../../plans/PIANO-RIPRESA-ORCHESTRATA.md), con la descrizione degli automatismi nei §9-quater, §9-quinquies, §9-sexies e §9-ter.
+- Decisioni: [ADR-0161](../../plans/adr/ADR-0161-il-lavoro-rimasto-ha-un-registro-con-caselle-e-una-misura.md), [ADR-0099](../../plans/adr/ADR-0099-la-piattaforma-ha-tre-canali-come-debian.md), [ADR-0100](../../plans/adr/ADR-0100-il-rilascio-e-una-pr.md).
+- Registro dei tool: [`docs/tools/README.md`](../tools/README.md).

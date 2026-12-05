@@ -144,6 +144,24 @@ PIANO_DAG = """**Schema**: 1
 """
 
 
+def sezioni_di(testo):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("piano_ripresa_sezioni", SCRIPT)
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m.sezioni_mancanti(testo)
+
+
+def corpo_di(cmd):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("piano_ripresa_corpo", SCRIPT)
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m.corpo_del_comando(cmd, Path("/nonexistent"))
+
+
+PIENO_PR = ("## Cosa fa\nUna cosa.\n\n## Perché\nUn motivo.\n\n## Parte del progetto\nCI.\n\n"
+            "## Come si verifica\n`pytest`.\n\n## Rischi e limiti\nNessuno.\n\n---\nNodo: R-002\nChiude: no\n")
+
+
 def dag(visto="#12 · abcdef1", padre="A", extra=""):
     return PIANO_DAG.format(visto=visto, padre=padre, extra=extra)
 
@@ -429,6 +447,86 @@ class Automatismi(unittest.TestCase):
                 f.write(testo)
             self.assertEqual(esegui(dag(), "--chiude-in", f.name).returncode, rc, testo)
 
+    def test_sezioni_in_testo(self):
+        pieno = ("<!-- attribuzione -->\n## Cosa fa\nUna cosa.\n\n## Perché\nUn motivo.\n\n## Parte del progetto\nCI.\n\n"
+                 "## Come si verifica\n`pytest`: 3 su 3.\n\n## Rischi e limiti\nNessuno noto.\n\n---\nNodo: R-002\nChiude: no\n")
+        vuota = pieno.replace("Nessuno noto.", "<!-- cosa può rompersi -->")
+        senza = pieno.replace("## Parte del progetto\nCI.\n\n", "")
+        accenti = pieno.replace("## Perché", "### Perche:")
+        sotto_nodo = pieno.replace("## Rischi e limiti\nNessuno noto.\n\n", "") + "\n## Rischi e limiti\n"
+        for testo, rc in ((pieno, 0), (vuota, 1), (senza, 1), (accenti, 0), (sotto_nodo, 1), ("Nodo: R-002\n", 1)):
+            with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as f:
+                f.write(testo)
+            self.assertEqual(esegui(dag(), "--sezioni-in", f.name).returncode, rc, testo)
+
+    def test_corpo_con_espansione_di_shell_non_si_legge(self):
+        """`--body "$BODY"`: dopo shlex il token è il letterale «$BODY», non il corpo. Illeggibile: passa, e la CI controlla il pubblicato."""
+        for cmd in ('gh pr create --title t --body "$BODY"', 'gh pr create --body="$BODY"', 'gh pr create -b "$BODY"',
+                    'gh pr create --body "${B}"', 'gh api -X POST repos/o/r/pulls -f body="$X"',
+                    'gh api -X POST repos/o/r/pulls --raw-field body="$X"', 'gh api -X POST repos/o/r/pulls -F body="$X"'):
+            self.assertIsNone(corpo_di(cmd), cmd)
+        self.assertEqual(corpo_di("gh pr create --body 'solo una riga'"), "solo una riga")
+
+    def test_sezioni_nel_codice_recintato_non_contano(self):
+        for rec in ("```", "~~~"):
+            tutto = f"{rec}\n{PIENO_PR}{rec}\n"
+            self.assertEqual(sezioni_di(tutto), [f"manca «## {s}»" for s in
+                             ("Cosa fa", "Perché", "Parte del progetto", "Come si verifica", "Rischi e limiti")], rec)
+        solo_testo = ("## Cosa fa\n```\ntesto\n```\n\n## Perché\n~~~\ntesto\n~~~\n\n## Parte del progetto\nCI.\n\n"
+                      "## Come si verifica\nx\n\n## Rischi e limiti\ny\n")
+        self.assertEqual(sezioni_di(solo_testo), ["«## Cosa fa» è vuota", "«## Perché» è vuota"])
+        non_chiuso = "## Cosa fa\nUna cosa.\n\n```\n## Perché\nmotivo\n"
+        self.assertIn("manca «## Perché»", sezioni_di(non_chiuso))
+
+    def test_il_riassunto_sta_in_testa_e_nell_ordine_del_modello(self):
+        sez = ["Cosa fa", "Perché", "Parte del progetto", "Come si verifica", "Rischi e limiti"]
+        def corpo(ordine, prima="", dopo="---\nNodo: R-002\nChiude: no\n"):
+            return prima + "".join(f"## {s}\ntesto\n\n" for s in ordine) + dopo
+        self.assertEqual(sezioni_di(corpo(sez)), [])
+        self.assertEqual(sezioni_di(corpo(sez, prima="<!-- claude-projects-attribution x -->\n_Requested by Jfs_\n\n")), [])
+        self.assertEqual(sezioni_di(corpo(sez, prima="_Requested by Jfs_\n_Session: x_\n")), [])
+        scambiate = [sez[1], sez[0], *sez[2:]]
+        self.assertEqual(sezioni_di(corpo(scambiate)), ["«## Perché» viene prima di «## Cosa fa»: l'ordine è quello del modello"])
+        r = sezioni_di(corpo(sez, prima="## Note\nciao\n\n"))
+        self.assertEqual(r, ["le sezioni del riassunto non sono in testa: prima c'è «## Note»"])
+        r = sezioni_di(corpo(sez, prima="Nodo: R-1\n\n"))
+        self.assertEqual(r, ["le sezioni del riassunto non sono in testa: prima c'è «Nodo: R-1»"])
+        r = sezioni_di(corpo(sez, prima="---\n"))
+        self.assertEqual(r, ["le sezioni del riassunto non sono in testa: prima c'è «---»"])
+        r = sezioni_di(corpo(sez, prima="Un preambolo.\n"))
+        self.assertEqual(len(r), 1)
+        self.assertIn("non sono in testa", r[0])
+        # una riga «---» fra le sezioni le spezza
+        r = sezioni_di(corpo(sez[:2], dopo="---\n") + corpo(sez[2:], dopo=""))
+        self.assertEqual(r, ["fra le sezioni del riassunto c'è «---», prima di «## Parte del progetto»: vanno di seguito"])
+        r = sezioni_di(corpo(sez[:2], dopo="## Esempio\nx\n\n") + corpo(sez[2:]))
+        self.assertEqual(r, ["fra le sezioni del riassunto c'è «## Esempio», prima di «## Parte del progetto»: vanno di seguito"])
+
+    def test_sottotitoli_e_recinti_dentro_le_sezioni(self):
+        """Rilievi del verificatore: un ### dentro una sezione ne è il contenuto; un <!-- nel codice non mangia il corpo;
+        una riga ```x``` non apre un recinto (CommonMark: niente backtick nell'info string)."""
+        self.assertEqual(sezioni_di(PIENO_PR.replace("Una cosa.\n", "Una cosa.\n### Dettaglio\nx\n")), [])
+        codice = PIENO_PR.replace("Una cosa.\n", "Una cosa.\n```\nRE = \"<!--\"\n```\n") + "<!-- nota -->\n"
+        self.assertEqual(sezioni_di(codice), [])
+        self.assertEqual(sezioni_di(PIENO_PR.replace("Una cosa.\n", "```bash -c x```\n")), [])
+        self.assertIn("non sono in testa", sezioni_di("# Titolo\n\n" + PIENO_PR)[0])
+
+    def test_il_modello_compilato_passa(self):
+        import re
+        modello = (REPO / ".github" / "pull_request_template.md").read_text(encoding="utf-8")
+        compilato = re.sub(r"(?m)^(## [^\n]+)\n\n<!--.*?-->", r"\1\n\ntesto", modello, flags=re.S)
+        self.assertEqual(sezioni_di(compilato), [])
+
+    def test_il_modello_delle_pr_ha_le_sezioni_vuote(self):
+        """Il modello passa la forma ma non il controllo: le sezioni sono solo commenti finché chi apre la PR non le scrive."""
+        modello = (REPO / ".github" / "pull_request_template.md").read_text(encoding="utf-8")
+        for s in ("Cosa fa", "Perché", "Parte del progetto", "Come si verifica", "Rischi e limiti"):
+            self.assertIn(f"## {s}", modello)
+        self.assertRegex(modello, r"(?m)^Nodo: R-nnn$")
+        r = esegui(dag(), "--sezioni-in", str(REPO / ".github" / "pull_request_template.md"))
+        self.assertEqual(r.returncode, 1)
+        self.assertEqual(r.stdout.count("è vuota"), 5, r.stdout)
+
     def test_diff_nodo(self):
         base = dag()
         testa_ok = base.replace("Aperto", "Aperto modificato")
@@ -644,6 +742,59 @@ class Hook(unittest.TestCase):
     def test_push_con_nodo_passa(self):
         d = self._repo("modifica\n\nNodo: R-042")
         self.assertEqual(self._hook(d, "git push -u origin lavoro").returncode, 0)
+
+    PIENO = ("## Cosa fa\nUna cosa.\n\n## Perché\nUn motivo.\n\n## Parte del progetto\nCI.\n\n"
+             "## Come si verifica\n`pytest`.\n\n## Rischi e limiti\nNessuno.\n\n---\nNodo: R-002\nChiude: no\n")
+
+    def test_pr_senza_riassunto_si_ferma_prima_di_partire(self):
+        """R-158: la correzione sta nella catena di chi apre la PR, non in un bot che scrive dopo."""
+        d = self._repo("modifica\n\nNodo: R-042")
+        (Path(d) / "corpo.md").write_text("Nodo: R-042\nChiude: no\n")
+        (Path(d) / "pieno.md").write_text(self.PIENO)
+        casi = (("gh api -X POST repos/o/r/pulls -f title=t -F body=@corpo.md", 2),
+                ("gh api -X POST repos/o/r/pulls -f title=t -F body=@pieno.md", 0),
+                ("gh api -X PATCH repos/o/r/pulls/12 -F body=@corpo.md", 2),
+                ("gh pr create --title t --body-file corpo.md", 2),
+                ("gh pr create --title t -b 'solo una riga'", 2),
+                ("gh api -X POST repos/o/r/pulls/12/reviews -f body=ok", 0),
+                ("gh api -X POST repos/o/r/pulls -f title=t -f body=\"$(cat corpo.md)\"", 0))
+        for comando, rc in casi:
+            r = self._hook(d, comando)
+            self.assertEqual(r.returncode, rc, comando + r.stderr)
+            if rc:
+                self.assertIn("--bozza-corpo", r.stderr)
+
+    def test_bozza_corpo_dal_ramo(self):
+        d = self._repo("modifica\n\nNodo: R-042\nChiude: sì")
+        def g(*a):
+            return subprocess.run(["git", "-c", "user.email=a@b", "-c", "user.name=t", *a], cwd=d, capture_output=True, text=True)
+        (Path(d) / "plans").mkdir()
+        (Path(d) / "plans" / "CHANGELOG.md").write_text("- 2026-12-05 · Il corpo delle PR ha il riassunto.\n")
+        (Path(d) / "plans" / "MEMORIA-STORICA.md").write_text("### MS-0412 · R-042\n\nJfs vuole corpi leggibili da chi non apre il diff, con le sezioni.\n")
+        g("add", "."); g("commit", "-qm", "piano\n\nNodo: R-042")
+        r = subprocess.run([sys.executable, str(SCRIPT), "--bozza-corpo", "--radice", str(REPO)], capture_output=True, text=True, cwd=d, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        b = r.stdout
+        self.assertIn("Il corpo delle PR ha il riassunto.", b)
+        self.assertIn("Jfs vuole corpi leggibili", b)
+        self.assertIn("- piano e archivio dei piani: 2 file", b)
+        self.assertIn("Nodo: R-042\nChiude: sì\nMS: MS-0412", b)
+        m = sezioni_di(b)
+        self.assertEqual(m, ["«## Come si verifica» è vuota", "«## Rischi e limiti» è vuota"])
+        # con il campo Origine, il Perché viene da lì e non da Temi
+        (Path(d) / "plans" / "MEMORIA-STORICA.md").write_text(
+            "### MS-0412 · R-042\n\n- **Temi:** corpo-pr, template, hook, ci, testing, leggibilita\n"
+            "- **Origine:** Jfs chiede un riassunto in testa che una persona capisca.\n")
+        g("add", "."); g("commit", "-qm", "origine\n\nNodo: R-042")
+        r = subprocess.run([sys.executable, str(SCRIPT), "--bozza-corpo", "--radice", str(REPO)], capture_output=True, text=True, cwd=d, timeout=60)
+        self.assertIn("Jfs chiede un riassunto in testa", r.stdout)
+        self.assertNotIn("corpo-pr, template", r.stdout)
+        # una riga di tabella del CHANGELOG dà solo la colonna «cosa»
+        (Path(d) / "plans" / "CHANGELOG.md").write_text("| 2026-12-05 | PIANO-X | Il riassunto in testa. | `a.py` | nota |\n")
+        g("add", "."); g("commit", "-qm", "tabella\n\nNodo: R-042")
+        r = subprocess.run([sys.executable, str(SCRIPT), "--bozza-corpo", "HEAD~1", "--radice", str(REPO)], capture_output=True, text=True, cwd=d, timeout=60)
+        self.assertIn("\nIl riassunto in testa.\n", r.stdout)
+        self.assertNotIn("PIANO-X", r.stdout)
 
     def test_altri_comandi_passano(self):
         d = self._repo("modifica")

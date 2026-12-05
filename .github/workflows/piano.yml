@@ -69,6 +69,17 @@ jobs:
         run: |
           printf '%s\n' "$CORPO" > "$RUNNER_TEMP/corpo.txt"
           python3 scripts/piano_ripresa.py --chiude-in "$RUNNER_TEMP/corpo.txt"
+      - name: Il corpo ha il riassunto leggibile (testing dal 2026-12-05)
+        # canale: testing dal 2026-12-05 (R-158). Le cinque sezioni di .github/pull_request_template.md
+        # (Cosa fa, Perché, Parte del progetto, Come si verifica, Rischi e limiti), piene: chi non legge
+        # il diff capisce la PR. Le PR dei bot hanno corpi fissi e restano fuori. Si promuove con --promozioni.
+        if: github.actor != 'dependabot[bot]' && github.event.pull_request.user.type != 'Bot'
+        continue-on-error: true
+        env:
+          CORPO: ${{ github.event.pull_request.body }}
+        run: |
+          printf '%s\n' "$CORPO" > "$RUNNER_TEMP/corpo.txt"
+          python3 scripts/piano_ripresa.py --sezioni-in "$RUNNER_TEMP/corpo.txt"
       - name: La PR tocca solo il proprio nodo
         if: github.actor != 'dependabot[bot]'
         env:

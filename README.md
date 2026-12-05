@@ -272,8 +272,10 @@ Debian ([ADR-0099](plans/adr/ADR-0099-la-piattaforma-ha-tre-canali-come-debian.m
 ## Contribuire
 
 Il lavoro passa da un ramo e da una PR, con il modello in
-[`.github/pull_request_template.md`](.github/pull_request_template.md). Prima di
-aprirla:
+[`.github/pull_request_template.md`](.github/pull_request_template.md): in testa
+un riassunto leggibile da chi non apre il diff (che cosa fa, perché, in quale
+parte del progetto, come si verifica, rischi e limiti), sotto le righe tecniche.
+Prima di aprirla:
 
 - la CI deve essere verde: `python3 -m pytest scripts/tests -q` e i cancelli
   `validate_*` in locale danno lo stesso esito;

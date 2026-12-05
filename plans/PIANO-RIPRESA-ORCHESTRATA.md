@@ -926,6 +926,38 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] il job `copertura-script` è nel workflow · `grep -q "copertura-script:" .github/workflows/ci.yml`
     - [ ] il job `copertura-script` perde `continue-on-error` dopo 14 giorni di verde su main (2026-12-19) · `! awk '/^  copertura-script:/{f=1} f&&/continue-on-error/{print;exit}' .github/workflows/ci.yml | grep -q .`
 
+- [ ] **R-162** Secondo asse delle immagini: video e audio generati, misurati come le immagini
+  - Padre: I · Canale: unstable · Resp: `art-director` con `sviluppatore`, poi `autore-documenti` · Dip: R-050 · Dal: 2026-12-05 · Fonte: verifica del PDF «Confronto AI multimodale Kaggle vs Gemini» (RAPPORTO.md in `/mnt/project-files/multimodale-kaggle-gemini-2026-12-05/`), seconda verifica chiesta da Jfs il 5/12, via del coordinatore 5/12 10:19 · Budget: 15 · Thread: Verificare il documento sulla generazione multimodale
+  - Chiusura: R-163, R-164, R-165 e R-166 sono chiusi o fermati con il motivo scritto; un ADR dice quali motori video e audio restano, con licenza dei pesi (ADR-0019), misura e voto cieco di Jfs (ADR-0093). Vincoli di tutto il ramo: solo Kaggle e ZeroGPU, mai servizi che chiedono la carta; nessuna opera protetta nei prompt; le immagini dei PG non vanno su Kaggle senza il sì di Jfs; le uscite restano in `/mnt/project-files/` e non entrano nel canone.
+  - Misura: non verificabile: il nodo raccoglie i quattro figli e si chiude con loro; lo script di misura comune non esiste ancora.
+  - Criteri:
+    - [x] i nodi R-162…R-166 sono nel piano e il registro è integro · `python3 scripts/piano_ripresa.py --check`
+    - [ ] R-163 chiuso: la baseline Gemini di Jfs è arrivata · `grep -q '^- \[x\] \*\*R-163\*\*' plans/PIANO-RIPRESA-ORCHESTRATA.md`
+    - [ ] R-164 chiuso, anche con il fallimento misurato · `grep -q '^- \[x\] \*\*R-164\*\*' plans/PIANO-RIPRESA-ORCHESTRATA.md`
+    - [ ] R-165 chiuso · `grep -q '^- \[x\] \*\*R-165\*\*' plans/PIANO-RIPRESA-ORCHESTRATA.md`
+    - [ ] R-166 chiuso o fermato con il motivo · `grep -q '^- \[x\] \*\*R-166\*\*' plans/PIANO-RIPRESA-ORCHESTRATA.md`
+    - [ ] un ADR dice quali motori video e audio restano · `grep -lq 'R-162' plans/adr/*.md`
+
+- [!] **R-163** Baseline Gemini per video e musica: 6 clip Omni e 6 brani Lyria generati a mano da Jfs
+  - Padre: I · Resp: Jfs per la generazione, poi `art-director` · Dip: — · Dal: 2026-12-05 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGJd64R3gYzA9PVxRd9s4Z1z · Fonte: scelta di Jfs sulla card («Sì, video e audio»), via del coordinatore 5/12 10:19 · Budget: 10 · Thread: Verificare il documento sulla generazione multimodale
+  - Chiusura: lo zip `baseline-gemini-r163.zip` e il registro compilato sono in `/mnt/project-files/baseline-gemini-r163/`, generati con la scheda `SCHEDA-BASELINE-GEMINI-R163.md` (sei scene del Drappo di Tarsilia, nessun personaggio giocante, una generazione per prompt). Le uscite portano SynthID e non entrano nel repo.
+  - Misura: non verificabile: la generazione è manuale nell'app Gemini e il numero di clip Omni al giorno del piano Plus non ha una fonte; il nodo si chiude quando lo zip c'è.
+
+- [ ] **R-164** Video su Kaggle T4: prima Wan, poi Kandinsky, da provare con rischio alto
+  - Padre: I · Canale: unstable · Resp: `sviluppatore` con `art-director` · Dip: — · Dal: 2026-12-05 · Fonte: via del coordinatore 5/12 10:19 («da provare, rischio alto su T4»); README di Wan 2.2 (almeno 24 GB anche con l'offload), Kandinsky 6 Lite in bf16 con encoder Qwen2.5-VL, che la T4 non esegue in modo nativo · Budget: 25 · Thread: Verificare il documento sulla generazione multimodale
+  - Chiusura: la prima prova è di fattibilità. Per ogni motore, un kernel Kaggle carica i pesi e prova a generare V1 della scheda R-163; l'esito atteso è un fallimento (memoria esaurita o bf16 non supportato), e si scrive misurato: VRAM di picco, RAM, secondi, errore letterale. Solo se un motore genera una clip si passa alla qualità (VBench sulle dimensioni che girano su T4, distanza DINOv2 dalla tavola) e al confronto con R-163. Se falliscono entrambi, il nodo si chiude con il fallimento misurato e il video resta a Gemini.
+  - Misura: non verificabile: lo script della prova di fattibilità non esiste ancora; il kernel passa da `scripts/gpu_orchestra.py` (R-155) quando l'adattatore Kaggle regge.
+
+- [ ] **R-165** Musica su Kaggle T4 con ACE-Step 1.5, primo candidato per l'audio
+  - Padre: I · Canale: unstable · Resp: `sviluppatore` con `art-director` · Dip: — · Dal: 2026-12-05 · Fonte: via del coordinatore 5/12 10:19 («ACE-Step resta il primo candidato»); pesi `ACE-Music/Ace-Step1.5` su Hugging Face · Budget: 20 · Thread: Verificare il documento sulla generazione multimodale
+  - Chiusura: i sei prompt M1-M6 della scheda R-163 generati su Kaggle, un brano da 30 secondi ciascuno, con seme, tempo e VRAM annotati; licenza dei pesi letta all'origine e registrata (ADR-0019); misura CLAP sull'aderenza al prompt e FAD fra il gruppo ACE-Step e il gruppo Lyria, dichiarato indicativo con sei campioni; voto cieco di Jfs.
+  - Misura: non verificabile: lo script di generazione e misura non esiste ancora, e il confronto aspetta lo zip di R-163.
+
+- [ ] **R-166** Effetti sonori con Stable Audio 3 Small SFX, dopo la licenza
+  - Padre: I · Canale: unstable · Resp: `sviluppatore` con `art-director` · Dip: R-165 · Dal: 2026-12-05 · Fonte: verifica del 5/12 (567.573.761 parametri; Stability Community License con soglia di 1 M$ di ricavi) · Budget: 15 · Thread: Verificare il documento sulla generazione multimodale
+  - Chiusura: quando il nodo parte si apre una card a Jfs sulla licenza (soglia di 1 M$, obblighi di attribuzione); con il suo sì, gli effetti d'ambiente delle sei clip di R-163 generati su Kaggle e confrontati con l'audio delle clip Gemini (CLAP, ascolto cieco). Con il no, il nodo si chiude e gli effetti restano a Stable Audio Open o a nessun motore.
+  - Misura: non verificabile: la scelta sulla licenza non è ancora fatta e lo script non esiste.
+
 Il **Canale** (`Canale: unstable | testing | stable`) è il canale di arrivo del nodo, secondo ADR-0099. `--check` boccia un valore sconosciuto e un nodo `stable` che non dipende da uno `testing` o che ha una Misura senza comando: si arriva a stable solo da testing. Che un componente sia prima passato da unstable non lo vede nessun controllo, lo dichiara la Chiusura del nodo testing. Le **release** sono quelle di ADR-0100: solo da `main`, con `release.yml` che rifiuta un commit fuori dalla storia di `main`, e Sigstore sulla provenienza. Il ramo `main` è il canale stable del repo; i canali sono dei componenti, non dei rami di git.
 
 **Che cosa è codice e che cosa no** (2026-12-02, nella #560). Una riga `[ ]` resta tale finché il Visto non ha una prova di merge: il codice scritto non chiude il punto.

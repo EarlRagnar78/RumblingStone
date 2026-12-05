@@ -3917,7 +3917,7 @@ repo scritto con altre parole.
 ### MS-0338 · 2026-12-05 · R-179: i nomi degli incantesimi rimasti in ARC-08, Salvatore e Abbathor passano al nome ufficiale
 
 - **Data:** 2026-12-05
-- **PR:** —
+- **PR:** #681
 - **ADR:** ADR-0126
 - **Nodo:** R-179
 - **Temi:** incantesimi nomi lessico ufficiale arc08 salvatore abbathor giusto-potere grido-superiore domini verificatore residui

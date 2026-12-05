@@ -219,7 +219,7 @@ albero, stesso risultato, nessuna rete, nessuna scrittura.
 | Nessun numero di combattimento che la regola non ricostruisce | `python3 scripts/conformita_statblocchi.py --cancello-numeri` | bloccante, a cricchetto su `docs/audit/numeri-baseline.json` (ADR-0118) |
 | I nomi dei talenti sono quelli ufficiali | `python3 scripts/lessico_regole.py controlla --tutto --volumi --check --massimo-sconosciuti 0` | bloccante (ADR-0110) |
 | *ad* ed *ed* solo davanti alla stessa vocale | `python3 scripts/validate_lingua.py` | bloccante (ADR-0120) |
-| Le tabelle dei plugin contro SRD e PRD | `plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py` | no, in prova (ADR-0121) |
+| Le tabelle dei plugin contro SRD e PRD | `plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py --check` | non bloccante, canale testing: esce 1 sotto il 100% e senza fonti in cache (ADR-0121, ADR-0152) |
 | Le parti che la misura precedente non guarda: tesoro, PE, talenti dei PNG, nomi italiani | `plans/esperimenti/regole-complete-2026-11-10/misura_regole_complete.py` | no, in prova (ADR-0121) |
 
 ## 10 · Limiti noti

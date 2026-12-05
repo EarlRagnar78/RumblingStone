@@ -1070,7 +1070,7 @@ stateDiagram-v2
 |---|---|
 | Python 3.13 (Debian 13), pytest, pip-audit, Dependabot, typst e pdfimpose da PyPI (ADR-0116); ruff, uv e il job dei convertitori dal 2026-11-08 (#353, misure in `plans/esperimenti/promozioni-2026-11-08/`); dal 2026-11-25 pytest-xdist nel passo pytest del job principale e i cancelli delle marche sulle righe cambiate (`controlla_marche.py`, ADR-0109), della scheda in `validate_skills` (ADR-0114), dei numeri (`--cancello-numeri`, ADR-0118), dei 14 conti PF1e ora `fatti` (ADR-0119) e della *d* eufonica (ADR-0120), scelta del DM D8 (misure in `plans/esperimenti/promozioni-2026-11-25/`); dal 2026-12-03 shapely e il passo delle piante delle città (ADR-0102, misure in `plans/esperimenti/promozioni-2026-11-27/`) | stable |
 | workflow Release, riscontro SRD (ADR-0103), il job della suite su Python 3.14 (non bloccante) | testing |
-| `misura_plugin_regole.py` (ADR-0121), ancora in `plans/esperimenti/plugin-regole-2026-11-09/` | prova, fuori dalla CI |
+| `misura_plugin_regole.py --check` (ADR-0121), ancora in `plans/esperimenti/plugin-regole-2026-11-09/`; esce 1 sotto il 100% e senza le fonti in cache, e da dicembre è un passo non bloccante di `riscontro-srd` | testing |
 | spaCy, Stanza, LLM locale, mypy, sentence-transformers (`misura_ripetizioni_frasi`), transformers con un NLI multilingue (`misura_fedelta_nli`), tutti solo in locale | unstable |
 | NLI per le contraddizioni fra file, varianti dei nomi, numeri incrociati (provati due volte per ADR-0108) | non adottati: nessun guadagno misurato |
 
@@ -1408,7 +1408,7 @@ flowchart TB
         BL --> CN
     end
     subgraph TAB["Tabelle dei plugin (ADR-0121)"]
-        MPR{"misura_plugin_regole.py<br/>riga per riga"}
+        MPR{"misura_plugin_regole.py --check<br/>riga per riga, esce 1 sotto il 100%"}
         SRD[("SRD 3.5 e PRD PF1e<br/>in cache, sha256 fissati")]
         SRD --> MPR
         PLG --> MPR

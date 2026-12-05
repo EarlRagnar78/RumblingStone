@@ -153,8 +153,9 @@ strumenti, 3 in parte (`suggest_encounter`, `genera_creatura`,
 
    Le uscite 3.5 devono restare identiche: i test con le impronte lo
    controllano. Poi le due misure delle tabelle contro la fonte
-   (`misura_plugin_regole.py`, `misura_regole_complete.py`): righe coperte e
-   giuste devono salire, mai scendere.
+   (`misura_plugin_regole.py --check`, che esce 1 se una riga non torna,
+   e `misura_regole_complete.py`): righe coperte e giuste devono salire, mai
+   scendere.
 7. **ADR e card.** Un sistema nuovo è una decisione di campagna: va a Jfs con
    una card e un ADR, come PF1e con ADR-0111.
 

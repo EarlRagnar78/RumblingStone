@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-157: i cron di `piano.yml` passano a `37 6 * * 1` e `17 5 * * *`, fuori dal m… | Le quattro stringhe cambiano insieme (due cron, due condizioni dei job); la prova è una promozione al giorno dopo il merge. `sincronia-giocato.yml` resta a… |
+| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-157: i cron di `piano.yml` passano a `37 6 * * 1` e `17 5 * * *`, quello di… | Le quattro stringhe di `piano.yml` cambiano insieme (due cron, due condizioni dei job); `sincronia-giocato.yml` non ha condizioni sul cron. La prova è una prom… |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-156: `--diff-nodo --main` non conta i nodi arrivati da main, e `piano.yml` lo… | 96 test di `test_piano_ripresa.py`, uno nuovo per i tre casi; verso main il controllo non cambia. La #633 vede l'eccezione dopo aver ripreso main. |
 | 2026-12-04 | LEVEL-DESIGN-E-INQUADRATURA | ADR-0019 §1-bis: deroga per FLUX 3 Image Klein (licenza FLUX Kommunity, commerc… | Obblighi accettati: provenienza, filtri, dichiarazione AI, niente ridistribuzione dei pesi, soglia da riaprire. Giudizio dei fogli ciechi a Jfs. |
 | 2026-12-04 | PIANO-RIPRESA-ORCHESTRATA | R-152, quarto seguito: la scala dei modelli ha anche lo sforzo, torna al minimo… | Jfs, 4/12: salire solo con errori, tornare al minimo finita la parte del task. Un gradino per errore di fila, prima sforzo poi modello; `--riepilogo` conta se… |

@@ -18,7 +18,8 @@ name: Piano
 #    aspetta da 0 a 5 minuti a caso e chiede a scripts/piano_corse.py se la corsa di
 #    oggi è già riuscita: se sì i due job si saltano, così ne riesce al più una al giorno.
 #    La promozione stampa nella issue le corse attese, riuscite e saltate dei 7 giorni prima.
-# Solo `stdlib`: nessuna dipendenza da installare.
+# Solo `stdlib`, tranne il job «controlli» sulle PR del piano dal 2026-12-05: per eseguire i comandi
+# dei criteri di R-160 installa requirements-dev.txt come ci.yml.
 
 on:
   pull_request:
@@ -69,6 +70,32 @@ jobs:
         run: |
           printf '%s\n' "$CORPO" > "$RUNNER_TEMP/corpo.txt"
           python3 scripts/piano_ripresa.py --chiude-in "$RUNNER_TEMP/corpo.txt"
+      - name: Nessun «eluso» del hook dello Stato senza sanatoria (R-160)
+        # Il hook Stop lascia chiudere un turno senza Stato dopo tre richiami (valvola contro i blocchi
+        # senza uscita) ma scrive plans/stato-compito/elusi/<id>.json, che il hook sul push fa committare.
+        # Qui fallisce ogni PR il cui ramo ha aggiunto un eluso, anche se poi l'ha cancellato, finché in
+        # HEAD non c'è <id>.sanato.json con un motivo (`stato_compito.py sana`): la sanatoria resta nel diff.
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: python3 scripts/stato_compito.py elusi --base "$BASE"
+      - name: Dipendenze per eseguire i comandi dei criteri (R-160)
+        if: github.actor != 'dependabot[bot]' && !endsWith(github.event.pull_request.user.login, '[bot]') && github.event.pull_request.created_at >= '2026-12-05T09:00:00Z'
+        # Come in ci.yml: i criteri lanciano pytest e gli script del repo.
+        run: |
+          pip install "uv==0.11.32"
+          uv pip install --system -r requirements-dev.txt
+      - name: Il corpo porta lo stato del compito, con la percentuale calcolata (R-160)
+        # Regola di Jfs del 5/12: percentuale calcolata dai «Criteri:» del nodo, cosa è fatto,
+        # cosa è in lavorazione, cosa resta. Vale per le PR aperte dal 2026-12-05 09:00 UTC;
+        # le PR dei bot (Visto, README, promozioni) non hanno un compito da dichiarare.
+        # Con --esegui un criterio che porta un comando vale fatto solo se il comando esce 0 sul
+        # codice della PR: la casella spuntata da sola non basta.
+        if: github.actor != 'dependabot[bot]' && !endsWith(github.event.pull_request.user.login, '[bot]') && github.event.pull_request.created_at >= '2026-12-05T09:00:00Z'
+        env:
+          CORPO: ${{ github.event.pull_request.body }}
+        run: |
+          printf '%s\n' "$CORPO" > "$RUNNER_TEMP/corpo.txt"
+          python3 scripts/stato_compito.py verifica --esegui "$RUNNER_TEMP/corpo.txt"
       - name: Il corpo ha il riassunto leggibile (testing dal 2026-12-05)
         # canale: testing dal 2026-12-05 (R-158). Le cinque sezioni di .github/pull_request_template.md
         # (Cosa fa, Perché, Parte del progetto, Come si verifica, Rischi e limiti), piene: chi non legge

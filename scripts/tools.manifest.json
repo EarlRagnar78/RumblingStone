@@ -16668,6 +16668,218 @@
       ]
     },
     {
+      "id": "stato_compito",
+      "path": "scripts/stato_compito.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/stato_compito.py calcola NODO --esegui | dichiara NODO --fatto T --in-corso T --resta T | verifica FILE | registro | elusi --base SHA | sana ID --motivo T",
+      "summary": "Stato del compito di un thread (R-160): percentuale calcolata dai Criteri del nodo nel piano, blocco Fatto/In lavorazione/Resta/Bloccato su stampato da `dichiara`, `verifica` di un testo, hook Stop e SubagentStop, registro jsonl.",
+      "use_case": "«A che punto è questo thread, in percentuale verificata? Chi ha chiuso un turno senza dichiarare lo stato?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [
+        {
+          "name": "--piano",
+          "type": "path",
+          "required": false,
+          "default": "plans/PIANO-RIPRESA-ORCHESTRATA.md",
+          "choices": null,
+          "repeatable": false,
+          "desc": "Piano da leggere"
+        },
+        {
+          "name": "calcola|dichiara|verifica|hook-stop|hook-subagent|hook-push|registro|elusi|sana",
+          "type": "subcommand",
+          "required": true,
+          "default": null,
+          "choices": [
+            "calcola",
+            "dichiara",
+            "verifica",
+            "hook-stop",
+            "hook-subagent",
+            "hook-push",
+            "registro",
+            "elusi",
+            "sana"
+          ],
+          "repeatable": false,
+          "desc": "Sottocomando"
+        },
+        {
+          "name": "nodo",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "calcola, dichiara: il nodo del piano (R-nnn, «nuovo» o «nessuno»)"
+        },
+        {
+          "name": "file",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "verifica: file col blocco Stato (il corpo di una PR)"
+        },
+        {
+          "name": "id",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "sana: l'id dell'eluso da sanare"
+        },
+        {
+          "name": "--esegui",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Esegue i comandi dei criteri: conta solo quelli che escono 0"
+        },
+        {
+          "name": "--fatto",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "dichiara: che cosa è fatto"
+        },
+        {
+          "name": "--in-corso",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "dichiara: che cosa è in lavorazione"
+        },
+        {
+          "name": "--resta",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "dichiara: che cosa resta"
+        },
+        {
+          "name": "--bloccato",
+          "type": "str",
+          "required": false,
+          "default": "niente",
+          "choices": null,
+          "repeatable": false,
+          "desc": "dichiara: su che cosa è bloccato"
+        },
+        {
+          "name": "--momento",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": [
+            "subtask",
+            "sospensione",
+            "fine"
+          ],
+          "repeatable": false,
+          "desc": "dichiara: quando si dichiara"
+        },
+        {
+          "name": "--percento",
+          "type": "int",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "dichiara: percentuale attesa, rifiutata se diversa da quella calcolata"
+        },
+        {
+          "name": "--senza-criteri",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "verifica: ammette un nodo senza criteri"
+        },
+        {
+          "name": "--motivo",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "sana: perché il turno non poteva dichiarare lo Stato (almeno 20 caratteri)"
+        },
+        {
+          "name": "--base",
+          "type": "str",
+          "required": false,
+          "default": "origin/main",
+          "choices": null,
+          "repeatable": false,
+          "desc": "elusi: il commit di base dell'intervallo da controllare"
+        },
+        {
+          "name": "--ore",
+          "type": "float",
+          "required": false,
+          "default": "2",
+          "choices": null,
+          "repeatable": false,
+          "desc": "registro: finestra in ore"
+        },
+        {
+          "name": "--json",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Uscita in JSON"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {
+        "0": "ok (gli hook escono 0 anche quando falliscono, e lo registrano)",
+        "1": "verifica o dichiara rifiutata",
+        "2": "hook: turno bloccato, o errore d'uso"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "senza --esegui; con --esegui dipende dai comandi dei criteri"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false,
+        "notes": "`sana` scrive un file nel repo (plans/stato-compito/elusi/): dal server MCP in sola lettura non parte (mcp_vietati). `elusi` e `calcola` sono lettura; `dichiara` aggiunge una riga al registro in .claude/ (ignorato da git).",
+        "mcp_vietati": [
+          "sana"
+        ]
+      },
+      "idempotent": false,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_stato_compito.py"
+      ],
+      "docs": [
+        "docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md"
+      ]
+    },
+    {
       "id": "piano_ripresa",
       "path": "scripts/piano_ripresa.py",
       "category": "G-orchestration-governance",

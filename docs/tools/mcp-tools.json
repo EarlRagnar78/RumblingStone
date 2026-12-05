@@ -5904,6 +5904,112 @@
       "deterministic": true
     },
     {
+      "name": "stato_compito",
+      "description": "«A che punto è questo thread, in percentuale verificata? Chi ha chiuso un turno senza dichiarare lo stato?»\n\nStato del compito di un thread (R-160): percentuale calcolata dai Criteri del nodo nel piano, blocco Fatto/In lavorazione/Resta/Bloccato su stampato da `dichiara`, `verifica` di un testo, hook Stop e SubagentStop, registro jsonl.",
+      "use_case": "«A che punto è questo thread, in percentuale verificata? Chi ha chiuso un turno senza dichiarare lo stato?»",
+      "invocation": "python3 scripts/stato_compito.py calcola NODO --esegui | dichiara NODO --fatto T --in-corso T --resta T | verifica FILE | registro | elusi --base SHA | sana ID --motivo T",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "piano": {
+            "type": "string",
+            "description": "Piano da leggere"
+          },
+          "comando": {
+            "type": "string",
+            "description": "Sottocomando",
+            "enum": [
+              "calcola",
+              "dichiara",
+              "verifica",
+              "hook-stop",
+              "hook-subagent",
+              "hook-push",
+              "registro",
+              "elusi",
+              "sana"
+            ]
+          },
+          "nodo": {
+            "type": "string",
+            "description": "calcola, dichiara: il nodo del piano (R-nnn, «nuovo» o «nessuno»)"
+          },
+          "file": {
+            "type": "string",
+            "description": "verifica: file col blocco Stato (il corpo di una PR)"
+          },
+          "id": {
+            "type": "string",
+            "description": "sana: l'id dell'eluso da sanare"
+          },
+          "esegui": {
+            "type": "boolean",
+            "description": "Esegue i comandi dei criteri: conta solo quelli che escono 0"
+          },
+          "fatto": {
+            "type": "string",
+            "description": "dichiara: che cosa è fatto"
+          },
+          "in-corso": {
+            "type": "string",
+            "description": "dichiara: che cosa è in lavorazione"
+          },
+          "resta": {
+            "type": "string",
+            "description": "dichiara: che cosa resta"
+          },
+          "bloccato": {
+            "type": "string",
+            "description": "dichiara: su che cosa è bloccato"
+          },
+          "momento": {
+            "type": "string",
+            "description": "dichiara: quando si dichiara",
+            "enum": [
+              "subtask",
+              "sospensione",
+              "fine"
+            ]
+          },
+          "percento": {
+            "type": "integer",
+            "description": "dichiara: percentuale attesa, rifiutata se diversa da quella calcolata"
+          },
+          "senza-criteri": {
+            "type": "boolean",
+            "description": "verifica: ammette un nodo senza criteri"
+          },
+          "motivo": {
+            "type": "string",
+            "description": "sana: perché il turno non poteva dichiarare lo Stato (almeno 20 caratteri)"
+          },
+          "base": {
+            "type": "string",
+            "description": "elusi: il commit di base dell'intervallo da controllare"
+          },
+          "ore": {
+            "type": "number",
+            "description": "registro: finestra in ore"
+          },
+          "json": {
+            "type": "boolean",
+            "description": "Uscita in JSON"
+          }
+        },
+        "required": [
+          "comando"
+        ],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "ok (gli hook escono 0 anche quando falliscono, e lo registrano)",
+        "1": "verifica o dichiara rifiutata",
+        "2": "hook: turno bloccato, o errore d'uso"
+      },
+      "deterministic": true
+    },
+    {
       "name": "sveglia_coordinatore",
       "description": "«Quali thread posso chiudere, quali riprendere dopo il limite, quali fermare perché la quota è alta?»\n\nDai thread aperti ricava le azioni per il coordinatore (risolvi con prove, riprendi, attendi o programma dopo un limite d'uso, pausa ed emergenza ai non urgenti), con --prs dice a quali PR aperte dare il via (merge) o quali thread riavviare, e dice se si può avviare un thread nuovo (avvio), senza eseguire nulla.",
       "use_case": "«Quali thread posso chiudere, quali riprendere dopo il limite, quali fermare perché la quota è alta?»",

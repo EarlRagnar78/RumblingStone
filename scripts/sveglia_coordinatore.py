@@ -14,7 +14,7 @@ Uso:
   python3 sveglia_coordinatore.py --threads FILE [--sessioni FILE...] [--piano FILE]
         [--memoria-storica FILE] [--coda DIR] [--registro FILE] [--urgenti ID_O_TITOLO,...]
         [--non-urgenti ID_O_TITOLO,...] [--prs FILE] [--git FILE] [--letture FILE_O_DIR...]
-        [--giri FILE [--scrivi-giro]] [--config FILE] [--ora ISO] [--json]
+        [--stato-compito FILE] [--giri FILE [--scrivi-giro]] [--config FILE] [--ora ISO] [--json]
   python3 sveglia_coordinatore.py --giri FILE --eseguite CHIAVE,...   # azioni del giro eseguite
   python3 sveglia_coordinatore.py --check-giri FILE   # esce 1 se il registro è fermo o ha pendenti
   python3 sveglia_coordinatore.py --giri FILE --accetta-giri JSONL    # righe da fuori, validate
@@ -34,6 +34,8 @@ Ingressi (tutti accettano JSON puro, JSONL o testo con JSON dentro):
                       avanti_di, indietro_di, title?, url?, session_id?}]}. Una PR che c'è solo qui (list_prs
                       troncato) entra lo stesso: il session_id viene da una PR di list_prs con lo stesso ramo.
   --letture FILE...   read_thread di un thread ({thread_id, messages}), file o cartelle di .json: per le card.
+  --stato-compito FILE il registro di stato_compito.py (JSONL: ora, sessione, evento stato|eluso|...):
+                      per l'azione `stato` (R-160). Un file che non c'è è un registro vuoto.
   --giri FILE         il registro dei giri (JSONL): righe {tipo: giro, ora, trovate, pendenti} e
                       {tipo: eseguite, giro, ora, chiavi}. Solo chiavi (tipo:#pr, tipo:id), mai titoli o testo.
   --sessioni FILE...  istantanee di una sessione ({ccr: {...}}): servono per il limite d'uso
@@ -86,6 +88,14 @@ Azioni (testo e --json), ognuna con tipo, thread, motivo e prove:
              non ha scritto niente di suo (un messaggio ricevuto non conta) per più di `attesa_via_min`
              minuti: `scelte` (domanda, etichetta scelta) e `messaggio` da mandare al thread.
   riproponi  (con --letture) una card senza risposta da più di `attesa_via_min` minuti: `card`, `domanda`.
+  stato      (con --stato-compito FILE, il registro di stato_compito.py) un thread working con session_id
+             che nelle ultime `stato_max_min` (120) ore-minuti non ha dichiarato il proprio Stato (evento
+             «stato» della sua sessione), o che dall'ultimo Stato ha eluso il hook (evento «eluso»):
+             `messaggio` (`messaggio_stato`), `elusi`, `ultimo_stato`. Regola di R-160.
+  eluso      (con --stato-compito) un thread non risolto la cui sessione ha eluso il hook dello Stato
+             (evento «eluso») nelle ultime `eluso_ore` (24) ore: `elusi`, `ids` (i file in
+             plans/stato-compito/elusi/), `messaggio` (`messaggio_eluso`). È l'allarme di R-160 ed entra
+             fra le azioni trovate del giro.
   allarme    (con --giri) l'ultimo giro è più vecchio di `giri_max_min` (40) minuti.
   non_eseguita (con --giri) un'azione dell'ultimo giro che nessuno ha segnato con --eseguite.
   manca      una prova o un dato non c'è o non torna (reset di testo e JSON discordi, reset senza fuso,
@@ -112,7 +122,7 @@ voci `MS-nnnn`): un altro progetto li cambia con id_nodo_regex, campo_thread, ca
 campo_urgenza, campo_ordine, prefisso_ms, campi_piano. Altre chiavi: soglia_settimana, soglia_cinque_ore,
 gradino_b_margine, gradino_c_cinque_ore, finestre_eta_max_min, stati_risolvibili, messaggio_ripresa,
 attesa_via_min (20), messaggio_via, attesa_commit_min (90), messaggio_commit, messaggio_inoltra,
-giri_max_min (40), bozze_per_scelta (PR in bozza per scelta: niente `via` finché restano bozze),
+giri_max_min (40), stato_max_min (120), messaggio_stato, eluso_ore (24), messaggio_eluso, bozze_per_scelta (PR in bozza per scelta: niente `via` finché restano bozze),
 margine_reset_s, registro (il registro delle finestre, se manca --registro). Il file di
 contatore_token.py va bene com'è.
 
@@ -158,6 +168,14 @@ DEFAULT = {
                          "push del lavoro fatto, oppure dimmi che cosa ti blocca."),
     "messaggio_inoltra": "Jfs ha risposto alle tue card, ma da allora non sei ripartito. Le scelte:",
     "giri_max_min": 40,  # minuti oltre i quali il registro dei giri è fermo: allarme
+    "stato_max_min": 120,  # minuti oltre i quali un thread working senza Stato dichiarato riceve `stato`
+    "messaggio_stato": ("Non trovo il tuo Stato del compito nel registro: dichiaralo con "
+                        "`python3 scripts/stato_compito.py dichiara NODO --fatto ... --in-corso ... --resta ...` "
+                        "(percentuale calcolata dai criteri del nodo) e riportalo nella tua prossima risposta."),
+    "eluso_ore": 24,  # ore in cui un «eluso» del hook dello Stato resta un allarme nel giro (`eluso`)
+    "messaggio_eluso": ("Hai chiuso un turno senza Stato del compito dopo tre richiami: il file in "
+                        "plans/stato-compito/elusi/ va committato col prossimo push e la CI della PR resta rossa "
+                        "finché non lo saneremo con `stato_compito.py sana ID --motivo ...`. Dichiara ora il tuo Stato."),
     "bozze_per_scelta": [424, 559, 601],  # PR in bozza per scelta del DM: nessun `via` finché restano bozze
     "tolleranza_testo_s": 300,  # testo e JSON dello stesso reset: il testo arriva all'ora o al minuto
     # i default di questo repo (RumblingStone): un altro progetto li cambia in --config
@@ -1066,6 +1084,71 @@ def calcola(a_thread: list[dict], sessioni: list[dict], piano: list[dict], ms: l
     return azioni, saltati
 
 
+# ---------------------------------------------------------------- lo stato del compito (R-160)
+
+def leggi_stato_compito(percorso: Path) -> tuple[list[dict], list[str]]:
+    """(voci, problemi) del registro stato-compito: una riga JSON per evento (ora, sessione, evento).
+    Un file che non c'è è un registro vuoto."""
+    if not percorso.is_file():
+        return [], []
+    voci, problemi = [], []
+    for n, riga in enumerate(percorso.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+        if not riga.strip():
+            continue
+        try:
+            v = json.loads(riga)
+            if not isinstance(v, dict) or not v.get("evento") or not v.get("ora"):
+                raise ValueError("senza evento o ora")
+            v["_ora"] = _ora(str(v["ora"]))
+            voci.append(v)
+        except (json.JSONDecodeError, ValueError, ErroreInput) as e:
+            problemi.append(f"riga {n}: {e}")
+    return voci, problemi
+
+
+def azioni_stato(a_thread: list[dict], voci: list[dict], ora: datetime, cfg: dict) -> tuple[list[dict], list[dict]]:
+    """`stato` per ogni thread working (non risolto) con session_id che non ha uno Stato entro
+    `stato_max_min` minuti o che ha eluso il hook dopo l'ultimo Stato. Senza session_id: in `saltati`."""
+    limite = ora - timedelta(minutes=float(cfg["stato_max_min"]))
+    finestra_elusi = ora - timedelta(hours=float(cfg["eluso_ore"]))
+    azioni, saltati = [], []
+    for t in a_thread:
+        if t.get("resolved"):
+            continue
+        if t.get("session_id"):
+            recenti = [v for v in voci if v.get("sessione") == t["session_id"] and v["evento"] == "eluso"
+                       and v["_ora"] >= finestra_elusi]
+            if recenti:
+                ids = [v.get("id") or "senza id" for v in recenti]
+                azioni.append(_azione("eluso", t, f"hook dello Stato eluso {len(recenti)} volte nelle ultime "
+                                      f"{cfg['eluso_ore']} ore: la PR che porta il file eluso non passa la CI "
+                                      "finché non è sanato", [f"registro stato-compito: {', '.join(ids)}"],
+                                      elusi=len(recenti), ids=ids, messaggio=cfg["messaggio_eluso"]))
+        if t["state"] != "working":
+            continue
+        if not t.get("session_id"):
+            saltati.append({"thread": t["title"], "motivo": "stato del compito non verificabile: manca session_id"})
+            continue
+        sue = [v for v in voci if v.get("sessione") == t["session_id"]]
+        stati = [v["_ora"] for v in sue if v["evento"] == "stato"]
+        ultimo = max(stati) if stati else None
+        elusi = sum(1 for v in sue if v["evento"] == "eluso" and (ultimo is None or v["_ora"] > ultimo))
+        if ultimo is not None and ultimo >= limite and not elusi:
+            continue
+        if ultimo is None:
+            perche = "nessuno Stato del compito dichiarato nel registro"
+        elif ultimo < limite:
+            perche = f"ultimo Stato del compito il {_iso(ultimo)}, più vecchio di {cfg['stato_max_min']} minuti"
+        else:
+            perche = f"ultimo Stato il {_iso(ultimo)}"
+        if elusi:
+            perche += f"; hook eluso {elusi} volte dopo l'ultimo Stato"
+        azioni.append(_azione("stato", t, perche, [f"registro stato-compito: {len(sue)} eventi della sessione"],
+                              elusi=elusi, ultimo_stato=_iso(ultimo) if ultimo else None,
+                              messaggio=cfg["messaggio_stato"]))
+    return azioni, saltati
+
+
 # ---------------------------------------------------------------- il registro dei giri
 
 NON_GESTI = {"manca", "attendi", "allarme", "non_eseguita"}  # azioni senza un gesto da eseguire: non entrano nel giro
@@ -1282,6 +1365,12 @@ def esegui(a) -> int:
     azioni, saltati = calcola(thread, sessioni, piano, ms, coda, gradino, _chiavi(a.urgenti), _chiavi(a.non_urgenti),
                               cfg, ora, a.piano is not None, prs, troncato, git, letture)
     avvisi = [avviso] if avviso else []
+    if a.stato_compito:
+        voci, problemi = leggi_stato_compito(a.stato_compito)
+        avvisi.extend(f"registro stato-compito, {pr}" for pr in problemi)
+        da_stato, saltati_stato = azioni_stato(thread, voci, ora, cfg)
+        azioni.extend(da_stato)
+        saltati.extend(saltati_stato)
     if a.giri:
         righe, problemi = leggi_giri(a.giri)
         avvisi.extend(f"registro dei giri, {pr}" for pr in problemi)
@@ -1373,6 +1462,7 @@ Azioni e strumento che le esegue:
   chiudi     -> chiusura della PR (gh api PATCH state=closed) o set_thread_resolved: mai un merge
   inoltra    -> message_thread col `messaggio`, che contiene le scelte dell'utente
   riproponi  -> una card nuova all'utente con la stessa `domanda` (o il link alla card del thread)
+  stato      -> message_thread col `messaggio`: il thread dichiari il suo Stato (R-160)
   allarme    -> nessuno: dirlo all'utente; la sveglia è stata ferma
   non_eseguita -> eseguire l'azione indicata da `chiave`, o dire all'utente perché no
 Dopo ogni gesto: --giri FILE --eseguite CHIAVE,... (la `chiave` dell'azione, trovata o pendente).
@@ -1425,6 +1515,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--non-urgenti", action="append", default=[], metavar="ID_O_TITOLO,...",
                     help="thread (titolo, id) o nodi che si possono fermare, anche senza nodo nel piano")
     ap.add_argument("--git", type=Path, help="i rami delle PR letti con gh api: {rami: [...]}")
+    ap.add_argument("--stato-compito", type=Path, default=None,
+                    help="registro di stato_compito.py (jsonl): thread working senza Stato recente -> `stato`")
     ap.add_argument("--letture", type=Path, nargs="*", default=[], help="read_thread per thread (file o cartelle)")
     ap.add_argument("--giri", type=Path, help="il registro dei giri (JSONL)")
     ap.add_argument("--scrivi-giro", action="store_true", help="aggiunge questo giro a --giri")

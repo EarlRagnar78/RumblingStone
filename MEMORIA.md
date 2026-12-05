@@ -86,9 +86,10 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-032, correzione dei rilievi post-merge della #670 (PR #680): il workflow dell… | 🟡 il passo di download del workflow non è provato su un runner reale |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-140 (con R-070): la sveglia riprende i thread fermi di qualunque età:… | Sul giro delle 18:50, main dava 5 risolvi, 0 riprendi e 0 fermo_da; la versione nuova con le letture dà 2 risolvi, 2 prosegui, 2 riprendi e 4 fermo_da, sui 19… |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-004: il criterio punta alla #595 (al posto della #550, unita il 3/12) ed è so… | ✅ |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-032:… | 🟡 testing: il passo in CI non blocca; il criterio vuole la cache SRD |
+| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-032:… | 🟡 testing: il passo in CI non blocca; il criterio vuole la cache SRD, e a scaricarla non è solo `ci.yml`: lo fa anche `milestone.yml` (addendum 2 di ADR-0152,… |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-138, correzione del primo run su GitHub: `git rm --cached` rifiutava il… | Il primo run (workflow_dispatch su v1.1.0, a secco) si è fermato in `albero_allineato`: nel checkout di main l'indice temporaneo conteneva un `.github/` divers… |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-138, il job che scrive su EarlRagnar78 a ogni release stable | Dopo la v1.1.0 non c'era stato alcun riallineamento perché il job di scrittura non esisteva: c'era solo la prova a secco. Ora il job costruisce il commit con l… |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-174: il README cita ogni cartella di primo livello e ogni modulo di… | 🟡 testing |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-160: lo Stato del compito (percentuale calcolata dai `Criteri:` del nodo, fat… | In CI i comandi dei criteri si eseguono (`verifica --esegui`); l'hook lascia passare dopo tre blocchi, ma l'«eluso» diventa un file che `hook-push` fa committa… |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-171: il cancello degli agenti (R-100) legge «Nodo:» e «Catena:» anche nei mes… | 🟡 testing |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-158: il corpo delle PR apre con un riassunto leggibile (cosa fa, perché, part… | Richiesta di Jfs del 5/12: segnalare e correggere. Partenza: 0 corpi su 34 hanno il riassunto. La correzione la fa chi apre la PR, fermato dal hook; la CI segn… |
-| 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-036: PR di rilascio 1.1.0 (bozza): sezione… | 🟡 il tag lo crea il workflow Release alla fusione, dopo la card a Jfs (MS-0171) |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 341 voci, l'ultima MS-0341 del 2026-12-05 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 342 voci, l'ultima MS-0342 del 2026-12-05 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

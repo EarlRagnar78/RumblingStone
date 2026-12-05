@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-157: `piano.yml` tenta quattro volte al giorno fuori dal minuto 0 (05:17, 06:… | Una corsa scartata da GitHub non dà errore: si ritenta con altri cron e il controllo idempotente legge le corse riuscite di oggi dall'API. 12 test passano. La… |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-156: `--diff-nodo --main` non conta i nodi arrivati da main, e `piano.yml` lo… | 96 test di `test_piano_ripresa.py`, uno nuovo per i tre casi; verso main il controllo non cambia. La #633 vede l'eccezione dopo aver ripreso main. |
 | 2026-12-04 | LEVEL-DESIGN-E-INQUADRATURA | ADR-0019 §1-bis: deroga per FLUX 3 Image Klein (licenza FLUX Kommunity, commerc… | Obblighi accettati: provenienza, filtri, dichiarazione AI, niente ridistribuzione dei pesi, soglia da riaprire. Giudizio dei fogli ciechi a Jfs. |
 | 2026-12-04 | PIANO-RIPRESA-ORCHESTRATA | R-152, quarto seguito: la scala dei modelli ha anche lo sforzo, torna al minimo… | Jfs, 4/12: salire solo con errori, tornare al minimo finita la parte del task. Un gradino per errore di fila, prima sforzo poi modello; `--riepilogo` conta se… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-054, DES di Thorik 14 → 12 → 10 nelle pagine Corona a due e tre gemme | Scelta di Jfs del 3/12: base 14, ora 10; corrette quattro righe e una nota. |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-152, secondo seguito: la sveglia legge rami e card, tiene il registro dei gir… | Azioni `riavvia` (ramo senza commit da 90 minuti), `chiudi` (mai un merge), `inoltra`, `riproponi`, etichetta «via o rispondi»; registro dei giri con… |
 | 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-117, secondo lotto: la classifica delle uscite e il tetto di… | `misura_contesto.py --uscite` ordina gli script per caratteri di uscita nelle trascrizioni, contando solo i segmenti che li eseguono.… |
-| 2026-12-03 | PIANO-RIPRESA-ORCHESTRATA | R-006, seconda metà: il cricchetto della prosa vede il sistema del file, anche… | Il file temporaneo di `conteggi` stava in una cartella di sistema e i rilevatori che leggono il percorso (il sistema di regole di… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 317 voci, l'ultima MS-0317 del 2026-12-05 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 318 voci, l'ultima MS-0318 del 2026-12-05 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

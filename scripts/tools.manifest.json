@@ -16534,6 +16534,122 @@
       ]
     },
     {
+      "id": "piano_corse",
+      "path": "scripts/piano_corse.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/piano_corse.py --misura --giorni 7",
+      "summary": "Turno idempotente delle corse programmate di piano.yml (salta i tentativi quando la corsa di oggi è già riuscita) e misura delle corse attese, riuscite e saltate negli ultimi N giorni (R-157).",
+      "use_case": "«La promozione di ieri è partita? Quante corse programmate ha scartato GitHub questa settimana?»",
+      "stability": "beta",
+      "stdlib_only": false,
+      "external_bins": [
+        "gh"
+      ],
+      "args": [
+        {
+          "name": "--turno",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Dice per promozioni e lunedi se la corsa di oggi serve ancora; scrive le uscite in $GITHUB_OUTPUT"
+        },
+        {
+          "name": "--misura",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Corse attese, riuscite e giorni saltati negli ultimi N giorni finiti"
+        },
+        {
+          "name": "--giorni",
+          "type": "int",
+          "required": false,
+          "default": "7",
+          "choices": null,
+          "repeatable": false,
+          "desc": "Finestra della misura"
+        },
+        {
+          "name": "--repo",
+          "type": "str",
+          "required": false,
+          "default": "$GITHUB_REPOSITORY",
+          "choices": null,
+          "repeatable": false,
+          "desc": "Repository owner/nome"
+        },
+        {
+          "name": "--evento",
+          "type": "str",
+          "required": false,
+          "default": "$GITHUB_EVENT_NAME",
+          "choices": null,
+          "repeatable": false,
+          "desc": "Evento della corsa corrente"
+        },
+        {
+          "name": "--oggi",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Data UTC al posto di oggi"
+        },
+        {
+          "name": "--da-file",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "JSON dei job già scaricato, al posto dell'API"
+        },
+        {
+          "name": "--json",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Uscita in JSON"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {
+        "0": "ok (il turno esce sempre 0)",
+        "2": "errore d'uso",
+        "3": "misura: API non raggiungibile"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "con --oggi e --da-file; senza, dipende dall'API di GitHub"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": true
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_piano_corse.py"
+      ],
+      "docs": [
+        "scripts/README-automation.md",
+        "docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md"
+      ]
+    },
+    {
       "id": "piano_ripresa",
       "path": "scripts/piano_ripresa.py",
       "category": "G-orchestration-governance",

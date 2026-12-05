@@ -5,7 +5,7 @@ name: Milestone pronte
 # una era finita bisognava rileggerle tutte. Dal 2026-11-27 stanno in
 # plans/milestone.json in forma che una macchina legge, e questo workflow li
 # valuta a ogni push su main e ogni lunedì alle 06:35 UTC, dopo la sincronia
-# del giocato (06:30) e prima della routine del lunedì (08:47 di Roma, 07:47 UTC in ora solare): una milestone è
+# del giocato (06:23) e prima della routine del lunedì (08:47 di Roma, 07:47 UTC in ora solare): una milestone è
 # pronta quando tutti i criteri sono veri tranne i tre del rilascio
 # (fatto-changelog, fatto-versione, fatto-tag).
 #

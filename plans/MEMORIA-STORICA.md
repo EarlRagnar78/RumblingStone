@@ -3937,3 +3937,16 @@ repo scritto con altre parole.
 - **Verifica:** prima su main il «100%» del 3.5 era 790/791 giuste arrotondate, tre voci in elenco, nessun cancello; dopo 791/791 giuste e 217/217 PF1e, `--check` esce 0 con la cache e 1 senza. Nessun dato di plugin è cambiato.
 - **Decisioni:** le tre voci sono scelte scritte e non errori, per non alzare la misura toccando i dati; il passo in CI resta in testing come il resto del riscontro SRD.
 - **Questioni aperte:** «utilizzare congegni magici» e «utilizzare oggetti magici» sono entrambe in `sistemi/dnd35/dati/abilita.toml` (righe 17 e 24), lasciate così per non toccare `validate_prosa`. Dove il criterio si misura serve la cache: senza `riscontro_srd.py scarica` esce 1.
+
+### MS-0340 · 2026-12-05 · R-004: il criterio della #595 è soddisfatto e il controllo del corpo delle PR ha il token per `gh`
+
+- **Data:** 2026-12-05
+- **PR:** #676
+- **ADR:** ADR-0161
+- **Nodo:** R-004
+- **Temi:** r-004 595 550 criterio visto gh token stato compito esegui
+- **Origine:** la #550 non fu mai unita; la #595 («shapely sale a stable») la sostituì ed è su main dal 3/12 (merge 30475565). Decisione del coordinatore del 5/12: il nodo vale 100% (1/1), il Visto non si forza a mano.
+- **Testo:** il criterio di R-004 cita la #595 con la misura `gh api repos/gsamuele78/RumblingStone/pulls/595 --jq .merged` ed è spuntato. Il passo «Il corpo porta lo stato del compito» di `piano.yml` lancia `stato_compito.py verifica --esegui`, che esegue i criteri con comando: senza `GH_TOKEN` la chiamata `gh` falliva e la percentuale calcolata era 0% contro il 100% dichiarato. Ora il passo ha `GH_TOKEN: ${{ github.token }}`.
+- **Verifica:** in locale `stato_compito.py calcola R-004` dà 100% (1/1); il fallimento in CI sul 9dfd0bd1 era «dichiarata 100%, calcolata 0%».
+- **Decisioni:** il Visto di R-004 resta aperto finché R-125, R-126 e R-127 sono aperti (`--visto` rifiuta). R-007 non dipende più da R-004.
+- **Questioni aperte:** il Visto di R-004, quando le tre Dip chiudono.

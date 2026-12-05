@@ -93,6 +93,7 @@ jobs:
         if: github.actor != 'dependabot[bot]' && !endsWith(github.event.pull_request.user.login, '[bot]') && github.event.pull_request.created_at >= '2026-12-05T09:00:00Z'
         env:
           CORPO: ${{ github.event.pull_request.body }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           printf '%s\n' "$CORPO" > "$RUNNER_TEMP/corpo.txt"
           python3 scripts/stato_compito.py verifica --esegui "$RUNNER_TEMP/corpo.txt"

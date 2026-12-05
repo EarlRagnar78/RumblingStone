@@ -88,7 +88,7 @@ salvo le dipendenze. Un thread alla volta, con il via del coordinatore.
 
 | Ondata | Cosa | Thread che la porta | Catena di agenti |
 |---|---|---|---|
-| A | Debito di infrastruttura: #550, P1, P2, lotto A delle catene | «Comporre le catene degli agenti per richieste miste» | `sviluppatore` poi `autore-documenti` (`custode-canone` in sola lettura se si toccano testi di agenti sulla prosa) |
+| A | Debito di infrastruttura: #595 (al posto della #550), P1, P2, lotto A delle catene | «Comporre le catene degli agenti per richieste miste» | `sviluppatore` poi `autore-documenti` (`custode-canone` in sola lettura se si toccano testi di agenti sulla prosa) |
 | B | Piattaforma: P1, P2, P6, P5, P8 e chiusura del piano | «Chiudere il piano PIATTAFORMA-DI-SVILUPPO» | `piattaforma`, `sviluppatore`, `autore-documenti` |
 | C | Contesto: lotto 3 effort e misura Serena/Headroom | «Ridurre il consumo di contesto nei thread» | `sviluppatore`, `autore-documenti` |
 | D | Milestone 1.1.0 a 1.5.0 e rilascio | un thread di rilascio, aperto quando i criteri sono veri | `piattaforma`, `autore-documenti` |
@@ -124,11 +124,13 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Chiusura: le tre PR sono unite, quindi i primi tre passi dell'ordine di merge sono fatti.
   - Misura: `gh api repos/gsamuele78/RumblingStone/pulls/551 --jq .merged` risponde true, e lo stesso per 544 e 556 (verificato il 2026-12-02).
 
-- [ ] **R-004** #550 (shapely a stable, riga di `converters/` corretta, ADR-0099): riallineare a main e unire
+- [ ] **R-004** #595 (sostituisce la #550; shapely a stable, riga di `converters/` corretta, ADR-0099): riallineare a main e unire
   - Padre: A · Ordine: 30
   - Resp: thread «Comporre le catene…» con `piattaforma`; merge del coordinatore · Dip: R-003, R-125, R-126, R-127 · Dal: 2026-11-27 · Fonte: audit 30/11 §1; prove dei job, del permesso e della ripresa a freddo prima di ogni altro lavoro (coordinatore 2/12)
   - Chiusura: la PR è verde, mergeable clean, dichiara com'è andata la revisione di Sourcery e Codex, ed è unita.
-  - Misura: `gh api repos/gsamuele78/RumblingStone/pulls/550 --jq .merged` risponde true.
+  - Misura: `gh api repos/gsamuele78/RumblingStone/pulls/595 --jq .merged` risponde true.
+  - Criteri:
+    - [x] la #595 è unita su main · `gh api repos/gsamuele78/RumblingStone/pulls/595 --jq .merged`
 
 - [x] **R-005** P1 (#533): l'hook di merge si aggira con `export GH_REPO=…; gh pr merge N`
   - Padre: A · Ordine: 31 · Visto: #605 · c63ea117 · 2026-12-05 · claude

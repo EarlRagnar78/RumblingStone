@@ -631,6 +631,15 @@ Mermaid fra quelli di `docs/`, `plans/` e README (1 nel README), 31 file in `doc
   - Chiusura: `docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md` e `docs/explanation/PIANO-DI-RIPRESA-PERCHE.md` sono su `main`, rimandate dal README e da `docs/INDEX.md`; ogni modo di `piano_ripresa.py` e ogni job di `piano.yml` vi è nominato (lo prova la classe `TestGuida`). La guida dichiara che il test dei diagrammi Mermaid controlla parola chiave e parentesi e non la sintassi: finché R-081 non compila i diagrammi, il limite resta scritto. Si chiude con il Visto della PR che la porta su `main`.
   - Misura: `python3 -m pytest scripts/tests/test_piano_ripresa.py -q -k TestGuida` passa (4 prove).
 
+- [ ] **R-174** Il README e l'indice della documentazione citano ogni cartella di primo livello e ogni modulo di `10-stand-alone/`, e la CI boccia una cartella nuova che nessuno cita
+  - Padre: H · Canale: testing · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: Jfs 5/12 16:36 (il README non cita le tre stand-alone e dal rilascio 1.1.0 si aspettava la documentazione completa); coordinatore 5/12; ADR-0153 · Budget: 15
+  - Chiusura: `scripts/documentazione_allineata.py` (ADR-0153) riconosce due tipi nuovi, la cartella di primo livello e il modulo di `10-stand-alone/`, e li cerca nel `README.md` (con `--rispetto-a` per le cartelle aggiunte da una PR, con `--debito` per quelle già scoperte); una cartella si conta citata solo con la barra finale se il nome è corto, e «Calce» non vale per «Calce PF1e». Il README ha la tabella delle cartelle con `10-stand-alone/`, `converters/` e `asset-esterni/`, la sezione «I moduli autonomi» con i quattro moduli, e `docs/INDEX.md` la sezione «Moduli autonomi»; AGENTS.md descrive le stand-alone com'è oggi; `docs/how-to/RILASCIO.md` ha il passo che lancia il controllo prima del tag. Il blocco del README scritto dal bot (#666, #667) non si tocca. Limite dichiarato: il controllo non guarda i file di primo livello (MEMORIA.md, CENSIMENTO-*, PIANO-*.md, sistemi.toml).
+  - Misura: prima `--debito` dava 111 con l'estensione e il README fermo (5 lacune: `asset-esterni/`, `converters/` e tre stand-alone), dopo 106 come il tetto di `plans/debito-documentazione.json`; `python3 -m pytest scripts/tests/test_documentazione_allineata.py -q` passa; `python3 scripts/documentazione_allineata.py --debito --check` esce 0.
+  - Criteri:
+    - [ ] il controllo trova cartelle e stand-alone non citate e passa quando sono citate · `python3 -m pytest -q scripts/tests/test_documentazione_allineata.py`
+    - [ ] il debito resta al tetto dopo l'aggiornamento del README · `python3 scripts/documentazione_allineata.py --debito --check`
+    - [ ] le regole sempre caricate restano sotto il tetto · `python3 scripts/regole_claude.py --check-tetto`
+
 ## 9-quater. Ondata I · Gli automatismi del grafo e i messaggi di rientro
 
 Richiesta di Jfs del 2026-12-02: il piano si regge da solo, e dove il lavoro può deviare l'automatismo manda un

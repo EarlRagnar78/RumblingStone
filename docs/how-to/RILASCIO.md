@@ -66,7 +66,10 @@ Il registro si aggiorna a mano, in una PR, quando:
 #    ## [1.1.0] - AAAA-MM-GG, e «Non rilasciato» resta in cima vuota.
 # 2. La versione, nello stesso commit:
 $EDITOR scripts/dmcore/__init__.py      # __version__ = "1.1.0"
-# 3. Verde in locale, poi la PR.
+# 3. La documentazione segue la struttura: ogni cartella di primo livello e
+#    ogni modulo di 10-stand-alone/ è nel README (ADR-0173).
+python3 scripts/documentazione_allineata.py --debito --check
+# 4. Verde in locale, poi la PR.
 python3 -m pytest scripts/tests -q
 ```
 

@@ -240,11 +240,11 @@ moduli sono autoconclusivi: [ADR-0017](plans/adr/ADR-0017-moduli-autoconclusivi-
 Come funziona il registro, i canali e gli automatismi, con i limiti: [riferimento](docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md) e [spiegazione](docs/explanation/PIANO-DI-RIPRESA-PERCHE.md).
 
 <!-- piano:inizio -->
-Registro del lavoro rimasto: 140 punti, 10.0% chiusi ([piano](plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --cruscotto`).
+Registro del lavoro rimasto: 140 punti, 10.7% chiusi ([piano](plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --cruscotto`).
 
 ```mermaid
 graph LR
-  A["A · Debito di infrastruttura<br/>4/8"]:::incorso
+  A["A · Debito di infrastruttura<br/>5/8"]:::incorso
   B["B · Piattaforma<br/>0/8"]:::aperto
   C["C · Contesto<br/>0/8"]:::aperto
   D["D · Milestone e rilascio<br/>0/7"]:::aperto
@@ -260,7 +260,7 @@ graph LR
 
 | Ondata | Fatti | Stato |
 |---|---|---|
-| A · Debito di infrastruttura | 4/8 | iniziata |
+| A · Debito di infrastruttura | 5/8 | iniziata |
 | B · Piattaforma | 0/8 | aperta |
 | C · Contesto | 0/8 | aperta |
 | D · Milestone e rilascio | 0/7 | aperta |

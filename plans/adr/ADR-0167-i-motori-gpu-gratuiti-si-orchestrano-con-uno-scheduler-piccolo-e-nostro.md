@@ -50,3 +50,13 @@ Il materiale di partenza era un runner scritto per un solo motore alla volta. Il
 - **Il controllo settimanale** gira nel job `lunedi` di `piano.yml` dopo la scelta di Jfs del 3/12 (#627), senza `--salva` e senza bloccare il job; non è provato su un runner vero.
 
 Resta da fare perché sia accettata: scrivere nello stato il tempo GPU misurato (oggi `usato_min` è la durata stimata, 3 minuti per la prova), e provare ZeroGPU o toglierlo.
+
+## Seguito del 5/12: quando guardare un kernel in coda
+
+**Contesto.** Il controllo dei kernel Kaggle girava ogni 20 minuti a prescindere. Il 4/12 il kernel F3K4 è rimasto in coda oltre tre ore e mezza, poi ha girato per pochi minuti: venti minuti fissi svegliano il thread per niente nella prima fase e scoprono la fine in ritardo nella seconda. Il tempo in coda non lo registrava nessun file e l'API di Kaggle non lo dà: dice solo lo stato.
+
+**Decisione.** `scripts/kaggle_attesa.py` tiene un registro condiviso di lanci e stati, ne ricava coda e durata, e fissa l'intervallo al 30% della fine stimata (mediana dei campioni più lunghi di quanto è già passato, più la durata mediana), fra 2 e 60 minuti, con jitter del 10%. È lo schema standard del polling con backoff e jitter, con la stima al posto del raddoppio, perché qui l'attesa ha una distribuzione che si può misurare. Con meno di 3 campioni resta il controllo fisso di 20 minuti: nessuna stima finta. Con la quota esaurita non si guarda più. Scelta la frazione dal conto: 0,3 batte il fisso a 20 minuti su controlli, ritardo medio e ritardo p95 sulle corse sintetiche; 0,4 scende a 6,4 controlli ma peggiora il p95 (22,6 contro 18,9).
+
+**Conseguenze.** Meno risvegli del thread durante una coda lunga, fine scoperta prima su un kernel breve. Il costo è un registro in più e una stima che per ora poggia su 5 durate e nessuna coda vera.
+
+**Limiti.** Il confronto prima/dopo è su corse sintetiche e lo dice l'etichetta dell'uscita. I tempi derivati dagli stati sono per eccesso di un intervallo di osservazione. Non guarda l'ora del giorno: con meno di una decina di corse non c'è modo di sapere se la coda dipende dalla fascia oraria.

@@ -414,3 +414,4 @@ docs/audit/INFERRED-INVENTARIO.md
 .strumenti/
 .strumenti-cache/
 .piano-off
+.claude/.kaggle-attesa.jsonl

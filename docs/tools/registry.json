@@ -2,7 +2,7 @@
   "generated_by": "scripts/tools_manifest.py",
   "source": "scripts/tools.manifest.json",
   "manifest_version": "1.0.0",
-  "tool_count": 170,
+  "tool_count": 171,
   "tools": [
     {
       "id": "suggest_encounter",
@@ -11369,6 +11369,101 @@
       "use_case": "«Quanti marcatori INFERRED aperti ha il repo, dove stanno, e quanti ne ho tolti con questo lotto?»",
       "optional_deps": [
         "pyyaml"
+      ]
+    },
+    {
+      "id": "kaggle_attesa",
+      "path": "scripts/kaggle_attesa.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/kaggle_attesa.py [--registro F] (lancio SLUG | osserva SLUG | prossimo SLUG | attendi SLUG [--max-ore H] | semina RIEPILOGO SLUG | stima | simula [--sintetico N | --corse F] [--frazione X])",
+      "summary": "Ogni quanto guardare un kernel Kaggle, dai tempi veri: registro condiviso di lanci e stati, tempo in coda e durata per percentili, intervallo pari al 30% della fine stimata fra 2 e 60 minuti con jitter, 20 minuti fissi finché mancano 3 campioni; `attendi` guarda da sé fino alla fine, `simula` mette a confronto l'adattivo e il controllo fisso (unstable).",
+      "use_case": "«Quando riguardo il kernel su Kaggle, senza svegliare il thread ogni 20 minuti per niente e senza scoprire la fine in ritardo?»",
+      "stability": "internal",
+      "stdlib_only": true,
+      "external_bins": [
+        "kaggle"
+      ],
+      "args": [
+        {
+          "name": "--registro",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Registro JSONL (default KAGGLE_ATTESA_REGISTRO, poi /mnt/project-files/consumi/kaggle-attesa.jsonl)."
+        },
+        {
+          "name": "--max-ore",
+          "type": "float",
+          "required": false,
+          "default": 8,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Con attendi: dopo quante ore smettere e riferire."
+        },
+        {
+          "name": "--sintetico",
+          "type": "int",
+          "required": false,
+          "default": 0,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Con simula: numero di corse sintetiche (dichiarate tali)."
+        },
+        {
+          "name": "--corse",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Con simula: JSON con liste [coda_min, durata_min] veri."
+        },
+        {
+          "name": "--frazione",
+          "type": "float",
+          "required": false,
+          "default": 0.3,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Con simula: frazione della fine stimata usata come intervallo."
+        }
+      ],
+      "inputs": [],
+      "outputs": [
+        {
+          "path": "/mnt/project-files/consumi/kaggle-attesa.jsonl",
+          "kind": "json",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "riuscito",
+        "2": "argomenti non validi"
+      },
+      "determinism": {
+        "deterministic": false,
+        "seed_flag": null,
+        "notes": "le righe portano l'ora e l'intervallo ha jitter; simula è deterministica"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": true
+      },
+      "idempotent": false,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_kaggle_attesa.py"
+      ],
+      "docs": [
+        "plans/PIANO-RIPRESA-ORCHESTRATA.md"
       ]
     },
     {

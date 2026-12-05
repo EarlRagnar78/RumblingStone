@@ -120,6 +120,11 @@ OPZIONALI = (
          "  (o l'installatore di https://claude.com/claude-code)",
          "senza la CLI i casi non si eseguono, ma `prove_skill.py controlla --agenti`, "
          "`esempi`, `valuta` e `cricchetto` girano lo stesso; la CI non la usa."),
+    _opz("kaggle", "lanciare e guardare i kernel GPU su Kaggle (`kaggle_attesa.py`)",
+         "  pip install kaggle\n"
+         "  poi il token di Kaggle in ~/.kaggle/access_token o in KAGGLE_API_TOKEN",
+         "senza la CLI `kaggle_attesa.py` registra e stima lo stesso dal registro "
+         "(`stima`, `simula`, `semina`); non può però leggere lo stato di un kernel."),
     _opz("gh", "il workflow Release: allineare le note dei rilasci pubblicati al "
                "CHANGELOG (`release_notes.py sync`, ADR-0100)",
          "  sui runner di GitHub c'e' gia'\n"

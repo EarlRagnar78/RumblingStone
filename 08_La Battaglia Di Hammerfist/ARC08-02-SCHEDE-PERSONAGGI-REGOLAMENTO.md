@@ -470,7 +470,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 *Richiede che almeno 3 Cantitrici spendano un'azione di round completo per cantare all'unisono. L'effetto si manifesta all'inizio del loro turno successivo.*
 *   **Terremoto:** Come l'incantesimo, ma colpisce solo roccia e pietra (CD 22).
 *   **Cura Ferite Gravi di Massa:** Come l'incantesimo (CL 15°).
-*   **Grido Superiore:** Come l'incantesimo: 10d6 danni sonori, stordisce 1 round e assorda 4d6 round; TS Tempra CD 20 parziale, dimezza danni e sordità e annulla lo stordimento.
+*   **Grido Superiore:** Come l'incantesimo: 10d6 danni sonori, stordisce 1 round e assorda 4d6 round; TS Tempra CD 20 parziale, dimezza danni e sordità e annulla lo stordimento. [SRD: Shout, Greater]
 *   **Forza del Toro di Massa:** Come l'incantesimo.
 
 **Tattiche:** Le Cantitrici sono il cuore spirituale e morale della difesa. Devono essere protette a tutti i costi. La loro priorità è mantenere attivo *Ispirare Coraggio*. Usano il "Coro della Montagna" solo nei momenti più critici: *Terremoto* per distruggere arieti o bloccare una breccia, e *Cura Ferite Gravi di Massa* dopo un attacco devastante come il soffio del drago. *Morale*: non lasciano le mura finché Dana resta in piedi; se una Cantitrice cade, le altre la trascinano via e cantano da più lontano, ma il Coro (tre voci) si perde quando ne restano due.

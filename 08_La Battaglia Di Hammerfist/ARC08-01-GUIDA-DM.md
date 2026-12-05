@@ -576,7 +576,7 @@ SIMBOLI TATTICI:
 **Capacità di Gruppo "Coro della Montagna" (1/giorno ciascuno):**
 *   *Terremoto* (come l'incantesimo, solo su pietra/roccia, CD 22)
 *   *Cura Ferite Gravi di Massa* (come l'incantesimo, CL 15°)
-*   *Grido Superiore* (come l'incantesimo: 10d6 danni sonori, stordisce 1 round e assorda 4d6 round; TS Tempra CD 20 parziale, dimezza danni e sordità e annulla lo stordimento)
+*   *Grido Superiore* (come l'incantesimo: 10d6 danni sonori, stordisce 1 round e assorda 4d6 round; TS Tempra CD 20 parziale, dimezza danni e sordità e annulla lo stordimento) [SRD: Shout, Greater]
 *   *Forza del Toro di Massa* (come l'incantesimo)
 
 **Tattiche:** Le Cantitrici sono il cuore spirituale e morale della difesa: la priorità è tenere attivo *Ispirare Coraggio*; il Coro della Montagna serve nei momenti più critici (*Terremoto* su arieti e brecce, *Cura Ferite Gravi di Massa* dopo il soffio del drago). *Morale*: non lasciano le mura finché Dana resta in piedi; se una Cantitrice cade, le altre la trascinano via e cantano da più lontano, ma il Coro (tre voci) si perde quando ne restano due.

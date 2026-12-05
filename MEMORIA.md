@@ -86,7 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-179: i nomi degli incantesimi non ufficiali rimasti dopo la #543 diventano qu… | ✅ cambiano solo i nomi; restano al DM sei residui elencati in MS-0338 |
+| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-179: i nomi degli incantesimi non ufficiali rimasti dopo la #543 diventano qu… | ✅ restano i rami di gruppo e i file di MS-0255 |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-138, il job che scrive su EarlRagnar78 a ogni release stable | Dopo la v1.1.0 non c'era stato alcun riallineamento perché il job di scrittura non esisteva: c'era solo la prova a secco. Ora il job costruisce il commit con l… |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-174: il README cita ogni cartella di primo livello e ogni modulo di… | 🟡 testing |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-161: ogni script e ogni test ha una prova di esecuzione in CI;… | 🟡 testing: il job non ha ancora girato su un runner e non blocca; stabile dal 2026-12-19 |

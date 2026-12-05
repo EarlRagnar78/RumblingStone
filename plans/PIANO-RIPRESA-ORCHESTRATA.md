@@ -299,12 +299,13 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
 
 - [ ] **R-179** Nomi ufficiali degli incantesimi: le tre scelte di Jfs del 29/11 su ARC-08, Salvatore e Abbathor
   - Padre: D · Canale: testing · Resp: `regolista` con `custode-canone` e `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: card di Jfs del 29/11 (ARC-08 «Sì, ovunque in ARC-08»; Salvatore «Sì, con lo stesso livello»; Abbathor «Invisibilità e visione falsa»), seguito della PR #543 e di MS-0255; ADR-0126 · Budget: 10
-  - Chiusura: in ARC-08 *Potere della Giustizia* diventa *giusto potere* e *Urlo Superiore* diventa *grido superiore* in guida, schede, handout e libretto; Salvatore ha *ninna nanna* e *frastornare* al livello 0, *suono dirompente* al 2°, *chiaroudienza/chiaroveggenza* al 3°; Abbathor ha *invisibilità* (2°, D) e *visione falsa* (5°, D), domini Inganno e Male. Restano fuori, dichiarati: i file di MS-0255 e *urlo superiore* del Collezionista, che nessuna card ha toccato.
+  - Chiusura: in ARC-08 *Potere della Giustizia* diventa *giusto potere* e *Urlo Superiore* diventa *grido superiore* in guida, schede, handout e libretto; Salvatore ha *ninna nanna* e *frastornare* al livello 0, *suono dirompente* al 2°, *chiaroudienza/chiaroveggenza* al 3°; Abbathor ha *invisibilità* (2°, D), *anti-individuazione* (3°, D), *confusione* (4°, D) e *visione falsa* (5°, D), dominio Inganno (card di Jfs del 5/12 per il 3° e il 4°). Con fonte SRD (ADR-0118) si correggono anche la carta di Harbek con *giusto potere*, il tiro salvezza di *grido superiore*, il Collezionista e il glossario §6. Restano fuori, dichiarati: i file di MS-0255.
   - Misura: `python3 scripts/verifica_scheda.py Bestiario 0*/ --json`, `incantesimo.nome` e `incantesimo.lista` prima e dopo nella PR.
   - Criteri:
     - [ ] in ARC-08 non resta nessun *Potere della Giustizia* né *Urlo Superiore* · `! grep -rqiE "potere della giustizia|urlo superiore" "08_La Battaglia Di Hammerfist/"`
     - [ ] Salvatore non ha più i quattro nomi inventati · `! grep -qE "Ammaliare Animali|Nota Dissonante|Luogo Silenzioso|Leggere il Futuro" Bestiario/villain/Salvatore/Salvatore.md`
-    - [ ] i domini di Abbathor sono di Inganno o di Male · `! grep -qE "allineamento imperscrutabile|visione del vero" Bestiario/villain/abbathor-cleric11-cr11.md`
+    - [ ] i domini di Abbathor sono di Inganno o di Male · `! grep -qE "allineamento imperscrutabile|visione del vero|animare morti\* \(D\)|veleno\* \(D\)" Bestiario/villain/abbathor-cleric11-cr11.md`
+    - [ ] la carta di Harbek ha la RD SRD di *giusto potere* · `! grep -q "6/male" "08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md"`
 
 - [!] **R-033** Milestone v1.3.0: criteri `volume-letto-dm` e `serata-letta-dm` falsi
   - Padre: D

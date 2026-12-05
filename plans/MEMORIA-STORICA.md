@@ -3648,3 +3648,15 @@ repo scritto con altre parole.
 - **Decisioni:** l'eccezione è nel comando e non nel workflow, così si prova in pytest; verso main nulla cambia perché base e main coincidono.
 - **Questioni aperte:** la #633 gira sulla merge ref, quindi vede l'eccezione solo dopo aver ripreso main con questa PR.
 
+### MS-0318 · 2026-12-05 · R-157: le corse programmate del piano escono dal minuto 0
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-157
+- **Temi:** cron schedule piano.yml promozioni lunedi issue Stato del piano minuto zero corse scartate
+- **Origine:** Jfs ha chiesto perché la issue «Stato del piano» (#584) sembrasse in errore. L'unica corsa fallita che la tocca è la 47054628196 del 3/12 («Issues has been disabled», HTTP 410), già superata dalla riprova delle 07:33. Il difetto vivo era un altro: la promozione del cron `0 5 * * *` il 5/12 non è partita, il 4/12 era partita con 43 minuti di ritardo.
+- **Testo:** i cron diventano `37 6 * * 1` e `17 5 * * *`; le condizioni `github.event.schedule` dei job cambiano con loro, altrimenti i job non girerebbero più senza dare errore.
+- **Verifica:** `grep` delle quattro stringhe in `piano.yml`; la prova vera è una corsa di promozione al giorno nei giorni dopo il merge.
+- **Decisioni:** nodo nuovo invece di riaprire R-119, chiuso in testing (scelta del coordinatore); minuti lontani dall'inizio dell'ora, che la documentazione di GitHub indica come il momento di carico più alto.
+- **Questioni aperte:** `sincronia-giocato.yml` usa ancora `30 6 * * 1` ed è fuori da questo nodo; la issue «Stato del piano» non si accorge di una corsa saltata, si vede solo dalla data del commento.

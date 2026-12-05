@@ -866,6 +866,11 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Chiusura: `piano_ripresa.py --diff-nodo` accetta `--main FILE` e non segnala i nodi uguali alla loro copia su main, né quelli assenti sia dalla testa sia da main; `piano.yml` lo passa solo quando la base è un ramo `campaign-group-*`; ADR-0169 spiega il perché. Verso main il controllo non cambia.
   - Misura: `python3 -m pytest scripts/tests/test_piano_ripresa.py -q` passa, compreso `test_diff_nodo_con_main_ignora_i_nodi_arrivati_da_main`; dopo il merge su main, la #633 passa il job «Registro, README e nodo della PR».
 
+- [ ] **R-157** Le corse programmate di `piano.yml` non cadono al minuto 0
+  - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: domanda di Jfs del 5/12 sulla issue «Stato del piano» (#584); la promozione del cron `0 5 * * *` del 5/12 non è partita, quella del 4/12 è partita alle 05:43; via del coordinatore 5/12 07:19 · Budget: 5
+  - Chiusura: in `piano.yml` i cron sono `37 6 * * 1` e `17 5 * * *`, e le condizioni `github.event.schedule` dei job `lunedi` e `promozioni` usano le stesse stringhe; `workflow_dispatch` resta per rilanciare a mano; il riferimento del piano dice orari e motivo.
+  - Misura: `grep -c "37 6 \* \* 1\|17 5 \* \* \*" .github/workflows/piano.yml` dà 4; dopo il merge, `gh api 'repos/gsamuele78/RumblingStone/actions/workflows/piano.yml/runs?event=schedule'` mostra una corsa di promozione per ogni giorno.
+
 Il **Canale** (`Canale: unstable | testing | stable`) è il canale di arrivo del nodo, secondo ADR-0099. `--check` boccia un valore sconosciuto e un nodo `stable` che non dipende da uno `testing` o che ha una Misura senza comando: si arriva a stable solo da testing. Che un componente sia prima passato da unstable non lo vede nessun controllo, lo dichiara la Chiusura del nodo testing. Le **release** sono quelle di ADR-0100: solo da `main`, con `release.yml` che rifiuta un commit fuori dalla storia di `main`, e Sigstore sulla provenienza. Il ramo `main` è il canale stable del repo; i canali sono dei componenti, non dei rami di git.
 
 **Che cosa è codice e che cosa no** (2026-12-02, nella #560). Una riga `[ ]` resta tale finché il Visto non ha una prova di merge: il codice scritto non chiude il punto.

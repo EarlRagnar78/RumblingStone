@@ -7,9 +7,9 @@ name: Piano
 #    il Visto sul nodo, una alla volta e dopo i nodi da cui dipende (R-142);
 #  - al merge su main, il job «readme» riallinea il blocco del README con una sola
 #    PR a ramo fisso (R-142);
-#  - il lunedì alle 06:30 UTC: riconciliazione con git, nodi oltre soglia e misura del
+#  - il lunedì alle 06:37 UTC: riconciliazione con git, nodi oltre soglia e misura del
 #    mese, nel riepilogo del job e in un commento della issue «Stato del piano»;
-#  - ogni giorno alle 05:00 UTC, la promozione dei canali (ADR-0099): chi è pronto a
+#  - ogni giorno alle 05:17 UTC, la promozione dei canali (ADR-0099): chi è pronto a
 #    salire di canale ottiene una PR in bozza, chi non lo è ha il motivo nel riepilogo
 #    e nella stessa issue (le «excuses»);
 #  - la riconciliazione fallisce se l'ultimo commit su main ha più di 45 giorni: GitHub
@@ -22,9 +22,10 @@ on:
   push:
     branches: [main]
   schedule:
-    # UTC. Riconciliazione: lunedì 06:30 (07:30 in Italia d'inverno). Promozione: ogni giorno 05:00.
-    - cron: "30 6 * * 1"
-    - cron: "0 5 * * *"
+    # UTC. Riconciliazione: lunedì 06:37 (07:37 in Italia d'inverno). Promozione: ogni giorno 05:17.
+    # Mai al minuto 0: a inizio ora GitHub può scartare le corse programmate in coda (R-157).
+    - cron: "37 6 * * 1"
+    - cron: "17 5 * * *"
   workflow_dispatch:
 
 permissions:
@@ -225,7 +226,7 @@ jobs:
 
   lunedi:
     name: Riconciliazione del lunedì
-    if: (github.event.schedule == '30 6 * * 1' || github.event_name == 'workflow_dispatch') && vars.PIANO_OFF != '1'
+    if: (github.event.schedule == '37 6 * * 1' || github.event_name == 'workflow_dispatch') && vars.PIANO_OFF != '1'
     runs-on: ubuntu-24.04
     # R-149: i due job che scrivono nella issue «Stato del piano» non corrono
     # insieme, altrimenti entrambi non la trovano e ne creano una ciascuno.
@@ -297,7 +298,7 @@ jobs:
 
   promozioni:
     name: Promozione dei canali
-    if: (github.event.schedule == '0 5 * * *' || github.event_name == 'workflow_dispatch') && vars.PIANO_OFF != '1'
+    if: (github.event.schedule == '17 5 * * *' || github.event_name == 'workflow_dispatch') && vars.PIANO_OFF != '1'
     runs-on: ubuntu-24.04
     # Ambiente «piano»: se il segreto sta qui e l'ambiente ammette solo main,
     # un ramo con un workflow modificato non lo legge (rilievo Sourcery, #565).

@@ -151,3 +151,37 @@ vuole la cache: `python3 scripts/riscontro_srd.py scarica` prima del comando.
 Resta aperto un doppione nei dati del 3.5: «utilizzare congegni magici» e
 «utilizzare oggetti magici» sono entrambe in
 `sistemi/dnd35/dati/abilita.toml`.
+
+### Addendum 2026-12-05 (2): correzioni dopo il merge della #670
+
+Sourcery ha segnalato sei rilievi veri sulla #670, corretti in un secondo
+passo sempre di R-032. Il workflow delle milestone scarica la cache con
+`riscontro_srd.py scarica` prima di `milestone_pronte.py`; se la rete manca
+avvisa e il criterio resta falso, senza fingere una misura. In
+`misura_plugin_regole.py`: la chiave di `SCELTE_DICHIARATE` è (tabella, riga,
+campo); `--soglia` accetta solo da 0 a 100; le fonti attese (sei `book-*.db`
+del PRD, dieci file dell'SRD) si controllano prima di misurare e `--check`
+esce 1 se ne manca una, con i db aperti in sola lettura; una tabella con campi
+assenti e nessuna riga coperta vale come non misurata; il limite dei mismatch
+conta righe distinte. La misura non cambia: 791/791 per il 3.5 e 217/217 per
+PF1e con la cache, e senza cache `--check` esce 1.
+
+Altri tre rilievi di Sourcery, sulla #680. Una riga con un campo dichiarato e
+un altro sbagliato non rientra più fra le `giuste`: ci rientra solo se tutti
+i suoi campi sbagliati sono dichiarati. Il test del workflow cerca una vera
+invocazione di `riscontro_srd.py scarica` su una riga non commentata, prima di
+`milestone_pronte.py --json`; un commento che nomina lo script non basta. Con
+`--check` la misura verifica lo sha256 dei file in cache con
+`riscontro_srd.verifica` (0,1 s) ed esce 1 se uno è alterato; senza `--check`
+esce 2, come per le fonti mancanti. Serve perché `scarica` salta i file che
+esistono e un file alterato resterebbe lì senza che nessuno se ne accorga.
+Due rilievi sono esaminati e non corretti: le cache di download e misura
+sono la stessa (stessa precedenza, provato con `XDG_CACHE_HOME` su una cartella
+temporanea) e la soglia conta righe distinte, come `coperte`. Misura invariata,
+55 test passano.
+
+Limiti: un campo assente su una tabella misurata resta un limite dichiarato e
+non fa fallire il criterio, quindi il quinto rilievo è accolto solo in parte. Il
+passo di download in `milestone.yml` non è stato provato su un runner reale: lo
+si vede al primo giro del workflow dopo il merge. Il download non sta solo in
+`ci.yml`: lo fanno anche le milestone.

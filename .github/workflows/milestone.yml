@@ -51,6 +51,21 @@ jobs:
         with:
           python-version: "3.13"
 
+      # Il criterio misura-plugin-100 legge le fonti SRD 3.5 e PRD PF1e dalla cache
+      # (~/.cache/rumblingstone/srd): su un runner pulito non c'è. Si scarica qui, a commit
+      # fissato e con sha256 (stdlib). Con la rete assente (uscita 3) il passo non ferma la
+      # corsa: il criterio resta falso, con «mancano nella cache» nel dettaglio. Mai un 100%
+      # senza misura.
+      - name: Scarica le fonti SRD per misura-plugin-100
+        run: |
+          rc=0
+          python3 scripts/riscontro_srd.py scarica || rc=$?
+          if [ "$rc" -eq 3 ]; then
+            echo "::warning title=Milestone::fonti SRD non raggiungibili, misura-plugin-100 resterà falso"
+          elif [ "$rc" -ne 0 ]; then
+            exit "$rc"
+          fi
+
       - name: milestone_pronte.py (solo stdlib e git)
         run: |
           python3 scripts/milestone_pronte.py --json > milestone.json

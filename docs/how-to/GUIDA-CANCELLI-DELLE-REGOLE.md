@@ -357,8 +357,9 @@ regolare per far tornare l'esito.
 `sistemi.py --check` dice che una capacità è *dichiarata*. Queste misure dicono
 se la tabella dietro è completa e se i numeri sono quelli della fonte.
 Estraggono le tabelle vere dall'SRD e dal PRD in cache e le confrontano riga per
-riga col plugin. Non sono in CI: stanno in `plans/esperimenti/` in attesa della
-promozione di ADR-0099. Vanno lanciate con `--md` e `--json` verso una
+riga col plugin. Stanno in `plans/esperimenti/` in attesa della promozione di
+ADR-0099; in CI gira solo `--check` della prima, non bloccante, e lo lancia
+anche il workflow delle milestone, che scarica prima la cache. Vanno lanciate con `--md` e `--json` verso una
 cartella che non sia quella del repo, se non vuoi generare file.
 
 ```bash
@@ -374,10 +375,18 @@ python3 plans/esperimenti/regole-complete-2026-11-10/misura_regole_complete.py -
 
 Le colonne sono Fonte, Coperte, Giuste, Sbagliate, Non verificabili e Campi
 assenti. Sulla riga rossa si legge il nome della tabella e la voce che non
-torna. `--check` esce 1 sotto il 100% (`--soglia N` cambia il limite) e se le fonti
-non sono in cache. Tre voci non contano come sbagliate e restano elencate, con
-il motivo, in `SCELTE_DICHIARATE`: il tiro salvezza buono dell'umanoide
-(nell'SRD è «uno a scelta», il plugin ne scrive uno), «seguire tracce» (il
+torna. `--check` esce 1 sotto il 100% (`--soglia N`, da 0 a 100, cambia il
+limite; un valore fuori intervallo esce 2) e se manca una fonte: la misura
+controlla prima i sei `book-*.db` del PRD e i dieci file dell'SRD, e apre i
+db in sola lettura. Controlla anche lo sha256 dei file in cache con
+`riscontro_srd.verifica` (0,1 s): se uno è alterato `--check` esce 1, senza
+`--check` esce 2, e il messaggio dice di rimuoverlo e rilanciare `scarica`. Una tabella con
+campi assenti e nessuna riga coperta vale come non misurata; un campo assente su una tabella misurata resta un limite
+dichiarato. Il tetto dei mismatch conta righe distinte. Tre voci non contano
+come sbagliate e restano elencate, con il motivo, in `SCELTE_DICHIARATE`, la
+cui chiave è (tabella, riga, campo): un altro campo sbagliato sulla stessa riga
+non è coperto, e quella riga non rientra fra le giuste. Sono il tiro salvezza
+buono dell'umanoide (nell'SRD è «uno a scelta», il plugin ne scrive uno), «seguire tracce» (il
 talento Track) e «utilizzare congegni magici» (alias di Utilizzare Oggetti
 Magici). Prima di `--check` la riga dell'umanoide era l'unica sbagliata e il
 conto arrotondava a 100%. L'unica non verificabile della seconda è il

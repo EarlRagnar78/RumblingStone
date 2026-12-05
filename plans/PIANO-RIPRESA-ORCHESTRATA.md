@@ -906,6 +906,14 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: I · Canale: testing · Resp: `sviluppatore` · Dip: — · Dal: 2026-12-05 · Fonte: difetto bloccante segnalato dal thread di R-169 tramite il coordinatore, 5/12 12:11: un thread che riceve «Nodo:» da un relay dopo l'avvio non può più fare push, e la deroga la nega il classificatore · Budget: 3
   - Chiusura: `instradamento_agenti._testo_del_prompt` legge anche le righe `type: "attachment"` di tipo `queued_command` (il relay del coordinatore o il messaggio della persona arrivato mentre il thread lavora, che la trascrizione scrive come allegato con il testo in `prompt`), con lo stesso filtro per sottoagenti e `tool_result`; vale per «Nodo:» e per «Catena:»; il riferimento del piano lo dice.
   - Misura: `python3 -m pytest scripts/tests/test_instradamento_agenti.py -q` passa, e i due test nuovi sul relay accodato falliscono sul codice di prima; nessun thread fermato dal cancello con la riga «Nodo:» arrivata dopo l'avvio.
+- [ ] **R-159** Il set d'oro dell'instradamento degli agenti cresce ogni settimana coi casi confermati da Jfs
+  - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: ADR-0154; scelte di Jfs del 5/12 sui casi della W49; coordinatore 5/12 · Budget: 20 · Chiude: no (lavoro ricorrente, una PR a settimana)
+  - Chiusura: ogni lunedì `raccogli_casi_agenti.py applica` porta nel set `plans/instradamento/agenti-oro.json` i casi confermati su card, rimette il tetto con l'hook invariato e aggiorna `test_oro_del_repo_numeri_di_oggi`, CHANGELOG e voce MS. La PR dichiara la misura prima e dopo e che cambia il set, non l'hook.
+  - Misura: `python3 scripts/raccogli_casi_agenti.py --check` e `python3 scripts/instradamento_agenti.py --check` escono 0; W49: 28 → 34 casi.
+  - Criteri:
+    - [x] il set d'oro ha i casi della W49 e il suo controllo è verde · `python3 scripts/raccogli_casi_agenti.py --check`
+    - [x] l'instradamento resta al tetto con il set a 34 casi · `python3 scripts/instradamento_agenti.py --check`
+    - [x] i test sui numeri del set sono aggiornati · `python3 -m pytest -q scripts/tests/test_instradamento_agenti.py scripts/tests/test_eval_componenti.py`
 
 Il **Canale** (`Canale: unstable | testing | stable`) è il canale di arrivo del nodo, secondo ADR-0099. `--check` boccia un valore sconosciuto e un nodo `stable` che non dipende da uno `testing` o che ha una Misura senza comando: si arriva a stable solo da testing. Che un componente sia prima passato da unstable non lo vede nessun controllo, lo dichiara la Chiusura del nodo testing. Le **release** sono quelle di ADR-0100: solo da `main`, con `release.yml` che rifiuta un commit fuori dalla storia di `main`, e Sigstore sulla provenienza. Il ramo `main` è il canale stable del repo; i canali sono dei componenti, non dei rami di git.
 

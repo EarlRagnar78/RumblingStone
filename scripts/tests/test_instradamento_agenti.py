@@ -835,12 +835,12 @@ class TestValutazione(unittest.TestCase):
         self.assertNotIn("tetto a mano", "\n".join(msg))
 
     def test_oro_del_repo_numeri_di_oggi(self) -> None:
-        # etichette confermate dal DM il 2026-11-27 (prima 18, 4, 4 e 107/1155)
+        # etichette confermate dal DM il 2026-11-27 e il 2026-12-05 (W49: prima 17, 4, 4 e 58/315, poi 21 e 329/1950)
         v = ia.valuta(ia.ORO, campioni=0)
         t = v["test"]
-        self.assertEqual((t["n"], t["giusti"], t["giusti_indulgenti"]), (17, 4, 4))
-        self.assertEqual(t["macro_f1"], {"frazione": "58/315", "valore": 0.1841})
-        self.assertEqual(t["baseline"]["giusti"], 2)
+        self.assertEqual((t["n"], t["giusti"], t["giusti_indulgenti"]), (22, 4, 4))
+        self.assertEqual(t["macro_f1"], {"frazione": "358/2145", "valore": 0.1669})
+        self.assertEqual(t["baseline"]["giusti"], 3)
         # nel dev piattaforma e sviluppatore pareggiano 3 a 3: vince la prima di np.unique
         self.assertEqual(v["baseline"]["classe"], "piattaforma")
         self.assertNotIn("macro_f1_bootstrap95", t)

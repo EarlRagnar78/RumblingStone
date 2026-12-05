@@ -54,9 +54,10 @@ MANIFEST = ROOT / "scripts" / "tools.manifest.json"
 
 sys.path.insert(0, str(ROOT / "scripts"))
 from tools_manifest import mcp_eseguibile, mcp_key  # noqa: E402  (le regole, condivise)
+from dmcore import __version__ as VERSIONE_PROGETTO  # noqa: E402  (una sola fonte, ADR-0100)
 
 PROTOCOLLO = "2025-06-18"
-NOME, VERSIONE = "rumblingstone-tools", "1.0.0"
+NOME, VERSIONE = "rumblingstone-tools", VERSIONE_PROGETTO
 
 TIMEOUT = 120          # S-6
 TETTO_OUTPUT = 256 * 1024

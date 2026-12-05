@@ -3791,3 +3791,17 @@ repo scritto con altre parole.
 - **Testo:** Regiarix è giovane adulto (scelta del DM del 15/11, `saarvith-regiarix-cr13.md`, allineato dal custode il 3/12 sul ramo di gruppo) e Abithriax è young adult (canone del 3/12); Jfs l'ha confermato il 5/12. Su main la riga dei draghi di `campaign/state.md` §3 diceva ancora «Black young» e il Benchmark di `abithriax-drago-rosso-cr15.md` «Red adult»: tenere le due righe nel riallineo dava l'errore opposto. Corrette le due righe.
 - **Verifica:** `render_state --check` e `validate_state` verdi; l'impronta delle creature rigenerata (`senza_note` di Abithriax 6096 → 6109); il riallineo si rilancia dopo il merge.
 - **Questioni aperte:** nessuna.
+
+### MS-0329 · 2026-12-05 · R-036: la PR di rilascio 1.1.0, e il confronto con la 1.0.0
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0100 · ADR-0152
+- **Nodo:** R-036
+- **Temi:** rilascio 1.1.0 changelog versione superficie pubblica milestone
+- **Origine:** il coordinatore ha dato il via alla PR di rilascio in bozza, con il controllo di #651 e #652.
+- **Testo:** la sezione `## [1.1.0] - 2026-12-05` sposta «Non rilasciato» sotto il numero e apre con un riassunto di cosa porta e di cosa non promette. `__version__` passa a 1.1.0. Sei ADR che il CHANGELOG diceva «proposta» sono «accettata» sul disco (0111, 0114, 0119, 0120, 0124, 0151) e il testo è allineato; restano «proposta» la 0122, 0128, 0148 e 0149, dette nel riassunto.
+- **Trovato nel repo:** `CHANGELOG.md` · `scripts/dmcore/__init__.py` · `scripts/release_plan.py` · `docs/how-to/RILASCIO.md` · `plans/milestone.json`
+- **Verifica:** `milestone_pronte.py`: M1 pronta. Confronto con `v1.0.0`: `dm.py` guadagna `prosa`, `sistemi` e l'azione `maps pianta`, non perde comandi; gli schemi in `scripts/schemas/` hanno 714 righe aggiunte e 2 tolte, e le due tolte sono una riga di enum che si riscrive (`schede` più `carte`); nessuna rottura della superficie pubblica. Il server MCP (`scripts/mcp_server.py`) dichiarava ancora `1.0.0` in `serverInfo`: ora legge `dmcore.__version__`, una sola fonte (rilievo di Sourcery sulla #657). `release_plan.py` dice «non dice mai 1.1.0 sulla linea principale» finché la PR non è unita, come previsto. #651 e #652 non toccano `CHANGELOG.md` della radice: non entrano nella 1.1.0 se non per la data e vanno sotto «Non rilasciato».
+- **Decisioni:** nessuna rottura, quindi 1.1.0 e non 2.0.0 (R-036). Il tag lo crea il workflow Release all'unione; la card a Jfs viene prima (MS-0171).
+- **Questioni aperte:** la card a Jfs; la data se l'unione slitta; 19 verificatori su 68 fuori da CI (R-161).

@@ -3869,3 +3869,17 @@ repo scritto con altre parole.
 - **Verifica:** dev prima 4/11 giusti, dopo 4/12; test prima 4/17 giusti e macro-F1 58/315, dopo 4/22 e 358/2145; tutto prima 8/28, dopo 8/34. Nuovo nodo R-159 (Chiude: no). `--check` di raccogli_casi_agenti e instradamento_agenti verdi, `test_instradamento_agenti` 87 test.
 - **Decisioni:** il set cresce ogni settimana, quindi un nodo ricorrente R-159 con «Chiude: no».
 - **Questioni aperte:** `memoria_coda --check` sulla cartella intera dà ancora errori in file di altri thread (vecchi formati); corrette solo le due voci richieste.
+
+### MS-0335 · 2026-12-05 · R-161: ogni script e ogni test ha una prova di esecuzione in CI
+
+- **Data:** 2026-12-05
+- **PR:** #654
+- **ADR:** ADR-0171
+- **Nodo:** R-161
+- **Temi:** ci copertura script test esecuzione bash-n shellcheck esenzioni coverage promozione testing varianti_stampa
+- **Origine:** Jfs, 5/12: portare in CI tutti gli script e i test. Misura di partenza su main 0fa6acf7: 4032 test passati, 18 saltati, 920 s con coverage nei sottoprocessi, e 66 file fuori da CI (17 `.py`, 44 `.sh`, 5 test).
+- **Testo:** `scripts/copertura_ci.py` classifica ogni file in A (lo lancia un workflow, non solo `--help`), B (coperto dai test almeno al 40%), T (uno .sh che `test_sh_con_finti.py` lancia davvero con `distrobox`, `docker`, `sudo`, `curl` finti), E (esente con la ragione misurata) o X (fuori da CI). Il job `copertura-script` di `ci.yml`, testing e `continue-on-error`, fa `bash -n` su ogni `.sh`, `shellcheck -S warning` non bloccante (34 avvisi trovati e corretti in 11 file), lancia sei script con argomenti veri e il test degli scontri epici; `varianti_stampa` entra in `stampa-misurata`, il pytest dei tre test del motore PDF in `convertitori`. Dal 2026-12-19, con 14 giorni di verde su main, il job e `--check` diventano bloccanti.
+- **Verifica:** prima py A=82 B=104 X=17, sh A=1 X=44, test X=5; dopo py A=94 B=106 E=4 X=0, sh A=3 T=38 E=4, test A=4 T=1. In CI sul ramo il job ha girato con shellcheck e le prove con i finti; i due test nuovi sono unittest.TestCase perché unittest e pytest contino lo stesso numero (4354 contro 4402 sulla prima corsa). Script sotto il 40% e senza passo: `compress_skills` 18, `migliora_prosa` 21, `misura_resa_appresa` 22, `varianti_stampa` 24, `incorpora_immagini_artefatti` 28, `misura_sintassi` 33, `prove-4050/drappo_flux` 39, `build_font_mappe` 45.
+- **Decisioni:** la coverage è un dato del livello B e non un cancello, perché si alza con test che chiamano `main()` a vuoto; esenzioni per file o glob stretto con la ragione verificata sul file, non in blocco; `--help` non conta come esecuzione. `misura_resa_appresa` (torch e piq, circa 700 MB di pesi) e `prove-4050` (GPU) sono esenti; Blender, distrobox e installatori idem. `varianti_stampa.py` corretto: «cannot save with zero pages» con un booklet senza coppie da mettere alla cieca.
+- **Questioni aperte:** I tre test del motore PDF passano a vuoto senza PDF in `data/input`. I 39 `.sh` del livello T partono con comandi finti: non è la prova che lavorino con GPU, distrobox o rete veri. I 4 esenti (`avvia_languagetool`, `activate`, `one_click_setup`, `setup_ai`) hanno solo shellcheck e `bash -n`. La soglia del 40% e `plans/copertura-ci-misura.json` si rigenerano a mano con `--misura-da`. Il nodo R-161 non esisteva nel piano e l'ho aggiunto qui; i numeri R-158..R-160 non sono su main e potrebbero essere di altri rami.
+- **Solo qui:** la docstring di `misura_resa_appresa.py` è la fonte dei 700 MB di pesi.

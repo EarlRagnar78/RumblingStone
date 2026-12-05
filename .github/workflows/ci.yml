@@ -711,6 +711,20 @@ jobs:
       - name: Il convertitore HTML parte
         run: python converters/Html_to_markdown/html_to_markdown_converter.py --help > /dev/null
 
+      # R-161: i tre test del motore PDF stavano fuori da ogni passo. Senza PDF
+      # in data/input escono in verde senza provare l'estrazione: provano che
+      # dipendenze e import reggono. Un PDF di prova nel repo e' lavoro a parte.
+      - name: "Test del motore PDF (senza PDF in ingresso, solo import)"
+        run: |
+          pip install pytest
+          if [ ! -d data/input ]; then
+            echo "::notice::data/input assente: i tre test provano import e dipendenze, non l'estrazione da un PDF"
+          fi
+          python -m pytest -q -o addopts="" \
+            converters/pdf-to-md-engine/test_enhanced_extraction.py \
+            converters/pdf-to-md-engine/test_layout_extraction.py \
+            converters/pdf-to-md-engine/test_pdf_analyzer.py
+
   # Gli stessi import dei convertitori su Python 3.14, canale TESTING dal
   # 2026-12-02 (ADR-0099). Il 3.13 del job sopra non dipende dalle librerie:
   # `pip install --dry-run --python-version 3.14 --only-binary=:all:` risolve
@@ -808,6 +822,15 @@ jobs:
           python scripts/misura_distanza_pagine.py --volume --tutti --check | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
+      # R-161: varianti_stampa compila il booklet tre volte e le misura. Lo
+      # girano qui, dove typst e pymupdf ci sono, con un booklet vero.
+      - name: Varianti di stampa compilate e misurate (testing, non bloccante)
+        continue-on-error: true
+        run: |
+          python scripts/varianti_stampa.py \
+            "07_il Portale Della Forgia Eterna/homebrew/sessione-notte-e-alba/ARC07-NOTTE-E-ALBA-GIOCATORI.manifest.json" \
+            --out "$RUNNER_TEMP/varianti" --coppie 1
+
       # Giro di lettura del 2026-11-10, canale TESTING: le pedine delle mappe
       # dichiarano la loro scheda; avvisa se i collegamenti calano o le taglie
       # della pianta non sono più quelle delle schede. Non ferma.
@@ -893,6 +916,62 @@ jobs:
           $L controlla --tutto --volumi --check --massimo-sconosciuti 0 | tee -a "$GITHUB_STEP_SUMMARY"
           # Incantesimi, abilità e oggetti delle schede: per ora solo il conto, non blocca (ADR-0110, lotto 2).
           $L controlla --tutto --volumi --campi | grep '^lessico campi' | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+  # R-161 (Jfs, 2026-12-05): ogni script e ogni test del repo gira davvero in CI,
+  # non e' solo dichiarato. Misura del 2026-12-05 su main (0fa6acf7): 4032
+  # prove passano, ma 8 script avevano meno del 40% di righe eseguite e nessun
+  # passo di workflow, 44 .sh non avevano nemmeno un controllo di sintassi e 5
+  # file di test stavano fuori da ogni passo. Il job li esegue con argomenti
+  # veri; cio' che qui non si puo' eseguire (GPU, docker, distrobox, Blender,
+  # pesi dalla rete) ha la sua esenzione con la ragione in
+  # plans/copertura-ci-esenzioni.json. `copertura_ci.py --check` segnala ogni
+  # file nuovo senza prova.
+  # canale: testing dal 2026-12-05 (ADR-0099); promozione a stable dopo 14 giorni
+  # di verde su main (2026-12-19), quando il job perde continue-on-error.
+  copertura-script:
+    name: Script e test eseguiti davvero (R-161, testing)
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Ogni .sh tracciato ha la sintassi valida (bash -n)
+        run: python scripts/copertura_ci.py --sintassi-sh
+
+      - name: sync-skills.sh in prova (--dry-run, non scrive niente)
+        run: ./scripts/sync-skills.sh --dry-run --no-build
+
+      - name: shellcheck sugli .sh (avvisi e errori; non bloccante nel canale testing)
+        continue-on-error: true
+        run: git ls-files '*.sh' | grep -v '^scripts/Old/' | xargs shellcheck -S warning
+
+      # Script che i test lasciavano sotto il 40% e nessun workflow lanciava.
+      - name: Script eseguiti con argomenti veri
+        run: |
+          python scripts/incorpora_immagini_artefatti.py --check > /dev/null
+          python scripts/build_font_mappe.py --check > /dev/null
+          python scripts/misura_sintassi.py --json > /dev/null
+          python scripts/compress_skills.py -i skills/rumblingstone-narrative-style \
+            -o "$RUNNER_TEMP/skills-compresse" --measure > /dev/null
+          python scripts/migliora_prosa.py dataset > /dev/null
+          python scripts/migliora_prosa.py modello > /dev/null
+
+      - name: Test fuori da scripts/tests (esperimento degli scontri epici)
+        run: python -m pytest plans/esperimenti/scontri-epici-pregen-2026-11-25/test_simula_scontri_epici.py -q -o addopts=""
+
+      - name: Nessun file nuovo senza prova di esecuzione (copertura_ci --check)
+        run: |
+          set -o pipefail
+          { echo "## Copertura CI di script e test (R-161)"; echo; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          python scripts/copertura_ci.py --check 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
   # ADR-0124 (accettata il 2026-12-05): i due verificatori delle schede, nel

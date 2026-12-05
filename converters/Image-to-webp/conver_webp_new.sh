@@ -26,7 +26,8 @@ readonly BLUE='\033[0;34m'
 readonly NC='\033[0m' # No Color
 
 # Script configuration
-readonly SCRIPT_NAME="$(basename "$0")"
+SCRIPT_NAME="$(basename "$0")"
+readonly SCRIPT_NAME
 readonly SCRIPT_VERSION="1.2-exclude-html"
 
 # Paths - Defaults
@@ -37,9 +38,12 @@ LOG_DIR="${WORK_DIR}/logs"
 TEMP_DIR="${WORK_DIR}/.conversion_temp"
 
 # Logging configuration
-readonly LOG_FILE="${LOG_DIR}/webp_conversion_$(date +%Y%m%d_%H%M%S).log"
-readonly ERROR_LOG="${LOG_DIR}/webp_conversion_errors_$(date +%Y%m%d_%H%M%S).log"
-readonly STATS_FILE="${LOG_DIR}/conversion_stats_$(date +%Y%m%d_%H%M%S).txt"
+LOG_FILE="${LOG_DIR}/webp_conversion_$(date +%Y%m%d_%H%M%S).log"
+readonly LOG_FILE
+ERROR_LOG="${LOG_DIR}/webp_conversion_errors_$(date +%Y%m%d_%H%M%S).log"
+readonly ERROR_LOG
+STATS_FILE="${LOG_DIR}/conversion_stats_$(date +%Y%m%d_%H%M%S).txt"
+readonly STATS_FILE
 
 # Conversion parameters
 QUALITY=90
@@ -318,18 +322,15 @@ build_html_image_exclusion_list() {
     print_info "Building HTML image exclusion list..."
     : > "$SKIP_LIST_FILE" || { print_error "Cannot write to $SKIP_LIST_FILE"; exit 1; }
 
-    local ext_pattern
-    ext_pattern=$(build_extension_pattern)
-
     # Find all html/htm files and extract image references via src and href attributes.
     while IFS= read -r -d '' html_file; do
         # Extract image references using a simpler, more maintainable approach
         # First extract src attributes - use simpler regex to avoid issues
         {
-            grep -oiE 'src[[:space:]]*=[[:space:]]*["'"'"]*[^"'"'" >]+\.(jpg|jpeg|png|gif|bmp|tiff|webp)' "$html_file" 2>/dev/null || true
-            grep -oiE 'href[[:space:]]*=[[:space:]]*["'"'"]*[^"'"'" >]+\.(jpg|jpeg|png|gif|bmp|tiff|webp)' "$html_file" 2>/dev/null || true
-        } | sed -E 's/^(src|href)[[:space:]]*=[[:space:]]*["'"'"]*//i' | \
-          sed -E 's/["'"'"]*$//' > "${TEMP_DIR}/_html_refs.tmp" 2>/dev/null || true
+            grep -oiE "src[[:space:]]*=[[:space:]]*[\"']*[^\"' >]+\\.(jpg|jpeg|png|gif|bmp|tiff|webp)" "$html_file" 2>/dev/null || true
+            grep -oiE "href[[:space:]]*=[[:space:]]*[\"']*[^\"' >]+\\.(jpg|jpeg|png|gif|bmp|tiff|webp)" "$html_file" 2>/dev/null || true
+        } | sed -E "s/^(src|href)[[:space:]]*=[[:space:]]*[\"']*//i" | \
+          sed -E "s/[\"']*\$//" > "${TEMP_DIR}/_html_refs.tmp" 2>/dev/null || true
 
         # Process each reference found
         while IFS= read -r relpath; do
@@ -355,9 +356,11 @@ build_html_image_exclusion_list() {
         done < "${TEMP_DIR}/_html_refs.tmp"
 
         # NEW: Auto-exclude corresponding _files folder for this HTML file
-        local html_basename="$(basename "$html_file" .html)"
+        local html_basename
+        html_basename="$(basename "$html_file" .html)"
         html_basename="$(basename "$html_basename" .htm)"
-        local files_folder="$(dirname "$html_file")/${html_basename}_files"
+        local files_folder
+        files_folder="$(dirname "$html_file")/${html_basename}_files"
         if [[ -d "$files_folder" ]]; then
             print_info "Auto-excluding HTML assets folder: $files_folder"
             # Add all images in the _files folder to exclusion list
@@ -429,6 +432,7 @@ init_excluded_subfolders() {
         else
             abs_pattern="${SOURCE_DIR%/}/$pattern"
         fi
+        # shellcheck disable=SC2034  # la elenca la prova in coda al file
         EXCLUDED_SUBFOLDERS["$abs_pattern"]=1
         print_info "Excluding subfolder: $abs_pattern"
     done
@@ -564,8 +568,10 @@ archive_original_file() {
         return 1
     fi
 
-    local target_dir="${ARCHIVE_DIR}/$(dirname "$relative_path")"
-    local target_file="${target_dir}/$(basename "$source_file")"
+    local target_dir
+    target_dir="${ARCHIVE_DIR}/$(dirname "$relative_path")"
+    local target_file
+    target_file="${target_dir}/$(basename "$source_file")"
 
     # Dry Run
     if [[ "$DRY_RUN" == "true" ]]; then

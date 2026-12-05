@@ -7,6 +7,7 @@ set -euo pipefail
 G="${1:-$GIORNO}"
 SRC="$PROVE_DIR/$G"
 [ -d "$SRC" ] || { echo "ERRORE: nessun risultato in $SRC" >&2; exit 2; }
+# shellcheck disable=SC2034  # RIS lo legge comune.sh
 RIS="$SRC"; rs_registra riporta "$@"; trap 'rs_fine_registro $?' EXIT   # log in $SRC/log (comune.sh)
 ARCHIVIO="$PROVE_DIR/prove-4050-$G.tar.gz"
 # Prima la verifica (ADR-0136): verifica.md dice a colpo d'occhio cosa è girato e cosa no

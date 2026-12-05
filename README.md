@@ -75,7 +75,7 @@ corregge solo il master, e PDF, mappe, recap e pacchetti si rigenerano.
 | 🧠 | 18 skill per agenti: regole 3.5 e PF1e, lore 1372 DR, stile, mappe, editoria; ognuna dichiara i suoi cancelli deterministici | [`skills/`](skills/) |
 | 🛠️ | `dm.py` e gli script, ognuno con il suo contratto nel manifest | [`scripts/`](scripts/), [registro](docs/tools/README.md) |
 | 🎯 | Regole come plugin di dati: D&D 3.5 per la campagna, Pathfinder 1e per due moduli; `dm.py sistemi` dice quale sistema usa un file | [`sistemi/`](sistemi/), [GUIDA-SISTEMI-DI-GIOCO](docs/how-to/GUIDA-SISTEMI-DI-GIOCO.md), [cancelli delle regole](docs/how-to/GUIDA-CANCELLI-DELLE-REGOLE.md) |
-| 🧭 | Piani, 165 ADR, decisioni del DM tracciate | [`plans/`](plans/) |
+| 🧭 | Piani, 166 ADR, decisioni del DM tracciate | [`plans/`](plans/) |
 | ✍️ | Misure della prosa e voto al cieco del DM | ADR-0093 |
 
 ## Come funziona
@@ -225,7 +225,7 @@ La situazione della proprietà intellettuale è in
 Come funziona il registro, i canali e gli automatismi, con i limiti: [riferimento](docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md) e [spiegazione](docs/explanation/PIANO-DI-RIPRESA-PERCHE.md).
 
 <!-- piano:inizio -->
-Registro del lavoro rimasto: 133 punti, 9.8% chiusi ([piano](plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --cruscotto`).
+Registro del lavoro rimasto: 134 punti, 9.7% chiusi ([piano](plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --cruscotto`).
 
 ```mermaid
 graph LR
@@ -237,7 +237,7 @@ graph LR
   F["F · Casi in sospeso e…<br/>2/25"]:::incorso
   G["G · Questo piano e la sua…<br/>2/7"]:::incorso
   H["H · Documentazione e README a…<br/>1/7"]:::incorso
-  I["I · Gli automatismi del grafo…<br/>4/51"]:::incorso
+  I["I · Gli automatismi del grafo…<br/>4/52"]:::incorso
   classDef fatto fill:#2e7d32,color:#fff
   classDef incorso fill:#f9a825
   classDef aperto fill:#eceff1,color:#000
@@ -253,7 +253,7 @@ graph LR
 | F · Casi in sospeso e disciplina | 2/25 | iniziata |
 | G · Questo piano e la sua misura | 2/7 | iniziata |
 | H · Documentazione e README a ogni rilascio di piattaforma | 1/7 | iniziata |
-| I · Gli automatismi del grafo e i messaggi di rientro | 4/51 | iniziata |
+| I · Gli automatismi del grafo e i messaggi di rientro | 4/52 | iniziata |
 <!-- piano:fine -->
 
 ## Versioni e rilasci

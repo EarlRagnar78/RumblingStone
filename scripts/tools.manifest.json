@@ -17237,6 +17237,108 @@
       "docs": [
         "plans/PIANO-RIPRESA-ORCHESTRATA.md"
       ]
+    },
+    {
+      "id": "copertura_ci",
+      "path": "scripts/copertura_ci.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/copertura_ci.py --check",
+      "summary": "Classifica ogni script (.py di scripts/, .sh tracciati, test fuori da scripts/tests) in A (un workflow lo lancia), B (i test lo coprono almeno al 40%), E (esente, con la ragione in plans/copertura-ci-esenzioni.json) o X (fuori da CI), e con --sintassi-sh fa bash -n su ogni .sh (R-161).",
+      "use_case": "«Questo script nuovo gira davvero in CI, o è solo dichiarato?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [
+        "git",
+        "bash"
+      ],
+      "args": [
+        {
+          "name": "--check",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Esce 1 se un file è in X (fuori da CI)"
+        },
+        {
+          "name": "--json",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Uscita in JSON"
+        },
+        {
+          "name": "--sintassi-sh",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "bash -n su ogni .sh tracciato (esclusi scripts/Old/)"
+        },
+        {
+          "name": "--misura-da",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Aggiorna plans/copertura-ci-misura.json da un rapporto coverage JSON"
+        }
+      ],
+      "inputs": [
+        {
+          "path": "plans/copertura-ci-misura.json",
+          "kind": "json",
+          "required": true,
+          "schema": null
+        },
+        {
+          "path": "plans/copertura-ci-esenzioni.json",
+          "kind": "json",
+          "required": true,
+          "schema": null
+        }
+      ],
+      "outputs": [
+        {
+          "path": "plans/copertura-ci-misura.json",
+          "kind": "json",
+          "overwrites": true,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "un file fuori da CI (con --check) o un .sh con sintassi rotta"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "legge git ls-files, i workflow e i due JSON"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_copertura_ci.py",
+        "scripts/tests/test_script_eseguiti_davvero.py"
+      ],
+      "docs": [
+        "scripts/README-automation.md",
+        "docs/explanation/ARCHITETTURA.md"
+      ]
     }
   ]
 }

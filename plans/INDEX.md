@@ -15,7 +15,7 @@
 
 | Piano | Ambito | Stato | % | Lotti/task rimanenti | Gate |
 |---|---|---|---|---|---|
-| [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | Registro unico del lavoro rimasto, con automatismi (hook, workflow, cruscotto nel README) (thread, casi in sospeso, milestone, piattaforma, revisione della documentazione a ogni rilascio), punti R-nnn con Resp, Dip, Chiusura e Misura; ADR-0161 | 🟡 in corso (proposta, attende il sì di Jfs) | 10% (13 di 127 punti chiusi al 2026-12-05) | 127 punti; misura: `python3 scripts/piano_ripresa.py --check` | `piano_ripresa.py --check`, `check_plans_discipline.py` |
+| [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | Registro unico del lavoro rimasto, con automatismi (hook, workflow, cruscotto nel README) (thread, casi in sospeso, milestone, piattaforma, revisione della documentazione a ogni rilascio), punti R-nnn con Resp, Dip, Chiusura e Misura; ADR-0161 | 🟡 in corso (proposta, attende il sì di Jfs) | 10% (13 di 130 punti chiusi al 2026-12-05) | 130 punti; misura: `python3 scripts/piano_ripresa.py --check` | `piano_ripresa.py --check`, `check_plans_discipline.py` |
 | [PIANO-REVISIONE-ARC07](PIANO-REVISIONE-ARC07-COERENZA-E-QUALITA.md) | Arco 07 — Portale della Forgia Eterna | ✅ completo (2026-11-27) | 100% | — (B1 chiusa: log accettati senza verbale il 2026-10-18, `7d437bcfb`; PX nel registro il 2026-11-05, `87afeb193`; il giocato sta sul ramo di gruppo) | — |
 | [PIANO-REVISIONE-ARC08](PIANO-REVISIONE-ARC08-COERENZA-E-QUALITA.md) | Arco 08 — Battaglia di Hammerfist | ✅ completo · **coda post-piano 2026-08-23**: apparato sonoro (`ARC08-16-CUE-SONORI.md`, ADR-0018 §5) + brief musicale in 5 movimenti (`ai-media-prompts/09` §4) + `ERRATA-ARC08-DESCRIZIONE-EPICA.md`, con le sue 3 righe **importate nel canone** (read-aloud 65 → 68) | 100% | ⬜ riscrittura dei 65 read-aloud al metro dell'Incontro 2F (**non autorizzata**) · ⬜ gli altri 8 elementi dell'apparato ADR-0018 per ARC-08 | — (l'arco resta ⬜ da giocare: il *piano* è chiuso, il *gioco* no) |
 | [PIANO-REVISIONE-ARC09](PIANO-REVISIONE-ARC09-COERENZA-E-QUALITA.md) | Arco 09 — post-Hammerfist | ✅ completo | 100% | — | — (idem) |
@@ -99,6 +99,7 @@
 ### PIANO-RIPRESA-ORCHESTRATA
 - ⬜ _(ADR-0161 accettata il 2026-12-02 (#560 unita); canali R-119..R-127; le card su TRASVERSALE/BANCHI, #548 e ordine delle ondate sono aperte; ondata H: revisione di README e documentazione a ogni rilascio, prima volta sul rilascio 1.1.0)_
 - ⬜ _(2026-12-03, R-155, l'orchestratore dei motori GPU gratuiti, ADR-0167: codice e 42 test sul canale unstable; manca la prova su un servizio vero con un token di Jfs, la misura del tempo GPU e il job pianificato del controllo settimanale)_
+- ⬜ _(2026-12-05, R-161, ADR-0171: il job `copertura-script` è in testing e non ha ancora girato su un runner; da leggere il riepilogo della prima corsa su main. Promozione a stabile dal 2026-12-19, con 14 giorni di verde. Gli `.sh` partono nel test con i comandi finti (livello T); restano esenti 4, con ragione misurata)_
 
 ### PIANO-PIATTAFORMA-DI-SVILUPPO
 - ✅ _(ADR-0168, 3/12: A/B di Serena fatto, non adottata in Claude Code.)_

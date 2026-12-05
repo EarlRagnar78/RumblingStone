@@ -3651,7 +3651,7 @@ repo scritto con altre parole.
 ### MS-0318 · 2026-12-05 · R-157: le corse programmate del piano escono dal minuto 0
 
 - **Data:** 2026-12-05
-- **PR:** —
+- **PR:** #645
 - **ADR:** ADR-0161
 - **Nodo:** R-157
 - **Temi:** cron schedule piano.yml promozioni lunedi issue Stato del piano minuto zero corse scartate

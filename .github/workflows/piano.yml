@@ -7,13 +7,17 @@ name: Piano
 #    il Visto sul nodo, una alla volta e dopo i nodi da cui dipende (R-142);
 #  - al merge su main, il job «readme» riallinea il blocco del README con una sola
 #    PR a ramo fisso (R-142);
-#  - il lunedì alle 06:37 UTC: riconciliazione con git, nodi oltre soglia e misura del
+#  - il lunedì: riconciliazione con git, nodi oltre soglia e misura del
 #    mese, nel riepilogo del job e in un commento della issue «Stato del piano»;
-#  - ogni giorno alle 05:17 UTC, la promozione dei canali (ADR-0099): chi è pronto a
+#  - ogni giorno, la promozione dei canali (ADR-0099): chi è pronto a
 #    salire di canale ottiene una PR in bozza, chi non lo è ha il motivo nel riepilogo
 #    e nella stessa issue (le «excuses»);
 #  - la riconciliazione fallisce se l'ultimo commit su main ha più di 45 giorni: GitHub
 #    spegne i cron di un repo pubblico dopo 60 giorni senza attività (R-143).
+#  - R-157: quattro tentativi al giorno (05:17, 06:43, 08:11, 10:29 UTC). Il job «turno»
+#    aspetta da 0 a 5 minuti a caso e chiede a scripts/piano_corse.py se la corsa di
+#    oggi è già riuscita: se sì i due job si saltano, così ne riesce al più una al giorno.
+#    La promozione stampa nella issue le corse attese, riuscite e saltate dei 7 giorni prima.
 # Solo `stdlib`: nessuna dipendenza da installare.
 
 on:
@@ -22,10 +26,13 @@ on:
   push:
     branches: [main]
   schedule:
-    # UTC. Riconciliazione: lunedì 06:37 (07:37 in Italia d'inverno). Promozione: ogni giorno 05:17.
-    # Mai al minuto 0: a inizio ora GitHub può scartare le corse programmate in coda (R-157).
-    - cron: "37 6 * * 1"
+    # UTC (in Italia +1 d'inverno, +2 d'estate). Quattro tentativi, mai al minuto 0: a inizio
+    # ora GitHub può ritardare o scartare le corse programmate, e una corsa scartata non dà
+    # nessun errore (R-157). Il job «turno» decide se la corsa di oggi serve ancora.
     - cron: "17 5 * * *"
+    - cron: "43 6 * * *"
+    - cron: "11 8 * * *"
+    - cron: "29 10 * * *"
   workflow_dispatch:
 
 permissions:
@@ -224,9 +231,36 @@ jobs:
           gh pr merge "$n" --auto --squash --repo "$GITHUB_REPOSITORY" \
             || echo "Auto-merge non attivato sulla PR #$n: la unisce il coordinatore." | tee -a "$GITHUB_STEP_SUMMARY"
 
+  turno:
+    name: Turno delle corse programmate
+    # R-157: con un lancio a mano entrambi i job passano; con il cron passa solo
+    # quello che oggi non ha ancora una corsa riuscita su main (e «lunedi» solo di lunedì).
+    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && vars.PIANO_OFF != '1'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      promozioni: ${{ steps.turno.outputs.promozioni }}
+      lunedi: ${{ steps.turno.outputs.lunedi }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.13"
+      - name: Ritardo casuale
+        if: github.event_name == 'schedule'
+        run: sleep $((RANDOM % 300))
+      - name: La corsa di oggi serve ancora?
+        id: turno
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/piano_corse.py --turno | tee -a "$GITHUB_STEP_SUMMARY"
+
   lunedi:
     name: Riconciliazione del lunedì
-    if: (github.event.schedule == '37 6 * * 1' || github.event_name == 'workflow_dispatch') && vars.PIANO_OFF != '1'
+    needs: turno
+    if: needs.turno.outputs.lunedi == 'true' && vars.PIANO_OFF != '1'
     runs-on: ubuntu-24.04
     # R-149: i due job che scrivono nella issue «Stato del piano» non corrono
     # insieme, altrimenti entrambi non la trovano e ne creano una ciascuno.
@@ -298,7 +332,8 @@ jobs:
 
   promozioni:
     name: Promozione dei canali
-    if: (github.event.schedule == '17 5 * * *' || github.event_name == 'workflow_dispatch') && vars.PIANO_OFF != '1'
+    needs: turno
+    if: needs.turno.outputs.promozioni == 'true' && vars.PIANO_OFF != '1'
     runs-on: ubuntu-24.04
     # Ambiente «piano»: se il segreto sta qui e l'ambiente ammette solo main,
     # un ramo con un workflow modificato non lo legge (rilievo Sourcery, #565).
@@ -346,6 +381,14 @@ jobs:
             echo
             python3 scripts/piano_ripresa.py --promozioni ${corse:+--corse "$corse"} --blocchi "$blocchi"
           } | tee -a "$GITHUB_STEP_SUMMARY" > promozioni.md
+      - name: Corse programmate saltate nei 7 giorni prima (R-157)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo
+            python3 scripts/piano_corse.py --misura --giorni 7 || echo "(misura delle corse non disponibile: l'API non ha risposto)"
+          } | tee -a "$GITHUB_STEP_SUMMARY" >> promozioni.md
       - name: Le «excuses» nella issue «Stato del piano»
         env:
           GH_TOKEN: ${{ github.token }}

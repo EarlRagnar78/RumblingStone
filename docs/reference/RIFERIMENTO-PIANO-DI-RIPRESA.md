@@ -180,11 +180,11 @@ Quello che l'hook non vede, per come è scritto: un push fatto con gli strumenti
 |---|---|---|
 | Ambiente locale | `PIANO_RIPRESA_OFF=1` | L'hook. Provato da `test_interruttore_spegne_l_hook`. |
 | Radice del repo | un file `.piano-off`, ignorato da git (riga 416 di `.gitignore`) | L'hook. Provato dallo stesso test. |
-| Repository GitHub | variabile `PIANO_OFF` uguale a `1` | I quattro job di `piano.yml`: ognuno ha nel proprio `if` la condizione `vars.PIANO_OFF != '1'`. Non c'è un test per questa variabile. |
+| Repository GitHub | variabile `PIANO_OFF` uguale a `1` | I cinque job di `piano.yml`: ognuno ha nel proprio `if` la condizione `vars.PIANO_OFF != '1'`. Non c'è un test per questa variabile. |
 
 Il rollback previsto è: spegnere, aprire una PR che corregge, riaccendere.
 
-## 6. I quattro job di `piano.yml`
+## 6. I cinque job di `piano.yml`
 
 Tutte le azioni sono fissate per SHA con il tag in commento, e `test_il_workflow_chiama_solo_modi_che_esistono` fa fallire la CI se il workflow chiama un'opzione che lo script non ha o un'azione non fissata. Gli altri workflow del repo usano ancora i tag (nodo R-123, aperto). Il workflow parte con `permissions: contents: read`; i due job che scrivono alzano i permessi da sé. Python 3.13, nessuna dipendenza da installare.
 
@@ -193,8 +193,9 @@ Tutte le azioni sono fissate per SHA con il tag in commento, e `test_il_workflow
 | `controlli` | `pull_request` (aperta, modificata, nuovo commit, riaperta) | `contents: read` | `--check`; `--nodo-in` sul corpo della PR; `--chiude-in` (testing dal 2026-12-02, non bloccante); `--diff-nodo` fra il piano della base e quello della testa, con `--main` (il piano al `merge-base` con `origin/main`) quando la base è un ramo `campaign-group-*` (ADR-0169). Gli ultimi due si saltano per `dependabot[bot]`. Il quarto esce senza errore se il corpo non ha una riga `Nodo:` o se la base non ha il piano. |
 | `visto` | `push` su `main` | `contents: write`, `pull-requests: write`, `actions: write` | Ottiene il token dell'App (passo in testing dal 2026-12-02, `continue-on-error`). Una corsa alla volta (`concurrency: piano-visto`). Se è già aperta una PR `piano/visto-*` aspetta. Altrimenti scorre le ultime 30 PR unite, in ordine di numero, e per la prima che ha `Nodo: R-nnn` e `Chiude: sì` con il nodo non ancora `[x]` lancia `--visto`: uscita 3 vuol dire «in attesa di una dipendenza» e passa alla successiva; uscita 0 lancia `--check`, crea il ramo `piano/visto-NODO-PR` e apre una PR in bozza. Non scrive il README. |
 | `readme` | `push` su `main` | `contents: write`, `pull-requests: write` | Una corsa alla volta (`concurrency: piano-readme`). Lancia `--aggiorna-readme`; se il blocco cambia lo scrive sul ramo fisso `piano/readme`, apre (o riusa) la PR e attiva l'auto-merge. È l'unico scrittore del blocco (R-142). |
-| `lunedi` | `schedule` (`37 6 * * 1`, lunedì 06:37 UTC) e `workflow_dispatch` | `contents: read`, `issues: write` | Gruppo `concurrency: piano-issue`, lo stesso di `promozioni`, senza annullare la corsa in coda (R-149): i due job non creano due issue «Stato del piano». Scrive nel riepilogo del job e nel commento `piano:lunedi` della issue «Stato del piano»: `--stato`, `--potatura`, `--ricostruisci`, `--misura-mensile`, `--rientro`. Non passa `--github` né `--thread`: la deriva viene da `lavoro-in-corso.json` e i thread non si controllano. Ultimo passo: fallisce se l'ultimo commit su `main` ha più di 45 giorni, perché GitHub spegne i cron di un repo pubblico dopo 60 giorni senza attività. |
-| `promozioni` | `schedule` (`17 5 * * *`, ogni giorno alle 05:17 UTC) e `workflow_dispatch` | `contents: write`, `pull-requests: write`, `actions: write`, `issues: write` | Ottiene il token dell'App come `visto`. Gruppo `concurrency: piano-issue`, lo stesso di `lunedi` (R-149). Conta le corse riuscite di `piano.yml` su `main` (al più 100) e i titoli delle issue con etichetta `bloccante` che citano un `R-nnn`; stampa `--promozioni` nel riepilogo e nel commento `piano:promozioni` della issue «Stato del piano» (le «excuses»); per ogni nodo `PRONTO` crea il ramo `piano/promozione-NODO`, lancia `--proponi`, `--check` e apre una PR in bozza. |
+| `turno` | `schedule` (`17 5`, `43 6`, `11 8` e `29 10` ogni giorno, UTC) e `workflow_dispatch` | `contents: read`, `actions: read` | Con il cron aspetta da 0 a 299 secondi a caso, poi `scripts/piano_corse.py --turno` legge dall'API le corse di `piano.yml` su `main` di oggi e scrive due uscite: `promozioni` è `true` se oggi non c'è ancora una promozione riuscita, `lunedi` se è lunedì e la riconciliazione non è ancora riuscita. La corsa corrente non conta. Con `workflow_dispatch` entrambe sono `true`; con l'API muta valgono `true` nei giorni in calendario, per non saltare (R-157). |
+| `lunedi` | dopo `turno`, se la sua uscita `lunedi` è `true` | `contents: read`, `issues: write` | Gruppo `concurrency: piano-issue`, lo stesso di `promozioni`, senza annullare la corsa in coda (R-149): i due job non creano due issue «Stato del piano». Scrive nel riepilogo del job e nel commento `piano:lunedi` della issue «Stato del piano»: `--stato`, `--potatura`, `--ricostruisci`, `--misura-mensile`, `--rientro`. Non passa `--github` né `--thread`: la deriva viene da `lavoro-in-corso.json` e i thread non si controllano. Ultimo passo: fallisce se l'ultimo commit su `main` ha più di 45 giorni, perché GitHub spegne i cron di un repo pubblico dopo 60 giorni senza attività. |
+| `promozioni` | dopo `turno`, se la sua uscita `promozioni` è `true` | `contents: write`, `pull-requests: write`, `actions: write`, `issues: write` | Ottiene il token dell'App come `visto`. Gruppo `concurrency: piano-issue`, lo stesso di `lunedi` (R-149). Conta le corse riuscite di `piano.yml` su `main` (al più 100) e i titoli delle issue con etichetta `bloccante` che citano un `R-nnn`; stampa `--promozioni` nel riepilogo e nel commento `piano:promozioni` della issue «Stato del piano» (le «excuses»), con in coda `piano_corse.py --misura --giorni 7`: corse attese, riuscite e giorni saltati nei sette giorni prima di oggi; per ogni nodo `PRONTO` crea il ramo `piano/promozione-NODO`, lancia `--proponi`, `--check` e apre una PR in bozza. |
 
 Punti da sapere:
 
@@ -202,7 +203,7 @@ Punti da sapere:
 - **Il Visto lo scrive una PR, non un commit su `main`.** Il merge di quella PR spetta al coordinatore, che le unisce una alla volta.
 - **Le «corse su main» del job `promozioni` sono le corse di `piano.yml` stesso**, quelle di `visto`. Per un componente che non tocca il piano il numero è un indizio e non una prova.
 - **La etichetta `bloccante` è un contratto con chi apre le issue**: il job guarda solo i titoli e l'etichetta. Che la lettura funzioni non è provato.
-- I cron sono in UTC: in Italia 07:37 (08:37 d'estate) il lunedì e 06:17 (07:17 d'estate) ogni giorno. Non cadono al minuto 0 perché a inizio ora GitHub può ritardare o scartare le corse programmate in coda: il 5/12 la promozione delle 05:00 non è partita (R-157). Una corsa saltata si rilancia a mano con `workflow_dispatch`, che avvia entrambi i job.
+- **Quattro tentativi al giorno, al più una corsa riuscita.** I cron sono 05:17, 06:43, 08:11 e 10:29 UTC (in Italia un'ora dopo d'inverno, due d'estate), mai al minuto 0: a inizio ora GitHub può ritardare o scartare le corse programmate, e una corsa scartata non lascia nessun errore a cui reagire. Il 5/12 la promozione delle 05:00 non è partita (R-157). Il job `turno` rende i tentativi successivi innocui: se la corsa di oggi è già riuscita, i due job si saltano. Se un tentativo in ritardo parte mentre un altro è a metà, entrambi passano il turno e la promozione gira due volte; il danno è nullo perché il commento della issue si riscrive e la PR di promozione si riusa, e la misura lo conta nella colonna `doppie` del JSON. Un giorno senza nessuna corsa riuscita compare il giorno dopo nella tabella «Corse programmate» del commento `piano:promozioni`. Si rilancia a mano con `workflow_dispatch`, che avvia entrambi i job.
 - **La issue «Stato del piano»** la crea `scripts/piano_issue.sh` alla prima corsa e la riscrive in due commenti con una marca invisibile; usa il `GITHUB_TOKEN` del workflow, mai l'App. Non si chiude e non si commenta a mano.
 - **`client-id` al posto di `app-id`.** La v3.3.0 dell'azione dichiara `app-id` deprecato. Il passo legge `PIANO_APP_CLIENT_ID` e, se manca, ripiega su `PIANO_APP_ID`; il Client ID (comincia con `Iv`) si legge dalla pagina dell'App e non si ricava dall'API con questo token. Che il ripiego sull'ID numerico basti non è provato.
 
@@ -222,8 +223,10 @@ flowchart TD
   V -->|si| V2["Job visto: una PR alla volta, --visto, --check"]
   V2 --> PV["PR in bozza con il Visto"]
   PV --> M2["Merge del coordinatore"]
-  L["Lunedì 06:37 UTC"] --> R["Job lunedi: stato, potatura, ricostruisci, misura, rientro"]
-  L --> PRO["Job promozioni: --promozioni, poi --proponi"]
+  L["Cron: 4 tentativi al giorno"] --> T{"Job turno: oggi già riuscita?"}
+  T -->|"no, ed è lunedì"| R["Job lunedi: stato, potatura, ricostruisci, misura, rientro"]
+  T -->|no| PRO["Job promozioni: --promozioni, corse saltate, poi --proponi"]
+  T -->|si| F2["Tentativo saltato"]
   PRO --> PB["PR in bozza per ogni nodo pronto"]
   PB --> M2
 ```

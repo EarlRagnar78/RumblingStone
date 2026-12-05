@@ -5235,6 +5235,58 @@
       "deterministic": true
     },
     {
+      "name": "piano_corse",
+      "description": "«La promozione di ieri è partita? Quante corse programmate ha scartato GitHub questa settimana?»\n\nTurno idempotente delle corse programmate di piano.yml (salta i tentativi quando la corsa di oggi è già riuscita) e misura delle corse attese, riuscite e saltate negli ultimi N giorni (R-157).",
+      "use_case": "«La promozione di ieri è partita? Quante corse programmate ha scartato GitHub questa settimana?»",
+      "invocation": "python3 scripts/piano_corse.py --misura --giorni 7",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "turno": {
+            "type": "boolean",
+            "description": "Dice per promozioni e lunedi se la corsa di oggi serve ancora; scrive le uscite in $GITHUB_OUTPUT"
+          },
+          "misura": {
+            "type": "boolean",
+            "description": "Corse attese, riuscite e giorni saltati negli ultimi N giorni finiti"
+          },
+          "giorni": {
+            "type": "integer",
+            "description": "Finestra della misura"
+          },
+          "repo": {
+            "type": "string",
+            "description": "Repository owner/nome"
+          },
+          "evento": {
+            "type": "string",
+            "description": "Evento della corsa corrente"
+          },
+          "oggi": {
+            "type": "string",
+            "description": "Data UTC al posto di oggi"
+          },
+          "da-file": {
+            "type": "string",
+            "description": "JSON dei job già scaricato, al posto dell'API"
+          },
+          "json": {
+            "type": "boolean",
+            "description": "Uscita in JSON"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "ok (il turno esce sempre 0)",
+        "2": "errore d'uso",
+        "3": "misura: API non raggiungibile"
+      },
+      "deterministic": true
+    },
+    {
       "name": "piano_ripresa",
       "description": "«Che cosa resta del lavoro rimasto e che punto tocca adesso?»\n\nLegge il registro plans/PIANO-RIPRESA-ORCHESTRATA.md (punti R-nnn con casella, responsabile, dipendenze, data, chiusura e misura) e dà percentuale di chiusi, età dei punti aperti, punti non verificabili, fermi e pronti a partire, e le PR aperte non citate. Con --check esce 1 se il registro è rotto (id doppio, dipendenza inesistente o in ciclo, campo mancante, WIP superato). Misura, non scrive niente, salvo --visto e --aggiorna-readme. Altri modi: --ordine, --paralleli N (fino a N nodi da avviare insieme, col tetto di contatore_token), --rientro, --ramo, --stato, --potatura, --ricostruisci, --cruscotto, --check-readme, --nodo-in, --diff-nodo, --misura-mensile, --hook (ADR-0161).",
       "use_case": "«Che cosa resta del lavoro rimasto e che punto tocca adesso?»",

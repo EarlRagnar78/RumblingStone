@@ -455,6 +455,56 @@ class TestSincronia(unittest.TestCase):
         self.assertEqual(sg.chiusure(patch("PX: ______", ""))["senza_decisione"], 1)
         self.assertEqual(sg.chiusure(patch("PX: 400", "PX: 500"))["chiusi"], 0)
 
+    def test_chiusura_con_marca_in_una_riga_che_ha_altri_campi_aperti(self) -> None:
+        """Una cella con due INFERRED ne chiude uno con una marca CANONE datata e ne tiene uno
+        aperto: la chiusura è datata (falso positivo della PR #639, R-147)."""
+        def patch(vecchia: str, nuova: str) -> str:
+            return ("diff --git a/campaign/state.yaml b/campaign/state.yaml\n"
+                    "--- a/campaign/state.yaml\n+++ b/campaign/state.yaml\n"
+                    f"@@ -1,2 +1,2 @@\n cella:\n-{vecchia}\n+{nuova}\n")
+        a = "[INFERRED — quale CAR?; base: due fonti]"
+        b = "[INFERRED — esce al rito P3B?; base: DEF-3 contro DEF-4]"
+        marca = "[CANONE — DM 2026-12-05, il +4 CAR è del rito dello Smeraldo]"
+        con_marca = sg.chiusure(patch(f"  oggi: 'Corona {a} e {b}'", f"  oggi: 'Corona {marca} e {b}'"))
+        self.assertEqual(con_marca["chiusi"], 1)
+        self.assertEqual(con_marca["senza_decisione"], 0)
+        # senza marca nuova il campo che scende resta una chiusura senza decisione
+        senza_marca = sg.chiusure(patch(f"  oggi: 'Corona {a} e {b}'", f"  oggi: 'Corona decisa e {b}'"))
+        self.assertEqual(senza_marca["senza_decisione"], 1)
+        # una marca che c'era già prima non giustifica un campo chiuso adesso
+        vecchia = f"  oggi: 'Corona {marca} {a} e {b}'"
+        gia = sg.chiusure(patch(vecchia, f"  oggi: 'Corona {marca} decisa e {b}'"))
+        self.assertEqual(gia["senza_decisione"], 1)
+        # una marca finta (senza data del DM) non vale
+        finta = sg.chiusure(patch(f"  oggi: 'Corona {a} e {b}'",
+                                  f"  oggi: 'Corona [CANONE — thread] e {b}'"))
+        self.assertEqual(finta["senza_decisione"], 1)
+        # due campi chiusi con una sola marca: ne manca una
+        due = sg.chiusure(patch(f"  oggi: 'Corona {a} e {b} e [INFERRED — terzo?; base: x]'",
+                                f"  oggi: 'Corona {marca} e decisa e [INFERRED — terzo?; base: x]'"))
+        self.assertEqual(due["chiusi"], 2)
+        self.assertEqual(due["senza_decisione"], 1)
+
+    def test_una_marca_con_data_impossibile_non_e_una_decisione(self) -> None:
+        """`[CANONE — DM 2026-99-99]` ha la forma di una data ma non è una data: non chiude."""
+        def patch(sezione: str, vecchia: str, nuova: str) -> str:
+            return (f"diff --git a/{sezione} b/{sezione}\n--- a/{sezione}\n+++ b/{sezione}\n"
+                    f"@@ -1,2 +1,2 @@\n cella:\n-{vecchia}\n+{nuova}\n")
+        f = "campaign/sessions/x.md"
+        for falsa in ("2026-99-99", "2026-02-30", "2026-13-01"):
+            with self.subTest(data=falsa):
+                # riga senza altri campi aperti
+                r = sg.chiusure(patch(f, "PX: ______", f"PX: 500 [CANONE — DM {falsa}]"))
+                self.assertEqual((r["chiusi"], r["senza_decisione"]), (1, 1))
+                # riga che ha ancora un altro campo aperto
+                b = "[INFERRED — esce?; base: x]"
+                r = sg.chiusure(patch("campaign/state.yaml", f"  o: 'A [INFERRED — q?; base: y] e {b}'",
+                                      f"  o: 'A [CANONE — DM {falsa}] e {b}'"))
+                self.assertEqual((r["chiusi"], r["senza_decisione"]), (1, 1))
+        # una data valida resta accettata, anche bisestile
+        r = sg.chiusure(patch(f, "PX: ______", "PX: 500 [CANONE — DM 2024-02-29, card]"))
+        self.assertEqual(r["senza_decisione"], 0)
+
     def test_i_rami_morti_dal_registro(self) -> None:
         self.assertEqual(sg.rami_morti(self.m.registro), {"campaign-group-morto"})
         self.assertIn("campaign-group-rumblingstone-dm-gianfranco", sg.rami_morti())

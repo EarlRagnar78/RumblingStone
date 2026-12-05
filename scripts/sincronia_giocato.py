@@ -67,7 +67,7 @@ import difflib
 from collections import Counter
 import tempfile
 import time
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -89,11 +89,26 @@ _ALTRI_CAMPI = re.compile(r"_{6,}|\bda\s+(?:compilare|confermare|decidere|tirare
 _INTESTAZIONE = re.compile(r"^\s*#{1,6}\s")
 # La sola forma di GUIDA-MARCATURE: una riga che nomina il DM e una data non basta
 # (una patch di thread scrive «da mostrare al DM, 2026-11-21»). Il codice è facoltativo.
-_DECISIONE_DM = re.compile(r"\[CANONE — DM \d{4}-\d{2}-\d{2}(?:, [^\]\n]+)?\]")
+_DECISIONE_DM = re.compile(r"\[CANONE — DM (\d{4}-\d{2}-\d{2})(?:, [^\]\n]+)?\]")
 FILE_S4 = ("campaign/sessions", "campaign/state.yaml")
 _SESSIONE = re.compile(r"campaign/sessions/(\d{4}-\d{2}-\d{2})_session-\d+\.md$")
 _DIFF = re.compile(r"^diff --git a/(.+?) b/(.+)$", re.M)
 _OGGETTO = re.compile(r"^Subject: (?:\[PATCH[^\]]*\] ?)?(.*(?:\n[ \t].*)*)", re.M)
+
+
+def marche_dm(riga: str) -> int:
+    """Le marche `[CANONE — DM AAAA-MM-GG…]` della riga con una data di calendario vera.
+
+    La forma di cifre non basta: `2026-99-99` non è una decisione.
+    """
+    n = 0
+    for data in _DECISIONE_DM.findall(riga):
+        try:
+            date.fromisoformat(data)
+        except ValueError:
+            continue
+        n += 1
+    return n
 
 
 def _prefissi_canone() -> "tuple[str, ...]":
@@ -196,8 +211,14 @@ def chiusure(testo: str) -> dict:
                 continue
             chiusi += prima - dopo
             nuove_righe = [r for r in nuove[j1:j2] if r.strip() and not campi_riga(r)]
-            mancano = (min(prima - dopo, sum(1 for r in nuove_righe if not _DECISIONE_DM.search(r)))
-                       if nuove_righe else prima - dopo)
+            if nuove_righe:
+                mancano = min(prima - dopo, sum(1 for r in nuove_righe if not marche_dm(r)))
+            else:
+                # Ogni riga nuova ha ancora campi aperti (una cella con più INFERRED, uno chiuso):
+                # contano le marche CANONE datate comparse nel blocco, non l'assenza di campi.
+                marche = (sum(marche_dm(r) for r in nuove[j1:j2])
+                          - sum(marche_dm(r) for r in vecchie[i1:i2]))
+                mancano = max(0, prima - dopo - max(0, marche))
             senza += mancano
             if mancano:
                 per_file[file_] = per_file.get(file_, 0) + mancano

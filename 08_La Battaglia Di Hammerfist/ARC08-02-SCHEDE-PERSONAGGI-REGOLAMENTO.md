@@ -428,7 +428,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 <!-- storico: fino al 2026-11-19 Domini Guerra e Terra, con Arma Focalizzata dal dominio della Guerra, che Moradin non dà (scelta del DM sulla card del 2026-11-19) -->
 **Equipaggiamento:** *Armatura Completa +3*, *Scudo Pesante +2*, *Anello di Protezione +3*, *Martello da Guerra Sacro +2*, *Guanti del Potere Orchesco +2* e *Mantello del Carisma +2*.
 
-**Tattiche:** *Prima del combattimento*: al mattino prepara *Banchetto degli Eroi* per gli ufficiali e consacra le armi (Benedizione della Forgia); prima di un assalto lancia *Aura Sacra* su sé e sulle Cantitrici vicine, e *Libertà di Movimento* su Re Thorek. *Durante il combattimento*: round 1 Canto di Battaglia (+2 a tutti gli alleati entro 18 m per 10 round); poi tiene in piedi i comandanti, con *Guarigione* sul re e *Cura Ferite Leggere di Massa* dopo ogni soffio; *Muro di Pietra* chiude una breccia, *Terremoto* lontano dalle mura spezza una carica. Scaccia i non morti se ne compaiono. Combatte col martello solo se un nemico le arriva addosso, e allora prima *Potere della Giustizia* e *Potere Divino*. *Morale*: non abbandona il re né il tempio; sotto i 40 pf si ritira dietro le Cantitrici, si cura e torna.
+**Tattiche:** *Prima del combattimento*: al mattino prepara *Banchetto degli Eroi* per gli ufficiali e consacra le armi (Benedizione della Forgia); prima di un assalto lancia *Aura Sacra* su sé e sulle Cantitrici vicine, e *Libertà di Movimento* su Re Thorek. *Durante il combattimento*: round 1 Canto di Battaglia (+2 a tutti gli alleati entro 18 m per 10 round); poi tiene in piedi i comandanti, con *Guarigione* sul re e *Cura Ferite Leggere di Massa* dopo ogni soffio; *Muro di Pietra* chiude una breccia, *Terremoto* lontano dalle mura spezza una carica. Scaccia i non morti se ne compaiono. Combatte col martello solo se un nemico le arriva addosso, e allora prima *Giusto Potere* e *Potere Divino*. *Morale*: non abbandona il re né il tempio; sotto i 40 pf si ritira dietro le Cantitrici, si cura e torna.
 > Tattiche scritte da un agente sui poteri della scheda.
 
 > **Fonti e verifica 3.5**: la **Cantante Divina** non è una classe SRD
@@ -470,7 +470,7 @@ Boost log: 2026-11-26 — Guerriero 11 e Robustezza Migliorata, Volontà di Ferr
 *Richiede che almeno 3 Cantitrici spendano un'azione di round completo per cantare all'unisono. L'effetto si manifesta all'inizio del loro turno successivo.*
 *   **Terremoto:** Come l'incantesimo, ma colpisce solo roccia e pietra (CD 22).
 *   **Cura Ferite Gravi di Massa:** Come l'incantesimo (CL 15°).
-*   **Urlo Superiore:** Come l'incantesimo (10d6 danni sonori, CD 20).
+*   **Grido Superiore:** Come l'incantesimo (10d6 danni sonori, CD 20).
 *   **Forza del Toro di Massa:** Come l'incantesimo.
 
 **Tattiche:** Le Cantitrici sono il cuore spirituale e morale della difesa. Devono essere protette a tutti i costi. La loro priorità è mantenere attivo *Ispirare Coraggio*. Usano il "Coro della Montagna" solo nei momenti più critici: *Terremoto* per distruggere arieti o bloccare una breccia, e *Cura Ferite Gravi di Massa* dopo un attacco devastante come il soffio del drago. *Morale*: non lasciano le mura finché Dana resta in piedi; se una Cantitrice cade, le altre la trascinano via e cantano da più lontano, ma il Coro (tre voci) si perde quando ne restano due.

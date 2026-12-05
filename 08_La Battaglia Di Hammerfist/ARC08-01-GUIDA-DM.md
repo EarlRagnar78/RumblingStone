@@ -505,7 +505,7 @@ SIMBOLI TATTICI:
         *   8° (CD 24): *Aura Sacra*, *Vuoto Mentale* (D)
         *   7° (CD 23): *Parola Sacra*, *Rigenerazione*, *Terremoto* (D)
         *   6° (CD 22): *Guarigione* (x2), *Ferire*, *Banchetto degli Eroi*, *Pelle di Pietra* (D)
-        *   5° (CD 21): *Colpo Infuocato* (x2), *Cura Ferite Leggere di Massa* (x2), *Potere della Giustizia*, *Muro di Pietra* (D)
+        *   5° (CD 21): *Colpo Infuocato* (x2), *Cura Ferite Leggere di Massa* (x2), *Giusto Potere*, *Muro di Pietra* (D)
         *   4° (CD 20): *Cura Ferite Critiche* (x2), *Potere Divino*, *Libertà di Movimento*, *Immunità agli Incantesimi* (D), *Interdizione alla Morte*
         *   3° (CD 19): *Cura Ferite Gravi* (x3), *Dissolvi Magie* (x2), *Preghiera*, *Protezione dall'Energia* (D)
         *   2° (CD 18): *Cura Ferite Moderate* (x3), *Forza del Toro* (x2), *Resistere all'Energia*, *Arma Spirituale*, *Scudo Su Altri* (D)
@@ -522,7 +522,7 @@ SIMBOLI TATTICI:
 - **Canto di Battaglia:** Tutti gli alleati entro 18m ottengono +2 attacchi/danni/TS per 10 round
 - **Benedizione della Forgia:** Può benedire fino a 50 armi simultaneamente
 
-**Tattiche:** *Prima del combattimento*: al mattino prepara *Banchetto degli Eroi* per gli ufficiali e consacra le armi (Benedizione della Forgia); prima di un assalto lancia *Aura Sacra* su sé e sulle Cantitrici vicine, e *Libertà di Movimento* su Re Thorek. *Durante il combattimento*: round 1 Canto di Battaglia (+2 a tutti gli alleati entro 18 m per 10 round); poi tiene in piedi i comandanti, con *Guarigione* sul re e *Cura Ferite Leggere di Massa* dopo ogni soffio; *Muro di Pietra* chiude una breccia, *Terremoto* lontano dalle mura spezza una carica. Scaccia i non morti se ne compaiono. Combatte col martello solo se un nemico le arriva addosso, e allora prima *Potere della Giustizia* e *Potere Divino*. *Morale*: non abbandona il re né il tempio; sotto i 40 pf si ritira dietro le Cantitrici, si cura e torna.
+**Tattiche:** *Prima del combattimento*: al mattino prepara *Banchetto degli Eroi* per gli ufficiali e consacra le armi (Benedizione della Forgia); prima di un assalto lancia *Aura Sacra* su sé e sulle Cantitrici vicine, e *Libertà di Movimento* su Re Thorek. *Durante il combattimento*: round 1 Canto di Battaglia (+2 a tutti gli alleati entro 18 m per 10 round); poi tiene in piedi i comandanti, con *Guarigione* sul re e *Cura Ferite Leggere di Massa* dopo ogni soffio; *Muro di Pietra* chiude una breccia, *Terremoto* lontano dalle mura spezza una carica. Scaccia i non morti se ne compaiono. Combatte col martello solo se un nemico le arriva addosso, e allora prima *Giusto Potere* e *Potere Divino*. *Morale*: non abbandona il re né il tempio; sotto i 40 pf si ritira dietro le Cantitrici, si cura e torna.
 > Vale per Dana riposata, cioè il mattino della battaglia o un'altra giornata d'assedio (DM 2026-10-18). Quando arrivano i PG ha già speso quasi tutto sulle mura: le resta un solo *Muro di Pietra* (DEF-5 r.488-491, D92).
 > All'arrivo dei PG nel Cuore della Montagna ha 20 pf, più i 2d8 dell'Apparizione `[CANONE — DM 2026-10-18]`.
 
@@ -576,7 +576,7 @@ SIMBOLI TATTICI:
 **Capacità di Gruppo "Coro della Montagna" (1/giorno ciascuno):**
 *   *Terremoto* (come l'incantesimo, solo su pietra/roccia, CD 22)
 *   *Cura Ferite Gravi di Massa* (come l'incantesimo, CL 15°)
-*   *Urlo Superiore* (come l'incantesimo, 10d6 danni sonori, CD 20)
+*   *Grido Superiore* (come l'incantesimo, 10d6 danni sonori, CD 20)
 *   *Forza del Toro di Massa* (come l'incantesimo)
 
 **Tattiche:** Le Cantitrici sono il cuore spirituale e morale della difesa: la priorità è tenere attivo *Ispirare Coraggio*; il Coro della Montagna serve nei momenti più critici (*Terremoto* su arieti e brecce, *Cura Ferite Gravi di Massa* dopo il soffio del drago). *Morale*: non lasciano le mura finché Dana resta in piedi; se una Cantitrice cade, le altre la trascinano via e cantano da più lontano, ma il Coro (tre voci) si perde quando ne restano due.
@@ -895,7 +895,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Incantesimi da Chierico (CL 12°; 6/7+1/6+1/5+1/4+1/4+1/3+1 per giorno, con Sag 22; Domini Protezione e Terra):**
 <!-- storico: fino al 2026-11-19 Domini Guerra e Terra, Arma Focalizzata dal dominio e martello +14, Colpo Infuocato nello slot di dominio di 5° e Comunione fra gli altri; Scrivere Pergamene fra i talenti (scelta del DM sulla card del 2026-11-19) -->
 *   6° (CD 22): *Guarigione*, *Ferire*, *Barriera di Lame*, *Pelle di Pietra* (D)
-*   5° (CD 21): *Cura Ferite Leggere di Massa*, *Potere della Giustizia*, *Rianimare Morti*, *Colpo Infuocato*, *Muro di Pietra* (D)
+*   5° (CD 21): *Cura Ferite Leggere di Massa*, *Giusto Potere*, *Rianimare Morti*, *Colpo Infuocato*, *Muro di Pietra* (D)
 *   4° (CD 20): *Cura Ferite Critiche*, *Potere Divino*, *Libertà di Movimento*, *Neutralizza Veleno*, *Immunità agli Incantesimi* (D)
 *   3° (CD 19): *Cura Ferite Gravi*, *Preghiera*, *Dissolvi Magie*, *Rimuovi Maledizione*, *Protezione dall'Energia*, *Scolpire Pietra* (D)
 *   2° (CD 18): *Cura Ferite Moderate*, *Forza del Toro* (x2), *Resistenza dell'Orso*, *Silenzio*, *Arma Spirituale*, *Scudo Su Altri* (D)

@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-179: i nomi degli incantesimi non ufficiali rimasti dopo la #543 diventano qu… | ✅ cambiano solo i nomi; restano al DM sei residui elencati in MS-0338 |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-138, il job che scrive su EarlRagnar78 a ogni release stable | Dopo la v1.1.0 non c'era stato alcun riallineamento perché il job di scrittura non esisteva: c'era solo la prova a secco. Ora il job costruisce il commit con l… |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-174: il README cita ogni cartella di primo livello e ogni modulo di… | 🟡 testing |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-161: ogni script e ogni test ha una prova di esecuzione in CI;… | 🟡 testing: il job non ha ancora girato su un runner e non blocca; stabile dal 2026-12-19 |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-05 | AUTOMAZIONE-STATO-SESSIONI | R-147, canone: Regiarix è «Black young adult» e Abithriax «Red young adult» anc… | Sul ramo di gruppo la tabella dei draghi di `state.md` §3 diceva già «Black young adult»; su main restava «Black young», e il riallineo (#655) perdeva una riga… |
 | 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-030: un verificatore del manifest (un `--check`, o un canale testing o stable… | 🟡 11 verificatori su 43 restano fuori da CI e dal registro, da decidere: `ESENTI_CI` è vuota |
 | 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-030: `lessico_regole.py casi` valida ogni caso (oggetto con `termine`) e dice… | ✅ |
-| 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-030: `ARCHITETTURA.md` portata da «ultimo ADR citato 0157» a 0169 (ultimo su… | ✅ |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 337 voci, l'ultima MS-0337 del 2026-12-05 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 338 voci, l'ultima MS-0338 del 2026-12-05 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

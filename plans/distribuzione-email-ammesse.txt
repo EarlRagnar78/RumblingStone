@@ -1,0 +1,8 @@
+# Indirizzi di terzi già rivisti (crediti, librerie incluse, esempi nei test): non sono dati personali del progetto.
+# Il job di distribuzione (R-138) rifiuta un tag con indirizzi non anonimi che non stanno qui.
+a@b.it
+antariuk@gmail.com
+ced@b2ck.com
+decorator-factory@protonmail.com
+qualcuno@esempio.it
+uno@esempio.it

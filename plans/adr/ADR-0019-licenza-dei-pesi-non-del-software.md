@@ -41,11 +41,61 @@ rifare tutto perché nessuno ha annotato con cosa erano stati fatti.
 | **SDXL** | OpenRAIL++-M — commerciale ammesso | ✅ **default**: ecosistema ControlNet/LoRA maturo, gira su 8 GB |
 | **FLUX.1 [schnell]** | **Apache 2.0** | ✅ quando serve testo leggibile in-immagine o la garanzia più solida |
 | **FLUX.1 [dev]** | Non-Commercial v2.0 | ❌ **vietato** su qualsiasi asset destinato a un artefatto del repo |
+| **FLUX 3 Image Klein** | FLUX Kommunity License v1.0 — commerciale solo sotto 5 milioni di dollari di ricavi | 🟡 **deroga** del 2026-12-04 per i riquadri (§1-bis), estesa il 2026-12-05 ad ambienti e personaggi (§1-ter) |
 
 La riga da tenere: **se un asset entra in un artefatto versionato, i suoi pesi
 devono permettere l'uso commerciale**, indipendentemente dal fatto che oggi il
 repo non venda niente. La decisione sul commerciale non è presa (ADR-0005), e
 proprio per questo non va **preclusa** da una scelta tecnica fatta oggi.
+
+### 1-bis. Deroga per FLUX 3 Image Klein (2026-12-04)
+
+**Contesto.** Il posizionamento esatto degli oggetti (mercato al centro, fiume a
+destra, otto cavalieri sull'anello) non si ottiene con la prosa: lo mostrano le
+prove di R-050, dodici fogli letti alla cieca. L'unica via ufficiale con un
+riquadro per ogni oggetto è FLUX 3 Image Klein, che accetta nel prompt una
+tabella di elementi con `bbox` `[y_min, x_min, y_max, x_max]` su una griglia
+0-1000. I suoi pesi sono sotto la *FLUX Kommunity License v1.0*: uso commerciale
+delle immagini solo per chi ha ricavi lordi annualizzati sotto 5 milioni di
+dollari. Non rispetta la riga del §1, che chiede pesi senza limite di ricavi.
+
+**Decisione.** Jfs (messaggio del 2026-12-04 05:21 UTC): *«provalo tanto non
+faremo mai 5 milioni di ricavi quindi vai in deroga alla adr in questo caso grazie»*.
+La deroga vale **solo** per FLUX 3 Image Klein e solo per i pesi, non per il
+resto del §1: FLUX.1 [dev] resta vietato. Il progetto resta «Qualifying User»
+della licenza finché i ricavi di Jfs e degli affiliati restano sotto la soglia.
+
+**Obblighi che la licenza porta, e che il repo accetta:**
+
+1. **Provenienza**: ogni immagine fatta con questi pesi ha la riga del §2 con
+   modello `FLUX 3 Image Klein`, licenza `FLUX Kommunity License v1.0 (deroga ADR-0019 §1-bis)`.
+2. **Filtri**: la licenza chiede di non togliere né aggirare i filtri di
+   contenuto del modello. Nessuno script del repo li disattiva.
+3. **Dichiarazione AI**: dove un'immagine esce dal repo (booklet, handout,
+   PDF) resta dichiarata come generata da IA, come già chiede `rumblingstone-edizione`.
+4. **Niente ridistribuzione dei pesi** nel repo, e niente addestramento di altri
+   modelli sulle sue uscite (la licenza lo tratta come Derivative).
+5. **Soglia**: se i ricavi di Jfs e degli affiliati si avvicinano a 5 milioni, o
+   se un'edizione a pagamento esce con immagini così fatte, la deroga si riapre
+   (gate d'uscita di `rumblingstone-edizione`).
+
+**Conseguenze.** Più facile: il posizionamento per riquadri entra nella cassetta
+degli attrezzi. Più difficile: un'immagine di questo modello non entra in un
+prodotto di un terzo che non sia a sua volta sotto soglia, e il giorno in cui
+Jfs vendesse oltre la soglia le immagini vanno rifatte o la licenza comprata
+(bfl.ai/licensing). I pesi si scaricano da un mirror aperto
+(`ml-resources/flux-3-image-klein-comfy`, stessi sha256) perché il repo
+ufficiale chiede l'accettazione con un account.
+
+### 1-ter. La deroga copre le ricette standard di ambienti e personaggi (2026-12-05)
+
+**Contesto.** Il §1-bis dava la deroga per i riquadri. Le prove di R-050 hanno poi mostrato che FLUX 3 con prosa v5 e riquadri è la combinazione che ha ridotto di più la distanza da Gemini, e Jfs vuole farne due ricette standard e automatiche, una per i personaggi e una per gli ambienti (la Ruota, il Drappo).
+
+**Decisione.** Jfs (messaggio del 2026-12-05 06:38 UTC, cmsg_019sykApdKEBBe8D8NJyiFEGGxkuPyDjjEm15kaoMUoyn8): *«[…] diventino standard per la generazione di immagini in maniera automatica utilizzabili con flux 3 in deroga alla limitazione sotto i 5 milioni di profitto che con questo progetto non riuscirò mai a farli»*. La deroga del §1-bis vale quindi per **qualunque immagine fatta con FLUX 3 Image Klein per questo progetto**, personaggi compresi, con gli stessi cinque obblighi e la stessa soglia. Resta **solo** per FLUX 3 Image Klein: un motore nuovo non la eredita, e per ciascuno decide Jfs su card ([ADR-0170](ADR-0170-i-motori-di-immagini-nuovi-entrano-in-prova-ogni-mese-e-diventano-stable-con-una-card.md)).
+
+**Limiti che restano.** I personaggi della campagna non si generano senza il sì di Jfs sul singolo soggetto; i ritratti del Drappo di Tarsilia sono pregenerati di un modulo stand-alone e seguono la regola del modulo. Per i volti la misura usa YuNet (MIT) e SFace (Apache-2.0), che hanno licenza commerciale.
+
+**Conseguenze.** Un'edizione a pagamento con immagini FLUX 3 riapre la deroga, come al punto 5 del §1-bis. Le ricette entrano nel repo come workflow ComfyUI versionati, con pesi, sha256 e licenza nel registro delle prove.
 
 ### 2. Ogni immagine generata porta la sua riga di provenienza
 
@@ -113,7 +163,7 @@ segnaposto vettoriali esistenti restano validi come artefatto consegnabile.
 
 - `skills/rumblingstone-art-direction/SKILL.md` §7: il ciclo, con la provenienza
   come ultimo passo
-- [`docs/guides/GUIDA-IMMAGINI.md`](../../docs/guides/GUIDA-IMMAGINI.md) §1: la
+- [`docs/how-to/GUIDA-IMMAGINI.md`](../../docs/how-to/GUIDA-IMMAGINI.md) §1: la
   tabella dei generatori, con la colonna licenza
 - [ADR-0015](ADR-0015-standard-prompt-immagine.md): cosa si può chiedere
 - [ADR-0005](ADR-0005-confini-ip-uso-non-commerciale.md): il perimetro IP generale

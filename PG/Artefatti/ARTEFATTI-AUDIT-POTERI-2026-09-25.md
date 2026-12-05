@@ -251,7 +251,7 @@ difetto, un talento bonus, anello non rimovibile 30 giorni). Nessuna delle due
 | `01_Bracieri_Gemelli_di_Moradin.md` | master di struttura e parte DM (il Dono sta qui) |
 | `02_`, `03_` | scene dei due risvegli, giocate |
 | `04_…Fuoco` | superata dallo stadio Terra |
-| `05_…Final.html`, `05_…copy 2.html` | copie deprecate |
+| `05_…Final.html`, `05_…copy 2.html` | copie deprecate, poi archiviate il 2026-12-03 in `Tordek/_ARCHIVIO/duplicati-05-2026-12-03/` |
 | `00_Cintura_della_Devastazione.md` | master della Cintura |
 
 | Voce | Fonti | Vince |
@@ -514,8 +514,8 @@ tabella; il *Prezzo dell'Armonia* toglie il potere che Artemis sceglie.
 | Stadio | Voce | mo |
 |---|---|---|
 | 0 | +2, Ritornante (+1), Dragondoom (+1) = equivalente +4 | 4² × 2.000 = 32.000, + 330 l'ascia perfetta |
-| 1 | +4, Sacra (+2), Ritornante (+1) = equivalente +7 | 7² × 2.000 = **98.000**, come dice la fonte |
-| 1 (D15) | + Dragondoom = equivalente +8 | 8² × 2.000 = 128.000 |
+| 1 | +4, Sacra (+2), Ritornante (+1) = equivalente +7 | 7² × 2.000 = 98.000 come dice la fonte, + 330 di base = **98.330** |
+| 1 (D15) | + Dragondoom = equivalente +8 | 8² × 2.000 = 128.000, + 330 di base = **128.330** |
 | 1 | *Guarigione* 1/giorno, come base | 6 × 11 × 1.800 ÷ 5 = 23.760; che colpisca **tutti** i nani entro 9 m è fuori tabella |
 | 0 e 1 | senzienza, poteri inferiori, telepatia, immunità alla paura dei nani | tabella degli oggetti intelligenti, non applicata qui |
 

@@ -13,20 +13,34 @@
 
 > **↩ Echi del rituale P3B (T9 — propagazione ramo del rifiuto)**: se al
 > tavolo il rituale di resurrezione di Hella è stato giocato con un **dono
-> rifiutato**, due echi possono riemergere **in questa battaglia**. Default
-> (rituale non ancora giocato, o tutti i doni concessi): **nessuna penalità**,
-> Hella entra in campo con i doni pieni.
-> - **Thorik ha rifiutato il sangue** → Hella **senza DR 3/−**; alla sua
->   **prima ferita critica** in battaglia, l'eco *"la carne ricorda chi non
->   ha sanguinato per lei"* (subisce il critico pieno, senza riduzione).
-> - **Artemis ha rifiutato la scintilla** → Hella **senza Spontaneous
->   Rebirth**: la **prima volta che va a 0 pf** in ARC-08/09 non si
->   auto-stabilizza (morente normale, TS Costituzione da regole standard).
+> rifiutato**, il seme di quel dono resta dormiente e la sua mancanza si sente
+> **in questa battaglia**. Default (rituale non ancora giocato, o tutti i doni
+> concessi): **nessuna penalità**, Hella entra in campo con i tre doni pieni
+> (Doni v4-bis, DM 2026-09-12).
+> - **Thorik ha rifiutato il +2 di deflessione della Corona** (donato, la
+>   Corona scende a +1) → Hella **senza Scudo del Custode**: non può
+>   prendersi addosso, dimezzato, il colpo destinato a un alleato entro 9 m. La catena dei tre doni non esiste,
+>   e Thorik non scatta mai per l'Eco del Custode. E **Aegis Fang lo giudica**:
+>   quando Thorik le chiede qualcosa per Hella o per i nani da difendere, e
+>   questa battaglia lo è, tira **Volontà CD 14** contro l'Ego dell'ascia; se
+>   fallisce, comanda lei (SRD, *Oggetti intelligenti*). Finisce la prima
+>   volta che Thorik rischia qualcosa di suo per Hella.
+> - **Tordek ha rifiutato l'Ancoraggio della Montagna** → Hella **senza Pelle
+>   di Adamantio**, cioè **senza nessuna RD**: non ne ha di base, e ogni colpo
+>   **fisico** di giganti e hobgoblin arriva pieno, dove la RD 3/adamantino
+>   gliene avrebbe tolti 3 (SRD, *Riduzione del danno*; contro fuoco ed
+>   energia non cambia nulla).
+> - **Artemis ha rifiutato 1d6 di Eldritch Blast** → Hella **senza Rovo
+>   Eldritch**: a slot finiti, o in forma selvatica, non ha un'opzione a
+>   distanza.
 >
-> Fonte e tabella completa: `07_il Portale Della Forgia
-> Eterna/PortaleForgia-P3B-ResurrezioneHella-COMPLETO.md` §2-BIS «Il ramo
-> del rifiuto» → *Tabella echi*. Quando P3B è giocato, l'esito reale va in
-> `campaign/state.md` (changelog §8) e i rami non presi si chiudono lì.
+> Ciascun seme dormiente si può ancora colmare **in gioco** con un atto di
+> sacrificio, nelle quest personali di ARC-09, e il dono si attiva
+> all'indietro. Fonte e tabella completa: il master della resurrezione di
+> Hella, `ARC07-DEF-3` §5, «Il rifiuto — e cosa succede alla Collana» e la
+> tabella delle reazioni degli artefatti. Quando il rito è giocato, l'esito
+> reale va in `campaign/state.md` sul ramo di gruppo (ADR-0007) e i rami non
+> presi si chiudono lì.
 
 ### **Come Usare Queste Schede**
 Queste schede sono progettate per velocizzare il combattimento di massa.
@@ -44,7 +58,7 @@ Queste schede sono progettate per velocizzare il combattimento di massa.
 ## **ESERCITO DELLA MANO ROSSA (ATTACCANTI)**
 
 ### **Fanteria Hobgoblin (Standard)**
-**Quantità Totale:** 30 Unità | **Statistiche Chiave:** AU: **+8** | DU: **18** | Morale Base: **+2**
+**Quantità Totale:** 30 Unità | **Statistiche Chiave:** AU: **+6** | DU: **18** | Morale Base: **+2**
 **Abilità Speciali:** Formazione Tattica (+1 DU se adiacente ad alleati), Disciplina Ferrea (+3 TS Paura)
 
 | # | Punti Ferita Unità (PFU) | Note / Status Attuale | # | Punti Ferita Unità (PFU) | Note / Status Attuale |
@@ -67,8 +81,8 @@ Queste schede sono progettate per velocizzare il combattimento di massa.
 
 ---
 ### **Fanteria Orchesca**
-**Quantità Totale:** 15 Unità | **Statistiche Chiave:** AU: **+6** | DU: **13** | Morale Base: **+1**
-**Abilità Speciali:** Furia Orchesca (AU +8 se PFU ≤ 4), Carica Selvaggia (1° round: AU +8, DU 12)
+**Quantità Totale:** 15 Unità | **Statistiche Chiave:** AU: **+5** | DU: **13** | Morale Base: **+1**
+**Abilità Speciali:** Furia Orchesca (AU +7 se PFU ≤ 4), Carica Selvaggia (1° round: AU +7, DU 12)
 
 | # | Punti Ferita Unità (PFU) | Note / Status Attuale |
 | :- | :--- | :--- |
@@ -124,7 +138,7 @@ Queste schede sono progettate per velocizzare il combattimento di massa.
 ---
 ### **Artiglieria e Unità Pesanti**
 
-**Giganti delle Colline (8 Unità)** | AU: **+14** | DU: **20** | PFU: 15 | Morale: +1
+**Giganti delle Colline (8 Unità)** | AU: **+16 randello, +8 massi** | DU: **20** | PFU: 15 | Morale: +1
 *Abilità: Bombardamento (ignora copertura), Bersaglio Grande (+2 a essere colpiti a distanza)*
 | # | PFU | # | PFU |
 | :- | :--- | :- | :--- |
@@ -133,14 +147,14 @@ Queste schede sono progettate per velocizzare il combattimento di massa.
 | **3** | `[ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ]` | **7** | `[ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ]` |
 | **4** | `[ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ]` | **8** | `[ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ]` |
 
-**Ettin Standard (2 Unità)** | AU: **+11 (x2)** | DU: **18** | PFU: 13 | Morale: 0
+**Ettin Standard (2 Unità)** | AU: **+12 (x2)** | DU: **18** | PFU: 13 | Morale: 0
 *Abilità: Doppio Attacco, Visione Superiore (no fiancheggiamento)*
 | # | PFU |
 | :- | :--- |
 | **1** | `[ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ]` |
 | **2** | `[ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ]` |
 
-**Orog Guardie Nere (1 Unità d'Élite)** | AU: **+12** | DU: **19** | PFU: 13 | Morale: +3
+**Orog Guardie Nere (1 Unità d'Élite)** | AU: **+14** | DU: **21** | PFU: 13 | Morale: +3
 *Abilità: Guardia del Corpo (intercetta danni per Grimjaw), Attacco Poderoso, Lealtà Incrollabile*
 | # | PFU |
 | :- | :--- |
@@ -233,7 +247,10 @@ Queste schede sono progettate per velocizzare il combattimento di massa.
     *   Unità 4: `[ ]`
 
 **Baliste Pesanti Naniche (6 Macchine)**
-**AU:** +10 | **Danno:** 3d8 (ignora durezza con la regola opzionale)
+
+> Uno contro uno: `Bestiario/mostri/nano-mastro-artigliere-guerriero8-cr8.md`
+
+**AU:** +10 | **Danno:** 3d8+2 (ignora durezza con la regola opzionale)
 *Richiede un'unità di Ingegneri per operare e un round completo per ricaricare.*
 
 | # | Stato | Note (Assegnata a Unità Ingegneri #) |
@@ -257,7 +274,7 @@ Queste schede sono progettate per velocizzare il combattimento di massa.
 | **Madre Sup. Dana** | _______ / 142 | Canto di Battaglia `[ ]` |
 | **Le Cantitrici della Pietra** | _______ / 98 (ciascuna) | Coro della Montagna: Terremoto `[ ]` Cura di Massa `[ ]` Urlo `[ ]` |
 | | | |
-| **Generale Grimjaw** | _______ / 178 | Furia Comandante `[ ]` |
+| **Generale Grimjaw** | _______ / 122 (150 in Furia) | Furia Comandante `[ ]` · sotto 61 ripiega e beve, sotto 30 si ritira |
 | **Gorthak il Trifronte** | _______ / 195 | Furia sotto 97 PF |
 | **Fauci di Palude** | _______ / 337 (meno il carry-over, `ARC08-10` §4.1) | Soffio a Cono `[ ]` · Presa di Thorik `[ ]` |
 | | | |
@@ -265,5 +282,9 @@ Queste schede sono progettate per velocizzare il combattimento di massa.
 | **Signore Ventolesto** | _______ / 95 | Punire il Male `[ ]` |
 | **Capitano Lunapiena** | _______ / 88 | Corno del Valhalla `[ ]` Frecce Morte Drago `[ ] [ ] [ ]` |
 | **Orion Pelleorsa** | _______ / 98 | Forma Selvatica `[ ][ ][ ][ ][ ]` |
-| **Maestro Tempestas** | _______ / 91 | Musica Bardica `[ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ]` |
+| **Maestro Tempestas** | _______ / 97 | Musica Bardica `[ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ]` |
 | **Ranger Elfici (11)** | *Tracciati come unità o narrativamente* | |
+
+<!-- storico -->
+era: fino al 2026-11-20 gli orog della guardia nera avevano AU +13 e DU 19; ora +14 e 21, con la serie d'élite più la razza orog (card del DM del 2026-11-20).
+<!-- /storico -->

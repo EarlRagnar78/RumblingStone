@@ -21,7 +21,7 @@
 ## 0. VERSIONI VIVE — il registro (ADR-0071, dal 2026-09-25)
 
 > **Perché c'è.** Il DM, il 2026-09-25: *«non c'è stato mai un versionamento,
-> che credo sia la scelta migliore per gestire questi artefatti complessi ed
+> che credo sia la scelta migliore per gestire questi artefatti complessi e
 > integrati nella campagna»*. Fino a oggi una pagina si correggeva sul posto e
 > niente diceva quale delle quattro pagine HTML di una cartella fosse quella
 > viva; la pagina a due gemme della Corona portava ancora i Doni superati.
@@ -45,10 +45,10 @@
 |---|---|---|---|---|---|
 | corona | 0 · indossata | `00-La Corona di Adamantio-ogetto&Prove/00_Corona_0_Gemme.html` | `00-La Corona di Adamantio-ogetto&Prove/00_Corona_0_Gemme_DM.html` | `corona · S0 · r5 · 2026-09-25` | ✅ passato |
 | corona | 1 · Topazio | `00-La Corona di Adamantio-ogetto&Prove/01_Corona_1_Gemma.html` | `00-La Corona di Adamantio-ogetto&Prove/01_Corona_1_Gemma_DM.html` | `corona · S1 · r6 · 2026-09-25` | ✅ passato |
-| corona | 2 · Smeraldo | `00-La Corona di Adamantio-ogetto&Prove/02_Corona_2_Gemme.html` | `00-La Corona di Adamantio-ogetto&Prove/02_Corona_2_Gemme_DM.html` | `corona · S2 · r6 · 2026-09-25` | ▶ oggi |
-| corona | 3 · Rubino | `00-La Corona di Adamantio-ogetto&Prove/03_Corona_3_Gemme.html` | `00-La Corona di Adamantio-ogetto&Prove/03_Corona_3_Gemme_DM.html` | `corona · S3 · r7 · 2026-09-28` | ⬜ al Rituale 4, intera dopo l'uso del Rubino |
-| aegis | 0 · pre-risveglio | `Aegis Fang/00_Aegis_Fang_Stadio0.html` | `Aegis Fang/00_Aegis_Fang_Stadio0_DM.html` | `aegis · S0 · r8 · 2026-10-15` | ▶ oggi |
-| aegis | 1 · risveglio pieno | `Aegis Fang/01_Aegis_Fang_Stadio1.html` | `Aegis Fang/01_Aegis_Fang_Stadio1_DM.html` | `aegis · S1 · r4 · 2026-09-25` | ⬜ al Rituale 4 |
+| corona | 2 · Smeraldo | `00-La Corona di Adamantio-ogetto&Prove/02_Corona_2_Gemme.html` | `00-La Corona di Adamantio-ogetto&Prove/02_Corona_2_Gemme_DM.html` | `corona · S2 · r6 · 2026-09-25` | ✅ passato |
+| corona | 3 · Rubino | `00-La Corona di Adamantio-ogetto&Prove/03_Corona_3_Gemme.html` | `00-La Corona di Adamantio-ogetto&Prove/03_Corona_3_Gemme_DM.html` | `corona · S3 · r7 · 2026-09-28` | ▶ oggi (Jfs, 2026-12-02: vale la scheda completa col Rubino speso) |
+| aegis | 0 · pre-risveglio | `Aegis Fang/00_Aegis_Fang_Stadio0.html` | `Aegis Fang/00_Aegis_Fang_Stadio0_DM.html` | `aegis · S0 · r8 · 2026-10-15` | ✅ passato |
+| aegis | 1 · risveglio pieno | `Aegis Fang/01_Aegis_Fang_Stadio1.html` | `Aegis Fang/01_Aegis_Fang_Stadio1_DM.html` | `aegis · S1 · r4 · 2026-09-25` | ▶ oggi (Jfs, 2026-12-03: Rituale 4 al tavolo, risveglio pieno) |
 | anello | 0 · l'anello del caos | `ringOfChaoticIllumination/01_Anello_S0_Originale.html` | `ringOfChaoticIllumination/01_Anello_S0_Originale_DM.html` | `anello · S0 · r5 · 2026-09-25` | ✅ passato |
 | anello | 1 · le due divinità | — | `ringOfChaoticIllumination/02_Anello_S1_Due_Divinita_DM.html` | `anello · S1 · r4 · 2026-09-25` | scritto, mai dato al giocatore (D11) |
 | anello | 2 · il Riforgiato | `ringOfChaoticIllumination/00_Ring_Riforgiato.html` | `ringOfChaoticIllumination/00_Ring_Riforgiato_DM.html` | `anello · S2 · r5 · 2026-09-25` | ▶ oggi |
@@ -97,7 +97,7 @@ delle regole, con un banner sui quattro punti superati; il confronto potere
 per potere è in `ARTEFATTI-AUDIT-POTERI-2026-09-25.md` §1.
 **HANDOUT giocatore — stato attuale**: `Artefatti-Pg/00-La Corona di
 Adamantio-ogetto&Prove/00_SCHEDA-GIOCATORE-STATO-ATTUALE.md` (creata in T4:
-una pagina, solo i poteri sbloccati, due snapshot etichettati).
+scheda di stato con i poteri sbloccati, gli snapshot etichettati e le note DM; aggiornata allo stadio 3 il 2026-12-03).
 
 Cartella `Artefatti-Pg/00-La Corona di Adamantio-ogetto&Prove/`:
 
@@ -122,12 +122,12 @@ Cartella `Artefatti-Pg/00-La Corona di Adamantio-ogetto&Prove/`:
 
 | Stadio | Trigger (rituale/gemma) | Sblocca | Stato al tavolo |
 |---|---|---|---|
-| Base | indossare da degno | Stone's Awareness; +2 CA deflessione | ✅ |
+| Base | indossare da degno | Stone's Awareness; +2 CA deviazione | ✅ |
 | Rituale 1 — Forge's Defense | visione della battaglia | legame + visioni | ✅ |
 | Rituale 2 — Trial of the Deep Hall | tempio profano Underdark | Moradin's Insight (True Seeing 1/giorno; +4 Artigianato-fabbro) | ✅ giocato |
-| Gemma TOPAZIO (Tempo Immutabile) | rituale Piano del Fuoco (P3) | viaggio temporale 1/mese (costo: invecchia 1d10 anni) | ✅ **unica gemma accesa OGGI** (D8/D16) |
-| Rituale 3 — Anvil of the World + Gemma SMERALDO | Piano della Terra (P4, IN CORSO) | Adamantine Will; Muro di Pietra / Terremoto controllato 1/settimana (1.000 mo) | 🟡 in palio |
-| Gemma RUBINO (Dwarven Might) + Rituale 4 — Siege of the Eternal Forge | vittoria nella battaglia antica (P5) | ***Aura della Forgia Eterna*** 1/settimana — *Possenza Divina* e *Protezione dal Male* ai quattro; *Possenza Divina*, *Protezione dal Male*, *Benedizione* e uno *Scolpire Pietra* a ogni nano entro 30 m; **+4 morale** ad attacchi e TS per i nani in vista; nemici **Volontà CD 20** o **scossi** 1 minuto. La prima volta dura **fino all'alba**. Più **Corona +3**, **Senzienza**, e **il Rubino si consuma nel ritorno al 1372** (D16). ⚠️ **Il Mantle of Stone and Spirit NON è di questo rituale**: è del **Rituale 3** — vedi r.145 e la scheda giocatore r.35 (correzione DM 2026-09-20: la regola è che decide la scheda che il giocatore ha letto) | ⬜ da giocare — Rubino poi SPESO |
+| Gemma TOPAZIO (Tempo Immutabile) | rituale Piano del Fuoco (P3) | viaggio temporale 1/mese (costo: invecchia 1d10 anni) | ✅ accesa |
+| Rituale 3 — Anvil of the World + Gemma SMERALDO | Piano della Terra (P4) | Adamantine Will; Muro di Pietra / Terremoto controllato 1/settimana (1.000 mo) | ✅ giocato · Smeraldo acceso |
+| Gemma RUBINO (Dwarven Might) + Rituale 4 — Siege of the Eternal Forge | vittoria nella battaglia antica (P5) | ***Aura della Forgia Eterna*** 1/settimana — *Possenza Divina* e *Protezione dal Male* ai quattro; *Possenza Divina*, *Protezione dal Male*, *Benedizione* e uno *Scolpire Pietra* a ogni nano entro 30 m; **+4 morale** ad attacchi e TS per i nani in vista; nemici **Volontà CD 20** o **scossi** 1 minuto. La prima volta dura **fino all'alba**. Più **Corona +3**, **Senzienza**, e **il Rubino si consuma nel ritorno al 1372** (D16). ⚠️ **Il Mantle of Stone and Spirit NON è di questo rituale**: è del **Rituale 3** — vedi r.145 e la scheda giocatore, riga «Manto di Pietra e Spirito» (correzione DM 2026-09-20: la regola è che decide la scheda che il giocatore ha letto) | ✅ stadio 3 al tavolo (Jfs, 2026-12-02): Rubino **speso**, Corona intera |
 
 ## 2. AEGIS FANG (Thorik)
 
@@ -149,7 +149,7 @@ Cartella `Artefatti-Pg/Aegis Fang/`:
 | `~$gis Fang.docx`, `~WRL0191.tmp` | file temporanei Word | ✅ **RIMOSSI (conferma DM 2026-07-04)** — `git rm`, erano lock/autosave Word senza contenuto utile |
 
 > **↩ Eco del rituale P3B (v4-bis, DM 2026-09-12)**: Aegis Fang **non viene
-> donata** al rituale di Hella — il dono di Thorik è il **+2 di deflessione
+> donata** al rituale di Hella — il dono di Thorik è **un punto della deviazione
 > della Corona**. L'arma però è **senziente (Ego 14)** e reagisce alla scelta
 > del portatore: 🟢 se dona, **smette di dubitare di lui** (nessuna prova di
 > opposizione per un arco); 🔴 se rifiuta, **lo giudica** nelle scene che
@@ -204,7 +204,8 @@ file numerati che raccontano la progressione, un file = uno stadio.
 | `03_Risveglio_Completo_Bracieri_Terra.md` | stadio Terra (giocato ✅) | *annesso-stadio* |
 | `04_..._Scheda_PG_Fuoco.md/html` | HANDOUT giocatore (Fuoco) | superato dallo stadio Terra |
 | `05_..._Scheda_PG_Completa.md` (+ `.html` canonico) | HANDOUT giocatore attuale | ⭐ HANDOUT — allineato al formato STATO-ATTUALE + registro sblocchi (**T7** 2026-07-04) |
-| `05_..._Scheda_PG_Completa Final.html`, `05_..._Scheda_PG_Completa copy 2.html` | copie duplicate dell'HANDOUT | 📸 deprecate (T6a: banner in testa, non cancellate) |
+| `05b_Bracieri_Salto_Fiammeggiante.md` | foglio del Salto Fiammeggiante: punti, tabella, diagonale, confronto col salto normale (DM 2026-12-01) | *annesso* dell'HANDOUT 05 |
+| `05_..._Scheda_PG_Completa Final.html`, `05_..._Scheda_PG_Completa copy 2.html` | copie duplicate dell'HANDOUT | 📦 archiviate il 2026-12-03 in `Tordek/_ARCHIVIO/duplicati-05-2026-12-03/` (erano deprecate da T6a, con banner in testa; decisione del coordinatore) |
 | `apply_styles.py`, `rewrite_table.py`, `generate_therysol.py`, `b64_20pct.txt` | tooling locale usa-e-getta (path hardcoded) | 📸 marcato in T6a — vedi `README-tooling-locale.md` nella stessa cartella |
 
 ## 5. COLLANA DEI SEMI ETERNI (Hella)

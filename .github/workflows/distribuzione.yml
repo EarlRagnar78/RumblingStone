@@ -1,0 +1,56 @@
+name: Distribuzione (prova a secco)
+
+# R-138, ADR-0162. Prima versione: solo lettura. Con il token della seconda App
+# (DISTRIB_APP_ID, DISTRIB_APP_PRIVATE_KEY nell'ambiente «piano») legge il repo di
+# distribuzione, verifica auto-merge e regole di main, misura la divergenza e
+# stampa l'elenco dei file. Non scrive nulla: `dry_run` deve essere true.
+# Solo `stdlib`.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Obbligatorio a true in questa versione"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  prova:
+    name: Misura su EarlRagnar78 senza scrivere
+    runs-on: ubuntu-24.04
+    environment: piano
+    timeout-minutes: 10
+    steps:
+      - name: Solo a secco
+        run: |
+          if [ "${{ inputs.dry_run }}" != "true" ]; then echo "dry_run deve essere true in questa versione"; exit 1; fi
+      - name: Token della seconda App
+        id: app
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          client-id: ${{ vars.DISTRIB_APP_CLIENT_ID || vars.DISTRIB_APP_ID }}
+          private-key: ${{ secrets.DISTRIB_APP_PRIVATE_KEY }}
+          owner: EarlRagnar78
+          repositories: Rumblingstone
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.13"
+      - name: Misura
+        shell: bash
+        env:
+          DISTRIB_TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          # `tee` da solo nasconderebbe l'uscita 1 dello script: la si tiene e la si rilancia dopo il riepilogo
+          rc=0
+          python3 scripts/distribuzione_dry_run.py > "$RUNNER_TEMP/esito.json" || rc=$?
+          cat "$RUNNER_TEMP/esito.json"
+          { echo '### Prova a secco su EarlRagnar78'; echo '```json'; cat "$RUNNER_TEMP/esito.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"

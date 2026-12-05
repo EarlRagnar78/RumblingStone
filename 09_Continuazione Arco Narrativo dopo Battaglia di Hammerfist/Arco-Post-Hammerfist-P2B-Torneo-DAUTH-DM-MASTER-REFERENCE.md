@@ -15,11 +15,10 @@
 > esito **realmente aperto** deciso dai dadi). I PG sono protagonisti, non
 > spettatori.
 
-> **Attività parallela (P2D)**: negli stessi giorni (Day 27-36) si tiene il
+> **Attività parallela (P2D)**: subito dopo il Torneo (Day 34-38) si tiene il
 > **Palio di Channathgate** (`Arco-Post-Hammerfist-P2D-PALIO-CHANNATHGATE-INTEGRAZIONE.md`),
 > in una **città diversa** (Channathgate, ~35 mi E di Rethmar). È l'attività
-> gemella del Torneo: opzionale, split-party lecito (metà a Dauth, metà al
-> Palio). Entrambe convergono sui rinforzi/alleanze per Rethmar (Day 42).
+> gemella del Torneo: opzionale, gruppo unito (split-party solo come variante). Entrambe convergono sui rinforzi/alleanze per Rethmar (arrivo Day 42, Fase 1 Day 43).
 
 Questo file è l'**HUB** del Torneo. I contenuti di dettaglio sono negli allegati:
 

@@ -37,12 +37,22 @@ done
 
 $DRY_RUN && log_warn "DRY RUN — no files written"
 
+# ── Skill dei sistemi spenti (ADR-0111, L6, D5) ────────────────────────────
+# sistemi.toml dice quali sistemi sono attivi o di rinforzo; le skill di un
+# sistema che non è né l'uno né l'altro non si costruiscono. Le skill che
+# nessun plugin dichiara si costruiscono sempre. --skill=<nome> vince.
+ESCLUSE=" $("${PYTHON}" "${SCRIPT_DIR}/sistemi.py" --skill-escluse | tr '\n' ' ') "
+
 # ── Discover skills ─────────────────────────────────────────────────────────
 declare -a SKILLS=()
 for skill_dir in "${REPO_ROOT}/skills"/*/; do
   [[ -f "${skill_dir}SKILL.md" ]] || continue
   name="$(basename "${skill_dir%/}")"
   if [[ -n "${SKILL_FILTER}" && "${name}" != "${SKILL_FILTER}" ]]; then continue; fi
+  if [[ -z "${SKILL_FILTER}" && "${ESCLUSE}" == *" ${name} "* ]]; then
+    log_warn "${name}: sistema né attivo né di rinforzo in sistemi.toml — saltata"
+    continue
+  fi
   SKILLS+=("${name}")
 done
 
@@ -153,7 +163,7 @@ for SKILL_NAME in "${SKILLS[@]}"; do
       install_root="${AGENT_INSTALL_PATHS[$agent]}"
       mkdir -p "${install_root}" 2>/dev/null || true
       if [[ -d "${install_root}" ]]; then
-        rm -rf "${install_root}/${SKILL_NAME}"
+        rm -rf "${install_root:?}/${SKILL_NAME:?}"
         cp -R "${pkg}" "${install_root}/${SKILL_NAME}"
         log_ok "${agent} deployed → ${install_root}/${SKILL_NAME}"
       else

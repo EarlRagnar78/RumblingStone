@@ -965,17 +965,27 @@ def _senza_ordine(campi: dict) -> dict:
     return {k: v for k, v in campi.items() if k not in ("Ordine", "Card")}
 
 
-def diff_nodo(base: str, testa: str, nodo: str) -> list[str]:
-    """La PR tocca solo il proprio nodo (regola 10): confronta i punti letti da base e testa."""
+def _contenuto(p: dict) -> tuple:
+    return (p["stato"], p["titolo"], _senza_ordine(p["campi"]))
+
+
+def diff_nodo(base: str, testa: str, nodo: str, main: str | None = None) -> list[str]:
+    """La PR tocca solo il proprio nodo (regola 10): confronta i punti letti da base e testa.
+
+    Con `main` (il piano di main, ADR-0169) un nodo che nella testa è uguale alla sua copia su main
+    è arrivato da main e non è della PR: è il caso del riallineo del ramo di gruppo."""
     a = {p["id"]: p for p in leggi(base)}
     b = {p["id"]: p for p in leggi(testa)}
+    m = {p["id"]: p for p in leggi(main)} if main is not None else None
     out = []
     for i in sorted(set(a) | set(b)):
         if i == nodo:
             continue
+        if m is not None and ((i in b and i in m and _contenuto(b[i]) == _contenuto(m[i])) or (i not in b and i not in m)):
+            continue
         if i in a and i not in b:
             out.append(f"{i} tolto dal piano ma la PR dichiara {nodo}")
-        elif i in a and (a[i]["stato"], a[i]["titolo"], _senza_ordine(a[i]["campi"])) != (b[i]["stato"], b[i]["titolo"], _senza_ordine(b[i]["campi"])):
+        elif i in a and _contenuto(a[i]) != _contenuto(b[i]):
             out.append(f"{i} cambiato ma la PR dichiara {nodo}")
     if nodo in ("nuovo", "nessuno") or nodo.startswith("nessuno"):
         out = [x for x in out if "cambiato" in x or "tolto" in x]
@@ -1027,6 +1037,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--chiude-in", default=None, metavar="FILE", help="controlla che un «Nodo: R-nnn» abbia «Chiude: sì|no»")
     ap.add_argument("--nodo-in", default=None, metavar="FILE", help="controlla che il testo dichiari «Nodo:»")
     ap.add_argument("--diff-nodo", nargs=3, metavar=("BASE", "TESTA", "NODO"), help="file base e testa del piano e nodo dichiarato")
+    ap.add_argument("--main", default=None, metavar="FILE",
+                    help="con --diff-nodo: il piano di main; i nodi uguali a main sono arrivati da lì (riallineo, ADR-0169)")
     ap.add_argument("--visto", nargs=4, metavar=("NODO", "PR", "SHA", "CHI"), help="scrive [x] e Visto sul nodo (l'action al merge)")
     ap.add_argument("--promozioni", action="store_true", help="chi può salire di canale e perché no (ADR-0099)")
     ap.add_argument("--proponi", default=None, metavar="NODO", help="scrive Promozione: oggi sul nodo pronto (la PR di promozione)")
@@ -1090,7 +1102,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if a.diff_nodo:
         base, testa, nodo = a.diff_nodo
-        err = diff_nodo(Path(base).read_text(encoding="utf-8"), Path(testa).read_text(encoding="utf-8"), nodo)
+        su_main = Path(a.main).read_text(encoding="utf-8") if a.main else None
+        err = diff_nodo(Path(base).read_text(encoding="utf-8"), Path(testa).read_text(encoding="utf-8"), nodo, su_main)
         print("\n".join(err) if err else f"la PR tocca solo {nodo}")
         return 1 if err else 0
     if a.visto:

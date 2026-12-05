@@ -3634,3 +3634,17 @@ repo scritto con altre parole.
 - **Verifica:** 38 test, erano 12; verificatore `sviluppatore` con due 🔴 chiusi (un mount che solleva fuori dal try, «🔴 aperti: 0» contato come fallimento); registro locale 48 chiamate, 0 salite; giri reali fino alle 09:04, 0,417 errori per giro, poi 0.
 - **Decisioni:** sforzo prima del modello perché costa meno; `max` fuori dalla scala, sul banco R-020 non ha mai migliorato; finché l'hook non sceglie, l'esecuzione dopo un fallimento gira allo stesso gradino, ed è proprio questo che misura se la salita servirebbe.
 - **Questioni aperte:** card sbagliate e rimandi entrano solo scritti a mano in `--errori`; la card per il punto d va a Jfs quando il registro condiviso avrà coppie fallimento-esecuzione.
+
+### MS-0317 · 2026-12-05 · R-156: il riallineo del ramo di gruppo non risponde dei nodi di main
+
+- **Data:** 2026-12-05
+- **PR:** #638
+- **ADR:** ADR-0169
+- **Nodo:** R-156
+- **Temi:** controllo nodo diff-nodo riallineo ramo di gruppo campaign-group piano.yml eccezione
+- **Origine:** la #633 (riallineo di `campaign-group-rumblingstone` su main) era verde tranne il controllo «la PR tocca solo il proprio nodo», che segnalava R-020, R-059, R-119 e R-144 arrivati da main. Jfs ha scelto su card «Sì, eccezione per i riallinei»; via del coordinatore il 5/12 alle 05:55.
+- **Testo:** `piano_ripresa.py --diff-nodo` accetta `--main FILE`; un nodo uguale nella testa alla sua copia su main, o assente da entrambi, non conta. `piano.yml` passa `--main` solo se la base è `campaign-group-*`.
+- **Verifica:** `test_piano_ripresa.py` 96 test, un test nuovo che prova i tre casi (senza `--main` esce 1, con `--main` esce 0, un cambio che main non ha esce ancora 1).
+- **Decisioni:** l'eccezione è nel comando e non nel workflow, così si prova in pytest; verso main nulla cambia perché base e main coincidono.
+- **Questioni aperte:** la #633 gira sulla merge ref, quindi vede l'eccezione solo dopo aver ripreso main con questa PR.
+

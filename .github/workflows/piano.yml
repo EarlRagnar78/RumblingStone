@@ -66,11 +66,22 @@ jobs:
         env:
           CORPO: ${{ github.event.pull_request.body }}
           BASE: ${{ github.event.pull_request.base.sha }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
         run: |
           nodo=$(printf '%s\n' "$CORPO" | sed -n 's/^Nodo:[[:space:]]*\(R-[0-9]*\|nuovo\|nessuno.*\)[[:space:]]*$/\1/p' | head -1)
           [ -n "$nodo" ] || exit 0
           git show "$BASE:plans/PIANO-RIPRESA-ORCHESTRATA.md" > "$RUNNER_TEMP/base.md" 2>/dev/null || exit 0
-          python3 scripts/piano_ripresa.py --diff-nodo "$RUNNER_TEMP/base.md" plans/PIANO-RIPRESA-ORCHESTRATA.md "$nodo"
+          # ADR-0169: verso un ramo di gruppo, i nodi uguali al piano di main sono arrivati da main.
+          # Si confronta con il main che la PR ha portato dentro (merge-base), non con la punta di oggi.
+          extra=()
+          case "$BASE_REF" in
+            campaign-group-*)
+              mb=$(git merge-base HEAD origin/main 2>/dev/null || true)
+              if [ -n "$mb" ] && git show "$mb:plans/PIANO-RIPRESA-ORCHESTRATA.md" > "$RUNNER_TEMP/main.md" 2>/dev/null; then
+                extra=(--main "$RUNNER_TEMP/main.md")
+              fi ;;
+          esac
+          python3 scripts/piano_ripresa.py --diff-nodo "$RUNNER_TEMP/base.md" plans/PIANO-RIPRESA-ORCHESTRATA.md "$nodo" "${extra[@]}"
 
   visto:
     name: Visto al merge

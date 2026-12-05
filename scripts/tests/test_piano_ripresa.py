@@ -443,6 +443,25 @@ class Automatismi(unittest.TestCase):
         self.assertEqual(r.returncode, 1)
         self.assertIn("R-001 cambiato", r.stdout)
 
+    def test_diff_nodo_con_main_ignora_i_nodi_arrivati_da_main(self):
+        """ADR-0169: nel riallineo del ramo di gruppo, un nodo uguale alla sua copia su main non è della PR."""
+        def f(t):
+            h = tempfile.NamedTemporaryFile("w", suffix=".md", delete=False)
+            h.write(t)
+            h.close()
+            return h.name
+        base = dag()
+        main = base.replace("Fatto", "Fatto su main")
+        testa = main.replace("Aperto", "Aperto modificato")
+        self.assertEqual(esegui(dag(), "--diff-nodo", f(base), f(testa), "R-002").returncode, 1)
+        r = esegui(dag(), "--diff-nodo", f(base), f(testa), "R-002", "--main", f(main))
+        self.assertEqual(r.returncode, 0, r.stdout)
+        # un cambio che su main non c'è resta della PR, anche con --main
+        testa_male = testa.replace("Fatto su main", "Fatto altrove")
+        r = esegui(dag(), "--diff-nodo", f(base), f(testa_male), "R-002", "--main", f(main))
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("R-001 cambiato", r.stdout)
+
     def test_diff_nodo_ignora_il_campo_ordine(self):
         base = dag()
         con_ordine = base.replace("  - Padre: A", "  - Padre: A · Ordine: 3", 1)

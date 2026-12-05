@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-05 | AUTOMAZIONE-STATO-SESSIONI | R-147, canone: Regiarix è «Black young adult» e Abithriax «Red young adult» anc… | Sul ramo di gruppo la tabella dei draghi di `state.md` §3 diceva già «Black young adult»; su main restava «Black young», e il riallineo (#655) perdeva una riga… |
 | 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-030: un verificatore del manifest (un `--check`, o un canale testing o stable… | 🟡 11 verificatori su 43 restano fuori da CI e dal registro, da decidere: `ESENTI_CI` è vuota |
 | 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-030: `lessico_regole.py casi` valida ogni caso (oggetto con `termine`) e dice… | ✅ |
 | 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-030: `ARCHITETTURA.md` portata da «ultimo ADR citato 0157» a 0169 (ultimo su… | ✅ |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-155, primo seguito: un kernel Kaggle si riguarda dai tempi veri di coda e di… | Jfs, 5/12: se Kaggle esegue ogni tre ore non ha senso guardarlo ogni ora. Registro condiviso, intervallo al 30% della fine stimata fra 2 e 60 minuti con jitter… |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-157: `piano.yml` tenta quattro volte al giorno fuori dal minuto 0 (05:17, 06:… | Una corsa scartata da GitHub non dà errore: si ritenta con altri cron e il controllo idempotente legge le corse riuscite di oggi dall'API. 12 test passano. La… |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-156: `--diff-nodo --main` non conta i nodi arrivati da main, e `piano.yml` lo… | 96 test di `test_piano_ripresa.py`, uno nuovo per i tre casi; verso main il controllo non cambia. La #633 vede l'eccezione dopo aver ripreso main. |
-| 2026-12-04 | LEVEL-DESIGN-E-INQUADRATURA | ADR-0019 §1-bis: deroga per FLUX 3 Image Klein (licenza FLUX Kommunity, commerc… | Obblighi accettati: provenienza, filtri, dichiarazione AI, niente ridistribuzione dei pesi, soglia da riaprire. Giudizio dei fogli ciechi a Jfs. |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 327 voci, l'ultima MS-0327 del 2026-12-05 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 328 voci, l'ultima MS-0328 del 2026-12-05 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

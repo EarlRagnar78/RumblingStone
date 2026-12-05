@@ -54,7 +54,7 @@ Huge dragon (fire), 19 HD, LE.
 > Armatura naturale diversa dalla base: +24 contro il +18 del rosso giovane adulto dell'SRD 3.5, scelta del DM (RC-002).
 > Grado di sfida diverso dalla regola: 15 contro il 13 del rosso giovane adulto dell'SRD 3.5, scelta del DM (RC-002).
 
-Benchmark: PF T1-1 riga 15: CA 32 sopra (30) / pf 237 sopra (220) / attacco +27 sopra (+24) / danno pieno ~84 sopra (70) / CD 25 sopra (23) / TS buono +17 sotto (18). È il GS che `state.md` e i calcoli degli eserciti danno a lui («Red adult», GS 15).
+Benchmark: PF T1-1 riga 15: CA 32 sopra (30) / pf 237 sopra (220) / attacco +27 sopra (+24) / danno pieno ~84 sopra (70) / CD 25 sopra (23) / TS buono +17 sotto (18). È il GS che `state.md` e i calcoli degli eserciti danno ad Abithriax («Red young adult», GS 15).
 
 Notes: il drago rosso dell'avanguardia (il ruolo che Abithriax ha nel RHoD originale, pag. 115). Statblock d'arco correlati: Fauci di Palude (ARC-08).
 

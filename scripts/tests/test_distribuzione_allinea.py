@@ -172,6 +172,26 @@ class TestScrittura(unittest.TestCase):
             self.assertEqual(sorted(nomi), [".github/ci.yml", "doc.md"])
             self.assertEqual(g("show", f"{albero}:.github/ci.yml"), "dest")
 
+    def test_albero_allineato_regge_il_checkout_di_main_diverso_dal_tag(self):
+        """Sul runner il working tree è main, non il tag: `git rm --cached` senza --force rifiuta il .github diverso."""
+        import subprocess
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            def g(*c):
+                return subprocess.run(["git", *c], cwd=d, check=True, capture_output=True, text=True,
+                                      env={**a.os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.com",
+                                           "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.com"}).stdout.strip()
+            g("init", "-q")
+            Path(d, ".github").mkdir()
+            Path(d, ".github", "ci.yml").write_text("dest\n")
+            g("add", "."); g("commit", "-qm", "dest"); base = g("rev-parse", "HEAD")
+            Path(d, ".github", "ci.yml").write_text("tag\n")
+            g("add", "."); g("commit", "-qm", "tag"); g("tag", "v1.1.0")
+            Path(d, ".github", "ci.yml").write_text("main dopo il tag\n")
+            g("add", "."); g("commit", "-qm", "main")
+            albero = a.albero_allineato("v1.1.0", base, d)
+            self.assertEqual(g("show", f"{albero}:.github/ci.yml"), "dest")
+
 
 class TestPiano(unittest.TestCase):
     def test_tag_non_stable_non_tocca_la_rete(self):

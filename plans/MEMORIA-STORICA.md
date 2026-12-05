@@ -3913,3 +3913,15 @@ repo scritto con altre parole.
 - **Seconda revisione (correttezza e sicurezza):** tag più vecchio dell'ultima stable rifiutato (workflow con `releases/latest` e `sort -V`, script con i tag locali) salvo `consenti_vecchio`/`--consenti-vecchio`, e tag che deve stare sulla storia di main; `chiudi_altre` solo per tag strettamente minori e anche se già allineato; `_sha_ramo` e `main` convertono KeyError/TypeError e stampano sempre il JSON con l'esito parziale; `main` ricontrollato dopo il push e prima del merge di ripiego, che passa `sha`; push con `--force-with-lease`; PR senza `base.repo` ferma il job; bozza (404 su `releases/tags`) esce pulita con `exit 0`; `^noreply@` senza voce ridondante; job solo se `github.repository == 'gsamuele78/RumblingStone'`; l'ADR scrive come precondizioni da verificare su GitHub che la seconda App non sia installata su gsamuele78 e che l'environment `piano` limiti i rami a main.
 - **Questioni aperte:** i file binari non sono controllati e non si leggono EXIF né metadati dei PDF; i conteggi dei commit su storie non imparentate non sono significativi; l'auto-merge può essere bloccato da controlli o approvazioni obbligatorie su EarlRagnar78. Restano fuori, per scelta, la concorrenza `distribuzione` e il filtro `ESCLUSI`/`*license*` del guardiano; il ripiego sul merge dipende ancora dalla parola «clean» nell'errore GraphQL (coperto da test). L'esecuzione sulla v1.1.0 aspetta il merge e il via del coordinatore; il nodo si chiude dopo il primo allineamento con `behind_by` 0.
 
+
+### MS-0338 · 2026-12-05 · R-138: il primo run su GitHub si ferma su `git rm --cached` e si corregge con --force
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0162
+- **Nodo:** R-138
+- **Temi:** distribuzione allineamento earlragnar78 workflow_dispatch git rm cached primo run
+- **Origine:** Jfs ha lanciato a mano il workflow sulla v1.1.0 a secco dopo il merge della #668 (508971fe); il coordinatore ha chiesto l'esito.
+- **Testo:** il run ha superato Decisione, token della seconda App e checkout, poi `albero_allineato` è fallito: `git rm -r --cached .github` sull'indice temporaneo letto dal tag diceva che `.github/pull_request_template.md`, `ci.yml` e `piano.yml` avevano contenuto in indice diverso dal file e da HEAD, perché il working tree del runner è main e non il tag. Con `--force` la rimozione riesce; il test nuovo ricrea un checkout di main diverso dal tag e fallisce senza la correzione. `scrive` era false: nessuna scrittura su EarlRagnar78.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_distribuzione_allinea.py` passa (48 test). Il nuovo run a secco su GitHub è ancora da fare.
+- **Questioni aperte:** dopo la correzione restano da vedere sul run vero i passi successivi (fetch della destinazione, PR, auto-merge); il nodo R-138 resta aperto fino a `behind_by` 0.

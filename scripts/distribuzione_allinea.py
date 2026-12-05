@@ -162,7 +162,7 @@ def albero_allineato(tag: str, base: str, cartella: str = ".") -> str:
     with tempfile.TemporaryDirectory() as d:
         env = {**os.environ, "GIT_INDEX_FILE": str(Path(d) / "indice")}
         _git(["read-tree", f"refs/tags/{tag}"], cartella, env)
-        _git(["rm", "-r", "--cached", "--quiet", "--ignore-unmatch", ".github"], cartella, env)
+        _git(["rm", "-r", "--cached", "--force", "--quiet", "--ignore-unmatch", ".github"], cartella, env)
         if _git(["ls-tree", base, ".github"], cartella).strip():
             _git(["read-tree", "--prefix=.github/", f"{base}:.github"], cartella, env)
         return _git(["write-tree"], cartella, env).strip()

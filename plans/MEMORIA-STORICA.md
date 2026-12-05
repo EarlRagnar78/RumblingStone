@@ -3818,3 +3818,17 @@ repo scritto con altre parole.
 - **Verifica:** `python3 -m pytest scripts/tests/test_piano_ripresa.py -q` passa (105 test); partenza misurata: 0 corpi su 34 fra le ultime PR umane passano `--sezioni-in`. Dopo la revisione di Sourcery sulla PR si sono corretti tre difetti veri prima del merge: l'hook bloccava un corpo valido passato come `--body "$BODY"` (ora un valore con `$` non si legge e passa), i titoli dentro un blocco di codice recintato contavano come sezioni, e le cinque sezioni non dovevano stare in testa né in ordine.
 - **Decisioni:** la correzione la fa la catena di chi apre la PR, fermata dal hook, e non un bot che riscrive i corpi (un bot scriverebbe un riassunto che nessuno ha pensato); controllo in CI in testing e non stable, perché le PR già aperte non hanno il riassunto e un cancello bloccante le fermerebbe tutte; nodo nuovo R-158 dopo R-157 (scelta del coordinatore).
 - **Questioni aperte:** il hook vale solo dopo il merge su main, perché gira da `$CLAUDE_PROJECT_DIR`; il hook non vede le PR aperte dal sito di GitHub o da altri strumenti, né i corpi che non legge senza eseguire niente (`--fill`, `gh api --input`, `gh -R … pr`, file relativo dopo un `cd`, valori con `$`): lì resta la CI; le PR aperte prima del merge non si correggono da sole: chi le riprende aggiorna il corpo; la promozione a stable aspetta una settimana di PR nuove tutte con il riassunto.
+
+### MS-0331 · 2026-12-05 · R-171: il cancello degli agenti legge «Nodo:» nei relay arrivati dopo l'avvio
+
+- **Data:** 2026-12-05
+- **PR:** #660
+- **ADR:** —
+- **Nodo:** R-171
+- **Temi:** hook cancello agenti nodo relay trascrizione queued_command
+- **Origine:** il thread di R-169 non poteva fare push: la riga «Nodo:» gli era arrivata con un relay del coordinatore a thread già avviato, il cancello non la vedeva e il classificatore negava la deroga.
+- **Testo:** un messaggio che arriva mentre il thread lavora (relay del coordinatore o riga della persona) la trascrizione lo scrive come `type: "attachment"` con `attachment.type` uguale a `queued_command` e il testo in `prompt`, non come riga `type: "user"`. `_testo_del_prompt` ora legge anche quella forma, con lo stesso filtro di prima per sottoagenti e `tool_result`; il filtro veloce prima di `json.loads` accetta anche `"queued_command"`. Vale per «Nodo:» e per «Catena:».
+- **Trovato nel repo:** `scripts/instradamento_agenti.py` · `scripts/tests/test_instradamento_agenti.py` · `docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md`
+- **Verifica:** `test_instradamento_agenti.py`: 90 test verdi (87 prima); i due test sul relay accodato falliscono sul codice di main. Forma letta in una trascrizione vera del 5/12: 37 relay come `queued_command`, 162 come riga `user` con `isMeta`, il primo come riga `user`.
+- **Decisioni:** nodo nuovo R-171 invece di dentro R-160, perché R-160 misura l'avanzamento e questo è un difetto del cancello di R-100.
+- **Questioni aperte:** un allegato `queued_command` con `prompt` in forma diversa da stringa o blocchi `text` non si legge e il cancello resta chiuso; la deroga resta l'uscita, se il classificatore la concede.

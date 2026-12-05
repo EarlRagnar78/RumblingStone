@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-171: il cancello degli agenti (R-100) legge «Nodo:» e «Catena:» anche nei mes… | 🟡 testing |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-158: il corpo delle PR apre con un riassunto leggibile (cosa fa, perché, part… | Richiesta di Jfs del 5/12: segnalare e correggere. Partenza: 0 corpi su 34 hanno il riassunto. La correzione la fa chi apre la PR, fermato dal hook; la CI segn… |
 | 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-036: PR di rilascio 1.1.0 (bozza): sezione… | 🟡 il tag lo crea il workflow Release alla fusione, dopo la card a Jfs (MS-0171) |
 | 2026-12-05 | AUTOMAZIONE-STATO-SESSIONI | R-147, canone: Regiarix è «Black young adult» e Abithriax «Red young adult» anc… | Sul ramo di gruppo la tabella dei draghi di `state.md` §3 diceva già «Black young adult»; su main restava «Black young», e il riallineo (#655) perdeva una riga… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-030: il «N ADR» del README si misura (`validate_docs.py --readme-adr`, anche… | Scelta di Jfs sulla card del 5/12: «Numero vero più controllo in CI». Conto: file `plans/adr/ADR-NNNN-*.md` senza il template ADR-0000. `milestone_pronte.py`:… |
 | 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | ADR-0119, ADR-0120, ADR-0121 da proposta ad accettata: le regole PF1e del cance… | Attuate su main con le PR #363 e #365. Verifica: `conformita_statblocchi --cancello-moduli` 0, `sistemi --check` 0 problemi, `validate_lingua` senza refusi,… |
 | 2026-12-05 | AUTOMAZIONE-STATO-SESSIONI | R-147, S6 di `sincronia_giocato`: una cella con più INFERRED che ne chiude uno… | Prima `chiusure()` cercava la marca solo nelle righe nuove senza più campi aperti, e la cella della Corona (due INFERRED, uno chiuso con la marca del 3/12 e de… |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-155, primo seguito: un kernel Kaggle si riguarda dai tempi veri di coda e di… | Jfs, 5/12: se Kaggle esegue ogni tre ore non ha senso guardarlo ogni ora. Registro condiviso, intervallo al 30% della fine stimata fra 2 e 60 minuti con jitter… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 330 voci, l'ultima MS-0330 del 2026-12-05 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 331 voci, l'ultima MS-0331 del 2026-12-05 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

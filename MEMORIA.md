@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-140 (con R-070): la sveglia riprende i thread fermi di qualunque età:… | Sul giro delle 18:50, main dava 5 risolvi, 0 riprendi e 0 fermo_da; la versione nuova con le letture dà 2 risolvi, 2 prosegui, 2 riprendi e 4 fermo_da, sui 19… |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-004: il criterio punta alla #595 (al posto della #550, unita il 3/12) ed è so… | ✅ |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-032:… | 🟡 testing: il passo in CI non blocca; il criterio vuole la cache SRD |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-138, correzione del primo run su GitHub: `git rm --cached` rifiutava il… | Il primo run (workflow_dispatch su v1.1.0, a secco) si è fermato in `albero_allineato`: nel checkout di main l'indice temporaneo conteneva un `.github/` divers… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-171: il cancello degli agenti (R-100) legge «Nodo:» e «Catena:» anche nei mes… | 🟡 testing |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-158: il corpo delle PR apre con un riassunto leggibile (cosa fa, perché, part… | Richiesta di Jfs del 5/12: segnalare e correggere. Partenza: 0 corpi su 34 hanno il riassunto. La correzione la fa chi apre la PR, fermato dal hook; la CI segn… |
 | 2026-12-05 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-036: PR di rilascio 1.1.0 (bozza): sezione… | 🟡 il tag lo crea il workflow Release alla fusione, dopo la card a Jfs (MS-0171) |
-| 2026-12-05 | AUTOMAZIONE-STATO-SESSIONI | R-147, canone: Regiarix è «Black young adult» e Abithriax «Red young adult» anc… | Sul ramo di gruppo la tabella dei draghi di `state.md` §3 diceva già «Black young adult»; su main restava «Black young», e il riallineo (#655) perdeva una riga… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 340 voci, l'ultima MS-0340 del 2026-12-05 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 341 voci, l'ultima MS-0341 del 2026-12-05 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

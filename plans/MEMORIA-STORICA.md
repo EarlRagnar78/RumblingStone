@@ -3950,3 +3950,16 @@ repo scritto con altre parole.
 - **Verifica:** in locale `stato_compito.py calcola R-004` dà 100% (1/1); il fallimento in CI sul 9dfd0bd1 era «dichiarata 100%, calcolata 0%».
 - **Decisioni:** il Visto di R-004 resta aperto finché R-125, R-126 e R-127 sono aperti (`--visto` rifiuta). R-007 non dipende più da R-004.
 - **Questioni aperte:** il Visto di R-004, quando le tre Dip chiudono.
+
+### MS-0341 · 2026-12-05 · R-140: nessun thread resta fermo per sempre, e chi aspetta una PR non si risolve
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-140
+- **Temi:** sveglia thread fermi riprendi prosegui sbloccato fermo_da letture risolvi censimento
+- **Origine:** Jfs, 5/12 19:01: «non ti scordare dei thread lasciati lì ad attendere in eterno che qualcosa li risvegli»; il coordinatore ha chiesto i sei punti del censimento su R-140, con R-070, in una PR.
+- **Testo:** la sveglia unisce più istantanee dei thread, legge l'ultimo messaggio dell'agente (`--letture`) e collega ogni thread fermo al suo nodo. Failed e stopped ricevono `riprendi` a qualunque età; chi dichiara lavoro nel blocco «Stato:» o un impegno («continuo a», «ti mando») riceve `prosegui`; chi aspetta una PR che risulta unita riceve `sbloccato`; oltre 24 ore senza via d'uscita arriva `fermo_da` al coordinatore. `risolvi` arriva solo dopo questi controlli: un thread che aspetta una PR non ancora unita resta aperto, e con le letture date un thread senza la sua dà `manca`. Il registro stato-compito scrive anche `sessione_remota` (il cse_ di `CLAUDE_CODE_REMOTE_SESSION_ID`) accanto all'uuid locale, e la sveglia abbina le voci al thread su quel campo o sul suffisso: prima l'uuid non coincideva mai con il cse_ della lista dei thread, e ogni thread che aveva dichiarato lo Stato riceveva lo stesso `stato`.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_sveglia_coordinatore.py` passa e `scripts/tests/test_stato_compito.py` passano (215 test insieme, 92 subtest). Sul giro delle 20:14 la sveglia dava `stato` a 4 thread che lo avevano dichiarato, per l'abbinamento uuid/cse_. Sul giro delle 18:50: main 5 risolvi, 0 riprendi, 0 fermo_da; versione nuova con letture 2 risolvi, 2 prosegui, 2 riprendi, 4 fermo_da.
+- **Decisioni:** Jfs, 5/12 19:01; per «Dare una tattica al re» niente risolvi (coordinatore, 19:01).
+- **Questioni aperte:** senza `--letture` la sveglia vede solo il registro e può ancora proporre risolvi; `CONTROLLO-PROGRAMMATO.md` va aggiornato dopo il merge. `RE_IMPEGNO` è un'euristica: un falso positivo dà prosegui invece di risolvi, la direzione sicura. `prosegui` e `sbloccato` si ripetono a ogni giro finché la condizione resta, frenati solo dalla quiete di 20 minuti. Le voci scritte prima di questa PR non hanno `sessione_remota`: i falsi `stato` spariscono solo quando ogni thread dichiara di nuovo.

@@ -94,6 +94,18 @@ class Dichiara(Base):
         voce = json.loads(self.reg.read_text().splitlines()[-1])
         self.assertEqual((voce["evento"], voce["percento"], voce["sessione"]), ("stato", 75, "sess-prova"))
 
+    def test_registro_porta_la_sessione_remota(self):
+        # la lista dei thread conosce il cse_ della sessione, non l'uuid locale: senza, la sveglia non abbina
+        self.env["CLAUDE_CODE_REMOTE_SESSION_ID"] = "cse_PROVA"
+        self.assertEqual(self.dichiara().returncode, 0)
+        voce = json.loads(self.reg.read_text().splitlines()[-1])
+        self.assertEqual((voce["sessione"], voce["sessione_remota"]), ("sess-prova", "cse_PROVA"))
+
+    def test_senza_sessione_remota_il_campo_manca(self):
+        self.env.pop("CLAUDE_CODE_REMOTE_SESSION_ID", None)
+        self.assertEqual(self.dichiara().returncode, 0)
+        self.assertNotIn("sessione_remota", json.loads(self.reg.read_text().splitlines()[-1]))
+
     # mutazioni: ogni prova è un modo di aggirare la regola
     def test_campi_vuoti_rifiutati(self):
         for k in ("fatto", "in_corso", "resta"):

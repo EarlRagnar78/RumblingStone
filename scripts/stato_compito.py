@@ -253,6 +253,9 @@ def percorso_registro() -> Path:
 def scrivi_registro(voce: dict) -> bool:
     voce = {"ora": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "sessione": os.environ.get("CLAUDE_CODE_SESSION_ID", ""), **voce}
+    # la lista dei thread conosce il cse_ della sessione remota, non l'uuid locale: la sveglia abbina su questo
+    if (remota := os.environ.get("CLAUDE_CODE_REMOTE_SESSION_ID", "").strip()):
+        voce.setdefault("sessione_remota", remota)
     p = percorso_registro()
     try:
         p.parent.mkdir(parents=True, exist_ok=True)

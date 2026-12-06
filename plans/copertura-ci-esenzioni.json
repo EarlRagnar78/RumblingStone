@@ -1,0 +1,63 @@
+{
+ "come": "File che nessun workflow esegue e che i test non coprono al 40%, con la ragione. La ragione si controlla leggendo il file (docstring o comando), non si presume. Un file nuovo non c'è: entra in un passo di CI o qui, con la sua ragione.",
+ "delegati": {
+  "scripts/piante/comune.py": "scripts/piante/rethmar.py",
+  "scripts/piante/*.py": "scripts/genera_pianta_citta.py"
+ },
+ "esenzioni": [
+  {
+   "file": [
+    "scripts/blender/*.py"
+   ],
+   "ragione": "Girano dentro Blender (`import bpy` dentro la funzione principale): non sono eseguibili con Python di sistema. Li lancia scripts/render_map_blender.py con il binario di Blender, assente dal runner."
+  },
+  {
+   "file": [
+    "scripts/misura_resa_appresa.py"
+   ],
+   "ragione": "Vuole torch e piq e scarica circa 700 MB di pesi da GitHub al primo uso (docstring): gira sulla macchina del DM, non in CI. Misura di secondo parere che non blocca niente."
+  },
+  {
+   "file": [
+    "scripts/prove-4050/*.py"
+   ],
+   "ragione": "Prove sulla scheda grafica del DM (RTX 4050) dentro il box distrobox «comfyui»: scaricano pesi FLUX e usano la GPU, che il runner di GitHub non ha. Gli .sh della stessa cartella girano invece nel test con i comandi finti (livello T)."
+  },
+  {
+   "file": [
+    "scripts/avvia_languagetool.sh"
+   ],
+   "ragione": "Avvia un server LanguageTool in primo piano e non esce: un passo di CI resterebbe appeso. Il suo uso (ciclo_prosa --languagetool) è coperto dai test con il server simulato."
+  },
+  {
+   "file": [
+    "skills/rumblingstone-debugging/references/find-polluter.sh"
+   ],
+   "ragione": "Esempio vendorizzato da obra/superpowers (MIT, ADR-0010): bisezione di test su un progetto altrui, con argomenti che qui non esistono. Prova: bash -n."
+  },
+  {
+   "file": [
+    "scripts/avvia_languagetool.sh"
+   ],
+   "ragione": "Avvia un server LanguageTool in primo piano e non esce: nel test con i finti supera il timeout di 25 s (misurato), un passo di CI resterebbe appeso. shellcheck lo controlla; il suo uso (ciclo_prosa --languagetool) è coperto dai test con un server finto."
+  },
+  {
+   "file": [
+    "converters/pdf-to-md-engine/activate.sh"
+   ],
+   "ragione": "Si lancia con `source` per cambiare l'ambiente della shell chiamante: eseguito con bash esce subito senza provare nulla. shellcheck lo controlla."
+  },
+  {
+   "file": [
+    "converters/pdf-to-md-engine/one_click_setup.sh",
+    "converters/pdf-to-md-engine/setup_ai.sh"
+   ],
+   "ragione": "Installano venv, torch e pesi sulla macchina dell'utente: con i comandi finti non escono in 25 s (misurato, aspettano l'installazione). shellcheck li controlla; il job convertitori li sostituisce con `uv pip install`."
+  }
+ ],
+ "promozione": {
+  "canale": "testing dal 2026-12-05 (ADR-0099)",
+  "regola": "Il job copertura-script e il controllo copertura_ci --check sono non bloccanti. Dopo 14 giorni di corse verdi su main (dal 2026-12-19) il job perde continue-on-error; lo stesso giorno --check diventa bloccante: un file nuovo senza prova in CI blocca la PR. Prima di allora il rapporto sta nel riepilogo del run.",
+  "chi": "il thread piattaforma, con i dati delle corse"
+ }
+}

@@ -17,7 +17,15 @@ righe sbagliate (con il campo e i due valori) e campi che il plugin non ha.
 
 Solo lettura, nessuna rete (la cache si riempie con
 `python3 scripts/riscontro_srd.py scarica`). Stesso albero e stessa cache,
-stesso risultato. Esce 0 sempre: è una misura, non un cancello.
+stesso risultato. Senza `--check` esce 0: è una misura.
+
+    … --check [--soglia N]   cancello (R-032, ADR-0152): esce 1 se, per un sistema,
+                             le righe coperte o quelle giuste tra le verificabili
+                             stanno sotto N% (default 100, conto esatto senza
+                             arrotondare) o se mancano le fonti in cache.
+
+Le scelte dichiarate (SCELTE_DICHIARATE sotto) non contano come sbagliate: restano
+elencate nel rapporto, con il motivo.
 """
 from __future__ import annotations
 
@@ -307,16 +315,40 @@ def classe_conosciuti(righe: list) -> dict:
 
 # ------------------------------------------------------------ fonti PF1e
 
+LIBRI_PRD = ("cr", "apg", "acg", "uc", "um", "npc")
+FILE_SRD = ("basic-rules-and-legal/character-classes-i.md", "basic-rules-and-legal/character-classes-ii.md",
+            "basic-rules-and-legal/npc-classes.md", "basic-rules-and-legal/prestige-classes.md",
+            "basic-rules-and-legal/equipment.md", "basic-rules-and-legal/skills-i.md",
+            "basic-rules-and-legal/skills-ii.md", "monsters/improving-monsters.md",
+            "spells/spell-list-i.md", "spells/spell-list-ii.md")
+
+
+def fonti_mancanti(base: Path) -> "list[str]":
+    """Le fonti che la misura legge e che non sono in cache (un db PRD assente non si salta)."""
+    attese = [base / SRD / f for f in FILE_SRD] + [base / PRD / f"book-{b}.db" for b in LIBRI_PRD]
+    return [str(p) for p in attese if not p.is_file()]
+
+
+def file_alterati(base: Path) -> "list[str]":
+    """I file in cache con lo sha256 diverso da quello fissato (riscontro_srd.verifica).
+    `scarica` salta i file che esistono: uno alterato resterebbe lì senza che nessuno se ne accorga."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    try:
+        import riscontro_srd
+    finally:
+        sys.path.pop(0)
+    return [f"{f.cartella(base).name}/{rel}" for f in (riscontro_srd.SRD35, riscontro_srd.PF1)
+            for rel in riscontro_srd.verifica(f, base)]
+
+
 def _db(base: Path, libro: str) -> sqlite3.Connection:
-    return sqlite3.connect(base / PRD / f"book-{libro}.db")
+    """Sola lettura: un db assente è un errore, non un file vuoto creato dalla misura."""
+    return sqlite3.connect(f"{(base / PRD / f'book-{libro}.db').resolve().as_uri()}?mode=ro", uri=True)
 
 
 def prd_pf1e(base: Path) -> dict:
     classi, prestigio = {}, {}
-    for libro in ("cr", "apg", "acg", "uc", "um", "npc"):
-        p = base / PRD / f"book-{libro}.db"
-        if not p.exists():
-            continue
+    for libro in LIBRI_PRD:
         c = _db(base, libro)
         for sid, nome, sub, lft, rgt in c.execute(
                 "select section_id, name, subtype, lft, rgt from sections where type='class'"):
@@ -702,6 +734,66 @@ def misura(base: Path) -> dict:
                                    for k, v in p1["classi"].items() if v.get("griglia")}}
 
 
+# Voci che il plugin scrive di proposito in modo diverso dalla fonte. Chiave: (tabella, riga, campo):
+# un altro campo sbagliato sulla stessa riga non è coperto.
+SCELTE_DICHIARATE = {
+    ("tipi (Creature Improvement by Type)", "humanoid", "ts_buoni"):
+        "la SRD dice «Varies (any one)»: il plugin fissa Tempra (creature.toml riga 16)",
+    ("abilità (nomi)", "seguire tracce", "nome"):
+        "è il talento Track, non un'abilità; si scrive maiuscolo lo stesso (abilita.toml)",
+    ("abilità (nomi)", "utilizzare congegni magici", "nome"):
+        "alias di Utilizzare Oggetti Magici, usato da tre moduli (abilita.toml)",
+}
+
+
+def separa_dichiarate(m: dict) -> None:
+    """Sposta da `sbagliate` a `dichiarate` le voci di SCELTE_DICHIARATE e le toglie dal conto delle giuste mancanti."""
+    for tab in m["sistemi"].values():
+        for t in tab:
+            t["dichiarate"] = []
+            resto = []
+            for r in t["sbagliate"]:
+                motivo = SCELTE_DICHIARATE.get((t["tabella"], r["riga"], r["campo"]))
+                if motivo:
+                    t["dichiarate"].append(dict(r, motivo=motivo))
+                else:
+                    resto.append(r)
+            t["sbagliate"] = resto
+            # nelle abilità `giuste` è già «tutte le coperte» e le voci dichiarate sono
+            # nomi del plugin fuori dalla fonte: non stanno nel conto. Altrove la riga
+            # sbagliata era stata tolta dalle giuste e ora ci rientra, ma solo se non le
+            # resta un altro campo sbagliato e non dichiarato.
+            if not t["tabella"].startswith("abilità"):
+                t["giuste"] += len({r["riga"] for r in t["dichiarate"]} - {r["riga"] for r in resto})
+
+
+def sotto_soglia(m: dict, soglia: int) -> "list[str]":
+    """Un messaggio per ogni sistema sotto la soglia, con conto esatto."""
+    guasti = []
+    for sis, tab in m["sistemi"].items():
+        if not tab:
+            guasti.append(f"{sis}: nessuna tabella misurata")
+        for t in tab:
+            # non misurata: fonte vuota, import fallito, o campi assenti con nessuna riga confrontata
+            # (il plugin non ha la tabella). Un campo assente su una tabella misurata è un limite dichiarato.
+            if (t["fonte"] == 0 or any(str(c).startswith("non si importa") for c in t.get("campi_assenti", []))
+                    or (t.get("campi_assenti") and t["coperte"] == 0)):
+                guasti.append(f"{sis}: «{t['tabella']}» non misurata ({'; '.join(map(str, t.get('campi_assenti', []))) or 'fonte vuota'})")
+        tf = sum(t["fonte"] for t in tab)
+        tc = sum(t["coperte"] for t in tab)
+        tg = sum(t["giuste"] for t in tab)
+        tv = tc - sum(len(t.get("non_verificabili", [])) for t in tab)
+        if tc * 100 < soglia * tf:
+            guasti.append(f"{sis}: coperte {tc}/{tf} sotto {soglia}%")
+        if tg * 100 < soglia * tv:
+            guasti.append(f"{sis}: giuste {tg}/{tv} sotto {soglia}%")
+        # righe distinte: più campi sbagliati sulla stessa riga sono una riga che non torna, come in `giuste`
+        nsb = sum(len({r["riga"] for r in t["sbagliate"]}) for t in tab)
+        if nsb * 100 > (100 - soglia) * max(tv, 1):
+            guasti.append(f"{sis}: {nsb} voci sbagliate su {tv} verificabili, oltre il {100 - soglia}% ammesso")
+    return guasti
+
+
 def riepilogo(m: dict) -> "list[str]":
     righe = []
     for sis, tab in m["sistemi"].items():
@@ -709,8 +801,8 @@ def riepilogo(m: dict) -> "list[str]":
         tc = sum(t["coperte"] for t in tab)
         tg = sum(t["giuste"] for t in tab)
         tv = tc - sum(len(t.get("non_verificabili", [])) for t in tab)
-        righe.append(f"## {sis}: {tc}/{tf} righe coperte ({100 * tc / max(tf, 1):.0f}%), "
-                     f"{tg}/{tv} giuste tra le verificabili ({100 * tg / max(tv, 1):.0f}%)")
+        righe.append(f"## {sis}: {tc}/{tf} righe coperte ({100 * tc // max(tf, 1)}%), "
+                     f"{tg}/{tv} giuste tra le verificabili ({100 * tg // max(tv, 1)}%)")
         righe.append("")
         righe.append("| Tabella | Fonte | Coperte | Giuste | Sbagliate | Non verificabili | Campi assenti |")
         righe.append("|---|---:|---:|---:|---:|---:|---|")
@@ -726,6 +818,11 @@ def riepilogo(m: dict) -> "list[str]":
                     righe.append(f"- {s['riga']} · {s['campo']}: plugin {s['plugin']} ≠ fonte {s['fonte']}"
                                  + (f" ({s['nota']})" if s.get("nota") else ""))
                 righe.append("")
+            if t.get("dichiarate"):
+                righe.append(f"**{t['tabella']}**, scelte dichiarate (contano come giuste):")
+                for s in t["dichiarate"]:
+                    righe.append(f"- {s['riga']} · {s['campo']}: {s['motivo']}")
+                righe.append("")
             if t.get("non_verificabili"):
                 righe.append(f"**{t['tabella']}**, non verificabili (nome italiano assente dal lessico): "
                              + ", ".join(t["non_verificabili"]))
@@ -736,18 +833,57 @@ def riepilogo(m: dict) -> "list[str]":
     return righe
 
 
+def percentuale(v: str) -> int:
+    try:
+        n = int(v)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"{v!r} non è un intero da 0 a 100") from None
+    if not 0 <= n <= 100:
+        raise argparse.ArgumentTypeError(f"{n} fuori da 0-100")
+    return n
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--json")
     ap.add_argument("--md")
+    ap.add_argument("--check", action="store_true", help="esce 1 sotto la soglia o senza fonti in cache")
+    ap.add_argument("--soglia", type=percentuale, default=100,
+                    help="percentuale minima per --check, da 0 a 100 (default 100)")
     a = ap.parse_args(argv)
-    m = misura(cache())
+    try:
+        base = cache()
+    except SystemExit as e:
+        if a.check:
+            print(f"misura_plugin_regole --check: {e}", file=sys.stderr)
+            return 1
+        raise
+    mancanti = fonti_mancanti(base)
+    if mancanti:
+        print("misura_plugin_regole: mancano nella cache " + ", ".join(mancanti)
+              + " (python3 scripts/riscontro_srd.py scarica)", file=sys.stderr)
+        if a.check:
+            return 1
+        return 2
+    alterati = file_alterati(base)
+    if alterati:
+        print("misura_plugin_regole: file in cache con lo sha256 diverso da quello fissato: "
+              + ", ".join(alterati) + " (rimuovili e rilancia scarica: "
+              "python3 scripts/riscontro_srd.py scarica)", file=sys.stderr)
+        return 1 if a.check else 2
+    m = misura(base)
+    separa_dichiarate(m)
     testo = "\n".join(riepilogo(m))
     print(testo)
     if a.json:
         Path(a.json).write_text(json.dumps(m, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     if a.md:
         Path(a.md).write_text(testo + "\n", encoding="utf-8")
+    if a.check:
+        guasti = sotto_soglia(m, a.soglia)
+        for g in guasti:
+            print(f"misura_plugin_regole --check: {g}", file=sys.stderr)
+        return 1 if guasti else 0
     return 0
 
 

@@ -128,6 +128,7 @@ perm["deny"] = [r.replace("Read(/", f"Read(/{repo}/", 1)
 out.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 EOF
   printf 'settings.json\n' > "${MARCA_UTENTE}"
+  # shellcheck disable=SC2088  # etichetta per il messaggio, non un percorso
   utente+=("~/.claude/settings.json")
 else
   echo "claude-progetto: ${CASA_CLAUDE}/settings.json esiste e le impostazioni non sono nostre, le lascio"
@@ -144,6 +145,7 @@ for nome, srv in cfg.get("mcpServers", {}).items():
     dati.setdefault("mcpServers", {})[nome] = srv
 stato.write_text(json.dumps(dati, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 EOF
+# shellcheck disable=SC2088  # etichetta per il messaggio, non un percorso
 utente+=("~/.claude.json")
 
 # Le skill del repo in ~/.claude/skills prima che parta la sessione: l'hook

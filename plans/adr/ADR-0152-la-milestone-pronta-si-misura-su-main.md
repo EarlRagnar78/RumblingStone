@@ -111,8 +111,8 @@ quando una milestone è pronta, perché niente sa che lo è.
   criterio che li chiede diventa uno script a parte.
 - **I criteri `dm` con `misura_mancante` sono misure da costruire**, e finché
   mancano bloccano la milestone in attesa di una conferma scritta nel
-  registro: il controllo del numero di ADR del README in `validate_docs`, un
-  `--check` con soglia in `misura_plugin_regole.py`, il test di
+  registro: il controllo del numero di ADR del README in `validate_docs`, il
+  test di
   `render_map_svg` senza `--strict`, il campo «del tavolo» nelle decisioni.
   Il criterio «documentazione completa» potrà usare
   `python3 scripts/documentazione_allineata.py --debito --json` del thread
@@ -132,3 +132,56 @@ quando una milestone è pronta, perché niente sa che lo è.
 hook; dopo 14 giorni il rilevatore ha dato un «pronta» falso; una milestone
 nuova si apre su GitHub senza la sua voce nel registro; ADR-0153 porta su main
 la misura della documentazione, che sostituisce `fatto-guide`.
+
+### Addendum 2026-12-05: il `--check` di `misura_plugin_regole.py` esiste
+
+R-032 ha costruito la misura che il criterio `misura-plugin-100` aspettava.
+`misura_plugin_regole.py --check [--soglia N]` esce 1 sotto N% (100 di
+default), con il conto esatto e non arrotondato, e anche quando le fonti SRD e
+PRD non sono in cache. Il criterio passa da `dm` a `comando` e oggi è vero:
+791 righe giuste su 791 per il 3.5, 217 su 217 per PF1e. Prima il «100%» era
+790 su 791 arrotondato, con la riga dell'umanoide in elenco e nessun cancello.
+
+Tre voci sono scelte scritte e non errori: il tiro salvezza buono
+dell'umanoide, «seguire tracce» come talento Track, «utilizzare congegni
+magici» come alias di Utilizzare Oggetti Magici. Stanno in `SCELTE_DICHIARATE`
+con il motivo e la misura le elenca ancora. In `ci.yml` il passo è non
+bloccante, nel job `riscontro-srd` (canale testing). Il criterio, per misurarsi,
+vuole la cache: `python3 scripts/riscontro_srd.py scarica` prima del comando.
+Resta aperto un doppione nei dati del 3.5: «utilizzare congegni magici» e
+«utilizzare oggetti magici» sono entrambe in
+`sistemi/dnd35/dati/abilita.toml`.
+
+### Addendum 2026-12-05 (2): correzioni dopo il merge della #670
+
+Sourcery ha segnalato sei rilievi veri sulla #670, corretti in un secondo
+passo sempre di R-032. Il workflow delle milestone scarica la cache con
+`riscontro_srd.py scarica` prima di `milestone_pronte.py`; se la rete manca
+avvisa e il criterio resta falso, senza fingere una misura. In
+`misura_plugin_regole.py`: la chiave di `SCELTE_DICHIARATE` è (tabella, riga,
+campo); `--soglia` accetta solo da 0 a 100; le fonti attese (sei `book-*.db`
+del PRD, dieci file dell'SRD) si controllano prima di misurare e `--check`
+esce 1 se ne manca una, con i db aperti in sola lettura; una tabella con campi
+assenti e nessuna riga coperta vale come non misurata; il limite dei mismatch
+conta righe distinte. La misura non cambia: 791/791 per il 3.5 e 217/217 per
+PF1e con la cache, e senza cache `--check` esce 1.
+
+Altri tre rilievi di Sourcery, sulla #680. Una riga con un campo dichiarato e
+un altro sbagliato non rientra più fra le `giuste`: ci rientra solo se tutti
+i suoi campi sbagliati sono dichiarati. Il test del workflow cerca una vera
+invocazione di `riscontro_srd.py scarica` su una riga non commentata, prima di
+`milestone_pronte.py --json`; un commento che nomina lo script non basta. Con
+`--check` la misura verifica lo sha256 dei file in cache con
+`riscontro_srd.verifica` (0,1 s) ed esce 1 se uno è alterato; senza `--check`
+esce 2, come per le fonti mancanti. Serve perché `scarica` salta i file che
+esistono e un file alterato resterebbe lì senza che nessuno se ne accorga.
+Due rilievi sono esaminati e non corretti: le cache di download e misura
+sono la stessa (stessa precedenza, provato con `XDG_CACHE_HOME` su una cartella
+temporanea) e la soglia conta righe distinte, come `coperte`. Misura invariata,
+55 test passano.
+
+Limiti: un campo assente su una tabella misurata resta un limite dichiarato e
+non fa fallire il criterio, quindi il quinto rilievo è accolto solo in parte. Il
+passo di download in `milestone.yml` non è stato provato su un runner reale: lo
+si vede al primo giro del workflow dopo il merge. Il download non sta solo in
+`ci.yml`: lo fanno anche le milestone.

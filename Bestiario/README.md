@@ -31,6 +31,8 @@ una quest o un incontro:
 | `pregen-pcgen/` | **Sorgenti storiche**: file PCGen `.pcg`, export HTML/PDF/ODT/TXT (era `Monsters_Sheets/`) | sola lettura — si trascrive nel formato standard, non si modifica |
 | `tokens/` | Immagini webp (token/ritratti) per mostri e PNG | `mostri/`, `png/` (per uso), `Dragons/`, `da-catalogare/` |
 
+I prompt per generare i ritratti di PG, villain, PNG e creature stanno in [`campaign/ai-media-prompts/personaggi/pg-villain-png-creature.md`](../campaign/ai-media-prompts/personaggi/pg-villain-png-creature.md) (guida: [`LEGGIMI`](../campaign/ai-media-prompts/LEGGIMI.md)).
+
 ## Formato statblock standard (ereditato dal catalogo Armate, 2026-05-05)
 
 ```markdown

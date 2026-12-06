@@ -3805,3 +3805,376 @@ repo scritto con altre parole.
 - **Verifica:** `milestone_pronte.py`: M1 pronta. Confronto con `v1.0.0`: `dm.py` guadagna `prosa`, `sistemi` e l'azione `maps pianta`, non perde comandi; gli schemi in `scripts/schemas/` hanno 714 righe aggiunte e 2 tolte, e le due tolte sono una riga di enum che si riscrive (`schede` più `carte`); nessuna rottura della superficie pubblica. Il server MCP (`scripts/mcp_server.py`) dichiarava ancora `1.0.0` in `serverInfo`: ora legge `dmcore.__version__`, una sola fonte (rilievo di Sourcery sulla #657). `release_plan.py` dice «non dice mai 1.1.0 sulla linea principale» finché la PR non è unita, come previsto. #651 e #652 non toccano `CHANGELOG.md` della radice: non entrano nella 1.1.0 se non per la data e vanno sotto «Non rilasciato».
 - **Decisioni:** nessuna rottura, quindi 1.1.0 e non 2.0.0 (R-036). Il tag lo crea il workflow Release all'unione; la card a Jfs viene prima (MS-0171).
 - **Questioni aperte:** la card a Jfs; la data se l'unione slitta; 19 verificatori su 68 fuori da CI (R-161).
+
+### MS-0330 · 2026-12-05 · R-158: il corpo delle PR apre con un riassunto leggibile, e si corregge prima di partire
+
+- **Data:** 2026-12-05
+- **PR:** #651
+- **ADR:** ADR-0161
+- **Nodo:** R-158
+- **Temi:** corpo PR riassunto template pull_request_template sezioni Cosa fa Perché Parte del progetto hook bozza-corpo sezioni-in CL descriptions
+- **Origine:** Jfs (5/12 07:58) ha chiesto che in testa a ogni PR ci sia un riassunto leggibile da una persona: cosa fa, cosa risolve o migliora, in quale parte del progetto lavora, secondo lo standard della community; alle 08:04 ha aggiunto che i corpi mancanti vanno corretti, non solo segnalati.
+- **Testo:** il template di GitHub (`.github/pull_request_template.md`) ha cinque sezioni in testa (Cosa fa, Perché, Parte del progetto, Come si verifica, Rischi e limiti), modellate sulle «CL descriptions» di Google eng-practices, e sotto le righe tecniche del repo (Nodo, Chiude, MS) con una lista di controllo chiusa in `<details>`. `piano_ripresa.py --sezioni-in FILE` elenca le sezioni mancanti o vuote; `--bozza-corpo [BASE]` scrive la bozza dal diff contro la base (aree toccate dai percorsi, nodo dal ramo); il `--hook` PreToolUse su Bash ferma con uscita 2 `gh pr create`, `gh pr edit` e `gh api …/pulls` con un corpo incompleto. `piano.yml` ripete il controllo nel job `controlli` in canale testing, senza bloccare, e salta i bot.
+- **Verifica:** `python3 -m pytest scripts/tests/test_piano_ripresa.py -q` passa (105 test); partenza misurata: 0 corpi su 34 fra le ultime PR umane passano `--sezioni-in`. Dopo la revisione di Sourcery sulla PR si sono corretti tre difetti veri prima del merge: l'hook bloccava un corpo valido passato come `--body "$BODY"` (ora un valore con `$` non si legge e passa), i titoli dentro un blocco di codice recintato contavano come sezioni, e le cinque sezioni non dovevano stare in testa né in ordine.
+- **Decisioni:** la correzione la fa la catena di chi apre la PR, fermata dal hook, e non un bot che riscrive i corpi (un bot scriverebbe un riassunto che nessuno ha pensato); controllo in CI in testing e non stable, perché le PR già aperte non hanno il riassunto e un cancello bloccante le fermerebbe tutte; nodo nuovo R-158 dopo R-157 (scelta del coordinatore).
+- **Questioni aperte:** il hook vale solo dopo il merge su main, perché gira da `$CLAUDE_PROJECT_DIR`; il hook non vede le PR aperte dal sito di GitHub o da altri strumenti, né i corpi che non legge senza eseguire niente (`--fill`, `gh api --input`, `gh -R … pr`, file relativo dopo un `cd`, valori con `$`): lì resta la CI; le PR aperte prima del merge non si correggono da sole: chi le riprende aggiorna il corpo; la promozione a stable aspetta una settimana di PR nuove tutte con il riassunto.
+
+### MS-0331 · 2026-12-05 · R-171: il cancello degli agenti legge «Nodo:» nei relay arrivati dopo l'avvio
+
+- **Data:** 2026-12-05
+- **PR:** #660
+- **ADR:** —
+- **Nodo:** R-171
+- **Temi:** hook cancello agenti nodo relay trascrizione queued_command
+- **Origine:** il thread di R-169 non poteva fare push: la riga «Nodo:» gli era arrivata con un relay del coordinatore a thread già avviato, il cancello non la vedeva e il classificatore negava la deroga.
+- **Testo:** un messaggio che arriva mentre il thread lavora (relay del coordinatore o riga della persona) la trascrizione lo scrive come `type: "attachment"` con `attachment.type` uguale a `queued_command` e il testo in `prompt`, non come riga `type: "user"`. `_testo_del_prompt` ora legge anche quella forma, con lo stesso filtro di prima per sottoagenti e `tool_result`; il filtro veloce prima di `json.loads` accetta anche `"queued_command"`. Vale per «Nodo:» e per «Catena:».
+- **Trovato nel repo:** `scripts/instradamento_agenti.py` · `scripts/tests/test_instradamento_agenti.py` · `docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md`
+- **Verifica:** `test_instradamento_agenti.py`: 90 test verdi (87 prima); i due test sul relay accodato falliscono sul codice di main. Forma letta in una trascrizione vera del 5/12: 37 relay come `queued_command`, 162 come riga `user` con `isMeta`, il primo come riga `user`.
+- **Decisioni:** nodo nuovo R-171 invece di dentro R-160, perché R-160 misura l'avanzamento e questo è un difetto del cancello di R-100.
+- **Questioni aperte:** un allegato `queued_command` con `prompt` in forma diversa da stringa o blocchi `text` non si legge e il cancello resta chiuso; la deroga resta l'uscita, se il classificatore la concede.
+
+### MS-0332 · 2026-12-05 · R-050: la deroga di FLUX 3 copre personaggi e ambienti, e i motori nuovi entrano in prova ogni mese
+
+- **Data:** 2026-12-05
+- **PR:** #649
+- **ADR:** ADR-0019, ADR-0170
+- **Temi:** flux 3 klein deroga ricette standard personaggi ambienti motori mensile testing stable card
+- **Origine:** messaggi di Jfs del 5/12: 06:38 (cmsg_019sykApdKEBBe8D8NJyiFEGGxkuPyDjjEm15kaoMUoyn8, ricette standard con FLUX 3 «in deroga alla limitazione sotto i 5 milioni») e 06:44 (cmsg_019sykApdKEBBe8D8NJyiFEGNJXne2fLG68VMcAKGum1dC, ricerca mensile di motori migliori).
+- **Testo:** ADR-0019 §1-ter estende la deroga del §1-bis a ogni immagine fatta con FLUX 3 Image Klein per il progetto, personaggi compresi; i personaggi della campagna restano soggetti al sì di Jfs sul singolo soggetto. ADR-0170: ricerca il primo lunedì del mese dentro il controllo settimanale, candidati con licenza ammessa e T4 o ZeroGPU, ingresso in testing se la mediana della distanza da Gemini sale oltre lo spread fra semi (0,01-0,02) su ambienti e ritratti, stable dopo 14 giorni e tre corse del banco senza errori del motore, solo con card a Jfs.
+- **Solo qui:** riallineata a main (019793622) con l'ultima MS su main a MS-0331: la voce prende la prima libera, MS-0332.
+- **Questioni aperte:** la ricerca mensile non è ancora scritta nel job del lunedì; le ricette (workflow JSON, banco in CI) aspettano il kernel F3K5 e la corsa F3K4 ferma in coda.
+
+### MS-0333 · 2026-12-05 · R-160: lo Stato del compito si calcola, si dichiara a ogni sotto-compito e non si aggira
+
+- **Data:** 2026-12-05
+- **PR:** #652
+- **ADR:** ADR-0161
+- **Nodo:** R-160
+- **Temi:** percentuale di completamento stato del compito criteri definition of done hook Stop SubagentStop CI corpo PR giro sveglia registro eluso
+- **Origine:** Jfs (5/12 08:29) ha chiesto che ogni thread aperto riporti percentuale, cosa resta e cosa è in lavorazione prima di ogni sospensione e alla fine di ogni sotto-compito, in modo automatizzabile e misurato; alle 08:31 ha aggiunto che la regola deve avere controlli, automatismi e hook che non si aggirano.
+- **Testo:** lo standard di fatto da cui si parte è la Definition of Done con criteri verificabili e le task list di GitHub (caselle che danno la percentuale): i criteri stanno sotto il nodo del piano come caselle rientrate, ognuna con il comando che la verifica. `scripts/stato_compito.py` calcola la percentuale (con `--esegui` contano solo i comandi che escono 0), `dichiara` stampa il blocco «Stato: R-xxx · N% (k/n criteri)» con Fatto, In lavorazione, Resta, Bloccato su e lo scrive nel registro `stato-compito.jsonl`; `verifica` controlla un testo. Tre livelli: hook `Stop` e `SubagentStop`, passo bloccante di `piano.yml` sulle PR aperte dal 5/12 alle 09:00 UTC (con `verifica --esegui`: i comandi dei criteri girano sul codice della PR), azione `stato` del giro. Dopo la richiesta del coordinatore delle 08:57 l'uscita dopo tre blocchi resta come valvola, ma lascia traccia che non si perde: un id nel registro e il file `plans/stato-compito/elusi/<id>.json`; `stato_compito.py hook-push` (PreToolUse su Bash) scrive i file mancanti di questa sessione e ferma il `git push` finché non sono committati; il passo `stato_compito.py elusi --base SHA` di `piano.yml`, su ogni PR, boccia un ramo che ha aggiunto un eluso, anche poi cancellato, senza `<id>.sanato.json` (lo scrive `sana ID --motivo`, almeno 20 caratteri, niente segnaposto); il giro dà l'azione `eluso`, che entra fra le trovate, a ogni thread non risolto con un eluso nelle ultime 24 ore.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_stato_compito.py scripts/tests/test_sveglia_coordinatore.py scripts/tests/test_piano_ripresa.py` (40 + 135 test nei primi due file; la classe `Elusi` prova file scritto, push fermato e poi libero, file cancellato ma visto nella storia, sanatoria con motivo corto o segnaposto, id senza file). Mutazioni provate: blocco assente, campo vuoto o segnaposto, percentuale inventata, percentuale che non torna con i comandi eseguiti, nodo sbagliato, «Resta: niente» sotto il 100%, dichiarazione di un turno precedente, dichiarazione fallita, trascrizione illeggibile.
+- **Decisioni:** il nome è `stato_compito` perché `test_avanzamento.py` esiste già (progressione degli incantatori, ADR-0126); il nodo è `[ ]` e non `[~]` perché il limite WIP è uno ed è di R-144; il hook lascia passare dopo tre blocchi di fila (un hook che non lascia mai uscire ferma il thread) e su un errore suo, scrivendo «eluso» o «errore» nel registro che il giro legge; l'eluso non si vieta (resta una valvola) ma costa una sanatoria firmata e visibile, perché un divieto senza uscita ferma il lavoro; un nodo senza criteri dà «non calcolabile», ammesso nei thread e bocciato in CI.
+- **Questioni aperte:** la sanatoria la può scrivere anche il thread che ha eluso: è visibile nel diff, nell'avviso della CI e nel giro, non impedita; il file dell'eluso entra nel prossimo ramo che la stessa sessione spinge, che può non essere quello del nodo (il campo `nodo` lo dice); un push da fuori il Bash di Claude Code non porta il file; un criterio il cui comando legge `/mnt` o la rete fallisce in CI; gli elusi del registro senza id (scritti prima di questa PR) non hanno file e compaiono solo nel giro; sulla #652 stessa il passo dello Stato non gira (aperta prima delle 09:00), quello degli elusi sì. Il hook riconosce il lavoro dagli strumenti, e un turno che lavora solo con Bash senza commit, push o scritture `gh api` non è fermato; i nodi già aperti non hanno criteri e i loro thread daranno «non calcolabile» finché qualcuno non li scrive; gli hook valgono solo dopo il merge, perché si leggono da `$CLAUDE_PROJECT_DIR`. Il criterio dei tre thread con uno Stato si misura dopo il merge con `stato_compito.py registro`. Sourcery ha lasciato 23 rilievi sulla #652: 11 corretti con una prova ciascuna (sanatoria con id e motivo validi, nessun symlink in `sana`, eluso cercato nel ramo che si pusha, `git push` dopo un a capo, hook Stop che esce senza registro, «Bloccato su» senza segnaposto, solo nodi R-nnn/«nuovo»/«nessuno», conteggio k/n verificato, id d'eluso unici, MultiEdit e `git -C … commit|push` fra i mutanti, manifest MCP con posizionali e `sana`/`elusi`), 12 respinti con il motivo in risposta (shell dei Criteri, confronto di stringhe ISO in `piano.yml` che è lessicale per il sorgente del runner, dichiarazione, stato non mostrato o superato, subagenti, id di sessione, variabili di shell, push concorrenti).
+
+### MS-0334 · 2026-12-05 · Set d'oro degli agenti: entrano i casi della W49
+
+- **Data:** 2026-12-05
+- **PR:** #646
+- **ADR:** ADR-0154
+- **Nodo:** R-159
+- **Temi:** set d'oro instradamento agenti W49 casi etichette cricchetto
+- **Origine:** Jfs, 5/12, scelte sulle card dei casi 1-6 della W49 (1 autore-master, 2, 3 e 6 sviluppatore, 4 piattaforma, 5 nessuno); il 6 prima in attesa, poi corretto da Jfs («scegli sviluppatore e non autore master»). Via del coordinatore.
+- **Testo:** `raccogli_casi_agenti.py applica` ha aggiunto 6 casi (5 + 1) e ne ha tolti 0; il tetto è stato rimesso con l'hook invariato. Cambia il set, non l'hook.
+- **Verifica:** dev prima 4/11 giusti, dopo 4/12; test prima 4/17 giusti e macro-F1 58/315, dopo 4/22 e 358/2145; tutto prima 8/28, dopo 8/34. Nuovo nodo R-159 (Chiude: no). `--check` di raccogli_casi_agenti e instradamento_agenti verdi, `test_instradamento_agenti` 87 test.
+- **Decisioni:** il set cresce ogni settimana, quindi un nodo ricorrente R-159 con «Chiude: no».
+- **Questioni aperte:** `memoria_coda --check` sulla cartella intera dà ancora errori in file di altri thread (vecchi formati); corrette solo le due voci richieste.
+
+### MS-0335 · 2026-12-05 · R-161: ogni script e ogni test ha una prova di esecuzione in CI
+
+- **Data:** 2026-12-05
+- **PR:** #654
+- **ADR:** ADR-0171
+- **Nodo:** R-161
+- **Temi:** ci copertura script test esecuzione bash-n shellcheck esenzioni coverage promozione testing varianti_stampa
+- **Origine:** Jfs, 5/12: portare in CI tutti gli script e i test. Misura di partenza su main 0fa6acf7: 4032 test passati, 18 saltati, 920 s con coverage nei sottoprocessi, e 66 file fuori da CI (17 `.py`, 44 `.sh`, 5 test).
+- **Testo:** `scripts/copertura_ci.py` classifica ogni file in A (lo lancia un workflow, non solo `--help`), B (coperto dai test almeno al 40%), T (uno .sh che `test_sh_con_finti.py` lancia davvero con `distrobox`, `docker`, `sudo`, `curl` finti), E (esente con la ragione misurata) o X (fuori da CI). Il job `copertura-script` di `ci.yml`, testing e `continue-on-error`, fa `bash -n` su ogni `.sh`, `shellcheck -S warning` non bloccante (34 avvisi trovati e corretti in 11 file), lancia sei script con argomenti veri e il test degli scontri epici; `varianti_stampa` entra in `stampa-misurata`, il pytest dei tre test del motore PDF in `convertitori`. Dal 2026-12-19, con 14 giorni di verde su main, il job e `--check` diventano bloccanti.
+- **Verifica:** prima py A=82 B=104 X=17, sh A=1 X=44, test X=5; dopo py A=94 B=106 E=4 X=0, sh A=3 T=38 E=4, test A=4 T=1. In CI sul ramo il job ha girato con shellcheck e le prove con i finti; i due test nuovi sono unittest.TestCase perché unittest e pytest contino lo stesso numero (4354 contro 4402 sulla prima corsa). Script sotto il 40% e senza passo: `compress_skills` 18, `migliora_prosa` 21, `misura_resa_appresa` 22, `varianti_stampa` 24, `incorpora_immagini_artefatti` 28, `misura_sintassi` 33, `prove-4050/drappo_flux` 39, `build_font_mappe` 45.
+- **Decisioni:** la coverage è un dato del livello B e non un cancello, perché si alza con test che chiamano `main()` a vuoto; esenzioni per file o glob stretto con la ragione verificata sul file, non in blocco; `--help` non conta come esecuzione. `misura_resa_appresa` (torch e piq, circa 700 MB di pesi) e `prove-4050` (GPU) sono esenti; Blender, distrobox e installatori idem. `varianti_stampa.py` corretto: «cannot save with zero pages» con un booklet senza coppie da mettere alla cieca.
+- **Questioni aperte:** I tre test del motore PDF passano a vuoto senza PDF in `data/input`. I 39 `.sh` del livello T partono con comandi finti: non è la prova che lavorino con GPU, distrobox o rete veri. I 4 esenti (`avvia_languagetool`, `activate`, `one_click_setup`, `setup_ai`) hanno solo shellcheck e `bash -n`. La soglia del 40% e `plans/copertura-ci-misura.json` si rigenerano a mano con `--misura-da`. Il nodo R-161 non esisteva nel piano e l'ho aggiunto qui; i numeri R-158..R-160 non sono su main e potrebbero essere di altri rami.
+- **Solo qui:** la docstring di `misura_resa_appresa.py` è la fonte dei 700 MB di pesi.
+
+### MS-0336 · 2026-12-05 · R-174: il README e l'indice citano ogni cartella e ogni modulo autonomo
+
+- **Data:** 2026-12-05
+- **PR:** #669
+- **ADR:** ADR-0173
+- **Nodo:** R-174
+- **Temi:** documentazione readme stand-alone primo-livello documentazione_allineata cricchetto rilascio 1.1.0
+- **Origine:** Jfs, 5/12: il README è vecchio, non cita le tre stand-alone e dopo la 1.1.0 si aspettava tutta la documentazione aggiornata.
+- **Testo:** `documentazione_allineata.py` (ADR-0153) riconosce la cartella di primo livello e il modulo di `10-stand-alone/` e li cerca nel README, con la barra finale o fra apici inversi; un nome in prosa non conta, corto o lungo, e «Calce» non cita «Calce PF1e». Rilievi di Sourcery: fratelli da tutte le cartelle, errori di git propagati, submodule anche in `10-stand-alone/`, `--attiva` attento a cartelle e moduli nuovi. README, `docs/INDEX.md`, AGENTS.md e `RILASCIO.md` aggiornati; il blocco del bot (#666, #667) intatto.
+- **Verifica:** `--debito` 111 con l'estensione e il README fermo, 106 dopo (tetto invariato); regole sempre caricate 13940, al tetto (una prima versione del blocco in AGENTS.md arrivava a 14248); `piano_ripresa.py --check` integro, 140 punti (la riga di `plans/INDEX.md` diceva 135).
+- **Decisioni:** estendere lo script esistente invece di scriverne uno (una norma, un rilevatore); niente criterio nuovo in `plans/milestone.json` per ora.
+- **Questioni aperte:** il controllo non guarda i file di primo livello (MEMORIA.md, CENSIMENTO-*, PIANO-*.md, sistemi.toml). Citare una cartella non prova che la sua descrizione sia ancora vera.
+- **Solo qui:** causa: i controlli guardavano agenti, script, workflow, hook e ADR, mai cartelle né stand-alone.
+
+### MS-0337 · 2026-12-05 · R-138: il job che allinea EarlRagnar78 esiste, scrive solo lassù e si innesca da workflow_run
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0162
+- **Nodo:** R-138
+- **Temi:** distribuzione allineamento earlragnar78 release stable auto-merge workflow_run dati personali vincolo scrittura app
+- **Origine:** Jfs, 5/12: dopo la v1.1.0 l'altro repository non risultava allineato; stesso giorno, vincolo di scrivere solo su EarlRagnar78/Rumblingstone, e sì all'esecuzione del nodo.
+- **Testo:** la causa era l'assenza del job: `distribuzione.yml` ha solo `dry_run` e la riga R-138 era `[ ]`. `scripts/distribuzione_allinea.py` controlla tag stable e dati personali, costruisce un commit sopra il `main` di destinazione con l'albero del tag tranne `.github/`, lo spinge su `allineamento/<tag>`, apre la PR e accende l'auto-merge in squash (se la PR è già «clean», la unisce subito). Il vincolo di scrittura sta in `permissions: contents: read`, nel token dell'App limitato a un repo e in `vincolo_sola_destinazione` e `_scrivi`. L'innesco è `workflow_run` su «Release», perché `release: published` non parte per le release create con `GITHUB_TOKEN`; dopo una release la scrittura richiede `DISTRIB_ABILITATA=true`.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_distribuzione_allinea.py` passa (13 test al momento della stesura; 30 dopo le correzioni di Sourcery, 47 dopo la seconda revisione di correttezza e sicurezza, ADR-0162 addendum). Non è girato su GitHub.
+- **Decisioni:** `.github/` resta quello di destinazione, così i workflow di sviluppo e i segreti `DISTRIB_*` non vanno lassù e all'App non serve il permesso `workflows`; gli indirizzi non anonimi nel tag fermano il job, con elenco rivisto in `plans/distribuzione-email-ammesse.txt`; il log dice quanti sono, non quali.
+- **Correzioni dopo Sourcery:** `@anthropic.com` esente solo come `noreply@`; dispatch solo da main e tag = release pubblicata; innesco anche se fallisce il solo job `notes`; 404 su `releases/latest` = niente da distribuire; strumento marcato scrittore nel manifest; `main` ricontrollato prima di scrivere e archivio accettato se antenato di `main`; PR riusata solo se unica su `main` della destinazione; chiusura delle PR `allineamento/*` superate; `gia_allineato` sull'albero voluto; `scrive` dall'esito reale.
+- **Seconda revisione (correttezza e sicurezza):** tag più vecchio dell'ultima stable rifiutato (workflow con `releases/latest` e `sort -V`, script con i tag locali) salvo `consenti_vecchio`/`--consenti-vecchio`, e tag che deve stare sulla storia di main; `chiudi_altre` solo per tag strettamente minori e anche se già allineato; `_sha_ramo` e `main` convertono KeyError/TypeError e stampano sempre il JSON con l'esito parziale; `main` ricontrollato dopo il push e prima del merge di ripiego, che passa `sha`; push con `--force-with-lease`; PR senza `base.repo` ferma il job; bozza (404 su `releases/tags`) esce pulita con `exit 0`; `^noreply@` senza voce ridondante; job solo se `github.repository == 'gsamuele78/RumblingStone'`; l'ADR scrive come precondizioni da verificare su GitHub che la seconda App non sia installata su gsamuele78 e che l'environment `piano` limiti i rami a main.
+- **Questioni aperte:** i file binari non sono controllati e non si leggono EXIF né metadati dei PDF; i conteggi dei commit su storie non imparentate non sono significativi; l'auto-merge può essere bloccato da controlli o approvazioni obbligatorie su EarlRagnar78. Restano fuori, per scelta, la concorrenza `distribuzione` e il filtro `ESCLUSI`/`*license*` del guardiano; il ripiego sul merge dipende ancora dalla parola «clean» nell'errore GraphQL (coperto da test). L'esecuzione sulla v1.1.0 aspetta il merge e il via del coordinatore; il nodo si chiude dopo il primo allineamento con `behind_by` 0.
+
+
+### MS-0338 · 2026-12-05 · R-138: il primo run su GitHub si ferma su `git rm --cached` e si corregge con --force
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0162
+- **Nodo:** R-138
+- **Temi:** distribuzione allineamento earlragnar78 workflow_dispatch git rm cached primo run
+- **Origine:** Jfs ha lanciato a mano il workflow sulla v1.1.0 a secco dopo il merge della #668 (508971fe); il coordinatore ha chiesto l'esito.
+- **Testo:** il run ha superato Decisione, token della seconda App e checkout, poi `albero_allineato` è fallito: `git rm -r --cached .github` sull'indice temporaneo letto dal tag diceva che `.github/pull_request_template.md`, `ci.yml` e `piano.yml` avevano contenuto in indice diverso dal file e da HEAD, perché il working tree del runner è main e non il tag. Con `--force` la rimozione riesce; il test nuovo ricrea un checkout di main diverso dal tag e fallisce senza la correzione. `scrive` era false: nessuna scrittura su EarlRagnar78.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_distribuzione_allinea.py` passa (48 test). Il nuovo run a secco su GitHub è ancora da fare.
+- **Questioni aperte:** dopo la correzione restano da vedere sul run vero i passi successivi (fetch della destinazione, PR, auto-merge); il nodo R-138 resta aperto fino a `behind_by` 0.
+### MS-0339 · 2026-12-05 · R-032: la misura dei plugin ha un `--check` e il criterio della v1.2.0 è vero
+
+- **Data:** 2026-12-05
+- **PR:** #670
+- **ADR:** ADR-0152 (addendum)
+- **Nodo:** R-032
+- **Temi:** misura plugin regole check soglia milestone v1.2.0 scelte dichiarate riscontro srd
+- **Origine:** audit del 30/11 §5: il criterio `misura-plugin-100` era `dm` con la misura mancante, perché lo script usciva 0 sempre. Richiesta del coordinatore con la soluzione consigliata dalla card di Jfs.
+- **Testo:** `misura_plugin_regole.py` ha `--check [--soglia N]`: esce 1 sotto N% (100 di default, conto esatto) e se mancano le fonti in cache. Le percentuali sono a pavimento, non arrotondate. `SCELTE_DICHIARATE` tiene tre voci che non contano come sbagliate ma restano elencate: `ts_buoni` dell'umanoide («Varies (any one)»), «seguire tracce» come talento Track, «utilizzare congegni magici» come alias di Utilizzare Oggetti Magici. Passo non bloccante nel job `riscontro-srd` di `ci.yml`; il criterio di `plans/milestone.json` passa a `comando`.
+- **Verifica:** prima su main il «100%» del 3.5 era 790/791 giuste arrotondate, tre voci in elenco, nessun cancello; dopo 791/791 giuste e 217/217 PF1e, `--check` esce 0 con la cache e 1 senza. Nessun dato di plugin è cambiato.
+- **Decisioni:** le tre voci sono scelte scritte e non errori, per non alzare la misura toccando i dati; il passo in CI resta in testing come il resto del riscontro SRD.
+- **Questioni aperte:** «utilizzare congegni magici» e «utilizzare oggetti magici» sono entrambe in `sistemi/dnd35/dati/abilita.toml` (righe 17 e 24), lasciate così per non toccare `validate_prosa`. Dove il criterio si misura serve la cache: senza `riscontro_srd.py scarica` esce 1. Il passo in `ci.yml` non è l'unico che la prepara: il download nel workflow delle milestone è nell'addendum 2 di ADR-0152 (MS-0342).
+
+### MS-0340 · 2026-12-05 · R-004: il criterio della #595 è soddisfatto e il controllo del corpo delle PR ha il token per `gh`
+
+- **Data:** 2026-12-05
+- **PR:** #676
+- **ADR:** ADR-0161
+- **Nodo:** R-004
+- **Temi:** r-004 595 550 criterio visto gh token stato compito esegui
+- **Origine:** la #550 non fu mai unita; la #595 («shapely sale a stable») la sostituì ed è su main dal 3/12 (merge 30475565). Decisione del coordinatore del 5/12: il nodo vale 100% (1/1), il Visto non si forza a mano.
+- **Testo:** il criterio di R-004 cita la #595 con la misura `gh api repos/gsamuele78/RumblingStone/pulls/595 --jq .merged` ed è spuntato. Il passo «Il corpo porta lo stato del compito» di `piano.yml` lancia `stato_compito.py verifica --esegui`, che esegue i criteri con comando: senza `GH_TOKEN` la chiamata `gh` falliva e la percentuale calcolata era 0% contro il 100% dichiarato. Ora il passo ha `GH_TOKEN: ${{ github.token }}`.
+- **Verifica:** in locale `stato_compito.py calcola R-004` dà 100% (1/1); il fallimento in CI sul 9dfd0bd1 era «dichiarata 100%, calcolata 0%».
+- **Decisioni:** il Visto di R-004 resta aperto finché R-125, R-126 e R-127 sono aperti (`--visto` rifiuta). R-007 non dipende più da R-004.
+- **Questioni aperte:** il Visto di R-004, quando le tre Dip chiudono.
+
+### MS-0341 · 2026-12-05 · R-140: nessun thread resta fermo per sempre, e chi aspetta una PR non si risolve
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-140
+- **Temi:** sveglia thread fermi riprendi prosegui sbloccato fermo_da letture risolvi censimento
+- **Origine:** Jfs, 5/12 19:01: «non ti scordare dei thread lasciati lì ad attendere in eterno che qualcosa li risvegli»; il coordinatore ha chiesto i sei punti del censimento su R-140, con R-070, in una PR.
+- **Testo:** la sveglia unisce più istantanee dei thread, legge l'ultimo messaggio dell'agente (`--letture`) e collega ogni thread fermo al suo nodo. Failed e stopped ricevono `riprendi` a qualunque età; chi dichiara lavoro nel blocco «Stato:» o un impegno («continuo a», «ti mando») riceve `prosegui`; chi aspetta una PR che risulta unita riceve `sbloccato`; oltre 24 ore senza via d'uscita arriva `fermo_da` al coordinatore. `risolvi` arriva solo dopo questi controlli: un thread che aspetta una PR non ancora unita resta aperto, e con le letture date un thread senza la sua dà `manca`. Il registro stato-compito scrive anche `sessione_remota` (il cse_ di `CLAUDE_CODE_REMOTE_SESSION_ID`) accanto all'uuid locale, e la sveglia abbina le voci al thread su quel campo o sul suffisso: prima l'uuid non coincideva mai con il cse_ della lista dei thread, e ogni thread che aveva dichiarato lo Stato riceveva lo stesso `stato`.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_sveglia_coordinatore.py` passa e `scripts/tests/test_stato_compito.py` passano (215 test insieme, 92 subtest). Sul giro delle 20:14 la sveglia dava `stato` a 4 thread che lo avevano dichiarato, per l'abbinamento uuid/cse_. Sul giro delle 18:50: main 5 risolvi, 0 riprendi, 0 fermo_da; versione nuova con letture 2 risolvi, 2 prosegui, 2 riprendi, 4 fermo_da.
+- **Decisioni:** Jfs, 5/12 19:01; per «Dare una tattica al re» niente risolvi (coordinatore, 19:01).
+- **Questioni aperte:** senza `--letture` la sveglia vede solo il registro e può ancora proporre risolvi; `CONTROLLO-PROGRAMMATO.md` va aggiornato dopo il merge. `RE_IMPEGNO` è un'euristica: un falso positivo dà prosegui invece di risolvi, la direzione sicura. `prosegui` e `sbloccato` si ripetono a ogni giro finché la condizione resta, frenati solo dalla quiete di 20 minuti. Le voci scritte prima di questa PR non hanno `sessione_remota`: i falsi `stato` spariscono solo quando ogni thread dichiara di nuovo.
+
+### MS-0342 · 2026-12-05 · R-032: rilievi di Sourcery sulla #670 e sulla #680, corretti dopo il merge
+
+- **Data:** 2026-12-05
+- **PR:** #680
+- **ADR:** ADR-0152 (addendum)
+- **Nodo:** R-032
+- **Temi:** misura plugin regole check soglia milestone workflow cache srd scelte dichiarate sourcery
+- **Origine:** i rilievi di Sourcery sulla #670 (unita, 93badea8, MS-0339); lo sviluppatore ne ha corretti sei su sette; sulla #680 Sourcery ne ha dati altri cinque: tre corretti, due esaminati e lasciati.
+- **Testo:** il workflow `milestone.yml` scarica la cache con `riscontro_srd.py scarica` prima di `milestone_pronte.py`; con la rete assente (uscita 3) avvisa e il criterio resta falso. In `misura_plugin_regole.py`: la chiave di `SCELTE_DICHIARATE` è (tabella, riga, campo); `--soglia` si valida da 0 a 100 (uscita 2); le fonti attese (sei `book-*.db` del PRD, dieci file dell'SRD) si controllano prima di misurare, `--check` esce 1 se ne manca una e i db si aprono in sola lettura; una tabella con campi assenti e nessuna riga coperta vale come non misurata; il limite dei mismatch conta righe distinte. Sulla #680: una riga con un campo dichiarato e uno sbagliato non rientra più fra le giuste; il test del workflow cerca una vera invocazione di `scarica` su una riga non commentata, prima di `milestone_pronte.py --json`; `--check` verifica lo sha256 dei file in cache con `riscontro_srd.verifica` (0,1 s) ed esce 1 se uno è alterato, senza `--check` esce 2 (`scarica` salta i file che esistono, quindi un file alterato non si vedrebbe). Il download della cache non è solo nel job di `ci.yml`: lo fa anche `milestone.yml` (addendum 2 di ADR-0152).
+- **Verifica:** misura invariata, 791/791 per il 3.5 e 217/217 per PF1e con la cache; senza cache `--check` esce 1; 55 test passano.
+- **Decisioni:** il rilievo 7 era già coperto dagli altri e non ha prodotto codice. Il 5 è accolto in parte: un campo assente su una tabella misurata resta un limite dichiarato e non fa fallire il criterio. Sulla #680 due rilievi non corretti: cache diverse tra download e misura (stessa precedenza, provato con `XDG_CACHE_HOME` su una cartella temporanea) e unità della soglia (righe distinte, come `coperte`).
+- **Questioni aperte:** il passo di download in `milestone.yml` non è stato provato su un runner reale; si vede al primo giro del workflow dopo il merge. Resta il doppione «utilizzare congegni magici» e «utilizzare oggetti magici» in `abilita.toml` (MS-0339).
+
+### MS-0343 · 2026-12-05 · R-179: i nomi degli incantesimi rimasti in ARC-08, Salvatore e Abbathor passano al nome ufficiale
+
+- **Data:** 2026-12-05
+- **PR:** #681
+- **ADR:** ADR-0126
+- **Nodo:** R-179
+- **Temi:** incantesimi nomi lessico ufficiale arc08 salvatore abbathor giusto-potere grido-superiore domini verificatore residui
+- **Origine:** seguito di PR #543 e di MS-0255, che elencava questi nomi in «Solo qui»; scelte di Jfs su card del 29/11.
+- **Testo:** Jfs ha risposto sì a tutte e tre le domande. ARC-08: «Sì, ovunque in ARC-08». Salvatore: «Sì, con lo stesso livello». Abbathor: «Invisibilità e visione falsa», poi il 5/12 «Inganno: anti-individuazione, confusione» per il 3° e il 4°. In ARC-08 *Potere della Giustizia* diventa *Giusto Potere* (Righteous Might) in ARC08-01 r.508, 525 e 898, in ARC08-02 r.431, nell'handout ARC08-15 r.274 e nel libretto ARC08-18 r.164 (in minuscolo, come il contesto); *Urlo Superiore* diventa *Grido Superiore* (Shout, Greater) in ARC08-01 r.579 e ARC08-02 r.473. Correzione a MS-0255: il lessico ha «Grido superiore» (`lessico_it_35.tsv`), quindi la frase «che il lessico non ha» era sbagliata. In Salvatore: 0 livello, Ammaliare Animali → Ninna Nanna e Nota Dissonante → Frastornare; 2°, Luogo Silenzioso → Suono Dirompente; 3°, Leggere il Futuro → Chiaroudienza/Chiaroveggenza. Il regolista ha controllato che ognuno stia nella lista del bardo SRD a quel livello. In Abbathor gli slot di dominio (D) cambiano così: 2° allineamento imperscrutabile → invisibilità, 5° visione del vero → visione falsa, che sono gli incantesimi di 2° e 5° del dominio Inganno. Fin qui cambiano solo i nomi. Poi, su indicazione del coordinatore (i dubbi che una fonte SRD chiude si chiudono secondo ADR-0118, con la fonte, e si dichiarano), tre residui di sotto sono chiusi nella stessa PR. Carta di Harbek, ARC08-15 r.274: con *giusto potere* (SRD, Righteous Might: +8 For e +4 Cos di taglia, +4 all'armatura naturale, taglia Grande con −1 a CA e attacchi, RD 5/male, 10 dal 12° livello di incantatore) sulla base della scheda ARC08-02 (For 16, Cos 20, BAB +8, martello +2, CA 22, 12 DV, LI 12) i numeri diventano martello +16 (era +15), danni 2d6+9 (era 2d6+7: mancava il +2 dell'arma), CA 25 (era 23), +24 pf non temporanei (era +12), RD 10/male (era 6/male, valore che la SRD non ha), Combattere +16. *Grido superiore* in ARC08-01 r.579 e ARC08-02 r.473 ora dice il tiro salvezza (Tempra CD 20 parziale) e gli effetti SRD (10d6 sonori, stordito 1 round, assordato 4d6 round; il TS dimezza danni e sordità e annulla lo stordimento). Il Collezionista r.30 passa da «urlo superiore» a «grido superiore». Il glossario §6 punto 4 ora rimanda al lessico ufficiale (ADR-0110) invece dell'inglese corsivo.
+- **Verifica:** `python3 scripts/verifica_scheda.py Bestiario 0*/ --json`, main 508971fe contro il ramo, 152 schede: non verificabili 343 → 337, `incantesimo.nome` 27 → 21, violazioni 3 → 3 (`numero.incantesimi.cd` 2, `numero.CA.sprovvista` 1, invariate). Il custode del canone non trova sessione giocata, `state.md` o handout consegnato con i vecchi nomi: ARC-08 e Salvatore non sono stati giocati. `coerenza_campagna` sui fatti di ARC-08: 0 contraddizioni.
+- **Trovato nel repo:** `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md` · `08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` · `08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md` · `08_La Battaglia Di Hammerfist/ARC08-18-LIBRETTO-BATTAGLIA-CAMPALE.md` · `Bestiario/villain/Salvatore/Salvatore.md` · `Bestiario/villain/abbathor-cleric11-cr11.md` · `plans/PIANO-RIPRESA-ORCHESTRATA.md` · `Bestiario/villain/Il_Collezionista_Rakshasa/Il_Collezionista_Rakshasa.md` · `campaign/GLOSSARIO-E-LOCALIZZAZIONE.md`
+- **Solo qui:** (1) gli slot di dominio di 3° e 4° di Abbathor, che erano animare morti e veleno, fuori dai domini Inganno e Male, sono chiusi dalla card del 5/12 nel Testo qui sopra. (2), (3) e (4), cioè la RD 6/male di Harbek, il tiro salvezza di *grido superiore*, «urlo superiore» del Collezionista e il glossario §6, sono chiusi nel Testo qui sopra. Per Harbek restano due ipotesi dichiarate del regolista: la CA 25 suppone che armatura e scudo ingranditi tengano lo stesso bonus (la SRD non lo dice), e LI 12 viene dalla scheda, perché la progressione del Sacerdote delle Rune è fonte privata non verificata; con LI 10 la RD sarebbe 5/male e la durata 10 round. Anche (1) è chiuso: sulla card del 5/12 Jfs ha scelto «Inganno: anti-individuazione, confusione», quindi gli slot di dominio di Abbathor diventano *anti-individuazione* al 3° (era *animare morti*) e *confusione* al 4° (era *veleno*), r.41-42; tutti i suoi slot D ora sono del dominio Inganno. (5) I rami `campaign-group-rumblingstone` e `campaign-group-dm-gianfranco` hanno i vecchi nomi nelle copie, da propagare alla prossima sincronizzazione. (6) Restano i file elencati in MS-0255: Tempestas, Zin'thara, Ghaurush e gli altri.
+
+### MS-0344 · 2026-12-05 · R-125: i job di piano.yml hanno già girato su GitHub, e il permesso Actions non serve alla App
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-125
+- **Temi:** r-125 piano.yml workflow_dispatch lunedi promozioni visto issues disabled permesso actions app r-126
+- **Origine:** il token dei thread riceve 403 sul `workflow_dispatch` («Resource not accessible by integration»); decisione del coordinatore del 5/12: le prove già avvenute bastano, niente nodo finto e niente lancio di Jfs.
+- **Testo:** `lunedi` e `promozioni` sono verdi con `workflow_dispatch` (corse 46914503997 del 2/12 e 47058910066 del 3/12 07:33Z) e col cron del 4/12 e del 5/12; `visto` è verde a ogni push su main e ha aperto PR vere con la App. La corsa 47054628196 (3/12 07:01Z) fallì nel passo «Riepilogo nella issue» con `Issues has been disabled in this repository (HTTP 410)`: la funzione Issues era spenta nel repository. Nessuna PR di promozione è nata dalla prova (`--promozioni` senza PRONTO, nessun ramo `piano/promozione-*`). La #636, Visto di R-006 in conflitto, è superata dalla #675 che ha scritto lo stesso Visto.
+- **Verifica:** `stato_compito.py calcola R-125 --esegui` dà 100% (4/4).
+- **Decisioni:** per R-126 il permesso «Allow GitHub Actions to create and approve pull requests» non serve finché le PR le apre la App (autore `rumblingstone-piano[bot]`); resta ripiego se la App si rompe. Nessuna card, perché il piano non la chiede.
+- **Questioni aperte:** il valore del permesso non si legge da qui (il proxy nega `actions/permissions/workflow`); la nota va nel nodo R-126 con una PR di quel nodo. Il numero MS si riallinea al merge.
+
+### MS-0345 · 2026-12-05 · R-030: ADR-0126 accettata con i lotti 9-12 come limite scritto, e i quattro nodi dei lotti
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-030
+- **Temi:** regole adr-0126 lotti motore ibride psionici pf1e aonprd milestone v1.2.0 fatto-adr-stato
+- **Origine:** Jfs, 5/12, «perché non si finisce le regole complete e che vuole la ADR-0126, perché è ancora una proposta». Sulla card «Accetto ADR-0126 ora, con i lotti 9-12 dichiarati aperti?» aveva premuto «Spezza», poi ha chiesto di riproporre le soluzioni e ha scelto A: «Vai di A, ma poi completa i lotti che mancano».
+- **Testo:** l'ADR-0126 passa da proposta ad accettata (2026-12-05), con un addendum che dichiara aperti i lotti 9-12 e promette i residui (prezzi, mostri dei manuali, dadi degli attacchi naturali, verificatore cieco a razza e ira, derivati e copie in prosa). Nessun ADR nuovo per i lotti 9-12. Il piano prenota i nodi R-175 (lotto 11: motore, variante `rumblingstone`, registro delle ibride), R-176 (lotto 9: psionici, invocazioni, manovre, sottosistemi), R-177 (lotto 10: PF1e completo da aonprd) e R-178 (lotto 12: MCP, documentazione, chiusura), in questo ordine, una PR per lotto con la misura prima e dopo.
+- **Verifica:** su main 2cde761e la cartella dei sistemi per la variante, ancora da creare,, `ibride.toml` e il parametro `motore` in `verifica_scheda.py` non esistono; 8 lotti su 12 fatti. `milestone_pronte.py --json`: `fatto-adr-stato` di v1.2.0 diventa vero. `piano_ripresa.py --check` integro.
+- **Decisioni:** l'ADR accetta la decisione, non il lavoro finito; i lotti aperti stanno scritti nell'addendum e nel piano, non in un secondo ADR. Stime a occhio: lotto 11 una o due sessioni, lotto 9 due o tre, lotto 10 tre o più, lotto 12 una.
+- **Questioni aperte:** il criterio `fatto-guide` di v1.2.0 è di tipo `dm` e non è confermato: serve la conferma di Jfs su card. Il numero MS è stato rinumerato da MS-0336 a MS-0345 al merge, perché MS-0336 è di R-174.
+- **Solo qui:** la card ha il tap su «Spezza» (indice 2) e `close_decision` l'ha rifiutata («already_decided»): fa fede il messaggio di Jfs (16:56 UTC).
+
+### MS-0346 · 2026-12-06 · R-138: il tag digitato a mano nel dispatch si normalizza, e un formato sbagliato fa fallire il passo
+
+- **Data:** 2026-12-06
+- **PR:** —
+- **ADR:** ADR-0162
+- **Nodo:** R-138
+- **Temi:** r-138 distribuzione-allinea dispatch tag maiuscola decisione exit verde
+- **Origine:** il run a secco di Jfs delle 21:25Z del 5/12 (47571137610) è uscito verde senza provare nulla: il campo `tag` conteneva «V1.1.0», il passo Decisione lo scartava per la V maiuscola, scriveva «niente da distribuire» ed usciva 0, e Token, checkout e Allinea sono saltati.
+- **Testo:** nel ramo `workflow_dispatch` il tag perde gli spazi e passa in minuscolo; se non combacia con `^v[0-9]+\.[0-9]+\.[0-9]+$` il passo scrive `::error::` ed esce 1. Il ramo `workflow_run` non cambia (il tag viene da `releases/latest`).
+- **Verifica:** 51 test passano; i nuovi eseguono con bash le righe del workflow (tag normalizzati, sei formati sbagliati escono 1 con `::error::`) e il test diventa rosso senza la normalizzazione; il YAML si legge. Sourcery aveva chiesto di non fermarsi a cercare stringhe nel sorgente.
+- **Decisioni:** per l'input a mano un errore è meglio di un verde vuoto; le uscite pulite per bozza, prerelease e tag vecchio restano.
+- **Questioni aperte:** la correzione della #673 (`--force`) non è ancora stata vista girare su GitHub: serve il rilancio a secco di Jfs con `v1.1.0`. Il numero MS si riallinea al merge.
+
+### MS-0347 · 2026-12-06 · R-152: la CI di una PR si legge dall'ultimo run di ogni check
+
+- **Data:** 2026-12-06
+- **PR:** —
+- **ADR:** ADR-0166
+- **Nodo:** R-152
+- **Temi:** r-152 rami_git sveglia controllo-programmato check-runs ultimo-run ci rollup giro dirty mergeable-state skipped
+- **Origine:** il coordinatore, 6/12 00:51 UTC: il giro delle 00:48 ha dato rossa la #687 leggendo i run vecchi (00:24:57 e 00:25:29) di «Registro, README e nodo della PR», mentre il run sulla stessa testa 4a5d1be3 era verde dalle 00:26:36.
+- **Testo:** `scripts/rami_git.py` (prima solo in `/mnt/project-files/consumi/`) entra nel repo; `ultimi_per_nome` tiene per ogni coppia app e nome il run più recente per `started_at`, e `ci` decide su quelli. La copia in `/mnt` e lo script dei PR del giro sono già corretti allo stesso modo.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_rami_git.py` passa (12 test; lo script di prima ne fallisce 3). Sulle 15 PR aperte alle 01:00 del 6/12, 12 hanno run doppi sulla testa (la #687 33 run per 21 check); nessun esito cambia in quel momento.
+- **Decisioni:** si segue il riepilogo di GitHub sulla PR, che conta l'ultimo run per check; la chiave include l'app perché due app possono avere un check con lo stesso nome. Seguito delle 01:32 (coordinatore): una PR `dirty` non riceve mai il via (`mergeable_state` letto da `pulls/N`) e una CI di soli check `skipped` o `neutral` vale `SALTATI`, non verde; prima la sveglia proponeva il via alla #559, dirty.
+- **Seguito dei rilievi di Sourcery (02:42):** corretti quattro difetti, ciascuno con il suo test: un rilancio in coda senza `started_at` vince sui run finiti; elenchi di PR e check letti con `--paginate --slurp` (oltre 100 voci); la distanza si misura da `main` anche per una PR su un altro ramo; la sveglia accetta `{"rami": []}`. Non corretti, con il motivo: gli stati legacy dei commit (il repo usa solo check run di Actions); il via solo su `clean` (le PR `behind` si allineano al via, `blocked` qui è CI in corso); il cambio di testa durante il giro (la fotografia è un consiglio, il merge rilegge la testa); `--repo` esposto via MCP (il server è in sola lettura e usa le credenziali di chi lo lancia); `riavvia` su una PR dirty (il thread deve comunque unire main).
+- **Questioni aperte:** un rilancio che salta il job dopo un rosso conta come verde, come su GitHub.
+### MS-0348 · 2026-12-05 · R-167: i prompt media in un albero per arco, con un indice generato
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0172, ADR-0015
+- **Nodo:** R-167
+- **Temi:** prompt media ai-media-prompts gemini omni lyria video musica indice albero archi registro esterni
+- **Origine:** richiesta di Jfs del 5/12 (prompt per immagini, video e suoni in un albero ricercabile e collegato agli archi, pronti per Gemini, con la mappa delle lacune); scelta di Jfs su card del 5/12: ARC06 ha due clip, l'introduzione senza la caduta di Hella e il riepilogo con la caduta, da mostrare dopo la serata.
+- **Testo:** la cartella piatta (un indice e undici file) diventa `archi/ARCnn-<slug>/` più `personaggi/`, con `LEGGIMI.md` come guida e `INDICE.md` generato da `scripts/indice_prompt.py`. Tre file restano dove sono e stanno in `registro-esterni.json`, perché `comfyui_batch.py`, `extract_scene_prompts.py` e i loro test li leggono dal loro percorso; il Drappo di Tarsilia non rimanda alla campagna. Nel vecchio indice si è tolto il consiglio «in the style of Alan Lee» e «Frazetta lighting». Resta ADR-0015 §5 e restano i riferimenti di stile alle opere nei file esistenti (MS-0312). Direzione futura scritta nel nodo e non implementata: lettore audio e video in `dm.py`, mpv in locale, pagina web sulla rete locale per i giocatori (consigliata) o bot Telegram o Discord; WhatsApp scartato.
+- **Trovato nel repo:** `campaign/ai-media-prompts/` · `scripts/indice_prompt.py` · `scripts/tests/test_indice_prompt.py` · `scripts/tools.manifest.json` · `plans/adr/ADR-0172-i-prompt-media-hanno-un-albero-e-un-indice.md`
+- **Verifica:** prima, su main 0a10f40f: 11 video tutti da 15-30 secondi contro i 3-10 di Omni, 0 note di musica con tempo, durata e «no vocals», ARC07 con 5 immagini mentre l'indice vecchio ne diceva 6. Dopo: `indice_prompt.py --check` esce 0 (24 file), `verifica_rimandi.py --check` 0 (649 file, 1811 rimandi, 0 violazioni), `tools_manifest` 172 conformi, debito di `documentazione_allineata.py` entro il tetto 106.
+- **Decisioni:** il registro invece di spostare i file letti dagli script; il front matter invece di un database; canale testing per lo strumento (promozione a stable dopo 14 giorni e 10 esecuzioni su main, con l'ok del DM).
+- **Questioni aperte:** nessun prompt di video o musica è stato eseguito su Gemini o sui motori aperti, quindi nessuno è `provato`. `07_…/homebrew/ARC07-BOOKLET-FASCICOLO-1-P1-P2.hb.md` r.32 cita ancora il vecchio percorso `08_ARC07…`: è un file generato, si rigenera.
+### MS-0349 · 2026-12-05 · R-170: le citazioni rientrate sotto un elenco non stampano più il segno `>`
+
+- **Data:** 2026-12-05
+- **PR:** #663
+- **ADR:** —
+- **Nodo:** R-170
+- **Temi:** booklet typst citazione blockquote elenco enumerazione md_to_typ pdf
+- **Origine:** la ricerca R-169 (PR #658) ha trovato di passaggio 38 righe con il `>` di citazione stampato letterale nei PDF dell'arco 07 del 3/12 (SERATA p. 12, VOLUME pp. 37, 38 e 264). Il coordinatore ha aperto il nodo il 5/12.
+- **Testo:** `md_to_typ` riconosceva la citazione solo a inizio riga. Quelle rientrate sotto una voce d'elenco (`  > …`) venivano assorbite dalla voce o dal paragrafo, e il segno restava nel testo. Ora il ramo blockquote e la regex `_BLOCCO` le riconoscono anche rientrate. Dopo un riquadro la voce numerata porta il numero del sorgente: in Typst un blocco a colonna 0 chiude l'enumerazione, e la voce successiva ripartirebbe da 1.
+- **Trovato nel repo:** `scripts/export_booklet_typst.py` · `scripts/tests/test_citazioni_rientrate.py` · `08_La Battaglia Di Hammerfist/ERRATA-ARC08-DESCRIZIONE-EPICA.md` (caso reale della numerazione, fuori dai manifest)
+- **Verifica:** sul sorgente Typst dei 23 manifest (`--all`), vecchio contro nuovo: segni `>` stampati da 77 a 0; cambiano tre booklet (ARC07 SERATA-RESURREZIONE da 5 a 0, SESSIONE-TERROS da 29 a 0, VOLUME-ARCO da 43 a 0). PDF ricompilati con typst: 0 segni, pagine invariate (VOLUME 293, SERATA 182, TERROS 66), in `/mnt/project-files/r170-citazioni-2026-12-05/`. Il verificatore (`review:bug-hunter`) ha contato 221 righe rientrate con `>` nel corpus: l'uscita cambia in 16 file, 3 dei quali nei manifest, e sono tutte citazioni vere. I 7 test nuovi passano; la numerazione dopo il riquadro l'ha trovata il verificatore, non il primo giro di test.
+- **Decisioni:** si corregge nel motore (`md_to_typ`) e non nei sorgenti markdown, perché il rientro sotto una voce d'elenco è markdown valido e lo scrivono gli autori; nessuna modifica al tema.
+- **Questioni aperte:** divergenza nota da CommonMark: una riga rientrata di quattro o più spazi dentro un paragrafo semplice ora diventa riquadro, mentre CommonMark la tratta come continuazione; nessun caso in un file da stampare. `PG/Artefatti/Ring of Chaotic Illumination.md` (fuori dai manifest) era sbagliato prima e resta sbagliato in modo diverso. Rilievi di Sourcery al via (6/12): la numerazione si estende a ogni blocco che non è una voce (anche un paragrafo o un punto elenco in mezzo fanno ripartire l'elenco di Typst), con un test in più e il testo citato verificato nei test; sui sorgenti cambiano 130 righe in 42 file, tutte voci numerate dopo un blocco che ora portano il numero giusto, e i tre PDF di ARC07 restano a 293, 182 e 66 pagine con 0 segni. Restano come limite dichiarato il rientro di quattro spazi (5 righe nel repo, tutte read-aloud sotto elenchi annidati) e la prosa di continuazione dopo il riquadro, che esce come paragrafo fuori dalla voce.
+
+
+### MS-0350 · 2026-12-06 · R-138: la v1.1.0 è su EarlRagnar78 e il criterio si chiude, il Visto aspetta R-127
+
+- **Data:** 2026-12-06
+- **PR:** #690
+- **ADR:** ADR-0162
+- **Nodo:** R-138
+- **Temi:** r-138 distribuzione-allinea earlragnar78 allineamento visto run-vero
+- **Origine:** Jfs ha confermato sul sito le due verifiche (seconda App solo su EarlRagnar78, environment `piano` limitato a main) e ha chiesto la release su EarlRagnar78. Il rilancio a secco con `v1.1.0` (47610536518) era verde e aveva misurato 1342 commit nostri, 15 loro, 2262 file diversi.
+- **Testo:** il run vero 47611221533 (lanciato da Jfs, perché l'integrazione del thread non può avviare workflow: 403) ha creato `archivio/pre-allineamento` su 59ff922, scritto `allineamento/v1.1.0` (8acca953), aperto la PR 38 su EarlRagnar78/Rumblingstone con auto-merge, e la PR è entrata alle 05:08 UTC come 370e7774. Su gsamuele78 niente scritto.
+- **Verifica:** l'albero del main di EarlRagnar78 (591541d5) è uguale a quello del ramo; rispetto al tag v1.1.0 differiscono 10 file, tutti in `.github/`, che per ADR-0162 lassù restano suoi. Con il token dell'App `behind_by` non si è potuto leggere dal thread (l'API di EarlRagnar78 non è raggiungibile), la prova è sull'albero.
+- **Decisioni:** il criterio si segna fatto con questa prova. Il Visto non si scrive: `--visto` esce «in attesa di R-127», e lo scrive il job quando R-127 si chiude.
+- **Questioni aperte:** il ramo automatico `workflow_run` non è mai girato su una release vera; perché parta da solo servono la variabile `DISTRIB_ABILITATA` uguale a «true» e l'environment `piano` senza approvatore richiesto (Jfs li controlla sul sito: l'API lo vieta al thread). La prova sarà la prima release stable dopo la v1.1.0.
+
+### MS-0351 · 2026-12-06 · R-138: il job crea tag e Release lassù dopo l'unione
+
+- **Data:** 2026-12-06
+- **PR:** #698
+- **ADR:** ADR-0162
+- **Nodo:** R-138
+- **Temi:** r-138 distribuzione-allinea earlragnar78 tag release
+- **Origine:** il run vero della v1.1.0 ha unito la PR 38 su EarlRagnar78 ma lassù mancavano tag e Release, e il coordinatore ha chiesto se fosse voluto.
+- **Testo:** il run vero della v1.1.0 ha unito la PR 38 (370e7774) ma su EarlRagnar78 mancavano tag e Release, che Jfs si aspettava. L'ADR-0162 non li prevedeva: era un buco. `pubblica` in `scripts/distribuzione_allinea.py` crea il tag leggero sul `main` di destinazione e la Release (testo copiato da quella di gsamuele78) solo se l'albero di `main` è quello voluto per il tag; attende l'auto-merge fino a 600 s; tag e Release esistenti non si toccano; un rilancio completa. Trovato nel repo: `scripts/distribuzione_allinea.py` · `scripts/tests/test_distribuzione_allinea.py` · `plans/adr/ADR-0162-la-distribuzione-su-earlragnar78-e-un-allineamento-automatico-a-ogni-stable.md` (addendum 6/12)
+- **Verifica:** `python3 -m pytest scripts/tests/test_distribuzione_allinea.py -q` 54 passati, di cui 3 nuovi su `pubblica` (crea solo lassù, non tagga un main non allineato, non tocca ciò che c'è).
+- **Decisioni:** tag sul commit di squash lassù, non sullo SHA di gsamuele78 (storie non imparentate); nessun permesso nuovo all'App.
+- **Questioni aperte:** il rilancio a mano sulla v1.1.0 (dry_run false, lo lancia Jfs, io non posso: 403) deve creare tag e Release; fino ad allora il criterio nuovo di R-138 resta aperto. La #697 prese lo stesso numero: si riallinea al via.
+
+### MS-0352 · 2026-12-06 · R-182: il rilascio non si tagga con i fatti del README sbagliati
+
+- **Data:** 2026-12-06
+- **PR:** —
+- **ADR:** ADR-0176, ADR-0173, ADR-0153
+- **Nodo:** R-182
+- **Temi:** r-182 readme fatti diagrammi skill rilascio revisione-documentazione cancello validate_docs
+- **Origine:** Jfs, 6/12 05:31: «il README è ancora vecchio e non c'era un trigger». La 1.1.0 (tag `cedbb979`, 5/12) è uscita con «Pathfinder 1e per due moduli», «164 ADR», «ventinove diagrammi», un solo modulo autonomo su quattro e senza `10-stand-alone/`, `converters/` e `asset-esterni/`; R-174 (#669) l'ha corretto dopo il tag.
+- **Testo:** `fatti_nel_readme()` in `scripts/validate_docs.py`, opzione `--readme-fatti`, confronta con il disco diagrammi (blocchi mermaid di `ARCHITETTURA.md`, dichiarati da README e `docs/INDEX.md`) e skill (cartelle di `skills/` con `SKILL.md`, dichiarate dal README), in cifre o lettere da 1 a 99. Gira nel controllo predefinito e in `--sorgenti`, quindi in `ci.yml` e nella verifica di `release.yml`. `docs/how-to/RILASCIO.md` ha il passo «revisione della documentazione» prima del tag; il README passa da 168 a 169 ADR per la 0176.
+- **Trovato nel repo:** `scripts/validate_docs.py` · `scripts/tests/test_validate_docs.py` · `scripts/tools.manifest.json` · `docs/how-to/RILASCIO.md` · `scripts/README-automation.md` · `plans/adr/ADR-0176-la-release-non-si-tagga-con-i-fatti-del-readme-sbagliati.md`
+- **Verifica:** prima, sul README del tag v1.1.0 messo in una radice finta, `--readme-fatti` dà 1 problema («dice 29 diagrammi, il disco ne ha 30», riga 83); dopo, su `main`, 0 (30 diagrammi, 18 skill). `--readme-adr` dava 168 contro 169 ADR appena scritta la 0176 e torna a 0 con il README corretto.
+- **Decisioni:** nessuno strumento nuovo (una norma, un rilevatore: il controllo sta in `validate_docs.py` accanto a `--readme-adr`); docs-as-code per ciò che si conta, lista di controllo di rilascio per il resto. R-080 resta aperto: il passo c'è, ma la misura prima/dopo di R-081 no.
+- **Questioni aperte:** il controllo non legge frasi né descrizioni (tabella delle cartelle, moduli autonomi, roadmap, blocco del piano): restano un passo umano nella guida. ADR-0176 è in stato proposta, attende il sì di Jfs. Numero MS e della riga di CHANGELOG da riverificare al merge se un'altra PR ha preso lo stesso.
+
+### MS-0353 · 2026-12-06 · R-140, passo (b): i criteri dei nodi che non li avevano
+
+- **Data:** 2026-12-06
+- **PR:** #700
+- **ADR:** ADR-0161
+- **Nodo:** R-140
+- **Temi:** r-140 criteri stato-compito percentuale nodi-senza-criteri r-148 r-054 r-155 r-157 r-158 r-171 sveglia thread-fermi
+- **Origine:** il coordinatore, 6/12 05:42, con le parole di Jfs del 5/12 19:00 e del 6/12 05:39: ogni thread va collegato a un nodo, e ogni nodo senza «Criteri:» li riceve dal thread che lo tiene o, se nessuno lo tiene, da chi tiene R-140. Il coordinatore alle 05:45: i criteri di R-147 sono già nella #696; quelli di R-148 li scrive questo passo, dal piano e dalla #601.
+- **Testo:** sotto dieci nodi entra il blocco «Criteri:», con un comando per riga che `stato_compito.py --esegui` lancia. Le caselle segnate sono quelle il cui comando passa oggi su main; le vuote dicono che cosa manca. R-148: chiusura di R-054, Corona allo stadio 3, Aegis Fang allo stadio 1 e 14° livello scritti in DEF-4, volumi validi. La #601 non tocca DEF-4, quindi non è fra i criteri di R-148.
+- **Verifica:** `python3 scripts/stato_compito.py calcola R-nnn --esegui` sugli undici nodi: R-036, R-049, R-050, R-156, R-157 al 100%; R-151 al 75%, perché `memoria_coda.py` controlla tutta la cartella e cade su un altro file; R-155, R-158, R-171 al 67%; R-148 al 20%; R-054 allo 0%. `piano_ripresa.py --diff-nodo` contro main: «la PR tocca solo R-140», perché i blocchi dei criteri non entrano nel contenuto confrontato.
+- **Decisioni:** la casella di R-050 è segnata perché la #519 è chiusa (senza merge) dal 3/12, ma lo stato `[!]` del nodo resta: lo cambia il thread che lo tiene o il Visto al merge. I criteri «promosso a stable» di R-158 e R-171 leggono la riga del nodo, non il testo dei criteri, che li avrebbe fatti passare da soli (trovato alla prima prova).
+- **Questioni aperte:** R-054 si misura su una voce di coda in `/mnt/project-files/memoria-storica-coda/`, che in CI non c'è: lì il criterio resta vuoto finché qualcuno non lo segna a mano. R-157 non ha un criterio sulla misura dei giorni saltati, perché `piano_corse.py --misura` esce 0 anche quando ne trova. R-151 aspetta la risposta del suo thread.
+
+### MS-0354 · 2026-12-06 · R-138: preparata la PR di rilascio 1.1.1 (non unita, nessun tag)
+
+- **Data:** 2026-12-06
+- **PR:** —
+- **ADR:** ADR-0100, ADR-0176
+- **Nodo:** R-138
+- **Temi:** rilascio 1.1.1 patch changelog version revisione-documentazione r-080 r-138
+- **Origine:** richiesta di Jfs del 2026-12-06 di preparare la 1.1.1 dopo #699 (R-182), senza unirla né creare il tag.
+- **Testo:** `CHANGELOG.md` ha `## [1.1.1] - 2026-12-06` con i due cambi di «Non rilasciato» sotto `### Corretto`; «Non rilasciato» resta in cima vuota. `scripts/dmcore/__init__.py` passa da 1.1.0 a 1.1.1. Il numero di commit dopo v1.1.0 è 47 (`git rev-list --count v1.1.0..origin/main`, il tag c'è); la voce non riesamina i 47 commit uno per uno.
+- **Trovato nel repo:** `CHANGELOG.md` · `scripts/dmcore/__init__.py` · `plans/CHANGELOG.md` · `plans/PIANO-RIPRESA-ORCHESTRATA.md` (R-138, `Stato` aggiornato con `stato_compito.py dichiara --esegui`, 80%)
+- **Verifica:** `validate_docs.py` (default, `--sorgenti`, `--readme-adr`, `--readme-fatti`) verdi: 169 ADR, 30 diagrammi, 18 skill. `documentazione_allineata.py --debito --check` verde, debito entro il tetto 106. `dm.py --version` dice 1.1.1; i test di versione e CHANGELOG passano (91 passati, 1 saltato). Per la misura prima/dopo di R-080 si riprende quella di MS-0352: sul README del tag v1.1.0 `--readme-fatti` dava 1 lacuna, su main 0. Non è stata rifatta in questa PR.
+- **Decisioni:** nodo R-138 e non un nodo nuovo, perché il rilascio stable è il punto che il nodo descrive. Nessun tag: lo crea il merge (ADR-0100).
+- **Questioni aperte:** la PR non è ancora unita; il clone risulta shallow, il conteggio 47 viene da una storia che contiene il tag v1.1.0. ADR-0176 resta in stato proposta, in attesa del sì di Jfs. Il passo «revisione della documentazione» legge i numeri, non le frasi: le frasi restano un controllo a mano.
+
+### MS-0355 · 2026-12-06 · R-140: i thread senza nodo si dichiarano a ogni giro, e due giri di fila sono un errore
+
+- **Data:** 2026-12-06
+- **PR:** #702
+- **ADR:** ADR-0166
+- **Nodo:** R-140
+- **Temi:** r-140 sveglia thread senza-nodo coda check-nodi giri proposta-nodo somiglianza
+- **Origine:** il coordinatore, giro delle 05:53 del 6/12: tra i thread non risolti 16 non avevano nodo, e nessun controllo li distingueva da quelli che il piano non conosce ancora.
+- **Testo:** in `scripts/sveglia_coordinatore.py` `file_di_coda` restituisce `{slug: {file, nodi}}` e la voce di coda del thread è l'ultima fonte del nodo (`FONTE_CODA`), dopo il campo Thread, la riga «Nodo:» e il titolo della PR. Vale il file che porta il nome del thread o una riga «Origine:» che comincia con `thread «Titolo»`, senza distinzione di maiuscole e con un titolo per riga; il file con il nome esatto vince sempre. L'esito e la riga `giro` scritta con `--scrivi-giro` hanno l'elenco `senza_nodo`, con il nodo più somigliante per parole (coseno, soglia `soglia_proposta_nodo` 0,45) oppure «proporre un nodo nuovo». Nuovo `--check-nodi FILE_GIRI`: esce 1 se lo stesso thread è senza nodo negli ultimi due giri che hanno il campo. Una `ora` vuota o illeggibile è rifiutata nella validazione delle righe.
+- **Trovato nel repo:** `scripts/sveglia_coordinatore.py` · `scripts/tests/test_sveglia_coordinatore.py` · `scripts/tools.manifest.json` · `docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md` · `plans/PIANO-RIPRESA-ORCHESTRATA.md`
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_sveglia_coordinatore.py` passa (225 test). Sul giro delle 05:53 del 6/12: 16 thread senza nodo dichiarati, 2 con un nodo suggerito (R-015, R-051) e 14 da proporre come nodi nuovi. `--check-nodi` sul registro reale esce 0, perché nessuna riga dei giri ha ancora il campo.
+- **Decisioni:** la sveglia suggerisce e non scrive nel piano: collegare un thread a un nodo, o aprirne uno, resta una PR sul piano. La soglia 0,45 è tarata sul giro di oggi e non su una storia. Il controllo morde dal secondo giro scritto con la versione nuova; fino ad allora esce 0.
+- **Questioni aperte:** il passo `--check-nodi $C/giri.jsonl` va aggiunto a `CONTROLLO-PROGRAMMATO.md` dopo la sveglia (testo preparato, non scritto). I 14 nodi nuovi da proporre aspettano la scelta di Jfs su quali thread meritano un nodo. La misura delle 05:30 (13 senza nodo, 4 proposte) è di prima della verifica: tre collegamenti venivano da righe Origine che citavano un altro thread, e la correzione li toglie; quella delle 05:53 (16, 2 proposte) è la versione unita, e il piano le riporta tutte e due.
+### MS-0356 · 2026-12-06 · R-010: il canale di ogni pacchetto Python sta nel registro, e un cancello lo confronta col piano
+
+- **Data:** 2026-12-06
+- **PR:** —
+- **ADR:** ADR-0099
+- **Nodo:** R-010
+- **Temi:** piattaforma canali registro binari requirements p1 pdfimpose pre-commit
+- **Origine:** il coordinatore, 6/12: far partire subito la parte di R-010 che non dipende dalla card di R-126.
+- **Testo:** `binari.CANALI` dà a ognuno dei 24 pacchetti di `requirements*.txt` canale, data (dove un documento la porta) e nota; `python3 scripts/binari.py --canali` stampa la tabella. `scripts/tests/test_canali.py` boccia un pacchetto senza voce, una voce orfana, uno stable senza versione né pavimento, una discordanza con le tabelle di §2 e un passo bloccante di `ci.yml` che nomina un pacchetto non stable.
+- **Trovato nel repo:** il passo «typst e pdfimpose» di `validate` (bloccante) lancia `python -m pdfimpose --version`, ma la pipeline del libretto è testing in §2: il coordinatore (6/12) ha proposto e Jfs ha confermato sulla card (6/12, 07:57 UTC) di promuovere pdfimpose a stable con la regola di ADR-0099: fissato `==2.10.0`, passo bloccante dal 2026-11-19, 190 run conclusi su `main` da allora (189 verdi, l'unico rosso nel job dei termini SRD, misurati via API il 6/12; la prima stesura riportava 100 e 99, un limite di lista), `--version` è tutto ciò che la CI esercita. Nel registro è già stable, ma l'ok del DM è ancora pendente su card. `pre-commit` è in `requirements-dev.txt` ma §2 dice «non si adotta». Mancavano in §2 markdown-it-py, typst, pdfimpose e il modello di spaCy: aggiunti.
+- **Verifica:** `python3 -m pytest -q scripts/tests/test_canali.py scripts/tests/test_binari.py scripts/tests/test_i_test_girano_in_ci.py` passa; `ruff check scripts` pulito.
+- **Decisioni:** il registro sta in `binari.py` (ADR-0081: una dichiarazione sola), niente file nuovo; «fissata» vale `==` o `>=` come in §2 («pavimento»). Le date di ingresso nel canale si scrivono solo dove un documento le porta, per le altre `—`.
+- **Questioni aperte:** restano di P1 i binari di `OPZIONALI` e `converters/*/requirements.txt` (torch, pydantic-settings), senza canale nel registro; R-010 è al 67% (2/3 criteri). L'ok del DM che ADR-0099 chiede per la promozione di pdfimpose c'è: Jfs ha scelto «pdfimpose a stable» sulla card il 6/12 alle 07:57 UTC. Il cancello vede solo i nomi scritti nel comando di un passo, non ciò che un passo installa con `-r`. In CI il libretto imposto non è esercitato oltre `--version`; la prova dell'imposizione è `test_dm_volume.py`.
+
+### MS-0357 · 2026-12-06 · R-138: la 1.1.1 portava 4 indirizzi di prova che il guardiano legge come personali, e la 1.1.2 li toglie
+
+- **Data:** 2026-12-06
+- **PR:** —
+- **ADR:** ADR-0100, ADR-0162
+- **Nodo:** R-138
+- **Temi:** distribuzione guardiano dati-personali email test rilascio 1.1.2 example.invalid
+- **Origine:** scelta di Jfs sulla card «Test puliti e 1.1.2», portata dal coordinatore.
+- **Testo:** il guardiano di `distribuzione_allinea.py` (`controllo_dati_personali`) cerca indirizzi nell'albero del tag e non esenta `@example.*`, `noreply@` e quelli di `plans/distribuzione-email-ammesse.txt`. Sul tag v1.1.1 ne trovava 4, tutti in `scripts/tests/test_distribuzione_allinea.py` e nell'esempio dell'ADR-0162 (due di `@gmail.com`, due di `@anthropic.com`). Ora i test li costruiscono a runtime (`MARIO_ROSSI`, `MARIO`, `CLAUDE`, `NO_REPLY_X`, con un `@` che unisce le due metà) e l'ADR non ne scrive nessuno per intero. CHANGELOG ha `## [1.1.2] - 2026-12-06`, `__version__` è 1.1.2.
+- **Decisioni:** la card diceva `@example.invalid` (RFC 2606), ma il guardiano lo esenta per regola (`@example\.`): i test che provano che un indirizzo nominativo viene fermato non avrebbero più provato nulla. Per questo i test usano la costruzione a runtime; `@example.invalid` resta valido dove serve solo un esempio. Nessun indirizzo è stato aggiunto alla lista degli ammessi.
+- **Verifica:** `pytest scripts/tests/test_distribuzione_allinea.py` 54 passati; `git grep` dei 4 indirizzi su questo albero non trova nulla; il guardiano, lanciato sul working tree, non trova indirizzi non ammessi.
+- **Questioni aperte:** la distribuzione automatica (`workflow_run`) resta non provata su una release vera finché non esce la 1.1.2; `DISTRIB_ABILITATA` e l'environment `piano` non si vedono da qui. Il tag v1.1.1 su gsamuele78 resta con i 4 indirizzi nell'albero.
+

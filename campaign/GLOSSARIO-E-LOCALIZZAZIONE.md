@@ -112,9 +112,12 @@ Oltre alle voci marcate DNT sopra, **non si traducono mai**:
 1. **Nomi di divinità**: Moradin, Abbathor, Lathander, Mask, Shar, Tiamat.
 2. **Nomi propri di persona** senza componente descrittiva.
 3. **Toponimi canonici dei Forgotten Realms.**
-4. **Nomi di incantesimi 3.5**, che restano in inglese corsivo anche nel testo
-   italiano: *black tentacles*, *dispel magic*, *righteous might*. È già la
-   prassi del repo e va mantenuta.
+4. **Nomi di incantesimi 3.5**: non stanno più in questa lista. Si scrivono
+   in corsivo col nome ufficiale italiano della tabella `scripts/lessico_it_35.tsv` (ADR-0110), per esempio
+   *tentacoli neri di Evard*, *dissolvi magie*, *giusto potere*. Il nome inglese resta
+   solo fra parentesi, dove serve a ritrovare la regola. Fino al 2026-11 qui
+   valeva l'inglese corsivo; l'hanno superato ADR-0110 e la scelta di Jfs del 27/11
+   (MS-0255, MS-0338).
 5. **Sigle di sistema** nei file tecnici: CR, HD, DR, SR. *(Nel testo da tavolo
    valgono invece gli equivalenti italiani — vedi §1.)*
 

@@ -43,6 +43,7 @@ Solo stdlib.
 """
 from __future__ import annotations
 
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -488,12 +489,90 @@ def stato() -> list[tuple[Binario, str | None]]:
     return [(b, trova(b)) for b in TUTTI]
 
 
+#: Il canale di ogni pacchetto dei `requirements*.txt` (ADR-0099, P1 di
+#: PIANO-PIATTAFORMA-DI-SVILUPPO). La chiave e' il nome normalizzato (minuscolo,
+#: `_` come `-`); il valore e' `(canale, dal, nota)`. `dal` e' la data di
+#: ingresso nel canale quando il piano la documenta, altrimenti `None`: non si
+#: inventa una data che nessun documento porta. La tabella di §2 del piano
+#: ripete questi canali e `test_canali.py` boccia la discordanza.
+CANALI = {
+    "pyyaml": ("stable", None, "stato di campagna e skill"),
+    "pillow": ("stable", None, "immagini dei booklet"),
+    "tiktoken": ("stable", None, "conteggio dei token delle skill"),
+    "markdown-it-py": ("stable", None, "lettura del markdown nei validatori (ADR-0037)"),
+    "typst": ("stable", None, "edizione da stampa, fissata (ADR-0116)"),
+    "pdfimpose": ("stable", "2026-12-06", "libretto imposto, ==2.10.0, passo bloccante di validate dal 2026-11-19 (ADR-0116)"),
+    "pytest": ("stable", None, "corridore dei test"),
+    "pre-commit": ("unstable", None, "§2: «non si adotta» (A4: hook senza dipendenze); e' ancora in requirements-dev"),
+    "pip-audit": ("testing", "2026-09-24", "non bloccante, non e' mai salito"),
+    "pymupdf": ("stable", None, "misura dei PDF stampati"),
+    "tcod": ("stable", None, "collaudo delle mappe"),
+    "numpy": ("stable", None, "collaudo delle mappe"),
+    "scipy": ("stable", None, "collaudo delle mappe"),
+    "scikit-learn": ("testing", "2026-11-27", "metriche dei classificatori (ADR-0154)"),
+    "shapely": ("stable", "2026-12-03", "piante delle citta' (ADR-0102, #550)"),
+    "fonttools": ("stable", None, "font delle mappe"),
+    "scikit-image": ("stable", None, "resa delle mappe"),
+    "ruff": ("stable", "2026-11-08", "P3"),
+    "pytest-xdist": ("stable", "2026-11-25", "P4, D8"),
+    "bpy": ("testing", None, "requirements-completo.txt, fuori CI (ADR-0084)"),
+    "torch": ("testing", None, "requirements-completo.txt, fuori CI (ADR-0084); `convertitori` installa torch da converters/, ancora fuori dal registro"),
+    "piq": ("testing", None, "requirements-completo.txt, fuori CI (ADR-0084)"),
+    "spacy": ("unstable", None, "misura_sintassi, PR #264 e #270"),
+    "it-core-news-md": ("unstable", None, "modello di spaCy"),
+}
+
+CANALI_VALIDI = ("unstable", "testing", "stable")
+
+
+def _norma(nome: str) -> str:
+    return re.sub(r"[-_.]+", "-", nome).lower()
+
+
+def requisiti(radice: Path | None = None) -> dict[str, str]:
+    """Pacchetto normalizzato -> `esatta` (`==` o URL), `pavimento` (`>=`) o `libera`,
+    letto da `requirements*.txt`. Le righe `-r`, le opzioni e i commenti non contano."""
+    radice = radice or Path(__file__).resolve().parent.parent
+    out: dict[str, str] = {}
+    for f in sorted(radice.glob("requirements*.txt")):
+        for riga in f.read_text(encoding="utf-8").splitlines():
+            riga = riga.split("#", 1)[0].strip()
+            if not riga or riga.startswith("-"):
+                continue
+            m = re.match(r"([A-Za-z][A-Za-z0-9_.-]*)(\[[^\]]*\])?\s*([^;]*)", riga)
+            if not m or riga.startswith(("http:", "https:")):
+                continue
+            spec = m.group(3)
+            classe = ("esatta" if re.search(r"==|@", spec) else
+                      "pavimento" if re.search(r">=|~=", spec) else "libera")
+            nome = _norma(m.group(1))
+            ordine = ("libera", "pavimento", "esatta")
+            # lo stesso pacchetto in piu' file: vale la dichiarazione piu' stretta
+            if nome not in out or ordine.index(classe) > ordine.index(out[nome]):
+                out[nome] = classe
+    return out
+
+
+def tabella_canali() -> str:
+    """La tabella dei canali dei pacchetti Python, generata dal registro."""
+    req = requisiti()
+    righe = ["| Pacchetto | Fissata | Canale | Dal | Nota |", "|---|---|---|---|---|"]
+    for nome, (canale, dal, nota) in sorted(CANALI.items(),
+                                            key=lambda kv: (-CANALI_VALIDI.index(kv[1][0]), kv[0])):
+        righe.append(f"| {nome} | {req.get(nome, '—')} | {canale} | {dal or '—'} | {nota} |")
+    return "\n".join(righe)
+
+
 def _riga(simbolo: str, nome: str, coda: str) -> str:
     return f"{simbolo} {nome:12} {coda}"
 
 
 if __name__ == "__main__":
     import platform
+
+    if "--canali" in sys.argv[1:]:
+        print(tabella_canali())
+        raise SystemExit(0)
 
     v = platform.python_version()
     minimo = ".".join(str(n) for n in PYTHON_MINIMO)

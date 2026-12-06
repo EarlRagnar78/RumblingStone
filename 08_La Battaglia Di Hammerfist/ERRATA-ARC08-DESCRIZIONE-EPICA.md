@@ -127,7 +127,7 @@ separati:
 L'immagine del testo — orso nero corazzato che piomba sul drago — è
 **giusta per Orion** e va tenuta lì. Attribuirla a Hella romperebbe sia
 la sua scena (è appena tornata dalla morte, ARC-07 D8) sia la resa
-visiva concordata in `campaign/ai-media-prompts/09_...` §3.5.
+visiva concordata in `campaign/ai-media-prompts/archi/ARC08-battaglia-hammerfist/ARC08-prompt-media.md` §3.5.
 
 ---
 

@@ -153,7 +153,15 @@ def fascicolo_cieco(coppie: list[tuple[str, Path, Path, str]], out: Path, seme: 
             foglio.show_pdf_page(pymupdf.Rect(lato * (w + 20), 40, lato * (w + 20) + w, 40 + h), d, n)
         chiave[str(len(chiave) + 1)] = {"sinistra": sorgenti[0][2], "destra": sorgenti[1][2],
                                         "ancora": ancora}
-    doc.save(out)
+    # Un booklet corto non ha pagine da 4 a n-3 con abbastanza testo: nessuna
+    # coppia. pymupdf rifiuta di salvare un PDF senza pagine (ValueError), e
+    # lo script moriva con un traceback dopo aver compilato tutte le varianti.
+    if len(doc):
+        doc.save(out)
+    else:
+        # Un CIECO.pdf di una corsa precedente non deve sopravvivere: il DM lo
+        # aprirebbe credendolo il fascicolo di questa.
+        out.unlink(missing_ok=True)
     return chiave
 
 
@@ -190,8 +198,19 @@ def main(argv: list[str] | None = None) -> int:
     (out / "CHIAVE.json").write_text(json.dumps(
         {"varianti": {n: VARIANTI[n][1] for n in VARIANTI}, "coppie": chiave,
          "misure": misure}, indent=1, ensure_ascii=False), encoding="utf-8")
-    print(f"✓ {len(chiave)} coppie in {out / 'CIECO.pdf'}; la chiave in CHIAVE.json")
-    return 0
+    if chiave:
+        print(f"✓ {len(chiave)} coppie in {out / 'CIECO.pdf'}; la chiave in CHIAVE.json")
+        return 0
+    if not coppie:
+        # Nessuna variante tenuta, o nessuna pagina con abbastanza testo: non e' un errore.
+        print("✓ nessuna coppia da mettere alla cieca (nessuna variante tenuta o booklet troppo "
+              "corto): niente CIECO.pdf; le misure sono in CHIAVE.json")
+        return 0
+    # Coppie fornite e nessuna ritrovata nei PDF: l'ancora non corrisponde, e un
+    # fascicolo vuoto dato per buono farebbe scegliere il DM su niente.
+    print(f"✗ {len(coppie)} coppie in ingresso, nessuna ritrovata nei PDF: niente CIECO.pdf "
+          "(l'ancora di testo non compare in una delle due versioni)", file=sys.stderr)
+    return 1
 
 
 if __name__ == "__main__":

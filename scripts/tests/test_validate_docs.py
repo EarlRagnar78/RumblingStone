@@ -569,3 +569,171 @@ class TestNumeroAdrNelReadme(unittest.TestCase):
             [sys.executable, "scripts/validate_docs.py", "--readme-adr"],
             cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(esito.returncode, 0, esito.stderr)
+
+
+class TestFattiNelReadme(unittest.TestCase):
+    """I numeri che il README e l'indice scrivono (diagrammi, skill) devono
+    tornare con i blocchi mermaid di ARCHITETTURA.md e con le cartelle di
+    skills/ che hanno un SKILL.md. Nasce dal tag v1.1.0, uscito con «ventinove
+    diagrammi» quando ce n'erano 30."""
+
+    def _radice(self, tmp, diagrammi=30, skill=18, readme=None, indice=None):
+        r = Path(tmp)
+        arch = r / "docs" / "explanation"
+        arch.mkdir(parents=True)
+        (arch / "ARCHITETTURA.md").write_text(
+            "# A\n" + "".join(f"```mermaid\ngraph TD\n```\n\ntesto\n\n" for _ in range(diagrammi)),
+            encoding="utf-8")
+        for i in range(skill):
+            d = r / "skills" / f"s{i}"
+            d.mkdir(parents=True)
+            (d / "SKILL.md").write_text("# s\n", encoding="utf-8")
+        (r / "skills" / "senza-skill-md").mkdir()
+        if readme is None:
+            readme = "Il disegno, con trenta diagrammi.\n\nCi sono 18 skill.\n"
+        (r / "README.md").write_text(readme, encoding="utf-8")
+        if indice is not None:
+            (r / "docs" / "INDEX.md").write_text(indice, encoding="utf-8")
+        return r
+
+    def test_verde_quando_i_numeri_tornano(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            r = self._radice(tmp, indice="Architettura in 30 diagrammi Mermaid\n")
+            self.assertEqual(vd.fatti_nel_readme(r), [])
+
+    def test_rosso_diagrammi_in_lettere(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            r = self._radice(tmp, readme="Con ventinove diagrammi.\n18 skill\n")
+            fuori = vd.fatti_nel_readme(r)
+            self.assertEqual(len(fuori), 1)
+            self.assertEqual(fuori[0]["source"], "readme-fatti")
+            self.assertEqual(fuori[0]["doc"], "README.md")
+            self.assertEqual(fuori[0]["line"], 1)
+            self.assertIn("29", fuori[0]["reason"])
+            self.assertIn("30", fuori[0]["reason"])
+
+    def test_rosso_diagrammi_in_cifre_nell_indice(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            r = self._radice(tmp, indice="x\nin 29 diagrammi Mermaid\n")
+            fuori = vd.fatti_nel_readme(r)
+            self.assertEqual(len(fuori), 1)
+            self.assertEqual(fuori[0]["doc"], "docs/INDEX.md")
+            self.assertEqual(fuori[0]["line"], 2)
+
+    def test_lettere_composte_e_accentate(self):
+        for parola, n in [("trentuno", 31), ("trentatré", 33), ("ventotto", 28),
+                          ("diciotto", 18), ("novantanove", 99), ("tre", 3)]:
+            self.assertEqual(vd._numero_italiano(parola), n, parola)
+        self.assertIsNone(vd._numero_italiano("molti"))
+
+    def test_rosso_skill_che_non_tornano(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            r = self._radice(tmp, skill=17)
+            fuori = vd.fatti_nel_readme(r)
+            self.assertEqual(len(fuori), 1)
+            self.assertEqual(fuori[0]["line"], 3)
+            self.assertIn("17", fuori[0]["reason"])
+
+    def test_skill_in_lettere(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            r = self._radice(tmp, readme="trenta diagrammi, diciotto skill\n")
+            self.assertEqual(vd.fatti_nel_readme(r), [])
+            r2 = self._radice(tmp + "/b", readme="trenta diagrammi, diciassette skill\n")
+            self.assertEqual(len(vd.fatti_nel_readme(r2)), 1)
+
+    def test_rosso_senza_i_numeri_nel_readme(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            r = self._radice(tmp, readme="Niente numeri qui.\n")
+            fuori = vd.fatti_nel_readme(r)
+            self.assertEqual(len(fuori), 2)
+            self.assertTrue(all("non scrive" in p["reason"] for p in fuori))
+
+    def test_l_indice_senza_il_numero_non_e_errore(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            r = self._radice(tmp, indice="Nessun numero.\n")
+            self.assertEqual(vd.fatti_nel_readme(r), [])
+
+    def test_il_repo_vero_e_verde(self):
+        self.assertEqual(vd.fatti_nel_readme(), [])
+
+    def test_il_comando_da_solo_esce_zero_sul_repo(self):
+        esito = subprocess.run(
+            [sys.executable, "scripts/validate_docs.py", "--readme-fatti"],
+            cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(esito.returncode, 0, esito.stderr)
+
+    def test_il_comando_da_solo_non_si_combina_con_doc(self):
+        esito = subprocess.run(
+            [sys.executable, "scripts/validate_docs.py", "--readme-fatti", "--doc", "README.md"],
+            cwd=ROOT, capture_output=True, text=True)
+        self.assertNotEqual(esito.returncode, 0)
+
+
+class TestFattiNelReadmeFalsiPositivi(unittest.TestCase):
+    """Riserve del verificatore: codice, commenti, backtick, contesti che non
+    sono un conteggio, recinti di mermaid, opzioni combinate, file assenti."""
+
+    _radice = TestFattiNelReadme._radice
+
+    def _fuori(self, readme, **kw):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            r = self._radice(tmp, readme=readme, **kw)
+            return vd.fatti_nel_readme(r)
+
+    def test_ignora_blocchi_recintati_commenti_e_backtick(self):
+        base = "trenta diagrammi, 18 skill\n"
+        for extra in ("```\n5 diagrammi\n```\n", "~~~\n5 diagrammi\n~~~\n",
+                      "<!-- 5 diagrammi -->\n", "<!--\n5 skill\n-->\n",
+                      "`5 diagrammi` e `7 skill`\n"):
+            self.assertEqual(self._fuori(base + extra), [], extra)
+
+    def test_il_testo_dopo_un_blocco_si_controlla_ancora(self):
+        fuori = self._fuori("trenta diagrammi, 18 skill\n```\nx\n```\n5 diagrammi\n")
+        self.assertEqual(len(fuori), 1)
+        self.assertEqual(fuori[0]["line"], 5)
+
+    def test_contesti_che_non_sono_un_conteggio(self):
+        base = "trenta diagrammi, 18 skill\n"
+        for extra in ("2 diagrammi per area\n", "oltre 40 diagrammi\n",
+                      "almeno 3 diagrammi\n", "circa 20 diagrammi\n",
+                      "più di 9 diagrammi\n", "le 10 skill di contenuto\n"):
+            self.assertEqual(self._fuori(base + extra), [], extra)
+
+    def test_conta_diagrammi_tilde_e_recinti_annidati(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            r = self._radice(tmp, diagrammi=2)
+            (r / "docs/explanation/ARCHITETTURA.md").write_text(
+                "```mermaid\na\n```\n~~~mermaid\nb\n~~~\n"
+                "````markdown\n```mermaid\nesempio\n```\n````\n", encoding="utf-8")
+            self.assertEqual(vd.conta_diagrammi(r), 2)
+
+    def test_opzioni_combinate_sono_un_errore(self):
+        for extra in (["--readme-adr"], ["--doc", "README.md"], ["--sorgenti"]):
+            esito = subprocess.run(
+                [sys.executable, "scripts/validate_docs.py", "--readme-fatti", *extra],
+                cwd=ROOT, capture_output=True, text=True)
+            self.assertEqual(esito.returncode, 2, extra)
+        esito = subprocess.run(
+            [sys.executable, "scripts/validate_docs.py", "--readme-adr", "--readme-fatti"],
+            cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(esito.returncode, 2)
+
+    def test_file_assenti_dicono_assente(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            r = Path(tmp)
+            (r / "README.md").write_text("trenta diagrammi, 18 skill\n", encoding="utf-8")
+            fuori = vd.fatti_nel_readme(r)
+            self.assertEqual(len(fuori), 2)
+            for p in fuori:
+                self.assertIn("assente", p["reason"])
+                self.assertNotIn("ne ha 0", p["reason"])

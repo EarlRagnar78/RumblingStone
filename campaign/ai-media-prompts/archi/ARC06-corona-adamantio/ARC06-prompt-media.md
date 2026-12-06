@@ -1,4 +1,18 @@
+---
+prompt_media:
+  ambito: arco
+  arco: ARC06
+  cartella: "06_Stanza-corona-di-adamantio/"
+  rimando: "06_Stanza-corona-di-adamantio/PROMPT-MEDIA.md"
+  tipi: [video, immagine, note-musica]
+  motori: [generico]
+  stadio: bozza
+  immagini: 3
+  video: 1
+---
 # ARC 06 — CORONA DI ADAMANTIO: HALF-ILLITHID, YOCHLOL E LA MORTE DI HELLA
+
+> **Dove si usa**: [cartella dell'arco](../../../../06_Stanza-corona-di-adamantio/). **Pronte per il motore**: [ARC06-schede-video-musica.md](ARC06-schede-video-musica.md). Guida e indice: [LEGGIMI](../../LEGGIMI.md) · [INDICE](../../INDICE.md).
 
 ## *Prompt AI per Video Intro + Immagini di Sessione*
 

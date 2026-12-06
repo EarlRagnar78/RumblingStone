@@ -1,3 +1,14 @@
+---
+prompt_media:
+  ambito: personaggi
+  arco: tutti
+  cartella: "Bestiario/"
+  rimando: "Bestiario/README.md"
+  tipi: [immagine]
+  motori: [generico]
+  stadio: bozza
+  immagini: 24
+---
 # 11 — ATLANTE VISIVO PERSONAGGI E VILLAIN: PROMPT AI
 
 ## *Prompt AI per i Personaggi Giocanti (PG) e i Nemici Principali (PNG)*

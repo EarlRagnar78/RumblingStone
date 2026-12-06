@@ -7,33 +7,40 @@ consumano quando la quota è alta non si fermano. Questo script legge lo stato
 (l'elenco dei thread, le istantanee delle sessioni, il piano, la memoria storica,
 la coda, il registro delle finestre) e stampa una lista di azioni. Non chiama
 nessuno strumento: le azioni (`risolvi`, `riprendi`, `programma`, `pausa`,
-`emergenza`, `via`) le esegue chi lo lancia, con i suoi strumenti. Non conosce nessun
+`emergenza`, `via`, `prosegui`, `sbloccato`, `fermo_da`) le esegue chi lo lancia, con i suoi strumenti. Non conosce nessun
 progetto: percorsi e regole arrivano da argomenti o da un JSON di configurazione.
 
 Uso:
-  python3 sveglia_coordinatore.py --threads FILE [--sessioni FILE...] [--piano FILE]
+  python3 sveglia_coordinatore.py --threads FILE... [--sessioni FILE...] [--piano FILE]
         [--memoria-storica FILE] [--coda DIR] [--registro FILE] [--urgenti ID_O_TITOLO,...]
         [--non-urgenti ID_O_TITOLO,...] [--prs FILE] [--git FILE] [--letture FILE_O_DIR...]
-        [--giri FILE [--scrivi-giro]] [--config FILE] [--ora ISO] [--json]
+        [--stato-compito FILE] [--giri FILE [--scrivi-giro]] [--config FILE] [--ora ISO] [--json]
   python3 sveglia_coordinatore.py --giri FILE --eseguite CHIAVE,...   # azioni del giro eseguite
   python3 sveglia_coordinatore.py --check-giri FILE   # esce 1 se il registro è fermo o ha pendenti
+  python3 sveglia_coordinatore.py --check-nodi FILE   # esce 1 se un thread è senza nodo in due giri di fila
   python3 sveglia_coordinatore.py --giri FILE --accetta-giri JSONL    # righe da fuori, validate
   python3 sveglia_coordinatore.py --installa DIR      # copia autonoma con l'hash in testa
   python3 sveglia_coordinatore.py --check-copia FILE  # esce 1 se la copia è vecchia
 
 Ingressi (tutti accettano JSON puro, JSONL o testo con JSON dentro):
-  --threads FILE      l'elenco dei thread: lista, o {threads: [...]}; ogni thread ha id,
+  --threads FILE...   l'elenco dei thread: lista, o {threads: [...]}; ogni thread ha id,
                       title, state (working, blocked, review_ready, done, failed, stopped)
                       e l'ultima attività. Facoltativi: session_id, last_error, status_detail,
-                      rate_limit_info, resolved.
+                      rate_limit_info, resolved. Più file si uniscono per id: vince l'ultima
+                      attività più recente, a pari attività il file dato dopo.
   --prs FILE          le PR (list_prs): lista o {pull_requests: [...]}; ogni PR ha number, title, state
                       (draft, open, merged, closed, anche maiuscolo), url e, facoltativi, ci_rollup_state
                       (SUCCESS, PENDING, FAILURE, ERROR) e session_id. Si abbinano al thread sul suffisso
                       del session_id («session_X» e «cse_X» hanno lo stesso X). Facoltativo: senza, nulla cambia.
   --git FILE          i rami delle PR letti con gh api: {rami: [{pr, head_ref, draft, ci, ultimo_commit,
-                      avanti_di, indietro_di, title?, url?, session_id?}]}. Una PR che c'è solo qui (list_prs
+                      avanti_di, indietro_di, mergeable_state?, title?, url?, session_id?}]}. ci SALTATI
+                      (solo check skipped/neutral) non è verde; mergeable_state dirty: mai via. Una PR che c'è solo qui (list_prs
                       troncato) entra lo stesso: il session_id viene da una PR di list_prs con lo stesso ramo.
-  --letture FILE...   read_thread di un thread ({thread_id, messages}), file o cartelle di .json: per le card.
+  --letture FILE...   read_thread di un thread ({thread_id, messages}), file o cartelle di .json: per le card,
+                      per il lavoro dichiarato («Resta:», «Stato:»), per la PR attesa e per la riga «Nodo:».
+                      Date le letture, un thread risolvibile senza la sua dà `manca`, non `risolvi`.
+  --stato-compito FILE il registro di stato_compito.py (JSONL: ora, sessione, evento stato|eluso|...):
+                      per l'azione `stato` (R-160). Un file che non c'è è un registro vuoto.
   --giri FILE         il registro dei giri (JSONL): righe {tipo: giro, ora, trovate, pendenti} e
                       {tipo: eseguite, giro, ora, chiavi}. Solo chiavi (tipo:#pr, tipo:id), mai titoli o testo.
   --sessioni FILE...  istantanee di una sessione ({ccr: {...}}): servono per il limite d'uso
@@ -42,8 +49,12 @@ Ingressi (tutti accettano JSON puro, JSONL o testo con JSON dentro):
   --piano FILE        un registro a caselle: righe `- [x] **R-nnn** titolo` e, sotto, i campi
                       `Thread: titolo` e `Visto: #PR · SHA · data · chi`.
   --memoria-storica FILE   voci `### MS-nnnn` con `- **PR:** #n` e `- **Nodo:** R-nnn`.
-  --coda DIR          un file .md per thread, nome = titolo in forma slug (minuscolo, senza
-                      accenti, trattini): «Fissare lo standard» -> fissare-lo-standard.md.
+  --coda DIR          un file .md per thread, nome = titolo (anche scritto per esteso: si confronta la forma
+                      slug, minuscolo senza accenti e trattini): «Fissare lo standard» -> fissare-lo-standard.md.
+                      Una riga «Origine: thread «Titolo»» dà al file anche quel titolo (solo un titolo esatto
+                      fra « », mai una frase che somiglia). I nodi si leggono dalle righe «Nodo: R-nnn» e da
+                      «(nodo R-nnn)» nell'Origine: sono l'ultima fonte di nodo (R-140), dopo il campo Thread
+                      del piano, la riga «Nodo:» nei messaggi e il titolo della PR.
   --registro FILE     il registro delle finestre del piano (righe `{"tipo": "finestre", ...}`,
                       come lo scrive contatore_token.py): per il gradino di pausa.
 
@@ -66,7 +77,8 @@ Azioni (testo e --json), ognuna con tipo, thread, motivo e prove:
              Attivo = non risolto, working, status_category ≠ review_ready, ultima attività entro
              `attesa_via_min` minuti. Mai `via` per un thread blocked (con PR verde: `manca`, serve una
              persona), per PR merged/closed, né per un thread failed/stopped per un limite d'uso
-             (riprendi/programma/attendi). Una PR senza session_id non si abbina: `manca`. Un thread
+             (riprendi/programma/attendi), né per una PR dirty (in conflitto con main: `saltati`). Una PR
+             senza session_id non si abbina: `manca`. Un thread
              done/review_ready con la PR ancora aperta non si risolve: è `via`. Con list_prs troncato, un
              thread finito senza PR visibile è `manca` («rilancia list_prs con limit più alto»).
              Campi: gesto, consuma, thread, thread_id, pr, url, ci, nodo, attesa_min, motivo, prove,
@@ -86,8 +98,33 @@ Azioni (testo e --json), ognuna con tipo, thread, motivo e prove:
              non ha scritto niente di suo (un messaggio ricevuto non conta) per più di `attesa_via_min`
              minuti: `scelte` (domanda, etichetta scelta) e `messaggio` da mandare al thread.
   riproponi  (con --letture) una card senza risposta da più di `attesa_via_min` minuti: `card`, `domanda`.
+  stato      (con --stato-compito FILE, il registro di stato_compito.py) un thread working con session_id
+             che nelle ultime `stato_max_min` (120) ore-minuti non ha dichiarato il proprio Stato (evento
+             «stato» della sua sessione), o che dall'ultimo Stato ha eluso il hook (evento «eluso»):
+             `messaggio` (`messaggio_stato`), `elusi`, `ultimo_stato`. Regola di R-160.
+  eluso      (con --stato-compito) un thread non risolto la cui sessione ha eluso il hook dello Stato
+             (evento «eluso») nelle ultime `eluso_ore` (24) ore: `elusi`, `ids` (i file in
+             plans/stato-compito/elusi/), `messaggio` (`messaggio_eluso`). È l'allarme di R-160 ed entra
+             fra le azioni trovate del giro.
   allarme    (con --giri) l'ultimo giro è più vecchio di `giri_max_min` (40) minuti.
   non_eseguita (con --giri) un'azione dell'ultimo giro che nessuno ha segnato con --eseguite.
+  prosegui   (R-140) un thread done/review_ready senza card aperte e senza PR aperta che ha dichiarato
+             lavoro che resta: nell'ultimo messaggio di testo una riga «Resta:» non vuota (niente, nessuno,
+             nulla contano vuoti) o una riga «Stato:» che dice che prosegue, resta, manca, è in corso; oppure
+             l'ultimo evento «stato» della sua sessione in --stato-compito ha `resta` non vuoto. Vince su
+             `risolvi`: un thread con lavoro dichiarato non si chiude. Solo se fermo da più di
+             `attesa_via_min`. Una card senza risposta: il thread va in `saltati`, mai `risolvi`.
+  sbloccato  (R-140) un thread done/review_ready che non si può risolvere, o blocked senza card aperte, e
+             fermo da più di `attesa_via_min`, quando quello che aspettava è arrivato: negli ultimi tre
+             messaggi di testo aspetta una PR #N che è unita (citata da una voce di memoria storica o merged
+             in --prs), oppure il suo nodo è aperto e tutte le sue Dip sono [x]. `messaggio_sbloccato`.
+  riprendi   (R-070) anche un failed/stopped senza limite d'uso riconoscibile, fermo da più di
+             `ripresa_senza_limite_ore` (2): `perche` = senza_limite, `r070` = true,
+             `messaggio_ripresa_senza_limite`. Più giovane: in `saltati`.
+  fermo_da   (R-070) un thread non risolto e non working, fermo da più di `fermo_da_ore` (24), che non ha
+             nessuna azione con un gesto: `eta_ore`, `nodi`, `fonte_nodo`, `aspetta`. È un gesto.
+             Il nodo di un thread viene dal campo Thread del piano, poi da una riga «Nodo: R-xxx» nei suoi
+             messaggi (--letture), poi dall'id di nodo nel titolo di una PR abbinata per sessione.
   manca      una prova o un dato non c'è o non torna (reset di testo e JSON discordi, reset senza fuso,
              titolo di sessione ambiguo, reset della finestra assente): nessun gesto.
 Il reset di un thread fermo viene dalla finestra che limita: una con status ≠ allowed, poi rateLimitType,
@@ -112,7 +149,9 @@ voci `MS-nnnn`): un altro progetto li cambia con id_nodo_regex, campo_thread, ca
 campo_urgenza, campo_ordine, prefisso_ms, campi_piano. Altre chiavi: soglia_settimana, soglia_cinque_ore,
 gradino_b_margine, gradino_c_cinque_ore, finestre_eta_max_min, stati_risolvibili, messaggio_ripresa,
 attesa_via_min (20), messaggio_via, attesa_commit_min (90), messaggio_commit, messaggio_inoltra,
-giri_max_min (40), bozze_per_scelta (PR in bozza per scelta: niente `via` finché restano bozze),
+giri_max_min (40), stato_max_min (120), messaggio_stato, eluso_ore (24), messaggio_eluso,
+ripresa_senza_limite_ore (2), messaggio_ripresa_senza_limite, messaggio_prosegui, messaggio_sbloccato,
+fermo_da_ore (24), bozze_per_scelta (PR in bozza per scelta: niente `via` finché restano bozze),
 margine_reset_s, registro (il registro delle finestre, se manca --registro). Il file di
 contatore_token.py va bene com'è.
 
@@ -123,6 +162,10 @@ trovate sia le pendenti dell'ultimo giro.
 
 Codici d'uscita: 0 nessuna azione, 1 almeno un'azione, 2 input illeggibile (o copia non verificabile).
 --check-giri: 0 registro vivo e senza pendenti, 1 vuoto, fermo da più di giri_max_min o con pendenti.
+--check-nodi: 0 se nessun thread è senza nodo negli ultimi due giri (o se non c'è storia), 1 se uno lo è in
+entrambi. Con --piano l'esito elenca i `senza_nodo` (thread non risolti senza nodo, con il nodo più somigliante
+e il punteggio, o «proporre un nodo nuovo con una PR sul piano» sotto `soglia_proposta_nodo`): è un suggerimento,
+non scrive nel piano. Il codice d'uscita della sveglia non cambia: 1 resta «ci sono azioni».
 Canale: unstable (ADR-0099). Solo stdlib; un file solo, gira con `python3 -I` da una copia.
 """
 from __future__ import annotations
@@ -158,8 +201,26 @@ DEFAULT = {
                          "push del lavoro fatto, oppure dimmi che cosa ti blocca."),
     "messaggio_inoltra": "Jfs ha risposto alle tue card, ma da allora non sei ripartito. Le scelte:",
     "giri_max_min": 40,  # minuti oltre i quali il registro dei giri è fermo: allarme
+    "stato_max_min": 120,  # minuti oltre i quali un thread working senza Stato dichiarato riceve `stato`
+    "messaggio_stato": ("Non trovo il tuo Stato del compito nel registro: dichiaralo con "
+                        "`python3 scripts/stato_compito.py dichiara NODO --fatto ... --in-corso ... --resta ...` "
+                        "(percentuale calcolata dai criteri del nodo) e riportalo nella tua prossima risposta."),
+    "eluso_ore": 24,  # ore in cui un «eluso» del hook dello Stato resta un allarme nel giro (`eluso`)
+    "messaggio_eluso": ("Hai chiuso un turno senza Stato del compito dopo tre richiami: il file in "
+                        "plans/stato-compito/elusi/ va committato col prossimo push e la CI della PR resta rossa "
+                        "finché non lo saneremo con `stato_compito.py sana ID --motivo ...`. Dichiara ora il tuo Stato."),
     "bozze_per_scelta": [424, 559, 601],  # PR in bozza per scelta del DM: nessun `via` finché restano bozze
     "tolleranza_testo_s": 300,  # testo e JSON dello stesso reset: il testo arriva all'ora o al minuto
+    # i thread fermi di qualunque età (R-140, R-070): nessuno resta ad aspettare in eterno
+    "ripresa_senza_limite_ore": 2,  # ore oltre le quali un failed/stopped senza limite d'uso riceve `riprendi`
+    "messaggio_ripresa_senza_limite": ("Il tuo thread è fermo da ore e non per un limite d'uso: riprendi da dove ti "
+                                       "eri fermato, senza rifare i passi già fatti; se ti blocca qualcosa, dimmi che cosa."),
+    "messaggio_prosegui": ("Hai dichiarato lavoro che resta, ma il thread è fermo: prosegui con quello che hai "
+                           "scritto in «Resta», oppure dimmi che cosa ti blocca."),
+    "messaggio_sbloccato": ("Quello che aspettavi è arrivato: riprendi il lavoro da dove ti eri fermato, senza "
+                            "rifare i passi già fatti."),
+    "fermo_da_ore": 24,  # ore oltre le quali un thread fermo senza nessun gesto diventa `fermo_da`
+    "soglia_proposta_nodo": 0.45,  # somiglianza (coseno sulle parole) sotto cui un thread senza nodo non ha candidato
     # i default di questo repo (RumblingStone): un altro progetto li cambia in --config
     "id_nodo_regex": r"R-\d+",
     "campo_thread": "Thread",
@@ -290,10 +351,14 @@ def _dict_thread(v, fuori: list) -> None:
                     _dict_thread(v[chiave], fuori)
 
 
-def leggi_thread(testo: str) -> list[dict]:
+def leggi_thread(testo: str, vuoto_ok: bool = False) -> list[dict]:
+    """I thread di un elenco. Con `vuoto_ok` un elenco senza thread dà [] (una delle istantanee da unire può
+    essere vuota): il controllo «almeno un thread» lo fa allora chi unisce."""
     grezzi: list[dict] = []
     for v in estrai_json(testo):
         _dict_thread(v, grezzi)
+    if not grezzi and vuoto_ok:
+        return []
     if not grezzi:
         raise ErroreInput("nessun thread riconoscibile (servono i campi state e title o id)")
     thread = []
@@ -342,14 +407,16 @@ def leggi_prs(testo: str) -> tuple[list[dict], bool]:
 def leggi_git(testo: str) -> dict[int, dict]:
     """I rami delle PR, letti con gh api: {rami: [{pr, head_ref, draft, ci, ultimo_commit, avanti_di, ...}]}."""
     rami: dict[int, dict] = {}
+    elenco_trovato = False  # {"rami": []} è valido: nessuna PR aperta
     for v in estrai_json(testo):
         voci = v.get("rami") if isinstance(v, dict) else v
         if not isinstance(voci, list):
             continue
+        elenco_trovato = elenco_trovato or isinstance(v, dict)
         for r in voci:
             if isinstance(r, dict) and str(r.get("pr", "")).isdigit():
                 rami[int(r["pr"])] = r
-    if not rami:
+    if not rami and not elenco_trovato:
         raise ErroreInput("nessun ramo riconoscibile in --git (serve {rami: [{pr, ultimo_commit, avanti_di}]})")
     return rami
 
@@ -390,6 +457,20 @@ def suffisso_sessione(sid) -> str | None:
         return None
     s = str(sid).strip()
     return s.split("_", 1)[1] if "_" in s else s
+
+
+def della_sessione(v: dict, sid) -> bool:
+    """Una voce del registro stato-compito appartiene al thread di session_id ``sid``?
+
+    Il registro scrive in «sessione» l'uuid locale di Claude Code e in «sessione_remota» il cse_ della
+    sessione remota; la lista dei thread porta il cse_ (o session_). Si abbina sull'uguaglianza esatta
+    o sul suffisso comune, come per le PR."""
+    if not sid:
+        return False
+    if v.get("sessione") == sid:
+        return True
+    suf = suffisso_sessione(sid)
+    return any(suffisso_sessione(v.get(k)) == suf for k in ("sessione_remota", "sessione") if v.get(k))
 
 
 def leggi_sessioni(testi: list[str]) -> list[dict]:
@@ -464,12 +545,81 @@ def leggi_ms(testo: str, cfg: dict) -> list[dict]:
     return voci
 
 
-def file_di_coda(cartella: Path | None) -> set[str]:
+RE_CODA_ORIGINE = re.compile(r"^\s*(?:[-*]\s*)?\*{0,2}Origine\*{0,2}:?\*{0,2}\s*(.+)$")
+RE_CODA_THREAD = re.compile(r"^\s*thread\s+«([^»]+)»", re.I)  # solo se l'Origine comincia così: un titolo per riga
+RE_CODA_NODO_TRA_TONDE = re.compile(r"\(\s*nodo\s+([^)]*)\)", re.I)
+RE_CODA_NODO_RIGA = re.compile(r"^\s*(?:[-*]\s*)?\*{0,2}Nodo(?:\*{0,2}:|:\*{0,2})\s*(.+)$")
+
+
+def _voce_di_coda(testo: str, id_nodo: str) -> tuple[list[tuple[str, list[str]]], list[list[str]]]:
+    """([(titolo, nodi della stessa riga)], [nodi dichiarati, in ordine]) di un file di coda. I titoli sono solo
+    quelli di «Origine: ... thread «Titolo»»; i nodi solo da una riga «Nodo: R-xxx[, R-yyy]» tutta fatta di id
+    e da «(nodo R-xxx)» nella riga Origine: un id citato in prosa non è una dichiarazione."""
+    solo_id = re.compile(r"^(?:" + id_nodo + r")(?:\s*(?:,|/|\be\b)\s*(?:" + id_nodo + r"))*\s*\.?\s*$")
+    titoli, dichiarati = [], []
+    for riga in testo.splitlines():
+        m = RE_CODA_ORIGINE.match(riga)
+        if m:
+            sulla_riga = [n for tonda in RE_CODA_NODO_TRA_TONDE.findall(m.group(1))
+                          for n in re.findall(id_nodo, tonda)]
+            mt = RE_CODA_THREAD.match(m.group(1))
+            if mt:
+                titoli.append((mt.group(1), sulla_riga))
+            if sulla_riga:
+                dichiarati.append(sulla_riga)
+            continue
+        m = RE_CODA_NODO_RIGA.match(riga)
+        if m and solo_id.match(m.group(1).strip().strip("*").strip()):
+            dichiarati.append(re.findall(id_nodo, m.group(1)))
+    return titoli, dichiarati
+
+
+def file_di_coda(cartella: Path | None, cfg: dict | None = None) -> dict[str, dict]:
+    """Le voci di coda per chiave slug: {slug: {"file": nome senza estensione, "nodi": [id]}}. Una voce risponde a
+    un thread se il nome del file, normalizzato con `slug`, è il titolo del thread (anche «Titolo del thread.md»),
+    oppure se una sua riga Origine dice `thread «Titolo»` con quel titolo esatto: niente abbinamento per
+    somiglianza. I nodi sono quelli dell'ultima dichiarazione del file (la più recente); per un titolo che sta
+    in una riga Origine con «(nodo R-xxx)» valgono quelli di quella riga."""
     if cartella is None:
-        return set()
+        return {}
     if not cartella.is_dir():
         raise ErroreInput(f"cartella di coda non trovata: {cartella}")
-    return {f.stem for f in cartella.glob("*.md") if f.is_file() and f.stat().st_size > 0 and f.stem != "LEGGIMI"}
+    id_nodo = (cfg or DEFAULT)["id_nodo_regex"]
+    voci: dict[str, dict] = {}
+
+    esatti: set[str] = set()  # chiavi il cui file porta proprio quel nome: vincono su ogni Origine
+
+    def aggiungi(chiave: str, file: str, nodi: list[str], esatto: bool = False) -> None:
+        if not chiave:
+            return
+        corrente = voci.get(chiave)
+        if corrente is None:
+            voci[chiave] = {"file": file, "nodi": list(nodi)}
+        elif esatto and chiave not in esatti:
+            # il file col nome esatto prende il posto; i nodi dell'altro restano se lui non ne ha
+            voci[chiave] = {"file": file, "nodi": list(nodi) or corrente["nodi"]}
+        elif not corrente["nodi"] and nodi:
+            voci[chiave] = {"file": corrente["file"], "nodi": list(nodi)}
+        if esatto:
+            esatti.add(chiave)
+
+    for f in sorted(cartella.glob("*.md")):
+        if not (f.is_file() and f.stat().st_size > 0 and f.stem != "LEGGIMI"):
+            continue
+        titoli, dichiarati = _voce_di_coda(f.read_text(encoding="utf-8", errors="replace"), id_nodo)
+        ultimi = dichiarati[-1] if dichiarati else []
+        aggiungi(slug(f.stem), f.stem, ultimi, esatto=True)
+        for titolo, sulla_riga in titoli:
+            aggiungi(slug(titolo), f.stem, sulla_riga or ultimi)
+    return voci
+
+
+def voce_coda(coda, titolo: str) -> dict | None:
+    """La voce di coda di un thread, o None. Accetta anche un insieme di nomi slug (forma vecchia)."""
+    chiave = slug(titolo)
+    if isinstance(coda, dict):
+        return coda.get(chiave)
+    return {"file": chiave, "nodi": []} if coda and chiave in coda else None
 
 
 # ---------------------------------------------------------------- configurazione e gradino
@@ -570,11 +720,12 @@ def visto_valido(visto: str) -> tuple[list[str], list[str]]:
     return prs, shas
 
 
-def azione_risolvi(t: dict, nodi: list[dict], ms: list[dict], coda: set[str], con_piano: bool, cfg: dict) -> dict:
+def azione_risolvi(t: dict, nodi: list[dict], ms: list[dict], coda: dict[str, dict], con_piano: bool, cfg: dict) -> dict:
     prove, mancano = [], []
-    coda_ok = slug(t["title"]) in coda
+    voce_c = voce_coda(coda, t["title"])
+    coda_ok = voce_c is not None
     if coda_ok:
-        prove.append(f"file di coda {slug(t['title'])}.md")
+        prove.append(f"file di coda {voce_c['file']}.md")
     if not nodi:
         if not coda_ok:
             mancano.append("il file di coda (un thread senza nodo nel piano si chiude solo con quello)")
@@ -771,7 +922,7 @@ def azioni_via(a_thread: list[dict], prs: list[dict], piano: list[dict], con_pia
         if ci_git and ci_git != ci:  # la CI letta dal ramo vince su quella di list_prs, che può essere vecchia
             prove.append(f"git: CI {ci_git} (list_prs diceva {ci}): vale quella del ramo")
             ci = ci_git
-        verde = ci == "SUCCESS"
+        verde = ci == "SUCCESS"  # SALTATI (solo check skipped/neutral) non è verde
         m = re_nodo.search(str(p.get("title") or ""))
         nodo = m.group(0) if m else None
         del_piano = nodo is not None and (not con_piano or nodo in nodi_piano)
@@ -807,6 +958,12 @@ def azioni_via(a_thread: list[dict], prs: list[dict], piano: list[dict], con_pia
                                  f"(soglia {attesa_commit:.0f}): i messaggi non sono lavoro, riavvialo",
                                  prove, pr=num, url=p.get("url"), attesa_min=m_commit,
                                  consuma=consuma_gradino, messaggio=cfg["messaggio_commit"]))
+            continue
+        conflitto = str((ramo or {}).get("mergeable_state") or p.get("mergeable_state") or "").strip().lower()
+        if conflitto == "dirty":  # in conflitto con main: la CI non parte, i check che restano non provano nulla
+            prove.append("git: mergeable_state dirty")
+            saltati.append({"thread": etichetta, "motivo": "PR in conflitto con main (dirty): mai via, il thread "
+                            "deve prima unire main"})
             continue
         if stato == "draft" and num in {int(x) for x in cfg["bozze_per_scelta"]}:
             saltati.append({"thread": etichetta, "motivo": "in bozza per scelta (bozze_per_scelta): non aspetta il via; `chiudi` e `riavvia` valgono lo stesso"})
@@ -943,15 +1100,298 @@ def azioni_carte(a_thread: list[dict], letture: dict[str, list[dict]], ora: date
     return azioni, saltati
 
 
-def calcola(a_thread: list[dict], sessioni: list[dict], piano: list[dict], ms: list[dict], coda: set[str],
+# ---------------------------------------------------------------- i thread fermi (R-140, R-070)
+
+RE_RESTA = re.compile(r"^\s*(?:[-*]\s*)?\**\s*(Resta|Stato|In lavorazione)[ \t]*\**[ \t]*:[ \t]*\**[ \t]*(.*)$", re.I | re.M)
+RE_VUOTO = re.compile(r"^\W*(niente|nessuno|nessuna|nulla|nothing|none|-|—)?\W*$", re.I)
+RE_PENDENTE = re.compile(r"prosegu|resta|manca|da fare|in corso|in lavorazione|continu|prossim", re.I)
+RE_ATTESA_PR = re.compile(r"(?:aspett|attend|attes|dopo (?:il merge|l'unione) d)\w*[^.\n]{0,60}?#(\d+)", re.I)
+RE_IMPEGNO = re.compile(r"\b(?:continuo a|ti scrivo|ti mando|ti aggiorno|riprendo|torno a|controllo ogni)\b", re.I)
+RE_NODO_RIGA = re.compile(r"^\s*Nodo:\s*(\S+)\s*$", re.M)
+
+
+MANCA_LETTURA = ("la read_thread del thread (--letture): senza, il lavoro che dichiara di avere ancora "
+                 "non si vede e il thread non si chiude")
+
+
+def unisci_thread(liste: list[list[dict]]) -> list[dict]:
+    """Più elenchi di thread (istantanee diverse) in uno: per id vince l'ultima attività più recente, a pari
+    attività l'elenco dato dopo. Così un thread fermo da giorni resta visibile anche se `list_threads since`
+    non lo restituisce più."""
+    per_id: dict = {}
+    senza_id: list[dict] = []
+    for lista in liste:
+        for t in lista:
+            if t["id"] is None:
+                senza_id.append(t)
+                continue
+            prima = per_id.get(t["id"])
+            if prima is None:
+                per_id[t["id"]] = t
+                continue
+            nuova, vecchia = _ora_o_none(t["ultima_attivita"]), _ora_o_none(prima["ultima_attivita"])
+            if nuova is None:
+                piu_nuovo = vecchia is None  # un'ora illeggibile non scalza una leggibile
+            else:
+                piu_nuovo = vecchia is None or nuova >= vecchia
+            if piu_nuovo:
+                per_id[t["id"]] = t
+    return list(per_id.values()) + senza_id
+
+
+def _ora_o_none(v) -> datetime | None:
+    if v in (None, ""):
+        return None
+    try:
+        return _ora(str(v))
+    except ErroreInput:
+        return None
+
+
+def _testi_agente(messaggi: list[dict], ora: datetime) -> list[tuple[datetime, str]]:
+    """I messaggi di testo del thread (non le chiamate di strumento), dal più recente."""
+    fuori = []
+    for m in messaggi or []:
+        b = m.get("body")
+        if not isinstance(b, str) or not b.strip() or _corpo_messaggio(m):
+            continue
+        if m.get("author") not in (None, "agent", "assistant"):
+            continue
+        try:
+            quando = _ora(str(m["created_at"]))
+        except (ErroreInput, KeyError):
+            continue
+        if quando <= ora:
+            fuori.append((quando, b))
+    return sorted(fuori, key=lambda x: x[0], reverse=True)
+
+
+def card_aperte(messaggi: list[dict]) -> list[str]:
+    """Le card (ask_decision) del thread a cui nessuno ha risposto (decide)."""
+    domande, decise = [], set()
+    for m in messaggi or []:
+        c = _corpo_messaggio(m)
+        if c.get("tool") == "ask_decision":
+            domande.append(m.get("id"))
+        elif c.get("tool") == "decide":
+            decise.add(c.get("decision_id"))
+    return [d for d in domande if d not in decise]
+
+
+def lavoro_dichiarato(t: dict, messaggi: list[dict], voci_stato: list[dict], ora: datetime) -> str | None:
+    """La prova che il thread ha dichiarato lavoro che resta, o None. Dall'ultimo messaggio di testo: una riga
+    «In lavorazione:» o «Resta:» non vuota (una «Resta:» vuota chiude, senza guardare il registro), una riga «Stato:» che dice che si prosegue o, senza nessuna delle due, un impegno detto
+    («continuo a…», «ti scrivo…», RE_IMPEGNO); poi dall'ultimo evento «stato» della sua
+    sessione nel registro stato-compito, se ha `resta` non vuoto."""
+    testi = _testi_agente(messaggi, ora)
+    if testi:
+        quando, testo = testi[0]
+        righe = {k.lower(): v.strip() for k, v in RE_RESTA.findall(testo)}
+        lav = righe.get("in lavorazione", "")
+        if lav and not RE_VUOTO.match(lav):
+            return f"read_thread del {_iso(quando)}: «In lavorazione: {lav[:80]}»"
+        if "resta" in righe:
+            if not RE_VUOTO.match(righe["resta"]):
+                return f"read_thread del {_iso(quando)}: «Resta: {righe['resta'][:80]}»"
+            return None  # «Resta:» vuoto nel messaggio più recente: vale più del registro, che è più vecchio
+        elif "stato" in righe and RE_PENDENTE.search(righe["stato"]):
+            return f"read_thread del {_iso(quando)}: «Stato: {righe['stato'][:80]}»"
+        elif not righe and (m := RE_IMPEGNO.search(testo)):
+            # nessuna riga Resta/Stato, ma un impegno detto («continuo a controllare», «ti scrivo appena…»)
+            return f"read_thread del {_iso(quando)}: impegno «{testo[max(0, m.start() - 20):m.end() + 60].strip()}»"
+    sid = t.get("session_id")
+    if sid:
+        sue = sorted((v for v in voci_stato if della_sessione(v, sid) and v.get("evento") == "stato"),
+                     key=lambda v: v["_ora"])
+        if sue:
+            resta = sue[-1].get("resta")
+            testo = " ".join(map(str, resta)) if isinstance(resta, list) else str(resta or "")
+            if testo.strip() and not RE_VUOTO.match(testo):
+                return f"registro stato-compito del {_iso(sue[-1]['_ora'])}: resta «{testo[:80]}»"
+    return None
+
+
+def pr_unite(ms: list[dict], prs: list[dict] | None) -> set[int]:
+    """Le PR unite che si possono provare: citate da una voce di memoria storica (che sta su main) o merged in
+    list_prs."""
+    unite = {n for v in ms for n in v["prs"]}
+    for p in prs or []:
+        if str(p.get("state") or "").strip().lower() == "merged" and str(p.get("number") or "").isdigit():
+            unite.add(int(p["number"]))
+    return unite
+
+
+def pr_attese(messaggi: list[dict], ora: datetime) -> list[int]:
+    """Le PR che gli ultimi tre messaggi di testo del thread dicono di aspettare («aspetta la #673»): un
+    messaggio più recente che non ripete l'attesa non la cancella."""
+    viste: list[int] = []
+    for _, testo in _testi_agente(messaggi, ora)[:3]:
+        for n in RE_ATTESA_PR.findall(testo):
+            if int(n) not in viste:
+                viste.append(int(n))
+    return viste
+
+
+def sblocco(t: dict, nodi: list[dict], per_id_nodo: dict, messaggi: list[dict], unite: set[int],
+            ora: datetime) -> str | None:
+    """La prova che quello che il thread aspettava è arrivato, o None: una PR che dice di aspettare (negli
+    ultimi tre messaggi di testo) è unita, oppure il suo nodo è aperto e tutte le sue Dip sono [x]. Le Dip
+    valgono solo con un nodo solo (con più nodi non si sa quale riprendere) e solo se il thread non aspetta
+    anche una PR non ancora unita."""
+    attese_non_unite = False
+    for quando, testo in _testi_agente(messaggi, ora)[:3]:
+        for n in RE_ATTESA_PR.findall(testo):
+            if int(n) in unite:
+                return f"read_thread del {_iso(quando)}: aspettava la PR #{n}, che è unita"
+            attese_non_unite = True
+    if attese_non_unite or len(nodi) != 1:
+        return None
+    for nodo in nodi:
+        dip = re.findall(r"R-\d+", nodo["campi"].get("Dip", ""))
+        if nodo["stato"] != "x" and dip and all(per_id_nodo.get(d, {}).get("stato") == "x" for d in dip):
+            return f"nodo {nodo['id']} aperto con tutte le Dip chiuse ({', '.join(dip)})"
+    return None
+
+
+FONTE_CODA = "voce di coda del thread"
+
+
+def nodi_del_thread(t: dict, per_thread: dict, per_id_nodo: dict, messaggi: list[dict],
+                    prs: list[dict] | None, cfg: dict, coda: dict[str, dict] | None = None) -> tuple[list[dict], str | None]:
+    """(nodi, fonte): dal campo Thread del piano; poi da una riga «Nodo: R-xxx» nei messaggi del thread; poi
+    dall'id di nodo nel titolo di una PR abbinata per suffisso di sessione; infine dal nodo dichiarato nella voce
+    di coda del thread (solo id che il piano conosce)."""
+    nodi = per_thread.get(slug(t["title"]), [])
+    if nodi:
+        return nodi, f"campo {cfg['campo_thread']} del piano"
+    def _quando(m: dict) -> str:
+        return str(m.get("created_at") or "")
+    for m in sorted(messaggi or [], key=_quando, reverse=True):  # la riga «Nodo:» più recente vince
+        b = m.get("body")
+        testo = b if isinstance(b, str) else ""
+        trovati = [nid for nid in RE_NODO_RIGA.findall(testo) if nid in per_id_nodo]
+        if trovati:
+            return [per_id_nodo[trovati[-1]]], "riga «Nodo:» nei messaggi del thread"
+    suf = suffisso_sessione(t.get("session_id"))
+    if suf:
+        for p in prs or []:
+            if suffisso_sessione(p.get("session_id")) == suf:
+                for nid in re.findall(r"\b" + cfg["id_nodo_regex"] + r"\b", str(p.get("title") or "")):
+                    if nid in per_id_nodo:
+                        return [per_id_nodo[nid]], f"titolo della PR #{p.get('number')}"
+    voce = voce_coda(coda, t["title"]) if coda else None
+    if voce:
+        dalla_coda = [per_id_nodo[n] for n in dict.fromkeys(voce["nodi"]) if n in per_id_nodo]
+        if dalla_coda:
+            return dalla_coda, FONTE_CODA
+    return [], None
+
+
+PAROLE_VUOTE = frozenset("il lo la le gli un una uno i di del dello della dei degli delle da dal dalla dai dalle in nel "
+                         "nella nei nelle sul sulla per con su tra fra che chi come e ed o ma non si al alla alle agli "
+                         "ai a se".split())
+PROPOSTA_NUOVO = "proporre un nodo nuovo con una PR sul piano"
+
+
+def _parole(testo: str) -> set[str]:
+    """Le parole che contano di un titolo, ridotte ai primi sei caratteri (il singolare e il plurale si incontrano)."""
+    return {w[:6] for w in slug(testo).split("-") if len(w) > 2 and w not in PAROLE_VUOTE}
+
+
+def proponi_nodo(titolo: str, piano: list[dict], cfg: dict) -> dict:
+    """Il suggerimento per un thread senza nodo: il nodo del piano il cui titolo somiglia di più (coseno sulle
+    parole, 0..1), se supera `soglia_proposta_nodo`; altrimenti «proporre un nodo nuovo con una PR sul piano».
+    È un suggerimento: non scrive niente e non collega niente da solo."""
+    mie = _parole(titolo)
+    punteggi = []
+    for n in piano:
+        loro = _parole(n["titolo"])
+        comuni = len(mie & loro)
+        if comuni:
+            punteggi.append((comuni / (len(mie) * len(loro)) ** 0.5, n["stato"] != "x", n["id"], n["titolo"]))
+    punteggi.sort(key=lambda x: (-x[0], not x[1], x[2]))  # a pari punteggio, prima il nodo aperto
+    candidati = [{"nodo": i, "titolo": tit, "punteggio": round(sc, 2)} for sc, _, i, tit in punteggi[:3]]
+    soglia = float(cfg["soglia_proposta_nodo"])
+    if candidati and candidati[0]["punteggio"] >= soglia:
+        c = candidati[0]
+        return {"tipo": "nodo_esistente", "nodo": c["nodo"], "titolo_nodo": c["titolo"], "punteggio": c["punteggio"],
+                "testo": f"collegare il thread a {c['nodo']} (suggerimento: somiglianza {c['punteggio']}, da verificare) "
+                         f"con `Thread:` sul nodo", "candidati": candidati}
+    return {"tipo": "nodo_nuovo", "nodo": None, "titolo_nodo": None,
+            "punteggio": candidati[0]["punteggio"] if candidati else 0.0,
+            "testo": PROPOSTA_NUOVO, "candidati": candidati}
+
+
+def chiave_senza_nodo(t: dict) -> str:
+    """La chiave nel registro dei giri: `thread:ID`, mai il titolo."""
+    return "thread:" + re.sub(r"[^A-Za-z0-9_.-]", "-", str(t["id"]))[:80]
+
+
+def senza_nodo(a_thread: list[dict], piano: list[dict], prima: set[str] | None, ora: datetime, cfg: dict) -> list[dict]:
+    """I thread non risolti che, dopo tutte le fonti di nodo, restano senza: ognuno con la proposta. `prima` è
+    l'elenco del giro precedente (None se non c'è storia): `da_piu_giri` è vero per chi c'era già."""
+    righe = []
+    for t in a_thread:
+        if t.get("resolved") or t.get("_nodi"):
+            continue
+        k = chiave_senza_nodo(t)
+        righe.append({"id": t["id"], "title": t["title"], "state": t["state"], "eta_ore": _eta_ore(t, ora),
+                      "chiave": k, "proposta": proponi_nodo(t["title"], piano, cfg),
+                      "da_piu_giri": prima is not None and k in prima})
+    return righe
+
+
+def _eta_ore(t: dict, ora: datetime) -> float | None:
+    m = _minuti(t.get("ultima_attivita"), ora)
+    return None if m is None else round(m / 60, 1)
+
+
+def azioni_fermi(a_thread: list[dict], azioni: list[dict], ora: datetime, cfg: dict) -> tuple[list[dict], list[dict]]:
+    """(azioni `fermo_da`, censimento `fermi`). Ogni thread non risolto e non working: età, nodo, fonte del nodo
+    e azione che lo muove. Uno fermo da più di `fermo_da_ore` senza nessun gesto riceve `fermo_da`, che è un
+    gesto: dirlo a una persona e collegarlo a un nodo. Nessun thread resta in attesa senza che lo si dica."""
+    gesti: dict = {}
+    for az in azioni:
+        tid = az.get("thread_id") if az["tipo"] == "via" else (az.get("thread") or {}).get("id")
+        if tid is not None:
+            gesti.setdefault(tid, []).append(az["tipo"])
+    nuove, fermi = [], []
+    for t in a_thread:
+        if t.get("resolved") or t["state"] == "working":
+            continue
+        eta = _eta_ore(t, ora)
+        sue = gesti.get(t["id"], [])
+        mosse = [g for g in sue if g not in NON_GESTI]
+        nodi = [n["id"] for n in t.get("_nodi", [])]
+        voce = {"id": t["id"], "title": t["title"], "state": t["state"], "eta_ore": eta, "nodi": nodi,
+                "fonte_nodo": t.get("_fonte_nodo"), "azioni": list(sue)}
+        fermi.append(voce)
+        if not mosse and eta is not None and eta >= float(cfg["fermo_da_ore"]):
+            voce["azioni"].append("fermo_da")
+            nuove.append(_azione("fermo_da", t, f"{t['state']} da {eta} ore senza nessun gesto che lo muova: dillo "
+                                 "a una persona e collegalo a un nodo (R-070)",
+                                 [f"ultima attività {t['ultima_attivita']}"] + ([f"azioni: {', '.join(sue)}"] if sue else []),
+                                 eta_ore=eta, nodi=nodi, fonte_nodo=t.get("_fonte_nodo"),
+                                 aspetta="una persona" if t["state"] == "blocked" else "un gesto o una prova"))
+    return nuove, fermi
+
+
+def calcola(a_thread: list[dict], sessioni: list[dict], piano: list[dict], ms: list[dict], coda: dict[str, dict],
             gradino: dict | None, urgenti: set[str], non_urgenti: set[str], cfg: dict, ora: datetime,
             con_piano: bool, prs: list[dict] | None = None, troncato: bool = False,
-            git: dict[int, dict] | None = None, letture: dict[str, list[dict]] | None = None) -> tuple[list[dict], list[dict]]:
+            git: dict[int, dict] | None = None, letture: dict[str, list[dict]] | None = None,
+            voci_stato: list[dict] | None = None) -> tuple[list[dict], list[dict]]:
     prs_tutte = prs_con_git(prs, git or {}) if prs is not None else None
     per_thread: dict[str, list[dict]] = {}
     for p in piano:
         if p["campi"].get(cfg["campo_thread"]):
             per_thread.setdefault(slug(p["campi"][cfg["campo_thread"]]), []).append(p)
+    per_id_nodo = {p["id"]: p for p in piano}
+    letture_date = letture is not None
+    letture = letture or {}
+    voci_stato = voci_stato or []
+    unite = pr_unite(ms, prs_tutte)
+    attesa = float(cfg["attesa_via_min"])
 
     def urgente(t: dict, nodi: list[dict]) -> tuple[bool, str]:
         chiavi = {slug(t["title"]), slug(str(t["id"]))}
@@ -978,22 +1418,62 @@ def calcola(a_thread: list[dict], sessioni: list[dict], piano: list[dict], ms: l
               if str(p.get("state") or "").strip().lower() in ("draft", "open") and suffisso_sessione(p.get("session_id"))}
     da_limite: set = set()
     for t in a_thread:
-        nodi = per_thread.get(slug(t["title"]), [])
+        messaggi = letture.get(t["id"], [])
+        nodi, fonte_nodo = nodi_del_thread(t, per_thread, per_id_nodo, messaggi, prs_tutte, cfg, coda)
+        t["_nodi"], t["_fonte_nodo"] = nodi, fonte_nodo
+        if fonte_nodo == FONTE_CODA:
+            prova_nodo = [f"nodo {', '.join(n['id'] for n in nodi)} da {fonte_nodo}"]
+        else:
+            prova_nodo = [f"nodo da {fonte_nodo}"] if fonte_nodo and not fonte_nodo.startswith("campo ") else []
+        fermo_min = _minuti(t["ultima_attivita"], ora)
+        quieto = fermo_min is None or fermo_min > attesa
         if t["resolved"]:
             saltati.append({"thread": t["title"], "motivo": "già risolto"})
         elif t["state"] in cfg["stati_risolvibili"]:
             pr_aperta = aperte.get(suffisso_sessione(t.get("session_id")))
             visibili = {suffisso_sessione(p.get("session_id")) for p in (prs_tutte or [])}
+            aperte_card = card_aperte(messaggi)
             if prs is not None and troncato and pr_aperta is None and suffisso_sessione(t.get("session_id")) not in visibili:
                 azioni.append(_azione("manca", t, "list_prs è troncato: la PR del thread potrebbe essere aperta",
                                       [], mancano=[MANCA_PR_NON_VISIBILE]))
             elif pr_aperta is not None:
                 saltati.append({"thread": t["title"], "motivo": f"PR #{pr_aperta.get('number')} ancora aperta: "
                                 "non si chiude il thread (vedi `via`)"})
+            elif aperte_card:
+                saltati.append({"thread": t["title"], "motivo": f"card senza risposta ({', '.join(map(str, aperte_card))}): "
+                                "non si chiude (vedi `riproponi`)"})
+            elif attese_aperte := [n for n in pr_attese(messaggi, ora) if n not in unite]:
+                saltati.append({"thread": t["title"], "motivo": "aspetta la PR " + ", ".join(f"#{n}" for n in attese_aperte)
+                                + ", non ancora unita: non si chiude"})
+            elif (resta := lavoro_dichiarato(t, messaggi, voci_stato, ora)) is not None:
+                if quieto:
+                    azioni.append(_azione("prosegui", t, "ha dichiarato lavoro che resta: non si chiude, si fa proseguire",
+                                          [resta] + prova_nodo, messaggio=cfg["messaggio_prosegui"]))
+                else:
+                    saltati.append({"thread": t["title"], "motivo": f"lavoro dichiarato, fermo da {fermo_min} minuti: ha ancora tempo"})
+            elif letture_date and t["id"] not in letture:
+                azioni.append(_azione("manca", t, "letture date, ma non quella di questo thread", [],
+                                      mancano=[MANCA_LETTURA]))
             else:
-                azioni.append(azione_risolvi(t, nodi, ms, coda, con_piano, cfg))
+                # il nodo che dice la voce di coda non cambia la prova: la voce c'è, ed è quella che chiude
+                r = azione_risolvi(t, [] if fonte_nodo == FONTE_CODA else nodi, ms, coda, con_piano, cfg)
+                sb = sblocco(t, nodi, per_id_nodo, messaggi, unite, ora) if r["tipo"] != "risolvi" else None
+                if sb and quieto:
+                    azioni.append(_azione("sbloccato", t, "quello che aspettava è arrivato: riparte",
+                                          [sb] + prova_nodo, messaggio=cfg["messaggio_sbloccato"]))
+                else:
+                    r["prove"].extend(prova_nodo)
+                    if r["tipo"] == "risolvi" and not letture_date:
+                        r["prove"].append("senza --letture: lavoro dichiarato, card e PR attese non controllati, "
+                                          "leggi il thread prima di chiuderlo")
+                    azioni.append(r)
         elif t["state"] == "blocked":
-            saltati.append({"thread": t["title"], "motivo": "bloccato, serve una persona (con una PR verde in attesa: vedi `via`)"})
+            sb = sblocco(t, nodi, per_id_nodo, messaggi, unite, ora)
+            if sb and quieto and not card_aperte(messaggi):
+                azioni.append(_azione("sbloccato", t, "bloccato, ma quello che aspettava è arrivato: riparte",
+                                      [sb] + prova_nodo, messaggio=cfg["messaggio_sbloccato"]))
+            else:
+                saltati.append({"thread": t["title"], "motivo": "bloccato, serve una persona (con una PR verde in attesa: vedi `via`)"})
         elif t["state"] in ("failed", "stopped"):
             sess, ambigue = abbina_sessione(t, sessioni)
             if ambigue:
@@ -1007,7 +1487,15 @@ def calcola(a_thread: list[dict], sessioni: list[dict], piano: list[dict], ms: l
             if info["limite"]:
                 da_limite.add(id(t))
             if not info["limite"]:
-                saltati.append({"thread": t["title"], "motivo": f"{t['state']} senza un limite d'uso riconoscibile"})
+                soglia = float(cfg["ripresa_senza_limite_ore"]) * 60
+                if fermo_min is not None and fermo_min >= soglia:
+                    azioni.append(_azione("riprendi", t, f"{t['state']} da {fermo_min // 60} ore senza un limite d'uso "
+                                          "riconoscibile: si riprende (R-070)",
+                                          [f"ultima attività {t['ultima_attivita']}"] + prova_nodo,
+                                          perche="senza_limite", r070=True,
+                                          messaggio=cfg["messaggio_ripresa_senza_limite"]))
+                else:
+                    saltati.append({"thread": t["title"], "motivo": f"{t['state']} senza un limite d'uso riconoscibile"})
             elif info["problemi"]:
                 azioni.append(_azione("manca", t, "fermo per un limite d'uso, ma l'ora di reset non è affidabile",
                                       fonti, mancano=info["problemi"]))
@@ -1066,6 +1554,71 @@ def calcola(a_thread: list[dict], sessioni: list[dict], piano: list[dict], ms: l
     return azioni, saltati
 
 
+# ---------------------------------------------------------------- lo stato del compito (R-160)
+
+def leggi_stato_compito(percorso: Path) -> tuple[list[dict], list[str]]:
+    """(voci, problemi) del registro stato-compito: una riga JSON per evento (ora, sessione, evento).
+    Un file che non c'è è un registro vuoto."""
+    if not percorso.is_file():
+        return [], []
+    voci, problemi = [], []
+    for n, riga in enumerate(percorso.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+        if not riga.strip():
+            continue
+        try:
+            v = json.loads(riga)
+            if not isinstance(v, dict) or not v.get("evento") or not v.get("ora"):
+                raise ValueError("senza evento o ora")
+            v["_ora"] = _ora(str(v["ora"]))
+            voci.append(v)
+        except (json.JSONDecodeError, ValueError, ErroreInput) as e:
+            problemi.append(f"riga {n}: {e}")
+    return voci, problemi
+
+
+def azioni_stato(a_thread: list[dict], voci: list[dict], ora: datetime, cfg: dict) -> tuple[list[dict], list[dict]]:
+    """`stato` per ogni thread working (non risolto) con session_id che non ha uno Stato entro
+    `stato_max_min` minuti o che ha eluso il hook dopo l'ultimo Stato. Senza session_id: in `saltati`."""
+    limite = ora - timedelta(minutes=float(cfg["stato_max_min"]))
+    finestra_elusi = ora - timedelta(hours=float(cfg["eluso_ore"]))
+    azioni, saltati = [], []
+    for t in a_thread:
+        if t.get("resolved"):
+            continue
+        if t.get("session_id"):
+            recenti = [v for v in voci if della_sessione(v, t["session_id"]) and v["evento"] == "eluso"
+                       and v["_ora"] >= finestra_elusi]
+            if recenti:
+                ids = [v.get("id") or "senza id" for v in recenti]
+                azioni.append(_azione("eluso", t, f"hook dello Stato eluso {len(recenti)} volte nelle ultime "
+                                      f"{cfg['eluso_ore']} ore: la PR che porta il file eluso non passa la CI "
+                                      "finché non è sanato", [f"registro stato-compito: {', '.join(ids)}"],
+                                      elusi=len(recenti), ids=ids, messaggio=cfg["messaggio_eluso"]))
+        if t["state"] != "working":
+            continue
+        if not t.get("session_id"):
+            saltati.append({"thread": t["title"], "motivo": "stato del compito non verificabile: manca session_id"})
+            continue
+        sue = [v for v in voci if della_sessione(v, t["session_id"])]
+        stati = [v["_ora"] for v in sue if v["evento"] == "stato"]
+        ultimo = max(stati) if stati else None
+        elusi = sum(1 for v in sue if v["evento"] == "eluso" and (ultimo is None or v["_ora"] > ultimo))
+        if ultimo is not None and ultimo >= limite and not elusi:
+            continue
+        if ultimo is None:
+            perche = "nessuno Stato del compito dichiarato nel registro"
+        elif ultimo < limite:
+            perche = f"ultimo Stato del compito il {_iso(ultimo)}, più vecchio di {cfg['stato_max_min']} minuti"
+        else:
+            perche = f"ultimo Stato il {_iso(ultimo)}"
+        if elusi:
+            perche += f"; hook eluso {elusi} volte dopo l'ultimo Stato"
+        azioni.append(_azione("stato", t, perche, [f"registro stato-compito: {len(sue)} eventi della sessione"],
+                              elusi=elusi, ultimo_stato=_iso(ultimo) if ultimo else None,
+                              messaggio=cfg["messaggio_stato"]))
+    return azioni, saltati
+
+
 # ---------------------------------------------------------------- il registro dei giri
 
 NON_GESTI = {"manca", "attendi", "allarme", "non_eseguita"}  # azioni senza un gesto da eseguire: non entrano nel giro
@@ -1097,19 +1650,27 @@ def leggi_giri(percorso: Path) -> tuple[list[dict], list[str]]:
     return righe, problemi
 
 
+def _ora_piena(testo) -> datetime:
+    """Come `_ora`, ma una data vuota o assente è un errore: nel registro non vale «adesso»."""
+    if not isinstance(testo, str) or not testo.strip():
+        raise ErroreInput(f"ora mancante o vuota nel registro dei giri: {testo!r}")
+    return _ora(testo)
+
+
 def valida_riga_giro(v) -> dict:
     """Una riga del registro: {tipo: giro, ora, trovate, pendenti} o {tipo: eseguite, giro, ora, chiavi}.
     Solo chiavi (tipo:#pr, tipo:id): niente titoli, testo o dati personali."""
     if not isinstance(v, dict) or v.get("tipo") not in ("giro", "eseguite"):
         raise ErroreInput("riga del registro dei giri senza tipo giro/eseguite")
-    _ora(str(v.get("ora")))
+    _ora_piena(v.get("ora"))
     campi = ("trovate", "pendenti") if v["tipo"] == "giro" else ("chiavi",)
     if v["tipo"] == "eseguite":
-        _ora(str(v.get("giro")))
-    ammessi = {"tipo", "ora", "giro", *campi}
+        _ora_piena(v.get("giro"))
+    facoltativi = ("senza_nodo",) if v["tipo"] == "giro" else ()  # R-140: thread:ID dei thread senza nodo
+    ammessi = {"tipo", "ora", "giro", *campi, *facoltativi}
     if set(v) - ammessi:
         raise ErroreInput(f"campi non ammessi nel registro dei giri: {sorted(set(v) - ammessi)}")
-    for c in campi:
+    for c in (*campi, *(f for f in facoltativi if f in v)):
         if not isinstance(v.get(c), list) or not all(isinstance(x, str) and RE_CHIAVE.match(x) for x in v[c]):
             raise ErroreInput(f"«{c}» deve essere una lista di chiavi tipo:#pr o tipo:id")
     return v
@@ -1120,10 +1681,16 @@ def stato_giri(righe: list[dict]) -> tuple[dict | None, set[str]]:
     giri = [r for r in righe if r["tipo"] == "giro"]
     if not giri:
         return None, set()
-    ultimo = max(giri, key=lambda r: _ora(r["ora"]))
+    ultimo = sorted(giri, key=lambda r: _ora(r["ora"]))[-1]  # a parità di ora, l'ultimo del file
     eseguite = {c for r in righe if r["tipo"] == "eseguite" and _ora(r["giro"]) == _ora(ultimo["ora"])
                 for c in r["chiavi"]}
     return ultimo, eseguite
+
+
+def senza_nodo_del_giro(righe: list[dict]) -> set[str] | None:
+    """I thread senza nodo dell'ultimo giro che li registrava, o None se nessun giro li registrava."""
+    con_elenco = sorted((r for r in righe if r["tipo"] == "giro" and "senza_nodo" in r), key=lambda r: _ora(r["ora"]))
+    return set(con_elenco[-1]["senza_nodo"]) if con_elenco else None
 
 
 def azioni_giri(righe: list[dict], ora: datetime, cfg: dict) -> tuple[list[dict], list[str]]:
@@ -1196,6 +1763,26 @@ def cmd_check_giri(giri: Path, ora: datetime, cfg: dict) -> int:
     return esito
 
 
+def cmd_check_nodi(giri: Path) -> int:
+    """Esce 1 se un thread non risolto è senza nodo in entrambi gli ultimi due giri (R-140): nessun thread resta
+    senza nodo per più di un giro. Esce 0 senza storia (meno di due giri con l'elenco) o se nessuno si ripete."""
+    righe, problemi = leggi_giri(giri)
+    for pr in problemi:
+        print(f"{giri}: {pr}")
+    giri_ok = sorted((r for r in righe if r["tipo"] == "giro" and "senza_nodo" in r),
+                     key=lambda r: _ora(r["ora"]))[-2:]  # gli ultimi due che hanno l'elenco; a parità di ora, l'ordine del file
+    if len(giri_ok) < 2:
+        print(f"{giri}: meno di due giri con l'elenco dei thread senza nodo: niente da confrontare")
+        return 1 if problemi else 0
+    ripetuti = sorted(set(giri_ok[0]["senza_nodo"]) & set(giri_ok[1]["senza_nodo"]))
+    if ripetuti:
+        print(f"{giri}: ERRORE, senza nodo da più di un giro (giri del {giri_ok[0]['ora']} e del {giri_ok[1]['ora']}): "
+              + ", ".join(ripetuti))
+        return 1
+    print(f"{giri}: nessun thread senza nodo da più di un giro ({len(giri_ok[1]['senza_nodo'])} senza nodo nell'ultimo)")
+    return 1 if problemi else 0
+
+
 def cmd_accetta_giri(testo: str, giri: Path) -> int:
     """Valida righe JSONL arrivate da fuori (repository_dispatch) e le scrive: rifiuta tutto alla prima riga storta."""
     righe = []
@@ -1255,6 +1842,21 @@ def stampa(esito: dict) -> None:
             print(f"  chiave: {az['chiave_giro']}")
         if az.get("messaggio"):
             print(f"  messaggio: {az['messaggio']}")
+    senza = esito.get("senza_nodo") or []
+    if senza:
+        print(f"Senza nodo ({len(senza)}): thread non risolti che nessuna fonte collega a un nodo del piano")
+        for r in senza:
+            p = r["proposta"]
+            print(f"  - {r['title']}  [{r['id']}, {r['state']}] -> {p['testo']}"
+                  + (f"  (candidato {p['candidati'][0]['nodo']}, {p['candidati'][0]['punteggio']})"
+                     if p["tipo"] == "nodo_nuovo" and p["candidati"] else ""))
+            if r["da_piu_giri"]:
+                print(f"    ERRORE: senza nodo da più di un giro ({r['chiave']}): collegalo o proponi il nodo")
+    fermi = esito.get("fermi") or []
+    if fermi:
+        print(f"Thread fermi ({len(fermi)}): " + "; ".join(
+            f"{f['title']} ({f['state']}, {f['eta_ore']} ore, nodo {', '.join(f['nodi']) or 'nessuno'}, "
+            f"azioni {', '.join(f['azioni']) or 'nessuna'})" for f in fermi))
     if esito["saltati"]:
         print(f"Lasciati stare ({len(esito['saltati'])}): " + "; ".join(f"{s['thread']} ({s['motivo']})" for s in esito["saltati"]))
 
@@ -1266,11 +1868,14 @@ def _chiavi(gruppi: list[str]) -> set[str]:
 
 def esegui(a) -> int:
     ora, cfg = _ora(a.ora), carica_config(a.config)
-    thread = leggi_thread(_leggi(a.threads, "elenco dei thread"))
+    piu = len(a.threads) > 1
+    thread = unisci_thread([leggi_thread(_leggi(f, "elenco dei thread"), vuoto_ok=piu) for f in a.threads])
+    if not thread:
+        raise ErroreInput("nessun thread riconoscibile in nessuna delle istantanee date")
     sessioni = leggi_sessioni([_leggi(f, "istantanea") for f in a.sessioni]) if a.sessioni else []
     piano = leggi_piano(_leggi(a.piano, "piano"), cfg) if a.piano else []
     ms = leggi_ms(_leggi(a.memoria_storica, "memoria storica"), cfg) if a.memoria_storica else []
-    coda = file_di_coda(a.coda)
+    coda = file_di_coda(a.coda, cfg)
     prs, troncato = leggi_prs(_leggi(a.prs, "elenco delle PR")) if a.prs else (None, False)
     git = leggi_git(_leggi(a.git, "rami delle PR")) if a.git else None
     if git is not None and prs is None:
@@ -1279,9 +1884,17 @@ def esegui(a) -> int:
     registro = a.registro or (Path(cfg["registro"]) if cfg.get("registro") else None)
     gradino, avviso = gradino_dal_registro(registro, ora, cfg)
     avvio, avvio_motivo = avvio_dal_gradino(gradino, avviso)
+    voci, problemi_stato = leggi_stato_compito(a.stato_compito) if a.stato_compito else ([], [])
     azioni, saltati = calcola(thread, sessioni, piano, ms, coda, gradino, _chiavi(a.urgenti), _chiavi(a.non_urgenti),
-                              cfg, ora, a.piano is not None, prs, troncato, git, letture)
+                              cfg, ora, a.piano is not None, prs, troncato, git, letture, voci)
     avvisi = [avviso] if avviso else []
+    if a.stato_compito:
+        avvisi.extend(f"registro stato-compito, {pr}" for pr in problemi_stato)
+        da_stato, saltati_stato = azioni_stato(thread, voci, ora, cfg)
+        azioni.extend(da_stato)
+        saltati.extend(saltati_stato)
+    da_fermi, fermi = azioni_fermi(thread, azioni, ora, cfg)
+    azioni.extend(da_fermi)
     if a.giri:
         righe, problemi = leggi_giri(a.giri)
         avvisi.extend(f"registro dei giri, {pr}" for pr in problemi)
@@ -1290,14 +1903,21 @@ def esegui(a) -> int:
         avvisi.extend(avvisi_giri)
     for az in azioni:
         az["chiave"] = az.get("chiave_giro") or chiave(az)
+    # R-140: senza piano non si sa chi ha un nodo; con il piano ogni thread non risolto senza nodo è elencato
+    righe_giri = leggi_giri(a.giri)[0] if a.giri else []
+    nodi_mancanti = (senza_nodo(thread, piano, senza_nodo_del_giro(righe_giri), ora, cfg)
+                     if a.piano is not None else [])
     if a.scrivi_giro:
         trovate = sorted({az["chiave"] for az in azioni if az["tipo"] not in NON_GESTI})
         pendenti = sorted({az["chiave_giro"] for az in azioni if az["tipo"] == "non_eseguita"})
-        scrivi_riga(a.giri, {"tipo": "giro", "ora": _iso(ora), "trovate": trovate, "pendenti": pendenti})
+        riga = {"tipo": "giro", "ora": _iso(ora), "trovate": trovate, "pendenti": pendenti}
+        if a.piano is not None:
+            riga["senza_nodo"] = sorted(r["chiave"] for r in nodi_mancanti)
+        scrivi_riga(a.giri, riga)
     if troncato:
         avvisi.append("list_prs è troncato: ci sono PR non viste, e per quelle nessun «via» è possibile")
     esito = {"ora": _iso(ora), "gradino": gradino, "avvio": avvio, "avvio_motivo": avvio_motivo,
-             "avvisi": avvisi, "azioni": azioni, "saltati": saltati}
+             "avvisi": avvisi, "azioni": azioni, "saltati": saltati, "fermi": fermi, "senza_nodo": nodi_mancanti}
     if a.json:
         print(json.dumps(esito, indent=2, ensure_ascii=False, default=str))
     else:
@@ -1373,20 +1993,28 @@ Azioni e strumento che le esegue:
   chiudi     -> chiusura della PR (gh api PATCH state=closed) o set_thread_resolved: mai un merge
   inoltra    -> message_thread col `messaggio`, che contiene le scelte dell'utente
   riproponi  -> una card nuova all'utente con la stessa `domanda` (o il link alla card del thread)
+  stato      -> message_thread col `messaggio`: il thread dichiari il suo Stato (R-160)
   allarme    -> nessuno: dirlo all'utente; la sveglia è stata ferma
   non_eseguita -> eseguire l'azione indicata da `chiave`, o dire all'utente perché no
+  prosegui   -> message_thread col `messaggio`: il thread ha dichiarato lavoro che resta (R-140)
+  sbloccato  -> message_thread col `messaggio`: quello che il thread aspettava è arrivato (R-140)
+  fermo_da   -> dirlo all'utente e collegare il thread a un nodo: fermo da più di `fermo_da_ore` senza gesti (R-070)
 Dopo ogni gesto: --giri FILE --eseguite CHIAVE,... (la `chiave` dell'azione, trovata o pendente).
   via        -> (solo con --prs; list_prs con limit 100) gesto «merge»: il merge lo fa il coordinatore col suo
                 strumento, nell'ordine di `posizione`, uno alla volta (la prima è «prima in coda»), col
                 `messaggio` al thread se c'è; gesto «riavvia»: message_thread col `messaggio` (consuma se il
                 gradino non è 0).
-Un thread blocked è in `saltati` («serve una persona»). Un thread senza nodo nel piano è urgente
+Un thread blocked è in `saltati` («serve una persona»), salvo `sbloccato` o, dopo `fermo_da_ore`, `fermo_da`.
+L'esito ha `fermi`: ogni thread non risolto e non working, con età, nodo, fonte del nodo e azioni.
+--threads accetta più file: si passa anche l'istantanea completa (list_threads senza since, paginato), perché
+un thread fermo da giorni non torna in `list_threads since`. Un thread senza nodo nel piano è urgente
 (non si ferma): `--non-urgenti` lo dichiara fermabile, `--urgenti` vince su `--non-urgenti`.
 
 Regole del via (solo con --prs; usare list_prs con limit 100, un elenco troncato lascia PR non viste):
   - una PR è del piano se il titolo ha un id di nodo (con --piano: che esiste nel piano); le altre si
     saltano, salvo che siano abbinate a un thread (suffisso del session_id: «session_X» = «cse_X»);
-  - la CI deve essere SUCCESS per il gesto «merge»; con CI non verde si «riavvia» solo se il thread non è
+  - una PR dirty non riceve mai il via; la CI deve essere SUCCESS (SALTATI, soli check skipped, non
+    vale) per il gesto «merge»; con CI non verde si «riavvia» solo se il thread non è
     attivo da più di 20 minuti (`attesa_via_min`); un thread working fermo: controlla che non stia
     eseguendo un comando lungo;
   - un thread blocked non ha mai `via`: con PR verde è `manca`; un thread fermo per limite d'uso segue
@@ -1413,7 +2041,8 @@ def main(argv: list[str] | None = None) -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--installa", type=Path, metavar="DIR")
     ap.add_argument("--check-copia", type=Path, metavar="FILE")
-    ap.add_argument("--threads", type=Path, help="l'elenco dei thread (JSON)")
+    ap.add_argument("--threads", type=Path, nargs="+",
+                    help="l'elenco dei thread (JSON); più file si uniscono per id (vince l'attività più recente)")
     ap.add_argument("--sessioni", type=Path, nargs="*", default=[], help="istantanee di sessione")
     ap.add_argument("--prs", type=Path, help="le PR (list_prs): per il caso «dai il via / riavvia»")
     ap.add_argument("--piano", type=Path)
@@ -1425,11 +2054,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--non-urgenti", action="append", default=[], metavar="ID_O_TITOLO,...",
                     help="thread (titolo, id) o nodi che si possono fermare, anche senza nodo nel piano")
     ap.add_argument("--git", type=Path, help="i rami delle PR letti con gh api: {rami: [...]}")
+    ap.add_argument("--stato-compito", type=Path, default=None,
+                    help="registro di stato_compito.py (jsonl): thread working senza Stato recente -> `stato`")
     ap.add_argument("--letture", type=Path, nargs="*", default=[], help="read_thread per thread (file o cartelle)")
     ap.add_argument("--giri", type=Path, help="il registro dei giri (JSONL)")
     ap.add_argument("--scrivi-giro", action="store_true", help="aggiunge questo giro a --giri")
     ap.add_argument("--eseguite", metavar="CHIAVE,...", help="segna eseguite azioni dell'ultimo giro di --giri")
     ap.add_argument("--check-giri", type=Path, metavar="FILE", help="esce 1 se il registro è fermo o ha pendenti")
+    ap.add_argument("--check-nodi", type=Path, metavar="FILE",
+                    help="esce 1 se un thread è senza nodo negli ultimi due giri di FILE (R-140)")
     ap.add_argument("--accetta-giri", metavar="JSONL", help="valida righe di giro arrivate da fuori e le scrive in --giri")
     ap.add_argument("--config", type=Path)
     ap.add_argument("--ora", help="istante ISO (default: adesso, UTC), per i test")
@@ -1442,6 +2075,8 @@ def main(argv: list[str] | None = None) -> int:
             return cmd_check_copia(a.check_copia)
         if a.check_giri:
             return cmd_check_giri(a.check_giri, _ora(a.ora), carica_config(a.config))
+        if a.check_nodi:
+            return cmd_check_nodi(a.check_nodi)
         if (a.eseguite or a.accetta_giri is not None or a.scrivi_giro) and not a.giri:
             raise ErroreInput("--eseguite, --accetta-giri e --scrivi-giro vogliono --giri FILE")
         if a.eseguite:

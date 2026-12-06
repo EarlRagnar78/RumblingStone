@@ -50,7 +50,7 @@ attacchi:
 | Ushgar da solo | **13,0** | mini-boss, 2-3 round |
 | Ushgar + Ghaurush | **16,9** | tetto APL+4 — solo se il DM vuole chiudere l'ala orchesca in una scena sola |
 
-Notes: comanda una parte dei **1.800 ausiliari orcheschi** della Mano Rossa (`campaign/state.md` §2.2). Non adora Tiamat e non finge di farlo: dossier e ramo politico in `Ushgar_Occhio_Reso.md` (questa cartella). Rivale naturale del **Generale Grimjaw** (Orog, `campaign/ai-media-prompts/09_ARC08_battaglia-hammerfist.md`), che è orco quanto lui e ha scelto la parte opposta della faglia.
+Notes: comanda una parte dei **1.800 ausiliari orcheschi** della Mano Rossa (`campaign/state.md` §2.2). Non adora Tiamat e non finge di farlo: dossier e ramo politico in `Ushgar_Occhio_Reso.md` (questa cartella). Rivale naturale del **Generale Grimjaw** (Orog, `campaign/ai-media-prompts/archi/ARC08-battaglia-hammerfist/ARC08-prompt-media.md`), che è orco quanto lui e ha scelto la parte opposta della faglia.
 
 Boost log: creato a GS 13 come personaggio classato (SRD *Orc* + Barbaro 13, classe da PG ⇒ GS = livello). Nessun template applicato. Benchmark PF T1-1 GS 13 dichiarato sopra: sopra su attacco/danno, sotto su CA/pf — mitigazione per composizione dell'incontro, non per ritocco dei numeri.
 

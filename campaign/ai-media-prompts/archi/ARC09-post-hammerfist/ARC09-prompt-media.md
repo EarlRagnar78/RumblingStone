@@ -1,4 +1,18 @@
+---
+prompt_media:
+  ambito: arco
+  arco: ARC09
+  cartella: "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/"
+  rimando: "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/PROMPT-MEDIA.md"
+  tipi: [video, immagine, note-musica]
+  motori: [generico]
+  stadio: bozza
+  immagini: 16
+  video: 1
+---
 # ARC 09 — POST-HAMMERFIST: CERIMONIA DELLE ASCE E HOOK PERSONALI
+
+> **Dove si usa**: [cartella dell'arco](../../../../09_Continuazione%20Arco%20Narrativo%20dopo%20Battaglia%20di%20Hammerfist/). **Pronte per il motore**: [ARC09-schede-video-musica.md](ARC09-schede-video-musica.md). Guida e indice: [LEGGIMI](../../LEGGIMI.md) · [INDICE](../../INDICE.md).
 
 ## *Prompt AI per Video Intro + Immagini di Sessione*
 

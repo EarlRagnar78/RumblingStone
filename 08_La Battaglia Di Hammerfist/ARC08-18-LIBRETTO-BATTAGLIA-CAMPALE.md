@@ -161,7 +161,7 @@ Ogni round il tuo eroe fa **una** di queste cose.
 livello non è un gesto: si lancia in più, perché un round di battaglia
 sono dieci round. Nella battaglia campale vale quello che dice la sua carta
 dei poteri, e quasi sempre non vale niente. Un effetto su di te che dura 10
-round o più (*potere divino*, *potere della giustizia*) vale per il round
+round o più (*potere divino*, *giusto potere*) vale per il round
 di battaglia in cui lo lanci, insieme al gesto Combattere. Uno che dura meno
 di 10 round (*postura difensiva*) nella battaglia campale non vale.
 

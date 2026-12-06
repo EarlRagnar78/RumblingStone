@@ -1,10 +1,10 @@
 {
- "nota": "Set d'oro dell'instradamento degli agenti (ADR-0154). Messaggi veri: le radici dei thread del progetto scritte da Jfs (dal 10/10 al 27/11), più gli avvisi del coordinatore e i resoconti dei sottoagenti che l'hook UserPromptSubmit riceve come se fossero messaggi. «atteso» è il primo agente che il lavoro chiede, o «nessuno» se il messaggio non chiede lavoro a uno specialista; etichetta del thread «Misurare e migliorare agenti, skill e automatismi», poi una seconda etichettatura alla cieca (annotatore_b, un sottoagente che non vedeva le prime: kappa di Cohen 0,78 sui primi 28, accordo 23 su 28). Dove le due etichette differiscono, quella di B è fra le «accettabili». Split temporale: «dev» prima del 2026-11-19, «test» dal 2026-11-19; le regole si tarano solo sul dev. I testi lunghi con un articolo incollato tengono solo la parte scritta da Jfs. Etichette confermate dal DM caso per caso su card il 2026-11-27 (scelte in /mnt/project-files/agenti-eval-2026-11-27/SCELTE-JFS.tsv): cambiati i casi «stack MCP» (→ piattaforma), «ricerca accanto al changelog» (→ autore-documenti), «Skullcrusher nel cortile» (→ autore-master), «best practice di Claude Code» (→ sviluppatore), «uso reale di connettori» (→ piattaforma); tolto «Sì grazie» perché senza contesto non si etichetta. Dopo l'arrivo di custode-memoria (#529, ADR-0151), Jfs ha rietichettato «memoria del progetto oltre il limite» da sviluppatore a custode-memoria (card del 2026-11-27). Il kappa sopra è quello misurato prima della conferma.",
+ "nota": "Set d'oro dell'instradamento degli agenti (ADR-0154). Messaggi veri: le radici dei thread del progetto scritte da Jfs (dal 10/10 al 27/11), più gli avvisi del coordinatore e i resoconti dei sottoagenti che l'hook UserPromptSubmit riceve come se fossero messaggi. «atteso» è il primo agente che il lavoro chiede, o «nessuno» se il messaggio non chiede lavoro a uno specialista; etichetta del thread «Misurare e migliorare agenti, skill e automatismi», poi una seconda etichettatura alla cieca (annotatore_b, un sottoagente che non vedeva le prime: kappa di Cohen 0,78 sui primi 28, accordo 23 su 28). Dove le due etichette differiscono, quella di B è fra le «accettabili». Split temporale: «dev» prima del 2026-11-19, «test» dal 2026-11-19; le regole si tarano solo sul dev. I testi lunghi con un articolo incollato tengono solo la parte scritta da Jfs. Etichette confermate dal DM caso per caso su card il 2026-11-27 (scelte in /mnt/project-files/agenti-eval-2026-11-27/SCELTE-JFS.tsv): cambiati i casi «stack MCP» (→ piattaforma), «ricerca accanto al changelog» (→ autore-documenti), «Skullcrusher nel cortile» (→ autore-master), «best practice di Claude Code» (→ sviluppatore), «uso reale di connettori» (→ piattaforma); tolto «Sì grazie» perché senza contesto non si etichetta. Dopo l'arrivo di custode-memoria (#529, ADR-0151), Jfs ha rietichettato «memoria del progetto oltre il limite» da sviluppatore a custode-memoria (card del 2026-11-27). Il kappa sopra è quello misurato prima della conferma. Dal 2026-11-27 i casi raccolti ogni settimana dai thread nuovi (raccogli_casi_agenti.py, etichetta confermata da Jfs su card) portano id_messaggio e hanno lo split per hash: sha256 dell'id, pari dev e dispari test, come gli split stabili di TFDS e Hugging Face, che non si rimescolano quando il set cresce.",
  "tetto": {
-  "nota": "Cricchetto di instradamento_agenti.py --check sullo split test (ADR-0154): conteggi interi minimi e macro-F1 esatta. Rimesso il 2026-11-27 dopo la conferma delle etichette da parte del DM: è cambiato il set, non l'hook (prima 4/18, 107/1155 sulle etichette non confermate), poi alzato dopo il riallineo a main 77748c5b con la rietichettatura di custode-memoria. Alzato il 2026-11-27 dalla macro-F1 41/252 a 58/315 con gli omonimi dei trigger (M2, tecnica 2; giusti invariati). Si alza a mano quando --check avvisa che la misura è salita; non si abbassa.",
+  "nota": "Cricchetto di instradamento_agenti.py --check sullo split test (ADR-0154): conteggi interi minimi e macro-F1 esatta. Rimesso il 2026-11-27 dopo la conferma delle etichette da parte del DM: è cambiato il set, non l'hook (prima 4/18, 107/1155 sulle etichette non confermate), poi alzato dopo il riallineo a main 77748c5b con la rietichettatura di custode-memoria. Alzato il 2026-11-27 dalla macro-F1 41/252 a 58/315 con gli omonimi dei trigger (M2, tecnica 2; giusti invariati). Si alza a mano quando --check avvisa che la misura è salita; non si abbassa. Ultima rimessa (raccogli_casi_agenti.py applica): 2026-12-05, entrati 1 casi confermati da Jfs; è cambiato il set, non l'hook (prima sul test giusti 4/21, indulgenti 4/21, macro-F1 329/1950). Il tetto si rimette solo con applica, che misura l'hook invariato sul set nuovo: a mano non si abbassa.",
   "giusti": 4,
   "giusti_indulgenti": 4,
-  "macro_f1": "58/315"
+  "macro_f1": "358/2145"
  },
  "casi": [
   {
@@ -323,6 +323,72 @@
    "accettabili": [],
    "annotatore_b": null,
    "split": "test"
+  },
+  {
+   "data": "2026-11-27",
+   "fonte": "thread «Preparare la sessione del 30 novembre»",
+   "tipo": "dm",
+   "testo": "domanda da threads ma c'è la parte da far giocare ai pg con la parte che va dalla ultima sessione giocata dai giocatori e che è stata salvata credo nella chat e nel repo della campagna rumblingstione con la storia i booklet aggiornati e tttutto il resto ed include alla fine il salto verso l'arco 08 ? cerca in un altro thread cosa manca e cosa deve essere generato e punta a completare quella parte se serve con un altro def e poi tutti i booklet gli handout le immagini in modo che sia pronto per la prossima sesisone del 30 novembre . ps nel branch della campagna metti anche i px  che anno i pg credo che dovrebbe essere aggiornato in modo tale che posso dirgli che possono passare di livello una volta che tonrano a hammerfist a 1372 se vero e dormono :D",
+   "atteso": "autore-master",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "dev",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEG6UNwZcQKiVpik6sUrbQWSR"
+  },
+  {
+   "data": "2026-11-27",
+   "fonte": "thread «Ridurre il consumo di contesto nei thread»",
+   "tipo": "dm",
+   "testo": "ps cerca se c'è un modo per ottimizzare il context perchè ho visto milioni di tocker usati per cache read e cache write e mi sembrano numeri assurdi forse qualcosa deve essere tunato in maniera oppituna e non è stato fatto magari anche schedulato con il la schedulazione di lunedi che gira ogni lunedi ?",
+   "atteso": "sviluppatore",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "test",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGP8xJtqRjRmr9nRz91sUJNU"
+  },
+  {
+   "data": "2026-11-29",
+   "fonte": "thread «Ridurre il consumo di contesto nei thread»",
+   "tipo": "dm",
+   "testo": "asp ripristina come prima la memoria o aggiorna scrivendo cosa tolto dallamemoria notificando i thread che non trovano informazioni in modo che sono coordinati con il threads padre?. io dico nel tab contesto dell'interfaccia web c'è istruzioni , memoria, e file è davvero organizzato bene questa parte seguendo le best pratices di claude e della comuunity o questa parte deve essere ottimizzata ed organizzata bene così come la gerstione della menoria storica , magari è necessaria la gestione degli artefatti . non so questa parte fa waste di tockens? non c'è modo di ottimizzarla utilizzando il repo come archivio a lungo periodo ed utilizzare e tenere attivo solo ciò che serve davvero senda perdere informazioni ?",
+   "atteso": "sviluppatore",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "test",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGKjFAKZtkChrXaqf9wHaxvz"
+  },
+  {
+   "data": "2026-11-27",
+   "fonte": "thread «Audit settimanale PR e decisioni»",
+   "tipo": "dm",
+   "testo": "b riprendi ed allineali a cosa fatto e verifica se hanno ancora senso o sono stati sorpassasati da scelte successive e valuta se ha senso riprenderli misurando cosa danno in più",
+   "atteso": "piattaforma",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "test",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGKAW5K9ygJ3SwbVcruFVdZc"
+  },
+  {
+   "data": "2026-11-27",
+   "fonte": "avviso del coordinatore al thread «Misurare e migliorare agenti, skill e automatismi»",
+   "tipo": "coordinatore",
+   "testo": "La #533 è su main (21906369, MS-0243). La #535 rinumera a MS-0244: quando la CI è verde, toglie la bozza e mi manda testa e misura per il via.",
+   "atteso": "nessuno",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "test",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGBHCd8CWc4inMPSrPv9mEJ7"
+  },
+  {
+   "data": "2026-11-27",
+   "fonte": "resoconto del thread «Vincolare gli agenti all'uso delle skill» rientrato nel thread «Misurare e migliorare agenti, skill e automatismi»",
+   "tipo": "sottoagente",
+   "testo": "Codex ha lasciato tre rilievi P2 sulla #510 (già unita), ancora aperti e mai corretti: virgolette mancanti negli hook di .claude/settings.json, i file HINT ed ECHI non classificati come prosa pura in vincolo_skill.py, la copia temporanea del cricchetto che perde il percorso del modulo. Ho misurato i primi cinque thread partiti dopo la #518: agenti del repo 12 chiamate, «Catena:» seguita in 4 thread su 4, skill invocate 2, letture di skills/ 5, suggerimenti dell'hook visibili 0.",
+   "atteso": "sviluppatore",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "test",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEG1SCZ5Z4A435egC6q1netyR"
   }
  ]
 }

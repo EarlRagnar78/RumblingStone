@@ -1,4 +1,18 @@
+---
+prompt_media:
+  ambito: arco
+  arco: ARC08
+  cartella: "08_La Battaglia Di Hammerfist/"
+  rimando: "08_La Battaglia Di Hammerfist/ARC08-00-INDICE.md"
+  tipi: [video, immagine, note-musica]
+  motori: [generico]
+  stadio: bozza
+  immagini: 5
+  video: 1
+---
 # ARC 08 — LA BATTAGLIA DI HAMMERFIST: LA MANO ROSSA DEL DESTINO
+
+> **Dove si usa**: [cartella dell'arco](../../../../08_La%20Battaglia%20Di%20Hammerfist/). **Pronte per il motore**: [ARC08-schede-video-musica.md](ARC08-schede-video-musica.md). Guida e indice: [LEGGIMI](../../LEGGIMI.md) · [INDICE](../../INDICE.md).
 
 ## *Prompt AI per Video Intro + Immagini di Sessione*
 
@@ -208,7 +222,7 @@ framing the glowing heroes.
 > **Non è materiale da tavolo.** I cue che il DM usa dal vivo sono
 > descrizioni senza titoli di brani e vivono in
 > `08_La Battaglia Di Hammerfist/ARC08-16-CUE-SONORI.md`
-> ([ADR-0018](../../plans/adr/ADR-0018-apparato-uso-obbligatorio.md) §5).
+> ([ADR-0018](../../../../plans/adr/ADR-0018-apparato-uso-obbligatorio.md) §5).
 > I due file dicono cose diverse **di proposito**: qui si costruisce
 > l'atmosfera, lì si decide quando spegnerla.
 
@@ -295,7 +309,7 @@ leitmotiv è un drago che il tavolo impara ad aspettarsi.
 - **Spazio**: cori in ambiente da cattedrale (riverbero ~6 s); percussioni in una cisterna di pietra. Le Cantitrici **asciutte e vicine**, in controtendenza: sono dentro la montagna, non in cielo.
 - **Ibrido**: sub-basso sintetico (20-30 Hz) sotto l'orchestra dal vivo per il peso cinematografico.
 - **Consegna**: per ogni movimento, **due mix** — pieno e "sottrazione" (organico ridotto, niente coro, niente ottoni bassi). Il DM userà il secondo per quasi tutto l'arco.
-- **Lingue**: sillabe inventate senza semantica per l'orda; **nessuna lingua costruita di proprietà altrui cantata nelle tracce** — la scelta è di igiene IP ([ADR-0005](../../plans/adr/ADR-0005-confini-ip-uso-non-commerciale.md)) e regge anche artisticamente, perché il grido nanico deve venire dal tavolo, non dagli altoparlanti.
+- **Lingue**: sillabe inventate senza semantica per l'orda; **nessuna lingua costruita di proprietà altrui cantata nelle tracce** — la scelta è di igiene IP ([ADR-0005](../../../../plans/adr/ADR-0005-confini-ip-uso-non-commerciale.md)) e regge anche artisticamente, perché il grido nanico deve venire dal tavolo, non dagli altoparlanti.
 - **Riferimenti di stile** (mai da copiare, solo da puntare): il mistero del canto di Moria in Shore, la tensione di *Time* in Zimmer, la minaccia della *Marcia Imperiale* in Williams.
 
 > **Sorgenti Lore:** `08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md`. Unità nemiche: Fauci di Palude (drago nero GS 15), Generale Grimjaw, Gorthak il Trifronte. Alleati: Re Thorek, Madre Superiora Dana, Cantitrici della Pietra, Signore Ventolesto (Gufo Celestiale).

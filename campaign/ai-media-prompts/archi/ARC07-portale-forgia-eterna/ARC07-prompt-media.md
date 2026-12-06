@@ -1,4 +1,18 @@
+---
+prompt_media:
+  ambito: arco
+  arco: ARC07
+  cartella: "07_il Portale Della Forgia Eterna/"
+  rimando: "07_il Portale Della Forgia Eterna/ARC07-00-INDICE.md"
+  tipi: [video, immagine, note-musica]
+  motori: [generico]
+  stadio: bozza
+  immagini: 5
+  video: 1
+---
 # ARC 07 — PORTALE DELLA FORGIA ETERNA E I PIANI ELEMENTALI
+
+> **Dove si usa**: [cartella dell'arco](../../../../07_il%20Portale%20Della%20Forgia%20Eterna/). **Pronte per il motore**: [ARC07-schede-video-musica.md](ARC07-schede-video-musica.md). Guida e indice: [LEGGIMI](../../LEGGIMI.md) · [INDICE](../../INDICE.md).
 
 ## *Prompt AI per Video Intro + Immagini di Sessione*
 

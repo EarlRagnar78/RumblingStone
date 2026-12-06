@@ -388,8 +388,26 @@ def _testo_del_prompt(d: dict) -> str:
     tool porta esempi di «Catena:»), mai una riga ``isSidechain`` (un
     sottoagente). Le righe ``isMeta`` contano: il messaggio di avvio del thread,
     con la nota del coordinatore, arriva così, ed è per questo che l'hook del
-    prompt non lo vede."""
-    if d.get("type") != "user" or d.get("isSidechain"):
+    prompt non lo vede.
+
+    Conta anche un ``type: "attachment"`` di tipo ``queued_command``: è il
+    messaggio (un relay del coordinatore o una riga della persona) arrivato
+    mentre il thread lavorava, che la trascrizione scrive come allegato con il
+    testo in ``prompt`` invece che come riga ``user``. Senza questa lettura la
+    riga «Nodo:» mandata a un thread già avviato non si vedeva (R-171)."""
+    if d.get("isSidechain"):
+        return ""
+    if d.get("type") == "attachment":
+        allegato = d.get("attachment")
+        if isinstance(allegato, dict) and allegato.get("type") == "queued_command":
+            prompt = allegato.get("prompt")
+            if isinstance(prompt, str):
+                return prompt
+            if isinstance(prompt, list):
+                return "\n".join(str(b.get("text", "")) for b in prompt
+                                 if isinstance(b, dict) and b.get("type") == "text")
+        return ""
+    if d.get("type") != "user":
         return ""
     contenuto = (d.get("message") or {}).get("content")
     if isinstance(contenuto, str):
@@ -398,6 +416,11 @@ def _testo_del_prompt(d: dict) -> str:
         return "\n".join(str(b.get("text", "")) for b in contenuto
                          if isinstance(b, dict) and b.get("type") == "text")
     return ""
+
+
+def _riga_a_claude(riga: str) -> bool:
+    """Filtro veloce prima di ``json.loads``: la riga può essere un messaggio a Claude."""
+    return '"user"' in riga or '"queued_command"' in riga
 
 
 def catena_dalla_trascrizione(trascrizione: "str | None") -> "list[str]":
@@ -415,7 +438,7 @@ def catena_dalla_trascrizione(trascrizione: "str | None") -> "list[str]":
         return []
     ultima: "list[str]" = []
     for r in righe:
-        if "atena" not in r or '"user"' not in r:
+        if "atena" not in r or not _riga_a_claude(r):
             continue
         try:
             d = json.loads(r)
@@ -443,7 +466,7 @@ def nodo_dalla_trascrizione(trascrizione: "str | None") -> bool:
     except (OSError, ImportError):
         return True
     for r in righe:
-        if "Nodo:" not in r or '"user"' not in r:
+        if "Nodo:" not in r or not _riga_a_claude(r):
             continue
         try:
             d = json.loads(r)

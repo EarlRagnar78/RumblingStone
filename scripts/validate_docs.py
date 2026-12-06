@@ -505,6 +505,157 @@ def adr_nel_readme(root: "Path | None" = None) -> list[dict]:
              "reason": f"il README non scrive il numero di ADR (sul disco: {vero})"}]
 
 
+# --- I NUMERI DEL README: DIAGRAMMI E SKILL (dal 2026-12-06) -----------------
+# Il tag v1.1.0 e' uscito con «ventinove diagrammi» quando in ARCHITETTURA.md
+# ce n'erano 30, e nessun cancello lo ha fermato. Stessa forma di
+# `adr_nel_readme`: il numero scritto nel documento contro il conto sul disco.
+# Il numero si scrive in cifre o in lettere italiane (da 1 a 99).
+_UNITA = ["", "uno", "due", "tre", "quattro", "cinque", "sei", "sette", "otto", "nove"]
+_DIECI = ["dieci", "undici", "dodici", "tredici", "quattordici", "quindici", "sedici",
+          "diciassette", "diciotto", "diciannove"]
+_DECINE = {2: "venti", 3: "trenta", 4: "quaranta", 5: "cinquanta", 6: "sessanta",
+           7: "settanta", 8: "ottanta", 9: "novanta"}
+
+
+def _tabella_numeri() -> dict:
+    t = {_UNITA[i]: i for i in range(1, 10)}
+    t.update({w: 10 + i for i, w in enumerate(_DIECI)})
+    for d, nome in _DECINE.items():
+        t[nome] = d * 10
+        radice = nome[:-1]
+        for u in range(1, 10):
+            unita = _UNITA[u]
+            if u in (1, 8):  # ventuno, ventotto: cade la vocale della decina
+                t[radice + unita] = d * 10 + u
+            else:
+                t[nome + ("tré" if u == 3 else unita)] = d * 10 + u
+                if u == 3:
+                    t[nome + "tre"] = d * 10 + u
+    return t
+
+
+NUMERI_ITALIANI = _tabella_numeri()
+_NUM = (r"\d+|" + "|".join(sorted(NUMERI_ITALIANI, key=len, reverse=True)))
+README_DIAGRAMMI = re.compile(rf"\b({_NUM})\s+diagrammi\b", re.IGNORECASE)
+README_SKILL = re.compile(rf"\b({_NUM})\s+skill\b", re.IGNORECASE)
+ARCHITETTURA = "docs/explanation/ARCHITETTURA.md"
+
+
+def _numero_italiano(parola: str) -> "int | None":
+    parola = parola.lower()
+    if parola.isdigit():
+        return int(parola)
+    return NUMERI_ITALIANI.get(parola)
+
+
+_RECINTO = re.compile(r"^\s{0,3}(`{3,}|~{3,})\s*(\S*)")
+
+
+def _recinti(testo: str):
+    """Per ogni riga: (n, riga, dentro_recinto, info_se_apre_un_recinto_esterno).
+    Un recinto si chiude solo con lo stesso carattere e almeno la stessa lunghezza:
+    un blocco a 4 backtick contiene i blocchi a 3 che mostra come esempio."""
+    aperto = None
+    for n, riga in enumerate(testo.splitlines(), 1):
+        m = _RECINTO.match(riga)
+        if aperto is None:
+            if m:
+                aperto = (m.group(1)[0], len(m.group(1)))
+                yield n, riga, True, m.group(2)
+            else:
+                yield n, riga, False, None
+        else:
+            if m and m.group(1)[0] == aperto[0] and len(m.group(1)) >= aperto[1] and not m.group(2):
+                aperto = None
+            yield n, riga, True, None
+
+
+def conta_diagrammi(root: "Path | None" = None) -> "int | None":
+    """None se ARCHITETTURA.md manca. Conta i recinti esterni ```mermaid e ~~~mermaid."""
+    f = (root or ROOT) / ARCHITETTURA
+    if not f.is_file():
+        return None
+    return sum(1 for _, _, _, info in _recinti(f.read_text(encoding="utf-8"))
+               if info and info.lower().startswith("mermaid"))
+
+
+def conta_skill(root: "Path | None" = None) -> "int | None":
+    """None se skills/ manca."""
+    cartella = (root or ROOT) / "skills"
+    if not cartella.is_dir():
+        return None
+    return sum(1 for d in cartella.iterdir() if d.is_dir() and (d / "SKILL.md").is_file())
+
+
+def _prosa(testo: str):
+    """(n, riga) del testo senza blocchi recintati, commenti HTML (anche su piu'
+    righe) e frammenti fra backtick."""
+    righe = ["" if dentro else r for _, r, dentro, _ in _recinti(testo)]
+    pulito = re.sub(r"<!--.*?-->", lambda m: "\n" * m.group(0).count("\n"),
+                    "\n".join(righe), flags=re.DOTALL)
+    for n, riga in enumerate(pulito.split("\n"), 1):
+        yield n, re.sub(r"`[^`]*`", "", riga)
+
+
+_PRIMA_NON_CONTA = re.compile(r"\b(oltre|almeno|circa|più\s+di|piu'\s+di)\s+$", re.IGNORECASE)
+
+
+# Limiti dichiarati: contano solo «N diagrammi» e «N skill» con N in cifre o in
+# lettere italiane fino a 99; non si guardano i numeri sopra 99 in lettere, la
+# forma inglese «skills», i migliaia col punto e le frasi spezzate a capo; un
+# «N diagrammi» e' escluso se segue «per» o se lo precede «oltre», «almeno»,
+# «circa», «piu' di», e un «N skill» se segue «di». Il perimetro e' README.md,
+# docs/INDEX.md: i numeri in ARCHITETTURA.md e AGENTS.md non si controllano.
+def fatti_nel_readme(root: "Path | None" = None) -> list[dict]:
+    """I numeri di diagrammi e skill scritti nel README (e, per i diagrammi,
+    in docs/INDEX.md) sono quelli sul disco? Il README deve scrivere entrambi:
+    se manca, lo segnala. L'indice puo' non scrivere il numero dei diagrammi."""
+    base = root or ROOT
+    problemi: list[dict] = []
+    controlli = [
+        ("README.md", README_DIAGRAMMI, "diagrammi", conta_diagrammi(base),
+         f"blocchi mermaid in {ARCHITETTURA}", True, ARCHITETTURA, re.compile(r"\s+per\b", re.I)),
+        ("docs/INDEX.md", README_DIAGRAMMI, "diagrammi", conta_diagrammi(base),
+         f"blocchi mermaid in {ARCHITETTURA}", False, ARCHITETTURA, re.compile(r"\s+per\b", re.I)),
+        ("README.md", README_SKILL, "skill", conta_skill(base),
+         "directory di skills/ con SKILL.md", True, "skills/", re.compile(r"\s+di\b", re.I)),
+    ]
+    for nome, rx, cosa, vero, dove, obbligatorio, fonte, dopo_no in controlli:
+        f = base / nome
+        if not f.is_file():
+            if obbligatorio:
+                problemi.append({"doc": nome, "line": 0, "path": nome,
+                                 "source": "readme-fatti", "reason": f"{nome} assente"})
+            continue
+        if vero is None:
+            if obbligatorio:
+                problemi.append({"doc": nome, "line": 0, "path": fonte,
+                                 "source": "readme-fatti",
+                                 "reason": f"{fonte} assente: non si puo' contare {cosa}"})
+            continue
+        trovato = False
+        for n, riga in _prosa(f.read_text(encoding="utf-8")):
+            for m in rx.finditer(riga):
+                if cosa == "diagrammi" and _PRIMA_NON_CONTA.search(riga[:m.start()]):
+                    continue
+                if dopo_no.match(riga, m.end()):
+                    continue
+                scritto = _numero_italiano(m.group(1))
+                if scritto is None:
+                    continue
+                trovato = True
+                if scritto != vero:
+                    problemi.append({
+                        "doc": nome, "line": n, "path": m.group(0),
+                        "source": "readme-fatti",
+                        "reason": f"{nome} dice {scritto} {cosa}, il disco ne ha {vero} ({dove})"})
+        if not trovato and obbligatorio:
+            problemi.append({"doc": nome, "line": 0, "path": f"N {cosa}",
+                             "source": "readme-fatti",
+                             "reason": f"{nome} non scrive il numero di {cosa} (sul disco: {vero})"})
+    return problemi
+
+
 # --- PERCORSI FRA BACKTICK SU TUTTI I SORGENTI (dal 2026-09-24) -------------
 # 🐛 Fino a questa data `--sorgenti` controllava solo i LINK markdown: un
 # percorso citato fra backtick, `campaign/lore/campaign-history.md`, restava
@@ -661,6 +812,9 @@ def main(argv=None) -> int:
     ap.add_argument("--readme-adr", action="store_true",
                     help="Solo il controllo del «N ADR» del README contro i file di plans/adr/ "
                          "(template ADR-0000 escluso).")
+    ap.add_argument("--readme-fatti", action="store_true",
+                    help="Solo il controllo dei numeri di diagrammi (README, docs/INDEX.md) e di skill "
+                         "(README) contro ARCHITETTURA.md e skills/.")
     ap.add_argument("--prossimo-adr", action="store_true",
                     help="Stampa l'ultimo ADR sul disco, i numeri prenotati in plans/adr-prenotati.json e il primo numero libero. "
                          "Da eseguire PRIMA di scrivere un ADR nuovo: e' la regola "
@@ -684,6 +838,8 @@ def main(argv=None) -> int:
 
     if args.sorgenti and args.doc:
         ap.error("--sorgenti enumera l'insieme da solo: non si combina con --doc")
+    if args.readme_adr and args.readme_fatti:
+        ap.error("--readme-adr e --readme-fatti girano da soli: non si combinano")
 
     tops = _toplevel_dirs()
     problems: list[dict] = []
@@ -702,6 +858,21 @@ def main(argv=None) -> int:
             print(f"✓ validate_docs: il README dice il numero vero di ADR ({conta_adr()})")
         return 1 if problems else 0
 
+    if args.readme_fatti:
+        if args.doc or args.sorgenti:
+            ap.error("--readme-fatti gira da solo")
+        problems = fatti_nel_readme()
+        if args.json:
+            print(json.dumps({"report_version": 1, "docs": ["README.md", "docs/INDEX.md"],
+                              "problems": problems}, indent=2, ensure_ascii=False, sort_keys=False))
+            return 1 if problems else 0
+        for p in problems:
+            print(f"  {p['doc']}:{p['line']}  [{p['source']}]  {p['reason']}", file=sys.stderr)
+        if not problems:
+            print(f"✓ validate_docs: il README dice i numeri veri "
+                  f"({conta_diagrammi()} diagrammi, {conta_skill()} skill)")
+        return 1 if problems else 0
+
     if args.sorgenti:
         docs = sorgenti(".md")
         runtime = _uscite_a_runtime()
@@ -715,12 +886,14 @@ def main(argv=None) -> int:
         problems.extend(adr_duplicati())
         problems.extend(adr_prenotati_in_conflitto())
         problems.extend(adr_nel_readme())
+        problems.extend(fatti_nel_readme())
     else:
         docs = args.doc or DEFAULT_DOCS
         for d in docs:
             problems.extend(check_doc(d, tops))
         if not args.doc:
             problems.extend(adr_nel_readme())
+            problems.extend(fatti_nel_readme())
 
     problems.sort(key=lambda p: (p["doc"], p["line"], p["path"]))
 
@@ -735,7 +908,7 @@ def main(argv=None) -> int:
     prenotati = [p for p in problems if p["source"] == "prenotazione"]
     inesistenti = [p for p in problems
                    if p["source"] not in {"assoluto", "indice", "futuro", "prenotazione",
-                                           "readme-adr"}]
+                                           "readme-adr", "readme-fatti"}]
     futuri = [p for p in problems if p["source"] == "futuro"]
 
     if not problems:
@@ -748,7 +921,7 @@ def main(argv=None) -> int:
 
     print(f"✗ validate_docs: {len(problems)} percorsi da correggere\n", file=sys.stderr)
     for p in problems:
-        dettaglio = p["reason"] if p["source"] == "readme-adr" else p["path"]
+        dettaglio = p["reason"] if p["source"] in {"readme-adr", "readme-fatti"} else p["path"]
         print(f"  {p['doc']}:{p['line']}  [{p['source']}]  {dettaglio}", file=sys.stderr)
     if inesistenti:
         print("\nLa documentazione asserisce una struttura che il filesystem non ha.",

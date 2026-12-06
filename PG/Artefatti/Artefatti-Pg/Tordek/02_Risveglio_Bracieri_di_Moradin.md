@@ -88,6 +88,7 @@ Quando il PG tocca la gemma (o se la gemma tocca lui):
 
 **Stato dell'Artefatto:**
 I *Guanti della Devastazione* sono ora i **Bracieri Gemelli di Moradin** (Stato Fuoco Risvegliato).
+*   Nota DM (canone di Jfs, 6/12): i poteri dei Guanti della Devastazione e dei Guanti dell'Ogre stanno già sulla Cintura della Devastazione (`00_Cintura_della_Devastazione.md`). Nei guanti che si fondono resta il metallo; le cariche non passano ai Bracieri.
 *   Il PG percepisce immediatamente la resistenza al calore (resa meccanica: Resistenza Fuoco 10).
 *   Sente impulsi di potere (i 3 utilizzi giornalieri di *Colpi del Fuoco*).
 *   Sa, istintivamente, che questa è solo metà dell'opera. Manca la Pietra.

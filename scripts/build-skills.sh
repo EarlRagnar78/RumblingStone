@@ -163,7 +163,7 @@ for SKILL_NAME in "${SKILLS[@]}"; do
       install_root="${AGENT_INSTALL_PATHS[$agent]}"
       mkdir -p "${install_root}" 2>/dev/null || true
       if [[ -d "${install_root}" ]]; then
-        rm -rf "${install_root}/${SKILL_NAME}"
+        rm -rf "${install_root:?}/${SKILL_NAME:?}"
         cp -R "${pkg}" "${install_root}/${SKILL_NAME}"
         log_ok "${agent} deployed → ${install_root}/${SKILL_NAME}"
       else

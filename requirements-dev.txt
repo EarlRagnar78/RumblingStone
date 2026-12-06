@@ -86,7 +86,7 @@ scikit-learn==1.9.1
 # Rethmar, Dauth e Channathgate si disegnano con `scripts/piante/` (poligoni,
 # offset delle mura, lotti), che lavora con shapely sopra numpy e scipy; la
 # sera al tavolo si stampa l'SVG committato, quindi al DM non serve. Licenza
-# BSD-3-Clause. Canale testing (ADR-0099): versione fissata, e in CI
+# BSD-3-Clause. Canale stable dal 2026-12-03 (ADR-0099, #550): versione fissata, e in CI
 # `genera_pianta_citta.py --check` confronta le piante committate byte per
 # byte in un passo non bloccante. Se una versione nuova di GEOS cambia un
 # arrotondamento, quel passo lo dice e la pianta si rigenera.
@@ -107,7 +107,7 @@ fonttools[woff]>=4.66.1
 # Pavimento 0.25 dal 2026-10-10: la prima con wheel per Python 3.13.
 scikit-image>=0.25
 
-# ADR-0099 (PIANO-PIATTAFORMA P0, 2026-10-23): il linter, in canale TESTING.
+# ADR-0099 (PIANO-PIATTAFORMA P0, 2026-10-23): il linter, in canale stable dal 2026-11-08 (P3).
 # Versione esatta perche' le regole cambiano fra le versioni minori: un
 # aggiornamento di Dependabot che porta rilievi nuovi si legge, non si subisce.
 # Misura in plans/esperimenti/piattaforma-2026-10-23/MISURE.md. MIT. Solo
@@ -115,7 +115,6 @@ scikit-image>=0.25
 ruff==0.16.9
 
 # ADR-0099, D3 di PIANO-PIATTAFORMA (DM, 2026-10-23): i test in parallelo, in
-# canale TESTING. Li usa solo il job `testing` di ci.yml (`pytest -n auto`);
-# il job principale lo installa e non lo usa finché non sale a stable. In
+# canale stable dal 2026-11-25 (P4, D8): il passo pytest del job principale li usa. In
 # locale la suite passa da 219 s a 67 s su 4 core. MIT.
 pytest-xdist==3.8.0

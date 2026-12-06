@@ -62,7 +62,7 @@ colonna lo dice e il lotto che la fissa è A1 o A3 di AMBIENTE.
 | pyright | — | — | non misurato | unstable |
 | Serena (navigazione simbolica del codice, ADR-0160) | 2.1.0 | no | costo fisso circa 3,6k token (4.406 caratteri di tool più 10.018 di istruzioni); `get_symbols_overview` di un file da 13.203 caratteri ne restituisce 414; +1,9% di lettura dei thread di classe C se sempre caricata (stima); GPL-3.0-or-later dalla v2 | **scartata per Claude Code, resta in OpenCode** (ADR-0168, prova del 2026-12-03): nessun tool chiamato in 22 run conservati su 28, B contro A tra -0,7% e +0,2%, costo fisso reale circa +53 token invece di 3,6k |
 | Headroom (compressione dei risultati dei tool, ADR-0160) | 0.45.0 | no | grep -25%, JSON -28%, codice, prosa, `git log`, `ls` e `pytest --collect-only` 0%; proxy locale, non applicabile al processo che l'harness lancia nei thread | **scartata** per i thread; si riapre solo con un `ANTHROPIC_BASE_URL` proprio per il processo principale |
-| pre-commit (framework) | — | — | non misurato; A4 ha già deciso hook senza dipendenze | **non si adotta** |
+| pre-commit (framework) | — | — | non misurato; A4 ha già deciso hook senza dipendenze | **unstable**, non si adotta; la riga in `requirements-dev.txt` è un residuo da togliere |
 | cancello dei numeri (`conformita_statblocchi.py --cancello-numeri`, ADR-0118) | del repo | — | 146 run su `main` senza rossi; 3 rossi su 384 run di PR, 2 veri e 1 del lettore, spiegato | **stable** dal 2026-11-25 (D8) |
 | 14 conti PF1e `in_prova` (`--cancello-moduli`, ADR-0119) | del repo | — | 0 avvisi in 145 run su `main` e in 420 run di PR | **stable** dal 2026-11-25 (D8): passano in `fatti`, e lo scarto porta sempre il suo conto |
 | *d* eufonica (`validate_lingua.py`, ADR-0120) | del repo | — | 141 run su `main` e 369 di PR senza rossi | **stable** dal 2026-11-25 (D8): errore nel passo della lingua; l'opzione `--d-eufonica` e il passo separato escono |
@@ -88,6 +88,9 @@ colonna lo dice e il lotto che la fissa è A1 o A3 di AMBIENTE.
 | pyyaml | ≥ 6.0.3 | stato di campagna, skill (obbligatoria per il DM) | **stable** |
 | Pillow | ≥ 13.0.0 | immagini dei booklet | **stable** |
 | tiktoken | ≥ 0.14.0 | conteggio dei token delle skill | **stable** |
+| markdown-it-py | ≥ 4.2.0 | lettura del markdown nei validatori (ADR-0037) | **stable** |
+| typst | `==` 0.15.2 | edizione da stampa, da PyPI (ADR-0116) | **stable** |
+| pdfimpose | `==` 2.10.0 | libretto imposto, da PyPI (ADR-0116) | **stable** nel registro dal 2026-12-06, **ok del DM il 2026-12-06** (card «Promuovere pdfimpose a stable»): fissato, passo bloccante di `validate` (`--version`) dal 2026-11-19 (17 giorni); al 6/12, 190 run conclusi su `main` da allora, 189 verdi e l'unico rosso nel job dei termini SRD. Proposta del coordinatore con la regola di ADR-0099, confermata da Jfs sulla card |
 | pymupdf (AGPL, solo verifica) | ≥ 1.28.2 | misura dei PDF stampati | **stable** |
 | tcod, numpy | ≥ 21.2.1, ≥ 2.5.3 | collaudo delle mappe | **stable** |
 | scipy | ≥ 1.18.1 | collaudo delle mappe | **stable** |
@@ -97,6 +100,7 @@ colonna lo dice e il lotto che la fissa è A1 o A3 di AMBIENTE.
 | scikit-learn | = 1.9.1 | metriche dei classificatori (`eval_metriche.py`) e baseline statistica di M3 (ADR-0154); porta joblib, threadpoolctl (BSD-3-Clause) e narwhals (MIT). BSD-3-Clause. Import a freddo 1,2 s, solo fuori dall'hook | **testing** dal 2026-11-27 (Jfs: «le librerie standard de facto della community») |
 | bpy, torch, piq | `requirements-completo.txt` | 3D e seconda misura della resa, fuori CI | **testing** locale (non girano in CI: ADR-0084) |
 | spaCy, Stanza | — | `misura_sintassi` (PR #264, #270) | **unstable** |
+| it_core_news_md | `==` 3.8.0 (URL) | modello italiano di spaCy | **unstable** |
 | `import fitz` di pymupdf | — | deprecato: pymupdf avvisa che sparirà | da migrare a `import pymupdf` prima che salga la versione maggiore |
 
 ### Binari e servizi locali
@@ -104,7 +108,7 @@ colonna lo dice e il lotto che la fissa è A1 o A3 di AMBIENTE.
 | Componente | Versione | Fissata? | Pipeline | Canale |
 |---|---|---|---|---|
 | typst | 0.15.1 | in `ci.yml`, non nel registro | edizione da stampa | **stable**; nel registro con A1 |
-| pdfcpu | 0.11.0 in locale | no, e non in CI | libretto imposto | **testing** (non provato in CI) |
+| pdfcpu | 0.11.0 in locale | no, e non in CI | ripiego del libretto imposto, sostituito da pdfimpose (ADR-0116) | **testing** (non provato in CI) |
 | Chromium | del sistema | no | PDF dei booklet, PNG delle mappe | **testing** finché non c'è Chrome for Testing fissato (D10 di AMBIENTE) |
 | pandoc, xelatex | — | no | recap in PDF | **unstable** (catena non pronta) |
 | LanguageTool, java, mvn | — | no | secondo lettore della prosa | **unstable** (facoltativo) |
@@ -123,7 +127,7 @@ tutti i componenti che la fanno passare in CI.
 | sessione (`dm.py`, stato, recap) | Python, pyyaml | stable |
 | booklet HTML e PDF | Python, Pillow, Chromium | stable in HTML, testing in PDF |
 | edizione da stampa e corredo | typst, pymupdf | stable |
-| libretto imposto | typst, pdfcpu | testing |
+| libretto imposto | typst, pdfimpose | stable (pdfimpose dal 2026-12-06, ok del DM sulla card) |
 | mappe: SVG, contratto JSON, UVTT | Python | stable |
 | mappe: collaudo, qualità, resa | tcod, numpy, scipy, scikit-image | stable |
 | mappe: piante delle città | shapely, numpy, scipy | stable |
@@ -151,7 +155,7 @@ per uno: 13 annotazioni senza import corrette in `dmcore/testo.py`; in
 `maxsplit` posizionale, deprecato in 3.13, corretto (120 avvisi in meno nei
 test); gli altri tre lasciati, con la ragione, in due righe di `ruff.toml`.
 
-### P1 · Il canale sta nel registro ⬜
+### P1 · Il canale sta nel registro 🟡 pacchetti Python fatti il 2026-12-06
 `[engine: Sonnet 5.5 · effort: medio · qualità: un test boccia se un pacchetto dei requirements o un passo CI non ha una voce nel registro col canale]`
 - `binari.py` prende il campo `canale` (`unstable`, `testing`, `stable`) e la
   data di ingresso nel canale, per binari, librerie e strumenti di sviluppo.
@@ -160,6 +164,27 @@ test); gli altri tre lasciati, con la ragione, in due righe di `ruff.toml`.
   momento si genera e non si scrive a mano.
 - Un test: ogni riga di `requirements*.txt` ha una voce, ogni voce stable ha la
   versione fissata, nessun passo CI bloccante usa un componente testing.
+
+**Fatto il 2026-12-06 (R-010), per i pacchetti dei `requirements*.txt`.**
+`binari.CANALI` dà a ognuno canale, data di ingresso quando un documento la
+porta, e una nota; `python3 scripts/binari.py --canali` stampa la tabella dal
+registro. `scripts/tests/test_canali.py` boccia: un pacchetto senza voce o una
+voce senza pacchetto; un stable senza versione né pavimento; una discordanza
+fra il registro e le tabelle di §2 (la prima prova ha fatto aggiungere a §2
+markdown-it-py, typst, pdfimpose e il modello di spaCy, che mancavano); un
+passo bloccante di `ci.yml` che nomina un pacchetto non stable. Il primo
+risultato è stato un'eccezione vera: il passo «typst e pdfimpose» di `validate` lancia
+`python -m pdfimpose --version`, e pdfimpose era testing. Il coordinatore
+ha proposto di promuoverlo a stable con la regola di ADR-0099 (versione
+fissata, passo bloccante da 17 giorni, 190 run conclusi su `main`, 189 verdi) e Jfs ha
+risposto «pdfimpose a stable» sulla card il 2026-12-06: è l'ok del DM che l'ADR chiede. Con questa voce la lista delle eccezioni è vuota, ma il cancello vede solo i nomi scritti nel comando di un passo, non ciò che un passo installa con `-r` (`requirements-dev.txt` porta pre-commit, pip-audit e scikit-learn, e `convertitori` installa torch da `converters/`): coprire anche le installazioni è un criterio di R-010 ancora aperto.
+`pre-commit` risulta in `requirements-dev.txt` ma §2 dice «non si adotta»:
+residuo da togliere, non toccato qui.
+
+**Resta di P1**: i binari (typst CLI, Chromium, pandoc, LanguageTool, Blender)
+non hanno ancora il campo canale in `OPZIONALI`, e `converters/*/requirements.txt`
+(torch, pydantic-settings) non è nel registro. La riga di §2 che li descrive
+resta scritta a mano.
 
 ### P2 · La misura della piattaforma diventa un comando ⬜
 `[engine: Sonnet 5.5 · effort: medio · qualità: il comando rifà la tabella di MISURE §4 da un run qualsiasi; due esecuzioni sullo stesso run danno lo stesso JSON]`

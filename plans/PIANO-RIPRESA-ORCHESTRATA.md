@@ -167,6 +167,10 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Resp: thread «Chiudere il piano PIATTAFORMA-DI-SVILUPPO» con `piattaforma`, `sviluppatore`, `autore-documenti` · Dip: R-004 · Dal: 2026-11-25 · Fonte: `PIANO-PIATTAFORMA-DI-SVILUPPO.md` checklist P1
   - Chiusura: la tabella dei canali del piano si rigenera dal registro e un cancello la confronta.
   - Misura: `grep -n "P1" plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md` mostra la casella spuntata con la prova.
+  - Criteri:
+    - [x] `binari.CANALI` dà il canale a ogni pacchetto dei `requirements*.txt` e `python3 scripts/binari.py --canali` stampa la tabella · `python3 -m pytest -q scripts/tests/test_canali.py`
+    - [x] un cancello boccia la discordanza fra registro e tabelle di §2 e il passo bloccante di `ci.yml` che nomina un pacchetto non stable (l'eccezione pdfimpose è sparita con la promozione a stable del 2026-12-06, ok di Jfs sulla card)
+    - [ ] i binari di `OPZIONALI` e `converters/*/requirements.txt` hanno il canale nel registro, il cancello vede anche ciò che un passo bloccante installa con `-r`, e la tabella dei pacchetti di §2 si rigenera dal registro invece di essere scritta a mano
 
 - [ ] **R-011** P2 della piattaforma: `misura_piattaforma.py`, che spiega il passo pytest quadruplicato
   - Padre: B · Ordine: 43

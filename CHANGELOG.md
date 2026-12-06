@@ -17,6 +17,7 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 
 ## [Non rilasciato]
 
+- `python3 scripts/binari.py --canali` stampa il canale (unstable, testing, stable) di ogni pacchetto dei `requirements*.txt` (R-010, ADR-0099); un test boccia i pacchetti senza canale e le discordanze col piano. Solo aggiunte.
 ## [1.1.1] - 2026-12-06
 
 Correzione di documentazione e di un controllo di lettura. La 1.1.1 porta i commit di `main` dopo il tag `v1.1.0` (47, da `git rev-list --count v1.1.0..origin/main` al 2026-12-06, testa f6e2e7f3): la lista qui sotto registra solo i cambi con una ricaduta per chi usa il repo, e non è un riesame di ciascun commit.

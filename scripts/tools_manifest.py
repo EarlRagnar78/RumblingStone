@@ -18,7 +18,7 @@ Uso:
     python3 scripts/tools_manifest.py --render-md    # solo docs/tools/README.md
     python3 scripts/tools_manifest.py --emit-mcp     # solo docs/tools/mcp-tools.json
 
-Exit code (convenzione repo — vedi docs/guides/TOOL-AUTHORING-STANDARD.md):
+Exit code (convenzione repo — vedi docs/reference/TOOL-AUTHORING-STANDARD.md):
     0 = ok
     1 = manifest non conforme / drift rilevato (--check)
     2 = errore d'uso
@@ -168,6 +168,15 @@ def validate(manifest: dict, schema: dict) -> list[str]:
         fx = t.get("side_effects")
         if not isinstance(fx, dict) or not {"writes_canon", "git_commit", "network"} <= set(fx or {}):
             errors.append(f"{tid}: 'side_effects' incompleto (servono writes_canon/git_commit/network)")
+        # sistema: le capacità chieste ai plugin dei sistemi di gioco (ADR-0111).
+        # Che ogni sistema attivo le dichiari lo verifica scripts/sistemi.py --check.
+        if "sistema" in t:
+            sis = t["sistema"]
+            cap = sis.get("capacita") if isinstance(sis, dict) else None
+            if not isinstance(cap, list) or not cap or set(sis) != {"capacita"}:
+                errors.append(f"{tid}: 'sistema' deve essere {{\"capacita\": [...]}} non vuoto")
+            elif any(not isinstance(c, str) or not re.fullmatch(r"[a-z_]+\.[a-z_]+", c) for c in cap):
+                errors.append(f"{tid}: 'sistema.capacita' ha un nome non nella forma area.nome")
         # il file esiste?
         p = REPO / t.get("path", "")
         if t.get("path") and not p.exists():
@@ -190,6 +199,72 @@ def coverage(manifest: dict) -> list[str]:
         if rel not in covered:
             problems.append(f"scoperto (nessun manifest): {rel}")
     return problems
+
+
+WORKFLOWS = REPO / ".github" / "workflows"
+REGISTRO_MISURE = REPO / "plans" / "eval" / "componenti.json"
+
+#: Verificatori che restano fuori da ogni workflow e dal registro delle misure,
+#: con la ragione. Una riga qui è una scelta: si scrive il perché, o lo strumento
+#: entra in CI. Oggi è vuota: ogni verificatore in coda è un lavoro aperto, non
+#: un'eccezione (ADR-0124, ADR-0099).
+ESENTI_CI: dict[str, str] = {}
+
+
+def e_verificatore(t: dict) -> bool:
+    """Un verificatore è uno script che dà un esito (`--check`) o che dichiara
+    il suo canale testing o stable: è una misura, e una misura che nessun
+    passo esegue non misura niente. Il perimetro è Python: un `.sh` non è
+    classificato qui (limite dichiarato, nessun verificatore shell nel manifest).
+    `--check` si cerca nell'invocazione e negli argomenti dichiarati."""
+    if t.get("language") != "python" or not str(t.get("path", "")).endswith(".py"):
+        return False
+    summ = (t.get("summary") or "").lower()
+    args_dichiarati = {str(a.get("name", "")) for a in t.get("args") or [] if isinstance(a, dict)}
+    return ("--check" in (t.get("invocation") or "") or "--check" in args_dichiarati
+            or "canale testing" in summ or "canale stable" in summ)
+
+
+def _nel_testo(path: str, testo: str) -> bool:
+    """Il percorso o il nome del file, come parola intera: `verifica_scheda.py`
+    conta, `xverifica_scheda.py` no."""
+    nome = path.split("/")[-1]
+    if re.search(r"(?<![\w/])" + re.escape(path) + r"(?!\w)", testo):
+        return True
+    return re.search(r"(?<![\w/.])" + re.escape(nome) + r"(?!\w)", testo) is not None
+
+
+def verificatori_fuori_ci(manifest: dict, workflows_text: str, registro_text: str,
+                          esenti: dict[str, str] | None = None) -> tuple[list[str], list[str]]:
+    """Restituisce (orfani, eccezioni superflue). Orfano: un verificatore che né
+    un workflow né il registro delle misure nominano, e che non ha un'eccezione
+    motivata. Superflua: un'eccezione per uno che non è verificatore, per uno
+    già coperto, o senza una ragione di almeno trenta caratteri."""
+    esenti = ESENTI_CI if esenti is None else esenti
+    richiesti = {t["path"] for t in manifest["tools"] if e_verificatore(t)}
+
+    def coperto(p: str) -> bool:
+        return _nel_testo(p, workflows_text) or _nel_testo(p, registro_text)
+
+    orfani = [p for p in sorted(richiesti) if not coperto(p) and p not in esenti]
+    superflue = []
+    for p, ragione in esenti.items():
+        if p not in richiesti:
+            superflue.append(f"{p}: non è un verificatore del manifest")
+        elif coperto(p):
+            superflue.append(f"{p}: già in CI o nel registro, l'eccezione non serve")
+        elif len((ragione or "").strip()) < 30:
+            superflue.append(f"{p}: ragione troppo corta (meno di 30 caratteri)")
+    return orfani, superflue
+
+
+def _workflows_text() -> str:
+    """Il testo dei workflow `.yml` e `.yaml`, senza le righe di commento: una
+    menzione in un commento non è un'esecuzione."""
+    file = sorted([*WORKFLOWS.glob("*.yml"), *WORKFLOWS.glob("*.yaml")])
+    righe = (r for p in file for r in p.read_text(encoding="utf-8").splitlines()
+             if not r.lstrip().startswith("#"))
+    return "\n".join(righe)
 
 
 def check_help_flags(manifest: dict) -> list[str]:
@@ -394,7 +469,7 @@ def emit_markdown(manifest: dict) -> str:
     lines.append("---")
     lines.append("")
     lines.append("Aggiungere un tool? Vedi "
-                 "[`../guides/TOOL-AUTHORING-STANDARD.md`](../guides/TOOL-AUTHORING-STANDARD.md).")
+                 "[`../reference/TOOL-AUTHORING-STANDARD.md`](../reference/TOOL-AUTHORING-STANDARD.md).")
     lines.append("")
     return "\n".join(lines)
 
@@ -421,10 +496,28 @@ def main(argv=None) -> int:
     ap.add_argument("--emit-mcp", action="store_true", help="rigenera solo docs/tools/mcp-tools.json")
     ap.add_argument("--strict-help", action="store_true",
                     help="con --check, il cross-check flag/--help diventa fatale")
+    ap.add_argument("--ci", action="store_true",
+                    help="verificatori fuori da ogni workflow e dal registro delle misure "
+                         "(ESENTI_CI con la ragione); esce 1 se ce ne sono")
     args = ap.parse_args(argv)
 
     manifest = load_manifest()
     schema = _load_json(SCHEMA)
+
+    if args.ci:
+        orfani, superflue = verificatori_fuori_ci(
+            manifest, _workflows_text(), REGISTRO_MISURE.read_text(encoding="utf-8"))
+        richiesti = [t for t in manifest["tools"] if e_verificatore(t)]
+        for p in orfani:
+            print(f"  ✗ fuori da CI e dal registro: {p}", file=sys.stderr)
+        for s in superflue:
+            print(f"  ✗ eccezione superflua: {s}", file=sys.stderr)
+        if orfani or superflue:
+            print(f"✗ verificatori: {len(orfani)} fuori da CI e dal registro su {len(richiesti)}, "
+                  f"{len(superflue)} eccezioni superflue", file=sys.stderr)
+            return 1
+        print(f"✓ verificatori: tutti i {len(richiesti)} in CI o nel registro, o con una ragione")
+        return 0
 
     if args.check:
         errors = validate(manifest, schema)

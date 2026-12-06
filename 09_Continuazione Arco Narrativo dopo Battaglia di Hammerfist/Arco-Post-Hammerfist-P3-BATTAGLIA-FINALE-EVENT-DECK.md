@@ -1,5 +1,5 @@
 # Battaglia di Rethmar — IL MAZZO EVENTI (Event Deck)
-## *La battaglia a scene scelte dai PG (D13) — Day 40-42*
+## *La battaglia a scene scelte dai PG (D13) — Day 40-45*
 
 > **Versione**: v1 (2026-07-02) — **Lotto C7** del PIANO-REVISIONE-ARC09, il file
 > più importante del Lotto C. **APL 13-14. Scala mappe: 1,5 m/quadretto.**
@@ -40,7 +40,7 @@ battaglia come **carte-crisi che SCELGONO loro**:
 Ogni carta dichiara in testa la propria sorgente. **Se una carta [S3] duplica
 qualcosa di esistente, è un errore da correggere.**
 
-- **[S1 — RHoD upscalato]**: eventi della Battle of Brindol originale, **espansi a
+- **[S1 — RHoD upscalato]**: eventi della Battle of Brindol originale, **espansi ad
   APL 14 e riallineati all'esercito RumblingStone v2** (orda ~10k, 5 draghi, drow
   di Sonjak, Githyanki, Teschio Nero). Mai riprodurre testo RHoD.
 - **[S2 — echi di campagna]**: eventi in cui i PG interagiscono con ciò che l'arco
@@ -60,7 +60,7 @@ qualcosa di esistente, è un errore da correggere.**
 | 5 | Il Tradimento di Halveth | **S2** | Consiglio_Rethmar §2 (Halveth); state.md §7 | Thorik |
 | 6 | Il Convoglio di Lorana | **S2** | `capitana-lorana-cr7`; state.md §7 (Riserva Lorana) | Hella |
 | 7 | La Breccia della Porta Ovest | **S1** | FASE1-ASSEDIO §3; `ondata-giganti-fanteria-cr15` | Thorik |
-| 8 | Tyrgarun sui Bastioni | **S1** | STRUTTURA §9.4 (C1.d); `tyrgarun-blue-old-cr18` | Artemis |
+| 8 | Tyrgarun sui Bastioni | **S1** | STRUTTURA §9.4 (C1.d); `tyrgarun-blue-very-old-cr19` | Artemis |
 | 9 | Combattimenti di Strada | **S1** | archetipo Brindol; `hobgoblin-*`, `gnoll-hyenodon-rider-cr4` | Tordek |
 | 10 | I Leoni del Ghostlord | **S2** | `ghost-lion-spettrale-cr8`; Ghostlord-TESTO (3 rami, D7) | Hella |
 | 11 | La Difesa del Tempio-Ospedale | **S1** | archetipo Brindol (cappella); eco Fase 0 | Hella |
@@ -79,12 +79,15 @@ non coperto da S1/S2.
 | Giorno | Fase | Campane | Carte in gioco | Note |
 |---|---|---|---|---|
 | **Day 40 (notte)** | Fase 0 | 2 | 1, 2 (infiltrazione) | Notte dei Drow; furtività, alta posta bassa scala |
-| **Day 41 (orda in vista)** | pre-assedio | 2 | 3, 4, 5, 6 (crisi civile + sabotaggio interno) | **1 riposo lungo** scandito a fine giornata |
-| **Day 42 (alba→notte)** | Fasi 1-4 | 3-4 | 7-14 (assedio + ritualisti + finale) | Campane serrate, **solo riposi brevi**, carte sempre più gravi |
+| **Day 41 (orda in vista)** | pre-assedio | 2 | 3, 4, 5, 6 (crisi civile + sabotaggio interno) | orda in vista, riposi brevi |
+| **Day 42 (arrivo e accampamento)** | pre-assedio | 2 | (nessuna: preparativi, voci dal campo) | L'orda arriva e si accampa; **1 riposo lungo** scandito a fine giornata |
+| **Day 43 (Giorno d'assedio 1)** | Fase 1 | 3 | 7, 9, 10, 11, 13, 14 (apertura) | Campane serrate, **solo riposi brevi** |
+| **Day 44 (Giorno d'assedio 2)** | Fase 2 | 3-4 | 8, 10, 11, 12, 13, 14 (seguito) | Riti e sabotaggi; economia calante |
+| **Day 45 (Giorno d'assedio 3)** | Fasi 3-4 | 4 | 8, 13 (finale) | Finale, carte sempre più gravi |
 
 **Regola risorse (onestà del climax)**: tieni il conteggio di slot/pf onesto. La
-**scarsità è parte del climax**: dopo il riposo lungo del Day 41, il Day 42 si
-gioca in economia calante. Le carte tardive (12-14) presumono un party affaticato.
+**scarsità è parte del climax**: dopo il riposo lungo del Day 42, i tre giorni d'assedio (Day 43-45) si
+giocano in economia calante. Le carte tardive (12-14) presumono un party affaticato.
 
 ---
 
@@ -132,7 +135,7 @@ Per ogni carta **non giocata**, tira **1d20 + Fronte corrente** vs **CD 18**:
 - **Trigger**: le campane del Tempio suonano a mezzanotte; un commando drow è già nelle cripte (Notte dei Drow). **Eco Halveth**: se **non rimosso** (Consiglio_Rethmar §2), i drow hanno la pianta e la posizione delle sentinelle → **+1 CR**.
 - **Read-aloud**: *Le campane impazziscono. Dal quartiere sacro sale una luce verde-malata e l'odore di funghi marci. Sotto i vostri piedi, la pietra trema: qualcosa di grosso sta sfondando le colonne delle cripte, verso la Camera dell'Artefatto.*
 - **Mappa**: navata + discesa cripte, **riuso** `FASE0-...-MAPPA.md` (18×24, 1,5 m/q); colonne = copertura; cripte = spazi stretti (l'Aberrazione Alfa fatica a manovrare).
-- **Nemici (EL 14-15)**: 1 High Priestess drow (`drow-priestess9-cr11` pompata) + 4 Drow Fungal Minion + 1 Aberrazione Fungina Alfa CR 12. Se **Sabotaggio Campi Drow** fatto: −Alfa, 5-8 drow (EL 12).
+- **Nemici (EL 14-15)**: 1 High Priestess drow (`drow-priestess9-cr10` pompata) + 4 Drow Fungal Minion + 1 Aberrazione Fungina Alfa CR 12. Se **Sabotaggio Campi Drow** fatto: −Alfa, 5-8 drow (EL 12).
 - **Tattica**: la Priestess usa *darkness*/ragnatele e tenta il rito di sblocco dell'Artefatto (3 round); l'Alfa fa da ariete vivente contro le colonne.
 - **Posta**: l'**Artefatto Maligno**. Se rubato → potenzia il rituale di Fase 2 (FASE2 §8.2: +2 CD/+20 pf ai foci).
 - **Esiti**: **Vittoria** (Artefatto salvo/distrutto, commando respinto) → +2 Fronte. **Parziale** (Artefatto salvo ma tempio danneggiato) → +0, −1 Morale Cittadino. **Sconfitta** (Artefatto rubato) → −2 Fronte + Fase 2 peggiorata.
@@ -195,12 +198,12 @@ Per ogni carta **non giocata**, tira **1d20 + Fronte corrente** vs **CD 18**:
 
 ---
 
-*(Fine Day 40-41. Le carte 7-14 coprono il Day 42, Fasi 1-4 — vedi seguito.)*
+*(Fine Day 40-41. Le carte 7-14 coprono i Day 43-45, Fasi 1-4: l'assedio comincia al Day 43, ADR-0164 — vedi seguito.)*
 
 ---
 
-## CARTA 7 — LA BRECCIA DELLA PORTA OVEST  ·  [S1]  ·  *spotlight: Thorik*  ·  Fase 1 / Day 42
-- **Trigger** (Campana 1, Day 42): l'Ondata 1 (fanteria & giganti, FASE1 §3) sfonda i battenti della Porta Ovest.
+## CARTA 7 — LA BRECCIA DELLA PORTA OVEST  ·  [S1]  ·  *spotlight: Thorik*  ·  Fase 1 / Day 43
+- **Trigger** (Campana 1, Day 43): l'Ondata 1 (fanteria & giganti, FASE1 §3) sfonda i battenti della Porta Ovest.
 - **Read-aloud**: *Il portone di quercia e ferro regge tre colpi d'ariete, poi il quarto — vibrato da uno stone giant — lo apre come un guscio. Nella polvere, una testuggine di scudi rossi avanza al tempo di tamburo. Se entra in piazza, l'Ovest è perso.*
 - **Mappa**: androne della Porta Ovest + piazzetta **14×10** (1,5 m/q); il varco è 3 q (imbuto); macerie = terreno difficile + copertura +4; camminamenti sui lati (scale).
 - **Nemici (EL 15)**: `ondata-giganti-fanteria-cr15` (2-3 giganti + hobgoblin élite + 1 warcaster). Tattica: i giganti sfondano, la fanteria dilaga in ventaglio.
@@ -210,18 +213,18 @@ Per ogni carta **non giocata**, tira **1d20 + Fronte corrente** vs **CD 18**:
 
 ---
 
-## CARTA 8 — TYRGARUN SUI BASTIONI  ·  [S1]  ·  *spotlight: Artemis*  ·  Fase 1-3 / Day 42
-- **Trigger**: il **drago blu Old Tyrgarun** (CR 18) plana sui bastioni con passate di soffio. **Questa carta È il set-piece C1.d** (STRUTTURA §9.4): si gioca come **hazard con contromosse**, non come scontro frontale.
+## CARTA 8 — TYRGARUN SUI BASTIONI  ·  [S1]  ·  *spotlight: Artemis*  ·  Fase 1-3 / Day 43-45
+- **Trigger**: il **drago blu molto vecchio Tyrgarun** (CR 19) plana sui bastioni con passate di soffio. **Questa carta È il set-piece C1.d** (STRUTTURA §9.4): si gioca come **hazard con contromosse**, non come scontro frontale.
 - **Read-aloud**: *Il cielo si oscura di una sola ala. Tyrgarun scende in picchiata e il suo soffio corre lungo il bastione come un fiume di fulmini: torri di guardia diventano cenere. Poi risale, intoccabile, e i suoi occhi cercano chi tra voi maneggia la magia.*
 - **Mappa**: tratto di bastione **20×5** (1,5 m/q) + cielo (quote: camminamento / volo basso / volo alto); balliste (2-4, riusabili dai PG: colpo 4d6) come contromosse; copertura sotto le merlature.
-- **Nemici**: Tyrgarun **profilo aereo** (`tyrgarun-blue-old-cr18.md`; soffio linea 30 m 20d8 elettr., Ref CD 32). **Non si abbatte** — si **nega** con le 4 contromosse di STRUTTURA §9.4 (balliste, gufi Tiri-Kitor, missione-esca, Fulcro Arcano di Artemis).
+- **Nemici**: Tyrgarun **profilo aereo** (`tyrgarun-blue-very-old-cr19.md`; soffio linea 30 m 20d8 elettr., Ref CD 32). **Non si abbatte** — si **nega** con le 4 contromosse di STRUTTURA §9.4 (balliste, gufi Tiri-Kitor, missione-esca, Fulcro Arcano di Artemis).
 - **Posta**: negare le passate a un settore; è la prova di Rethmar della grammatica anti-drago (già assaggiata a Dauth col Razorfiend, DAY3-CITY-SIEGE Carta B).
 - **Esiti**: **Vittoria** (passate negate ripetutamente) → +1 Fronte; Tyrgarun ripiega a ricaricare. **Parziale** (contromosse a intermittenza) → +0, balliste perse. **Sconfitta** (2+ passate a segno) → −2 Fronte, un settore cede (breccia → Carta 7/9).
 - **Se ignorata**: Tyrgarun brucia le difese aeree → −2 Fronte; le altre carte aeree diventano più dure. **Fase 4**: quando il Mythal lo inchioda (§7 STRUTTURA), il DM può aprire una **coda** di questa carta col profilo a terra (CR ~16-17).
 
 ---
 
-## CARTA 9 — COMBATTIMENTI DI STRADA COI CIVILI  ·  [S1]  ·  *spotlight: Tordek*  ·  Fase 1 / Day 42
+## CARTA 9 — COMBATTIMENTI DI STRADA COI CIVILI  ·  [S1]  ·  *spotlight: Tordek*  ·  Fase 1 / Day 43
 - **Trigger**: nemici filtrati da una breccia (Carta 7/8) dilagano in un quartiere abitato; barricate improvvisate, civili intrappolati.
 - **Read-aloud**: *La battaglia non è più sulle mura: è nella tua via. Una madre trascina due bambini dietro un carro rovesciato mentre tre hobgoblin avanzano tra le case. Un vecchio fabbro brandisce un martello troppo pesante per lui. Qui si combatte casa per casa.*
 - **Mappa**: isolato urbano **16×16** (1,5 m/q); vicoli stretti (nega la carica dei giganti — vantaggio dei PG mobili), barricate (copertura), porte/finestre (posizioni), civili = "ostacoli viventi" da proteggere.
@@ -232,7 +235,7 @@ Per ogni carta **non giocata**, tira **1d20 + Fronte corrente** vs **CD 18**:
 
 ---
 
-## CARTA 10 — I LEONI DEL GHOSTLORD  ·  [S2]  ·  *spotlight: Hella*  ·  Fase 1-2 / Day 42
+## CARTA 10 — I LEONI DEL GHOSTLORD  ·  [S2]  ·  *spotlight: Hella*  ·  Fase 1-2 / Day 43-44
 - **Trigger**: l'esito della quest Ghostlord (Ghostlord-TESTO, D7) decide **da che parte** arrivano i non-morti.
 - **Read-aloud**: *Un ululato che non appartiene a nessuna gola viva. Dalla nebbia emergono leoni di luce spettrale — e per un istante, chi ha combattuto a Hammerfist riconosce quegli occhi. Sono anime. La domanda è: contro chi corrono, stanotte?*
 - **Mappa**: fianco della città/cimitero **18×12** (1,5 m/q); lapidi (copertura), nebbia (occultamento), terreno consacrato/sconsacrato (rilevante per non-morti).
@@ -244,7 +247,7 @@ Per ogni carta **non giocata**, tira **1d20 + Fronte corrente** vs **CD 18**:
 
 ---
 
-## CARTA 11 — LA DIFESA DEL TEMPIO-OSPEDALE  ·  [S1]  ·  *spotlight: Hella*  ·  Fase 1-2 / Day 42
+## CARTA 11 — LA DIFESA DEL TEMPIO-OSPEDALE  ·  [S1]  ·  *spotlight: Hella*  ·  Fase 1-2 / Day 43-44
 - **Trigger**: il tempio (già colpito in Fase 0) è ora **ospedale da campo** stracolmo di feriti; una squadra nemica punta a raderlo al suolo per spezzare il morale.
 - **Read-aloud**: *Il chiostro è un mare di barelle. Un chierico con le mani rosse fino ai gomiti ti afferra: "Guaritrice, non reggiamo — e c'è chi vuole finire i feriti prima di noi." Fuori, il rumore di stivali ferrati che si avvicina alla porta della corsia.*
 - **Mappa**: chiostro-ospedale **12×12** (1,5 m/q); barelle (terreno ingombro), colonnato (copertura), pozzi/cisterne (eco DAY3 Carta C se avvelenate).
@@ -255,7 +258,7 @@ Per ogni carta **non giocata**, tira **1d20 + Fronte corrente** vs **CD 18**:
 
 ---
 
-## CARTA 12 — L'ALTARE CAMPALE (RITUALISTI)  ·  [S2]  ·  *spotlight: Tordek / Artemis*  ·  Fase 2 / Day 42
+## CARTA 12 — L'ALTARE CAMPALE (RITUALISTI)  ·  [S2]  ·  *spotlight: Tordek / Artemis*  ·  Fase 2 / Day 44
 - **Trigger** (Ritual Clock Azarr Kul, non March Clock): i ritualisti draconici completano il rito che richiama l'Avatar. **È il "quinto atto"** (FASE2-RITUALISTI §8): la squadra speciale PG va **oltre le linee**.
 - **Read-aloud**: *Oltre le mura, su un pianoro annerito, tre altari elementali pulsano al canto di dodici ritualisti. Al centro, la gola del mondo si apre round dopo round. Andare là significa lasciare le mura ad altri. Ma se il canto finisce, sarà stato tutto inutile.*
 - **Mappa**: pianoro rituale a 3 anelli, **riuso** `FASE2-RITUALISTI-MAPPA.md` (40×30, 1,5 m/q); 3 foci distruttibili (FASE2 §8.2: CA 5, 60 pf, RD 10/magia); cerchio runico (Will CD 18).
@@ -266,7 +269,7 @@ Per ogni carta **non giocata**, tira **1d20 + Fronte corrente** vs **CD 18**:
 
 ---
 
-## CARTA 13 — IL DUELLO DI KARRUK  ·  [S1]  ·  *spotlight: Tordek / Thorik*  ·  Fase 1-3 / Day 42
+## CARTA 13 — IL DUELLO DI KARRUK  ·  [S1]  ·  *spotlight: Tordek / Thorik*  ·  Fase 1-3 / Day 43-45
 - **Trigger**: il **Wyrmlord Karruk** (CR 13) sfida pubblicamente un campione dei difensori sulle mura — un rituale di guerra dell'Orda per spezzare il morale.
 - **Read-aloud**: *Un corno grave, tre volte. Sui gradini della breccia, un gigante in armatura di scaglie rosse pianta il randello nella pietra e ruggisce, nella lingua comune: "Il vostro migliore contro di me! O guardate i vostri morire senza onore!" Tutta la mura trattiene il fiato.*
 - **Mappa**: sommità di un bastione/breccia **10×10** (1,5 m/q); arena improvvisata delimitata dai soldati (i due eserciti guardano — nessuno interviene finché dura il duello); dislivelli, bordo (caduta).
@@ -277,8 +280,8 @@ Per ogni carta **non giocata**, tira **1d20 + Fronte corrente** vs **CD 18**:
 
 ---
 
-## CARTA 14 — IL FALSO SEGNALE  ·  [S3]  ·  *spotlight: Artemis / party*  ·  Fase 1-2 / Day 42
-- **Trigger** (Campana centrale, Day 42): il nemico inscena una **finta** — un finto cedimento in un settore per attirare le riserve, mentre il colpo vero arriva altrove. Buco di ritmo non coperto da S1/S2: **la carta che punisce la lettura sbagliata del campo**.
+## CARTA 14 — IL FALSO SEGNALE  ·  [S3]  ·  *spotlight: Artemis / party*  ·  Fase 1-2 / Day 43-44
+- **Trigger** (Campana centrale, Day 43): il nemico inscena una **finta** — un finto cedimento in un settore per attirare le riserve, mentre il colpo vero arriva altrove. Buco di ritmo non coperto da S1/S2: **la carta che punisce la lettura sbagliata del campo**.
 - **Read-aloud**: *Un messaggero trafelato: "La Porta Nord cede! Mandate tutto!" Ma qualcosa non torna — i fuochi a nord sono troppo ordinati, troppo… teatrali. Da qualche parte, qualcuno vuole che guardiate nella direzione sbagliata.*
 - **Mappa**: sala del comando + due settori a scelta **(astratta + zoom sul settore giusto, 12×10, 1,5 m/q)**; la scena chiave è la **lettura** (Sapienza Magica/Conoscenze/Sense Motive CD 20) prima del combattimento.
 - **Nemici (EL 14)**: dipende da dove cade il colpo vero — un pacchetto d'assalto (`teschio-nero-commander-cr10` + Teschio Nero, `thayan-knight-cr8`) contro il settore **davvero** debole.
@@ -295,7 +298,7 @@ Per ogni carta **non giocata**, tira **1d20 + Fronte corrente** vs **CD 18**:
 - [ ] A ogni campana: **3-4 crisi** presentate, **1-2** scelte, le altre risolte off-screen (§4)?
 - [ ] Ogni carta giocata **dal vero** (mappa in scala + statblock/puntatore + iniziativa), esito **ai dadi**?
 - [ ] Segnati gli esiti (V/P/S) e aggiornati **Fronte** e **Morale Cittadino**?
-- [ ] Rispettato il **ritmo risorse** (riposo lungo Day 41, solo brevi Day 42)?
+- [ ] Rispettato il **ritmo risorse** (riposo lungo Day 42, solo brevi Day 43-45)?
 - [ ] Propagato agli esiti (ESITI-CONSEGUENZE §2 matrice VP) e a `state.md` §2/§8?
 - [ ] Tyrgarun giocato come **hazard** (Carta 8) finché il Mythal non lo inchioda (§7 STRUTTURA)?
 

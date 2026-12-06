@@ -8,6 +8,9 @@
 ```statblocco
 gs: 8
 tipo: Medium magical beast (shapechanger), 9 DV (3 aranea + 6 Stregone), LE
+taglia: Media
+spazio: 1,5 m
+portata: 1,5 m
 ca: 13
 ca-dettaglio: (10 +1 naturale +2 Des)
 pf: 49
@@ -19,7 +22,7 @@ attacchi:
   - Mischia morso +8 (Arma Accurata) (1d6 + veleno)
 voci:
   - Abilità: For 11, Des 15, Cos 14, Int 14, Sag 13, Car 16
-  - Talenti: Arma Accurata, Ferrea Volontà, Iniziativa Migliorata, Incantare
+  - Talenti: Arma Accurata, Volontà di Ferro, Iniziativa Migliorata, Incantare in Combattimento
 ```
 
 > correzione 3.5 da `scripts/conformita_statblocchi.py`: Volontà +8 → **+9**: aranea 3 DV (+1) + Stregone 6 (+5) + Sag 13 (+1) + **Ferrea Volontà** (+2). La scheda nominava il talento accanto al numero che non lo contava.
@@ -52,25 +55,25 @@ Rifl +7, Vol +9** (Ferrea Volontà).
 **Incantesimi noti** (Stregone 6 sommato all'innato dell'aranea, che lancia come uno stregone di 3° livello: **LI 9**, conosciuti e al giorno da stregone 9 (era la scelta lasciata al DM fra LI 6 e LI 9: vince la più forte, canone del DM 2026-10-18); al giorno 6/7/7/7/4 con Car 16):
 - **4° (CD 17)**: *invisibilità superiore*, *porta dimensionale*
 - **3° (CD 16)**: *suggestione*, *dissolvi magie*, *sfera di invisibilità*
-- **2° (CD 15)**: *immagine speculare*, *invisibilità*, *polvere scintillante*, *ragnatela*
-- **1° (CD 14)**: *armatura magica*, *charme sulla persona*, *immagine silente*, *dardo incantato*, *camuffare se stesso*
+- **2° (CD 15)**: *immagine speculare*, *invisibilità*, *polvere luccicante*, *ragnatela*
+- **1° (CD 14)**: *armatura magica*, *charme su persone*, *immagine silenziosa*, *dardo incantato*, *camuffare se stesso*
 - **0 (CD 13)**: *individuazione del magico*, *messaggio*, *mano magica*, *prestidigitazione*, *raggio di gelo*, *lettura del magico*, *luci danzanti*, *resistenza*
+
+**Tattiche**
+- *Prima del combattimento*: entra pre-buffata (armatura magica, immagine speculare).
+- *Durante il combattimento*: usa *charme*/*suggestione* per seminare zizzania; *polvere luccicante* contro i
+  furtivi; morde e avvelena un bersaglio isolato.
+- *Morale*: **fugge (invisibilità superiore, porta dimensionale o mutare
+  forma) appena la situazione si mette male** — è una spia, non un boss.
 
 **Statistiche** Abilità: For 11, Des 15, Cos 14, Int 14, Sag 13, Car 16.
 BAB +6/+1; Lotta +6.
-Talenti: Arma Accurata, Ferrea Volontà, Iniziativa Migliorata, Incantare
-sulla Difensiva. SQ: **mutare forma** (umanoide Piccolo–Medio), veleno, ragnatela.
+Talenti: Arma Accurata, Volontà di Ferro, Iniziativa Migliorata, Incantare
+in Combattimento. SQ: **mutare forma** (umanoide Piccolo–Medio), veleno, ragnatela.
 
 **Capacità speciali**
 - **Veleno** (Str): Tempra **CD 15**, 1d6 For / 1d6 For.
 - **Ragnatela** (Str): 8/giorno, +7 a distanza contatto, fuga CD 15 / rompere CD 18.
-
-**Tattiche**
-- *Prima del combattimento*: entra pre-buffata (armatura magica, immagine speculare).
-- *Durante il combattimento*: usa *charme*/*suggestione* per seminare zizzania; *polvere scintillante* contro i
-  furtivi; morde e avvelena un bersaglio isolato.
-- *Morale*: **fugge (invisibilità superiore, porta dimensionale o mutare
-  forma) appena la situazione si mette male** — è una spia, non un boss.
 
 Benchmark: PF T1-1 riga CR 8 (CA ~21 / hp ~85 / att ~+12 / CD ~16): **hp e CA sotto** (infiltratrice di vetro **per design** — la difesa è depistaggio + fuga), CD incantesimi in banda. **Lettura onesta**: in pura attrizione pesa ~CR 6-7; il CR 8 sta nel controllo + veleno + fuga. Contro PG 8-9 è una spia insidiosa colpisci-e-fuggi — **adeguata**.
 Conversion notes: nessun materiale PF importato; tutto SRD 3.5 / OGL.

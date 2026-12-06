@@ -1,0 +1,18 @@
+{
+  "_cos_e": "Tetto a cricchetto del contesto all'avvio di un thread, letto da `claude -p /context` con scripts/misura_contesto.py. --check esce 1 se il totale o una categoria supera il tetto di più del 5%; --aggiorna-tetto lo abbassa e lo alza solo con --forza. Numeri in token.",
+  "claude": "2.1.332",
+  "data": "2026-11-27",
+  "totale": 39400,
+  "categorie": {
+    "System prompt": 10700,
+    "System tools": 14700,
+    "MCP server instructions": 87,
+    "MCP tools (deferred)": 75400,
+    "System tools (deferred)": 21200,
+    "Custom agents": 3400,
+    "Memory files": 607,
+    "Skills": 10000,
+    "Messages": 10
+  },
+  "regole_fisse_caratteri": 13940
+}

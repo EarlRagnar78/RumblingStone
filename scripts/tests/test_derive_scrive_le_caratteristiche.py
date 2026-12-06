@@ -91,5 +91,28 @@ class TestLeCaratteristicheVengonoScritte(unittest.TestCase):
         self.assertNotIn("⚠ Des al più", self.t)
 
 
+class TestCartellaAlPostoDelFile(unittest.TestCase):
+    """Una cartella o un file che non c'è: messaggio chiaro, codice 2, niente traceback."""
+
+    def lancia(self, percorso: Path):
+        import contextlib
+        import io
+        err, out = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(out):
+            codice = D.main([str(percorso)])
+        return codice, err.getvalue() + out.getvalue()
+
+    def test_una_cartella_esce_con_codice_2_e_dice_di_dare_dei_file(self):
+        codice, testo = self.lancia(Path(tempfile.mkdtemp()))
+        self.assertEqual(codice, 2)
+        self.assertIn("è una cartella", testo)
+        self.assertIn("file", testo)
+
+    def test_un_file_che_non_esiste_si_dice(self):
+        codice, testo = self.lancia(Path(tempfile.mkdtemp()) / "non-c-e.md")
+        self.assertEqual(codice, 2)
+        self.assertIn("non esiste", testo)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -111,7 +111,7 @@ politiche** post-assedio. Meraviglia: quella della contrada che **ha effettivame
 
 ## 5. Patch a `campaign/state.md` (proposta)
 ```
-| 09 P2D Palio di Channathgate | ⬜ | non iniziato | Day 27-36 | 13 | esito → voto Consiglio + Meraviglia + Matrice Mythal; contrada vincente decide i rinforzi |
+| 09 P2D Palio di Channathgate | ⬜ | non iniziato | Day 34-38 | 13 | esito → voto Consiglio + Meraviglia + Matrice Mythal; contrada vincente decide i rinforzi |
 
 # §2 clock
 | Palio di Channathgate | 0/3 | vinto entro Day 38 = rinforzi/Meraviglia pieni; Day 39-40 = metà; Oca vince = RESA |
@@ -173,7 +173,7 @@ rottura del Mythal) · vittoria dell'Oca = **−2 VP** + Fase 0-bis.
 
 ### 7.3 XP (a milestone, consigliato)
 - Fine **Giorno 1** (contrada scelta + Prova + Tratta): quota di un incontro **EL 12**.
-- Fine **Giorno 2** (partiti + Cena + stalla drow GS 11-12): quota **EL 13**.
+- Fine **Giorno 2** (partiti + Cena + stalla drow EL 13): quota **EL 13**.
 - Fine **Corsa + Decreto**: quota **EL 14** (piena se l'esito evita la resa).
 - Bonus da story-award: maledizione della Nonna spezzata, rete Halveth scoperta, drow
   catturato vivo — **EL 11** ciascuno.

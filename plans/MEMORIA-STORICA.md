@@ -4016,3 +4016,16 @@ repo scritto con altre parole.
 - **Decisioni:** l'ADR accetta la decisione, non il lavoro finito; i lotti aperti stanno scritti nell'addendum e nel piano, non in un secondo ADR. Stime a occhio: lotto 11 una o due sessioni, lotto 9 due o tre, lotto 10 tre o più, lotto 12 una.
 - **Questioni aperte:** il criterio `fatto-guide` di v1.2.0 è di tipo `dm` e non è confermato: serve la conferma di Jfs su card. Il numero MS è stato rinumerato da MS-0336 a MS-0345 al merge, perché MS-0336 è di R-174.
 - **Solo qui:** la card ha il tap su «Spezza» (indice 2) e `close_decision` l'ha rifiutata («already_decided»): fa fede il messaggio di Jfs (16:56 UTC).
+
+### MS-0346 · 2026-12-06 · R-138: il tag digitato a mano nel dispatch si normalizza, e un formato sbagliato fa fallire il passo
+
+- **Data:** 2026-12-06
+- **PR:** —
+- **ADR:** ADR-0162
+- **Nodo:** R-138
+- **Temi:** r-138 distribuzione-allinea dispatch tag maiuscola decisione exit verde
+- **Origine:** il run a secco di Jfs delle 21:25Z del 5/12 (47571137610) è uscito verde senza provare nulla: il campo `tag` conteneva «V1.1.0», il passo Decisione lo scartava per la V maiuscola, scriveva «niente da distribuire» ed usciva 0, e Token, checkout e Allinea sono saltati.
+- **Testo:** nel ramo `workflow_dispatch` il tag perde gli spazi e passa in minuscolo; se non combacia con `^v[0-9]+\.[0-9]+\.[0-9]+$` il passo scrive `::error::` ed esce 1. Il ramo `workflow_run` non cambia (il tag viene da `releases/latest`).
+- **Verifica:** 51 test passano; i nuovi eseguono con bash le righe del workflow (tag normalizzati, sei formati sbagliati escono 1 con `::error::`) e il test diventa rosso senza la normalizzazione; il YAML si legge. Sourcery aveva chiesto di non fermarsi a cercare stringhe nel sorgente.
+- **Decisioni:** per l'input a mano un errore è meglio di un verde vuoto; le uscite pulite per bozza, prerelease e tag vecchio restano.
+- **Questioni aperte:** la correzione della #673 (`--force`) non è ancora stata vista girare su GitHub: serve il rilancio a secco di Jfs con `v1.1.0`. Il numero MS si riallinea al merge.

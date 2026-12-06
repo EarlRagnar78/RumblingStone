@@ -1,10 +1,12 @@
 """L'allineamento di EarlRagnar78 (R-138): regole pure e vincolo «si scrive solo lassù»."""
 import contextlib
 import json
+import os
 import re
 import subprocess
 import sys
 import tempfile
+import textwrap
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -509,6 +511,31 @@ class TestWorkflow(unittest.TestCase):
         self.assertIn("HTTP 404", blocco)
         self.assertIn("exit 0", blocco)
         self.assertIn("2>\"$RUNNER_TEMP/gh.err\"", blocco)
+
+    def _normalizza_tag(self, digitato):
+        """Esegue davvero le righe del workflow che normalizzano e validano il tag."""
+        i = self.WF.index('TAG="$(printf \'%s\' "$TAG_INPUT"')
+        j = self.WF.index("            fi\n", self.WF.index("exit 1", i)) + len("            fi\n")
+        righe = textwrap.dedent(self.WF[i:j])
+        script = "set -euo pipefail\n" + righe + 'echo "TAG=$TAG"\n'
+        return subprocess.run(["bash", "-c", script], env={"TAG_INPUT": digitato, "PATH": os.environ["PATH"]},
+                              capture_output=True, text=True)
+
+    def test_il_tag_digitato_a_mano_si_normalizza(self):
+        for digitato, atteso in (("V1.1.0", "v1.1.0"), ("  v1.1.0\n", "v1.1.0"), ("v10.20.30", "v10.20.30")):
+            r = self._normalizza_tag(digitato)
+            self.assertEqual(r.returncode, 0, (digitato, r.stderr))
+            self.assertEqual(r.stdout.strip(), f"TAG={atteso}", digitato)
+
+    def test_un_formato_sbagliato_fallisce_con_un_errore_chiaro(self):
+        for sbagliato in ("", "1.1.0", "v1.1", "v1.1.0-rc1", "main", "v1.1.0 v1.2.0"):
+            r = self._normalizza_tag(sbagliato)
+            self.assertEqual(r.returncode, 1, (sbagliato, r.stdout))
+            self.assertIn("::error::", r.stderr)
+            self.assertNotIn("TAG=", r.stdout)
+
+    def test_il_formato_si_controlla_prima_delle_uscite_pulite_sulla_release(self):
+        self.assertLess(self.WF.index('TAG="$(printf'), self.WF.index("releases/tags/${TAG}"))
 
     def test_7_il_job_gira_solo_sul_repo_di_sviluppo(self):
         m = re.search(r"^    if: (.+)$", self.WF, re.M).group(1)

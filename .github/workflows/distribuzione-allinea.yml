@@ -58,7 +58,13 @@ jobs:
         run: |
           set -euo pipefail
           if [ "$EVENTO" = "workflow_dispatch" ]; then
-            TAG="$TAG_INPUT"
+            # il campo si digita a mano: spazi e maiuscole non cambiano il tag; un formato sbagliato
+            # fa fallire il passo, perché uscire verde senza provare nulla è peggio di un errore
+            TAG="$(printf '%s' "$TAG_INPUT" | tr -d '[:space:]' | tr '[:upper:]' '[:lower:]')"
+            if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "::error::«$TAG_INPUT» non è un tag stable nel formato vN.N.N (per esempio v1.1.0)" >&2
+              exit 1
+            fi
             # a mano si distribuisce solo una release pubblicata: né bozza né prerelease
             if [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
               # una bozza non è raggiungibile da releases/tags: 404, da dire con parole chiare

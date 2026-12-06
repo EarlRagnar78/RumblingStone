@@ -5596,6 +5596,29 @@
       "deterministic": true
     },
     {
+      "name": "rami_git",
+      "description": "«A che punto sono la CI e i rami delle PR aperte, per il giro dei 20 minuti?»\n\nScrive il --git della sveglia del coordinatore: per ogni PR aperta ramo, bozza, CI (dall'ultimo run di ogni check della testa), ultimo commit e distanza da main, letti con gh api REST.",
+      "use_case": "«A che punto sono la CI e i rami delle PR aperte, per il giro dei 20 minuti?»",
+      "invocation": "python3 -I scripts/rami_git.py [--repo OWNER/NOME] > git-HHMM.json",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string",
+            "description": "Repository da leggere."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "JSON scritto su stdout",
+        "1": "gh api fallito"
+      },
+      "deterministic": false
+    },
+    {
       "name": "registro_letture",
       "description": "«Questo master e' cambiato dopo l'ultima lettura a freddo? Ogni rilievo grave ha avuto una risposta?»\n\nIl registro delle letture a freddo dei master DEF (D26): impronta del testo letto e stato di ogni rilievo 🔴/🟠. Il cancello e' in avviso finche' un master non ha le letture con impronta di lettore e playtester, poi blocca da solo una lettura scaduta o un rilievo senza stato (D4). --confronta mette due letture affiancate, scena per scena.",
       "use_case": "«Questo master e' cambiato dopo l'ultima lettura a freddo? Ogni rilievo grave ha avuto una risposta?»",

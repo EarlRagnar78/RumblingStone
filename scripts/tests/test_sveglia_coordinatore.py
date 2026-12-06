@@ -1539,3 +1539,39 @@ class TestThreadFermi(Base):
             sv.main(["--help"])
         for tipo in ("prosegui", "sbloccato", "fermo_da"):
             self.assertIn(f"\n  {tipo}", out.getvalue())
+
+
+class TestDirtyESaltati(TestBozzePerScelta):
+    """R-152, seguito del 6/12: una PR dirty o con soli check saltati non riceve mai il via (es. #559)."""
+
+    def test_pr_dirty_verde_non_riceve_il_via(self):
+        p = [pr(5, "R-120: x", stato="open", ci="SUCCESS", sid="session_AAA")]
+        e = self.giro(self.fermo(), p, rami=[ramo(5, "2026-12-03T08:00:00Z", ci="SUCCESS", mergeable_state="dirty")])
+        self.assertEqual([a for a in e["azioni"] if a["tipo"] == "via"], [])
+        self.assertTrue(any("dirty" in s["motivo"] for s in e["saltati"]))
+
+    def test_pr_dirty_ferma_non_riceve_neanche_il_riavvia_del_via(self):
+        p = [pr(5, "R-120: x", stato="open", ci="PENDING", sid="session_AAA")]
+        e = self.giro(self.fermo(), p, rami=[ramo(5, "2026-12-03T08:00:00Z", ci="PENDING", mergeable_state="dirty")])
+        self.assertEqual([a for a in e["azioni"] if a["tipo"] == "via"], [])
+
+    def test_soli_check_saltati_non_sono_verdi(self):
+        p = [pr(5, "R-120: x", stato="open", ci="SUCCESS", sid="session_AAA")]
+        e = self.giro(self.fermo(), p, rami=[ramo(5, "2026-12-03T08:00:00Z", ci="SALTATI", mergeable_state="clean")])
+        self.assertFalse([a for a in e["azioni"] if a["tipo"] == "via" and a.get("gesto") == "merge"])
+
+    def test_pr_clean_verde_riceve_ancora_il_via(self):
+        p = [pr(5, "R-120: x", stato="open", ci="SUCCESS", sid="session_AAA")]
+        e = self.giro(self.fermo(), p, rami=[ramo(5, "2026-12-03T08:00:00Z", ci="SUCCESS", mergeable_state="clean")])
+        self.assertEqual([(a["pr"], a["gesto"]) for a in e["azioni"] if a["tipo"] == "via"], [(5, "merge")])
+
+
+class TestGitVuoto(unittest.TestCase):
+    """Rilievo di Sourcery sulla #692: senza PR aperte rami_git scrive {"rami": []} e la sveglia lo accetta."""
+
+    def test_elenco_vuoto_e_valido(self):
+        self.assertEqual(sv.leggi_git('{"rami": []}'), {})
+
+    def test_testo_senza_rami_resta_un_errore(self):
+        with self.assertRaises(sv.ErroreInput):
+            sv.leggi_git('{"altro": 1}')

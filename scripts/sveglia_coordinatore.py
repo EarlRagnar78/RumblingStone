@@ -32,7 +32,8 @@ Ingressi (tutti accettano JSON puro, JSONL o testo con JSON dentro):
                       (SUCCESS, PENDING, FAILURE, ERROR) e session_id. Si abbinano al thread sul suffisso
                       del session_id («session_X» e «cse_X» hanno lo stesso X). Facoltativo: senza, nulla cambia.
   --git FILE          i rami delle PR letti con gh api: {rami: [{pr, head_ref, draft, ci, ultimo_commit,
-                      avanti_di, indietro_di, title?, url?, session_id?}]}. Una PR che c'è solo qui (list_prs
+                      avanti_di, indietro_di, mergeable_state?, title?, url?, session_id?}]}. ci SALTATI
+                      (solo check skipped/neutral) non è verde; mergeable_state dirty: mai via. Una PR che c'è solo qui (list_prs
                       troncato) entra lo stesso: il session_id viene da una PR di list_prs con lo stesso ramo.
   --letture FILE...   read_thread di un thread ({thread_id, messages}), file o cartelle di .json: per le card,
                       per il lavoro dichiarato («Resta:», «Stato:»), per la PR attesa e per la riga «Nodo:».
@@ -71,7 +72,8 @@ Azioni (testo e --json), ognuna con tipo, thread, motivo e prove:
              Attivo = non risolto, working, status_category ≠ review_ready, ultima attività entro
              `attesa_via_min` minuti. Mai `via` per un thread blocked (con PR verde: `manca`, serve una
              persona), per PR merged/closed, né per un thread failed/stopped per un limite d'uso
-             (riprendi/programma/attendi). Una PR senza session_id non si abbina: `manca`. Un thread
+             (riprendi/programma/attendi), né per una PR dirty (in conflitto con main: `saltati`). Una PR
+             senza session_id non si abbina: `manca`. Un thread
              done/review_ready con la PR ancora aperta non si risolve: è `via`. Con list_prs troncato, un
              thread finito senza PR visibile è `manca` («rilancia list_prs con limit più alto»).
              Campi: gesto, consuma, thread, thread_id, pr, url, ci, nodo, attesa_min, motivo, prove,
@@ -395,14 +397,16 @@ def leggi_prs(testo: str) -> tuple[list[dict], bool]:
 def leggi_git(testo: str) -> dict[int, dict]:
     """I rami delle PR, letti con gh api: {rami: [{pr, head_ref, draft, ci, ultimo_commit, avanti_di, ...}]}."""
     rami: dict[int, dict] = {}
+    elenco_trovato = False  # {"rami": []} è valido: nessuna PR aperta
     for v in estrai_json(testo):
         voci = v.get("rami") if isinstance(v, dict) else v
         if not isinstance(voci, list):
             continue
+        elenco_trovato = elenco_trovato or isinstance(v, dict)
         for r in voci:
             if isinstance(r, dict) and str(r.get("pr", "")).isdigit():
                 rami[int(r["pr"])] = r
-    if not rami:
+    if not rami and not elenco_trovato:
         raise ErroreInput("nessun ramo riconoscibile in --git (serve {rami: [{pr, ultimo_commit, avanti_di}]})")
     return rami
 
@@ -838,7 +842,7 @@ def azioni_via(a_thread: list[dict], prs: list[dict], piano: list[dict], con_pia
         if ci_git and ci_git != ci:  # la CI letta dal ramo vince su quella di list_prs, che può essere vecchia
             prove.append(f"git: CI {ci_git} (list_prs diceva {ci}): vale quella del ramo")
             ci = ci_git
-        verde = ci == "SUCCESS"
+        verde = ci == "SUCCESS"  # SALTATI (solo check skipped/neutral) non è verde
         m = re_nodo.search(str(p.get("title") or ""))
         nodo = m.group(0) if m else None
         del_piano = nodo is not None and (not con_piano or nodo in nodi_piano)
@@ -874,6 +878,12 @@ def azioni_via(a_thread: list[dict], prs: list[dict], piano: list[dict], con_pia
                                  f"(soglia {attesa_commit:.0f}): i messaggi non sono lavoro, riavvialo",
                                  prove, pr=num, url=p.get("url"), attesa_min=m_commit,
                                  consuma=consuma_gradino, messaggio=cfg["messaggio_commit"]))
+            continue
+        conflitto = str((ramo or {}).get("mergeable_state") or p.get("mergeable_state") or "").strip().lower()
+        if conflitto == "dirty":  # in conflitto con main: la CI non parte, i check che restano non provano nulla
+            prove.append("git: mergeable_state dirty")
+            saltati.append({"thread": etichetta, "motivo": "PR in conflitto con main (dirty): mai via, il thread "
+                            "deve prima unire main"})
             continue
         if stato == "draft" and num in {int(x) for x in cfg["bozze_per_scelta"]}:
             saltati.append({"thread": etichetta, "motivo": "in bozza per scelta (bozze_per_scelta): non aspetta il via; `chiudi` e `riavvia` valgono lo stesso"})
@@ -1805,7 +1815,8 @@ un thread fermo da giorni non torna in `list_threads since`. Un thread senza nod
 Regole del via (solo con --prs; usare list_prs con limit 100, un elenco troncato lascia PR non viste):
   - una PR è del piano se il titolo ha un id di nodo (con --piano: che esiste nel piano); le altre si
     saltano, salvo che siano abbinate a un thread (suffisso del session_id: «session_X» = «cse_X»);
-  - la CI deve essere SUCCESS per il gesto «merge»; con CI non verde si «riavvia» solo se il thread non è
+  - una PR dirty non riceve mai il via; la CI deve essere SUCCESS (SALTATI, soli check skipped, non
+    vale) per il gesto «merge»; con CI non verde si «riavvia» solo se il thread non è
     attivo da più di 20 minuti (`attesa_via_min`); un thread working fermo: controlla che non stia
     eseguendo un comando lungo;
   - un thread blocked non ha mai `via`: con PR verde è `manca`; un thread fermo per limite d'uso segue

@@ -24,6 +24,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -32,6 +33,7 @@ import distribuzione_dry_run as dry  # noqa: E402
 DEST = dry.DEST
 SORGENTE = "gsamuele78/RumblingStone"  # lì si fa lo sviluppo: questo script non vi scrive mai (Jfs, 5/12)
 ARCHIVIO = "archivio/pre-allineamento"
+ATTESA_UNIONE = 600  # secondi: l'auto-merge aspetta i controlli lassù
 STABLE = re.compile(r"^v\d+\.\d+\.\d+$")
 # indirizzi che non identificano una persona: noreply@ su qualsiasi dominio, il noreply di GitHub, domini di esempio, git@
 EMAIL = r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"
@@ -336,6 +338,58 @@ def applica(p: dict, tag: str, dest: str, token: str, cartella: str = ".", esito
     return esito
 
 
+def _esiste(args: list[str], token: str) -> dict | None:
+    """Una GET che può rispondere 404: None se non c'è, ogni altro errore sale."""
+    try:
+        return _gh(args, token)
+    except RuntimeError as e:
+        if "404" in str(e) or "Not Found" in str(e):
+            return None
+        raise
+
+
+def pubblica(tag: str, dest: str, token: str, cartella: str = ".", attesa: int = 0, passo: int = 20, esito: dict | None = None) -> dict:
+    """Dopo l'unione, mette su EarlRagnar78 il tag e la Release del tag di gsamuele78 (ADR-0162).
+
+    Tag e Release stanno sul `main` di destinazione, ma solo se il suo albero è quello voluto per il tag
+    (`albero_allineato`): un `main` che non è ancora (o non è più) allineato non si tagga. Il tag è leggero,
+    non si sposta se esiste già altrove, e la Release non si rifà se c'è. Si può ripetere. `attesa` sono i secondi
+    da aspettare l'unione dell'auto-merge, che non è istantanea."""
+    vincolo_sola_destinazione(dest)
+    esito = {} if esito is None else esito
+    url = f"https://github.com/{dest}.git"
+    env = dry._env_git(token)
+    scadenza = time.monotonic() + attesa
+    while True:
+        _git(["fetch", "--quiet", "--no-tags", url, "main"], cartella, env)
+        testa = _git(["rev-parse", "FETCH_HEAD"], cartella).strip()
+        if _git(["rev-parse", f"{testa}^{{tree}}"], cartella).strip() == albero_allineato(tag, testa, cartella):
+            break
+        if time.monotonic() >= scadenza:
+            esito["pubblicato"] = "main di destinazione non ha ancora l'albero del tag: tag e Release non creati"
+            return esito
+        time.sleep(passo)
+    rif = _esiste([f"repos/{dest}/git/ref/tags/{tag}"], token)
+    if rif is None:
+        _scrivi(["-X", "POST", f"repos/{dest}/git/refs"], token, dest, {"ref": f"refs/tags/{tag}", "sha": testa})
+        esito["tag"] = f"creato su {testa[:9]}"
+        esito["scritto"] = True
+    else:
+        esito["tag"] = f"già presente su {str(rif['object']['sha'])[:9]}"
+    if _esiste([f"repos/{dest}/releases/tags/{tag}"], token) is None:
+        nostra = _esiste([f"repos/{SORGENTE}/releases/tags/{tag}"], token) or {}
+        _scrivi(["-X", "POST", f"repos/{dest}/releases"], token, dest, {
+            "tag_name": tag, "name": nostra.get("name") or tag,
+            "body": (nostra.get("body") or "") + f"\n\nCopia della release {tag} di {SORGENTE} (ADR-0162).",
+            "draft": False, "prerelease": False})
+        esito["release"] = "creata"
+        esito["scritto"] = True
+    else:
+        esito["release"] = "già presente"
+    esito["pubblicato"] = tag
+    return esito
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--tag", required=True, help="release stable da distribuire, per esempio v1.1.0")
@@ -352,6 +406,7 @@ def main(argv: list[str] | None = None) -> int:
         p = piano(a.tag, a.dest, token, consenti_vecchio=a.consenti_vecchio)
         if not p["problemi"] and a.applica:
             applica(p, a.tag, a.dest, token, esito=esito)
+            pubblica(a.tag, a.dest, token, attesa=ATTESA_UNIONE, esito=esito)
             p["esito"] = esito
     except (RuntimeError, ValueError, OSError, KeyError, TypeError, subprocess.SubprocessError) as e:
         p = {"destinazione": a.dest, "tag": a.tag, "problemi": [f"fallito: {str(e)[:250].replace(token, '***')}"]}

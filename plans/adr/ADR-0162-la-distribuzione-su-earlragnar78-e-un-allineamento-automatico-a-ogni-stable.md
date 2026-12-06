@@ -81,3 +81,7 @@ Fonte: richiesta di Jfs del 5/12, con il sì all'esecuzione del nodo R-138. Il c
 - I conteggi dei commit avanti e indietro, su storie non imparentate, non sono significativi: la PR li riporta, ma la misura che conta è il numero di file che cambiano.
 - L'auto-merge può essere bloccato da controlli o approvazioni obbligatorie su EarlRagnar78. Lo script riporta quante approvazioni chiede la regola e in quel caso non parte.
 - L'elenco degli indirizzi ammessi è rivisto a mano da chi lo modifica; il guardiano non sa se un indirizzo sia di una persona.
+
+## Addendum 2026-12-06 · Tag e Release lassù
+
+Il primo run vero (v1.1.0) ha portato l'albero su EarlRagnar78 ma non il tag né la Release: l'ADR parlava di «solo l'ultima stable» senza dire che lassù si vedesse la versione, e il job si fermava alla PR. È un buco, non una scelta. Dopo l'unione il job, con lo stesso token dell'App (Contents in scrittura basta), crea il tag leggero e la Release solo se il `main` di destinazione ha già l'albero voluto per il tag (`albero_allineato`): un `main` non ancora unito o già avanzato non si tagga. Aspetta l'auto-merge fino a 10 minuti. Il tag punta al commit di squash di lassù, non a quello di gsamuele78, perché le storie non sono imparentate. Un tag esistente non si sposta, una Release esistente non si rifà, il testo viene dalla Release di gsamuele78 (lettura pubblica). Un rilancio con lo stesso tag, anche a destinazione già allineata, completa ciò che manca. Resta valido il vincolo: tutte le scritture passano da `_scrivi` e vanno solo su EarlRagnar78/Rumblingstone.

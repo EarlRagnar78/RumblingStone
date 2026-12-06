@@ -4083,3 +4083,16 @@ repo scritto con altre parole.
 - **Verifica:** l'albero del main di EarlRagnar78 (591541d5) è uguale a quello del ramo; rispetto al tag v1.1.0 differiscono 10 file, tutti in `.github/`, che per ADR-0162 lassù restano suoi. Con il token dell'App `behind_by` non si è potuto leggere dal thread (l'API di EarlRagnar78 non è raggiungibile), la prova è sull'albero.
 - **Decisioni:** il criterio si segna fatto con questa prova. Il Visto non si scrive: `--visto` esce «in attesa di R-127», e lo scrive il job quando R-127 si chiude.
 - **Questioni aperte:** il ramo automatico `workflow_run` non è mai girato su una release vera; perché parta da solo servono la variabile `DISTRIB_ABILITATA` uguale a «true» e l'environment `piano` senza approvatore richiesto (Jfs li controlla sul sito: l'API lo vieta al thread). La prova sarà la prima release stable dopo la v1.1.0.
+
+### MS-0351 · 2026-12-06 · R-138: il job crea tag e Release lassù dopo l'unione
+
+- **Data:** 2026-12-06
+- **PR:** #698
+- **ADR:** ADR-0162
+- **Nodo:** R-138
+- **Temi:** r-138 distribuzione-allinea earlragnar78 tag release
+- **Origine:** il run vero della v1.1.0 ha unito la PR 38 su EarlRagnar78 ma lassù mancavano tag e Release, e il coordinatore ha chiesto se fosse voluto.
+- **Testo:** il run vero della v1.1.0 ha unito la PR 38 (370e7774) ma su EarlRagnar78 mancavano tag e Release, che Jfs si aspettava. L'ADR-0162 non li prevedeva: era un buco. `pubblica` in `scripts/distribuzione_allinea.py` crea il tag leggero sul `main` di destinazione e la Release (testo copiato da quella di gsamuele78) solo se l'albero di `main` è quello voluto per il tag; attende l'auto-merge fino a 600 s; tag e Release esistenti non si toccano; un rilancio completa. Trovato nel repo: `scripts/distribuzione_allinea.py` · `scripts/tests/test_distribuzione_allinea.py` · `plans/adr/ADR-0162-la-distribuzione-su-earlragnar78-e-un-allineamento-automatico-a-ogni-stable.md` (addendum 6/12)
+- **Verifica:** `python3 -m pytest scripts/tests/test_distribuzione_allinea.py -q` 54 passati, di cui 3 nuovi su `pubblica` (crea solo lassù, non tagga un main non allineato, non tocca ciò che c'è).
+- **Decisioni:** tag sul commit di squash lassù, non sullo SHA di gsamuele78 (storie non imparentate); nessun permesso nuovo all'App.
+- **Questioni aperte:** il rilancio a mano sulla v1.1.0 (dry_run false, lo lancia Jfs, io non posso: 403) deve creare tag e Release; fino ad allora il criterio nuovo di R-138 resta aperto. La #697 prese lo stesso numero: si riallinea al via.

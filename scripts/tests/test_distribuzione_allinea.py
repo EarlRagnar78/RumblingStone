@@ -195,6 +195,63 @@ class TestScrittura(unittest.TestCase):
             self.assertEqual(g("show", f"{albero}:.github/ci.yml"), "dest")
 
 
+class TestPubblica(unittest.TestCase):
+    """Tag e Release lassù, solo se main di destinazione ha l'albero del tag (ADR-0162)."""
+
+    def _corri(self, alberi, tag_lassu=None, release_lassu=False, attesa=0):
+        scritture = []
+
+        def gh(args, token, corpo=None):
+            metodo = args[args.index("-X") + 1] if "-X" in args else "GET"
+            percorso = next(x for x in args if x.startswith("repos/"))
+            if metodo != "GET":
+                scritture.append((percorso, corpo))
+                return {}
+            if percorso.endswith("git/ref/tags/v1.1.0"):
+                if tag_lassu is None:
+                    raise RuntimeError("gh api: Not Found (HTTP 404)")
+                return {"object": {"sha": tag_lassu}}
+            if percorso == f"repos/{a.DEST}/releases/tags/v1.1.0":
+                if not release_lassu:
+                    raise RuntimeError("gh api: Not Found (HTTP 404)")
+                return {}
+            if percorso == f"repos/{a.SORGENTE}/releases/tags/v1.1.0":
+                return {"name": "v1.1.0", "body": "Note"}
+            raise AssertionError(percorso)
+
+        coda = list(alberi)
+
+        def run(cmd, cwd=None, env=None):
+            if "fetch" in cmd:
+                return ""
+            if cmd[-1] == "FETCH_HEAD":
+                return "e" * 40 + "\n"
+            return coda[0] + "\n"  # albero di main
+
+        with mock.patch.object(a, "_gh", gh), mock.patch.object(a.dry, "_run", run), \
+                mock.patch.object(a, "albero_allineato", lambda *x, **k: "d" * 40), mock.patch.object(a.time, "sleep"):
+            e = a.pubblica("v1.1.0", a.DEST, "t", attesa=attesa)
+        return e, scritture
+
+    def test_main_allineato_crea_tag_e_release_solo_lassu(self):
+        e, sc = self._corri(["d" * 40])
+        self.assertEqual([p for p, _ in sc], [f"repos/{a.DEST}/git/refs", f"repos/{a.DEST}/releases"])
+        self.assertEqual(sc[0][1], {"ref": "refs/tags/v1.1.0", "sha": "e" * 40})
+        self.assertEqual(e["pubblicato"], "v1.1.0")
+        self.assertIn("Note", sc[1][1]["body"])
+
+    def test_main_non_allineato_non_si_tagga(self):
+        e, sc = self._corri(["f" * 40])
+        self.assertEqual(sc, [])
+        self.assertIn("non ha ancora l'albero", e["pubblicato"])
+
+    def test_tag_e_release_gia_presenti_non_si_toccano(self):
+        e, sc = self._corri(["d" * 40], tag_lassu="9" * 40, release_lassu=True)
+        self.assertEqual(sc, [])
+        self.assertIn("già presente", e["tag"])
+        self.assertEqual(e["release"], "già presente")
+
+
 class TestPiano(unittest.TestCase):
     def test_tag_non_stable_non_tocca_la_rete(self):
         with mock.patch.object(a, "_gh") as g:

@@ -715,6 +715,15 @@ Mermaid fra quelli di `docs/`, `plans/` e README (1 nel README), 31 file in `doc
     - [ ] il debito resta al tetto dopo l'aggiornamento del README · `python3 scripts/documentazione_allineata.py --debito --check`
     - [ ] le regole sempre caricate restano sotto il tetto · `python3 scripts/regole_claude.py --check-tetto`
 
+- [ ] **R-182** I fatti che il README dichiara (diagrammi, skill) sono un cancello: la CI e la verifica del rilascio bocciano un numero diverso dal disco, e la guida al rilascio ha il passo «revisione della documentazione»
+  - Padre: H · Resp: `sviluppatore` con `autore-documenti` · Dip: R-174 · Dal: 2026-12-06 · Fonte: Jfs 6/12 05:31 «il README è ancora vecchio e non c'era un trigger»; coordinatore 6/12; ADR-0176 · Budget: 15
+  - Chiusura: `scripts/validate_docs.py --readme-fatti` (`fatti_nel_readme()`) confronta con il disco i diagrammi che README e `docs/INDEX.md` dichiarano (blocchi mermaid di `docs/explanation/ARCHITETTURA.md`) e le skill del README (cartelle di `skills/` con `SKILL.md`), in cifre o in lettere da 1 a 99; gira nel controllo predefinito e in `--sorgenti`, quindi in CI e nella verifica del workflow Release. `docs/how-to/RILASCIO.md` ha il passo che lancia `--readme-adr`, `--readme-fatti` e `documentazione_allineata.py --debito --check` prima del tag e chiede la lettura a mano di README, indice, diagrammi, roadmap e milestone. Limite dichiarato: il controllo non legge frasi né descrizioni, e quel passo resta umano. Chiude la parte contabile di R-080, che resta aperto per la misura di R-081. Si chiude con il Visto della PR che porta tutto su `main`.
+  - Misura: sul README del tag v1.1.0 (`git show v1.1.0:README.md` in una radice finta) `--readme-fatti` dà 1 problema («dice 29 diagrammi, il disco ne ha 30», riga 83); su `main` 0.
+  - Criteri:
+    - [ ] il controllo trova un numero di diagrammi o di skill diverso dal disco e passa quando coincide · `python3 -m pytest -q scripts/tests/test_validate_docs.py -k FattiNelReadme`
+    - [ ] il README e l'indice dicono i numeri veri · `python3 scripts/validate_docs.py --readme-fatti`
+    - [ ] la guida al rilascio ha il passo · `grep -n "revisione della documentazione" docs/how-to/RILASCIO.md`
+
 ## 9-quater. Ondata I · Gli automatismi del grafo e i messaggi di rientro
 
 Richiesta di Jfs del 2026-12-02: il piano si regge da solo, e dove il lavoro può deviare l'automatismo manda un

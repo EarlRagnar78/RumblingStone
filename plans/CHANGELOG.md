@@ -14,6 +14,7 @@
 
 | Data | Piano | Lotto | Riferimento | Esito |
 |---|---|---|---|---|
+| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-182: i fatti del README sono un cancello. `validate_docs.py --readme-fatti` confronta con il disco i diagrammi (README e `docs/INDEX.md`) e le skill (README) dichiarati, in cifre o in lettere; gira in CI e quindi nella verifica del rilascio. `RILASCIO.md` ha il passo «revisione della documentazione» prima del tag; sul README del tag v1.1.0 il controllo dà 1 problema, su `main` 0 | `scripts/validate_docs.py` · `scripts/tests/test_validate_docs.py` · `docs/how-to/RILASCIO.md` · `scripts/README-automation.md` · ADR-0176 | in corso: nodo aperto fino al Visto della PR, R-080 resta aperto |
 | 2026-07-02 | REVISIONE-ARC09 | Lotto A (A1-A13) | PR #13-#14 | ✅ incoerenze di canone chiuse (global-replace nomi, clock, orfani sotto-quest) |
 | 2026-07-02 | REVISIONE-ARC09 | Lotto B (B1-B7) | PR #15 | ✅ contenuti sotto-standard completati (Rhest, handouts, WBL audit, errata 3.5) |
 | 2026-07-02 | REVISIONE-ARC09 | Lotto C (C1-C7) | PR #15-#16 | ✅ meccanismi "magnifica" (event deck battaglia finale incluso) — **PIANO COMPLETO** |

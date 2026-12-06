@@ -66,12 +66,43 @@ Il registro si aggiorna a mano, in una PR, quando:
 #    ## [1.1.0] - AAAA-MM-GG, e «Non rilasciato» resta in cima vuota.
 # 2. La versione, nello stesso commit:
 $EDITOR scripts/dmcore/__init__.py      # __version__ = "1.1.0"
-# 3. La documentazione segue la struttura: ogni cartella di primo livello e
-#    ogni modulo di 10-stand-alone/ è nel README (ADR-0173).
+# 3. Revisione della documentazione (R-080, ADR-0176), prima del tag:
+#    i numeri del README (ADR e diagrammi, skill) e le cartelle citate.
+python3 scripts/validate_docs.py --readme-adr
+python3 scripts/validate_docs.py --readme-fatti
 python3 scripts/documentazione_allineata.py --debito --check
 # 4. Verde in locale, poi la PR.
 python3 -m pytest scripts/tests -q
 ```
+
+### La revisione della documentazione
+
+Il tag non si mette su un README vecchio. La 1.1.0 è uscita dicendo
+«Pathfinder 1e per due moduli», «164 ADR» e «ventinove diagrammi» quando i
+diagrammi erano trenta, con un modulo autonomo su quattro e senza
+`10-stand-alone/`, `converters/` e `asset-esterni/` nella tabella delle
+cartelle. I tre comandi sopra coprono la parte che si conta:
+
+- `--readme-adr` confronta il numero di ADR del README con la cartella
+  `plans/adr/`;
+- `--readme-fatti` confronta i diagrammi (i blocchi mermaid di
+  `docs/explanation/ARCHITETTURA.md`) e le skill (le cartelle di `skills/` con
+  un `SKILL.md`) che il README e `docs/INDEX.md` dichiarano, in cifre o in
+  lettere da 1 a 99;
+- `documentazione_allineata.py --debito --check` boccia una cartella di primo
+  livello o un modulo autonomo che nessun documento cita.
+
+I primi due girano già nel controllo predefinito di `validate_docs.py` e con
+`--sorgenti`, quindi in CI, e il workflow Release riesegue la CI sul commit da
+taggare: un numero sbagliato ferma il rilascio. Quello che i controlli non
+vedono si legge a mano: la tabella delle cartelle del README, i moduli
+autonomi, i numeri del blocco del piano, `docs/INDEX.md`, i diagrammi, la
+roadmap e le milestone. Le frasi e le descrizioni non hanno un contatore, e
+questo resta un passo umano: è un limite dichiarato, non una promessa.
+
+Nella voce MS del rilascio (`plans/MEMORIA-STORICA.md`) si scrive la misura
+prima e dopo: quante lacune davano i tre comandi sul README com'era, quante
+dopo la correzione, e che cosa si è letto a mano.
 
 Unirla è il rilascio. Il push su main cambia `CHANGELOG.md`, e il workflow
 Release:

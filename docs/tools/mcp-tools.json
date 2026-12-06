@@ -6294,6 +6294,10 @@
           "readme-adr": {
             "type": "boolean",
             "description": "Controlla che il README dica il numero vero di ADR (ADR-0121). Gira da solo; con --json dà il rapporto."
+          },
+          "readme-fatti": {
+            "type": "boolean",
+            "description": "Controlla che il README e docs/INDEX.md dicano il numero vero di diagrammi (blocchi mermaid di ARCHITETTURA.md) e il README quello di skill (skills/*/SKILL.md). Gira da solo; con --json dà il rapporto."
           }
         },
         "required": [],

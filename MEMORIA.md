@@ -90,6 +90,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138, il criterio «v1.1.0 allineata su EarlRagnar78» è chiuso: il run vero (47… | Misura: albero di EarlRagnar78 main 591541d5 uguale a quello del ramo `allineamento/v1.1.0`; `git diff --name-only v1.1.0 370e7774` elenca 10 file, tutti in… |
 | 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-152, quinto seguito: `scripts/rami_git.py` entra nel repo e legge per ogni ch… | ✅ 12 test di `rami_git`, 6 nuovi della sveglia; 12 PR aperte su 15 hanno run doppi sulla testa |
 | 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138, il dispatch di `distribuzione-allinea.yml` normalizza il tag digitato a… | 51 test passano (tre nuovi, eseguono le righe del workflow con bash); il rilancio a secco di Jfs non è ancora avvenuto, quindi la correzione `--force` della #6… |
+| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-182: i fatti del README sono un cancello. `validate_docs.py --readme-fatti` c… | in corso: nodo aperto fino al Visto della PR, R-080 resta aperto |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-170: nei PDF dei booklet le citazioni rientrate sotto una voce d'elenco non s… | ✅ |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-167: i prompt media in `campaign/ai-media-prompts/archi/ARCnn-<slug>/` (solo… | 🟡 PR aperta; nessun prompt eseguito su Gemini, quindi nessuno «provato»; il lettore audio e video resta una direzione scritta nel nodo |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-030: ADR-0126 accettata con i lotti 9-12 dichiarati aperti nell'addendum (sce… | ✅ ADR-0126 accettata; lotti 9-12 prenotati, `fatto-guide` attende la conferma di Jfs |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-179: i nomi degli incantesimi non ufficiali rimasti dopo la #543 diventano qu… | ✅ restano i rami di gruppo e i file di MS-0255 |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-032, correzione dei rilievi post-merge della #670 (PR #680): il workflow dell… | 🟡 il passo di download del workflow non è provato su un runner reale |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-140 (con R-070): la sveglia riprende i thread fermi di qualunque età:… | Sul giro delle 18:50, main dava 5 risolvi, 0 riprendi e 0 fermo_da; la versione nuova con le letture dà 2 risolvi, 2 prosegui, 2 riprendi e 4 fermo_da, sui 19… |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-004: il criterio punta alla #595 (al posto della #550, unita il 3/12) ed è so… | ✅ |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 351 voci, l'ultima MS-0351 del 2026-12-06 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 352 voci, l'ultima MS-0352 del 2026-12-06 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

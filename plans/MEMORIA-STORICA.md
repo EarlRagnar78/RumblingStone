@@ -4002,3 +4002,17 @@ repo scritto con altre parole.
 - **Verifica:** `stato_compito.py calcola R-125 --esegui` dà 100% (4/4).
 - **Decisioni:** per R-126 il permesso «Allow GitHub Actions to create and approve pull requests» non serve finché le PR le apre la App (autore `rumblingstone-piano[bot]`); resta ripiego se la App si rompe. Nessuna card, perché il piano non la chiede.
 - **Questioni aperte:** il valore del permesso non si legge da qui (il proxy nega `actions/permissions/workflow`); la nota va nel nodo R-126 con una PR di quel nodo. Il numero MS si riallinea al merge.
+
+### MS-0345 · 2026-12-05 · R-030: ADR-0126 accettata con i lotti 9-12 come limite scritto, e i quattro nodi dei lotti
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-030
+- **Temi:** regole adr-0126 lotti motore ibride psionici pf1e aonprd milestone v1.2.0 fatto-adr-stato
+- **Origine:** Jfs, 5/12, «perché non si finisce le regole complete e che vuole la ADR-0126, perché è ancora una proposta». Sulla card «Accetto ADR-0126 ora, con i lotti 9-12 dichiarati aperti?» aveva premuto «Spezza», poi ha chiesto di riproporre le soluzioni e ha scelto A: «Vai di A, ma poi completa i lotti che mancano».
+- **Testo:** l'ADR-0126 passa da proposta ad accettata (2026-12-05), con un addendum che dichiara aperti i lotti 9-12 e promette i residui (prezzi, mostri dei manuali, dadi degli attacchi naturali, verificatore cieco a razza e ira, derivati e copie in prosa). Nessun ADR nuovo per i lotti 9-12. Il piano prenota i nodi R-175 (lotto 11: motore, variante `rumblingstone`, registro delle ibride), R-176 (lotto 9: psionici, invocazioni, manovre, sottosistemi), R-177 (lotto 10: PF1e completo da aonprd) e R-178 (lotto 12: MCP, documentazione, chiusura), in questo ordine, una PR per lotto con la misura prima e dopo.
+- **Verifica:** su main 2cde761e la cartella dei sistemi per la variante, ancora da creare,, `ibride.toml` e il parametro `motore` in `verifica_scheda.py` non esistono; 8 lotti su 12 fatti. `milestone_pronte.py --json`: `fatto-adr-stato` di v1.2.0 diventa vero. `piano_ripresa.py --check` integro.
+- **Decisioni:** l'ADR accetta la decisione, non il lavoro finito; i lotti aperti stanno scritti nell'addendum e nel piano, non in un secondo ADR. Stime a occhio: lotto 11 una o due sessioni, lotto 9 due o tre, lotto 10 tre o più, lotto 12 una.
+- **Questioni aperte:** il criterio `fatto-guide` di v1.2.0 è di tipo `dm` e non è confermato: serve la conferma di Jfs su card. Il numero MS è stato rinumerato da MS-0336 a MS-0345 al merge, perché MS-0336 è di R-174.
+- **Solo qui:** la card ha il tap su «Spezza» (indice 2) e `close_decision` l'ha rifiutata («already_decided»): fa fede il messaggio di Jfs (16:56 UTC).

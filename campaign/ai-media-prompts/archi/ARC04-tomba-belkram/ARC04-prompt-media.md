@@ -1,4 +1,18 @@
+---
+prompt_media:
+  ambito: arco
+  arco: ARC04
+  cartella: "04_tomba_di_Belkram/"
+  rimando: "04_tomba_di_Belkram/PROMPT-MEDIA.md"
+  tipi: [video, immagine, note-musica]
+  motori: [generico]
+  stadio: bozza
+  immagini: 3
+  video: 1
+---
 # ARC 04 — TOMBA DI BELKRAM: CEREBROMORPHOSIS E XORN
+
+> **Dove si usa**: [cartella dell'arco](../../../../04_tomba_di_Belkram/). **Pronte per il motore**: [ARC04-schede-video-musica.md](ARC04-schede-video-musica.md). Guida e indice: [LEGGIMI](../../LEGGIMI.md) · [INDICE](../../INDICE.md).
 
 ## *Prompt AI per Video Intro + Immagini di Sessione*
 

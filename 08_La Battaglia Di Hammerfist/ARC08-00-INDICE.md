@@ -132,13 +132,13 @@ master** rilevanti alla sessione.
 
 ### Deprecati — non usare (banner + puntatore al master)
 
-Dal 2026-10-16 i deprecati senza contenuto proprio stanno in `_ARCHIVIO/`, con lo stub del piano di revisione e `combat_prompts_guide.md` (i prompt con cui è stato generato il sistema di massa, nessun materiale di gioco). I prompt d'immagine di `ARC08-92`, che nessun altro file aveva, sono migrati in `campaign/ai-media-prompts/09_ARC08_battaglia-hammerfist.md` §5.
+Dal 2026-10-16 i deprecati senza contenuto proprio stanno in `_ARCHIVIO/`, con lo stub del piano di revisione e `combat_prompts_guide.md` (i prompt con cui è stato generato il sistema di massa, nessun materiale di gioco). I prompt d'immagine di `ARC08-92`, che nessun altro file aveva, sono migrati in `campaign/ai-media-prompts/archi/ARC08-battaglia-hammerfist/ARC08-prompt-media.md` §5.
 
 | File | Motivo | Sostituito da |
 |---|---|---|
 | `_ARCHIVIO/ARC08-90-DEPRECATO-battle-stats-maps.md` | Sottoinsieme superato dell'atlante (A8) | `Mappe/Atlante-Hammerfist-Mappe-COMPLETE.md` |
 | `_ARCHIVIO/ARC08-91-DEPRECATO-atlante-visivo-v2.md` | Generazione superata dell'atlante (A8) | idem |
-| `_ARCHIVIO/ARC08-92-DEPRECATO-atlante-visivo-v3-complete.md` | Generazione superata dell'atlante (A8); i suoi prompt d'immagine sono in `campaign/ai-media-prompts/09_ARC08_battaglia-hammerfist.md` §5 | idem |
+| `_ARCHIVIO/ARC08-92-DEPRECATO-atlante-visivo-v3-complete.md` | Generazione superata dell'atlante (A8); i suoi prompt d'immagine sono in `campaign/ai-media-prompts/archi/ARC08-battaglia-hammerfist/ARC08-prompt-media.md` §5 | idem |
 | `_ARCHIVIO/ARC08-93-DEPRECATO-sessione-interrotta.md` | Stub generico fuori canone (A6) | `ARC08-01-GUIDA-DM.md` |
 | `Mappe/_ARCHIVIO/Hammerfist-Lotto-1-Ricognizione.md` | Generazione mappe superata (A8) | `Mappe/Atlante-Hammerfist-Mappe-COMPLETE.md` (+ L1-REVISED) |
 | `Mappe/_ARCHIVIO/Hammerfist-Lotto-2-Assedio.md` | Generazione mappe superata (A8) | idem (+ L2-REVISED) |

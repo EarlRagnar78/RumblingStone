@@ -176,6 +176,14 @@ jobs:
         continue-on-error: true
         run: python scripts/verifica_rimandi.py --check
 
+      # ADR-0172, canale testing (ADR-0099): l'albero dei prompt media ha
+      # front matter validi, rimandi che esistono, un registro dei file esterni
+      # completo e un INDICE.md generato che non resta indietro. Non bloccante
+      # finché non passano 14 giorni e 10 run su main dal merge.
+      - name: Indice dei prompt media — non bloccante (ADR-0172, testing)
+        continue-on-error: true
+        run: python scripts/indice_prompt.py --check
+
       - name: Decisioni aperte al DM — l'aggregato combacia coi piani
         run: python scripts/decisioni_dm.py --check
 

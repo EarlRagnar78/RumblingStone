@@ -328,7 +328,7 @@ Un file va in archivio solo se nessuna sua parte è la migliore.
 - **In `08_…/_ARCHIVIO/`**: `ARC08-90`, `91`, `93`, lo stub del piano di
   revisione, `combat_prompts_guide`, e `ARC08-92` dopo aver copiato i dodici
   prompt d'immagine e le due descrizioni che aveva solo lui in
-  `campaign/ai-media-prompts/09_ARC08…` §5.
+  `campaign/ai-media-prompts/archi/ARC08-battaglia-hammerfist/ARC08-prompt-media.md` §5.
 - **Si fondono nei master S1**: `ARC08-01` (struttura, dalle Élite in poi) e
   `hammerfist_encounters`, che **non** è un sottoinsieme della Guida: ha
   l'incontro 1B «Preparazione», il 2A in tre fasi con i troll, i GS e i PE

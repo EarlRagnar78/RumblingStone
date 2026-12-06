@@ -300,7 +300,7 @@ Tre dei quattro pezzi grossi del documento (**Thrull**, **Daazlag**,
 cecità alla luce.
 
 In questa campagna il **Generale Grimjaw è già un orog**
-(`campaign/ai-media-prompts/09_ARC08_battaglia-hammerfist.md`). Il documento
+(`campaign/ai-media-prompts/archi/ARC08-battaglia-hammerfist/ARC08-prompt-media.md`). Il documento
 gli consegna, pronto, uno **stato maggiore**: un guerriero anziano, un
 furtivo, un picchiatore — tutti della sua stessa razza, tutti con la stessa
 debolezza alla luce, tutti già tarati come comprimari a questo livello.

@@ -1,4 +1,18 @@
+---
+prompt_media:
+  ambito: arco
+  arco: ARC05
+  cartella: "05_aa-stanza-runica/"
+  rimando: "05_aa-stanza-runica/PROMPT-MEDIA.md"
+  tipi: [video, immagine, note-musica]
+  motori: [generico]
+  stadio: bozza
+  immagini: 2
+  video: 1
+---
 # ARC 05 — STANZA RUNICA: LA GEMMA DELL'ANTICO PORTATORE
+
+> **Dove si usa**: [cartella dell'arco](../../../../05_aa-stanza-runica/). **Pronte per il motore**: [ARC05-schede-video-musica.md](ARC05-schede-video-musica.md). Guida e indice: [LEGGIMI](../../LEGGIMI.md) · [INDICE](../../INDICE.md).
 
 ## *Prompt AI per Video Intro + Immagini di Sessione*
 

@@ -60,3 +60,13 @@ PARTITA: "tuple[Voce, ...]" = (
 #: Vuoto dal lotto 4f-2 (2026-09-24), che ha diviso `campaign-history.md` in
 #: premessa e cronaca: era l'unica voce.
 PENDENTI: "dict[str, str]" = {}
+
+#: File che uno script genera sotto `campaign/` ma che sono **prodotto**, non
+#: partita: il reset non li tocca e un gruppo nuovo li eredita uguali. Ogni
+#: voce dice perché. `test_new_group.py` li conta come dichiarati, così uno
+#: script nuovo resta obbligato a scegliere fra partita e prodotto.
+PRODOTTO: "dict[str, str]" = {
+    "campaign/ai-media-prompts/INDICE.md":
+        "indice dei prompt media per arco, generato da indice_prompt.py "
+        "dall'albero dei prompt, che è prodotto (ADR-0172)",
+}

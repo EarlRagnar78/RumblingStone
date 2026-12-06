@@ -4393,6 +4393,44 @@
       "deterministic": true
     },
     {
+      "name": "indice_prompt",
+      "description": "«Che prompt abbiamo per questo arco, per questo motore, a che stadio? L'albero è ancora in ordine?»\n\nADR-0172. L'albero dei prompt media (campaign/ai-media-prompts/): legge il front matter `prompt_media` di ogni .md e il registro-esterni.json, genera INDICE.md (per arco, personaggi, stand-alone; tabelle per tipo, motore, stadio; elenco degli id), con --check boccia un indice non aggiornato, un front matter assente o non valido, una cartella o un rimando che non esistono o che non linkano l'albero, un file del registro mancante e un */Immagini/PROMPT-*.md non registrato; con --cerca trova un termine in id, titoli e testo. Dipende da PyYAML (già in requirements.txt). Canale testing in CI (continue-on-error) fino a 14 giorni e 10 run su main.",
+      "use_case": "«Che prompt abbiamo per questo arco, per questo motore, a che stadio? L'albero è ancora in ordine?»",
+      "invocation": "python3 scripts/indice_prompt.py [--scrivi | --check | --cerca TERMINE] [--radice DIR]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scrivi": {
+            "type": "boolean",
+            "description": "Scrive campaign/ai-media-prompts/INDICE.md (è il comportamento di default)."
+          },
+          "check": {
+            "type": "boolean",
+            "description": "Esce 1 se INDICE.md non è aggiornato o se un front matter, un rimando o il registro non vanno."
+          },
+          "cerca": {
+            "type": "string",
+            "description": "Cerca il termine (senza distinguere le maiuscole) in id, titoli e testo dei file dell'albero e del registro; stampa file:riga: testo."
+          },
+          "radice": {
+            "type": "string",
+            "description": "Radice del repo da leggere (per le prove); di default quella vera."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "campaign/ai-media-prompts/INDICE.md"
+      ],
+      "exit_codes": {
+        "0": "fatto (o nessun problema con --check; trovato qualcosa con --cerca)",
+        "1": "problema trovato con --check, front matter non valido con --scrivi, nessuna corrispondenza con --cerca",
+        "2": "errore d'uso"
+      },
+      "deterministic": true
+    },
+    {
       "name": "indice_references",
       "description": "«Un agente che legge le prime righe di un reference sa cosa contiene il resto?»\n\nL12 (ADR-0077 §9): l'indice in testa a ogni reference delle skill oltre le 100 righe, generato dai titoli fra due marcatori, come chiede la guida di Anthropic sulle skill. Un agente che legge solo l'inizio vede cosa c'è e apre la sezione che serve. Esclusa la skill vendorizzata rumblingstone-debugging.",
       "use_case": "«Un agente che legge le prime righe di un reference sa cosa contiene il resto?»",

@@ -81,7 +81,7 @@ Le risposte, e cosa costano:
 
 ## Rapporti
 
-- **Generale Grimjaw** (Orog, `campaign/ai-media-prompts/09_ARC08_battaglia-hammerfist.md`) — stessa razza, scelta opposta: Grimjaw ha preso il grado dagli hobgoblin e i suoi orchi muoiono meno. Ushgar lo disprezza e non saprebbe spiegare perché, visto che il metodo di Grimjaw funziona. Se Grimjaw cade all'Arco 08, Ushgar eredita uomini che non lo hanno scelto.
+- **Generale Grimjaw** (Orog, `campaign/ai-media-prompts/archi/ARC08-battaglia-hammerfist/ARC08-prompt-media.md`) — stessa razza, scelta opposta: Grimjaw ha preso il grado dagli hobgoblin e i suoi orchi muoiono meno. Ushgar lo disprezza e non saprebbe spiegare perché, visto che il metodo di Grimjaw funziona. Se Grimjaw cade all'Arco 08, Ushgar eredita uomini che non lo hanno scelto.
 - **Azarr Kul** — non l'ha mai visto. Riceve ordini da tre livelli sotto, e questo gli dice tutto quello che ha bisogno di sapere sul proprio valore.
 - **Ghaurush «Cenerevento»** — si sono parlati una volta. L'ogre magi gli ha offerto di comprargli il contingente; Ushgar ha chiesto in cambio la terra, Ghaurush ha risposto che la terra non era sua da vendere, e la cosa è finita lì. Nessuno dei due ne ha parlato con la Mano Rossa.
 - **Sonjak** — le affitta i Bruti Deformi (`Bestiario/mostri/bruto-deforme-sottosuolo-cr11.md`) e li rivende alla Mano Rossa con un ricarico. È l'unico posto dove Ushgar fa qualcosa che somiglia alla politica.

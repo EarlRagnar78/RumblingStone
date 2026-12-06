@@ -14227,6 +14227,102 @@
       ]
     },
     {
+      "id": "indice_prompt",
+      "path": "scripts/indice_prompt.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/indice_prompt.py [--scrivi | --check | --cerca TERMINE] [--radice DIR]",
+      "summary": "ADR-0172. L'albero dei prompt media (campaign/ai-media-prompts/): legge il front matter `prompt_media` di ogni .md e il registro-esterni.json, genera INDICE.md (per arco, personaggi, stand-alone; tabelle per tipo, motore, stadio; elenco degli id), con --check boccia un indice non aggiornato, un front matter assente o non valido, una cartella o un rimando che non esistono o che non linkano l'albero, un file del registro mancante e un */Immagini/PROMPT-*.md non registrato; con --cerca trova un termine in id, titoli e testo. Dipende da PyYAML (già in requirements.txt). Canale testing in CI (continue-on-error) fino a 14 giorni e 10 run su main.",
+      "use_case": "«Che prompt abbiamo per questo arco, per questo motore, a che stadio? L'albero è ancora in ordine?»",
+      "stability": "beta",
+      "stdlib_only": false,
+      "external_bins": [
+        "python3"
+      ],
+      "external_deps": [
+        "pyyaml"
+      ],
+      "args": [
+        {
+          "name": "--scrivi",
+          "type": "bool",
+          "required": false,
+          "default": true,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Scrive campaign/ai-media-prompts/INDICE.md (è il comportamento di default)."
+        },
+        {
+          "name": "--check",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Esce 1 se INDICE.md non è aggiornato o se un front matter, un rimando o il registro non vanno."
+        },
+        {
+          "name": "--cerca",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Cerca il termine (senza distinguere le maiuscole) in id, titoli e testo dei file dell'albero e del registro; stampa file:riga: testo."
+        },
+        {
+          "name": "--radice",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Radice del repo da leggere (per le prove); di default quella vera."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "campaign/ai-media-prompts/**/*.md, campaign/ai-media-prompts/registro-esterni.json",
+          "kind": "markdown",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "path": "campaign/ai-media-prompts/INDICE.md",
+          "kind": "markdown",
+          "overwrites": true,
+          "generated_header": true
+        }
+      ],
+      "exit_codes": {
+        "0": "fatto (o nessun problema con --check; trovato qualcosa con --cerca)",
+        "1": "problema trovato con --check, front matter non valido con --scrivi, nessuna corrispondenza con --cerca",
+        "2": "errore d'uso"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "Ordinamenti stabili, nessuna data nell'output."
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false,
+        "notes": "Scrive solo INDICE.md, che è generato; --check e --cerca sono in sola lettura."
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python3 scripts/indice_prompt.py --check",
+      "tests": [
+        "scripts/tests/test_indice_prompt.py"
+      ],
+      "docs": [
+        "plans/adr/ADR-0172-i-prompt-media-hanno-un-albero-e-un-indice.md"
+      ]
+    },
+    {
       "id": "migliora_prosa",
       "path": "scripts/migliora_prosa.py",
       "category": "G-orchestration-governance",

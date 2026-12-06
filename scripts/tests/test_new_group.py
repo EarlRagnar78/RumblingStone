@@ -29,7 +29,7 @@ import render_state  # noqa: E402
 import state_apply  # noqa: E402
 import validate_state  # noqa: E402
 from dmcore import delta_sessione  # noqa: E402
-from dmcore.partita import PARTITA, PENDENTI  # noqa: E402
+from dmcore.partita import PARTITA, PENDENTI, PRODOTTO  # noqa: E402
 
 STATO_VERO = yaml.safe_load((ROOT / "campaign" / "state.yaml").read_text(encoding="utf-8"))
 #: I nomi del primo tavolo: i PG e i villain che il template non dichiara.
@@ -73,7 +73,7 @@ class TestLElencoCopreOgniFileDiPartita(unittest.TestCase):
 
     def test_ogni_uscita_degli_script_sotto_campaign_e_dichiarata(self):
         manifest = json.loads((ROOT / "scripts" / "tools.manifest.json").read_text(encoding="utf-8"))
-        modelli = [v.percorso for v in PARTITA] + list(PENDENTI)
+        modelli = [v.percorso for v in PARTITA] + list(PENDENTI) + list(PRODOTTO)
         scoperti = []
         for tool in manifest["tools"]:
             for uscita in tool.get("outputs", []):

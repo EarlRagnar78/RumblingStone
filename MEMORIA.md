@@ -89,6 +89,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: rilascio 1.1.1 preparato come PR in bozza (CHANGELOG… | in corso: PR di rilascio non unita, nessun tag |
 | 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: dopo l'unione il job crea su EarlRagnar78 il tag e la Release del tag (… | ✅ lotto chiuso |
 | 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138, il criterio «v1.1.0 allineata su EarlRagnar78» è chiuso: il run vero (47… | Misura: albero di EarlRagnar78 main 591541d5 uguale a quello del ramo `allineamento/v1.1.0`; `git diff --name-only v1.1.0 370e7774` elenca 10 file, tutti in… |
+| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-140, secondo seguito: la sveglia dichiara i thread senza nodo (`senza_nodo`,… | ✅ 225 test della sveglia; sul giro delle 05:53 del 6/12 16 thread senza nodo, 2 con proposta (R-015, R-051) e 14 da proporre; `--check-nodi` sul registro reale… |
 | 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-152, quinto seguito: `scripts/rami_git.py` entra nel repo e legge per ogni ch… | ✅ 12 test di `rami_git`, 6 nuovi della sveglia; 12 PR aperte su 15 hanno run doppi sulla testa |
 | 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-140, passo (b): undici nodi senza «Criteri:» ricevono i loro criteri eseguibi… | ✅ nodi con criteri da 25 a 36; cinque nodi al 100%, R-151 al 75% (la coda del thread non passa per difetti di un altro file della cartella), R-155 al 67%, R-15… |
 | 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138, il dispatch di `distribuzione-allinea.yml` normalizza il tag digitato a… | 51 test passano (tre nuovi, eseguono le righe del workflow con bash); il rilancio a secco di Jfs non è ancora avvenuto, quindi la correzione `--force` della #6… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-167: i prompt media in `campaign/ai-media-prompts/archi/ARCnn-<slug>/` (solo… | 🟡 PR aperta; nessun prompt eseguito su Gemini, quindi nessuno «provato»; il lettore audio e video resta una direzione scritta nel nodo |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-030: ADR-0126 accettata con i lotti 9-12 dichiarati aperti nell'addendum (sce… | ✅ ADR-0126 accettata; lotti 9-12 prenotati, `fatto-guide` attende la conferma di Jfs |
 | 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-125: prova dei job di `piano.yml` letta dalle corse già avvenute (dispatch de… | ✅ |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-179: i nomi degli incantesimi non ufficiali rimasti dopo la #543 diventano qu… | ✅ restano i rami di gruppo e i file di MS-0255 |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 354 voci, l'ultima MS-0354 del 2026-12-06 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 355 voci, l'ultima MS-0355 del 2026-12-06 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

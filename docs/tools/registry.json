@@ -15349,8 +15349,8 @@
       "path": "scripts/sveglia_coordinatore.py",
       "category": "G-orchestration-governance",
       "language": "python",
-      "invocation": "python3 scripts/sveglia_coordinatore.py --threads FILE [--sessioni FILE...] [--piano FILE] [--memoria-storica FILE] [--coda DIR] [--registro FILE] [--urgenti LISTA] [--non-urgenti LISTA] [--prs FILE] [--config F] [--ora ISO] [--json] | --installa DIR | --check-copia FILE",
-      "summary": "Dai thread aperti ricava le azioni per il coordinatore (risolvi con prove, riprendi, attendi o programma dopo un limite d'uso, pausa ed emergenza ai non urgenti), con --prs dice a quali PR aperte dare il via (merge) o quali thread riavviare, e dice se si può avviare un thread nuovo (avvio), senza eseguire nulla.",
+      "invocation": "python3 scripts/sveglia_coordinatore.py --threads FILE [--sessioni FILE...] [--piano FILE] [--memoria-storica FILE] [--coda DIR] [--registro FILE] [--urgenti LISTA] [--non-urgenti LISTA] [--prs FILE] [--giri FILE [--scrivi-giro]] [--config F] [--ora ISO] [--json] | --installa DIR | --check-copia FILE | --check-nodi FILE",
+      "summary": "Dai thread aperti ricava le azioni per il coordinatore (risolvi con prove, riprendi, attendi o programma dopo un limite d'uso, pausa ed emergenza ai non urgenti), con --prs dice a quali PR aperte dare il via (merge) o quali thread riavviare, e dice se si può avviare un thread nuovo (avvio), con i thread senza nodo e il nodo più somigliante, senza eseguire nulla.",
       "use_case": "«Quali thread posso chiudere, quali riprendere dopo il limite, quali fermare perché la quota è alta?»",
       "stability": "beta",
       "stdlib_only": true,
@@ -15481,6 +15481,15 @@
           "choices": null,
           "repeatable": false,
           "desc": "Esce 1 se la copia non corrisponde al sorgente."
+        },
+        {
+          "name": "--check-nodi",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Esce 1 se lo stesso thread è senza nodo negli ultimi due giri del registro che hanno il campo (R-140); esce 0 senza storia."
         }
       ],
       "inputs": [],

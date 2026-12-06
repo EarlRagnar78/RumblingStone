@@ -17,6 +17,7 @@ Uso:
         [--stato-compito FILE] [--giri FILE [--scrivi-giro]] [--config FILE] [--ora ISO] [--json]
   python3 sveglia_coordinatore.py --giri FILE --eseguite CHIAVE,...   # azioni del giro eseguite
   python3 sveglia_coordinatore.py --check-giri FILE   # esce 1 se il registro è fermo o ha pendenti
+  python3 sveglia_coordinatore.py --check-nodi FILE   # esce 1 se un thread è senza nodo in due giri di fila
   python3 sveglia_coordinatore.py --giri FILE --accetta-giri JSONL    # righe da fuori, validate
   python3 sveglia_coordinatore.py --installa DIR      # copia autonoma con l'hash in testa
   python3 sveglia_coordinatore.py --check-copia FILE  # esce 1 se la copia è vecchia
@@ -48,8 +49,12 @@ Ingressi (tutti accettano JSON puro, JSONL o testo con JSON dentro):
   --piano FILE        un registro a caselle: righe `- [x] **R-nnn** titolo` e, sotto, i campi
                       `Thread: titolo` e `Visto: #PR · SHA · data · chi`.
   --memoria-storica FILE   voci `### MS-nnnn` con `- **PR:** #n` e `- **Nodo:** R-nnn`.
-  --coda DIR          un file .md per thread, nome = titolo in forma slug (minuscolo, senza
-                      accenti, trattini): «Fissare lo standard» -> fissare-lo-standard.md.
+  --coda DIR          un file .md per thread, nome = titolo (anche scritto per esteso: si confronta la forma
+                      slug, minuscolo senza accenti e trattini): «Fissare lo standard» -> fissare-lo-standard.md.
+                      Una riga «Origine: thread «Titolo»» dà al file anche quel titolo (solo un titolo esatto
+                      fra « », mai una frase che somiglia). I nodi si leggono dalle righe «Nodo: R-nnn» e da
+                      «(nodo R-nnn)» nell'Origine: sono l'ultima fonte di nodo (R-140), dopo il campo Thread
+                      del piano, la riga «Nodo:» nei messaggi e il titolo della PR.
   --registro FILE     il registro delle finestre del piano (righe `{"tipo": "finestre", ...}`,
                       come lo scrive contatore_token.py): per il gradino di pausa.
 
@@ -157,6 +162,10 @@ trovate sia le pendenti dell'ultimo giro.
 
 Codici d'uscita: 0 nessuna azione, 1 almeno un'azione, 2 input illeggibile (o copia non verificabile).
 --check-giri: 0 registro vivo e senza pendenti, 1 vuoto, fermo da più di giri_max_min o con pendenti.
+--check-nodi: 0 se nessun thread è senza nodo negli ultimi due giri (o se non c'è storia), 1 se uno lo è in
+entrambi. Con --piano l'esito elenca i `senza_nodo` (thread non risolti senza nodo, con il nodo più somigliante
+e il punteggio, o «proporre un nodo nuovo con una PR sul piano» sotto `soglia_proposta_nodo`): è un suggerimento,
+non scrive nel piano. Il codice d'uscita della sveglia non cambia: 1 resta «ci sono azioni».
 Canale: unstable (ADR-0099). Solo stdlib; un file solo, gira con `python3 -I` da una copia.
 """
 from __future__ import annotations
@@ -211,6 +220,7 @@ DEFAULT = {
     "messaggio_sbloccato": ("Quello che aspettavi è arrivato: riprendi il lavoro da dove ti eri fermato, senza "
                             "rifare i passi già fatti."),
     "fermo_da_ore": 24,  # ore oltre le quali un thread fermo senza nessun gesto diventa `fermo_da`
+    "soglia_proposta_nodo": 0.45,  # somiglianza (coseno sulle parole) sotto cui un thread senza nodo non ha candidato
     # i default di questo repo (RumblingStone): un altro progetto li cambia in --config
     "id_nodo_regex": r"R-\d+",
     "campo_thread": "Thread",
@@ -535,12 +545,81 @@ def leggi_ms(testo: str, cfg: dict) -> list[dict]:
     return voci
 
 
-def file_di_coda(cartella: Path | None) -> set[str]:
+RE_CODA_ORIGINE = re.compile(r"^\s*(?:[-*]\s*)?\*{0,2}Origine\*{0,2}:?\*{0,2}\s*(.+)$")
+RE_CODA_THREAD = re.compile(r"^\s*thread\s+«([^»]+)»", re.I)  # solo se l'Origine comincia così: un titolo per riga
+RE_CODA_NODO_TRA_TONDE = re.compile(r"\(\s*nodo\s+([^)]*)\)", re.I)
+RE_CODA_NODO_RIGA = re.compile(r"^\s*(?:[-*]\s*)?\*{0,2}Nodo(?:\*{0,2}:|:\*{0,2})\s*(.+)$")
+
+
+def _voce_di_coda(testo: str, id_nodo: str) -> tuple[list[tuple[str, list[str]]], list[list[str]]]:
+    """([(titolo, nodi della stessa riga)], [nodi dichiarati, in ordine]) di un file di coda. I titoli sono solo
+    quelli di «Origine: ... thread «Titolo»»; i nodi solo da una riga «Nodo: R-xxx[, R-yyy]» tutta fatta di id
+    e da «(nodo R-xxx)» nella riga Origine: un id citato in prosa non è una dichiarazione."""
+    solo_id = re.compile(r"^(?:" + id_nodo + r")(?:\s*(?:,|/|\be\b)\s*(?:" + id_nodo + r"))*\s*\.?\s*$")
+    titoli, dichiarati = [], []
+    for riga in testo.splitlines():
+        m = RE_CODA_ORIGINE.match(riga)
+        if m:
+            sulla_riga = [n for tonda in RE_CODA_NODO_TRA_TONDE.findall(m.group(1))
+                          for n in re.findall(id_nodo, tonda)]
+            mt = RE_CODA_THREAD.match(m.group(1))
+            if mt:
+                titoli.append((mt.group(1), sulla_riga))
+            if sulla_riga:
+                dichiarati.append(sulla_riga)
+            continue
+        m = RE_CODA_NODO_RIGA.match(riga)
+        if m and solo_id.match(m.group(1).strip().strip("*").strip()):
+            dichiarati.append(re.findall(id_nodo, m.group(1)))
+    return titoli, dichiarati
+
+
+def file_di_coda(cartella: Path | None, cfg: dict | None = None) -> dict[str, dict]:
+    """Le voci di coda per chiave slug: {slug: {"file": nome senza estensione, "nodi": [id]}}. Una voce risponde a
+    un thread se il nome del file, normalizzato con `slug`, è il titolo del thread (anche «Titolo del thread.md»),
+    oppure se una sua riga Origine dice `thread «Titolo»` con quel titolo esatto: niente abbinamento per
+    somiglianza. I nodi sono quelli dell'ultima dichiarazione del file (la più recente); per un titolo che sta
+    in una riga Origine con «(nodo R-xxx)» valgono quelli di quella riga."""
     if cartella is None:
-        return set()
+        return {}
     if not cartella.is_dir():
         raise ErroreInput(f"cartella di coda non trovata: {cartella}")
-    return {f.stem for f in cartella.glob("*.md") if f.is_file() and f.stat().st_size > 0 and f.stem != "LEGGIMI"}
+    id_nodo = (cfg or DEFAULT)["id_nodo_regex"]
+    voci: dict[str, dict] = {}
+
+    esatti: set[str] = set()  # chiavi il cui file porta proprio quel nome: vincono su ogni Origine
+
+    def aggiungi(chiave: str, file: str, nodi: list[str], esatto: bool = False) -> None:
+        if not chiave:
+            return
+        corrente = voci.get(chiave)
+        if corrente is None:
+            voci[chiave] = {"file": file, "nodi": list(nodi)}
+        elif esatto and chiave not in esatti:
+            # il file col nome esatto prende il posto; i nodi dell'altro restano se lui non ne ha
+            voci[chiave] = {"file": file, "nodi": list(nodi) or corrente["nodi"]}
+        elif not corrente["nodi"] and nodi:
+            voci[chiave] = {"file": corrente["file"], "nodi": list(nodi)}
+        if esatto:
+            esatti.add(chiave)
+
+    for f in sorted(cartella.glob("*.md")):
+        if not (f.is_file() and f.stat().st_size > 0 and f.stem != "LEGGIMI"):
+            continue
+        titoli, dichiarati = _voce_di_coda(f.read_text(encoding="utf-8", errors="replace"), id_nodo)
+        ultimi = dichiarati[-1] if dichiarati else []
+        aggiungi(slug(f.stem), f.stem, ultimi, esatto=True)
+        for titolo, sulla_riga in titoli:
+            aggiungi(slug(titolo), f.stem, sulla_riga or ultimi)
+    return voci
+
+
+def voce_coda(coda, titolo: str) -> dict | None:
+    """La voce di coda di un thread, o None. Accetta anche un insieme di nomi slug (forma vecchia)."""
+    chiave = slug(titolo)
+    if isinstance(coda, dict):
+        return coda.get(chiave)
+    return {"file": chiave, "nodi": []} if coda and chiave in coda else None
 
 
 # ---------------------------------------------------------------- configurazione e gradino
@@ -641,11 +720,12 @@ def visto_valido(visto: str) -> tuple[list[str], list[str]]:
     return prs, shas
 
 
-def azione_risolvi(t: dict, nodi: list[dict], ms: list[dict], coda: set[str], con_piano: bool, cfg: dict) -> dict:
+def azione_risolvi(t: dict, nodi: list[dict], ms: list[dict], coda: dict[str, dict], con_piano: bool, cfg: dict) -> dict:
     prove, mancano = [], []
-    coda_ok = slug(t["title"]) in coda
+    voce_c = voce_coda(coda, t["title"])
+    coda_ok = voce_c is not None
     if coda_ok:
-        prove.append(f"file di coda {slug(t['title'])}.md")
+        prove.append(f"file di coda {voce_c['file']}.md")
     if not nodi:
         if not coda_ok:
             mancano.append("il file di coda (un thread senza nodo nel piano si chiude solo con quello)")
@@ -1173,10 +1253,14 @@ def sblocco(t: dict, nodi: list[dict], per_id_nodo: dict, messaggi: list[dict], 
     return None
 
 
+FONTE_CODA = "voce di coda del thread"
+
+
 def nodi_del_thread(t: dict, per_thread: dict, per_id_nodo: dict, messaggi: list[dict],
-                    prs: list[dict] | None, cfg: dict) -> tuple[list[dict], str | None]:
+                    prs: list[dict] | None, cfg: dict, coda: dict[str, dict] | None = None) -> tuple[list[dict], str | None]:
     """(nodi, fonte): dal campo Thread del piano; poi da una riga «Nodo: R-xxx» nei messaggi del thread; poi
-    dall'id di nodo nel titolo di una PR abbinata per suffisso di sessione."""
+    dall'id di nodo nel titolo di una PR abbinata per suffisso di sessione; infine dal nodo dichiarato nella voce
+    di coda del thread (solo id che il piano conosce)."""
     nodi = per_thread.get(slug(t["title"]), [])
     if nodi:
         return nodi, f"campo {cfg['campo_thread']} del piano"
@@ -1195,7 +1279,66 @@ def nodi_del_thread(t: dict, per_thread: dict, per_id_nodo: dict, messaggi: list
                 for nid in re.findall(r"\b" + cfg["id_nodo_regex"] + r"\b", str(p.get("title") or "")):
                     if nid in per_id_nodo:
                         return [per_id_nodo[nid]], f"titolo della PR #{p.get('number')}"
+    voce = voce_coda(coda, t["title"]) if coda else None
+    if voce:
+        dalla_coda = [per_id_nodo[n] for n in dict.fromkeys(voce["nodi"]) if n in per_id_nodo]
+        if dalla_coda:
+            return dalla_coda, FONTE_CODA
     return [], None
+
+
+PAROLE_VUOTE = frozenset("il lo la le gli un una uno i di del dello della dei degli delle da dal dalla dai dalle in nel "
+                         "nella nei nelle sul sulla per con su tra fra che chi come e ed o ma non si al alla alle agli "
+                         "ai a se".split())
+PROPOSTA_NUOVO = "proporre un nodo nuovo con una PR sul piano"
+
+
+def _parole(testo: str) -> set[str]:
+    """Le parole che contano di un titolo, ridotte ai primi sei caratteri (il singolare e il plurale si incontrano)."""
+    return {w[:6] for w in slug(testo).split("-") if len(w) > 2 and w not in PAROLE_VUOTE}
+
+
+def proponi_nodo(titolo: str, piano: list[dict], cfg: dict) -> dict:
+    """Il suggerimento per un thread senza nodo: il nodo del piano il cui titolo somiglia di più (coseno sulle
+    parole, 0..1), se supera `soglia_proposta_nodo`; altrimenti «proporre un nodo nuovo con una PR sul piano».
+    È un suggerimento: non scrive niente e non collega niente da solo."""
+    mie = _parole(titolo)
+    punteggi = []
+    for n in piano:
+        loro = _parole(n["titolo"])
+        comuni = len(mie & loro)
+        if comuni:
+            punteggi.append((comuni / (len(mie) * len(loro)) ** 0.5, n["stato"] != "x", n["id"], n["titolo"]))
+    punteggi.sort(key=lambda x: (-x[0], not x[1], x[2]))  # a pari punteggio, prima il nodo aperto
+    candidati = [{"nodo": i, "titolo": tit, "punteggio": round(sc, 2)} for sc, _, i, tit in punteggi[:3]]
+    soglia = float(cfg["soglia_proposta_nodo"])
+    if candidati and candidati[0]["punteggio"] >= soglia:
+        c = candidati[0]
+        return {"tipo": "nodo_esistente", "nodo": c["nodo"], "titolo_nodo": c["titolo"], "punteggio": c["punteggio"],
+                "testo": f"collegare il thread a {c['nodo']} (suggerimento: somiglianza {c['punteggio']}, da verificare) "
+                         f"con `Thread:` sul nodo", "candidati": candidati}
+    return {"tipo": "nodo_nuovo", "nodo": None, "titolo_nodo": None,
+            "punteggio": candidati[0]["punteggio"] if candidati else 0.0,
+            "testo": PROPOSTA_NUOVO, "candidati": candidati}
+
+
+def chiave_senza_nodo(t: dict) -> str:
+    """La chiave nel registro dei giri: `thread:ID`, mai il titolo."""
+    return "thread:" + re.sub(r"[^A-Za-z0-9_.-]", "-", str(t["id"]))[:80]
+
+
+def senza_nodo(a_thread: list[dict], piano: list[dict], prima: set[str] | None, ora: datetime, cfg: dict) -> list[dict]:
+    """I thread non risolti che, dopo tutte le fonti di nodo, restano senza: ognuno con la proposta. `prima` è
+    l'elenco del giro precedente (None se non c'è storia): `da_piu_giri` è vero per chi c'era già."""
+    righe = []
+    for t in a_thread:
+        if t.get("resolved") or t.get("_nodi"):
+            continue
+        k = chiave_senza_nodo(t)
+        righe.append({"id": t["id"], "title": t["title"], "state": t["state"], "eta_ore": _eta_ore(t, ora),
+                      "chiave": k, "proposta": proponi_nodo(t["title"], piano, cfg),
+                      "da_piu_giri": prima is not None and k in prima})
+    return righe
 
 
 def _eta_ore(t: dict, ora: datetime) -> float | None:
@@ -1233,7 +1376,7 @@ def azioni_fermi(a_thread: list[dict], azioni: list[dict], ora: datetime, cfg: d
     return nuove, fermi
 
 
-def calcola(a_thread: list[dict], sessioni: list[dict], piano: list[dict], ms: list[dict], coda: set[str],
+def calcola(a_thread: list[dict], sessioni: list[dict], piano: list[dict], ms: list[dict], coda: dict[str, dict],
             gradino: dict | None, urgenti: set[str], non_urgenti: set[str], cfg: dict, ora: datetime,
             con_piano: bool, prs: list[dict] | None = None, troncato: bool = False,
             git: dict[int, dict] | None = None, letture: dict[str, list[dict]] | None = None,
@@ -1276,9 +1419,12 @@ def calcola(a_thread: list[dict], sessioni: list[dict], piano: list[dict], ms: l
     da_limite: set = set()
     for t in a_thread:
         messaggi = letture.get(t["id"], [])
-        nodi, fonte_nodo = nodi_del_thread(t, per_thread, per_id_nodo, messaggi, prs_tutte, cfg)
+        nodi, fonte_nodo = nodi_del_thread(t, per_thread, per_id_nodo, messaggi, prs_tutte, cfg, coda)
         t["_nodi"], t["_fonte_nodo"] = nodi, fonte_nodo
-        prova_nodo = [f"nodo da {fonte_nodo}"] if fonte_nodo and not fonte_nodo.startswith("campo ") else []
+        if fonte_nodo == FONTE_CODA:
+            prova_nodo = [f"nodo {', '.join(n['id'] for n in nodi)} da {fonte_nodo}"]
+        else:
+            prova_nodo = [f"nodo da {fonte_nodo}"] if fonte_nodo and not fonte_nodo.startswith("campo ") else []
         fermo_min = _minuti(t["ultima_attivita"], ora)
         quieto = fermo_min is None or fermo_min > attesa
         if t["resolved"]:
@@ -1309,7 +1455,8 @@ def calcola(a_thread: list[dict], sessioni: list[dict], piano: list[dict], ms: l
                 azioni.append(_azione("manca", t, "letture date, ma non quella di questo thread", [],
                                       mancano=[MANCA_LETTURA]))
             else:
-                r = azione_risolvi(t, nodi, ms, coda, con_piano, cfg)
+                # il nodo che dice la voce di coda non cambia la prova: la voce c'è, ed è quella che chiude
+                r = azione_risolvi(t, [] if fonte_nodo == FONTE_CODA else nodi, ms, coda, con_piano, cfg)
                 sb = sblocco(t, nodi, per_id_nodo, messaggi, unite, ora) if r["tipo"] != "risolvi" else None
                 if sb and quieto:
                     azioni.append(_azione("sbloccato", t, "quello che aspettava è arrivato: riparte",
@@ -1503,19 +1650,27 @@ def leggi_giri(percorso: Path) -> tuple[list[dict], list[str]]:
     return righe, problemi
 
 
+def _ora_piena(testo) -> datetime:
+    """Come `_ora`, ma una data vuota o assente è un errore: nel registro non vale «adesso»."""
+    if not isinstance(testo, str) or not testo.strip():
+        raise ErroreInput(f"ora mancante o vuota nel registro dei giri: {testo!r}")
+    return _ora(testo)
+
+
 def valida_riga_giro(v) -> dict:
     """Una riga del registro: {tipo: giro, ora, trovate, pendenti} o {tipo: eseguite, giro, ora, chiavi}.
     Solo chiavi (tipo:#pr, tipo:id): niente titoli, testo o dati personali."""
     if not isinstance(v, dict) or v.get("tipo") not in ("giro", "eseguite"):
         raise ErroreInput("riga del registro dei giri senza tipo giro/eseguite")
-    _ora(str(v.get("ora")))
+    _ora_piena(v.get("ora"))
     campi = ("trovate", "pendenti") if v["tipo"] == "giro" else ("chiavi",)
     if v["tipo"] == "eseguite":
-        _ora(str(v.get("giro")))
-    ammessi = {"tipo", "ora", "giro", *campi}
+        _ora_piena(v.get("giro"))
+    facoltativi = ("senza_nodo",) if v["tipo"] == "giro" else ()  # R-140: thread:ID dei thread senza nodo
+    ammessi = {"tipo", "ora", "giro", *campi, *facoltativi}
     if set(v) - ammessi:
         raise ErroreInput(f"campi non ammessi nel registro dei giri: {sorted(set(v) - ammessi)}")
-    for c in campi:
+    for c in (*campi, *(f for f in facoltativi if f in v)):
         if not isinstance(v.get(c), list) or not all(isinstance(x, str) and RE_CHIAVE.match(x) for x in v[c]):
             raise ErroreInput(f"«{c}» deve essere una lista di chiavi tipo:#pr o tipo:id")
     return v
@@ -1526,10 +1681,16 @@ def stato_giri(righe: list[dict]) -> tuple[dict | None, set[str]]:
     giri = [r for r in righe if r["tipo"] == "giro"]
     if not giri:
         return None, set()
-    ultimo = max(giri, key=lambda r: _ora(r["ora"]))
+    ultimo = sorted(giri, key=lambda r: _ora(r["ora"]))[-1]  # a parità di ora, l'ultimo del file
     eseguite = {c for r in righe if r["tipo"] == "eseguite" and _ora(r["giro"]) == _ora(ultimo["ora"])
                 for c in r["chiavi"]}
     return ultimo, eseguite
+
+
+def senza_nodo_del_giro(righe: list[dict]) -> set[str] | None:
+    """I thread senza nodo dell'ultimo giro che li registrava, o None se nessun giro li registrava."""
+    con_elenco = sorted((r for r in righe if r["tipo"] == "giro" and "senza_nodo" in r), key=lambda r: _ora(r["ora"]))
+    return set(con_elenco[-1]["senza_nodo"]) if con_elenco else None
 
 
 def azioni_giri(righe: list[dict], ora: datetime, cfg: dict) -> tuple[list[dict], list[str]]:
@@ -1602,6 +1763,26 @@ def cmd_check_giri(giri: Path, ora: datetime, cfg: dict) -> int:
     return esito
 
 
+def cmd_check_nodi(giri: Path) -> int:
+    """Esce 1 se un thread non risolto è senza nodo in entrambi gli ultimi due giri (R-140): nessun thread resta
+    senza nodo per più di un giro. Esce 0 senza storia (meno di due giri con l'elenco) o se nessuno si ripete."""
+    righe, problemi = leggi_giri(giri)
+    for pr in problemi:
+        print(f"{giri}: {pr}")
+    giri_ok = sorted((r for r in righe if r["tipo"] == "giro" and "senza_nodo" in r),
+                     key=lambda r: _ora(r["ora"]))[-2:]  # gli ultimi due che hanno l'elenco; a parità di ora, l'ordine del file
+    if len(giri_ok) < 2:
+        print(f"{giri}: meno di due giri con l'elenco dei thread senza nodo: niente da confrontare")
+        return 1 if problemi else 0
+    ripetuti = sorted(set(giri_ok[0]["senza_nodo"]) & set(giri_ok[1]["senza_nodo"]))
+    if ripetuti:
+        print(f"{giri}: ERRORE, senza nodo da più di un giro (giri del {giri_ok[0]['ora']} e del {giri_ok[1]['ora']}): "
+              + ", ".join(ripetuti))
+        return 1
+    print(f"{giri}: nessun thread senza nodo da più di un giro ({len(giri_ok[1]['senza_nodo'])} senza nodo nell'ultimo)")
+    return 1 if problemi else 0
+
+
 def cmd_accetta_giri(testo: str, giri: Path) -> int:
     """Valida righe JSONL arrivate da fuori (repository_dispatch) e le scrive: rifiuta tutto alla prima riga storta."""
     righe = []
@@ -1661,6 +1842,16 @@ def stampa(esito: dict) -> None:
             print(f"  chiave: {az['chiave_giro']}")
         if az.get("messaggio"):
             print(f"  messaggio: {az['messaggio']}")
+    senza = esito.get("senza_nodo") or []
+    if senza:
+        print(f"Senza nodo ({len(senza)}): thread non risolti che nessuna fonte collega a un nodo del piano")
+        for r in senza:
+            p = r["proposta"]
+            print(f"  - {r['title']}  [{r['id']}, {r['state']}] -> {p['testo']}"
+                  + (f"  (candidato {p['candidati'][0]['nodo']}, {p['candidati'][0]['punteggio']})"
+                     if p["tipo"] == "nodo_nuovo" and p["candidati"] else ""))
+            if r["da_piu_giri"]:
+                print(f"    ERRORE: senza nodo da più di un giro ({r['chiave']}): collegalo o proponi il nodo")
     fermi = esito.get("fermi") or []
     if fermi:
         print(f"Thread fermi ({len(fermi)}): " + "; ".join(
@@ -1684,7 +1875,7 @@ def esegui(a) -> int:
     sessioni = leggi_sessioni([_leggi(f, "istantanea") for f in a.sessioni]) if a.sessioni else []
     piano = leggi_piano(_leggi(a.piano, "piano"), cfg) if a.piano else []
     ms = leggi_ms(_leggi(a.memoria_storica, "memoria storica"), cfg) if a.memoria_storica else []
-    coda = file_di_coda(a.coda)
+    coda = file_di_coda(a.coda, cfg)
     prs, troncato = leggi_prs(_leggi(a.prs, "elenco delle PR")) if a.prs else (None, False)
     git = leggi_git(_leggi(a.git, "rami delle PR")) if a.git else None
     if git is not None and prs is None:
@@ -1712,14 +1903,21 @@ def esegui(a) -> int:
         avvisi.extend(avvisi_giri)
     for az in azioni:
         az["chiave"] = az.get("chiave_giro") or chiave(az)
+    # R-140: senza piano non si sa chi ha un nodo; con il piano ogni thread non risolto senza nodo è elencato
+    righe_giri = leggi_giri(a.giri)[0] if a.giri else []
+    nodi_mancanti = (senza_nodo(thread, piano, senza_nodo_del_giro(righe_giri), ora, cfg)
+                     if a.piano is not None else [])
     if a.scrivi_giro:
         trovate = sorted({az["chiave"] for az in azioni if az["tipo"] not in NON_GESTI})
         pendenti = sorted({az["chiave_giro"] for az in azioni if az["tipo"] == "non_eseguita"})
-        scrivi_riga(a.giri, {"tipo": "giro", "ora": _iso(ora), "trovate": trovate, "pendenti": pendenti})
+        riga = {"tipo": "giro", "ora": _iso(ora), "trovate": trovate, "pendenti": pendenti}
+        if a.piano is not None:
+            riga["senza_nodo"] = sorted(r["chiave"] for r in nodi_mancanti)
+        scrivi_riga(a.giri, riga)
     if troncato:
         avvisi.append("list_prs è troncato: ci sono PR non viste, e per quelle nessun «via» è possibile")
     esito = {"ora": _iso(ora), "gradino": gradino, "avvio": avvio, "avvio_motivo": avvio_motivo,
-             "avvisi": avvisi, "azioni": azioni, "saltati": saltati, "fermi": fermi}
+             "avvisi": avvisi, "azioni": azioni, "saltati": saltati, "fermi": fermi, "senza_nodo": nodi_mancanti}
     if a.json:
         print(json.dumps(esito, indent=2, ensure_ascii=False, default=str))
     else:
@@ -1863,6 +2061,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--scrivi-giro", action="store_true", help="aggiunge questo giro a --giri")
     ap.add_argument("--eseguite", metavar="CHIAVE,...", help="segna eseguite azioni dell'ultimo giro di --giri")
     ap.add_argument("--check-giri", type=Path, metavar="FILE", help="esce 1 se il registro è fermo o ha pendenti")
+    ap.add_argument("--check-nodi", type=Path, metavar="FILE",
+                    help="esce 1 se un thread è senza nodo negli ultimi due giri di FILE (R-140)")
     ap.add_argument("--accetta-giri", metavar="JSONL", help="valida righe di giro arrivate da fuori e le scrive in --giri")
     ap.add_argument("--config", type=Path)
     ap.add_argument("--ora", help="istante ISO (default: adesso, UTC), per i test")
@@ -1875,6 +2075,8 @@ def main(argv: list[str] | None = None) -> int:
             return cmd_check_copia(a.check_copia)
         if a.check_giri:
             return cmd_check_giri(a.check_giri, _ora(a.ora), carica_config(a.config))
+        if a.check_nodi:
+            return cmd_check_nodi(a.check_nodi)
         if (a.eseguite or a.accetta_giri is not None or a.scrivi_giro) and not a.giri:
             raise ErroreInput("--eseguite, --accetta-giri e --scrivi-giro vogliono --giri FILE")
         if a.eseguite:

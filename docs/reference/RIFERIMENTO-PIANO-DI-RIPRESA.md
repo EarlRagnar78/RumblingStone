@@ -329,6 +329,7 @@ I sei limiti dell'automatismo approvati da Jfs il 2/12 (nodi R-109..R-114) e la 
 Altri limiti, dichiarati dal piano o trovati leggendo il codice:
 
 - `--thread` confronta titoli: un thread rinominato risulta non agganciato finché il campo non si aggiorna.
+- La sveglia del coordinatore (`sveglia_coordinatore.py`, R-140) cerca il nodo di ogni thread non risolto nel campo `Thread:`, nella riga «Nodo:», nel titolo della PR e, per ultima, nella voce di coda con il nome del thread o una riga «Origine:» che comincia con `thread «Titolo»`. Quelli che restano senza nodo vanno in `senza_nodo`, con il nodo più somigliante per parole (soglia 0,45) o «proporre un nodo nuovo»; la sveglia non scrive nel piano. `--check-nodi FILE_GIRI` esce 1 se lo stesso thread è senza nodo negli ultimi due giri che portano il campo, ed esce 0 finché i giri scritti sono meno di due. Sul giro delle 05:53 del 6/12 i thread senza nodo erano 16: 2 con un nodo suggerito (R-015, R-051) e 14 da proporre.
 - L'età di un punto parte da `Dal`: un punto toccato ieri e aperto da venti giorni risulta scaduto.
 - Le PR e i thread non sono confrontati: la riconciliazione legge git e `lavoro-in-corso.json`; le card e i thread vivono fuori dal repo.
 - Il registro è un solo file con scrittore unico (il coordinatore). Se la misura mensile mostrasse conflitti, il punto si riapre con una card; non è mai successo perché il sistema non ha ancora un mese di vita.

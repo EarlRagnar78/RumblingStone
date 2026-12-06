@@ -4110,3 +4110,17 @@ repo scritto con altre parole.
 - **Verifica:** prima, sul README del tag v1.1.0 messo in una radice finta, `--readme-fatti` dà 1 problema («dice 29 diagrammi, il disco ne ha 30», riga 83); dopo, su `main`, 0 (30 diagrammi, 18 skill). `--readme-adr` dava 168 contro 169 ADR appena scritta la 0176 e torna a 0 con il README corretto.
 - **Decisioni:** nessuno strumento nuovo (una norma, un rilevatore: il controllo sta in `validate_docs.py` accanto a `--readme-adr`); docs-as-code per ciò che si conta, lista di controllo di rilascio per il resto. R-080 resta aperto: il passo c'è, ma la misura prima/dopo di R-081 no.
 - **Questioni aperte:** il controllo non legge frasi né descrizioni (tabella delle cartelle, moduli autonomi, roadmap, blocco del piano): restano un passo umano nella guida. ADR-0176 è in stato proposta, attende il sì di Jfs. Numero MS e della riga di CHANGELOG da riverificare al merge se un'altra PR ha preso lo stesso.
+
+### MS-0353 · 2026-12-06 · R-140, passo (b): i criteri dei nodi che non li avevano
+
+- **Data:** 2026-12-06
+- **PR:** #700
+- **ADR:** ADR-0161
+- **Nodo:** R-140
+- **Temi:** r-140 criteri stato-compito percentuale nodi-senza-criteri r-148 r-054 r-155 r-157 r-158 r-171 sveglia thread-fermi
+- **Origine:** il coordinatore, 6/12 05:42, con le parole di Jfs del 5/12 19:00 e del 6/12 05:39: ogni thread va collegato a un nodo, e ogni nodo senza «Criteri:» li riceve dal thread che lo tiene o, se nessuno lo tiene, da chi tiene R-140. Il coordinatore alle 05:45: i criteri di R-147 sono già nella #696; quelli di R-148 li scrive questo passo, dal piano e dalla #601.
+- **Testo:** sotto dieci nodi entra il blocco «Criteri:», con un comando per riga che `stato_compito.py --esegui` lancia. Le caselle segnate sono quelle il cui comando passa oggi su main; le vuote dicono che cosa manca. R-148: chiusura di R-054, Corona allo stadio 3, Aegis Fang allo stadio 1 e 14° livello scritti in DEF-4, volumi validi. La #601 non tocca DEF-4, quindi non è fra i criteri di R-148.
+- **Verifica:** `python3 scripts/stato_compito.py calcola R-nnn --esegui` sugli undici nodi: R-036, R-049, R-050, R-156, R-157 al 100%; R-151 al 75%, perché `memoria_coda.py` controlla tutta la cartella e cade su un altro file; R-155, R-158, R-171 al 67%; R-148 al 20%; R-054 allo 0%. `piano_ripresa.py --diff-nodo` contro main: «la PR tocca solo R-140», perché i blocchi dei criteri non entrano nel contenuto confrontato.
+- **Decisioni:** la casella di R-050 è segnata perché la #519 è chiusa (senza merge) dal 3/12, ma lo stato `[!]` del nodo resta: lo cambia il thread che lo tiene o il Visto al merge. I criteri «promosso a stable» di R-158 e R-171 leggono la riga del nodo, non il testo dei criteri, che li avrebbe fatti passare da soli (trovato alla prima prova).
+- **Questioni aperte:** R-054 si misura su una voce di coda in `/mnt/project-files/memoria-storica-coda/`, che in CI non c'è: lì il criterio resta vuoto finché qualcuno non lo segna a mano. R-157 non ha un criterio sulla misura dei giorni saltati, perché `piano_corse.py --misura` esce 0 anche quando ne trova. R-151 aspetta la risposta del suo thread.
+

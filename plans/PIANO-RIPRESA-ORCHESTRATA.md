@@ -276,6 +276,10 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Misura: `python3 -m pytest scripts/tests/test_gpu_orchestra.py -q` passa (43 test, senza rete, con adattatori finti). Provato il 3/12 sera: `lancia`, `stato`, `scarica` su Kaggle con un kernel minimo, esito completo. Non provato: ZeroGPU è una bozza; nel riquadro dello stato il tempo GPU è la stima, non la misura; il controllo settimanale è nel job del lunedì (#627) ma non è mai girato su un runner. Il nome «R-050b» non è parsabile dal registro, da qui il numero.
   - Primo seguito (2026-12-05, richiesta di Jfs delle 06:13): `scripts/kaggle_attesa.py` decide ogni quanto guardare un kernel Kaggle dai tempi veri. Registro condiviso `/mnt/project-files/consumi/kaggle-attesa.jsonl` (lanci, stati, esecuzioni esatte), tempo in coda e durata per percentili, intervallo pari al 30% della fine stimata (coda che resta più durata mediana), fra 2 e 60 minuti, jitter ±10%; con meno di 3 campioni resta il controllo fisso di 20 minuti; `attendi` guarda da solo fino alla fine o fino al limite di ore, e con la quota esaurita si ferma e riferisce (ADR-0167, sezione del seguito).
   - Misura del primo seguito: `python3 -m pytest -q scripts/tests/test_kaggle_attesa.py` passa (30 test, senza rete, con `kaggle` e orologio finti). `simula --sintetico 200` (corse SINTETICHE: coda lognormale con mediana 90 minuti, durata 5-130, ciascuna provata con le altre 199): controlli 8,5 contro 9,8 del fisso a 20 minuti, ritardo medio sulla fine 6,3 contro 10,2 minuti, ritardo p95 15,9 contro 18,9; il fisso a 60 minuti fa 3,6 controlli ma scopre la fine con 30,3 minuti di ritardo. Limiti: dati veri solo 5 durate (da 4 a 130 minuti, mediana 15,8) e nessun tempo in coda: l'API di Kaggle non lo dà e nessun file lo registrava. Il registro parte il 5/12 dal kernel F3K4 v2 (lanciato alle 06:10Z); la prima coda vera entra quando parte. Il confronto sui dati veri si rifà con `simula --corse` quando ci sono almeno 10 corse con la coda misurata; fino ad allora il numero sopra dice che l'algoritmo non perde contro il fisso su una coda lunga ipotizzata, non che Kaggle si comporti così.
+  - Criteri:
+    - [x] l'orchestratore passa i suoi test · `python3 -m pytest -q scripts/tests/test_gpu_orchestra.py`
+    - [x] l'attesa adattiva di Kaggle passa i suoi test · `python3 -m pytest -q scripts/tests/test_kaggle_attesa.py`
+    - [ ] l'adattatore ZeroGPU non è più una bozza · `! grep -q "bozza Gradio non provata" scripts/gpu_orchestra.py`
 
 - [x] **R-150** Il drago rosso dell'altare si chiama Abithriax, non Arbitrax
   - Padre: F · Resp: `custode-canone`, `regolista` con `autore-documenti` · Dip: — · Dal: 2026-12-03 · Fonte: Jfs 3/12, card «Abithriax ovunque, Arbitrax alias» · Budget: 20 · Thread: Correggere il nome del drago dell'altare · Visto: #591 · f9dcb8d0 · 2026-12-03 · thread piano
@@ -378,6 +382,9 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
   - Resp: coordinatore con `piattaforma`; il tag è di Jfs · Dip: R-031 · Dal: 2026-11-27 · Fonte: memoria, `docs/how-to/RILASCIO.md`
   - Chiusura: la PR di rilascio è unita con una rottura della superficie pubblica dichiarata o esclusa (se c'è, la 1.1.0 diventa 2.0.0), e la card ha avuto risposta.
   - Misura: `git tag --list "v1.1.0"` stampa il tag.
+  - Criteri:
+    - [x] il tag v1.1.0 è su origin · `git ls-remote --tags origin refs/tags/v1.1.0 | grep -q .`
+    - [x] la release v1.1.0 è pubblicata su GitHub · `test "$(gh api repos/gsamuele78/RumblingStone/releases/tags/v1.1.0 --jq .tag_name)" = v1.1.0`
 
 ## 7. Ondata E · ARC-08 e gioco
 
@@ -440,6 +447,8 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
   - Resp: Jfs · Dip: — · Dal: 2026-11-21 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGVsoLXcfqM6q7aPXoRUoNdA · Fonte: memoria, drappo-flux-d2; `/mnt/project-files/drappo-flux-kaggle-2026-11-21/`
   - Chiusura: Jfs sceglie A o B su card e D2 è chiusa in `PIANO-RIPRESA-PR-ABBANDONATE.md`.
   - Misura: `python3 scripts/decisioni_dm.py --check` mostra zero decisioni aperte (oggi una, D2).
+  - Criteri:
+    - [x] nessuna decisione del DM aperta · `python3 scripts/decisioni_dm.py --check`
 
 - [ ] **R-147** Il volume dell'arco 07 copre dal portale della sala della Corona al Piano del Fuoco con DEF scritti e allineati al giocato
   - Padre: E · Ramo: campagna · Resp: thread dell'arco (file: `ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md`, `ARC07-VOLUME-ARCO.manifest.json`) con `sincronizzatore-giocato`, `custode-canone`, `autore-prosa-gioco`, `regolista`, `lettore-a-freddo`, `impaginatore`, `autore-documenti` · Dip: — · Dal: 2026-12-03 · Fonte: Jfs 3/12 07:57 · Budget: 120
@@ -457,6 +466,12 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
   - Padre: E · Ramo: campagna · Resp: thread dell'arco (file: `ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md`, `ARC07-VOLUME-ARCO.manifest.json`) con `custode-canone`, `regolista` · Dip: R-054 · Dal: 2026-12-03 · Fonte: Jfs 3/12 07:57, state.md del ramo di gruppo · Budget: 40
   - Chiusura: DEF-4 e il volume dicono ciò che il ramo di gruppo ha giocato (Rituale 4 giocato, Rubino speso, Corona stadio 3, Aegis Fang stadio 1, P5 ancora in corso), con le deroghe di R-054 dichiarate.
   - Misura: `python3 scripts/sincronia_giocato.py` controlla solo la sincronia del ramo di gruppo, non DEF-4: la discordanza su `ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md` e sul volume la dice `custode-canone` con `python3 scripts/coerenza_campagna.py fatti` sul file, contro `campaign/state.md` del ramo di gruppo; oggi non misurato.
+  - Criteri:
+    - [ ] R-054 è chiuso nel piano · `grep -q '^- \[x\] \*\*R-054\*\*' plans/PIANO-RIPRESA-ORCHESTRATA.md`
+    - [ ] DEF-4 dice la Corona allo stadio 3 · `grep -qiE 'corona.{0,80}stadio 3' "07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md"`
+    - [ ] DEF-4 dice l'Aegis Fang allo stadio 1 · `grep -qiE 'aegis fang.{0,80}stadio 1' "07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md"`
+    - [ ] DEF-4 dice il 14° livello del gruppo · `grep -qE '14° livello' "07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md"`
+    - [x] i volumi passano il validatore · `python3 scripts/validate_booklets.py`
 
 ## 8. Ondata F · Casi in sospeso e disciplina
 
@@ -465,6 +480,8 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
   - Resp: Jfs per il cieco, poi `art-director` · Dip: — · Dal: 2026-11-27 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGH36hfVn98AvKd1r4yMiFms · Fonte: audit 30/11 §1
   - Chiusura: il cieco è fatto, la PR è riallineata a main e unita o chiusa.
   - Misura: `gh api repos/gsamuele78/RumblingStone/pulls/519 --jq .state` risponde closed.
+  - Criteri:
+    - [x] la #519 è chiusa, unita o no · `test "$(gh api repos/gsamuele78/RumblingStone/pulls/519 --jq .state)" = closed`
 
 - [!] **R-051** #424 (ADR-0135, trascrizione locale della serata): decidere se unire
   - Padre: F
@@ -489,6 +506,8 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
   - Resp: Jfs · Dip: — · Dal: 2026-11-29 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGCnUAKcWNw5U7ViX3VjvTyR · Fonte: memoria, stato-aperto
   - Chiusura: Jfs rilegge e dice sì o corregge, con la data in una voce di coda.
   - Misura: non verificabile: lo dice la memoria, non ho letto le schede.
+  - Criteri:
+    - [ ] una voce di coda con la riga «Nodo: R-054» registra il sì o la correzione di Jfs · `grep -rqsE "Nodo:\**\s*R-054" /mnt/project-files/memoria-storica-coda/`
 
 - [!] **R-055** Rilievi di stile sui box X e XIII nel corpo della #508, senza card
   - Padre: F
@@ -991,6 +1010,11 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: B · Canale: unstable · Resp: `sincronizzatore-giocato`, `custode-canone`, `regolista`, `autore-prosa-gioco`, `lettore-a-freddo`, `autore-documenti` · Dip: — · Dal: 2026-12-03 · Fonte: Jfs 3/12 (08:27, 08:35, 08:37 e le quattro card) · Budget: 60 · Thread: Ricalcolare la cronologia fino all'assedio di Rethmar
   - Chiusura: (1) l'arrivo a Rethmar è al Day 42 e la Fase 1 al Day 43, con l'assedio in tre giorni locali, in tutti i file dell'arco 09 e in `campaign/state.yaml` (finestra PG 20-42), `state.md` rigenerato, Armate-CALCOLI, Armate-COMPOSIZIONE e P3-ARMATE-SYNC; (2) Torneo Day 30-32, Palio Day 34-38 col gruppo unito, rinforzi pieni se si parte entro il Day 38; (3) cinque filoni più una missione breve prima dell'assedio; (4) la Cisterna si gioca come fronte del Giorno d'assedio 2, con Hella viva; (5) l'orda ha +190 di loxo e centauri, con la rivolta ancora possibile; (6) le incoerenze elencate in ADR-0164 sono risolte o dichiarate. Questa PR fa i punti 1 (file senza #591), 2 e i rimandi; il resto segue dopo il merge della #591.
   - Misura: `python3 scripts/validate_docs.py` e `python3 scripts/piano_ripresa.py --check` escono 0; `grep -rn "Day 40+\|40+1\|40+2" campaign 00_* 09_*` non trova più la vecchia cronologia nei file toccati.
+  - Criteri:
+    - [x] L'assedio di Rethmar comincia al Day 43 nelle armate · `git grep -c "Day 43" -- "00_Red Hand Of Doom/Armate-CALCOLI-ESERCITI-DINAMICI.md"`
+    - [x] Gli scenari di CALCOLI §6 ricalcolati sono nel QUICKSTART dell'arco 09 · `git grep -nE "7\.990|3\.220" -- campaign/DM-QUICKSTART-ARC09.md`
+    - [x] La voce di memoria storica delle cifre delle armate c'è · `git grep -n "^### MS-0297" -- plans/MEMORIA-STORICA.md`
+    - [ ] La coda del thread è valida · `python3 scripts/memoria_coda.py /mnt/project-files/memoria-storica-coda --thread "Ricalcolare la cronologia fino all'assedio di Rethmar"`
 
 - [ ] **R-154** `--stato` allineato a `--ordine`, con i pronti già su main esclusi
   - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: R-127 · Dal: 2026-12-03 · Fonte: prova a freddo R-127 (coordinatore nuovo, lacune 2 e 3), coordinatore 3/12 12:58 · Budget: 20
@@ -1009,11 +1033,19 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: #633 bloccata dal controllo per R-020, R-059, R-119 e R-144 arrivati da main; scelta di Jfs su card («Sì, eccezione per i riallinei»), via del coordinatore 5/12 05:55 · Budget: 15
   - Chiusura: `piano_ripresa.py --diff-nodo` accetta `--main FILE` e non segnala i nodi uguali alla loro copia su main, né quelli assenti sia dalla testa sia da main; `piano.yml` lo passa solo quando la base è un ramo `campaign-group-*`; ADR-0169 spiega il perché. Verso main il controllo non cambia.
   - Misura: `python3 -m pytest scripts/tests/test_piano_ripresa.py -q` passa, compreso `test_diff_nodo_con_main_ignora_i_nodi_arrivati_da_main`; dopo il merge su main, la #633 passa il job «Registro, README e nodo della PR».
+  - Criteri:
+    - [x] il test dei nodi arrivati da main passa · `python3 -m pytest -q scripts/tests/test_piano_ripresa.py -k test_diff_nodo_con_main_ignora_i_nodi_arrivati_da_main`
+    - [x] piano.yml passa --main solo verso i rami di gruppo · `grep -q 'campaign-group-' .github/workflows/piano.yml && grep -q -- '--main' .github/workflows/piano.yml`
+    - [x] ADR-0169 è su main · `ls plans/adr/ADR-0169-*.md`
+    - [x] la #633 è unita · `test "$(gh api repos/gsamuele78/RumblingStone/pulls/633 --jq .merged)" = true`
 
 - [ ] **R-157** Le corse programmate di `piano.yml` e `sincronia-giocato.yml` non cadono al minuto 0
   - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: domanda di Jfs del 5/12 sulla issue «Stato del piano» (#584); la promozione del cron `0 5 * * *` del 5/12 non è partita, quella del 4/12 è partita alle 05:43; via del coordinatore 5/12 07:19; richiesta di Jfs del 5/12 07:23 (più tentativi, controlli, misura) · Budget: 8
   - Chiusura: `piano.yml` ha quattro cron fuori dal minuto 0 (`17 5`, `43 6`, `11 8`, `29 10`, ogni giorno) e un job `turno` che, dopo un ritardo casuale fino a 5 minuti, con `scripts/piano_corse.py --turno` fa passare `lunedi` e `promozioni` solo se oggi non hanno ancora una corsa riuscita su main; le condizioni sulla stringa del cron spariscono; la promozione stampa nella issue «Stato del piano» le corse attese, riuscite e saltate dei 7 giorni prima (`--misura`); `sincronia-giocato.yml` passa da `30 6 * * 1` a `23 6 * * 1`; `workflow_dispatch` resta per rilanciare a mano; il riferimento del piano dice orari, turno e limiti.
   - Misura: `python3 -m pytest scripts/tests/test_piano_corse.py -q` passa; dopo il merge, `python3 scripts/piano_corse.py --misura --giorni 7` dà zero giorni saltati per la promozione a partire dal primo giorno intero dopo il merge.
+  - Criteri:
+    - [x] il turno delle corse passa i suoi test · `python3 -m pytest -q scripts/tests/test_piano_corse.py`
+    - [x] nessun cron dei due workflow cade al minuto 0 · `! grep -qE 'cron: *.0 ' .github/workflows/piano.yml .github/workflows/sincronia-giocato.yml`
 - [ ] **R-160** Ogni thread aperto dice la percentuale del suo compito, calcolata dai criteri del nodo, e la regola non si aggira
   - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: regola di Jfs del 5/12 08:29 (percentuale, cosa resta, cosa è in lavorazione, prima di ogni sospensione e a fine sottocompito) e 08:31 (controlli, automatismi e hook perché non si aggiri); disegno del coordinatore del 5/12 · Budget: 13
   - Criteri:
@@ -1034,10 +1066,18 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: I · Canale: testing · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: Jfs 5/12 07:58 (in testa cosa fa la PR, cosa risolve o migliora e in quale parte del progetto lavora, secondo lo standard della community) e 08:04 («non solo segnalate ma anche corrette»); via del coordinatore 5/12 · Budget: 20
   - Chiusura: `.github/pull_request_template.md` apre con cinque sezioni (Cosa fa, Perché, Parte del progetto, Come si verifica, Rischi e limiti) e mette sotto le righe tecniche (Nodo, Chiude, MS), sul modello del template di GitHub e delle «CL descriptions» di Google; `piano_ripresa.py --sezioni-in FILE` dice quali sezioni mancano, `--bozza-corpo [BASE]` scrive la bozza dal diff, e il `--hook` di Claude Code ferma `gh pr create`, `gh pr edit` e `gh api …/pulls` quando il corpo è incompleto, così la correzione avviene nella catena di chi apre la PR e non con un bot; `piano.yml` controlla il corpo nel job `controlli` in canale testing (`continue-on-error`, salta i bot); riferimento del piano, registro delle norme, agente `autore-documenti`, README e guida del coordinatore lo dicono.
   - Misura: `python3 -m pytest scripts/tests/test_piano_ripresa.py -q` passa; corpi corretti sul totale delle PR umane aperte dopo il merge, contro la partenza di 0 su 34 (le ultime 34 PR umane, lette con `--sezioni-in`); si promuove a stable quando le PR aperte dopo il merge passano tutte il controllo per una settimana.
+  - Criteri:
+    - [x] il template apre con le cinque sezioni · `test "$(grep -c "^## " .github/pull_request_template.md)" -ge 5`
+    - [x] i test delle sezioni del corpo passano · `python3 -m pytest -q scripts/tests/test_piano_ripresa.py -k sezioni`
+    - [ ] il controllo del corpo è promosso a stable · `grep -A1 -E '^- \[.\] \*\*R-158\*\*' plans/PIANO-RIPRESA-ORCHESTRATA.md | grep -q 'Canale: stable'`
 - [ ] **R-171** Il cancello degli agenti legge la riga «Nodo:» anche nei messaggi arrivati a thread avviato
   - Padre: I · Canale: testing · Resp: `sviluppatore` · Dip: — · Dal: 2026-12-05 · Fonte: difetto bloccante segnalato dal thread di R-169 tramite il coordinatore, 5/12 12:11: un thread che riceve «Nodo:» da un relay dopo l'avvio non può più fare push, e la deroga la nega il classificatore · Budget: 3
   - Chiusura: `instradamento_agenti._testo_del_prompt` legge anche le righe `type: "attachment"` di tipo `queued_command` (il relay del coordinatore o il messaggio della persona arrivato mentre il thread lavora, che la trascrizione scrive come allegato con il testo in `prompt`), con lo stesso filtro per sottoagenti e `tool_result`; vale per «Nodo:» e per «Catena:»; il riferimento del piano lo dice.
   - Misura: `python3 -m pytest scripts/tests/test_instradamento_agenti.py -q` passa, e i due test nuovi sul relay accodato falliscono sul codice di prima; nessun thread fermato dal cancello con la riga «Nodo:» arrivata dopo l'avvio.
+  - Criteri:
+    - [x] il cancello degli agenti passa i suoi test · `python3 -m pytest -q scripts/tests/test_instradamento_agenti.py`
+    - [x] il cancello legge i messaggi accodati · `grep -q queued_command scripts/instradamento_agenti.py`
+    - [ ] il cancello è promosso a stable · `grep -A1 -E '^- \[.\] \*\*R-171\*\*' plans/PIANO-RIPRESA-ORCHESTRATA.md | grep -q 'Canale: stable'`
 - [ ] **R-159** Il set d'oro dell'instradamento degli agenti cresce ogni settimana coi casi confermati da Jfs
   - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: ADR-0154; scelte di Jfs del 5/12 sui casi della W49; coordinatore 5/12 · Budget: 20 · Chiude: no (lavoro ricorrente, una PR a settimana)
   - Chiusura: ogni lunedì `raccogli_casi_agenti.py applica` porta nel set `plans/instradamento/agenti-oro.json` i casi confermati su card, rimette il tetto con l'hook invariato e aggiorna `test_oro_del_repo_numeri_di_oggi`, CHANGELOG e voce MS. La PR dichiara la misura prima e dopo e che cambia il set, non l'hook.

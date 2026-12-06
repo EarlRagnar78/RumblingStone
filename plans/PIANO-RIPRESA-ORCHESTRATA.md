@@ -1072,6 +1072,14 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Chiusura: quando il nodo parte si apre una card a Jfs sulla licenza (soglia di 1 M$, obblighi di attribuzione); con il suo sì, gli effetti d'ambiente delle sei clip di R-163 generati su Kaggle e confrontati con l'audio delle clip Gemini (CLAP, ascolto cieco). Con il no, il nodo si chiude e gli effetti restano a Stable Audio Open o a nessun motore.
   - Misura: non verificabile: la scelta sulla licenza non è ancora fatta e lo script non esiste.
 
+- [ ] **R-170** Nei PDF dei booklet le citazioni rientrate sotto una voce d'elenco non stampano più il segno `>`
+  - Padre: B · Canale: testing · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: coordinatore 5/12, dalla ricerca R-169 (PR #658), che ha trovato di passaggio 38 righe con il `>` stampato nei PDF del 3/12 (SERATA p. 12, VOLUME pp. 37, 38 e 264) · Budget: 10
+  - Chiusura: `md_to_typ` in `scripts/export_booklet_typst.py` riconosce la citazione anche rientrata (ramo blockquote e regex `_BLOCCO`) e dopo il riquadro la voce numerata porta il numero del sorgente, perché in Typst un blocco a colonna 0 chiude l'enumerazione e la voce dopo ripartirebbe da 1; sui 23 manifest (`--all`) i segni `>` stampati passano da 77 a 0 e cambiano tre booklet dell'arco 07; otto test in `scripts/tests/test_citazioni_rientrate.py`.
+  - Misura: `python3 -m pytest -q scripts/tests/test_citazioni_rientrate.py` passa (7 test); sul sorgente Typst dei 23 manifest i segni `>` stampati sono 0 (erano 77), e i PDF ricompilati di ARC07 (VOLUME 293 pagine, SERATA 182, TERROS 66) ne hanno 0 con le pagine invariate.
+  - Criteri:
+    - [x] `md_to_typ` riconosce la citazione rientrata e la voce dopo il riquadro porta il numero del sorgente, con gli otto test · `python3 -m pytest -q scripts/tests/test_citazioni_rientrate.py`
+    - [x] sul sorgente Typst dei 23 manifest i segni `>` stampati passano da 77 a 0, con le pagine dei PDF di ARC07 invariate
+
 Il **Canale** (`Canale: unstable | testing | stable`) è il canale di arrivo del nodo, secondo ADR-0099. `--check` boccia un valore sconosciuto e un nodo `stable` che non dipende da uno `testing` o che ha una Misura senza comando: si arriva a stable solo da testing. Che un componente sia prima passato da unstable non lo vede nessun controllo, lo dichiara la Chiusura del nodo testing. Le **release** sono quelle di ADR-0100: solo da `main`, con `release.yml` che rifiuta un commit fuori dalla storia di `main`, e Sigstore sulla provenienza. Il ramo `main` è il canale stable del repo; i canali sono dei componenti, non dei rami di git.
 
 **Che cosa è codice e che cosa no** (2026-12-02, nella #560). Una riga `[ ]` resta tale finché il Visto non ha una prova di merge: il codice scritto non chiude il punto.

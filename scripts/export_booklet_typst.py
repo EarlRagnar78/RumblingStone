@@ -443,7 +443,7 @@ def _celle(riga: str) -> list[str]:
     return [c.strip() for c in riga.strip().strip("|").split("|")]
 
 
-_BLOCCO = re.compile(r"^(#{1,4}\s|>|---+\s*$|\s*[-*]\s+|\s*\d+\.\s+|\s*\||```|!\[|§§HB-|<!--)")
+_BLOCCO = re.compile(r"^(#{1,4}\s|\s*>|---+\s*$|\s*[-*]\s+|\s*\d+\.\s+|\s*\||```|!\[|§§HB-|<!--)")
 
 
 _IMG = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)")
@@ -700,10 +700,13 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
             out.append(")")
             continue
 
-        if ln.startswith(">"):                         # read-aloud o nota di regia
+        # Read-aloud o nota di regia. Anche rientrata: sotto una voce d'elenco
+        # la citazione sta a due o tre spazi, e riconoscerla solo a inizio riga
+        # stampava i `>` in mezzo alla frase (R-170, 38 nei PDF dell'arco 07).
+        if ln.lstrip().startswith(">"):
             blocco, aloud = [], False
-            while i < len(righe) and righe[i].startswith(">"):
-                t = righe[i].lstrip(">").strip()
+            while i < len(righe) and righe[i].lstrip().startswith(">"):
+                t = righe[i].lstrip().lstrip(">").strip()
                 if t.startswith("*") and not t.startswith("**"):
                     aloud = True
                 blocco.append(t)
@@ -755,6 +758,14 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
             while i + 1 < len(righe) and righe[i + 1].strip() and not _BLOCCO.match(righe[i + 1]):
                 i += 1
                 voce.append(righe[i].strip())
+            if segno == "+":
+                # Ogni blocco che non è una voce (un riquadro, un paragrafo)
+                # chiude l'elenco numerato di Typst, e la voce dopo ripartirebbe
+                # da 1: allora porta il numero del sorgente (R-170, ERRATA-ARC08).
+                prima = next((r for r in reversed(out) if r.strip()), "")
+                numero = re.match(r"^\s*(\d+)\.", ln).group(1)
+                if int(numero) > 1 and not re.match(r"^(?:\+|\d+\.) ", prima):
+                    segno = numero + "."
             out.append(f"{segno} " + inline(" ".join(voce)))
         elif ln.strip() == "":
             out.append("")

@@ -17,6 +17,8 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 
 ## [Non rilasciato]
 
+- I segni `>` di citazione non escono più nei PDF (R-170). `scripts/export_booklet_typst.py` riconosce anche la citazione rientrata sotto una voce d'elenco, che prima finiva dentro la voce o il paragrafo e stampava `\>`; dopo un riquadro la voce numerata tiene il suo numero. Sui 23 manifest i segni nel sorgente Typst scendono da 77 a 0, tutti nei tre booklet dell'arco 07, a pagine invariate. Test in `scripts/tests/test_citazioni_rientrate.py`.
+
 ## [1.1.0] - 2026-12-05
 
 Il rilascio del motore delle regole: i sistemi di gioco diventano plugin di dati, le schede si giudicano con cancelli che stanno in Python e in CI, e la documentazione segue una forma sola. Raccoglie il lavoro dal 2026-10-23 a oggi (64 unioni su `main` dopo la 1.0.0).

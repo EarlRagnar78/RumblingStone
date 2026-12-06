@@ -445,6 +445,13 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
   - Padre: E · Ramo: campagna · Resp: thread dell'arco (file: `ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md`, `ARC07-VOLUME-ARCO.manifest.json`) con `sincronizzatore-giocato`, `custode-canone`, `autore-prosa-gioco`, `regolista`, `lettore-a-freddo`, `impaginatore`, `autore-documenti` · Dip: — · Dal: 2026-12-03 · Fonte: Jfs 3/12 07:57 · Budget: 120
   - Chiusura: ogni tappa dal salto nel portale (sala, affreschi, colonne; Piano del Fuoco; Piano della Terra; forgiatura della gemma col rito; viaggio spirituale di Hella e Doni; resurrezione; salto a −1000) ha un DEF o un testo già DEF nel volume d'arco, aggiornato al giocato sul ramo di gruppo; Jfs rilegge Fuoco e Terra.
   - Misura: `python3 scripts/dm.py volume "07_il Portale Della Forgia Eterna/homebrew/volume-arco/ARC07-VOLUME-ARCO.manifest.json" --solo manifest` elenca i capitoli di ogni tappa; oggi mancano portale e sala (P1/P2) e Piano del Fuoco (P3), fermi ai file `PortaleForgia-P*` non consolidati (`ARC07-00-INDICE.md`).
+  - Criteri:
+    - [ ] il manifest del volume d'arco elenca DEF-0A e DEF-0B · `grep -q "ARC07-DEF-0A" "07_il Portale Della Forgia Eterna/homebrew/volume-arco/ARC07-VOLUME-ARCO.manifest.json" && grep -q "ARC07-DEF-0B" "07_il Portale Della Forgia Eterna/homebrew/volume-arco/ARC07-VOLUME-ARCO.manifest.json"`
+    - [ ] DEF-0A non ha INFERRED aperte · `test -f "07_il Portale Della Forgia Eterna/ARC07-DEF-0A-PORTALE-E-SALA.md" && ! grep -q "\[INFERRED" "07_il Portale Della Forgia Eterna/ARC07-DEF-0A-PORTALE-E-SALA.md"`
+    - [ ] DEF-0B non ha INFERRED aperte · `test -f "07_il Portale Della Forgia Eterna/ARC07-DEF-0B-PIANO-FUOCO.md" && ! grep -q "\[INFERRED" "07_il Portale Della Forgia Eterna/ARC07-DEF-0B-PIANO-FUOCO.md"`
+    - [ ] DEF-0A e DEF-0B sono fra i bersagli di `misura_craft.py` · `grep -q "ARC07-DEF-0A" scripts/misura_craft.py && grep -q "ARC07-DEF-0B" scripts/misura_craft.py`
+    - [ ] DEF-0A e DEF-0B hanno la lettura a freddo registrata · `grep -q "ARC07-DEF-0A" plans/letture-a-freddo.json && grep -q "ARC07-DEF-0B" plans/letture-a-freddo.json`
+    - [ ] il debito INFERRED del repo non sale · `python3 scripts/inventory_inferred.py --check`
 
 - [ ] **R-148** Allineamento di ARC07-DEF-4 al giocato (Rituale 4, Corona allo stadio 3, 14° livello)
   - Padre: E · Ramo: campagna · Resp: thread dell'arco (file: `ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md`, `ARC07-VOLUME-ARCO.manifest.json`) con `custode-canone`, `regolista` · Dip: R-054 · Dal: 2026-12-03 · Fonte: Jfs 3/12 07:57, state.md del ramo di gruppo · Budget: 40

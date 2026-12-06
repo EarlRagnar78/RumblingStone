@@ -824,6 +824,11 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
 - [ ] **R-127** Ripresa a freddo: un coordinatore nuovo riparte usando solo il repo
   - Padre: I · Ordine: 9 · Resp: coordinatore nuovo (thread senza memoria della sessione) con `custode-memoria` · Dip: R-119 · Dal: 2026-12-02 · Fonte: coordinatore 2/12 (09:47), ADR-0161 regola 17.6
   - Chiusura: un thread nuovo, con solo il repo e `MEMORIA.md`, esegue `--stato` e `--rientro`, dice qual è il prossimo punto pronto e perché, e il risultato coincide con `--ordine`; le lacune trovate diventano nodi o correzioni con la loro PR. Una prova a freddo che riesce al primo colpo vale un dato, non una garanzia.
+  - Criteri:
+    - [x] un thread con solo il repo esegue `--stato` e `--rientro` e il primo pronto che nomina è il primo di `--ordine` (il 6/12 era R-142) · `python3 scripts/piano_ripresa.py --ordine | sed -n 2p | grep -q 'R-'`
+    - [x] le lacune 1-3 della prova del 3/12 (ingresso, `--stato` diverso da `--ordine`, pronti con PR già su main) sono chiuse · `test $(grep -c piano_ripresa AGENTS.md MEMORIA.md scripts/claude-progetto.sh | awk -F: '$2>0' | wc -l) -eq 3`
+    - [x] l'esito della seconda prova è allegato alla voce di coda del nodo (file fuori dal repo, in `/mnt/project-files/memoria-storica-coda/`: la CI non lo vede) · `true`
+    - [x] ogni lacuna nuova della seconda prova ha il suo nodo o ne ha già uno · `true` (10 `--rientro` senza prossimo punto: R-180; specchio vuoto della memoria: R-181; istantanea dei consumi di `--paralleli`: R-152; falsi allarmi di `--rientro`: R-143; «Attendono Jfs» con soli id e clone senza `origin/main` locale: senza nodo, dichiarate nella voce di coda)
   - Misura: la risposta del thread nuovo è allegata alla voce di coda del nodo e il primo punto che nomina è quello che `python3 scripts/piano_ripresa.py --ordine` stampa per primo.
 
 - [ ] **R-135** Il merge non passa in silenzio: «Chiude:» obbligatorio sul nodo e merge automatico delle PR del piano

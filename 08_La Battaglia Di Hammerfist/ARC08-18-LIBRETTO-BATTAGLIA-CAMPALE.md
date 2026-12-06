@@ -5,8 +5,8 @@
 > l'orda sa fare e i giocatori non devono sapere sta in un file a parte, solo
 > per il DM (`ARC08-19-SEGRETI-DELL-ORDA.md`).
 > **Dove si usa**: la scaramuccia dell'avanguardia nella Sessione 1 (§13), poi
-> i tre giorni dell'assedio di Hammerfist, giocati con i quattro eroi della
-> visione della Corona (`ARC08-15`, handout 0-4).
+> i tre giorni dell'assedio di Hammerfist, giocati con i quattro eroi scelti
+> con le sei gemme del salto (`ARC07-DEF-4` Scena 13-bis; `ARC08-15`).
 > **Fonte delle regole**: il sistema canonico di `mass_combat_guide_Dm.md`
 > (1d20 + AU contro DU, PFU, morale), con le stesse probabilità, ma con i
 > dadi in mano ai giocatori. Perché e come è stato provato:
@@ -41,7 +41,7 @@ Giorno 1, insieme ai modi di gioco (§9):
 | Eroe | Settore | Reparti | Fronte |
 |---|---|---|---|
 | **Borin** | il Cancello | due di Guardia del Cancello | 3 |
-| **Thorin** | le Mura | due di veterani | 3 |
+| **Harbek** | le Mura | due di veterani | 3 |
 | **Dara** | la Torre Ovest | due di balestrieri | 2 |
 | **Nala** | la Torre Est | due di veterani | 2 |
 
@@ -130,7 +130,7 @@ Ogni round il tuo eroe fa **una** di queste cose.
 
 - **Combattere.** Tira d20 + il **miglior bonus d'attacco** della sua scheda
   contro la DU di un reparto nemico del tuo settore, e usa la tabella unica.
-  Borin e Dara valgono da soli due reparti; Thorin e Nala poco più di uno.
+  Borin e Dara valgono da soli due reparti; Harbek e Nala poco più di uno.
   Dara, con l'arco, può tirare anche contro un reparto di un settore vicino.
 - **Comandare.** L'eroe non colpisce: gira fra i suoi, chiama i nomi, tiene
   la linea. **+2** a tutti i dadi, rossi e bianchi, dei suoi reparti per quel
@@ -151,16 +151,17 @@ Ogni round il tuo eroe fa **una** di queste cose.
   nel tuo settore. Il duello si gioca sulla mappa con le regole
   normali, quanti round servono, e vale come un round di battaglia: in quel
   round i tuoi reparti tirano senza di te, e il settore non prende tacche.
-  Un comandante non muore nell'assedio: sotto metà dei suoi punti ferita
-  fugge, ferito. Quando fugge, **+2** al morale della rocca (§6), e la sua
-  carta esce dal giorno. Nella prima battaglia si sfida il sergente
-  dell'avanguardia (§13).
+  Sotto la metà dei punti ferita un comandante fugge, ferito, e la sua
+  carta esce dal giorno. Se lo porti a 0 punti ferita o meno prima che
+  fugga, è abbattuto: la sua carta esce dall'assedio e non torna. Nei due
+  casi **+2** al morale della rocca (§6), una volta per duello. Nella prima battaglia
+  si sfida il sergente dell'avanguardia (§13).
 
 **Gli incantesimi minori e quelli su di te.** Un incantesimo sotto il 3°
 livello non è un gesto: si lancia in più, perché un round di battaglia
 sono dieci round. Nella battaglia campale vale quello che dice la sua carta
 dei poteri, e quasi sempre non vale niente. Un effetto su di te che dura 10
-round o più (*potere divino*, *potere della giustizia*) vale per il round
+round o più (*potere divino*, *giusto potere*) vale per il round
 di battaglia in cui lo lanci, insieme al gesto Combattere. Uno che dura meno
 di 10 round (*postura difensiva*) nella battaglia campale non vale.
 
@@ -184,7 +185,7 @@ di ogni singolo reparto: il morale della rocca si aggiunge.
 |---|---|
 | un vostro reparto è distrutto | **−1** |
 | un settore cede (breccia) | **−2** |
-| un comandante nemico fugge | **+2** |
+| un comandante nemico fugge o è abbattuto | **+2** |
 | un giorno finisce senza brecce | **+1**, la notte |
 | carte dell'orda | quello che dice la carta |
 
@@ -267,8 +268,9 @@ Nella Sessione 1 la battaglia campale c'è solo nell'avanguardia (§13).
   esploratori della Mano Rossa. Nell'avanguardia pesca le carte e decide su
   quale squadra cadono i lupi. Dei segreti dell'orda gli si dà solo la parte
   dell'avanguardia (`ARC08-19` §2).
-- Se a non volere un pregen è chi doveva giocare Dara, Dara passa a un altro
-  giocatore: la ricognizione senza di lei non regge.
+- Se nessuno ha preso la gemma viola, Dara la muove il DM come guida del
+  gruppo di ricognizione: porta il gruppo sul crinale, e dove andare lo
+  decidono i giocatori `[CANONE — DM 2026-11-30]`.
 
 **Soli o insieme.** Due o più eroi possono tenere lo stesso settore: ognuno
 porta i suoi reparti e il suo gesto, e il fronte si allarga di **un** reparto
@@ -286,11 +288,12 @@ hobgoblin (AU 12, DU 22), uno di guerrieri (AU 8, DU 20) e uno d'orchi (AU
 9, DU 16), arrivati al round prima. Il morale della rocca è +1, il primo
 giorno dà +1 al bianco. Il settore ha una tacca.
 
-1. **L'orda avanza.** Il fronte è pieno. Il DM gioca i giganti: un macigno
-   su un reparto di Borin. Il macigno lo tira il DM, ed è l'unico tiro che
-   non tirate voi: d20 = 17, + AU 14 =
-   **31**, contro DU 22 + 1 + 1 = **24**: supera di 7, il primo reparto perde
-   **2 PFU** (ne restano 10).
+1. **L'orda avanza.** Il fronte è pieno. Il DM gioca i giganti: due macigni
+   sul settore di Borin, e tutti e due cadono sul primo reparto. I macigni li
+   tira il DM, e sono gli unici tiri che non tirate voi. Il primo: d20 = 17,
+   + AU 9 = **26**, contro DU 22 + 1 + 1 = **24**: supera di 2, il reparto
+   perde 1 PFU. Il secondo: d20 = 16, + 9 = **25**: supera di 1, un altro PFU.
+   Il primo reparto ha perso **2 PFU** (ne restano 10).
 2. **Gli ordini.** Il giocatore mette il primo reparto contro gli hobgoblin e
    il secondo contro i guerrieri; l'orco resta senza nessuno davanti. Tutti e
    due **Colpire**; Borin **Combattere** sull'orco.
@@ -328,11 +331,12 @@ il DM racconta il conto.
 | **Guerrieri hobgoblin** | 8 | 20 | 11 | lenti, duri da finire |
 | **Orchi** | 9 | 16 | 8 | caricano a testa bassa: conviene **Caricare** |
 | **Lupi e goblin** | 9 | 19 | 10 | veloci, arrivano dai fianchi |
-| **Giganti** (carta) | 14 | — | — | lanciano macigni dal gomito della strada, a ~100 m; non si attaccano dalle mura |
+| **Giganti** (carta) | 9 | — | — | due per settore: lanciano macigni dal gomito della strada, a ~100 m; non si attaccano dalle mura |
 
 **Gli eroi.** Bonus d'attacco per **Combattere**, dalle schede del Bestiario:
 Borin **+21**, Dara **+19** (+25 contro gli orchi, +23 contro i giganti, +21
-con *grazia del gatto*), Thorin **+14**, Nala **+13**.
+con *grazia del gatto*), Harbek **+13**, Nala **+13**.
+<!-- storico: fino al 2026-11-19 Harbek +14, con Arma Focalizzata dal dominio della Guerra che Moradin non dà (scelta del DM sulla card del 2026-11-19) -->
 
 ---
 
@@ -360,7 +364,7 @@ arrivi alle mura. Il libretto si spiega subito prima, dopo il drago (§12), e
 questa è la prima volta che si tira.
 
 **La scena.** Ogni eroe guida una **squadra di guastatori**: un solo reparto
-(Borin la Guardia del Cancello, Thorin e Nala veterani, Dara balestrieri),
+(Borin la Guardia del Cancello, Harbek e Nala veterani, Dara balestrieri),
 sul pendio sotto le mura, senza merlature. Scavano fosse, abbattono pini sul
 sentiero, preparano frane. Le trappole sono già a metà: i round sono gli
 ultimi colpi di piccone. Ogni ora che rubano all'orda è un'ora in più per le

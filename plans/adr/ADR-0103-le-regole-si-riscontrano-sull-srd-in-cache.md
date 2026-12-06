@@ -1,6 +1,6 @@
 # ADR-0103 — Le regole dei master si riscontrano sull'SRD scaricato in cache
 
-**Stato**: proposta, in canale testing (ADR-0099); la promozione a stable chiede l'ok del DM
+**Stato**: accettata, in canale stable dal 2026-12-02 (era in testing dal 2026-10-23, ADR-0099)
 **Data**: 2026-10-23
 **Decisione-fonte**: il DM (Jfs), 2026-10-23: *«aggiungi se ci sono tools skills pipeline plugin e tools che non sono presenti nel repo aggiungili ed integrali così come per tutti gli altri strumenti in un flusso coerente e con architetture di casi d'uso tipo Sourcery AI e spiegazione di architettura software e documentazione»*. Il solo candidato che la ricerca del giorno stesso ([RICERCA](../esperimenti/ricerca-rete-2026-10-23/RICERCA.md) §3) raccomanda di adottare.
 **Rapporti**: applica [ADR-0099](ADR-0099-la-piattaforma-ha-tre-canali-come-debian.md) (entra in testing); rispetta [ADR-0037](ADR-0037-stdlib-only-e-le-sue-eccezioni.md) (stdlib, pyyaml facoltativo per il YAML); tiene fuori dal repo i testi di terzi come la skill di scrittura italiana di [ADR-0097](ADR-0097-scrittura-italiana-entra-come-eccezione.md); si aggiunge ai controlli di qualità di [ADR-0095](ADR-0095-il-giro-ha-correzione-verifica-e-seconda-passata.md) e [ADR-0098](ADR-0098-la-qualita-delle-mappe-si-misura-con-uno-standard.md).
@@ -70,6 +70,15 @@ sempre raggiungibile.
 6. **La licenza si dichiara a ogni uscita.** Ogni rapporto termina con la
    riga OGL di ciascuna fonte usata; `licenza` dice dove sta il testo completo
    nella cache.
+
+7. **Promozione a stable, 2026-12-02.** Il DM (Jfs) ha scelto su card «sì,
+   bloccante, rete assente tollerata». Misura: 30 corse su `main` lette dal
+   27/11, tutte verdi; 0 falsi allarmi. Il job non ha più `continue-on-error`.
+   Resta rosso per sha256 sbagliato (1) e file dei riscontri rotto (2); la rete
+   assente (3) è un avviso e la corsa lo dice nel riepilogo. Le discordanze
+   restano al DM, senza `--strict`. Perché la PR blocchi il merge, il job
+   «Riscontro SRD (ARC-08)» va aggiunto ai controlli richiesti del ruleset di
+   `main`: lo fa Jfs dal web.
 
 ## Conseguenze
 

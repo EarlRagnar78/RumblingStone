@@ -1,0 +1,65 @@
+{
+  "fonte": "banco effort 2026-11-29 (/mnt/project-files/effort-2026-11-29/banco.tsv, righe a costo 0 escluse); tabella aggregata: plans/contesto/effort-banco-2026-11-29.tsv; baseline: /mnt/project-files/contesto-2026-11-27/prove-agenti-per-modello.tsv (effort di default)",
+  "agenti": {
+    "art-director": {
+      "effort": "low",
+      "modello": "haiku",
+      "punteggio": 1.0,
+      "casi": 3,
+      "costo": 0.0272,
+      "baseline": {
+        "punteggio": 1.0,
+        "casi": 3,
+        "costo": 0.112
+      }
+    },
+    "cartografo": {
+      "effort": "low",
+      "modello": "haiku",
+      "punteggio": 1.0,
+      "casi": 3,
+      "costo": 0.0234,
+      "baseline": {
+        "punteggio": 1.0,
+        "casi": 3,
+        "costo": 0.031
+      }
+    },
+    "impaginatore": {
+      "effort": "low",
+      "modello": "haiku",
+      "punteggio": 1.0,
+      "casi": 3,
+      "costo": 0.0213,
+      "baseline": {
+        "punteggio": 1.0,
+        "casi": 3,
+        "costo": 0.037
+      }
+    },
+    "piattaforma": {
+      "effort": "low",
+      "modello": "haiku",
+      "punteggio": 1.0,
+      "casi": 3,
+      "costo": 0.0265,
+      "baseline": {
+        "punteggio": 1.0,
+        "casi": 3,
+        "costo": 0.037
+      }
+    },
+    "regolista": {
+      "effort": "low",
+      "modello": "haiku",
+      "punteggio": 1.0,
+      "casi": 3,
+      "costo": 0.0287,
+      "baseline": {
+        "punteggio": 1.0,
+        "casi": 3,
+        "costo": 0.031
+      }
+    }
+  }
+}

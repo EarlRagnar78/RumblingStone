@@ -113,8 +113,9 @@ Nessun nome d'artista, nessun titolo di prodotto: solo tecnica e soggetto.
 
 ## Coerenza con la banca prompt esistente
 
-I file `campaign/ai-media-prompts/*.md` (uno per arco + `11_PG_E_VILLAIN_*`)
-sono già scritti con questa filosofia (stile descritto per convenzioni, con
+I file di `campaign/ai-media-prompts/archi/ARCnn-<slug>/` (`ARCnn-prompt-media.md` per ogni arco) e
+`personaggi/pg-villain-png-creature.md` (l'indice è `INDICE.md`, si cerca con
+`python3 scripts/indice_prompt.py --cerca TERMINE`) sono già scritti con questa filosofia (stile descritto per convenzioni, con
 blocchi `[STILE] [SCENA] [CAMERA] [PALETTE] [NO]`). Quando crei un nuovo
 handout, **parti da lì** e riusa palette e "NO"-list dell'arco per tenere
 coerente l'intera campagna, aggiungendo il vocabolario qui sopra per il taglio

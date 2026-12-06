@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC2034  # variabili lette dagli script che fanno source di questo file
 # comune.sh — shared settings for setup/start/stop/scarica-pesi.
 # COMFYUI_DIR sets where the clone, the venv and the weights live (~15 GB).
 # Default: inside the repo (gitignored). On a small /home disk use another
@@ -6,6 +7,8 @@
 BOX="${COMFYUI_BOX:-comfyui}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DEST="${COMFYUI_DIR:-$HERE/ComfyUI}"
+# shellcheck source=../prove-4050/ospite.sh
+. "$HERE/../prove-4050/ospite.sh"
 
 # spazio_libero <dir> <GB>: warns if fewer than <GB> are free where <dir> will be
 spazio_libero() {

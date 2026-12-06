@@ -19,7 +19,7 @@ una quest o un incontro:
 3. se esiste solo come sorgente storica (`pregen-pcgen/`) → **trascrivi** nel
    formato standard (lotto L1 del piano), senza reinventare i numeri;
 4. solo se non esiste da nessuna parte → genera ex-novo col template e
-   flagga `[INFERRED — needs DM confirmation]` (regola AGENTS.md).
+   marca `[INFERRED — <domanda al DM>; base: <fonte o dato>]` ([GUIDA-MARCATURE](../docs/reference/GUIDA-MARCATURE.md)).
 
 ## Struttura
 
@@ -31,10 +31,12 @@ una quest o un incontro:
 | `pregen-pcgen/` | **Sorgenti storiche**: file PCGen `.pcg`, export HTML/PDF/ODT/TXT (era `Monsters_Sheets/`) | sola lettura — si trascrive nel formato standard, non si modifica |
 | `tokens/` | Immagini webp (token/ritratti) per mostri e PNG | `mostri/`, `png/` (per uso), `Dragons/`, `da-catalogare/` |
 
+I prompt per generare i ritratti di PG, villain, PNG e creature stanno in [`campaign/ai-media-prompts/personaggi/pg-villain-png-creature.md`](../campaign/ai-media-prompts/personaggi/pg-villain-png-creature.md) (guida: [`LEGGIMI`](../campaign/ai-media-prompts/LEGGIMI.md)).
+
 ## Formato statblock standard (ereditato dal catalogo Armate, 2026-05-05)
 
 ```markdown
-# Nome Creatura (contesto) [ACCEPTED — DM-canon YYYY-MM-DD]   ← o [INFERRED — needs DM confirmation]
+# Nome Creatura (contesto) [CANONE — DM AAAA-MM-GG]   ← o [INFERRED — <domanda>; base: <…>]
 **Faction**: … | **Role**: … | **Environment**: … | **CR**: N | **Source**: MM/RHoD/… | **Status**: accepted|inferred
 
 <Taglia> <tipo> HD XdY (NN HP). AC … Fort/Ref/Will … BAB/Grapple …

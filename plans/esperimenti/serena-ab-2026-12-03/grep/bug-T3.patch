@@ -1,0 +1,13 @@
+diff --git a/scripts/misura_contesto.py b/scripts/misura_contesto.py
+index e5c56398..c146e6e5 100755
+--- a/scripts/misura_contesto.py
++++ b/scripts/misura_contesto.py
+@@ -219,7 +219,7 @@ CHIAVI_SUE = {"_cos_e", "claude", "data", "totale", "categorie"}
+ 
+ def nuovo_tetto(dati: dict, tetto: dict, forza: bool) -> dict:
+     def scegli(vecchio: int | None, nuovo: int) -> int:
+-        return nuovo if vecchio is None or forza or nuovo < vecchio else vecchio
++        return nuovo if vecchio is None or forza or nuovo > vecchio else vecchio
+     categorie = {n: scegli(tetto.get("categorie", {}).get(n), v)
+                  for n, v in dati["categorie"].items() if n not in FUORI_TETTO}
+     return {

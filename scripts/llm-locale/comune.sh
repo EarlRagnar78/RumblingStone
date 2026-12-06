@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC2034  # variabili lette dagli script che fanno source di questo file
 # comune.sh — impostazioni comuni di setup/scarica-modello/start/stop/prova.
 # Stessa architettura di scripts/comfyui-local/: un Distrobox con la GPU
 # dell'host, niente sull'OS immutabile di Bazzite, i dati dove dice LLM_DIR.
@@ -13,6 +14,9 @@ DEST="${LLM_DIR:-$HERE/dati}"
 PORTA="${LLM_PORTA:-11434}"
 CTX="${LLM_CTX:-32768}"
 URL="http://127.0.0.1:$PORTA/v1"
+# Su WSL2 (o con RS_SENZA_BOX=1) Ollama sta sul sistema stesso, senza box (ADR-0136).
+# shellcheck source=../prove-4050/ospite.sh
+. "$HERE/../prove-4050/ospite.sh"
 
 spazio_libero() {
   local dir="$1" serve="$2" su
@@ -51,13 +55,14 @@ consiglia() {
 # acceso, enter non aspetta più niente.
 box_pronto() {
   local stato t0 i
+  [ "$(rs_modo)" = diretto ] && return 0
   stato=$(podman inspect -f '{{.State.Running}}' "$BOX" 2>/dev/null || echo assente)
   [ "$stato" = true ] && return 0
   [ "$stato" = assente ] && { echo "ERRORE: il box '$BOX' non c'è. Lancia setup-distrobox.sh" >&2; return 1; }
   t0=$(date +%s)
   echo "==> avvio il box '$BOX' e aspetto la sua inizializzazione (la prima volta dopo un riavvio: minuti)"
   podman start "$BOX" >/dev/null
-  for i in $(seq 1 $(( ${LLM_ATTESA:-180} / 5 ))); do
+  for _ in $(seq 1 $(( ${LLM_ATTESA:-180} / 5 ))); do
     if podman logs --since "$t0" "$BOX" 2>&1 | grep -q container_setup_done; then
       echo " pronto"; return 0
     fi

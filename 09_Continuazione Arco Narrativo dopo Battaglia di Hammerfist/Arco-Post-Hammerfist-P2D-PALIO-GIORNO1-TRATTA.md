@@ -121,8 +121,8 @@ Ogni truffa/rischio alza il **Sospetto** della contrada dei PG. Effetti:
 ## 4. Ganci di fine Giorno 1
 - La **prima staffetta** da Rethmar arriva sfinita: *"Terrelton è caduta da giorni — i
   profughi intasano la Dawn Way. E il Consiglio… litiga ancora."* → parte il **timer**
-  (INTEGRAZIONE §3.1; usa **solo** notizie coerenti col March Clock: al Day 27-31 l'orda
-  marcia nel Channath centrale, l'assedio è al Day 42).
+  (INTEGRAZIONE §3.1; usa **solo** notizie coerenti col March Clock: al Day 34-35 l'orda
+  marcia nel Channath centrale, l'arrivo a Rethmar è al Day 42, la Fase 1 al Day 43).
 - Un **barcaiolo dell'Onda** riconosce nei PG (o in Lorana) i volti di Hammerfist → aggancio
   all'alleanza segreta Onda~Istrice.
 - **Sal** (se P2C attivo) compare come **bookmaker** delle scommesse: offre "una pozione

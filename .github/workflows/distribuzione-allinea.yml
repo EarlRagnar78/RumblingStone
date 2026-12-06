@@ -1,0 +1,158 @@
+name: Distribuzione (allineamento a EarlRagnar78)
+
+# R-138, ADR-0162. A ogni release stable apre su EarlRagnar78/Rumblingstone una PR con
+# l'albero del tag e accende l'auto-merge. VINCOLO (Jfs, 5/12): scrive SOLO su
+# EarlRagnar78/Rumblingstone; su gsamuele78 niente rami, tag o file (permissions: contents: read,
+# e scripts/distribuzione_allinea.py rifiuta ogni scrittura fuori dalla destinazione).
+# Il workflow Release crea la release con GITHUB_TOKEN, e gli eventi di quel token non avviano altri
+# workflow: per questo l'innesco è workflow_run sul completamento di «Release», non release: published.
+# Dopo una Release riuscita la scrittura parte solo se la variabile DISTRIB_ABILITATA vale «true»;
+# altrimenti è una prova a secco.
+
+on:
+  workflow_run:
+    workflows: ["Release"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release stable da distribuire (vX.Y.Z)"
+        required: true
+        type: string
+      dry_run:
+        description: "true = solo misura, niente scrittura"
+        type: boolean
+        default: true
+      consenti_vecchio:
+        description: "true = distribuisce anche un tag più vecchio dell'ultima stable (porta indietro la destinazione)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: distribuzione
+  cancel-in-progress: false
+
+jobs:
+  allinea:
+    name: Allinea EarlRagnar78 alla release
+    # dispatch solo da main (prima che l'environment esponga segreti e token); workflow_run anche se fallisce
+    # il solo job «notes» di Release: la Decisione legge releases/latest e decide da sola. cancelled/skipped no.
+    if: github.repository == 'gsamuele78/RumblingStone' && ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_run' && contains(fromJSON('["success","failure"]'), github.event.workflow_run.conclusion) && github.event.workflow_run.event == 'push'))
+    runs-on: ubuntu-24.04
+    environment: piano
+    timeout-minutes: 20
+    steps:
+      - name: Decisione
+        id: d
+        env:
+          EVENTO: ${{ github.event_name }}
+          TAG_INPUT: ${{ inputs.tag }}
+          RUN_START: ${{ github.event.workflow_run.run_started_at }}
+          GH_TOKEN: ${{ github.token }}
+          ABILITATA: ${{ vars.DISTRIB_ABILITATA }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          CONSENTI_VECCHIO: ${{ inputs.consenti_vecchio }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENTO" = "workflow_dispatch" ]; then
+            # il campo si digita a mano: spazi e maiuscole non cambiano il tag; un formato sbagliato
+            # fa fallire il passo, perché uscire verde senza provare nulla è peggio di un errore
+            TAG="$(printf '%s' "$TAG_INPUT" | tr -d '[:space:]' | tr '[:upper:]' '[:lower:]')"
+            if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "::error::«$TAG_INPUT» non è un tag stable nel formato vN.N.N (per esempio v1.1.0)" >&2
+              exit 1
+            fi
+            # a mano si distribuisce solo una release pubblicata: né bozza né prerelease
+            if [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              # una bozza non è raggiungibile da releases/tags: 404, da dire con parole chiare
+              if STATO="$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" --jq '(.draft | tostring) + " " + (.prerelease | tostring)' 2>"$RUNNER_TEMP/gh.err")"; then
+                :
+              elif grep -q "HTTP 404" "$RUNNER_TEMP/gh.err"; then
+                echo "«$TAG» non è una release pubblicata (bozza o inesistente): niente da distribuire"
+                echo "tag=" >> "$GITHUB_OUTPUT"; exit 0
+              else
+                cat "$RUNNER_TEMP/gh.err" >&2; exit 1
+              fi
+              if [ "$STATO" != "false false" ]; then
+                echo "«$TAG» è una bozza o una prerelease: niente da distribuire"
+                echo "tag=" >> "$GITHUB_OUTPUT"; exit 0
+              fi
+              # un tag più vecchio dell'ultima stable porterebbe indietro la destinazione: solo con l'input esplicito
+              if ULTIMA="$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq '.tag_name' 2>"$RUNNER_TEMP/gh.err")"; then
+                :
+              elif grep -q "HTTP 404" "$RUNNER_TEMP/gh.err"; then
+                ULTIMA=""
+              else
+                cat "$RUNNER_TEMP/gh.err" >&2; exit 1
+              fi
+              if [ -n "$ULTIMA" ] && [ "$TAG" != "$ULTIMA" ] && [ "$(printf '%s\n%s\n' "$TAG" "$ULTIMA" | sort -V | head -n1)" = "$TAG" ] && [ "$CONSENTI_VECCHIO" != "true" ]; then
+                echo "«$TAG» è più vecchio dell'ultima stable $ULTIMA: niente da distribuire (serve consenti_vecchio)"
+                echo "tag=" >> "$GITHUB_OUTPUT"; exit 0
+              fi
+            fi
+            [ "$DRY_RUN" = "false" ] && APPLICA=true || APPLICA=false
+          else
+            # Il tag non sta sempre su head_sha: release_plan.py lo mette sul commit dell'unione di
+            # rilascio, che può essere più vecchio della testa di main. Si prende l'ultima release
+            # stable pubblicata dopo l'avvio del run di Release (concurrency: i rilasci vanno in fila).
+            # 404 = nessuna release pubblicata: niente da distribuire; ogni altro errore fa fallire il passo
+            if RILASCIO="$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq '.tag_name + " " + .published_at' 2>"$RUNNER_TEMP/gh.err")"; then
+              :
+            elif grep -q "HTTP 404" "$RUNNER_TEMP/gh.err"; then
+              RILASCIO=""
+            else
+              cat "$RUNNER_TEMP/gh.err" >&2; exit 1
+            fi
+            TAG="${RILASCIO% *}"; PUBBLICATA="${RILASCIO#* }"
+            if [ -z "$RILASCIO" ] || [[ "$PUBBLICATA" < "$RUN_START" ]]; then TAG=""; fi
+            [ "$ABILITATA" = "true" ] && APPLICA=true || APPLICA=false
+          fi
+          if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "nessun tag stable su questa esecuzione: niente da distribuire"
+            echo "tag=" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "applica=$APPLICA" >> "$GITHUB_OUTPUT"
+          if [ "$EVENTO" = "workflow_dispatch" ] && [ "$CONSENTI_VECCHIO" = "true" ]; then VECCHIO=true; else VECCHIO=false; fi
+          echo "vecchio=$VECCHIO" >> "$GITHUB_OUTPUT"
+      - name: Token della seconda App
+        if: steps.d.outputs.tag != ''
+        id: app
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          client-id: ${{ vars.DISTRIB_APP_CLIENT_ID || vars.DISTRIB_APP_ID }}
+          private-key: ${{ secrets.DISTRIB_APP_PRIVATE_KEY }}
+          owner: EarlRagnar78
+          repositories: Rumblingstone
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        if: steps.d.outputs.tag != ''
+        with:
+          ref: main
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        if: steps.d.outputs.tag != ''
+        with:
+          python-version: "3.13"
+      - name: Allinea
+        if: steps.d.outputs.tag != ''
+        shell: bash
+        env:
+          DISTRIB_TOKEN: ${{ steps.app.outputs.token }}
+          TAG: ${{ steps.d.outputs.tag }}
+          APPLICA: ${{ steps.d.outputs.applica }}
+          VECCHIO: ${{ steps.d.outputs.vecchio }}
+        run: |
+          rc=0
+          # APPLICA vale «true» o «false»: solo «true» aggiunge --applica
+          args=(--tag "$TAG")
+          [ "$APPLICA" = "true" ] && args+=(--applica)
+          [ "$VECCHIO" = "true" ] && args+=(--consenti-vecchio)
+          python3 scripts/distribuzione_allinea.py "${args[@]}" > "$RUNNER_TEMP/esito.json" || rc=$?
+          cat "$RUNNER_TEMP/esito.json"
+          { echo "### Allineamento di EarlRagnar78 a $TAG"; echo '```json'; cat "$RUNNER_TEMP/esito.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"

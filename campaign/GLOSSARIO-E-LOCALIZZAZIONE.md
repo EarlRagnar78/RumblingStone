@@ -25,7 +25,7 @@ esplicita:
 | **Nomi propri di persona e di luogo canonici FR** | come in FR | *Hammerfist*, *Rethmar*, *Dauth*: sono già canone di ambientazione |
 | **Artefatti nominati in Comune** | inglese | *Aegis Fang* è un nome proprio, non una descrizione |
 | **Artefatti nominati in nanico/descrittivi** | italiano | *Corona di Adamantio*, *Bracieri Gemelli di Moradin* |
-| **Soprannomi e epiteti** | **italiano** | *Barbadiferro*, *Fuocospento*, *il Velato*, *Seta-Argento* — sono **parlanti**, e in italiano parlano |
+| **Soprannomi ed epiteti** | **italiano** | *Barbadiferro*, *Fuocospento*, *il Velato*, *Seta-Argento* — sono **parlanti**, e in italiano parlano |
 | **Termini di regolamento** | italiano al tavolo | **CD** non DC, **TS**, **Lotta**, **azione veloce** |
 
 ⚠️ **Non uniformare i nomi esistenti.** Sono già in centinaia di file, nelle
@@ -88,6 +88,11 @@ beneficio estetico.
 | Palio di Channathgate | Palio of Channathgate | ⚠️ *Palio* **DNT**: è un prestito culturale, non si traduce |
 | Hammerfist Holds | Hammerfist Holds | **DNT** |
 | Rethmar · Dauth · Drellin's Ferry | invariati | **DNT** |
+| Terrelton · Witchcross · Dawn Way | invariati | **DNT**, toponimi della Cannath Vale; *Dawn Way* è la strada fra Channathgate e Rethmar, femminile come *via*: *sulla Dawn Way* |
+| Lhesper | Lhesper | **DNT**, femminile: *la Lhesper*, *a Lhesper*. La città in rovina nella palude, al posto della *Rhest* di RHoD (decisione del DM, 2026-11-25) |
+| Lhespenbog | Lhespenbog | **DNT**, maschile singolare: *il Lhespenbog*, *nel Lhespenbog*. La palude, al posto delle *Blackfens* di RHoD |
+| Lake Lhespen · lago Lhespen | Lake Lhespen | **DNT**. Il lago, al posto di *Lake Rhestin*; dove si parla della città si scrive *Lhesper* |
+| Lhesper Trail | Lhesper Trail | **DNT**, femminile come *pista*: *sulla Lhesper Trail*. Da Rethmar verso nord, a nord-est del lago, fino alle rovine |
 | Sala della Forgia Eterna | Hall of the Eternal Forge | |
 | Portale della Forgia Eterna | Portal of the Eternal Forge | titolo dell'ARC-07 |
 | Stanza della Corona | Crown Chamber | |
@@ -107,9 +112,12 @@ Oltre alle voci marcate DNT sopra, **non si traducono mai**:
 1. **Nomi di divinità**: Moradin, Abbathor, Lathander, Mask, Shar, Tiamat.
 2. **Nomi propri di persona** senza componente descrittiva.
 3. **Toponimi canonici dei Forgotten Realms.**
-4. **Nomi di incantesimi 3.5**, che restano in inglese corsivo anche nel testo
-   italiano: *black tentacles*, *dispel magic*, *righteous might*. È già la
-   prassi del repo e va mantenuta.
+4. **Nomi di incantesimi 3.5**: non stanno più in questa lista. Si scrivono
+   in corsivo col nome ufficiale italiano della tabella `scripts/lessico_it_35.tsv` (ADR-0110), per esempio
+   *tentacoli neri di Evard*, *dissolvi magie*, *giusto potere*. Il nome inglese resta
+   solo fra parentesi, dove serve a ritrovare la regola. Fino al 2026-11 qui
+   valeva l'inglese corsivo; l'hanno superato ADR-0110 e la scelta di Jfs del 27/11
+   (MS-0255, MS-0338).
 5. **Sigle di sistema** nei file tecnici: CR, HD, DR, SR. *(Nel testo da tavolo
    valgono invece gli equivalenti italiani — vedi §1.)*
 

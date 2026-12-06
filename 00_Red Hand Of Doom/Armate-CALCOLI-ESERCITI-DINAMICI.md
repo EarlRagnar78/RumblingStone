@@ -4,7 +4,7 @@
 > derivazioni delle unità (file in `Bestiario/`)
 > e tutti i puntatori NPC a `PNG/`. I conteggi §2.x e §2.6 sono canone
 > di campagna; le unità sono valide per encounter/mass-combat
-> immediato. Flag globale: `[ACCEPTED — DM-canon 2026-05-05]`.
+> immediato. Flag globale: `[CANONE — DM 2026-05-05]`.
 
 > **Versione**: v2 (rescaled ~10.000 baseline, dual-clock, AP-canon 5 dragons).
 > **Supersede**: v1 (6.161 baseline, AP-original scaling). Storia in git.
@@ -21,7 +21,7 @@
    la devastazione narrativa richiesta.
 2. **Defender ratio**: prendiamo come riferimento il rapporto canonico
    della **Battaglia di Hammerfist (900/300 = 3:1)**. A Rethmar, lo
-   spettro va da ~5.8:1 (disastro garantito, PG inattivi) a ~1.36:1
+   spettro va da ~4.4:1 (disastro garantito, PG inattivi) a ~2.0:1
    (leggendario, tutte le quest PG completate con successo).
 3. **PG-driven**: le scelte dei PG devono **materialmente** cambiare la
    bilancia delle forze. Senza di loro, Rethmar cade. Con loro al
@@ -30,7 +30,7 @@
    draconic spawn = Razorfiend (colori di Tiamat).
 5. **No invent rule**: nessuna statistica nuova; tutto punta a MM/SRD o
    a file esistenti. Contingenti nuovi ("Compagnia del Teschio Nero")
-   sono concettuali, stat blocks restano a cura del DM o [ACCEPTED].
+   sono concettuali, stat blocks restano a cura del DM o [CANONE — DM data].
 
 ---
 
@@ -64,8 +64,8 @@
 
 | Drago | Ruolo campagna | Arco | Stato |
 |---|---|---|---|
-| **Abithriax** (Red adult) | Skull Gorge guardian → Rethmar Fase 1 | AP canon | Vivo |
-| **Regiarix** (Black young adult) | Rhest/Saarvith, P2 Arco-09 | AP canon | **A rischio PG** (P2-RHEST-FASE4) |
+| **Abithriax** (Red young adult) | Skull Gorge guardian → Rethmar Fase 1 | AP canon | Vivo |
+| **Regiarix** (Black young adult) | Lhesper/Saarvith, P2 Arco-09 | AP canon | **A rischio PG** (P2-LHESPER-FASE4) |
 | **Ozyrrandion** (Green adult, CR 14) | Torre Invisibile / Wyrmlord Tower | AP canon | **A rischio PG** (P2A-Torre-Zalkatar) |
 | **Tyrgarun** (Black adult, hell-themed reserve) | Riserva aerea Rethmar | AP upscaled | Vivo |
 | **Fauci di Palude** (Black adult) | Vanguard Hammerfist | Canon campagna | **Ramo condizionale D10, non deciso** (default: fugge <50 PF, assente da Rethmar; alternativa: ucciso ad Hammerfist) |
@@ -81,7 +81,7 @@ guardie dei Wyrmlord upscaled.
 
 | Colore | Numero | Assegnato a |
 |---|---|---|
-| Black Razorfiend | 2 | Saarvith/Regiarix (Rhest, P2) — **rimossi se PG vincono** |
+| Black Razorfiend | 2 | Saarvith/Regiarix (Lhesper, P2) — **rimossi se PG vincono** |
 | Red Razorfiend | 2 | Wyrmlord Karruk (assalto Rethmar Fase 1) |
 | Blue Razorfiend | 1 | Ozyrrandion/Tower (rimosso se Zalkatar cade) |
 | White Razorfiend | 1 | Azarr Kul guard (Rethmar Fase 3) |
@@ -119,7 +119,7 @@ guardie dei Wyrmlord upscaled.
 > laboratorio brucia — perdita di **75 unità aberranti** (45 Servitori +
 > 30 Sporeborn); gli **8 Guardiani Neri sopravvivono** (deployati con la
 > scorta di Sonjak) **e** +1 giorno di ritardo per Sonjak (morale blow).
-> L'assalto rimane a Day 42 ma la Fase 0 (Notte dei Drow) è indebolita.
+> L'assalto rimane al Day 43 (Fase 1) ma la Fase 0 (Notte dei Drow) è indebolita.
 
 ### 2.5 Totale Baseline
 
@@ -139,7 +139,7 @@ Approssimato a **~10.000** come target narrativo.
 > sommare due volte). Questa tabella ne esplicita il *conteggio* e il
 > *deployment* per la fase endgame, quando i PG sono livello 13-15.
 > Cross-ref: `Armate-COMPOSIZIONE-DETTAGLIATA.md` §16a-d. Tutti
-> `[ACCEPTED — DM-canon 2026-05-05]` salvo nominati AP.
+> `[CANONE — DM 2026-05-05]` salvo nominati AP.
 
 | Unità | CR | Numero | Fonte file | Deployment (arc/fase) |
 |---|---|---|---|---|
@@ -148,7 +148,7 @@ Approssimato a **~10.000** come target narrativo.
 | Emissario Red Hand | 12 | 1-3 | `Bestiario/villain/emissario-red-hand-cr12.md` | **Conditional** (Ghostlord branch; P3 Ghostlord alleanza) |
 | Zarim (Illithid luogotenente) | 12 | ×1 | `Bestiario/villain/Zarim/zarim-illithid-luogotenente-cr12.md` | Torneo Dauth P2B Day 2 (fixed) |
 | Xal'thor (Illithid Commander) | 14 | ×1 | `Bestiario/villain/Xal_thor/Xal_thor/Xal_thor.md` (pointer) | Torneo Dauth P2B Day 3 (fixed) |
-| Saarvith | 11 | ×1 | `09_.../P2-RHEST-ENCOUNTER-SAARVITH-REGIARIX-STATBLOCCHI.md` | Rhest P2 (PG deviabile) |
+| Saarvith | 11 | ×1 | `09_.../P2-LHESPER-ENCOUNTER-SAARVITH-REGIARIX-STATBLOCCHI.md` | Lhesper P2 (PG deviabile) |
 | Zalkatar | 13 | ×1 | `09_.../P2A-Torre-PARTE4-STATBLOCCHI-Zalkatar.md` | Torre Invisibile P2A (PG deviabile) |
 | Wyrmlord Karruk | 13 | ×1 | `Bestiario/villain/Wyrmlord_Karruk/wyrmlord-karruk-cr13.md` | Rethmar Fase 1 assault leader |
 | Ondata Giganti — mass wave | 15 (EL) | ×2 ondate | `Bestiario/mostri/ondata-giganti-fanteria-cr15.md` | Rethmar Fase 1 (prima ondata) + Fase 3 (rinforzo) — assorbe gli 80 Hill Giant §2.1 + ogre/ettin supporto |
@@ -180,7 +180,7 @@ Approssimato a **~10.000** come target narrativo.
 | Distaccamento | Unità | Destino | Stato canonico |
 |---|---|---|---|
 | **Vanguard Hammerfist** (Fauci di Palude + 900 unità) | 900 | Hammerfist | **-900 effettivi Day 19** (~500 morti + ~400 dispersi in rotta, non si ricongiungono — piano ARC-08 D11, scenario di vittoria default; vedi file Arc 08) |
-| **Contingente Rhest** (Saarvith + Regiarix + 200 drow/goblin + 2 Razorfiend) | 200 | Lake Rhest | **A rischio** P2 Arc-09 |
+| **Contingente Lhesper** (Saarvith + Regiarix + 200 drow/goblin + 2 Razorfiend) | 200 | Lhesper (Lhespenbog) | **A rischio** P2 Arc-09 |
 | **Contingente Torre** (Zalkatar + Ozyrrandion + 150 Illithid thralls + 1 Razorfiend) | 150 | Invisible Tower | **A rischio** P2A Arc-09 |
 | **Cellula Dauth** (Xal'thor + 100 Illithid psionic + thralls) | 100 | Dauth | **Day 3 Tournament fixed assault** |
 
@@ -200,12 +200,12 @@ Trigger ⇒ modifica al totale orda a Rethmar:
 
 | Condizione | Modifica |
 |---|---|
-| **Ghostlord NON neutralizzato** (default AP) | +2.400 non-morti Fase 2 |
+| **Ghostlord NON neutralizzato** (default AP) | +1.000 non-morti Fase 2 (scelta di Jfs 2026-12-03, come ARMATE-SYNC) |
 | **Ghostlord neutralizzato dai PG** | solo +400 non-morti (piccolo distaccamento pre-inviato) |
 | **Ghostlord redento** (branch raro) | 0 non-morti ostili; +600 non-morti "buoni" fra i difensori |
 | **Xal'thor allea con Mano Rossa** | +400 Illithid thralls |
 | **Il Collezionista interviene** | +300 cultisti Rakshasa |
-| PG vincono a Rhest (Regiarix + Saarvith) | −200 unità, −1 drago, −2 Razorfiend |
+| PG vincono a Lhesper (Regiarix + Saarvith) | −200 unità, −1 drago, −2 Razorfiend |
 | PG vincono Torre (Zalkatar + Ozyrrandion) | −150 unità, −1 drago, −1 Razorfiend |
 | PG catalizzano Loxo/Centaur revolt | −150 unità (i centauri lasciano il campo; DM 2026-10-18) + disruption logistica −100 |
 | PG sabotano rifornimenti Cannath Vale | −300 attrition |
@@ -222,12 +222,12 @@ Trigger ⇒ modifica al totale orda a Rethmar:
 | Rifugiati armati da villaggi caduti (Vraath/Drellin/Terrelton ecc.) | 600 |
 | Truppe Consiglio Rethmar (se Thorik/Brenna hook OK) | 400 |
 
-### 5.2 Condizionali (max +2.250)
+### 5.2 Condizionali (max +1.620, somma della tabella)
 
 | Alleanza | Contributo | Condizione (file Arc-09) |
 |---|---|---|
-| Elfi Starsong Hill | +500 | `Arco-Post-Hammerfist-P3-Starsong-Hill-ALLEANZA-ELFI-*.md` — quest completata |
-| Nani di Dauth | +400 | `Arco-Post-Hammerfist-P2B-Torneo-*.md` — Tordek vince |
+| Elfi Starsong Hill | +120 (100 ranger + 20 gufi, scelta di Jfs 2026-12-03) | `Arco-Post-Hammerfist-P3-Starsong-Hill-ALLEANZA-ELFI-*.md` — quest completata |
+| Nani di Dauth | +300 (scelta di Jfs 2026-12-03) | `Arco-Post-Hammerfist-P2B-Torneo-*.md` — Tordek vince |
 | Druidi Cerchio Sacro + Treant | +150 | `Arco-Post-Hammerfist-P1B-Cerchio-Treant-*.md` — Hella ritual OK |
 | Ghostlord alleato (branch raro) | +600 non-morti buoni | `Arco-Post-Hammerfist-P3-Ghostlord-LICH-ALLEANZA-*.md` — redenzione |
 | Mercenari Salvatore (rischio) | ±300 | Salvatore smascherato → ±0 (tradisce), non smascherato → +300 instabili |
@@ -239,11 +239,13 @@ Trigger ⇒ modifica al totale orda a Rethmar:
 
 | Scenario | Orda | Difensori | Rapporto | Esito probabile |
 |---|---|---|---|---|
-| **Worst** (Ghostlord ostile, Xal'thor allea, 0 quest) | ~12.700 | 2.200 | **5.8:1** | Rethmar cade |
-| **Baseline** (Ghostlord morto/neutrale, 0 quest) | ~9.400 | 2.200 | **4.3:1** | Sconfitta quasi certa |
-| **Medio** (2-3 quest + sabotaggi parziali) | ~8.000 | 3.100 | **2.6:1** | Difficile ma vincibile con PG eroici |
-| **Ottimale** (tutte quest + Rhest + Tower) | ~6.800 | 4.100 | **1.66:1** | Vittoria con perdite |
-| **Leggendario** (ottimale + Ghostlord redento + Collezionista stop) | ~6.400 | 4.700 | **1.36:1** | Vittoria decisiva |
+| **Worst** (Ghostlord ostile, Xal'thor allea, 0 quest) | ~9.790 | 2.200 | **4.4:1** | Rethmar cade |
+| **Baseline** (Ghostlord morto/neutrale, 0 quest) | ~8.790 | 2.200 | **4.0:1** | Sconfitta quasi certa |
+| **Medio** (2-3 quest + sabotaggi parziali) | ~8.140 | 3.100 | **2.6:1** | Difficile ma vincibile con PG eroici |
+| **Ottimale** (tutte quest + Lhesper + Tower) | ~7.990 | 3.220 | **2.5:1** | Vittoria con perdite |
+| **Leggendario** (ottimale + Ghostlord redento + Collezionista stop) | ~7.590 | 3.820 | **2.0:1** |
+
+Derivazione (ADR-0118): base 8.390 = orda all'arrivo del Day 42 nel ledger di SINCRONIZZAZIONE §3, poi i trigger di §4: Worst +1.000 +400; Baseline +400 (Ghostlord neutralizzato); Medio +400 −200 −150 −300; Ottimale +400 −200 −150 −150 −300; Leggendario −200 −150 −150 −300 (Ghostlord redento, nessun additivo). Vittoria decisiva |
 
 **Baseline narrativo**: Hammerfist = 900/300 = **3:1**, vinta con
 sacrifici (210 nani caduti su 300). Rethmar deve essere percepita come
@@ -262,7 +264,7 @@ fine della Battaglia di Hammerfist. Questo è il **punto di sincronia
 canonica** per tutta l'Arco-09.
 
 **Days 20-41**: window PG per Arc-09 (Hella, Tordek, Artemis, Thorik
-quest + Rhest + Tower + eventuale Ghostlord).
+quest + Lhesper + Tower + eventuale Ghostlord).
 
 **Day 35-37 — Sosta di Sonjak (aberrazioni + catena rifornimenti):**
 Dopo la caduta di Witchcross, l'orda si ferma per 2 giorni obbligatori:
@@ -274,8 +276,8 @@ Wyrmbones. Questo ritardo è tattico oltre che logistico: il comandante
 supremo vuole presentarsi a Rethmar alla massima potenza.
 
 **Day 42**: orda arriva a Rethmar e si accampa. Fase 0 (Notte dei Drow)
-parte nella notte del Giorno 40-41, anticipo tattico. L'assalto
-principale inizia al **Giorno 42**.
+parte al Day 40, anticipo tattico. L'assalto principale (Fase 1) inizia
+al **Day 43**, primo Giorno d'assedio (ADR-0164).
 
 ---
 
@@ -289,3 +291,7 @@ principale inizia al **Giorno 42**.
   manuale o script a parte).
 - La refugee flow table in v1 è integrata qui (§5.1) e in
   `Armate-SINCRONIZZAZIONE-CAMPAGNA.md` con waypoint AP corretti.
+
+<!-- storico -->
+R-151, 3/12/2026 (ADR-0164): assalto spostato al Day 43 (arrivo Day 42), cifre di Starsong +120, Dauth +300 e Ghostlord +1.000 dalle scelte di Jfs; §6 ricalcolato (Worst ~9.790). Baseline e scenari ricalcolati da 8.390 (card di Jfs 3/12).
+<!-- /storico -->

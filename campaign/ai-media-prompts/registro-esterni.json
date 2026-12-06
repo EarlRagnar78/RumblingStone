@@ -1,0 +1,45 @@
+{
+  "_cosa": "File di prompt media che restano fuori dall'albero campaign/ai-media-prompts/ perché uno script li legge dal loro percorso (comfyui_batch.py, extract_scene_prompts.py e i loro test). scripts/indice_prompt.py li mette nell'INDICE e --check boccia un */[Ii]mmagini/PROMPT-*.md che non sia qui. Decisione: ADR-0172.",
+  "file": [
+    {
+      "percorso": "07_il Portale Della Forgia Eterna/Immagini/PROMPT-IMMAGINI-07ILP.md",
+      "ambito": "arco",
+      "arco": "ARC07",
+      "cartella": "07_il Portale Della Forgia Eterna/",
+      "rimando": "07_il Portale Della Forgia Eterna/ARC07-00-INDICE.md",
+      "tipi": ["immagine"],
+      "motori": ["generico"],
+      "stadio": "bozza",
+      "immagini": 131,
+      "generato_da": "scripts/extract_scene_prompts.py",
+      "perche_fuori": "rigenerato da extract_scene_prompts.py nella cartella dell'arco; i test lo cercano lì"
+    },
+    {
+      "percorso": "07_il Portale Della Forgia Eterna/Immagini/PROMPT-RITRATTI-E-TAVOLE-ARC07.md",
+      "ambito": "arco",
+      "arco": "ARC07",
+      "cartella": "07_il Portale Della Forgia Eterna/",
+      "rimando": "07_il Portale Della Forgia Eterna/ARC07-00-INDICE.md",
+      "tipi": ["immagine"],
+      "motori": ["comfyui-flux"],
+      "stadio": "pronto",
+      "immagini": 13,
+      "generato_da": null,
+      "perche_fuori": "letto da scripts/comfyui_batch.py e dai suoi test con questo percorso"
+    },
+    {
+      "percorso": "10-stand-alone/Il-Drappo-di-Tarsilia/ALLEGATI/immagini/PROMPT-RITRATTI-E-TAVOLE.md",
+      "ambito": "stand-alone",
+      "arco": "drappo-di-tarsilia",
+      "cartella": "10-stand-alone/Il-Drappo-di-Tarsilia/",
+      "rimando": null,
+      "motivo_senza_rimando": "il Drappo è un modulo autosufficiente (Golarion, PF1e): non rimanda all'albero della campagna",
+      "tipi": ["immagine"],
+      "motori": ["comfyui-flux", "gemini-nano-banana"],
+      "stadio": "provato",
+      "immagini": 18,
+      "generato_da": null,
+      "perche_fuori": "letto da scripts/comfyui_batch.py, dai test e da tools.manifest.json; le 18 immagini Gemini sono canone (PR #590)"
+    }
+  ]
+}

@@ -51,7 +51,7 @@ Questi poteri sono sempre attivi finché i guanti sono indossati da un nano degn
     *   Ottieni **Resistenza al Fuoco 10**.
     *   Ignori gli effetti ambientali da calore eccessivo (forgie, magma, ecc.) finché il danno per round non supera 10.
 *   **Passo di Brace (Ember Step) (Su):**
-    *   Ottieni un bonus di potenziamento di **+3 m** alla velocità base di movimento a terra finquando hai a disposizione almeno 1 uso di **Salto Fiammegiante**.
+    *   Ottieni un bonus di potenziamento di **+3 m** alla velocità base di movimento a terra finquando hai a disposizione almeno 1 uso di **Salto Fiammeggiante**.
     
 
 ### Poteri Attivati (Combattimento)
@@ -70,7 +70,7 @@ Questi poteri sono sempre attivi finché i guanti sono indossati da un nano degn
     *   **Impatto:** Bersaglio deve superare **TS Tempra CD 18** o essere spinto 1,5m.
     *   **Esplosione:** Tutte le creature adiacenti al bersaglio subiscono **2d6 Fuoco** (Riflessi CD 18 dimezza).
 
-#### 3. Salto Fiammegiante (Su) 
+#### 3. Salto Fiammeggiante (Su) 
 
 *   **Utilizzi:** 3/giorno
 *   **Azione:** Azione di movimento (serve un attimo per “convogliare” le **energie del piano del fuoco** sotto di te)

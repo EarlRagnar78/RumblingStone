@@ -49,7 +49,7 @@ texture) e usa solo la libreria standard.
 4. **shapely entra in requirements-dev in canale testing** (ADR-0099), alla
    versione 2.2.0 fissata, con numpy e scipy che c'erano già (ADR-0084).
    Licenza BSD-3-Clause. In CI `genera_pianta_citta.py --tutte --check` gira
-   come passo non bloccante; sale a stable con le regole di ADR-0099.
+   come passo non bloccante; il 2026-12-03 sale a stable (ADR-0099, [misura](../esperimenti/promozioni-2026-11-27/MISURE.md)) e blocca.
    requirements.txt non cambia. La misura: senza i generatori le tre piante
    non si potevano rifare; con loro si rifanno in circa 9 secondi.
 

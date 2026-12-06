@@ -1,0 +1,111 @@
+{
+ "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGPY5CVYjvyFjbJqxCZvFTXh",
+ "messages": [
+  {
+   "id": "cmsg_019sykApdKEBBe8D8NJyiFEGPBMp9rTiUREJ3Ei5SgQRfa",
+   "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGPY5CVYjvyFjbJqxCZvFTXh",
+   "created_at": "2026-12-03T22:59:07Z",
+   "author": "agent",
+   "body": "Ho applicato a DEF-0A le quattro scelte di Jfs, e il lavoro è nella #601, ancora in bozza. […]"
+  },
+  {
+   "id": "cmsg_019sykApdKEBBe8D8NJyiFEG4sD3Fi4mezVW9R6HQDgCXe",
+   "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGPY5CVYjvyFjbJqxCZvFTXh",
+   "created_at": "2026-12-03T22:54:08Z",
+   "author": "agent",
+   "body": "{\"kind\": \"status\", \"text\": \"Arco 07 DEF-0A: applico le scelte di Jfs […]\"}"
+  },
+  {
+   "id": "cmsg_019sykApdKEBBe8D8NJyiFEG9mo45Hy6j1SBWDTm7zie8g",
+   "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGPY5CVYjvyFjbJqxCZvFTXh",
+   "created_at": "2026-12-03T22:50:04Z",
+   "author": "agent",
+   "body": "{\"kind\": \"activity\", \"tool\": \"send_message\", \"text\": \"Sent a message to the coordinator\", \"direction\": \"sent\", \"content\": \"Stato arco 07, onesto. […]\"}"
+  },
+  {
+   "id": "cmsg_019sykApdKEBBe8D8NJyiFEGD6te3idvYJUk1EFGKCfYJr",
+   "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGPY5CVYjvyFjbJqxCZvFTXh",
+   "created_at": "2026-12-03T22:47:47Z",
+   "author": "agent",
+   "body": "{\"kind\": \"activity\", \"tool\": \"send_message\", \"text\": \"From coordinator\", \"direction\": \"received\", \"content\": \"Jfs chiede cosa è stato fatto sull'arco 07. Non ti sento dalle 16:35 […]\"}"
+  },
+  {
+   "id": "cmsg_019sykApdKEBBe8D8NJyiFEG3Gc5adrmHXiLoKxHRrp1NQ",
+   "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGPY5CVYjvyFjbJqxCZvFTXh",
+   "created_at": "2026-12-03T16:35:07Z",
+   "author": "agent",
+   "body": "{\"kind\": \"activity\", \"tool\": \"decide\", \"text\": \"Chose an option\", \"decision_id\": \"cmsg_019sykApdKEBBe8D8NJyiFEGHPd5NKoecKCLRQ4HFAmzkn\", \"option_index\": 0, \"chosen_by\": \"user_X\"}"
+  },
+  {
+   "id": "cmsg_019sykApdKEBBe8D8NJyiFEGH7419GHpQ3QYykUuuuaF63",
+   "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGPY5CVYjvyFjbJqxCZvFTXh",
+   "created_at": "2026-12-03T16:34:48Z",
+   "author": "agent",
+   "body": "{\"kind\": \"activity\", \"tool\": \"decide\", \"text\": \"Chose an option\", \"decision_id\": \"cmsg_019sykApdKEBBe8D8NJyiFEGUZrndvgcCd6irySRb9zf6G\", \"option_index\": 0, \"chosen_by\": \"user_X\"}"
+  },
+  {
+   "id": "cmsg_019sykApdKEBBe8D8NJyiFEGYAVGXEfcsQzxeavvKEA2kp",
+   "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGPY5CVYjvyFjbJqxCZvFTXh",
+   "created_at": "2026-12-03T16:34:23Z",
+   "author": "agent",
+   "body": "{\"kind\": \"activity\", \"tool\": \"decide\", \"text\": \"Chose an option\", \"decision_id\": \"cmsg_019sykApdKEBBe8D8NJyiFEGU8TC84aNrhd76e93t5NpCw\", \"option_index\": 0, \"chosen_by\": \"user_X\"}"
+  },
+  {
+   "id": "cmsg_019sykApdKEBBe8D8NJyiFEG3rNt1z6r8AhAg273yMXhx9",
+   "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGPY5CVYjvyFjbJqxCZvFTXh",
+   "created_at": "2026-12-03T16:34:00Z",
+   "author": "agent",
+   "body": "{\"kind\": \"activity\", \"tool\": \"decide\", \"text\": \"Chose an option\", \"decision_id\": \"cmsg_019sykApdKEBBe8D8NJyiFEG8sgvjxcEanFAFozFrZXTqT\", \"option_index\": 0, \"chosen_by\": \"user_X\"}"
+  },
+  {
+   "id": "cmsg_019sykApdKEBBe8D8NJyiFEGSGfM7zmEraZ2MaF9oGj2wW",
+   "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGPY5CVYjvyFjbJqxCZvFTXh",
+   "created_at": "2026-12-03T16:33:39Z",
+   "author": "agent",
+   "body": "{\"kind\": \"activity\", \"tool\": \"send_message\", \"text\": \"Sent a message to the coordinator\", \"direction\": \"sent\", \"content\": \"Aperte le quattro card su DEF-0A […]\"}"
+  },
+  {
+   "id": "cmsg_019sykApdKEBBe8D8NJyiFEGHPd5NKoecKCLRQ4HFAmzkn",
+   "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGPY5CVYjvyFjbJqxCZvFTXh",
+   "created_at": "2026-12-03T16:33:37Z",
+   "author": "agent",
+   "body": "{\"kind\": \"activity\", \"tool\": \"ask_decision\", \"text\": \"Asked the project to choose an option\", \"decision\": {\"version\": 1, \"question\": \"Artemis riceve una benedizione dalle due divinità dopo la visione?\", \"options\": [{\"label\": \"Solo visione, nessuna benedizione\"}, {\"label\": \"Benedizione duale come in P2\"}], \"recommended\": 0}}"
+  },
+  {
+   "id": "cmsg_019sykApdKEBBe8D8NJyiFEGUZrndvgcCd6irySRb9zf6G",
+   "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGPY5CVYjvyFjbJqxCZvFTXh",
+   "created_at": "2026-12-03T16:33:34Z",
+   "author": "agent",
+   "body": "{\"kind\": \"activity\", \"tool\": \"ask_decision\", \"text\": \"Asked the project to choose an option\", \"decision\": {\"version\": 1, \"question\": \"Fissare CD 25 per Decifrare Scritture sulle rune del portale?\", \"options\": [{\"label\": \"CD 25, Thorik aiuta gli altri\"}, {\"label\": \"CD 20 per tutti\"}, {\"label\": \"Nessuna CD scritta\"}], \"recommended\": 0}}"
+  },
+  {
+   "id": "cmsg_019sykApdKEBBe8D8NJyiFEGU8TC84aNrhd76e93t5NpCw",
+   "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGPY5CVYjvyFjbJqxCZvFTXh",
+   "created_at": "2026-12-03T16:33:32Z",
+   "author": "agent",
+   "body": "{\"kind\": \"activity\", \"tool\": \"ask_decision\", \"text\": \"Asked the project to choose an option\", \"decision\": {\"version\": 1, \"question\": \"Quale Bane di Aegis Fang contro Fauci vale in DEF-2?\", \"options\": [{\"label\": \"Scheda: +2 TxC, +3d6, critico x4\"}, {\"label\": \"DEF-2: +1d6 oltre Dragondoom\"}], \"recommended\": 0}}"
+  },
+  {
+   "id": "cmsg_019sykApdKEBBe8D8NJyiFEG8sgvjxcEanFAFozFrZXTqT",
+   "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGPY5CVYjvyFjbJqxCZvFTXh",
+   "created_at": "2026-12-03T16:33:30Z",
+   "author": "agent",
+   "body": "{\"kind\": \"activity\", \"tool\": \"ask_decision\", \"text\": \"Asked the project to choose an option\", \"decision\": {\"version\": 1, \"question\": \"Dove si gioca la visione di Lathander e Mask a scacchi?\", \"options\": [{\"label\": \"Davanti all'affresco A6, Tempo\"}, {\"label\": \"All'Altare del Cuore di Moradin\"}, {\"label\": \"Il DM sceglie al tavolo\"}], \"recommended\": 0}}"
+  },
+  {
+   "id": "cmsg_019sykApdKEBBe8D8NJyiFEGX68f1A8KUpkN8zQ2tHZmTL",
+   "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGPY5CVYjvyFjbJqxCZvFTXh",
+   "created_at": "2026-12-03T16:33:22Z",
+   "author": "agent",
+   "body": "{\"kind\": \"activity\", \"tool\": \"send_message\", \"text\": \"From coordinator\", \"direction\": \"received\", \"content\": \"Bene. Apri subito le card per gli INFERRED di DEF-0A […]\"}"
+  },
+  {
+   "id": "cmsg_019sykApdKEBBe8D8NJyiFEGFnZxfXgi4jbYYNS4EgVPtF",
+   "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGPY5CVYjvyFjbJqxCZvFTXh",
+   "created_at": "2026-12-03T16:33:17Z",
+   "author": "agent",
+   "body": "No, la riscrittura non è finita […]"
+  }
+ ],
+ "has_more": true
+}

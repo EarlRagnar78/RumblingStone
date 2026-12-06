@@ -57,8 +57,9 @@ La presenza della Terra stabilizza la furia del Fuoco, mentre il Fuoco infonde e
 *   **Maestria dell'Attacco Poderoso (Ex):**
     *   La tua tecnica si affina, colpendo con precisione anche quando usi la forza bruta.
     *   Quando usi Attacco Poderoso con colpi senz'armi o armi naniche, riduci la penalità al tiro per colpire di **1**. (*Esempio: dichiari -4, tiri come -3, ma danni come -4*).
-*   **Cariche di Devastazione (Su):**
-    *   I guanti possiedono **3 cariche** di devastazione (**4** finché è attiva la *Benedizione della Forgia Eterna*, sotto), rinnovabili ogni giorno all'**alba** (o dopo 8 ore di riposo con preghiera a Moradin).
+*   **Cariche di Devastazione (Su), sulla Cintura:**
+    *   Le cariche e i poteri dei *Guanti della Devastazione* stanno sulla **Cintura della Devastazione** (`00_Cintura_della_Devastazione.md`), non sui Bracieri: così lo slot Mani resta libero per la forgia (canone di Jfs, 6/12). Qui sono riportate perché si usano insieme ai colpi dei Bracieri. La Cintura porta anche i poteri dei *Guanti dell'Ogre* (**+2 Forza**).
+    *   La Cintura possiede **3 cariche** di devastazione (**4** finché è attiva la *Benedizione della Forgia Eterna*, sotto), rinnovabili ogni giorno all'**alba** (o dopo 8 ore di riposo con preghiera a Moradin).
     *   **Attivazione:** Quando confermi un critico in mischia, puoi spendere cariche per aumentare il danno:
         *   1 carica: **+2d6 danni da forza**.
         *   2 cariche: **+3d6 danni da forza**.
@@ -216,8 +217,9 @@ Una volta per round, quando metti a segno un **Critico Confermato** usando Attac
 ## Benedizione della Forgia Eterna (Moradin)
 
 Dopo il **contatto con l'Altare del Cuore di Moradin** nella Sala della Forgia
-Eterna (evento ARC-07), i guanti hanno ricevuto un **potenziamento** che vale
-**da quel momento**:
+Eterna (evento ARC-07), i Bracieri e la Cintura hanno ricevuto un
+**potenziamento** che vale **da quel momento** (le cariche stanno sulla
+Cintura, Frantumare sui Bracieri):
 
 - **Cariche di Devastazione**: 3/giorno → **4/giorno**.
 - **Bonus critico**: quando confermi un critico, prima di spendere Cariche

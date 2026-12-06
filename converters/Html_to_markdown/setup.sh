@@ -32,7 +32,8 @@ check_python() {
         exit 1
     fi
     
-    local python_version=$(python3 -c 'import sys; print(".".join(map(str, sys.version_info[:2])))')
+    local python_version
+    python_version=$(python3 -c 'import sys; print(".".join(map(str, sys.version_info[:2])))')
     log_info "Found Python $python_version"
     
     if [[ $(echo "$python_version 3.7" | awk '{print ($1 >= $2)}') -eq 0 ]]; then

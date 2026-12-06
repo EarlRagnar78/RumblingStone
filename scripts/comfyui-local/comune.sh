@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC2034  # variabili lette dagli script che fanno source di questo file
 # comune.sh — shared settings for setup/start/stop/scarica-pesi.
 # COMFYUI_DIR sets where the clone, the venv and the weights live (~15 GB).
 # Default: inside the repo (gitignored). On a small /home disk use another

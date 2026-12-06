@@ -1,4 +1,18 @@
+---
+prompt_media:
+  ambito: arco
+  arco: ARC01
+  cartella: "01_LaMiniera/"
+  rimando: "01_LaMiniera/PROMPT-MEDIA.md"
+  tipi: [video, immagine, note-musica]
+  motori: [generico]
+  stadio: bozza
+  immagini: 4
+  video: 1
+---
 # ARC 01 — LA MINIERA: BELKRAM'S FALL
+
+> **Dove si usa**: [cartella dell'arco](../../../../01_LaMiniera/). **Pronte per il motore**: [ARC01-schede-video-musica.md](ARC01-schede-video-musica.md). Guida e indice: [LEGGIMI](../../LEGGIMI.md) · [INDICE](../../INDICE.md).
 
 ## *Prompt AI per Video Intro + Immagini di Sessione*
 

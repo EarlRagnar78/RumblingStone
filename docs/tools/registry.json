@@ -2,7 +2,7 @@
   "generated_by": "scripts/tools_manifest.py",
   "source": "scripts/tools.manifest.json",
   "manifest_version": "1.0.0",
-  "tool_count": 171,
+  "tool_count": 176,
   "tools": [
     {
       "id": "suggest_encounter",
@@ -9730,6 +9730,108 @@
       "optional_deps": []
     },
     {
+      "id": "copertura_ci",
+      "path": "scripts/copertura_ci.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/copertura_ci.py --check",
+      "summary": "Classifica ogni script (.py di scripts/, .sh tracciati, test fuori da scripts/tests) in A (un workflow lo lancia), B (i test lo coprono almeno al 40%), E (esente, con la ragione in plans/copertura-ci-esenzioni.json) o X (fuori da CI), e con --sintassi-sh fa bash -n su ogni .sh (R-161).",
+      "use_case": "«Questo script nuovo gira davvero in CI, o è solo dichiarato?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [
+        "git",
+        "bash"
+      ],
+      "args": [
+        {
+          "name": "--check",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Esce 1 se un file è in X (fuori da CI)"
+        },
+        {
+          "name": "--json",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Uscita in JSON"
+        },
+        {
+          "name": "--sintassi-sh",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "bash -n su ogni .sh tracciato (esclusi scripts/Old/)"
+        },
+        {
+          "name": "--misura-da",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Aggiorna plans/copertura-ci-misura.json da un rapporto coverage JSON"
+        }
+      ],
+      "inputs": [
+        {
+          "path": "plans/copertura-ci-misura.json",
+          "kind": "json",
+          "required": true,
+          "schema": null
+        },
+        {
+          "path": "plans/copertura-ci-esenzioni.json",
+          "kind": "json",
+          "required": true,
+          "schema": null
+        }
+      ],
+      "outputs": [
+        {
+          "path": "plans/copertura-ci-misura.json",
+          "kind": "json",
+          "overwrites": true,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "un file fuori da CI (con --check) o un .sh con sintassi rotta"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "legge git ls-files, i workflow e i due JSON"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_copertura_ci.py",
+        "scripts/tests/test_script_eseguiti_davvero.py"
+      ],
+      "docs": [
+        "scripts/README-automation.md",
+        "docs/explanation/ARCHITETTURA.md"
+      ]
+    },
+    {
       "id": "copertura_scene",
       "path": "scripts/copertura_scene.py",
       "category": "G-orchestration-governance",
@@ -9945,6 +10047,84 @@
         "network": false
       },
       "idempotent": true
+    },
+    {
+      "id": "distribuzione_allinea",
+      "path": "scripts/distribuzione_allinea.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "DISTRIB_TOKEN=... python3 scripts/distribuzione_allinea.py --tag vX.Y.Z [--applica] [--consenti-vecchio]",
+      "summary": "Allinea EarlRagnar78/Rumblingstone alla release stable (R-138, ADR-0162): controlla tag stable e dati personali, costruisce un commit con l'albero del tag (`.github/` resta quello di destinazione), lo spinge su allineamento/<tag>, apre la PR e accende l'auto-merge. Scrive solo su EarlRagnar78 (vincolo di Jfs, 5/12); senza --applica non scrive niente.",
+      "use_case": "«Come porto l'ultima stable su EarlRagnar78?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [
+        {
+          "name": "--tag",
+          "type": "str",
+          "required": true,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Release stable da distribuire, per esempio v1.1.0."
+        },
+        {
+          "name": "--dest",
+          "type": "str",
+          "required": false,
+          "default": "EarlRagnar78/Rumblingstone",
+          "choices": null,
+          "repeatable": false,
+          "desc": "Repo di destinazione; ogni altro valore è rifiutato in scrittura."
+        },
+        {
+          "name": "--applica",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Senza questo flag non scrive nulla."
+        },
+        {
+          "name": "--consenti-vecchio",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Distribuisce anche un tag più vecchio dell'ultima stable (altrimenti rifiutato)."
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {
+        "0": "piano senza problemi (e applicato con --applica)",
+        "1": "un controllo è fallito o la scrittura è fallita",
+        "2": "token assente"
+      },
+      "determinism": {
+        "deterministic": false,
+        "seed_flag": null,
+        "notes": "legge lo stato del repo di destinazione dalla rete"
+      },
+      "side_effects": {
+        "writes_canon": true,
+        "git_commit": false,
+        "network": true,
+        "notes": "Con --applica scrive su EarlRagnar78/Rumblingstone (rami, PR, merge), mai nel repo locale né su gsamuele78. Marcato scrittore perché il server MCP in sola lettura non lo lanci senza --allow-write."
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python scripts/distribuzione_allinea.py --help",
+      "tests": [
+        "scripts/tests/test_distribuzione_allinea.py"
+      ],
+      "docs": [
+        ".github/workflows/distribuzione-allinea.yml"
+      ]
     },
     {
       "id": "distribuzione_dry_run",
@@ -10872,6 +11052,102 @@
       "docs": [
         "scripts/README-automation.md",
         "campaign/DM-CAMPAIGN-PLAYBOOK.md"
+      ]
+    },
+    {
+      "id": "indice_prompt",
+      "path": "scripts/indice_prompt.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/indice_prompt.py [--scrivi | --check | --cerca TERMINE] [--radice DIR]",
+      "summary": "ADR-0172. L'albero dei prompt media (campaign/ai-media-prompts/): legge il front matter `prompt_media` di ogni .md e il registro-esterni.json, genera INDICE.md (per arco, personaggi, stand-alone; tabelle per tipo, motore, stadio; elenco degli id), con --check boccia un indice non aggiornato, un front matter assente o non valido, una cartella o un rimando che non esistono o che non linkano l'albero, un file del registro mancante e un */Immagini/PROMPT-*.md non registrato; con --cerca trova un termine in id, titoli e testo. Dipende da PyYAML (già in requirements.txt). Canale testing in CI (continue-on-error) fino a 14 giorni e 10 run su main.",
+      "use_case": "«Che prompt abbiamo per questo arco, per questo motore, a che stadio? L'albero è ancora in ordine?»",
+      "stability": "beta",
+      "stdlib_only": false,
+      "external_bins": [
+        "python3"
+      ],
+      "external_deps": [
+        "pyyaml"
+      ],
+      "args": [
+        {
+          "name": "--scrivi",
+          "type": "bool",
+          "required": false,
+          "default": true,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Scrive campaign/ai-media-prompts/INDICE.md (è il comportamento di default)."
+        },
+        {
+          "name": "--check",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Esce 1 se INDICE.md non è aggiornato o se un front matter, un rimando o il registro non vanno."
+        },
+        {
+          "name": "--cerca",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Cerca il termine (senza distinguere le maiuscole) in id, titoli e testo dei file dell'albero e del registro; stampa file:riga: testo."
+        },
+        {
+          "name": "--radice",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Radice del repo da leggere (per le prove); di default quella vera."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "campaign/ai-media-prompts/**/*.md, campaign/ai-media-prompts/registro-esterni.json",
+          "kind": "markdown",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "path": "campaign/ai-media-prompts/INDICE.md",
+          "kind": "markdown",
+          "overwrites": true,
+          "generated_header": true
+        }
+      ],
+      "exit_codes": {
+        "0": "fatto (o nessun problema con --check; trovato qualcosa con --cerca)",
+        "1": "problema trovato con --check, front matter non valido con --scrivi, nessuna corrispondenza con --cerca",
+        "2": "errore d'uso"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "Ordinamenti stabili, nessuna data nell'output."
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false,
+        "notes": "Scrive solo INDICE.md, che è generato; --check e --cerca sono in sola lettura."
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python3 scripts/indice_prompt.py --check",
+      "tests": [
+        "scripts/tests/test_indice_prompt.py"
+      ],
+      "docs": [
+        "plans/adr/ADR-0172-i-prompt-media-hanno-un-albero-e-un-indice.md"
       ]
     },
     {
@@ -13864,6 +14140,55 @@
       ]
     },
     {
+      "id": "rami_git",
+      "path": "scripts/rami_git.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 -I scripts/rami_git.py [--repo OWNER/NOME] > git-HHMM.json",
+      "summary": "Scrive il --git della sveglia del coordinatore: per ogni PR aperta ramo, bozza, CI (dall'ultimo run di ogni check della testa), ultimo commit e distanza da main, letti con gh api REST.",
+      "use_case": "«A che punto sono la CI e i rami delle PR aperte, per il giro dei 20 minuti?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [
+        "gh"
+      ],
+      "args": [
+        {
+          "name": "--repo",
+          "type": "str",
+          "required": false,
+          "default": "gsamuele78/RumblingStone",
+          "choices": null,
+          "repeatable": false,
+          "desc": "Repository da leggere."
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {
+        "0": "JSON scritto su stdout",
+        "1": "gh api fallito"
+      },
+      "determinism": {
+        "deterministic": false,
+        "seed_flag": null,
+        "notes": "legge lo stato vivo di GitHub"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": true
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_rami_git.py"
+      ],
+      "docs": []
+    },
+    {
       "id": "registro_letture",
       "path": "scripts/registro_letture.py",
       "category": "G-orchestration-governance",
@@ -14808,12 +15133,224 @@
       ]
     },
     {
+      "id": "stato_compito",
+      "path": "scripts/stato_compito.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/stato_compito.py calcola NODO --esegui | dichiara NODO --fatto T --in-corso T --resta T | verifica FILE | registro | elusi --base SHA | sana ID --motivo T",
+      "summary": "Stato del compito di un thread (R-160): percentuale calcolata dai Criteri del nodo nel piano, blocco Fatto/In lavorazione/Resta/Bloccato su stampato da `dichiara`, `verifica` di un testo, hook Stop e SubagentStop, registro jsonl.",
+      "use_case": "«A che punto è questo thread, in percentuale verificata? Chi ha chiuso un turno senza dichiarare lo stato?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [],
+      "args": [
+        {
+          "name": "--piano",
+          "type": "path",
+          "required": false,
+          "default": "plans/PIANO-RIPRESA-ORCHESTRATA.md",
+          "choices": null,
+          "repeatable": false,
+          "desc": "Piano da leggere"
+        },
+        {
+          "name": "calcola|dichiara|verifica|hook-stop|hook-subagent|hook-push|registro|elusi|sana",
+          "type": "subcommand",
+          "required": true,
+          "default": null,
+          "choices": [
+            "calcola",
+            "dichiara",
+            "verifica",
+            "hook-stop",
+            "hook-subagent",
+            "hook-push",
+            "registro",
+            "elusi",
+            "sana"
+          ],
+          "repeatable": false,
+          "desc": "Sottocomando"
+        },
+        {
+          "name": "nodo",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "calcola, dichiara: il nodo del piano (R-nnn, «nuovo» o «nessuno»)"
+        },
+        {
+          "name": "file",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "verifica: file col blocco Stato (il corpo di una PR)"
+        },
+        {
+          "name": "id",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "sana: l'id dell'eluso da sanare"
+        },
+        {
+          "name": "--esegui",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Esegue i comandi dei criteri: conta solo quelli che escono 0"
+        },
+        {
+          "name": "--fatto",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "dichiara: che cosa è fatto"
+        },
+        {
+          "name": "--in-corso",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "dichiara: che cosa è in lavorazione"
+        },
+        {
+          "name": "--resta",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "dichiara: che cosa resta"
+        },
+        {
+          "name": "--bloccato",
+          "type": "str",
+          "required": false,
+          "default": "niente",
+          "choices": null,
+          "repeatable": false,
+          "desc": "dichiara: su che cosa è bloccato"
+        },
+        {
+          "name": "--momento",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": [
+            "subtask",
+            "sospensione",
+            "fine"
+          ],
+          "repeatable": false,
+          "desc": "dichiara: quando si dichiara"
+        },
+        {
+          "name": "--percento",
+          "type": "int",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "dichiara: percentuale attesa, rifiutata se diversa da quella calcolata"
+        },
+        {
+          "name": "--senza-criteri",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "verifica: ammette un nodo senza criteri"
+        },
+        {
+          "name": "--motivo",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "sana: perché il turno non poteva dichiarare lo Stato (almeno 20 caratteri)"
+        },
+        {
+          "name": "--base",
+          "type": "str",
+          "required": false,
+          "default": "origin/main",
+          "choices": null,
+          "repeatable": false,
+          "desc": "elusi: il commit di base dell'intervallo da controllare"
+        },
+        {
+          "name": "--ore",
+          "type": "float",
+          "required": false,
+          "default": "2",
+          "choices": null,
+          "repeatable": false,
+          "desc": "registro: finestra in ore"
+        },
+        {
+          "name": "--json",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Uscita in JSON"
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {
+        "0": "ok (gli hook escono 0 anche quando falliscono, e lo registrano)",
+        "1": "verifica o dichiara rifiutata",
+        "2": "hook: turno bloccato, o errore d'uso"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "senza --esegui; con --esegui dipende dai comandi dei criteri"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false,
+        "notes": "`sana` scrive un file nel repo (plans/stato-compito/elusi/): dal server MCP in sola lettura non parte (mcp_vietati). `elusi` e `calcola` sono lettura; `dichiara` aggiunge una riga al registro in .claude/ (ignorato da git).",
+        "mcp_vietati": [
+          "sana"
+        ]
+      },
+      "idempotent": false,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_stato_compito.py"
+      ],
+      "docs": [
+        "docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md"
+      ]
+    },
+    {
       "id": "sveglia_coordinatore",
       "path": "scripts/sveglia_coordinatore.py",
       "category": "G-orchestration-governance",
       "language": "python",
-      "invocation": "python3 scripts/sveglia_coordinatore.py --threads FILE [--sessioni FILE...] [--piano FILE] [--memoria-storica FILE] [--coda DIR] [--registro FILE] [--urgenti LISTA] [--non-urgenti LISTA] [--prs FILE] [--config F] [--ora ISO] [--json] | --installa DIR | --check-copia FILE",
-      "summary": "Dai thread aperti ricava le azioni per il coordinatore (risolvi con prove, riprendi, attendi o programma dopo un limite d'uso, pausa ed emergenza ai non urgenti), con --prs dice a quali PR aperte dare il via (merge) o quali thread riavviare, e dice se si può avviare un thread nuovo (avvio), senza eseguire nulla.",
+      "invocation": "python3 scripts/sveglia_coordinatore.py --threads FILE [--sessioni FILE...] [--piano FILE] [--memoria-storica FILE] [--coda DIR] [--registro FILE] [--urgenti LISTA] [--non-urgenti LISTA] [--prs FILE] [--giri FILE [--scrivi-giro]] [--config F] [--ora ISO] [--json] | --installa DIR | --check-copia FILE | --check-nodi FILE",
+      "summary": "Dai thread aperti ricava le azioni per il coordinatore (risolvi con prove, riprendi, attendi o programma dopo un limite d'uso, pausa ed emergenza ai non urgenti), con --prs dice a quali PR aperte dare il via (merge) o quali thread riavviare, e dice se si può avviare un thread nuovo (avvio), con i thread senza nodo e il nodo più somigliante, senza eseguire nulla.",
       "use_case": "«Quali thread posso chiudere, quali riprendere dopo il limite, quali fermare perché la quota è alta?»",
       "stability": "beta",
       "stdlib_only": true,
@@ -14944,6 +15481,15 @@
           "choices": null,
           "repeatable": false,
           "desc": "Esce 1 se la copia non corrisponde al sorgente."
+        },
+        {
+          "name": "--check-nodi",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Esce 1 se lo stesso thread è senza nodo negli ultimi due giri del registro che hanno il campo (R-140); esce 0 senza storia."
         }
       ],
       "inputs": [],
@@ -15143,6 +15689,15 @@
           "choices": null,
           "repeatable": false,
           "desc": "Controlla che il README dica il numero vero di ADR (ADR-0121). Gira da solo; con --json dà il rapporto."
+        },
+        {
+          "name": "--readme-fatti",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Controlla che il README e docs/INDEX.md dicano il numero vero di diagrammi (blocchi mermaid di ARCHITETTURA.md) e il README quello di skill (skills/*/SKILL.md). Gira da solo; con --json dà il rapporto."
         }
       ],
       "inputs": [

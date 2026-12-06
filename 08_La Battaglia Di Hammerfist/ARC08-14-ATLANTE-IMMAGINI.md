@@ -5,8 +5,8 @@
 > sessione → prompt d'origine (se rintracciabile) → **quando mostrarla**.
 > **Stato**: canonico (indice visivo; piano ARC-08 C3). **Ultima
 > revisione**: 2026-07-02.
-> **Fonte prompt**: `campaign/ai-media-prompts/09_ARC08_battaglia-
-> hammerfist.md` (5 prompt di scena nominati: 3.1 Generale e l'Orda /
+> **Fonte prompt**: `campaign/ai-media-prompts/archi/ARC08-battaglia-hammerfist/ARC08-prompt-media.md`
+> (5 prompt di scena nominati: 3.1 Generale e l'Orda /
 > 3.2 Difesa delle Mura / 3.3 Soffio di Fauci / 3.4 Ultima Resistenza /
 > 3.5 Ritorno dei Rumbling Stones).
 > **Nota rinomina**: la cartella `immage_campaign/` → **`immagini/`**

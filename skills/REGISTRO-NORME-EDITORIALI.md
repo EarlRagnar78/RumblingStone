@@ -177,7 +177,8 @@ EOF
 | `npc-villain-boosting` | **EL ≤ APL+4**, e oltre il tetto serve un `Boost log:` | **critico** | 🔴 non misurato — il controllo **esiste** (`validate_modules.py --tetto-el`, APL letto da `state.md`) ma **non ha superficie**: la forma `**EL**: [N]` che `AGENTS.md` prescrive ha **zero occorrenze**, e i 150 «EL N» nudi mescolano dichiarazioni e menzioni. Prerequisito: marcare gli incontri |
 | `ADR-0000-template.md` · D7 di PIANO-RECUPERO | un ADR **nuovo** porta il numero prenotato in `plans/adr-prenotati.json` prima del ramo, e la prenotazione si toglie nel commit che lo porta | **maggiore** | 🟢 `validate_docs.py --sorgenti`: rosso se un numero prenotato è usato da un'altra decisione o se una prenotazione è arrivata e non è tolta. 🔎 Nasce dal doppio `ADR-0086` di #216 e #230, il 2026-10-10 |
 | `ADR-0000-template.md` · D7 di PIANO-RECUPERO | un ADR **nuovo** ha le **alternative considerate** e la condizione **«Da rivedere se»** | **minore** | 🔴 non misurato — vale dagli ADR scritti dopo il 2026-10-10 e non ce n'è ancora uno; gli 87 già accettati non si riscrivono, e un rilevatore che li esenta per numero va scritto col primo ADR nuovo |
-| `.github/pull_request_template.md` · D7 di PIANO-RECUPERO | il corpo di una PR scrive un controllo non girato come **non eseguito**, mai «passato», e dice come si torna indietro | **minore** | 🔴 non misurato — il corpo della PR non sta nel repo, e nessuno script lo legge; il modello è il promemoria |
+| `.github/pull_request_template.md` · D7 di PIANO-RECUPERO | il corpo di una PR scrive un controllo non girato come **non eseguito**, mai «passato», e dice come si torna indietro | **minore** | 🔴 non misurato — il corpo della PR non sta nel repo, e il controllo del corpo (riga sotto) vede le sezioni, non le parole; il modello è il promemoria |
+| `.github/pull_request_template.md` · R-158 (Jfs, 2026-12-05) | il corpo di una PR apre con il **riassunto per chi non legge il diff**: `## Cosa fa`, `## Perché`, `## Parte del progetto`, `## Come si verifica`, `## Rischi e limiti`, ognuna con del testo; sotto, Nodo, Chiude e MS (fonti: modello delle PR di GitHub, Google eng-practices «Writing good CL descriptions») | **minore** | 🟡 `piano_ripresa.py --sezioni-in`, passo di `piano.yml` in canale testing dal 2026-12-05 e non bloccante: vede che le sezioni ci sono e non sono vuote, non che il testo sia chiaro. Prima della norma, 0 corpi su 34 delle ultime PR unite scritte da persone la passavano |
 
 ---
 
@@ -186,7 +187,7 @@ EOF
 | | Norme registrate |
 |---|---:|
 | 🟢 misurate | 45 |
-| 🟡 misurate in parte, con il limite scritto | 42 |
+| 🟡 misurate in parte, con il limite scritto | 43 |
 | 🔴 **non misurate, con la ragione scritta** | 14 |
 | ⚪ non applicabili | 0 |
 

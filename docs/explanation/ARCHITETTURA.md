@@ -972,7 +972,7 @@ flowchart LR
 | `instradamento_agenti.py --cancello` | push e PR finché manca un agente della riga «Catena:», letta dal registro o, per il messaggio di avvio del thread, dalla trascrizione; il canone fuori dal ramo di gruppo | ADR-0146, ADR-0149, ADR-0153 |
 | `cricchetto_prosa.py` in CI | una norma di prosa che peggiora sui file di gioco cambiati | ADR-0146 |
 | `verifica_px.py`, `verifica_rimandi.py`, `.claude/agent-evals/` in CI | somme di PX e rimandi sbagliati; un agente che non passa i suoi tre casi | ADR-0148 |
-| `documentazione_allineata.py` in CI | un agente, uno script, un workflow o un hook aggiunto senza la riga nel suo indice; il debito vecchio sta sotto un tetto che scende | ADR-0153 |
+| `documentazione_allineata.py` in CI | un agente, uno script, un workflow, un hook, una cartella di primo livello o un modulo di `10-stand-alone/` aggiunto senza la riga nel suo indice (le cartelle, nel README); il debito vecchio sta sotto un tetto che scende | ADR-0153, ADR-0173 |
 | `documentazione_allineata.py --attiva` nella routine del lunedì | niente: se una delle quattro regole scatta (debito oltre il tetto; agente, workflow o hook scoperto; ARCHITETTURA indietro di 3 ADR o di uno con più di 14 giorni; un indice fermo da 30 giorni) chiede al coordinatore un thread con `autore-documenti` e la lista del lavoro | ADR-0153 |
 
 I registri degli hook (`.claude/.uso-*.jsonl`) restano nel container del
@@ -1070,7 +1070,7 @@ stateDiagram-v2
 |---|---|
 | Python 3.13 (Debian 13), pytest, pip-audit, Dependabot, typst e pdfimpose da PyPI (ADR-0116); ruff, uv e il job dei convertitori dal 2026-11-08 (#353, misure in `plans/esperimenti/promozioni-2026-11-08/`); dal 2026-11-25 pytest-xdist nel passo pytest del job principale e i cancelli delle marche sulle righe cambiate (`controlla_marche.py`, ADR-0109), della scheda in `validate_skills` (ADR-0114), dei numeri (`--cancello-numeri`, ADR-0118), dei 14 conti PF1e ora `fatti` (ADR-0119) e della *d* eufonica (ADR-0120), scelta del DM D8 (misure in `plans/esperimenti/promozioni-2026-11-25/`); dal 2026-12-03 shapely e il passo delle piante delle città (ADR-0102, misure in `plans/esperimenti/promozioni-2026-11-27/`) | stable |
 | workflow Release, riscontro SRD (ADR-0103), il job della suite su Python 3.14 (non bloccante) | testing |
-| `misura_plugin_regole.py` (ADR-0121), ancora in `plans/esperimenti/plugin-regole-2026-11-09/` | prova, fuori dalla CI |
+| `misura_plugin_regole.py --check` (ADR-0121), ancora in `plans/esperimenti/plugin-regole-2026-11-09/`; esce 1 sotto il 100% e senza le fonti in cache, e da dicembre è un passo non bloccante di `riscontro-srd` | testing |
 | spaCy, Stanza, LLM locale, mypy, sentence-transformers (`misura_ripetizioni_frasi`), transformers con un NLI multilingue (`misura_fedelta_nli`), tutti solo in locale | unstable |
 | NLI per le contraddizioni fra file, varianti dei nomi, numeri incrociati (provati due volte per ADR-0108) | non adottati: nessun guadagno misurato |
 
@@ -1145,6 +1145,7 @@ il DM ha davanti al tavolo.
 | chi prepara la serata | quante pagine sfoglia il DM per i numeri | `python3 scripts/misura_distanza_pagine.py PDF` | mediana delle distanze per persona | indicatore, a mano |
 | CI, a ogni PR | il volume ha la struttura degli AP: introduzioni, chiavi d'area, mappe vicine, appendici, ritratti (ADR-0122) | `python3 scripts/misura_distanza_pagine.py --volume --tutti --check` | ✗ per booklet e misura sotto la soglia dei riferimenti | testing, non bloccante (job `stampa-misurata`) |
 | CI, a ogni PR | il volume regge la prestampa | `python3 scripts/misura_stampa.py --tutti --check` | corpo, gabbia, dpi, riquadri spezzati | job `stampa-misurata`, tetti |
+| CI, a ogni PR | ogni script e ogni test del repo gira davvero in CI, non solo è nominato (ADR-0171) | `python3 scripts/copertura_ci.py --check`, `--sintassi-sh` | ✗ con il percorso di ogni file fuori da CI (livello X); un `.sh` con la sintassi rotta | testing, non bloccante fino al 2026-12-19 (job `copertura-script`); gli `.sh` partono nel test con i comandi finti (livello T) e `--sintassi-sh` ne prova la sintassi |
 | CI, a ogni PR | un box non dice al gruppo cosa capisce o sa («capite che…») | `python3 scripts/misura_box_telecomando.py --check` | colpi fuori da `ACCETTATI` | cancello nei test (`test_misure_rigorose`) |
 | chi riscrive la prosa | un'immagine già usata in un altro box, anche con altre parole | `python3 scripts/misura_ripetizioni_frasi.py --check` | coppie sopra 0,80 (embedding MiniLM) fuori da `plans/scrittura/ripetizioni-accettate.json` | cancello locale |
 | chi riscrive la prosa | il riscritto non contraddice l'originale | `python3 scripts/misura_fedelta_nli.py --ripara ORIGINALE RISCRITTO`, e da sé in `ciclo_prosa revisione` e `misura` | la riga che contraddice torna com'era | correzione automatica, solo in locale |
@@ -1363,7 +1364,7 @@ sono rimaste identiche byte per byte.
 | Schema JSON per ogni file di dati (ADR-0112 §3) | — | **non ancora nel codice**: `sistemi.py --check` controlla la struttura del plugin, non i campi dei file di dati |
 | Regole complete delle creature (lotti 1-5, #369-#375) | capacità `creature.talenti` (`sistemi/<id>/dati/talenti.toml`, regola in `dmcore/talenti.py`; in PF1e anche i requisiti di 18 classi di prestigio in `[requisiti]`); in `creature.toml` le tabelle `[tratti_tipo]` (costrutti e non morti senza Costituzione, melme e parassiti senza Intelligenza) e `[pf_bonus_costrutti]` (pf bonus per taglia) | fatto: tratti dei tipi 45/45 in 3.5 e PF1e, bonus dei costrutti 9/9; li usa `genera_creatura` (e `creature_pf1e` per PF1e) |
 | Verifica di una scheda via MCP (ADR-0124, proposta) | `scripts/verifica_talenti.py`, `scripts/verifica_scheda.py`, capacità `creature.gradi` e `creature.liste_incantesimi`; talenti e classi dei manuali 3.5 fuori SRD solo con nomi e numeri | fatto: prerequisiti dei talenti nell'ordine SRD d20 → 3.5 → PF1e, gradi, incantesimi per livello, numeri di `conformita_statblocchi` in una chiamata |
-| Cumulo dei bonus per tipo (ADR-0126, proposta) | capacità `bonus.cumulo` in `sistemi/d20/dati/bonus.toml`, `dmcore/bonus.py` | lotto 1 di 12 del programma «regole senza omissioni»: `verifica_scheda` giudica TS e attacco senza tolleranza; gli altri lotti cambieranno questa riga |
+| Cumulo dei bonus per tipo (ADR-0126, accettata; lotti 9-12 aperti) | capacità `bonus.cumulo` in `sistemi/d20/dati/bonus.toml`, `dmcore/bonus.py` | lotto 1 di 12 del programma «regole senza omissioni»: `verifica_scheda` giudica TS e attacco senza tolleranza; gli altri lotti cambieranno questa riga |
 | Coerenza della storia (ADR-0125, accettata) | `coerenza_campagna.py fatti … --state` contro `campaign/state.yaml` | in testing, solo sui fatti strutturati |
 | Prova con un plugin d20 finto e uno non d20 | `scripts/tests/dati/prova-d20-due/`, `prova-mucchio-d10/` | fatto: d20 senza toccare il nucleo; non d20 lavorato per intero da 4 strumenti e in parte da 3 (suggest_encounter, genera_creatura, verifica_scheda), 15 lo rifiutano. Resta una prova, non un sistema supportato |
 
@@ -1407,7 +1408,7 @@ flowchart TB
         BL --> CN
     end
     subgraph TAB["Tabelle dei plugin (ADR-0121)"]
-        MPR{"misura_plugin_regole.py<br/>riga per riga"}
+        MPR{"misura_plugin_regole.py --check<br/>riga per riga, esce 1 sotto il 100%"}
         SRD[("SRD 3.5 e PRD PF1e<br/>in cache, sha256 fissati")]
         SRD --> MPR
         PLG --> MPR

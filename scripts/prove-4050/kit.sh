@@ -58,6 +58,7 @@ ferma_server() {
   SERVER_PID=""; SERVER_CTX=""
   terminale_a_posto
 }
+# shellcheck disable=SC2154  # codice_kit nasce dentro la trap
 trap 'codice_kit=$?; ferma_server; rs_fine_registro "$codice_kit"' EXIT
 
 # server_con_ctx CTX — un server Ollama col contesto CTX, acceso dal kit se serve

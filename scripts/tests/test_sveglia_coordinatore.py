@@ -78,8 +78,9 @@ class Base(unittest.TestCase):
             argv += ["--memoria-storica", str(self.scrivi("ms.md", ms))]
         cartella = self.d / "coda"
         cartella.mkdir(exist_ok=True)
-        for nome in coda or []:
-            (cartella / f"{nome}.md").write_text("voce\n", encoding="utf-8")
+        voci = coda if isinstance(coda, dict) else {n: "voce\n" for n in coda or []}
+        for nome, contenuto in voci.items():  # coda come dict: nome file -> contenuto
+            (cartella / f"{nome}.md").write_text(contenuto, encoding="utf-8")
         argv += ["--coda", str(cartella)]
         if sessioni:
             argv += ["--sessioni"] + [str(self.scrivi(f"s{i}.json", s)) for i, s in enumerate(sessioni)]
@@ -1165,3 +1166,726 @@ class TestGiri(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestStatoCompito(Base):
+    """R-160: un thread working senza Stato del compito recente, o che ha eluso il hook, riceve `stato`."""
+
+    def lancia_stato(self, threads, voci):
+        reg = self.scrivi("stato.jsonl", "".join(json.dumps(v) + "\n" for v in voci))
+        _, esito, _ = self.lancia(threads, extra=["--stato-compito", str(reg), "--non-urgenti", "a,b"])
+        return [x for x in esito["azioni"] if x["tipo"] == "stato"], esito
+
+    def test_senza_stato_si_segnala(self):
+        az, _ = self.lancia_stato([thread("a", "A", "working", session_id="s1")], [])
+        self.assertEqual(len(az), 1)
+        self.assertIn("nessuno Stato", az[0]["motivo"])
+        self.assertEqual(az[0]["chiave"], "stato:a")
+
+    def test_stato_recente_non_si_segnala(self):
+        az, _ = self.lancia_stato([thread("a", "A", "working", session_id="s1")],
+                                  [{"ora": "2026-12-03T11:30:00Z", "sessione": "s1", "evento": "stato"}])
+        self.assertEqual(az, [])
+
+    def test_stato_vecchio_si_segnala(self):
+        az, _ = self.lancia_stato([thread("a", "A", "working", session_id="s1")],
+                                  [{"ora": "2026-12-03T08:00:00Z", "sessione": "s1", "evento": "stato"}])
+        self.assertEqual(len(az), 1)
+        self.assertIn("più vecchio", az[0]["motivo"])
+
+    def test_eluso_dopo_lo_stato_si_segnala(self):
+        az, _ = self.lancia_stato([thread("a", "A", "working", session_id="s1")],
+                                  [{"ora": "2026-12-03T11:30:00Z", "sessione": "s1", "evento": "stato"},
+                                   {"ora": "2026-12-03T11:40:00Z", "sessione": "s1", "evento": "eluso"}])
+        self.assertEqual(az[0]["elusi"], 1)
+
+    def test_lo_stato_di_un_altra_sessione_non_conta(self):
+        az, _ = self.lancia_stato([thread("a", "A", "working", session_id="s1")],
+                                  [{"ora": "2026-12-03T11:30:00Z", "sessione": "s2", "evento": "stato"}])
+        self.assertEqual(len(az), 1)
+
+    def test_stato_con_sessione_remota_si_abbina(self):
+        # il registro scrive l'uuid locale in «sessione» e il cse_ in «sessione_remota»
+        az, _ = self.lancia_stato([thread("a", "A", "working", session_id="cse_X1")],
+                                  [{"ora": "2026-12-03T11:30:00Z", "sessione": "1b62d190-uuid", "evento": "stato",
+                                    "sessione_remota": "cse_X1"}])
+        self.assertEqual(az, [])
+
+    def test_sessione_remota_si_abbina_sul_suffisso(self):
+        az, _ = self.lancia_stato([thread("a", "A", "working", session_id="session_X1")],
+                                  [{"ora": "2026-12-03T11:30:00Z", "sessione": "u", "evento": "stato",
+                                    "sessione_remota": "cse_X1"}])
+        self.assertEqual(az, [])
+
+    def test_sessione_remota_di_un_altro_thread_non_conta(self):
+        az, _ = self.lancia_stato([thread("a", "A", "working", session_id="cse_X1")],
+                                  [{"ora": "2026-12-03T11:30:00Z", "sessione": "u", "evento": "stato",
+                                    "sessione_remota": "cse_X2"}])
+        self.assertEqual(len(az), 1)
+
+    def test_eluso_con_sessione_remota_si_abbina(self):
+        az, _ = self.lancia_stato([thread("a", "A", "working", session_id="cse_X1")],
+                                  [{"ora": "2026-12-03T11:30:00Z", "sessione": "u", "evento": "stato",
+                                    "sessione_remota": "cse_X1"},
+                                   {"ora": "2026-12-03T11:40:00Z", "sessione": "u", "evento": "eluso",
+                                    "sessione_remota": "cse_X1"}])
+        self.assertEqual(az[0]["elusi"], 1)
+
+    def test_senza_session_id_va_in_saltati(self):
+        az, esito = self.lancia_stato([thread("a", "A", "working")], [])
+        self.assertEqual(az, [])
+        self.assertTrue(any("session_id" in s["motivo"] for s in esito["saltati"]))
+
+    def test_thread_non_working_si_lascia(self):
+        az, _ = self.lancia_stato([thread("b", "B", "blocked", session_id="s1")], [])
+        self.assertEqual(az, [])
+
+    def test_riga_illeggibile_e_un_avviso(self):
+        reg = self.scrivi("stato.jsonl", "non json\n")
+        _, esito, _ = self.lancia([thread("a", "A", "working", session_id="s1")],
+                                  extra=["--stato-compito", str(reg)])
+        self.assertTrue(any("stato-compito" in x for x in esito["avvisi"]))
+
+
+class TestEluso(Base):
+    """R-160: un «eluso» del hook dello Stato è un allarme che entra fra le azioni trovate del giro."""
+
+    def lancia_eluso(self, threads, voci):
+        reg = self.scrivi("stato.jsonl", "".join(json.dumps(v) + "\n" for v in voci))
+        _, esito, _ = self.lancia(threads, extra=["--stato-compito", str(reg), "--non-urgenti", "a,b"])
+        return [x for x in esito["azioni"] if x["tipo"] == "eluso"], esito
+
+    def test_eluso_recente_e_un_azione_con_chiave(self):
+        az, _ = self.lancia_eluso([thread("a", "A", "working", session_id="s1")],
+                                  [{"ora": "2026-12-03T11:30:00Z", "sessione": "s1", "evento": "stato"},
+                                   {"ora": "2026-12-03T11:40:00Z", "sessione": "s1", "evento": "eluso",
+                                    "id": "20261203T114000-s1"}])
+        self.assertEqual(len(az), 1)
+        self.assertEqual(az[0]["chiave"], "eluso:a")
+        self.assertEqual(az[0]["ids"], ["20261203T114000-s1"])
+        self.assertNotIn("eluso", sv.NON_GESTI)
+
+    def test_eluso_resta_allarme_anche_dopo_uno_stato(self):
+        az, _ = self.lancia_eluso([thread("a", "A", "working", session_id="s1")],
+                                  [{"ora": "2026-12-03T11:00:00Z", "sessione": "s1", "evento": "eluso"},
+                                   {"ora": "2026-12-03T11:30:00Z", "sessione": "s1", "evento": "stato"}])
+        self.assertEqual(len(az), 1)
+
+    def test_eluso_vale_anche_per_un_thread_bloccato(self):
+        az, _ = self.lancia_eluso([thread("b", "B", "blocked", session_id="s1")],
+                                  [{"ora": "2026-12-03T11:40:00Z", "sessione": "s1", "evento": "eluso"}])
+        self.assertEqual(len(az), 1)
+
+    def test_eluso_vecchio_non_e_piu_allarme(self):
+        az, _ = self.lancia_eluso([thread("a", "A", "working", session_id="s1")],
+                                  [{"ora": "2026-12-01T08:00:00Z", "sessione": "s1", "evento": "eluso"}])
+        self.assertEqual(az, [])
+
+
+# ---------------------------------------------------------------- i thread fermi di qualunque età (R-140, R-070)
+
+PIANO_FERMI = PIANO + """- [ ] **R-110** Con dipendenze chiuse
+  - Dip: R-101, R-107
+- [ ] **R-111** Dal messaggio
+"""
+
+
+def msg_f(tid, quando, corpo, mid="m1", autore="agent"):
+    return {"id": mid, "thread_id": tid, "created_at": quando, "author": autore,
+            "body": corpo if isinstance(corpo, str) else json.dumps(corpo)}
+
+
+class TestThreadFermi(Base):
+    """I casi del censimento del 5/12 (CENSIMENTO-THREAD-FERMI.md): nessun thread resta ad aspettare in eterno."""
+
+    def lancia_fermi(self, threads, letture=None, extra=(), piano=PIANO_FERMI, coda=None):
+        ex = list(extra)
+        if letture:
+            cart = self.d / "letture"
+            cart.mkdir(exist_ok=True)
+            for i, (tid, messaggi) in enumerate(letture.items()):
+                (cart / f"{i}.json").write_text(json.dumps({"thread_id": tid, "messages": messaggi}), encoding="utf-8")
+            ex += ["--letture", str(cart)]
+        return self.lancia(threads, piano=piano, coda=coda, extra=ex)
+
+    def tipi(self, e, tid):
+        return [a["tipo"] for a in e["azioni"] if (a.get("thread") or {}).get("id") == tid]
+
+    def test_lavoro_dichiarato_prosegue_e_non_si_risolve(self):
+        # «Dare una tattica al re»: review_ready con voce di coda, ma dichiara lavoro che resta
+        t = thread("re", "Dare una tattica al re", "review_ready", last_activity="2026-12-03T09:00:00Z")
+        lett = {"re": [msg_f("re", "2026-12-03T09:00:00Z", "Fatto il §12.\n\nStato: pronto a proseguire con "
+                                                        "scheda statblocco, §13-§15 e box.")]}
+        _, e, _ = self.lancia_fermi([t], lett, coda=["dare-una-tattica-al-re"])
+        self.assertEqual(self.tipi(e, "re"), ["prosegui"])
+        self.assertIn("Stato: pronto a proseguire", e["azioni"][0]["prove"][0])
+        self.assertTrue(e["azioni"][0]["messaggio"])
+
+    def test_resta_vuoto_si_risolve(self):
+        t = thread("ok", "Finito", "done", last_activity="2026-12-03T09:00:00Z")
+        lett = {"ok": [msg_f("ok", "2026-12-03T09:00:00Z", "Stato:\n- Fatto: tutto\n- Resta: niente")]}
+        _, e, _ = self.lancia_fermi([t], lett, coda=["finito"])
+        self.assertEqual(self.tipi(e, "ok"), ["risolvi"])
+
+    def test_resta_dal_registro_stato_compito(self):
+        t = thread("rg", "Finito", "done", session_id="session_RG", last_activity="2026-12-03T09:00:00Z")
+        reg = self.scrivi("stato.jsonl", json.dumps({"ora": "2026-12-03T09:00:00Z", "sessione": "session_RG",
+                                                     "evento": "stato", "resta": ["box", "§13"]}) + "\n")
+        _, e, _ = self.lancia_fermi([t], extra=["--stato-compito", str(reg)], coda=["finito"])
+        self.assertEqual(self.tipi(e, "rg"), ["prosegui"])
+
+    def test_resta_dal_registro_con_sessione_remota(self):
+        t = thread("rg", "Finito", "done", session_id="cse_RG", last_activity="2026-12-03T09:00:00Z")
+        reg = self.scrivi("stato.jsonl", json.dumps({"ora": "2026-12-03T09:00:00Z", "sessione": "uuid-locale",
+                                                     "sessione_remota": "cse_RG", "evento": "stato",
+                                                     "resta": ["box"]}) + "\n")
+        _, e, _ = self.lancia_fermi([t], extra=["--stato-compito", str(reg)], coda=["finito"])
+        self.assertEqual(self.tipi(e, "rg"), ["prosegui"])
+
+    def test_letture_date_ma_non_di_questo_thread_non_risolve(self):
+        # con --letture, un thread risolvibile senza la sua lettura non si chiude: il lavoro dichiarato non si vede
+        t = thread("re", "Dare una tattica al re", "review_ready", last_activity="2026-12-03T09:00:00Z")
+        altro = thread("x", "Altro", "done", last_activity="2026-12-03T09:00:00Z")
+        lett = {"x": [msg_f("x", "2026-12-03T09:00:00Z", "Resta: niente")]}
+        _, e, _ = self.lancia_fermi([t, altro], lett, coda=["dare-una-tattica-al-re", "altro"])
+        self.assertEqual(self.tipi(e, "re"), ["manca"])
+        self.assertEqual(self.tipi(e, "x"), ["risolvi"])
+
+    def test_impegno_detto_senza_riga_stato_prosegue(self):
+        # il thread dei prompt aspetta Kaggle: «Continuo a controllare … ti scrivo la tabella»
+        t = thread("kg", "Riscrivere i prompt", "review_ready", last_activity="2026-12-03T09:00:00Z")
+        lett = {"kg": [msg_f("kg", "2026-12-03T09:00:00Z", "F3K4 è in coda su Kaggle. Continuo a controllare "
+                                                        "ogni 30-45 minuti e ti scrivo la tabella a fine corsa.")]}
+        _, e, _ = self.lancia_fermi([t], lett, coda=["riscrivere-i-prompt"])
+        self.assertEqual(self.tipi(e, "kg"), ["prosegui"])
+
+    def test_stato_senza_lavoro_e_un_impegno_non_prosegue(self):
+        # con una riga Stato che non dice di proseguire, l'impegno nel testo non conta
+        t = thread("ok", "Finito", "done", last_activity="2026-12-03T09:00:00Z")
+        lett = {"ok": [msg_f("ok", "2026-12-03T09:00:00Z", "Ti scrivo per dire che è unita.\nStato: chiuso")]}
+        _, e, _ = self.lancia_fermi([t], lett, coda=["finito"])
+        self.assertEqual(self.tipi(e, "ok"), ["risolvi"])
+
+    def test_aspetta_una_pr_non_unita_non_si_risolve(self):
+        t = thread("ms", "Chiudere le regole", "review_ready", last_activity="2026-12-03T09:00:00Z")
+        lett = {"ms": [msg_f("ms", "2026-12-03T09:00:00Z", "Ricevuto: la #670 aspetta la #673 e il tuo avviso.")]}
+        _, e, _ = self.lancia_fermi([t], lett, coda=["chiudere-le-regole"])
+        self.assertEqual(self.tipi(e, "ms"), [])
+        self.assertTrue(any("#673" in s["motivo"] for s in e["saltati"]))
+
+    def test_lavoro_dichiarato_recente_ha_ancora_tempo(self):
+        t = thread("re", "Dare una tattica al re", "review_ready", last_activity="2026-12-03T11:55:00Z")
+        lett = {"re": [msg_f("re", "2026-12-03T11:55:00Z", "Resta: i box")]}
+        _, e, _ = self.lancia_fermi([t], lett, coda=["dare-una-tattica-al-re"])
+        self.assertEqual(self.tipi(e, "re"), [])
+        self.assertTrue(any("ha ancora tempo" in s["motivo"] for s in e["saltati"]))
+
+    def test_card_aperta_non_si_chiude(self):
+        t = thread("cd", "Finito", "done", last_activity="2026-12-03T09:00:00Z")
+        lett = {"cd": [msg_f("cd", "2026-12-03T09:00:00Z", {"tool": "ask_decision", "decision": {"question": "A o B?"}},
+                           mid="card1")]}
+        _, e, _ = self.lancia_fermi([t], lett, coda=["finito"])
+        self.assertNotIn("risolvi", self.tipi(e, "cd"))
+        self.assertIn("riproponi", self.tipi(e, "cd"))
+
+    def test_pr_attesa_unita_sblocca(self):
+        # il vecchio thread delle catene: aspettava una PR che poi è entrata (citata dalla memoria storica)
+        t = thread("ct", "Comporre le catene", "done", last_activity="2026-12-02T08:00:00Z")
+        lett = {"ct": [msg_f("ct", "2026-12-02T08:00:00Z", "Chiudo appena entra la #300: aspetto il merge della #300.")]}
+        _, e, _ = self.lancia_fermi([t], lett)
+        self.assertEqual(self.tipi(e, "ct"), ["sbloccato"])
+        self.assertIn("#300", e["azioni"][0]["prove"][0])
+
+    def test_pr_attesa_non_unita_aspetta_e_dopo_24_ore_e_fermo_da(self):
+        t = thread("ct", "Comporre le catene", "done", last_activity="2026-12-02T08:00:00Z")
+        lett = {"ct": [msg_f("ct", "2026-12-02T08:00:00Z", "Aspetto il merge della #999.")]}
+        _, e, _ = self.lancia_fermi([t], lett)
+        self.assertEqual(self.tipi(e, "ct"), ["fermo_da"])
+        self.assertTrue(any("#999" in s["motivo"] for s in e["saltati"]))
+
+    def test_blocked_con_dipendenze_chiuse_sblocca(self):
+        p = PIANO_FERMI.replace("  - Dip: R-101, R-107", "  - Thread: Aspetta le dipendenze · Dip: R-101, R-107")
+        t = thread("bl", "Aspetta le dipendenze", "blocked", last_activity="2026-12-03T08:00:00Z")
+        _, e, _ = self.lancia_fermi([t], piano=p)
+        self.assertEqual(self.tipi(e, "bl"), ["sbloccato"])
+
+    def test_fallito_da_ore_senza_limite_si_riprende(self):
+        # «Preparare la sessione del 30 novembre», «Completare le regole»: failed/stopped da giorni senza limite
+        t1 = thread("f1", "Preparare la sessione", "failed", last_error="boom", last_activity="2026-12-01T10:00:00Z")
+        t2 = thread("f2", "Completare le regole", "stopped", last_activity="2026-12-03T09:00:00Z")
+        _, e, _ = self.lancia_fermi([t1, t2])
+        for tid in ("f1", "f2"):
+            a = next(a for a in e["azioni"] if a["thread"]["id"] == tid)
+            self.assertEqual((a["tipo"], a["perche"], a["r070"]), ("riprendi", "senza_limite", True))
+            self.assertEqual(a["chiave"], f"riprendi:{tid}")
+
+    def test_blocked_da_piu_di_un_giorno_e_fermo_da(self):
+        t = thread("bx", "Serve Jfs", "blocked", last_activity="2026-12-02T06:00:00Z")
+        codice, e, _ = self.lancia_fermi([t])
+        self.assertEqual(codice, 1)
+        a = next(a for a in e["azioni"] if a["tipo"] == "fermo_da")
+        self.assertEqual((a["thread"]["id"], a["eta_ore"], a["aspetta"]), ("bx", 30.0, "una persona"))
+        self.assertEqual(e["fermi"][0]["id"], "bx")
+
+    def test_fermo_con_un_gesto_non_e_fermo_da(self):
+        t = thread("f1", "Preparare la sessione", "failed", last_activity="2026-12-01T10:00:00Z")
+        _, e, _ = self.lancia_fermi([t])
+        self.assertNotIn("fermo_da", self.tipi(e, "f1"))
+        self.assertEqual(e["fermi"][0]["azioni"], ["riprendi"])
+
+    def test_scrivi_giro_registra_i_gesti_nuovi(self):
+        giri = self.d / "giri.jsonl"
+        t = thread("bx", "Serve Jfs", "blocked", last_activity="2026-12-02T06:00:00Z")
+        self.lancia_fermi([t], extra=["--giri", str(giri), "--scrivi-giro"])
+        riga = json.loads(giri.read_text().splitlines()[-1])
+        self.assertIn("fermo_da:bx", riga["trovate"])
+
+    def test_piu_file_di_thread_si_uniscono(self):
+        vecchio = self.scrivi("t-vecchio.json", [thread("f1", "Preparare la sessione", "stopped",
+                                                         last_activity="2026-12-01T10:00:00Z"),
+                                                  thread("w1", "Lavora", "stopped", last_activity="2026-12-03T08:00:00Z")])
+        nuovo = self.scrivi("t-nuovo.json", [thread("w1", "Lavora", "working", last_activity="2026-12-03T11:59:00Z")])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            sv.main(["--threads", str(vecchio), str(nuovo), "--ora", ORA, "--json"])
+        e = json.loads(out.getvalue())
+        self.assertEqual({f["id"] for f in e["fermi"]}, {"f1"})  # w1 è working nell'istantanea più recente
+        self.assertIn("riprendi:f1", [a["chiave"] for a in e["azioni"]])
+
+    def test_nodo_dalla_riga_nodo_dei_messaggi(self):
+        t = thread("nm", "Senza campo Thread", "blocked", last_activity="2026-12-01T10:00:00Z")
+        lett = {"nm": [msg_f("nm", "2026-12-01T10:00:00Z", "Parto.\nNodo: R-111\nCatena: x")]}
+        _, e, _ = self.lancia_fermi([t], lett)
+        f = e["fermi"][0]
+        self.assertEqual((f["nodi"], f["fonte_nodo"]), (["R-111"], "riga «Nodo:» nei messaggi del thread"))
+
+    def test_nodo_dal_titolo_della_pr(self):
+        t = thread("np", "Senza campo Thread", "blocked", session_id="session_NP", last_activity="2026-12-01T10:00:00Z")
+        prs = [{"number": 9, "title": "R-111: qualcosa", "state": "MERGED", "session_id": "cse_NP"}]
+        _, e, _ = self.lancia_fermi([t], extra=["--prs", str(self.scrivi("p.json", prs))])
+        self.assertEqual((e["fermi"][0]["nodi"], e["fermi"][0]["fonte_nodo"]), (["R-111"], "titolo della PR #9"))
+
+    # i rilievi di Sourcery sulla #678
+
+    def test_in_lavorazione_non_vuoto_prosegue(self):
+        t = thread("il", "Finito", "done", last_activity="2026-12-03T09:00:00Z")
+        lett = {"il": [msg_f("il", "2026-12-03T09:00:00Z", "Stato:\n- Fatto: a\n- In lavorazione: la CI")]}
+        _, e, _ = self.lancia_fermi([t], lett, coda=["finito"])
+        self.assertEqual(self.tipi(e, "il"), ["prosegui"])
+
+    def test_resta_vuoto_recente_batte_il_registro(self):
+        t = thread("rv", "Finito", "done", session_id="session_RV", last_activity="2026-12-03T09:00:00Z")
+        reg = self.scrivi("stato.jsonl", json.dumps({"ora": "2026-12-03T08:00:00Z", "sessione": "session_RV",
+                                                     "evento": "stato", "resta": ["box"]}) + "\n")
+        lett = {"rv": [msg_f("rv", "2026-12-03T09:00:00Z", "Stato:\n- Resta: niente")]}
+        _, e, _ = self.lancia_fermi([t], lett, extra=["--stato-compito", str(reg)], coda=["finito"])
+        self.assertEqual(self.tipi(e, "rv"), ["risolvi"])
+
+    def test_risolvi_senza_letture_lo_dice(self):
+        t = thread("ok", "Finito", "done", last_activity="2026-12-03T09:00:00Z")
+        _, e, _ = self.lancia_fermi([t], coda=["finito"])
+        a = next(a for a in e["azioni"] if a["tipo"] == "risolvi")
+        self.assertTrue(any("senza --letture" in p for p in a["prove"]))
+
+    def test_attesa_in_un_messaggio_precedente_non_si_risolve(self):
+        t = thread("ms", "Chiudere le regole", "review_ready", last_activity="2026-12-03T09:00:00Z")
+        lett = {"ms": [msg_f("ms", "2026-12-03T08:00:00Z", "Aspetto il merge della #673.", mid="m1"),
+                       msg_f("ms", "2026-12-03T09:00:00Z", "Corretto un refuso.", mid="m2")]}
+        _, e, _ = self.lancia_fermi([t], lett, coda=["chiudere-le-regole"])
+        self.assertNotIn("risolvi", self.tipi(e, "ms"))
+
+    def test_blocked_che_aspetta_una_pr_non_unita_non_si_sblocca_per_le_dip(self):
+        p = PIANO_FERMI.replace("  - Dip: R-101, R-107", "  - Thread: Aspetta le dipendenze · Dip: R-101, R-107")
+        t = thread("bl", "Aspetta le dipendenze", "blocked", last_activity="2026-12-03T08:00:00Z")
+        lett = {"bl": [msg_f("bl", "2026-12-03T08:00:00Z", "Aspetto il merge della #999.")]}
+        _, e, _ = self.lancia_fermi([t], lett, piano=p)
+        self.assertNotIn("sbloccato", self.tipi(e, "bl"))
+
+    def test_piu_nodi_non_si_sblocca_per_le_dip(self):
+        p = PIANO_FERMI.replace("  - Dip: R-101, R-107", "  - Thread: Due nodi · Dip: R-101, R-107")
+        p = p.replace("- [ ] **R-111** Dal messaggio", "- [ ] **R-111** Dal messaggio\n  - Thread: Due nodi")
+        t = thread("dn", "Due nodi", "blocked", last_activity="2026-12-03T08:00:00Z")
+        _, e, _ = self.lancia_fermi([t], piano=p)
+        self.assertNotIn("sbloccato", self.tipi(e, "dn"))
+
+    def test_censimento_contiene_il_fermo_da(self):
+        t = thread("bx", "Serve Jfs", "blocked", last_activity="2026-12-02T06:00:00Z")
+        _, e, _ = self.lancia_fermi([t])
+        self.assertEqual(e["fermi"][0]["azioni"], ["fermo_da"])
+
+    def test_vince_la_riga_nodo_piu_recente(self):
+        t = thread("nm", "Senza campo Thread", "blocked", last_activity="2026-12-01T10:00:00Z")
+        lett = {"nm": [msg_f("nm", "2026-12-01T09:00:00Z", "Nodo: R-110", mid="m1"),
+                       msg_f("nm", "2026-12-01T10:00:00Z", "Nodo: R-111", mid="m2")]}
+        _, e, _ = self.lancia_fermi([t], lett)
+        self.assertEqual(e["fermi"][0]["nodi"], ["R-111"])
+
+    def test_istantanea_vuota_si_unisce(self):
+        vuota = self.scrivi("t-vuota.json", {"sessions": []})
+        piena = self.scrivi("t-piena.json", [thread("f1", "Preparare", "stopped", last_activity="2026-12-01T10:00:00Z")])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            sv.main(["--threads", str(piena), str(vuota), "--ora", ORA, "--json"])
+        self.assertEqual({f["id"] for f in json.loads(out.getvalue())["fermi"]}, {"f1"})
+
+    def test_ora_illeggibile_non_scalza_una_leggibile(self):
+        buono = thread("w1", "Lavora", "stopped", last_activity="2026-12-03T08:00:00Z")
+        rotto = thread("w1", "Lavora", "working", last_activity="non-una-data")
+        uniti = sv.unisci_thread([sv.leggi_thread(json.dumps([buono])), sv.leggi_thread(json.dumps([rotto]))])
+        self.assertEqual(uniti[0]["state"], "stopped")
+
+    def test_azioni_nuove_nell_aiuto(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), self.assertRaises(SystemExit):
+            sv.main(["--help"])
+        for tipo in ("prosegui", "sbloccato", "fermo_da"):
+            self.assertIn(f"\n  {tipo}", out.getvalue())
+
+
+class TestDirtyESaltati(TestBozzePerScelta):
+    """R-152, seguito del 6/12: una PR dirty o con soli check saltati non riceve mai il via (es. #559)."""
+
+    def test_pr_dirty_verde_non_riceve_il_via(self):
+        p = [pr(5, "R-120: x", stato="open", ci="SUCCESS", sid="session_AAA")]
+        e = self.giro(self.fermo(), p, rami=[ramo(5, "2026-12-03T08:00:00Z", ci="SUCCESS", mergeable_state="dirty")])
+        self.assertEqual([a for a in e["azioni"] if a["tipo"] == "via"], [])
+        self.assertTrue(any("dirty" in s["motivo"] for s in e["saltati"]))
+
+    def test_pr_dirty_ferma_non_riceve_neanche_il_riavvia_del_via(self):
+        p = [pr(5, "R-120: x", stato="open", ci="PENDING", sid="session_AAA")]
+        e = self.giro(self.fermo(), p, rami=[ramo(5, "2026-12-03T08:00:00Z", ci="PENDING", mergeable_state="dirty")])
+        self.assertEqual([a for a in e["azioni"] if a["tipo"] == "via"], [])
+
+    def test_soli_check_saltati_non_sono_verdi(self):
+        p = [pr(5, "R-120: x", stato="open", ci="SUCCESS", sid="session_AAA")]
+        e = self.giro(self.fermo(), p, rami=[ramo(5, "2026-12-03T08:00:00Z", ci="SALTATI", mergeable_state="clean")])
+        self.assertFalse([a for a in e["azioni"] if a["tipo"] == "via" and a.get("gesto") == "merge"])
+
+    def test_pr_clean_verde_riceve_ancora_il_via(self):
+        p = [pr(5, "R-120: x", stato="open", ci="SUCCESS", sid="session_AAA")]
+        e = self.giro(self.fermo(), p, rami=[ramo(5, "2026-12-03T08:00:00Z", ci="SUCCESS", mergeable_state="clean")])
+        self.assertEqual([(a["pr"], a["gesto"]) for a in e["azioni"] if a["tipo"] == "via"], [(5, "merge")])
+
+
+class TestGitVuoto(unittest.TestCase):
+    """Rilievo di Sourcery sulla #692: senza PR aperte rami_git scrive {"rami": []} e la sveglia lo accetta."""
+
+    def test_elenco_vuoto_e_valido(self):
+        self.assertEqual(sv.leggi_git('{"rami": []}'), {})
+
+    def test_testo_senza_rami_resta_un_errore(self):
+        with self.assertRaises(sv.ErroreInput):
+            sv.leggi_git('{"altro": 1}')
+
+PIANO_NODI = """# Piano
+
+- [ ] **R-201** Scrivere gli specchietti degli artefatti dei personaggi
+  - Resp: sviluppatore
+- [ ] **R-202** Misurare la qualità della prosa in automatico
+  - Resp: sviluppatore
+- [x] **R-203** Chiudere le regole
+  - Thread: Chiudere le regole · Visto: #400 · abc1234 · 2026-12-02 · Jfs
+"""
+
+
+class TestCodaDelThread(Base):
+    """R-140: la voce di coda si trova per titolo (nome file normalizzato), per «Origine: thread «Titolo»»
+    e porta il nodo che dichiara. Un'Origine senza il titolo esatto non combacia per indovinamento."""
+
+    def risolvi(self, titolo, coda, piano=PIANO_NODI, stato="done"):
+        _, e, _ = self.lancia([thread("d1", titolo, stato)], piano=piano, ms=None, coda=coda)
+        return [a for a in e["azioni"] if a["thread"]["id"] == "d1"], e
+
+    def test_file_chiamato_col_titolo_si_trova(self):
+        az, _ = self.risolvi("Scrivere gli specchietti degli artefatti PG", {"Scrivere gli specchietti degli artefatti PG": "voce\n"})
+        self.assertEqual([a["tipo"] for a in az], ["risolvi"])
+        self.assertTrue(any("file di coda" in p for p in az[0]["prove"]))
+
+    def test_nome_con_maiuscole_e_accenti_si_normalizza(self):
+        az, _ = self.risolvi("Misurare in automatico la qualità della prosa", {"Misurare in automatico la qualità della prosa": "voce\n"})
+        self.assertEqual([a["tipo"] for a in az], ["risolvi"])
+
+    def test_origine_con_titolo_tra_virgolette_abbina(self):
+        voce = "# x\n- **Origine:** thread «Riprovare la ripresa a freddo del piano» (nodo R-127), testa 9b45\n"
+        az, _ = self.risolvi("Riprovare la ripresa a freddo del piano", {"provare-la-ripresa-a-freddo-del-piano": voce})
+        self.assertEqual([a["tipo"] for a in az], ["risolvi"])
+
+    def test_origine_senza_titolo_esatto_non_abbina(self):
+        voce = "- **Origine:** thread della prova di trascrizione locale della serata (card del 13/11)\n"
+        az, _ = self.risolvi("Provare la trascrizione locale della serata", {"trascrizione-serata": voce})
+        self.assertEqual([a["tipo"] for a in az], ["manca"])
+
+    def coda_di(self, voci):
+        cartella = Path(tempfile.mkdtemp(dir=self.d))
+        for nome, contenuto in voci.items():
+            (cartella / f"{nome}.md").write_text(contenuto, encoding="utf-8")
+        return sv.file_di_coda(cartella)
+
+    def test_origine_che_cita_un_thread_padre_non_assegna_il_nodo_al_padre(self):
+        voce = "- **Origine:** nata dal thread «Scrivere il capitolo» (nodo R-9)\n"
+        voci = self.coda_di({"Rifinire il capitolo due": voce})
+        self.assertNotIn("scrivere-il-capitolo", voci)
+        self.assertIn("rifinire-il-capitolo-due", voci)
+        az, _ = self.risolvi("Scrivere il capitolo", {"Rifinire il capitolo due": voce})
+        self.assertEqual([a["tipo"] for a in az], ["manca"])
+
+    def test_origine_con_piu_titoli_sulla_riga_ne_vale_uno(self):
+        voce = "- **Origine:** thread «Primo» e anche thread «Secondo»\n"
+        voci = self.coda_di({"voce": voce})
+        self.assertIn("primo", voci)
+        self.assertNotIn("secondo", voci)
+
+    def test_il_file_col_nome_esatto_vince_sempre(self):
+        alfa = "voce senza nodo\n"
+        zeta = "- **Origine:** thread «Alfa» (nodo R-201)\n"
+        voci = self.coda_di({"Alfa": alfa, "Zeta": zeta})
+        self.assertEqual(voci["alfa"]["file"], "Alfa")
+        voci = self.coda_di({"Aaa": "- **Origine:** thread «Zeta» (nodo R-201)\n", "Zeta": "x\n"})
+        self.assertEqual(voci["zeta"]["file"], "Zeta")
+
+    def test_il_file_esatto_prende_i_nodi_dell_altro_se_non_ne_ha(self):
+        voci = self.coda_di({"Alfa": "voce\n", "Zeta": "- **Origine:** thread «Alfa» (nodo R-201)\n"})
+        self.assertEqual((voci["alfa"]["file"], voci["alfa"]["nodi"]), ("Alfa", ["R-201"]))
+
+    def test_thread_nell_origine_senza_distinzione_di_maiuscole(self):
+        voci = self.coda_di({"voce": "- **Origine:** Thread «Beta gamma»\n"})
+        self.assertIn("beta-gamma", voci)
+
+    def test_titolo_di_una_card_non_e_un_thread(self):
+        voce = "- **Origine:** sulla card «Provare la trascrizione» Jfs ha scelto A\n"
+        az, _ = self.risolvi("Provare la trascrizione", {"altro-nome": voce})
+        self.assertEqual([a["tipo"] for a in az], ["manca"])
+
+    def test_senza_voce_resta_manca_con_la_richiesta(self):
+        az, _ = self.risolvi("Un thread senza voce", {"altro": "voce\n"})
+        self.assertEqual(az[0]["tipo"], "manca")
+        self.assertTrue(any("file di coda" in m for m in az[0]["mancano"]))
+
+    def test_nodo_dalla_riga_nodo_della_voce(self):
+        voce = "# v\n\n- **Nodo:** R-201\n- **Testo:** fatto\n"
+        t = thread("b1", "Scrivere gli specchietti", "blocked", last_activity="2026-12-03T08:00:00Z")
+        _, e, _ = self.lancia([t], piano=PIANO_NODI, ms=None, coda={"scrivere-gli-specchietti": voce})
+        self.assertEqual(e["fermi"][0]["nodi"], ["R-201"])
+        self.assertEqual(e["fermi"][0]["fonte_nodo"], "voce di coda del thread")
+        self.assertEqual(e["senza_nodo"], [])
+
+    def test_nodo_dall_origine_vale_piu_di_quello_generico_del_file(self):
+        voce = "- **Origine:** thread «Misurare la prosa» (nodo R-202)\n- **Nodo**: R-201\n"
+        t = thread("b1", "Misurare la prosa", "blocked", last_activity="2026-12-03T08:00:00Z")
+        _, e, _ = self.lancia([t], piano=PIANO_NODI, ms=None, coda={"voce-qualunque": voce})
+        self.assertEqual(e["fermi"][0]["nodi"], ["R-202"])
+
+    def test_nodo_della_voce_non_nel_piano_si_ignora(self):
+        voce = "- **Nodo:** R-999\n"
+        t = thread("b1", "Scrivere gli specchietti", "blocked", last_activity="2026-12-03T08:00:00Z")
+        _, e, _ = self.lancia([t], piano=PIANO_NODI, ms=None, coda={"scrivere-gli-specchietti": voce})
+        self.assertEqual(e["fermi"][0]["nodi"], [])
+        self.assertEqual([s["id"] for s in e["senza_nodo"]], ["b1"])
+
+    def test_nodo_in_prosa_nel_corpo_non_conta(self):
+        voce = "- **Testo:** Nodo: R-201 libero su main, e R-202 anche\n"
+        t = thread("b1", "Scrivere gli specchietti", "blocked", last_activity="2026-12-03T08:00:00Z")
+        _, e, _ = self.lancia([t], piano=PIANO_NODI, ms=None, coda={"scrivere-gli-specchietti": voce})
+        self.assertEqual(e["fermi"][0]["nodi"], [])
+
+    def test_il_campo_thread_del_piano_vince_sulla_voce(self):
+        voce = "- **Nodo:** R-201\n"
+        t = thread("b1", "Chiudere le regole", "blocked", last_activity="2026-12-03T08:00:00Z")
+        _, e, _ = self.lancia([t], piano=PIANO_NODI, ms=None, coda={"chiudere-le-regole": voce})
+        self.assertEqual(e["fermi"][0]["nodi"], ["R-203"])
+
+    def test_done_con_nodo_aperto_dalla_voce_si_risolve_lo_stesso(self):
+        # la voce di coda era la prova prima di dare il nodo: non peggiora
+        voce = "- **Nodo:** R-201\n"
+        az, _ = self.risolvi("Scrivere gli specchietti", {"scrivere-gli-specchietti": voce})
+        self.assertEqual([a["tipo"] for a in az], ["risolvi"])
+        self.assertTrue(any("R-201" in p and "voce di coda" in p for p in az[0]["prove"]), az[0]["prove"])
+
+    def test_file_vuoto_e_leggimi_non_contano(self):
+        az, _ = self.risolvi("Un thread", {"un-thread": "", "LEGGIMI": "x\n"})
+        self.assertEqual([a["tipo"] for a in az], ["manca"])
+
+
+class TestSenzaNodo(Base):
+    """R-140: ogni thread non risolto senza nodo è elencato con la proposta, e la proposta è solo un suggerimento."""
+
+    def vai(self, threads, piano=PIANO_NODI, **kw):
+        return self.lancia(threads, piano=piano, ms=None, **kw)
+
+    def test_thread_senza_nodo_elencato_con_il_nodo_piu_simile(self):
+        t = thread("w1", "Scrivere gli specchietti degli artefatti PG", "working")
+        _, e, _ = self.vai([t])
+        (s,) = e["senza_nodo"]
+        self.assertEqual((s["id"], s["state"]), ("w1", "working"))
+        self.assertEqual(s["proposta"]["tipo"], "nodo_esistente")
+        self.assertEqual(s["proposta"]["nodo"], "R-201")
+        self.assertGreaterEqual(s["proposta"]["punteggio"], 0.5)
+
+    def test_sotto_soglia_propone_un_nodo_nuovo(self):
+        t = thread("w1", "Capire perché la release non è arrivata sul fork", "working")
+        _, e, _ = self.vai([t])
+        p = e["senza_nodo"][0]["proposta"]
+        self.assertEqual(p["tipo"], "nodo_nuovo")
+        self.assertIsNone(p.get("nodo"))
+        self.assertIn("PR sul piano", p["testo"])
+
+    def test_thread_con_nodo_o_risolto_non_e_elencato(self):
+        ts = [thread("a", "Chiudere le regole", "done"),
+              thread("b", "Chiuso e basta", "done", resolved=True)]
+        _, e, _ = self.vai(ts, coda=["chiuso-e-basta", "chiudere-le-regole"])
+        self.assertEqual(e["senza_nodo"], [])
+
+    def test_senza_piano_non_si_elenca_niente(self):
+        t = thread("w1", "Scrivere gli specchietti", "working")
+        _, e, _ = self.lancia([t], piano=None, ms=None)
+        self.assertEqual(e["senza_nodo"], [])
+
+    def test_il_testo_dice_i_senza_nodo_e_non_scrive_sul_piano(self):
+        piano = self.scrivi("piano.md", PIANO_NODI)
+        prima = piano.read_text(encoding="utf-8")
+        t = thread("w1", "Scrivere gli specchietti degli artefatti PG", "working")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            sv.main(["--threads", str(self.scrivi("t.json", [t])), "--piano", str(piano), "--ora", ORA])
+        self.assertIn("Senza nodo (1)", out.getvalue())
+        self.assertIn("R-201", out.getvalue())
+        self.assertEqual(piano.read_text(encoding="utf-8"), prima)
+
+    def test_non_cambia_il_codice_d_uscita(self):
+        t = thread("w1", "Capire altro", "working")
+        codice, e, _ = self.vai([t])
+        self.assertEqual((codice, e["azioni"]), (0, []))
+
+
+class TestSenzaNodoDaPiuGiri(Base):
+    """R-140 (d): un thread non risolto senza nodo in due giri di fila è un errore (`--check-nodi`)."""
+
+    def giro(self, giri, ora, threads, piano=PIANO_NODI):
+        _, e, _ = self.lancia(threads, piano=piano, ms=None, extra=["--giri", str(giri), "--scrivi-giro", "--ora", ora])
+        return e
+
+    def righe(self, giri):
+        return [json.loads(r) for r in giri.read_text().splitlines()]
+
+    def check(self, giri, ora="2026-12-03T12:30:00Z"):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = sv.main(["--check-nodi", str(giri), "--ora", ora])
+        return rc, out.getvalue()
+
+    def test_la_riga_del_giro_elenca_i_thread_senza_nodo_per_id(self):
+        giri = self.d / "giri.jsonl"
+        self.giro(giri, "2026-12-03T12:00:00Z", [thread("cmsg_A", "Capire altro", "working")])
+        self.assertEqual(self.righe(giri)[0]["senza_nodo"], ["thread:cmsg_A"])
+        self.assertNotIn("Capire", giri.read_text())
+
+    def test_due_giri_con_lo_stesso_thread_senza_nodo_fallisce(self):
+        giri = self.d / "giri.jsonl"
+        t = [thread("cmsg_A", "Capire altro", "working")]
+        self.giro(giri, "2026-12-03T12:00:00Z", t)
+        e = self.giro(giri, "2026-12-03T12:20:00Z", t)
+        self.assertTrue(e["senza_nodo"][0]["da_piu_giri"])
+        rc, out = self.check(giri)
+        self.assertEqual(rc, 1)
+        self.assertIn("cmsg_A", out)
+
+    def test_il_primo_giro_non_fallisce(self):
+        giri = self.d / "giri.jsonl"
+        e = self.giro(giri, "2026-12-03T12:00:00Z", [thread("cmsg_A", "Capire altro", "working")])
+        self.assertFalse(e["senza_nodo"][0]["da_piu_giri"])
+        self.assertEqual(self.check(giri)[0], 0)
+
+    def test_un_registro_che_non_c_e_non_fallisce(self):
+        self.assertEqual(self.check(self.d / "nessuno.jsonl")[0], 0)
+
+    def test_il_giro_prima_senza_il_campo_non_conta_come_storia(self):
+        giri = self.d / "giri.jsonl"
+        giri.write_text(json.dumps({"tipo": "giro", "ora": "2026-12-03T11:40:00Z", "trovate": [], "pendenti": []}) + "\n")
+        self.giro(giri, "2026-12-03T12:00:00Z", [thread("cmsg_A", "Capire altro", "working")])
+        self.assertEqual(self.check(giri)[0], 0)
+
+    def test_il_thread_che_trova_un_nodo_al_secondo_giro_non_fallisce(self):
+        giri = self.d / "giri.jsonl"
+        self.giro(giri, "2026-12-03T12:00:00Z", [thread("cmsg_A", "Chiudere le regole", "working")], piano="# Piano\n")
+        e = self.giro(giri, "2026-12-03T12:20:00Z", [thread("cmsg_A", "Chiudere le regole", "working")])
+        self.assertEqual(e["senza_nodo"], [])
+        self.assertEqual(self.check(giri)[0], 0)
+
+    def test_il_thread_risolto_al_secondo_giro_si_ignora(self):
+        giri = self.d / "giri.jsonl"
+        self.giro(giri, "2026-12-03T12:00:00Z", [thread("cmsg_A", "Capire altro", "working")])
+        e = self.giro(giri, "2026-12-03T12:20:00Z", [thread("cmsg_A", "Capire altro", "done", resolved=True)])
+        self.assertEqual(e["senza_nodo"], [])
+        self.assertEqual(self.check(giri)[0], 0)
+
+    def test_un_altro_thread_senza_nodo_non_eredita_la_storia(self):
+        giri = self.d / "giri.jsonl"
+        self.giro(giri, "2026-12-03T12:00:00Z", [thread("cmsg_A", "Capire altro", "working")])
+        self.giro(giri, "2026-12-03T12:20:00Z", [thread("cmsg_B", "Capire un'altra cosa", "working")])
+        self.assertEqual(self.check(giri)[0], 0)
+
+    def test_check_nodi_guarda_solo_gli_ultimi_due_giri(self):
+        giri = self.d / "giri.jsonl"
+        t = [thread("cmsg_A", "Capire altro", "working")]
+        self.giro(giri, "2026-12-03T11:00:00Z", t)
+        self.giro(giri, "2026-12-03T11:20:00Z", t)
+        self.giro(giri, "2026-12-03T11:40:00Z", [thread("cmsg_B", "Capire un'altra cosa", "working")])
+        self.assertEqual(self.check(giri)[0], 0)
+
+    def test_un_ultimo_giro_senza_il_campo_non_nasconde_la_ripetizione(self):
+        giri = self.d / "giri.jsonl"
+        t = [thread("cmsg_A", "Capire altro", "working")]
+        self.giro(giri, "2026-12-03T11:00:00Z", t)
+        self.giro(giri, "2026-12-03T11:20:00Z", t)
+        with giri.open("a") as f:
+            f.write(json.dumps({"tipo": "giro", "ora": "2026-12-03T11:40:00Z", "trovate": [], "pendenti": []}) + "\n")
+        rc, out = self.check(giri)
+        self.assertEqual(rc, 1)
+        self.assertIn("cmsg_A", out)
+
+    def test_la_storia_per_da_piu_giri_salta_il_giro_senza_il_campo(self):
+        giri = self.d / "giri.jsonl"
+        t = [thread("cmsg_A", "Capire altro", "working")]
+        self.giro(giri, "2026-12-03T11:00:00Z", t)
+        with giri.open("a") as f:
+            f.write(json.dumps({"tipo": "giro", "ora": "2026-12-03T11:20:00Z", "trovate": [], "pendenti": []}) + "\n")
+        e = self.giro(giri, "2026-12-03T11:40:00Z", t)
+        self.assertTrue(e["senza_nodo"][0]["da_piu_giri"])
+
+    def test_ora_vuota_o_illeggibile_e_rifiutata(self):
+        base = {"tipo": "giro", "trovate": [], "pendenti": []}
+        for ora in ("", "   ", None, "non-una-data"):
+            with self.assertRaises(sv.ErroreInput, msg=repr(ora)):
+                sv.valida_riga_giro({**base, "ora": ora})
+        with self.assertRaises(sv.ErroreInput):
+            sv.valida_riga_giro({"tipo": "eseguite", "ora": ORA, "giro": "", "chiavi": []})
+
+    def test_a_parita_di_ora_conta_l_ultimo_nell_ordine_del_file(self):
+        r1 = {"tipo": "giro", "ora": "2026-12-03T12:00:00Z", "trovate": ["a:1"], "pendenti": [], "senza_nodo": ["thread:A"]}
+        r2 = {"tipo": "giro", "ora": "2026-12-03T12:00:00Z", "trovate": ["b:2"], "pendenti": [], "senza_nodo": ["thread:B"]}
+        self.assertEqual(sv.stato_giri([r1, r2])[0]["trovate"], ["b:2"])
+        self.assertEqual(sv.senza_nodo_del_giro([r1, r2]), {"thread:B"})
+        giri = self.d / "giri.jsonl"
+        giri.write_text(json.dumps(r1) + "\n" + json.dumps(r2) + "\n")
+        rc, out = self.check(giri)  # due giri alla stessa ora, elenchi diversi: nessuna ripetizione
+        self.assertEqual(rc, 0)
+
+    def test_il_testo_segnala_l_errore(self):
+        giri = self.d / "giri.jsonl"
+        t = [thread("cmsg_A", "Capire altro", "working")]
+        self.giro(giri, "2026-12-03T12:00:00Z", t)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            sv.main(["--threads", str(self.scrivi("t.json", t)), "--piano", str(self.scrivi("p.md", PIANO_NODI)),
+                     "--giri", str(giri), "--ora", "2026-12-03T12:20:00Z"])
+        self.assertIn("ERRORE", out.getvalue())
+        self.assertIn("più di un giro", out.getvalue())
+
+    def test_la_riga_con_senza_nodo_e_valida_e_quella_storta_no(self):
+        riga = {"tipo": "giro", "ora": ORA, "trovate": [], "pendenti": [], "senza_nodo": ["thread:x1"]}
+        self.assertEqual(sv.valida_riga_giro(riga), riga)
+        with self.assertRaises(sv.ErroreInput):
+            sv.valida_riga_giro({**riga, "senza_nodo": ["Capire altro"]})
+        with self.assertRaises(sv.ErroreInput):
+            sv.valida_riga_giro({"tipo": "eseguite", "giro": ORA, "ora": ORA, "chiavi": [], "senza_nodo": []})
+

@@ -17,6 +17,24 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 
 ## [Non rilasciato]
 
+## [1.1.2] - 2026-12-06
+
+Correzione di un controllo di distribuzione. Il guardiano di distribuzione avrebbe fermato la 1.1.1 verso EarlRagnar78/Rumblingstone: quattro indirizzi e-mail di prova scritti per intero nei test e in un'ADR risultano ai suoi controlli dati personali (misura sull'albero del tag). La 1.1.2 porta i 3 commit di `main` dopo il tag `v1.1.1` (`git rev-list --count v1.1.1..origin/main` al 2026-12-06, testa 4f0b0998) più questa correzione.
+
+### Corretto
+- `scripts/tests/test_distribuzione_allinea.py` costruisce a runtime gli indirizzi nominativi di prova (un `@` unisce le due metà) e l'ADR-0162 non ne scrive più nessuno per intero: l'albero del tag non ha indirizzi non anonimi che il guardiano debba fermare, e i 54 test provano lo stesso comportamento di prima. Un indirizzo `@example.invalid` (RFC 2606) non serviva per i test, perché il guardiano lo esenta per regola e non proverebbe più nulla.
+
+### Aggiunto
+- `python3 scripts/binari.py --canali` stampa il canale (unstable, testing, stable) di ogni pacchetto dei `requirements*.txt` (R-010, ADR-0099); un test boccia i pacchetti senza canale e le discordanze col piano. Solo aggiunte.
+
+## [1.1.1] - 2026-12-06
+
+Correzione di documentazione e di un controllo di lettura. La 1.1.1 porta i commit di `main` dopo il tag `v1.1.0` (47, da `git rev-list --count v1.1.0..origin/main` al 2026-12-06, testa f6e2e7f3): la lista qui sotto registra solo i cambi con una ricaduta per chi usa il repo, e non è un riesame di ciascun commit.
+
+### Corretto
+- Il README non può più dire un numero di diagrammi o di skill diverso dal disco (R-182). `scripts/validate_docs.py --readme-fatti` confronta con `ARCHITETTURA.md` e con `skills/` i numeri che README e `docs/INDEX.md` dichiarano, e gira in CI e quindi nella verifica del rilascio; sul README del tag 1.1.0 dava 1 problema, su `main` 0. `docs/how-to/RILASCIO.md` ha il passo «revisione della documentazione» da fare prima del tag. Il controllo non legge frasi e descrizioni: quelle si rivedono a mano.
+- I segni `>` di citazione non escono più nei PDF (R-170). `scripts/export_booklet_typst.py` riconosce anche la citazione rientrata sotto una voce d'elenco, che prima finiva dentro la voce o il paragrafo e stampava `\>`; dopo un riquadro la voce numerata tiene il suo numero. Sui 23 manifest i segni nel sorgente Typst scendono da 77 a 0, tutti nei tre booklet dell'arco 07, a pagine invariate. Test in `scripts/tests/test_citazioni_rientrate.py`.
+
 ## [1.1.0] - 2026-12-05
 
 Il rilascio del motore delle regole: i sistemi di gioco diventano plugin di dati, le schede si giudicano con cancelli che stanno in Python e in CI, e la documentazione segue una forma sola. Raccoglie il lavoro dal 2026-10-23 a oggi (64 unioni su `main` dopo la 1.0.0).

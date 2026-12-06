@@ -80,6 +80,7 @@ vram_ora() { { nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits 
 vram_prima=$(vram_ora); : > "$DEST/vram-durante.txt"
 ( while :; do vram_ora >> "$DEST/vram-durante.txt"; echo >> "$DEST/vram-durante.txt"; sleep 2; done ) &
 CAMPIONA=$!
+# shellcheck disable=SC2154  # c nasce dentro la trap
 trap 'c=$?; kill "$CAMPIONA" 2>/dev/null || true; rs_fine_registro "$c"' EXIT
 t0=$(date +%s.%N)
 nel_box "$BOX" bash -lc "

@@ -41,6 +41,9 @@ Questa skill copre il mestiere in mezzo: quello che fa di dieci immagini **un li
 1. [ADR-0015](../../plans/adr/ADR-0015-standard-prompt-immagine.md): scheda-prompt, bibbia visiva, confini IP.
 2. [ADR-0019](../../plans/adr/ADR-0019-licenza-dei-pesi-non-del-software.md): quale modello si usa, cosa si registra.
 3. [`GUIDA-IMMAGINI.md`](../../docs/how-to/GUIDA-IMMAGINI.md): generatori, salvataggio, troubleshooting.
+   I prompt già scritti stanno nell'albero [`campaign/ai-media-prompts/`](../../campaign/ai-media-prompts/LEGGIMI.md)
+   (uno per arco, `INDICE.md` generato): prima di scriverne uno si cerca con
+   `python3 scripts/indice_prompt.py --cerca TERMINE`.
 4. [`stile-illustrazione-handout.md`](../rumblingstone-mapmaking/references/stile-illustrazione-handout.md)
    — il vocabolario di stile e l'ancora storica.
 5. Schede-personaggio: master d'arco, statblocco del Bestiario, ritratti canone (§7-bis.1).

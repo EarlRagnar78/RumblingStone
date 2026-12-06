@@ -1,4 +1,18 @@
+---
+prompt_media:
+  ambito: arco
+  arco: ARC03
+  cartella: "03_la Cittadella/"
+  rimando: "03_la Cittadella/PROMPT-MEDIA.md"
+  tipi: [video, immagine, note-musica]
+  motori: [generico]
+  stadio: bozza
+  immagini: 4
+  video: 1
+---
 # ARC 03 — LA CITTADELLA: DROW, SHADOW MARSH E TEMPIO DI MORADIN
+
+> **Dove si usa**: [cartella dell'arco](../../../../03_la%20Cittadella/). **Pronte per il motore**: [ARC03-schede-video-musica.md](ARC03-schede-video-musica.md). Guida e indice: [LEGGIMI](../../LEGGIMI.md) · [INDICE](../../INDICE.md).
 
 ## *Prompt AI per Video Intro + Immagini di Sessione*
 

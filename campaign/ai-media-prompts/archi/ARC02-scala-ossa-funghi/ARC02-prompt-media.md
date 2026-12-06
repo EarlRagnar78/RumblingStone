@@ -1,4 +1,18 @@
+---
+prompt_media:
+  ambito: arco
+  arco: ARC02
+  cartella: "02_scaladossa-abbattor-funghi/"
+  rimando: "02_scaladossa-abbattor-funghi/PROMPT-MEDIA.md"
+  tipi: [video, immagine, note-musica]
+  motori: [generico]
+  stadio: bozza
+  immagini: 3
+  video: 1
+---
 # ARC 02 — SCALA D'OSSA: ABBATHOR E I FUNGHI
+
+> **Dove si usa**: [cartella dell'arco](../../../../02_scaladossa-abbattor-funghi/). **Pronte per il motore**: [ARC02-schede-video-musica.md](ARC02-schede-video-musica.md). Guida e indice: [LEGGIMI](../../LEGGIMI.md) · [INDICE](../../INDICE.md).
 
 ## *Prompt AI per Video Intro + Immagini di Sessione*
 

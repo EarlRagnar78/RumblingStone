@@ -64,7 +64,8 @@ dell'esercito. Qui l'LLM è un **ingegnere dei prompt**, non un disegnatore.
 **Come procede l'LLM**:
 
 1. Scrive un prompt testuale ricco a partire dal lore. La **banca prompt della
-   campagna** è già pronta in `campaign/ai-media-prompts/` (un file per arco,
+   campagna** è già pronta in `campaign/ai-media-prompts/` (un albero per arco in `archi/`, più
+   `personaggi/`; `INDICE.md` li elenca, `indice_prompt.py --cerca` li trova,
    con scene, palette, "NO"-list, mood musicale). Riusa e adatta quelli.
 2. Il prompt va a un generatore di immagini locale. L'infra container è
    `scripts/comfyui-local/` (ComfyUI in Distrobox su Bazzite, GPU NVIDIA,

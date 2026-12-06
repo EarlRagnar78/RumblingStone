@@ -894,6 +894,16 @@ def esegui_hook(grezzo: str, cwd: Path | None = None) -> int:
         return 0
     try:
         cmd = json.loads(grezzo).get("tool_input", {}).get("command", "")
+        if comando_corpo_pr(cmd):
+            corpo = corpo_del_comando(cmd, cwd or Path.cwd())
+            mancano = sezioni_mancanti(corpo) if corpo is not None else []
+            if mancano:
+                print("piano_ripresa: il corpo della PR non ha il riassunto leggibile (R-158): " + "; ".join(mancano)
+                      + ". Completalo prima di mandarlo: `python3 scripts/piano_ripresa.py --bozza-corpo` scrive la bozza "
+                      "dal diff, dalla riga del CHANGELOG e dalla voce MS; il modello è .github/pull_request_template.md.",
+                      file=sys.stderr)
+                return 2
+            return 0
         if not re.search(r"(^|[;&|]\s*)git\s+push\b", cmd):
             return 0
         d = cwd or RADICE
@@ -958,6 +968,189 @@ def chiude_mancante(testo: str) -> str | None:
         return (f"«Nodo: {n}» senza «Chiude:». Aggiungi «Chiude: sì» se il merge chiude {n} (parte il Visto), "
                 f"altrimenti «Chiude: no».")
     return None
+
+
+# R-158 (Jfs, 5/12): in testa al corpo il riassunto per chi non legge il diff, con le sezioni del
+# modello .github/pull_request_template.md. Fonti: il modello delle PR di GitHub e Google
+# eng-practices, «Writing good CL descriptions» (che cosa cambia, perché, contesto, limiti).
+SEZIONI_PR = ("Cosa fa", "Perché", "Parte del progetto", "Come si verifica", "Rischi e limiti")
+RE_TITOLO_PR = re.compile(r"^#{1,6}\s+(.+?)\s*#*\s*$")
+RE_COMMENTO_HTML = re.compile(r"<!--.*?-->", re.S)
+
+
+def _chiave_sezione(titolo: str) -> str:
+    return titolo.strip().rstrip(":").lower().replace("perche", "perché")
+
+
+RE_API_PULLS = re.compile(r"^(/?repos/[^/\s]+/[^/\s]+/)?pulls(/\d+)?/?$")
+
+
+def comando_corpo_pr(cmd: str) -> bool:
+    """Un comando che crea una PR o ne riscrive il corpo: `gh pr create|edit`, o `gh api` su `.../pulls[/N]` con il campo body."""
+    if re.search(r"\bgh\s+pr\s+(create|edit)\b", cmd):
+        return True
+    return bool(re.search(r"\bgh\s+api\b", cmd) and re.search(r"\bbody=", cmd)
+                and any(RE_API_PULLS.match(t) for t in re.split(r"\s+", cmd)))
+
+
+def corpo_del_comando(cmd: str, cwd: Path) -> str | None:
+    """Il corpo che il comando sta per mandare, se si legge senza eseguire niente; None se non si legge (allora passa)."""
+    import shlex
+    try:
+        tok = shlex.split(cmd)
+    except ValueError:
+        return None
+    pr = bool(re.search(r"\bgh\s+pr\b", cmd))
+
+    def leggi(f: str) -> str | None:
+        if f in ("-", "") or "$" in f:
+            return None
+        q = Path(f) if Path(f).is_absolute() else cwd / f
+        return q.read_text(encoding="utf-8") if q.is_file() else None
+
+    for i, t in enumerate(tok):
+        nxt = tok[i + 1] if i + 1 < len(tok) else None
+        if pr and t in ("--body", "-b") and nxt is not None:
+            return None if "$" in nxt else nxt
+        if pr and t in ("--body-file", "-F") and nxt:
+            return leggi(nxt)
+        if pr and t.startswith("--body="):
+            return None if "$" in t else t[7:]
+        if pr and t.startswith("--body-file="):
+            return leggi(t[12:])
+        if not pr and t in ("-f", "-F", "--field", "--raw-field") and nxt and nxt.startswith("body="):
+            v = nxt[5:]
+            if t in ("-F", "--field") and v.startswith("@"):
+                return leggi(v[1:])
+            return None if "$" in v else v
+    return None
+
+
+AREE_PR = (("scripts/", "script e controlli"), (".github/", "CI di GitHub"), ("plans/", "piano e archivio dei piani"),
+           ("docs/", "documentazione"), ("skills/", "skill"), (".claude/", "configurazione di Claude Code e agenti"),
+           ("Bestiario/", "Bestiario"), ("campaign/", "campagna e stato"), ("converters/", "convertitori"))
+
+
+def bozza_corpo(d: Path, base: str = "origin/main") -> str:
+    """La bozza del corpo dal ramo: Cosa fa dalla riga del CHANGELOG, Perché dalla voce MS, Parte del progetto dai file.
+
+    Come si verifica e Rischi e limiti restano commenti: li scrive chi ha fatto il lavoro, e finché sono vuoti
+    `--sezioni-in` e l'hook non lasciano passare il corpo."""
+    def git(*a: str) -> str:
+        r = subprocess.run(["git", *a], capture_output=True, text=True, cwd=d, timeout=30)
+        return r.stdout if r.returncode == 0 else ""
+
+    def aggiunte(f: str) -> list[str]:
+        return [x[1:].strip() for x in git("diff", f"{base}...HEAD", "--", f).splitlines()
+                if x.startswith("+") and not x.startswith("+++") and x[1:].strip()]
+
+    file_ = [x for x in git("diff", "--name-only", f"{base}...HEAD").splitlines() if x]
+    conta: dict[str, int] = {}
+    for f in file_:
+        area = next((n for pre, n in AREE_PR if f.startswith(pre)), None)
+        if area is None:
+            area = "arco o modulo " + f.split("/")[0] if "/" in f and f[:2].isdigit() else ("radice del repo" if "/" not in f else f.split("/")[0])
+        conta[area] = conta.get(area, 0) + 1
+    def _testo(x):
+        # una riga di tabella del CHANGELOG (| data | piano | cosa | file | note |) dà solo la colonna «cosa»
+        celle = [c.strip() for c in x.strip().strip("|").split("|")]
+        return celle[2] if x.startswith("|") and len(celle) >= 3 else x.lstrip("-* ").strip()
+    cosa = [_testo(x) for x in aggiunte("plans/CHANGELOG.md") if x.startswith(("-", "*", "|"))]
+    ms = aggiunte("plans/MEMORIA-STORICA.md")
+    ms_id = next((m.group(0) for x in ms for m in [re.search(r"MS-\d{4}", x)] if m), "MS-NNNN")
+    origine = [re.sub(r"^-\s*\*\*Origine:\*\*\s*", "", x) for x in ms if x.startswith("- **Origine:**")]
+    perche = origine[0] if origine else next((x for x in ms if not x.startswith(("#", "- **")) and len(x) > 40), "")
+    log = git("log", f"{base}..HEAD", "--format=%B%x1e")
+    nodo = nodo_dichiarato(log) or "R-nnn"
+    m_ch = RE_CHIUDE.search(log)
+    chi = "sì" if m_ch and m_ch.group(1).lower().startswith("s") else "no"
+    nota = "<!-- bozza da --bozza-corpo: rileggi e riscrivi in parole chiare -->"
+    righe = ["## Cosa fa", "", nota, "\n".join(cosa) if cosa else "<!-- nessuna riga nuova nel CHANGELOG: scrivi che cosa cambia -->", "",
+             "## Perché", "", perche or "<!-- nessuna voce MS nuova: scrivi il problema e la richiesta -->", "",
+             "## Parte del progetto", "",
+             "\n".join(f"- {a}: {n} file" for a, n in sorted(conta.items(), key=lambda x: -x[1])) or "<!-- nessun file cambiato -->", "",
+             "## Come si verifica", "", "<!-- i comandi e la misura prima e dopo; «non eseguito» per ciò che non è girato -->", "",
+             "## Rischi e limiti", "", "<!-- cosa può rompersi, cosa resta fuori, come si torna indietro -->", "",
+             "---", "", f"Nodo: {nodo}", f"Chiude: {chi}", f"MS: {ms_id}"]
+    return "\n".join(righe) + "\n"
+
+
+RE_RECINTO = re.compile(r"^ {0,3}(`{3,}(?=[^`]*$)|~{3,})")  # CommonMark: l'info string di un recinto a backtick non ha backtick
+
+
+def _senza_codice(testo: str) -> str:
+    """Toglie i blocchi di codice recintati (``` o ~~~): un titolo o un testo lì dentro non è del riassunto."""
+    out, aperto = [], None
+    for riga in testo.splitlines():
+        m = RE_RECINTO.match(riga)
+        if aperto is None:
+            if m:
+                aperto = m.group(1)
+                continue
+            out.append(riga)
+        elif m and m.group(1)[0] == aperto[0] and len(m.group(1)) >= len(aperto) and riga.strip() == m.group(1):
+            aperto = None
+    return "\n".join(out)
+
+
+def sezioni_mancanti(testo: str) -> list[str]:
+    """Le sezioni del riassunto che il corpo non ha, o che ha vuote (solo il commento del modello), o che non stanno in testa.
+
+    Una sezione finisce al titolo seguente, a una riga «---» o alla prima riga tecnica (Nodo:, Chiude:, MS:).
+    Le cinque sezioni vengono per prime, nell'ordine del modello: prima ammettono solo righe vuote, commenti
+    HTML e la riga in corsivo d'attribuzione dei thread (`_Requested by ..._`). Il codice recintato non conta."""
+    testo = RE_COMMENTO_HTML.sub("", _senza_codice(testo or ""))
+    corpi: dict[str, list[str]] = {}
+    attuale = None
+    eventi: list[tuple[str, str]] = []  # (tipo, chiave o riga) di ciò che precede il riassunto completo
+    for riga in testo.splitlines():
+        m = RE_TITOLO_PR.match(riga)
+        if (m and riga.lstrip().startswith("###") and attuale is not None
+                and _chiave_sezione(m.group(1)) not in {_chiave_sezione(s) for s in SEZIONI_PR}):
+            corpi[attuale].append(riga)  # un sottotitolo dentro una sezione ne è il contenuto
+            continue
+        if m:
+            attuale = _chiave_sezione(m.group(1))
+            corpi.setdefault(attuale, [])
+            eventi.append(("titolo", m.group(1).strip()))
+            continue
+        tecnica = riga.strip() == "---" or re.match(r"^(Nodo|Chiude|MS):", riga)
+        if tecnica:
+            attuale = None
+            eventi.append(("riga", riga.strip()))
+            continue
+        if attuale is not None and riga.strip():
+            corpi[attuale].append(riga)
+        elif attuale is None and riga.strip() and not eventi:
+            s = riga.strip()
+            if not (len(s) > 1 and s.startswith("_") and s.endswith("_")):
+                eventi.append(("riga", s))
+    out = []
+    for s in SEZIONI_PR:
+        k = _chiave_sezione(s)
+        if k not in corpi:
+            out.append(f"manca «## {s}»")
+        elif not corpi[k]:
+            out.append(f"«## {s}» è vuota")
+    attese = [s for s in SEZIONI_PR if _chiave_sezione(s) in corpi]
+    for tipo, val in eventi:
+        if not attese:
+            break
+        if tipo == "titolo" and _chiave_sezione(val) == _chiave_sezione(attese[0]):
+            attese.pop(0)
+            continue
+        if tipo == "titolo" and _chiave_sezione(val) in {_chiave_sezione(x) for x in SEZIONI_PR}:
+            nome = next(x for x in SEZIONI_PR if _chiave_sezione(x) == _chiave_sezione(val))
+            if nome in attese:
+                out.append(f"«## {nome}» viene prima di «## {attese[0]}»: l'ordine è quello del modello")
+            break
+        prima = f"## {val}" if tipo == "titolo" else val
+        if len(attese) < len([s for s in SEZIONI_PR if _chiave_sezione(s) in corpi]):
+            out.append(f"fra le sezioni del riassunto c'è «{prima}», prima di «## {attese[0]}»: vanno di seguito")
+        else:
+            out.append(f"le sezioni del riassunto non sono in testa: prima c'è «{prima}»")
+        break
+    return out
 
 
 def _senza_ordine(campi: dict) -> dict:
@@ -1035,6 +1228,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--check-readme", action="store_true", help="esce 1 se il blocco del README non è allineato")
     ap.add_argument("--misura-mensile", action="store_true", help="la riga del mese per il CHANGELOG")
     ap.add_argument("--chiude-in", default=None, metavar="FILE", help="controlla che un «Nodo: R-nnn» abbia «Chiude: sì|no»")
+    ap.add_argument("--bozza-corpo", nargs="?", const="origin/main", default=None, metavar="BASE",
+                    help="la bozza del corpo della PR dal ramo corrente rispetto a BASE (origin/main): R-158")
+    ap.add_argument("--sezioni-in", default=None, metavar="FILE",
+                    help="controlla che il corpo della PR abbia il riassunto leggibile (Cosa fa, Perché, Parte del progetto, Come si verifica, Rischi e limiti)")
     ap.add_argument("--nodo-in", default=None, metavar="FILE", help="controlla che il testo dichiari «Nodo:»")
     ap.add_argument("--diff-nodo", nargs=3, metavar=("BASE", "TESTA", "NODO"), help="file base e testa del piano e nodo dichiarato")
     ap.add_argument("--main", default=None, metavar="FILE",
@@ -1088,6 +1285,18 @@ def main(argv: list[str] | None = None) -> int:
     if a.chiude_in:
         m = chiude_mancante(Path(a.chiude_in).read_text(encoding="utf-8") if a.chiude_in != "-" else sys.stdin.read())
         print(m or "la riga «Chiude:» c'è, o il nodo non è un R-nnn")
+        return 1 if m else 0
+    if a.bozza_corpo:
+        print(bozza_corpo(Path.cwd(), a.bozza_corpo), end="")
+        return 0
+    if a.sezioni_in:
+        m = sezioni_mancanti(Path(a.sezioni_in).read_text(encoding="utf-8") if a.sezioni_in != "-" else sys.stdin.read())
+        for x in m:
+            print(x)
+        if m:
+            print("Il modello è .github/pull_request_template.md: in testa il riassunto per una persona, sotto Nodo, Chiude e MS.")
+        else:
+            print("il riassunto c'è: le cinque sezioni sono piene")
         return 1 if m else 0
     if a.nodo_in:
         n = nodo_dichiarato(Path(a.nodo_in).read_text(encoding="utf-8") if a.nodo_in != "-" else sys.stdin.read())

@@ -1,4 +1,18 @@
+---
+prompt_media:
+  ambito: arco
+  arco: ARC00
+  cartella: "00_Red Hand Of Doom/"
+  rimando: "00_Red Hand Of Doom/PROMPT-MEDIA.md"
+  tipi: [video, immagine, note-musica]
+  motori: [generico]
+  stadio: bozza
+  immagini: 3
+  video: 1
+---
 # ARC 00 — RED HAND OF DOOM: L'INIZIO NELLO SHAAR
+
+> **Dove si usa**: [cartella dell'arco](../../../../00_Red%20Hand%20Of%20Doom/). **Pronte per il motore**: [ARC00-schede-video-musica.md](ARC00-schede-video-musica.md). Guida e indice: [LEGGIMI](../../LEGGIMI.md) · [INDICE](../../INDICE.md).
 
 ## *Prompt AI per Video Intro + Immagini di Sessione*
 

@@ -1,0 +1,130 @@
+{
+ "_cos_e": "Gli .sh che il test scripts/tests/test_sh_con_finti.py lancia davvero, in una copia del repo, con HOME in una cartella vuota e distrobox, podman, docker, nvidia-smi, sudo, apt, curl e simili sostituiti da finti che falliscono. Prova che lo script parte, risolve i suoi `source` e i suoi percorsi e arriva al suo messaggio d'errore senza variabili non definite né comandi inesistenti; non prova ciò che fa con una GPU o un contenitore veri. Un .sh in elenco conta come livello T per scripts/copertura_ci.py.",
+ "timeout_s": 25,
+ "vietati": [
+  "unbound variable",
+  "syntax error",
+  "command not found",
+  "bad substitution",
+  "Permission denied"
+ ],
+ "script": {
+  ".claude/hooks/session-start.sh": {
+   "args": []
+  },
+  "converters/Html_to_markdown/setup.sh": {
+   "args": []
+  },
+  "converters/Image-to-webp/conver_webp_new.sh": {
+   "args": []
+  },
+  "converters/Image-to-webp/setup.sh": {
+   "args": []
+  },
+  "converters/pdf-to-md-engine/quick_install.sh": {
+   "args": []
+  },
+  "converters/pdf-to-md-engine/test_enhanced_engine.sh": {
+   "args": []
+  },
+  "converters/pdf-to-md-engine/tools/md2pdf.sh": {
+   "args": []
+  },
+  "scripts/booklet-container/export-pdf-docker.sh": {
+   "args": []
+  },
+  "scripts/claude-progetto.sh": {
+   "args": []
+  },
+  "scripts/comfyui-local/comune.sh": {
+   "args": []
+  },
+  "scripts/comfyui-local/scarica-pesi.sh": {
+   "args": []
+  },
+  "scripts/comfyui-local/setup-distrobox.sh": {
+   "args": []
+  },
+  "scripts/comfyui-local/start.sh": {
+   "args": []
+  },
+  "scripts/comfyui-local/stop.sh": {
+   "args": []
+  },
+  "scripts/homebrew-local/setup-docker.sh": {
+   "args": []
+  },
+  "scripts/homebrew-local/setup.sh": {
+   "args": []
+  },
+  "scripts/homebrew-local/start.sh": {
+   "args": []
+  },
+  "scripts/homebrew-local/stop-docker.sh": {
+   "args": []
+  },
+  "scripts/install-git-hooks.sh": {
+   "args": []
+  },
+  "scripts/llm-locale/comune.sh": {
+   "args": []
+  },
+  "scripts/llm-locale/prova.sh": {
+   "args": []
+  },
+  "scripts/llm-locale/scarica-modello.sh": {
+   "args": []
+  },
+  "scripts/llm-locale/setup-distrobox.sh": {
+   "args": []
+  },
+  "scripts/llm-locale/start.sh": {
+   "args": []
+  },
+  "scripts/llm-locale/stop.sh": {
+   "args": []
+  },
+  "scripts/new-campaign-group.sh": {
+   "args": []
+  },
+  "scripts/prove-4050/comune.sh": {
+   "args": []
+  },
+  "scripts/prove-4050/controlla.sh": {
+   "args": []
+  },
+  "scripts/prove-4050/drappo-flux.sh": {
+   "args": []
+  },
+  "scripts/prove-4050/immagini.sh": {
+   "args": []
+  },
+  "scripts/prove-4050/installa.sh": {
+   "args": []
+  },
+  "scripts/prove-4050/kit.sh": {
+   "args": []
+  },
+  "scripts/prove-4050/lettore-coerenza.sh": {
+   "args": []
+  },
+  "scripts/prove-4050/ospite.sh": {
+   "args": []
+  },
+  "scripts/prove-4050/prosa.sh": {
+   "args": []
+  },
+  "scripts/prove-4050/riporta.sh": {
+   "args": []
+  },
+  "scripts/prove-4050/schede-vincolate.sh": {
+   "args": []
+  },
+  "scripts/prove-4050/trascrizione-gpu.sh": {
+   "args": []
+  },
+  "skills/rumblingstone-debugging/references/find-polluter.sh": {
+   "args": []
+  }
+ }
+}

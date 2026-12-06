@@ -217,13 +217,13 @@ Sal preferisce non combattere con la magia in modo evidente. Usa incantesimi com
 
 > ⚠ Un Bardo 8 da solo conosce 6/4/4/3 incantesimi, ne lancia 3/5/5/2 con Car 22 e arriva al 3° livello. Il 4° e il 5° livello vengono dall'Accordo Sublime 1, che ha slot suoi (2 di 4° e 1 di 5°, più i bonus di Car), sceglie dalle liste del mago e del bardo e, se un incantesimo sta in tutte e due, prende il livello del bardo; il suo livello si somma a quello del bardo per il livello d'incantatore (*Complete Arcane* p. 60). La Spia non dà incantesimi. Alcuni stanno a un livello diverso da quello del bardo SRD (*Aura Magica di Nystul* è del 1°): le CD sono quelle della scheda.
 
-**Livello 0 (3/giorno):** *Prestidigitazione, Individuazione del Magico, Ammaliare Animali, Luci Danzanti, Nota Dissonante*
+**Livello 0 (3/giorno):** *Prestidigitazione, Individuazione del Magico, Ninna Nanna, Luci Danzanti, Frastornare*
 
 **Livello 1 (5/giorno):** *Charme su Persone (CD 17), Sonno (CD 17), Cura Ferite Leggere, Individuazione delle Porte Segrete*
 
-**Livello 2 (5/giorno):** *Aura Magica di Nystul, Invisibilità, Silenzio, Luogo Silenzioso, Cura Ferite Moderate, Grazia del Gatto*
+**Livello 2 (5/giorno):** *Aura Magica di Nystul, Invisibilità, Silenzio, Suono Dirompente, Cura Ferite Moderate, Grazia del Gatto*
 
-**Livello 3 (2/giorno):** *Velocità, Leggere il Futuro, Confusione (CD 19)*
+**Livello 3 (2/giorno):** *Velocità, Chiaroudienza/Chiaroveggenza, Confusione (CD 19)*
 
 <!-- storico: fino al 2026-11-19 Grazia del Gatto stava al 1° e Suggestione di Massa (CD 19) al 3°. Grazia del Gatto è del 2° per il bardo; Suggestione di Massa è del 5°, fuori portata per Bardo 8 e Accordo Sublime 1, e resta la Suggestione della musica (scelta del DM sulla card del 2026-11-19) -->
 

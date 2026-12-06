@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC2034  # variabili lette dagli script che fanno source di questo file
 # comune.sh — impostazioni comuni di setup/scarica-modello/start/stop/prova.
 # Stessa architettura di scripts/comfyui-local/: un Distrobox con la GPU
 # dell'host, niente sull'OS immutabile di Bazzite, i dati dove dice LLM_DIR.
@@ -61,7 +62,7 @@ box_pronto() {
   t0=$(date +%s)
   echo "==> avvio il box '$BOX' e aspetto la sua inizializzazione (la prima volta dopo un riavvio: minuti)"
   podman start "$BOX" >/dev/null
-  for i in $(seq 1 $(( ${LLM_ATTESA:-180} / 5 ))); do
+  for _ in $(seq 1 $(( ${LLM_ATTESA:-180} / 5 ))); do
     if podman logs --since "$t0" "$BOX" 2>&1 | grep -q container_setup_done; then
       echo " pronto"; return 0
     fi

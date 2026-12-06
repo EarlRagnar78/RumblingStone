@@ -169,10 +169,10 @@
         },
         {
           "id": "misura-plugin-100",
-          "tipo": "dm",
-          "confermato": null,
+          "tipo": "comando",
           "testo": "misura_plugin_regole.py al 100% sulle aree dichiarate per 3.5 e PF1e, o il limite scritto nell'ADR (ADR-0121)",
-          "misura_mancante": "plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py esce 0 anche senza le fonti in cache e non ha un --check con soglia. Il thread delle regole lo dà fatto il 2026-11-10 (specchio della roadmap), ma è una misura riferita, non una conferma di Jfs. Servirebbe un --check che esca 1 sotto il 100% delle aree dichiarate fuori dai limiti di ADR-0121, con la cache dell'SRD in CI (riscontro_srd.py)"
+          "comando": "python3 plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py --check",
+          "nota": "esce 1 sotto il 100% (conto esatto, senza arrotondare) e anche se mancano le fonti in cache: dove il criterio si misura servono prima `python3 scripts/riscontro_srd.py scarica` (il workflow delle milestone lo fa; se la rete manca il criterio resta falso, non si finge una misura). Le tre scelte dichiarate (humanoid, seguire tracce, utilizzare congegni magici) stanno in SCELTE_DICHIARATE dello script, con il motivo"
         },
         {
           "id": "promozioni",

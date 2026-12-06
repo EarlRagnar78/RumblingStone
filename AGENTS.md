@@ -22,7 +22,7 @@ campaign/
 ├── state.md                 # Living world state (§0 dashboard first)
 ├── sessions/                # Session logs (YYYY-MM-DD_session-N.md)
 ├── recaps/                  # Generated recaps (group and per-PC)
-├── ai-media-prompts/        # Image/audio prompt masters (ADR-0015)
+├── ai-media-prompts/        # Prompt media per arco (ADR-0172)
 ├── templates/               # Blank state + session templates for new groups
 └── lore/                    # House rules, premise (shared) + chronicle (per group), DM/player strategy
 
@@ -32,9 +32,9 @@ campaign/
 
 skills/    # le diciotto skill: vedi «Inventario completo» più sotto
 
-10-stand-alone/Il-Drappo-di-Tarsilia/  # self-contained PF1e module set in Golarion —
-           # shares the race SYSTEM with arc 09's Palio and nothing else
-           # (no Faerûn, no RHoD, no campaign PCs). Start at 00-HUB-E-QUICKSTART-DM.md
+10-stand-alone/  # 4 self-contained modules (3.5: Giardino, Abbazia; PF1e: Giardino PF1e,
+           # Drappo di Tarsilia); sistemi.toml. Entry giardino_sale_calce[_pf1e].md,
+           # abbazia_rotta_sicura.md, Drappo 00-HUB-E-QUICKSTART-DM.md
 
 plans/     # work-plan archive: INDEX.md (status + % + gates), CHANGELOG.md, adr/
 scripts/   # DM automation — single entrypoint: python3 scripts/dm.py

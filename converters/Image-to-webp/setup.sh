@@ -8,7 +8,6 @@
 set -e
 
 readonly SETUP_VERSION="1.0"
-readonly SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # Color codes
 readonly GREEN='\033[0;32m'
@@ -79,7 +78,8 @@ check_webp_support() {
         print_success "WebP format support detected"
         
         # Show WebP version info
-        local webp_info=$(convert -version 2>/dev/null | grep -i webp || true)
+        local webp_info
+        webp_info=$(convert -version 2>/dev/null | grep -i webp || true)
         if [[ -n "$webp_info" ]]; then
             echo "  $webp_info"
         fi
@@ -177,8 +177,10 @@ test_functionality() {
             print_success "WebP file generated successfully"
             
             # Show file sizes
-            local orig_size=$(stat -f%z "$test_dir/test_blue.png" 2>/dev/null || stat -c%s "$test_dir/test_blue.png" 2>/dev/null || echo "unknown")
-            local webp_size=$(stat -f%z "$test_dir/test_blue.webp" 2>/dev/null || stat -c%s "$test_dir/test_blue.webp" 2>/dev/null || echo "unknown")
+            local orig_size
+            orig_size=$(stat -f%z "$test_dir/test_blue.png" 2>/dev/null || stat -c%s "$test_dir/test_blue.png" 2>/dev/null || echo "unknown")
+            local webp_size
+            webp_size=$(stat -f%z "$test_dir/test_blue.webp" 2>/dev/null || stat -c%s "$test_dir/test_blue.webp" 2>/dev/null || echo "unknown")
             
             if [[ "$orig_size" != "unknown" && "$webp_size" != "unknown" ]]; then
                 echo "  Original size: $orig_size bytes"
@@ -202,7 +204,8 @@ show_system_info() {
     print_info "User: $(whoami)"
     print_info "Current directory: $(pwd)"
     
-    local imagemagick_version=$(convert --version 2>/dev/null | head -1 || echo "Unknown")
+    local imagemagick_version
+    imagemagick_version=$(convert --version 2>/dev/null | head -1 || echo "Unknown")
     print_info "ImageMagick: $imagemagick_version"
 }
 

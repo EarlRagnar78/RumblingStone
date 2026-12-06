@@ -118,6 +118,7 @@ point è il Day 19** (`state.md §2.1`):
 - **Volumi da stampa, pipeline di oggi** (`dm.py volume <manifest> --stampa`): `homebrew/volume-mille-anni/` (il viaggio a −1000 completo: master, cast, Balvar, mappa del cortile, B4, Cronache) · `homebrew/sessione-resurrezione-mille-anni/` (la serata del 2026-09-25: regia, cast, DEF-2/3/4, pagine per i giocatori)
 - Fascicoli di luglio, scritti a mano: `homebrew/ARC07-BOOKLET-FASCICOLO-*.hb.md`. ⚠️ **Il V è superato** dal volume del −1000: non conosce Balvar, l'orologio della notte, Zeth, il Rituale 4
 - Asset (immagini/musica/PDF): `ARC07-ATLANTE-ASSET.md`; handout: `ARC07-HANDOUTS.md`
+- **Prompt media** (immagini, video, musica): l'albero della campagna in [`campaign/ai-media-prompts/archi/ARC07-portale-forgia-eterna/`](../campaign/ai-media-prompts/archi/ARC07-portale-forgia-eterna/) (guida e indice: [`LEGGIMI`](../campaign/ai-media-prompts/LEGGIMI.md), [`INDICE`](../campaign/ai-media-prompts/INDICE.md)); i prompt dei ritratti e delle tavole letti da ComfyUI restano qui, in `Immagini/PROMPT-*.md`
 - **Prop da stampare e consegnare** (generati dal file sopra, senza la regia DM):
   `homebrew/HANDOUT-1-cronache-quattro-eroi.hb.md` · `HANDOUT-3-volta-otto-affreschi` ·
   `HANDOUT-4-carta-visione-due-traiettorie` · `HANDOUT-5-benedizioni-di-moradin`

@@ -43,6 +43,18 @@ Per ogni file cambiato, controlla dove deve arrivare:
 | qualunque cosa l'utente noti | `CHANGELOG.md`, «Non rilasciato» |
 | un lotto di piano | piano, `plans/INDEX.md` e `plans/CHANGELOG.md` nello stesso commit, voce in `plans/MEMORIA-STORICA.md`, poi `python3 scripts/memoria.py` |
 
+Il corpo di una PR segue `.github/pull_request_template.md` (R-158): in testa
+le cinque sezioni per chi non leggerà il diff (Cosa fa, Perché, Parte del
+progetto, Come si verifica con la misura prima e dopo, Rischi e limiti), in
+parole chiare e senza nomi di funzioni dove basta dire che cosa cambia; sotto
+la riga `---` le righe Nodo, Chiude e MS. Parti da `python3 scripts/piano_ripresa.py
+--bozza-corpo`, che ricava Cosa fa, Perché e Parte del progetto dal diff, dal
+CHANGELOG e dalla voce MS, e scrivi tu Come si verifica e Rischi e limiti.
+Prova: `--sezioni-in FILE`. Una PR aperta che il controllo di `piano.yml`
+segnala si corregge prima del merge, dal thread che l'ha aperta: riscrivi il
+corpo e aggiornalo con `gh api -X PATCH repos/{o}/{r}/pulls/N -F body=@FILE`.
+L'hook ferma la creazione e la riscrittura di una PR con il corpo incompleto.
+
 Una guida nuova va nella sua forma Diátaxis (tutorial, guida pratica,
 riferimento, spiegazione: ADR-0123), con la riga «Forma:» in testa.
 

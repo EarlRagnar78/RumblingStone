@@ -19,6 +19,15 @@ PIANO = {"base_destinazione": "b" * 40, "gia_allineato": False, "ramo_pr": "alli
          "commit_nostri": 3, "commit_loro": 1, "file_diversi": 2, "_nomi": ["a.md", "b.md"]}
 
 
+
+# Indirizzi nominativi di prova costruiti a runtime: scritti per intero finirebbero nell'albero del tag
+# e il guardiano di distribuzione li leggerebbe come dati personali (a@example.* è esente, quindi non serve a provarlo).
+MARIO_ROSSI = "mario.rossi" + "@" + "gmail.com"
+MARIO = "mario" + "@" + "anthropic.com"
+CLAUDE = "claude" + "@" + "anthropic.com"
+NO_REPLY_X = "no-reply-x" + "@" + "gmail.com"
+
+
 class FakeGh:
     """Un `gh api` finto che tiene il registro (metodo, args, corpo) e risponde per percorso."""
 
@@ -96,8 +105,8 @@ class TestRegole(unittest.TestCase):
             self.assertTrue(a.tag_stable(t), t)
 
     def test_email_anonime_ammesse_altre_no(self):
-        t = "git@github.com 1+x@users.noreply.github.com mario.rossi@gmail.com a@example.com"
-        self.assertEqual(a.email_personali(t), ["mario.rossi@gmail.com"])
+        t = f"git@github.com 1+x@users.noreply.github.com {MARIO_ROSSI} a@example.com"
+        self.assertEqual(a.email_personali(t), [MARIO_ROSSI])
 
     def test_corpo_pr_elenca_i_file_e_il_totale(self):
         c = a.corpo_pr("v1.1.0", 3, 1, [f"f{i}" for i in range(50)], 50)
@@ -271,8 +280,8 @@ class TestPiano(unittest.TestCase):
 class TestRilievi(unittest.TestCase):
     def test_1_email_anthropic_solo_il_noreply_generico(self):
         self.assertEqual(a.email_personali("noreply@anthropic.com"), [])
-        self.assertEqual(a.email_personali("claude@anthropic.com mario@anthropic.com"),
-                         ["claude@anthropic.com", "mario@anthropic.com"])
+        self.assertEqual(a.email_personali(f"{CLAUDE} {MARIO}"),
+                         [CLAUDE, MARIO])
 
     def test_7_main_avanzato_ferma_prima_di_scrivere(self):
         g = FakeGh(main="e" * 40)
@@ -530,8 +539,8 @@ class TestRilieviRevisione(unittest.TestCase):
     def test_6_noreply_su_qualsiasi_dominio_resta_ammesso(self):
         for ok in ("noreply@anthropic.com", "noreply@altro.dominio.org", "NoReply@x.io"):
             self.assertEqual(a.email_personali(ok), [], ok)
-        self.assertEqual(a.email_personali("no-reply-x@gmail.com claude@anthropic.com"),
-                         ["claude@anthropic.com", "no-reply-x@gmail.com"])
+        self.assertEqual(a.email_personali(f"{NO_REPLY_X} {CLAUDE}"),
+                         [CLAUDE, NO_REPLY_X])
         self.assertEqual(a.EMAIL_OK.pattern.count("noreply@"), 1)
 
 

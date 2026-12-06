@@ -4164,3 +4164,17 @@ repo scritto con altre parole.
 - **Verifica:** `python3 -m pytest -q scripts/tests/test_canali.py scripts/tests/test_binari.py scripts/tests/test_i_test_girano_in_ci.py` passa; `ruff check scripts` pulito.
 - **Decisioni:** il registro sta in `binari.py` (ADR-0081: una dichiarazione sola), niente file nuovo; «fissata» vale `==` o `>=` come in §2 («pavimento»). Le date di ingresso nel canale si scrivono solo dove un documento le porta, per le altre `—`.
 - **Questioni aperte:** restano di P1 i binari di `OPZIONALI` e `converters/*/requirements.txt` (torch, pydantic-settings), senza canale nel registro; R-010 è al 67% (2/3 criteri). L'ok del DM che ADR-0099 chiede per la promozione di pdfimpose c'è: Jfs ha scelto «pdfimpose a stable» sulla card il 6/12 alle 07:57 UTC. Il cancello vede solo i nomi scritti nel comando di un passo, non ciò che un passo installa con `-r`. In CI il libretto imposto non è esercitato oltre `--version`; la prova dell'imposizione è `test_dm_volume.py`.
+
+### MS-0357 · 2026-12-06 · R-138: la 1.1.1 portava 4 indirizzi di prova che il guardiano legge come personali, e la 1.1.2 li toglie
+
+- **Data:** 2026-12-06
+- **PR:** —
+- **ADR:** ADR-0100, ADR-0162
+- **Nodo:** R-138
+- **Temi:** distribuzione guardiano dati-personali email test rilascio 1.1.2 example.invalid
+- **Origine:** scelta di Jfs sulla card «Test puliti e 1.1.2», portata dal coordinatore.
+- **Testo:** il guardiano di `distribuzione_allinea.py` (`controllo_dati_personali`) cerca indirizzi nell'albero del tag e non esenta `@example.*`, `noreply@` e quelli di `plans/distribuzione-email-ammesse.txt`. Sul tag v1.1.1 ne trovava 4, tutti in `scripts/tests/test_distribuzione_allinea.py` e nell'esempio dell'ADR-0162 (due di `@gmail.com`, due di `@anthropic.com`). Ora i test li costruiscono a runtime (`MARIO_ROSSI`, `MARIO`, `CLAUDE`, `NO_REPLY_X`, con un `@` che unisce le due metà) e l'ADR non ne scrive nessuno per intero. CHANGELOG ha `## [1.1.2] - 2026-12-06`, `__version__` è 1.1.2.
+- **Decisioni:** la card diceva `@example.invalid` (RFC 2606), ma il guardiano lo esenta per regola (`@example\.`): i test che provano che un indirizzo nominativo viene fermato non avrebbero più provato nulla. Per questo i test usano la costruzione a runtime; `@example.invalid` resta valido dove serve solo un esempio. Nessun indirizzo è stato aggiunto alla lista degli ammessi.
+- **Verifica:** `pytest scripts/tests/test_distribuzione_allinea.py` 54 passati; `git grep` dei 4 indirizzi su questo albero non trova nulla; il guardiano, lanciato sul working tree, non trova indirizzi non ammessi.
+- **Questioni aperte:** la distribuzione automatica (`workflow_run`) resta non provata su una release vera finché non esce la 1.1.2; `DISTRIB_ABILITATA` e l'environment `piano` non si vedono da qui. Il tag v1.1.1 su gsamuele78 resta con i 4 indirizzi nell'albero.
+

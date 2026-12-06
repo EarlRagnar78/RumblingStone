@@ -17,6 +17,11 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 
 ## [Non rilasciato]
 
+## [1.1.1] - 2026-12-06
+
+Correzione di documentazione e di un controllo di lettura. La 1.1.1 porta i commit di `main` dopo il tag `v1.1.0` (47, da `git rev-list --count v1.1.0..origin/main` al 2026-12-06, testa f6e2e7f3): la lista qui sotto registra solo i cambi con una ricaduta per chi usa il repo, e non è un riesame di ciascun commit.
+
+### Corretto
 - Il README non può più dire un numero di diagrammi o di skill diverso dal disco (R-182). `scripts/validate_docs.py --readme-fatti` confronta con `ARCHITETTURA.md` e con `skills/` i numeri che README e `docs/INDEX.md` dichiarano, e gira in CI e quindi nella verifica del rilascio; sul README del tag 1.1.0 dava 1 problema, su `main` 0. `docs/how-to/RILASCIO.md` ha il passo «revisione della documentazione» da fare prima del tag. Il controllo non legge frasi e descrizioni: quelle si rivedono a mano.
 - I segni `>` di citazione non escono più nei PDF (R-170). `scripts/export_booklet_typst.py` riconosce anche la citazione rientrata sotto una voce d'elenco, che prima finiva dentro la voce o il paragrafo e stampava `\>`; dopo un riquadro la voce numerata tiene il suo numero. Sui 23 manifest i segni nel sorgente Typst scendono da 77 a 0, tutti nei tre booklet dell'arco 07, a pagine invariate. Test in `scripts/tests/test_citazioni_rientrate.py`.
 

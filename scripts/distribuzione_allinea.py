@@ -88,8 +88,10 @@ def ammesse(cartella: str = ".") -> set[str]:
 
 
 def controllo_dati_personali(tag: str, cartella: str = ".") -> list[str]:
+    """Il cancello degli indirizzi. `tag` può essere anche `HEAD`: la CI lo lancia sull'albero committato prima del tag (R-138)."""
+    rif = tag if tag == "HEAD" else f"refs/tags/{tag}"
     r = subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit
-        ["git", "grep", "-I", "-h", "-o", "-E", EMAIL, f"refs/tags/{tag}", "--", ".", *ESCLUSI],
+        ["git", "grep", "-I", "-h", "-o", "-E", EMAIL, rif, "--", ".", *ESCLUSI],
         cwd=cartella, capture_output=True, text=True, timeout=300)
     if r.returncode not in (0, 1):
         return [f"controllo dati personali non riuscito: {r.stderr.strip()[:150]}"]

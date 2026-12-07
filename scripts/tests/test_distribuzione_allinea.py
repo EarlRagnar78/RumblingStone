@@ -544,6 +544,19 @@ class TestRilieviRevisione(unittest.TestCase):
         self.assertEqual(a.EMAIL_OK.pattern.count("noreply@"), 1)
 
 
+class TestCancelloEmailSuMain(unittest.TestCase):
+    """Il cancello degli indirizzi del job di distribuzione gira in CI sull'albero committato, non solo dopo il tag.
+
+    La v1.1.1 si è fermata sul job con 4 indirizzi di prova scritti nei test: la CI non li vedeva (MS-0356, MS-0357).
+    """
+
+    def test_albero_senza_indirizzi_non_rivisti(self):
+        radice = Path(__file__).resolve().parents[2]
+        if subprocess.run(["git", "rev-parse", "--git-dir"], cwd=radice, capture_output=True).returncode != 0:
+            self.skipTest("non è un clone git")
+        self.assertEqual(a.controllo_dati_personali("HEAD", str(radice)), [])
+
+
 class TestWorkflow(unittest.TestCase):
     WF = (Path(__file__).resolve().parents[2] / ".github/workflows/distribuzione-allinea.yml").read_text(encoding="utf-8")
 

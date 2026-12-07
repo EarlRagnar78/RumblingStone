@@ -4178,3 +4178,16 @@ repo scritto con altre parole.
 - **Verifica:** `pytest scripts/tests/test_distribuzione_allinea.py` 54 passati; `git grep` dei 4 indirizzi su questo albero non trova nulla; il guardiano, lanciato sul working tree, non trova indirizzi non ammessi.
 - **Questioni aperte:** la distribuzione automatica (`workflow_run`) resta non provata su una release vera finché non esce la 1.1.2; `DISTRIB_ABILITATA` e l'environment `piano` non si vedono da qui. Il tag v1.1.1 su gsamuele78 resta con i 4 indirizzi nell'albero.
 
+
+### MS-0358 · 2026-12-06 · R-138: la CI lancia il cancello degli indirizzi sull'albero committato, prima del tag
+
+- **Data:** 2026-12-06
+- **PR:** —
+- **ADR:** ADR-0162
+- **Nodo:** R-138
+- **Temi:** distribuzione guardiano dati-personali email CI HEAD
+- **Origine:** coordinatore, dopo l'unione della #707 e la prima distribuzione automatica riuscita (v1.1.2, run 47717368241).
+- **Testo:** `controllo_dati_personali` accetta `HEAD` oltre al nome di un tag, e `TestCancelloEmailSuMain` lo lancia sull'albero committato: un indirizzo nuovo non rivisto fa fallire la PR e non la release. È la parte comune delle bozze #705 e #706 che la #707 non conteneva.
+- **Decisioni:** niente lista degli ammessi e niente `ind()` (scelte scartate con «Test puliti e 1.1.2»). Alla fine le #705 e #706 si chiudono con rimando a questa PR e alla #707.
+- **Verifica:** 55 test di `test_distribuzione_allinea.py` passati; su un albero di prova con un indirizzo il cancello su `HEAD` ne segnala 1, su questo albero 0.
+- **Questioni aperte:** il test salta se non è un clone git; il cancello vede solo indirizzi e-mail.

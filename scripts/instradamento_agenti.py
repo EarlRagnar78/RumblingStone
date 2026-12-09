@@ -20,7 +20,13 @@ repo (ADR-0140):
   trascrizione marca ``isMeta``): solo testo scritto, mai il risultato di uno
   strumento. Via
   d'uscita esplicita e registrata: ``--deroga "motivo"`` lanciato dal thread,
-  che resta nella trascrizione.
+  che resta nella trascrizione e nel registro, con la sessione
+  (``CLAUDE_CODE_SESSION_ID``).
+  Gli agenti chiamati e le deroghe si leggono dalla trascrizione; a ogni lettura
+  entrano nel registro come evento ``storia`` della sessione. Se dopo un riavvio la
+  trascrizione non c'è più, il cancello li ritrova lì filtrando per ``session_id``
+  (R-187). Se mancano trascrizione e registro blocca, come prima. Limite: il
+  registro è locale al container.
 
 Il blocco vale solo per una catena **scritta**: un riconoscimento per parole
 che sbaglia non ferma mai il lavoro.
@@ -64,6 +70,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import os
 import re
 import shlex
 import subprocess
@@ -481,16 +488,16 @@ def nodo_dalla_trascrizione(trascrizione: "str | None") -> bool:
     return False
 
 
-def storia_sessione(trascrizione: "str | None") -> "tuple[set[str], list[str]]":
-    """Tutti gli agenti chiamati nella sessione e le deroghe scritte, con il motivo."""
-    agenti: "set[str]" = set()
-    deroghe: "list[str]" = []
+def _storia_dal_trascritto(trascrizione: "str | None") -> "tuple[set[str], list[str]] | None":
+    """Gli agenti chiamati e le deroghe scritte nella trascrizione; None se non si legge."""
     if not trascrizione:
-        return agenti, deroghe
+        return None
     try:
         righe = Path(trascrizione).read_text(encoding="utf-8", errors="replace").splitlines()
     except OSError:
-        return agenti, deroghe
+        return None
+    agenti: "set[str]" = set()
+    deroghe: "list[str]" = []
     for r in righe:
         if '"subagent_type"' not in r and "--deroga" not in r:
             continue
@@ -507,6 +514,79 @@ def storia_sessione(trascrizione: "str | None") -> "tuple[set[str], list[str]]":
             if b.get("name") == "Bash":
                 deroghe += _DEROGA.findall(str(inp.get("command", "")))
     return agenti, deroghe
+
+
+def _eventi_della_sessione(sessione: "str | None") -> "list[dict]":
+    if not sessione:
+        return []
+    try:
+        righe = REGISTRO.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return []
+    eventi = []
+    for r in righe:
+        try:
+            d = json.loads(r)
+        except ValueError:
+            continue
+        if isinstance(d, dict) and d.get("sessione") == sessione:
+            eventi.append(d)
+    return eventi
+
+
+def _storia_dal_registro(sessione: "str | None") -> "tuple[set[str], list[str]]":
+    """Agenti e deroghe di una sessione dal registro, per quando la trascrizione non c'è
+    o è parziale (dopo un riavvio). Se manca anche il registro, insiemi vuoti: il
+    cancello fallisce chiuso."""
+    agenti: "set[str]" = set()
+    deroghe: "list[str]" = []
+    for d in _eventi_della_sessione(sessione):
+        if d.get("evento") == "storia":
+            agenti |= {str(a) for a in d.get("agenti") or []}
+            deroghe += [str(m) for m in d.get("deroghe") or []]
+        elif d.get("evento") == "deroga" and d.get("motivo"):
+            deroghe.append(str(d["motivo"]).strip())
+    return agenti, list(dict.fromkeys(deroghe))
+
+
+def _nodo_dal_registro(sessione: "str | None") -> bool:
+    return any(d.get("evento") == "storia" and d.get("nodo")
+               for d in _eventi_della_sessione(sessione))
+
+
+def _trascrizione_persa(ev: dict) -> bool:
+    """Il cancello ha ricevuto un percorso di trascrizione che non si legge più."""
+    t = ev.get("transcript_path")
+    if not t:
+        return False
+    try:
+        Path(t).read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return True
+    return False
+
+
+def storia_sessione(trascrizione: "str | None",
+                    sessione: "str | None" = None) -> "tuple[set[str], list[str]]":
+    """Tutti gli agenti chiamati nella sessione e le deroghe scritte, con il motivo.
+
+    La trascrizione è la fonte; ogni volta che si legge, la storia (e se c'è la riga
+    «Nodo:») entra nel registro come evento «storia». Se la trascrizione sparisce o è
+    solo la parte dopo un riavvio, la storia si unisce a quella del registro per
+    sessione (R-187). Senza l'uno né l'altra: insiemi vuoti, il cancello blocca."""
+    letta = _storia_dal_trascritto(trascrizione)
+    prima_a, prima_d = _storia_dal_registro(sessione)
+    if letta is None:
+        return prima_a, prima_d
+    agenti, deroghe = letta
+    deroghe = [d.strip() for d in deroghe]
+    nodo = nodo_dalla_trascrizione(trascrizione)
+    nuovo = (agenti - prima_a) or (set(deroghe) - set(prima_d)) or (
+        nodo and not _nodo_dal_registro(sessione))
+    if sessione and nuovo and (agenti or deroghe or nodo):
+        _registra({"evento": "storia", "sessione": sessione, "nodo": bool(nodo),
+                   "agenti": sorted(agenti), "deroghe": list(dict.fromkeys(deroghe))})
+    return agenti | prima_a, list(dict.fromkeys(deroghe + prima_d))
 
 
 _SEPARATORI = {";", "&&", "||", "|", "&", "(", ")"}
@@ -740,7 +820,7 @@ _SENZA_NODO = (
     "coordinatore la riga e metti lo stesso «Nodo:» nel corpo della PR. Per vedere dove il "
     "lavoro ha deviato e come riportarlo nel piano: `python3 scripts/piano_ripresa.py "
     "--rientro`. Se il thread non fa parte del piano, `python3 scripts/instradamento_agenti.py "
-    "--deroga \"motivo di almeno 15 caratteri\"`: resta nella trascrizione e va scritta nel "
+    "--deroga \"motivo di almeno 15 caratteri\"`: resta nella trascrizione e nel registro, e va scritta nel "
     "resoconto.")
 
 
@@ -785,13 +865,26 @@ def decidi_cancello(ev: dict) -> dict:
     # del thread non scatta, e la catena si legge dalla trascrizione.
     catena = (_ultima_catena(ev.get("session_id"))
               or catena_dalla_trascrizione(ev.get("transcript_path")))
+    persa = _trascrizione_persa(ev)
+    if not catena and persa and not _eventi_della_sessione(ev.get("session_id")):
+        # Trascrizione persa e nessuna traccia nel registro: non si sa che catena chiedeva
+        # il thread, e un cancello che passa da solo non è un cancello (R-187).
+        return {"esito": "blocca", "motivo": (
+            "Push e PR fermati (ADR-0146): la trascrizione della sessione non si legge più "
+            "(riavvio) e il registro non ha traccia di questa sessione, quindi non si sa quale "
+            "catena chiedeva il thread. Rifai la catena con lo strumento Agent e scrivi "
+            "`python3 scripts/instradamento_agenti.py --deroga \"motivo di almeno 15 "
+            "caratteri\"`: la deroga entra nel registro per sessione e va scritta nel "
+            "resoconto.")}
     if not catena:
         return {"esito": "passa", "motivo": "nessuna catena scritta nelle istruzioni",
                 "dal_diff": dal_diff(ev.get("cwd"), storia_sessione(
-                    ev.get("transcript_path"))[0])}
+                    ev.get("transcript_path"), ev.get("session_id"))[0])}
     richiesti = catena + ([] if "autore-documenti" in catena else ["autore-documenti"])
-    chiamati, deroghe = storia_sessione(ev.get("transcript_path"))
-    if not deroghe and not nodo_dalla_trascrizione(ev.get("transcript_path")):
+    chiamati, deroghe = storia_sessione(ev.get("transcript_path"), ev.get("session_id"))
+    nodo = (_nodo_dal_registro(ev.get("session_id")) if persa
+            else nodo_dalla_trascrizione(ev.get("transcript_path")))
+    if not deroghe and not nodo:
         return {"esito": "blocca", "catena": catena, "motivo": _SENZA_NODO}
     mancanti = [a for a in richiesti if a not in chiamati]
     if not mancanti:
@@ -1047,7 +1140,7 @@ def main(argv: "list[str] | None" = None) -> int:
     g.add_argument("--cancello", action="store_true",
                    help="hook PreToolUse su push e PR (stdin); esce 2 per bloccare")
     g.add_argument("--deroga", metavar="MOTIVO",
-                   help="via d'uscita dal cancello, con il motivo (resta nella trascrizione)")
+                   help="via d'uscita dal cancello, con il motivo (resta nella trascrizione e nel registro)")
     g.add_argument("--riepilogo", action="store_true", help="suggerimenti e quanti seguiti")
     g.add_argument("--eval", action="store_true",
                    help="misura il primo agente suggerito contro il set d'oro, per split")
@@ -1076,7 +1169,11 @@ def main(argv: "list[str] | None" = None) -> int:
         if len(a.deroga.strip()) < 15:
             print("una deroga vuole un motivo di almeno 15 caratteri", file=sys.stderr)
             return 1
-        _registra({"evento": "deroga", "motivo": a.deroga.strip()})
+        sessione = os.environ.get("CLAUDE_CODE_SESSION_ID")
+        _registra({"evento": "deroga", "motivo": a.deroga.strip(), "sessione": sessione})
+        if not sessione:
+            print("avviso: CLAUDE_CODE_SESSION_ID manca, la deroga resta nella trascrizione "
+                  "ma dopo un riavvio non si ritrova dal registro", file=sys.stderr)
         print(f"deroga registrata: {a.deroga.strip()}. Scrivila nel resoconto.")
         return 0
     if a.riepilogo:

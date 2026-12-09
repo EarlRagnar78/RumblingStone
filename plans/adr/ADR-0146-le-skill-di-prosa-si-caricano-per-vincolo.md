@@ -244,6 +244,17 @@ Quello che resta scoperto:
 - la prova è una sessione headless nello stesso container, non ancora un
   thread vero.
 
+## Aggiornamento del 9/12 (R-187): trascrizione assente
+
+Dopo un riavvio della sessione `transcript_path` può non esistere più. Il cancello
+del push leggeva la storia (agenti chiamati, deroghe) solo da lì, e senza il file
+bloccava sempre, anche con la catena rifatta e la deroga registrata. Ora, quando
+legge la trascrizione, scrive nel registro `.claude/.uso-agenti.jsonl` l'evento
+`storia` per sessione; se il file manca, la storia si ricostruisce dal registro
+filtrando per `session_id`, e `--deroga` registra la sessione
+(`CLAUDE_CODE_SESSION_ID`). Se mancano entrambi il cancello blocca, come prima.
+Limite: il registro è locale al container.
+
 ## Come si torna indietro
 
 Togliere il gruppo `PreToolUse` da `.claude/settings.json` spegne l'hook, e

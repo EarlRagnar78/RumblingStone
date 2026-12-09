@@ -4,6 +4,7 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -590,6 +591,94 @@ class TestCatenaDallaTrascrizione(_BaseCancello):
         righe = [_avvio("Catena: sviluppatore\n"), _uso_agente("cartografo"),
                  _uso_agente("autore-documenti")]
         self.assertEqual(self._push(righe)[0], 0)
+
+
+class TestTrascrizioneAssente(_BaseCancello):
+    """R-187: dopo un riavvio la trascrizione non c'è; la storia si ritrova nel registro."""
+
+    def _push_senza_trascrizione(self, sessione: str = "s1") -> "tuple[int, str]":
+        ev = {"tool_name": "Bash", "tool_input": {"command": "git push -u origin ramo"},
+              "session_id": sessione, "transcript_path": str(self.tmp / "non-c-e.jsonl")}
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            codice = ia.hook_cancello(json.dumps(ev))
+        return codice, err.getvalue()
+
+    def test_la_storia_letta_entra_nel_registro(self) -> None:
+        self._istruzioni()
+        righe = [_uso_agente(a) for a in ("integratore-dm", "regolista", "autore-documenti")]
+        self.assertEqual(self._push(righe)[0], 0)
+        self.assertEqual(ia._storia_dal_registro("s1")[0],
+                         {"integratore-dm", "regolista", "autore-documenti"})
+
+    def test_catena_rifatta_e_trascrizione_persa_il_push_passa(self) -> None:
+        self._istruzioni()
+        righe = [_uso_agente(a) for a in ("integratore-dm", "regolista", "autore-documenti")]
+        self.assertEqual(self._push(righe)[0], 0)
+        (self.tmp / "t.jsonl").unlink()
+        self.assertEqual(self._push_senza_trascrizione()[0], 0)
+
+    def test_la_deroga_registrata_vale_senza_trascrizione(self) -> None:
+        self._istruzioni()
+        ia._registra({"evento": "deroga", "sessione": "s1",
+                      "motivo": "trascrizione persa dopo un riavvio"})
+        codice, _ = self._push_senza_trascrizione()
+        self.assertEqual(codice, 0)
+        self.assertEqual(ia.riepilogo(ia.REGISTRO)["push in deroga"], 1)
+
+    def test_senza_trascrizione_ne_registro_il_cancello_blocca(self) -> None:
+        self._istruzioni()
+        codice, err = self._push_senza_trascrizione()
+        self.assertEqual(codice, 2)  # nel registro non c'è né la storia né il «Nodo:»
+        self.assertIn("Nodo", err)
+
+    def test_trascrizione_persa_e_registro_vuoto_blocca_anche_senza_catena(self) -> None:
+        # il primo messaggio del thread non passa dall'hook del prompt: nessuna catena nel registro
+        codice, err = self._push_senza_trascrizione("mai-vista")
+        self.assertEqual(codice, 2)
+        self.assertIn("--deroga", err)
+
+    def test_il_nodo_si_ritrova_dal_registro(self) -> None:
+        self._istruzioni()
+        righe = [_uso_agente(a) for a in ("integratore-dm", "regolista", "autore-documenti")]
+        self.assertEqual(self._push(righe)[0], 0)
+        self.assertTrue(ia._nodo_dal_registro("s1"))
+        (self.tmp / "t.jsonl").unlink()
+        self.assertEqual(self._push_senza_trascrizione()[0], 0)
+
+    def test_senza_nodo_nel_registro_il_cancello_chiede_il_nodo(self) -> None:
+        self._istruzioni()
+        righe = [_uso_agente(a) for a in ("integratore-dm", "regolista", "autore-documenti")]
+        self.assertEqual(self._push(righe, nodo=False)[0], 2)
+        (self.tmp / "t.jsonl").unlink()
+        self.assertEqual(self._push_senza_trascrizione()[0], 2)
+
+    def test_la_storia_non_si_riscrive_a_ogni_push(self) -> None:
+        self._istruzioni()
+        righe = [_uso_agente(a) for a in ("integratore-dm", "regolista", "autore-documenti")]
+        for _ in range(3):
+            self._push(righe)
+        eventi = [json.loads(x)["evento"] for x in ia.REGISTRO.read_text().splitlines()]
+        self.assertEqual(eventi.count("storia"), 1)
+
+    def test_trascrizione_parziale_si_unisce_al_registro(self) -> None:
+        self._istruzioni()
+        ia._registra({"evento": "storia", "sessione": "s1", "nodo": True,
+                      "agenti": ["integratore-dm", "regolista"], "deroghe": []})
+        self.assertEqual(self._push([_uso_agente("autore-documenti")])[0], 0)
+
+    def test_la_storia_di_un_altra_sessione_non_vale(self) -> None:
+        self._istruzioni()
+        ia._registra({"evento": "storia", "sessione": "altra",
+                      "agenti": ["integratore-dm", "regolista", "autore-documenti"],
+                      "deroghe": []})
+        self.assertEqual(self._push_senza_trascrizione()[0], 2)
+
+    def test_la_riga_deroga_porta_la_sessione(self) -> None:
+        with mock.patch.dict(os.environ, {"CLAUDE_CODE_SESSION_ID": "s9"}):
+            self.assertEqual(ia.main(["--deroga", "motivo lungo abbastanza"]), 0)
+        r = [json.loads(x) for x in ia.REGISTRO.read_text().splitlines()]
+        self.assertEqual(r[-1]["sessione"], "s9")
 
 
 class TestCancelloCanone(unittest.TestCase):

@@ -265,10 +265,12 @@ def scrivi(classi: dict, conto: dict) -> str:
     return "\n".join(righe) + "\n"
 
 
-# Pagine che ci sono sul sito ma non nella sitemap (misura del 9/12/2026, R-212): il Ninja
-# (Complete Adventurer) non è elencato. L'indice delle classi lo collega.
+# Pagine che ci sono sul sito ma non nella sitemap (misura del 9/12/2026, R-212 e R-213):
+# il Ninja (Complete Adventurer) non è elencato; il Lord of Tides è nell'indice con un
+# collegamento rotto (`lordofTides.html`, 404) e la pagina vera è `lordOfTides.html`.
 FUORI_SITEMAP = (
     "https://srd.dndtools.org/srd/classes/baseCad/ninja.html",
+    "https://srd.dndtools.org/srd/classes/prestigeSand/lordOfTides.html",
 )
 
 

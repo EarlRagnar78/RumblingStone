@@ -126,6 +126,8 @@ class ClassiDeiManuali(unittest.TestCase):
         assert P.classe("berserker furioso") == P.classe("frenzied berserker")
         # il Ninja (Complete Adventurer) sta solo nella pagina fuori sitemap di dndtools (R-212)
         assert P.classe("ninja") == (6, ("rifl",), 0.75)
+        # il Lord of Tides (Sandstorm): l'indice di dndtools ha il collegamento rotto (R-213)
+        assert P.classe("lord of tides") == (8, ("temp", "vol"), 0.75)
         # una classe dell'SRD non viene mai sostituita da un manuale
         assert P.classe("fighter") == (10, ("temp",), 1.0)
 

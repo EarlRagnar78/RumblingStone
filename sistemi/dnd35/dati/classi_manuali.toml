@@ -3,7 +3,7 @@
 # delle classi di srd.dndtools.org e dai file *classes*.lst di PCGen (BahamutDragon/pcgen).
 # Solo nome e numeri: dado vita, BAB per livello, tiri salvezza buoni, punti abilità per
 # livello, abilità di classe. Nessun testo dei manuali. Un nome dell'SRD vince sempre.
-# 659 classi; 155 in tutte e due le fonti, 19 con numeri diversi
+# 660 classi; 155 in tutte e due le fonti, 19 con numeri diversi
 # (campo `diverge`: vince la tabella del manuale, la voce va riletta sul libro).
 
 [classi_manuali]
@@ -344,6 +344,7 @@
 "legendary tactician" = { dv = 8, bab = 1.0, ts_buoni = ["temp"], punti = 4, prestigio = true, libro = "Campaign", dati = "pcgen" }
 "lifedrinker" = { dv = 12, bab = 1.0, ts_buoni = ["temp", "rifl", "vol"], punti = 4, prestigio = true, libro = "Book Of Vile Darkness", dati = "pcgen" }
 "lion of talisid" = { it = "leone di talisid", dv = 8, bab = 0.75, ts_buoni = ["temp", "vol"], punti = 4, prestigio = true, libro = "Book Of Exalted Deeds", dati = "pcgen" }
+"lord of tides" = { dv = 8, bab = 0.75, ts_buoni = ["temp", "vol"], punti = 4, livelli = 10, prestigio = true, libro = "Sandstorm", dati = "dndtools", abilita = ["concentration", "craft", "knowledge (geography)", "knowledge (nature)", "knowledge (the planes)", "listen", "profession", "search", "survival"] }
 "loremaster" = { it = "maestro del sapere", dv = 4, bab = 0.5, ts_buoni = ["vol"], punti = 4, livelli = 10, prestigio = true, libro = "SRD", dati = "dndtools+pcgen", abilita = ["appraise", "concentration", "craft (alchemy)", "decipher script", "gather information", "handle animal", "heal", "perform", "profession", "speak language , spellcraft", "use magic device"] }
 "luckstealer" = { dv = 4, bab = 0.5, ts_buoni = ["vol"], punti = 4, prestigio = true, libro = "Races Of The Wild", dati = "pcgen" }
 "luminaire" = { dv = 8, bab = 0.75, ts_buoni = ["temp", "rifl", "vol"], punti = 6, livelli = 10, prestigio = true, libro = "Dragon Magazine", dati = "dndtools", abilita = ["bluff", "concentration", "craft", "decipher script", "diplomacy", "disguise", "gather information", "hide", "listen", "move silently", "profession", "sense motive", "speak language", "spellcraft", "spot", "survival", "use magic device"] }

@@ -1187,6 +1187,13 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] `md_to_typ` riconosce la citazione rientrata e la voce dopo il riquadro porta il numero del sorgente, con gli otto test · `python3 -m pytest -q scripts/tests/test_citazioni_rientrate.py`
     - [x] sul sorgente Typst dei 23 manifest i segni `>` stampati passano da 77 a 0, con le pagine dei PDF di ARC07 invariate
 
+- [ ] **R-212** Regole complete: la classe base Ninja (Complete Adventurer) entra in `classi_manuali.toml`
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-176 · Dal: 2026-12-09 · Fonte: ADR-0126; richiesta di Jfs del 9/12; srd.dndtools.org/srd/classes/baseCad/ninja.html (pagina fuori sitemap, una sola fonte) · Milestone: v1.2.0
+  - Chiusura: `estrai_classi.py scarica` prende anche le pagine che l'indice collega e la sitemap non elenca (`FUORI_SITEMAP`), `classi_manuali.toml` ha la classe Ninja (d6, BAB 3/4, Riflessi, 6 punti abilità, 20 livelli) e il resto del file è identico; la classe ha una sola fonte e resta dichiarata tale.
+  - Misura: `python3 plans/esperimenti/classi-manuali-35-2026-11-12/estrai_classi.py PAGINE --pcgen CLONE --check` esce 0 (PCGen d353e9b); il conto passa da 658 a 659 classi, 658 voci invariate.
+  - Criteri:
+    - [ ] la classe Ninja entra nei conti della progressione con i numeri della pagina · `python3 -m pytest -q scripts/tests/test_verifica_scheda.py -k classe_dei_manuali`
+
 Il **Canale** (`Canale: unstable | testing | stable`) è il canale di arrivo del nodo, secondo ADR-0099. `--check` boccia un valore sconosciuto e un nodo `stable` che non dipende da uno `testing` o che ha una Misura senza comando: si arriva a stable solo da testing. Che un componente sia prima passato da unstable non lo vede nessun controllo, lo dichiara la Chiusura del nodo testing. Le **release** sono quelle di ADR-0100: solo da `main`, con `release.yml` che rifiuta un commit fuori dalla storia di `main`, e Sigstore sulla provenienza. Il ramo `main` è il canale stable del repo; i canali sono dei componenti, non dei rami di git.
 
 **Che cosa è codice e che cosa no** (2026-12-02, nella #560). Una riga `[ ]` resta tale finché il Visto non ha una prova di merge: il codice scritto non chiude il punto.

@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-212: la classe base Ninja (Complete Adventurer) entra in… | 🟡 in PR; MS-0367 |
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-140, quarto seguito: `collega` non propone più numeri di nodo già presi;… | in corso: PR non unita; dopo il merge `--installa` della copia in /mnt e `--copia` nel giro |
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-187: il cancello del push ritrova agenti chiamati e deroghe dal registro… | 🟡 in PR; MS-0362 |
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-184: ogni nodo dichiara la sua milestone (`Milestone:` su 151 nodi, 38 su una… | in corso: PR non aperta |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: il cancello degli indirizzi della distribuzione gira in CI sull'albero c… | in corso: PR non unita |
 | 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: rilascio 1.1.2 preparato (CHANGELOG `## [1.1.2]`, `__version__` 1.1.2):… | in corso: PR di rilascio non unita, nessun tag |
 | 2026-12-06 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-010 (P1 per i pacchetti Python): `binari.CANALI` dà il canale a ognuno dei 24… | 🟡 R-010 al 67%: restano i binari e `converters/*/requirements.txt` |
-| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: rilascio 1.1.1 preparato come PR in bozza (CHANGELOG… | in corso: PR di rilascio non unita, nessun tag |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 366 voci, l'ultima MS-0366 del 2026-12-09 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 367 voci, l'ultima MS-0367 del 2026-12-09 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

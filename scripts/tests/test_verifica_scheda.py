@@ -124,6 +124,8 @@ class ClassiDeiManuali(unittest.TestCase):
         from dmcore import progressione as P
         assert P.classe("warlock") == (6, ("vol",), 0.75)
         assert P.classe("berserker furioso") == P.classe("frenzied berserker")
+        # il Ninja (Complete Adventurer) sta solo nella pagina fuori sitemap di dndtools (R-212)
+        assert P.classe("ninja") == (6, ("rifl",), 0.75)
         # una classe dell'SRD non viene mai sostituita da un manuale
         assert P.classe("fighter") == (10, ("temp",), 1.0)
 

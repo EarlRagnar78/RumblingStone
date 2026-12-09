@@ -26,6 +26,7 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 Correzione di un controllo di distribuzione. Il guardiano di distribuzione avrebbe fermato la 1.1.1 verso EarlRagnar78/Rumblingstone: quattro indirizzi e-mail di prova scritti per intero nei test e in un'ADR risultano ai suoi controlli dati personali (misura sull'albero del tag). La 1.1.2 porta i 3 commit di `main` dopo il tag `v1.1.1` (`git rev-list --count v1.1.1..origin/main` al 2026-12-06, testa 4f0b0998) più questa correzione.
 
 ### Corretto
+- La classe base Ninja (Complete Adventurer) è nei dati delle classi dei manuali 3.5 (R-212): `verifica_scheda` ne conosce il dado vita, il BAB e il tiro salvezza buono. Ha una sola fonte, srd.dndtools.org.
 - `scripts/tests/test_distribuzione_allinea.py` costruisce a runtime gli indirizzi nominativi di prova (un `@` unisce le due metà) e l'ADR-0162 non ne scrive più nessuno per intero: l'albero del tag non ha indirizzi non anonimi che il guardiano debba fermare, e i 54 test provano lo stesso comportamento di prima. Un indirizzo `@example.invalid` (RFC 2606) non serviva per i test, perché il guardiano lo esenta per regola e non proverebbe più nulla.
 
 ### Aggiunto

@@ -3,7 +3,7 @@
 # delle classi di srd.dndtools.org e dai file *classes*.lst di PCGen (BahamutDragon/pcgen).
 # Solo nome e numeri: dado vita, BAB per livello, tiri salvezza buoni, punti abilità per
 # livello, abilità di classe. Nessun testo dei manuali. Un nome dell'SRD vince sempre.
-# 658 classi; 155 in tutte e due le fonti, 19 con numeri diversi
+# 659 classi; 155 in tutte e due le fonti, 19 con numeri diversi
 # (campo `diverge`: vince la tabella del manuale, la voce va riletta sul libro).
 
 [classi_manuali]
@@ -415,6 +415,7 @@
 "nightsong enforcer" = { it = "militante del canto notturno", dv = 8, bab = 1.0, ts_buoni = ["rifl"], punti = 4, prestigio = true, libro = "Complete Adventurer", dati = "pcgen" }
 "nightsong infiltrator" = { it = "infiltrato del canto notturno", dv = 6, bab = 0.75, ts_buoni = ["rifl"], punti = 8, prestigio = true, libro = "Complete Adventurer", dati = "pcgen" }
 "nightstalker" = { dv = 6, bab = 0.75, ts_buoni = ["rifl", "vol"], punti = 4, livelli = 20, prestigio = false, libro = "Dragonlance Campaign Setting", dati = "dndtools", abilita = ["balance", "bluff", "concentration", "craft", "diplomacy", "disable device", "escape artist", "gather information", "hide", "knowledge (arcana)", "knowledge (local)", "knowledge (religion)", "listen", "move silently", "open lock", "profession", "search", "sleight of hand", "spellcraft", "spot", "survival", "use magic device", "use rope"] }
+"ninja" = { dv = 6, bab = 0.75, ts_buoni = ["rifl"], punti = 6, livelli = 20, prestigio = false, libro = "Complete Adventurer", dati = "dndtools", abilita = ["balance", "bluff", "climb", "concentration", "craft", "disable device", "disguise", "escape artist", "gather information", "hide", "jump", "listen", "move silently", "open lock", "search", "sense motive", "sleight of hand", "spot", "swim", "tumble"] }
 "noble" = { dv = 8, bab = 0.75, ts_buoni = ["rifl", "vol"], punti = 4, livelli = 20, prestigio = false, libro = "Dragonlance Campaign Setting", dati = "dndtools+pcgen", abilita = ["appraise", "bluff", "diplomacy", "gather information", "intimidate", "listen", "perform", "ride", "sense motive", "speak language"] }
 "noctumancer" = { dv = 4, bab = 0.5, ts_buoni = ["temp", "vol"], punti = 2, prestigio = true, libro = "Tome Of Magic", dati = "pcgen" }
 "occult slayer" = { it = "uccisore dell'occulto", dv = 8, bab = 1.0, ts_buoni = ["vol"], punti = 2, livelli = 5, prestigio = true, libro = "Complete Warrior", dati = "dndtools+pcgen", abilita = ["bluff", "craft", "gather information", "knowledge (arcana)", "profession", "sense motive", "spellcraft"] }

@@ -265,10 +265,19 @@ def scrivi(classi: dict, conto: dict) -> str:
     return "\n".join(righe) + "\n"
 
 
+# Pagine che ci sono sul sito ma non nella sitemap (misura del 9/12/2026, R-212): il Ninja
+# (Complete Adventurer) non è elencato. L'indice delle classi lo collega.
+FUORI_SITEMAP = (
+    "https://srd.dndtools.org/srd/classes/baseCad/ninja.html",
+)
+
+
 def scarica(cartella: Path) -> None:
     cartella.mkdir(parents=True, exist_ok=True)
     mappa = subprocess.run(["curl", "-sS", "-m", "60", SITEMAP], capture_output=True, text=True, check=True).stdout
-    for u in re.findall(r"<loc>([^<]*/classes/[^<]*)", mappa):
+    indirizzi = re.findall(r"<loc>([^<]*/classes/[^<]*)", mappa)
+    indirizzi += [u for u in FUORI_SITEMAP if u not in indirizzi]
+    for u in indirizzi:
         dest = cartella / u.split("/classes/")[1].replace("/", "__")
         if not dest.exists() or not dest.stat().st_size:
             subprocess.run(["curl", "-sS", "-m", "40", "-o", str(dest), u.replace("http://", "https://")], check=False)

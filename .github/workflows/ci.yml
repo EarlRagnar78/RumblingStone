@@ -977,6 +977,17 @@ jobs:
         continue-on-error: true
         run: git ls-files '*.sh' | grep -v '^scripts/Old/' | xargs shellcheck -S warning
 
+      # R-183 (testing, ADR-0171): gli .sh con i comandi di sistema finti si provano
+      # con bats-core, standard di fatto per gli script shell. Versione fissata,
+      # installata con npm fuori dall'albero (nessuna dipendenza nuova a runtime).
+      - name: bats-core 1.13.0 (versione fissata)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/bats" bats@1.13.0
+          echo "$RUNNER_TEMP/bats/node_modules/.bin" >> "$GITHUB_PATH"
+
+      - name: Gli .sh del livello T partono con i comandi finti (bats)
+        run: bats --print-output-on-failure scripts/tests/bats/sh_con_finti.bats
+
       # Script che i test lasciavano sotto il 40% e nessun workflow lanciava.
       - name: Script eseguiti con argomenti veri
         run: |

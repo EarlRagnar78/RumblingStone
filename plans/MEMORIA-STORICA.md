@@ -4254,3 +4254,17 @@ repo scritto con altre parole.
 - **Verifica:** il test `test_collega_non_propone_un_numero_preso_da_una_pr_aperta` sul codice di prima dava `{c2: R-208, 41: R-209}`, dopo `{c2: R-210}`. `test_collega_tiene_il_numero_che_il_thread_ha_gia_prenotato` sul commit di prima dava `{c2: R-209}`, ora R-208; `test_collega_conta_il_numero_del_corpo_anche_se_e_il_piu_alto` vuole R-231 con il corpo a R-230, e prova che il corpo da solo riserva. `test_rami_git.py` prova la riga «Nodo:» (anche indentata e CRLF) e `--copia`; 274 test passano su sveglia e rami_git, ruff è pulito.
 - **Questioni aperte:** il giro di CONTROLLO-PROGRAMMATO.md deve passare `--copia /mnt/project-files/consumi/repo` a `rami_git.py` dopo il merge, e la copia della sveglia va reinstallata. Un numero preso da un ramo senza PR non si vede. La riga «Nodo:» ha oggi quattro regex (`piano_ripresa.py:1031`, `stato_compito.py:89`, `sveglia_coordinatore.py:1169`, `rami_git.py`): candidato a un rilevatore unico, fuori da questa PR. Il numero di questa voce è provvisorio: si rinumera al via, dopo la #732.
 
+
+### MS-0364 · 2026-12-09 · R-183: gli .sh con i finti si provano con bats-core
+
+- **Data:** 2026-12-09
+- **PR:** #719
+- **ADR:** ADR-0171 (addendum)
+- **Nodo:** R-183 (la PR dichiara «Nodo: R-161», perché cambia anche il testo e un criterio di R-161 che puntavano al test tolto)
+- **Temi:** bats bats-core sh finti copertura_ci livello-T ci testing npm cricchetto
+- **Origine:** Jfs 5/12 e coordinatore 9/12: le prove degli script shell passano allo standard di fatto, bats-core, invece di un test Python che lancia bash.
+- **Testo:** `scripts/tests/bats/sh_con_finti.bats` e `aiuto.bash` sostituiscono il test Python `test_sh_con_finti`. L'elenco `plans/copertura-ci-sh-provati.json` resta l'unica fonte e porta anche `senza_finti`, il cricchetto. Il job `copertura-script` installa bats-core 1.13.0 con npm in `$RUNNER_TEMP`. `copertura_ci.py` dà T se l'elenco nomina lo script e la prova bats esiste.
+- **Verifica:** prima 3 test e 39 sotto-prove in 12,5 s, 126 righe; dopo 41 prove in 13,4-14,2 s, 106 righe. `copertura_ci.py --check` esce 0 con gli stessi conteggi. La prova morde: un comando inesistente in uno script e un `senza_finti` tolto la fanno fallire.
+- **Decisioni:** bats-core con `run` e controlli di `[`, senza bats-support né bats-assert; installazione con npm fuori dall'albero (la regola del repo nega la lettura di `node_modules` dentro l'albero); prove registrate con `bats_test_function`, una per script.
+- **Questioni aperte:** nessun guadagno di tempo. La prova non gira più nel giro pytest bloccante ma solo nel job in testing, finché R-161 non è promosso (dal 2026-12-19). In locale servono bats e `jq`.
+- **Solo qui:** `bats_test_function` richiede bats 1.8 o più; l'elenco si legge alla registrazione, quindi un JSON rotto fa fallire l'intero file.

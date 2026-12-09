@@ -60,3 +60,9 @@ Quello che si paga, e i limiti:
 - Tempo di CI in più: un job separato, che non allunga gli altri.
 
 Cosa si guarda ora: quante corse su main restano verdi fino al 19/12, e se l'elenco delle esenzioni cresce più dei file nuovi in A (sarebbe il segno che si esenta per comodità).
+
+## Addendum 2026-12-09 (R-183): la prova degli .sh è in bats
+
+Il test Python `scripts/tests/test_sh_con_finti.py` è sostituito da `scripts/tests/bats/sh_con_finti.bats`, scritto per bats-core, che è lo standard di fatto per provare script shell. Stessa fonte (`plans/copertura-ci-sh-provati.json`, ora con la lista `senza_finti`), stessi controlli e stessi 39 script; il livello T di `copertura_ci.py` vale se l'elenco nomina lo script e la prova bats esiste.
+
+Canale testing (ADR-0099): bats-core 1.13.0 fissato, installato con `npm install --prefix "$RUNNER_TEMP/bats"` nel job `copertura-script`, non bloccante. Misura prima e dopo: 12,5 s e 126 righe contro 13,4-14,2 s e 106 righe, con la stessa copertura. Quello che si paga: nessun guadagno di tempo, e la prova non sta più nel giro pytest bloccante. La promozione a stable segue quella del job, dopo 14 giorni e 10 corse su `main` e con l'ok del DM.

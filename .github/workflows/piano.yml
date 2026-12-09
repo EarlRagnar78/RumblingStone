@@ -84,6 +84,12 @@ jobs:
         run: |
           pip install "uv==0.11.32"
           uv pip install --system -r requirements-dev.txt
+      - name: bats-core per i criteri che lo lanciano (R-183, versione come in ci.yml)
+        if: github.actor != 'dependabot[bot]' && !endsWith(github.event.pull_request.user.login, '[bot]') && github.event.pull_request.created_at >= '2026-12-05T09:00:00Z'
+        # Il criterio di R-183 lancia `bats`: con --esegui vale fatto solo se gira anche qui.
+        run: |
+          npm install --prefix "$RUNNER_TEMP/bats" bats@1.13.0
+          echo "$RUNNER_TEMP/bats/node_modules/.bin" >> "$GITHUB_PATH"
       - name: Il corpo porta lo stato del compito, con la percentuale calcolata (R-160)
         # Regola di Jfs del 5/12: percentuale calcolata dai «Criteri:» del nodo, cosa è fatto,
         # cosa è in lavorazione, cosa resta. Vale per le PR aperte dal 2026-12-05 09:00 UTC;

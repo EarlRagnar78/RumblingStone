@@ -8,7 +8,7 @@ con una prova per livello e segnala quelli senza prova:
   A  un workflow lo lancia (riga con il suo percorso, diversa da ``--help``);
   B  i test lo esercitano: la copertura misurata con coverage (anche nei
      sottoprocessi) è almeno la soglia, in ``plans/copertura-ci-misura.json``;
-  T  uno ``.sh`` che il test ``scripts/tests/test_sh_con_finti.py`` lancia davvero,
+  T  uno ``.sh`` che la prova bats ``scripts/tests/bats/sh_con_finti.bats`` lancia davvero,
      con ``distrobox``, ``docker``, ``sudo``, ``curl`` e simili sostituiti da finti
      (elenco in ``plans/copertura-ci-sh-provati.json``); in più shellcheck su tutti;
   E  esente, con la ragione misurata in ``plans/copertura-ci-esenzioni.json``;
@@ -45,6 +45,7 @@ RADICE = Path(__file__).resolve().parent.parent
 ESENZIONI = RADICE / "plans" / "copertura-ci-esenzioni.json"
 MISURA = RADICE / "plans" / "copertura-ci-misura.json"
 SH_PROVATI = RADICE / "plans" / "copertura-ci-sh-provati.json"
+PROVA_SH = RADICE / "scripts" / "tests" / "bats" / "sh_con_finti.bats"
 SOGLIA_DEFAULT = 40.0
 
 
@@ -167,8 +168,8 @@ def classifica() -> dict:
                 livello, nota = "B", f"coperto {pct[f]:.0f}% dai test"
             elif (via := delegato(f, esenzioni, esito, righe)):
                 livello, nota = "A", f"lanciato da {via}, che un workflow esegue"
-            elif f in provati:
-                livello, nota = "T", "lanciato da test_sh_con_finti.py con i comandi di sistema finti"
+            elif f in provati and PROVA_SH.exists():
+                livello, nota = "T", "lanciato da sh_con_finti.bats con i comandi di sistema finti"
             elif (r := esente(f, esenzioni)):
                 livello, nota = "E", r
             elif genere == "sh":

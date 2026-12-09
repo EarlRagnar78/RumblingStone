@@ -76,6 +76,19 @@ class TestCoperturaCi(unittest.TestCase):
         assert not fuori, f"file senza prova di esecuzione: {fuori}"
 
 
+    def test_il_livello_T_vale_solo_con_la_prova_bats_tracciata(self):
+        """Gli .sh in elenco sono T perché la prova bats li lancia: senza il file, X."""
+        provati = json.loads(C.SH_PROVATI.read_text(encoding="utf-8"))
+        assert C.PROVA_SH.exists() and "sh_con_finti.bats" in C.PROVA_SH.name
+        assert provati["script"], "l'elenco non è vuoto"
+        assert set(provati["senza_finti"]) <= set(provati["script"])
+        esito = C.classifica()["file"]
+        ts = {f for f, v in esito.items() if v["livello"] == "T"}
+        assert ts and ts <= set(provati["script"])
+        with mock.patch.object(C, "PROVA_SH", C.PROVA_SH.with_name("non_esiste.bats")):
+            senza = C.classifica()["file"]
+        assert not [f for f, v in senza.items() if v["livello"] == "T"]
+
     def test_le_esenzioni_hanno_ragione_e_nessuna_e_inutile(self):
         es = json.loads(C.ESENZIONI.read_text(encoding="utf-8"))
         tracciati = C.tracciati()

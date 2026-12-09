@@ -1967,7 +1967,7 @@ DOPO L'APPARIZIONE - NUOVE FORZE (Round 11-15)
 - **Movimento:** attraversa il campo con Acrobazia.
 
 **ARTEMIS (warlock 13, Anello dell'Illuminazione Caotica):**
-- **Deflagrazione occulta 6d6** (dal dono del 2026-09-25, `campaign/state.md` §1) `[Private source — Complete Arcane]`.
+- **Deflagrazione occulta 5d6** (dal dono del 2026-09-25, `campaign/state.md` §1) `[Private source — Complete Arcane]`.
 - **Oscurità:** dentro la *luce del giorno* permanente dell'Apparizione si annulla dove le due aree si toccano (SRD *Daylight*). Artemis è umano: se la scheda non ha *Vista del Diavolo*, nel buio che crea non vede.
 - **Movimento:** vola con le Ali d'Ombra (18 m).
 
@@ -1996,7 +1996,7 @@ CONTRATTACCO COORDINATO (Round 12-13)
          VELOCITÀ SUPERIORE
 
 🟠🟠 HOBGOBLIN 🟠🟠 → RITIRATA
-    ↗️ [ARTEMIS] DEFLAGRAZIONE 6d6
+    ↗️ [ARTEMIS] DEFLAGRAZIONE 5d6
        SUI FUGGITIVI
 
 🟡🟡 ORCHI 🟡🟡 → ULTIMA CARICA
@@ -2011,7 +2011,7 @@ CONTRATTACCO COORDINATO (Round 12-13)
 - **Thorik:** guida la carica nanica; Aegis Fang colpisce un bersaglio per attacco
 - **Monaco:** Intercetta fuggitivi, Stunning Fist in serie
 - **Hella:** *muro di pietra* sulla porta di mithral, l'unico varco (MAPPA 5), per tagliare la fuga; gli animali evocati a finire
-- **Artemis:** Deflagrazione occulta 6d6 sui fuggitivi; ad area solo con l'invocazione di forma che la sua scheda abbia
+- **Artemis:** Deflagrazione occulta 5d6 sui fuggitivi; ad area solo con l'invocazione di forma che la sua scheda abbia
 
 ### **ROUND 12-15: L'ARRIVO DI GRIMJAW** *(corno al round 11, ingresso al round 12)*
 
@@ -2266,7 +2266,7 @@ Mentre gli alleati aerei ingaggiano il drago, i PG e i nani combattono i resti d
 - **Thorik:** Aegis Fang lanciata arriva al massimo a 15 m (arma da lancio improvvisata, SRD): contro un drago a 30-45 m non arriva. Serve volare (una pozione di *volare*) o aspettare che scenda. Quando lo raggiunge, il castigo *Dragondoom* è suo: 3/giorno contro draghi Grandi o più, +2d6 contro Fauci, che è Enorme (`campaign/state.md` del ramo di gruppo, artefatti: «3/day smite vs Large+ dragons, +1d6 per size above Medium», D14) [Private source — Magic Item Compendium]
 - **Hella:** *invocare il fulmine*, 3d10 a fulmine nella tempesta (3d6 fuori), gittata media (SRD)
 - **Monaco:** Readied action per colpire drago se scende troppo
-- **Artemis:** Deflagrazione occulta 6d6 sul cavaliere, gittata 18 m `[Private source — Complete Arcane]`
+- **Artemis:** Deflagrazione occulta 5d6 sul cavaliere, gittata 18 m `[Private source — Complete Arcane]`
 
 
 <div style="page-break-before:always"></div>

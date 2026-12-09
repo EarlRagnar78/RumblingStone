@@ -63,7 +63,7 @@ li decide la Sala:
   la presenza verde sotto la trave era Hella (eco **E-07f**).
 - **Tordek**: nessun malus. Ha nello zaino il **Seme-Mercato di Varis**, non
   toccato, e non sa cosa sia (eco **E-07a**, **E-07b**).
-- **Artemis**: Anello riforgiato, *Eldritch Blast* **7d6**. Nessun Marchio.
+- **Artemis**: Anello riforgiato, *Eldritch Blast* **6d6**. Nessun Marchio.
 - **Hella**: morta, il corpo sull'Altare, tre semi innestati. Lo spirito ha
   già compiuto il viaggio nell'Incudine del Mondo: verità piena, ferita
   tenuta aperta, **Via della Radice**. I compagni non lo sanno.
@@ -160,7 +160,7 @@ l'orologio della notte, che servirà solo nell'Atto IV.
 |---|---|
 | Corona di Adamantio, §«Il dono al rito di Hella» | se Thorik dona, la deflessione scende a +1 |
 | Bracieri Gemelli, §«Il dono al rito di Hella» | se Tordek dona, l'Ancoraggio sparisce |
-| Anello dell'Illuminazione Caotica | se Artemis dona, *Eldritch Blast* 7d6 → 6d6 |
+| Anello dell'Illuminazione Caotica | se Artemis dona, *Eldritch Blast* 6d6 → 5d6 |
 | Collana dei Semi Eterni, pagina 1 | nasce stasera |
 
 **Consegna gli echi privati** a Thorik, Tordek e Artemis, uno a testa, piegati.
@@ -2199,7 +2199,7 @@ DM decidere che cosa distrae.
 |---|---|---|
 | 🛡️ **Thorik** | **metà del +2 di deflessione** della Corona, che scende a +1: **−1 CA permanente** | **Lo Scudo del Custode** — 1/g, immediata: prende il danno di un alleato entro 9 m, **dimezzato**. 🔄 E Thorik è **accelerato 3 round, verso chi è stato protetto** |
 | ⚒️ **Tordek** | **Ancoraggio della Montagna** (2/g), che lascia i Bracieri | **Pelle di Adamantio — RD 3/adamantino** (la sua **unica** RD) |
-| 🔮 **Artemis** | **1d6 di Eldritch Blast**, per sempre (7d6 → 6d6) | **Il Rovo Eldritch** — **a volontà**, contatto a distanza 18 m, **2d6** |
+| 🔮 **Artemis** | **1d6 di Eldritch Blast**, per sempre (6d6 → 5d6) | **Il Rovo Eldritch** — **a volontà**, contatto a distanza 18 m, **2d6** |
 
 > **Un Dono è un trapianto, non una tassa**: il potere **esce dall'artefatto del
 > donatore** e **germoglia in un seme della Collana**. Il party non perde la
@@ -2606,7 +2606,7 @@ dice il numero: un sacrificio fatto senza sapere quanto costa è una trappola.
 |---|---|---|
 | 🛡️ Thorik | *«Thorik. La Corona ti fa da scudo. Metà di quello scudo passerà a lei, e non tornerà.»* | la deflessione della Corona scende da **+2** a **+1**: **−1 alla CA, per sempre** |
 | ⚒️ Tordek | *«Tordek. Quando il mondo ti spinge, i Bracieri ti piantano nella pietra. Quella radice passerà a lei. Da domani, chi ti spinge ti sposta.»* | **Ancoraggio della Montagna** lascia i Bracieri **per sempre** |
-| 🔮 Artemis | *«Artemis. Un pezzo del tuo fuoco passerà a lei. Colpirai meno forte, a ogni colpo, finché vivi.»* | ***Eldritch Blast*** da **7d6** a **6d6**, **per sempre** |
+| 🔮 Artemis | *«Artemis. Un pezzo del tuo fuoco passerà a lei. Colpirai meno forte, a ogni colpo, finché vivi.»* | ***Eldritch Blast*** da **6d6** a **5d6**, **per sempre** |
 
 **Battuta 4 · la domanda.**
 
@@ -2647,7 +2647,7 @@ la frase ha fatto il suo lavoro.
 |---|---|---|---|
 | 🛡️ **Thorik** | **Metà del +2 di deflessione** della Corona di Adamantio, che scende a +1 | **Lo Scudo del Custode** | I |
 | ⚒️ **Tordek** | **Ancoraggio della Montagna** (2/giorno) dei Bracieri | **Pelle di Adamantio** | II |
-| 🔮 **Artemis** | **1d6 di Eldritch Blast**, per sempre (7d6 → 6d6) | **Il Rovo Eldritch** | III |
+| 🔮 **Artemis** | **1d6 di Eldritch Blast**, per sempre (6d6 → 5d6) | **Il Rovo Eldritch** | III |
 
 ---
 
@@ -2719,7 +2719,7 @@ al Freddo 15, guarigione rapida e Radicamento, **nessuna riduzione del danno**; 
 > cuore fermo e lascia andare una scheggia della sua fiamma. L'Anello, per la
 > prima volta da quando lo porta, non commenta.*
 
-**Cosa dona.** **1d6 di Eldritch Blast, per sempre**: da **7d6** a **6d6**.
+**Cosa dona.** **1d6 di Eldritch Blast, per sempre**: da **6d6** a **5d6**.
 
 **Costo permanente**: l'*Eldritch Blast* è quel che Artemis fa **a ogni turno**.
 È ~11% del suo colpo, sentito **ogni round della campagna**.
@@ -2808,7 +2808,7 @@ all'indietro**. *Il rifiuto è una quest, non una punizione.*
 *Una volta sola, per sempre, per ciascun seme germogliato*: nel momento del
 bisogno **Hella decide**, azione immediata, e il seme **rende al donatore ciò
 che aveva dato, per una scena intera** — la Corona torna a proteggere Thorik,
-l'Ancoraggio torna nei Bracieri, l'*Eldritch Blast* di Artemis torna a 7d6. Il
+l'Ancoraggio torna nei Bracieri, l'*Eldritch Blast* di Artemis torna a 6d6. Il
 seme resta germogliato, ma **non restituirà mai più**.
 > È la riga che rende il dono un **deposito** invece che una perdita — e chi lo
 > rende è **la resuscitata**.
@@ -3279,7 +3279,7 @@ sul tavolo nelle scene di prima: qui li ritrova.
 |---|---|---|---|
 | 🛡️ **Thorik dona metà della deflessione** (da +2 a +1) | −1 CA permanente; e ogni volta che lei scuda qualcuno **lui scatta** (Eco del Custode). Hella gli deve un debito morale | **ogni scontro** in cui lo Scudo si accende | registro di fine serata |
 | ⚒️ **Tordek dona l'Ancoraggio** | i Bracieri non lo hanno più; in cambio **avvertono un round prima** dello spostamento forzato | P5, ARC-08 (giganti, draghi che afferrano) | scheda dei Bracieri |
-| 🔮 **Artemis dona 1d6 di EB** | l'*Eldritch Blast* resta a **6d6** per il resto della campagna | **ogni round in cui spara** | scheda dell'Anello |
+| 🔮 **Artemis dona 1d6 di EB** | l'*Eldritch Blast* resta a **5d6** per il resto della campagna | **ogni round in cui spara** | scheda dell'Anello |
 | **Chi rifiuta un Dono** (§5) | **seme dormiente** (niente Scudo / niente RD / niente Rovo) **e l'artefatto reagisce**: Aegis Fang giudica, i Bracieri tacciono 7 giorni, l'Anello si spegne 24 h | ARC-08 (1ª ferita critica / 0 pf / lame drow) | registro delle perdite di ARC-08, ganci di ARC-09 |
 | 🌱 **La Collana restituisce** (potere #6) | **una volta sola per seme**: Hella rende al donatore ciò che aveva dato, per una scena | quando lei decide | scheda della Collana |
 | **Rifiuto totale** | 3 slot-dono vuoti sulla Collana | quest personali ARC-09 (un atto di sacrificio per slot) | registro dei ganci di campagna |
@@ -8508,7 +8508,7 @@ proprio artefatto**, che lascia quell'artefatto **per sempre** e
 |---|---|---|
 | **I** | 🛡️ Thorik — il **+2 di deflessione** della Corona | **Lo Scudo del Custode**: 1/giorno, azione immediata, Hella prende su di sé il danno destinato a un alleato entro **9 m**, **dimezzato**. 🔄 E **Thorik è accelerato 3 round, verso chi è stato protetto** |
 | **II** | ⚒️ Tordek — **Ancoraggio della Montagna** (2/g) dai Bracieri | **Pelle di Adamantio: RD 3/adamantino**. 🔎 È la **sua unica** riduzione del danno: l'Ibrido Treant non ne dà, e la Via della Guardia (RD 2/−) non è la strada che ha scelto |
-| **III** | 🔮 Artemis — **1d6 di *Eldritch Blast*** (7d6 → 6d6) | **Il Rovo Eldritch**: **a volontà**, azione standard, contatto a distanza 18 m, **2d6** — metà rovi, metà fuoco. Non si prepara e non finisce mai |
+| **III** | 🔮 Artemis — **1d6 di *Eldritch Blast*** (6d6 → 5d6) | **Il Rovo Eldritch**: **a volontà**, azione standard, contatto a distanza 18 m, **2d6** — metà rovi, metà fuoco. Non si prepara e non finisce mai |
 
 **Un seme non donato resta dormiente**: evoca il suo guardiano come sopra, ma
 **non germoglia niente**. Si può colmare **in gioco** più avanti (quest personali

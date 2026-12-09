@@ -1254,7 +1254,7 @@ Rappresenta absolute APEX campagna - every element converges single moment glory
 
 **ARTEMIS BLACKROCK (Solo Aereo PG):**
 - **Altitude:** 30m (Below melee swarm)
-- **Tattiche:** Deflagrazione occulta (6d6, 18 m) [Private source — Complete Arcane]
+- **Tattiche:** Deflagrazione occulta (5d6, 18 m) [Private source — Complete Arcane]
   - Target: Fauci wings (Maneuverability penalty)
   - Ali Ombra: Superior maneuverability (Turn instant)
 
@@ -1263,7 +1263,7 @@ Rappresenta absolute APEX campagna - every element converges single moment glory
 **Round 18-20: LA PICCHIATA SU THORIK** `[CANONE — DM 2026-10-19, D9]`
 - Fauci scende per scelta, solo per Thorik (scheda, `ARC08-02` §1; Odio della stirpe +4); sotto i 112 pf fugge `[CANONE — DM 2026-11-15]`. Picchiata in volo con Attacco in Volo e **presa di Thorik** `[CANONE — DM 2026-10-19]`: morso e presa al round 18, salita con lui in bocca al 19, soffio sui compagni e caduta al 20 (scheda, «La presa di Thorik», una volta)
 - Orion sulla schiena, solo nei round in cui vince la lotta contrapposta; un fulmine di *chiamare fulmini* (3d10) su un'ala
-- Artemis Deflagrazione occulta (6d6) ala sinistra
+- Artemis Deflagrazione occulta (5d6) ala sinistra
 - **Result:** Thorik cade nella zona ⚡ (AB30-AG32 della MAPPA 4 REVISED), alle spalle della punta, a circa 30 m dalla linea; Fauci ci atterra al round 21 per finirlo; i PG convergono in 2 round
 - **Se i PG volano** con le pozioni: Fauci combatte in aria e non fugge (Fluttuare, soffio in linea, *Ghermire* solo su Thorik; guida § Incontro 4A, «ROUND 18-23»)
 

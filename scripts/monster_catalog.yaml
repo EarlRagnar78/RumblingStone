@@ -464,20 +464,6 @@ monsters:
     role: generalist
     environment: any
     source_file: "Bestiario/pregen-pcgen/png_La_mano_rossa_del_destino/Rurik Gorunn martello di moradin 10 liv.htm"
-  - id: boss-fight-elementale-del-fuoco-anziano-1d7930
-    name: "BOSS FIGHT: ELEMENTALE DEL FUOCO ANZIANO"
-    cr: 12.0
-    faction: dauth-defender
-    role: generalist
-    environment: any
-    source_file: "07_il Portale Della Forgia Eterna/PortaleForgia-P3-PianoFuoco-PARTE2.md"
-  - id: incontro-3-salamandra-nobile-e-schiavi-11d942
-    name: "INCONTRO 3: SALAMANDRA NOBILE E SCHIAVI"
-    cr: 12.0
-    faction: dauth-defender
-    role: generalist
-    environment: any
-    source_file: "07_il Portale Della Forgia Eterna/PortaleForgia-P3-PianoFuoco-PARTE2.md"
   - id: nala-cantapietre-il-sorriso-prima-della-lama-aeab1e
     name: "Nala Cantapietre, Il Sorriso prima della Lama"
     cr: 12.0
@@ -2627,6 +2613,20 @@ monsters:
     role: generalist
     environment: any
     source_file: "07_il Portale Della Forgia Eterna/PortaleForgia-P3-PianoFuoco-PARTE1.md"
+  - id: boss-fight-elementale-del-fuoco-anziano-1d7930
+    name: "BOSS FIGHT: ELEMENTALE DEL FUOCO ANZIANO"
+    cr: 12.0
+    faction: unknown
+    role: generalist
+    environment: any
+    source_file: "07_il Portale Della Forgia Eterna/PortaleForgia-P3-PianoFuoco-PARTE2.md"
+  - id: incontro-3-salamandra-nobile-e-schiavi-11d942
+    name: "INCONTRO 3: SALAMANDRA NOBILE E SCHIAVI"
+    cr: 12.0
+    faction: unknown
+    role: generalist
+    environment: any
+    source_file: "07_il Portale Della Forgia Eterna/PortaleForgia-P3-PianoFuoco-PARTE2.md"
   - id: shadow-marsh-complete-guide-c9fb2d
     name: "Shadow Marsh Complete Guide"
     cr: 12.0

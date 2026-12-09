@@ -683,7 +683,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 | 30-45 m | **Fauci di Palude** (PF 337 se il P5 non è stato giocato; altrimenti 337 meno il carry-over di `../ARC08-10-ESITI-E-CONTINGENZE.md` §4.1) `[CANONE — DM 2026-10-19, D9]` | soffio e *nube maleodorante* dall'alto; ai round 18-20 la picchiata e la presa di Thorik (Odio della stirpe, +4: ignora i gufi): lo morde, sale a 30-35 m con lui in bocca, soffia sui compagni e lo lascia cadere sulla zona ⚡ (`../ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` §1, «La presa di Thorik»). Contro i PG in volo resta in aria: Fluttuare, soffio in linea, e *Ghermire* solo su Thorik (guida § Incontro 4A, «ROUND 18-23») |
 | 30-50 m | **Signore Ventolesto + 12 Ranger Elfici** su gufi | 6 alti (distrazione) + 6 bassi (intercetto); archi compositi +16, 1d8+6 +2d6 *Bane* draghi; Ventolesto Punire il Male +10 |
 | variabile | **Orion Pelleorsa** | SALTA sul dorso del drago (movimento) già in Forma Selvatica Orso Crudele, presa il round prima (azione standard): salto, forma e presa non stanno in un round solo (SRD, guida § Orion). Lotta +24 contro +43: la lotta è contrapposta (SRD) e Fauci se ne libera quasi sempre, quindi il peso da solo non forza la discesa. Quando non è sul drago, *chiamare fulmini*: 3d10 a fulmine nella tempesta, Riflessi CD 20 (SRD) `[CANONE — DM 2026-10-19, D14]` |
-| 15 m | **Artemis** (Ali d'Ombra) | Deflagrazione Occulta 6d6 (18 m) sulle ALI → manovrabilità del drago −4 |
+| 15 m | **Artemis** (Ali d'Ombra) | Deflagrazione Occulta 5d6 (18 m) sulle ALI → manovrabilità del drago −4 |
 
 ### ⚔️ FASI (round per round):
 *La stessa linea del tempo della guida, § Incontro 4A* `[CANONE — DM 2026-10-19, D9]`:

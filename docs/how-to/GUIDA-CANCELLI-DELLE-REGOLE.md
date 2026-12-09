@@ -166,6 +166,8 @@ Le voci **non verificabili** non sono errori: sono i casi in cui la regola non
 può decidere, per esempio «Mischia coda: attacco naturale, il dado viene dalla
 creatura». Il conto va letto, non azzerato.
 
+I punti potere di Psion, Wilder e Psychic Warrior si giudicano con la regola `numero.psionici.punti`: punti scritti uguali alla tabella dell'SRD più i punti in più della caratteristica chiave, senza tolleranza. Un talento, una razza o un oggetto che danno punti in più (Psionic Talent, Elan, Duergar, Half-giant, Maenad, Skin of the Psion), un prestigio che manifesta o una seconda classe psionica mandano la voce fra i non verificabili. Nel PF1e la regola non c'è.
+
 Per vedere un rosso ho copiato la scheda dell'abishai in una cartella di
 lavoro e ho tolto Destrezza (18 → 10) e aggiunto *Mobilità*:
 

@@ -49,7 +49,7 @@ l'orologio della notte, che servirà solo nell'Atto IV.
 |---|---|
 | Corona di Adamantio, §«Il dono al rito di Hella» | se Thorik dona, la deflessione scende a +1 |
 | Bracieri Gemelli, §«Il dono al rito di Hella» | se Tordek dona, l'Ancoraggio sparisce |
-| Anello dell'Illuminazione Caotica | se Artemis dona, *Eldritch Blast* 7d6 → 6d6 |
+| Anello dell'Illuminazione Caotica | se Artemis dona, *Eldritch Blast* 6d6 → 5d6 |
 | Collana dei Semi Eterni, pagina 1 | nasce stasera |
 
 **Consegna gli echi privati** a Thorik, Tordek e Artemis, uno a testa, piegati.

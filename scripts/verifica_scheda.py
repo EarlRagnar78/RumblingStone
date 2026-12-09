@@ -2811,6 +2811,247 @@ def _ricchezza_di_una_scheda(p: Path, testo: str, riga0: int, dal_nome: str) -> 
                        f"dichiarato e conta nel GS")], []
 
 
+#: «Psion 4», «Psychic Warrior 5», «Psion di 5° livello», «Psion (livello 5)»: la classe psionica col suo livello
+_PSIONICA = re.compile(r"(?<![\w'’-])(Psion|Psionico|Wilder|Psychic Warrior|Guerrier[oa] Psichic[oa])"
+                       r"(?:\s+(\d{1,2})\b|\s+di\s+(\d{1,2})\s*[°º]?\s*(?:livello)?|\s*\(\s*(?:livello|lv\.?|level)\s*(\d{1,2})\s*\))", re.I)
+#: i punti potere scritti: «punti potere 25», «Punti Potere (PP): 99», «punti potere al giorno: 99», «Power Points/Day: 99», «PP: 37»
+_PUNTI_POTERE = re.compile(r"(?:(?:punti potere|power points)(?:\s*\(PP\))?(?:\s*(?:al giorno|totali|/\s*(?:day|giorno)|per day))?|(?<![\w])PP(?:\s*/\s*(?:day|giorno))?)"
+                           r"\s*:?\**\s*(\d{1,3})\b", re.I)
+#: le classi di prestigio che manifestano: con una di loro nel file il livello di manifestatore non è quello della classe base
+_PSIONICA_DI_PRESTIGIO = re.compile(r"Cerebremancer|Elocat(?:er|or)|Metamind|Psion Uncarnate|Psionic Fist|Pyrokineticist|"
+                                    r"Thrallherd|War Mind|Soulknife|Psychic Theurge|Ebon Saint|Ectopic Adept|"
+                                    r"Flayerspawn Psychic|Illumine Soul|Anarchic Initiate|Psychic Assassin|Cosmic Descryer|"
+                                    r"Divine Oracle|Lurk|Psionic Sage", re.I)
+#: ciò che dà punti potere oltre alla tabella e alla caratteristica: talento, razza, oggetto (SRD psionico: Psionic Talent
+#: +2, Elan, Duergar, Half-giant, Maenad, Skin of the Psion). La scheda che li ha non si giudica: il conto non si chiude
+_PUNTI_IN_PIU = re.compile(r"Psionic Talent|Dote Psionica|Talento Psionico|\bElan\b|\bDuergar|Half-giant|Mezzo-gigante|"
+                           r"Maenad|Skin of the Psion|Pelle dello Psion|Psicorona|Psicrown|Cognizance Crystal", re.I)
+_CAR_PSIONICA = {"Int": r"Int", "Sag": r"(?:Sag|Wis)", "Car": r"(?:Car|Cha)"}
+_SEPARATORE = re.compile(r"\s*(?:---+|\*\*\*+|___+)\s*$")
+_VECCHIO = re.compile(r"^\s*[-*>]*\s*(?:era|was)\s*:", re.I)
+
+
+def _in_blocco_era(righe: "list[str]", j: int) -> bool:
+    """La riga sta dentro un elenco «- era: …» (numeri di una versione vecchia)."""
+    if _VECCHIO.match(righe[j]):
+        return True
+    rientro = len(righe[j]) - len(righe[j].lstrip())
+    for k in range(j - 1, max(-1, j - 12), -1):
+        r = righe[k]
+        if not r.strip():
+            continue
+        r_rientro = len(r) - len(r.lstrip())
+        if r_rientro < rientro:
+            if _VECCHIO.match(r):
+                return True
+            rientro = r_rientro
+    return False
+
+
+def psionici(p: Path) -> "tuple[list[dict], list[dict]]":
+    """I punti potere al giorno di Psion, Wilder e Psychic Warrior (ADR-0126, lotto 9).
+
+    Regola `numero.psionici.punti`: i punti potere scritti sono quelli della tabella
+    della classe al livello della scheda, più i punti in più della caratteristica
+    chiave (Int, Car, Sag: «Table: Ability Modifiers and Bonus Power Points»). Senza
+    tolleranza, come i tiri salvezza (D-A): un punto in più o in meno è una
+    violazione. Un giudizio per classe e livello. Non si giudicano, e vanno fra i
+    non verificabili: una classe psionica di prestigio nel file, due classi psioniche
+    vicino ai punti, un talento, una razza o un oggetto che danno punti in più (Psionic
+    Talent, Elan, Duergar…), il livello o la caratteristica che non si leggono. Non si
+    leggono i numeri «era:», i punti dentro una parentesi (il costo di un potere, un
+    talento), le righe di tesoro (gp, mo), le note («>») e i punti di una scheda senza
+    classe psionica (poteri razziali). Poteri conosciuti e livello massimo sono nei
+    dati ma una scheda li elenca di rado: non si giudicano ancora."""
+    from dmcore import sistemi as S
+    testo = p.read_text(encoding="utf-8", errors="replace")
+    sis = VT.sistema_di(p, testo)
+    try:
+        dati = S.dati(sis, "creature.psionici")
+    except S.ErroreSistemi:
+        return [], []
+    righe = testo.splitlines()
+    viol, nv, giudicati = [], [], set()
+    nomi = {n: c for c, d in dati["classi"].items() for n in d["nomi"]}
+
+    def nota(i: int, perche: str) -> None:
+        nv.append({"file": VT_rel(p), "riga": i + 1, "verifica": "psionici", "regola": "numero.psionici.punti",
+                   "fonte": "srd", "testo": perche})
+
+    def classi_della_riga(j: int, trovate: dict) -> None:
+        if righe[j].lstrip().startswith(">") or re.search(r"manifesta|prerequisito", righe[j], re.I) \
+                or _in_blocco_era(righe, j):
+            return
+        for c in _PSIONICA.finditer(righe[j]):
+            liv = c.group(2) or c.group(3) or c.group(4)
+            trovate.setdefault(nomi[c.group(1).lower()], int(liv))
+
+    for i, riga in enumerate(righe):
+        m = _PUNTI_POTERE.search(riga)
+        if not m or _in_blocco_era(righe, i) or riga.lstrip().startswith(">"):
+            continue
+        prima = riga[:m.start()]
+        if (prima.count("(") > prima.count(")") and not riga.lstrip().startswith("#")) or re.search(r"\b(?:gp|mo|sp|cp|monete)\b", riga, re.I):
+            continue          # il costo di un potere, un talento, un tesoro: non è la riserva
+        scritti = int(m.group(1))
+        trovate: dict = {}
+        for j in range(i, max(-1, i - 16), -1):
+            classi_della_riga(j, trovate)
+            if trovate or (j < i and (righe[j].lstrip().startswith("#") or _SEPARATORE.match(righe[j]))):
+                break
+        if not trovate:
+            continue          # punti potere di una creatura senza classe psionica (poteri razziali): non è di questa regola
+        if len(trovate) > 1 or _PSIONICA_DI_PRESTIGIO.search(testo):
+            nota(i, f"punti potere {scritti}: più classi che manifestano nel file ({', '.join(trovate)}), il livello di "
+                    f"manifestatore non è quello di una classe sola")
+            continue
+        (classe, livello), = trovate.items()
+        if (classe, livello) in giudicati:
+            continue
+        giudicati.add((classe, livello))
+        d = dati["classi"][classe]
+        if not 1 <= livello <= 20:
+            nota(i, f"punti potere {scritti}: livello {livello} fuori dalla tabella")
+            continue
+        extra = _PUNTI_IN_PIU.search(testo)
+        if extra:
+            nota(i, f"punti potere {scritti} di {classe} {livello}: il file nomina «{extra.group(0)}», che dà punti in più "
+                    f"della tabella e della caratteristica: il conto non si chiude")
+            continue
+        rx = re.compile(r"\b" + _CAR_PSIONICA[d["caratteristica"]] + r"\b\s*\**:?\s*(\d{1,2})\b", re.I)
+        punteggio = None
+        for passo, limite in ((0, 1), (-1, 80), (1, 40)):
+            j = i
+            for _ in range(limite):
+                j += passo
+                if not 0 <= j < len(righe) or (passo and (righe[j].lstrip().startswith("#") or _SEPARATORE.match(righe[j]))):
+                    break
+                for mm in rx.finditer(righe[j]):
+                    if re.search(r"\bera\b", righe[j][:mm.start()]) or _in_blocco_era(righe, j):
+                        continue
+                    if passo == 0 or re.search(r"\b(?:For|Str)\b\s*\**:?\s*\d", righe[j]):
+                        punteggio = int(mm.group(1))
+                        break
+                if punteggio is not None:
+                    break
+            if punteggio is not None:
+                break
+        if punteggio is None:
+            nota(i, f"punti potere {scritti} di {classe} {livello}: non si legge {d['caratteristica']}, la caratteristica chiave")
+            continue
+        base = d["punti_al_giorno"][livello - 1]
+        bonus = max(0, (punteggio // 2 - 5) * livello // 2)
+        if scritti != base + bonus:
+            viol.append({"file": VT_rel(p), "riga": i + 1, "verifica": "psionici", "fonte": "srd",
+                         "regola": "numero.psionici.punti", "atteso": base + bonus, "ha": scritti,
+                         "testo": f"punti potere {scritti}, la regola dà {base + bonus} ({classe} {livello}: {base} dalla "
+                                  f"tabella, {bonus} da {d['caratteristica']} {punteggio})"})
+    return viol, nv
+
+
+#: Warlock e Swordsage (ADR-0126, lotto 9, seconda parte). Il livello si legge solo se è scritto accanto al nome della classe.
+_WARLOCK_LIV = re.compile(r"\bWarlock\b\s*\(?\s*(\d{1,2})\b(?!\s*(?:d\d|\*|°\s*(?:di|del)\s*\w+\s+livello\b))", re.I)
+_SWORDSAGE_LIV = re.compile(r"\bSwordsage\b\s*\(?\s*(\d{1,2})\b(?!\s*d\d)", re.I)
+_BLAST = re.compile(r"Eldritch Blast\b[^0-9+\n]{0,12}?(\d{1,2})d6", re.I)
+_BLAST_BASE = re.compile(r"Danno Base\W{0,6}(\d{1,2})d6", re.I)
+_INVOCAZIONI = re.compile(r"Invocazioni Known\s*\((\d{1,2})\s+totali|Invocazioni (?:Known|conosciute)\s*:\**\s*(\d{1,2})\b(?!\s*d)|\b(\d{1,2})\s+invocazioni\s+conosciute", re.I)
+#: ciò che cambia i dadi o le invocazioni oltre alla tabella (classi di prestigio del Warlock): la scheda non si giudica
+_INVOCAZIONI_IN_PIU = re.compile(r"Eldritch (?:Disciple|Master|Knight)|Hellfire|Dragonfire Adept|Mortal Hunter", re.I)
+#: i talenti che danno invocazioni in più: il conto delle invocazioni non si chiude, i dadi sì
+_INVOCAZIONI_TALENTO = re.compile(r"Extra Invocation|Invocazione Extra|Invocazione Aggiuntiva", re.I)
+
+
+def invocazioni(p: Path) -> "tuple[list[dict], list[dict]]":
+    """Dadi di eldritch blast e invocazioni conosciute del Warlock, manovre dello Swordsage (ADR-0126, lotto 9).
+
+    Regola `numero.invocazioni.warlock`: i dadi di eldritch blast e le invocazioni conosciute scritti
+    sono quelli della tabella del Warlock al livello della scheda (Complete Arcane; due fonti concordi,
+    dndtools e realmshelps). Senza tolleranza (D-A). Non si giudicano, e vanno fra i non verificabili:
+    più livelli di Warlock diversi nel file, un talento o una classe di prestigio che cambiano i dadi o
+    le invocazioni (Extra Invocation, Eldritch Disciple…), i numeri «era:» e le note. Lo Swordsage ha una
+    sola fonte per manovre e stanze: ogni livello scritto è un non verificabile dichiarato, mai giudicato."""
+    from dmcore import sistemi as S
+    testo = p.read_text(encoding="utf-8", errors="replace")
+    try:
+        dati = S.dati(VT.sistema_di(p, testo), "creature.invocazioni")
+    except S.ErroreSistemi:
+        return [], []
+    righe = testo.splitlines()
+    viol, nv = [], []
+
+    def nota(i: int, perche: str, regola: str = "numero.invocazioni.warlock", fonte: str = "srd-3.5-complete-arcane") -> None:
+        nv.append({"file": VT_rel(p), "riga": i + 1, "verifica": "invocazioni", "regola": regola, "fonte": fonte,
+                   "testo": perche})
+
+    for i, riga in enumerate(righe):
+        m = _SWORDSAGE_LIV.search(riga)
+        if m and not _in_blocco_era(righe, i) and not riga.lstrip().startswith(">"):
+            nota(i, f"Swordsage {m.group(1)}: manovre conosciute, pronte e stanze hanno una sola fonte (dndtools), non si giudicano",
+                 "numero.invocazioni.swordsage", "srd-3.5-tome-of-battle")
+    livelli = {}
+    for i, riga in enumerate(righe):
+        if _in_blocco_era(righe, i) or riga.lstrip().startswith(">") or riga.lstrip().startswith("#"):
+            continue
+        for m in _WARLOCK_LIV.finditer(riga):
+            livelli.setdefault(int(m.group(1)), i)
+    d = dati["warlock"]
+    letture, in_codice = [], False
+    for i, riga in enumerate(righe):
+        if riga.lstrip().startswith("```"):
+            in_codice = not in_codice
+            continue
+        if not re.search(r"Eldritch Blast|Invocazioni Known|invocazioni\s+conosciute|Danno Base", riga, re.I):
+            continue
+        if in_codice or _in_blocco_era(righe, i):
+            continue
+        if riga.lstrip().startswith(">") or re.search(r"\b(?:gp|mo)\b", riga):
+            if re.search(r"Eldritch Blast\W{0,12}\d+d6|Invocazioni Known\s*\(\d", riga, re.I):
+                nota(i, "dadi o invocazioni del Warlock in una nota o in una riga di tesoro: non si leggono")
+            continue
+        if re.search(r"per \d+ livell|ogni \d+ livell|\+\s*\d+d6(?!\s*(?:di\s+)?(?:fuoco|freddo|elettric|acido|sonic|energia|fire|cold|acid|electric))|\(CL|\bRing\b|\bAnello\b|Bastone|\bStaff\b|Essence|Danno Base.*\b(?:arma|spad|ascia)",
+                     riga, re.I) and not _BLAST_BASE.search(riga):
+            if re.search(r"Eldritch Blast", riga, re.I) and re.search(r"\d+d6", riga):
+                nota(i, "eldritch blast con un oggetto, una formula o più termini nella riga: non è la sola tabella del Warlock")
+            continue
+        trovato = False
+        for rx, cosa in ((_BLAST, "blast"), (_BLAST_BASE, "blast")):
+            for m in rx.finditer(riga):
+                if rx is _BLAST_BASE and not re.search(r"Warlock|Eldritch", riga, re.I):
+                    continue
+                letture.append((i, cosa, int(m.group(1)))); trovato = True
+        for m in _INVOCAZIONI.finditer(riga):
+            letture.append((i, "invocazioni", int(next(g for g in m.groups() if g)))); trovato = True
+        if not trovato and re.search(r"Eldritch Blast.*\d+d6|Invocazioni\s+(?:Known|conosciute)\W*\d", riga, re.I):
+            nota(i, "dadi o invocazioni del Warlock scritti in una forma che la lettura non conosce")
+    if not letture:
+        return viol, nv
+    if not livelli:
+        for i, cosa, n in letture:
+            nota(i, f"{cosa} {n}: il livello di Warlock non si legge")
+        return viol, nv
+    if len(livelli) > 1 or _INVOCAZIONI_IN_PIU.search(testo):
+        for i, cosa, n in letture:
+            nota(i, f"{cosa} {n}: nel file i livelli di Warlock sono {sorted(livelli)} o c'è una classe o un talento che cambia i "
+                    f"dadi o le invocazioni: il livello non è uno solo")
+        return viol, nv
+    (liv,) = livelli
+    if not 1 <= liv <= 20:
+        for i, cosa, n in letture:
+            nota(i, f"{cosa} {n}: livello di Warlock {liv} fuori dalla tabella")
+        return viol, nv
+    attesi = {"blast": d["blast"][liv - 1], "invocazioni": d["invocazioni_conosciute"][liv - 1]}
+    for i, cosa, n in letture:
+        if cosa == "invocazioni" and _INVOCAZIONI_TALENTO.search(testo):
+            nota(i, f"invocazioni conosciute {n}: il file ha un talento che dà invocazioni in più, il conto non si chiude")
+            continue
+        if n != attesi[cosa]:
+            nome = "dadi di eldritch blast" if cosa == "blast" else "invocazioni conosciute"
+            viol.append({"file": VT_rel(p), "riga": i + 1, "verifica": "invocazioni", "fonte": "srd-3.5-complete-arcane",
+                         "regola": "numero.invocazioni.warlock", "atteso": attesi[cosa], "ha": n,
+                         "testo": f"{nome} {n}, la tabella del Warlock {liv} dà {attesi[cosa]}"})
+    return viol, nv
+
+
 def main(argv: "list[str] | None" = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0],
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -2855,10 +3096,12 @@ def main(argv: "list[str] | None" = None) -> int:
         fv, fn = difese(p)
         lv, ln = linguaggi(p)
         rv, rn = ricchezza(p)
+        sv, sn = psionici(p)
+        wv, wn = invocazioni(p)
         lette += bool(tv or tn or ti or nvv or nn or av or an or iv or inn or cv or cn or dv or dn or mv or mn
                       or pv or pn or L.leggi(p))
-        viol += tv + nvv + cv + dv + av + iv + mv + pv + qv + bv + gv + ev + fv + lv + rv
-        nv += tn + ti + nn + cn + dn + an + inn + mn + pn + qn + bn + gn + en_ + fn + ln + rn
+        viol += tv + nvv + cv + dv + av + iv + mv + pv + qv + bv + gv + ev + fv + lv + rv + sv + wv
+        nv += tn + ti + nn + cn + dn + an + inn + mn + pn + qn + bn + gn + en_ + fn + ln + rn + sn + wn
     if a.json:
         json.dump({"schede": lette, "violazioni": viol, "non_verificabili": nv}, sys.stdout,
                   ensure_ascii=False, indent=1)

@@ -2059,7 +2059,7 @@ Terros** (oggetto meraviglioso: componente da **20.000 mo**, o base per un
 
 #### 8c-1. Artemis — il Blast, e i tentacoli neri
 
-**Cosa arriva.** Eldritch Blast **7d6** + 1d6 fuoco + 1d6 freddo (*Dual Flame
+**Cosa arriva.** Eldritch Blast **6d6** + 1d6 fuoco + 1d6 freddo (*Dual Flame
 Blessing*), tocco a distanza **contro CA di contatto 7**. Con *Eldritch Spear*
 la gittata è **75 m**: dentro una sfera di 60 m, **Artemis colpisce da
 ovunque a ovunque**. Con *Quicken Spell-Like Ability* (**3/giorno**) ne tira
@@ -2125,9 +2125,10 @@ lo sono guadagnati.
 
 | Invocazione | Contro Terros |
 |---|---|
-| *Word of Changing* (**Baleful Polymorph**) | **morta**: Terros è immune agli **effetti di forma**. Dillo al giocatore **prima** che la bruci — non è un gotcha, è informazione che il personaggio ha |
-| *Dark Foresight* | funziona: +2 intuizione a CA e Riflessi, mai colto alla sprovvista. È il TS Riflessi contro Onda e Stalattiti |
 | *Flee the Scene* | la sua uscita di sicurezza: azione di movimento, rompe la presa, attraversa lo zero-G. Il doppio illusorio **inganna davvero** Terros in volo (la percezione tremorica legge solo la pietra) |
+| *Noxious Blast* | Tempra o nauseato (solo azioni di movimento): vale solo se Terros fallisce, e la sua Tempra la decide la scheda |
+| *Voracious Dispelling* | *dissolvi magie* che fa 1 danno per livello dell'effetto dissolto: serve contro gli incantesimi attivi su Terros |
+| *Fell Flight* | volo a volontà, manovrabilità buona: Artemis può lasciare il terreno |
 | *See the Unseen* · *Voidsense* | inerti qui |
 
 #### 8c-2. Tordek — l'Ancoraggio contro la Spinta, e perché non può lottare

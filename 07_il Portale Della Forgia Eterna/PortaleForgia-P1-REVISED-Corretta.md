@@ -242,14 +242,13 @@ Durante la battaglia nella Stanza della Corona contro half-illithid yochlol e al
 
 **PF:** 13d6+26 = ~70 HP (ridotti da cerebromorphosis)
 
-**Eldritch Blast:** 7d6 (livello 13)
+**Eldritch Blast:** 6d6 (livello 13)
 
-**Invocations Known (livello 13):** 7 invocazioni totali
+**Invocations Known (livello 13):** 9 invocazioni totali (8 di tabella + Extra Invocation)
 
 - **Least:** *Eldritch Spear*, *See the Unseen*
-- **Lesser:** *Flee the Scene*, *Voidsense*
-- **Greater:** *Chilling Tentacles*, *Word of Changing*
-- **Dark:** *Dark Foresight*
+- **Lesser:** *Flee the Scene*, *Voidsense*, *Voracious Dispelling*, *Fell Flight*, *Eldritch Chain*
+- **Greater:** *Chilling Tentacles*, *Noxious Blast*
 
 **Talenti:** Ability Focus (Eldritch Blast), Point Blank Shot, Precise Shot, Quicken Spell-Like Ability (Eldritch Blast), Extra Invocation, Improved Initiative
 
@@ -285,7 +284,7 @@ I PG hanno appena combattuto una battaglia devastante nella **Stanza della Coron
 - ⚠️ Thorik HP 60/145 (~40% HP)
 - ⚠️ Tordek HP 75/110 (~68% HP)
 - ⚠️ Artemis HP 35/70 (~50% HP)
-- ✅ Risorse: Thorik (4/5 pozioni usate), Tordek (Purezze Corpo usata), Artemis (6/7 invocations spese)
+- ✅ Risorse: Thorik (4/5 pozioni usate), Tordek (Purezze Corpo usata), Artemis (6/9 invocations spese)
 
 **Stato Emotivo Party:**
 

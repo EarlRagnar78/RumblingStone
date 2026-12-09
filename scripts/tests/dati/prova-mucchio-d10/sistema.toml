@@ -41,6 +41,8 @@ skill = []
 "creature.gradi" = { non_supportato = "niente gradi d20: le abilità sono mucchi di dadi" }
 "creature.liste_incantesimi" = { non_supportato = "niente liste di classe: la magia non va per livelli d20" }
 "creature.armi" = { non_supportato = "niente dado dell'arma per taglia né critico d20" }
+"creature.invocazioni" = { non_supportato = "niente invocazioni né blast d20" }
+"creature.psionici" = { non_supportato = "niente punti potere d20" }
 "creature.incantatori" = { non_supportato = "niente incantesimi al giorno per livello di classe" }
 "creature.prestigio" = { non_supportato = "niente classi, quindi niente classi di prestigio" }
 "creature.base" = { non_supportato = "niente dadi vita né armatura naturale: non c'è una creatura base da riscontrare" }

@@ -21,6 +21,8 @@ skill = []
 "statblocco.taglie" = { eredita = "d20", motivo = "famiglia" }
 "formule.regole" = { eredita = "d20", motivo = "famiglia" }
 "creature.armi" = { eredita = "dnd35", motivo = "stesse tabelle" }
+"creature.invocazioni" = { eredita = "dnd35", motivo = "stesse invocazioni" }
+"creature.psionici" = { eredita = "dnd35", motivo = "stessi poteri psionici" }
 "creature.incantatori" = { eredita = "dnd35", motivo = "stesse tabelle" }
 "creature.prestigio" = { eredita = "dnd35", motivo = "stessi requisiti" }
 "creature.base" = { eredita = "dnd35", motivo = "stesse creature base" }

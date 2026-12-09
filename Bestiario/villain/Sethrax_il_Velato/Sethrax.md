@@ -147,7 +147,7 @@ Manifestazione gratuita, mantenuta da Sethrax come stato persistente.
 #### Slave Psionico — “l’Allievo”
 Lo accompagna sempre come traduttore/voce. È un monaco umano (Adept 1, PF 6, AC 12) con cervello già parzialmente cerebromorfizzato. Parla con voce piatta, non sbatte mai gli occhi, sanguina dal naso sotto pressione (Diplomazia / Raggirare CD 25 → fugge balbettando, indizio chiave per i PG).
 
-#### Poteri Psionici (CL 5, PP 37 — 25 da Psion 5, 12 da Int 20)
+#### Poteri Psionici (CL 5, PP 39 — 25 da Psion 5, 12 da Int 20, 2 da Psionic Talent)
 
 - *Charm Monster* (Vol CD 17), a volontà come l'illithid del *Monster Manual* — usato in arena travestito come “Stunning Fist tecnico”.
 - *Suggestion* (Vol CD 16), a volontà.
@@ -226,5 +226,5 @@ Boost log: correzione dei conti 3.5 sulla build della scheda (illithid 8 DV + Ps
 - era: TS Temp +5, Rifl +5, Vol +11 (Volontà di Ferro elencata e non contata)
 - era: Car 15; Rifl +5
 - era: RI 21; BAB/Lotta +7/+8; esplosione mentale CD 17, storditi 1d4 round
-- era: PP 33; *charme sui mostri* CD 17 e *suggestione* CD 16, 3/giorno
+- era: PP 37 (senza il +2 di Psionic Talent, SRD psionico, scelta del DM del 9/12); PP 33; *charme sui mostri* CD 17 e *suggestione* CD 16, 3/giorno
 <!-- /storico -->

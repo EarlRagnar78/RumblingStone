@@ -8,8 +8,8 @@
 
 ---
 
-**Quello che hai dato, per sempre.** **Un dado del tuo *Eldritch Blast***: da **7d6** a
-**6d6**. Non una volta: **ogni colpo**, per il resto della campagna.
+**Quello che hai dato, per sempre.** **Un dado del tuo *Eldritch Blast***: da **6d6** a
+**5d6**. Non una volta: **ogni colpo**, per il resto della campagna.
 
 **Quello che è germogliato in Hella.** **Il Rovo Eldritch.** **A volontà**, azione
 standard, attacco di contatto a distanza, **18 m**: **2d6**, metà rovi che

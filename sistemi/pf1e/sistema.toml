@@ -24,6 +24,8 @@ skill = ["pathfinder-1e-srd"]
 "creature.base" = { dati = ["sistemi/pf1e/dati/creature_base.toml"], nota = "PRD PF1e (PSRD-Data, creature_details di book-b1…b4.db); scritto da estrai_creature_base.py. Il conto del danno PF1e non c'è ancora: della base si usano dadi vita razziali e armatura naturale" }
 "creature.incantatori" = { dati = ["sistemi/pf1e/dati/incantatori.toml"], nota = "PRD PF1e (PSRD-Data, book-cr), tabelle delle classi; scritto da estrai_incantatori.py. Bardo e stregone non hanno slot di livello 0, il paladino lancia col Carisma, la stirpe dà conosciuti in più" }
 "creature.prestigio" = { dati = ["sistemi/pf1e/dati/prestigio.toml"], nota = "PRD PF1e (PSRD-Data, book-cr), sezioni Requirements delle 10 classi di prestigio del Core; scritto da estrai_prestigio.py. I gradi richiesti sono quelli PF1e (massimo = dadi vita)" }
+"creature.invocazioni" = { non_supportato = "le invocazioni del Warlock e le manovre dello Swordsage sono del 3.5: il PF1e ha un altro Warlock (Occult Adventures non lo ha) e le manovre di Path of War non hanno ancora i dati (R-177)" }
+"creature.psionici" = { non_supportato = "i punti potere dell'SRD 3.5 psionico non sono del PF1e: la magia psichica (Occult Adventures) è un altro sistema e non ha ancora i suoi dati (R-177)" }
 "bonus.cumulo" = { eredita = "d20", motivo = "il cumulo dei bonus per tipo è lo stesso in 3.5 e PF1e (SRD e PRD, «Bonus Types»)" }
 "lessico.abilita" = { dati = ["sistemi/pf1e/dati/abilita.toml", "scripts/lessico_it_pf1.tsv"], nota = "i nomi dalle righe «abilità» del lessico PF1e" }
 "lessico.entita" = { dati = ["scripts/lessico_it_pf1.tsv"], nota = "righe di tipo classe, classe di prestigio e razza, lette con lessico_regole.tabella_pf1" }

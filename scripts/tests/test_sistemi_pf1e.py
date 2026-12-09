@@ -43,7 +43,12 @@ class Dati(unittest.TestCase):
     def test_nessuna_capacita_pf1e_resta_non_supportata(self):
         cat = S.carica()[1]
         modi = {n: S.capacita("pf1e", n).modo for n in cat}
-        self.assertEqual([n for n, m in modi.items() if m not in ("dati", "codice")], [])
+        # Psionici e invocazioni sono del 3.5: il PF1e le dichiara non_supportate di
+        # proposito (ADR-0126, lotto 9). R-177 (lotto 10) decide se il PF1e ha le sue.
+        dichiarate = {"creature.psionici", "creature.invocazioni"}
+        self.assertEqual([n for n, m in modi.items() if m not in ("dati", "codice") and n not in dichiarate], [])
+        for n in dichiarate:
+            self.assertEqual(modi[n], "non_supportato", n)
 
     def test_dati_rifiuta_una_capacita_in_codice(self):
         # Dopo F1 di ADR-0112 nessuna capacità vera resta «codice»: la prova si

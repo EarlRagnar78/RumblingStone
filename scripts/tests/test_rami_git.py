@@ -134,6 +134,11 @@ class TestNodiDelCorpo(unittest.TestCase):
     def test_corpo_vuoto(self):
         self.assertEqual(rami_git.RE_NODO.findall(""), [])
 
+    def test_riga_indentata_e_crlf_come_l_hook(self):
+        # stessa forma di piano_ripresa.py (^[ \t]*Nodo:): l'indentazione vale, l'a capo dopo «Nodo:» no
+        self.assertEqual(rami_git.RE_NODO.findall("  Nodo: R-230\r\nChiude: —\r\n"), ["R-230"])
+        self.assertEqual(rami_git.RE_NODO.findall("Nodo:\n\nR-186\n"), [])
+
 class TestCopia(unittest.TestCase):
     def test_copia_i_due_file_della_sveglia(self):
         import tempfile

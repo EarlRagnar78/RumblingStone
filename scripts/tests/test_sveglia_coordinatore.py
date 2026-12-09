@@ -1996,6 +1996,33 @@ class TestPassoE(Base):
         proposti = {a.get("pr") or a["thread"]["id"]: a.get("nodo_proposto") for a in self.tipi(e, "collega")}
         self.assertEqual(proposti, {"c2": "R-210"})  # prima: R-208, e la #41 chiedeva un nodo che ha già
 
+    def test_collega_conta_il_numero_del_corpo_anche_se_e_il_piu_alto(self):
+        # il numero del corpo da solo deve bastare: titolo R-209, corpo R-230 → il prossimo libero è R-231
+        t = [thread("c2", "Argomento senza parole in comune", "working")]
+        prs = {"pull_requests": [pr(40, "R-209: piano", sid="session_Q40", stato="open")]}
+        rami = [dict(ramo(40, "2026-12-03T11:50:00Z", ci="PENDING"), nodi=[]),
+                dict(ramo(41, "2026-12-03T11:50:00Z", ci="PENDING"), nodi=["R-230"], title="docs(piano): nodo nuovo")]
+        c, e = self.e(t, prs=prs, extra=["--git", str(self.scrivi("g.json", {"rami": rami}))])
+        proposti = {a.get("pr") or a["thread"]["id"]: a.get("nodo_proposto") for a in self.tipi(e, "collega")}
+        self.assertEqual(proposti, {"c2": "R-231"})
+
+    def test_collega_tiene_il_numero_che_il_thread_ha_gia_prenotato(self):
+        # il thread ha aperto la PR col numero proposto (titolo o corpo), non ancora unita: la proposta resta
+        # quella, non scala al numero dopo
+        for titolo, nodi in (("R-208: piano, nodo nuovo", []), ("docs(piano): nodo nuovo", ["R-208"])):
+            with self.subTest(titolo=titolo):
+                t = [thread("c2", "Argomento senza parole in comune", "working", session_id="cse_C2")]
+                prs = {"pull_requests": [pr(50, titolo, sid="session_C2", stato="open")]}
+                rami = [dict(ramo(50, "2026-12-03T11:50:00Z", ci="PENDING"), nodi=nodi)]
+                c, e = self.e(t, prs=prs, extra=["--git", str(self.scrivi("g.json", {"rami": rami}))])
+                proposti = {a.get("pr") or a["thread"]["id"]: a.get("nodo_proposto") for a in self.tipi(e, "collega")}
+                self.assertEqual(proposti, {"c2": "R-208"})
+
+    def test_prs_con_git_scarta_nodi_che_non_sono_una_lista_di_stringhe(self):
+        prs = [{"number": 1, "state": "open"}, {"number": 2, "state": "open"}]
+        fuori = sv.prs_con_git(prs, {1: {"nodi": "R-208"}, 2: {"nodi": ["R-209", 7, None]}})
+        self.assertEqual([p["nodi"] for p in fuori], [[], ["R-209"]])
+
     def test_la_coda_salta_la_pr_che_aspetta_jfs(self):
         t = [thread("c1", "Uno", "done", session_id="cse_AAA"), thread("c2", "Due", "done", session_id="cse_BBB")]
         prs = {"pull_requests": [pr(713, "R-202: uno", sid="session_AAA", stato="open"),

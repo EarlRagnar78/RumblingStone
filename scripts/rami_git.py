@@ -13,8 +13,9 @@ neutral): non è una CI verde, è una CI che non è girata.
 import argparse, json, re, shutil, subprocess, sys
 from pathlib import Path
 
-# la riga «Nodo: R-nnn» da sola, come la vuole l'hook del push: il nodo che la PR prenota
-RE_NODO = re.compile(r"(?m)^Nodo:\s*(R-\d+)\s*$")
+# la riga «Nodo: R-nnn» da sola, nella forma di piano_ripresa.py (hook del push): il nodo che la PR prenota.
+# Solo id R-nnn: con un id_nodo_regex diverso nella sveglia questo campo resta vuoto.
+RE_NODO = re.compile(r"(?m)^[ \t]*Nodo:[ \t]*(R-\d+)[ \t]*\r?$")
 
 
 def gh(percorso):
@@ -64,8 +65,15 @@ COPIE = ("plans/PIANO-RIPRESA-ORCHESTRATA.md", "plans/MEMORIA-STORICA.md")
 
 
 def copia(cartella, radice=Path(__file__).resolve().parents[1]):
-    """Ricopia i due file che la sveglia legge dal checkout di main; esce se ne manca uno."""
+    """Ricopia i due file che la sveglia legge da questo checkout, così com'è (niente fetch): il giro lo lancia
+    da un checkout di main aggiornato. Scrive su stderr ramo e commit da cui copia; esce se manca un file."""
     cartella.mkdir(parents=True, exist_ok=True)
+    try:
+        da = subprocess.run(["git", "-C", str(radice), "log", "-1", "--format=%h %D"], capture_output=True,
+                            text=True, timeout=10).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        da = ""
+    print(f"--copia da {radice} ({da or 'commit non leggibile'})", file=sys.stderr)
     for f in COPIE:
         sorgente = radice / f
         if not sorgente.is_file():

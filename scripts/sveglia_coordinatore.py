@@ -917,15 +917,21 @@ def prs_con_git(prs: list[dict], git: dict[int, dict]) -> list[dict]:
     numeri = {p.get("number") for p in prs}
     per_ramo = {p.get("head_ref"): p.get("session_id") for p in prs if p.get("head_ref") and p.get("session_id")}
     # i «Nodo: R-nnn» del corpo arrivano solo da --git (list_prs non dà il corpo)
-    fuori = [dict(p, nodi=git[p.get("number")].get("nodi") or []) if p.get("number") in git else p for p in prs]
+    fuori = [dict(p, nodi=_nodi_del_corpo(git[p.get("number")])) if p.get("number") in git else p for p in prs]
     for num, r in sorted(git.items()):
         if num in numeri:
             continue
         fuori.append({"number": num, "state": "draft" if r.get("draft") else "open", "title": r.get("title") or "",
                       "url": r.get("url"), "head_ref": r.get("head_ref"), "ci_rollup_state": r.get("ci"),
                       "session_id": r.get("session_id") or per_ramo.get(r.get("head_ref")), "da_git": True,
-                      "nodi": r.get("nodi") or []})
+                      "nodi": _nodi_del_corpo(r)})
     return fuori
+
+
+def _nodi_del_corpo(r: dict) -> list[str]:
+    """Il campo `nodi` di un ramo di --git: solo una lista di stringhe vale (una stringa sola darebbe i caratteri)."""
+    n = r.get("nodi")
+    return [x for x in n if isinstance(x, str)] if isinstance(n, list) else []
 
 
 def azioni_via(a_thread: list[dict], prs: list[dict], piano: list[dict], con_piano: bool, da_limite: set,
@@ -2365,13 +2371,25 @@ def azioni_collega(senza: list[dict], a_thread: list[dict], prs: list[dict] | No
     fuori dalle PR aperte: un id nel titolo o nella riga «Nodo:» del corpo (da --git) è già preso, anche se la
     PR sul piano non è ancora unita."""
     re_nodo = re.compile(r"(?<![A-Za-z0-9])(?:" + cfg["id_nodo_regex"] + r")\b")
-    presi = {_numero(n["id"]) for n in piano}
+    nel_piano = {n["id"] for n in piano}
+    presi = {_numero(i) for i in nel_piano}
+    prenotati: dict[str, str] = {}  # thread → id nuovo già prenotato da una sua PR aperta, non ancora nel piano
+    per_id = {t["id"]: t for t in a_thread}
+
+    def ids_della_pr(p: dict) -> list[str]:
+        return ([m.group(0) for m in re_nodo.finditer(str(p.get("title") or ""))]
+                + [x for x in p.get("nodi") or [] if isinstance(x, str) and re_nodo.fullmatch(x)])
+
     for p in prs or []:
         if str(p.get("state") or "").strip().lower() in ("draft", "open"):
-            presi.update(_numero(x) for x in re_nodo.findall(str(p.get("title") or "")))
-            presi.update(_numero(x) for x in p.get("nodi") or [] if re_nodo.fullmatch(str(x)))
+            ids = ids_della_pr(p)
+            presi.update(_numero(x) for x in ids)
+            tp = _thread_della_pr(p, a_thread)
+            nuovo = next((x for x in ids if x not in nel_piano), None)
+            if tp is not None and nuovo is not None:
+                prenotati.setdefault(tp["id"], nuovo)
+    presi.discard(10 ** 9)  # un id senza cifre (regex di config con gruppi) non sposta la numerazione
     prossimo = max(presi or [0]) + 1
-    per_id = {t["id"]: t for t in a_thread}
     con_pr = {suffisso_sessione(p.get("session_id")) for p in prs or []
               if str(p.get("state") or "").strip().lower() in ("draft", "open")}
     voci = []
@@ -2381,7 +2399,7 @@ def azioni_collega(senza: list[dict], a_thread: list[dict], prs: list[dict] | No
     for p in prs or []:
         if str(p.get("state") or "").strip().lower() not in ("draft", "open") or re_nodo.search(str(p.get("title") or "")):
             continue
-        if p.get("nodi"):  # la riga «Nodo:» del corpo basta: la PR ha già il suo nodo
+        if ids_della_pr(p):  # la riga «Nodo:» del corpo basta: la PR ha già il suo nodo
             continue
         tp = _thread_della_pr(p, a_thread)
         if tp is not None and tp.get("_nodi"):
@@ -2390,11 +2408,16 @@ def azioni_collega(senza: list[dict], a_thread: list[dict], prs: list[dict] | No
     azioni, visti = [], set()
     registro = {"id": None, "state": "-", "ultima_attivita": None}
     # gli id nuovi si assegnano in ordine di id del thread, su tutti quelli senza nodo e non solo sui quattro del giro:
-    # finché l'elenco non cambia, a un thread tocca sempre lo stesso (limite: una PR sul piano non ancora unita)
-    nuovi = {}
+    # finché l'elenco non cambia, a un thread tocca sempre lo stesso; il thread che ha già aperto la PR con il suo
+    # id nuovo tiene quello, finché la PR non è unita e il nodo entra nel piano
+    nuovi, n_liberi = {}, 0
     for _, t, prop, p in sorted(voci, key=lambda v: str((v[1] or {}).get("id") or v[3])):
         if prop["tipo"] != "nodo_esistente" and (t is None or t["id"] not in nuovi):
-            nuovi[t["id"] if t is not None else f"#{p['number']}"] = f"R-{prossimo + len(nuovi):03d}"
+            if t is not None and t["id"] in prenotati:
+                nuovi[t["id"]] = prenotati[t["id"]]
+                continue
+            nuovi[t["id"] if t is not None else f"#{p['number']}"] = f"R-{prossimo + n_liberi:03d}"
+            n_liberi += 1
     for _, t, prop, p in sorted(voci, key=lambda v: v[0]):
         if len(azioni) >= int(cfg["collega_per_giro"]):
             break

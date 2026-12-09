@@ -5033,7 +5033,7 @@
           "default": null,
           "choices": null,
           "repeatable": false,
-          "desc": "Cartella dove ricopiare piano master e memoria storica del checkout, che la sveglia legge con --piano e --memoria-storica."
+          "desc": "Cartella dove ricopiare piano master e memoria storica del checkout così com'è, senza fetch (si lancia da un main aggiornato) e scrivendo su stderr ramo e commit; la sveglia li legge con --piano e --memoria-storica."
         }
       ],
       "inputs": [],

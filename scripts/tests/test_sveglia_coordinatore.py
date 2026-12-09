@@ -86,6 +86,8 @@ class Base(unittest.TestCase):
             argv += ["--sessioni"] + [str(self.scrivi(f"s{i}.json", s)) for i, s in enumerate(sessioni)]
         if registro:
             argv += ["--registro", str(registro)]
+        if not any(x == "--config" for x in extra):  # i test di prima del passo e non vogliono avvia, visto e collega
+            argv += ["--config", str(self.scrivi("cfg-senza-passo-e.json", {"passo_e": False}))]
         argv += list(extra)
         out, err = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
@@ -1110,7 +1112,7 @@ class TestGiri(Base):
         giri = self.d / "giri.jsonl"
         self.giro(giri)
         with contextlib.redirect_stdout(io.StringIO()):
-            self.assertEqual(sv.main(["--giri", str(giri), "--eseguite", "risolvi:cmsg_T", "--ora", "2026-12-03T12:01:00Z"]), 0)
+            self.assertEqual(sv.main(["--giri", str(giri), "--eseguite", "risolvi:cmsg_T=stato:cmsg_T", "--ora", "2026-12-03T12:01:00Z"]), 0)
             self.assertEqual(sv.main(["--check-giri", str(giri), "--ora", "2026-12-03T12:30:00Z"]), 0)
         _, e, _ = self.giro(giri, "2026-12-03T12:20:00Z")
         self.assertFalse([a for a in e["azioni"] if a["tipo"] == "non_eseguita"])
@@ -1127,7 +1129,7 @@ class TestGiri(Base):
         self.giro(giri, "2026-12-03T12:20:00Z")
         self.assertEqual(self.righe(giri)[-1]["pendenti"], ["risolvi:cmsg_T"])
         with contextlib.redirect_stdout(io.StringIO()):
-            self.assertEqual(sv.main(["--giri", str(giri), "--eseguite", "risolvi:cmsg_T", "--ora", "2026-12-03T12:21:00Z"]), 0)
+            self.assertEqual(sv.main(["--giri", str(giri), "--eseguite", "risolvi:cmsg_T=stato:cmsg_T", "--ora", "2026-12-03T12:21:00Z"]), 0)
             self.assertEqual(sv.main(["--check-giri", str(giri), "--ora", "2026-12-03T12:25:00Z"]), 0)
 
     def test_eseguite_fuori_da_trovate_e_pendenti_resta_rifiutata(self):
@@ -1135,7 +1137,7 @@ class TestGiri(Base):
         self.giro(giri)
         self.giro(giri, "2026-12-03T12:20:00Z")
         with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
-            self.assertEqual(sv.main(["--giri", str(giri), "--eseguite", "risolvi:cmsg_T,via:#1"]), 2)
+            self.assertEqual(sv.main(["--giri", str(giri), "--eseguite", "risolvi:cmsg_T=stato:cmsg_T,via:#1=pr:1"]), 2)
         self.assertEqual(self.righe(giri)[-1]["tipo"], "giro")
 
     def test_oltre_40_minuti_fra_due_giri_e_allarme(self):
@@ -1889,3 +1891,341 @@ class TestSenzaNodoDaPiuGiri(Base):
         with self.assertRaises(sv.ErroreInput):
             sv.valida_riga_giro({"tipo": "eseguite", "giro": ORA, "ora": ORA, "chiavi": [], "senza_nodo": []})
 
+
+
+# ---------------------------------------------------------------- R-140, passo e
+
+PIANO_E = """# Piano
+
+- [x] **R-201** Base fatta
+  - Padre: A · Resp: `sviluppatore` · Dip: — · Visto: #10 · abc1234 · 2026-12-01 · Jfs · Milestone: v1.2.0
+- [ ] **R-202** Pronto con Dip fatte
+  - Padre: B · Resp: `sviluppatore` con `autore-documenti` · Dip: R-201 · Milestone: v1.2.0
+- [ ] **R-203** Aspetta un altro
+  - Padre: B · Resp: `sviluppatore` · Dip: R-202 · Milestone: v1.2.0
+- [ ] **R-204** Lo sceglie Jfs
+  - Padre: B · Resp: Jfs su card · Dip: —
+- [ ] **R-205** Già su main, manca il Visto
+  - Padre: C · Resp: `sviluppatore` · Dip: —
+- [ ] **R-206** Ha già un thread
+  - Padre: C · Resp: `sviluppatore` · Dip: — · Thread: Thread del nodo sei
+- [ ] **R-207** Pronto con Ordine
+  - Padre: Z · Resp: `regolista` · Dip: — · Ordine: 1
+"""
+MS_E = """### MS-0100 · voce
+- **PR:** #77
+- **Nodo:** R-205
+"""
+
+
+class TestPassoE(Base):
+    def e(self, threads, piano=PIANO_E, ms=MS_E, extra=(), prs=None):
+        reg = self.scrivi("reg-basso.jsonl", json.dumps({"tipo": "finestre", "ora": "2026-12-03T11:50:00Z",
+                                                        "osservata": "2026-12-03T11:50:00Z", "seven_day": 0.1, "five_hour": 0.1}) + "\n")
+        ex = ["--config", str(self.scrivi("cfg.json", {"passo_e": True, "avvia_max_paralleli": 4})), "--registro", str(reg)]
+        if prs is not None:
+            ex += ["--prs", str(self.scrivi("prs.json", prs))]
+        c, esito, err = self.lancia(threads, piano=piano, ms=ms, extra=[*ex, *extra])
+        self.assertNotIsInstance(esito, str, err)
+        return c, esito
+
+    def tipi(self, e, tipo):
+        return [a for a in e["azioni"] if a["tipo"] == tipo]
+
+    def test_avvia_solo_i_nodi_pronti_in_ordine(self):
+        c, e = self.e([thread("c1", "Thread del nodo sei", "working")])
+        avvia = self.tipi(e, "avvia")
+        # R-207 ha Ordine, poi per ondata B (R-202); R-203 aspetta R-202, R-204 è di Jfs, R-205 è un `visto`, R-206 ha un thread
+        self.assertEqual([a["nodo"] for a in avvia], ["R-207", "R-202"])
+        self.assertEqual(avvia[1]["catena"], ["sviluppatore", "autore-documenti"])
+        self.assertIn("\nNodo: R-202\n", avvia[1]["istruzioni"])
+        self.assertEqual(avvia[0]["chiave"], "avvia:R-207")
+        self.assertEqual((e["piano"]["pronti"], e["piano"]["lavorano"]), (2, 1))
+
+    def test_avvia_rispetta_i_posti_e_il_gradino(self):
+        quattro = [thread(f"w{i}", f"Lavoro {i}", "working") for i in range(4)]
+        c, e = self.e(quattro)
+        self.assertEqual(self.tipi(e, "avvia"), [])
+        self.assertTrue(any("nessun avvio" in s["motivo"] for s in e["saltati"]))
+        reg = self.d / "reg.jsonl"
+        reg.write_text(json.dumps({"tipo": "finestre", "ora": "2026-12-03T11:50:00Z", "osservata": "2026-12-03T11:50:00Z",
+                                   "seven_day": 0.9, "five_hour": 0.1}) + "\n")
+        c, e = self.e([thread("c1", "Altro", "done")], extra=["--registro", str(reg)])
+        self.assertEqual(self.tipi(e, "avvia"), [])
+
+    def test_avvia_non_riparte_dopo_un_avvio_recente_nel_registro(self):
+        giri = self.d / "giri.jsonl"
+        giri.write_text(json.dumps({"tipo": "giro", "ora": "2026-12-03T11:40:00Z", "trovate": ["avvia:R-207"], "pendenti": []}) + "\n"
+                        + json.dumps({"tipo": "eseguite", "giro": "2026-12-03T11:40:00Z", "ora": "2026-12-03T11:45:00Z",
+                                      "chiavi": ["avvia:R-207"], "prove": {"avvia:R-207": "msg:cmsg_nuovo"}}) + "\n")
+        c, e = self.e([thread("c1", "Altro", "done")], extra=["--giri", str(giri)])
+        self.assertNotIn("R-207", [a["nodo"] for a in self.tipi(e, "avvia")])
+
+    def test_visto_per_il_nodo_con_pr_su_main(self):
+        c, e = self.e([thread("c1", "Altro", "done")])
+        v = self.tipi(e, "visto")
+        self.assertEqual([(a["nodo"], a["prs"], a["chiave"]) for a in v], [("R-205", [77], "visto:R-205")])
+        self.assertNotIn("R-205", [a["nodo"] for a in self.tipi(e, "avvia")])
+
+    def test_collega_nodo_esistente_nuovo_e_superato(self):
+        t = [thread("c1", "Pronto con Dip fatte", "working"),
+             thread("c2", "Argomento senza parole in comune", "working"),
+             thread("c3", "Vecchio lavoro finito", "done", last_activity="2026-12-01T00:00:00Z")]
+        c, e = self.e(t)
+        col = {a["thread"]["id"]: a for a in self.tipi(e, "collega")}
+        self.assertEqual(col["c1"]["modo"], "esistente")
+        self.assertEqual(col["c1"]["nodo"], "R-202")
+        self.assertEqual(col["c2"]["modo"], "nuovo")
+        self.assertEqual(col["c2"]["nodo_proposto"], "R-208")
+        self.assertEqual(col["c3"]["modo"], "superato")
+        self.assertIn("Nodo: R-208", col["c2"]["messaggio"])
+
+    def test_collega_una_pr_senza_nodo(self):
+        t = [thread("c1", "Lavoro sconosciuto", "working", session_id="cse_PPP")]
+        c, e = self.e(t, prs={"pull_requests": [pr(30, "Sistemare una cosa", sid="session_PPP", stato="open", ci="PENDING")]})
+        self.assertEqual([a["chiave"] for a in self.tipi(e, "collega")], ["collega:c1"])  # il thread copre la sua PR
+
+    def test_la_coda_salta_la_pr_che_aspetta_jfs(self):
+        t = [thread("c1", "Uno", "done", session_id="cse_AAA"), thread("c2", "Due", "done", session_id="cse_BBB")]
+        prs = {"pull_requests": [pr(713, "R-202: uno", sid="session_AAA", stato="open"),
+                                 pr(714, "R-203: due", sid="session_BBB", stato="open")]}
+        c, e = self.e(t, prs=prs, extra=[])
+        self.assertEqual([a["pr"] for a in self.tipi(e, "via")], [713, 714])
+        cfg = self.scrivi("cfg2.json", {"passo_e": False, "aspetta_jfs": [713]})
+        c, e = self.e(t, prs=prs, extra=["--config", str(cfg)])
+        via = self.tipi(e, "via")
+        self.assertEqual([(a["pr"], a["posizione"]) for a in via], [(714, 1)])
+        self.assertIn("jfs:#713", e["sospese"])
+
+    def test_milestone_avanzamento_ed_eccezioni(self):
+        cfg = self.scrivi("cfg3.json", {"passo_e": False, "milestone_rilasciate": ["v1.2.0"]})
+        c, e = self.e([thread("c1", "Altro", "done")], extra=["--config", str(cfg)])
+        self.assertEqual(e["milestone"], {"v1.2.0": {"nodi_fatti": 1, "nodi_totali": 3}})
+        ecc = {x["nodo"]: x["motivo"] for x in e["milestone_eccezioni"]}
+        self.assertIn("già rilasciata", ecc["R-202"])
+        self.assertIn("senza Milestone", ecc["R-204"])
+
+    def test_senza_campo_milestone_nessuna_eccezione(self):
+        c, e = self.e([thread("c1", "Altro", "done")], piano=PIANO)
+        self.assertEqual((e["milestone"], e["milestone_eccezioni"]), ({}, []))
+
+
+class TestProveDelleAzioni(Base):
+    def giro(self, giri, ora, threads, **kw):
+        return self.lancia(threads, piano=None, ms=None, coda=kw.get("coda", ["finito"]),
+                           extra=["--giri", str(giri), "--scrivi-giro", "--ora", ora])
+
+    def segna(self, giri, chiavi, ora):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            return sv.main(["--giri", str(giri), "--eseguite", chiavi, "--ora", ora]), err.getvalue()
+
+    def righe(self, giri):
+        return [json.loads(r) for r in giri.read_text().splitlines()]
+
+    def test_una_chiave_senza_prova_e_rifiutata_e_non_scrive(self):
+        giri = self.d / "giri.jsonl"
+        self.giro(giri, ORA, [thread("cmsg_T", "Finito", "done")])
+        n = len(self.righe(giri))
+        codice, err = self.segna(giri, "risolvi:cmsg_T", "2026-12-03T12:01:00Z")
+        self.assertEqual(codice, 2)
+        self.assertIn("senza prova", err)
+        self.assertEqual(len(self.righe(giri)), n)
+
+    def test_prova_di_tipo_sbagliato_e_prova_malformata_rifiutate(self):
+        giri = self.d / "giri.jsonl"
+        self.giro(giri, ORA, [thread("cmsg_T", "Finito", "done")])
+        self.assertEqual(self.segna(giri, "risolvi:cmsg_T=pr:3", "2026-12-03T12:01:00Z")[0], 2)
+        self.assertEqual(self.segna(giri, "risolvi:cmsg_T=fatto", "2026-12-03T12:01:00Z")[0], 2)
+
+    def test_la_prova_va_nel_registro_e_senza_effetto_torna_non_provata(self):
+        giri = self.d / "giri.jsonl"
+        t = [thread("cmsg_T", "Finito", "done", last_activity="2026-12-03T11:00:00Z")]
+        self.giro(giri, ORA, t)
+        self.assertEqual(self.segna(giri, "risolvi:cmsg_T=stato:cmsg_T", "2026-12-03T12:01:00Z")[0], 0)
+        self.assertEqual(self.righe(giri)[-1]["prove"], {"risolvi:cmsg_T": "stato:cmsg_T"})
+        # 20 minuti dopo il thread è ancora aperto: la «chiusa» non ha lasciato effetto
+        codice, e, _ = self.giro(giri, "2026-12-03T12:20:00Z", t)
+        np = [a for a in e["azioni"] if a["tipo"] == "non_provata"]
+        self.assertEqual([a["chiave"] for a in np], ["np_risolvi:cmsg_T"])
+        self.assertEqual(e["prove"]["fallite"], 1)
+        self.assertEqual(self.righe(giri)[-1]["non_provate"], ["np_risolvi:cmsg_T"])
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(sv.main(["--check-giri", str(giri), "--ora", "2026-12-03T12:25:00Z"]), 1)
+
+    def test_con_effetto_la_prova_vale(self):
+        giri = self.d / "giri.jsonl"
+        t = [thread("cmsg_T", "Finito", "done", last_activity="2026-12-03T11:00:00Z")]
+        self.giro(giri, ORA, t)
+        self.segna(giri, "risolvi:cmsg_T=stato:cmsg_T", "2026-12-03T12:01:00Z")
+        chiuso = [thread("cmsg_T", "Finito", "done", last_activity="2026-12-03T11:00:00Z", resolved=True)]
+        _, e, _ = self.giro(giri, "2026-12-03T12:20:00Z", chiuso)
+        self.assertEqual(e["prove"]["verificate"], 1)
+        self.assertEqual([a for a in e["azioni"] if a["tipo"] == "non_provata"], [])
+
+    def test_prova_troppo_fresca_e_in_verifica(self):
+        giri = self.d / "giri.jsonl"
+        t = [thread("cmsg_T", "Finito", "done", last_activity="2026-12-03T11:00:00Z")]
+        self.giro(giri, ORA, t)
+        self.segna(giri, "risolvi:cmsg_T=stato:cmsg_T", "2026-12-03T12:19:00Z")
+        _, e, _ = self.giro(giri, "2026-12-03T12:20:00Z", t)
+        self.assertEqual(e["prove"]["in_verifica"], 1)
+
+    def test_messaggio_al_thread_vale_se_il_thread_si_muove(self):
+        giri = self.d / "giri.jsonl"
+        t = [thread("cmsg_T", "Fermo", "blocked", last_activity="2026-12-03T10:00:00Z")]
+        giri.write_text(json.dumps({"tipo": "giro", "ora": ORA, "trovate": ["sbloccato:cmsg_T"], "pendenti": []}) + "\n")
+        self.segna(giri, "sbloccato:cmsg_T=msg:cmsg_T", "2026-12-03T12:01:00Z")
+        _, e, _ = self.giro(giri, "2026-12-03T12:20:00Z", t)
+        self.assertEqual(e["prove"]["fallite"], 1)
+        mosso = [thread("cmsg_T", "Fermo", "working", last_activity="2026-12-03T12:10:00Z")]
+        _, e, _ = self.giro(giri, "2026-12-03T12:21:00Z", mosso)
+        self.assertEqual(e["prove"]["verificate"], 1)
+
+    def test_salto_con_motivo_non_e_eseguita(self):
+        giri = self.d / "giri.jsonl"
+        self.giro(giri, ORA, [thread("cmsg_T", "Finito", "done")])
+        self.assertEqual(self.segna(giri, "risolvi:cmsg_T=salto:aspetta-jfs", "2026-12-03T12:01:00Z")[0], 0)
+        _, e, _ = self.giro(giri, "2026-12-03T12:20:00Z", [thread("cmsg_T", "Finito", "done")])
+        self.assertEqual(e["prove"]["saltate"], 1)
+
+    def test_misura_conta_ripetute_e_prove(self):
+        giri = self.d / "giri.jsonl"
+        t = [thread("cmsg_T", "Finito", "done", last_activity="2026-12-03T11:00:00Z")]
+        self.giro(giri, ORA, t)
+        self.giro(giri, "2026-12-03T12:20:00Z", t)
+        self.segna(giri, "risolvi:cmsg_T=stato:cmsg_T", "2026-12-03T12:21:00Z")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(sv.main(["--misura", str(giri)]), 0)
+        riga = [r for r in out.getvalue().splitlines() if r.startswith("2026-12-03")][0].split()
+        self.assertEqual(riga[:6], ["2026-12-03", "2", "2", "1", "1", "0"])  # giri, trovate, ripetute, con prova, senza
+
+    def test_il_registro_rifiuta_testo_in_avanzamento(self):
+        with self.assertRaises(sv.ErroreInput):
+            sv.valida_riga_giro({"tipo": "giro", "ora": ORA, "trovate": [], "pendenti": [], "avanzamento": {"piano": "molto"}})
+        sv.valida_riga_giro({"tipo": "giro", "ora": ORA, "trovate": [], "pendenti": [], "avanzamento": {"piano": {"nodi": 3}}})
+
+
+class TestRilieviDellaRevisione(Base):
+    """Regressioni dai rilievi della revisione indipendente di R-140."""
+
+    def righe_giro(self, giri, trovate, claims, ora_eseg="2026-12-03T12:01:00Z"):
+        giri.write_text(json.dumps({"tipo": "giro", "ora": ORA, "trovate": trovate, "pendenti": []}) + "\n"
+                        + json.dumps({"tipo": "eseguite", "giro": ORA, "ora": ora_eseg, "chiavi": list(claims),
+                                      "prove": claims}) + "\n")
+
+    def giro(self, giri, threads, prs=None, ora="2026-12-03T12:20:00Z"):
+        extra = ["--giri", str(giri), "--scrivi-giro", "--ora", ora]
+        if prs is not None:
+            extra += ["--prs", str(self.scrivi("p.json", prs))]
+        c, e, err = self.lancia(threads, piano=None, ms=None, coda=["x"], extra=extra)
+        self.assertNotIsInstance(e, str, err)
+        return e
+
+    def test_prova_stato_vale_se_il_thread_e_risolto_anche_senza_attivita_nuova(self):
+        giri = self.d / "g.jsonl"
+        self.righe_giro(giri, ["collega:T"], {"collega:T": "stato:T"})
+        e = self.giro(giri, [thread("T", "Vecchio", "done", last_activity="2026-12-03T11:00:00Z", resolved=True)])
+        self.assertEqual((e["prove"]["verificate"], e["prove"]["fallite"]), (1, 0))
+
+    def test_via_con_prova_pr_vuole_la_pr_unita_non_il_thread_che_si_muove(self):
+        giri = self.d / "g.jsonl"
+        self.righe_giro(giri, ["via:#5"], {"via:#5": "pr:5"})
+        t = [thread("c1", "Uno", "working", session_id="cse_AAA", last_activity="2026-12-03T12:10:00Z")]
+        e = self.giro(giri, t, {"pull_requests": [pr(5, "R-1: x", sid="session_AAA", stato="open")]})
+        self.assertEqual(e["prove"]["fallite"], 1)
+        e = self.giro(giri, t, {"pull_requests": [pr(5, "R-1: x", sid="session_AAA", stato="merged")]}, "2026-12-03T12:21:00Z")
+        self.assertEqual(e["prove"]["verificate"], 1)
+
+    def test_senza_elenco_delle_pr_via_non_e_verificabile_ne_vero(self):
+        giri = self.d / "g.jsonl"
+        self.righe_giro(giri, ["via:#5"], {"via:#5": "pr:5"})
+        e = self.giro(giri, [thread("c1", "Uno", "working")])
+        self.assertEqual((e["prove"]["verificate"], e["prove"]["fallite"], e["prove"]["non_verificabili"]), (0, 0, 1))
+
+    def test_thread_assente_dall_elenco_non_conta_come_risolto(self):
+        giri = self.d / "g.jsonl"
+        self.righe_giro(giri, ["risolvi:X"], {"risolvi:X": "stato:X"})
+        e = self.giro(giri, [thread("Y", "Altro", "working")])
+        self.assertEqual((e["prove"]["verificate"], e["prove"]["non_verificabili"]), (0, 1))
+
+    def test_una_non_provata_rifatta_non_fa_la_cascata_np_np(self):
+        giri = self.d / "g.jsonl"
+        t = [thread("X", "Aperto", "done", last_activity="2026-12-03T11:00:00Z")]
+        self.righe_giro(giri, ["risolvi:X"], {"risolvi:X": "stato:X"})
+        e = self.giro(giri, t)
+        self.assertEqual([a["chiave"] for a in e["azioni"] if a["tipo"] == "non_provata"], ["np_risolvi:X"])
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(sv.main(["--giri", str(giri), "--eseguite", "np_risolvi:X=stato:X", "--ora", "2026-12-03T12:21:00Z"]), 0)
+        e = self.giro(giri, t, ora="2026-12-03T12:40:00Z")
+        chiavi = [a["chiave"] for a in e["azioni"] if a["tipo"] in ("non_provata", "non_eseguita")]
+        self.assertEqual(chiavi, ["np_risolvi:X"])  # niente np_np_, niente doppione non_eseguita
+
+    def test_parse_eseguite_prove_e_salti(self):
+        self.assertEqual(sv.parse_eseguite("a:1=salto:non-serve,b:2=msg:T"), {"a:1": "salto:non-serve", "b:2": "msg:T"})
+        with self.assertRaises(sv.ErroreInput):
+            sv.parse_eseguite("a:1")
+        with self.assertRaises(sv.ErroreInput):  # la virgola nel motivo non è ammessa: un motivo, senza spazi né virgole
+            sv.parse_eseguite("a:1=salto:non-serve,gia-fatto")
+
+    def test_milestone_json_storto_e_un_errore_pulito(self):
+        giri = self.d / "g.jsonl"
+        self.righe_giro(giri, [], {})
+        brutto = self.scrivi("m.json", "[1]")
+        c, e, err = self.lancia([thread("c1", "A", "done")], piano=None, ms=None, coda=["a"], extra=["--milestone", str(brutto)])
+        self.assertEqual(c, 2)
+
+
+class TestSchedaPerJfs(Base):
+    """Jfs 9/12: ciò che aspetta lui si riporta al coordinatore su card, con la consigliata, non si salta in silenzio."""
+
+    def lancia_pr(self, extra_cfg=None, messaggi=None, giri=None, ora=ORA):
+        t = [thread("c1", "Uno", "blocked", session_id="cse_AAA", last_activity="2026-12-03T10:00:00Z"),
+             thread("c2", "Due", "done", session_id="cse_BBB")]
+        prs = {"pull_requests": [pr(713, "R-202: uno", sid="session_AAA", stato="open"),
+                                 pr(714, "R-203: due", sid="session_BBB", stato="open")]}
+        extra = ["--prs", str(self.scrivi("p.json", prs)),
+                 "--config", str(self.scrivi("c.json", {"passo_e": False, **(extra_cfg or {})}))]
+        if messaggi:
+            cart = self.d / "let"
+            cart.mkdir(exist_ok=True)
+            (cart / "c1.json").write_text(json.dumps({"thread_id": "c1", "messages": messaggi}))
+            extra += ["--letture", str(cart)]
+        if giri:
+            extra += ["--giri", str(giri)]
+        # ora diversa da ORA: vale lancia() che fissa ORA, quindi la si passa dopo (l'ultimo --ora vince)
+        extra += ["--ora", ora]
+        c, e, err = self.lancia(t, piano=None, ms=None, coda=["due"], extra=extra)
+        self.assertNotIsInstance(e, str, err)
+        return e
+
+    def test_card_senza_risposta_porta_opzioni_e_consigliata_al_coordinatore(self):
+        dec = {"question": "Quale?", "options": [{"label": "Uno", "consequence": "a"}, {"label": "Due", "consequence": "b"}],
+               "recommended": 1, "reason": "perché sì"}
+        m = msg("cmsg_A", "2026-12-03T09:00:00Z", {"kind": "activity", "tool": "ask_decision", "decision": dec}, "c1")
+        e = self.lancia_pr(messaggi=[m])
+        rip = [a for a in e["azioni"] if a["tipo"] == "riproponi"]
+        self.assertEqual(len(rip), 1)
+        self.assertEqual((rip[0]["consigliata"], rip[0]["destinatario"], rip[0]["motivo_consigliata"]),
+                         ("Due", "coordinatore", "perché sì"))
+        self.assertEqual([o["label"] for o in rip[0]["opzioni"]], ["Uno", "Due"])
+        self.assertEqual(e["attesa_jfs"][0]["consigliata"], "Due")
+
+    def test_pr_in_aspetta_jfs_senza_card_genera_la_scheda_e_la_coda_passa_oltre(self):
+        e = self.lancia_pr({"aspetta_jfs": [713]})
+        rip = [a for a in e["azioni"] if a["tipo"] == "riproponi"]
+        self.assertEqual([(a["chiave"], a["generata"], a["consigliata"]) for a in rip], [("riproponi:#713", True, "Sì, merge")])
+        self.assertEqual([(a["pr"], a["posizione"]) for a in e["azioni"] if a["tipo"] == "via"], [(714, 1)])
+
+    def test_la_stessa_scheda_non_si_riporta_a_ogni_giro_ma_nel_riepilogo(self):
+        giri = self.d / "g.jsonl"
+        giri.write_text(json.dumps({"tipo": "giro", "ora": "2026-12-03T11:40:00Z", "trovate": ["riproponi:#713"], "pendenti": []}) + "\n"
+                        + json.dumps({"tipo": "eseguite", "giro": "2026-12-03T11:40:00Z", "ora": "2026-12-03T11:45:00Z",
+                                      "chiavi": ["riproponi:#713"], "prove": {"riproponi:#713": "msg:cmsg_card"}}) + "\n")
+        e = self.lancia_pr({"aspetta_jfs": [713]}, giri=giri)
+        self.assertEqual([a for a in e["azioni"] if a["tipo"] == "riproponi"], [])
+        self.assertTrue(any("già portata a Jfs" in s["motivo"] for s in e["saltati"]))
+        self.assertEqual([x["chiave"] for x in e["attesa_jfs"]], ["riproponi:#713"])  # il riepilogo la elenca sempre
+        e = self.lancia_pr({"aspetta_jfs": [713]}, giri=giri, ora="2026-12-03T18:00:00Z")  # oltre le 6 ore
+        self.assertEqual([a["chiave"] for a in e["azioni"] if a["tipo"] == "riproponi"], ["riproponi:#713"])

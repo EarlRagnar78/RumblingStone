@@ -1,13 +1,21 @@
 #!/usr/bin/env python3
 """Scrive il --git della sveglia: i rami delle PR aperte, letti con `gh api` (solo REST).
 
-Uso: python3 -I rami_git.py [--repo gsamuele78/RumblingStone] > git-HHMM.json
+Uso: python3 -I rami_git.py [--repo gsamuele78/RumblingStone] [--copia DIR] > git-HHMM.json
+Con --copia ricopia in DIR il piano master e la memoria storica di questo checkout, che la sveglia legge
+con --piano e --memoria-storica: una copia vecchia di un giro le fa proporre nodi già su main.
 Per ogni PR aperta: head_ref, draft, ci (SUCCESS, PENDING, FAILURE, SALTATI), ultimo_commit,
 avanti_di e indietro_di rispetto a main, mergeable_state (clean, blocked, behind, dirty, unknown),
-title, url. Nessun dato personale. SALTATI: tutti i check finiti, nessuno verde (solo skipped o
+title, url e nodi (i «Nodo: R-nnn» del corpo, che la sveglia non riusa
+per un nodo nuovo). Nessun dato personale. SALTATI: tutti i check finiti, nessuno verde (solo skipped o
 neutral): non è una CI verde, è una CI che non è girata.
 """
-import argparse, json, subprocess, sys
+import argparse, json, re, shutil, subprocess, sys
+from pathlib import Path
+
+# la riga «Nodo: R-nnn» da sola, nella forma di piano_ripresa.py (hook del push): il nodo che la PR prenota.
+# Solo id R-nnn: con un id_nodo_regex diverso nella sveglia questo campo resta vuoto.
+RE_NODO = re.compile(r"(?m)^[ \t]*Nodo:[ \t]*(R-\d+)[ \t]*\r?$")
 
 
 def gh(percorso):
@@ -53,10 +61,35 @@ def ci(repo, sha):
     return "SUCCESS"
 
 
+COPIE = ("plans/PIANO-RIPRESA-ORCHESTRATA.md", "plans/MEMORIA-STORICA.md")
+
+
+def copia(cartella, radice=Path(__file__).resolve().parents[1]):
+    """Ricopia i due file che la sveglia legge da questo checkout, così com'è (niente fetch): il giro lo lancia
+    da un checkout di main aggiornato. Scrive su stderr ramo e commit da cui copia; esce se manca un file."""
+    cartella.mkdir(parents=True, exist_ok=True)
+    try:
+        da = subprocess.run(["git", "-C", str(radice), "log", "-1", "--format=%h %D"], capture_output=True,
+                            text=True, timeout=10).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        da = ""
+    print(f"--copia da {radice} ({da or 'commit non leggibile'})", file=sys.stderr)
+    for f in COPIE:
+        sorgente = radice / f
+        if not sorgente.is_file():
+            raise SystemExit(f"--copia: manca {sorgente}")
+        shutil.copyfile(sorgente, cartella / sorgente.name)
+        print(f"copiato {f} in {cartella}", file=sys.stderr)
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--repo", default="gsamuele78/RumblingStone")
-    repo = a.parse_args().repo
+    a.add_argument("--copia", type=Path, help="cartella dove ricopiare piano master e memoria storica")
+    args = a.parse_args()
+    repo = args.repo
+    if args.copia:
+        copia(args.copia)
     rami = []
     for p in [x for pg in gh_pagine(f"repos/{repo}/pulls?state=open&per_page=100") for x in pg]:
         sha = p["head"]["sha"]
@@ -69,7 +102,8 @@ def main():
                      "ci": ci(repo, sha), "ultimo_commit": commit["commit"]["committer"]["date"],
                      "stato": cmp_["status"], "avanti_di": cmp_["ahead_by"],
                      "indietro_di": cmp_["behind_by"],
-                     "mergeable_state": dettaglio.get("mergeable_state") or "unknown", "title": p["title"], "url": p["html_url"]})
+                     "mergeable_state": dettaglio.get("mergeable_state") or "unknown", "title": p["title"], "url": p["html_url"],
+                     "nodi": RE_NODO.findall(p.get("body") or "")})
     json.dump({"rami": rami}, sys.stdout, ensure_ascii=False, indent=1)
     print()
 

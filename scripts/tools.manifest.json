@@ -5008,8 +5008,8 @@
       "path": "scripts/rami_git.py",
       "category": "G-orchestration-governance",
       "language": "python",
-      "invocation": "python3 -I scripts/rami_git.py [--repo OWNER/NOME] > git-HHMM.json",
-      "summary": "Scrive il --git della sveglia del coordinatore: per ogni PR aperta ramo, bozza, CI (dall'ultimo run di ogni check della testa), ultimo commit e distanza da main, letti con gh api REST.",
+      "invocation": "python3 -I scripts/rami_git.py [--repo OWNER/NOME] [--copia DIR] > git-HHMM.json",
+      "summary": "Scrive il --git della sveglia del coordinatore: per ogni PR aperta ramo, bozza, CI (dall'ultimo run di ogni check della testa), ultimo commit, distanza da main e i «Nodo: R-nnn» del corpo, letti con gh api REST.",
       "use_case": "«A che punto sono la CI e i rami delle PR aperte, per il giro dei 20 minuti?»",
       "stability": "beta",
       "stdlib_only": true,
@@ -5025,6 +5025,15 @@
           "choices": null,
           "repeatable": false,
           "desc": "Repository da leggere."
+        },
+        {
+          "name": "--copia",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Cartella dove ricopiare piano master e memoria storica del checkout così com'è, senza fetch (si lancia da un main aggiornato) e scrivendo su stderr ramo e commit; la sveglia li legge con --piano e --memoria-storica."
         }
       ],
       "inputs": [],

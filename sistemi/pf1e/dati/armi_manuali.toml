@@ -1,0 +1,2264 @@
+# sistemi/pf1e/dati/armi_manuali.toml — le armi PF1e dei libri oltre il Core (R-177)
+#
+# GENERATO da plans/esperimenti/regole-pf1e-aonprd-2026-12-09/estrai_armi_pf1e.py dalle tabelle
+# di armi di apg, uc, ue, arg e tech di PSRD-Data@76ea4784 (PRD PF1e, OGL 1.0a; lo stesso testo di
+# aonprd.com). Non si corregge a mano. Solo nomi e numeri. Le 72 armi del Core stanno nell'SRD 3.5 e il
+# plugin le eredita (creature.armi). 198 armi, 0 nomi con numeri diversi
+# fra libri ([conflitti]; vince il primo libro). `speciale` = dado «Special» nel PRD, non inventato.
+
+[[armi_manuali]]
+nome = "aklys"
+libro = "uc"
+tabella = "Gladiator Weapons"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 2
+mo = 5
+gittata = 20
+danno = "B"
+
+[[armi_manuali]]
+nome = "amentum"
+libro = "uc"
+tabella = "Gladiator Weapons"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 20
+moltiplicatore = 2
+gittata = 50
+danno = "P"
+
+[[armi_manuali]]
+nome = "arc pistol"
+libro = "tech"
+tabella = "Technology Guide Weapons"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 2
+mo = 10000
+gittata = 50
+danno = "E"
+
+[[armi_manuali]]
+nome = "arc rifle"
+libro = "tech"
+tabella = "Technology Guide Weapons"
+dado_piccola = "1d10"
+dado = "2d6"
+minaccia = 20
+moltiplicatore = 2
+mo = 20000
+gittata = 150
+danno = "E"
+
+[[armi_manuali]]
+nome = "atlatl"
+libro = "uc"
+tabella = "Stone Age Weapons"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 20
+moltiplicatore = 2
+mo = 2
+gittata = 50
+danno = "P"
+
+[[armi_manuali]]
+nome = "autograpnel"
+libro = "tech"
+tabella = "Technology Guide Weapons"
+dado_piccola = "1d6+6"
+dado = "1d8+6"
+minaccia = 20
+moltiplicatore = 3
+mo = 4000
+gittata = 30
+danno = "P"
+
+[[armi_manuali]]
+nome = "axe musket"
+libro = "ue"
+tabella = "Firearms"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 4
+mo = 1600
+gittata = 30
+danno = "B and P"
+
+[[armi_manuali]]
+nome = "bardiche"
+libro = "apg"
+tabella = "Weapons"
+dado_piccola = "1d8"
+dado = "1d10"
+minaccia = 19
+moltiplicatore = 2
+mo = 13
+danno = "S"
+
+[[armi_manuali]]
+nome = "bastard sword"
+libro = "ue"
+tabella = "Exotic Weapons"
+dado_piccola = "1d8"
+dado = "1d10"
+minaccia = 19
+moltiplicatore = 2
+mo = 35
+danno = "S"
+
+[[armi_manuali]]
+nome = "battle aspergillum"
+libro = "apg"
+tabella = "Weapons"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 20
+moltiplicatore = 2
+mo = 5
+danno = "B"
+
+[[armi_manuali]]
+nome = "bayonet"
+libro = "apg"
+tabella = "Weapons"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 20
+moltiplicatore = 2
+mo = 5
+danno = "P"
+
+[[armi_manuali]]
+nome = "bec de corbin"
+libro = "apg"
+tabella = "Weapons"
+dado_piccola = "1d8"
+dado = "1d10"
+minaccia = 20
+moltiplicatore = 3
+mo = 15
+danno = "B or P"
+
+[[armi_manuali]]
+nome = "bill"
+libro = "apg"
+tabella = "Weapons"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 3
+mo = 11
+danno = "S"
+
+[[armi_manuali]]
+nome = "blunderbuss"
+libro = "uc"
+tabella = "Early Firearms"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 2
+mo = 2000
+danno = "B and P"
+
+[[armi_manuali]]
+nome = "bo staff"
+libro = "uc"
+tabella = "Eastern Weapons-Exotic"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 20
+moltiplicatore = 2
+mo = 1
+danno = "B"
+
+[[armi_manuali]]
+nome = "boar spear"
+libro = "apg"
+tabella = "Weapons"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 2
+mo = 5
+danno = "P"
+
+[[armi_manuali]]
+nome = "boomerang"
+libro = "apg"
+tabella = "Weapons"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 20
+moltiplicatore = 2
+mo = 3
+gittata = 30
+danno = "B"
+
+[[armi_manuali]]
+nome = "brass knuckles"
+libro = "apg"
+tabella = "Weapons"
+dado_piccola = "1d2"
+dado = "1d3"
+minaccia = 20
+moltiplicatore = 2
+mo = 1
+danno = "B"
+
+[[armi_manuali]]
+nome = "broadsword, nine ring"
+libro = "uc"
+tabella = "Eastern Weapons-Martial"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 3
+mo = 15
+danno = "S"
+
+[[armi_manuali]]
+nome = "buckler gun"
+libro = "uc"
+tabella = "Early Firearms"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 20
+moltiplicatore = 4
+mo = 750
+gittata = 10
+danno = "B and P"
+
+[[armi_manuali]]
+nome = "butterfly sword"
+libro = "uc"
+tabella = "Eastern Weapons-Martial"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 19
+moltiplicatore = 2
+mo = 20
+danno = "S"
+
+[[armi_manuali]]
+nome = "cestus"
+libro = "apg"
+tabella = "Weapons"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 19
+moltiplicatore = 2
+mo = 5
+danno = "B or P"
+
+[[armi_manuali]]
+nome = "chain spear"
+libro = "apg"
+tabella = "Weapons"
+dado_piccola = "1d4/1d4"
+dado = "1d6/1d6"
+minaccia = 20
+moltiplicatore = 2
+mo = 15
+danno = "P and S"
+
+[[armi_manuali]]
+nome = "chainsaw"
+libro = "tech"
+tabella = "Technology Guide Weapons"
+dado_piccola = "1d12"
+dado = "3d6"
+minaccia = 18
+moltiplicatore = 2
+mo = 2700
+danno = "S"
+
+[[armi_manuali]]
+nome = "chakram"
+libro = "apg"
+tabella = "Weapons"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 2
+mo = 1
+gittata = 30
+danno = "S"
+
+[[armi_manuali]]
+nome = "coat pistol"
+libro = "ue"
+tabella = "Firearms"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 20
+moltiplicatore = 3
+mo = 750
+gittata = 10
+danno = "B and P"
+
+[[armi_manuali]]
+nome = "composite longbow"
+libro = "ue"
+tabella = "Martial Weapons"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 3
+mo = 100
+gittata = 110
+danno = "P"
+
+[[armi_manuali]]
+nome = "composite shortbow"
+libro = "ue"
+tabella = "Martial Weapons"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 20
+moltiplicatore = 3
+mo = 75
+gittata = 70
+danno = "P"
+
+[[armi_manuali]]
+nome = "culverin"
+libro = "uc"
+tabella = "Early Firearms"
+dado_piccola = "2d6"
+dado = "2d8"
+minaccia = 20
+moltiplicatore = 4
+mo = 4000
+gittata = 30
+danno = "B and P"
+
+[[armi_manuali]]
+nome = "dagger pistol"
+libro = "ue"
+tabella = "Firearms"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 20
+moltiplicatore = 3
+mo = 740
+gittata = 10
+danno = "B and P"
+
+[[armi_manuali]]
+nome = "dan bong"
+libro = "uc"
+tabella = "Eastern Weapons-Exotic"
+dado_piccola = "1d2"
+dado = "1d3"
+minaccia = 19
+moltiplicatore = 2
+mo = 0.1
+gittata = 10
+danno = "B"
+
+[[armi_manuali]]
+nome = "dart gun"
+libro = "tech"
+tabella = "Technology Guide Weapons"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 20
+moltiplicatore = 2
+mo = 3000
+gittata = 30
+danno = "P"
+
+[[armi_manuali]]
+nome = "dire flail"
+libro = "ue"
+tabella = "Exotic Weapons"
+dado_piccola = "1d6/1d6"
+dado = "1d8/1d8"
+minaccia = 20
+moltiplicatore = 2
+mo = 90
+danno = "B"
+
+[[armi_manuali]]
+nome = "dogslicer"
+libro = "ue"
+tabella = "Martial Weapons"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 19
+moltiplicatore = 2
+mo = 8
+danno = "S"
+
+[[armi_manuali]]
+nome = "double chicken saber"
+libro = "uc"
+tabella = "Eastern Weapons-Martial"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 19
+moltiplicatore = 2
+mo = 12
+danno = "S"
+
+[[armi_manuali]]
+nome = "double crossbow"
+libro = "apg"
+tabella = "Weapons"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 19
+moltiplicatore = 2
+mo = 300
+gittata = 80
+danno = "P"
+
+[[armi_manuali]]
+nome = "double hackbut"
+libro = "uc"
+tabella = "Early Firearms"
+dado_piccola = "2d10"
+dado = "2d12"
+minaccia = 20
+moltiplicatore = 4
+mo = 4000
+gittata = 50
+danno = "B and P"
+
+[[armi_manuali]]
+nome = "double walking stick katana"
+libro = "ue"
+tabella = "Exotic Weapons"
+dado_piccola = "1d4/1d4"
+dado = "1d6/1d6"
+minaccia = 20
+moltiplicatore = 3
+mo = 50
+danno = "B"
+
+[[armi_manuali]]
+nome = "double-barreled musket"
+libro = "ue"
+tabella = "Firearms"
+dado_piccola = "1d10"
+dado = "1d12"
+minaccia = 20
+moltiplicatore = 4
+mo = 2500
+gittata = 10
+danno = "B and P"
+
+[[armi_manuali]]
+nome = "double-barreled pistol"
+libro = "ue"
+tabella = "Firearms"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 4
+mo = 1750
+gittata = 20
+danno = "B and P"
+
+[[armi_manuali]]
+nome = "double-barreled shotgun"
+libro = "ue"
+tabella = "Firearms"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 2
+mo = 7000
+gittata = 20
+danno = "B and P"
+
+[[armi_manuali]]
+nome = "double-chained kama"
+libro = "ue"
+tabella = "Exotic Weapons"
+dado_piccola = "1d4/1d4"
+dado = "1d6/1d6"
+minaccia = 20
+moltiplicatore = 2
+mo = 8
+danno = "S"
+
+[[armi_manuali]]
+nome = "dragon pistol"
+libro = "ue"
+tabella = "Firearms"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 20
+moltiplicatore = 4
+mo = 1000
+gittata = 20
+danno = "B and P"
+
+[[armi_manuali]]
+nome = "dwarven urgrosh"
+libro = "ue"
+tabella = "Exotic Weapons"
+dado_piccola = "1d6/1d4"
+dado = "1d8/1d6"
+minaccia = 20
+moltiplicatore = 3
+mo = 50
+danno = "P or S"
+
+[[armi_manuali]]
+nome = "dwarven waraxe"
+libro = "ue"
+tabella = "Exotic Weapons"
+dado_piccola = "1d8"
+dado = "1d10"
+minaccia = 20
+moltiplicatore = 3
+mo = 30
+danno = "S"
+
+[[armi_manuali]]
+nome = "earth breaker"
+libro = "ue"
+tabella = "Martial Weapons"
+dado_piccola = "1d10"
+dado = "2d6"
+minaccia = 20
+moltiplicatore = 3
+mo = 40
+danno = "B"
+
+[[armi_manuali]]
+nome = "elven curve blade"
+libro = "ue"
+tabella = "Exotic Weapons"
+dado_piccola = "1d8"
+dado = "1d10"
+minaccia = 18
+moltiplicatore = 2
+mo = 80
+danno = "S"
+
+[[armi_manuali]]
+nome = "emei piercer"
+libro = "uc"
+tabella = "Eastern Weapons-Exotic"
+dado_piccola = "1d2"
+dado = "1d3"
+minaccia = 19
+moltiplicatore = 2
+mo = 3
+danno = "P"
+
+[[armi_manuali]]
+nome = "emp pistol"
+libro = "tech"
+tabella = "Technology Guide Weapons"
+dado_piccola = "1d10"
+dado = "2d6"
+minaccia = 20
+moltiplicatore = 2
+mo = 12000
+gittata = 50
+danno = "E"
+
+[[armi_manuali]]
+nome = "emp rifle"
+libro = "tech"
+tabella = "Technology Guide Weapons"
+dado_piccola = "2d6"
+dado = "3d6"
+minaccia = 20
+moltiplicatore = 2
+mo = 24000
+gittata = 150
+danno = "E"
+
+[[armi_manuali]]
+nome = "falcata"
+libro = "apg"
+tabella = "Weapons"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 19
+moltiplicatore = 3
+mo = 18
+danno = "S"
+
+[[armi_manuali]]
+nome = "fighting fan"
+libro = "uc"
+tabella = "Eastern Weapons-Exotic"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 20
+moltiplicatore = 3
+mo = 5
+danno = "S or P"
+
+[[armi_manuali]]
+nome = "fire lance"
+libro = "uc"
+tabella = "Early Firearms"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 20
+moltiplicatore = 4
+mo = 25
+gittata = 10
+danno = "P"
+
+[[armi_manuali]]
+nome = "flare gun"
+libro = "tech"
+tabella = "Technology Guide Weapons"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 3
+mo = 300
+gittata = 240
+danno = "F"
+
+[[armi_manuali]]
+nome = "flying blade"
+libro = "uc"
+tabella = "Gladiator Weapons"
+dado_piccola = "1d10"
+dado = "1d12"
+minaccia = 20
+moltiplicatore = 3
+mo = 40
+danno = "S"
+
+[[armi_manuali]]
+nome = "gladius"
+libro = "uc"
+tabella = "Gladiator Weapons"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 19
+moltiplicatore = 2
+mo = 15
+danno = "P or S"
+
+[[armi_manuali]]
+nome = "glaive-guisarme"
+libro = "apg"
+tabella = "Weapons"
+dado_piccola = "1d8"
+dado = "1d10"
+minaccia = 20
+moltiplicatore = 3
+mo = 12
+danno = "S"
+
+[[armi_manuali]]
+nome = "gravity pistol"
+libro = "tech"
+tabella = "Technology Guide Weapons"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 2
+mo = 95000
+gittata = 50
+danno = "Force"
+
+[[armi_manuali]]
+nome = "gravity rifle"
+libro = "tech"
+tabella = "Technology Guide Weapons"
+dado_piccola = "1d10"
+dado = "2d6"
+minaccia = 20
+moltiplicatore = 2
+mo = 165000
+gittata = 150
+danno = "Force"
+
+[[armi_manuali]]
+nome = "great terbutje"
+libro = "ue"
+tabella = "Exotic Weapons"
+dado_piccola = "1d8"
+dado = "1d10"
+minaccia = 19
+moltiplicatore = 2
+mo = 12
+danno = "S"
+
+[[armi_manuali]]
+nome = "halfling sling staff"
+libro = "ue"
+tabella = "Exotic Weapons"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 3
+mo = 20
+gittata = 80
+danno = "B"
+
+[[armi_manuali]]
+nome = "hand crossbow"
+libro = "ue"
+tabella = "Exotic Weapons"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 19
+moltiplicatore = 2
+mo = 100
+gittata = 30
+danno = "P"
+
+[[armi_manuali]]
+nome = "harpoon"
+libro = "uc"
+tabella = "Bronze Age Weapons"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 3
+mo = 5
+gittata = 10
+danno = "P"
+
+[[armi_manuali]]
+nome = "heavy crossbow"
+libro = "ue"
+tabella = "Simple Weapons"
+dado_piccola = "1d8"
+dado = "1d10"
+minaccia = 19
+moltiplicatore = 2
+mo = 50
+gittata = 120
+danno = "P"
+
+[[armi_manuali]]
+nome = "heavy flail"
+libro = "ue"
+tabella = "Martial Weapons"
+dado_piccola = "1d8"
+dado = "1d10"
+minaccia = 19
+moltiplicatore = 2
+mo = 15
+danno = "B"
+
+[[armi_manuali]]
+nome = "heavy mace"
+libro = "ue"
+tabella = "Simple Weapons"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 2
+mo = 12
+danno = "B"
+
+[[armi_manuali]]
+nome = "heavy pick"
+libro = "ue"
+tabella = "Martial Weapons"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 20
+moltiplicatore = 4
+mo = 8
+danno = "P"
+
+[[armi_manuali]]
+nome = "heavy shield"
+libro = "ue"
+tabella = "Martial Weapons"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 20
+moltiplicatore = 2
+danno = "B"
+
+[[armi_manuali]]
+nome = "helmet, dwarven boulder"
+libro = "arg"
+tabella = "Dwarven Weapons"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 20
+moltiplicatore = 2
+mo = 20
+danno = "B"
+
+[[armi_manuali]]
+nome = "hooked axe"
+libro = "uc"
+tabella = "Gladiator Weapons"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 3
+mo = 20
+danno = "S"
+
+[[armi_manuali]]
+nome = "hooked lance"
+libro = "uc"
+tabella = "Eastern Weapons-Martial"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 4
+mo = 3
+danno = "P"
+
+[[armi_manuali]]
+nome = "horsechopper"
+libro = "ue"
+tabella = "Martial Weapons"
+dado_piccola = "1d8"
+dado = "1d10"
+minaccia = 20
+moltiplicatore = 3
+mo = 10
+danno = "P or S"
+
+[[armi_manuali]]
+nome = "hunga munga"
+libro = "ue"
+tabella = "Martial Weapons"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 20
+moltiplicatore = 2
+mo = 4
+gittata = 15
+danno = "P"
+
+[[armi_manuali]]
+nome = "id rifle"
+libro = "tech"
+tabella = "Technology Guide Weapons"
+minaccia = 20
+moltiplicatore = 2
+mo = 50000
+gittata = 50
+danno = "Special"
+speciale = true
+
+[[armi_manuali]]
+nome = "iron brush"
+libro = "uc"
+tabella = "Eastern Weapons-Martial"
+dado_piccola = "1d2"
+dado = "1d3"
+minaccia = 20
+moltiplicatore = 2
+mo = 2
+gittata = 10
+danno = "P"
+
+[[armi_manuali]]
+nome = "jolting dart"
+libro = "arg"
+tabella = "Svirfneblin Weapon"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 20
+moltiplicatore = 2
+mo = 100
+gittata = 20
+danno = "P"
+
+[[armi_manuali]]
+nome = "jutte"
+libro = "uc"
+tabella = "Eastern Weapons-Martial"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 20
+moltiplicatore = 2
+mo = 8
+danno = "B"
+
+[[armi_manuali]]
+nome = "kama, double-chained"
+libro = "uc"
+tabella = "Eastern Weapons-Exotic"
+dado_piccola = "1d4/1d4"
+dado = "1d6/1d6"
+minaccia = 20
+moltiplicatore = 2
+mo = 8
+danno = "S"
+
+[[armi_manuali]]
+nome = "katana"
+libro = "uc"
+tabella = "Eastern Weapons-Exotic"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 18
+moltiplicatore = 2
+mo = 50
+danno = "S"
+
+[[armi_manuali]]
+nome = "katana, double walking stick"
+libro = "uc"
+tabella = "Eastern Weapons-Exotic"
+dado_piccola = "1d4/1d4"
+dado = "1d6/1d6"
+minaccia = 20
+moltiplicatore = 3
+mo = 50
+danno = "B"
+
+[[armi_manuali]]
+nome = "kerambit"
+libro = "uc"
+tabella = "Eastern Weapons-Martial"
+dado_piccola = "1d2"
+dado = "1d3"
+minaccia = 20
+moltiplicatore = 3
+mo = 2
+danno = "S"
+
+[[armi_manuali]]
+nome = "kestros"
+libro = "uc"
+tabella = "Bronze Age Weapons"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 3
+mo = 1
+gittata = 50
+danno = "P"
+
+[[armi_manuali]]
+nome = "khopesh"
+libro = "apg"
+tabella = "Weapons"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 19
+moltiplicatore = 2
+mo = 20
+danno = "S"
+
+[[armi_manuali]]
+nome = "klar"
+libro = "ue"
+tabella = "Martial Weapons"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 20
+moltiplicatore = 2
+mo = 12
+danno = "S"
+
+[[armi_manuali]]
+nome = "knuckle axe"
+libro = "uc"
+tabella = "Gladiator Weapons"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 20
+moltiplicatore = 3
+mo = 9
+danno = "S"
+
+[[armi_manuali]]
+nome = "kusarigama"
+libro = "ue"
+tabella = "Exotic Weapons"
+dado_piccola = "1d2/1d4"
+dado = "1d3/1d6"
+minaccia = 20
+moltiplicatore = 2
+mo = 12
+danno = "S or B"
+
+[[armi_manuali]]
+nome = "kusarigama (sickle and chain)"
+libro = "uc"
+tabella = "Eastern Weapons-Exotic"
+dado_piccola = "1d2/1d4"
+dado = "1d3/1d6"
+minaccia = 20
+moltiplicatore = 2
+mo = 12
+danno = "S or B"
+
+[[armi_manuali]]
+nome = "kyoketsu shoge"
+libro = "uc"
+tabella = "Eastern Weapons-Exotic"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 20
+moltiplicatore = 2
+mo = 6
+gittata = 20
+danno = "S or P"
+
+[[armi_manuali]]
+nome = "laser pistol"
+libro = "tech"
+tabella = "Technology Guide Weapons"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 2
+mo = 10000
+gittata = 50
+danno = "F"
+
+[[armi_manuali]]
+nome = "laser rifle"
+libro = "tech"
+tabella = "Technology Guide Weapons"
+dado_piccola = "1d10"
+dado = "2d6"
+minaccia = 20
+moltiplicatore = 2
+mo = 20000
+gittata = 150
+danno = "F"
+
+[[armi_manuali]]
+nome = "laser torch"
+libro = "tech"
+tabella = "Technology Guide Weapons"
+dado_piccola = "1d8"
+dado = "1d10"
+minaccia = 20
+moltiplicatore = 3
+mo = 6000
+danno = "F"
+
+[[armi_manuali]]
+nome = "light crossbow"
+libro = "ue"
+tabella = "Simple Weapons"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 19
+moltiplicatore = 2
+mo = 35
+gittata = 80
+danno = "P"
+
+[[armi_manuali]]
+nome = "light flail"
+libro = "ue"
+tabella = "Martial Weapons"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 2
+mo = 8
+danno = "B"
+
+[[armi_manuali]]
+nome = "light hammer"
+libro = "ue"
+tabella = "Martial Weapons"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 20
+moltiplicatore = 2
+mo = 1
+gittata = 20
+danno = "B"
+
+[[armi_manuali]]
+nome = "light mace"
+libro = "ue"
+tabella = "Simple Weapons"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 20
+moltiplicatore = 2
+mo = 5
+danno = "B"
+
+[[armi_manuali]]
+nome = "light pick"
+libro = "ue"
+tabella = "Martial Weapons"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 20
+moltiplicatore = 4
+mo = 4
+danno = "P"
+
+[[armi_manuali]]
+nome = "light shield"
+libro = "ue"
+tabella = "Martial Weapons"
+dado_piccola = "1d2"
+dado = "1d3"
+minaccia = 20
+moltiplicatore = 2
+mo = 9
+danno = "B"
+
+[[armi_manuali]]
+nome = "longaxe, dwarven"
+libro = "arg"
+tabella = "Dwarven Weapons"
+dado_piccola = "1d10"
+dado = "1d12"
+minaccia = 20
+moltiplicatore = 3
+mo = 50
+danno = "S"
+
+[[armi_manuali]]
+nome = "longhammer, dwarven"
+libro = "arg"
+tabella = "Dwarven Weapons"
+dado_piccola = "1d10"
+dado = "2d6"
+minaccia = 20
+moltiplicatore = 3
+mo = 70
+danno = "B"
+
+[[armi_manuali]]
+nome = "lucerne hammer"
+libro = "apg"
+tabella = "Weapons"
+dado_piccola = "1d10"
+dado = "1d12"
+minaccia = 20
+moltiplicatore = 2
+mo = 15
+danno = "B or P"
+
+[[armi_manuali]]
+nome = "lungchuan tamo"
+libro = "uc"
+tabella = "Eastern Weapons-Martial"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 20
+moltiplicatore = 2
+mo = 5
+gittata = 10
+danno = "P or S"
+
+[[armi_manuali]]
+nome = "madu (leather/steel)"
+libro = "ue"
+tabella = "Exotic Weapons"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 20
+moltiplicatore = 2
+danno = "P"
+
+[[armi_manuali]]
+nome = "madu, leather"
+libro = "uc"
+tabella = "Gladiator Weapons"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 20
+moltiplicatore = 2
+mo = 40
+danno = "P"
+
+[[armi_manuali]]
+nome = "madu, steel"
+libro = "uc"
+tabella = "Gladiator Weapons"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 20
+moltiplicatore = 2
+mo = 40
+danno = "P"
+
+[[armi_manuali]]
+nome = "mattock"
+libro = "uc"
+tabella = "Bronze Age Weapons"
+dado_piccola = "1d6"
+dado = "2d4"
+minaccia = 20
+moltiplicatore = 4
+mo = 12
+danno = "P"
+
+[[armi_manuali]]
+nome = "mere club"
+libro = "uc"
+tabella = "Stone Age Weapons"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 20
+moltiplicatore = 2
+mo = 2
+danno = "B or P"
+
+[[armi_manuali]]
+nome = "meteor hammer"
+libro = "uc"
+tabella = "Eastern Weapons-Exotic"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 2
+mo = 10
+danno = "B"
+
+[[armi_manuali]]
+nome = "mindrender"
+libro = "tech"
+tabella = "Technology Guide Weapons"
+minaccia = 20
+moltiplicatore = 2
+mo = 56000
+gittata = 40
+danno = "Special"
+speciale = true
+
+[[armi_manuali]]
+nome = "monk's spade"
+libro = "uc"
+tabella = "Eastern Weapons-Martial"
+dado_piccola = "1d4/1d4"
+dado = "1d6/1d6"
+minaccia = 20
+moltiplicatore = 2
+mo = 20
+danno = "B or P or S"
+
+[[armi_manuali]]
+nome = "monowhip"
+libro = "tech"
+tabella = "Technology Guide Weapons"
+dado_piccola = "1d10"
+dado = "2d6"
+minaccia = 18
+moltiplicatore = 3
+mo = 70000
+danno = "S"
+
+[[armi_manuali]]
+nome = "musket"
+libro = "uc"
+tabella = "Early Firearms"
+dado_piccola = "1d10"
+dado = "1d12"
+minaccia = 20
+moltiplicatore = 4
+mo = 1500
+gittata = 40
+danno = "B and P"
+
+[[armi_manuali]]
+nome = "musket, axe"
+libro = "uc"
+tabella = "Early Firearms"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 4
+mo = 1600
+gittata = 30
+danno = "B and P"
+
+[[armi_manuali]]
+nome = "musket, double-barreled"
+libro = "uc"
+tabella = "Early Firearms"
+dado_piccola = "1d10"
+dado = "1d12"
+minaccia = 20
+moltiplicatore = 4
+mo = 2500
+gittata = 40
+danno = "B and P"
+
+[[armi_manuali]]
+nome = "musket, warhammer"
+libro = "uc"
+tabella = "Early Firearms"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 4
+mo = 1600
+gittata = 30
+danno = "B and P"
+
+[[armi_manuali]]
+nome = "naginata"
+libro = "uc"
+tabella = "Eastern Weapons-Martial"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 4
+mo = 35
+danno = "S"
+
+[[armi_manuali]]
+nome = "nine-ring broadsword"
+libro = "ue"
+tabella = "Martial Weapons"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 3
+mo = 15
+danno = "S"
+
+[[armi_manuali]]
+nome = "nine-section whip"
+libro = "uc"
+tabella = "Eastern Weapons-Exotic"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 19
+moltiplicatore = 2
+mo = 8
+danno = "B"
+
+[[armi_manuali]]
+nome = "nodachi"
+libro = "uc"
+tabella = "Eastern Weapons-Martial"
+dado_piccola = "1d8"
+dado = "1d10"
+minaccia = 18
+moltiplicatore = 2
+mo = 60
+danno = "S or P"
+
+[[armi_manuali]]
+nome = "nuclear resonator"
+libro = "tech"
+tabella = "Technology Guide Weapons"
+minaccia = 18
+moltiplicatore = 2
+mo = 90000
+gittata = 80
+danno = "Sonic"
+speciale = true
+
+[[armi_manuali]]
+nome = "null blade"
+libro = "tech"
+tabella = "Technology Guide Weapons"
+dado_piccola = "1d8"
+dado = "1d10"
+minaccia = 19
+moltiplicatore = 2
+mo = 58835
+danno = "S"
+
+[[armi_manuali]]
+nome = "ogre hook"
+libro = "ue"
+tabella = "Martial Weapons"
+dado_piccola = "1d8"
+dado = "1d10"
+minaccia = 20
+moltiplicatore = 3
+mo = 24
+danno = "P"
+
+[[armi_manuali]]
+nome = "orc double axe"
+libro = "ue"
+tabella = "Exotic Weapons"
+dado_piccola = "1d6/1d6"
+dado = "1d8/1d8"
+minaccia = 20
+moltiplicatore = 3
+mo = 60
+danno = "S"
+
+[[armi_manuali]]
+nome = "pata"
+libro = "uc"
+tabella = "Gladiator Weapons"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 20
+moltiplicatore = 3
+mo = 14
+danno = "P"
+
+[[armi_manuali]]
+nome = "pepperbox"
+libro = "uc"
+tabella = "Early Firearms"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 4
+mo = 3000
+gittata = 20
+danno = "B and P"
+
+[[armi_manuali]]
+nome = "pepperbox rifle"
+libro = "ue"
+tabella = "Firearms"
+dado_piccola = "1d8"
+dado = "1d10"
+minaccia = 20
+moltiplicatore = 4
+mo = 7000
+gittata = 80
+danno = "B and P"
+
+[[armi_manuali]]
+nome = "pilum"
+libro = "apg"
+tabella = "Weapons"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 2
+mo = 5
+gittata = 20
+danno = "P"
+
+[[armi_manuali]]
+nome = "pistol"
+libro = "uc"
+tabella = "Early Firearms"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 4
+mo = 1000
+gittata = 20
+danno = "B and P"
+
+[[armi_manuali]]
+nome = "pistol, coat"
+libro = "uc"
+tabella = "Early Firearms"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 20
+moltiplicatore = 3
+mo = 750
+gittata = 10
+danno = "B and P"
+
+[[armi_manuali]]
+nome = "pistol, dagger"
+libro = "uc"
+tabella = "Early Firearms"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 20
+moltiplicatore = 3
+mo = 740
+gittata = 10
+danno = "B and P"
+
+[[armi_manuali]]
+nome = "pistol, double-barreled"
+libro = "uc"
+tabella = "Early Firearms"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 4
+mo = 1750
+gittata = 20
+danno = "B and P"
+
+[[armi_manuali]]
+nome = "pistol, dragon"
+libro = "uc"
+tabella = "Early Firearms"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 20
+moltiplicatore = 4
+mo = 1000
+gittata = 20
+danno = "B and P"
+
+[[armi_manuali]]
+nome = "pistol, sword cane"
+libro = "uc"
+tabella = "Early Firearms"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 20
+moltiplicatore = 3
+mo = 775
+gittata = 10
+danno = "B and P"
+
+[[armi_manuali]]
+nome = "plasmathrower"
+libro = "tech"
+tabella = "Technology Guide Weapons"
+dado_piccola = "2d10"
+dado = "4d6"
+minaccia = 19
+moltiplicatore = 2
+mo = 30000
+gittata = 60
+danno = "E and F"
+
+[[armi_manuali]]
+nome = "punching dagger"
+libro = "ue"
+tabella = "Simple Weapons"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 20
+moltiplicatore = 3
+mo = 2
+danno = "P"
+
+[[armi_manuali]]
+nome = "quadrens"
+libro = "uc"
+tabella = "Gladiator Weapons"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 19
+moltiplicatore = 2
+mo = 8
+danno = "P"
+
+[[armi_manuali]]
+nome = "rail gun"
+libro = "tech"
+tabella = "Technology Guide Weapons"
+dado_piccola = "3d8"
+dado = "3d10"
+minaccia = 20
+moltiplicatore = 4
+mo = 30000
+gittata = 200
+danno = "B and P"
+
+[[armi_manuali]]
+nome = "repeating hand crossbow"
+libro = "ue"
+tabella = "Exotic Weapons"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 19
+moltiplicatore = 2
+mo = 800
+gittata = 30
+danno = "P"
+
+[[armi_manuali]]
+nome = "repeating heavy crossbow"
+libro = "ue"
+tabella = "Exotic Weapons"
+dado_piccola = "1d8"
+dado = "1d10"
+minaccia = 19
+moltiplicatore = 2
+mo = 400
+gittata = 120
+danno = "P"
+
+[[armi_manuali]]
+nome = "repeating light crossbow"
+libro = "ue"
+tabella = "Exotic Weapons"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 19
+moltiplicatore = 2
+mo = 250
+gittata = 80
+danno = "P"
+
+[[armi_manuali]]
+nome = "revolver"
+libro = "uc"
+tabella = "Advanced Firearms"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 4
+mo = 4000
+gittata = 20
+danno = "B and P"
+
+[[armi_manuali]]
+nome = "rhoka sword"
+libro = "ue"
+tabella = "Exotic Weapons"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 18
+moltiplicatore = 2
+mo = 25
+danno = "S"
+
+[[armi_manuali]]
+nome = "rhomphaia"
+libro = "uc"
+tabella = "Bronze Age Weapons"
+dado_piccola = "1d6"
+dado = "2d4"
+minaccia = 20
+moltiplicatore = 3
+mo = 15
+danno = "P or S"
+
+[[armi_manuali]]
+nome = "rifle"
+libro = "uc"
+tabella = "Advanced Firearms"
+dado_piccola = "1d8"
+dado = "1d10"
+minaccia = 20
+moltiplicatore = 4
+mo = 5000
+gittata = 80
+danno = "B and P"
+
+[[armi_manuali]]
+nome = "rifle, pepperbox"
+libro = "uc"
+tabella = "Advanced Firearms"
+dado_piccola = "1d8"
+dado = "1d10"
+minaccia = 20
+moltiplicatore = 4
+mo = 7000
+gittata = 80
+danno = "B and P"
+
+[[armi_manuali]]
+nome = "rope dart"
+libro = "uc"
+tabella = "Eastern Weapons-Exotic"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 20
+moltiplicatore = 2
+mo = 1
+gittata = 20
+danno = "P"
+
+[[armi_manuali]]
+nome = "sansetsukon"
+libro = "uc"
+tabella = "Eastern Weapons-Martial"
+dado_piccola = "1d8"
+dado = "1d10"
+minaccia = 19
+moltiplicatore = 2
+mo = 8
+danno = "B"
+
+[[armi_manuali]]
+nome = "sawtooth sabre"
+libro = "ue"
+tabella = "Exotic Weapons"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 19
+moltiplicatore = 2
+mo = 35
+danno = "S"
+
+[[armi_manuali]]
+nome = "scizore"
+libro = "uc"
+tabella = "Gladiator Weapons"
+dado_piccola = "1d8"
+dado = "1d10"
+minaccia = 20
+moltiplicatore = 2
+mo = 20
+danno = "P"
+
+[[armi_manuali]]
+nome = "scorpion whip"
+libro = "uc"
+tabella = "Gladiator Weapons"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 20
+moltiplicatore = 2
+mo = 5
+danno = "S"
+
+[[armi_manuali]]
+nome = "sea-knife"
+libro = "arg"
+tabella = "Gillman Weapon"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 19
+moltiplicatore = 2
+mo = 8
+danno = "S"
+
+[[armi_manuali]]
+nome = "seven-branched sword"
+libro = "ue"
+tabella = "Exotic Weapons"
+dado_piccola = "1d8"
+dado = "1d10"
+minaccia = 20
+moltiplicatore = 3
+mo = 50
+danno = "S"
+
+[[armi_manuali]]
+nome = "shang gou"
+libro = "uc"
+tabella = "Eastern Weapons-Martial"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 20
+moltiplicatore = 2
+mo = 6
+danno = "S"
+
+[[armi_manuali]]
+nome = "shortsword"
+libro = "ue"
+tabella = "Martial Weapons"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 19
+moltiplicatore = 2
+mo = 10
+danno = "P"
+
+[[armi_manuali]]
+nome = "shotel"
+libro = "uc"
+tabella = "Gladiator Weapons"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 3
+mo = 30
+danno = "P"
+
+[[armi_manuali]]
+nome = "shotgun"
+libro = "uc"
+tabella = "Advanced Firearms"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 2
+mo = 5000
+gittata = 20
+danno = "B and P"
+
+[[armi_manuali]]
+nome = "shotgun, double-barreled"
+libro = "uc"
+tabella = "Advanced Firearms"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 2
+mo = 7000
+gittata = 20
+danno = "B and P"
+
+[[armi_manuali]]
+nome = "sibat"
+libro = "uc"
+tabella = "Eastern Weapons-Martial"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 20
+moltiplicatore = 3
+mo = 2
+gittata = 10
+danno = "P or S"
+
+[[armi_manuali]]
+nome = "sica"
+libro = "uc"
+tabella = "Gladiator Weapons"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 20
+moltiplicatore = 2
+mo = 10
+danno = "S"
+
+[[armi_manuali]]
+nome = "sonic pistol"
+libro = "tech"
+tabella = "Technology Guide Weapons"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 2
+mo = 13000
+gittata = 50
+danno = "Sonic"
+
+[[armi_manuali]]
+nome = "sonic rifle"
+libro = "tech"
+tabella = "Technology Guide Weapons"
+dado_piccola = "1d10"
+dado = "2d6"
+minaccia = 20
+moltiplicatore = 2
+mo = 26000
+gittata = 150
+danno = "Sonic"
+
+[[armi_manuali]]
+nome = "spiked chain"
+libro = "ue"
+tabella = "Exotic Weapons"
+dado_piccola = "1d6"
+dado = "2d4"
+minaccia = 20
+moltiplicatore = 2
+mo = 25
+danno = "P"
+
+[[armi_manuali]]
+nome = "spiked gauntlet"
+libro = "ue"
+tabella = "Simple Weapons"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 20
+moltiplicatore = 2
+mo = 5
+danno = "P"
+
+[[armi_manuali]]
+nome = "spiked heavy shield"
+libro = "ue"
+tabella = "Martial Weapons"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 20
+moltiplicatore = 2
+danno = "P"
+
+[[armi_manuali]]
+nome = "spiked light shield"
+libro = "ue"
+tabella = "Martial Weapons"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 20
+moltiplicatore = 2
+danno = "P"
+
+[[armi_manuali]]
+nome = "stun baton"
+libro = "tech"
+tabella = "Technology Guide Weapons"
+minaccia = 20
+moltiplicatore = 2
+mo = 5000
+danno = "B and E (special)"
+speciale = true
+
+[[armi_manuali]]
+nome = "stun gun"
+libro = "tech"
+tabella = "Technology Guide Weapons"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 2
+mo = 3000
+gittata = 20
+danno = "—"
+
+[[armi_manuali]]
+nome = "sword cane"
+libro = "apg"
+tabella = "Weapons"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 20
+moltiplicatore = 2
+mo = 45
+danno = "P"
+
+[[armi_manuali]]
+nome = "sword cane pistol"
+libro = "ue"
+tabella = "Firearms"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 20
+moltiplicatore = 3
+mo = 775
+gittata = 10
+danno = "B and P"
+
+[[armi_manuali]]
+nome = "sword, seven-branched"
+libro = "uc"
+tabella = "Eastern Weapons-Exotic"
+dado_piccola = "1d8"
+dado = "1d10"
+minaccia = 20
+moltiplicatore = 3
+mo = 50
+danno = "S"
+
+[[armi_manuali]]
+nome = "sword, tri-point double-edged"
+libro = "uc"
+tabella = "Eastern Weapons-Martial"
+dado_piccola = "1d8"
+dado = "1d10"
+minaccia = 20
+moltiplicatore = 3
+mo = 12
+danno = "P"
+
+[[armi_manuali]]
+nome = "swordbreaker dagger"
+libro = "apg"
+tabella = "Weapons"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 20
+moltiplicatore = 2
+mo = 10
+danno = "S"
+
+[[armi_manuali]]
+nome = "tekko-kagi"
+libro = "ue"
+tabella = "Exotic Weapons"
+dado_piccola = "1d2"
+dado = "1d3"
+minaccia = 20
+moltiplicatore = 2
+mo = 2
+danno = "P"
+
+[[armi_manuali]]
+nome = "tekko-kagi (iron claw)"
+libro = "uc"
+tabella = "Eastern Weapons-Exotic"
+dado_piccola = "1d2"
+dado = "1d3"
+minaccia = 20
+moltiplicatore = 2
+mo = 2
+danno = "P"
+
+[[armi_manuali]]
+nome = "temple sword"
+libro = "apg"
+tabella = "Weapons"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 19
+moltiplicatore = 2
+mo = 30
+danno = "S"
+
+[[armi_manuali]]
+nome = "tepoztopilli"
+libro = "uc"
+tabella = "Stone Age Weapons"
+dado_piccola = "1d8"
+dado = "1d10"
+minaccia = 19
+moltiplicatore = 2
+mo = 8
+danno = "P or S"
+
+[[armi_manuali]]
+nome = "terbutje"
+libro = "uc"
+tabella = "Stone Age Weapons"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 19
+moltiplicatore = 2
+mo = 5
+danno = "S"
+
+[[armi_manuali]]
+nome = "terbutje, great"
+libro = "uc"
+tabella = "Stone Age Weapons"
+dado_piccola = "1d8"
+dado = "1d10"
+minaccia = 19
+moltiplicatore = 2
+mo = 12
+danno = "S"
+
+[[armi_manuali]]
+nome = "tetsubo"
+libro = "uc"
+tabella = "Eastern Weapons-Exotic"
+dado_piccola = "1d8"
+dado = "1d10"
+minaccia = 20
+moltiplicatore = 4
+mo = 20
+danno = "B"
+
+[[armi_manuali]]
+nome = "throwing axe"
+libro = "ue"
+tabella = "Martial Weapons"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 20
+moltiplicatore = 2
+mo = 8
+gittata = 10
+danno = "S"
+
+[[armi_manuali]]
+nome = "throwing shield"
+libro = "uc"
+tabella = "Gladiator Weapons"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 20
+moltiplicatore = 2
+gittata = 20
+danno = "B"
+
+[[armi_manuali]]
+nome = "tiger fork"
+libro = "uc"
+tabella = "Eastern Weapons-Martial"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 2
+mo = 5
+danno = "P"
+
+[[armi_manuali]]
+nome = "tonfa"
+libro = "uc"
+tabella = "Eastern Weapons-Martial"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 20
+moltiplicatore = 2
+mo = 1
+danno = "B"
+
+[[armi_manuali]]
+nome = "tri-point double-edged sword"
+libro = "ue"
+tabella = "Martial Weapons"
+dado_piccola = "1d8"
+dado = "1d10"
+minaccia = 20
+moltiplicatore = 3
+mo = 12
+danno = "P"
+
+[[armi_manuali]]
+nome = "tube arrow shooter"
+libro = "uc"
+tabella = "Eastern Weapons-Martial"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 20
+moltiplicatore = 2
+mo = 3
+gittata = 40
+danno = "P"
+
+[[armi_manuali]]
+nome = "two-bladed sword"
+libro = "ue"
+tabella = "Exotic Weapons"
+dado_piccola = "1d6/1d6"
+dado = "1d8/1d8"
+minaccia = 19
+moltiplicatore = 2
+mo = 100
+danno = "S"
+
+[[armi_manuali]]
+nome = "underwater heavy crossbow"
+libro = "ue"
+tabella = "Simple Weapons"
+dado_piccola = "1d8"
+dado = "1d10"
+minaccia = 19
+moltiplicatore = 2
+mo = 100
+gittata = 120
+danno = "P"
+
+[[armi_manuali]]
+nome = "underwater light crossbow"
+libro = "ue"
+tabella = "Simple Weapons"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 19
+moltiplicatore = 2
+mo = 70
+gittata = 80
+danno = "P"
+
+[[armi_manuali]]
+nome = "urumi"
+libro = "uc"
+tabella = "Eastern Weapons-Exotic"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 18
+moltiplicatore = 2
+mo = 30
+danno = "S"
+
+[[armi_manuali]]
+nome = "vortex gun"
+libro = "tech"
+tabella = "Technology Guide Weapons"
+dado_piccola = "8d6"
+dado = "10d6"
+minaccia = 19
+moltiplicatore = 2
+mo = 182000
+danno = "Force"
+
+[[armi_manuali]]
+nome = "wahaika"
+libro = "uc"
+tabella = "Stone Age Weapons"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 20
+moltiplicatore = 2
+mo = 3
+gittata = 10
+danno = "B"
+
+[[armi_manuali]]
+nome = "wakizashi"
+libro = "uc"
+tabella = "Eastern Weapons-Exotic"
+dado_piccola = "1d4"
+dado = "1d6"
+minaccia = 18
+moltiplicatore = 2
+mo = 35
+danno = "P or S"
+
+[[armi_manuali]]
+nome = "waraxe, dwarven double"
+libro = "arg"
+tabella = "Dwarven Weapons"
+dado_piccola = "1d8"
+dado = "1d10"
+minaccia = 20
+moltiplicatore = 3
+mo = 60
+danno = "S"
+
+[[armi_manuali]]
+nome = "warhammer musket"
+libro = "ue"
+tabella = "Firearms"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 4
+mo = 1600
+gittata = 30
+danno = "B and P"
+
+[[armi_manuali]]
+nome = "wooden stake"
+libro = "apg"
+tabella = "Weapons"
+dado_piccola = "1d3"
+dado = "1d4"
+minaccia = 20
+moltiplicatore = 2
+gittata = 10
+danno = "P"
+
+[[armi_manuali]]
+nome = "wushu dart"
+libro = "uc"
+tabella = "Eastern Weapons-Martial"
+dado_piccola = "1d2"
+dado = "1d3"
+minaccia = 20
+moltiplicatore = 2
+mo = 1
+gittata = 10
+danno = "P"
+
+[[armi_manuali]]
+nome = "x-laser"
+libro = "tech"
+tabella = "Technology Guide Weapons"
+dado_piccola = "6d4"
+dado = "5d6"
+minaccia = 20
+moltiplicatore = 4
+mo = 40000
+gittata = 200
+danno = "F"
+
+[[armi_manuali]]
+nome = "zero pistol"
+libro = "tech"
+tabella = "Technology Guide Weapons"
+dado_piccola = "1d6"
+dado = "1d8"
+minaccia = 20
+moltiplicatore = 2
+mo = 10000
+gittata = 50
+danno = "C"
+
+[[armi_manuali]]
+nome = "zero rifle"
+libro = "tech"
+tabella = "Technology Guide Weapons"
+dado_piccola = "1d10"
+dado = "2d6"
+minaccia = 20
+moltiplicatore = 2
+mo = 20000
+gittata = 150
+danno = "C"
+
+[conflitti]
+# nome → libro = [dado, minaccia, moltiplicatore]

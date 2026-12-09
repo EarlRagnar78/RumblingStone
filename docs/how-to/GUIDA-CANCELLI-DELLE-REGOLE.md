@@ -372,7 +372,7 @@ python3 plans/esperimenti/regole-complete-2026-11-10/misura_regole_complete.py -
 
 | Misura | Tempo | dnd35 | pf1e |
 |---|---|---|---|
-| `misura_plugin_regole`: classi, armature, abilità, incantesimi al giorno, tipi, soglie PE | 29 s | 791/791 coperte, 791 giuste | 217/217 coperte, 217 giuste |
+| `misura_plugin_regole`: classi, armature, abilità, incantesimi al giorno, tipi, soglie PE, e in pf1e i prezzi degli oggetti e le armi dei libri oltre il Core | 27 s | 791/791 coperte, 791 giuste | 1063/1063 coperte, 1059 giuste, 4 non verificabili |
 | `misura_regole_complete`: tesoro, PE, talenti dei PNG, nomi italiani di talenti, condizioni, incantesimi | 35 s | 243/243 coperte, 243 giuste | 1882/1882 coperte, 1881 giuste, 1 non verificabile |
 
 Le colonne sono Fonte, Coperte, Giuste, Sbagliate, Non verificabili e Campi

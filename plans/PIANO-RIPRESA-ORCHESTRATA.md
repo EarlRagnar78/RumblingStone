@@ -358,11 +358,13 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
     - [ ] i sottosistemi hanno i dati in `sistemi/` e la misura dei plugin resta a soglia piena · `python3 scripts/riscontro_srd.py scarica && python3 plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py --check`
 
 - [ ] **R-177** Regole complete, lotto 10: PF1e completo da aonprd
-  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-176 · Dal: 2026-12-05 · Fonte: ADR-0126; fonte raggiungibile aonprd.com (OGL) · Milestone: v1.2.0
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-175 · Dal: 2026-12-05 · Fonte: ADR-0126; fonte raggiungibile aonprd.com (OGL) · Milestone: v1.2.0
+  - Dipendenza da R-176 tolta il 2026-12-09 per decisione del coordinatore: R-176 tocca i dati dei sottosistemi in `sistemi/` e R-177 quelli del plugin `pf1e` (`prezzi.toml`, misura), file diversi, quindi i due lotti vanno in parallelo; restano i conflitti attesi solo su piano e CHANGELOG.
   - Chiusura: ogni libro PF1e di aonprd che una scheda può citare ha i suoi dati nel plugin `pf1e` con fonte e riscontro; i prezzi PF1e sono nelle tabelle; le voci senza fonte sono dichiarate.
   - Misura: `python3 plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py --check` esce 0 sul PF1e esteso; copertura prima e dopo nella PR.
   - Criteri:
-    - [ ] i libri PF1e di aonprd hanno i dati nel plugin e la misura resta a soglia piena · `python3 plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py --check`
+    - [x] i prezzi e le armi PF1e dei libri di aonprd sono nel plugin, generati e provati (la misura a soglia piena con la cache, `misura_plugin_regole.py --check`, la lancia il job di ci.yml che scarica le fonti) · `python3 -m pytest -q scripts/tests/test_estrai_prezzi_pf1e.py scripts/tests/test_misura_plugin_regole.py`
+  - Residui dichiarati (9/12, MS-0366): la ricchezza di una scheda PF1e e le armi dei manuali non sono ancora lette da `verifica_scheda`; RI/RD, velocità, linguaggi e modificatore di livello delle razze PF1e non hanno ancora un file come nel 3.5; 514 nomi di oggetti non hanno un prezzo fisso nel PRD.
 
 - [ ] **R-178** Regole complete, lotto 12: MCP, documentazione e chiusura del programma
   - Padre: D · Resp: thread di rilascio con `integratore-dm` e `autore-documenti` · Dip: R-177 · Dal: 2026-12-05 · Fonte: ADR-0126 · Milestone: v1.2.0

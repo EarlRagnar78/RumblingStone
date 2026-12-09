@@ -76,7 +76,9 @@ class Tabelle(HTMLParser):
         elif t == "tr":
             self._r = []
         elif t in ("td", "th") and self._r is not None:
-            self._c, self._span = [], int(dict(a).get("colspan") or 1)
+            # il PRD ha qualche colspan guasto (book-ue: «9"»): vale la prima cifra
+            m_span = re.match(r"\d+", str(dict(a).get("colspan") or ""))
+            self._c, self._span = [], int(m_span.group(0)) if m_span else 1
         elif t == "br" and self._c is not None:
             self._c.append(" ")
         elif t == "sup":
@@ -724,6 +726,7 @@ def misura(base: Path) -> dict:
     out["pf1e"].append({"tabella": "tipi e taglie", "fonte": len(tp1), "coperte": len(tp1), "giuste": len(tp1),
                         "mancanti": [], "sbagliate": [], "campi_assenti": [],
                         "nota": "generati da estrai_prd_pf1e.py --check (cancello in CI)"})
+    out["pf1e"].extend(misura_prezzi_pf1e(base))
     return {"fonti": {"srd35": SRD, "prd": PRD}, "sistemi": out,
             "fonte_classi": {"dnd35": {k: {x: v.get(x) for x in ("dv", "bab", "ts_buoni", "gradi", "gruppo")}
                                        for k, v in (s35["classi"] | s35["prestigio"]).items()},
@@ -732,6 +735,142 @@ def misura(base: Path) -> dict:
             "fonte_armature": {"dnd35": s35["armature"], "pf1e": p1["armature"]},
             "fonte_griglie_pf1e": {k: {n: griglia_lista(x) for n, x in v["griglia"].items()}
                                    for k, v in p1["classi"].items() if v.get("griglia")}}
+
+
+# ------------------------------------------------------------ prezzi PF1e (R-177)
+
+def _mo(testo: str) -> "float | None":
+    """«2,000 gp», «5 sp», «10 cp» → monete d'oro; None se non è un prezzo fisso."""
+    m = re.fullmatch(r"\+?\s*([\d,]+(?:\.\d+)?)\s*(gp|sp|cp)", testo.replace("\xa0", " ").strip(), re.I)
+    if not m:
+        return None
+    return float(m.group(1).replace(",", "")) * {"gp": 1, "sp": 0.1, "cp": 0.01}[m.group(2).lower()]
+
+
+def _riga_di(db, nome: str) -> "list[list[list[str]]]":
+    """Le righe (celle di testo) di ogni tabella chiamata «Table: nome» del Core."""
+    return [next(iter(tabelle(corpo).values()), []) for (corpo,) in
+            db.execute("select body from sections where name=? and type='table' order by section_id", (f"Table: {nome}",))]
+
+
+#: tabella «Market Price» del Core → prefisso dei nomi nelle voci oggetto
+_TABELLE_PREZZO = {"Specific Armors": "", "Specific Shields": "", "Specific Weapons": "", "Rings": "ring of ",
+                   "Rods": "rod of ", "Staves": "staff of ", "Minor Wondrous Items": "",
+                   "Medium Wondrous Items": "", "Major Wondrous Items": ""}
+
+
+def prezzi_pf1e(base: Path) -> dict:
+    """Le righe con un prezzo fisso delle tabelle del Core, lette qui dall'HTML e non dal
+    plugin: armi e armature (Tab. 6-4, 6-5), oggetti magici, potenziamento e capacità speciali."""
+    c = _db(base, "cr")
+    comuni_armi, comuni_arm, magici, capacita, pot = {}, {}, {}, {}, {}
+    for t in _riga_di(c, "Weapons"):
+        for r in t:
+            if len(r) == 9 and _mo(r[1]) is not None:
+                comuni_armi[r[0].strip().lower()] = _mo(r[1])
+            elif len(r) == 5 and r[3].startswith("+") and _mo(r[4]) is not None:
+                pot["arma " + r[3].strip()] = _mo(r[4])
+    for t in _riga_di(c, "Armor and Shields"):
+        for r in t:
+            if len(r) == 9 and _mo(r[1]) is not None:
+                comuni_arm[r[0].strip().lower()] = _mo(r[1])
+            elif len(r) == 5 and r[3].startswith("+") and _mo(r[4]) is not None:
+                pot["armatura o scudo " + r[3].strip().lower()] = _mo(r[4])
+    for tab, pre in _TABELLE_PREZZO.items():
+        for t in _riga_di(c, tab):
+            for r in t:
+                if len(r) >= 2 and _mo(r[-1]) is not None:
+                    magici[(pre + r[-2].strip().lower(), tab)] = _mo(r[-1])
+    for tab, dove in (("Armor Special Abilities", "armatura"), ("Shield Special Abilities", "scudo"),
+                      ("Melee Weapon Special Abilities", "arma"), ("Ranged Weapon Special Abilities", "arma")):
+        for t in _riga_di(c, tab):
+            for r in t:
+                if len(r) == 5 and r[3].strip():
+                    m = re.match(r"^\+(\d+) bonus", r[4])
+                    v = {"bonus": int(m.group(1))} if m else ({"mo": _mo(r[4])} if _mo(r[4]) is not None else None)
+                    if v:
+                        capacita[(dove, r[3].strip().lower())] = v
+    return {"armi": comuni_armi, "armature": comuni_arm, "magici": magici, "capacita": capacita, "potenziamento": pot}
+
+
+def armi_manuali_pf1e(base: Path) -> dict:
+    """Le armi dei libri oltre il Core, lette dall'HTML delle tabelle con «Dmg (M)» (non dal plugin).
+    Chiave il nome minuscolo senza la nota «(2)»; vince il primo libro, come nel plugin."""
+    core = {re.sub(r"\s*\(\d+\)$", "", r[0].replace("\xa0", " ").strip().lower())
+            for t in _riga_di(_db(base, "cr"), "Weapons") for r in t if len(r) == 9}
+    out: dict = {}
+    for libro in ("apg", "uc", "ue", "arg", "tech"):
+        c = _db(base, libro)
+        for (corpo,) in c.execute("select body from sections where type='table' and body like '%Dmg (M)%' "
+                                  "order by section_id"):
+            for t in tabelle(corpo).values():
+                testa = next((r for r in t if "Dmg (M)" in r), None)
+                if not testa or "Critical" not in testa:
+                    continue
+                for r in t:
+                    if len(r) != len(testa) or r == testa:
+                        continue
+                    nome = re.sub(r"\s*\(\d+\)$", "", r[0].replace("\xa0", " ").strip().lower())
+                    m = re.fullmatch(r"(?:(\d+)[-–]20/)?[x×](\d+)", r[testa.index("Critical")].strip())
+                    if not m or nome in core or nome in out:
+                        continue
+                    dado = r[testa.index("Dmg (M)")].strip()
+                    out[nome] = {"dado": re.sub(r"\s+", "", dado) if re.fullmatch(r"\d+d\d+(?:[+-]\d+)?(?:\s*/\s*\d+d\d+(?:[+-]\d+)?)?", dado) else None,
+                                 "minaccia": int(m.group(1) or 20), "moltiplicatore": int(m.group(2))}
+    return out
+
+
+def misura_prezzi_pf1e(base: Path) -> "list[dict]":
+    f = prezzi_pf1e(base)
+    pl = toml("sistemi/pf1e/dati/prezzi.toml").get("prezzi_prd", {})
+    assente = [] if pl else ["il plugin PF1e non ha prezzi.toml (sistemi/pf1e/dati)"]
+    out = []
+    # armi e armature non magiche
+    for nome, chiave, dati in (("prezzi: armi non magiche (Core, Tab. 6-4)", "armi", f["armi"]),
+                               ("prezzi: armature e scudi non magici (Core, Tab. 6-5)", "armature", f["armature"])):
+        plug = pl.get("comuni", {}).get(chiave, {})
+        out.append(confronta(nome, {k: {"mo": v} for k, v in dati.items()},
+                             {k: {"mo": float(v)} for k, v in plug.items()}, ["mo"], assente))
+    # potenziamento: il plugin ha un nome canonico, la tabella ha «+1», «+1 armor»
+    plug = {k: {"mo": float(v)} for k, v in pl.get("potenziamento", {}).items()}
+    out.append(confronta("prezzi: potenziamento +N (Core, cap. 15)", {k: {"mo": v} for k, v in f["potenziamento"].items()},
+                         plug, ["mo"], assente))
+    # capacità speciali
+    fonte = {f"{d}: {k}": v for (d, k), v in f["capacita"].items()}
+    plug = {f"{d}: {k}": v for d, voci in pl.get("capacita", {}).items() for k, v in voci.items()}
+    out.append(confronta("prezzi: capacità speciali di armi, armature e scudi (Core, cap. 15)", fonte, plug,
+                         ["bonus", "mo"], assente))
+    # oggetti magici: la voce può stare con o senza «ring of …», o con il prezzo di una variante
+    prezzi = pl.get("prezzi", {})
+    senza = pl.get("senza_prezzo", {})
+    fonte, plug = {}, {}
+    for (nome, tab), v in f["magici"].items():
+        fonte[nome] = {"mo": v}
+        alt = nome.split(" of ", 1)[-1] if nome.split(" ", 1)[0] in ("ring", "rod", "staff") else nome
+        voce = prezzi.get(nome) or prezzi.get(alt)
+        if voce:
+            plug[nome] = {"mo": float(voce["mo"])}
+    r = confronta("prezzi: oggetti magici con prezzo fisso (Core, tabelle Market Price)", fonte, plug, ["mo"], assente)
+    # un prezzo che il PRD scrive diverso fra libri non è un errore del plugin: è dichiarato in [conflitti]
+    conf = pl.get("conflitti", {})
+    r["sbagliate"] = [s for s in r["sbagliate"] if s["riga"] not in conf
+                      and s["riga"].split(" of ", 1)[-1] not in conf]
+    r["giuste"] = r["coperte"] - len({s["riga"] for s in r["sbagliate"]})
+    r["nota"] = (f"{len(prezzi)} prezzi, {len(conf)} nomi con prezzi diversi fra libri in [conflitti], "
+                 f"{len(senza)} nomi senza prezzo fisso in [senza_prezzo]")
+    out.append(r)
+    # le armi dei libri oltre il Core
+    fonte = armi_manuali_pf1e(base)
+    plug = {a["nome"]: a for a in toml("sistemi/pf1e/dati/armi_manuali.toml").get("armi_manuali", [])}
+    r = confronta("armi dei libri oltre il Core (apg, uc, ue, arg, tech)", fonte, plug,
+                  ["dado", "minaccia", "moltiplicatore"], assente)
+    # un dado «Special» nel PRD non è una regola che il plugin possa verificare: il plugin lo dichiara
+    r["non_verificabili"] = sorted(k for k, v in fonte.items() if v["dado"] is None and k in plug)
+    r["sbagliate"] = [x for x in r["sbagliate"] if x["riga"] not in r["non_verificabili"]]
+    r["giuste"] = r["coperte"] - len({x["riga"] for x in r["sbagliate"]}) - len(r["non_verificabili"])
+    r["nota"] = f"{len(r['non_verificabili'])} armi con dado «Special» nel PRD, dichiarate `speciale` nel plugin"
+    out.append(r)
+    return out
 
 
 # Voci che il plugin scrive di proposito in modo diverso dalla fonte. Chiave: (tabella, riga, campo):

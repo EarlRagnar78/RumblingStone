@@ -1091,7 +1091,7 @@ lo sa da `GS_COL_NOME_VECCHIO`. Il `pf-dado` di Terros è `30d8+213`.
 
 ### Lotto 8, quarta parte — prezzo base, dove sta scritto l'equipaggiamento, dati di ADR-0134 (2026-11-14)
 
-`oggetti.toml` del 3.5 ha `[oggetti.comuni]` (66 armi, 12 armature, scudi
+`oggetti.toml` del 3.5 ha `[prezzi_prd.comuni]` (66 armi, 12 armature, scudi
 per bonus alla CA, dalle tabelle «Weapons» e «Armor and Shields» dell'SRD) e
 `[oggetti.perfetta]` (300 mo l'arma, 150 l'armatura). La verifica `ricchezza`
 somma il prezzo base e la fattura a ogni arma o armatura magica e conta gli
@@ -1260,7 +1260,7 @@ modo di trattare i master e non passano da questa funzione.
 
 **Decisione.** I prezzi che l'SRD 3.5 ha si leggono dall'SRD, col generatore e non a mano:
 
-- `estrai_oggetti.py` scrive in `oggetti.toml` le merci di «Table: Goods and Services» (`[oggetti.comuni.merci]`; sotto 1 mo valgono 0), i proiettili col numero di pezzi del prezzo (`ammo`), lo scudo d'acciaio (`scudi_acciaio`), le armi che costano 0, le perle del potere e le collane delle palle di fuoco per tipo, il costo per punto di Forza dell'arco composito (`arco_forza`: 100 mo il lungo, 75 il corto) e i 6 mo di fattura perfetta di un proiettile.
+- `estrai_oggetti.py` scrive in `oggetti.toml` le merci di «Table: Goods and Services» (`[prezzi_prd.comuni.merci]`; sotto 1 mo valgono 0), i proiettili col numero di pezzi del prezzo (`ammo`), lo scudo d'acciaio (`scudi_acciaio`), le armi che costano 0, le perle del potere e le collane delle palle di fuoco per tipo, il costo per punto di Forza dell'arco composito (`arco_forza`: 100 mo il lungo, 75 il corto) e i 6 mo di fattura perfetta di un proiettile.
 - `_oggetti_col_prezzo` conta: le merci in inglese e in italiano (i nomi italiani vengono dal lessico, tipo `equipaggiamento`); le armi a più pezzi («2 pugnali +1», «giavellotti (4)») e al plurale; i proiettili comuni e magici (potenziamento diviso 50 per pezzo, più fattura e prezzo base); lo scudo «d'acciaio» scritto prima o dopo il bonus; «mezza armatura»; le pozioni con la forza nel nome e il numero di dosi; l'arco composito con la Forza scritta fra parentesi («(For +1)», «(+2 Str)»).
 - «Pozione di scudo della fede +2» non è più letta come uno scudo +2.
 
@@ -1490,3 +1490,11 @@ Lo Swordsage ha una fonte sola (dndtools): PCGen tiene soltanto la prosa, che ri
 **Fonte.** srd.dndtools.org, che nel lotto precedente risultava bloccato, ora risponde 200. L'inventario di ciò che il sito ha e i dati non hanno è in `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`.
 
 **Limiti dichiarati.** Il lotto 9 resta aperto. Mancano i nomi e i gradi delle invocazioni, le manovre e i poteri per nome, truename, patto, magia delle ombre e incarnum, e le classi base Ninja e prestigio Lord of Tides.
+
+### Addendum 2026-12-09: i dati PF1e di aonprd (nodo R-177)
+
+**Contesto.** Il lotto 10 chiede il PF1e completo da aonprd. Il testo di aonprd.com è quello di PSRD-Data, già in cache, quindi non serve una fonte nuova.
+
+**Decisione.** Il plugin `pf1e` prende due file generati dal PRD: `prezzi.toml` (2.544 voci con prezzo di tutti i libri, 514 nomi senza prezzo fisso dichiarati a parte) e `armi_manuali.toml` (198 armi di apg, uc, ue, arg e tech). La misura `misura_plugin_regole.py` li legge dall'HTML del PRD e non dai file: 457 prezzi e 198 armi, tutti coperti.
+
+**Conseguenze.** La misura del plugin PF1e arriva a 1063 righe coperte (1059 giuste, 4 non verificabili). Restano aperti, e dichiarati nel nodo: `verifica_scheda` non legge ancora né i prezzi né le armi dei manuali (la ricchezza di una scheda PF1e e il danno delle armi non sono verificati); 4 armi hanno un nome senza traduzione nel lessico; RI/RD, velocità, linguaggi e modificatore di livello delle razze PF1e non hanno ancora un file come nel 3.5. Il lotto 10 non è chiuso.

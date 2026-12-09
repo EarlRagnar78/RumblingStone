@@ -56,10 +56,13 @@ class TestDati(unittest.TestCase):
             nomi = [v["nome"].replace("N", str(n)) for n in range(1, 7)] if "N" in v["nome"] else [v["nome"]]
             self.assertTrue(any(n in self.d["prezzi"] for n in nomi), v["nome"])
 
-    def test_pf1e_ha_la_14_9_ma_non_i_prezzi(self):
-        pf = S.dati("pf1e", "creature.costruzione")["oggetti"]
-        self.assertEqual(set(pf), {"png"})
-        self.assertNotIn("per_livello", pf["png"])
+    def test_pf1e_ha_la_14_9_e_i_prezzi_a_parte(self):
+        """`oggetti.png` (Tabella 14-9) resta intero: i prezzi del PRD (R-177) stanno sotto `prezzi_prd`,
+        perché la fusione dei file è per chiave di primo livello e `oggetti` verrebbe sovrascritto."""
+        c = S.dati("pf1e", "creature.costruzione")
+        self.assertEqual(set(c["oggetti"]), {"png"})
+        self.assertNotIn("per_livello", c["oggetti"]["png"])
+        self.assertIn("prezzi", c["prezzi_prd"])
 
 
 class TestDadiVitaDichiarati(unittest.TestCase):

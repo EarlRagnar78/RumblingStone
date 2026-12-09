@@ -1,0 +1,3310 @@
+# sistemi/pf1e/dati/prezzi.toml — i prezzi degli oggetti PF1e di tutti i libri del PRD (R-177)
+#
+# GENERATO da plans/esperimenti/regole-pf1e-aonprd-2026-12-09/estrai_prezzi_pf1e.py
+# dalla tabella `item_details` di ogni book-*.db di PSRD-Data@76ea4784 (PRD PF1e, OGL 1.0a;
+# lo stesso testo di aonprd.com). Non si corregge a mano. Prezzi in mo; solo nome e numero.
+# 2544 voci con prezzo, 25 nomi con prezzi diversi fra libri
+# (vince il primo libro di LIBRI), 514 nomi senza prezzo certo ([prezzi_prd.senza_prezzo]).
+
+[prezzi_prd.prezzi]
+# nome inglese minuscolo → mo e libro (sigla di book-<sigla>.db). «nome +N» = prezzo del bonus N.
+# `lotto = [prezzo, quantità]`: mo è il prezzo del pezzo; `unita`: mo è il prezzo per quell'unità;
+# `coppia`: mo è il prezzo della coppia.
+"abacus" = { mo = 2, libro = "apg" }
+"abjurant salt" = { mo = 600, libro = "ue" }
+"abrakarn viper" = { mo = 150000, libro = "mc" }
+"absorbing shield" = { mo = 50170, libro = "cr" }
+"acid" = { mo = 10, libro = "cr", unita = "flask" }
+"acrobat slippers" = { mo = 3000, libro = "ue" }
+"adamantine" = { mo = 850, libro = "ue" }
+"adamantine battleaxe" = { mo = 3010, libro = "cr" }
+"adamantine breastplate" = { mo = 10200, libro = "cr" }
+"adamantine dagger" = { mo = 3002, libro = "cr" }
+"adamantine golem" = { mo = 600000, libro = "b2" }
+"adamatine breastplate" = { mo = 10200, libro = "ue" }
+"admixture vial" = { mo = 5000, libro = "ue" }
+"aegis of recovery" = { mo = 1500, libro = "ue" }
+"agile alpenstock" = { mo = 2000, libro = "ue" }
+"agile breastplate" = { mo = 400, libro = "apg" }
+"agile half-plate" = { mo = 850, libro = "apg" }
+"air bladder" = { mo = 0.1, libro = "ue" }
+"aklys" = { mo = 5, libro = "uc" }
+"alchemical blood" = { mo = 40, libro = "mc" }
+"alchemical cement" = { mo = 5, libro = "ue" }
+"alchemical glue" = { mo = 20, libro = "ue" }
+"alchemical glue accelerant" = { mo = 25, libro = "ue" }
+"alchemical golem" = { mo = 33000, libro = "b2" }
+"alchemical grease" = { mo = 5, libro = "apg" }
+"alchemical preserves" = { mo = 50, libro = "arg" }
+"alchemical silver" = { mo = 850, libro = "ue" }
+"alchemical sling bullet" = { mo = 5, libro = "mc" }
+"alchemical solvent" = { mo = 20, libro = "apg", unita = "vial" }
+"alchemist's bullet" = { mo = 330, libro = "ue" }
+"alchemist's fire" = { mo = 20, libro = "cr", unita = "flask" }
+"alchemist's kindness" = { mo = 1, libro = "apg" }
+"alchemist's kit" = { mo = 25, libro = "apg" }
+"alchemist's lab" = { mo = 200, libro = "cr" }
+"alchemist's lab, portable" = { mo = 75, libro = "apg" }
+"alchemy crafting kit" = { mo = 25, libro = "ue" }
+"alkali flask" = { mo = 15, libro = "apg" }
+"all tools vest" = { mo = 1800, libro = "apg" }
+"alluring golden apple" = { mo = 400, libro = "ue" }
+"amazing tools of manufacture" = { mo = 12000, libro = "arg" }
+"ambrosia" = { mo = 100, libro = "arg", unita = "vial" }
+"ambush cauldron" = { mo = 28000, libro = "mc" }
+"ampoule of false blood" = { mo = 20000, libro = "ue" }
+"amulet of bullet protection +1" = { mo = 1500, libro = "uc" }
+"amulet of bullet protection +2" = { mo = 6000, libro = "uc" }
+"amulet of bullet protection +3" = { mo = 13500, libro = "uc" }
+"amulet of bullet protection +4" = { mo = 24000, libro = "uc" }
+"amulet of bullet protection +5" = { mo = 37500, libro = "uc" }
+"amulet of channeled life" = { mo = 12000, libro = "arg" }
+"amulet of elemental strife" = { mo = 4000, libro = "ue" }
+"amulet of hidden light" = { mo = 9000, libro = "arg" }
+"amulet of hidden strength" = { mo = 9000, libro = "ue" }
+"amulet of magecraft" = { mo = 20000, libro = "apg" }
+"amulet of mighty fists +1" = { mo = 4000, libro = "cr" }
+"amulet of mighty fists +2" = { mo = 16000, libro = "cr" }
+"amulet of mighty fists +3" = { mo = 36000, libro = "cr" }
+"amulet of mighty fists +4" = { mo = 64000, libro = "cr" }
+"amulet of mighty fists +5" = { mo = 100000, libro = "cr" }
+"amulet of natural armor +1" = { mo = 2000, libro = "cr" }
+"amulet of natural armor +2" = { mo = 8000, libro = "cr" }
+"amulet of natural armor +3" = { mo = 18000, libro = "cr" }
+"amulet of natural armor +4" = { mo = 32000, libro = "cr" }
+"amulet of natural armor +5" = { mo = 50000, libro = "cr" }
+"amulet of proof against detection and location" = { mo = 35000, libro = "cr" }
+"amulet of proof against petrification" = { mo = 8000, libro = "ue" }
+"amulet of spell cunning" = { mo = 10000, libro = "apg" }
+"amulet of spell mastery" = { mo = 22000, libro = "ue" }
+"amulet of the planes" = { mo = 120000, libro = "cr" }
+"amulet of uncanny defense" = { mo = 5000, libro = "acg" }
+"anaconda's coils" = { mo = 18500, libro = "ue" }
+"anatomy doll" = { mo = 1000, libro = "ue" }
+"ancestral clasp" = { mo = 10000, libro = "arg" }
+"anchoring belt" = { mo = 60000, libro = "ma" }
+"angelskin" = { mo = 35, libro = "ue" }
+"animal call" = { mo = 0.1, libro = "acg" }
+"animal glue" = { mo = 0.5, libro = "ue" }
+"animal harness" = { mo = 2, libro = "apg" }
+"animate staff" = { mo = 49800, libro = "ue" }
+"animated portrait" = { mo = 500, libro = "ue" }
+"annihilation spectacles" = { mo = 25000, libro = "apg" }
+"anointing oil" = { mo = 25, libro = "arg" }
+"antidote kit" = { mo = 100, libro = "ue" }
+"antiemetic snuff" = { mo = 50, libro = "acg" }
+"antiplague" = { mo = 50, libro = "apg", unita = "vial" }
+"antitoxin" = { mo = 50, libro = "cr", unita = "vial" }
+"anvil" = { mo = 5, libro = "apg" }
+"apparatus of the crab" = { mo = 90000, libro = "cr" }
+"apple of eternal sleep" = { mo = 2500, libro = "apg" }
+"apprentice's cheating gloves" = { mo = 2200, libro = "ue" }
+"aquatic cummerbund" = { mo = 2600, libro = "ue" }
+"arachnid goggles" = { mo = 15000, libro = "ue" }
+"arc pistol" = { mo = 10000, libro = "tech" }
+"arc rifle" = { mo = 20000, libro = "tech" }
+"arcane family workbook" = { mo = 300, libro = "arg" }
+"arcanist's kit" = { mo = 21, libro = "acg" }
+"archon's torch" = { mo = 750, libro = "ue" }
+"area map" = { mo = 50, libro = "ue" }
+"armbands of the brawler" = { mo = 500, libro = "ue" }
+"armor of insults" = { mo = 16175, libro = "apg" }
+"armor of the shadow lord" = { mo = 117160, libro = "ue" }
+"armor ointment" = { mo = 30, libro = "ue" }
+"armored coat" = { mo = 50, libro = "apg" }
+"arrow magnet" = { mo = 600, libro = "ue" }
+"arrow, blunt" = { mo = 0.1, libro = "apg", lotto = [2, 20] }
+"arrow, flight" = { mo = 0.1, libro = "apg", lotto = [2, 20] }
+"arrow, iron-tipped distance" = { mo = 0.05, libro = "uc", lotto = [1, 20] }
+"arrow, smoke" = { mo = 10, libro = "apg" }
+"arrow, whistling" = { mo = 0.1, libro = "uc", lotto = [2, 20] }
+"arrowmaster's bracers" = { mo = 13900, libro = "ue" }
+"arrows" = { mo = 0.05, libro = "cr", lotto = [1, 20] }
+"artificer's lab, portable" = { mo = 300, libro = "arg" }
+"artisan's outfit" = { mo = 1, libro = "cr" }
+"artisan's tools" = { mo = 5, libro = "cr" }
+"artisan's tools, masterwork" = { mo = 55, libro = "cr" }
+"aspect mask" = { mo = 6500, libro = "acg" }
+"assassin's dagger" = { mo = 10302, libro = "cr" }
+"assassin's dust" = { mo = 750, libro = "acg" }
+"assisting glove" = { mo = 180, libro = "apg" }
+"assisting gloves" = { mo = 180, libro = "ue" }
+"astrolabe" = { mo = 100, libro = "apg" }
+"atlatl" = { mo = 2, libro = "uc" }
+"atlatl dart" = { mo = 1, libro = "uc" }
+"atom gun" = { mo = 144000, libro = "tech" }
+"autograpnel" = { mo = 4000, libro = "tech" }
+"avalanche shield" = { mo = 19170, libro = "ue" }
+"axe beak" = { mo = 1500, libro = "ue" }
+"axe beak egg" = { mo = 1000, libro = "ue" }
+"axe musket" = { mo = 1600, libro = "ue" }
+"axe, orc double" = { mo = 60, libro = "cr" }
+"backpack" = { mo = 2, libro = "cr" }
+"backpack, masterwork" = { mo = 50, libro = "apg" }
+"badger" = { mo = 15, libro = "ue" }
+"bag of holding type i" = { mo = 2500, libro = "cr" }
+"bag of holding type ii" = { mo = 5000, libro = "cr" }
+"bag of holding type iii" = { mo = 7400, libro = "cr" }
+"bag of holding type iv" = { mo = 10000, libro = "cr" }
+"bag of shadow clouds" = { mo = 30240, libro = "arg" }
+"bag of tricks, gray" = { mo = 3400, libro = "cr" }
+"bag of tricks, rust" = { mo = 8500, libro = "cr" }
+"bag of tricks, tan" = { mo = 16000, libro = "cr" }
+"bag, bear" = { mo = 2, libro = "arg" }
+"baijiu" = { mo = 10, libro = "ue" }
+"balancing pole" = { mo = 0.8, libro = "apg" }
+"ballista" = { mo = 1200, libro = "uc" }
+"balm of impish grace" = { mo = 7500, libro = "ue" }
+"bamboo shaft arrow" = { mo = 0.1, libro = "uc", lotto = [1, 10] }
+"band of the stalwart warrior" = { mo = 14000, libro = "ue" }
+"bandages of rapid recovery" = { mo = 200, libro = "apg" }
+"banded mail" = { mo = 250, libro = "cr" }
+"banded mail of luck" = { mo = 18900, libro = "cr" }
+"bandolier" = { mo = 0.5, libro = "ue" }
+"bane baldric" = { mo = 10000, libro = "ue" }
+"banner of restful nights" = { mo = 5040, libro = "acg" }
+"banner of the rushing horde" = { mo = 60000, libro = "mc" }
+"banquet" = { mo = 10, libro = "ue" }
+"banshee ballerina firework" = { mo = 75, libro = "ue" }
+"barbarian's kit" = { mo = 9, libro = "ue" }
+"barbed troll claws" = { mo = 20, libro = "mc" }
+"barbed vest" = { mo = 10, libro = "apg" }
+"bard's kit" = { mo = 41, libro = "ue" }
+"bardiche" = { mo = 13, libro = "apg" }
+"barrel" = { mo = 2, libro = "cr" }
+"baseline" = { mo = 2250, libro = "tech" }
+"basket" = { mo = 0.4, libro = "cr" }
+"bastard sword" = { mo = 35, libro = "ue" }
+"bastard's sting" = { mo = 123035, libro = "ue" }
+"bastion of the inheritor" = { mo = 22170, libro = "ma" }
+"bat" = { mo = 5, libro = "ue" }
+"batrachian helm" = { mo = 26000, libro = "ue" }
+"battery" = { mo = 100, libro = "tech" }
+"battle aspergillum" = { mo = 5, libro = "apg" }
+"battle mask" = { mo = 50, libro = "arg" }
+"battleaxe" = { mo = 10, libro = "cr" }
+"battlement shield" = { mo = 16180, libro = "apg" }
+"bayonet" = { mo = 5, libro = "apg" }
+"bead of force" = { mo = 3000, libro = "cr" }
+"bead of newt prevention" = { mo = 1000, libro = "ue" }
+"bear trap" = { mo = 2, libro = "apg" }
+"beast-bond brand" = { mo = 1000, libro = "ue" }
+"beaststrike club" = { mo = 7300, libro = "apg" }
+"bec de corbin" = { mo = 15, libro = "apg" }
+"bedroll" = { mo = 0.1, libro = "cr" }
+"bell" = { mo = 1, libro = "cr" }
+"bell net" = { mo = 2, libro = "ue" }
+"bell of returning spirits" = { mo = 3000, libro = "acg" }
+"belligerent shield" = { mo = 36170, libro = "ue" }
+"bellows" = { mo = 1, libro = "apg" }
+"belt of dwarvenkind" = { mo = 14900, libro = "cr" }
+"belt of equilibrium" = { mo = 12000, libro = "ue" }
+"belt of fallen heroes" = { mo = 21000, libro = "ue" }
+"belt of foraging" = { mo = 6000, libro = "ue" }
+"belt of giant strength +2" = { mo = 4000, libro = "cr" }
+"belt of giant strength +4" = { mo = 16000, libro = "cr" }
+"belt of giant strength +6" = { mo = 36000, libro = "cr" }
+"belt of incredible dexterity +2" = { mo = 4000, libro = "cr" }
+"belt of incredible dexterity +4" = { mo = 16000, libro = "cr" }
+"belt of incredible dexterity +6" = { mo = 36000, libro = "cr" }
+"belt of mighty constitution +2" = { mo = 4000, libro = "cr" }
+"belt of mighty constitution +4" = { mo = 16000, libro = "cr" }
+"belt of mighty constitution +6" = { mo = 36000, libro = "cr" }
+"belt of mighty hurling, greater" = { mo = 42000, libro = "ue" }
+"belt of mighty hurling, lesser" = { mo = 14000, libro = "ue" }
+"belt of physical might +2" = { mo = 10000, libro = "cr" }
+"belt of physical might +4" = { mo = 40000, libro = "cr" }
+"belt of physical might +6" = { mo = 90000, libro = "cr" }
+"belt of physical perfection +2" = { mo = 16000, libro = "cr" }
+"belt of physical perfection +4" = { mo = 64000, libro = "cr" }
+"belt of physical perfection +6" = { mo = 144000, libro = "cr" }
+"belt of stoneskin" = { mo = 60000, libro = "ue" }
+"belt of superior maneuvers" = { mo = 12650, libro = "acg" }
+"belt of teeth" = { mo = 4000, libro = "ue" }
+"belt of the weasel" = { mo = 10000, libro = "ue" }
+"belt of thunderous charging" = { mo = 10000, libro = "ue" }
+"belt of tumbling" = { mo = 800, libro = "ue" }
+"belt pouch" = { mo = 1, libro = "cr" }
+"beneficial bandolier" = { mo = 1000, libro = "ue" }
+"bill" = { mo = 11, libro = "apg" }
+"billiards gear" = { mo = 0.5, libro = "ue" }
+"billow cape" = { mo = 100, libro = "arg" }
+"biofilter" = { mo = 16000, libro = "tech" }
+"bit and bridle" = { mo = 2, libro = "cr" }
+"black feather fan" = { mo = 10000, libro = "arg" }
+"black fester" = { mo = 30, libro = "arg", unita = "vial" }
+"black jade raven (figurine of wondrous power)" = { mo = 9100, libro = "arg" }
+"black soul shard" = { mo = 12000, libro = "ue" }
+"blackfire clay" = { mo = 20, libro = "ue" }
+"blade of binding" = { mo = 12350, libro = "apg" }
+"blade of the rising sun" = { mo = 51850, libro = "ue" }
+"blade of the sword-saint" = { mo = 75350, libro = "ue" }
+"bladed belt" = { mo = 2000, libro = "ue" }
+"bladeguard" = { mo = 40, libro = "apg" }
+"blanket" = { mo = 0.5, libro = "cr" }
+"blazing robe" = { mo = 11000, libro = "ue" }
+"blessed book" = { mo = 12500, libro = "cr" }
+"blight tonic" = { mo = 150, libro = "arg" }
+"blind helm" = { mo = 85000, libro = "ma" }
+"blind man's fold" = { mo = 12000, libro = "ue" }
+"blinkback belt" = { mo = 5000, libro = "ue" }
+"block and tackle" = { mo = 5, libro = "cr" }
+"blood crystal" = { mo = 850, libro = "ue" }
+"blood reservoir of physical prowess" = { mo = 2000, libro = "ue" }
+"blood-clotter salve" = { mo = 30, libro = "acg" }
+"bloodblock" = { mo = 25, libro = "apg" }
+"bloodfeast shield" = { mo = 18770, libro = "mc" }
+"bloodletting kukri" = { mo = 6308, libro = "ue" }
+"bloodletting thimble" = { mo = 2000, libro = "mc" }
+"bloodrager's kit" = { mo = 9, libro = "acg" }
+"bloodstained gloves" = { mo = 8000, libro = "acg" }
+"bloodthirst dagger" = { mo = 60802, libro = "ue" }
+"bloodvine rope" = { mo = 200, libro = "acg" }
+"blouse of the boastful bastard" = { mo = 8000, libro = "acg" }
+"blowgun" = { mo = 2, libro = "cr" }
+"blowgun darts" = { mo = 0.05, libro = "cr", lotto = [0.5, 10] }
+"blue book" = { mo = 5, libro = "ue" }
+"blunderbuss" = { mo = 2000, libro = "uc" }
+"blunt arrows" = { mo = 0.1, libro = "ue", lotto = [2, 20] }
+"bo staff" = { mo = 1, libro = "uc" }
+"boar spear" = { mo = 5, libro = "apg" }
+"boat, folding" = { mo = 7200, libro = "cr" }
+"bolas" = { mo = 5, libro = "cr" }
+"bolas bolts" = { mo = 20, libro = "mc" }
+"bolts" = { mo = 0.2, libro = "cr", lotto = [1, 5] }
+"bomb launcher" = { mo = 10, libro = "arg" }
+"bombard" = { mo = 16000, libro = "uc" }
+"bombchucker" = { mo = 12, libro = "mc" }
+"bone" = { mo = 850, libro = "ue" }
+"bone golem" = { mo = 41000, libro = "b3" }
+"bone razor" = { mo = 5000, libro = "ue" }
+"bonebreaker gauntlets" = { mo = 6000, libro = "ue" }
+"boneless leather" = { mo = 12160, libro = "apg" }
+"book lariat" = { mo = 0.3, libro = "acg" }
+"book of banishing" = { mo = 50000, libro = "ma" }
+"book of letters" = { mo = 50, libro = "ue" }
+"book of perfect jokes" = { mo = 27000, libro = "ma" }
+"book of puzzles" = { mo = 50, libro = "acg" }
+"book of the loremaster" = { mo = 15000, libro = "apg" }
+"book of war prayers" = { mo = 50, libro = "acg" }
+"bookmark of deception" = { mo = 1500, libro = "ue" }
+"bookplate of recall" = { mo = 1000, libro = "ue" }
+"boomerang" = { mo = 3, libro = "apg" }
+"boots of earth and wind" = { mo = 20000, libro = "ma" }
+"boots of elvenkind" = { mo = 2500, libro = "cr" }
+"boots of escape" = { mo = 8000, libro = "ue" }
+"boots of friendly terrain" = { mo = 2400, libro = "apg" }
+"boots of gusto" = { mo = 2000, libro = "acg" }
+"boots of levitation" = { mo = 7500, libro = "cr" }
+"boots of speed" = { mo = 12000, libro = "cr" }
+"boots of striding and springing" = { mo = 5500, libro = "cr" }
+"boots of swift fury" = { mo = 7500, libro = "acg" }
+"boots of teleportation" = { mo = 49000, libro = "cr" }
+"boots of the battle herald" = { mo = 30000, libro = "acg" }
+"boots of the cat" = { mo = 1000, libro = "ue" }
+"boots of the enduring march" = { mo = 1500, libro = "ue" }
+"boots of the mastodon" = { mo = 10500, libro = "ue" }
+"boots of the mire" = { mo = 3500, libro = "ue" }
+"boots of the winterlands" = { mo = 2500, libro = "cr" }
+"boots of vaulting" = { mo = 3500, libro = "acg" }
+"boots, winged" = { mo = 16000, libro = "cr" }
+"bottle" = { mo = 2, libro = "cr" }
+"bottle of air" = { mo = 7250, libro = "cr" }
+"bottle of messages" = { mo = 300, libro = "apg" }
+"bottle of shadows" = { mo = 7000, libro = "ue" }
+"bottled lightning" = { mo = 40, libro = "ue" }
+"bottled misfortune" = { mo = 500, libro = "ue" }
+"bottled scream" = { mo = 900, libro = "acg" }
+"bottled yeti fur" = { mo = 800, libro = "ue" }
+"boulderhead mace" = { mo = 6812, libro = "apg" }
+"boundary chalk" = { mo = 10000, libro = "ue" }
+"bountiful bottle" = { mo = 4000, libro = "ma" }
+"bow of erastil" = { mo = 38000, libro = "ma" }
+"bowl of conjuring water elementals" = { mo = 90000, libro = "ue" }
+"bracelet of bargaining" = { mo = 14500, libro = "ue" }
+"bracelet of friends" = { mo = 19000, libro = "cr" }
+"bracelet of mercy" = { mo = 15000, libro = "apg" }
+"bracelet of second chances" = { mo = 15750, libro = "ue" }
+"bracers of archery, greater" = { mo = 25000, libro = "cr" }
+"bracers of archery, lesser" = { mo = 5000, libro = "cr" }
+"bracers of armor +1" = { mo = 1000, libro = "cr" }
+"bracers of armor +2" = { mo = 4000, libro = "cr" }
+"bracers of armor +3" = { mo = 9000, libro = "cr" }
+"bracers of armor +4" = { mo = 16000, libro = "cr" }
+"bracers of armor +5" = { mo = 25000, libro = "cr" }
+"bracers of armor +6" = { mo = 36000, libro = "cr" }
+"bracers of armor +7" = { mo = 49000, libro = "cr" }
+"bracers of armor +8" = { mo = 64000, libro = "cr" }
+"bracers of falcon's aim" = { mo = 4000, libro = "ue" }
+"bracers of might" = { mo = 10000, libro = "ma" }
+"bracers of steadiness" = { mo = 2000, libro = "ue" }
+"bracers of sworn vengeance" = { mo = 25000, libro = "ue" }
+"bracers of the avenging knight" = { mo = 11500, libro = "ue" }
+"bracers of the glib entertainer" = { mo = 7900, libro = "ue" }
+"bracers of the merciful knight" = { mo = 15600, libro = "ue" }
+"bracers of the shield mates" = { mo = 40000, libro = "ma" }
+"braille bracelet" = { mo = 25, libro = "acg" }
+"brass golem" = { mo = 180000, libro = "b3" }
+"brass knuckles" = { mo = 1, libro = "apg" }
+"brass spider" = { mo = 2500, libro = "acg" }
+"brawler's kit" = { mo = 9, libro = "acg" }
+"brazier of conjuring fire elementals" = { mo = 90000, libro = "ue" }
+"bread" = { mo = 0.02, libro = "ue" }
+"breakaway chains" = { mo = 65, libro = "ue" }
+"breastplate" = { mo = 200, libro = "cr" }
+"breastplate of command" = { mo = 25400, libro = "cr" }
+"breastplate of vanishing" = { mo = 15200, libro = "ue" }
+"brewed reek" = { mo = 40, libro = "arg" }
+"broadsword, nine-ring" = { mo = 15, libro = "uc" }
+"bronze" = { mo = 850, libro = "ue" }
+"brooch of amber sparks" = { mo = 16800, libro = "ue" }
+"brooch of blending" = { mo = 2000, libro = "arg" }
+"brooch of shielding" = { mo = 1500, libro = "cr" }
+"broom of flying" = { mo = 17000, libro = "cr" }
+"brutal axe" = { mo = 21320, libro = "ma" }
+"bubble vault" = { mo = 1500, libro = "arg" }
+"buccaneer's breastplate" = { mo = 23850, libro = "apg" }
+"bucket" = { mo = 0.5, libro = "cr" }
+"buckler" = { mo = 5, libro = "cr" }
+"buckler gun" = { mo = 750, libro = "uc" }
+"buffering cap" = { mo = 2000, libro = "ue" }
+"bufo" = { mo = 1, libro = "ue" }
+"bullet, adamantine" = { mo = 61, libro = "uc" }
+"bullet, silver" = { mo = 25, libro = "uc" }
+"bullets, sling" = { mo = 0.01, libro = "cr", lotto = [0.1, 10] }
+"bullseye lantern" = { mo = 12, libro = "ue" }
+"buoy, common" = { mo = 0.5, libro = "apg" }
+"buoy, superior" = { mo = 10, libro = "apg" }
+"buoyant balloon" = { mo = 10, libro = "ue" }
+"burglar boots, major" = { mo = 46000, libro = "ue" }
+"burglar boots, minor" = { mo = 4000, libro = "ue" }
+"burglar's bracers" = { mo = 1050, libro = "ue" }
+"burglar's buckler" = { mo = 4655, libro = "ue" }
+"burst jar" = { mo = 35, libro = "ue" }
+"butterfly net" = { mo = 5, libro = "apg" }
+"butterfly sword" = { mo = 20, libro = "uc" }
+"cackling hag's blouse" = { mo = 6000, libro = "ue" }
+"caltrop boots" = { mo = 10000, libro = "ue" }
+"caltrops" = { mo = 1, libro = "cr" }
+"calumet" = { mo = 20, libro = "acg" }
+"camel" = { mo = 150, libro = "ue" }
+"camera" = { mo = 3000, libro = "tech" }
+"camouflage lichen" = { mo = 100, libro = "arg" }
+"camouflage netting" = { mo = 20, libro = "ue" }
+"campfire bead" = { mo = 720, libro = "apg" }
+"campsite kit" = { mo = 12, libro = "ue" }
+"candle" = { mo = 0.01, libro = "cr" }
+"candle lamp" = { mo = 5, libro = "ue" }
+"candle of clean air" = { mo = 7500, libro = "ue" }
+"candle of invocation" = { mo = 8400, libro = "cr" }
+"candle of truth" = { mo = 2500, libro = "cr" }
+"candlerod" = { mo = 1, libro = "ue" }
+"candlestick" = { mo = 0.01, libro = "ue" }
+"cannon" = { mo = 6000, libro = "uc" }
+"cannon golem" = { mo = 200000, libro = "b3" }
+"canopic jar" = { mo = 24000, libro = "ma" }
+"canteen" = { mo = 2, libro = "ue" }
+"canvas" = { mo = 0.1, libro = "cr", unita = "sq. yd." }
+"cap of enervation" = { mo = 3500, libro = "mc" }
+"cap of human guise" = { mo = 800, libro = "ue" }
+"cap of light" = { mo = 900, libro = "ue" }
+"cap of the free thinker" = { mo = 12000, libro = "ue" }
+"cape of bravado" = { mo = 7000, libro = "ue" }
+"cape of daring deeds" = { mo = 9000, libro = "acg" }
+"cape of effulgent escape" = { mo = 14000, libro = "ue" }
+"cape of feinting" = { mo = 14000, libro = "acg" }
+"cape of the mountebank" = { mo = 10800, libro = "cr" }
+"carcanet of detention" = { mo = 7200, libro = "ue" }
+"cardioamp" = { mo = 4550, libro = "tech" }
+"carpet of flying, 10 ft. by 10 ft." = { mo = 60000, libro = "cr" }
+"carpet of flying, 5 ft. by 10 ft." = { mo = 35000, libro = "cr" }
+"carpet of flying, 5 ft. by 5 ft." = { mo = 20000, libro = "cr" }
+"carriage" = { mo = 100, libro = "cr" }
+"carrion golem" = { mo = 10500, libro = "b2" }
+"cart" = { mo = 15, libro = "cr" }
+"caryatid column" = { mo = 12000, libro = "b3" }
+"cassock of the clergy" = { mo = 4600, libro = "ue" }
+"caster's shield" = { mo = 3153, libro = "ue" }
+"caster's shield, greater" = { mo = 10153, libro = "ue" }
+"casting plaster" = { mo = 0.5, libro = "apg" }
+"cat" = { mo = 0.03, libro = "ue" }
+"cat's eye crown" = { mo = 18000, libro = "ue" }
+"cat, hunting" = { mo = 100, libro = "ue" }
+"catapult" = { mo = 1000, libro = "uc" }
+"catching cape" = { mo = 200, libro = "apg" }
+"catskin leather" = { mo = 18910, libro = "ue" }
+"cattle" = { mo = 50, libro = "ue" }
+"cauim" = { mo = 1, libro = "ue" }
+"cauldron" = { mo = 1, libro = "apg" }
+"cauldron of brewing" = { mo = 3000, libro = "apg" }
+"cauldron of flying" = { mo = 40000, libro = "apg" }
+"cauldron of plenty" = { mo = 15000, libro = "apg" }
+"cauldron of resurrection" = { mo = 33000, libro = "apg" }
+"cauldron of seeing" = { mo = 42000, libro = "apg" }
+"cauldron of the dead" = { mo = 30000, libro = "apg" }
+"cautionary creance" = { mo = 4000, libro = "ue" }
+"cavalier's kit" = { mo = 23, libro = "ue" }
+"cave dweller's greataxe" = { mo = 8305, libro = "mc" }
+"cave whistle" = { mo = 20, libro = "arg" }
+"caver's bolt" = { mo = 6000, libro = "mc" }
+"caviar" = { mo = 50, libro = "ue" }
+"cayden's cup" = { mo = 16500, libro = "ma" }
+"celestial armor" = { mo = 22400, libro = "cr" }
+"celestial censer" = { mo = 50, libro = "arg" }
+"celestial lamp" = { mo = 300, libro = "arg" }
+"celestial shield" = { mo = 13170, libro = "ue" }
+"censer of conjuring air elementals" = { mo = 90000, libro = "ue" }
+"censer of sanctuary" = { mo = 18000, libro = "ma" }
+"centipede, house" = { mo = 0.01, libro = "ue" }
+"cephalophore" = { mo = 33500, libro = "b4" }
+"cestus" = { mo = 5, libro = "apg" }
+"chain" = { mo = 30, libro = "cr", unita = "10 ft." }
+"chain belt" = { mo = 15, libro = "arg" }
+"chain shirt" = { mo = 100, libro = "cr" }
+"chain spear" = { mo = 15, libro = "apg" }
+"chain, spiked" = { mo = 25, libro = "cr" }
+"chainmail" = { mo = 150, libro = "cr" }
+"chainsaw" = { mo = 2700, libro = "tech" }
+"chakram" = { mo = 1, libro = "apg" }
+"chalice of poison weeping" = { mo = 8000, libro = "ue" }
+"chalk" = { mo = 0.01, libro = "cr" }
+"chalkboard" = { mo = 1, libro = "apg" }
+"challenger's gloves" = { mo = 2200, libro = "ue" }
+"chameleon suit" = { mo = 15000, libro = "tech" }
+"chaos emerald" = { mo = 25000, libro = "ue" }
+"chaos hammer" = { mo = 38312, libro = "ma" }
+"chaotic staff" = { mo = 29600, libro = "ue" }
+"charlatan's cape" = { mo = 45000, libro = "ue" }
+"charm bracelet" = { mo = 8000, libro = "ue" }
+"cheat sheath" = { mo = 100, libro = "acg" }
+"cheese" = { mo = 0.1, libro = "ue" }
+"chemalyzer" = { mo = 2500, libro = "tech" }
+"chest" = { mo = 2, libro = "cr" }
+"chicken" = { mo = 1, libro = "ue" }
+"chill cream" = { mo = 15, libro = "ue" }
+"chime of disillusionment" = { mo = 35000, libro = "ma" }
+"chime of interruption" = { mo = 16800, libro = "cr" }
+"chime of opening" = { mo = 3000, libro = "cr" }
+"chime of resounding silence" = { mo = 10000, libro = "ue" }
+"chirurgeon's kit" = { mo = 400, libro = "ue" }
+"chocolate" = { mo = 5, libro = "ue" }
+"chronicler's kit" = { mo = 40, libro = "ue" }
+"cipher rings" = { mo = 10, libro = "acg" }
+"circlet of mindsight" = { mo = 22000, libro = "ue" }
+"circlet of persuasion" = { mo = 4500, libro = "cr" }
+"clamor box" = { mo = 2000, libro = "apg" }
+"claw blades" = { mo = 305, libro = "arg" }
+"clawhand shield" = { mo = 8158, libro = "acg" }
+"claws of the ice bear" = { mo = 1300, libro = "ue" }
+"clay" = { mo = 0.1, libro = "ue" }
+"clay golem" = { mo = 41500, libro = "b1" }
+"cleats" = { mo = 5, libro = "ue" }
+"cleric's kit" = { mo = 16, libro = "ue" }
+"cleric's vestments" = { mo = 5, libro = "cr" }
+"climber's kit" = { mo = 80, libro = "cr" }
+"cloak of arachnida" = { mo = 14000, libro = "cr" }
+"cloak of disarming" = { mo = 35000, libro = "acg" }
+"cloak of displacement, major" = { mo = 50000, libro = "cr" }
+"cloak of displacement, minor" = { mo = 24000, libro = "cr" }
+"cloak of elvenkind" = { mo = 2500, libro = "cr" }
+"cloak of etherealness" = { mo = 55000, libro = "cr" }
+"cloak of fangs" = { mo = 2800, libro = "ue" }
+"cloak of fiery vanishing" = { mo = 2600, libro = "ue" }
+"cloak of human guise" = { mo = 900, libro = "ue" }
+"cloak of resistance +1" = { mo = 1000, libro = "cr" }
+"cloak of resistance +2" = { mo = 4000, libro = "cr" }
+"cloak of resistance +3" = { mo = 9000, libro = "cr" }
+"cloak of resistance +4" = { mo = 16000, libro = "cr" }
+"cloak of resistance +5" = { mo = 25000, libro = "cr" }
+"cloak of the bat" = { mo = 26000, libro = "cr" }
+"cloak of the diplomat" = { mo = 20000, libro = "ue" }
+"cloak of the duskwalker" = { mo = 10000, libro = "ue" }
+"cloak of the hedge wizard" = { mo = 2500, libro = "ue" }
+"cloak of the hunt" = { mo = 12000, libro = "ma" }
+"cloak of the manta ray" = { mo = 7200, libro = "cr" }
+"cloak of the scuttling rat" = { mo = 6000, libro = "ue" }
+"cloak of the sneaky scoundrel" = { mo = 6400, libro = "acg" }
+"cloak of the troll king" = { mo = 9000, libro = "mc" }
+"clockwork dragon" = { mo = 300000, libro = "b4" }
+"clockwork golem" = { mo = 120000, libro = "b2" }
+"clockwork goliath" = { mo = 300000, libro = "b3" }
+"clockwork leviathan" = { mo = 130000, libro = "b3" }
+"clockwork mage" = { mo = 84000, libro = "b4" }
+"clockwork soldier" = { mo = 37000, libro = "b3" }
+"clockwork spy" = { mo = 1250, libro = "b3" }
+"clonepod" = { mo = 60000, libro = "tech" }
+"coat pistol" = { mo = 750, libro = "ue" }
+"cocoon cloak" = { mo = 10000, libro = "ue" }
+"coffee" = { mo = 0.01, libro = "ue" }
+"coffee pot" = { mo = 3, libro = "ue" }
+"coin of the untrodden road" = { mo = 6000, libro = "ue" }
+"cold iron" = { mo = 850, libro = "ue" }
+"cold iron longsword, masterwork" = { mo = 330, libro = "cr" }
+"cold iron masterwork longsword" = { mo = 330, libro = "ue" }
+"cold-weather outfit" = { mo = 8, libro = "cr" }
+"collapsible bathtub" = { mo = 15, libro = "ue" }
+"collapsible plank" = { mo = 0.4, libro = "ue" }
+"collapsible tower" = { mo = 8170, libro = "ue" }
+"collapsible trampoline" = { mo = 50, libro = "acg" }
+"collar of the true companion" = { mo = 10000, libro = "ue" }
+"comfort's cloak" = { mo = 15600, libro = "ue" }
+"commset" = { mo = 6000, libro = "tech" }
+"compass" = { mo = 10, libro = "apg" }
+"composite longbow" = { mo = 100, libro = "ue" }
+"composite shortbow" = { mo = 75, libro = "ue" }
+"concealing pocket" = { mo = 1000, libro = "ue" }
+"conduit rod" = { mo = 12000, libro = "ue" }
+"construct channel brick" = { mo = 10000, libro = "apg" }
+"cooking kit" = { mo = 3, libro = "ue" }
+"copy of a key" = { mo = 1, libro = "ue" }
+"cord of stubborn resolve" = { mo = 15000, libro = "ue" }
+"cork vest" = { mo = 25, libro = "acg" }
+"cornucopia of plenty" = { mo = 35000, libro = "ma" }
+"corset of dire witchcraft" = { mo = 22000, libro = "ue" }
+"corset of the vishkanya" = { mo = 3000, libro = "ue" }
+"corvus" = { mo = 100, libro = "uc" }
+"cot" = { mo = 1, libro = "ue" }
+"courtesan's kit" = { mo = 10, libro = "acg" }
+"courtier's outfit" = { mo = 30, libro = "cr" }
+"cowardly crouching cloak" = { mo = 1800, libro = "apg" }
+"crab" = { mo = 20, libro = "ue" }
+"cranial bomb" = { mo = 4500, libro = "tech" }
+"crashing boots" = { mo = 8800, libro = "mc" }
+"croquet set" = { mo = 0.5, libro = "ue" }
+"crossbow bolts" = { mo = 0.1, libro = "ue", lotto = [1, 10] }
+"crossbow, hand" = { mo = 100, libro = "cr" }
+"crossbow, heavy" = { mo = 50, libro = "cr" }
+"crossbow, light" = { mo = 35, libro = "cr" }
+"crossbow, repeating heavy" = { mo = 400, libro = "cr" }
+"crossbow, repeating light" = { mo = 250, libro = "cr" }
+"crowbar" = { mo = 2, libro = "cr" }
+"crown of blasting, major" = { mo = 23760, libro = "cr" }
+"crown of blasting, minor" = { mo = 6480, libro = "cr" }
+"crown of conquest" = { mo = 24600, libro = "ue" }
+"crown of heaven" = { mo = 150000, libro = "ue" }
+"crown of swords" = { mo = 6000, libro = "ue" }
+"crystal ball" = { mo = 42000, libro = "cr" }
+"crystal ball with detect thoughts" = { mo = 51000, libro = "cr" }
+"crystal ball with see invisibility" = { mo = 50000, libro = "cr" }
+"crystal ball with telepathy" = { mo = 70000, libro = "cr" }
+"crystal ball with true seeing" = { mo = 80000, libro = "cr" }
+"crystal of healing hands" = { mo = 12000, libro = "apg" }
+"cube of force" = { mo = 62000, libro = "cr" }
+"cube of frost resistance" = { mo = 27000, libro = "cr" }
+"cubic gate" = { mo = 164000, libro = "cr" }
+"culverin" = { mo = 4000, libro = "uc" }
+"cups of rapport" = { mo = 8000, libro = "acg" }
+"cureall" = { mo = 1400, libro = "tech" }
+"curve blade, elven" = { mo = 80, libro = "cr" }
+"cutthroat's apprentice" = { mo = 33910, libro = "ue" }
+"cyberart" = { mo = 100, libro = "tech" }
+"cybernetic arm" = { mo = 4750, libro = "tech" }
+"cybernetic ears" = { mo = 4000, libro = "tech" }
+"cybernetic eyes" = { mo = 4000, libro = "tech" }
+"cybernetic legs" = { mo = 8500, libro = "tech" }
+"cylex" = { mo = 3600, libro = "tech" }
+"cypher books" = { mo = 150, libro = "ue" }
+"dagger" = { mo = 2, libro = "cr" }
+"dagger of a thousand bites" = { mo = 24502, libro = "ma" }
+"dagger of doubling" = { mo = 10302, libro = "ue" }
+"dagger of venom" = { mo = 8302, libro = "cr" }
+"dagger pistol" = { mo = 740, libro = "ue" }
+"dagger, punching" = { mo = 2, libro = "cr" }
+"dan bong" = { mo = 0.1, libro = "uc" }
+"daredevil boots" = { mo = 1400, libro = "ue" }
+"daredevil softpaws" = { mo = 1400, libro = "arg" }
+"darklands goggles" = { mo = 20000, libro = "ue" }
+"darkleaf cloth" = { mo = 35, libro = "ue" }
+"darklight lantern" = { mo = 20, libro = "arg" }
+"darksire amulet" = { mo = 9000, libro = "arg" }
+"darkskull" = { mo = 60000, libro = "cr" }
+"darkwood" = { mo = 850, libro = "ue" }
+"darkwood buckler" = { mo = 203, libro = "cr" }
+"darkwood shield" = { mo = 257, libro = "cr" }
+"dart" = { mo = 0.5, libro = "cr" }
+"dart gun" = { mo = 3000, libro = "tech" }
+"dartboard set" = { mo = 0.5, libro = "ue" }
+"daystar half-plate" = { mo = 81250, libro = "apg" }
+"dead man's headband" = { mo = 3600, libro = "ue" }
+"deadshot vest" = { mo = 6000, libro = "ue" }
+"death ray" = { mo = 140000, libro = "tech" }
+"death warden's bandolier" = { mo = 15000, libro = "ma" }
+"deathwatch eyes" = { mo = 2000, libro = "ue" }
+"decanter of endless water" = { mo = 9000, libro = "cr" }
+"deck of illusions" = { mo = 8100, libro = "cr" }
+"decoy ring" = { mo = 12000, libro = "ue" }
+"deep diving suit" = { mo = 26000, libro = "tech" }
+"defoliant" = { mo = 30, libro = "ue" }
+"defoliant polish" = { mo = 800, libro = "apg" }
+"deliquescent gloves" = { mo = 8000, libro = "ue" }
+"demon armor" = { mo = 52260, libro = "cr" }
+"demonsorrow curve blade" = { mo = 90469, libro = "ue" }
+"demonspike pauldrons" = { mo = 14350, libro = "ue" }
+"detonator" = { mo = 500, libro = "tech" }
+"dice" = { mo = 0.1, libro = "ue" }
+"dilettante's outfit" = { mo = 20, libro = "arg" }
+"dimensional shackles" = { mo = 28000, libro = "cr" }
+"dire collar" = { mo = 1000, libro = "acg" }
+"dire collar, greater" = { mo = 14000, libro = "acg" }
+"dire flail" = { mo = 90, libro = "ue" }
+"disarming blade" = { mo = 17820, libro = "ue" }
+"disguise kit" = { mo = 50, libro = "cr" }
+"diving suit" = { mo = 10, libro = "ue" }
+"do-maru" = { mo = 200, libro = "uc" }
+"doctor" = { mo = 1, libro = "ue" }
+"dog sled" = { mo = 20, libro = "apg" }
+"dog, guard" = { mo = 25, libro = "cr" }
+"dog, riding" = { mo = 150, libro = "cr" }
+"dogslicer" = { mo = 8, libro = "ue" }
+"dolorous rod" = { mo = 120000, libro = "ma" }
+"donkey or mule" = { mo = 8, libro = "cr" }
+"donkey rat" = { mo = 1, libro = "ue" }
+"doomharp" = { mo = 10000, libro = "apg" }
+"double chicken saber" = { mo = 12, libro = "uc" }
+"double crossbow" = { mo = 300, libro = "apg" }
+"double hackbut" = { mo = 4000, libro = "uc" }
+"double walking stick katana" = { mo = 50, libro = "ue" }
+"double-barreled musket" = { mo = 2500, libro = "ue" }
+"double-barreled pistol" = { mo = 1750, libro = "ue" }
+"double-barreled shotgun" = { mo = 7000, libro = "ue" }
+"double-chained kama" = { mo = 8, libro = "ue" }
+"dowsing syrup" = { mo = 1000, libro = "ue" }
+"dragon pistol" = { mo = 1000, libro = "ue" }
+"dragon staff" = { mo = 81000, libro = "ue" }
+"dragon's doom" = { mo = 40310, libro = "ue" }
+"dragonbone divination sticks" = { mo = 6400, libro = "ue" }
+"dragonbreath bow" = { mo = 50375, libro = "ma" }
+"dragoncatch guisarme" = { mo = 13308, libro = "ue" }
+"dragonfoe amulet" = { mo = 20000, libro = "ue" }
+"dragonhide" = { mo = 850, libro = "ue" }
+"dragonhide plate" = { mo = 3300, libro = "cr" }
+"dragonslayer's kit" = { mo = 485, libro = "ue" }
+"dragonslayer's shield" = { mo = 7170, libro = "ue" }
+"drill" = { mo = 0.5, libro = "apg" }
+"drinking horn of bottomless valor" = { mo = 24000, libro = "ue" }
+"drinking horn of the panacea" = { mo = 12000, libro = "acg" }
+"druid's kit" = { mo = 14, libro = "ue" }
+"druid's vestment" = { mo = 3750, libro = "ue" }
+"drum of advance and retreat" = { mo = 10000, libro = "ue" }
+"drums of haste" = { mo = 45000, libro = "ue" }
+"drums of panic" = { mo = 30000, libro = "cr" }
+"dry load powder horn" = { mo = 2000, libro = "uc" }
+"dryad sandals" = { mo = 24000, libro = "ue" }
+"duck" = { mo = 2, libro = "ue" }
+"duelist's comate" = { mo = 35320, libro = "acg" }
+"duelist's vambraces" = { mo = 8000, libro = "ue" }
+"dust bolt" = { mo = 1730, libro = "ue" }
+"dust knuckles" = { mo = 25, libro = "acg" }
+"dust of acid consumption" = { mo = 1600, libro = "ue" }
+"dust of appearance" = { mo = 1800, libro = "cr" }
+"dust of darkness" = { mo = 600, libro = "ue" }
+"dust of disappearance" = { mo = 3500, libro = "cr" }
+"dust of dryness" = { mo = 850, libro = "cr" }
+"dust of emulation" = { mo = 800, libro = "apg" }
+"dust of illusion" = { mo = 1200, libro = "cr" }
+"dust of tracelessness" = { mo = 250, libro = "cr" }
+"dust of weighty burdens" = { mo = 3600, libro = "ue" }
+"dustburst bullet" = { mo = 196, libro = "apg" }
+"dwarfbond hammer" = { mo = 25312, libro = "ue" }
+"dwarven plate" = { mo = 16500, libro = "cr" }
+"dwarven stout" = { mo = 0.02, libro = "ue" }
+"dwarven thrower" = { mo = 60312, libro = "cr" }
+"dwarven trail rations" = { mo = 2, libro = "ue" }
+"dwarven urgrosh" = { mo = 50, libro = "ue" }
+"dwarven waraxe" = { mo = 30, libro = "ue" }
+"eagle cape" = { mo = 7000, libro = "ue" }
+"ear trumpet" = { mo = 5, libro = "ue" }
+"earplugs" = { mo = 0.03, libro = "apg" }
+"earth breaker" = { mo = 40, libro = "ue" }
+"earth root boots" = { mo = 8000, libro = "ue" }
+"earthbind rod" = { mo = 26500, libro = "ue" }
+"earthenflail" = { mo = 11315, libro = "ue" }
+"eel hide" = { mo = 35, libro = "ue" }
+"efficient quiver" = { mo = 1800, libro = "cr" }
+"efreeti bottle" = { mo = 145000, libro = "cr" }
+"eidolon anchoring harness" = { mo = 6000, libro = "ue" }
+"elemental breath" = { mo = 80, libro = "arg" }
+"elemental earth belt" = { mo = 24000, libro = "ue" }
+"elemental flux" = { mo = 20, libro = "arg", unita = "flask" }
+"elemental gem" = { mo = 2250, libro = "cr" }
+"elephant" = { mo = 1000, libro = "ue" }
+"elixir of darksight" = { mo = 1200, libro = "arg" }
+"elixir of dragon breath" = { mo = 1400, libro = "ue" }
+"elixir of fire breath" = { mo = 1100, libro = "cr" }
+"elixir of forceful exhalation" = { mo = 900, libro = "arg" }
+"elixir of hiding" = { mo = 250, libro = "cr" }
+"elixir of love" = { mo = 150, libro = "cr" }
+"elixir of luck" = { mo = 3600, libro = "apg" }
+"elixir of oppression" = { mo = 600, libro = "mc" }
+"elixir of sex shift" = { mo = 2250, libro = "acg" }
+"elixir of swimming" = { mo = 250, libro = "cr" }
+"elixir of the thundering voice" = { mo = 250, libro = "acg" }
+"elixir of truth" = { mo = 500, libro = "cr" }
+"elixir of tumbling" = { mo = 250, libro = "cr" }
+"elixir of vision" = { mo = 250, libro = "cr" }
+"elven chain" = { mo = 5150, libro = "cr" }
+"elven curve blade" = { mo = 80, libro = "ue" }
+"elven trail rations" = { mo = 2, libro = "ue" }
+"elysian bronze" = { mo = 35, libro = "ue" }
+"elysian shield" = { mo = 52620, libro = "ue" }
+"embalming fluid" = { mo = 50, libro = "ue" }
+"embalming thread" = { mo = 10000, libro = "ue" }
+"ember staff" = { mo = 13100, libro = "acg" }
+"emei piercer" = { mo = 3, libro = "uc" }
+"emergency beacon" = { mo = 900, libro = "tech" }
+"emergency raft" = { mo = 3600, libro = "tech" }
+"emergency shelter" = { mo = 18000, libro = "tech" }
+"emp pistol" = { mo = 12000, libro = "tech" }
+"emp rifle" = { mo = 24000, libro = "tech" }
+"enchanted eelskin" = { mo = 11160, libro = "ue" }
+"endless bandolier" = { mo = 1500, libro = "ue" }
+"engineer's workgloves" = { mo = 3000, libro = "ue" }
+"enmity fetish" = { mo = 40000, libro = "ue" }
+"entertainer's kit" = { mo = 0.5, libro = "ue" }
+"entertainer's outfit" = { mo = 3, libro = "cr" }
+"equestrian belt" = { mo = 3200, libro = "ue" }
+"equestrian plate" = { mo = 10650, libro = "ue" }
+"escape dust" = { mo = 300, libro = "arg" }
+"escape ladder" = { mo = 4000, libro = "ue" }
+"everburning lantern" = { mo = 3000, libro = "ma" }
+"everburning torch" = { mo = 110, libro = "cr" }
+"everflowing aspergillum" = { mo = 7805, libro = "ue" }
+"eversmoking bottle" = { mo = 5400, libro = "cr" }
+"everwake amulet" = { mo = 8000, libro = "ue" }
+"exorcist's aspergillum" = { mo = 8000, libro = "ue" }
+"explorer's outfit" = { mo = 10, libro = "cr" }
+"extractor's gloves" = { mo = 5000, libro = "mc" }
+"eye of the void" = { mo = 10000, libro = "ue" }
+"eye orb" = { mo = 80000, libro = "ma" }
+"eyes of charming" = { mo = 56000, libro = "cr", coppia = true }
+"eyes of doom" = { mo = 25000, libro = "cr" }
+"eyes of eyebite" = { mo = 30000, libro = "ue" }
+"eyes of keen sight" = { mo = 6000, libro = "ue" }
+"eyes of the dragon" = { mo = 110000, libro = "ue" }
+"eyes of the eagle" = { mo = 2500, libro = "cr" }
+"eyes of the owl" = { mo = 4000, libro = "ue" }
+"fake footprint shoes" = { mo = 5, libro = "ue" }
+"falcata" = { mo = 18, libro = "apg" }
+"falchion" = { mo = 75, libro = "cr" }
+"falcon" = { mo = 40, libro = "ue" }
+"falconry gauntlet" = { mo = 10, libro = "ue" }
+"false face" = { mo = 1600, libro = "acg" }
+"false manacles" = { mo = 65, libro = "ue" }
+"false-bottomed chest" = { mo = 52, libro = "ue" }
+"false-bottomed cup" = { mo = 1, libro = "ue" }
+"false-bottomed scabbard" = { mo = 45, libro = "ue" }
+"familiar satchel" = { mo = 25, libro = "ue" }
+"far-reaching sight" = { mo = 4000, libro = "uc" }
+"feather step slippers" = { mo = 2000, libro = "ue" }
+"feather token, anchor" = { mo = 50, libro = "cr" }
+"feather token, bird" = { mo = 300, libro = "cr" }
+"feather token, fan" = { mo = 200, libro = "cr" }
+"feather token, swan boat" = { mo = 450, libro = "cr" }
+"feather token, tree" = { mo = 400, libro = "cr" }
+"feather token, whip" = { mo = 500, libro = "cr" }
+"feed" = { mo = 0.05, libro = "cr", unita = "per day" }
+"fervor juice" = { mo = 50, libro = "mc" }
+"fetters" = { mo = 15, libro = "arg" }
+"feychild necklace" = { mo = 6000, libro = "ue" }
+"fiend's mouth cannon" = { mo = 9000, libro = "uc" }
+"fiendgore unguent" = { mo = 75, libro = "arg" }
+"fiery nimbus rod" = { mo = 22305, libro = "ue" }
+"fighter's fork" = { mo = 7315, libro = "ue" }
+"fighter's kit" = { mo = 9, libro = "ue" }
+"fighting fan" = { mo = 5, libro = "uc" }
+"figurine of wondrous power, basalt dragon" = { mo = 60000, libro = "ma" }
+"figurine of wondrous power, bronze griffon" = { mo = 10000, libro = "cr" }
+"figurine of wondrous power, ebony fly" = { mo = 10000, libro = "cr" }
+"figurine of wondrous power, golden lions" = { mo = 16500, libro = "cr" }
+"figurine of wondrous power, ivory goats" = { mo = 21000, libro = "cr" }
+"figurine of wondrous power, marble elephant" = { mo = 17000, libro = "cr" }
+"figurine of wondrous power, obsidian steed" = { mo = 28500, libro = "cr" }
+"figurine of wondrous power, onyx dog" = { mo = 15500, libro = "cr" }
+"figurine of wondrous power, serpentine owl" = { mo = 9100, libro = "cr" }
+"figurine of wondrous power, silver raven" = { mo = 3800, libro = "cr" }
+"filter hood" = { mo = 10, libro = "ue" }
+"filter mask" = { mo = 4500, libro = "tech" }
+"fire extinguisher" = { mo = 6000, libro = "tech" }
+"fire goddess's blade" = { mo = 33315, libro = "ma" }
+"fire ink" = { mo = 1, libro = "arg" }
+"fire lance" = { mo = 25, libro = "uc" }
+"fire pump" = { mo = 200, libro = "acg" }
+"fire ward gel" = { mo = 150, libro = "ue" }
+"fire-forged steel" = { mo = 35, libro = "ue" }
+"fire-resistant boots" = { mo = 20, libro = "ue" }
+"firearm bullet" = { mo = 1, libro = "ue" }
+"firedrake" = { mo = 4000, libro = "uc" }
+"firedrake pistol" = { mo = 20300, libro = "ue" }
+"firewood" = { mo = 0.01, libro = "cr", unita = "per day" }
+"firewyrm" = { mo = 6000, libro = "uc" }
+"fishhook" = { mo = 0.1, libro = "cr" }
+"fishing kit" = { mo = 0.5, libro = "ue" }
+"fishing net" = { mo = 4, libro = "cr" }
+"flail" = { mo = 8, libro = "cr" }
+"flail, dire" = { mo = 90, libro = "cr" }
+"flail, heavy" = { mo = 15, libro = "cr" }
+"flame fountain firework" = { mo = 100, libro = "ue" }
+"flame tongue" = { mo = 20715, libro = "cr" }
+"flare gun" = { mo = 300, libro = "tech" }
+"flash powder" = { mo = 50, libro = "apg" }
+"flashlight" = { mo = 30, libro = "tech" }
+"flask" = { mo = 0.03, libro = "cr" }
+"flesh colossus" = { mo = 120000, libro = "b4" }
+"flesh golem" = { mo = 20500, libro = "b1" }
+"flight arrows" = { mo = 0.1, libro = "ue", lotto = [2, 20] }
+"flindbar" = { mo = 9, libro = "mc" }
+"flint and steel" = { mo = 1, libro = "cr" }
+"flying blade" = { mo = 40, libro = "uc" }
+"flying ointment" = { mo = 2250, libro = "apg" }
+"foaming powder" = { mo = 10, libro = "ue" }
+"fog-cutting lenses" = { mo = 8000, libro = "mc" }
+"folding boat" = { mo = 7200, libro = "ue" }
+"folding chair" = { mo = 2, libro = "ue" }
+"folding ladder" = { mo = 2, libro = "ue" }
+"folding plate" = { mo = 12650, libro = "apg" }
+"folding pole" = { mo = 0.2, libro = "ue" }
+"folding table" = { mo = 10, libro = "ue" }
+"footman" = { mo = 0.5, libro = "ue" }
+"footprint book" = { mo = 50, libro = "apg" }
+"force tower" = { mo = 46030, libro = "ue" }
+"forge fist amulet" = { mo = 13000, libro = "ue" }
+"forger's kit" = { mo = 200, libro = "ue" }
+"form-fixing gauntlets" = { mo = 8000, libro = "ue" }
+"formula alembic" = { mo = 200, libro = "ue" }
+"formula book" = { mo = 15, libro = "ue" }
+"forsaken banded mail" = { mo = 25400, libro = "apg" }
+"fortifying brew" = { mo = 20, libro = "acg" }
+"fortress shield" = { mo = 19180, libro = "apg" }
+"fortune cookie" = { mo = 0.01, libro = "ue" }
+"fossil golem" = { mo = 125000, libro = "b3" }
+"four-mirror" = { mo = 45, libro = "ue" }
+"four-mirror armor" = { mo = 45, libro = "uc" }
+"fox" = { mo = 8, libro = "ue" }
+"frenzychip" = { mo = 36400, libro = "tech" }
+"frost brand" = { mo = 54475, libro = "cr" }
+"frost fist amulet" = { mo = 10000, libro = "ue" }
+"frost ward gel" = { mo = 150, libro = "ue" }
+"frost-forged steel" = { mo = 35, libro = "ue" }
+"frostbite sling" = { mo = 9380, libro = "ue" }
+"frostblood axe" = { mo = 40310, libro = "mc" }
+"full plate" = { mo = 1500, libro = "cr" }
+"full plate of the corpse" = { mo = 35650, libro = "acg" }
+"fungus leshy" = { mo = 2500, libro = "b3" }
+"furs" = { mo = 12, libro = "ue" }
+"fuse grenade" = { mo = 100, libro = "ue" }
+"galley" = { mo = 30000, libro = "cr" }
+"gallows rope" = { mo = 18000, libro = "ma" }
+"gauntlet" = { mo = 2, libro = "cr" }
+"gauntlet of rust" = { mo = 11500, libro = "cr" }
+"gauntlet of rust, greater" = { mo = 34500, libro = "ue" }
+"gauntlet, locked" = { mo = 8, libro = "cr" }
+"gauntlet, spiked" = { mo = 5, libro = "cr" }
+"gauntlets of rending" = { mo = 8000, libro = "mc" }
+"gauntlets of skill at arms" = { mo = 30000, libro = "ue" }
+"gauntlets of the skilled maneuver" = { mo = 4000, libro = "ue" }
+"gauntlets of the weaponmaster" = { mo = 110000, libro = "ue" }
+"gear maintenance kit" = { mo = 5, libro = "ue" }
+"gem of brightness" = { mo = 13000, libro = "cr" }
+"gem of seeing" = { mo = 75000, libro = "cr" }
+"getaway boots" = { mo = 30000, libro = "ue" }
+"ghast retch flask" = { mo = 50, libro = "ue" }
+"ghostvision gloves" = { mo = 4000, libro = "ue" }
+"ghoul's lament" = { mo = 35312, libro = "ue" }
+"giant fist gauntlets" = { mo = 20000, libro = "ue" }
+"giant-hide armor, ogre" = { mo = 39165, libro = "apg" }
+"giant-hide armor, troll" = { mo = 59165, libro = "apg" }
+"gladius" = { mo = 15, libro = "uc" }
+"glaive" = { mo = 8, libro = "cr" }
+"glaive-guisarme" = { mo = 12, libro = "apg" }
+"glass cutter" = { mo = 5, libro = "ue" }
+"gloom blade" = { mo = 8810, libro = "ue" }
+"gloom sight goggles" = { mo = 200, libro = "arg" }
+"glove of storing" = { mo = 10000, libro = "ue" }
+"gloves of arcane striking" = { mo = 5000, libro = "ue" }
+"gloves of arrow snaring" = { mo = 4000, libro = "cr" }
+"gloves of distant action" = { mo = 20000, libro = "ma" }
+"gloves of dueling" = { mo = 15000, libro = "apg" }
+"gloves of elvenkind" = { mo = 7500, libro = "arg" }
+"gloves of larceny" = { mo = 2500, libro = "ue" }
+"gloves of marking" = { mo = 7200, libro = "acg" }
+"gloves of reconnaissance" = { mo = 2000, libro = "ue" }
+"gloves of shaping" = { mo = 10000, libro = "ue" }
+"gloves of spell snaring" = { mo = 9000, libro = "ma" }
+"gloves of swimming and climbing" = { mo = 6250, libro = "cr" }
+"gloves of the commanding conjurer" = { mo = 30000, libro = "ue" }
+"gloves of the shortened path" = { mo = 27000, libro = "ue" }
+"glowing glove" = { mo = 2000, libro = "apg" }
+"glowing gourd" = { mo = 4250, libro = "acg" }
+"glowing ink" = { mo = 5, libro = "ue" }
+"glue paper" = { mo = 0.1, libro = "ue" }
+"glyphbane gloves" = { mo = 9000, libro = "ue" }
+"gnome hooked hammer" = { mo = 20, libro = "ue" }
+"gnome trail rations" = { mo = 2, libro = "ue" }
+"goat" = { mo = 6, libro = "ue" }
+"goblin skull bomb" = { mo = 1200, libro = "ue" }
+"goggles of brilliant light" = { mo = 8800, libro = "ue" }
+"goggles of elvenkind" = { mo = 8500, libro = "ue" }
+"goggles of minute seeing" = { mo = 2500, libro = "cr" }
+"goggles of night" = { mo = 12000, libro = "cr" }
+"gold" = { mo = 850, libro = "ue" }
+"golden holy symbol" = { mo = 10000, libro = "ma" }
+"golden maple leaves" = { mo = 50, libro = "arg" }
+"golem manual, clay" = { mo = 12000, libro = "cr" }
+"golem manual, flesh" = { mo = 8000, libro = "cr" }
+"golem manual, iron" = { mo = 35000, libro = "cr" }
+"golem manual, stone" = { mo = 22000, libro = "cr" }
+"golem manual, stone guardian" = { mo = 44000, libro = "cr" }
+"golembane scarab" = { mo = 2500, libro = "ue" }
+"goo tube" = { mo = 6, libro = "tech" }
+"gorgon belt" = { mo = 23000, libro = "ue" }
+"gorthek masks" = { mo = 5800, libro = "mc" }
+"gorthek saddle" = { mo = 50, libro = "mc" }
+"gourd leshy" = { mo = 1500, libro = "b3" }
+"grappler's grease" = { mo = 5, libro = "acg" }
+"grappler's mask" = { mo = 5000, libro = "apg" }
+"grappling arrow" = { mo = 1, libro = "ue" }
+"grappling hook" = { mo = 1, libro = "cr" }
+"grave salt" = { mo = 1100, libro = "ue" }
+"gravedigger's spade" = { mo = 12150, libro = "acg" }
+"gravelly tonic" = { mo = 50, libro = "acg" }
+"graven guardian" = { mo = 18500, libro = "b3" }
+"gravewatch pendant" = { mo = 8000, libro = "ue" }
+"gravity clip" = { mo = 2000, libro = "tech" }
+"gravity pistol" = { mo = 95000, libro = "tech" }
+"gravity rifle" = { mo = 165000, libro = "tech" }
+"gravity suit" = { mo = 40000, libro = "tech" }
+"great terbutje" = { mo = 12, libro = "ue" }
+"greataxe" = { mo = 20, libro = "cr" }
+"greatclub" = { mo = 5, libro = "cr" }
+"greatsword" = { mo = 50, libro = "cr" }
+"greenwood" = { mo = 35, libro = "ue" }
+"grenade launcher" = { mo = 8000, libro = "tech" }
+"griffon" = { mo = 8000, libro = "ue" }
+"griffon egg" = { mo = 3500, libro = "ue" }
+"griffon mane" = { mo = 35, libro = "ue" }
+"grim lantern" = { mo = 5800, libro = "ue" }
+"grippers" = { mo = 100, libro = "tech" }
+"grog" = { mo = 0.02, libro = "ue" }
+"grooming kit" = { mo = 1, libro = "ue" }
+"grounding rod" = { mo = 12000, libro = "ue" }
+"guardian gorget" = { mo = 12000, libro = "ue" }
+"guarding blade" = { mo = 65310, libro = "apg" }
+"guisarme" = { mo = 9, libro = "cr" }
+"gun with no name" = { mo = 98300, libro = "ma" }
+"gunfighter's poncho" = { mo = 14000, libro = "ue" }
+"gunman's duster" = { mo = 36000, libro = "ue" }
+"gunslinger's kit" = { mo = 26, libro = "ue" }
+"gunsmith's kit" = { mo = 15, libro = "uc" }
+"haggis" = { mo = 0.1, libro = "ue" }
+"halberd" = { mo = 10, libro = "cr" }
+"half-orc disguise kit" = { mo = 75, libro = "arg" }
+"half-plate" = { mo = 600, libro = "cr" }
+"halfling jugglesticks" = { mo = 25, libro = "arg" }
+"halfling sling staff" = { mo = 20, libro = "ue" }
+"halfling trail rations" = { mo = 0.1, libro = "ue" }
+"halo of inner calm" = { mo = 16000, libro = "ue" }
+"halo of menace" = { mo = 84000, libro = "ue" }
+"hamatula hide" = { mo = 44215, libro = "ue" }
+"hammer" = { mo = 0.5, libro = "cr" }
+"hammer of enemies" = { mo = 54212, libro = "ue" }
+"hammer, gnome hooked" = { mo = 20, libro = "cr" }
+"hammock" = { mo = 0.1, libro = "ue" }
+"hand crossbow" = { mo = 100, libro = "ue" }
+"hand of glory" = { mo = 8000, libro = "cr" }
+"hand of stone" = { mo = 27000, libro = "ue" }
+"hand of the mage" = { mo = 900, libro = "cr" }
+"hand rotary quern" = { mo = 10, libro = "acg" }
+"handaxe" = { mo = 6, libro = "cr" }
+"handkerchief of finding" = { mo = 15000, libro = "acg" }
+"handy haversack" = { mo = 2000, libro = "cr" }
+"haramaki" = { mo = 3, libro = "uc" }
+"harbinger rod" = { mo = 44200, libro = "ue" }
+"hard light shield" = { mo = 6400, libro = "tech" }
+"harp of charming" = { mo = 7500, libro = "cr" }
+"harp of contagion" = { mo = 13000, libro = "ue" }
+"harp of shattering" = { mo = 8000, libro = "ue" }
+"harpoon" = { mo = 5, libro = "uc" }
+"harrow deck" = { mo = 100, libro = "ue" }
+"hat of disguise" = { mo = 1800, libro = "cr" }
+"haunted shoes" = { mo = 6480, libro = "ue" }
+"hawk" = { mo = 18, libro = "ue" }
+"headband of alluring charisma +2" = { mo = 4000, libro = "cr" }
+"headband of alluring charisma +4" = { mo = 16000, libro = "cr" }
+"headband of alluring charisma +6" = { mo = 36000, libro = "cr" }
+"headband of arcane energy" = { mo = 20000, libro = "ue" }
+"headband of counterspelling" = { mo = 20000, libro = "ue" }
+"headband of deathless devotion" = { mo = 6400, libro = "ue" }
+"headband of fortune's favor" = { mo = 7700, libro = "ue" }
+"headband of havoc" = { mo = 8000, libro = "ue" }
+"headband of inspired wisdom +2" = { mo = 4000, libro = "cr" }
+"headband of inspired wisdom +4" = { mo = 16000, libro = "cr" }
+"headband of inspired wisdom +6" = { mo = 36000, libro = "cr" }
+"headband of intuition" = { mo = 7000, libro = "ue" }
+"headband of ki focus" = { mo = 5400, libro = "ue" }
+"headband of knucklebones" = { mo = 27500, libro = "ue" }
+"headband of mental prowess +2" = { mo = 10000, libro = "cr" }
+"headband of mental prowess +4" = { mo = 40000, libro = "cr" }
+"headband of mental prowess +6" = { mo = 90000, libro = "cr" }
+"headband of mental resilience" = { mo = 64000, libro = "ue" }
+"headband of mental superiority +2" = { mo = 16000, libro = "cr" }
+"headband of mental superiority +4" = { mo = 64000, libro = "cr" }
+"headband of mental superiority +6" = { mo = 144000, libro = "cr" }
+"headband of ninjitsu" = { mo = 15000, libro = "ue" }
+"headband of ponderous recollection" = { mo = 5100, libro = "ue" }
+"headband of sealed thoughts" = { mo = 150000, libro = "ma" }
+"headband of seduction" = { mo = 40000, libro = "ue" }
+"headband of the sage" = { mo = 71300, libro = "ue" }
+"headband of the wolf" = { mo = 5000, libro = "acg" }
+"headband of unshakeable resolve" = { mo = 5600, libro = "ue" }
+"headband of vast intelligence +2" = { mo = 4000, libro = "cr" }
+"headband of vast intelligence +4" = { mo = 16000, libro = "cr" }
+"headband of vast intelligence +6" = { mo = 36000, libro = "cr" }
+"headband of vermin control" = { mo = 1000, libro = "mc" }
+"headsman's blade" = { mo = 13850, libro = "acg" }
+"healer's gloves" = { mo = 2500, libro = "ue" }
+"healer's kit" = { mo = 50, libro = "cr" }
+"heartstake bolts" = { mo = 20, libro = "arg", lotto = [100, 5] }
+"heartswood spear" = { mo = 50302, libro = "ue" }
+"heavy crossbow" = { mo = 50, libro = "ue" }
+"heavy flail" = { mo = 15, libro = "ue" }
+"heavy mace" = { mo = 12, libro = "ue" }
+"heavy pick" = { mo = 8, libro = "cr" }
+"heavy steel shield" = { mo = 20, libro = "ue" }
+"heavy weapon harness" = { mo = 9000, libro = "tech" }
+"heavy wooden shield" = { mo = 7, libro = "ue" }
+"heavyload belt" = { mo = 2000, libro = "ue" }
+"hedgehog" = { mo = 5, libro = "ue" }
+"hellscourge" = { mo = 39305, libro = "ue" }
+"helm of brilliance" = { mo = 125000, libro = "cr" }
+"helm of brilliance, lesser" = { mo = 36000, libro = "ue" }
+"helm of comprehend languages and read magic" = { mo = 5200, libro = "cr" }
+"helm of electric radiance" = { mo = 125000, libro = "ue" }
+"helm of fearsome mien" = { mo = 5000, libro = "apg" }
+"helm of telepathy" = { mo = 27000, libro = "cr" }
+"helm of teleportation" = { mo = 73500, libro = "cr" }
+"helm of the mammoth lord" = { mo = 8500, libro = "ue" }
+"helm of the serpent king" = { mo = 96000, libro = "ma" }
+"helm of the valkyrie" = { mo = 16000, libro = "acg" }
+"helm of underwater action" = { mo = 24000, libro = "cr" }
+"helmet candle" = { mo = 2, libro = "ue" }
+"helmet of the golden general" = { mo = 62000, libro = "ue" }
+"helmet, dwarven boulder" = { mo = 20, libro = "arg" }
+"herbs of the primal beast" = { mo = 1400, libro = "ma" }
+"heretic's bane" = { mo = 32000, libro = "ue" }
+"heritage book" = { mo = 50, libro = "ue" }
+"hero's blade" = { mo = 17315, libro = "apg" }
+"hero's hauberk" = { mo = 16600, libro = "acg" }
+"hev suit" = { mo = 61000, libro = "tech" }
+"hexing doll" = { mo = 2500, libro = "ue" }
+"hide" = { mo = 15, libro = "cr" }
+"highwayman's cape" = { mo = 32500, libro = "ue" }
+"hip flask" = { mo = 1, libro = "ue" }
+"hippogriff" = { mo = 5000, libro = "ue" }
+"hippogriff egg" = { mo = 200, libro = "ue" }
+"hobgoblin battle standard, despair" = { mo = 50000, libro = "arg" }
+"hobgoblin battle standard, ferocity" = { mo = 60000, libro = "arg" }
+"hobgoblin war draught" = { mo = 10, libro = "arg" }
+"hollowed pommel" = { mo = 5, libro = "ue" }
+"hollywreath band" = { mo = 5700, libro = "ue" }
+"holy avenger" = { mo = 120630, libro = "cr" }
+"holy staff" = { mo = 29600, libro = "ue" }
+"holy symbol, tattoo" = { mo = 100, libro = "ue" }
+"holy water" = { mo = 25, libro = "cr", unita = "flask" }
+"holy weapon balm" = { mo = 30, libro = "acg" }
+"homunculus" = { mo = 2050, libro = "b1" }
+"honey" = { mo = 1, libro = "ue" }
+"hooded lantern" = { mo = 7, libro = "ue" }
+"hooked axe" = { mo = 20, libro = "uc" }
+"hooked lance" = { mo = 3, libro = "uc" }
+"horn harness" = { mo = 30, libro = "mc" }
+"horn of antagonism" = { mo = 20000, libro = "apg" }
+"horn of battle clarity" = { mo = 6000, libro = "ue" }
+"horn of blasting" = { mo = 20000, libro = "cr" }
+"horn of blasting, greater" = { mo = 70000, libro = "cr" }
+"horn of fog" = { mo = 2000, libro = "cr" }
+"horn of goodness/evil" = { mo = 6500, libro = "cr" }
+"horn of judgment" = { mo = 15000, libro = "ue" }
+"horn of the huntmaster" = { mo = 5000, libro = "apg" }
+"horn of the tritons" = { mo = 15000, libro = "ue" }
+"horn of valhalla" = { mo = 50000, libro = "cr" }
+"horror dust" = { mo = 600, libro = "mc" }
+"horsechopper" = { mo = 10, libro = "ue" }
+"horsemaster's saddle" = { mo = 12000, libro = "ue" }
+"horseshoes game" = { mo = 0.5, libro = "ue" }
+"horseshoes of a zephyr" = { mo = 6000, libro = "cr" }
+"horseshoes of crushing blows +1" = { mo = 4000, libro = "arg" }
+"horseshoes of crushing blows +2" = { mo = 16000, libro = "arg" }
+"horseshoes of crushing blows +3" = { mo = 36000, libro = "arg" }
+"horseshoes of crushing blows +4" = { mo = 64000, libro = "arg" }
+"horseshoes of crushing blows +5" = { mo = 100000, libro = "arg" }
+"horseshoes of glory" = { mo = 39600, libro = "ue" }
+"horseshoes of mist" = { mo = 27000, libro = "ue" }
+"horseshoes of speed" = { mo = 3000, libro = "cr" }
+"hot weather outfit" = { mo = 8, libro = "ue" }
+"hound's blood" = { mo = 110, libro = "arg", unita = "vial" }
+"hourglass" = { mo = 25, libro = "cr" }
+"hourglass of last chances" = { mo = 10000, libro = "ue" }
+"howling bracers" = { mo = 7000, libro = "acg" }
+"howling helm" = { mo = 22600, libro = "ue" }
+"hunga munga" = { mo = 4, libro = "ue" }
+"hunter's band" = { mo = 11000, libro = "ue" }
+"hunter's cloak" = { mo = 7500, libro = "ue" }
+"hunter's kit" = { mo = 9, libro = "acg" }
+"hunter's nose ring" = { mo = 10000, libro = "mc" }
+"hunter's sight" = { mo = 100, libro = "acg" }
+"hunter's tree fort" = { mo = 10000, libro = "acg" }
+"hurricane quarterstaff" = { mo = 7840, libro = "ue" }
+"hybridization funnel" = { mo = 200, libro = "ue" }
+"hyena shawl" = { mo = 11000, libro = "mc" }
+"hype" = { mo = 250, libro = "tech" }
+"ice cream" = { mo = 0.1, libro = "ue" }
+"ice golem" = { mo = 18500, libro = "b1" }
+"ice skates" = { mo = 1, libro = "ue" }
+"id rifle" = { mo = 50000, libro = "tech" }
+"ifrit's blood" = { mo = 50, libro = "arg" }
+"immolation cloak" = { mo = 65000, libro = "ma" }
+"immovable rod" = { mo = 5000, libro = "cr" }
+"impact foam" = { mo = 25, libro = "ue" }
+"incense" = { mo = 10, libro = "arg", unita = "10 sticks" }
+"incense of eidos" = { mo = 2000, libro = "acg" }
+"incense of many fates" = { mo = 3300, libro = "arg" }
+"incense of meditation" = { mo = 4900, libro = "cr" }
+"incense of transcendence" = { mo = 1000, libro = "ue" }
+"inertial dampening belt" = { mo = 10000, libro = "tech" }
+"inescapable gloves" = { mo = 9000, libro = "ma" }
+"ink" = { mo = 8, libro = "cr", unita = "1 oz. vial" }
+"inkpen" = { mo = 0.1, libro = "cr" }
+"inquisitor's bastion vambraces" = { mo = 4000, libro = "ue" }
+"inquisitor's kit" = { mo = 30, libro = "ue" }
+"inquisitor's monocle" = { mo = 6800, libro = "ue" }
+"insignia of valor" = { mo = 8000, libro = "ue" }
+"insistent doorknocker" = { mo = 5000, libro = "ue" }
+"inssuit" = { mo = 19250, libro = "tech" }
+"instant bridge" = { mo = 7000, libro = "ue" }
+"instant fortress" = { mo = 55000, libro = "cr" }
+"investigator's kit" = { mo = 40, libro = "acg" }
+"investigator's pipe" = { mo = 9000, libro = "acg" }
+"invincible armor" = { mo = 137650, libro = "ue" }
+"ion tape" = { mo = 100, libro = "tech" }
+"ioun stone, clear spindle" = { mo = 4000, libro = "cr" }
+"ioun stone, dark blue rhomboid" = { mo = 10000, libro = "cr" }
+"ioun stone, deep red sphere" = { mo = 8000, libro = "cr" }
+"ioun stone, dusty rose prism" = { mo = 5000, libro = "cr" }
+"ioun stone, incandescent blue sphere" = { mo = 8000, libro = "cr" }
+"ioun stone, iridescent spindle" = { mo = 18000, libro = "cr" }
+"ioun stone, lavender and green ellipsoid" = { mo = 40000, libro = "cr" }
+"ioun stone, orange prism" = { mo = 30000, libro = "cr" }
+"ioun stone, pale blue rhomboid" = { mo = 8000, libro = "cr" }
+"ioun stone, pale green prism" = { mo = 30000, libro = "cr" }
+"ioun stone, pale lavender ellipsoid" = { mo = 20000, libro = "cr" }
+"ioun stone, pearly white spindle" = { mo = 20000, libro = "cr" }
+"ioun stone, pink and green sphere" = { mo = 8000, libro = "cr" }
+"ioun stone, pink rhomboid" = { mo = 8000, libro = "cr" }
+"ioun stone, scarlet and blue sphere" = { mo = 8000, libro = "cr" }
+"ioun stone, vibrant purple prism" = { mo = 36000, libro = "cr" }
+"ioun torch" = { mo = 75, libro = "apg" }
+"iron bands of binding" = { mo = 26000, libro = "cr" }
+"iron brush" = { mo = 2, libro = "uc" }
+"iron circlet of guarded souls" = { mo = 30000, libro = "ue" }
+"iron cobra gauntlet" = { mo = 8000, libro = "ue" }
+"iron cobra, adamantine" = { mo = 20000, libro = "b1" }
+"iron cobra, iron" = { mo = 4000, libro = "b1" }
+"iron cobra, mithral" = { mo = 10000, libro = "b1" }
+"iron collar of the unbound coven" = { mo = 46000, libro = "acg" }
+"iron colossus" = { mo = 500000, libro = "b4" }
+"iron flask" = { mo = 170000, libro = "ue" }
+"iron golem" = { mo = 150000, libro = "b1" }
+"iron rope" = { mo = 750, libro = "ue" }
+"iron spike" = { mo = 0.05, libro = "apg" }
+"iron spike of safe passage" = { mo = 2000, libro = "ue" }
+"iron vial" = { mo = 0.1, libro = "ue" }
+"irongrip gauntlets" = { mo = 4000, libro = "mc" }
+"itching powder" = { mo = 60, libro = "ue" }
+"jaunt boots" = { mo = 7200, libro = "ue" }
+"javelin" = { mo = 1, libro = "cr" }
+"javelin of lightning" = { mo = 1500, libro = "cr" }
+"jellyfish cape" = { mo = 19200, libro = "ue" }
+"jetpack" = { mo = 18000, libro = "tech" }
+"jingasa of the fortunate soldier" = { mo = 5000, libro = "ue" }
+"jolting dart" = { mo = 100, libro = "arg" }
+"journal" = { mo = 10, libro = "ue" }
+"judge's wig" = { mo = 59200, libro = "ue" }
+"jug" = { mo = 0.03, libro = "ue" }
+"jug, clay" = { mo = 0.03, libro = "cr" }
+"juggernaut" = { mo = 140000, libro = "b4" }
+"juggernaut's pauldrons" = { mo = 40000, libro = "ue" }
+"juggler's kit" = { mo = 15, libro = "ue" }
+"jungle coffee" = { mo = 0.03, libro = "ue" }
+"junk" = { mo = 15000, libro = "ue" }
+"jutte" = { mo = 8, libro = "uc" }
+"kahve" = { mo = 0.02, libro = "ue" }
+"kama" = { mo = 2, libro = "cr" }
+"kama, double-chained" = { mo = 8, libro = "uc" }
+"katana" = { mo = 50, libro = "uc" }
+"katana, double walking stick" = { mo = 50, libro = "uc" }
+"keelboat" = { mo = 3000, libro = "cr" }
+"kerambit" = { mo = 2, libro = "uc" }
+"keros oil" = { mo = 5, libro = "ue" }
+"kestros" = { mo = 1, libro = "uc" }
+"kestros dart" = { mo = 0.5, libro = "uc", lotto = [5, 10] }
+"key of lock jamming" = { mo = 400, libro = "apg" }
+"khopesh" = { mo = 20, libro = "apg" }
+"ki mat" = { mo = 10000, libro = "apg" }
+"kikko" = { mo = 30, libro = "ue" }
+"kikko armor" = { mo = 30, libro = "uc" }
+"kilt" = { mo = 0.2, libro = "ue" }
+"kinsight goggles" = { mo = 7500, libro = "ue" }
+"klar" = { mo = 12, libro = "ue" }
+"knight's pennon, battle" = { mo = 4500, libro = "apg" }
+"knight's pennon, honor" = { mo = 2200, libro = "apg" }
+"knuckle axe" = { mo = 9, libro = "uc" }
+"kobold tail attachments" = { mo = 7, libro = "arg" }
+"kukri" = { mo = 8, libro = "cr" }
+"kumis" = { mo = 0.5, libro = "ue" }
+"kusari gusoku" = { mo = 350, libro = "uc" }
+"kusarigama" = { mo = 12, libro = "uc", unita = "sickle and chain" }
+"kyoketsu shoge" = { mo = 6, libro = "uc" }
+"ladder" = { mo = 0.2, libro = "cr" }
+"lambent window" = { mo = 20000, libro = "arg" }
+"lamellar armor" = { mo = 200, libro = "uc" }
+"lamellar cuirass" = { mo = 15, libro = "uc" }
+"lamp" = { mo = 0.1, libro = "ue" }
+"lamp, common" = { mo = 0.1, libro = "cr" }
+"lance" = { mo = 10, libro = "cr" }
+"lance of jousting" = { mo = 4310, libro = "apg" }
+"lantern of auras" = { mo = 2000, libro = "acg" }
+"lantern of dancing shadows" = { mo = 41000, libro = "arg" }
+"lantern of revealing" = { mo = 30000, libro = "cr" }
+"lantern, bullseye" = { mo = 12, libro = "cr" }
+"lantern, hooded" = { mo = 7, libro = "cr" }
+"laser pistol" = { mo = 10000, libro = "tech" }
+"laser rifle" = { mo = 20000, libro = "tech" }
+"laser sight" = { mo = 8000, libro = "tech" }
+"laser torch" = { mo = 6000, libro = "tech" }
+"lash of the howler" = { mo = 18305, libro = "ue" }
+"lasso" = { mo = 0.1, libro = "apg" }
+"last leaves of the autumn dryad" = { mo = 52000, libro = "ue" }
+"laurel of command" = { mo = 30000, libro = "ue" }
+"laurel wreath" = { mo = 19000, libro = "ma" }
+"lawful staff" = { mo = 29600, libro = "ue" }
+"leaf leshy" = { mo = 1000, libro = "b3" }
+"leather" = { mo = 10, libro = "cr" }
+"leeching kit" = { mo = 5, libro = "apg" }
+"lens of detection" = { mo = 3500, libro = "cr" }
+"lenses of darkness" = { mo = 12000, libro = "arg" }
+"lenses of detection" = { mo = 3500, libro = "ue" }
+"lenses of figment piercing" = { mo = 12000, libro = "ue" }
+"lenses of the predator's gaze" = { mo = 8000, libro = "acg" }
+"liberator's rod" = { mo = 30000, libro = "ue" }
+"life link badge" = { mo = 6000, libro = "ue" }
+"life-drinker" = { mo = 40320, libro = "cr" }
+"light crossbow" = { mo = 35, libro = "ue" }
+"light detector" = { mo = 1, libro = "apg" }
+"light fire ink" = { mo = 40, libro = "acg" }
+"light flail" = { mo = 8, libro = "ue" }
+"light hammer" = { mo = 1, libro = "cr" }
+"light mace" = { mo = 5, libro = "ue" }
+"light pick" = { mo = 4, libro = "cr" }
+"light steel quickdraw shield" = { mo = 59, libro = "ue" }
+"light steel shield" = { mo = 9, libro = "ue" }
+"light wooden quickdraw shield" = { mo = 53, libro = "ue" }
+"light wooden shield" = { mo = 3, libro = "ue" }
+"light-killer's grease" = { mo = 25, libro = "mc" }
+"lighter" = { mo = 10, libro = "tech" }
+"lightning bow" = { mo = 54300, libro = "ue" }
+"lion cloak" = { mo = 12000, libro = "ue" }
+"lion's shield" = { mo = 9170, libro = "cr" }
+"liquid blade" = { mo = 40, libro = "ue" }
+"liquid ice" = { mo = 40, libro = "apg", unita = "flask" }
+"liquid traction" = { mo = 25, libro = "acg" }
+"living garments" = { mo = 5000, libro = "arg" }
+"living steel" = { mo = 850, libro = "ue" }
+"living steel heavy shield" = { mo = 120, libro = "ue" }
+"living wall" = { mo = 18500, libro = "b4" }
+"lizard" = { mo = 0.05, libro = "ue" }
+"loathsome mirror" = { mo = 9000, libro = "ue" }
+"longarm bracers" = { mo = 7200, libro = "ue" }
+"longaxe, dwarven" = { mo = 50, libro = "arg" }
+"longbow" = { mo = 75, libro = "cr" }
+"longbow, composite" = { mo = 100, libro = "cr" }
+"longhammer, dwarven" = { mo = 70, libro = "arg" }
+"longship" = { mo = 10000, libro = "cr" }
+"longspear" = { mo = 5, libro = "cr" }
+"longsword" = { mo = 15, libro = "cr" }
+"longsword, cold iron masterwork" = { mo = 330, libro = "cr" }
+"lord's banner, crusades" = { mo = 100000, libro = "apg" }
+"lord's banner, swiftness" = { mo = 10000, libro = "apg" }
+"lord's banner, terror" = { mo = 56000, libro = "apg" }
+"lord's banner, victory" = { mo = 75000, libro = "apg" }
+"lozenge of the songbird" = { mo = 50, libro = "acg" }
+"lucerne hammer" = { mo = 15, libro = "apg" }
+"luck blade (0 wishes)" = { mo = 22060, libro = "cr" }
+"luck blade (1 wish)" = { mo = 62360, libro = "cr" }
+"luck blade (2 wishes)" = { mo = 102660, libro = "cr" }
+"luck blade (3 wishes)" = { mo = 142960, libro = "cr" }
+"lungchuan tamo" = { mo = 5, libro = "uc" }
+"lute of discord" = { mo = 37900, libro = "ue" }
+"lute of the battle ready" = { mo = 2000, libro = "acg" }
+"lyre of building" = { mo = 13000, libro = "cr" }
+"lyre of storms" = { mo = 65000, libro = "ma" }
+"mace" = { mo = 5, libro = "cr" }
+"mace of smiting" = { mo = 75312, libro = "cr" }
+"mace of terror" = { mo = 38552, libro = "cr" }
+"mace, heavy" = { mo = 12, libro = "cr" }
+"madu" = { mo = 40, libro = "uc" }
+"maelstrom shield" = { mo = 14170, libro = "ue" }
+"magboots" = { mo = 5000, libro = "tech" }
+"magician's hat" = { mo = 20000, libro = "ue" }
+"magnet" = { mo = 0.5, libro = "apg" }
+"magnetist's gloves" = { mo = 6000, libro = "ue" }
+"magnifying glass" = { mo = 100, libro = "cr" }
+"magus's kit" = { mo = 22, libro = "ue" }
+"mail of malevolence" = { mo = 61300, libro = "ue" }
+"malleable symbol" = { mo = 10000, libro = "ue" }
+"mallet of building" = { mo = 5000, libro = "ue" }
+"manacles of cooperation" = { mo = 2000, libro = "apg" }
+"mancatcher" = { mo = 15, libro = "apg" }
+"mantle of faith" = { mo = 76000, libro = "cr" }
+"mantle of immortality" = { mo = 50000, libro = "ue" }
+"mantle of spell resistance" = { mo = 90000, libro = "cr" }
+"mantle of spores" = { mo = 13400, libro = "ue" }
+"mantle of the faithful vessel" = { mo = 10000, libro = "ma" }
+"manual of bodily health +1" = { mo = 27500, libro = "cr" }
+"manual of bodily health +2" = { mo = 55000, libro = "cr" }
+"manual of bodily health +3" = { mo = 82500, libro = "cr" }
+"manual of bodily health +4" = { mo = 110000, libro = "cr" }
+"manual of bodily health +5" = { mo = 137500, libro = "cr" }
+"manual of gainful exercise +1" = { mo = 27500, libro = "cr" }
+"manual of gainful exercise +2" = { mo = 55000, libro = "cr" }
+"manual of gainful exercise +3" = { mo = 82500, libro = "cr" }
+"manual of gainful exercise +4" = { mo = 110000, libro = "cr" }
+"manual of gainful exercise +5" = { mo = 137500, libro = "cr" }
+"manual of quickness in action +1" = { mo = 27500, libro = "cr" }
+"manual of quickness in action +2" = { mo = 55000, libro = "cr" }
+"manual of quickness in action +3" = { mo = 82500, libro = "cr" }
+"manual of quickness in action +4" = { mo = 110000, libro = "cr" }
+"manual of quickness in action +5" = { mo = 137500, libro = "cr" }
+"manual of quickness of action +1" = { mo = 27500, libro = "cr" }
+"manual of quickness of action +2" = { mo = 55000, libro = "cr" }
+"manual of quickness of action +3" = { mo = 82500, libro = "cr" }
+"manual of quickness of action +4" = { mo = 110000, libro = "cr" }
+"manual of quickness of action +5" = { mo = 137500, libro = "cr" }
+"manual of war" = { mo = 7500, libro = "ue" }
+"map maker's kit" = { mo = 10, libro = "apg" }
+"maple syrup" = { mo = 1, libro = "ue" }
+"mapmaker's kit" = { mo = 10, libro = "ue" }
+"marbles" = { mo = 0.1, libro = "apg" }
+"marked cards" = { mo = 1, libro = "apg" }
+"marker dye" = { mo = 15, libro = "ue" }
+"marlinspike" = { mo = 0.8, libro = "acg" }
+"martyr's tear" = { mo = 6000, libro = "ue" }
+"marvelous pigments" = { mo = 4000, libro = "cr" }
+"mask of a thousand tomes" = { mo = 10000, libro = "ue" }
+"mask of giants, greater" = { mo = 90000, libro = "apg" }
+"mask of giants, lesser" = { mo = 30000, libro = "apg" }
+"mask of stony demeanor" = { mo = 500, libro = "ue" }
+"mask of the krenshar" = { mo = 7200, libro = "ue" }
+"mask of the skull" = { mo = 22000, libro = "cr" }
+"master's perfect golden bell" = { mo = 20000, libro = "ue" }
+"masterwork silver dagger" = { mo = 322, libro = "ue" }
+"masterwork tool" = { mo = 50, libro = "ue" }
+"mastodon" = { mo = 2000, libro = "ue" }
+"mattock" = { mo = 12, libro = "uc" }
+"mattock of the titans" = { mo = 23348, libro = "cr" }
+"maul of the titans" = { mo = 25305, libro = "cr" }
+"maw of the wyrm" = { mo = 18000, libro = "ue" }
+"meat" = { mo = 0.3, libro = "ue" }
+"medallion of thoughts" = { mo = 12000, libro = "cr" }
+"meditation tea" = { mo = 30, libro = "ue" }
+"medlance" = { mo = 500, libro = "tech" }
+"medusa mask" = { mo = 10000, libro = "ue" }
+"mellowroot" = { mo = 25, libro = "arg", unita = "vial" }
+"mending paste" = { mo = 25, libro = "ue" }
+"merchant's scale" = { mo = 2, libro = "ue" }
+"merciful baldric" = { mo = 60000, libro = "ue" }
+"merciful vambraces" = { mo = 8000, libro = "ue" }
+"mere club" = { mo = 2, libro = "uc" }
+"merform belt" = { mo = 32000, libro = "ue" }
+"meridian belt" = { mo = 1000, libro = "ue" }
+"mess kit" = { mo = 0.2, libro = "ue" }
+"metal cartridge" = { mo = 15, libro = "uc" }
+"metamagic, bouncing" = { mo = 11000, libro = "apg" }
+"metamagic, bouncing, greater" = { mo = 24500, libro = "apg" }
+"metamagic, bouncing, lesser" = { mo = 3000, libro = "apg" }
+"metamagic, dazing" = { mo = 54000, libro = "apg" }
+"metamagic, dazing, greater" = { mo = 121500, libro = "apg" }
+"metamagic, dazing, lesser" = { mo = 14000, libro = "apg" }
+"metamagic, disruptive" = { mo = 11000, libro = "apg" }
+"metamagic, disruptive, greater" = { mo = 24500, libro = "apg" }
+"metamagic, disruptive, lesser" = { mo = 3000, libro = "apg" }
+"metamagic, ectoplasmic" = { mo = 11000, libro = "apg" }
+"metamagic, ectoplasmic, greater" = { mo = 24500, libro = "apg" }
+"metamagic, ectoplasmic, lesser" = { mo = 3000, libro = "apg" }
+"metamagic, elemental" = { mo = 11000, libro = "apg" }
+"metamagic, elemental, greater" = { mo = 24500, libro = "apg" }
+"metamagic, elemental, lesser" = { mo = 3000, libro = "apg" }
+"metamagic, empower" = { mo = 32500, libro = "cr" }
+"metamagic, empower, greater" = { mo = 73000, libro = "cr" }
+"metamagic, empower, lesser" = { mo = 9000, libro = "cr" }
+"metamagic, enlarge" = { mo = 11000, libro = "cr" }
+"metamagic, enlarge, greater" = { mo = 24500, libro = "cr" }
+"metamagic, enlarge, lesser" = { mo = 3000, libro = "cr" }
+"metamagic, extend" = { mo = 11000, libro = "cr" }
+"metamagic, extend, greater" = { mo = 24500, libro = "cr" }
+"metamagic, extend, lesser" = { mo = 3000, libro = "cr" }
+"metamagic, focused" = { mo = 11000, libro = "apg" }
+"metamagic, focused, greater" = { mo = 24500, libro = "apg" }
+"metamagic, focused, lesser" = { mo = 3000, libro = "apg" }
+"metamagic, intensified" = { mo = 11000, libro = "apg" }
+"metamagic, intensified, greater" = { mo = 24500, libro = "apg" }
+"metamagic, intensified, lesser" = { mo = 3000, libro = "apg" }
+"metamagic, lingering" = { mo = 11000, libro = "apg" }
+"metamagic, lingering, greater" = { mo = 24500, libro = "apg" }
+"metamagic, lingering, lesser" = { mo = 3000, libro = "apg" }
+"metamagic, maximize" = { mo = 54000, libro = "cr" }
+"metamagic, maximize, greater" = { mo = 121500, libro = "cr" }
+"metamagic, maximize, lesser" = { mo = 14000, libro = "cr" }
+"metamagic, merciful" = { mo = 5500, libro = "apg" }
+"metamagic, merciful, greater" = { mo = 12250, libro = "apg" }
+"metamagic, merciful, lesser" = { mo = 1500, libro = "apg" }
+"metamagic, persistent" = { mo = 32500, libro = "apg" }
+"metamagic, persistent, greater" = { mo = 73000, libro = "apg" }
+"metamagic, persistent, lesser" = { mo = 9000, libro = "apg" }
+"metamagic, quicken" = { mo = 75500, libro = "cr" }
+"metamagic, quicken, greater" = { mo = 170000, libro = "cr" }
+"metamagic, quicken, lesser" = { mo = 35000, libro = "cr" }
+"metamagic, reach" = { mo = 11000, libro = "apg" }
+"metamagic, reach, greater" = { mo = 24500, libro = "apg" }
+"metamagic, reach, lesser" = { mo = 3000, libro = "apg" }
+"metamagic, selective" = { mo = 11000, libro = "apg" }
+"metamagic, selective, greater" = { mo = 24500, libro = "apg" }
+"metamagic, selective, lesser" = { mo = 3000, libro = "apg" }
+"metamagic, sickening" = { mo = 32500, libro = "apg" }
+"metamagic, sickening, greater" = { mo = 73000, libro = "apg" }
+"metamagic, sickening, lesser" = { mo = 9000, libro = "apg" }
+"metamagic, silent" = { mo = 11000, libro = "cr" }
+"metamagic, silent, greater" = { mo = 24500, libro = "cr" }
+"metamagic, silent, lesser" = { mo = 3000, libro = "cr" }
+"metamagic, thundering" = { mo = 32500, libro = "apg" }
+"metamagic, thundering, greater" = { mo = 73000, libro = "apg" }
+"metamagic, thundering, lesser" = { mo = 9000, libro = "apg" }
+"metamagician's apprentice" = { mo = 93605, libro = "ue" }
+"meteor hammer" = { mo = 10, libro = "uc" }
+"midwife's kit" = { mo = 10, libro = "ue" }
+"migrus locker" = { mo = 10000, libro = "ue" }
+"milk" = { mo = 0.05, libro = "ue" }
+"mind sentinel medallion" = { mo = 3500, libro = "ue" }
+"mindmaster's eyes" = { mo = 95000, libro = "ue" }
+"mindrender" = { mo = 56000, libro = "tech" }
+"miner's pick" = { mo = 3, libro = "ue" }
+"minotaur belt" = { mo = 11000, libro = "ue" }
+"mirror" = { mo = 10, libro = "cr" }
+"mirror of guarding reflections" = { mo = 7000, libro = "ue" }
+"mirror of life trapping" = { mo = 200000, libro = "cr" }
+"mirror of mental prowess" = { mo = 175000, libro = "ue" }
+"mirror of opposition" = { mo = 92000, libro = "cr" }
+"mirroring belt" = { mo = 36000, libro = "ma" }
+"miser's mask" = { mo = 3000, libro = "ue" }
+"mistmail" = { mo = 2250, libro = "apg" }
+"mithral" = { mo = 850, libro = "ue" }
+"mithral full plate of speed" = { mo = 26500, libro = "cr" }
+"mithral golem" = { mo = 250000, libro = "b2" }
+"mithral heavy shield" = { mo = 1020, libro = "cr" }
+"mithral rose" = { mo = 9000, libro = "ma" }
+"mithral shirt" = { mo = 1100, libro = "cr" }
+"mitre of the hierophant" = { mo = 18000, libro = "ue" }
+"mnemonic vestment" = { mo = 5000, libro = "ue" }
+"mobile hospital" = { mo = 1000, libro = "acg" }
+"mock armor" = { mo = 90, libro = "ue" }
+"monk's kit" = { mo = 8, libro = "ue" }
+"monk's outfit" = { mo = 5, libro = "cr" }
+"monk's robe" = { mo = 13000, libro = "ue" }
+"monk's spade" = { mo = 20, libro = "uc" }
+"monkey" = { mo = 3, libro = "ue" }
+"monkey belt" = { mo = 9400, libro = "ue" }
+"monkey belt, greater" = { mo = 18000, libro = "ue" }
+"monocle of the investigator" = { mo = 66000, libro = "ue" }
+"monocle of unveiled auras" = { mo = 12700, libro = "ma" }
+"monowhip" = { mo = 70000, libro = "tech" }
+"monstrification staff" = { mo = 12000, libro = "acg" }
+"moon circlet" = { mo = 20000, libro = "apg" }
+"moonrod" = { mo = 10, libro = "arg" }
+"moonstone cat" = { mo = 12000, libro = "ma" }
+"morlock hide" = { mo = 8910, libro = "ue" }
+"morningstar" = { mo = 8, libro = "cr" }
+"motion tracker" = { mo = 10000, libro = "tech" }
+"mountain pattern" = { mo = 250, libro = "ue" }
+"mountain pattern armor" = { mo = 250, libro = "uc" }
+"mug/tankard" = { mo = 0.02, libro = "cr" }
+"muleback cords" = { mo = 1000, libro = "apg" }
+"mummer's ruff" = { mo = 3500, libro = "ue" }
+"murderer's blackcloth" = { mo = 12405, libro = "apg" }
+"musical staff" = { mo = 32000, libro = "ue" }
+"musk kit" = { mo = 25, libro = "acg" }
+"musket" = { mo = 1500, libro = "uc" }
+"musket, axe" = { mo = 1600, libro = "uc" }
+"musket, double-barreled" = { mo = 2500, libro = "uc" }
+"musket, warhammer" = { mo = 1600, libro = "uc" }
+"naga-scale bindi" = { mo = 6600, libro = "ue" }
+"nagaji scale polish" = { mo = 1400, libro = "arg" }
+"naginata" = { mo = 35, libro = "uc" }
+"nanite ablative armor" = { mo = 10000, libro = "tech" }
+"nanite canister" = { mo = 500, libro = "tech" }
+"neck guard" = { mo = 10, libro = "arg" }
+"necklace of adaptation" = { mo = 9000, libro = "cr" }
+"necklace of fireballs type i" = { mo = 1650, libro = "cr" }
+"necklace of fireballs type ii" = { mo = 2700, libro = "cr" }
+"necklace of fireballs type iii" = { mo = 4350, libro = "cr" }
+"necklace of fireballs type iv" = { mo = 5400, libro = "cr" }
+"necklace of fireballs type v" = { mo = 5850, libro = "cr" }
+"necklace of fireballs type vi" = { mo = 8100, libro = "cr" }
+"necklace of fireballs type vii" = { mo = 8700, libro = "cr" }
+"necklace of ki serenity" = { mo = 16000, libro = "apg" }
+"necklace of netted stars" = { mo = 42000, libro = "ue" }
+"necklace of spectral strikes" = { mo = 35500, libro = "ma" }
+"necromancer's athame" = { mo = 20000, libro = "apg" }
+"necrophidius" = { mo = 7500, libro = "b2" }
+"nectar of the gods" = { mo = 5000, libro = "ma" }
+"needles of fleshgraving" = { mo = 8000, libro = "ue" }
+"net" = { mo = 20, libro = "cr" }
+"neurocam" = { mo = 36000, libro = "tech" }
+"nightdrops" = { mo = 250, libro = "ue" }
+"nightmare boots" = { mo = 8500, libro = "ue" }
+"nightmare horseshoes" = { mo = 9000, libro = "ue" }
+"nine lives stealer" = { mo = 23057, libro = "cr" }
+"nine-ring broadsword" = { mo = 15, libro = "ue" }
+"nine-section whip" = { mo = 8, libro = "uc" }
+"noble's outfit" = { mo = 75, libro = "cr" }
+"noble's vigilant pillbox" = { mo = 3600, libro = "ue" }
+"nodachi" = { mo = 60, libro = "uc" }
+"nuclear resonator" = { mo = 90000, libro = "tech" }
+"null blade" = { mo = 58835, libro = "tech" }
+"nunchaku" = { mo = 2, libro = "cr" }
+"nurse" = { mo = 0.7, libro = "ue" }
+"nushadir" = { mo = 10, libro = "apg", unita = "vial" }
+"o-yoroi" = { mo = 1700, libro = "uc" }
+"oar" = { mo = 2, libro = "cr" }
+"oathbow" = { mo = 25600, libro = "cr" }
+"obals" = { mo = 12, libro = "acg" }
+"obsession log" = { mo = 25, libro = "arg" }
+"obsession ring" = { mo = 116500, libro = "ue" }
+"obsidian" = { mo = 850, libro = "ue" }
+"octopus" = { mo = 25, libro = "ue" }
+"ogre hook" = { mo = 24, libro = "ue" }
+"oil" = { mo = 0.1, libro = "ue" }
+"oil of silence" = { mo = 250, libro = "uc" }
+"oil of the masters" = { mo = 50, libro = "acg" }
+"oldlaw whiskey" = { mo = 20, libro = "ue" }
+"one-way window" = { mo = 4000, libro = "acg" }
+"oracle's kit" = { mo = 9, libro = "ue" }
+"orb of foul abaddon" = { mo = 18000, libro = "ue" }
+"orb of golden heaven" = { mo = 22000, libro = "ue" }
+"orb of pure law" = { mo = 60000, libro = "ue" }
+"orb of storms" = { mo = 48000, libro = "cr" }
+"orb of utter chaos" = { mo = 36000, libro = "ue" }
+"orc double axe" = { mo = 60, libro = "ue" }
+"orc trail rations" = { mo = 1, libro = "ue" }
+"origami swarm" = { mo = 300, libro = "ue" }
+"ornament of healing light" = { mo = 10000, libro = "ue" }
+"otherworldly kimono" = { mo = 67000, libro = "ue" }
+"otter" = { mo = 20, libro = "ue" }
+"otyugh hide" = { mo = 2565, libro = "ue" }
+"owl" = { mo = 10, libro = "ue" }
+"padded" = { mo = 5, libro = "cr" }
+"padzahr" = { mo = 80, libro = "ue" }
+"paladin's kit" = { mo = 11, libro = "ue" }
+"panic suit" = { mo = 2000, libro = "tech" }
+"paper" = { mo = 0.4, libro = "cr", unita = "sheet" }
+"paper candle firework" = { mo = 1, libro = "ue" }
+"parade" = { mo = 25, libro = "ue" }
+"parchment" = { mo = 0.2, libro = "cr", unita = "sheet" }
+"parrot" = { mo = 50, libro = "ue" }
+"pata" = { mo = 14, libro = "uc" }
+"patchwork cloak" = { mo = 5, libro = "ue" }
+"pathfinder's kit" = { mo = 12, libro = "ue" }
+"pathstones" = { mo = 50, libro = "acg" }
+"pauldrons of the bull" = { mo = 10000, libro = "ue" }
+"pauldrons of the serpent" = { mo = 3000, libro = "ue" }
+"pauldrons of the watchful lion" = { mo = 10800, libro = "ue" }
+"pearl of power, 1st-level spell" = { mo = 1000, libro = "cr" }
+"pearl of power, 2nd-level spell" = { mo = 4000, libro = "cr" }
+"pearl of power, 3rd-level spell" = { mo = 9000, libro = "cr" }
+"pearl of power, 4th-level spell" = { mo = 16000, libro = "cr" }
+"pearl of power, 5th-level spell" = { mo = 25000, libro = "cr" }
+"pearl of power, 6th-level spell" = { mo = 36000, libro = "cr" }
+"pearl of power, 7th-level spell" = { mo = 49000, libro = "cr" }
+"pearl of power, 8th-level spell" = { mo = 64000, libro = "cr" }
+"pearl of power, 9th-level spell" = { mo = 81000, libro = "cr" }
+"pearl of power, two spells" = { mo = 70000, libro = "cr" }
+"pearl of the sirines" = { mo = 15300, libro = "cr" }
+"peasant's outfit" = { mo = 0.1, libro = "cr" }
+"pellets" = { mo = 1, libro = "ue" }
+"penitent's robes" = { mo = 95000, libro = "ma" }
+"pepperbox" = { mo = 3000, libro = "uc" }
+"pepperbox rifle" = { mo = 7000, libro = "ue" }
+"perfume/cologne" = { mo = 5, libro = "ue" }
+"periapt of health" = { mo = 7500, libro = "cr" }
+"periapt of proof against poison" = { mo = 27000, libro = "cr" }
+"periapt of protection from curses" = { mo = 12000, libro = "ue" }
+"periapt of wound closure" = { mo = 15000, libro = "cr" }
+"periscope" = { mo = 20, libro = "apg" }
+"phantasmal gem" = { mo = 4000, libro = "arg" }
+"philter of love" = { mo = 3000, libro = "apg" }
+"phoenix cloak" = { mo = 55000, libro = "ma" }
+"phylactery of faithfulness" = { mo = 1000, libro = "cr" }
+"phylactery of negative channeling" = { mo = 11000, libro = "cr" }
+"phylactery of positive channeling" = { mo = 11000, libro = "cr" }
+"phylactery of the shepherd" = { mo = 7000, libro = "ue" }
+"physician's spectacles" = { mo = 4900, libro = "acg" }
+"pick of stonecleaving" = { mo = 11308, libro = "ma" }
+"pick, miner's" = { mo = 3, libro = "cr" }
+"pickpocket's outfit" = { mo = 5, libro = "ue" }
+"pig" = { mo = 10, libro = "ue" }
+"pilum" = { mo = 5, libro = "apg" }
+"pipes of dissolution" = { mo = 12000, libro = "ue" }
+"pipes of haunting" = { mo = 6000, libro = "cr" }
+"pipes of pain" = { mo = 12000, libro = "ue" }
+"pipes of sounding" = { mo = 1800, libro = "cr" }
+"pipes of the sewers" = { mo = 1150, libro = "cr" }
+"pipes of the warren guardian" = { mo = 6000, libro = "arg" }
+"pirate's eye patch" = { mo = 2600, libro = "ue" }
+"pistol" = { mo = 1000, libro = "uc" }
+"pistol of the infinite sky" = { mo = 73300, libro = "ue" }
+"pistol, coat" = { mo = 750, libro = "uc" }
+"pistol, dagger" = { mo = 740, libro = "uc" }
+"pistol, double-barreled" = { mo = 1750, libro = "uc" }
+"pistol, dragon" = { mo = 1000, libro = "uc" }
+"pistol, sword cane" = { mo = 775, libro = "uc" }
+"pitcher" = { mo = 0.02, libro = "cr" }
+"piton" = { mo = 0.1, libro = "cr" }
+"pitted bullet" = { mo = 5, libro = "ue" }
+"plague mask" = { mo = 27000, libro = "ue" }
+"plague rat belt" = { mo = 5200, libro = "ue" }
+"plague rat belt, greater" = { mo = 11200, libro = "ue" }
+"plasmathrower" = { mo = 30000, libro = "tech" }
+"plate armor of the deep" = { mo = 24650, libro = "cr" }
+"pliant gloves" = { mo = 10000, libro = "ue" }
+"plume of panache" = { mo = 1000, libro = "acg" }
+"pocketed scarf" = { mo = 8, libro = "ue" }
+"poet's cloak" = { mo = 9750, libro = "acg" }
+"poison tattoo" = { mo = 50, libro = "arg" }
+"poison ward salve" = { mo = 15, libro = "acg" }
+"poisoned sand tube" = { mo = 1, libro = "uc" }
+"poisoner's gloves" = { mo = 5000, libro = "ue" }
+"poisoner's jacket, greater" = { mo = 58000, libro = "ue" }
+"poisoner's jacket, lesser" = { mo = 12000, libro = "ue" }
+"poisoning sheath" = { mo = 50, libro = "ue" }
+"polarity hammer" = { mo = 12310, libro = "ue" }
+"pole" = { mo = 0.05, libro = "cr" }
+"polo gear" = { mo = 0.5, libro = "ue" }
+"polymorphic pouch" = { mo = 5000, libro = "ue" }
+"poncho" = { mo = 0.5, libro = "ue" }
+"portable alchemist's lab" = { mo = 75, libro = "ue" }
+"portable altar" = { mo = 250, libro = "ue" }
+"portable bridge" = { mo = 200, libro = "ue" }
+"portable hole" = { mo = 20000, libro = "cr" }
+"portable prison" = { mo = 200, libro = "acg" }
+"portable ram" = { mo = 10, libro = "ue" }
+"portrait book" = { mo = 10, libro = "apg" }
+"pot" = { mo = 0.8, libro = "cr" }
+"potion sponge" = { mo = 2, libro = "arg" }
+"powder" = { mo = 0.01, libro = "apg" }
+"powder horn" = { mo = 3, libro = "uc" }
+"powdered milk" = { mo = 0.1, libro = "ue" }
+"power cable" = { mo = 500, libro = "tech" }
+"power receiver" = { mo = 5000, libro = "tech" }
+"pox burster" = { mo = 50, libro = "arg" }
+"prayer wheel of ethical strength" = { mo = 10000, libro = "ue" }
+"prestidigitator's cloak" = { mo = 17200, libro = "ue" }
+"preyfinder" = { mo = 85000, libro = "acg" }
+"prismatic plate" = { mo = 160650, libro = "ue" }
+"prophet's pectoral" = { mo = 6000, libro = "ue" }
+"pseudodragon" = { mo = 200, libro = "ue" }
+"pugwampi braid" = { mo = 9000, libro = "mc" }
+"pulley" = { mo = 2, libro = "apg" }
+"punching dagger" = { mo = 2, libro = "ue" }
+"purifying pearl" = { mo = 19000, libro = "arg" }
+"pyrography kit" = { mo = 1, libro = "ue" }
+"pyxes of redirected focus" = { mo = 1000, libro = "ue" }
+"quadrens" = { mo = 8, libro = "uc" }
+"quantum box" = { mo = 40000, libro = "tech", coppia = true }
+"quarterstaff of vaulting" = { mo = 19100, libro = "ue" }
+"quick block buckler" = { mo = 36155, libro = "ue" }
+"quick runner's shirt" = { mo = 1000, libro = "ue" }
+"quickchange cloak" = { mo = 1500, libro = "ue" }
+"quickdraw shield, light wooden or steel" = { mo = 59, libro = "apg" }
+"quickfingers gloves" = { mo = 2500, libro = "arg" }
+"quilted cloth" = { mo = 100, libro = "apg" }
+"rabbit" = { mo = 2, libro = "ue" }
+"raccoon" = { mo = 5, libro = "ue" }
+"racing broom of flying" = { mo = 30000, libro = "ue" }
+"radiation detector" = { mo = 2000, libro = "tech" }
+"rager's aid" = { mo = 25, libro = "acg" }
+"rail gun" = { mo = 30000, libro = "tech" }
+"rainbow lenses" = { mo = 21000, libro = "ue" }
+"ram, portable" = { mo = 10, libro = "cr" }
+"ranger's kit" = { mo = 9, libro = "ue" }
+"ranseur" = { mo = 10, libro = "cr" }
+"rapier" = { mo = 20, libro = "cr" }
+"rapier of battlefield movement" = { mo = 30320, libro = "acg" }
+"rapier of puncturing" = { mo = 50320, libro = "cr" }
+"rat" = { mo = 0.01, libro = "ue" }
+"rat, dire" = { mo = 5, libro = "ue" }
+"raven" = { mo = 2, libro = "ue" }
+"reagent paper" = { mo = 1, libro = "acg" }
+"reaver's scythe" = { mo = 80318, libro = "apg" }
+"red feather fan" = { mo = 5000, libro = "arg" }
+"reinforced scarf" = { mo = 10, libro = "ue" }
+"rending claw blade" = { mo = 10305, libro = "arg" }
+"repeating crossbow bolts" = { mo = 0.2, libro = "ue", lotto = [1, 5] }
+"repeating hand crossbow" = { mo = 800, libro = "ue" }
+"repeating heavy crossbow" = { mo = 400, libro = "ue" }
+"repeating light crossbow" = { mo = 250, libro = "ue" }
+"resplendent robe of the thespian" = { mo = 75000, libro = "ue" }
+"resplendent uniform coat" = { mo = 7000, libro = "ue" }
+"restless lockpicks" = { mo = 8000, libro = "ue" }
+"restoration dust" = { mo = 2000, libro = "acg" }
+"restorative ointment" = { mo = 4000, libro = "cr" }
+"revolver" = { mo = 4000, libro = "uc" }
+"rhinarium paste" = { mo = 75, libro = "mc" }
+"rhino hide" = { mo = 5165, libro = "cr" }
+"rhoka sword" = { mo = 25, libro = "ue" }
+"rhomphaia" = { mo = 15, libro = "uc" }
+"rice paper" = { mo = 0.05, libro = "apg", unita = "sheet" }
+"ricochet hammer" = { mo = 20301, libro = "apg" }
+"rifle" = { mo = 5000, libro = "uc" }
+"rifle, pepperbox" = { mo = 7000, libro = "uc" }
+"righteous fist amulet" = { mo = 4000, libro = "ue" }
+"ring gates" = { mo = 40000, libro = "cr" }
+"ring of ancestral blood magic" = { mo = 4000, libro = "acg" }
+"ring of animal friendship" = { mo = 10800, libro = "cr" }
+"ring of arcane mastery" = { mo = 20000, libro = "ue" }
+"ring of arcane signets" = { mo = 1000, libro = "apg" }
+"ring of blinking" = { mo = 27000, libro = "cr" }
+"ring of chameleon power" = { mo = 12700, libro = "cr" }
+"ring of climbing" = { mo = 2500, libro = "cr" }
+"ring of climbing, improved" = { mo = 10000, libro = "cr" }
+"ring of continuation" = { mo = 56000, libro = "ue" }
+"ring of counterspells" = { mo = 4000, libro = "cr" }
+"ring of craft magic" = { mo = 12000, libro = "ue" }
+"ring of curing" = { mo = 10000, libro = "ue" }
+"ring of delayed doom" = { mo = 45000, libro = "apg" }
+"ring of djinni calling" = { mo = 125000, libro = "cr" }
+"ring of ectoplasmic invigoration" = { mo = 12000, libro = "ue" }
+"ring of elemental command" = { mo = 200000, libro = "cr" }
+"ring of elemental command (air)" = { mo = 200000, libro = "cr" }
+"ring of elemental command (earth)" = { mo = 200000, libro = "cr" }
+"ring of elemental command (fire)" = { mo = 200000, libro = "cr" }
+"ring of elemental command (water)" = { mo = 200000, libro = "cr" }
+"ring of eloquence" = { mo = 3500, libro = "acg" }
+"ring of energy dampening" = { mo = 31500, libro = "ma" }
+"ring of energy resistance, greater" = { mo = 44000, libro = "cr" }
+"ring of energy resistance, major" = { mo = 28000, libro = "cr" }
+"ring of energy resistance, minor" = { mo = 12000, libro = "cr" }
+"ring of energy shroud" = { mo = 19500, libro = "ue" }
+"ring of evasion" = { mo = 25000, libro = "cr" }
+"ring of feather falling" = { mo = 2200, libro = "cr" }
+"ring of ferocious action" = { mo = 3000, libro = "ue" }
+"ring of foe focus" = { mo = 10000, libro = "ue" }
+"ring of force shield" = { mo = 8500, libro = "cr" }
+"ring of forcefangs" = { mo = 8000, libro = "apg" }
+"ring of freedom of movement" = { mo = 40000, libro = "cr" }
+"ring of friend shield" = { mo = 50000, libro = "cr", coppia = true }
+"ring of friend shield (pair)" = { mo = 50000, libro = "cr" }
+"ring of grit mastery" = { mo = 6840, libro = "ue" }
+"ring of heroes" = { mo = 8000, libro = "apg" }
+"ring of invisibility" = { mo = 20000, libro = "cr" }
+"ring of jumping" = { mo = 2500, libro = "cr" }
+"ring of jumping, improved" = { mo = 10000, libro = "cr" }
+"ring of ki mastery" = { mo = 10000, libro = "ue" }
+"ring of lingering blood magic" = { mo = 2000, libro = "acg" }
+"ring of maniacal devices" = { mo = 5000, libro = "apg" }
+"ring of mind shielding" = { mo = 8000, libro = "cr" }
+"ring of natural attunement (drake)" = { mo = 12880, libro = "acg" }
+"ring of natural attunement (kami)" = { mo = 7800, libro = "acg" }
+"ring of natural attunement (leshy)" = { mo = 2800, libro = "acg" }
+"ring of powerful blood magic" = { mo = 3000, libro = "acg" }
+"ring of protection +1" = { mo = 2000, libro = "cr" }
+"ring of protection +2" = { mo = 8000, libro = "cr" }
+"ring of protection +3" = { mo = 18000, libro = "cr" }
+"ring of protection +4" = { mo = 32000, libro = "cr" }
+"ring of protection +5" = { mo = 50000, libro = "cr" }
+"ring of ram, the" = { mo = 8600, libro = "cr" }
+"ring of rat fangs" = { mo = 5000, libro = "ue" }
+"ring of regeneration" = { mo = 90000, libro = "cr" }
+"ring of resilience" = { mo = 15000, libro = "acg" }
+"ring of retribution" = { mo = 15000, libro = "apg" }
+"ring of return" = { mo = 33600, libro = "ue" }
+"ring of revelation, greater" = { mo = 16000, libro = "apg" }
+"ring of revelation, lesser" = { mo = 10000, libro = "apg" }
+"ring of revelation, superior" = { mo = 24000, libro = "apg" }
+"ring of sacred mistletoe" = { mo = 6000, libro = "ue" }
+"ring of shooting stars" = { mo = 50000, libro = "cr" }
+"ring of spell storing" = { mo = 50000, libro = "cr" }
+"ring of spell storing, major" = { mo = 200000, libro = "cr" }
+"ring of spell storing, minor" = { mo = 18000, libro = "cr" }
+"ring of spell turning" = { mo = 100000, libro = "cr" }
+"ring of strength sapping" = { mo = 8000, libro = "ue" }
+"ring of summoning affinity (aeon)" = { mo = 7800, libro = "acg" }
+"ring of summoning affinity (agathion)" = { mo = 7700, libro = "acg" }
+"ring of summoning affinity (angel)" = { mo = 7200, libro = "acg" }
+"ring of summoning affinity (archon)" = { mo = 7000, libro = "acg" }
+"ring of summoning affinity (asura)" = { mo = 7600, libro = "acg" }
+"ring of summoning affinity (daemon)" = { mo = 10600, libro = "acg" }
+"ring of summoning affinity (div)" = { mo = 9100, libro = "acg" }
+"ring of summoning affinity (inevitable)" = { mo = 8100, libro = "acg" }
+"ring of summoning affinity (kyton)" = { mo = 7300, libro = "acg" }
+"ring of summoning affinity (protean)" = { mo = 7200, libro = "acg" }
+"ring of summoning affinity (psychopomp)" = { mo = 7600, libro = "acg" }
+"ring of summoning affinity (qlippoth)" = { mo = 8600, libro = "acg" }
+"ring of sustenance" = { mo = 2500, libro = "cr" }
+"ring of swarming stabs" = { mo = 6000, libro = "ue" }
+"ring of swimming" = { mo = 2500, libro = "cr" }
+"ring of swimming, improved" = { mo = 10000, libro = "cr" }
+"ring of tactical precision" = { mo = 11000, libro = "ue" }
+"ring of telekinesis" = { mo = 75000, libro = "cr" }
+"ring of the ecclesiarch" = { mo = 28500, libro = "ue" }
+"ring of the grasping grave" = { mo = 2000, libro = "ue" }
+"ring of the ram" = { mo = 8600, libro = "cr" }
+"ring of the sea strider" = { mo = 14000, libro = "ue" }
+"ring of the sophisticate" = { mo = 11000, libro = "ue" }
+"ring of the troglodyte" = { mo = 12000, libro = "ue" }
+"ring of three wishes" = { mo = 120000, libro = "cr" }
+"ring of transcendent spells" = { mo = 30000, libro = "ma" }
+"ring of transposition" = { mo = 10800, libro = "ue" }
+"ring of vengeful blood magic" = { mo = 5400, libro = "acg" }
+"ring of water walking" = { mo = 15000, libro = "cr" }
+"ring of wizardry (i)" = { mo = 20000, libro = "cr" }
+"ring of wizardry (ii)" = { mo = 40000, libro = "cr" }
+"ring of wizardry (iii)" = { mo = 70000, libro = "cr" }
+"ring of wizardry (iv)" = { mo = 100000, libro = "cr" }
+"ring of wizardry, i" = { mo = 20000, libro = "cr" }
+"ring of wizardry, ii" = { mo = 40000, libro = "cr" }
+"ring of wizardry, iii" = { mo = 70000, libro = "cr" }
+"ring of wizardry, iv" = { mo = 100000, libro = "cr" }
+"ring of x-ray vision" = { mo = 25000, libro = "cr" }
+"road or gate toll" = { mo = 0.01, libro = "cr" }
+"roar cord" = { mo = 15, libro = "arg" }
+"robe of arcane heritage" = { mo = 16000, libro = "ue" }
+"robe of blending" = { mo = 8400, libro = "cr" }
+"robe of bones" = { mo = 2400, libro = "cr" }
+"robe of components" = { mo = 5000, libro = "ue" }
+"robe of eyes" = { mo = 120000, libro = "cr" }
+"robe of gates" = { mo = 64000, libro = "ue" }
+"robe of infinite twine" = { mo = 1000, libro = "ue" }
+"robe of needles" = { mo = 1000, libro = "ue" }
+"robe of scintillating colors" = { mo = 27000, libro = "cr" }
+"robe of stars" = { mo = 58000, libro = "cr" }
+"robe of the archmagi" = { mo = 75000, libro = "cr" }
+"robe of useful items" = { mo = 7000, libro = "cr" }
+"robe, monk's" = { mo = 13000, libro = "cr" }
+"robes of arcane heritage" = { mo = 16000, libro = "apg" }
+"robojack" = { mo = 30000, libro = "tech" }
+"rocket launcher" = { mo = 10800, libro = "tech" }
+"rod of abrupt hexes" = { mo = 35000, libro = "acg" }
+"rod of absorption" = { mo = 50000, libro = "cr" }
+"rod of alertness" = { mo = 85000, libro = "cr" }
+"rod of balance" = { mo = 15000, libro = "ue" }
+"rod of beguiling" = { mo = 18000, libro = "ue" }
+"rod of cancellation" = { mo = 11000, libro = "cr" }
+"rod of dwarven might" = { mo = 80000, libro = "ue" }
+"rod of enemy detection" = { mo = 23500, libro = "cr" }
+"rod of escape" = { mo = 15000, libro = "ue" }
+"rod of flailing" = { mo = 50000, libro = "cr" }
+"rod of flame extinguishing" = { mo = 15000, libro = "cr" }
+"rod of grasping hexes" = { mo = 3000, libro = "acg" }
+"rod of ice" = { mo = 8500, libro = "ue" }
+"rod of immovable" = { mo = 5000, libro = "cr" }
+"rod of interminable hexes" = { mo = 3000, libro = "acg" }
+"rod of lordly might" = { mo = 70000, libro = "cr" }
+"rod of metal and mineral detection" = { mo = 10500, libro = "cr" }
+"rod of mind mastery" = { mo = 67000, libro = "ue" }
+"rod of negation" = { mo = 37000, libro = "cr" }
+"rod of nettles" = { mo = 18000, libro = "ue" }
+"rod of potent hexes" = { mo = 9000, libro = "acg" }
+"rod of python" = { mo = 13000, libro = "cr" }
+"rod of ruin" = { mo = 16000, libro = "ue" }
+"rod of rulership" = { mo = 60000, libro = "cr" }
+"rod of security" = { mo = 61000, libro = "cr" }
+"rod of shadows" = { mo = 64305, libro = "ue" }
+"rod of splendor" = { mo = 25000, libro = "cr" }
+"rod of steadfast resolve" = { mo = 38305, libro = "ue" }
+"rod of the aboleth" = { mo = 29000, libro = "ue" }
+"rod of the python" = { mo = 13000, libro = "cr" }
+"rod of the viper" = { mo = 19000, libro = "cr" }
+"rod of the wayang" = { mo = 12000, libro = "ue" }
+"rod of thunder and lightning" = { mo = 33000, libro = "cr" }
+"rod of thunderous force" = { mo = 5400, libro = "ue" }
+"rod of viper" = { mo = 19000, libro = "cr" }
+"rod of voracious hexes" = { mo = 9000, libro = "acg" }
+"rod of withering" = { mo = 25000, libro = "cr" }
+"rod of wonder" = { mo = 12000, libro = "cr" }
+"rod that should not be (greater)" = { mo = 40000, libro = "ue" }
+"rod that should not be (lesser)" = { mo = 12000, libro = "ue" }
+"rogue's kit" = { mo = 50, libro = "ue" }
+"rope" = { mo = 1, libro = "ue" }
+"rope dart" = { mo = 1, libro = "uc" }
+"rope of climbing" = { mo = 3000, libro = "cr" }
+"rope of entanglement" = { mo = 21000, libro = "cr" }
+"rope of knots" = { mo = 6000, libro = "ue" }
+"rope, hemp" = { mo = 1, libro = "cr", unita = "50 ft." }
+"rope, silk" = { mo = 10, libro = "cr", unita = "50 ft." }
+"rope, spider's silk" = { mo = 100, libro = "apg", unita = "50 ft." }
+"roperunner" = { mo = 50, libro = "acg" }
+"rounders gear" = { mo = 0.1, libro = "ue" }
+"rowboat" = { mo = 50, libro = "cr" }
+"royal outfit" = { mo = 200, libro = "cr" }
+"rubble gloves" = { mo = 8000, libro = "arg" }
+"rumboozle" = { mo = 0.1, libro = "ue" }
+"runes of the crone's coven" = { mo = 16000, libro = "acg" }
+"runes of the old faith" = { mo = 16000, libro = "acg" }
+"rusting powder" = { mo = 60, libro = "ue" }
+"saboteur's goggles" = { mo = 16000, libro = "acg" }
+"sack" = { mo = 0.1, libro = "cr" }
+"sacred avenger" = { mo = 202630, libro = "ma" }
+"saddle, military" = { mo = 20, libro = "cr" }
+"saddle, pack" = { mo = 5, libro = "cr" }
+"saddle, riding" = { mo = 10, libro = "cr" }
+"saddlebags" = { mo = 4, libro = "cr" }
+"sai" = { mo = 1, libro = "cr" }
+"sailing ship" = { mo = 10000, libro = "cr" }
+"salve of slipperiness" = { mo = 1000, libro = "cr" }
+"samsaran life wheel" = { mo = 25, libro = "arg" }
+"sandals of quick reaction" = { mo = 4000, libro = "ue" }
+"sandals of the lightest step" = { mo = 5000, libro = "ue" }
+"sansetsukon" = { mo = 8, libro = "uc" }
+"sap" = { mo = 1, libro = "cr" }
+"sapling rod" = { mo = 16650, libro = "ue" }
+"sash of flowing water" = { mo = 25000, libro = "ue" }
+"sash of the war champion" = { mo = 4000, libro = "apg" }
+"saw" = { mo = 0.04, libro = "apg" }
+"sawtooth sabre" = { mo = 35, libro = "ue" }
+"scabbard of honing" = { mo = 500, libro = "ue" }
+"scabbard of keen edges" = { mo = 16000, libro = "cr" }
+"scabbard of many blades" = { mo = 5000, libro = "acg" }
+"scabbard of stanching" = { mo = 5000, libro = "apg" }
+"scabbard of vigor" = { mo = 1800, libro = "apg" }
+"scale mail" = { mo = 50, libro = "cr" }
+"scale, merchant's" = { mo = 2, libro = "cr" }
+"scarab breastplate" = { mo = 32350, libro = "ue" }
+"scarab of protection" = { mo = 38000, libro = "cr" }
+"scarab, golembane" = { mo = 2500, libro = "cr" }
+"scarecrow" = { mo = 15500, libro = "b2" }
+"scavenger beetle colony" = { mo = 3, libro = "acg" }
+"scent cloak" = { mo = 20, libro = "ue" }
+"scentbane incense" = { mo = 80, libro = "arg" }
+"scepter of heaven" = { mo = 74000, libro = "ue" }
+"scholar's outfit" = { mo = 5, libro = "cr" }
+"scholar's ring" = { mo = 8700, libro = "ue" }
+"school of eyes" = { mo = 5000, libro = "ue" }
+"scimitar" = { mo = 15, libro = "cr" }
+"scimitar of the spellthief" = { mo = 75815, libro = "ue" }
+"scizore" = { mo = 20, libro = "uc" }
+"scorpion whip" = { mo = 5, libro = "uc" }
+"scorpion, greensting" = { mo = 15, libro = "ue" }
+"screaming bolt" = { mo = 267, libro = "cr" }
+"scrivener's kit" = { mo = 2, libro = "ue" }
+"scroll box" = { mo = 5, libro = "ue" }
+"scroll case" = { mo = 1, libro = "cr" }
+"scythe" = { mo = 18, libro = "cr" }
+"sea tyrant's patch" = { mo = 70000, libro = "ue" }
+"sea-knife" = { mo = 8, libro = "arg" }
+"seafoam shawl" = { mo = 6000, libro = "ue" }
+"sealing wax" = { mo = 1, libro = "cr" }
+"sealord wine" = { mo = 15, libro = "ue" }
+"searing arrow" = { mo = 1516, libro = "apg" }
+"seaweed leshy" = { mo = 4500, libro = "b3" }
+"security belt" = { mo = 12500, libro = "ue" }
+"seducer's bane" = { mo = 9900, libro = "ue" }
+"see invisibility sight" = { mo = 12000, libro = "uc" }
+"seeker's sight" = { mo = 12000, libro = "ue" }
+"seer's tea" = { mo = 550, libro = "ue" }
+"sentry mannequin" = { mo = 30, libro = "ue" }
+"serpent belt" = { mo = 9000, libro = "ue" }
+"serpent belt, greater" = { mo = 20000, libro = "ue" }
+"serpent's band" = { mo = 9000, libro = "ue" }
+"serpent-necked flail" = { mo = 32315, libro = "mc" }
+"serpentine choker" = { mo = 16000, libro = "mc" }
+"seven-branched sword" = { mo = 50, libro = "ue" }
+"seven-league boots" = { mo = 80000, libro = "ma" }
+"sewing needle" = { mo = 0.5, libro = "cr" }
+"sextant" = { mo = 500, libro = "apg" }
+"shackles of compliance" = { mo = 3280, libro = "ue" }
+"shackles of durance vile" = { mo = 16200, libro = "ue" }
+"shadow falconer's glove" = { mo = 8000, libro = "ue" }
+"shadow spike" = { mo = 96600, libro = "ma" }
+"shadow stencils" = { mo = 30, libro = "arg" }
+"shadow's touch" = { mo = 102962, libro = "ma" }
+"shadowcloy" = { mo = 25, libro = "arg" }
+"shadowform belt" = { mo = 110000, libro = "ue" }
+"shaman's kit" = { mo = 9, libro = "acg" }
+"shang gou" = { mo = 6, libro = "uc" }
+"shard gel" = { mo = 25, libro = "ue" }
+"shark tooth amulet" = { mo = 9000, libro = "arg" }
+"shatterspike" = { mo = 4315, libro = "cr" }
+"shaving kit" = { mo = 15, libro = "ue" }
+"shawl of life-keeping" = { mo = 1000, libro = "ue" }
+"shawl of the crone" = { mo = 16000, libro = "ue" }
+"sheath of bladestealth" = { mo = 5000, libro = "apg" }
+"sheep" = { mo = 20, libro = "ue" }
+"sheriff's whistle" = { mo = 1, libro = "arg" }
+"shield cloak" = { mo = 1000, libro = "ue" }
+"shield of the mage" = { mo = 14500, libro = "ue" }
+"shield sconce" = { mo = 1, libro = "ue" }
+"shield, heavy; steel" = { mo = 20, libro = "cr" }
+"shield, heavy; wooden" = { mo = 7, libro = "cr" }
+"shield, light; steel" = { mo = 9, libro = "cr" }
+"shield, light; wooden" = { mo = 3, libro = "cr" }
+"shield, tower" = { mo = 30, libro = "cr" }
+"shieldsplitter lance" = { mo = 18310, libro = "ue" }
+"shifter's sorrow" = { mo = 12780, libro = "cr" }
+"ship's boat" = { mo = 500, libro = "ue" }
+"shirt of immolation" = { mo = 8000, libro = "ue" }
+"shocking robe" = { mo = 11000, libro = "ue" }
+"shoes of lightning leaping" = { mo = 10500, libro = "ue" }
+"shoes of the firewalker" = { mo = 21000, libro = "ue" }
+"shortbow" = { mo = 30, libro = "cr" }
+"shortbow, composite" = { mo = 75, libro = "cr" }
+"shortspear" = { mo = 1, libro = "cr" }
+"shortsword" = { mo = 10, libro = "cr" }
+"shotel" = { mo = 30, libro = "uc" }
+"shotgun" = { mo = 5000, libro = "uc" }
+"shotgun, double-barreled" = { mo = 7000, libro = "uc" }
+"shovel" = { mo = 2, libro = "cr" }
+"shroud of disintegration" = { mo = 3300, libro = "ue" }
+"shuriken" = { mo = 0.2, libro = "cr", lotto = [1, 5] }
+"siangham" = { mo = 3, libro = "cr" }
+"sibat" = { mo = 2, libro = "uc" }
+"sica" = { mo = 10, libro = "uc" }
+"sickle" = { mo = 6, libro = "cr" }
+"signal booster" = { mo = 9000, libro = "tech" }
+"signal horn" = { mo = 1, libro = "apg" }
+"signal jammer" = { mo = 10000, libro = "tech" }
+"signal kite kit" = { mo = 5, libro = "arg" }
+"signal rocket" = { mo = 100, libro = "mc" }
+"signal whistle" = { mo = 0.8, libro = "cr" }
+"signet ring" = { mo = 5, libro = "cr" }
+"silent whistle" = { mo = 0.9, libro = "ue" }
+"silk rope" = { mo = 10, libro = "ue" }
+"silken ceremonial" = { mo = 30, libro = "ue" }
+"silken ceremonial armor" = { mo = 30, libro = "uc" }
+"silver dagger, masterwork" = { mo = 322, libro = "cr" }
+"silver smite bracelet" = { mo = 16000, libro = "apg" }
+"silversheen" = { mo = 250, libro = "cr" }
+"singing bell of striking" = { mo = 6000, libro = "ue" }
+"singing sword" = { mo = 165315, libro = "ue" }
+"sipping jacket" = { mo = 5000, libro = "ue" }
+"sizzling arrow" = { mo = 1516, libro = "apg" }
+"skald's kit" = { mo = 32, libro = "acg" }
+"skeleton key" = { mo = 85, libro = "ue" }
+"skillslot" = { mo = 2000, libro = "tech" }
+"skinstitch" = { mo = 6500, libro = "b4" }
+"skirmishing spear" = { mo = 19502, libro = "ma" }
+"skis" = { mo = 5, libro = "ue" }
+"skullcrusher gauntlets" = { mo = 15302, libro = "acg" }
+"skunk" = { mo = 10, libro = "ue" }
+"skyrocket firework" = { mo = 50, libro = "ue" }
+"slashing cloak" = { mo = 20000, libro = "ue" }
+"slayer's kit" = { mo = 22, libro = "acg" }
+"slayer's robe" = { mo = 15000, libro = "acg" }
+"slaying arrow" = { mo = 2282, libro = "cr" }
+"slaying arrow (greater)" = { mo = 4057, libro = "cr" }
+"sled" = { mo = 20, libro = "cr" }
+"sledge" = { mo = 1, libro = "cr" }
+"sleep arrow" = { mo = 132, libro = "cr" }
+"sleeve holster" = { mo = 100, libro = "acg" }
+"sleeves of many garments" = { mo = 200, libro = "ue" }
+"sleigh" = { mo = 50, libro = "ue" }
+"sling bullets" = { mo = 0.01, libro = "ue", lotto = [0.1, 10] }
+"sling staff, halfling" = { mo = 20, libro = "cr" }
+"slippers of cloudwalking" = { mo = 4400, libro = "ue" }
+"slippers of spider climbing" = { mo = 4800, libro = "cr" }
+"slippers of the triton" = { mo = 56000, libro = "ue" }
+"smart armor (compact form)" = { mo = 16500, libro = "tech" }
+"smelling salts" = { mo = 25, libro = "apg" }
+"smoke arrow" = { mo = 10, libro = "ue" }
+"smoke pellet" = { mo = 25, libro = "apg" }
+"smoked goggles" = { mo = 10, libro = "apg" }
+"smokestick" = { mo = 20, libro = "cr" }
+"smuggler's collapsible robe" = { mo = 48000, libro = "ue" }
+"snag net" = { mo = 30, libro = "ue" }
+"snake, constrictor" = { mo = 5, libro = "ue" }
+"snake, viper" = { mo = 5, libro = "ue" }
+"snakebiter arrow" = { mo = 306, libro = "mc" }
+"snakeskin tunic" = { mo = 8000, libro = "ue" }
+"snapleaf" = { mo = 750, libro = "ue" }
+"sneezing powder" = { mo = 60, libro = "apg", unita = "pouch" }
+"sniper goggles" = { mo = 20000, libro = "apg" }
+"sniper goggles, greater" = { mo = 50000, libro = "ue" }
+"snowshoes" = { mo = 5, libro = "ue" }
+"soap" = { mo = 0.5, libro = "cr", unita = "per lb." }
+"softpaw boots" = { mo = 25, libro = "arg" }
+"soldier's uniform" = { mo = 1, libro = "ue" }
+"solidsmoke pipeweed" = { mo = 1000, libro = "arg" }
+"sonic pistol" = { mo = 13000, libro = "tech" }
+"sonic rifle" = { mo = 26000, libro = "tech" }
+"soothe syrup" = { mo = 25, libro = "apg" }
+"soothsayer's raiment" = { mo = 10300, libro = "apg" }
+"sorcerer's kit" = { mo = 8, libro = "ue" }
+"sorcerer's robe" = { mo = 5000, libro = "ue" }
+"soul soap" = { mo = 200, libro = "apg" }
+"soul stimulant" = { mo = 300, libro = "ue" }
+"soulbound doll" = { mo = 4300, libro = "b2" }
+"soulbound eye" = { mo = 30000, libro = "ue" }
+"soulbound shell" = { mo = 115000, libro = "b4" }
+"sovereign glue" = { mo = 2400, libro = "cr" }
+"spacesuit" = { mo = 90000, libro = "tech" }
+"spark staff" = { mo = 12650, libro = "acg" }
+"sparkwake starknife" = { mo = 21324, libro = "apg" }
+"spear" = { mo = 2, libro = "cr" }
+"spectacles of understanding" = { mo = 3000, libro = "ue" }
+"spectral shroud" = { mo = 26000, libro = "ue" }
+"spell component pouch" = { mo = 5, libro = "cr" }
+"spell ward tower shield" = { mo = 25180, libro = "ue" }
+"spellbook" = { mo = 15, libro = "ue" }
+"spellbook, compact" = { mo = 50, libro = "arg", unita = "blank" }
+"spellbook, wizard's" = { mo = 15, libro = "cr", unita = "blank" }
+"spellbreaker" = { mo = 71600, libro = "ma" }
+"spellguard bracers" = { mo = 5000, libro = "ue" }
+"spellscorch" = { mo = 200, libro = "arg" }
+"spellstrike gloves" = { mo = 8000, libro = "ue" }
+"spelunking kit" = { mo = 174, libro = "ue" }
+"spider" = { mo = 25, libro = "ue" }
+"spider sac" = { mo = 30, libro = "arg" }
+"spider's fang" = { mo = 79102, libro = "ue" }
+"spider's silk rope" = { mo = 100, libro = "ue" }
+"spiderdraw" = { mo = 40, libro = "mc" }
+"spikebones" = { mo = 22000, libro = "mc" }
+"spiked chain" = { mo = 25, libro = "ue" }
+"spiked gauntlet" = { mo = 5, libro = "ue" }
+"spined shield" = { mo = 5580, libro = "cr" }
+"spirit blade" = { mo = 48502, libro = "apg" }
+"spirit caller" = { mo = 25302, libro = "ue" }
+"spiritualist rings" = { mo = 70000, libro = "ue" }
+"spiritwalk armor" = { mo = 25160, libro = "ma" }
+"splint mail" = { mo = 200, libro = "cr" }
+"springal" = { mo = 6000, libro = "uc" }
+"spyglass" = { mo = 1000, libro = "cr" }
+"stabling" = { mo = 0.5, libro = "cr", unita = "per day" }
+"staff of abjuration" = { mo = 82000, libro = "cr" }
+"staff of accompaniment" = { mo = 14800, libro = "ue" }
+"staff of acid" = { mo = 28600, libro = "ue" }
+"staff of aspects" = { mo = 37600, libro = "ue" }
+"staff of authority" = { mo = 23000, libro = "ue" }
+"staff of belittling" = { mo = 20000, libro = "ue" }
+"staff of blessed relief" = { mo = 7200, libro = "ue" }
+"staff of bolstering" = { mo = 20800, libro = "apg" }
+"staff of cackling wrath" = { mo = 23600, libro = "apg" }
+"staff of charming" = { mo = 17600, libro = "cr" }
+"staff of conjuration" = { mo = 82000, libro = "cr" }
+"staff of courage" = { mo = 19200, libro = "ue" }
+"staff of curses" = { mo = 43500, libro = "ue" }
+"staff of dark flame" = { mo = 47000, libro = "ue" }
+"staff of defense" = { mo = 62000, libro = "cr" }
+"staff of divination" = { mo = 82000, libro = "cr" }
+"staff of earth and stone" = { mo = 85800, libro = "cr" }
+"staff of eidolons" = { mo = 14400, libro = "ue" }
+"staff of electricity" = { mo = 31900, libro = "ue" }
+"staff of enchantment" = { mo = 82000, libro = "cr" }
+"staff of evocation" = { mo = 82000, libro = "cr" }
+"staff of feast and famine" = { mo = 20800, libro = "ue" }
+"staff of fire" = { mo = 18950, libro = "cr" }
+"staff of fortune" = { mo = 44400, libro = "apg" }
+"staff of frost" = { mo = 41400, libro = "cr" }
+"staff of healing" = { mo = 29600, libro = "cr" }
+"staff of heaven and earth" = { mo = 54000, libro = "ue" }
+"staff of hoarding" = { mo = 30016, libro = "apg" }
+"staff of hungry shadows" = { mo = 69300, libro = "ue" }
+"staff of illumination" = { mo = 51500, libro = "cr" }
+"staff of illusion" = { mo = 82000, libro = "cr" }
+"staff of journeys" = { mo = 13600, libro = "apg" }
+"staff of life" = { mo = 109400, libro = "cr" }
+"staff of many rays" = { mo = 52800, libro = "apg" }
+"staff of minor arcana" = { mo = 8000, libro = "ue" }
+"staff of mithral might" = { mo = 58000, libro = "ue" }
+"staff of necromancy" = { mo = 82000, libro = "cr" }
+"staff of obstacles" = { mo = 25800, libro = "apg" }
+"staff of one hundred hands" = { mo = 180200, libro = "ue" }
+"staff of passage" = { mo = 206900, libro = "cr" }
+"staff of performance" = { mo = 26800, libro = "apg" }
+"staff of power" = { mo = 235000, libro = "cr" }
+"staff of radiance" = { mo = 23200, libro = "ue" }
+"staff of revelations" = { mo = 20400, libro = "apg" }
+"staff of rigor" = { mo = 13600, libro = "apg" }
+"staff of shrieking" = { mo = 14400, libro = "apg" }
+"staff of size alteration" = { mo = 26150, libro = "cr" }
+"staff of slumber" = { mo = 34050, libro = "apg" }
+"staff of souls" = { mo = 16400, libro = "apg" }
+"staff of speaking" = { mo = 39600, libro = "ue" }
+"staff of spiders" = { mo = 30200, libro = "ue" }
+"staff of stealth" = { mo = 18400, libro = "apg" }
+"staff of swarming insects" = { mo = 22800, libro = "cr" }
+"staff of the avenger" = { mo = 37310, libro = "ue" }
+"staff of the hierophant" = { mo = 220000, libro = "ue" }
+"staff of the master" = { mo = 30000, libro = "ue" }
+"staff of the planes" = { mo = 63960, libro = "ue" }
+"staff of the scout" = { mo = 9600, libro = "ue" }
+"staff of the woodlands" = { mo = 100400, libro = "cr" }
+"staff of toxins" = { mo = 12600, libro = "apg" }
+"staff of transmutation" = { mo = 82000, libro = "cr" }
+"staff of traps" = { mo = 21200, libro = "apg" }
+"staff of travel" = { mo = 54400, libro = "ue" }
+"staff of tricks" = { mo = 8800, libro = "ue" }
+"staff of understanding" = { mo = 16000, libro = "ue" }
+"staff of vision" = { mo = 41250, libro = "apg" }
+"staff of weather" = { mo = 44200, libro = "apg" }
+"staff of woodlands" = { mo = 100400, libro = "cr" }
+"stalker's mask" = { mo = 3500, libro = "ue" }
+"stalking armor" = { mo = 8575, libro = "acg" }
+"stalwart breastplate" = { mo = 22350, libro = "ma" }
+"star candle firework" = { mo = 5, libro = "ue" }
+"star charts" = { mo = 200, libro = "arg" }
+"starfountain firework" = { mo = 500, libro = "ue" }
+"starknife" = { mo = 24, libro = "cr" }
+"stationery" = { mo = 1, libro = "ue" }
+"steadfast gut-stone" = { mo = 800, libro = "ue" }
+"steel-mind cap" = { mo = 33600, libro = "ue" }
+"steelhand circle" = { mo = 12000, libro = "ue" }
+"stench spray amulet" = { mo = 1600, libro = "mc" }
+"stillgut" = { mo = 50, libro = "arg", unita = "vial" }
+"stink ink" = { mo = 5, libro = "arg" }
+"stirge" = { mo = 20, libro = "ue" }
+"stole of justice" = { mo = 18000, libro = "ue" }
+"stone" = { mo = 35, libro = "ue" }
+"stone cloak, major" = { mo = 20000, libro = "ue" }
+"stone cloak, minor" = { mo = 10000, libro = "ue" }
+"stone coat" = { mo = 500, libro = "uc" }
+"stone colossus" = { mo = 300000, libro = "b4" }
+"stone familiar" = { mo = 6000, libro = "ue" }
+"stone golem" = { mo = 105000, libro = "b1" }
+"stone of alarm" = { mo = 2700, libro = "cr" }
+"stone of alliance" = { mo = 5000, libro = "ue" }
+"stone of conjuring earth elementals" = { mo = 90000, libro = "ue" }
+"stone of good luck" = { mo = 20000, libro = "cr" }
+"stone of good luck (luckstone)" = { mo = 20000, libro = "cr" }
+"stone salve" = { mo = 4000, libro = "ue" }
+"stonechipper salve" = { mo = 150, libro = "arg" }
+"stonefist gloves" = { mo = 10000, libro = "ma" }
+"stonemist cloak" = { mo = 3500, libro = "ue" }
+"stoneplate" = { mo = 1800, libro = "ue" }
+"stormcaller" = { mo = 98302, libro = "ma" }
+"stormlord's helm" = { mo = 35000, libro = "ue" }
+"stormlure" = { mo = 5400, libro = "ue" }
+"storyteller's dust" = { mo = 600, libro = "acg" }
+"stove can" = { mo = 10, libro = "ue" }
+"strand of prayer beads" = { mo = 45800, libro = "cr" }
+"strand of prayer beads, greater" = { mo = 95800, libro = "cr" }
+"strand of prayer beads, lesser" = { mo = 9600, libro = "cr" }
+"strand of prayer beads, standard" = { mo = 45800, libro = "cr" }
+"street meat" = { mo = 0.01, libro = "ue" }
+"stretcher" = { mo = 1, libro = "ue" }
+"string or twine" = { mo = 0.01, libro = "apg", unita = "50 ft." }
+"stubborn nail" = { mo = 100, libro = "ue" }
+"studded leather" = { mo = 25, libro = "cr" }
+"stun baton" = { mo = 5000, libro = "tech" }
+"stun gun" = { mo = 3000, libro = "tech" }
+"sugar glass bottle" = { mo = 1, libro = "acg" }
+"summon-slave crystal" = { mo = 10000, libro = "ue" }
+"summoner's kit" = { mo = 8, libro = "ue" }
+"summoner's sorrow" = { mo = 42816, libro = "ue" }
+"summoning shackle" = { mo = 5000, libro = "ue" }
+"sun blade" = { mo = 50335, libro = "cr" }
+"sunrod" = { mo = 2, libro = "cr" }
+"surgeon's tools" = { mo = 20, libro = "ue" }
+"sustaining spoon" = { mo = 5400, libro = "cr" }
+"suzerain scepter" = { mo = 20000, libro = "ue" }
+"swarmbane clasp" = { mo = 3000, libro = "ue" }
+"swarmsuit" = { mo = 20, libro = "apg" }
+"swashbuckler's kit" = { mo = 9, libro = "acg" }
+"swashbuckler's rapier" = { mo = 7320, libro = "acg" }
+"swift obsidian greataxe" = { mo = 11320, libro = "ue" }
+"sword cane" = { mo = 45, libro = "apg" }
+"sword cane pistol" = { mo = 775, libro = "ue" }
+"sword of inner fire" = { mo = 151315, libro = "ma" }
+"sword of life stealing" = { mo = 25715, libro = "cr" }
+"sword of subtlety" = { mo = 22310, libro = "cr" }
+"sword of the planes" = { mo = 22315, libro = "cr" }
+"sword, bastard" = { mo = 35, libro = "cr" }
+"sword, seven-branched" = { mo = 50, libro = "uc" }
+"sword, two-bladed" = { mo = 100, libro = "cr" }
+"swordbreaker dagger" = { mo = 10, libro = "apg" }
+"swordmaster's blindfold" = { mo = 80000, libro = "ue" }
+"swordmaster's flair" = { mo = 2500, libro = "acg" }
+"sylvan scimitar" = { mo = 47315, libro = "cr" }
+"symbol of luck" = { mo = 6000, libro = "arg" }
+"symbol of sanguine protection" = { mo = 17500, libro = "ue" }
+"symbol of unholy command" = { mo = 8000, libro = "arg" }
+"symptom kit" = { mo = 25, libro = "apg" }
+"tabard" = { mo = 5, libro = "ue" }
+"taiaha" = { mo = 10, libro = "uc" }
+"tailblade" = { mo = 11, libro = "arg" }
+"talons of leng" = { mo = 67000, libro = "ue" }
+"tangle bolt" = { mo = 226, libro = "apg" }
+"tangleburn bag" = { mo = 150, libro = "ue" }
+"tanglefoot bag" = { mo = 50, libro = "cr" }
+"taotieh" = { mo = 105000, libro = "b3" }
+"tatami-do" = { mo = 1000, libro = "uc" }
+"tea ceremony set" = { mo = 25, libro = "ue" }
+"teapot" = { mo = 0.1, libro = "ue" }
+"tekko-kagi" = { mo = 2, libro = "uc", unita = "iron claw" }
+"tempest shield" = { mo = 15170, libro = "ue" }
+"temple sword" = { mo = 30, libro = "apg" }
+"ten-ring sword" = { mo = 14315, libro = "ue" }
+"tengu drinking jug" = { mo = 1000, libro = "arg" }
+"tennis gear" = { mo = 0.3, libro = "ue" }
+"tent" = { mo = 10, libro = "cr" }
+"tent, hanging" = { mo = 20, libro = "arg" }
+"tentacle cloak" = { mo = 14000, libro = "ue" }
+"tepache" = { mo = 0.1, libro = "ue" }
+"tepoztopilli" = { mo = 8, libro = "uc" }
+"terbutje" = { mo = 5, libro = "uc" }
+"terbutje, great" = { mo = 12, libro = "uc" }
+"terra-cotta soldier" = { mo = 19000, libro = "b3" }
+"terror kite" = { mo = 20, libro = "arg" }
+"tetsubo" = { mo = 20, libro = "uc" }
+"thieves' tools" = { mo = 30, libro = "cr" }
+"thieves' tools, masterwork" = { mo = 100, libro = "cr" }
+"throwing axe" = { mo = 8, libro = "cr" }
+"thrush" = { mo = 0.1, libro = "ue" }
+"thunderstone" = { mo = 30, libro = "cr" }
+"thurible" = { mo = 50, libro = "ue" }
+"tiberolith" = { mo = 48000, libro = "b4" }
+"tiger fork" = { mo = 5, libro = "uc" }
+"tin imp" = { mo = 13000, libro = "acg" }
+"tindertwig" = { mo = 1, libro = "cr" }
+"tireless tracking hide" = { mo = 11165, libro = "acg" }
+"toad" = { mo = 0.02, libro = "ue" }
+"tome of clear thought +1" = { mo = 27500, libro = "cr" }
+"tome of clear thought +2" = { mo = 55000, libro = "cr" }
+"tome of clear thought +3" = { mo = 82500, libro = "cr" }
+"tome of clear thought +4" = { mo = 110000, libro = "cr" }
+"tome of clear thought +5" = { mo = 137500, libro = "cr" }
+"tome of epics" = { mo = 50, libro = "acg" }
+"tome of leadership and influence +1" = { mo = 27500, libro = "cr" }
+"tome of leadership and influence +2" = { mo = 55000, libro = "cr" }
+"tome of leadership and influence +3" = { mo = 82500, libro = "cr" }
+"tome of leadership and influence +4" = { mo = 110000, libro = "cr" }
+"tome of leadership and influence +5" = { mo = 137500, libro = "cr" }
+"tome of understanding +1" = { mo = 27500, libro = "cr" }
+"tome of understanding +2" = { mo = 55000, libro = "cr" }
+"tome of understanding +3" = { mo = 82500, libro = "cr" }
+"tome of understanding +4" = { mo = 110000, libro = "cr" }
+"tome of understanding +5" = { mo = 137500, libro = "cr" }
+"tonfa" = { mo = 1, libro = "uc" }
+"tool, masterwork" = { mo = 50, libro = "cr" }
+"toothpick of pyrotechnics" = { mo = 400, libro = "acg" }
+"tophet" = { mo = 45000, libro = "b3" }
+"torc of bloody rage" = { mo = 8000, libro = "acg" }
+"torc of lionheart fury" = { mo = 8000, libro = "apg" }
+"torc of the primal song" = { mo = 6000, libro = "acg" }
+"torc of truespeech" = { mo = 60000, libro = "ma" }
+"torch" = { mo = 0.01, libro = "cr" }
+"torpinal" = { mo = 300, libro = "tech" }
+"tower shield" = { mo = 30, libro = "ue" }
+"tracer bullet" = { mo = 100, libro = "uc" }
+"tracker chip" = { mo = 500, libro = "tech" }
+"tracker's snuff" = { mo = 200, libro = "acg" }
+"tracking powder" = { mo = 30, libro = "acg" }
+"trail rations" = { mo = 0.5, libro = "cr", unita = "per day" }
+"trailscent kit" = { mo = 10, libro = "arg" }
+"training harness" = { mo = 10, libro = "arg" }
+"trap-stealer's rod" = { mo = 13500, libro = "ue" }
+"trapmaker's sack" = { mo = 20000, libro = "arg" }
+"trapspringer's gloves" = { mo = 4000, libro = "ue" }
+"trauma pack" = { mo = 1500, libro = "tech" }
+"trauma pack plus" = { mo = 11250, libro = "tech" }
+"travel cake mix" = { mo = 0.1, libro = "ue" }
+"traveler's any-tool" = { mo = 250, libro = "ue" }
+"traveler's dictionary" = { mo = 50, libro = "ue" }
+"traveler's outfit" = { mo = 1, libro = "cr" }
+"traveling bee hive" = { mo = 10, libro = "acg" }
+"traveling formula book" = { mo = 10, libro = "ue" }
+"traveling garden" = { mo = 200, libro = "acg" }
+"traveling spellbook" = { mo = 10, libro = "apg", unita = "blank" }
+"treasure hunter's goggles" = { mo = 6400, libro = "ue" }
+"treasurer's seal" = { mo = 10000, libro = "ue" }
+"trebuchet" = { mo = 1500, libro = "uc" }
+"treeform cloak" = { mo = 6000, libro = "ue" }
+"tremor boots" = { mo = 10000, libro = "ue" }
+"tri-point double-edged sword" = { mo = 12, libro = "uc" }
+"tribal standard" = { mo = 50, libro = "arg" }
+"trident" = { mo = 15, libro = "cr" }
+"trident of fish command" = { mo = 18650, libro = "cr" }
+"trident of stability" = { mo = 9815, libro = "apg" }
+"trident of warning" = { mo = 10115, libro = "cr" }
+"triton's trident" = { mo = 15065, libro = "ue" }
+"troll oil" = { mo = 50, libro = "ue" }
+"troll slayer's kit" = { mo = 30, libro = "ue" }
+"trollbone" = { mo = 2400, libro = "acg" }
+"truesight goggles" = { mo = 184800, libro = "ue" }
+"tube arrow shooter" = { mo = 3, libro = "uc" }
+"tunic of careful casting" = { mo = 5000, libro = "ue" }
+"tunic of deadly might" = { mo = 6000, libro = "ue" }
+"tupilaq" = { mo = 21000, libro = "b3" }
+"turtle" = { mo = 3, libro = "ue" }
+"twitch tonic" = { mo = 45, libro = "ue" }
+"two-bladed sword" = { mo = 100, libro = "ue" }
+"undead slayer's kit" = { mo = 402, libro = "ue" }
+"undercutting axe" = { mo = 23310, libro = "apg" }
+"underwater heavy crossbow" = { mo = 100, libro = "ue" }
+"underwater light crossbow" = { mo = 70, libro = "ue" }
+"unfettered shirt" = { mo = 10000, libro = "ue" }
+"unguent of timelessness" = { mo = 150, libro = "cr" }
+"unholy staff" = { mo = 29600, libro = "ue" }
+"universal solvent" = { mo = 50, libro = "cr" }
+"unstable accelerant" = { mo = 50, libro = "arg" }
+"urgrosh, dwarven" = { mo = 50, libro = "cr" }
+"urumi" = { mo = 30, libro = "uc" }
+"valet" = { mo = 1, libro = "ue" }
+"valor's minion" = { mo = 41335, libro = "ue" }
+"vambraces of defense" = { mo = 6000, libro = "ue" }
+"vambraces of the tactician" = { mo = 8000, libro = "ue" }
+"vampire slayer's kit" = { mo = 500, libro = "arg" }
+"vampiric gloves" = { mo = 18000, libro = "ue" }
+"vanishing sheath" = { mo = 5000, libro = "acg" }
+"veemod goggles" = { mo = 1000, libro = "tech" }
+"veil of fleeting glances" = { mo = 9000, libro = "ue" }
+"veiled eye" = { mo = 12000, libro = "ue" }
+"venomsweat salve" = { mo = 2500, libro = "mc" }
+"verdant boots" = { mo = 12000, libro = "ue" }
+"verdant vine" = { mo = 6000, libro = "ue" }
+"vermin repellent" = { mo = 5, libro = "ue" }
+"vest of escape" = { mo = 5200, libro = "cr" }
+"vest of stable mutation" = { mo = 20000, libro = "ue" }
+"vest of surgery" = { mo = 3000, libro = "ue" }
+"vest of the cockroach" = { mo = 16000, libro = "apg" }
+"vest of the vengeful tracker" = { mo = 6000, libro = "ue" }
+"vestment, druid's" = { mo = 3750, libro = "cr" }
+"veterinarian's kit" = { mo = 25, libro = "ue" }
+"vial" = { mo = 1, libro = "cr" }
+"viridium" = { mo = 850, libro = "ue" }
+"vive" = { mo = 200, libro = "tech" }
+"void dust" = { mo = 4500, libro = "ue" }
+"void pennant" = { mo = 14000, libro = "ue" }
+"void scythe" = { mo = 95318, libro = "ue" }
+"voidfrost robe" = { mo = 11000, libro = "ue" }
+"volcanic shield" = { mo = 14170, libro = "ue" }
+"vomit capsule" = { mo = 12, libro = "acg" }
+"vortex gun" = { mo = 182000, libro = "tech" }
+"wagon" = { mo = 35, libro = "cr" }
+"wahaika" = { mo = 3, libro = "uc" }
+"wakizashi" = { mo = 35, libro = "uc" }
+"wand key ring" = { mo = 3000, libro = "acg" }
+"wandermeal" = { mo = 0.01, libro = "ue" }
+"war drums of savagery" = { mo = 35000, libro = "mc" }
+"war paint of the terrible visage" = { mo = 100, libro = "apg" }
+"war spirit pouch" = { mo = 50, libro = "arg" }
+"waraxe, dwarven" = { mo = 30, libro = "cr" }
+"waraxe, dwarven double" = { mo = 60, libro = "arg" }
+"warbringer" = { mo = 61375, libro = "ue" }
+"warden of the woods" = { mo = 29350, libro = "ue" }
+"warhammer" = { mo = 12, libro = "cr" }
+"warhammer musket" = { mo = 1600, libro = "ue" }
+"warpriest's kit" = { mo = 11, libro = "acg" }
+"warship" = { mo = 25000, libro = "cr" }
+"wasp nest of swarming" = { mo = 1000, libro = "ue" }
+"water clock" = { mo = 1000, libro = "cr" }
+"water purification sponge" = { mo = 25, libro = "ue" }
+"waterproof bag" = { mo = 0.5, libro = "ue" }
+"waters of transfiguration" = { mo = 12500, libro = "ue" }
+"waterskin" = { mo = 1, libro = "cr" }
+"wax key blank" = { mo = 15, libro = "ue" }
+"weapon cord" = { mo = 0.1, libro = "apg" }
+"weasel" = { mo = 2, libro = "ue" }
+"well of many worlds" = { mo = 82000, libro = "cr" }
+"werewhistle" = { mo = 8000, libro = "ue" }
+"whetstone" = { mo = 0.02, libro = "cr" }
+"whip" = { mo = 1, libro = "cr" }
+"whipwood" = { mo = 35, libro = "ue" }
+"whiskey" = { mo = 0.1, libro = "ue" }
+"whistle of calling" = { mo = 6300, libro = "acg" }
+"whistling arrow" = { mo = 0.1, libro = "ue", lotto = [2, 20] }
+"wickerman" = { mo = 110000, libro = "b4" }
+"wind fan" = { mo = 5500, libro = "cr" }
+"wind-caller compass" = { mo = 4400, libro = "ue" }
+"wing cloak" = { mo = 1200, libro = "arg" }
+"wing oil" = { mo = 1, libro = "arg" }
+"winged boots" = { mo = 16000, libro = "ue" }
+"winged shield" = { mo = 17257, libro = "cr" }
+"wings of flying" = { mo = 54000, libro = "cr" }
+"wings of the gargoyle" = { mo = 72000, libro = "ue" }
+"winter wolf headband" = { mo = 32000, libro = "ue" }
+"winter wolf runetooth" = { mo = 2500, libro = "mc" }
+"wire" = { mo = 5, libro = "ue" }
+"wismuth salix" = { mo = 30, libro = "ue" }
+"witch's kit" = { mo = 21, libro = "ue" }
+"wizard's kit" = { mo = 21, libro = "ue" }
+"woad painting kit" = { mo = 300, libro = "acg" }
+"wood golem" = { mo = 19300, libro = "b1" }
+"wooden" = { mo = 20, libro = "ue" }
+"wooden armor" = { mo = 20, libro = "apg" }
+"word bottle" = { mo = 1500, libro = "ue" }
+"wound paste" = { mo = 50, libro = "arg" }
+"wrist sheath" = { mo = 1, libro = "ue" }
+"wushu dart" = { mo = 0.2, libro = "uc", lotto = [1, 5] }
+"wyrmslayer's shield" = { mo = 20170, libro = "ue" }
+"wyroot" = { mo = 35, libro = "ue" }
+"wyvern cloak" = { mo = 78600, libro = "ue" }
+"x-laser" = { mo = 40000, libro = "tech" }
+"xorn robe" = { mo = 20000, libro = "ue" }
+"yak" = { mo = 24, libro = "ue" }
+"yogurt" = { mo = 0.1, libro = "ue" }
+"zero pistol" = { mo = 10000, libro = "tech" }
+"zero rifle" = { mo = 20000, libro = "tech" }
+"zipstick" = { mo = 20, libro = "tech" }
+"zombie skin shield" = { mo = 2159, libro = "ue" }
+"zortaphen" = { mo = 2250, libro = "tech" }
+
+[prezzi_prd.comuni.armi]
+# Core Rulebook, Tabella 6-4 «Weapons»: costo dell'arma non magica (mo)
+"arrows (20)" = 1
+"axe, orc double" = 60
+"axe, throwing" = 8
+"battleaxe" = 10
+"blowgun" = 2
+"bolas" = 5
+"bolts (10)" = 1
+"bolts (5)" = 1
+"bolts, crossbow (10)" = 1
+"bullets, sling (10)" = 0.1
+"chain, spiked" = 25
+"crossbow, hand" = 100
+"crossbow, heavy" = 50
+"crossbow, light" = 35
+"crossbow, repeating heavy" = 400
+"crossbow, repeating light" = 250
+"curve blade, elven" = 80
+"dagger" = 2
+"dagger, punching" = 2
+"dart" = 0.5
+"darts, blowgun (10)" = 0.5
+"falchion" = 75
+"flail" = 8
+"flail, dire" = 90
+"flail, heavy" = 15
+"gauntlet" = 2
+"gauntlet, spiked" = 5
+"glaive" = 8
+"greataxe" = 20
+"greatclub" = 5
+"greatsword" = 50
+"guisarme" = 9
+"halberd" = 10
+"hammer, gnome hooked" = 20
+"hammer, light" = 1
+"handaxe" = 6
+"javelin" = 1
+"kama" = 2
+"kukri" = 8
+"lance" = 10
+"longbow" = 75
+"longbow, composite" = 100
+"longspear" = 5
+"longsword" = 15
+"mace, heavy" = 12
+"mace, light" = 5
+"morningstar" = 8
+"net" = 20
+"nunchaku" = 2
+"pick, heavy" = 8
+"pick, light" = 4
+"ranseur" = 10
+"rapier" = 20
+"sai" = 1
+"sap" = 1
+"scimitar" = 15
+"scythe" = 18
+"shortbow" = 30
+"shortbow, composite" = 75
+"shortspear" = 1
+"shuriken (5)" = 1
+"siangham" = 3
+"sickle" = 6
+"sling staff, halfling" = 20
+"spear" = 2
+"starknife" = 24
+"sword, bastard" = 35
+"sword, short" = 10
+"sword, two-bladed" = 100
+"trident" = 15
+"urgrosh, dwarven" = 50
+"waraxe, dwarven" = 30
+"warhammer" = 12
+"whip" = 1
+
+[prezzi_prd.comuni.armature]
+# Core Rulebook, Tabella 6-5 «Armor and Shields»: costo (mo); le punte («spikes») sono il costo in più
+"armor spikes" = 50
+"banded mail" = 250
+"breastplate" = 200
+"buckler" = 5
+"chain shirt" = 100
+"chainmail" = 150
+"full plate" = 1500
+"gauntlet, locked" = 8
+"half-plate" = 600
+"hide" = 15
+"leather" = 10
+"padded" = 5
+"scale mail" = 50
+"shield spikes" = 10
+"shield, heavy steel" = 20
+"shield, heavy wooden" = 7
+"shield, light steel" = 9
+"shield, light wooden" = 3
+"shield, tower" = 30
+"splint mail" = 200
+"studded leather" = 25
+
+[prezzi_prd.potenziamento]
+# Core Rulebook, Cap. 15: prezzo base del bonus di potenziamento (mo)
+"arma +1" = 2000
+"arma +10" = 200000
+"arma +2" = 8000
+"arma +3" = 18000
+"arma +4" = 32000
+"arma +5" = 50000
+"arma +6" = 72000
+"arma +7" = 98000
+"arma +8" = 128000
+"arma +9" = 162000
+"armatura o scudo +1 armor" = 1000
+"armatura o scudo +1 shield" = 1000
+"armatura o scudo +10 armor/shield" = 100000
+"armatura o scudo +2 armor" = 4000
+"armatura o scudo +2 shield" = 4000
+"armatura o scudo +3 armor" = 9000
+"armatura o scudo +3 shield" = 9000
+"armatura o scudo +4 armor" = 16000
+"armatura o scudo +4 shield" = 16000
+"armatura o scudo +5 armor" = 25000
+"armatura o scudo +5 shield" = 25000
+"armatura o scudo +6 armor/shield" = 36000
+"armatura o scudo +7 armor/shield" = 49000
+"armatura o scudo +8 armor/shield" = 64000
+"armatura o scudo +9 armor/shield" = 81000
+
+[prezzi_prd.capacita.arma]
+# Core Rulebook, Cap. 15: bonus equivalente (+N) o prezzo fisso in mo della capacità speciale
+"anarchic" = { bonus = 2 }
+"axiomatic" = { bonus = 2 }
+"bane" = { bonus = 1 }
+"brilliant energy" = { bonus = 4 }
+"dancing" = { bonus = 4 }
+"defending" = { bonus = 1 }
+"disruption" = { bonus = 2 }
+"distance" = { bonus = 1 }
+"flaming" = { bonus = 1 }
+"flaming burst" = { bonus = 2 }
+"frost" = { bonus = 1 }
+"ghost touch" = { bonus = 1 }
+"holy" = { bonus = 2 }
+"icy burst" = { bonus = 2 }
+"keen" = { bonus = 1 }
+"ki focus" = { bonus = 1 }
+"merciful" = { bonus = 1 }
+"mighty cleaving" = { bonus = 1 }
+"returning" = { bonus = 1 }
+"seeking" = { bonus = 1 }
+"shock" = { bonus = 1 }
+"shocking burst" = { bonus = 2 }
+"speed" = { bonus = 3 }
+"spell storing" = { bonus = 1 }
+"throwing" = { bonus = 1 }
+"thundering" = { bonus = 1 }
+"unholy" = { bonus = 2 }
+"vicious" = { bonus = 1 }
+"vorpal" = { bonus = 5 }
+"wounding" = { bonus = 2 }
+
+[prezzi_prd.capacita.armatura]
+# Core Rulebook, Cap. 15: bonus equivalente (+N) o prezzo fisso in mo della capacità speciale
+"energy resistance" = { mo = 18000 }
+"energy resistance, greater" = { mo = 66000 }
+"energy resistance, improved" = { mo = 42000 }
+"etherealness" = { mo = 49000 }
+"fortification, heavy" = { bonus = 5 }
+"fortification, light" = { bonus = 1 }
+"fortification, moderate" = { bonus = 3 }
+"ghost touch" = { bonus = 3 }
+"glamered" = { mo = 2700 }
+"invulnerability" = { bonus = 3 }
+"shadow" = { mo = 3750 }
+"shadow, greater" = { mo = 33750 }
+"shadow, improved" = { mo = 15000 }
+"slick" = { mo = 3750 }
+"slick, greater" = { mo = 33750 }
+"slick, improved" = { mo = 15000 }
+"spell resistance (13)" = { bonus = 2 }
+"spell resistance (15)" = { bonus = 3 }
+"spell resistance (17)" = { bonus = 4 }
+"spell resistance (19)" = { bonus = 5 }
+"undead controlling" = { mo = 49000 }
+"wild" = { bonus = 3 }
+
+[prezzi_prd.capacita.scudo]
+# Core Rulebook, Cap. 15: bonus equivalente (+N) o prezzo fisso in mo della capacità speciale
+"animated" = { bonus = 2 }
+"arrow catching" = { bonus = 1 }
+"arrow deflection" = { bonus = 2 }
+"bashing" = { bonus = 1 }
+"blinding" = { bonus = 1 }
+"energy resistance" = { mo = 18000 }
+"energy resistance, greater" = { mo = 66000 }
+"energy resistance, improved" = { mo = 42000 }
+"fortification, heavy" = { bonus = 5 }
+"fortification, light" = { bonus = 1 }
+"fortification, moderate" = { bonus = 3 }
+"ghost touch" = { bonus = 3 }
+"reflecting" = { bonus = 5 }
+"spell resistance (13)" = { bonus = 2 }
+"spell resistance (15)" = { bonus = 3 }
+"spell resistance (17)" = { bonus = 4 }
+"spell resistance (19)" = { bonus = 5 }
+"undead controlling" = { mo = 49000 }
+"wild" = { bonus = 3 }
+
+[prezzi_prd.conflitti]
+# stesso nome, prezzi diversi: libro → mo (in [prezzi] c'è il primo)
+"alchemist's kit" = { apg = 25, ue = 40 }
+"ambrosia" = { arg = 100, ma = 10000 }
+"astrolabe" = { apg = 100, ue = 1000 }
+"blanket" = { cr = 0.5, apg = 0.2 }
+"footprint book" = { apg = 50, acg = 2 }
+"periapt of health" = { cr = 7500, cr-tabella = 7400 }
+"soap" = { cr = 0.5, ue = 0.01 }
+"staff of bolstering" = { apg = 20800, ue = 41600 }
+"staff of cackling wrath" = { apg = 23600, ue = 47200 }
+"staff of hoarding" = { apg = 30016, ue = 55866 }
+"staff of journeys" = { apg = 13600, ue = 27200 }
+"staff of many rays" = { apg = 52800, ue = 57200 }
+"staff of obstacles" = { apg = 25800, ue = 51600 }
+"staff of performance" = { apg = 26800, ue = 48800 }
+"staff of revelations" = { apg = 20400, ue = 51008 }
+"staff of rigor" = { apg = 13600, ue = 20800 }
+"staff of shrieking" = { apg = 14400, ue = 28800 }
+"staff of slumber" = { apg = 34050, ue = 81766 }
+"staff of souls" = { apg = 16400, ue = 32800 }
+"staff of stealth" = { apg = 18400, ue = 36800 }
+"staff of toxins" = { apg = 12600, ue = 34200 }
+"staff of traps" = { apg = 21200, ue = 56925 }
+"staff of vision" = { apg = 41250, ue = 86666 }
+"staff of weather" = { apg = 44200, ue = 84066 }
+"wushu dart" = { uc = 0.2, ue = 0.1 }
+
+[prezzi_prd.senza_prezzo]
+# il PRD non dà un prezzo fisso: la scheda con questi oggetti non si giudica sul valore
+"-2 cursed sword" = "vuoto"
+"absinthe" = "3 GP-30 gp"
+"access card" = "varies"
+"adaptive" = "+1,000 gp"
+"advancing" = "+2 bonus"
+"aegis" = "vuoto"
+"alchemical cartridge" = "vuoto"
+"alchemical cartridges" = "vuoto"
+"alchemical coal" = "vuoto"
+"alchemical fire" = "vuoto"
+"ale" = "4 cp-2 Sp"
+"allying" = "+1 bonus"
+"amentum" = "—"
+"amorphous" = "+4,500 gp"
+"amulet of inescapable location" = "vuoto"
+"amulet of the blooded" = "Varies"
+"amulet of the spirits" = "Varies"
+"anarchic" = "+2 bonus"
+"anchoring" = "+2 bonus"
+"animated object" = "as determined by CR"
+"answering" = "+1 bonus"
+"apocalypse box" = "vuoto"
+"applejack" = "8 cp-4 Gp"
+"armor of arrow attraction" = "vuoto"
+"armor of rage" = "vuoto"
+"armor spikes" = "+50 gp"
+"arrowbreak bow" = "vuoto"
+"autodoc" = "vuoto"
+"axe of the dwarvish lords" = "vuoto"
+"axiomatic" = "+2 bonus"
+"bag of devouring" = "vuoto"
+"bag of holding" = "see below"
+"ball" = "varies"
+"bane" = "+1 bonus"
+"banner" = "1-20 gp"
+"barding" = "varies"
+"barding, medium creature and large creature" = "vuoto"
+"barometz" = "80,500"
+"bath" = "2cp-1 gp"
+"beacon of true faith" = "vuoto"
+"belt of weakness" = "vuoto"
+"benevolent" = "+1 bonus"
+"berserking sword" = "vuoto"
+"bioconstruct modification" = "vuoto"
+"biting battleaxe" = "vuoto"
+"black iron axe" = "vuoto"
+"black powder" = "vuoto"
+"blast shot" = "vuoto"
+"blood-hunting" = "+1 bonus"
+"bloodsong" = "+1 bonus"
+"board game" = "1 sp-10 gp"
+"bodywrap of mighty strikes" = "Varies"
+"bomb" = "vuoto"
+"book of extended summoning" = "Varies"
+"book of infinite spells" = "vuoto"
+"book of marvelous recipes" = "28,800"
+"boots of dancing" = "vuoto"
+"boro bead" = "Varies"
+"bottle of the bound" = "vuoto"
+"bouncing metamagic rod" = "Varies"
+"bowling set" = "5 sp-10 gp"
+"bracers of defenselessness" = "vuoto"
+"branch of life" = "vuoto"
+"brawling" = "+1 bonus"
+"brazen egg" = "vuoto"
+"bridge, assault" = "vuoto"
+"brilliant energy" = "+4 bonus"
+"brooch" = "varies"
+"broom of animated attack" = "vuoto"
+"buffoon's sword" = "vuoto"
+"bullet, pitted" = "5 gp1"
+"bullroarers of outburst" = "vuoto"
+"burdenless" = "+4,000 gp"
+"burning" = "+2 bonus"
+"burning metamagic rod" = "Varies"
+"burrowing bullet" = "1,722 gp (burrowing bullet) or 3,447 gp (greater burrowing b"
+"cage" = "vuoto"
+"called" = "+1 bonus"
+"calming" = "+1 Bonus"
+"cannibal ring" = "vuoto"
+"cape of anchoring" = "vuoto"
+"cape of free will" = "Varies"
+"cards" = "1 sp-100 gp"
+"catalytic" = "+1 bonus"
+"caul" = "varies"
+"celestial lens" = "vuoto"
+"chain shot" = "vuoto"
+"chariot" = "varies"
+"chipfinder" = "varies"
+"chomper" = "None"
+"cloak of immolation" = "vuoto"
+"cloak of quick reflexes" = "Varies"
+"clockwork servant" = "7,500 gp (13,500 for an intelligent servant)"
+"clockwork steed" = "29,000 gp (33,500 for a clockwork charger)"
+"cloud castle of the storm king" = "vuoto"
+"club" = "—"
+"coach cab" = "3 cp per mile"
+"codex of the infinite planes" = "vuoto"
+"coffin" = "vuoto"
+"companion" = "5cp-10 gp"
+"concussive metamagic rod" = "Varies"
+"conductive" = "+1 bonus"
+"confounding" = "+1 bonus"
+"conserving" = "+1 bonus"
+"construct armor" = "vuoto"
+"construct limb" = "vuoto"
+"corrosive" = "+1 bonus"
+"corrosive burst" = "+2 bonus"
+"cortex gun" = "varies"
+"countering" = "+1 bonus"
+"courageous" = "+1 bonus"
+"crafter's eyes" = "vuoto"
+"crossword" = "1 cP-1 sp"
+"crown of blindness" = "vuoto"
+"crown of the iron king" = "vuoto"
+"cruel" = "+1 bonus"
+"crystal hypnosis ball" = "vuoto"
+"cunning" = "+1 bonus"
+"cursed backbiter spear" = "vuoto"
+"cyberfiber muscles" = "varies"
+"dancing" = "+4 bonus"
+"dazing metamagic rod" = "Varies"
+"deadly" = "+1 bonus"
+"deadly returns throwing axe" = "vuoto"
+"deck of many things" = "vuoto"
+"decorative trim" = "varies"
+"defending" = "+1 bonus"
+"defiant" = "+2 bonus"
+"deflecting" = "+3 bonus"
+"demon prince armor" = "vuoto"
+"denying" = "+4 bonus"
+"dermal plating" = "varies"
+"designating, greater" = "+4 Bonus"
+"designating, lesser" = "+2 bonus"
+"diadem of nod" = "vuoto"
+"dire bat, riding" = "vuoto"
+"disjoining" = "+1 bonus"
+"dispelling" = "+1 bonus"
+"dispelling burst" = "+2 bonus"
+"disruption" = "+2 bonus"
+"disruptive metamagic rod" = "Varies"
+"distance" = "+1 bonus"
+"distracting" = "+1 bonus"
+"distracting, greater" = "+2 bonus"
+"dominos" = "1 sp-25 gp"
+"dragon's breath cartridge" = "vuoto"
+"drums of lethargy" = "vuoto"
+"dry load" = "30 gp per cartridge or 1,500 gp for 50 cartridges"
+"dueling" = "+14,000 gp"
+"dungeon ring" = "16,000 gp (jailer's ring), 250 gp (prisoner's ring)"
+"dungeoneering kit" = "vuoto"
+"dust of sneezing and choking" = "vuoto"
+"e-pick" = "varies"
+"echoing metamagic rod" = "Varies"
+"ectoplasmic metamagic rod" = "Varies"
+"elemental chain" = "vuoto"
+"elemental metamagic rod" = "Varies"
+"emperor's mammoth" = "vuoto"
+"empower metamagic rod" = "Varies"
+"endless ammunition" = "+2 bonus"
+"enlarge metamagic rod" = "Varies"
+"entangling shot cartridge" = "vuoto"
+"exclusionary" = "+3,750 gp"
+"exhausting" = "+3 bonus"
+"extend metamagic rod" = "Varies"
+"extinction wave device" = "vuoto"
+"eyes of blindness" = "vuoto"
+"fate-stealing" = "+1 bonus"
+"figurines of wondrous power" = "10,000 gp (bronze griffon), 10,000 gp (ebony fly), 16,500 gp"
+"fission reactor" = "vuoto"
+"flamboyant" = "+1 bonus"
+"flamboyant, greater" = "+3 bonus"
+"flame of guidance" = "vuoto"
+"flaming" = "+1 bonus"
+"flaming burst" = "+2 bonus"
+"flare cartridge" = "vuoto"
+"flaring metamagic rod" = "Varies"
+"flask of curses" = "vuoto"
+"fleshgem" = "vuoto"
+"fleshhook of mythic sustenance" = "vuoto"
+"flying" = "+5 bonus"
+"flying straps" = "varies"
+"focused metamagic rod" = "Varies"
+"force field" = "varies"
+"fork of the forgotten one" = "vuoto"
+"fortuitous" = "+1 bonus"
+"fortune's arrow" = "vuoto"
+"fortune-teller's deck" = "vuoto"
+"frost" = "+1 bonus"
+"frozen heart of cocytus" = "vuoto"
+"furious" = "+1 bonus"
+"furyborn" = "+2 bonus"
+"fusion reactor" = "vuoto"
+"gallery" = "vuoto"
+"gambler's kit" = "vuoto"
+"gauntlets of fumbling" = "vuoto"
+"gecko, riding" = "vuoto"
+"geothermal generator" = "vuoto"
+"ghost touch" = "+1 bonus"
+"girdle of opposite gender" = "vuoto"
+"glabrezu claw" = "vuoto"
+"glamered" = "+4,000 gp"
+"glass golem" = "33,000 gp (glass); 39,400 (stained glass)"
+"glorious" = "+2 bonus"
+"goblin fire drum" = "Varies"
+"gravesoul armor" = "vuoto"
+"graviton reactor" = "vuoto"
+"grayflame" = "+1 bonus"
+"grenade" = "varies"
+"grounding" = "+1 bonus"
+"guardian" = "+1 bonus"
+"hammer of thunderbolts" = "vuoto"
+"harvesting" = "+2 bonus"
+"hat" = "varies"
+"hat of hatreds" = "vuoto"
+"headband of aerial agility" = "Varies"
+"headband of stupidity" = "vuoto"
+"heartseeker" = "+1 bonus"
+"heavy hammer" = "vuoto"
+"heavy shield" = "due prezzi: 7 GP/20 gp"
+"helm of opposite alignment" = "vuoto"
+"hemochem" = "250 gp (Grade I), 500 gp (Grade II), 750 gp (Grade III), 1,0"
+"hennin" = "varies"
+"hermetic flask" = "vuoto"
+"hireling" = "1 gp-3 gp per day"
+"hireling, trained" = "3 sp per day"
+"hireling, untrained" = "1 sp per day"
+"holly and mistletoe" = "—"
+"hologram generator" = "varies"
+"holy" = "+2 bonus"
+"holy symbol, compartment" = "+5 gp"
+"holy symbol, flask" = "+10 gp"
+"holy symbol, silver or wooden" = "vuoto"
+"holy text" = "1-100 gp"
+"horns of naraga" = "vuoto"
+"horse" = "vuoto"
+"huntsman" = "+1 bonus"
+"hushing arrow" = "Varies"
+"icy burst" = "+2 bonus"
+"igniting" = "+2 bonus"
+"impact" = "+2 bonus"
+"impervious" = "+3,000 gp"
+"implanted weaponry" = "10,000 gp (special)"
+"incense of obsession" = "vuoto"
+"inn" = "vuoto"
+"inn stay" = "2 gp-32 gp"
+"inspired" = "+1 bonus"
+"intensified metamagic rod" = "Varies"
+"invigorating" = "+2 bonus"
+"invisible ink" = "vuoto"
+"ioun stones" = "varies"
+"iron, cold" = "vuoto"
+"jar of dragon's teeth" = "vuoto"
+"jarring" = "+2 bonus"
+"jewelry" = "varies"
+"jurist" = "+1 bonus"
+"keen" = "+1 bonus"
+"ki focus" = "+1 bonus"
+"ki intensifying" = "+2 bonus"
+"kite" = "1 sp-2,000 gp"
+"kitsune star gem" = "750 gp (1st), 3,000 gp (2nd), 6,750 gp (3rd)"
+"knucklebone of fickle fortune" = "vuoto"
+"ladder, escalade" = "vuoto"
+"lamellar" = "vuoto"
+"laundry" = "1 sp-1 gp"
+"lawyer" = "5 sp-10 gp"
+"legendsbane" = "vuoto"
+"lifesurge" = "+2 bonus"
+"light shield" = "varies"
+"limning" = "+1 bonus"
+"lingering metamagic rod" = "Varies"
+"loaded dice" = "vuoto"
+"lock" = "vuoto"
+"lock coder" = "varies"
+"locked gauntlet" = "+8 gp"
+"luck blade" = "22,060 gp (0 wishes), 62,360 gp (1 wish), 102,660 gp (2 wish"
+"lucky" = "+1 bonus"
+"lucky, greater" = "+3 bonus"
+"mace of blood" = "vuoto"
+"manacle barbs" = "+15 gp"
+"manacles" = "vuoto"
+"manacles, standard and masterwork" = "vuoto"
+"mask" = "varies"
+"mask of ugliness" = "vuoto"
+"masking scent" = "varies"
+"maximize metamagic rod" = "Varies"
+"mead" = "5 CP-2 gp"
+"meals" = "vuoto"
+"medallion of thought projection" = "vuoto"
+"menacing" = "+1 bonus"
+"merciful" = "+1 bonus"
+"merciful metamagic rod" = "Varies"
+"messenger" = "2 cp per mile"
+"mighty cleaving" = "+1 bonus"
+"mimetic" = "+1 bonus"
+"monkey's paw" = "vuoto"
+"monster mask" = "varies"
+"musical instrument" = "vuoto"
+"musical instrument, common or masterwork" = "vuoto"
+"mythic bane" = "+1 bonus"
+"nanite hypogun" = "varies"
+"nearfiring bow" = "vuoto"
+"necklace of fireballs" = "1,650 gp (type I), 2,700 gp (type II), 4,350 gp (type III), "
+"necklace of strangulation" = "vuoto"
+"negating" = "+2 bonus"
+"net of snaring" = "vuoto"
+"netherworld cauldron" = "vuoto"
+"neutralizing" = "+1 bonus"
+"nexus crystal" = "vuoto"
+"nimble shot" = "+4 bonus"
+"nimbus of radiant truth" = "vuoto"
+"nullifying" = "+3 bonus"
+"ominous" = "+1 bonus"
+"ornery pistol" = "vuoto"
+"page of spell knowledge" = "varies"
+"paper cartridge" = "vuoto"
+"parasol" = "vuoto"
+"pauldrons of the jackass" = "vuoto"
+"pauldrons of unflinching fortitude" = "Varies"
+"pellet grenade" = "vuoto"
+"perfect golden lute" = "vuoto"
+"perfection's key" = "vuoto"
+"periapt of foul rotting" = "vuoto"
+"persistent metamagic rod" = "Varies"
+"petrifying cloak" = "vuoto"
+"phantom ammunition" = "+2,000 gp"
+"phase locking" = "+2 bonus"
+"philosopher's stone" = "vuoto"
+"piercing metamagic rod" = "Varies"
+"plague bundle" = "vuoto"
+"plaguebringer" = "vuoto"
+"planar" = "+1 bonus"
+"planar invasion shield" = "vuoto"
+"poison pill ring" = "+20 gp"
+"poisonous cloak" = "vuoto"
+"potent" = "+2 bonus"
+"potion of poison" = "vuoto"
+"powered armor" = "vuoto"
+"prehensile" = "+2,500 gp"
+"preserving flask" = "varies"
+"prosthetic" = "vuoto"
+"psychic imprinter" = "vuoto"
+"pulque" = "1 SP-4 Sp"
+"puzzle box" = "1 gp-1,000 gp"
+"quarterstaff" = "—"
+"quenching" = "+1 bonus"
+"quicken metamagic rod" = "Varies"
+"raft" = "-"
+"rams" = "vuoto"
+"reach metamagic rod" = "Varies"
+"rebirthing chamber" = "vuoto"
+"reliable" = "+1 bonus"
+"reliable, greater" = "+3 bonus"
+"repositioning" = "+3 bonus"
+"resonating" = "+1 bonus"
+"restful" = "+4,500 gp"
+"returning" = "+1 bonus"
+"reversible cloak" = "varies"
+"riding bat" = "vuoto"
+"riding gecko" = "vuoto"
+"riding kit" = "vuoto"
+"riding rat" = "vuoto"
+"rime metamagic rod" = "Varies"
+"ring of clumsiness" = "vuoto"
+"ring of equilibrium" = "vuoto"
+"ring of inner fortitude" = "Varies"
+"ring of lifebleed" = "vuoto"
+"ring of spell devouring" = "vuoto"
+"ring of spell knowledge" = "Varies"
+"ring of truth" = "vuoto"
+"riot pipes" = "vuoto"
+"robe of powerlessness" = "vuoto"
+"robe of vermin" = "vuoto"
+"rod of arson" = "vuoto"
+"rod of foiled magic" = "vuoto"
+"rod of spell sundering" = "vuoto"
+"root of the world tree" = "Varies"
+"rune of agony" = "vuoto"
+"rune of imprisonment" = "vuoto"
+"rune of lightning" = "vuoto"
+"rune of shielding" = "vuoto"
+"rune of terror" = "vuoto"
+"runescarred dragonship" = "vuoto"
+"runestone of power" = "varies"
+"sacred" = "+1 bonus"
+"sacrosanct" = "+5,000 gp"
+"saddle, exotic" = "vuoto"
+"salt shot cartridge" = "vuoto"
+"sawback sword" = "+5 gp"
+"scarab of death" = "vuoto"
+"scarf" = "varies"
+"scatterlight suit" = "varies"
+"scattershot bracers" = "vuoto"
+"scepter of shibaxet" = "vuoto"
+"scepter of the shining lord" = "vuoto"
+"screaming spear of the sun" = "vuoto"
+"scribe" = "due prezzi: 1 gp/10 gp"
+"seaborne" = "+1 bonus"
+"second chance" = "+4 bonus"
+"seeking" = "+1 bonus"
+"selective metamagic rod" = "Varies"
+"sensing" = "+3 bonus"
+"shadowwraith heart" = "vuoto"
+"shield spikes" = "+10 gp"
+"shield, heavy" = "special"
+"shield, light" = "special"
+"shifter's headband" = "Varies"
+"ship's passage" = "1 sp per mile"
+"shock" = "+1 bonus"
+"shocking burst" = "+2 bonus"
+"sickening metamagic rod" = "Varies"
+"siege tower" = "vuoto"
+"silent metamagic rod" = "Varies"
+"silver maiden" = "vuoto"
+"silver, alchemical" = "vuoto"
+"skillchip" = "varies"
+"skillet" = "vuoto"
+"skullsoul" = "vuoto"
+"slaver's crossbow" = "varies"
+"sling" = "—"
+"smart armor (expanded form)" = "-"
+"smoke shot" = "vuoto"
+"sneaky" = "+5,000 gp"
+"snorkel" = "vuoto"
+"snuffbox" = "varies"
+"solar generator" = "vuoto"
+"spear, cursed backbiter" = "vuoto"
+"speed" = "+3 bonus"
+"spell dodging" = "+2 bonus"
+"spell lattice" = "varies"
+"spell storing" = "+1 bonus"
+"spellcasting" = "Caster level &times; spell level &times; 10 gp3"
+"spellstealing" = "+3 bonus"
+"sphere of annihilation" = "vuoto"
+"spiked armor" = "special"
+"spiked heavy shield" = "due prezzi: 57 GP/70 gp"
+"spiked light shield" = "due prezzi: 53 GP/59 gp"
+"spiked shield, heavy" = "special"
+"spiked shield, light" = "special"
+"spindle of perfect knowledge" = "vuoto"
+"spirit-hunting" = "+1 bonus"
+"spiteful" = "+7,000 gp"
+"squirrel" = "vuoto"
+"staff of eldritch sovereignty" = "vuoto"
+"staff of occasional wonder" = "vuoto"
+"staff of the magi" = "vuoto"
+"stalking" = "+2 bonus"
+"steaming" = "+2 bonus"
+"stilts" = "vuoto"
+"stink ink, arcane" = "special"
+"stone horse" = "varies"
+"stone of weight" = "vuoto"
+"stone of weight (loadstone)" = "vuoto"
+"strike, unarmed" = "—"
+"survival kit" = "vuoto"
+"sword of the mists" = "vuoto"
+"sword, -2 cursed" = "vuoto"
+"sword, berserking" = "vuoto"
+"talisman of pure good" = "vuoto"
+"talisman of reluctant wishes" = "vuoto"
+"talisman of the sphere" = "vuoto"
+"talisman of ultimate evil" = "vuoto"
+"tarnhelm" = "vuoto"
+"tattoo" = "1 cp&ndash;20 gp"
+"tea" = "2 CP-4 Cp"
+"tear-away clothing" = "+5 gp"
+"temporal accelerator" = "vuoto"
+"thanatopic metamagic rod" = "Varies"
+"thawing" = "+1 bonus"
+"the moaning diamond" = "vuoto"
+"the orbs of dragonkind" = "vuoto"
+"the shadowstaff" = "vuoto"
+"the shield of the sun" = "vuoto"
+"thoracic nanite chamber" = "varies"
+"threnodic metamagic rod" = "Varies"
+"throwing" = "+1 bonus"
+"throwing shield" = "+50 gp"
+"thundering" = "+1 bonus"
+"thundering metamagic rod" = "Varies"
+"toppling metamagic rod" = "Varies"
+"torc of the heavens" = "vuoto"
+"trackless" = "+7,500 gp"
+"transformative" = "+10,000 gp"
+"trueforge" = "vuoto"
+"unarmed strike" = "—"
+"underwater crossbow" = "vuoto"
+"undine weaponshaft" = "+300 gp"
+"unguent of aging" = "vuoto"
+"unholy" = "+2 bonus"
+"unlucky figurine" = "vuoto"
+"unstable musket" = "vuoto"
+"unwieldy glaive" = "vuoto"
+"vacuous grimoire" = "vuoto"
+"valiant" = "+1 bonus"
+"vambraces of the genie" = "Varies"
+"veemod" = "varies"
+"vicious" = "+1 bonus"
+"virulent" = "+1 bonus"
+"volatile vaporizer" = "varies"
+"vorpal" = "+5 bonus"
+"vouchsafing" = "+1 bonus"
+"waffle iron" = "vuoto"
+"waterproof lantern" = "+5 gp"
+"weapon blanch" = "vuoto"
+"weird queen's magpie" = "vuoto"
+"whip, training" = "vuoto"
+"whistle, signal" = "8 sp (9 sp)/or silent"
+"wig" = "varies"
+"wine" = "2 SP-10 Gp"
+"wire saw" = "vuoto"
+"wirejack tendons" = "varies"
+"witherfang" = "vuoto"
+"wooden stake" = "—"
+"wounding" = "+2 bonus"

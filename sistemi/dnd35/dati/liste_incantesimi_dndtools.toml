@@ -1,0 +1,276 @@
+# sistemi/dnd35/dati/liste_incantesimi_dndtools.toml — incantesimi 3.5 che PCGen e l'SRD non hanno (R-214)
+# Generato da plans/esperimenti/incantesimi-35-2026-11-12/estrai_liste_dndtools.py dalle pagine degli
+# incantesimi di srd.dndtools.org. Solo nome, scuola e livello per classe o dominio. Non si scrive a mano.
+# Una sola fonte: PCGen non ha questi incantesimi, quindi manca il riscontro a due fonti (ADR-0126 D-D).
+# 152 incantesimi, 11 classi, 5 domini; 1 senza un livello per classe o dominio.
+
+[liste_dndtools."assassin"]
+"2" = ["Returning Weapon"]
+
+[liste_dndtools."bard"]
+"1" = ["Beckon Person", "Locate Touchstone", "Quickswim", "Scramble True Position"]
+"2" = ["Augment Truefriend", "Horror of the Spoken Name", "Jig of the Waves", "Resounding Voice"]
+"3" = ["Analyze Touchstone", "Beckon Monster", "Crisis of Confidence", "Detect Ship", "Roar of the Waves", "Siren’s Call"]
+"4" = ["Drums of War", "Flowsight", "Leomund’s Spacious Carriage", "Spurn the Supernatural"]
+"5" = ["Leomund’s Billet"]
+"6" = ["Expunge the Supernatural", "Rapture of the Deep", "Truename Dispel"]
+
+[liste_dndtools."cleric"]
+"1" = ["Detect Vestige", "Scramble True Position"]
+"2" = ["Augment Truefriend", "Horror of the Spoken Name", "Locate Touchstone", "Mark of Judgment", "Resounding Voice", "True Prayer of the Faithful"]
+"3" = ["Analyze Touchstone", "Bane of the Archrival", "Battlemagic Perception", "Crown of the Grave", "Spiritual Charger"]
+"4" = ["Animate Legion", "Battlefield Illumination", "Dust to Dust", "Early Twilight", "Focus Touchstone Energy", "Summon Clockwork Mender Swarm", "True Prayer of the Chosen"]
+"5" = ["Spiritual Cavalry", "Spurn the Supernatural", "Zone of Peace"]
+"6" = ["Consecrate Battlefield", "Desecrate Battlefield", "Hidden Truename"]
+"7" = ["Animate Siege Weapon"]
+"8" = ["Expunge the Supernatural", "Ritual of Renaming", "True Banishment", "Truename Dispel"]
+"9" = ["Elder Glyph of Warding", "Word of Genesis"]
+
+[liste_dndtools."druid"]
+"1" = ["Kuo-Toa Skin", "Locate Touchstone", "Quickswim", "Raptor’s Sight", "Webfoot"]
+"2" = ["Augment Truefriend", "Blaze of Light", "Jaws of the Moray", "Pressure Sphere", "Summon Dire Hawk", "Tern’s Persistence", "Tojanida Sight", "Trip Vine", "Urchin’s Spines", "Woodland Veil"]
+"3" = ["Arctic Haze", "Favorable Wind", "Scales of the Sealord"]
+"4" = ["Battlefield Illumination", "Control Currents", "Hurtling Stone", "Thalassemia", "Touchstone Lightning", "Wake Trailing", "Warp Truename"]
+"5" = ["Blackwater Tentacle", "Blood Creepers", "Flowsight", "Focus Touchstone Energy", "Spurn the Supernatural", "Transformation of the Deeps"]
+"6" = ["Hidden Truename", "Mudslide", "Stormwalk"]
+"8" = ["Depthsurge", "Expunge the Supernatural", "Megalodon Empowerment", "Ritual of Renaming", "Truename Dispel"]
+"9" = ["Doom of the Seas"]
+
+[liste_dndtools."hexblade"]
+"2" = ["Crisis of Confidence"]
+"4" = ["Early Twilight"]
+
+[liste_dndtools."paladin"]
+"1" = ["Blaze of Light", "Detect Vestige"]
+"2" = ["Steed of the Seas", "True Prayer of the Faithful"]
+"3" = ["Bane of the Archrival", "True Prayer of the Chosen"]
+"4" = ["Battlefield Illumination"]
+
+[liste_dndtools."ranger"]
+"1" = ["Kuo-Toa Skin", "Quickswim", "Raptor’s Sight", "Tern’s Persistence", "Urchin’s Spines", "Webfoot"]
+"2" = ["Aerial Alarm", "Tojanida Sight", "Trip Vine", "Woodland Veil"]
+"3" = ["Scales of the Sealord", "Wake Trailing"]
+
+[liste_dndtools."sanctified"]
+"1" = ["Divine Inspiration", "Twilight Luck"]
+"2" = ["Ayailla’s Radiant Burst", "Luminous Armor"]
+"3" = ["Brilliant Emanation", "Hammer of Righteousness", "Path of the Exalted", "Phieran’s Resolve", "Telepathy Tap"]
+"4" = ["Diamond Spray", "Luminous Armor, Greater", "Sunmantle"]
+"5" = ["Curtain of Light", "Inquisition", "Sicken Evil"]
+"6" = ["Exalted Raiment", "Storm of Shards", "Valiant Steed"]
+"7" = ["Channel Celestial", "Constricting Chains", "Cry of Ysgard", "Phoenix fire", "Rain of Embers"]
+"8" = ["Dragon Cloud", "Restore Soul’s Treasure"]
+"9" = ["Armageddon", "Channel Greater Celestial", "Exalted Fury", "Sanctify the Wicked"]
+
+[liste_dndtools."sorcerer"]
+"1" = ["Acid Orb, Lesser", "Beckon Person", "Bulwark of Reality", "Cold Orb, Lesser", "Detect Vestige", "Electric Orb, Lesser", "Fire Orb, Lesser", "Locate Touchstone", "Quickswim", "Scramble True Position", "Sonic Orb, Lesser", "Wave Blessing"]
+"2" = ["Aerial Alarm", "Ashstar", "Augment Truefriend", "Horror of the Spoken Name", "Jaws of the Moray", "Kuo-Toa Skin", "Molten Strike", "Pressure Sphere", "Returning Weapon", "Stormrunner’s Ward", "Tern’s Persistence", "Turbidity", "Urchin’s Spines"]
+"3" = ["Analyze Touchstone", "Arctic Haze", "Bane of the Archrival", "Battlemagic Perception", "Crown of the Grave", "Detect Ship", "Favorable Wind", "Water to Acid"]
+"4" = ["Aboleth Curse", "Aerial Alacrity", "Battlefield Fortification", "Beckon Monster", "Boiling Oil", "Desert Diversion", "Disguise Ship", "Early Twilight", "Enduring Flight", "Leomund’s Spacious Carriage", "Siren’s Call", "Summon Clockwork Mender Swarm", "Touchstone Lightning", "Warp Truename"]
+"5" = ["Acid Rain", "Airy Water", "Animate Legion", "Blackwater Tentacle", "Flowsight", "Leomund’s Billet", "Precipitate Breach", "Shrieking Blast", "Spurn the Supernatural", "Thalassemia", "Transformation of the Deeps", "Truename Binding, Lesser", "Zone of Peace"]
+"6" = ["Blackwater Taint", "Hidden Truename", "Mudslide", "Rary’s Interplanar Telepathic Bond", "Stormwalk"]
+"7" = ["Glacial Ward, Greater", "Truename Binding"]
+"8" = ["Depthsurge", "Expunge the Supernatural", "Mordenkainen’s Capable Caravel", "Ritual of Renaming", "Truename Dispel"]
+"9" = ["Planar Navigation", "Precipitate Complete Breach", "Truename Binding, Greater", "Unname"]
+
+[liste_dndtools."warmage"]
+"1" = ["Acid Orb, Lesser", "Cold Orb, Lesser", "Electric Orb, Lesser", "Fire Orb, Lesser", "Sonic Orb, Lesser"]
+
+[liste_dndtools."wizard"]
+"1" = ["Acid Orb, Lesser", "Beckon Person", "Bulwark of Reality", "Cold Orb, Lesser", "Detect Vestige", "Electric Orb, Lesser", "Fire Orb, Lesser", "Locate Touchstone", "Quickswim", "Scramble True Position", "Sonic Orb, Lesser", "Wave Blessing"]
+"2" = ["Aerial Alarm", "Ashstar", "Augment Truefriend", "Horror of the Spoken Name", "Jaws of the Moray", "Kuo-Toa Skin", "Molten Strike", "Pressure Sphere", "Returning Weapon", "Stormrunner’s Ward", "Tern’s Persistence", "Turbidity", "Urchin’s Spines"]
+"3" = ["Analyze Touchstone", "Arctic Haze", "Bane of the Archrival", "Battlemagic Perception", "Crown of the Grave", "Detect Ship", "Favorable Wind", "Water to Acid"]
+"4" = ["Aboleth Curse", "Aerial Alacrity", "Battlefield Fortification", "Beckon Monster", "Boiling Oil", "Desert Diversion", "Disguise Ship", "Early Twilight", "Enduring Flight", "Leomund’s Spacious Carriage", "Siren’s Call", "Summon Clockwork Mender Swarm", "Touchstone Lightning", "Warp Truename"]
+"5" = ["Acid Rain", "Airy Water", "Animate Legion", "Blackwater Tentacle", "Flowsight", "Leomund’s Billet", "Precipitate Breach", "Shrieking Blast", "Spurn the Supernatural", "Thalassemia", "Transformation of the Deeps", "Truename Binding, Lesser", "Zone of Peace"]
+"6" = ["Blackwater Taint", "Hidden Truename", "Mudslide", "Rary’s Interplanar Telepathic Bond", "Stormwalk"]
+"7" = ["Glacial Ward, Greater", "Truename Binding"]
+"8" = ["Depthsurge", "Expunge the Supernatural", "Mordenkainen’s Capable Caravel", "Ritual of Renaming", "Truename Dispel"]
+"9" = ["Planar Navigation", "Precipitate Complete Breach", "Truename Binding, Greater", "Unname"]
+
+[domini_dndtools."blackwater"]
+"2" = ["Pressure Sphere"]
+"4" = ["Transformation of the Deeps"]
+"5" = ["Blackwater Tentacle"]
+"6" = ["Blackwater Taint"]
+"7" = ["Dark Tide"]
+"9" = ["Doom of the Seas"]
+
+[domini_dndtools."corrupt"]
+"5" = ["Call Forth the Beast"]
+"6" = ["Master’s Lament"]
+"7" = ["Chain of Sorrow"]
+
+[domini_dndtools."oneiromancy"]
+"1" = ["Restful Slumber"]
+"4" = ["Dream Walk", "Manifest Desire", "Manifest Nightmare"]
+"5" = ["Dreaming Puppet"]
+
+[domini_dndtools."seafolk"]
+"1" = ["Quickswim"]
+"3" = ["Scales of the Sealord"]
+"4" = ["Siren’s Call"]
+"6" = ["Airy Water"]
+"7" = ["Megalodon Empowerment"]
+"8" = ["Depthsurge"]
+
+[domini_dndtools."sky"]
+"1" = ["Raptor’s Sight"]
+"2" = ["Summon Dire Hawk"]
+"3" = ["Enduring Flight"]
+"4" = ["Aerial Alacrity"]
+"8" = ["Mastery of the Sky"]
+"9" = ["Summon Devoted Roc"]
+
+[scuole_dndtools]
+"Aboleth Curse" = "necromancy"
+"Acid Orb, Lesser" = "conjuration"
+"Acid Rain" = "conjuration"
+"Aerial Alacrity" = "transmutation"
+"Aerial Alarm" = "abjuration"
+"Airy Water" = "transmutation"
+"Analyze Touchstone" = "divination"
+"Animate Legion" = "necromancy"
+"Animate Siege Weapon" = "transmutation"
+"Arctic Haze" = "conjuration"
+"Armageddon" = "conjuration"
+"Ashstar" = "conjuration"
+"Augment Truefriend" = "transmutation"
+"Ayailla’s Radiant Burst" = "evocation"
+"Bane of the Archrival" = "abjuration"
+"Battlefield Fortification" = "transmutation"
+"Battlefield Illumination" = "evocation"
+"Battlemagic Perception" = "divination"
+"Beckon Monster" = "enchantment"
+"Beckon Person" = "enchantment"
+"Blackwater Taint" = "necromancy"
+"Blackwater Tentacle" = "conjuration"
+"Blaze of Light" = "evocation"
+"Blood Creepers" = "conjuration"
+"Boiling Oil" = "conjuration"
+"Brilliant Emanation" = "evocation"
+"Bulwark of Reality" = "conjuration"
+"Call Forth the Beast" = "enchantment"
+"Celestial Aspect" = "transmutation"
+"Chain of Sorrow" = "necromancy"
+"Channel Celestial" = "transmutation"
+"Channel Greater Celestial" = "transmutation"
+"Cold Orb, Lesser" = "conjuration"
+"Consecrate Battlefield" = "evocation"
+"Constricting Chains" = "evocation"
+"Control Currents" = "transmutation"
+"Crisis of Confidence" = "enchantment"
+"Crown of the Grave" = "necromancy"
+"Cry of Ysgard" = "conjuration"
+"Curtain of Light" = "evocation"
+"Dark Tide" = "necromancy"
+"Depthsurge" = "evocation"
+"Desecrate Battlefield" = "evocation"
+"Desert Diversion" = "conjuration"
+"Detect Ship" = "divination"
+"Detect Vestige" = "divination"
+"Diamond Spray" = "evocation"
+"Disguise Ship" = "illusion"
+"Divine Inspiration" = "divination"
+"Doom of the Seas" = "conjuration"
+"Dragon Cloud" = "conjuration"
+"Dream Walk" = "conjuration"
+"Dreaming Puppet" = "enchantment"
+"Drums of War" = "enchantment"
+"Dust to Dust" = "transmutation"
+"Early Twilight" = "evocation"
+"Elder Glyph of Warding" = "abjuration"
+"Electric Orb, Lesser" = "conjuration"
+"Enduring Flight" = "transmutation"
+"Exalted Fury" = "evocation"
+"Exalted Raiment" = "abjuration"
+"Expunge the Supernatural" = "abjuration"
+"Favorable Wind" = "evocation"
+"Fire Orb, Lesser" = "conjuration"
+"Flowsight" = "divination"
+"Focus Touchstone Energy" = "transmutation"
+"Glacial Ward, Greater" = "abjuration"
+"Hammer of Righteousness" = "evocation"
+"Hidden Truename" = "abjuration"
+"Horror of the Spoken Name" = "necromancy"
+"Hurtling Stone" = "conjuration"
+"Inquisition" = "enchantment"
+"Jaws of the Moray" = "transmutation"
+"Jig of the Waves" = "enchantment"
+"Kuo-Toa Skin" = "transmutation"
+"Leomund’s Billet" = "conjuration"
+"Leomund’s Spacious Carriage" = "conjuration"
+"Locate Touchstone" = "divination"
+"Luminous Armor" = "abjuration"
+"Luminous Armor, Greater" = "abjuration"
+"Manifest Desire" = "illusion"
+"Manifest Nightmare" = "illusion"
+"Mark of Judgment" = "necromancy"
+"Mastery of the Sky" = "transmutation"
+"Master’s Lament" = "transmutation"
+"Megalodon Empowerment" = "transmutation"
+"Molten Strike" = "evocation"
+"Mordenkainen’s Capable Caravel" = "conjuration"
+"Mudslide" = "conjuration"
+"Path of the Exalted" = "divination"
+"Phieran’s Resolve" = "abjuration"
+"Phoenix fire" = "necromancy"
+"Planar Navigation" = "conjuration"
+"Precipitate Breach" = "conjuration"
+"Precipitate Complete Breach" = "conjuration"
+"Pressure Sphere" = "evocation"
+"Quickswim" = "transmutation"
+"Rain of Embers" = "evocation"
+"Raptor’s Sight" = "transmutation"
+"Rapture of the Deep" = "enchantment"
+"Rary’s Interplanar Telepathic Bond" = "divination"
+"Resounding Voice" = "transmutation"
+"Restful Slumber" = "enchantment"
+"Restore Soul’s Treasure" = "transmutation"
+"Returning Weapon" = "transmutation"
+"Ritual of Renaming" = "transmutation"
+"Roar of the Waves" = "illusion"
+"Sanctify the Wicked" = "necromancy"
+"Scales of the Sealord" = "transmutation"
+"Scramble True Position" = "conjuration"
+"Shrieking Blast" = "evocation"
+"Sicken Evil" = "necromancy"
+"Siren’s Call" = "enchantment"
+"Sonic Orb, Lesser" = "conjuration"
+"Spiritual Cavalry" = "evocation"
+"Spiritual Charger" = "evocation"
+"Spurn the Supernatural" = "abjuration"
+"Steed of the Seas" = "transmutation"
+"Storm of Shards" = "evocation"
+"Stormrunner’s Ward" = "abjuration"
+"Stormwalk" = "conjuration"
+"Summon Clockwork Mender Swarm" = "conjuration"
+"Summon Devoted Roc" = "conjuration"
+"Summon Dire Hawk" = "conjuration"
+"Sunmantle" = "abjuration"
+"Telepathy Tap" = "divination"
+"Tern’s Persistence" = "transmutation"
+"Thalassemia" = "necromancy"
+"Tojanida Sight" = "divination"
+"Touchstone Lightning" = "transmutation"
+"Transformation of the Deeps" = "transmutation"
+"Trip Vine" = "transmutation"
+"True Banishment" = "abjuration"
+"True Prayer of the Chosen" = "transmutation"
+"True Prayer of the Faithful" = "transmutation"
+"Truename Binding" = "conjuration"
+"Truename Binding, Greater" = "conjuration"
+"Truename Binding, Lesser" = "conjuration"
+"Truename Dispel" = "abjuration"
+"Turbidity" = "abjuration"
+"Twilight Luck" = "abjuration"
+"Unname" = "necromancy"
+"Urchin’s Spines" = "transmutation"
+"Valiant Steed" = "conjuration"
+"Wake Trailing" = "divination"
+"Warp Truename" = "transmutation"
+"Water to Acid" = "transmutation"
+"Wave Blessing" = "transmutation"
+"Webfoot" = "transmutation"
+"Woodland Veil" = "illusion"
+"Word of Genesis" = "conjuration"
+"Zone of Peace" = "transmutation"

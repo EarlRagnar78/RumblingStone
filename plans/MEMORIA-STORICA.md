@@ -4326,3 +4326,15 @@ repo scritto con altre parole.
 - **Testo:** il Lord of Tides mancava (281 classi di prestigio su 282) perché né la sitemap né il collegamento dell'indice portano alla pagina: l'indice punta a `prestigeSand/lordofTides.html` (404), la pagina vera è `lordOfTides.html` (200, trovata cambiando la maiuscola). Ora `FUORI_SITEMAP` la elenca e `classi_manuali.toml` ha la voce (d8, BAB 3/4, Tempra e Volontà, 4 punti, 10 livelli); le altre 659 voci sono identiche.
 - **Decisioni:** solo i numeri di classe, come per tutte le classi dei manuali (ADR-0124 §8). I requisiti di ingresso stanno nella pagina (Sopravvivenza 8, Scorpion's Resolve, incantesimi divini di 2° grado) ma `prestigio.toml` viene da PCGen, che non ha la classe: non si leggono dalla pagina in questa PR.
 - **Aperte:** requisiti di ingresso, tabella dei livelli, privilegi. Altri collegamenti rotti dell'indice non sono stati cercati. Il numero MS è provvisorio: si rinumera al via.
+
+### MS-0369 · 2026-12-09 · R-214: 152 incantesimi che PCGen non ha entrano dai dati di dndtools, e il conto di 176 non si riproduce
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-214
+- **Temi:** incantesimi liste dndtools pcgen scuole estrai_liste_dndtools una-fonte copertura
+- **Origine:** coordinatore, richiesta di Jfs del 9/12 («176 incantesimi … un'altra PR»).
+- **Testo:** la misura di copertura per nome ne trovava 176 sul sito e non nei dati. Letta ogni pagina per intero e tenute solo le voci con scuola e livello, ne escono 152; il conto di 176 non si riproduce (lo script di allora non era salvato). Dal sommario di ogni pagina i nomi non noti sono 165; i 21 che non diventano voce sono 4 titoli di gruppo, 10 varianti d'ordine («Greater Dragon Ally» per «Dragon Ally, Greater»), 3 refusi del sommario, 2 residui di lettura e 2 incantesimi veri senza voce nella pagina (Dance of Blades, NecroAffliction); l'elenco è nel corpo della PR #744. `estrai_liste_dndtools.py` legge 24 pagine, salta `AllCore` (l'SRD, già nei dati) e scrive per ogni incantesimo nuovo nome, scuola e livello. `verifica_scheda` li legge come `liste_manuali` e `genera_creatura` ne prende la scuola.
+- **Decisioni:** una sola fonte, dichiarata (PCGen non li ha, manca il riscontro di ADR-0126 D-D). Le classi e i domini che i dati non nominavano restano come chiavi proprie (`sanctified`, e i domini Blackwater, Seafolk, Sky, Oneiromancy, Corrupt in `domini_dndtools`). Non si ripete ciò che i dati hanno già.
+- **Aperte:** nove pagine di manuali (`spellsca`, `cadv`, `cc`, `cdiv`, `cmage`, `cscou`, `cwar`, `fc1`, `fc2`) rispondono 404 e i loro incantesimi non sono misurati; «Celestial Aspect» ha il livello «Sanctified» senza numero e resta senza livello; il numero MS è provvisorio.

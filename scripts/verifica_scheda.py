@@ -654,17 +654,20 @@ def _liste(sistema: str) -> "tuple[dict, dict, dict, dict]":
         return out
     liste, domini = piatta(d.get("liste", {})), piatta(d.get("domini", {}))
     dai_manuali: dict = {}
-    for chiave, voci in piatta(d.get("liste_manuali", {})).items():
-        for k, liv in voci.items():
-            if k not in liste.setdefault(chiave, {}):
-                liste[chiave][k] = liv
-                dai_manuali.setdefault(chiave, set()).add(k)
+    # I manuali da PCGen, poi gli incantesimi che PCGen non ha e dndtools sì (R-214).
+    for gruppo in ("liste_manuali", "liste_dndtools"):
+        for chiave, voci in piatta(d.get(gruppo, {})).items():
+            for k, liv in voci.items():
+                if k not in liste.setdefault(chiave, {}):
+                    liste[chiave][k] = liv
+                    dai_manuali.setdefault(chiave, set()).add(k)
     # I domini dei manuali hanno un prefisso: valgono solo dove la scheda segna
     # l'incantesimo come di dominio. Senza il segno, un chierico prenderebbe per
     # buono qualunque incantesimo che uno dei 102 domini dei manuali concede.
-    for chiave, voci in piatta(d.get("domini_manuali", {})).items():
-        for k, liv in voci.items():
-            domini.setdefault("manuali:" + chiave, {}).setdefault(k, liv)
+    for gruppo in ("domini_manuali", "domini_dndtools"):
+        for chiave, voci in piatta(d.get(gruppo, {})).items():
+            for k, liv in voci.items():
+                domini.setdefault("manuali:" + chiave, {}).setdefault(k, liv)
     for chiave, altre in d.get("liste_prese", {}).items():
         if chiave in liste and chiave not in altre:
             continue          # ha una lista sua

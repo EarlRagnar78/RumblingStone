@@ -1179,6 +1179,13 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Chiusura: quando il nodo parte si apre una card a Jfs sulla licenza (soglia di 1 M$, obblighi di attribuzione); con il suo sì, gli effetti d'ambiente delle sei clip di R-163 generati su Kaggle e confrontati con l'audio delle clip Gemini (CLAP, ascolto cieco). Con il no, il nodo si chiude e gli effetti restano a Stable Audio Open o a nessun motore.
   - Misura: non verificabile: la scelta sulla licenza non è ancora fatta e lo script non esiste.
 
+- [ ] **R-214** Regole complete: gli incantesimi 3.5 che PCGen non ha, da srd.dndtools.org
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-176 · Dal: 2026-12-09 · Fonte: ADR-0126; richiesta di Jfs del 9/12; pagine degli incantesimi di srd.dndtools.org (24 raggiungibili, una sola fonte) · Milestone: v1.2.0
+  - Chiusura: `estrai_liste_dndtools.py` scrive `sistemi/dnd35/dati/liste_incantesimi_dndtools.toml` con i 152 incantesimi che né l'SRD né PCGen hanno (nome, scuola, livello per classe o dominio); `verifica_scheda` li legge come le liste dei manuali e il generatore ne prende la scuola. Nove pagine di manuali rispondono 404 e restano non misurate.
+  - Misura: `python3 plans/esperimenti/incantesimi-35-2026-11-12/estrai_liste_dndtools.py PAGINE --check` esce 0; `python3 -m pytest -q scripts/tests/test_liste_dndtools.py` passa; violazioni e non verificabili su `Bestiario` e `Bestiario 0*/` dichiarati prima e dopo nella PR.
+  - Criteri:
+    - [ ] i 152 incantesimi sono nei dati e `verifica_scheda` e il generatore li leggono · `python3 -m pytest -q scripts/tests/test_liste_dndtools.py`
+
 - [ ] **R-170** Nei PDF dei booklet le citazioni rientrate sotto una voce d'elenco non stampano più il segno `>`
   - Padre: B · Canale: testing · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: coordinatore 5/12, dalla ricerca R-169 (PR #658), che ha trovato di passaggio 38 righe con il `>` stampato nei PDF del 3/12 (SERATA p. 12, VOLUME pp. 37, 38 e 264) · Budget: 10 · Milestone: v1.5.0
   - Chiusura: `md_to_typ` in `scripts/export_booklet_typst.py` riconosce la citazione anche rientrata (ramo blockquote e regex `_BLOCCO`) e dopo il riquadro la voce numerata porta il numero del sorgente, perché in Typst un blocco a colonna 0 chiude l'enumerazione e la voce dopo ripartirebbe da 1; sui 23 manifest (`--all`) i segni `>` stampati passano da 77 a 0 e cambiano tre booklet dell'arco 07; otto test in `scripts/tests/test_citazioni_rientrate.py`.

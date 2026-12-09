@@ -94,6 +94,102 @@ class Forma(unittest.TestCase):
         self.assertEqual(r.returncode, 1)
 
 
+REGISTRO_MS = json.dumps({"milestone": [{"numero": 1, "versione": "1.1.0", "titolo": "t", "criteri": []},
+                                          {"numero": 2, "versione": "1.2.0", "titolo": "t", "criteri": []}]})
+
+
+def punto_ms(i, ms="", casella=" ", extra=""):
+    campi = "Resp: Jfs · Dip: — · Dal: 2026-12-01 · Padre: A" + (f" · Milestone: {ms}" if ms else "") + extra
+    if casella == "x":
+        campi += " · Visto: #1 · 2026-12-02 · prova"
+    return f"- [{casella}] **{i}** Titolo {i}\n  - {campi}\n  - Chiusura: fatto.\n  - Misura: `true`\n"
+
+
+def esegui_ms(testo, *args, registro=REGISTRO_MS, stati=None):
+    testo = "**Schema**: 1\n\n## 1. Ondata A · prova\n\n" + testo
+    with tempfile.TemporaryDirectory() as d:
+        radice = Path(d)
+        (radice / "plans").mkdir()
+        (radice / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md").write_text(testo, encoding="utf-8")
+        if registro is not None:
+            (radice / "plans" / "milestone.json").write_text(registro, encoding="utf-8")
+        extra = []
+        if stati is not None:
+            (radice / "stati.json").write_text(json.dumps(stati), encoding="utf-8")
+            extra = ["--stati", str(radice / "stati.json")]
+        return subprocess.run([sys.executable, str(SCRIPT), "--radice", d, "--oggi", "2026-12-02", *args, *extra],
+                              capture_output=True, text=True, timeout=60)
+
+
+class CampoMilestone(unittest.TestCase):
+    """Il campo `Milestone:` del nodo (ADR-0177)."""
+
+    def test_un_nodo_aperto_senza_milestone_e_un_errore(self):
+        p = esegui_ms(punto_ms("R-001"), "--check")
+        self.assertEqual(p.returncode, 1, p.stdout)
+        self.assertIn("R-001: manca Milestone", p.stdout)
+
+    def test_un_nodo_fatto_senza_milestone_passa(self):
+        p = esegui_ms(punto_ms("R-001", casella="x"), "--check")
+        self.assertEqual(p.returncode, 0, p.stdout)
+
+    def test_valori_ammessi(self):
+        t = punto_ms("R-001", "v1.2.0") + punto_ms("R-002", "continuo") + punto_ms("R-003", "da-collocare")
+        p = esegui_ms(t, "--check")
+        self.assertEqual(p.returncode, 0, p.stdout)
+        self.assertIn("da-collocare", p.stdout)  # l'avviso
+
+    def test_una_versione_fuori_dal_registro_e_un_errore(self):
+        p = esegui_ms(punto_ms("R-001", "v9.9.9"), "--check")
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("non è nel registro", p.stdout)
+
+    def test_un_nodo_del_ramo_campagna_non_blocca_un_rilascio(self):
+        p = esegui_ms(punto_ms("R-001", "v1.2.0", extra=" · Ramo: campagna"), "--check")
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("ramo campagna", p.stdout)
+
+    def test_senza_registro_il_campo_non_si_controlla(self):
+        p = esegui_ms(punto_ms("R-001"), "--check", registro=None)
+        self.assertEqual(p.returncode, 0, p.stdout)
+
+
+class RiepilogoMilestone(unittest.TestCase):
+    def test_avanzamento_per_milestone_e_continui(self):
+        t = (punto_ms("R-001", "v1.2.0", "x") + punto_ms("R-002", "v1.2.0") +
+             punto_ms("R-003", "v1.1.0", "x") + punto_ms("R-004", "continuo"))
+        p = esegui_ms(t, "--milestone", "--json")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        r = json.loads(p.stdout)
+        self.assertEqual(r["milestone"]["v1.2.0"]["fatti"], 1)
+        self.assertEqual(r["milestone"]["v1.2.0"]["nodi"], 2)
+        self.assertEqual(r["milestone"]["v1.2.0"]["avanzamento"], 50.0)
+        self.assertEqual(r["milestone"]["v1.2.0"]["stato"], "non misurato")
+        self.assertEqual(r["continui"], 1)
+
+    def test_un_nodo_aperto_su_una_milestone_rilasciata_e_un_eccezione(self):
+        stati = {"milestone": [{"versione": "1.1.0", "stato": "rilasciata", "criteri": [{"vero": True}]},
+                               {"versione": "1.2.0", "stato": "non pronta", "criteri": [{"vero": True}, {"vero": False}]}]}
+        t = punto_ms("R-001", "v1.1.0") + punto_ms("R-002", "v1.2.0")
+        p = esegui_ms(t, "--milestone", "--check", stati=stati)
+        self.assertEqual(p.returncode, 1, p.stdout)
+        self.assertIn("R-001: aperti su v1.1.0", p.stdout)
+        self.assertIn("1/2", p.stdout)
+
+    def test_senza_eccezioni_esce_0(self):
+        p = esegui_ms(punto_ms("R-001", "v1.2.0"), "--milestone", "--check")
+        self.assertEqual(p.returncode, 0, p.stdout)
+
+    def test_stati_illeggibile_esce_2(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "plans").mkdir()
+            (Path(d) / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md").write_text("**Schema**: 1\n", encoding="utf-8")
+            (Path(d) / "plans" / "milestone.json").write_text(REGISTRO_MS, encoding="utf-8")
+            p = subprocess.run([sys.executable, str(SCRIPT), "--radice", d, "--milestone", "--stati", "/non/c/e"],
+                               capture_output=True, text=True, timeout=60)
+        self.assertEqual(p.returncode, 2)
+
+
 class Metriche(unittest.TestCase):
     def test_json(self):
         testo = (punto("R-001", "x") + punto("R-002", "!", dal="2026-10-01", misura="non verificabile: x")
@@ -540,6 +636,21 @@ class Automatismi(unittest.TestCase):
         r = esegui(dag(), "--diff-nodo", f(base), f(testa_male), "R-002")
         self.assertEqual(r.returncode, 1)
         self.assertIn("R-001 cambiato", r.stdout)
+
+    def test_diff_nodo_ignora_la_milestone_degli_altri_nodi(self):
+        """ADR-0177: la milestone è la collocazione del nodo, come Ordine: una migrazione non tocca il contenuto."""
+        def f(t):
+            h = tempfile.NamedTemporaryFile("w", suffix=".md", delete=False)
+            h.write(t)
+            h.close()
+            return h.name
+        base = dag()
+        con = base.replace("  - Resp:", "  - Milestone: v1.2.0 · Resp:")
+        self.assertNotEqual(base, con)
+        self.assertEqual(esegui(dag(), "--diff-nodo", f(base), f(con), "R-002").returncode, 0)
+        # il contenuto resta protetto: cambiare un altro campo con la Milestone continua a fallire
+        male = con.replace("Fatto", "Fatto toccato")
+        self.assertEqual(esegui(dag(), "--diff-nodo", f(base), f(male), "R-002").returncode, 1)
 
     def test_diff_nodo_con_main_ignora_i_nodi_arrivati_da_main(self):
         """ADR-0169: nel riallineo del ramo di gruppo, un nodo uguale alla sua copia su main non è della PR."""

@@ -7,7 +7,7 @@ tutte se una era finita. `plans/milestone.json` li tiene in forma che una
 macchina legge (lo schema è in `_schema`, in testa al file), e questo script li
 valuta. Misura e basta: non scrive niente, non apre issue, non tocca GitHub.
 
-Tre tipi di criterio, ognuno vero o falso:
+Quattro tipi di criterio, ognuno vero o falso:
 
 - **comando**: si lancia dalla radice del repo, con `shlex` e mai con una
   shell; vero se esce 0. `python`/`python3` in testa diventa l'interprete che
@@ -17,6 +17,10 @@ Tre tipi di criterio, ognuno vero o falso:
   regex trova almeno una riga in ogni file) o `mancare` (nessuna trova niente
   in nessun file). `re.MULTILINE`.
 - **dm**: vero solo se `confermato` è `{data, dove}`; `null` è falso.
+- **piano** (ADR-0177): `milestone` è una versione («v1.2.0»); vero se ogni nodo di
+  `plans/PIANO-RIPRESA-ORCHESTRATA.md` col campo `Milestone:` uguale è `[x]` con un
+  Visto che ha una prova. L'elenco dei nodi non sta nel registro: vive solo nel
+  piano. Senza nodi è vero, e il dettaglio lo dice.
 
 Una milestone è **pronta** se tutti i criteri sono veri tranne i tre del
 rilascio stesso (`fatto-changelog`, `fatto-versione`, `fatto-tag`), e
@@ -58,7 +62,8 @@ from pathlib import Path
 RADICE = Path(__file__).resolve().parent.parent
 REGISTRO = Path("plans") / "milestone.json"
 RILASCIO = ("fatto-changelog", "fatto-versione", "fatto-tag")
-TIPI = ("comando", "file", "dm")
+TIPI = ("comando", "file", "dm", "piano")
+PIANO = Path("plans") / "PIANO-RIPRESA-ORCHESTRATA.md"
 DEVE = ("comparire", "mancare")
 TIMEOUT = 300
 PYTHON = ("python", "python3")
@@ -138,6 +143,12 @@ def _integrita_criterio(c: dict, radice: Path) -> list[str]:
         if shutil.which(argv[0]) is None and not (radice / argv[0]).is_file():
             return [f"il programma {argv[0]} non c'è"]
         return []
+    if tipo == "piano":
+        if not re.match(r"^v\d+\.\d+\.\d+$", str(c.get("milestone", ""))):
+            return ["«milestone» vuole una versione come v1.2.0"]
+        if not (radice / PIANO).is_file():
+            return [f"il piano {PIANO} non esiste"]
+        return []
     if tipo == "dm":
         conf = c.get("confermato", "manca")
         if conf == "manca":
@@ -186,6 +197,21 @@ def _valuta_file(c: dict, radice: Path) -> tuple[bool, str]:
     return not trovati, ("trova " + "; ".join(trovati)) if trovati else "nessuna"
 
 
+def _valuta_piano(c: dict, radice: Path) -> tuple[bool, str]:
+    """Vero se ogni nodo del piano con `Milestone: <versione>` è fatto con un Visto che ha una prova."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import piano_ripresa as pr
+    punti = pr.leggi((radice / PIANO).read_text(encoding="utf-8"))
+    nodi = [p for p in punti if p["campi"].get("Milestone", "").strip() == c["milestone"]]
+    if not nodi:
+        return True, f"nessun nodo con Milestone {c['milestone']}"
+    aperti = [p["id"] for p in nodi
+              if p["stato"] != "x" or not pr.RE_PROVA.search(p["campi"].get("Visto", ""))]
+    if aperti:
+        return False, f"{len(nodi) - len(aperti)}/{len(nodi)} nodi fatti; aperti: {', '.join(aperti)}"
+    return True, f"{len(nodi)}/{len(nodi)} nodi fatti"
+
+
 def _valuta_comando(c: dict, radice: Path, timeout: float, memo: dict) -> tuple[bool, str, float]:
     cmd = c["comando"]
     if cmd not in memo:
@@ -215,6 +241,8 @@ def valuta(reg: dict, radice: Path, timeout: float = TIMEOUT) -> list[dict]:
                 voce["secondi"] = secondi
             elif c["tipo"] == "file":
                 vero, det = _valuta_file(c, radice)
+            elif c["tipo"] == "piano":
+                vero, det = _valuta_piano(c, radice)
             else:
                 conf = c.get("confermato")
                 vero = conf is not None

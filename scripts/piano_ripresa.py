@@ -89,11 +89,16 @@ STATI = {" ": "aperto", "~": "in corso", "!": "fermo", "x": "fatto"}
 
 RE_PUNTO = re.compile(r"^- \[(.)\] \*\*(R-\d+)\*\* (.+)$")
 RE_RIGA = re.compile(r"^  - (.+)$")
-RE_CAMPO = re.compile(r"(?:^|\s·\s)(Resp|Dip|Dal|Fonte|Padre|Visto|Thread|Card|Budget|Ramo|Canale|Urgenza|Ok|Promozione|Ordine): ")
+RE_CAMPO = re.compile(r"(?:^|\s·\s)(Resp|Dip|Dal|Fonte|Padre|Visto|Thread|Card|Budget|Ramo|Canale|Urgenza|Ok|Promozione|Ordine|Milestone): ")
 RE_ONDATA = re.compile(r"^## .*Ondata ([A-Z])\b")
 RE_PROVA = re.compile(r"(?:#\d+|\b[0-9a-f]{7,40}\b)")
 RE_CHIUSURA = re.compile(r"^(Chiusura|Misura): (.*)$")
 RE_ID = re.compile(r"R-\d+")
+# Il campo «Milestone:» del nodo (ADR-0177): una versione del registro delle milestone, oppure
+# `continuo` (non blocca nessun rilascio) o `da-collocare` (transitorio, finisce fra gli avvisi).
+MILESTONE_CONTINUO = "continuo"
+MILESTONE_DA_COLLOCARE = "da-collocare"
+REGISTRO_MILESTONE = Path("plans") / "milestone.json"
 
 
 def leggi(testo: str) -> list[dict]:
@@ -128,7 +133,21 @@ def dipendenze(p: dict) -> list[str]:
     return RE_ID.findall(p["campi"].get("Dip", ""))
 
 
-def controlla(punti: list[dict], ondate: set[str] | None = None) -> list[str]:
+def controlla_milestone(p: dict, versioni: set[str]) -> list[str]:
+    """Le tre regole del campo `Milestone:` su un nodo (ADR-0177)."""
+    i, v = p["id"], p["campi"].get("Milestone", "").strip()
+    if not v:
+        return [] if p["stato"] == "x" else [f"{i}: manca Milestone (una versione, «{MILESTONE_CONTINUO}» o «{MILESTONE_DA_COLLOCARE}»)"]
+    if v not in versioni and v not in (MILESTONE_CONTINUO, MILESTONE_DA_COLLOCARE):
+        return [f"{i}: Milestone «{v}» non è nel registro delle milestone né «{MILESTONE_CONTINUO}» né «{MILESTONE_DA_COLLOCARE}»"]
+    if v in versioni and p["campi"].get("Ramo", "") == "campagna":
+        return [f"{i}: è del ramo campagna e non può bloccare la milestone {v} (regola 13, R-111)"]
+    return []
+
+
+def controlla(punti: list[dict], ondate: set[str] | None = None,
+              milestone: set[str] | None = None) -> list[str]:
+    """`milestone`: le versioni del registro (ADR-0177). Se è None il campo non si controlla."""
     errori: list[str] = []
     ids = [p["id"] for p in punti]
     for i in sorted({i for i in ids if ids.count(i) > 1}):
@@ -162,6 +181,8 @@ def controlla(punti: list[dict], ondate: set[str] | None = None) -> list[str]:
                     errori.append(f"{i}: Canale stable senza una dipendenza da un nodo testing (ADR-0099, si sale di uno)")
                 if "`" not in p["campi"].get("Misura", ""):
                     errori.append(f"{i}: Canale stable senza una Misura con comando (ADR-0099)")
+        if milestone is not None:
+            errori.extend(controlla_milestone(p, milestone))
         padre = p["campi"].get("Padre", "").strip()
         if ondate is not None:
             if not padre:
@@ -711,6 +732,60 @@ def tabella(m: dict, d: dict, errori: list[str]) -> str:
     return "\n".join(righe)
 
 
+def versioni_milestone(radice: Path) -> set[str] | None:
+    """Le versioni di `plans/milestone.json`, o None se il registro non c'è (il campo non si controlla)."""
+    f = radice / REGISTRO_MILESTONE
+    if not f.is_file():
+        return None
+    try:
+        return {f"v{m['versione']}" for m in json.loads(f.read_text(encoding="utf-8"))["milestone"]}
+    except (ValueError, KeyError, TypeError):
+        return None
+
+
+def riepilogo_milestone(punti: list[dict], versioni: set[str], stati: dict[str, dict] | None = None) -> dict:
+    """Avanzamento (nodi fatti su nodi della milestone) e prontezza (criteri veri), tenuti separati.
+
+    `stati`: per versione `{"stato", "criteri_veri", "criteri"}` da `milestone_pronte.py --json`;
+    senza, la prontezza resta «non misurata» e le eccezioni sulle milestone rilasciate non si vedono.
+    """
+    stati = stati or {}
+    voci = {}
+    for v in sorted(versioni, key=lambda x: tuple(int(n) for n in x[1:].split("."))):
+        nodi = [p for p in punti if p["campi"].get("Milestone", "").strip() == v]
+        fatti = [p for p in nodi if p["stato"] == "x"]
+        st = stati.get(v)
+        voci[v] = {"nodi": len(nodi), "fatti": len(fatti),
+                   "avanzamento": round(100 * len(fatti) / len(nodi), 1) if nodi else None,
+                   "stato": st["stato"] if st else "non misurato",
+                   "criteri_veri": st["criteri_veri"] if st else None,
+                   "criteri": st["criteri"] if st else None,
+                   "aperti": [p["id"] for p in nodi if p["stato"] != "x"]}
+    eccezioni = []
+    for v, voce in voci.items():
+        if voce["stato"] == "rilasciata" and voce["aperti"]:
+            eccezioni.append(f"{', '.join(voce['aperti'])}: aperti su {v}, già rilasciata (il lavoro nuovo va alla milestone dopo)")
+    coll = [p["id"] for p in punti if p["campi"].get("Milestone", "").strip() == MILESTONE_DA_COLLOCARE and p["stato"] != "x"]
+    if coll:
+        eccezioni.append(f"{', '.join(coll)}: Milestone «{MILESTONE_DA_COLLOCARE}», da collocare")
+    senza = [p["id"] for p in punti if not p["campi"].get("Milestone", "").strip() and p["stato"] != "x"]
+    if senza:
+        eccezioni.append(f"{', '.join(senza)}: senza Milestone")
+    continui = sum(1 for p in punti if p["campi"].get("Milestone", "").strip() == MILESTONE_CONTINUO)
+    return {"milestone": voci, "continui": continui, "eccezioni": eccezioni}
+
+
+def tabella_milestone(r: dict) -> str:
+    righe = ["| Milestone | Nodi fatti | Avanzamento | Stato | Criteri veri |", "|---|---|---|---|---|"]
+    for v, x in r["milestone"].items():
+        av = f"{x['avanzamento']}%" if x["avanzamento"] is not None else "—"
+        cr = f"{x['criteri_veri']}/{x['criteri']}" if x["criteri"] else "non misurato"
+        righe.append(f"| {v} | {x['fatti']}/{x['nodi']} | {av} | {x['stato']} | {cr} |")
+    righe.append(f"\nNodi `continuo` (fuori dai rilasci): {r['continui']}")
+    righe += [f"ECCEZIONE {e}" for e in r["eccezioni"]]
+    return "\n".join(righe)
+
+
 def avvisi(punti: list[dict]) -> list[str]:
     """Cose da sistemare che non rompono il registro: `--check` le conta e basta."""
     out = []
@@ -718,6 +793,9 @@ def avvisi(punti: list[dict]) -> list[str]:
              and all(d_ok(punti, d) for d in dipendenze(p)) and not p["campi"].get("Budget")]
     if senza:
         out.append(f"{len(senza)} punti pronti senza Budget (regola 11): {', '.join(senza[:6])}{'…' if len(senza) > 6 else ''}")
+    coll = [p["id"] for p in punti if p["stato"] != "x" and p["campi"].get("Milestone", "").strip() == MILESTONE_DA_COLLOCARE]
+    if coll:
+        out.append(f"{len(coll)} nodi con Milestone «{MILESTONE_DA_COLLOCARE}»: {', '.join(coll[:6])}{'…' if len(coll) > 6 else ''}")
     return out
 
 
@@ -1154,8 +1232,10 @@ def sezioni_mancanti(testo: str) -> list[str]:
 
 
 def _senza_ordine(campi: dict) -> dict:
-    """Ordine (regola 19) e Card (puntatore alla decisione di Jfs, regola 9) non sono il contenuto del nodo: cambiarli non lo tocca."""
-    return {k: v for k, v in campi.items() if k not in ("Ordine", "Card")}
+    """Ordine (regola 19), Card (puntatore alla decisione di Jfs, regola 9) e Milestone (a quale rilascio punta
+    il nodo, ADR-0177) non sono il contenuto del nodo: cambiarli non lo tocca. Sono la collocazione del nodo
+    nel piano, decisa da chi lo ordina, e una migrazione di collocazione tocca tutti i nodi insieme."""
+    return {k: v for k, v in campi.items() if k not in ("Ordine", "Card", "Milestone")}
 
 
 def _contenuto(p: dict) -> tuple:
@@ -1223,6 +1303,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--potatura", action="store_true", help="candidati alla potatura mensile")
     ap.add_argument("--ricostruisci", action="store_true", help="confronta il piano con git (non scrive)")
     ap.add_argument("--stato", action="store_true", help="lo specchietto di stato, in markdown")
+    ap.add_argument("--milestone", action="store_true",
+                    help="avanzamento per milestone (nodi fatti su totali) e le eccezioni; con --json, in JSON (ADR-0177)")
+    ap.add_argument("--stati", default=None, metavar="FILE",
+                    help="con --milestone: l'uscita di `milestone_pronte.py --json`, per prontezza e milestone rilasciate")
     ap.add_argument("--cruscotto", action="store_true", help="il blocco del README")
     ap.add_argument("--aggiorna-readme", action="store_true", help="riscrive il blocco del README")
     ap.add_argument("--check-readme", action="store_true", help="esce 1 se il blocco del README non è allineato")
@@ -1263,7 +1347,8 @@ def main(argv: list[str] | None = None) -> int:
     testo = f.read_text(encoding="utf-8")
     punti = leggi(testo)
     ondate = ondate_del_testo(testo)
-    errori = controlla(punti, ondate or None)
+    versioni = versioni_milestone(RADICE)
+    errori = controlla(punti, ondate or None, versioni)
     m_schema = re.search(r"^\*\*Schema\*\*: (\d+)", testo, re.M)
     if not m_schema:
         errori.append(f"manca la riga «**Schema**: {SCHEMA}» nell'intestazione del piano")
@@ -1399,6 +1484,23 @@ def main(argv: list[str] | None = None) -> int:
         r = rientri(punti, oggi, deriva(testo, a.github), titoli, lav if isinstance(lav, dict) else None)
         print("\n".join(f"- {x}" for x in r) if r else "Nessuna deviazione: ogni lavoro ha il suo nodo.")
         return 1 if a.check and errori else 0
+    if a.milestone:
+        stati = None
+        if a.stati:
+            try:
+                dati = json.loads(Path(a.stati).read_text(encoding="utf-8"))
+                stati = {f"v{x['versione']}": {"stato": x["stato"], "criteri": len(x["criteri"]),
+                                               "criteri_veri": sum(1 for c in x["criteri"] if c["vero"])}
+                         for x in dati["milestone"]}
+            except (OSError, ValueError, KeyError, TypeError) as e:
+                print(f"piano_ripresa: --stati illeggibile: {e}", file=sys.stderr)
+                return 2
+        if versioni is None:
+            print("piano_ripresa: manca plans/milestone.json", file=sys.stderr)
+            return 2
+        r = riepilogo_milestone(punti, versioni, stati)
+        print(json.dumps(r, ensure_ascii=False, indent=2) if a.json else tabella_milestone(r))
+        return 1 if a.check and (errori or r["eccezioni"]) else 0
     if a.mermaid:
         print(mermaid(punti, ondate))
         return 1 if a.check and errori else 0

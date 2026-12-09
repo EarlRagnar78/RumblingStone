@@ -88,6 +88,7 @@ Due scritture dipendono dalla posizione: `--visto` e `--proponi` aggiungono il l
 | `Ok` | no | Se contiene «Jfs» (maiuscole indifferenti), vale come visto di Jfs per la promozione a `stable`. |
 | `Promozione` | no | Data scritta da `--proponi` quando la promozione è stata proposta. |
 | `Ordine` | no | Numero intero: la posizione del nodo nella sequenza concordata con Jfs (A, bootstrap, da 1; B, da 10; C, da 30). `--ordine` ordina i pronti per `Ordine`, poi per padre e id; `--check` boccia un valore non numerico. |
+| `Milestone` | sì, sui punti non `[x]` | Una versione del registro `plans/milestone.json` (`v1.2.0`), oppure `continuo` (non blocca nessun rilascio), oppure `da-collocare` (transitorio, un avviso di `--check`). Un valore fuori dal registro, un punto aperto senza campo e un punto `Ramo: campagna` su una versione sono errori (ADR-0177). |
 
 ### 2.4 Schema, ondate e id
 
@@ -154,7 +155,7 @@ La sanatoria (dal server MCP non parte: il manifest la vieta con `mcp_vietati`, 
 
 ## 3. I modi di `piano_ripresa.py`
 
-Un solo modo agisce per chiamata, ed è il primo che trova nell'ordine in cui `main()` li controlla: `--hook`, `--chiude-in`, `--bozza-corpo`, `--sezioni-in`, `--nodo-in`, `--diff-nodo`, `--visto`, `--promozioni` e `--proponi`, `--ramo`, `--potatura`, `--ricostruisci`, `--stato`, `--misura-mensile`, la famiglia del README, `--paralleli`, `--ordine`, `--rientro`, `--mermaid`, `--check`, e infine la tabella. Conseguenza pratica: `--stato --check` stampa lo stato e non controlla niente. Solo `--ordine`, `--rientro` e `--mermaid` si comportano diversamente con `--check` (vedi la tabella).
+Un solo modo agisce per chiamata, ed è il primo che trova nell'ordine in cui `main()` li controlla: `--hook`, `--chiude-in`, `--bozza-corpo`, `--sezioni-in`, `--nodo-in`, `--diff-nodo`, `--visto`, `--promozioni` e `--proponi`, `--ramo`, `--potatura`, `--ricostruisci`, `--stato`, `--misura-mensile`, la famiglia del README, `--paralleli`, `--ordine`, `--rientro`, `--milestone`, `--mermaid`, `--check`, e infine la tabella. Conseguenza pratica: `--stato --check` stampa lo stato e non controlla niente. Solo `--ordine`, `--rientro` e `--mermaid` si comportano diversamente con `--check` (vedi la tabella).
 
 Opzioni generali: `--piano FILE` (predefinito il piano di `plans/`), `--oggi AAAA-MM-GG` per misure ripetibili, `--radice DIR` per i test, `--thread FILE.json` (elenco JSON di titoli). Uscite comuni: 0 integro o solo misura, 1 registro rotto o controllo fallito, 2 errore d'uso (file mancante, data o JSON illeggibili, `--visto` su nodo inesistente, marcatori del README assenti).
 
@@ -171,6 +172,7 @@ Opzioni generali: `--piano FILE` (predefinito il piano di `plans/`), `--oggi AAA
 | `--thread FILE.json` | Insieme a un altro modo: ogni titolo che non compare in `Thread` né nel titolo di un punto diventa un errore. | 2 se il file non è un elenco di stringhe | `test_thread_non_elenco_di_stringhe_esce_2`, `test_stato_con_thread` |
 | `--ramo R-nnn` o `--ramo X` | Stampa un nodo con `Chiusura`, `Misura`, dipendenze dirette e figli, oppure tutti i punti di un'ondata. Serve a un thread per leggere solo il proprio ramo. | 0, anche per un nome sconosciuto (lo dice in una riga) | `test_ramo_nodo_e_ondata` |
 | `--stato` | Lo specchietto in markdown con formato fisso: punti e %, tabella per ondata, punti in corso, thread attivi (con `--thread`), punti che attendono Jfs, prossimi pronti (nell'ordine del campo `Ordine`, senza i `[~]`), con una riga a parte per i pronti che hanno già una PR su main e aspettano il Visto. | 0 | `test_stato_formato_stabile`, `test_stato_con_thread`, la classe `StatoEOrdine` |
+| `--milestone` | Per ogni milestone del registro, due numeri separati: l'avanzamento (punti `[x]` su punti con quel `Milestone`) e la prontezza (criteri veri su criteri). Poi i punti `continuo` e le eccezioni: punti aperti su una milestone già rilasciata, `da-collocare`, senza campo. Con `--json` stampa le stesse chiavi in JSON. La prontezza e il riconoscimento delle milestone rilasciate vengono da `--stati FILE`, l'uscita di `milestone_pronte.py --json`; senza, restano «non misurati». | 0; 2 se `--stati` è illeggibile o manca `plans/milestone.json`; con `--check` 1 se il registro è rotto o c'è almeno un'eccezione (il 9/12: R-031 e R-036, aperti su v1.1.0) | `CampoMilestone` e `RiepilogoMilestone` in `test_piano_ripresa.py` (ADR-0177) |
 | `--potatura` | Candidati: punti non chiusi da oltre 30 giorni, e coppie di titoli con somiglianza superiore a 0,85. | 0 | `test_potatura` |
 | `--ricostruisci` | Rilegge gli ultimi 2000 commit di `git log`, cerca righe `Nodo: R-nnn` nel corpo, segnala i nodi con lavoro in git ma non `[x]`, i nodi citati e inesistenti, gli SHA del Visto assenti dal clone. Non scrive. | 0 | `test_ricostruisci_non_scrive` |
 | `--misura-mensile` | Una riga per il CHANGELOG: mese, «pezzi persi» (il numero di righe di `--rientro` calcolato senza deriva da PR), punti oltre 30 giorni, punti. | 0 | `test_misura_mensile` |
@@ -206,6 +208,7 @@ Ogni voce è un errore e fa uscire 1. Gli errori che dipendono dalle ondate valg
 | Albero | `Padre` mancante (orfano), che non è un'ondata né un punto, o uguale al punto stesso; ciclo nei `Padre` |
 | Visto | un punto `[x]` il cui `Visto` non ha una prova |
 | Dipendenze | id inesistente; dipendenza da se stesso; punto `[x]` con una dipendenza non `[x]`; punto `[~]` con una dipendenza non `[x]` (ordine di costruzione); ciclo, cercato con `graphlib.TopologicalSorter` della stdlib |
+| Milestone | un punto non `[x]` senza `Milestone`; un valore che non è né una versione di `plans/milestone.json` né `continuo` né `da-collocare`; un punto `Ramo: campagna` su una versione |
 | Campagna | un punto senza `Ramo: campagna` che dipende da uno con `Ramo: campagna` |
 | WIP | più di un punto `[~]` |
 | Schema | riga `**Schema**: 1` assente o diversa |

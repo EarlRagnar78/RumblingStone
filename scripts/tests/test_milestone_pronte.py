@@ -91,6 +91,76 @@ class _ConRepo(unittest.TestCase):
         self._tmp.cleanup()
 
 
+def nodo(i: str, casella: str, milestone_nodo: str, visto: str = "") -> str:
+    campi = f"Resp: Jfs · Dip: — · Dal: 2026-12-01 · Padre: D · Milestone: {milestone_nodo}"
+    if visto:
+        campi += f" · Visto: {visto}"
+    return (f"- [{casella}] **{i}** Titolo {i}\n  - {campi}\n  - Chiusura: fatto.\n"
+            "  - Misura: `true`\n")
+
+
+class TestCriterioPiano(_ConRepo):
+    """Il criterio `piano` (ADR-0177): i nodi del piano con quella Milestone sono fatti."""
+
+    def piano(self, *nodi: str) -> None:
+        (self.repo.radice / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md").write_text(
+            "**Schema**: 1\n\n" + "".join(nodi), encoding="utf-8")
+
+    def criterio(self, versione: str = "v1.2.0") -> list[dict]:
+        return [{"id": "nodi-fatti", "tipo": "piano", "testo": "i nodi sono fatti",
+                 "milestone": versione}] + criteri_di_rilascio(False)
+
+    def esito(self) -> dict:
+        self.repo.scrivi([milestone(2, "1.2.0", self.criterio())])
+        p = self.repo.lancia("--json")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        m = json.loads(p.stdout)["milestone"][0]
+        return {"stato": m["stato"], **{c["id"]: c for c in m["criteri"]}}
+
+    def test_tutti_i_nodi_fatti_con_visto_e_la_milestone_e_pronta(self):
+        self.piano(nodo("R-001", "x", "v1.2.0", "#10 · abc1234 · 2026-12-09 · Jfs"),
+                   nodo("R-002", " ", "v1.3.0"), nodo("R-003", " ", "continuo"))
+        e = self.esito()
+        self.assertTrue(e["nodi-fatti"]["vero"])
+        self.assertEqual(e["stato"], "pronta")
+
+    def test_un_nodo_aperto_della_milestone_la_tiene_non_pronta_e_dice_quale(self):
+        self.piano(nodo("R-001", "x", "v1.2.0", "#10 · abc1234 · 2026-12-09 · Jfs"),
+                   nodo("R-002", " ", "v1.2.0"))
+        e = self.esito()
+        self.assertFalse(e["nodi-fatti"]["vero"])
+        self.assertIn("R-002", e["nodi-fatti"]["dettaglio"])
+        self.assertEqual(e["stato"], "non pronta")
+
+    def test_un_nodo_fatto_senza_prova_nel_visto_non_conta(self):
+        self.piano(nodo("R-001", "x", "v1.2.0", "a voce"))
+        self.assertFalse(self.esito()["nodi-fatti"]["vero"])
+
+    def test_un_nodo_nuovo_riapre_il_criterio(self):
+        self.piano(nodo("R-001", "x", "v1.2.0", "#10 · abc1234 · 2026-12-09 · Jfs"))
+        self.assertTrue(self.esito()["nodi-fatti"]["vero"])
+        self.piano(nodo("R-001", "x", "v1.2.0", "#10 · abc1234 · 2026-12-09 · Jfs"),
+                   nodo("R-004", " ", "v1.2.0"))
+        self.assertFalse(self.esito()["nodi-fatti"]["vero"])
+
+    def test_senza_nodi_e_vero_e_lo_dice(self):
+        self.piano(nodo("R-002", " ", "v1.3.0"))
+        e = self.esito()
+        self.assertTrue(e["nodi-fatti"]["vero"])
+        self.assertIn("nessun nodo", e["nodi-fatti"]["dettaglio"])
+
+    def test_registro_rotto_se_manca_il_piano_o_la_versione_e_storta(self):
+        self.repo.scrivi([milestone(2, "1.2.0", self.criterio())])
+        p = self.repo.lancia("--check", "--solo-integrita")
+        self.assertEqual(p.returncode, 2)
+        self.assertIn("non esiste", p.stderr)
+        self.piano(nodo("R-001", " ", "v1.2.0"))
+        self.repo.scrivi([milestone(2, "1.2.0", self.criterio("1.2"))])
+        p = self.repo.lancia("--check", "--solo-integrita")
+        self.assertEqual(p.returncode, 2)
+        self.assertIn("vuole una versione", p.stderr)
+
+
 class TestPronta(_ConRepo):
     def test_tutto_vero_tranne_il_rilascio_compare_in_pronte(self):
         self.repo.scrivi([milestone(1, "1.1.0", criteri_di_lavoro() + criteri_di_rilascio(False))])

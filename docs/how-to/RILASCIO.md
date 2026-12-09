@@ -36,12 +36,28 @@ python3 scripts/milestone_pronte.py                          # una riga per mile
 python3 scripts/milestone_pronte.py --pronte                 # solo le versioni pronte
 python3 scripts/milestone_pronte.py --check --solo-integrita # il registro, senza lanciare i comandi
 python3 scripts/milestone_pronte.py --github                 # numeri e titoli confrontati con GitHub
+python3 scripts/milestone_pronte.py --json > /tmp/ms.json
+python3 scripts/piano_ripresa.py --milestone --stati /tmp/ms.json  # avanzamento e prontezza, e le eccezioni
 ```
 
 Una milestone è **pronta** quando tutti i criteri sono veri tranne
 `fatto-changelog`, `fatto-versione` e `fatto-tag`: quelli li rende veri la
 PR di rilascio qui sotto, e allora la milestone è **rilasciata**. Il comando
 esce 2 se il registro è rotto, 0 altrimenti, anche se niente è pronto.
+
+Un criterio può essere di tipo `piano` ([ADR-0177](../../plans/adr/ADR-0177-ogni-nodo-del-piano-dichiara-la-sua-milestone.md)):
+`nodi-fatti`, uno per v1.2.0…v1.5.0, vero se ogni nodo del piano master con
+quel `Milestone:` è `[x]` con un Visto che ha una prova. L'elenco dei nodi sta
+solo nel piano: un nodo nuovo con quella milestone riapre il criterio, e un
+nodo che va a un'altra milestone lo chiude.
+
+`piano_ripresa.py --milestone` mette accanto due numeri che non sono la stessa
+cosa: l'avanzamento (nodi fatti su nodi della milestone) e la prontezza (criteri
+veri su criteri, letti dall'uscita di `milestone_pronte.py --json` passata con
+`--stati`). Elenca anche le eccezioni: nodi aperti su una milestone già
+rilasciata, nodi `da-collocare`, nodi senza campo. Un nodo aperto su una
+milestone rilasciata si sposta alla successiva; con `--check` il comando esce 1
+finché ce n'è uno. Il 9/12 sono R-031 e R-036, aperti su v1.1.0.
 
 Il workflow [`milestone.yml`](../../.github/workflows/milestone.yml) lo lancia
 a ogni push su main e ogni lunedì alle 06:35 UTC, e scrive l'esito nel

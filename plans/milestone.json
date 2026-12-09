@@ -183,6 +183,13 @@
           "deve": "comparire"
         },
         {
+          "id": "nodi-fatti",
+          "tipo": "piano",
+          "milestone": "v1.2.0",
+          "testo": "Ogni nodo del piano master con Milestone v1.2.0 è fatto, con il suo Visto",
+          "nota": "ADR-0177: l'elenco dei nodi sta nel piano, non qui; un nodo nuovo con questa Milestone riapre il criterio"
+        },
+        {
           "id": "fatto-link",
           "comune": true,
           "tipo": "comando",
@@ -303,6 +310,13 @@
           "nota": "il booklet di serata c'è (per esempio 07_il Portale Della Forgia Eterna/homebrew/sessione-resurrezione-mille-anni/ARC07-SERATA-RESURREZIONE-BOOKLET.manifest.json); la casella VOL-4 di PIANO-STANDARD-STAMPA è ancora vuota"
         },
         {
+          "id": "nodi-fatti",
+          "tipo": "piano",
+          "milestone": "v1.3.0",
+          "testo": "Ogni nodo del piano master con Milestone v1.3.0 è fatto, con il suo Visto",
+          "nota": "ADR-0177: l'elenco dei nodi sta nel piano, non qui; un nodo nuovo con questa Milestone riapre il criterio"
+        },
+        {
           "id": "fatto-link",
           "comune": true,
           "tipo": "comando",
@@ -407,6 +421,13 @@
           "confermato": null,
           "testo": "Nessuna decisione aperta al DM che non sia del tavolo",
           "misura_mancante": "--check dice solo che l'aggregato è allineato; il numero delle aperte sta in STATO-E-ORDINE §4 («**N aperte**»), ma «del tavolo» non è un campo delle tabelle. Oggi 1 aperta: RIPRESA-PR#D2, che aspetta il collaudo con FLUX.2 klein 4B e non è del tavolo"
+        },
+        {
+          "id": "nodi-fatti",
+          "tipo": "piano",
+          "milestone": "v1.4.0",
+          "testo": "Ogni nodo del piano master con Milestone v1.4.0 è fatto, con il suo Visto",
+          "nota": "ADR-0177: l'elenco dei nodi sta nel piano, non qui; un nodo nuovo con questa Milestone riapre il criterio"
         },
         {
           "id": "fatto-link",
@@ -522,6 +543,13 @@
           "confermato": null,
           "testo": "--strict predefinito per render_map_svg (se rompe la superficie pubblica il rilascio diventa 2.0.0)",
           "misura_mancante": "nessun test rende una mappa con le dimensioni dell'intestazione sbagliate senza --strict e si aspetta l'uscita 1. Una regex sulla riga argparse sarebbe una finta misura. Va misurato anche prima (roadmap del 2026-11-09)"
+        },
+        {
+          "id": "nodi-fatti",
+          "tipo": "piano",
+          "milestone": "v1.5.0",
+          "testo": "Ogni nodo del piano master con Milestone v1.5.0 è fatto, con il suo Visto",
+          "nota": "ADR-0177: l'elenco dei nodi sta nel piano, non qui; un nodo nuovo con questa Milestone riapre il criterio"
         },
         {
           "id": "fatto-link",

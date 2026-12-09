@@ -101,6 +101,7 @@
 - ⬜ _(2026-12-03, R-155, l'orchestratore dei motori GPU gratuiti, ADR-0167: codice e 42 test sul canale unstable; manca la prova su un servizio vero con un token di Jfs, la misura del tempo GPU e il job pianificato del controllo settimanale)_
 - ⬜ _(2026-12-05, R-161, ADR-0171: il job `copertura-script` è in testing e non ha ancora girato su un runner; da leggere il riepilogo della prima corsa su main. Promozione a stabile dal 2026-12-19, con 14 giorni di verde. Gli `.sh` partono nel test con i comandi finti (livello T); restano esenti 4, con ragione misurata)_
 - ⬜ _(2026-12-05, R-167, i prompt media in un albero per arco con indice generato, ADR-0172: PR aperta; `indice_prompt.py` in testing, promozione dopo 14 giorni e 10 esecuzioni su main; nessun prompt è stato eseguito su Gemini, quindi nessuno è «provato»; il lettore audio e video per il tavolo è solo una direzione scritta nel nodo)_
+- ⬜ _(2026-12-09, R-184, ADR-0177: il campo `Milestone:` è su tutti i nodi e `milestone.json` ha il criterio `piano`; `--milestone --stati --check` esce 1 finché R-031 e R-036 restano aperti su v1.1.0, già rilasciata. Restano fuori il cruscotto del README con le percentuali per milestone (R-105) e la lettura di `--milestone` nel giro della sveglia; la card su G e I `continuo` non ha risposta)_
 
 ### PIANO-PIATTAFORMA-DI-SVILUPPO
 - ✅ _(ADR-0168, 3/12: A/B di Serena fatto, non adottata in Claude Code.)_

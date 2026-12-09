@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-187: il cancello del push ritrova agenti chiamati e deroghe dal registro… | 🟡 in PR; MS-0362 |
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-184: ogni nodo dichiara la sua milestone (`Milestone:` su 151 nodi, 38 su una… | in corso: PR non aperta |
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-140, passo e: la sveglia avvia i nodi pronti (`avvia`), propone il Visto dei… | in corso: PR non unita; misura prima su 248 giri (4-9/12): 96% delle azioni trovate ripetuta dal giro prima, 0 con prova, 0 nodi avviati, 264 thread senza nodo… |
 | 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: il cancello degli indirizzi della distribuzione gira in CI sull'albero c… | in corso: PR non unita |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-140, secondo seguito: la sveglia dichiara i thread senza nodo (`senza_nodo`,… | ✅ 225 test della sveglia; sul giro delle 05:53 del 6/12 16 thread senza nodo, 2 con proposta (R-015, R-051) e 14 da proporre; `--check-nodi` sul registro reale… |
 | 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-152, quinto seguito: `scripts/rami_git.py` entra nel repo e legge per ogni ch… | ✅ 12 test di `rami_git`, 6 nuovi della sveglia; 12 PR aperte su 15 hanno run doppi sulla testa |
 | 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-140, passo (b): undici nodi senza «Criteri:» ricevono i loro criteri eseguibi… | ✅ nodi con criteri da 25 a 36; cinque nodi al 100%, R-151 al 75% (la coda del thread non passa per difetti di un altro file della cartella), R-155 al 67%, R-15… |
-| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138, il dispatch di `distribuzione-allinea.yml` normalizza il tag digitato a… | 51 test passano (tre nuovi, eseguono le righe del workflow con bash); il rilancio a secco di Jfs non è ancora avvenuto, quindi la correzione `--force` della #6… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 361 voci, l'ultima MS-0361 del 2026-12-09 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 362 voci, l'ultima MS-0362 del 2026-12-09 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

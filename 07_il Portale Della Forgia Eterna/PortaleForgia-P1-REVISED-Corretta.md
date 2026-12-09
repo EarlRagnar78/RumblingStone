@@ -250,7 +250,7 @@ Durante la battaglia nella Stanza della Corona contro half-illithid yochlol e al
 - **Lesser:** *Flee the Scene*, *Voidsense*, *Voracious Dispelling*, *Fell Flight*, *Eldritch Chain*
 - **Greater:** *Chilling Tentacles*, *Noxious Blast*
 
-**Talenti:** Ability Focus (Eldritch Blast), Point Blank Shot, Precise Shot, Quicken Spell-Like Ability (Eldritch Blast), Extra Invocation, Improved Initiative
+**Talenti:** Ability Focus (Eldritch Blast), Point Blank Shot, Precise Shot, Quicken Spell-Like Ability (Eldritch Blast), Extra Invocation, Arcane Mastery
 
 **Stato Attuale (Parte 1):**
 

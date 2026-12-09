@@ -916,13 +916,15 @@ def prs_con_git(prs: list[dict], git: dict[int, dict]) -> list[dict]:
     di list_prs con lo stesso ramo (una PR chiusa dello stesso thread)."""
     numeri = {p.get("number") for p in prs}
     per_ramo = {p.get("head_ref"): p.get("session_id") for p in prs if p.get("head_ref") and p.get("session_id")}
-    fuori = list(prs)
+    # i «Nodo: R-nnn» del corpo arrivano solo da --git (list_prs non dà il corpo)
+    fuori = [dict(p, nodi=git[p.get("number")].get("nodi") or []) if p.get("number") in git else p for p in prs]
     for num, r in sorted(git.items()):
         if num in numeri:
             continue
         fuori.append({"number": num, "state": "draft" if r.get("draft") else "open", "title": r.get("title") or "",
                       "url": r.get("url"), "head_ref": r.get("head_ref"), "ci_rollup_state": r.get("ci"),
-                      "session_id": r.get("session_id") or per_ramo.get(r.get("head_ref")), "da_git": True})
+                      "session_id": r.get("session_id") or per_ramo.get(r.get("head_ref")), "da_git": True,
+                      "nodi": r.get("nodi") or []})
     return fuori
 
 
@@ -2359,9 +2361,16 @@ def azioni_collega(senza: list[dict], a_thread: list[dict], prs: list[dict] | No
                    ora: datetime, cfg: dict) -> list[dict]:
     """`collega` per ogni thread (e ogni PR) senza nodo: il nodo esistente più somigliante, un nodo nuovo con il
     prossimo id libero, o il thread superato da chiudere. Al più `collega_per_giro` per giro, i più vecchi
-    prima; chi resta senza nodo resta nell'elenco e torna al giro dopo."""
+    prima; chi resta senza nodo resta nell'elenco e torna al giro dopo. Libero vuol dire fuori dal piano e
+    fuori dalle PR aperte: un id nel titolo o nella riga «Nodo:» del corpo (da --git) è già preso, anche se la
+    PR sul piano non è ancora unita."""
     re_nodo = re.compile(r"(?<![A-Za-z0-9])(?:" + cfg["id_nodo_regex"] + r")\b")
-    prossimo = max([_numero(n["id"]) for n in piano] or [0]) + 1
+    presi = {_numero(n["id"]) for n in piano}
+    for p in prs or []:
+        if str(p.get("state") or "").strip().lower() in ("draft", "open"):
+            presi.update(_numero(x) for x in re_nodo.findall(str(p.get("title") or "")))
+            presi.update(_numero(x) for x in p.get("nodi") or [] if re_nodo.fullmatch(str(x)))
+    prossimo = max(presi or [0]) + 1
     per_id = {t["id"]: t for t in a_thread}
     con_pr = {suffisso_sessione(p.get("session_id")) for p in prs or []
               if str(p.get("state") or "").strip().lower() in ("draft", "open")}
@@ -2371,6 +2380,8 @@ def azioni_collega(senza: list[dict], a_thread: list[dict], prs: list[dict] | No
         voci.append((-(r["eta_ore"] or 0), t, r["proposta"], None))
     for p in prs or []:
         if str(p.get("state") or "").strip().lower() not in ("draft", "open") or re_nodo.search(str(p.get("title") or "")):
+            continue
+        if p.get("nodi"):  # la riga «Nodo:» del corpo basta: la PR ha già il suo nodo
             continue
         tp = _thread_della_pr(p, a_thread)
         if tp is not None and tp.get("_nodi"):

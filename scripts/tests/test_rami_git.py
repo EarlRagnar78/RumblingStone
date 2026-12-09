@@ -126,5 +126,33 @@ class TestRilieviSourcery(unittest.TestCase):
         self.assertTrue(any(c.endswith("/compare/main...abc") for c in chiamate), chiamate)
 
 
+class TestNodiDelCorpo(unittest.TestCase):
+    def test_solo_la_riga_nodo_da_sola(self):
+        corpo = "Cosa fa\n\nNodo: R-186\nChiude: —\nvedi Nodo: R-001 nel testo\nNodo: R-187 e altro\n"
+        self.assertEqual(rami_git.RE_NODO.findall(corpo), ["R-186"])
+
+    def test_corpo_vuoto(self):
+        self.assertEqual(rami_git.RE_NODO.findall(""), [])
+
+class TestCopia(unittest.TestCase):
+    def test_copia_i_due_file_della_sveglia(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            radice, dest = Path(d) / "repo", Path(d) / "consumi" / "repo"
+            (radice / "plans").mkdir(parents=True)
+            for f in rami_git.COPIE:
+                (radice / f).write_text(f"- [ ] **R-184** {f}\n")
+            rami_git.copia(dest, radice)
+            self.assertEqual(sorted(x.name for x in dest.iterdir()),
+                             ["MEMORIA-STORICA.md", "PIANO-RIPRESA-ORCHESTRATA.md"])
+            self.assertIn("R-184", (dest / "PIANO-RIPRESA-ORCHESTRATA.md").read_text())
+
+    def test_senza_il_piano_esce(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaises(SystemExit):
+                rami_git.copia(Path(d) / "dest", Path(d))
+
+
 if __name__ == "__main__":
     unittest.main()

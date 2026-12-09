@@ -1985,6 +1985,17 @@ class TestPassoE(Base):
         c, e = self.e(t, prs={"pull_requests": [pr(30, "Sistemare una cosa", sid="session_PPP", stato="open", ci="PENDING")]})
         self.assertEqual([a["chiave"] for a in self.tipi(e, "collega")], ["collega:c1"])  # il thread copre la sua PR
 
+    def test_collega_non_propone_un_numero_preso_da_una_pr_aperta(self):
+        # 9/12: la sveglia proponeva R-184 e R-186 già presi da main e da #729. Un id nel titolo o nella riga
+        # «Nodo:» del corpo di una PR aperta (da --git) è preso anche se la PR sul piano non è unita.
+        t = [thread("c2", "Argomento senza parole in comune", "working")]
+        prs = {"pull_requests": [pr(40, "R-209: piano", sid="session_Q40", stato="open")]}
+        rami = [dict(ramo(40, "2026-12-03T11:50:00Z", ci="PENDING"), nodi=[]),
+                dict(ramo(41, "2026-12-03T11:50:00Z", ci="PENDING"), nodi=["R-208"], title="docs(piano): nodo nuovo")]
+        c, e = self.e(t, prs=prs, extra=["--git", str(self.scrivi("g.json", {"rami": rami}))])
+        proposti = {a.get("pr") or a["thread"]["id"]: a.get("nodo_proposto") for a in self.tipi(e, "collega")}
+        self.assertEqual(proposti, {"c2": "R-210"})  # prima: R-208, e la #41 chiedeva un nodo che ha già
+
     def test_la_coda_salta_la_pr_che_aspetta_jfs(self):
         t = [thread("c1", "Uno", "done", session_id="cse_AAA"), thread("c2", "Due", "done", session_id="cse_BBB")]
         prs = {"pull_requests": [pr(713, "R-202: uno", sid="session_AAA", stato="open"),

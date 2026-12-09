@@ -5664,15 +5664,19 @@
     },
     {
       "name": "rami_git",
-      "description": "«A che punto sono la CI e i rami delle PR aperte, per il giro dei 20 minuti?»\n\nScrive il --git della sveglia del coordinatore: per ogni PR aperta ramo, bozza, CI (dall'ultimo run di ogni check della testa), ultimo commit e distanza da main, letti con gh api REST.",
+      "description": "«A che punto sono la CI e i rami delle PR aperte, per il giro dei 20 minuti?»\n\nScrive il --git della sveglia del coordinatore: per ogni PR aperta ramo, bozza, CI (dall'ultimo run di ogni check della testa), ultimo commit, distanza da main e i «Nodo: R-nnn» del corpo, letti con gh api REST.",
       "use_case": "«A che punto sono la CI e i rami delle PR aperte, per il giro dei 20 minuti?»",
-      "invocation": "python3 -I scripts/rami_git.py [--repo OWNER/NOME] > git-HHMM.json",
+      "invocation": "python3 -I scripts/rami_git.py [--repo OWNER/NOME] [--copia DIR] > git-HHMM.json",
       "inputSchema": {
         "type": "object",
         "properties": {
           "repo": {
             "type": "string",
             "description": "Repository da leggere."
+          },
+          "copia": {
+            "type": "string",
+            "description": "Cartella dove ricopiare piano master e memoria storica del checkout, che la sveglia legge con --piano e --memoria-storica."
           }
         },
         "required": [],

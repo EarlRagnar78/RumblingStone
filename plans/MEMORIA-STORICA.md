@@ -4228,3 +4228,17 @@ repo scritto con altre parole.
 - **Decisioni:** opzione D (campo sul nodo, criterio derivato) contro lo stato di prima, l'assegnazione di PR e issue, un campo di GitHub Projects sincronizzato dal piano e la generazione di `milestone.json` dal piano. Ondata H in v1.5.0; A e B in v1.5.0; C, F ed E (campagna) `continuo`; G e I `continuo`, che è la consigliata e la card non ha risposta; ondata D e lotti di regole per titolo, le regole in v1.2.0. Le PR non si assegnano alle milestone: il legame PR→nodo resta «Nodo:» e «Chiude:». Il criterio non è su v1.1.0, rilasciata.
 - **Verifica:** 151 nodi tutti col campo: 113 `continuo`, 2 su v1.1.0, 7 su v1.2.0, 1 su v1.3.0, 1 su v1.4.0, 27 su v1.5.0. `--milestone --stati`: avanzamento 0/2, 0/7, 0/1, 0/1, 6/27 (22,2%); criteri veri 13/13, 6/12, 5/14, 3/11, 3/15. Criteri falsi su v1.2.0..v1.5.0 da 2, 5, 4, 8 a 3, 6, 5, 9 (ognuno guadagna `nodi-fatti`). `piano_ripresa.py --check` esce 0; `--milestone --stati --check` esce 1 per due eccezioni.
 - **Questioni aperte:** la card su G e I `continuo` non ha risposta (se cambia, una riga per nodo). R-031 e R-036 restano aperti su v1.1.0, già rilasciata: vanno spostati alla milestone dopo o chiusi, finché `--milestone --check` esce 1. Fuori da questo lavoro: il cruscotto del README con le percentuali per milestone (R-105) e la lettura di `--milestone` nel giro della sveglia (thread «Far avanzare il piano in automatico»); `--colloca` di R-139 non propone ancora la milestone ai nodi nuovi. La mappa nodo→milestone è un'ipotesi su lavoro che cambierà: si rivede dopo tre rilasci.
+
+### MS-0362 · 2026-12-09 · R-140, quarto seguito: la sveglia non propone numeri di nodo già presi
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0178, ADR-0166
+- **Nodo:** R-140
+- **Temi:** sveglia collega numeri nodo presi rami_git copia piano corpo-pr
+- **Origine:** coordinatore, 9/12 17:37: la sveglia proponeva per `collega` numeri di nodo nuovi già usati; correzione nel sorgente del repo, non nella copia in /mnt.
+- **Testo:** due cause. La copia del piano in `/mnt/project-files/consumi/repo/` era ferma (arrivava a R-182, main a R-184), e `azioni_collega` contava i numeri del piano e dei titoli ma non quelli dichiarati nei corpi delle PR aperte con la riga «Nodo: R-nnn». `rami_git.py` legge ora quella riga (campo `nodi`, solo la riga da sola) e con `--copia DIR` ricopia piano master e memoria storica del checkout; la sveglia unisce `nodi` alle PR in `prs_con_git`, esclude i numeri presi e non propone un nodo a una PR che lo dichiara nel corpo.
+- **Decisioni:** la correzione sta nel sorgente; la copia in /mnt si reinstalla con `--installa` dopo il merge, altrimenti `--check-copia` la segna come divergente. Le PR chiuse o unite non contano: il loro nodo, se c'è, è già nel piano. Scartato leggere il piano da GitHub a ogni giro: la copia dal checkout basta e non costa chiamate.
+- **Verifica:** il test `test_collega_non_propone_un_numero_preso_da_una_pr_aperta` sul codice di prima dava `{c2: R-208, 41: R-209}`, dopo `{c2: R-210}`; `test_rami_git.py` prova la riga «Nodo:» e `--copia`; 270 test passano e ruff è pulito.
+- **Questioni aperte:** il giro di CONTROLLO-PROGRAMMATO.md deve passare `--copia /mnt/project-files/consumi/repo` a `rami_git.py` dopo il merge, e la copia della sveglia va reinstallata. Un numero preso da un ramo senza PR non si vede. Il numero di questa voce è provvisorio: si rinumera al via, dopo la #732.
+

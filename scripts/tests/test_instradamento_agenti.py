@@ -895,5 +895,20 @@ print("MODULI", sorted(m for m in ("sklearn", "scipy", "numpy") if m in sys.modu
         self.assertEqual(riga, ["MODULI []"], r.stdout + r.stderr)
 
 
+class TestDalDiff(unittest.TestCase):
+    """D4 (ADR-0175): il diff chiede agenti che la sessione non ha chiamato; è un avviso."""
+
+    def test_agenti_mancanti_dal_diff(self) -> None:
+        with mock.patch.object(ia, "percorsi_del_diff", return_value=["Bestiario/villain/x.md"]):
+            mancano = ia.dal_diff(None, ["regolista"])
+        self.assertNotIn("regolista", mancano)
+        self.assertIn("autore-documenti", mancano)
+
+    def test_diff_vuoto_non_chiede_nulla(self) -> None:
+        with mock.patch.object(ia, "percorsi_del_diff", return_value=[]):
+            self.assertEqual(ia.dal_diff(None, []), [])
+
+
 if __name__ == "__main__":
     unittest.main()
+

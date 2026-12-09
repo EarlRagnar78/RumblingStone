@@ -150,9 +150,15 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
 
 - [ ] **R-007** Lotto A delle catene: lo script delle catene (da creare) con `segnali()` e `componi()`, regole D1 e D2 come dati
   - Padre: A · Ordine: 37
-  - Resp: thread «Comporre le catene…» con `sviluppatore` poi `autore-documenti` · Dip: R-004, R-005, R-006 · Dal: 2026-11-30 · Fonte: `/mnt/project-files/agenti-pipeline-2026-11-30/PIANO-PIPELINE-AGENTI.md`
+  - Resp: thread «Comporre le catene…» con `sviluppatore` poi `autore-documenti` · Dip: R-005, R-006 · Dal: 2026-11-30 · Fonte: `/mnt/project-files/agenti-pipeline-2026-11-30/PIANO-PIPELINE-AGENTI.md`
   - Chiusura: `instradamento_agenti.py --prompt` e `--cancello` chiamano `catena_agenti.py`, `catena_attesa` è nell'`agenti-oro.json` a due etichette (`primo` e `catena_attesa`, scelta di Jfs del 30/11), il confine D3 (`autore-master` struttura e tattiche, `autore-prosa-gioco` box, `regolista` dopo) è nei dati, e nessun tetto di ADR-0155 peggiora.
-  - Misura: `python3 scripts/eval_componenti.py --check` non peggiora contro main; il caso 1 («Preparare la sessione del 30 novembre») dà la catena attesa. Il thread è `review_ready` dal 30/11: non verificabile da qui quanto del lotto sia già scritto.
+  - Misura: `python3 scripts/eval_componenti.py --check` non peggiora contro main; il caso 1 («Preparare la sessione del 30 novembre») dà la catena attesa. Al 5/12 su main non c'erano né `catena_agenti.py` né `catena_attesa`. R-004 è tolto dalle Dip il 5/12: il suo contenuto è su main con la #595 (unita il 3/12) e il suo Visto attende R-125, R-126, R-127, che non toccano il codice di questo lotto.
+  - Criteri:
+    - [x] il compositore e i test della catena passano · `python3 -m pytest scripts/tests/test_catena_agenti.py scripts/tests/test_instradamento_agenti.py -q`
+    - [x] `catena_attesa` è nel set d'oro e si misura · `python3 scripts/catena_agenti.py --misura`
+    - [x] nessun tetto di ADR-0155 peggiora · `python3 scripts/instradamento_agenti.py --check`
+    - [ ] D4 e le righe negli agenti sono su main (la PR è unita)
+    - [x] le due guide in /mnt sono aggiornate con la tabella dei segnali (fatto il 5/12, file fuori dal repo: `grep catena_agenti` sulle due guide)
 
 - [ ] **R-008** Lotti E2-E11 del piano di misura e limiti 1, 2 e 4 di ADR-0155, raccolti nel §3-ter della #557
   - Padre: A

@@ -16018,6 +16018,65 @@
       ]
     },
     {
+      "id": "catena_agenti",
+      "path": "scripts/catena_agenti.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/catena_agenti.py --prova \"<richiesta>\" [--percorso <file>]",
+      "summary": "La catena degli agenti per una richiesta mista (ADR-0175, lotto A di R-007): segnali() legge parole del prompt e percorsi del diff, componi() mette produttori, verificatori e autore-documenti a strati, il master prima della prosa; catena vuota se il messaggio non chiede lavoro. Il suggerimento resta tale: la scelta del primo agente è di instradamento_agenti.",
+      "use_case": "«Per questa richiesta mista, in che ordine chiamo gli agenti?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [],
+      "external_deps": [],
+      "args": [
+        {
+          "name": "--prova",
+          "type": "str",
+          "required": true,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Il testo della richiesta."
+        },
+        {
+          "name": "--percorso",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": true,
+          "desc": "Un percorso del diff (ripetibile)."
+        }
+      ],
+      "inputs": [],
+      "outputs": [],
+      "exit_codes": {
+        "0": "catena stampata, anche vuota",
+        "2": "errore d'uso"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "Puramente lessicale."
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python scripts/catena_agenti.py --prova \"riscrivi il box read-aloud e correggi lo script\"",
+      "tests": [
+        "scripts/tests/test_catena_agenti.py"
+      ],
+      "docs": [
+        "plans/adr/ADR-0175-la-catena-per-una-richiesta-mista-si-compone-a-strati.md"
+      ]
+    },
+    {
       "id": "raccogli_casi_agenti",
       "path": "scripts/raccogli_casi_agenti.py",
       "category": "G-orchestration-governance",

@@ -75,6 +75,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import eval_metriche as em  # noqa: E402
 import instradamento_skill as isk  # noqa: E402
+import catena_agenti as ca  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRO = ROOT / ".claude" / ".uso-agenti.jsonl"
@@ -267,12 +268,15 @@ def scegli(testo: str) -> "list[str]":
     return [primo] + altri[:1]
 
 
-def contesto(agenti: "list[str]") -> str:
+def contesto(agenti: "list[str]", testo: str = "") -> str:
     righe = ["Instradamento degli agenti (ADR-0146): il lavoro di questo messaggio "
              "sembra di questo tipo. Usa lo strumento Agent con questi `subagent_type`, "
              "nell'ordine; un agente non ne lancia altri, la catena la guidi tu."]
     for a in agenti:
         righe.append(f"- catena: {' → '.join(CATENE[a])}")
+    composta = ca.componi(ca.segnali(testo)) if testo else []
+    if len(composta) > 2:  # richiesta mista: la catena a strati (ADR-0175), suggerimento
+        righe.append(f"- richiesta mista, catena composta: {' → '.join(composta)}")
     righe.append("Ogni resoconto chiude con «Documentazione da aggiornare:»; passala ad "
                  "`autore-documenti` insieme al diff. Se il riconoscimento sbaglia, "
                  "ignoralo e scrivi nel resoconto perché.")
@@ -740,6 +744,26 @@ _SENZA_NODO = (
     "resoconto.")
 
 
+def percorsi_del_diff(cwd: "str | None" = None) -> "list[str]":
+    """I file che il ramo cambia rispetto a origin/main (vuoto se git non risponde)."""
+    for rif in ("origin/main...HEAD",):
+        try:
+            r = subprocess.run(["git", "diff", "--name-only", rif], cwd=cwd or ROOT,
+                               capture_output=True, text=True, timeout=4)
+        except (OSError, subprocess.SubprocessError):
+            return []
+        if r.returncode == 0:
+            return [x for x in r.stdout.splitlines() if x]
+    return []
+
+
+def dal_diff(cwd: "str | None", chiamati: "list[str]") -> "list[str]":
+    """D4 (ADR-0175): gli agenti che il diff chiede e la sessione non ha chiamato. È un
+    avviso, non un blocco (D5): i segnali sono parole e prefissi."""
+    composta = ca.componi(ca.segnali("", percorsi_del_diff(cwd)))
+    return [a for a in composta if a not in chiamati]
+
+
 def decidi_cancello(ev: dict) -> dict:
     """Passa, o blocca con il motivo, un push o una PR (ADR-0146, punto 7)."""
     strumento = ev.get("tool_name", "")
@@ -762,14 +786,17 @@ def decidi_cancello(ev: dict) -> dict:
     catena = (_ultima_catena(ev.get("session_id"))
               or catena_dalla_trascrizione(ev.get("transcript_path")))
     if not catena:
-        return {"esito": "passa", "motivo": "nessuna catena scritta nelle istruzioni"}
+        return {"esito": "passa", "motivo": "nessuna catena scritta nelle istruzioni",
+                "dal_diff": dal_diff(ev.get("cwd"), storia_sessione(
+                    ev.get("transcript_path"))[0])}
     richiesti = catena + ([] if "autore-documenti" in catena else ["autore-documenti"])
     chiamati, deroghe = storia_sessione(ev.get("transcript_path"))
     if not deroghe and not nodo_dalla_trascrizione(ev.get("transcript_path")):
         return {"esito": "blocca", "catena": catena, "motivo": _SENZA_NODO}
     mancanti = [a for a in richiesti if a not in chiamati]
     if not mancanti:
-        return {"esito": "passa", "catena": catena}
+        return {"esito": "passa", "catena": catena,
+                "dal_diff": [a for a in dal_diff(ev.get("cwd"), chiamati) if a not in catena]}
     if deroghe:
         return {"esito": "deroga", "catena": catena, "mancanti": mancanti, "motivo": deroghe[-1]}
     return {"esito": "blocca", "catena": catena, "mancanti": mancanti, "motivo": (
@@ -791,10 +818,15 @@ def hook_cancello(dati: str) -> int:
     if d["esito"] == "fuori":
         return 0
     _registra({"evento": f"push {d['esito']}", "sessione": ev.get("session_id"),
-               **{k: d[k] for k in ("catena", "mancanti", "motivo") if k in d}})
+               **{k: d[k] for k in ("catena", "mancanti", "motivo", "dal_diff") if k in d}})
     if d["esito"] == "blocca":
         print(d["motivo"], file=sys.stderr)
         return 2
+    if d.get("dal_diff"):  # avviso (D5): il diff chiede agenti che la catena non ha
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse",
+              "additionalContext": "Dal diff (ADR-0175) la catena composta chiede anche: "
+              + ", ".join(d["dal_diff"]) + ". È un suggerimento, non un blocco."}},
+              ensure_ascii=False))
     return 0
 
 
@@ -851,7 +883,7 @@ def hook_prompt(dati: str) -> int:
         _registra({"evento": "suggerito", "sessione": ev.get("session_id"), "agenti": agenti})
         print(json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit",
                                                  "additionalContext": _con_sincronia(
-                                                     testo, agenti, contesto(agenti))}},
+                                                     testo, agenti, contesto(agenti, testo))}},
                          ensure_ascii=False))
     except Exception:  # un hook rotto non ferma mai il lavoro
         return 0
@@ -1051,7 +1083,7 @@ def main(argv: "list[str] | None" = None) -> int:
         print(json.dumps(riepilogo(), ensure_ascii=False))
         return 0
     agenti = scegli(a.prova)
-    print(contesto(agenti) if agenti else "nessun agente riconosciuto")
+    print(contesto(agenti, a.prova) if agenti else "nessun agente riconosciuto")
     return 0
 
 

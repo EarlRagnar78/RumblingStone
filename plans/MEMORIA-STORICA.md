@@ -4191,3 +4191,14 @@ repo scritto con altre parole.
 - **Decisioni:** niente lista degli ammessi e niente `ind()` (scelte scartate con «Test puliti e 1.1.2»). Alla fine le #705 e #706 si chiudono con rimando a questa PR e alla #707.
 - **Verifica:** 55 test di `test_distribuzione_allinea.py` passati; su un albero di prova con un indirizzo il cancello su `HEAD` ne segnala 1, su questo albero 0.
 - **Questioni aperte:** il test salta se non è un clone git; il cancello vede solo indirizzi e-mail.
+### MS-0359 · 2026-12-05 · R-007 lotto A: la catena composta a strati e il cancello che legge il diff
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0175
+- **Nodo:** R-007
+- **Temi:** agenti catene instradamento richieste miste lotto-a catena_agenti
+- **Origine:** Jfs, 5/12: perché comporre la catena degli agenti per richieste miste non era mai andato avanti.
+- **Testo:** il lotto era fermo dal 30/11: aspettava la #551 (unita il 30/11) e i Visti di R-004, R-005 (#605) e R-006 (#613, #623), già soddisfatti nel codice; R-004 è sostituito dalla #595 (merge 30475565) e il suo Visto attende R-125, R-126, R-127, quindi è tolto dalle Dip di R-007. `catena_agenti.py` ha `segnali` e `componi` a strati, il master prima della prosa; il suggerimento non cambia. D4: `percorsi_del_diff` e `dal_diff` avvisano degli agenti che il diff chiede e la sessione non ha chiamato; i percorsi sono quelli veri (`NN_*/ARCnn-DEF`, `/Mappe/`) e MEMORIA.md, generata (ADR-0087), non è un segnale. `catena_attesa` è nei sei casi della W49. Il numero è provvisorio: si rinumera al via, dopo #673 e #670.
+- **Verifica:** set d'oro invariato, 4 su 22 giusti e macro-F1 358/2145; `catena_agenti.py --misura`: 2 esatte su 6, Jaccard medio 0,62; 109 test passano.
+- **Questioni aperte:** le due guide in /mnt hanno la tabella dei segnali dal 5/12 (fatto); il criterio sul merge si chiude con la #677. Le regole sono parole e prefissi, con falsi positivi non misurati su messaggi veri.

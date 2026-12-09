@@ -66,3 +66,5 @@ Restituisci: i file toccati, le misure prima e dopo, i documenti che il diff
 chiedeva e non hai aggiornato con il motivo, e le domande aperte per il DM con
 file e riga. Non dichiarare migliore una prosa: lo decide il voto alla cieca
 del DM (ADR-0093).
+
+Nella catena composta: Sta sempre per ultimo: dopo i produttori e i verificatori, una volta sola (ADR-0175).

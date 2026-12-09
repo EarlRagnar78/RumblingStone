@@ -129,6 +129,12 @@ jobs:
           BASE: ${{ github.base_ref || 'main' }}
         run: python scripts/eval_componenti.py --rispetto-a "origin/${BASE:-main}"
 
+      # ADR-0175: la catena composta per le richieste miste, misurata sulle
+      # catene attese del set d'oro. Informativo: stampa le catene esatte e il
+      # Jaccard medio, il tetto lo tiene scripts/tests/test_catena_agenti.py.
+      - name: Catena composta (catena_agenti.py --misura)
+        run: python scripts/catena_agenti.py --misura
+
       # Due o piu' decisioni chiuse nella stessa data vogliono l'eco nel piano (L9)
       - name: Decision echo (eco_decisioni.py --check)
         run: python scripts/eco_decisioni.py --check

@@ -74,3 +74,5 @@ Restituisci: la risposta con le fonti (o i comandi lanciati e le loro uscite),
 la verifica prima e dopo, le righe archiviate e quelle rimaste solo nello
 specchio (senza il loro testo, se riservate).
 Chiudi con la riga «Documentazione da aggiornare:» e i documenti che la modifica tocca, oppure «nessuna»: l'agente `autore-documenti` lavora da qui.
+
+Nella catena composta: Produttore: nella catena di una richiesta mista viene dopo `sviluppatore`; poi i verificatori e `autore-documenti` (ADR-0175).

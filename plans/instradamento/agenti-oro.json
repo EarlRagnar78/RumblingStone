@@ -333,7 +333,18 @@
    "accettabili": [],
    "annotatore_b": null,
    "split": "dev",
-   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEG6UNwZcQKiVpik6sUrbQWSR"
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEG6UNwZcQKiVpik6sUrbQWSR",
+   "catena_attesa": [
+    "autore-master",
+    "autore-prosa-gioco",
+    "regolista",
+    "art-director",
+    "impaginatore",
+    "sincronizzatore-giocato",
+    "custode-canone",
+    "lettore-a-freddo",
+    "autore-documenti"
+   ]
   },
   {
    "data": "2026-11-27",
@@ -344,7 +355,11 @@
    "accettabili": [],
    "annotatore_b": null,
    "split": "test",
-   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGP8xJtqRjRmr9nRz91sUJNU"
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGP8xJtqRjRmr9nRz91sUJNU",
+   "catena_attesa": [
+    "sviluppatore",
+    "autore-documenti"
+   ]
   },
   {
    "data": "2026-11-29",
@@ -355,7 +370,12 @@
    "accettabili": [],
    "annotatore_b": null,
    "split": "test",
-   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGKjFAKZtkChrXaqf9wHaxvz"
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGKjFAKZtkChrXaqf9wHaxvz",
+   "catena_attesa": [
+    "custode-memoria",
+    "sviluppatore",
+    "autore-documenti"
+   ]
   },
   {
    "data": "2026-11-27",
@@ -366,7 +386,12 @@
    "accettabili": [],
    "annotatore_b": null,
    "split": "test",
-   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGKAW5K9ygJ3SwbVcruFVdZc"
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGKAW5K9ygJ3SwbVcruFVdZc",
+   "catena_attesa": [
+    "piattaforma",
+    "sviluppatore",
+    "autore-documenti"
+   ]
   },
   {
    "data": "2026-11-27",
@@ -377,7 +402,8 @@
    "accettabili": [],
    "annotatore_b": null,
    "split": "test",
-   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGBHCd8CWc4inMPSrPv9mEJ7"
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGBHCd8CWc4inMPSrPv9mEJ7",
+   "catena_attesa": []
   },
   {
    "data": "2026-11-27",
@@ -388,7 +414,11 @@
    "accettabili": [],
    "annotatore_b": null,
    "split": "test",
-   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEG1SCZ5Z4A435egC6q1netyR"
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEG1SCZ5Z4A435egC6q1netyR",
+   "catena_attesa": [
+    "sviluppatore",
+    "autore-documenti"
+   ]
   }
  ]
 }

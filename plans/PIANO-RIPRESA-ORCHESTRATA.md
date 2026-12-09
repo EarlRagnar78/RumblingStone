@@ -900,8 +900,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Chiusura: il permesso è letto dalle impostazioni del repository e il suo stato è scritto qui; se è spento, i job `visto` e `promozioni` non possono aprire PR e Jfs sceglie su card se accenderlo o lasciare quei due passi a mano. Da questa sessione non si può leggere: l'accesso a quel percorso passa da un proxy che lo nega.
   - Misura: `gh api repos/gsamuele78/RumblingStone/actions/permissions/workflow --jq .can_approve_pull_request_reviews` risponde `true`, o la card di Jfs dice di lasciarlo spento.
 
-- [ ] **R-127** Ripresa a freddo: un coordinatore nuovo riparte usando solo il repo
-  - Padre: I · Ordine: 9 · Resp: coordinatore nuovo (thread senza memoria della sessione) con `custode-memoria` · Dip: R-119 · Dal: 2026-12-02 · Fonte: coordinatore 2/12 (09:47), ADR-0161 regola 17.6 · Milestone: continuo
+- [x] **R-127** Ripresa a freddo: un coordinatore nuovo riparte usando solo il repo
+  - Padre: I · Ordine: 9 · Resp: coordinatore nuovo (thread senza memoria della sessione) con `custode-memoria` · Dip: R-119 · Dal: 2026-12-02 · Fonte: coordinatore 2/12 (09:47), ADR-0161 regola 17.6 · Milestone: continuo · Visto: #687 · 1e8660bc · 2026-12-09 · coordinatore
   - Chiusura: un thread nuovo, con solo il repo e `MEMORIA.md`, esegue `--stato` e `--rientro`, dice qual è il prossimo punto pronto e perché, e il risultato coincide con `--ordine`; le lacune trovate diventano nodi o correzioni con la loro PR. Una prova a freddo che riesce al primo colpo vale un dato, non una garanzia.
   - Criteri:
     - [x] un thread con solo il repo esegue `--stato` e `--rientro` e il primo pronto che nomina è il primo di `--ordine` (il 6/12 era R-142) · `python3 scripts/piano_ripresa.py --ordine | sed -n 2p | grep -q 'R-'`

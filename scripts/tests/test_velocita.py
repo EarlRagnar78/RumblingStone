@@ -74,9 +74,6 @@ class TestDati(unittest.TestCase):
         monaco = self.m["classi"]["monk"]["per_livello"]
         self.assertEqual((len(monaco), monaco[1], monaco[2], monaco[8], monaco[19]), (20, 0, 10, 30, 60))
 
-    def test_pf1e_non_ha_la_tabella(self):
-        self.assertNotIn("movimento", S.dati("pf1e", "creature.costruzione"))
-
 
 class TestVelocita(unittest.TestCase):
     def test_umano_senza_armatura(self):

@@ -1956,6 +1956,16 @@ def velocita(p: Path) -> "tuple[list[dict], list[dict]]":
     return _scheda_per_scheda(p, _velocita_di_una_scheda)
 
 
+def _con_le_razze_del_core(sistema: str, gradi: dict) -> dict:
+    """`gradi` con `razze_nomi` (come una scheda chiama le sette razze del Core). Il PRD PF1e ha le stesse
+    sette razze dell'SRD 3.5, e i nomi con cui una scheda le scrive non vengono da nessuno dei due: se
+    il plugin non li ha, si prendono da quelli del 3.5 (R-223)."""
+    from dmcore import sistemi as S
+    if gradi.get("razze_nomi") or sistema == "dnd35":
+        return gradi
+    return {**gradi, "razze_nomi": S.dati("dnd35", "creature.gradi").get("razze_nomi") or {}}
+
+
 def _creatura_per_la_velocita(testo: str, sistema: str) -> "tuple[str, int] | dict | None":
     """(nome, velocità a terra in piedi) della creatura base che la scheda dichiara nella fonte
     (ADR-0126, lotto 7, settima parte); un dubbio (dict) se la base c'è ma la taglia è un'altra;
@@ -1983,7 +1993,7 @@ def _velocita_di_una_scheda(p: Path, testo: str, riga0: int, dal_nome: str) -> "
     sistema = VT.sistema_di(p, s.testo)
     try:
         mv = S.dati(sistema, "creature.costruzione").get("movimento")
-        gradi = S.dati(sistema, "creature.gradi")
+        gradi = _con_le_razze_del_core(sistema, S.dati(sistema, "creature.gradi"))
     except S.ErroreSistemi:
         return [], []
     righe = list(_RIGA_VELOCITA.finditer(s.testo))
@@ -2032,7 +2042,7 @@ def _velocita_di_una_scheda(p: Path, testo: str, riga0: int, dal_nome: str) -> "
         if tipo == "scudo":
             scudo = True
             continue
-        c = per_armatura.get((ca, des_max))
+        c = (mv["armature"].get(nome) or {}).get("categoria") or per_armatura.get((ca, des_max))
         if c is None:
             continue
         if _MATERIALI[0][1].search(voce):               # mithral: una categoria più leggera
@@ -2044,7 +2054,7 @@ def _velocita_di_una_scheda(p: Path, testo: str, riga0: int, dal_nome: str) -> "
         atteso += barbaro["piu"]
         perche.append(f"barbaro +{barbaro['piu']}")
     monaco = (mv["classi"].get("monk") or {}).get("per_livello") or []
-    if livelli.get("monk") and monaco and categoria is None and not scudo:
+    if livelli.get("monk") and monaco and categoria is None and not (scudo and (mv["classi"].get("monk") or {}).get("scudo_toglie", True)):
         piu = monaco[min(livelli["monk"], len(monaco)) - 1]
         if piu:
             atteso += piu
@@ -2052,19 +2062,33 @@ def _velocita_di_una_scheda(p: Path, testo: str, riga0: int, dal_nome: str) -> "
     if categoria in mv["rallentano"] and razza not in mv["non_rallenta"]:
         atteso = mv["ridotta"].get(str(atteso), atteso)
         perche.append(f"ridotta da {nome_armatura} ({categoria})")
+    if livelli.get("monk") and not scudo and _SCUDO_NOMINATO.search(s.testo):
+        # il monaco perde la velocità con lo scudo, ma la scheda ne nomina uno che la tabella del plugin non riconosce
+        # (il PF1e ha solo i nomi inglesi del PRD): non si sa se la perde
+        return [], [{**base, "regola": "numero.velocita",
+                     "testo": f"velocità {m.group(1)} {m.group(2)}: la scheda nomina uno scudo che la tabella non riconosce, "
+                              "e il monaco con lo scudo perde la velocità"}]
     if ha == atteso:
         return [], []
     testo = f"velocità {m.group(1)} {m.group(2)} ({ha} piedi), la regola dà {atteso} piedi ({', '.join(perche)})"
-    if not oggetti and ha == mv["ridotta"].get(str(atteso)) and not _CA_CON_LE_VOCI.search(s.testo):
+    if not oggetti and ha == mv["ridotta"].get(str(atteso)) and (
+            not _CA_CON_LE_VOCI.search(s.testo) or _ARMATURA_SENZA_NOME.search(s.testo)):
         # la velocità è quella di chi porta un'armatura media o pesante, e la scheda non scompone la CA
+        # o scrive «+11 armatura» senza dire quale (il nome sta nell'equipaggiamento, R-223)
         return [], [{**base, "regola": "numero.velocita",
-                     "testo": testo + "; è la velocità ridotta da un'armatura, e la scheda non scompone la CA"}]
+                     "testo": testo + "; è la velocità ridotta da un'armatura, e la scheda "
+                     + ("scrive l'armatura senza dire quale" if _ARMATURA_SENZA_NOME.search(s.testo)
+                        else "non scompone la CA")}]
     if _ALTRA_VELOCITA.search(s.testo) or _NOTA_VELOCITA.search(m.group(3)):
         return [], [{**base, "regola": "numero.velocita",
                      "testo": testo + "; la scheda nomina un oggetto, un incantesimo o una nota che la cambia"}]
     return [{**base, "regola": "numero.velocita", "atteso": atteso, "ha": ha, "testo": testo}], []
 
 
+#: la scheda nomina uno scudo (italiano o inglese)
+_SCUDO_NOMINATO = re.compile(r"\bscud[oi]\b|\bshield\b|\bbuckler\b|\bbrocchier", re.I)
+#: una voce della CA che dà un bonus di armatura senza nominarla («+11 armatura»): la categoria non si legge
+_ARMATURA_SENZA_NOME = re.compile(r"[+]\d+\s+(?:armatura|armor)\b(?!\s+(?:naturale|natural))", re.I)
 #: una riga della CA che ne scrive le voci («+5 corazza di piastre», «+1 Des»)
 _CA_CON_LE_VOCI = re.compile(r"^(?:ca-dettaglio:|.*\b(?:CA|AC)\b).*[+]\d+\s+[A-Za-zà]", re.M)
 _SCRITTA_RI = re.compile(r"(?<![\w/])(?:RI|SR|resistenza agli incantesimi|spell resistance)\b[\s:*]*(\d+)([^|·\n]{0,60})",

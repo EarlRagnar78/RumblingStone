@@ -390,6 +390,14 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
     - [x] le armi dei manuali PF1e si giudicano per dado e critico, e il 3.5 non cambia · `python3 -m pytest -q scripts/tests/test_danno_pf1e.py`
   - Residui dichiarati (10/12): nessun nome italiano per le armi dei libri (il lessico PF1e non ha le armi: una scheda in italiano con «katana» o «kusarigama» fuori da questi nomi resta «arma che la tabella non ha»); 4 armi con dado «Special» (id rifle, mindrender, nuclear resonator, stun baton); la Forza nel danno di un'arma a distanza dei libri; 17 armi senza sezione nella tabella del PRD, quindi senza impugnatura.
 
+- [ ] **R-223** `verifica_scheda` giudica la velocità a terra delle schede PF1e
+  - Padre: D · Resp: thread di rilascio con `regolista` e `integratore-dm` · Dip: R-217 · Dal: 2026-12-10 · Fonte: ADR-0126; PRD PF1e (book-cr: razze del Core, «Armor and Shields», «Base Speed», «Fast Movement», «Table: Monk»; book-b1…b4: velocità delle creature) · Milestone: v1.2.0
+  - Chiusura: il plugin `pf1e` ha `movimento.toml` (sette razze del Core, 12 armature con categoria, tabella della velocità ridotta, barbaro e monaco) scritto da un estrattore con `--check`, `creature_base.toml` porta `vel` a 1068 creature su 1138, e `verifica_scheda` giudica la velocità PF1e come quella del 3.5: il nano non rallenta, il monaco la perde con armatura o scudo, una «+N armatura» senza nome è un dubbio e non una violazione.
+  - Misura: `python3 -m pytest -q scripts/tests/test_velocita_pf1e.py scripts/tests/test_velocita.py`; `estrai_movimento_pf1e.py --check`; Giardino e Drappo PF1e senza violazioni (10 righe di velocità, 1 dubbio).
+  - Criteri:
+    - [x] la velocità PF1e si giudica con razze, armature, barbaro e monaco del PRD, e il 3.5 non cambia · `python3 -m pytest -q scripts/tests/test_velocita_pf1e.py`
+  - Residui dichiarati (10/12): le razze fuori dal Core hanno velocità solo se la scheda dichiara la creatura base (campo `vel`); il carico (medio o pesante) non si conta; uno scudo scritto con un nome che la tabella PF1e non legge rende dubbia la velocità del monaco; le velocità di scavare, nuotare, scalare e volare non si giudicano (come nel 3.5).
+
 - [ ] **R-178** Regole complete, lotto 12: MCP, documentazione e chiusura del programma
   - Padre: D · Resp: thread di rilascio con `integratore-dm` e `autore-documenti` · Dip: R-177 · Dal: 2026-12-05 · Fonte: ADR-0126 · Milestone: v1.2.0
   - Chiusura: gli strumenti MCP espongono `motore` e la verifica completa; le guide dicono lo stato vero; l'ADR-0126 passa a «attuata» con l'elenco dei residui promessi (prezzi, mostri dei manuali, dadi degli attacchi naturali, razza e ira, derivati e copie in prosa) chiusi o dichiarati.

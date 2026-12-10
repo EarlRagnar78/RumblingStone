@@ -201,6 +201,13 @@ def creature_prd(cartella: Path) -> "dict[str, dict]":
             gs = re.match(r"(\d+(?:/\d+)?)", r["cr"] or "")
             if gs:
                 voce["gs"] = gs.group(1) if "/" in gs.group(1) else int(gs.group(1))
+            # R-223: la velocità a terra senza armatura. «30 ft. (40 ft. base)», «30 ft. (40 ft. without armor)» e
+            # «40 ft., fly 40 ft.; 60 ft., fly 60 ft. without armor» danno il numero senza armatura; altrimenti il primo
+            sp = (r["speed"] or "").strip()
+            vel = (re.search(r"\((\d+) ft\.? (?:base|without armor)\)", sp)
+                   or re.search(r";\s*(\d+) ft\.[^;]*without armor", sp) or re.match(r"(\d+) ft", sp))
+            if vel:
+                voce["vel"] = int(vel.group(1))
             voce["fonte"] = f.name
             out.setdefault(r["nome"].strip().lower(), voce)
         con.close()
@@ -230,6 +237,8 @@ def main(argv: "list[str]") -> int:
           "# sulla tabella creature_details di book-b1…b4.db di PSRD-Data (PRD PF1e, OGL). Non si corregge a mano.")
     print("# dv/dado = dadi vita razziali; naturale = bonus di armatura naturale; attacchi = attacchi")
     print("# naturali col dado della creatura e quanti; mdl = modificatore di livello; gs = grado di sfida.")
+    if not srd:
+        print("# vel = velocità a terra in piedi (riga «Speed»: quella senza armatura se la riga la dà, altrimenti il primo numero; 0 se non cammina; manca a chi parte da volare o nuotare: R-223).")
     if srd:
         print("# vel = velocità a terra in piedi, senza armatura (riga «Speed»; manca a chi non cammina).")
         print("# avanza = \"classe\": la riga «Advancement» dice «By character class» (SRD, «Improving Monsters»:")

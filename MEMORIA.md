@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-223, la velocità a terra PF1e | R-223: il plugin `pf1e` ha la velocità dal PRD (sette razze del Core, armature con categoria, tabella «Base Speed», barbaro, monaco) e `creature_base.toml` por… |
 | 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-185: `state_apply.py --check` nel passo dei verificatori salta la guardia del… | in corso: PR non unita |
 | 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-185: i 17 verificatori fuori da CI e dal registro girano nel job… | in corso: PR non unita |
 | 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-217, le armi dei manuali PF1e | R-217: `verifica_scheda` giudica dado e critico delle 198 armi di `armi_manuali.toml` (nome inglese del PRD; il Core vince sui nomi uguali). L'estrattore scriv… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-082 (avanzamento, non chiuso): badge del README da 12 a 4 (tre dinamici e la… | in corso: PR non unita |
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-082 (avanzamento, non chiuso): `CONTRIBUTING.md` (la sezione del README spost… | in corso: PR non unita |
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-082 (avanzamento, non chiuso): audit del README contro GitHub Docs, standard-… | in corso: PR non unita |
-| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-175 (lotto 11 di ADR-0126):… | fatta nel ramo: PR non unita, nodo da spuntare al merge |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 383 voci, l'ultima MS-0383 del 2026-12-05 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 384 voci, l'ultima MS-0384 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

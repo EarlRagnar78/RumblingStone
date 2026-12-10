@@ -4511,3 +4511,16 @@ repo scritto con altre parole.
 - **Verifica:** autore `rumblingstone-piano[bot]` sulle PR #582, #609, #615 e #636; passo «Token della GitHub App» verde nelle corse del 3/12 e del 5/12. `stato_compito.py calcola R-126 --esegui`: 2 criteri su 3, manca la risposta di Jfs.
 - **Decisioni:** nessuna ancora; la scelta è di Jfs, su card.
 - **Questioni aperte:** il valore reale del permesso non si legge da qui (il proxy nega `actions/permissions/workflow`). Un nodo di prova con «Chiude: sì» non è stato fatto, perché avrebbe richiesto un merge su main.
+
+### MS-0384 · 2026-12-10 · R-223: la velocità a terra delle schede PF1e si giudica, dal PRD
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-223
+- **Temi:** pf1e velocita movimento armature monaco barbaro verifica_scheda creature_base
+- **Origine:** thread «Completare le regole PF1e per la v1.2.0», primo dei residui di R-177 aperti come nodi nuovi su indicazione del coordinatore (Jfs vuole le regole complete).
+- **Testo:** il plugin `pf1e` non aveva `movimento`, e `velocita()` tornava in silenzio per ogni scheda PF1e. Ora `movimento.toml` viene dal PRD (`estrai_movimento_pf1e.py`, con `--check`): razze del Core, 12 armature con categoria, tabella «Base Speed», «Fast Movement» di barbaro e monaco. `creature_base.toml` ha il campo `vel` (1068 creature su 1138) per le razze con dadi vita razziali. `verifica_scheda` legge la categoria dell'armatura dal nome, perché in PF1e pelle e giaco di maglia hanno gli stessi numeri (+4, Des 4) e categorie diverse.
+- **Decisioni:** (1) il nano non rallenta («Slow and Steady»), differenza dal 3.5 scritta nei dati (`non_rallenta`); il monaco perde la velocità anche con lo scudo («Weapon and Armor Proficiency»: «wearing armor, using a shield…»), come nel 3.5. Il regolista a freddo ha trovato l'errore: avevo letto il silenzio di «Fast Movement» sullo scudo come permesso. Lo scudo scritto con un nome che la tabella PF1e non legge (solo i nomi inglesi, con la virgola) rende dubbia la velocità del monaco. (1-bis) `vel` prende la velocità senza armatura quando la riga la dà («30 ft. (40 ft. without armor)»: Ogre, Giant Rune e Taiga, Oni Kuwa e Void Yai). (2) I nomi con cui una scheda scrive le sette razze non vengono da nessun SRD: per il PF1e si usano quelli del 3.5, che ha le stesse sette razze. (3) Una voce «+11 armatura» senza nome, con velocità ridotta, è un dubbio e non una violazione: la misura sul Giardino PF1e aveva mostrato una violazione falsa su Mastro Tariq (armatura completa +2 scritta solo nell'equipaggiamento). La correzione vale anche per il 3.5.
+- **Verifica:** 10 test in `test_velocita_pf1e.py`, `test_velocita.py` verde; su tutto il repo 0 violazioni, 12 dubbi (1 PF1e); `estrai_movimento_pf1e.py --check` verde.
+- **Questioni aperte:** le razze fuori dal Core hanno velocità solo con la creatura base dichiarata; il carico non si conta; solo 10 righe di velocità PF1e nel repo, quindi il guadagno misurato è piccolo: serve soprattutto alle schede future.

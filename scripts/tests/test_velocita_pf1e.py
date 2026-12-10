@@ -1,0 +1,117 @@
+"""R-223: la velocità a terra si giudica anche per il PF1e (razze del Core, armature, barbaro e monaco del PRD)."""
+from __future__ import annotations
+
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+import verifica_scheda as V  # noqa: E402
+from dmcore import sistemi as S  # noqa: E402
+
+SCHEDA = """# Prova [INFERRED]
+**Sistema:** Pathfinder 1e | **Faction**: none | **CR**: 4
+
+```statblocco
+gs: 4
+tipo: Medium humanoid ({razza}), {classe}, N
+ca: 15
+ca-dettaglio: contatto 11, colto alla sprovvista 14 ({ca})
+pf: 30
+pf-dado: {dadi}
+ts: Temp +6, Rifl +2, Vol +2
+attributi: For 16 Des 12 Cos 14 Int 10 Sag 12 Car 8
+velocita: {velocita}
+iniziativa: +1
+attacchi:
+  - Mischia spada lunga +7 (1d8+3/19-20)
+voci:
+  - Talenti: Attacco Poderoso, Incalzare
+```
+"""
+
+
+def giudica(velocita, razza="human", classe="Fighter 4", ca="+1 Des", dadi="4d10+8"):
+    with tempfile.TemporaryDirectory() as d:
+        q = Path(d) / "prova-pf1e-cr4.md"
+        q.write_text(SCHEDA.format(razza=razza, classe=classe, ca=ca, velocita=velocita, dadi=dadi), encoding="utf-8")
+        if V.L.leggi(q) is None:
+            raise AssertionError("la scheda di prova non si legge")
+        v, n = V.velocita(q)
+    return [(x["atteso"], x["ha"]) for x in v], [x["testo"] for x in n]
+
+
+class TestDati(unittest.TestCase):
+    def setUp(self):
+        self.m = S.dati("pf1e", "creature.costruzione")["movimento"]
+
+    def test_razze_armature_e_ridotta(self):
+        self.assertEqual(self.m["razze"], {"dwarf": 20, "elf": 30, "gnome": 20, "half-elf": 30, "halfling": 20,
+                                           "half-orc": 30, "human": 30})
+        self.assertEqual(self.m["non_rallenta"], ["dwarf"])
+        a = self.m["armature"]
+        self.assertEqual((a["hide"], a["chain shirt"]), ({"ca": 4, "des_max": 4, "categoria": "media"},
+                                                          {"ca": 4, "des_max": 4, "categoria": "leggera"}))
+        self.assertEqual(a["full plate"], {"ca": 9, "des_max": 1, "categoria": "pesante"})
+        self.assertEqual((self.m["ridotta"]["20"], self.m["ridotta"]["30"], self.m["ridotta"]["60"]), (15, 20, 40))
+
+    def test_classi(self):
+        self.assertEqual(self.m["classi"]["barbarian"], {"piu": 10, "non_in": ["pesante"]})
+        mon = self.m["classi"]["monk"]
+        self.assertEqual((mon["per_livello"][2], mon["per_livello"][19], mon["scudo_toglie"]), (10, 60, True))
+
+    def test_la_creatura_base_ha_la_velocita(self):
+        base = S.dati("pf1e", "creature.base")["creature_base"]
+        self.assertEqual((base["ogre"]["vel"], base["aboleth"]["vel"]), (40, 10))
+        # senza armatura: «30 ft. (40 ft. without armor)» e «…; 60 ft., fly 60 ft. without armor»
+        self.assertEqual((base["oni, kuwa"]["vel"], base["giant, rune"]["vel"], base["oni, void yai"]["vel"]), (40, 50, 60))
+
+    def test_il_3_5_non_cambia(self):
+        self.assertEqual(S.dati("dnd35", "creature.costruzione")["movimento"]["armature"]["hide"]["ca"], 3)
+
+
+class TestVelocitaPF1e(unittest.TestCase):
+    def test_umano_senza_armatura(self):
+        self.assertEqual(giudica("9 m"), ([], []))
+        self.assertEqual(giudica("6 m"), ([(30, 20)], []))
+
+    def test_la_pelle_e_la_maglia_hanno_gli_stessi_numeri_ma_non_la_categoria(self):
+        # PRD: giaco di maglia (+4, Des 4) leggero, armatura di pelle (+4, Des 4) media: si distinguono dal nome
+        self.assertEqual(giudica("9 m", ca="+4 chain shirt, +1 Des"), ([], []))
+        self.assertEqual(giudica("6 m", ca="+4 hide, +1 Des"), ([], []))
+
+    def test_l_armatura_pesante_rallenta_e_il_nano_no(self):
+        self.assertEqual(giudica("6 m", ca="+9 full plate, +1 Des"), ([], []))
+        self.assertEqual(giudica("9 m", ca="+9 full plate, +1 Des"), ([(20, 30)], []))
+        self.assertEqual(giudica("6 m", razza="dwarf", ca="+9 full plate, +1 Des"), ([], []))
+
+    def test_il_monaco_perde_la_velocita_in_armatura_e_con_lo_scudo(self):
+        m = {"classe": "Monk 9", "dadi": "9d8+18"}
+        self.assertEqual(giudica("18 m", **m), ([], []))
+        # PRD, «Weapon and Armor Proficiency»: «wearing armor, using a shield…» perde la velocità (`scudo_toglie`).
+        # La tabella degli scudi PF1e ha solo i nomi inglesi del PRD, con la virgola («shield, heavy steel»), che la
+        # riga della CA non sa leggere: lo scudo nominato si dichiara un dubbio.
+        # uno scudo con un nome che la tabella PF1e non ha (solo l'inglese del PRD) è un dubbio, non una violazione
+        v, n = giudica("18 m", ca="+2 scudo pesante, +1 Des", **m)
+        self.assertEqual((v, len(n)), ([], 1))
+        self.assertEqual(giudica("9 m", ca="+4 chain shirt, +1 Des", **m), ([], []))
+
+    def test_il_barbaro(self):
+        b = {"classe": "Barbarian 4", "dadi": "4d12+8"}
+        self.assertEqual(giudica("12 m", **b), ([], []))
+        self.assertEqual(giudica("9 m", **b), ([(40, 30)], []))
+        self.assertEqual(giudica("6 m", ca="+9 full plate, +1 Des", **b), ([], []))
+
+    def test_l_armatura_scritta_senza_nome_e_un_dubbio(self):
+        # Mastro Tariq (Giardino PF1e): «+11 armatura» e «armatura completa +2» solo nell'equipaggiamento
+        v, n = giudica("6 m", ca="+11 armatura, +3 scudo, +1 deviazione")
+        self.assertEqual((v, len(n)), ([], 1))
+        self.assertIn("senza dire quale", n[0])
+        # la velocità piena con quella CA non si può dire sbagliata: il dubbio c'è lo stesso solo se è ridotta
+        self.assertEqual(giudica("9 m", ca="+11 armatura, +3 scudo, +1 deviazione"), ([], []))
+
+
+if __name__ == "__main__":
+    unittest.main()

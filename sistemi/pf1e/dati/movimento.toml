@@ -1,0 +1,67 @@
+# sistemi/pf1e/dati/movimento.toml — la velocità a terra PF1e (R-223)
+#
+# GENERATO da plans/esperimenti/regole-pf1e-aonprd-2026-12-09/estrai_movimento_pf1e.py
+# dal PRD PF1e (PSRD-Data@76ea4784, book-cr.db, OGL; stesso testo di aonprd.com). Non si corregge a mano.
+# Velocità in piedi. Stessa forma di sistemi/dnd35/dati/movimento.toml.
+
+[movimento]
+# PRD, «Armor and Shields»: l'armatura media o pesante riduce la velocità (tabella «Base Speed»);
+# `non_rallenta`: «Slow and Steady» del nano.
+non_rallenta = ["dwarf"]
+rallentano = ["media", "pesante"]
+piedi_per_metro_e_mezzo = 5
+
+[movimento.razze]
+"dwarf" = 20
+"elf" = 30
+"gnome" = 20
+"half-elf" = 30
+"halfling" = 20
+"half-orc" = 30
+"human" = 30
+
+[movimento.armature]
+"padded" = { ca = 1, des_max = 8, categoria = "leggera" }
+"leather" = { ca = 2, des_max = 6, categoria = "leggera" }
+"studded leather" = { ca = 3, des_max = 5, categoria = "leggera" }
+"chain shirt" = { ca = 4, des_max = 4, categoria = "leggera" }
+"hide" = { ca = 4, des_max = 4, categoria = "media" }
+"scale mail" = { ca = 5, des_max = 3, categoria = "media" }
+"chainmail" = { ca = 6, des_max = 2, categoria = "media" }
+"breastplate" = { ca = 6, des_max = 3, categoria = "media" }
+"splint mail" = { ca = 7, des_max = 0, categoria = "pesante" }
+"banded mail" = { ca = 7, des_max = 1, categoria = "pesante" }
+"half-plate" = { ca = 8, des_max = 0, categoria = "pesante" }
+"full plate" = { ca = 9, des_max = 1, categoria = "pesante" }
+
+[movimento.ridotta]
+"5" = 5
+"10" = 10
+"15" = 10
+"20" = 15
+"25" = 20
+"30" = 20
+"35" = 25
+"40" = 30
+"45" = 30
+"50" = 35
+"55" = 40
+"60" = 40
+"65" = 45
+"70" = 50
+"75" = 50
+"80" = 55
+"85" = 60
+"90" = 60
+"95" = 65
+"100" = 70
+"105" = 70
+"110" = 75
+"115" = 80
+"120" = 80
+
+[movimento.classi]
+# barbaro: «Fast Movement», non in armatura pesante; monaco: «Fast Movement» di «Table: Monk»,
+# solo senza armatura e senza scudo (PRD, «Weapon and Armor Proficiency»)
+barbarian = { piu = 10, non_in = ["pesante"] }
+monk = { per_livello = [0, 0, 10, 10, 10, 20, 20, 20, 30, 30, 30, 40, 40, 40, 50, 50, 50, 60, 60, 60], scudo_toglie = true }

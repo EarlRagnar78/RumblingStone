@@ -4618,3 +4618,15 @@ repo scritto con altre parole.
 - **Testo:** scritto «Sorcerer 10» nel tipo di ghaurush-cenerevento-secondo-incontro-cr18 (la scheda dice già «Stregone 10» e 5d8+10d4+90; il totale dei pf torna). Prima e dopo: nessuna violazione, e il grado di sfida si giudica.
 - **Misura:** provata una scheda alla volta con `verifica_scheda.py`: scrivere la composizione, tenerla solo se non nascono violazioni.
 - **Non fatte, con la ragione:** scrivere la composizione fa nascere scarti veri, che Jfs deve decidere (consigliata: dichiararli come varianti del DM, ADR-0118). centaur-chieftain (TS +2, −2, −4), centaur-ranger4 (pf 60 contro 20-48, BAB 8 contro 4), gnoll-chieftain, gnoll-cleric e gnoll-ranger (scurovisione mancante, +2 naturale contro +1, GS 10 contro 8-9), loxo-shaman (TS e base non riconosciuta), drow-warrior (Vol 2 contro 1), ghaurush-cenerevento-cr16 (5 DV razziali contro 4), zin-thara (GS 12 contro 11). Le altre nove non hanno una composizione scritta nella scheda stessa (bone naga, githyanki knight, hobgoblin captain, blue psion, thayan knight, Therysol, Tiamat, dovil, tiranno della morte, Karkilan) o dipendono da una scelta aperta.
+
+### MS-0392 · 2026-12-10 · R-142: i criteri del nodo dei Visti ordinati hanno un comando e il nodo arriva al 100%
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-142
+- **Temi:** piano-ripresa visto readme criteri
+- **Origine:** richiesta di Jfs del 10/12 («c'è altro che puoi fare in automatico»), nodo con contenuto già su main 3855eff7 e senza «Criteri:».
+- **Testo:** al nodo R-142 di `plans/PIANO-RIPRESA-ORCHESTRATA.md` si aggiungono sei criteri `[x]` con comando: il test `-k fuori_ordine` (`--visto` esce 3 e non scrive), la frase di attesa del job `visto`, `group: piano-visto`, il ramo fisso `piano/readme` del job `readme`, l'assenza di `--check-readme` in `.github/workflows` e l'auto-merge della PR del README. Nessun codice cambia.
+- **Misura:** `stato_compito.py calcola R-142` dà 100% (6/6); il test `fuori_ordine` passa; le ultime 6 corse di `piano.yml` su push (fino a 3855eff7) sono tutte `success`.
+- **Limite dichiarato:** il job `visto` guarda le ultime 30 PR unite, residuo di R-140: non toccato qui.

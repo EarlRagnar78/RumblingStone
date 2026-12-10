@@ -1154,6 +1154,13 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: I · Ordine: 5 · Canale: unstable · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-02 · Fonte: Jfs 2/12 (15:19) e coordinatore (15:21) · Budget: 40 · Milestone: continuo
   - Chiusura: (1) `--visto` esce 3 e non scrive niente se una dipendenza del nodo non è `[x]`; il job `visto` lo tratta come attesa, non come errore, e riparte al merge del Visto che sblocca. (2) Una sola PR `piano/visto-*` aperta alla volta (concurrency `piano-visto`). (3) Il blocco `piano:inizio`/`piano:fine` del README lo riscrive solo il job `readme` su push a main, con una PR a ramo fisso `piano/readme` e auto-merge, nel modo in cui il gestore degli ADR prenotati assegna il numero; `--check-readme` esce dalle PR e resta come misura dello stato di main. Il job `controlli` non lo chiede più. Limite dichiarato: il job `visto` guarda le ultime 30 PR unite, e una PR con «Chiude: sì» fuori da quella finestra va aperta a mano.
   - Misura: `python3 -m pytest scripts/tests/test_piano_ripresa.py -q -k fuori_ordine` passa; dopo il merge la prima corsa su main di `readme` e di `visto` è verde (da leggere con `gh api repos/gsamuele78/RumblingStone/actions/workflows/piano.yml/runs?event=push`).
+  - Criteri:
+    - [x] `--visto` esce 3 e non scrive se una dipendenza non è `[x]` · `python3 -m pytest -q scripts/tests/test_piano_ripresa.py -k fuori_ordine`
+    - [x] il job `visto` tratta l'uscita 3 come attesa, non come errore · `grep -q 'in attesa di una dipendenza' .github/workflows/piano.yml`
+    - [x] una sola PR `piano/visto-*` alla volta (concurrency `piano-visto`) · `grep -q 'group: piano-visto' .github/workflows/piano.yml`
+    - [x] il blocco del README lo scrive solo il job `readme`, con PR a ramo fisso `piano/readme` · `grep -q 'ramo="piano/readme"' .github/workflows/piano.yml`
+    - [x] nessun job di CI chiede più `--check-readme` · `! grep -rq -e '--check-readme' .github/workflows`
+    - [x] la PR del README entra con auto-merge · `grep -q 'gh pr merge .* --auto' .github/workflows/piano.yml`
 
 - [ ] **R-143** Il piano non dà falsi allarmi, i cron sono due, il riepilogo ha una casa e le scelte di Jfs sono su card
   - Padre: I · Ordine: 6 · Canale: unstable · Resp: `sviluppatore` con `autore-documenti` · Dip: R-142 · Dal: 2026-12-02 · Fonte: Jfs 2/12 (15:28, 15:59) e coordinatore (15:29) · Budget: 50 · Milestone: continuo

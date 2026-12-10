@@ -1,9 +1,11 @@
 # Cerchio Sacro Druid 7 (Hella ally) [CANONE — DM 2026-05-05]
 **Faction**: cerchio-druid | **Role**: divine-caster | **Environment**: forest | **CR**: 7 | **Source**: PHB Druid 7 | **Status**: inferred
+> [INFERRED — Di che razza è?; base: la fonte non la scrive, «umano» nel `tipo:` è un segnaposto che non cambia il grado di sfida (nessuna eccezione di razza)]
 
 
 ```statblocco
 gs: 7
+tipo: Medium humanoid (human), Druid 7
 taglia: Media
 spazio: 1,5 m
 portata: 1,5 m

@@ -4803,3 +4803,15 @@ repo scritto con altre parole.
 - **Testo:** deathlock-cr8 tiene 8d12 e GS 8 e dichiara la riga «Grado di sfida diverso dalla regola: 8 contro il 3 del deathlock di Libris Mortis (3d12, avanzamento per classe)»: la fonte non ha una versione più forte, il canone del DM del 5/5 (commit 3260ff9d) è la variante.
 - **Misura:** prima e dopo 0 violazioni e 1 non verificabile (nessuna base nei dati): la nota non fa scendere il conto, registra la scelta.
 - **Non fatto:** il GS del deathlock resta non verificabile finché non c'è una base nei dati (R-228).
+
+### MS-0407 · 2026-12-10 · R-218, lotto «base e composizione dichiarate»
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-218
+- **Temi:** non-verificabili grado-di-sfida base composizione razza-segnaposto
+- **Origine:** Jfs, 10/12 20:32 UTC («perché non le finiamo prima»): le schede si chiudono dichiarando la base e la composizione, non aspettando i nodi del motore.
+- **Testo:** il verificatore legge la composizione dei dadi vita dal `tipo:` e la base dalla riga della fonte. Minotauro di Karkilan: fonte «SRD *Minotaur* (CR 4) + Barbarian 1» e `tipo: Large monstrous humanoid, Barbarian 1, CE` (il vecchio «7 HD (Minotauro 6 / Barbarian 1)» nel `tipo:` confondeva la lettura; il conto resta nella prosa). Rethmar city guard, militia, Druid 7 del Cerchio e arcimago del Circolo non scrivevano né razza né `tipo:`: ora `tipo:` con la classe e una razza segnaposto (umano; elfo per l'arcimago, che è della fazione degli elfi di Starsong), con nota INFERRED («Di che razza è?»), perché nessuna razza senza modificatore di livello cambia il grado di sfida. Drow warrior: `tipo: Medium humanoid (elf), Warrior 1`.
+- **Misura:** su tutto il Bestiario 0 violazioni, non verificabili 154 (main 162).
+- **Non fatto:** provati e rimessi com'erano perché chiudere il grado faceva uscire violazioni vere: drow priestess 9 (3 talenti contro 4), drow trickster arcano (RI 21 contro 19), Thayan knight (TS e talenti), arci-druido (velocità 9 m contro 6 m con armatura di pelle), blue psion (TS). Sono schede da correggere con una build, non con una dichiarazione.

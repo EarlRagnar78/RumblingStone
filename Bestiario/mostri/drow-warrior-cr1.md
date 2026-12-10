@@ -3,6 +3,7 @@
 
 ```statblocco
 gs: 1
+tipo: Medium humanoid (elf), Warrior 1
 taglia: Media
 spazio: 1,5 m
 portata: 1,5 m

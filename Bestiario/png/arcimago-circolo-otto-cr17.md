@@ -1,10 +1,11 @@
 # arcimago-circolo-otto-cr17 [CANONE — DM 2026-05-05]
 
 **Faction**: starsong-elf | **Role**: caster-arcane-boss | **Environment**: any | **CR**: 17
+> [INFERRED — Di che razza è?; base: la fonte non la scrive, «elfo» nel `tipo:` segue la fazione ed è un segnaposto che non cambia il grado di sfida (nessuna eccezione di razza)]
 
 ```statblocco
 gs: 17
-tipo: Medium humanoid, Mago 17 (evocatore), 17d4+34
+tipo: Medium humanoid (elf), Mago 17 (evocatore), 17d4+34
 taglia: Media
 spazio: 1,5 m
 portata: 1,5 m

@@ -1,9 +1,11 @@
 # Rethmar City Guard (Fighter 2) [CANONE — DM 2026-05-05]
 **Faction**: rethmar-defender | **Role**: melee-defender | **Environment**: urban | **CR**: 2 | **Source**: PHB Fighter 2 | **Status**: inferred
+> [INFERRED — Di che razza è?; base: la fonte non la scrive, «umano» nel `tipo:` è un segnaposto che non cambia il grado di sfida (nessuna eccezione di razza)]
 
 
 ```statblocco
 gs: 2
+tipo: Medium humanoid (human), Fighter 2
 taglia: Media
 spazio: 1,5 m
 portata: 1,5 m

@@ -1,10 +1,10 @@
 # Karkilan, Minotauro Berserk [TRANSCRIBED — PCGen, L1 2026-07-08]
-**Faction**: red-hand | **Role**: melee-heavy | **Environment**: dungeon | **CR**: 5 | **Source**: PCGen export `Bestiario/pregen-pcgen/png_La_mano_rossa_del_destino/Minotaur karkilan cr5.htm` (+ `Minotaur karkilan.pcg`) | **Status**: transcribed-pcgen
+**Faction**: red-hand | **Role**: melee-heavy | **Environment**: dungeon | **CR**: 5 | **Source**: SRD *Minotaur* (CR 4) + Barbarian 1 (SRD PHB); PCGen export `Bestiario/pregen-pcgen/png_La_mano_rossa_del_destino/Minotaur karkilan cr5.htm` (+ `Minotaur karkilan.pcg`) | **Status**: transcribed-pcgen
 
 
 ```statblocco
 gs: 5
-tipo: Large monstrous humanoid, 7 HD (Minotauro 6 / Barbarian 1), CE
+tipo: Large monstrous humanoid, Barbarian 1, CE
 taglia: Grande
 spazio: 3 m
 portata: 3 m

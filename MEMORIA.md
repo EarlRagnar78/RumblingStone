@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-10 | Bestiario/ (6 schede: minotauro di Kark… | R-218, lotto «base e composizione dichiarate»: il minotauro dichiara la base SR… | ✅ 6 schede; restano GS 44 e danno naturale 43 (dati e modelli) |
 | 2026-12-10 | Bestiario/mostri/deathlock-cr8.md (1 sc… | R-218, deathlock: scritta la variante del DM già decisa (8d12, GS 8 contro il 3… | ✅ 1 scheda; i non verificabili non scendono (1 prima, 1 dopo), la nota registra la scelta |
 | 2026-12-10 | Bestiario/ (3 schede: Maewen, monaco de… | R-218, lotto minori di sola scheda: Maewen senza la frase «niente scudo» che il… | ✅ 3 schede; restano i nomi dei talenti (R-227), gli incantesimi non SRD e i prestigi (requisiti speciali, motore) |
 | 2026-12-10 | Bestiario/ (4 schede: duergar chierico,… | R-218, lotto «CA con oggetti senza bonus»: le voci della CA scritte con i bonus… | ✅ 4 schede; dovil runecaster resta (la Des 14 dell'iniziativa non regge il tetto della corazza), Xilthra resta (la pietra di Ioun +1 intuizione non è nel letto… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-10 | Bestiario/ (4 schede: Zin'thara, mago r… | R-218, build legali al GS: Zin'thara Mago 10/Danzatrice delle Ombre 2 (47 pf, V… | ✅ 4 schede; GS di Zin'thara ricostruito (restano non verificabili le abilità del Danzatore delle Ombre) |
 | 2026-12-10 | Bestiario/mostri/ (5 schede: gnoll capo… | R-218, build legali al GS: capo Barbarian 9 (GS 10, 97 pf, BAB +10), chierico B… | ✅ 5 schede; Zin'thara, mago rosso e centauri nelle PR seguenti |
 | 2026-12-10 | Bestiario/mostri/loxo-shaman6-cr7.md (1… | R-218, scarti del gruppo B: i TS dello sciamano loxo alzati al valore della reg… | ✅ 1 scheda; il GS si ricostruisce |
-| 2026-12-10 | Bestiario/ (4 schede) | R-218, gruppo D: la prosa tolta dalle righe di talenti e incantesimi e portata… | ✅ 4 schede su 8; restano i nomi italiani senza due fonti (R-227) |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 406 voci, l'ultima MS-0406 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 407 voci, l'ultima MS-0407 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

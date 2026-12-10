@@ -376,7 +376,7 @@ Stato per punto, dalla verifica del 2/12 su `main` 2975f898. «Codice e test» v
 | Thread per nuovi tool, agenti, skill | solo regola | ADR reg. 14 | Nessun controllo. |
 | Canali e promozione (Debian, Bodhi, «excuses») | codice e test | `promozioni` r.267, `metti_promozione` r.326, job `promozioni` r.142 | Il job è girato solo a mano il 3/12 (rosso per le issue disattivate, poi verde alle 07:33Z); il cron non ha una corsa. Etichette `bloccante` e misura peggiore le passa chi lo lancia. |
 | Sei difese | codice e test per le prime cinque | interruttore r.605-607 e `PIANO_OFF`, `test_ordine_di_costruzione`, schema, `--diff-nodo`, `contents: read`, azioni per SHA | La sesta (stato nel repo) è provata solo dai comandi, non da un coordinatore nuovo (R-127). |
-| Tre prove dopo il merge (R-125, R-126, R-127) | mancanti | piano r.690-702 | Evidenza parziale: `controlli` verde sulla #560 e sulla #561, `visto` verde su `main` senza scrivere. `lunedi` e `promozioni` solo a mano il 3/12: rosso alle 07:01Z (HTTP 410), verde alle 07:33Z. Il permesso delle Actions non si legge da qui. |
+| Tre prove dopo il merge (R-125, R-126, R-127) | mancanti | piano r.690-702 | Evidenza parziale: `controlli` verde sulla #560 e sulla #561, `visto` verde su `main` senza scrivere. `lunedi` e `promozioni` solo a mano il 3/12: rosso alle 07:01Z (HTTP 410), verde alle 07:33Z. Il permesso delle Actions non si legge da qui; R-126 è chiuso dalla scelta di Jfs del 9/12 («Lascialo spento»). |
 | CI e test nei canali | R-128 solo convenzione; R-129, R-130, R-131 solo nodi | `ci.yml` r.711 e r.821 | Nessuno script legge `# canale:`. |
 | Le tre correzioni CI | lettura del verificatore | `eval_metriche.py` r.73 (filtro sklearn, su `main`); `ci.yml` r.645 e r.713 (3.14); `ci.yml` r.823 (riscontro SRD, nella #561 secondo la verifica; non riletto qui) | Il verificatore ha letto «tre correzioni» a modo suo e ha chiesto conferma a Jfs. |
 | Decisione | accettata | ADR-0161, riga 3 | Sì di Jfs del 2/12. Il titolo della #560 dice 86 punti, il registro ne ha 103. |
@@ -387,7 +387,7 @@ Stato per punto, dalla verifica del 2/12 su `main` 2975f898. «Codice e test» v
 2. R-129, R-130, R-131: solo nodi.
 3. R-081: manca lo script che misura la documentazione. Questa pagina e la sua pagina gemella non hanno una misura prima e dopo per lo stesso motivo.
 4. R-100, R-104, R-106, R-108: la parte che dipende da thread, card e coordinatore.
-5. Le tre prove dopo il merge (R-125, R-126, R-127).
+5. Le prove dopo il merge che restano aperte (R-125, R-127; R-126 chiuso il 10/12).
 
 ## 11. Collegamenti
 

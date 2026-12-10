@@ -133,7 +133,7 @@ Resta un buco: oggi la riga del mese non è ancora scritta in nessun CHANGELOG, 
 ## Che cosa non so
 
 - Perché il passo del Visto sia stato saltato al merge della #560.
-- Se il permesso «Allow GitHub Actions to create and approve pull requests» sia acceso: da qui non si legge (risposta 403, nodo R-126). Senza, i job `visto` e `promozioni` non possono aprire le PR.
+- Se il permesso «Allow GitHub Actions to create and approve pull requests» sia acceso: da qui non si legge (risposta 403). Jfs ha scelto il 9/12 di lasciarlo spento (nodo R-126, chiuso), e i job `visto` e `promozioni` aprono le PR con la App `rumblingstone-piano[bot]`, che non ne ha bisogno.
 - Se la protezione di `main` renderà obbligatorio `controlli`. In quel caso le PR aperte con il token del workflow non farebbero partire i controlli e resterebbero in attesa.
 - Il comportamento della 3.15.
 - La misura della documentazione prima e dopo: lo script che la farebbe non esiste ancora (R-081).

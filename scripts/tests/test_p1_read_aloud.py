@@ -23,8 +23,9 @@ import misura_craft as mc  # noqa: E402
 #: Non sono un residuo tollerato: sono cinque classi di cose che il rilevatore
 #: non sa distinguere dalla narrazione, e che la norma non riguarda.
 #:
-#:   * **dialogo** (12) — Moradin, Aegis Fang, Mask e Lathander, Re Thorek,
-#:     Nania, Lythiel, Tempestas, la cellula di Dauth: parlano in seconda
+#:   * **dialogo** (13) — Moradin, Aegis Fang, Mask e Lathander, Re Thorek,
+#:     Nania, Lythiel, Tempestas, la cellula di Dauth e, dal 2026-12-09, il re Thorek I
+#:     che sfida Skullcrusher in `ARC07-DEF-4` Scena 11 («scendi», testo votato da Jfs): parlano in seconda
 #:     persona al loro interlocutore, ed e' il loro registro;
 #:   * **canto** (1) — la ballata del Palio e' un testo cantato a qualcuno;
 #:   * **visione interiore** (2) — il flash della visione di Moradin in P2
@@ -54,7 +55,7 @@ ATTESI = {
     "Arco-Post-Hammerfist-HANDOUTS.md": 1,
     "00_corona_di_adamantio_i_rituali_descrizioni_interventi_divini.md": 1,
     "05_Bracieri_Gemelli_Scheda_PG_Completa.md": 1,
-    "ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md": 1,
+    "ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md": 2,
 }
 
 

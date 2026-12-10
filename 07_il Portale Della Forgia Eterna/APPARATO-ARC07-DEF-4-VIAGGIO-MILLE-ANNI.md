@@ -142,6 +142,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 11 | Volontà | 17 |
 | SCENA 11 | prova di Forza | 25 |
 | SCENA 11 | Forza | 10 |
+| SCENA 11 | fa 2d6 entro 3 m, Riflessi | 20 |
 | SCENA 11 | se il gancio prende, Forza | 25 |
 | SCENA 11 | aiuta, +2 a testa (aiutare, Forza | 10 |
 | SCENA 11 | armatura magica), contatto 13, soffio 16d4 | 31 |
@@ -185,6 +186,8 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 11 | il cortile | Salvatore lead | 11 |
 | SCENA 11 | la visione, solo per Thorik | Mercer lead | 3 |
 | SCENA 11 | la runa sotto la scaglia | Salvatore lead | 4 |
+| SCENA 11 | la sfida del re | Mercer lead, Casa di Davide support | 10 |
+| SCENA 11 | la picchiata | Salvatore lead | 2 |
 | SCENA 12 | l'incudine, e l'incasso che si chiude | LotR lead | 10 |
 | SCENA 12 | l'ascia prende la parola | Mercer lead | 4 |
 | SCENA 12 | l'aura | LotR lead | 6 |

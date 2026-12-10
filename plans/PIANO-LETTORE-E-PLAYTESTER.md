@@ -434,7 +434,7 @@ la proposta).
 | Q35 | §6 | Se attaccano la pattuglia di Durin: Durin si arrende alla prima ferita grave, la CD del consiglio sale di +4 | sì |
 | Q36 | §6 | Il drago attaccato di notte sulle colline: due round per orgoglio, poi via; il danno resta, il duello comincia senza sorpresa, costa 2 tacche | sì |
 | Q37 | App. A.1 | I talenti, le abilità e gli incantesimi conosciuti di Skullcrusher (otto talenti, stregone di 5°) | sì: sono quelli dell'SRD per un adulto maturo, scelti fra i suoi |
-| Q38 | App. A.5 | Re Thorek I e Thorgrim non combattono; se il tavolo li porta in combattimento decide il DM | sì |
+| Q38 | App. A.5 | Re Thorek I e Thorgrim non combattono; se il tavolo li porta in combattimento decide il DM | sì; il 2026-12-05 il DM ha portato il re in campo come esca: scheda e tattica in A.5 (R-173) |
 | Q39 | §8 | I PX di Skullcrusher: è la **D40** | vedi D40 |
 | Q40 | F3-bis | I cinque punti rimasti senza decisione: quanto dura una tacca nel mondo, il Cronolito, la tabella B4 e le ferite ancestrali, quando Balvar usa il Fuori-Posto, gli oggetti del cortile | proposta da scrivere dopo le risposte qui sopra: dipendono da Q21, Q25 e Q31 |
 

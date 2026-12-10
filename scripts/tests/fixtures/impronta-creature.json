@@ -2045,7 +2045,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "copiate",
-    "senza_note": 795,
+    "senza_note": 803,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -2124,7 +2124,7 @@
     "mischia": "",
     "pf": 17,
     "provenienza": "copiate",
-    "tipo": "Medium humanoid HD 3d6+6 (17 HP)",
+    "tipo": "Medium humanoid (human) HD 3d6+6 (17 HP)",
     "ts": [
      4,
      7,
@@ -16380,7 +16380,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 974,
+    "senza_note": 1004,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -16468,7 +16468,7 @@
     "mischia": "",
     "pf": 95,
     "provenienza": "a mano",
-    "tipo": "",
+    "tipo": "Medium humanoid (human)",
     "ts": [
      14,
      4,
@@ -16596,7 +16596,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "copiate",
-    "senza_note": 753,
+    "senza_note": 783,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {},
@@ -16671,7 +16671,7 @@
     "mischia": "",
     "pf": 23,
     "provenienza": "copiate",
-    "tipo": "",
+    "tipo": "Medium humanoid (human)",
     "ts": [
      5,
      2,

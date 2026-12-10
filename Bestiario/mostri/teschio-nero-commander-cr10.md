@@ -4,6 +4,7 @@
 
 ```statblocco
 gs: 10
+tipo: Medium humanoid (human)
 taglia: Media
 spazio: 1,5 m
 portata: 1,5 m

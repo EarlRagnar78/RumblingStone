@@ -4593,3 +4593,16 @@ repo scritto con altre parole.
 - **Aperte:** card di Jfs sui gruppi A-D, tiranno della morte, githyanki e deathlock.
 - **Aggiunta del 10/12 (card di Jfs):** abishai-azzurro-mano dichiarato avanzato a 14 DV dall'abishai blu (conto: 14d8+84, BAB +14, TS +15/+13/+12, GS 11 contro 10 variante del DM). Miconidi, «GS alla regola»: guardia 4 → 5, sovrano 7 → 9, guardia d'élite 5 → 7 (+1 ogni 4 DV in più sulla base di new.dndtools); i nomi dei file restano (`GS_COL_NOME_VECCHIO`). L'operaio resta a 2 contro 1 della regola, più forte, senza modifiche. Da riallineare a mano: XP dell'incontro di ARC-02.
 - **Dopo il riallineo a #766 (R-219):** myconid-sovereign-cr7, schianto 2d6+8 contro l'1d8 della base: ora due schianti 1d8+8 (la base ne ha due), più danno in totale; 0 violazioni sulla scheda.
+
+### MS-0390 · 2026-12-10 · R-218, gruppo A: la razza human scritta nel tipo di tre schede, dove il repo la dice
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-218
+- **Temi:** razza tipo gruppo-a schede gs
+- **Origine:** card di Jfs del 10/12, «Sì, le 5 schede» (tap diretto, 09:20 UTC), gruppo A: la scheda non scrive la razza e il grado di sfida non si ricostruisce.
+- **Testo:** scritto «(human)» nel tipo di thayan-heavy-infantry-cr3 e teschio-nero-commander-cr10 (`00_Red Hand Of Doom/Armate-COMPOSIZIONE-DETTAGLIATA.md`, «Human Fighter 3»; `Armate-CALCOLI-ESERCITI-DINAMICI.md`, Compagnia del Teschio Nero «umani»), di cultista-rakshasa-cr3 («human Rog 3» nella stessa composizione). Nessun numero cambia. druid-bear-ally-cr12 non si tocca: in forma d'orso la velocità è quella dell'animale (12 m più 3 m di movimento veloce), e con «razza human» il verificatore la giudicava a 9 m, una violazione falsa.
+- **Misura:** le tre schede, giudicate una per una: 0 violazioni e nessun grado di sfida non verificabile.
+- **Non fatta:** thayan-red-wizard7-cr9. Con la razza il grado di sfida si può giudicare e dà una violazione: la scheda ha GS 9, la regola dà 7 (7 livelli da PG, +0). Il numero 9 viene da «FRCS Red Wizard PrC». La razza non è stata scritta per non lasciare una violazione nel Bestiario: serve la scelta di Jfs (consigliata: dichiarare «Grado di sfida diverso dalla regola: 9» come variante del DM con la sua ragione).
+- **Restano senza razza scritta:** rethmar-city-guard-cr2, rethmar-militia-cr05, cerchio-druid7-cr7, arci-druido-circolo-cr17 e arcimago-circolo-otto-cr17: il repo non ne dice la razza (le ultime due scrivono «la razza la scheda non la dice»).

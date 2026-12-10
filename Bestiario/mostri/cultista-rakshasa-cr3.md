@@ -4,7 +4,7 @@
 
 ```statblocco
 gs: 3
-tipo: Medium humanoid HD 3d6+6 (17 HP)
+tipo: Medium humanoid (human) HD 3d6+6 (17 HP)
 taglia: Media
 spazio: 1,5 m
 portata: 1,5 m

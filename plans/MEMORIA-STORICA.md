@@ -4791,3 +4791,15 @@ repo scritto con altre parole.
 - **Testo:** Maewen: la riga «Niente armatura. Niente scudo.» faceva leggere uno scudo al verificatore, che toglieva la velocità del monaco; ora «Niente armatura e niente da imbracciare». Monaco del Pugno del Destino: lotta +12 (BAB +5, For +3, Lottare Migliorato +4), era +9, alzata alla regola. Lythiel: «BAB: +8; Lotta: +9» su due voci, perché la riga unita veniva letta come lotta 8.
 - **Misura:** su tutto il Bestiario 0 violazioni, non verificabili 171 (main 174).
 - **Non fatto, e perché non è di sola scheda:** gli otto incantesimi di Avarthel e quello di Morlin sono non SRD (supplementi WotC, fonte privata): chiuderli vuol dire sostituire incantesimi o insegnare la lista al motore (R-227); i requisiti speciali dei prestigi (6) sono letti sul manuale dal motore; le velocità di Emissario e Ushgar dipendono dagli stivali della falcata e dei salti, che il motore non conosce; la dovil runecaster ha Des 14 fissata dall'iniziativa, e la CA con la corazza completa la limita a +1.
+
+### MS-0406 · 2026-12-10 · R-218, deathlock: la variante del DM scritta come variante, senza abbassare il GS
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126, ADR-0118
+- **Nodo:** R-218
+- **Temi:** deathlock variante gs schede
+- **Origine:** card di Jfs del 10/12, «Githyanki ok, deathlock variante» (09:30 UTC); regola «scarti = build legale, mai eccezioni» con le due eccezioni già decise (deathlock e abishai azzurro).
+- **Testo:** deathlock-cr8 tiene 8d12 e GS 8 e dichiara la riga «Grado di sfida diverso dalla regola: 8 contro il 3 del deathlock di Libris Mortis (3d12, avanzamento per classe)»: la fonte non ha una versione più forte, il canone del DM del 5/5 (commit 3260ff9d) è la variante.
+- **Misura:** prima e dopo 0 violazioni e 1 non verificabile (nessuna base nei dati): la nota non fa scendere il conto, registra la scelta.
+- **Non fatto:** il GS del deathlock resta non verificabile finché non c'è una base nei dati (R-228).

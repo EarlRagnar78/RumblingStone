@@ -10,7 +10,7 @@ spazio: 1,5 m
 portata: 1,5 m
 sensi: scurovisione 36 m
 ca: 13
-ca-dettaglio: touch 12, flat-footed 11
+ca-dettaglio: touch 12, flat-footed 11 (+1 bracciali dell'armatura, +2 Des)
 pf: 16
 pf-dado: 3d4+6
 ts: Temp +4, Rifl +4, Vol +4

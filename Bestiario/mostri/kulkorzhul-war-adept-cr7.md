@@ -9,7 +9,7 @@ taglia: Media
 spazio: 1,5 m
 portata: 1,5 m
 ca: 16
-ca-dettaglio: touch 14, flat-footed 13
+ca-dettaglio: touch 14, flat-footed 13 (+3 Des, +1 amuleto dell'armatura naturale, +1 bracciali dell'armatura, +1 anello di protezione)
 pf: 33
 pf-dado: 7d4+14
 ts: Temp +5, Rifl +6, Vol +5

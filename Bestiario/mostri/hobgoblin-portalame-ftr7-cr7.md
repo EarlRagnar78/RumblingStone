@@ -9,7 +9,7 @@ taglia: Media
 spazio: 1,5 m
 portata: 1,5 m
 ca: 19
-ca-dettaglio: touch 13, flat-footed 16 (Mobilità, Difesa con Due Armi)
+ca-dettaglio: touch 13, flat-footed 16 (+5 giaco di maglia +1, +1 scudo da Difesa con Due Armi, +3 Des; Mobilità)
 pf: 58
 pf-dado: 7d10+14
 ts: Temp +8, Rifl +6, Vol +4

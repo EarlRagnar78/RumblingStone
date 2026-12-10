@@ -4548,7 +4548,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "trascritte",
-    "senza_note": 1584,
+    "senza_note": 1633,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/Duergar_figther_ponte/Duergar_guerriero_2liv_3cr.html",
@@ -4682,7 +4682,7 @@
      "array standard del Manuale del DM (PNG con classe)",
      "variazione a seme fisso: Sag +1, Car −1",
      "modificatori razziali SRD: duergar Cos +2 Car -4",
-     "Des 14 **derivata dalla CA di contatto** — il vincolo batte l'array",
+     "Des 14 **letta da ca-dettaglio** — il vincolo batte l'array",
      "Des 14 **ricavata dall'iniziativa** — il vincolo batte l'array",
      "Cos 12 **ricavata da pf 8 su 1 DV** — il vincolo batte l'array",
      "For 12 **ricavata da BAB e lotta** — il vincolo batte l'array"
@@ -4797,7 +4797,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "trascritte",
-    "senza_note": 1414,
+    "senza_note": 1452,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/Duergar_figther_ponte/Duergar_ladro_1liv_2cr.html",
@@ -4843,7 +4843,7 @@
      ],
      "des_vincolata": [
       14,
-      "derivata dalla CA di contatto"
+      "letta da ca-dettaglio"
      ],
      "for_da_lotta": [
       12,
@@ -4918,7 +4918,7 @@
      "variazione a seme fisso: For +1, Sag −1",
      "un avanzamento ogni 4 livelli, contati sul GS 8 — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
      "modificatori razziali SRD: duergar Cos +2 Car -4",
-     "Des 16 **derivata dalla CA di contatto** — il vincolo batte l'array",
+     "Des 14 **letta da ca-dettaglio** — il vincolo batte l'array",
      "Des 14 **ricavata dall'iniziativa** — il vincolo batte l'array",
      "Cos 14 **ricavata da pf 37 su 7 DV** — il vincolo batte l'array",
      "For 10 **ricavata da BAB e lotta** — il vincolo batte l'array"
@@ -4938,7 +4938,7 @@
      "variazione a seme fisso: For +1, Sag −1",
      "un avanzamento ogni 4 livelli, contati sul GS 8 — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
      "modificatori razziali SRD: duergar Cos +2 Car -4",
-     "Des 16 **derivata dalla CA di contatto** — il vincolo batte l'array",
+     "Des 14 **letta da ca-dettaglio** — il vincolo batte l'array",
      "Des 14 **ricavata dall'iniziativa** — il vincolo batte l'array",
      "Cos 14 **ricavata da pf 37 su 7 DV** — il vincolo batte l'array",
      "For 10 **ricavata da BAB e lotta** — il vincolo batte l'array"
@@ -5061,7 +5061,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 1881,
+    "senza_note": 1915,
     "sestine_citate": [
      [
       "pregen-pcgen/00_scaladossa-abbattor-funghi/Epic_fight_dwarf_duergar.txt",
@@ -5132,8 +5132,8 @@
       "ricavata dall'iniziativa"
      ],
      "des_vincolata": [
-      16,
-      "derivata dalla CA di contatto"
+      14,
+      "letta da ca-dettaglio"
      ],
      "for_da_lotta": [
       10,
@@ -5217,7 +5217,7 @@
      "variazione a seme fisso: For +1, Cos −1",
      "un avanzamento ogni 4 livelli, contati sul GS 4 — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
      "modificatori razziali SRD: duergar Cos +2 Car -4",
-     "Des 14 **derivata dalla CA di contatto** — il vincolo batte l'array",
+     "Des 14 **letta da ca-dettaglio** — il vincolo batte l'array",
      "Des 14 **ricavata dall'iniziativa** — il vincolo batte l'array",
      "Cos 14 **ricavata da pf 16 su 3 DV** — il vincolo batte l'array",
      "For 8 **ricavata da BAB e lotta** — il vincolo batte l'array"
@@ -5237,7 +5237,7 @@
      "variazione a seme fisso: For +1, Cos −1",
      "un avanzamento ogni 4 livelli, contati sul GS 4 — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
      "modificatori razziali SRD: duergar Cos +2 Car -4",
-     "Des 14 **derivata dalla CA di contatto** — il vincolo batte l'array",
+     "Des 14 **letta da ca-dettaglio** — il vincolo batte l'array",
      "Des 14 **ricavata dall'iniziativa** — il vincolo batte l'array",
      "Cos 14 **ricavata da pf 16 su 3 DV** — il vincolo batte l'array",
      "For 8 **ricavata da BAB e lotta** — il vincolo batte l'array"
@@ -5337,7 +5337,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 1720,
+    "senza_note": 1757,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/Duergar_figther_ponte/Duergar_mago_3liv_4cr.html",
@@ -5398,7 +5398,7 @@
      ],
      "des_vincolata": [
       14,
-      "derivata dalla CA di contatto"
+      "letta da ca-dettaglio"
      ],
      "for_da_lotta": [
       8,
@@ -7935,7 +7935,7 @@
      "variazione a seme fisso: Sag +1, Int −1",
      "un avanzamento ogni 4 livelli, contati sul GS 5 — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
      "modificatori razziali SRD: goblin For -2 Des +2 Car -2",
-     "Des 18 **derivata dalla CA di contatto** — il vincolo batte l'array",
+     "Des 18 **letta da ca-dettaglio** — il vincolo batte l'array",
      "Des 18 **ricavata dall'iniziativa** — il vincolo batte l'array",
      "Cos 14 **ricavata da pf 42 su 5 DV** — il vincolo batte l'array",
      "For 10 **ricavata da BAB e lotta** — il vincolo batte l'array"
@@ -8046,7 +8046,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "trascritte",
-    "senza_note": 1799,
+    "senza_note": 1842,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/goblin worg raider cr5.htm",
@@ -8094,7 +8094,7 @@
      ],
      "des_vincolata": [
       18,
-      "derivata dalla CA di contatto"
+      "letta da ca-dettaglio"
      ],
      "for_da_lotta": [
       10,
@@ -9287,7 +9287,7 @@
      "variazione a seme fisso: Sag +1, Des −1",
      "un avanzamento ogni 4 livelli, contati sul GS 7 — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
      "modificatori razziali SRD: hobgoblin Des +2 Cos +2",
-     "Des 16 **derivata dalla CA di contatto** — il vincolo batte l'array",
+     "Des 16 **letta da ca-dettaglio** — il vincolo batte l'array",
      "Des 16 **ricavata dall'iniziativa** — il vincolo batte l'array",
      "Cos 14 **ricavata da pf 58 su 7 DV** — il vincolo batte l'array",
      "For 16 **ricavata da BAB e lotta** — il vincolo batte l'array"
@@ -9403,7 +9403,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "trascritte",
-    "senza_note": 1767,
+    "senza_note": 1810,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/regolari/hobgoblin-portalame cr7.htm",
@@ -9451,7 +9451,7 @@
      ],
      "des_vincolata": [
       16,
-      "derivata dalla CA di contatto"
+      "letta da ca-dettaglio"
      ],
      "for_da_lotta": [
       16,
@@ -9538,7 +9538,7 @@
      "array standard del Manuale del DM (PNG con classe)",
      "variazione a seme fisso: Sag +1, Des −1",
      "modificatori razziali SRD: hobgoblin Des +2 Cos +2",
-     "Des 12 **derivata dalla CA di contatto** — il vincolo batte l'array",
+     "Des 12 **letta da ca-dettaglio** — il vincolo batte l'array",
      "Des 12 **ricavata dall'iniziativa** — il vincolo batte l'array",
      "Cos 14 **ricavata da pf 23 su 3 DV** — il vincolo batte l'array",
      "For 12 **ricavata da BAB e lotta** — il vincolo batte l'array",
@@ -9655,7 +9655,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "trascritte",
-    "senza_note": 1739,
+    "senza_note": 1809,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/hobgoblin regular 3 liv.htm",
@@ -9703,7 +9703,7 @@
      ],
      "des_vincolata": [
       12,
-      "derivata dalla CA di contatto"
+      "letta da ca-dettaglio"
      ],
      "for_da_lotta": [
       12,
@@ -10205,7 +10205,7 @@
      "variazione a seme fisso: Des +1, Sag −1",
      "un avanzamento ogni 4 livelli, contati sul GS 5 — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
      "modificatori razziali SRD: hobgoblin Des +2 Cos +2",
-     "Des 12 **derivata dalla CA di contatto** — il vincolo batte l'array",
+     "Des 12 **letta da ca-dettaglio** — il vincolo batte l'array",
      "Des 12 **ricavata dall'iniziativa** — il vincolo batte l'array",
      "Cos 14 **ricavata da pf 43 su 6 DV** — il vincolo batte l'array",
      "For 14 **ricavata da BAB e lotta** — il vincolo batte l'array"
@@ -10321,7 +10321,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "trascritte",
-    "senza_note": 1597,
+    "senza_note": 1667,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/hobgoblin veterans 6 liv.htm",
@@ -10369,7 +10369,7 @@
      ],
      "des_vincolata": [
       12,
-      "derivata dalla CA di contatto"
+      "letta da ca-dettaglio"
      ],
      "for_da_lotta": [
       14,
@@ -10440,8 +10440,7 @@
      "Sag": 8
     },
     [
-     "trascritta dalla fonte `KulkorZhul war Adept cr8_no spell.htm`",
-     "⚠ la CA di contatto suggerisce Des 18, la fonte dice 16: si tiene la fonte, la differenza può essere deviazione o schivata, da verificare."
+     "trascritta dalla fonte `KulkorZhul war Adept cr8_no spell.htm`"
     ]
    ],
    "genera_senza_fonte": [
@@ -10458,7 +10457,7 @@
      "variazione a seme fisso: Cos +1, For −1",
      "un avanzamento ogni 4 livelli, contati sul GS 7 — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
      "modificatori razziali SRD: goblin For -2 Des +2 Car -2",
-     "Des 18 **derivata dalla CA di contatto** — il vincolo batte l'array",
+     "Des 16 **letta da ca-dettaglio** — il vincolo batte l'array",
      "Des 16 **ricavata dall'iniziativa** — il vincolo batte l'array",
      "Cos 14 **ricavata da pf 33 su 7 DV** — il vincolo batte l'array",
      "For 10 **ricavata da BAB e lotta** — il vincolo batte l'array",
@@ -10575,7 +10574,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "trascritte",
-    "senza_note": 2176,
+    "senza_note": 2273,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/KulkorZhul war Adept cr8_no spell.htm",
@@ -10622,8 +10621,8 @@
       "ricavata dall'iniziativa"
      ],
      "des_vincolata": [
-      18,
-      "derivata dalla CA di contatto"
+      16,
+      "letta da ca-dettaglio"
      ],
      "for_da_lotta": [
       10,
@@ -17928,7 +17927,7 @@
      "array elite del Manuale del DM (creatura)",
      "variazione a seme fisso: Sag +1, Des −1",
      "creatura: la principale sale ogni 2 GS, le due dopo ogni 4 (GS 2) — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
-     "Des 14 **derivata dalla CA di contatto** — il vincolo batte l'array",
+     "Des 14 **letta da ca-dettaglio** — il vincolo batte l'array",
      "Des 14 **ricavata dall'iniziativa** — il vincolo batte l'array",
      "Cos 14 **ricavata da pf 51 su 6 DV** — il vincolo batte l'array",
      "For 16 **ricavata da BAB e lotta** — il vincolo batte l'array"
@@ -18045,7 +18044,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "trascritte",
-    "senza_note": 1247,
+    "senza_note": 1269,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/Worg.htm",
@@ -18089,7 +18088,7 @@
      ],
      "des_vincolata": [
       14,
-      "derivata dalla CA di contatto"
+      "letta da ca-dettaglio"
      ],
      "for_da_lotta": [
       16,
@@ -44808,10 +44807,9 @@
    },
    {
     "file": "Bestiario/mostri/kulkorzhul-war-adept-cr7.md",
-    "marca": "> [GENERATO] `attributi` trascritti dalla fonte citata in `Bestiario/pregen-pcgen/` da `scripts/genera_attributi.py`. ⚠ la CA di contatto suggerisce Des 18, la fonte dice 16: si tiene la fonte, la differenza può essere deviazione o schivata, da verificare.",
+    "marca": "> [GENERATO] `attributi` trascritti dalla fonte citata in `Bestiario/pregen-pcgen/` da `scripts/genera_attributi.py`.",
     "note": [
-     "trascritta dalla fonte `KulkorZhul war Adept cr8_no spell.htm`",
-     "⚠ la CA di contatto suggerisce Des 18, la fonte dice 16: si tiene la fonte, la differenza può essere deviazione o schivata, da verificare."
+     "trascritta dalla fonte `KulkorZhul war Adept cr8_no spell.htm`"
     ],
     "riga": "attributi: For 10 Des 16 Cos 15 Int 12 Sag 8 Car 16",
     "scritta": "attributi: For 10 Des 16 Cos 15 Int 12 Sag 8 Car 16"

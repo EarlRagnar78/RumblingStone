@@ -9,7 +9,7 @@ taglia: Media
 spazio: 1,5 m
 portata: 1,5 m
 ca: 19
-ca-dettaglio: touch 11, flat-footed 18
+ca-dettaglio: touch 11, flat-footed 18 (+5 cotta di maglia perfetta, +3 scudo pesante di acciaio +1, +1 Des)
 pf: 23
 pf-dado: 3d8+6
 ts: Temp +6, Rifl +3, Vol +1

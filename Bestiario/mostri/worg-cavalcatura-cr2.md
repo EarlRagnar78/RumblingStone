@@ -9,7 +9,7 @@ taglia: Media
 spazio: 1,5 m
 portata: 1,5 m
 ca: 14
-ca-dettaglio: touch 12, flat-footed 12
+ca-dettaglio: touch 12, flat-footed 12 (+2 Des, +2 naturale)
 pf: 51
 pf-dado: 6d10+18
 ts: Temp +7, Rifl +7, Vol +4

@@ -4472,3 +4472,16 @@ repo scritto con altre parole.
 - **Temi:** ci copertura state_apply guardia-ramo regressione
 - **Origine:** coordinatore, 10/12 05:08: il job «Script e test eseguiti davvero (R-161, testing)» rosso su main dopo la #756.
 - **Testo:** il passo dei 14 verificatori passava sulle PR (ramo non protetto) e falliva su `main`, perché `state_apply.py` controlla la guardia del ramo (ADR-0007) prima ancora del `--check`, che non scrive nulla. Misura su un ramo locale chiamato `main`: `state_apply.py --check` esce 1 («sei su 'main'»); con `--no-guard` esce 0. Gli altri 13 comandi del passo escono 0 anche su `main`. Lezione: un passo di CI che passa sulle PR va provato anche su un ramo chiamato `main`. Limite: `--no-guard` è dichiarato «SOLO test» nell'help; qui è lecito perché `--check` esce prima di ogni scrittura.
+
+### MS-0381 · 2026-12-09 · R-057: TRASVERSALE al ~98% misurato e T9-bis non più «resta»
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-057
+- **Temi:** trasversale percentuale t9-bis intestazione index stato-e-ordine
+- **Origine:** coordinatore, 9/12: la percentuale giusta è ~96, non ~98 (questione aperta di MS-0263), e l'intestazione contraddiceva la riga 429.
+- **Testo:** l'intestazione del piano, la riga di `plans/INDEX.md` e la riga di `STATO-E-ORDINE-DEI-PIANI.md` dicono ~98%, misurato: 22 voci (T1..T10-h), 20 chiuse, T9-bis 7 su 8 sotto-voci, T10-h 29 pagine su 36, (20 + 7/8 + 29/36) / 22 = 98,5%. Con T8 e la chiusura di T9 (superati) contati come aperti: 94,0%. T9-bis è fatto (#539); restano i 3 rimandi al master P3B archiviato (pagina della Collana, `campaign-premise.md`, `campaign-artifacts.md`) e le immagini di T10-h con P12.
+- **Decisioni:** Jfs (9/12, cmsg_019sykApdKEBBe8D8NJyiFEGAFcFttFQv2XCTCMvRigcEA): «96% se è misurato e corretto ok». Il conto non dà 96, dà 98,5: vale la sua regola, la misura. Il ~96 dell'audit del 30/11 non si riproduce.
+- **Verifica:** `grep -n "T9-bis"` sul piano non dà più «restano»; l'intestazione non dice più «restano due voci».
+- **Questioni aperte:** nessuna sulla cifra. Numero provvisorio, rinumerare al via.

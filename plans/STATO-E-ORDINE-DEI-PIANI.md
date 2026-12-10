@@ -1569,7 +1569,7 @@ D39 (DEF-4, l'orologio senza margine) e le mappe M7-B e M7-C (lotto D28).
 | LETTORE-E-PLAYTESTER | ~88 | F4: il giro 2 su DEF-4 e DEF-5, dopo D38, D39 e il lotto mappe; il quiz di DEF-5 dopo D10; F5 gli stand-alone | DM, poi agente |
 | MASTER-DEF-ARC08-ARC09 | ~15 | A3: il canone di ARC-08 contro lo stato del tavolo, dopo F4 | agente, poi DM |
 | REVISIONE-ARC07 | **100** *(era ~95; 2026-11-27)* | ~~le sessioni giocate al tavolo~~ chiuso: B1 con le decisioni del 18/10 e del 05/11 | — |
-| REVISIONE-TRASVERSALE | **~98** *(era ~90; 2026-11-27)* | ~~T8 e T9, legati al tavolo~~ T8 e T9 chiusi come superati; T9-bis nella #539, le immagini di T10-h con P12 | agente, poi DM |
+| REVISIONE-TRASVERSALE | **~98** *(conto del 2026-12-09, R-057: 98,5%)* | ~~T8 e T9, legati al tavolo~~ T8 e T9 chiusi come superati; T9-bis fatto (#539), restano i 3 rimandi al master archiviato e le immagini di T10-h con P12 | agente, poi DM |
 | INDAGINE-E-DEDUZIONE *(riga aggiunta il 2026-11-27)* | ~80 | I6 ridotto, una regola di `domande_developer` sui due dossier; I5 sulla pista A di ARC-09 al tavolo | agente, poi tavolo |
 | DRAPPO-DI-TARSILIA | ~90 | L9 il collaudo a freddo della tavola di fuori; poi L6 e il tavolo | agente, poi DM |
 | MISURA-EDITORIALE-STANDARD | ~90 | la soglia κ ≥ 0,6 prima di entrare in CI | agente |

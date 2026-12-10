@@ -1,12 +1,16 @@
 # PIANO DI REVISIONE TRASVERSALE — Rituale P3B · Mappe · Artefatti
 
-> **Stato (2026-11-27)**: 🟡 **~98%**. T1-T10 chiusi; T8 e T9 chiusi come
+> **Stato (2026-12-09)**: 🟡 **~98%**. T1-T10 chiusi; T8 e T9 chiusi come
 > superati con la card di Jfs del 27/11, l'SVG dei 16 narrativi di ARC-09
-> passa ai master ARC09-DEF (§5). Restano due voci: **T9-bis**, i Doni di
-> Hella vecchi in quattro file (in corso nella #539), e il residuo di
-> **T10-h**, le immagini di Aegis Fang (stadi 0 e 1) e dei Bracieri dormienti,
-> che aspettano la commissione del DM insieme a P12 di STATO-E-ORDINE §0.
-> Verifica su `main` `21906369`. Le regole di §0 parlano del tavolo del 03/07
+> passa ai master ARC09-DEF (§5). **T9-bis** è fatto (#539, riga 429): i Doni di
+> Hella v1 sono usciti dai file vivi. Aperti: i tre rimandi al master P3B
+> archiviato (pagina della Collana, `campaign-premise.md`, `campaign-artifacts.md`)
+> e il residuo di **T10-h**, le immagini di Aegis Fang (stadi 0 e 1) e dei
+> Bracieri dormienti, che aspettano la commissione del DM insieme a P12 di
+> STATO-E-ORDINE §0. Il conto (R-057): 22 voci, 20 chiuse, T9-bis 7
+> sotto-voci su 8, T10-h 29 pagine su 36, quindi (20 + 7/8 + 29/36) / 22 =
+> 98,5%; con T8 e la chiusura di T9, superati, contati come aperti sarebbe
+> 94,0%. Il ~96 dell'audit del 30/11 non esce da nessun conto. Verifica su `main` `21906369`. Le regole di §0 parlano del tavolo del 03/07
 > («OGGI: ARC-07 P4 in corso»): da allora il P3B è stato giocato il 25/09, e
 > il giocato sta sul ramo di gruppo `campaign-group-rumblingstone` (ADR-0007,
 > ADR-0090).
@@ -550,13 +554,13 @@ bene i poteri di tutti gli artefatti e lo storico»*, poi gli stadi sul modello 
 - [x] T5a (sessione 2) · [x] T5b (sessioni 4+9: companion su tutte le mappe REVISED da giocare) · [x] T5c (sessioni 9-10: griglia Campo Drow 2 completata + companion su tutti i 16 file narrativi ARC-09) — **LOTTO MAPPE COMPLETO** (l'SVG dei 16 narrativi, opzionale, passa ai master ARC09-DEF: card di Jfs del 27/11)
 - [x] T6a (sessione 3, 2026-07-03) · [x] T6b (sessioni 6-8, 2026-07-04: Aegis master + Cerebro eletto + Corona consolidata/riconciliata + campaign-artifacts sync) · [x] T6c (sessione 11, 2026-07-04: doppia colonna §6, conferma DM T-D10) — **LOTTO ARTEFATTI COMPLETO**
 - [x] **T10-a · T10-b** (2026-09-25: audit dei poteri, Corona e Anello a stadi, versioni) · [x] T10-c · [x] T10-d · [x] T10-e · [x] T10-f · [x] T10-g (tutte le domande del DM chiuse, D13-D17 comprese) · [x] T10-h (l'immagine dentro la scheda)
-- [x] T7 (sessione 7, 2026-07-04: schede Aegis/Ring/Bracieri/Collana) · [x] T8 (superato il 2026-11-27) · [x] T9 cross-link (sessione 5, 2026-07-04; chiusura superata il 2026-11-27) · [x] T9-bis (2026-11-27, #539: i box di rimando T9 sui Doni v4-bis; restano tre rimandi al master archiviato e la deflessione in state.md) — schede, sinergie, propagazione
+- [x] T7 (sessione 7, 2026-07-04: schede Aegis/Ring/Bracieri/Collana) · [x] T8 (superato il 2026-11-27) · [x] T9 cross-link (sessione 5, 2026-07-04; chiusura superata il 2026-11-27) · [x] T9-bis (2026-11-27, #539: i box di rimando T9 sui Doni v4-bis; tre rimandi al master archiviato e la deflessione in state.md sono ancora aperti) — schede, sinergie, propagazione
 - [x] T-D1…T-D12 — decisioni acquisite (2026-07-03/04); **ZERO domande DM
   aperte** (sessione 11, 2026-07-04: risolti Corona×2, Bracieri, Campo
   Drow 2, §6 doppia colonna, temporanei Word rimossi, locazione libreria).
   Restano SOLO i task gated sul gioco al tavolo: T8 (quest Hella giocata)
   e chiusura T9 (esito reale del P3B in state.md §8). *(2026-11-27: chiusi
-  tutti e due come superati, card di Jfs del 27/11; resta T9-bis.)*
+  tutti e due come superati, card di Jfs del 27/11; T9-bis è poi stato fatto, #539.)*
 
 ### Infrastruttura CI (a supporto del lotto mappe)
 

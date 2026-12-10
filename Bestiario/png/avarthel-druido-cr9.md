@@ -34,12 +34,14 @@ voci:
 
 **Attacco** Vel 6 m · **Mischia** scimitarra +1 +8/+3 (1d6+2/18-20) o lancia perfetta a due mani +8/+3 (1d8+1/×3) · **Distanza** fionda perfetta +9/+4 (1d4+1) · **Incantesimi preparati** (druido 9, LI 9; CD 15 + livello):
 - 5° — *comunione con la natura*, *risveglio*
-- 4° — *colpo infuocato* (CD 19), *cura ferite gravi*, *arco di fulmini* (CD 19) [Private source — supplemento WotC non SRD]
-- 3° — *invocare il fulmine* (CD 18), *vortice di energia*, *ipotermia*, *disidratazione* (CD 18) [Private source — supplementi WotC non SRD, gli ultimi tre]; la perla del potere rende uno di questi una seconda volta, e così i lanci di 3° tornano cinque come nell'export
-- 2° — *animale messaggero*, *gelare il metallo* (CD 17), *ritarda veleno*, *potere animalesco*, *ragnatela di rovi* [Private source — supplementi WotC non SRD, gli ultimi due]
-- 1° — *calmare animali* (CD 16), *bacche benefiche*, *randello incantato*, *melma del babau*, *artigli dell'orso*, *occhio di falco* [Private source — supplementi WotC non SRD, gli ultimi tre]
+- 4° — *colpo infuocato* (CD 19), *cura ferite gravi*, *arco di fulmini* (CD 19)
+- 3° — *invocare il fulmine* (CD 18), *vortice di energia*, *ipotermia*, *disidratazione* (CD 18)
+- 2° — *animale messaggero*, *gelare il metallo* (CD 17), *ritarda veleno*, *potere animalesco*, *ragnatela di rovi*
+- 1° — *calmare animali* (CD 16), *bacche benefiche*, *randello incantato*, *melma del babau*, *artigli dell'orso*, *occhio di falco*
 - dalla pergamena — *trasporto vegetale* (6°, LI 11; prova di livello dell'incantatore CD 12)
-- 0 — *creare acqua*, *cura ferite minori*, *individuazione del magico*, *individuazione del veleno*, *lettura del magico*, *individuazione dei crocevia* [Private source — supplemento WotC non SRD]
+- 0 — *creare acqua*, *cura ferite minori*, *individuazione del magico*, *individuazione del veleno*, *lettura del magico*, *individuazione dei crocevia*
+
+> Nota sulle fonti e sul conto (tolta dalle righe degli incantesimi, ADR-0126): non sono SRD, da supplementi WotC `[Private source]`, *arco di fulmini* (4°), gli ultimi tre del 3° (*vortice di energia*, *ipotermia*, *disidratazione*), gli ultimi due del 2° (*potere animalesco*, *ragnatela di rovi*), gli ultimi tre dell'1° (*melma del babau*, *artigli dell'orso*, *occhio di falco*) e *individuazione dei crocevia* (0). La perla del potere rende uno degli incantesimi di 3° una seconda volta, e così i lanci di 3° tornano cinque come nell'export.
 
 **Tattiche**
 - *Prima del combattimento*: non cerca lo scontro: è un custode, non un guerriero. Se ha un minuto si lancia *artigli dell'orso* e *potere animalesco*, manda avanti il compagno animale e prende posizione dietro alberi o rocce, con un cielo aperto sopra la testa per *invocare il fulmine*.

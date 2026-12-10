@@ -4524,3 +4524,16 @@ repo scritto con altre parole.
 - **Decisioni:** (1) il nano non rallenta («Slow and Steady»), differenza dal 3.5 scritta nei dati (`non_rallenta`); il monaco perde la velocità anche con lo scudo («Weapon and Armor Proficiency»: «wearing armor, using a shield…»), come nel 3.5. Il regolista a freddo ha trovato l'errore: avevo letto il silenzio di «Fast Movement» sullo scudo come permesso. Lo scudo scritto con un nome che la tabella PF1e non legge (solo i nomi inglesi, con la virgola) rende dubbia la velocità del monaco. (1-bis) `vel` prende la velocità senza armatura quando la riga la dà («30 ft. (40 ft. without armor)»: Ogre, Giant Rune e Taiga, Oni Kuwa e Void Yai). (2) I nomi con cui una scheda scrive le sette razze non vengono da nessun SRD: per il PF1e si usano quelli del 3.5, che ha le stesse sette razze. (3) Una voce «+11 armatura» senza nome, con velocità ridotta, è un dubbio e non una violazione: la misura sul Giardino PF1e aveva mostrato una violazione falsa su Mastro Tariq (armatura completa +2 scritta solo nell'equipaggiamento). La correzione vale anche per il 3.5.
 - **Verifica:** 10 test in `test_velocita_pf1e.py`, `test_velocita.py` verde; su tutto il repo 0 violazioni, 12 dubbi (1 PF1e); `estrai_movimento_pf1e.py --check` verde.
 - **Questioni aperte:** le razze fuori dal Core hanno velocità solo con la creatura base dichiarata; il carico non si conta; solo 10 righe di velocità PF1e nel repo, quindi il guadagno misurato è piccolo: serve soprattutto alle schede future.
+
+### MS-0385 · 2026-12-10 · R-224: i linguaggi automatici delle schede PF1e si giudicano, dal PRD
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-224
+- **Temi:** pf1e linguaggi razze druido verifica_scheda
+- **Origine:** thread «Completare le regole PF1e per la v1.2.0», secondo dei residui di R-177 aperti come nodi nuovi.
+- **Testo:** il plugin `pf1e` non aveva `linguaggi`, e `linguaggi()` tornava in silenzio per ogni scheda PF1e. Ora `linguaggi.toml` viene dal PRD (`estrai_linguaggi_pf1e.py`, con `--check`): la voce «Languages» delle sette razze del Core («begin play speaking…») e «Bonus Languages» del druido. `verifica_scheda` usa lo stesso conto del 3.5, con i nomi delle razze del Core presi dal 3.5 (stesse sette razze, nomi di scheda che non vengono da nessun SRD).
+- **Decisioni:** (1) il gnomo PF1e parla Comune, Gnomesco e Silvano: il Silvano è una differenza dal 3.5 scritta nei dati. (2) I linguaggi a scelta per Intelligenza alta non sono automatici e non si giudicano. (3) I nomi con cui una scheda scrive i linguaggi sono quelli del 3.5 più Silvano, dichiarati «non dal PRD».
+- **Verifica:** 6 test in `test_linguaggi_pf1e.py`, `test_linguaggi.py`, `test_riferimento_plugin.py` e `test_sistemi.py` verdi; 0 violazioni su tutto il repo; `estrai_linguaggi_pf1e.py --check` verde.
+- **Questioni aperte:** il guadagno misurato è nullo: nel repo nessuna scheda PF1e di una razza del Core ha oggi una riga dei linguaggi (2 schede PF1e arrivano al controllo della razza, nessuna del Core). Le razze fuori dal Core aspettano R-225 (modificatori di livello).

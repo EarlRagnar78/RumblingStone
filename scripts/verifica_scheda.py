@@ -2246,7 +2246,7 @@ def _linguaggi_di_una_scheda(p: Path, testo: str, riga0: int, dal_nome: str) -> 
     sistema = VT.sistema_di(p, s.testo)
     try:
         d = S.dati(sistema, "creature.costruzione").get("linguaggi")
-        gradi = S.dati(sistema, "creature.gradi")
+        gradi = _con_le_razze_del_core(sistema, S.dati(sistema, "creature.gradi"))
     except S.ErroreSistemi:
         return [], []
     if not d:

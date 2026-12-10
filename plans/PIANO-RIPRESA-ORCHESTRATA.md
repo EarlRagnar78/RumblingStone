@@ -398,6 +398,14 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
     - [x] la velocità PF1e si giudica con razze, armature, barbaro e monaco del PRD, e il 3.5 non cambia · `python3 -m pytest -q scripts/tests/test_velocita_pf1e.py`
   - Residui dichiarati (10/12): le razze fuori dal Core hanno velocità solo se la scheda dichiara la creatura base (campo `vel`); il carico (medio o pesante) non si conta; uno scudo scritto con un nome che la tabella PF1e non legge rende dubbia la velocità del monaco; le velocità di scavare, nuotare, scalare e volare non si giudicano (come nel 3.5).
 
+- [ ] **R-224** `verifica_scheda` giudica i linguaggi automatici delle schede PF1e
+  - Padre: D · Resp: thread di rilascio con `regolista` e `integratore-dm` · Dip: R-223 · Dal: 2026-12-10 · Fonte: ADR-0126; PRD PF1e (book-cr: «Languages» delle sette razze del Core, «Bonus Languages» del druido) · Milestone: v1.2.0
+  - Chiusura: il plugin `pf1e` ha `linguaggi.toml` (sette razze del Core, Druidico del druido) scritto da un estrattore con `--check`, e `verifica_scheda` giudica la riga dei linguaggi come nel 3.5; il gnomo PF1e parla anche Silvano.
+  - Misura: `python3 -m pytest -q scripts/tests/test_linguaggi_pf1e.py scripts/tests/test_linguaggi.py`; `estrai_linguaggi_pf1e.py --check`; 0 violazioni su tutto il repo.
+  - Criteri:
+    - [x] i linguaggi PF1e di razza e classe si giudicano col PRD, e il 3.5 non cambia · `python3 -m pytest -q scripts/tests/test_linguaggi_pf1e.py`
+  - Residui dichiarati (10/12): le razze fuori dal Core (aasimar, tiefling, orchi, goblin e le altre dell'Advanced Race Guide) restano non verificabili finché non hanno un modificatore di livello (R-225); i linguaggi a scelta per l'Intelligenza alta non sono automatici e non si giudicano; nel repo nessuna scheda PF1e di una razza del Core ha oggi una riga dei linguaggi, quindi il guadagno misurato è 0 schede.
+
 - [ ] **R-178** Regole complete, lotto 12: MCP, documentazione e chiusura del programma
   - Padre: D · Resp: thread di rilascio con `integratore-dm` e `autore-documenti` · Dip: R-177 · Dal: 2026-12-05 · Fonte: ADR-0126 · Milestone: v1.2.0
   - Chiusura: gli strumenti MCP espongono `motore` e la verifica completa; le guide dicono lo stato vero; l'ADR-0126 passa a «attuata» con l'elenco dei residui promessi (prezzi, mostri dei manuali, dadi degli attacchi naturali, razza e ira, derivati e copie in prosa) chiusi o dichiarati.

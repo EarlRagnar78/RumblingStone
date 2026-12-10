@@ -1,0 +1,30 @@
+# sistemi/pf1e/dati/linguaggi.toml — i linguaggi che razza e classe danno da soli nel PF1e (R-224)
+#
+# GENERATO da plans/esperimenti/regole-pf1e-aonprd-2026-12-09/estrai_linguaggi_pf1e.py
+# dal PRD PF1e (PSRD-Data@76ea4784, book-cr.db, OGL; stesso testo di aonprd.com). Non si corregge a mano.
+# Stessa forma di sistemi/dnd35/dati/linguaggi.toml. Differenza dal 3.5: il gnomo parla anche Silvano.
+
+[linguaggi.razze]
+# PRD, «<Razza> Racial Traits», Languages: «begin play speaking…»
+"dwarf" = ["Common", "Dwarven"]
+"elf" = ["Common", "Elven"]
+"gnome" = ["Common", "Gnome", "Sylvan"]
+"half-elf" = ["Common", "Elven"]
+"halfling" = ["Common", "Halfling"]
+"half-orc" = ["Common", "Orc"]
+"human" = ["Common"]
+
+[linguaggi.classi]
+# PRD, druido, «Bonus Languages»: «A druid also knows Druidic»
+druid = ["Druidic"]
+
+[linguaggi.nomi]
+# come una scheda scrive ogni linguaggio (espressioni regolari; non vengono dal PRD)
+"Common" = "comune|common"
+"Dwarven" = "nanico|dwarven"
+"Elven" = "elfico|elven"
+"Gnome" = "gnomesco|gnome"
+"Orc" = "orchesco|orc"
+"Halfling" = "halfling"
+"Druidic" = "druidico|druidic"
+"Sylvan" = "silvano|sylvan"

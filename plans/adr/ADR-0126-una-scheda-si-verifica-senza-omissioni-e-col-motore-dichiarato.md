@@ -1557,3 +1557,11 @@ Nella variante non c'è nessuna ibrida: ogni elemento sta nel sistema della sua 
 **Decisione.** `sistemi/pf1e/dati/movimento.toml` è scritto dal PRD da `estrai_movimento_pf1e.py` (razze del Core, armature con categoria, tabella «Base Speed», barbaro, monaco). `creature_base.toml` porta `vel`. `verifica_scheda` usa lo stesso conto del 3.5, con la differenza scritta nei dati: `non_rallenta` (il nano). Il monaco perde la velocità con armatura o scudo, come nel 3.5 (`scudo_toglie = true`); uno scudo che la tabella non legge rende dubbia la sua velocità. La categoria dell'armatura si legge dal nome, non dai numeri, perché in PF1e la pelle e il giaco di maglia hanno gli stessi (+4, Des 4). Una CA che scrive «+N armatura» senza dire quale è un dubbio, anche nel 3.5.
 
 **Conseguenze.** Nei moduli PF1e e nel Bestiario nessuna violazione nuova (10 righe di velocità PF1e, 1 dubbio). Le righe di R-177 che dicono il contrario valgono fino a questa data. Restano fuori il carico e le velocità di scavare, nuotare, scalare e volare.
+
+### Addendum 2026-12-10: i linguaggi automatici delle schede PF1e si giudicano (nodo R-224)
+
+**Contesto.** Il plugin `pf1e` non aveva la voce `linguaggi` di `creature.costruzione`: `linguaggi()` usciva senza dire nulla per ogni scheda PF1e, e l'addendum R-177 lo elencava fra i residui.
+
+**Decisione.** `sistemi/pf1e/dati/linguaggi.toml` è scritto dal PRD da `estrai_linguaggi_pf1e.py`: la voce «Languages» delle sette razze del Core e «Bonus Languages» del druido. `verifica_scheda` usa lo stesso conto del 3.5; per riconoscere la razza prende da quello i nomi delle sette razze del Core (`_con_le_razze_del_core`). Il gnomo PF1e parla anche Silvano. I linguaggi a scelta per l'Intelligenza non si giudicano.
+
+**Conseguenze.** Nei moduli PF1e e nel Bestiario nessuna violazione, e nessuna scheda in più giudicata: oggi nessuna scheda PF1e di una razza del Core ha la riga dei linguaggi. Le razze fuori dal Core restano non verificabili fino ai modificatori di livello (R-225).

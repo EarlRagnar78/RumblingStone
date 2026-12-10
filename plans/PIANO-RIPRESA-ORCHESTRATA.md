@@ -374,6 +374,14 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
     - [x] il danno PF1e si giudica come nel 3.5 più l'Addestramento nelle armi, e il 3.5 non cambia · `python3 -m pytest -q scripts/tests/test_danno_pf1e.py scripts/tests/test_danno.py`
   - Residui dichiarati (9/12): ricchezza di una scheda PF1e (`png.per_livello` manca: la Tabella 14-9 ha PNG base e PNG con classi da PG); le 198 armi di `armi_manuali.toml` (nomi inglesi, nessun lessico italiano); il gruppo dell'addestramento non si mappa sull'arma; la lancia lunga del Miliziano porta uno scudo +2 con un'arma a due mani, dubbio di regola non giudicato.
 
+- [ ] **R-216** `verifica_scheda` giudica la ricchezza di una scheda PF1e
+  - Padre: D · Resp: thread di rilascio con `regolista` e `integratore-dm` · Dip: R-215 · Dal: 2026-12-10 · Fonte: ADR-0126; PRD PF1e (Core, «Table: NPC Gear», Tabella 14-9; tabelle prezzi di `prezzi.toml`) · Milestone: v1.2.0
+  - Chiusura: una scheda PF1e con un'unica statistica si giudica contro la Tabella 14-9 del PRD (colonna «PNG base» se tutte le classi sono da PNG, «eroico» altrimenti), coi prezzi del PRD per gli oggetti del Core; ciò che il PRD non prezza in una tabella sola non entra nel conto, quindi la somma è un minimo e non dà falsi rossi.
+  - Misura: `python3 -m pytest -q scripts/tests/test_ricchezza_pf1e.py scripts/tests/test_ricchezza.py`; i due moduli PF1e e il Bestiario 3.5 danno lo stesso risultato prima e dopo (0 violazioni).
+  - Criteri:
+    - [x] la ricchezza PF1e si giudica con la Tabella 14-9 e i prezzi del PRD, e il 3.5 non cambia · `python3 -m pytest -q scripts/tests/test_ricchezza_pf1e.py`
+  - Residui dichiarati (10/12): scudi, materiali (adamantio, mithral), pergamene e archi compositi non entrano nel conto PF1e; il modificatore di livello vale 0 solo per le sette razze del Core, le altre restano non verificabili; i moduli PF1e del repo hanno più schede per file e la ricchezza non le giudica (come nel 3.5); le 198 armi dei manuali sono il nodo seguente.
+
 - [ ] **R-178** Regole complete, lotto 12: MCP, documentazione e chiusura del programma
   - Padre: D · Resp: thread di rilascio con `integratore-dm` e `autore-documenti` · Dip: R-177 · Dal: 2026-12-05 · Fonte: ADR-0126 · Milestone: v1.2.0
   - Chiusura: gli strumenti MCP espongono `motore` e la verifica completa; le guide dicono lo stato vero; l'ADR-0126 passa a «attuata» con l'elenco dei residui promessi (prezzi, mostri dei manuali, dadi degli attacchi naturali, razza e ira, derivati e copie in prosa) chiusi o dichiarati.

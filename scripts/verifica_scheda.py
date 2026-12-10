@@ -2741,6 +2741,38 @@ def ricchezza(p: Path) -> "tuple[list[dict], list[dict]]":
     return _scheda_per_scheda(p, _ricchezza_di_una_scheda)
 
 
+#: le classi da PNG del PRD (Core, «NPC Classes»): per chi ha solo queste vale la colonna «PNG base» della Tabella 14-9
+_CLASSI_DA_PNG = {"adept", "aristocrat", "commoner", "expert", "warrior"}
+
+
+def _oggetti_pf1e(png: dict, prd: "dict | None", scheda) -> dict:
+    """I dati di `oggetti` come li ha il 3.5, per il PF1e (R-216): la Tabella 14-9 e i prezzi del PRD.
+
+    La colonna è «PNG base» se tutte le classi della scheda sono da PNG, altrimenti «eroico» (la più alta, che
+    non dà falsi rossi). Ciò che il PRD non prezza in una tabella sola (scudi, materiali, pergamene, archi
+    compositi) non entra nel conto: la somma resta un minimo. Nomi e tabelle delle armi del Core sono quelli del 3.5."""
+    from dmcore import sistemi as S
+    if not prd or "base" not in png.get("png", png):
+        return {}
+    tab = png.get("png", png)
+    classi = L.livelli_di_classe(scheda)
+    solo_png = bool(classi) and set(classi) <= _CLASSI_DA_PNG
+    d35 = S.dati("dnd35", "creature.costruzione")["oggetti"]
+    pot = prd.get("potenziamento") or {}
+    return {
+        "png": {"per_livello": tab["base"] if solo_png else tab["eroico"]},
+        "nomi": d35["nomi"],
+        "prezzi": {k: v["mo"] for k, v in (prd.get("prezzi") or {}).items() if isinstance(v, dict) and "mo" in v},
+        "comuni": {"armi": (prd.get("comuni") or {}).get("armi", {}), "armature": (prd.get("comuni") or {}).get("armature", {})},
+        "potenziamento": {
+            "arma": [pot[f"arma +{n}"] for n in range(1, 11) if f"arma +{n}" in pot],
+            "armatura": [pot[k] for n in range(1, 11) for k in (f"armatura o scudo +{n} armor", f"armatura o scudo +{n} armor/shield") if k in pot],
+        },
+        "capacita": prd.get("capacita") or {},
+        "perfetta": d35.get("perfetta") or {},
+    }
+
+
 def _ricchezza_di_una_scheda(p: Path, testo: str, riga0: int, dal_nome: str) -> "tuple[list[dict], list[dict]]":
     """Il giudizio di `ricchezza` su una scheda sola: `testo` è il file o il pezzo
     di un master, `riga0` le righe che lo precedono nel file, `dal_nome` le
@@ -2757,15 +2789,22 @@ def _ricchezza_di_una_scheda(p: Path, testo: str, riga0: int, dal_nome: str) -> 
         gradi = S.dati(sistema, "creature.gradi")
     except S.ErroreSistemi:
         return [], []
+    tavole = sistema
+    if d and "per_livello" not in d.get("png", {}):
+        # PF1e: la Tabella 14-9 ha due colonne e i prezzi vengono dal PRD (R-216)
+        d = _oggetti_pf1e(d, S.dati(sistema, "creature.costruzione").get("prezzi_prd"), s)
+        tavole = "dnd35"        # armi e armature del Core: stesse tabelle e stessi nomi italiani dell'SRD 3.5
+        if not gradi.get("razze_nomi"):
+            # le sette razze del Core hanno modificatore di livello 0 anche nel PRD; le altre restano non verificabili
+            gradi = {**gradi, "razze_nomi": S.dati("dnd35", "creature.gradi").get("razze_nomi") or {}}
     if not d or "per_livello" not in d.get("png", {}):
-        # PF1e ha la Tabella 14-9 ma non ancora i prezzi dei suoi oggetti: non si giudica
         return [], []
     with contextlib.redirect_stderr(io.StringIO()):
         blocchi = list(C._recinti_del_master(s.testo))
     if len(blocchi) > 1:
         return [], []
     righe = _righe_dell_equipaggiamento(s.testo)
-    oggetti = _senza_la_copia(s.testo, [(n, o) for n, r in righe for o in _oggetti_col_prezzo(r, d, sistema)])
+    oggetti = _senza_la_copia(s.testo, [(n, o) for n, r in righe for o in _oggetti_col_prezzo(r, d, tavole)])
     # una classe che la lettura dei dadi non conosce («Diviner 5») manca dai gruppi: valgono i dadi vita dichiarati
     dadi_vita = max(sum(g.n for g in s.gruppi), L.dv_totali(s.testo) or 0)
     if not oggetti or not dadi_vita:
@@ -2808,7 +2847,7 @@ def _ricchezza_di_una_scheda(p: Path, testo: str, riga0: int, dal_nome: str) -> 
         return [], []
     return [dict(base, atteso=f"al più {limite} mo", ha=f"almeno {totale} mo",
                  testo=f"equipaggiamento per almeno {totale} mo ({elenco}) contro i {limite} mo di un PNG di "
-                       f"livello effettivo {livello} (DMG 3.5, Tabella 4-23): l'equipaggiamento in più va "
+                       f"livello effettivo {livello} ({'PRD PF1e, Tabella 14-9' if sistema == 'pf1e' else 'DMG 3.5, Tabella 4-23'}): l'equipaggiamento in più va "
                        f"dichiarato e conta nel GS")], []
 
 

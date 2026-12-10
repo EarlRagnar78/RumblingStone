@@ -1533,3 +1533,11 @@ Lo Swordsage ha una fonte sola (dndtools): PCGen tiene soltanto la prosa, che ri
 Nella variante non c'è nessuna ibrida: ogni elemento sta nel sistema della sua scheda. Le altre violazioni restano le stesse in tutti i motori. Prove: 19 test in `test_motore_scheda.py`; `test_mcp_server`, `test_capacita_verifica_scheda` e `test_sistemi` passano; `tools_manifest.py --check` conforme. Una verifica indipendente ha trovato un bug (il registro non riconosceva i nomi italiani), corretto con test, e ha fatto dare l'uscita 2 al registro malformato e simmetrici i plurali.
 
 **Limiti dichiarati.** Sono coperti solo talenti e incantesimi scritti per livello; classi, oggetti e capacità speciali no, perché nei dati non hanno il sistema d'origine. `fatti()` legge la prima riga «Talenti» del file, quindi un file con più schede (PREGEN) ne copre una. Gli elementi di cui nessuna fonte dice il sistema sono contati come `sconosciuti`, non giudicati. srd-epici e srd-psionici contano come SRD 3.5. Il passo della CI non cambia: `verifica_scheda` resta in testing e non è un cancello. Restano aperti i lotti 9, 10 e 12.
+
+### Addendum 2026-12-10: la ricchezza di una scheda PF1e si giudica (nodo R-216)
+
+**Contesto.** Il lotto 8 diceva che una scheda PF1e non si giudicava perché mancavano i prezzi, e l'addendum di R-177 che `verifica_scheda` non leggeva i prezzi dei manuali. Dopo R-177 i prezzi c'erano (`prezzi.toml`) e la Tabella 14-9 stava già in `[oggetti.png]` (ADR-0134), ma nessuno li passava alla ricchezza.
+
+**Decisione.** `_oggetti_pf1e`, in `scripts/verifica_scheda.py`, porta il PF1e nella forma dei dati del 3.5, e la ricchezza si giudica con lo stesso conto. Il tetto è la Tabella 14-9 del PRD: colonna «PNG base» se tutte le classi della scheda sono da PNG, «eroico» altrimenti. I prezzi vengono da `prezzi.toml`. Test in `scripts/tests/test_ricchezza_pf1e.py`; i moduli PF1e e il Bestiario non cambiano.
+
+**Conseguenze.** Le righe del lotto 8 e dell'addendum R-177 che dicono il contrario valgono fino a questa data. Restano fuori dal conto, che somma come minimo, scudi, materiali, pergamene e archi compositi, e hanno modificatore di livello 0 solo le sette razze del Core. Le 198 armi dei manuali restano non lette: il danno non cambia rispetto all'addendum R-215.

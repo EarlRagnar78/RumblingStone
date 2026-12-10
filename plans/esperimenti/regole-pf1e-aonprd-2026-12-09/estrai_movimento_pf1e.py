@@ -5,6 +5,7 @@ Uso: python3 -I estrai_movimento_pf1e.py [<cartella di PSRD-Data>]            # 
      python3 -I estrai_movimento_pf1e.py --check [<cartella di PSRD-Data>]    # 1 se il file non è aggiornato
 
 Dal PRD PF1e (PSRD-Data@76ea4784, book-cr.db, OGL; stesso testo di aonprd.com):
+- le razze dell'Advanced Race Guide oltre al Core (R-230), con la stessa frase «base speed of N feet»;
 - le razze del Core: «Normal Speed» / «Slow Speed» / «Slow and Steady» sotto «<Razza> Racial Traits»
   («base speed of N feet»); il nano non rallenta in armatura (Slow and Steady);
 - le armature: «Table: Armor and Shields», categoria (Light/Medium/Heavy), bonus e Des massima;
@@ -25,6 +26,7 @@ DEST = ROOT / "sistemi" / "pf1e" / "dati" / "movimento.toml"
 CACHE = Path.home() / ".cache" / "rumblingstone" / "srd" / "PSRD-Data-76ea47846041"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import estrai_prezzi_pf1e as P  # noqa: E402
+import razze_arg_pf1e as A  # noqa: E402
 
 CATEGORIE = {"Light armor": "leggera", "Medium armor": "media", "Heavy armor": "pesante"}
 RAZZE = {"Dwarf": "dwarf", "Elf": "elf", "Gnome": "gnome", "Half-Elf": "half-elf", "Half-Orc": "half-orc",
@@ -106,11 +108,18 @@ def barbaro(db: sqlite3.Connection) -> int:
 def testo(cartella: Path) -> str:
     db = sqlite3.connect(f"file:{cartella / 'book-cr.db'}?mode=ro", uri=True)
     r, non = razze(db)
+    assert len(r) == 7, len(r)
+    for x in A.razze_arg(cartella):                       # R-230: le razze dell'ARG con una velocità scritta
+        if x["vel"] is not None:
+            r[x["slug"]] = x["vel"]
+            if x["non_rallenta"]:
+                non.append(x["slug"])
+    non = sorted(non)
     a = armature(db)
     rid = ridotta(db)
     mon = monaco(db)
     barb = barbaro(db)
-    assert len(r) == 7 and len(a) == 12 and len(mon) == 20, (len(r), len(a), len(mon))
+    assert len(a) == 12 and len(mon) == 20, (len(a), len(mon))
     out = ["# sistemi/pf1e/dati/movimento.toml — la velocità a terra PF1e (R-223)",
            "#",
            "# GENERATO da plans/esperimenti/regole-pf1e-aonprd-2026-12-09/estrai_movimento_pf1e.py",
@@ -119,7 +128,8 @@ def testo(cartella: Path) -> str:
            "",
            "[movimento]",
            "# PRD, «Armor and Shields»: l'armatura media o pesante riduce la velocità (tabella «Base Speed»);",
-           "# `non_rallenta`: «Slow and Steady» del nano.",
+           "# `non_rallenta`: «Slow and Steady» del nano e del duergar, e «Slow Speed» di una razza Media (merfolk, oread: «never modified by armor or encumbrance»). Le razze dopo le sette del Core sono quelle",
+           "# dell'Advanced Race Guide (R-230).",
            f"non_rallenta = [{', '.join(chr(34) + x + chr(34) for x in non)}]",
            'rallentano = ["media", "pesante"]',
            "piedi_per_metro_e_mezzo = 5",

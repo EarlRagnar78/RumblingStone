@@ -4,6 +4,9 @@
 # dal PRD PF1e (PSRD-Data@76ea4784, book-cr.db, OGL; stesso testo di aonprd.com). Non si corregge a mano.
 # Stessa forma di sistemi/dnd35/dati/linguaggi.toml. Differenza dal 3.5: il gnomo parla anche Silvano.
 
+# Razze dell'Advanced Race Guide (R-230) solo se tutti i loro linguaggi hanno un nome di scheda noto;
+# senza linguaggi nel file: Catfolk, Changeling, Gillman, Grippli, Ifrit, Merfolk, Oread, Strix, Suli, Sylph, Tengu, Tiefling, Undine, Vanara, Vishkanya, Wayang.
+
 [linguaggi.razze]
 # PRD, «<Razza> Racial Traits», Languages: «begin play speaking…»
 "dwarf" = ["Common", "Dwarven"]
@@ -13,6 +16,19 @@
 "halfling" = ["Common", "Halfling"]
 "half-orc" = ["Common", "Orc"]
 "human" = ["Common"]
+"aasimar" = ["Common", "Celestial"]
+"dhampir" = ["Common"]
+"drow" = ["Elven", "Undercommon"]
+"duergar" = ["Common", "Dwarven", "Undercommon"]
+"fetchling" = ["Common"]
+"goblin" = ["Goblin"]
+"hobgoblin" = ["Common", "Goblin"]
+"kitsune" = ["Common", "Sylvan"]
+"kobold" = ["Draconic"]
+"nagaji" = ["Common", "Draconic"]
+"orc" = ["Common", "Orc"]
+"ratfolk" = ["Common"]
+"svirfneblin" = ["Gnome", "Undercommon"]
 
 [linguaggi.classi]
 # PRD, druido, «Bonus Languages»: «A druid also knows Druidic»
@@ -28,3 +44,7 @@ druid = ["Druidic"]
 "Halfling" = "halfling"
 "Druidic" = "druidico|druidic"
 "Sylvan" = "silvano|sylvan"
+"Goblin" = "goblin"
+"Draconic" = "draconico|draconic"
+"Undercommon" = "sottocomune|undercommon"
+"Celestial" = "celestiale|celestial"

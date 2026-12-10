@@ -4827,3 +4827,16 @@ repo scritto con altre parole.
 - **Testo:** le liste dei manuali (PCGen) avevano già i nove incantesimi; mancava il nome. Il lessico ufficiale (5° Clone) ha *Reticolo di Rovi* (Briar Web) e *Bava del Babau* (Babau Slime), mentre la scheda diceva «ragnatela di rovi» e «melma del babau», traduzioni del repo. Gli altri sette non hanno un nome italiano ufficiale: la scheda usa il nome inglese del supplemento (Energy Vortex, Hypothermia, Desiccate, Animalistic Power, Claws of the Bear, Detect Crossroads, Summon Holy Symbol), senza inventare traduzioni. Il verificatore li giudica per lista e livello: 0 violazioni.
 - **Misura:** su tutto il Bestiario 0 violazioni, non verificabili 153 (main 162).
 - **Non fatto:** «Iniziato della Natura» e «Anima Forte» (Initiate of Nature e Strong Soul): scritti in inglese chiudono il nome ma aprono quattro requisiti del talento che il verificatore non sa leggere (PRECLASS, PREDEITY, PREMULT), quindi restano com'erano.
+
+### MS-0409 · 2026-12-10 · R-230: le 29 razze dell'Advanced Race Guide entrano nei dati PF1e
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-230
+- **Temi:** pf1e razze mdl velocità linguaggi verifica_scheda
+- **Origine:** thread «Completare le regole PF1e per la v1.2.0», terzo dei residui di R-177 (numero R-225 ceduto alla #765, preso R-230).
+- **Testo:** il PRD PF1e non ha il modificatore di livello; le razze dell'ARG sono opzioni di 1° livello senza dadi vita razziali, quindi `mdl = 0`. `mdl.toml` dà tipo e nomi; velocità e linguaggi vengono dal «Racial Traits» di `book-arg.db` tramite `razze_arg_pf1e.py`.
+- **Decisioni:** (1) `mdl = 0` per tutte, scritto come scelta di lettura del PRD, non come regola. (2) Le razze con linguaggi a scelta o assenti nel file non hanno linguaggi nei dati (dubbio, non violazione). (3) Nomi delle razze: 3.5 dove esistono, inglese altrove, «non dal PRD».
+- **Verifica:** test in `test_mdl_pf1e.py`, `test_velocita_pf1e.py`, `test_linguaggi_pf1e.py`, `test_riferimento_plugin.py` verdi; `estrai_*_pf1e.py --check` verdi; 5 violazioni su tutto il repo, identiche a main. Il regolista a freddo ha trovato un errore vero: merfolk e oread (Medi, «Slow Speed») non rallentano in armatura (ARG, «Base Speed Quality»); corretto con test.
+- **Questioni aperte:** RI e RD razziali (R-231); svirfneblin senza velocità nel file; 13 razze con una lingua fissa senza nome nella mappa non hanno nemmeno il Comune nei dati (dubbio, non violazione); guadagno di schede giudicate da misurare dopo il merge.

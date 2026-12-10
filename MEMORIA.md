@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-230, le razze dell'Advanced Race Guide PF1e | R-230: il plugin `pf1e` riconosce le 29 razze dell'Advanced Race Guide con tipo, `mdl = 0` (il PRD non ha modificatore di livello), velocità e, dove il testo l… |
 | 2026-12-10 | Bestiario/png/ (Avarthel, Morlin) | R-218, incantesimi non SRD: i nove nomi che il verificatore non trovava (card d… | ✅ 2 schede, 9 voci; restano due nomi di talenti (Iniziato della Natura, Anima Forte) che, scritti in inglese, aprirebbero quattro requisiti non letti |
 | 2026-12-10 | Bestiario/ (6 schede: minotauro di Kark… | R-218, lotto «base e composizione dichiarate»: il minotauro dichiara la base SR… | ✅ 6 schede; restano GS 44 e danno naturale 43 (dati e modelli) |
 | 2026-12-10 | Bestiario/mostri/deathlock-cr8.md (1 sc… | R-218, deathlock: scritta la variante del DM già decisa (8d12, GS 8 contro il 3… | ✅ 1 scheda; i non verificabili non scendono (1 prima, 1 dopo), la nota registra la scelta |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-242, scenari di Rethmar: `state.yaml` e `state.md` alle cifre ricalcolate di… | Scelta di Jfs su card del 10/12. Dossier del DM rigenerato con `dm.py dossier`. ✅ |
 | 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-126: Visto di R-126 (PR #685, 79091bad) a mano; Jfs ha scelto il 9/12 su card… | Nessun codice toccato: `stato_compito.py calcola R-126 --esegui` dà 100% (3/3) su main 3855eff7; il job `visto` non l'aveva scritto perché la #685 aveva il nod… |
 | 2026-12-10 | Bestiario/ (4 schede: Zin'thara, mago r… | R-218, build legali al GS: Zin'thara Mago 10/Danzatrice delle Ombre 2 (47 pf, V… | ✅ 4 schede; GS di Zin'thara ricostruito (restano non verificabili le abilità del Danzatore delle Ombre) |
-| 2026-12-10 | Bestiario/mostri/ (5 schede: gnoll capo… | R-218, build legali al GS: capo Barbarian 9 (GS 10, 97 pf, BAB +10), chierico B… | ✅ 5 schede; Zin'thara, mago rosso e centauri nelle PR seguenti |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 408 voci, l'ultima MS-0408 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 409 voci, l'ultima MS-0409 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

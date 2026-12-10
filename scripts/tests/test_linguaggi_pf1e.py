@@ -47,7 +47,8 @@ def giudica(coda, razza="gnome", classe="Fighter 3", dadi="3d10+6"):
 class TestDati(unittest.TestCase):
     def test_razze_e_druido(self):
         d = S.dati("pf1e", "creature.costruzione")["linguaggi"]
-        self.assertEqual(d["razze"], {"dwarf": ["Common", "Dwarven"], "elf": ["Common", "Elven"],
+        core = {k: v for k, v in d["razze"].items() if k in ("dwarf", "elf", "gnome", "half-elf", "halfling", "half-orc", "human")}
+        self.assertEqual(core, {"dwarf": ["Common", "Dwarven"], "elf": ["Common", "Elven"],
                                       "gnome": ["Common", "Gnome", "Sylvan"], "half-elf": ["Common", "Elven"],
                                       "halfling": ["Common", "Halfling"], "half-orc": ["Common", "Orc"],
                                       "human": ["Common"]})

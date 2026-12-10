@@ -48,9 +48,12 @@ class TestDati(unittest.TestCase):
         self.m = S.dati("pf1e", "creature.costruzione")["movimento"]
 
     def test_razze_armature_e_ridotta(self):
-        self.assertEqual(self.m["razze"], {"dwarf": 20, "elf": 30, "gnome": 20, "half-elf": 30, "halfling": 20,
-                                           "half-orc": 30, "human": 30})
-        self.assertEqual(self.m["non_rallenta"], ["dwarf"])
+        core = {"dwarf": 20, "elf": 30, "gnome": 20, "half-elf": 30, "halfling": 20, "half-orc": 30, "human": 30}
+        self.assertEqual({k: v for k, v in self.m["razze"].items() if k in core}, core)
+        # R-225: le 29 razze dell'Advanced Race Guide (Svirfneblin senza velocità nel testo: assente)
+        self.assertEqual((self.m["razze"]["merfolk"], self.m["razze"]["oread"], self.m["razze"]["drow"]), (5, 20, 30))
+        self.assertEqual(len(self.m["razze"]), 35)
+        self.assertEqual(self.m["non_rallenta"], ["duergar", "dwarf", "merfolk", "oread"])
         a = self.m["armature"]
         self.assertEqual((a["hide"], a["chain shirt"]), ({"ca": 4, "des_max": 4, "categoria": "media"},
                                                           {"ca": 4, "des_max": 4, "categoria": "leggera"}))

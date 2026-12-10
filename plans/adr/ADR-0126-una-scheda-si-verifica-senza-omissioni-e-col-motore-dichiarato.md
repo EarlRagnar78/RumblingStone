@@ -1582,3 +1582,11 @@ Nella variante non c'è nessuna ibrida: ogni elemento sta nel sistema della sua 
 **Decisione.** Il DM (Jfs, 2026-12-10, card) sceglie «attuata, residui dichiarati»: l'ADR passa ad attuata con l'elenco misurato qui sopra come limite scritto. Il programma dei dodici lotti è finito; i residui non sono lavoro nascosto ma nodi del piano. Le altre due strade, lasciare «accettata» con un nodo per residuo o tenere aperto il lotto 12, non sono state scelte.
 
 **I residui come nodi.** I residui diventano nodi del piano master, con una PR e la misura prima e dopo ciascuno: R-218 (grado di sfida delle razze e dei modelli), R-219 (dado degli attacchi naturali coi modelli), R-220 (CA, velocità, prestigi), R-221 (manovre, poteri, truename, patto, ombra, incarnum), R-222 (le nove pagine di dndtools in 404). Le 198 armi dei manuali, e con esse le armi fuori tabella, sono di R-217 nel thread PF1e; il danno degli attacchi naturali PF1e non ha nodo qui. I nodi sono nel piano in v1.3.0, milestone confermata dal coordinatore.
+
+### Addendum 2026-12-10: le 29 razze dell'Advanced Race Guide entrano nei dati del PF1e (nodo R-230)
+
+**Contesto.** Fuori dal Core, `verifica_scheda` non riconosceva la razza di una scheda PF1e, e velocità e linguaggi restavano non verificabili. Il PRD PF1e non ha il modificatore di livello: l'unico «level adjustment» dei libri letti è in una metamagia.
+
+**Decisione.** Le razze giocabili dell'Advanced Race Guide sono per un personaggio di 1° livello senza dadi vita razziali, quindi `mdl = 0`. `estrai_mdl_pf1e.py` scrive `sistemi/pf1e/dati/mdl.toml` (tipo dal PRD; nomi con cui una scheda scrive la razza: quelli del 3.5 dove esistono, il nome inglese altrove, dichiarati «non dal PRD»), e gli estrattori di movimento e linguaggi leggono le stesse 29 razze da `razze_arg_pf1e.py`. Il duergar, il merfolk e l'oread (Media con «Slow Speed») non rallentano in armatura. Le razze con linguaggi a scelta o senza linguaggi nel file non entrano in `linguaggi.toml`.
+
+**Conseguenze.** 35 razze con velocità (le sette del Core più 28 dell'ARG), 20 con linguaggi (le sette del Core più 13 dell'ARG), 29 ARG riconosciute. Su tutto il repo le violazioni restano le 5 di main (3.5, abbazia). Residui: RI e RD razziali (R-231).

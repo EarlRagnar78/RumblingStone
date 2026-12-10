@@ -20,11 +20,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 DEST = ROOT / "sistemi" / "pf1e" / "dati" / "linguaggi.toml"
 CACHE = Path.home() / ".cache" / "rumblingstone" / "srd" / "PSRD-Data-76ea47846041"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import razze_arg_pf1e as A  # noqa: E402
 RAZZE = {"Dwarf": "dwarf", "Elf": "elf", "Gnome": "gnome", "Half-Elf": "half-elf", "Half-Orc": "half-orc",
          "Halfling": "halfling", "Human": "human"}
 # come una scheda scrive ogni linguaggio (espressioni regolari; non vengono dal PRD)
 NOMI = {"Common": "comune|common", "Dwarven": "nanico|dwarven", "Elven": "elfico|elven", "Gnome": "gnomesco|gnome",
-        "Orc": "orchesco|orc", "Halfling": "halfling", "Druidic": "druidico|druidic", "Sylvan": "silvano|sylvan"}
+        "Orc": "orchesco|orc", "Halfling": "halfling", "Druidic": "druidico|druidic", "Sylvan": "silvano|sylvan",
+        "Goblin": "goblin", "Draconic": "draconico|draconic", "Undercommon": "sottocomune|undercommon",
+        "Celestial": "celestiale|celestial"}
 
 
 def _testo(corpo: "str | None") -> str:
@@ -54,6 +58,12 @@ def testo(cartella: Path) -> str:
     db = sqlite3.connect(f"file:{cartella / 'book-cr.db'}?mode=ro", uri=True)
     r, d = razze(db), druido(db)
     assert len(r) == 7 and d == ["Druidic"], (r, d)
+    senza = []
+    for x in A.razze_arg(cartella):                       # R-230: le razze dell'ARG coi soli linguaggi dai nomi noti
+        if x["linguaggi"] and set(x["linguaggi"]) <= set(NOMI):
+            r[x["slug"]] = x["linguaggi"]
+        else:
+            senza.append(x["nome"])
     usati = {x for v in r.values() for x in v} | set(d)
     assert usati <= set(NOMI), usati - set(NOMI)
     q = lambda xs: "[" + ", ".join(f'"{x}"' for x in xs) + "]"  # noqa: E731
@@ -62,6 +72,9 @@ def testo(cartella: Path) -> str:
            "# GENERATO da plans/esperimenti/regole-pf1e-aonprd-2026-12-09/estrai_linguaggi_pf1e.py",
            "# dal PRD PF1e (PSRD-Data@76ea4784, book-cr.db, OGL; stesso testo di aonprd.com). Non si corregge a mano.",
            "# Stessa forma di sistemi/dnd35/dati/linguaggi.toml. Differenza dal 3.5: il gnomo parla anche Silvano.",
+           "",
+           "# Razze dell'Advanced Race Guide (R-230) solo se tutti i loro linguaggi hanno un nome di scheda noto;",
+           f"# senza linguaggi nel file: {', '.join(senza)}.",
            "",
            "[linguaggi.razze]",
            "# PRD, «<Razza> Racial Traits», Languages: «begin play speaking…»"]

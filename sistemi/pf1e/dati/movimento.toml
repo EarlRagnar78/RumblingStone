@@ -6,8 +6,9 @@
 
 [movimento]
 # PRD, «Armor and Shields»: l'armatura media o pesante riduce la velocità (tabella «Base Speed»);
-# `non_rallenta`: «Slow and Steady» del nano.
-non_rallenta = ["dwarf"]
+# `non_rallenta`: «Slow and Steady» del nano e del duergar, e «Slow Speed» di una razza Media (merfolk, oread: «never modified by armor or encumbrance»). Le razze dopo le sette del Core sono quelle
+# dell'Advanced Race Guide (R-230).
+non_rallenta = ["duergar", "dwarf", "merfolk", "oread"]
 rallentano = ["media", "pesante"]
 piedi_per_metro_e_mezzo = 5
 
@@ -19,6 +20,34 @@ piedi_per_metro_e_mezzo = 5
 "halfling" = 20
 "half-orc" = 30
 "human" = 30
+"aasimar" = 30
+"catfolk" = 30
+"changeling" = 30
+"dhampir" = 30
+"drow" = 30
+"duergar" = 20
+"fetchling" = 30
+"gillman" = 30
+"goblin" = 30
+"grippli" = 30
+"hobgoblin" = 30
+"ifrit" = 30
+"kitsune" = 30
+"kobold" = 30
+"merfolk" = 5
+"nagaji" = 30
+"orc" = 30
+"oread" = 20
+"ratfolk" = 20
+"strix" = 30
+"suli" = 30
+"sylph" = 30
+"tengu" = 30
+"tiefling" = 30
+"undine" = 30
+"vanara" = 30
+"vishkanya" = 30
+"wayang" = 20
 
 [movimento.armature]
 "padded" = { ca = 1, des_max = 8, categoria = "leggera" }

@@ -1871,14 +1871,6 @@ monsters:
     role: caster-infiltrator
     environment: urban
     source_file: "Bestiario/villain/Mira_Serani/mira-serani-aranea-cr8.md"
-  - id: razorfiend-white-variant-bcf693
-    name: "Razorfiend — White Variant"
-    cr: 8.0
-    faction: red-hand
-    role: guard-melee
-    environment: cold
-    source_file: "Bestiario/mostri/razorfiend-white-cr8.md"
-    notes: "1 assegnato ad Azarr Kul guard (Rethmar Fase 3). Più debole delle altre varianti."
   - id: hobgoblin-captain-cr8-026188
     name: "hobgoblin-captain-cr8"
     cr: 8.0
@@ -1959,6 +1951,14 @@ monsters:
     environment: forest
     source_file: "Bestiario/mostri/razorfiend-green-cr9.md"
     notes: "2 supporto Azarr Kul avatar (Rethmar Fase 3). Letali in foresta."
+  - id: razorfiend-white-variant-cf9a29
+    name: "Razorfiend — White Variant"
+    cr: 9.0
+    faction: red-hand
+    role: guard-melee
+    environment: cold
+    source_file: "Bestiario/mostri/razorfiend-white-cr9.md"
+    notes: "1 assegnato ad Azarr Kul guard (Rethmar Fase 3). Era GS 8: il mezzo-drago porta la base del libro (GS 7) a GS 9 (scelta di Jfs, 10/12)."
   - id: furia-della-mano-chi-grida-il-nome-dei-suoi-morti-hobgoblin-barbaro-10-c281d5
     name: "Furia della Mano — chi grida il nome dei suoi morti (hobgoblin, barbaro 10)"
     cr: 10.0
@@ -2058,6 +2058,7 @@ monsters:
     role: elite-brute
     environment: any
     source_file: "Bestiario/mostri/razorfiend-blackspawn-alfa-cr13.md"
+    notes: "Blackspawn = spawn della testa nera di Tiamat; 8 assegnati ai Wyrmlord upscalati (`campaign/state.md` §2.2)."
   - id: saarvith-regiarix-boss-di-lhesper-8b67b0
     name: "Saarvith & Regiarix — Boss di Lhesper"
     cr: 13.0

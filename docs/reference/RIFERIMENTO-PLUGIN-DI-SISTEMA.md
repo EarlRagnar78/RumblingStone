@@ -115,7 +115,7 @@ aggiorna anche questa tabella.
 | `creature.armi` | le armi: dado per taglia Media, critico, impugnatura, il dado al cambiare della taglia (ADR-0126, lotto 2) | verifica_scheda | `armi.toml` (SRD) | `armi.toml` dnd35 (72 armi del manuale base uguali all'SRD) più `armi_sorgenti.toml` (`sorgenti_aggiunte`: Addestramento nelle armi, R-215) e `armi_manuali.toml` (198 armi dei libri oltre il Core, nomi inglesi del PRD, R-217) |
 | `creature.incantatori` | gli incantesimi al giorno e conosciuti per livello di classe, la caratteristica che li governa (ADR-0126, lotto 3) | verifica_scheda | `incantatori.toml` (SRD) | `incantatori.toml` (PRD) |
 | `creature.prestigio` | i requisiti delle classi di prestigio: BAB, gradi, talenti, razza, allineamento, livello d'incantesimo; solo nomi e numeri (ADR-0126, lotto 3-bis) | verifica_scheda | `prestigio.toml` (SRD e manuali, da PCGen) | `prestigio.toml` (PRD, 10 classi del Core) |
-| `creature.base` | le creature base: taglia, tipo, dadi vita razziali, armatura naturale, caratteristiche, velocità a terra (`vel`: 3.5 e PF1e; in PF1e vale quella senza armatura quando la riga la dà, R-223), attacchi naturali col dado, modificatore di livello, `avanza = "classe"` per chi avanza per classe (SRD 3.5, 52 creature; ADR-0134); per i draghi veri il dado per taglia e, per colore ed età, taglia, dadi vita, armatura naturale, caratteristiche e grado di sfida (ADR-0126, lotto 5) | verifica_scheda | `creature_base.toml` (SRD, 409 creature, draghi per taglia e 120 draghi per colore ed età) e `creature_base_dndtools.toml` (srd.dndtools.org, 1 creatura a una fonte sola, R-218) | `creature_base.toml` (PRD, Bestiary 1-4, 1138 creature, 1068 con `vel`) |
+| `creature.base` | le creature base: taglia, tipo, dadi vita razziali, armatura naturale, caratteristiche, velocità a terra (`vel`: 3.5 e PF1e; in PF1e vale quella senza armatura quando la riga la dà, R-223), attacchi naturali col dado, modificatore di livello, `avanza = "classe"` per chi avanza per classe (SRD 3.5, 52 creature; ADR-0134); per i draghi veri il dado per taglia e, per colore ed età, taglia, dadi vita, armatura naturale, caratteristiche e grado di sfida (ADR-0126, lotto 5) | riscontro_libro, verifica_scheda | `creature_base.toml` (SRD, 409 creature, draghi per taglia e 120 draghi per colore ed età) e `creature_base_dndtools.toml` (srd.dndtools.org, 1 creatura a una fonte sola, R-218) | `creature_base.toml` (PRD, Bestiary 1-4, 1138 creature, 1068 con `vel`) |
 | `creature.incantesimi` | le liste di incantesimi per classe; nel PF1e anche `[scuole]`, la scuola dal PRD degli incantesimi dell'APG | genera_creatura | `incantesimi.toml` | `incantesimi.toml` del 3.5 e del PF1e |
 | `creature.regole_di_tipo` | le regole di tipo che cambiano i conti (es. il non morto PF1e usa il Carisma) | conformita_statblocchi, verifica_scheda | `creature.toml` | `creature.toml` |
 | `creature.conformita` | i conti che il controllo delle schede sa fare nel sistema, e come si arrotondano i pf | conformita_statblocchi, verifica_scheda | `conformita.toml` | `conformita.toml`, `conformita_prd.toml` |
@@ -127,6 +127,14 @@ aggiorna anche questa tabella.
 | `stampa.etichette` | le sigle meccaniche stampate nel riquadro della creatura | build_booklet_html, export_booklet_typst | da d20: `stampa.toml` | da d20: `stampa.toml` |
 
 Per rifare la tabella: `python3 scripts/dm.py sistemi --json`.
+
+`sistemi/dnd35/dati/libro_rhod.toml` non è una capacità del catalogo: è un
+registro che solo `verifica_scheda` legge, di passaggio. Dice, per 20 schede
+RHoD, il blocco del libro da cui derivano, la pagina stampata, la ricetta e
+l'esito del confronto per campo (`torna`, `potenziato`, `scarto`). Il libro non
+è nel repo e nel file non c'è nessun suo numero. Lo scrive
+`scripts/riscontro_libro.py --scrivi` da chi ha il PDF; chiude solo le voci
+sulla velocità (ADR-0182).
 
 Il formato interno di ogni file di dati è quello dei file esistenti, con la
 fonte in testa (`fonte = "…"`). **Non c'è ancora uno schema per capacità**:

@@ -5914,6 +5914,44 @@
       "deterministic": true
     },
     {
+      "name": "riscontro_libro",
+      "description": "«Questa scheda RHoD torna col libro? Su quale pagina, e con quale ricetta di potenziamento?»\n\nR-228. Confronta le schede RHoD del Bestiario col libro acquistato di Jfs (PDF con livello di testo, letto in memoria con PyMuPDF, mai copiato nel repo). Per ogni scheda del registro sistemi/dnd35/dati/libro_rhod.toml dice, campo per campo, torna, potenziato (la scheda ha piu' livelli o dadi vita del blocco del libro) o scarto, con la pagina stampata e la ricetta (libro: classi e livelli, scheda: classi e livelli). I numeri del libro non si stampano senza --mostra e non si scrivono mai su disco; --scrivi aggiorna solo esito, pagina e ricetta nel registro. Senza il PDF esce 0: la CI legge solo il registro, e verifica_scheda.py chiude con quello le voci di velocita' che tornano al libro.",
+      "use_case": "«Questa scheda RHoD torna col libro? Su quale pagina, e con quale ricetta di potenziamento?»",
+      "invocation": "python3 scripts/riscontro_libro.py [--pdf PDF] [--mostra] [--scrivi] [--elenco]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pdf": {
+            "type": "string",
+            "description": "Il PDF del libro (anche con la variabile RHOD_PDF)."
+          },
+          "mostra": {
+            "type": "boolean",
+            "description": "Stampa anche i numeri del libro: solo in locale, mai in un log di CI."
+          },
+          "scrivi": {
+            "type": "boolean",
+            "description": "Aggiorna esito, pagina e ricetta nel registro libro_rhod.toml."
+          },
+          "elenco": {
+            "type": "boolean",
+            "description": "Elenca i blocchi del libro (nome, GS, pagina) senza altri numeri."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "sistemi/dnd35/dati/libro_rhod.toml",
+        "<stdout>"
+      ],
+      "exit_codes": {
+        "0": "confronto fatto, oppure PDF assente",
+        "1": "un blocco o una scheda del registro non si trova"
+      },
+      "deterministic": true
+    },
+    {
       "name": "riscontro_srd",
       "description": "«Questa regola che il master attribuisce all'SRD c'è davvero, e il numero è quello?»\n\nRiscontra le regole dei master sul testo dell'SRD 3.5 (olimot/srd-v3.5-md) e del PRD PF1e (devonjones/PSRD-Data), entrambi OGL 1.0a, scaricati da raw.githubusercontent.com a commit fissato con lo sha256 di ogni file in una cache fuori dal repo (~/.cache/rumblingstone/srd o $RUMBLINGSTONE_SRD_CACHE). Cerca una regola per nome, oppure esegue un file di riscontri YAML/JSON: per ogni voce una regex nella fonte e una nel master, con il confronto numerico (scala piedi→metri), di termine (con equivalenze) o di sola presenza; esito concorda, discorda o non trovata, con la citazione di file e riga. Canale testing (ADR-0103).",
       "use_case": "«Questa regola che il master attribuisce all'SRD c'è davvero, e il numero è quello?»",

@@ -53,7 +53,7 @@ CENSIMENTO = {
                  "genera_creatura",    # formule.regole sì (dichiarata dalla #376), il resto no: rifiuta
                  "verifica_scheda"},   # dichiara le 13 capacità che legge (lotto 4): formule.regole sì, i conti d20 no
 }
-CENSIMENTO_NESSUNA = 16  # +motore_scheda (R-175): chiede talenti e liste d'incantesimi, che il sistema d20 di prova non ha. verifica_scheda passa in «in_parte» col lotto 4 di ADR-0126. Prima: genera_creatura passa in «in_parte» con la #376; +verifica_talenti e verifica_scheda (ADR-0124): talenti e conti sono d20
+CENSIMENTO_NESSUNA = 17  # +riscontro_libro (R-228): legge il registro e il blocco del libro, che il sistema d20 di prova non ha. +motore_scheda (R-175): chiede talenti e liste d'incantesimi, che il sistema d20 di prova non ha. verifica_scheda passa in «in_parte» col lotto 4 di ADR-0126. Prima: genera_creatura passa in «in_parte» con la #376; +verifica_talenti e verifica_scheda (ADR-0124): talenti e conti sono d20
 
 
 def _file_dei_plugin() -> "set[str]":

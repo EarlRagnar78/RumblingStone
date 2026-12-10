@@ -149,7 +149,7 @@ Varianti colore Tiamat. Base template + delta per colore.
 | Razorfiend Black (alt statblock) | 8 | `Bestiario/pregen-pcgen/png_La_mano_rossa_del_destino/Incontro-RedHandof-doom/` | — |
 | Razorfiend Red | 9 | [CANONE — DM 2026-05-05] `Bestiario/mostri/razorfiend-red-cr9.md` | Wyrmlord Karruk |
 | Razorfiend Blue | 9 | [CANONE — DM 2026-05-05] `Bestiario/mostri/razorfiend-blue-cr9.md` | Ozyrrandion/Tower |
-| Razorfiend White | 8 | [CANONE — DM 2026-05-05] `Bestiario/mostri/razorfiend-white-cr8.md` | Azarr Kul guard |
+| Razorfiend White | 9 | [CANONE — Jfs 2026-12-10] `Bestiario/mostri/razorfiend-white-cr9.md` | Azarr Kul guard |
 | Razorfiend Green | 9 | [CANONE — DM 2026-05-05] `Bestiario/mostri/razorfiend-green-cr9.md` | Azarr Kul support |
 
 ---

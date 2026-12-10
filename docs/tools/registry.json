@@ -2,7 +2,7 @@
   "generated_by": "scripts/tools_manifest.py",
   "source": "scripts/tools.manifest.json",
   "manifest_version": "1.0.0",
-  "tool_count": 179,
+  "tool_count": 180,
   "tools": [
     {
       "id": "suggest_encounter",
@@ -14807,6 +14807,122 @@
       "docs": [
         "skills/rumblingstone-playtest/references/quiz-a-due-agenti.md",
         "plans/adr/ADR-0075-il-ciclo-del-master-vale-per-ogni-piano.md"
+      ]
+    },
+    {
+      "id": "riscontro_libro",
+      "path": "scripts/riscontro_libro.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/riscontro_libro.py [--pdf PDF] [--mostra] [--scrivi] [--elenco]",
+      "summary": "R-228. Confronta le schede RHoD del Bestiario col libro acquistato di Jfs (PDF con livello di testo, letto in memoria con PyMuPDF, mai copiato nel repo). Per ogni scheda del registro sistemi/dnd35/dati/libro_rhod.toml dice, campo per campo, torna, potenziato (la scheda ha piu' livelli o dadi vita del blocco del libro) o scarto, con la pagina stampata e la ricetta (libro: classi e livelli, scheda: classi e livelli). I numeri del libro non si stampano senza --mostra e non si scrivono mai su disco; --scrivi aggiorna solo esito, pagina e ricetta nel registro. Senza il PDF esce 0: la CI legge solo il registro, e verifica_scheda.py chiude con quello le voci di velocita' che tornano al libro.",
+      "use_case": "«Questa scheda RHoD torna col libro? Su quale pagina, e con quale ricetta di potenziamento?»",
+      "stability": "local-only",
+      "stdlib_only": false,
+      "external_bins": [
+        "python3"
+      ],
+      "external_deps": [
+        "pymupdf"
+      ],
+      "args": [
+        {
+          "name": "--pdf",
+          "type": "path",
+          "required": false,
+          "default": "/mnt/project-files/WotC-RedHandDoom.pdf",
+          "choices": null,
+          "repeatable": false,
+          "desc": "Il PDF del libro (anche con la variabile RHOD_PDF)."
+        },
+        {
+          "name": "--mostra",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Stampa anche i numeri del libro: solo in locale, mai in un log di CI."
+        },
+        {
+          "name": "--scrivi",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Aggiorna esito, pagina e ricetta nel registro libro_rhod.toml."
+        },
+        {
+          "name": "--elenco",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Elenca i blocchi del libro (nome, GS, pagina) senza altri numeri."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "sistemi/dnd35/dati/libro_rhod.toml",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "path": "Bestiario/",
+          "kind": "directory",
+          "required": true
+        },
+        {
+          "path": "/mnt/project-files/WotC-RedHandDoom.pdf",
+          "kind": "pdf",
+          "required": false
+        }
+      ],
+      "outputs": [
+        {
+          "path": "sistemi/dnd35/dati/libro_rhod.toml",
+          "kind": "text",
+          "overwrites": true,
+          "generated_header": false
+        },
+        {
+          "path": "<stdout>",
+          "kind": "text",
+          "overwrites": false,
+          "generated_header": false
+        }
+      ],
+      "exit_codes": {
+        "0": "confronto fatto, oppure PDF assente",
+        "1": "un blocco o una scheda del registro non si trova"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "Stesso PDF e stesse schede, stesso esito; nessun modello."
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false,
+        "notes": "Con --scrivi riscrive solo il registro; il testo del libro resta in memoria."
+      },
+      "idempotent": true,
+      "sistema": {
+        "capacita": [
+          "creature.base"
+        ]
+      },
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python3 scripts/motore_scheda.py --help",
+      "tests": [
+        "scripts/tests/test_motore_scheda.py"
+      ],
+      "docs": [
+        "plans/adr/ADR-0126-una-scheda-si-verifica-senza-omissioni-e-col-motore-dichiarato.md"
       ]
     },
     {

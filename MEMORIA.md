@@ -86,6 +86,8 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-10 | Bestiario/mostri/razorfiend-green-cr9.m… | R-228: i razorfiend verde, blu, rosso e blackspawn alfa ripartono dal blocco de… | ✅ 0 violazioni; 3 voci di CA e velocità chiuse |
+| 2026-12-10 | scripts/riscontro_libro.py, sistemi/dnd… | R-228, ADR-0182: danno dei colpi e GS si chiudono dalla ricetta (dado del libro… | ✅ 206 → 203 non verificabili; 16 schede nel registro; 2 scarti veri da decidere (razorfiend-green-cr9, rethmar-militia-cr05) |
 | 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-242, scenari di Rethmar: `state.yaml` e `state.md` alle cifre ricalcolate di… | Scelta di Jfs su card del 10/12. Dossier del DM rigenerato con `dm.py dossier`. ✅ |
 | 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-126: Visto di R-126 (PR #685, 79091bad) a mano; Jfs ha scelto il 9/12 su card… | Nessun codice toccato: `stato_compito.py calcola R-126 --esegui` dà 100% (3/3) su main 3855eff7; il job `visto` non l'aveva scritto perché la #685 aveva il nod… |
 | 2026-12-10 | Bestiario/ (4 schede: Zin'thara, mago r… | R-218, build legali al GS: Zin'thara Mago 10/Danzatrice delle Ombre 2 (47 pf, V… | ✅ 4 schede; GS di Zin'thara ricostruito (restano non verificabili le abilità del Danzatore delle Ombre) |
@@ -96,13 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-10 | Bestiario/villain/Ghaurush_Cenerevento/… | R-218, gruppo B: «Sorcerer 10» nel tipo di ghaurush-cenerevento-secondo-incontr… | ✅ 1 scheda su 20; 9 con scarti da decidere, 10 senza composizione scritta |
 | 2026-12-10 | Bestiario/ (3 schede) | R-218, gruppo A: «(human)» nel tipo di thayan-heavy-infantry, teschio-nero-comm… | ✅ 3 schede su 10 del gruppo A; druid-bear-ally tolta (in forma d'orso la velocità è quella dell'animale, la razza la sbaglierebbe); 1 con violazione da decider… |
 | 2026-12-10 | sistemi/dnd35/dati/creature_base_dndtoo… | R-218: creature base di srd.dndtools.org a una fonte sola (mind flayer); Zarim… | ✅ 1 riga chiusa su 24 del gruppo E; il resto senza dati o con violazioni da decidere |
-| 2026-12-10 | scripts/verifica_scheda.py | R-220: più righe della CA con la stessa armatura valgono una per la velocità; l… | ✅ 218 → 212 non verificabili; restano scudi non riconosciuti, CA con oggetti senza bonus, talenti bonus, prezzi |
-| 2026-12-10 | scripts/verifica_scheda.py | R-219: il titolo che è il nome di una creatura base dà la base per il dado degl… | ✅ 223 → 218 non verificabili; restano 37 righe di creature non SRD, uniche o avanzate |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 401 voci, l'ultima MS-0401 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 402 voci, l'ultima MS-0402 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

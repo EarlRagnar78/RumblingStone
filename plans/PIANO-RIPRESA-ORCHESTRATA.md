@@ -448,6 +448,13 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
   - Criteri:
     - [ ] l'elenco dei manuali non raggiungibili è aggiornato · `python3 -m pytest -q scripts/tests/test_liste_dndtools.py`
 
+- [ ] **R-228** Regole complete: le schede RHoD si verificano contro il libro e si riscrivono con la ricetta
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-178 · Dal: 2026-12-10 · Fonte: richiesta di Jfs del 10/12 (copia acquistata di Red Hand of Doom, mai nel repo); ADR-0182 · Milestone: v1.3.0 · Thread: Verificare le schede con il libro RHoD
+  - Chiusura: ogni scheda del Bestiario con un blocco nel libro ha la ricetta di potenziamento (base del libro più DV, livelli e modelli fino al GS della scheda) e le voci di CA, così DV e CA si verificano dalla ricetta anche senza il PDF in CI; razorfiend-green-cr9 e rethmar-militia-cr05 si correggono con la regola del bestiario (la base della regola, poi le regole fino al GS voluto). Il libro resta fuori dal repo: solo esito, pagina e ricetta.
+  - Misura: `verifica_scheda.py Bestiario --json`: non verificabili 206 prima, 203 con la sola velocità (#791), numero nuovo nella PR; violazioni prima e dopo; `riscontro_libro.py` senza `scarto`.
+  - Criteri:
+    - [ ] il riscontro col libro e la chiusura della velocità sono provati · `python3 -m pytest -q scripts/tests/test_riscontro_libro.py`
+
 - [!] **R-033** Milestone v1.3.0: criteri `volume-letto-dm` e `serata-letta-dm` falsi
   - Padre: D · Milestone: v1.3.0
   - Resp: Jfs (lettura del DM, conferma con data e luogo) · Dip: R-030 · Dal: 2026-11-27 · Card: cmsg_019sykApdKEBBe8D8NJyiFEGJsgDHwotye7a9TmUPTec1P · Fonte: audit 30/11 §5

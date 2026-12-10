@@ -53,6 +53,12 @@
     "converters/pdf-to-md-engine/setup_ai.sh"
    ],
    "ragione": "Installano venv, torch e pesi sulla macchina dell'utente: con i comandi finti non escono in 25 s (misurato, aspettano l'installazione). shellcheck li controlla; il job convertitori li sostituisce con `uv pip install`."
+  },
+  {
+   "file": [
+    "scripts/riscontro_libro.py"
+   ],
+   "ragione": "Legge il PDF di Red Hand of Doom, copia personale di Jfs con filigrana, che non è nel repo né nel runner (ADR-0182): senza il file esce 0 e dice che non c'è. Il confronto, il registro libro_rhod.toml e la chiusura della velocità in verifica_scheda sono provati su dati finti da scripts/tests/test_riscontro_libro.py; la lettura vera del PDF gira solo sulla macchina di Jfs."
   }
  ],
  "promozione": {

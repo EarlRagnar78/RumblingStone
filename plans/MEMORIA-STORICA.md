@@ -4414,6 +4414,7 @@ repo scritto con altre parole.
 - **Testo:** `scripts/misura_documentazione.py` richiama `validate_docs` (link, «N ADR», numeri del README), `documentazione_allineata` (debito di struttura) e `misura_craft.gulpease`, e aggiunge pagine di `docs/` non nominate dagli indici, età dall'ultimo commit, diagrammi Mermaid per cartella, righe e badge del README e rimandi a roadmap e milestone. `--check` esce 1 su link rotti, README sopra il tetto di `plans/misura-documentazione.json` (329 righe, cricchetto), rimandi mancanti, «N ADR» sbagliato, debito sopra il tetto. Voce nel manifest, riga in `docs/INDEX.md`, norma nel registro (G3).
 - **Verifica:** 12 test passano; sul repo, 329 righe di README, 12 badge, diagrammi Mermaid docs 35 e README 2, 34 pagine di `docs/` tutte nominate, età mediana 25 giorni e massima 138 (2 pagine oltre 90), Gulpease mediana 73,0 su 30 pagine, debito 106 su tetto 106; `--check` esce 0.
 - **Questioni aperte:** le pagine non nominate, l'età e Gulpease si riportano e non bloccano, perché nessuna soglia è misurata; l'età in un clone superficiale è sbagliata; il nome di una pagina citato con altro nome non si vede; R-082 deve abbassare il tetto dopo il taglio del README.
+
 ### MS-0376 · 2026-12-09 · R-186: il compositore della catena dichiara la confidenza
 
 - **Data:** 2026-12-09
@@ -4425,3 +4426,16 @@ repo scritto con altre parole.
 - **Testo:** la misura separata mostra che gli errori sono omissioni (richiamo 0,72, precisione 0,90; agenti mancanti in 3 casi su 6, agenti in più in 1), quindi la prima leva è far dichiarare l'incertezza dove l'omissione è probabile. `confidenza()` usa regole fisse e il contesto dell'hook la scrive quando non è alta. Il classificatore appreso, i segnali dai percorsi per ogni strato e il modello su menu chiuso restano fuori: servono circa cento casi veri.
 - **Verifica:** `catena_agenti.py --misura`: 2 esatte su 6, Jaccard 0,62 (invariati), esatte per confidenza alta 1/1, media 0/2, bassa 1/3; set d'oro 4 su 22 e macro-F1 358/2145 invariati; test della catena e dell'instradamento passano.
 - **Questioni aperte:** sei casi non dimostrano nulla; il falso allarme (catena esatta con confidenza bassa) è il messaggio del coordinatore senza lavoro. Lotti 3 e 4 sono nodi a parte; il modello su menu chiuso chiede card a Jfs dopo la misura.
+
+### MS-0377 · 2026-12-05 · R-168: il giudice automatico della prosa non batte la linea di base e non entra nel flusso
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** ADR-0174
+- **Nodo:** R-168
+- **Temi:** giudice automatico prosa LLM locale voto cieco kappa Wilson Qwen3 Kaggle LitBench MT-Bench linea di base spaCy
+- **Origine:** Jfs (5/12): provare un giudice automatico della qualità della prosa, misurare se migliora e se si applica al repo, con licenze compatibili, e fargli una prova di testi prima di bocciare; coordinatore: ogni pratica si misura da sola, il giudice affianca il voto cieco di ADR-0093 e non lo sostituisce, con accordo basso si scarta col motivo scritto.
+- **Testo:** ADR-0174 decide che il giudice LLM locale non entra in `scripts/` né in `dm.py` finché un giudice non supera 0,661 (spaCy) sul sottoinsieme qualità con il limite basso di Wilson sopra 0,5 e κ col DM di almeno 0,60 (soglia di ADR-0089). Il 4B è scartato; il 14B resta da misurare; se mai passa, `dm.py giudice` in unstable, testing dopo una seconda misura su coppie nuove, stable con card.
+- **Verifica:** 83 coppie del DM (59 qualità, 24 ritmo), set ricostruito da `costruisci_set.py` con sha256 d97003cd…2dc4ca. Qwen3-4B-Instruct-2507 Q4_K_M su CPU, qualità: diretto 0,644 [0,517; 0,754] κ 0,286; rubrica 0,458 κ −0,124; assoluto 0,576 κ 0,150; fewshot 0,492 κ −0,040; cot (36 coppie) 0,542 con 11 pari, κ 0,192. Ritmo, diretto: 0,708 [0,508; 0,851]. Coerenza fra i due ordini 0,25-0,46: bias di posizione. Base spaCy 39/59 = 0,661 [0,534; 0,769]. Licenze tutte Apache 2.0, MIT o BSD-3, nessuna deroga.
+- **Decisioni:** ogni pratica (rubrica, esempi, voto assoluto, ragionamento) si è provata da sola sul diretto e quattro su cinque l'hanno peggiorato, quindi non si tiene nessuna; con 83 coppie un reward model non si addestra (LitBench ne usa migliaia); il giudice Claude via API resta una strada dichiarata, con costo e auto-preferenza.
+- **Questioni aperte:** il 14B nf4 su Kaggle (kernel privato `rs-r168-giudice`) è in coda dalle 11:35 UTC del 5/12, ancora fermo alle 17:17 per la quota di due sessioni GPU; il suo cot ha 400 token e un verdetto non letto vale 0,5, da rifare forse con più spazio; il cot del 4B è parziale per il limite di 2 ore; il set è rumoroso (un solo votante); ADR-0174 è dichiarato nel corpo della PR perché 0171 e 0172 sono nelle PR #654 e #661 e `adr-prenotati.json` si cambia solo su main; il numero MS si rinumera al merge.

@@ -69,7 +69,7 @@ corregge solo il master, e PDF, mappe, recap e pacchetti si rigenerano.
 | 🧩 | Quattro moduli autonomi, fuori dalla campagna o agganciati a un solo punto | [`10-stand-alone/`](10-stand-alone/), [sotto](#i-moduli-autonomi) |
 | 🔄 | Convertitori di contenuto (PDF, HTML e immagini verso markdown e webp), distinti dall'automazione del DM | [`converters/`](converters/) |
 | 📦 | Materiale esterno al repo, con la sua provenienza e licenza | [`asset-esterni/`](asset-esterni/) |
-| 🧭 | Piani, 173 ADR, decisioni del DM tracciate | [`plans/`](plans/) |
+| 🧭 | Piani, 174 ADR, decisioni del DM tracciate | [`plans/`](plans/) |
 | ✍️ | Misure della prosa e voto al cieco del DM | ADR-0093 |
 
 ## Come funziona

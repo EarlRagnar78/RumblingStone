@@ -102,6 +102,7 @@
 - ⬜ _(2026-12-05, R-161, ADR-0171: il job `copertura-script` è in testing e non ha ancora girato su un runner; da leggere il riepilogo della prima corsa su main. Promozione a stabile dal 2026-12-19, con 14 giorni di verde. Gli `.sh` partono con i comandi finti (livello T) nella prova bats di R-183, bats-core 1.13.0 in testing; restano esenti 4, con ragione misurata)_
 - ⬜ _(2026-12-05, R-167, i prompt media in un albero per arco con indice generato, ADR-0172: PR aperta; `indice_prompt.py` in testing, promozione dopo 14 giorni e 10 esecuzioni su main; nessun prompt è stato eseguito su Gemini, quindi nessuno è «provato»; il lettore audio e video per il tavolo è solo una direzione scritta nel nodo)_
 - ⬜ _(2026-12-09, R-184, ADR-0177: il campo `Milestone:` è su tutti i nodi e `milestone.json` ha il criterio `piano`; `--milestone --stati --check` esce 1 finché R-031 e R-036 restano aperti su v1.1.0, già rilasciata. Restano fuori il cruscotto del README con le percentuali per milestone (R-105) e la lettura di `--milestone` nel giro della sveglia; la card su G e I `continuo` non ha risposta)_
+- ⬜ _(2026-12-05, R-168, il giudice automatico della prosa, ADR-0174: il 4B è scartato (migliore 0,644 contro 0,661 di spaCy); manca la misura del Qwen3-14B su Kaggle, rimandata il 9/12 a dopo R-169 per lasciarle il posto GPU, che decide se si riapre; l'integrazione in `dm.py` è annotata e non costruita)_
 
 ### PIANO-PIATTAFORMA-DI-SVILUPPO
 - ✅ _(ADR-0168, 3/12: A/B di Serena fatto, non adottata in Claude Code.)_

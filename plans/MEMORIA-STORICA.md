@@ -4767,3 +4767,15 @@ repo scritto con altre parole.
 - **Misura:** `piano_corse.py --misura-readme --ore 30` al 10/12 sera: 20 riallinei uniti, 424 minuti dall'apertura al merge (mediana 17), 16 PR colpite. Tutte e 16 entrate in coda dopo l'apertura del riallineo: il controllo solo all'apertura (la proposta consigliata delle 20:54) ne avrebbe evitate 0, per questo c'è il workflow che cede. Il 10/12 su main 14 riallinei, circa 297 minuti di CI.
 - **Scartate:** merge queue (non disponibile per un repo di utente, fino a dove so); togliere `strict` (allenta un cancello: serve il sì di Jfs).
 - **Aperte:** i tre criteri a 24 ore dopo il merge (0 PR colpite, meno di 14 riallinei, nessun diff a coda vuota). Il blocco resta indietro mentre la coda si muove; una PR in coda chiusa senza merge lascia il blocco al merge seguente; la CI del riallineo riparte a ogni riforzo del ramo.
+
+### MS-0404 · 2026-12-10 · R-218, lotto «CA con oggetti senza bonus»
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-218
+- **Temi:** ca oggetti armatura scudo non-verificabili
+- **Origine:** ordine del coordinatore del 10/12 (lotti di sola scheda dalla tabella dei non verificabili).
+- **Testo:** quattro schede con la CA scritta voce per voce: duergar chierico (piastre +8, scudo pesante +2, amuleto +1, Des −1; touch 9 al posto di 10), Ainin (piastre +8, scudo pesante +1 per +3), orco warrior (cotta di maglia +5, Des +1), capitana Lorana (cuoio borchiato al posto di «cuoio rinforzato», che è fuori tabella).
+- **Misura:** su tutto il Bestiario 0 violazioni e 170 non verificabili, contro 174 su main.
+- **Non fatto:** dovil runecaster: Des 14 fissata dall'iniziativa (+4 Iniziativa Migliorata, +2 Des), ma la CA con piastre complete la limita a +1 e il generatore degli attributi la ricava da quella voce (darebbe Des 12): la scheda resta com'è. Xilthra: la CA 30 si ricostruisce, ma la pietra di Ioun (+1 intuizione) non è un tipo che il lettore della CA riconosce; toccare `classe_armatura.py` è di R-228. Villain senza voci della CA (Lirien, Azarr Kul, Conte Valerius, Salvatore, Sonjak, Xal'thor) e razorfiend: schede da ricostruire una a una.

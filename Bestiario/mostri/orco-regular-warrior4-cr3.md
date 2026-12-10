@@ -9,7 +9,7 @@ taglia: Media
 spazio: 1,5 m
 portata: 1,5 m
 ca: 16
-ca-dettaglio: (cotta di maglia + Des)
+ca-dettaglio: (+5 cotta di maglia, +1 Des)
 pf: 30
 ts: Temp +6, Rifl +2, Vol +0
 attributi: For 18 Des 13 Cos 14 Int 10 Sag 9 Car 8

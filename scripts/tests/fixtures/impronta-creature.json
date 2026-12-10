@@ -4285,8 +4285,7 @@
      "Sag": 13
     },
     [
-     "trascritta dalla fonte `Duergar_Chierico_3liv_4cr.html`",
-     "⚠ la CA di contatto suggerisce Des 10, la fonte dice 8: si tiene la fonte, la differenza può essere deviazione o schivata, da verificare."
+     "trascritta dalla fonte `Duergar_Chierico_3liv_4cr.html`"
     ]
    ],
    "genera_senza_fonte": [
@@ -4303,7 +4302,7 @@
      "variazione a seme fisso: For +1, Car −1",
      "un avanzamento ogni 4 livelli, contati sul GS 4 — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
      "modificatori razziali SRD: duergar Cos +2 Car -4",
-     "Des 10 **derivata dalla CA di contatto** — il vincolo batte l'array",
+     "Des 8 **derivata dalla CA di contatto** — il vincolo batte l'array",
      "Des 8 **ricavata dall'iniziativa** — il vincolo batte l'array",
      "Cos 16 **ricavata da pf 24 su 3 DV** — il vincolo batte l'array",
      "For 14 **ricavata da BAB e lotta** — il vincolo batte l'array",
@@ -4420,7 +4419,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "trascritte",
-    "senza_note": 1640,
+    "senza_note": 1713,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/Duergar_figther_ponte/Duergar_Chierico_3liv_4cr.html",
@@ -4463,7 +4462,7 @@
       "ricavata dall'iniziativa"
      ],
      "des_vincolata": [
-      10,
+      8,
       "derivata dalla CA di contatto"
      ],
      "for_da_lotta": [
@@ -14320,7 +14319,7 @@
     {
      "Car": 7,
      "Cos": 12,
-     "Des": 11,
+     "Des": 12,
      "For": 17,
      "Int": 5,
      "Sag": 9
@@ -14328,7 +14327,8 @@
     [
      "array standard del Manuale del DM (PNG con classe)",
      "variazione a seme fisso: Sag +1, Int −1",
-     "modificatori razziali SRD: orc For +4 Int -2 Sag -2 Car -2"
+     "modificatori razziali SRD: orc For +4 Int -2 Sag -2 Car -2",
+     "Des 12 **letta da ca-dettaglio** — il vincolo batte l'array"
     ]
    ],
    "giudica": {
@@ -14414,7 +14414,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 1375,
+    "senza_note": 1380,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/orc_regular.pcg",
@@ -14450,7 +14450,10 @@
     "vincoli": {
      "cos_da_pf": null,
      "des_da_iniziativa": null,
-     "des_vincolata": null,
+     "des_vincolata": [
+      12,
+      "letta da ca-dettaglio"
+     ],
      "for_da_lotta": null
     }
    },
@@ -17454,7 +17457,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "trascritte",
-    "senza_note": 2076,
+    "senza_note": 2119,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/Underdark cleric cr5 Ainin.htm",
@@ -18610,7 +18613,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 5827,
+    "senza_note": 5824,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -44774,10 +44777,9 @@
    },
    {
     "file": "Bestiario/mostri/duergar-chierico3-cr4.md",
-    "marca": "> [GENERATO] `attributi` trascritti dalla fonte citata in `Bestiario/pregen-pcgen/` da `scripts/genera_attributi.py`. ⚠ la CA di contatto suggerisce Des 10, la fonte dice 8: si tiene la fonte, la differenza può essere deviazione o schivata, da verificare.",
+    "marca": "> [GENERATO] `attributi` trascritti dalla fonte citata in `Bestiario/pregen-pcgen/` da `scripts/genera_attributi.py`.",
     "note": [
-     "trascritta dalla fonte `Duergar_Chierico_3liv_4cr.html`",
-     "⚠ la CA di contatto suggerisce Des 10, la fonte dice 8: si tiene la fonte, la differenza può essere deviazione o schivata, da verificare."
+     "trascritta dalla fonte `Duergar_Chierico_3liv_4cr.html`"
     ],
     "riga": "attributi: For 15 Des 8 Cos 16 Int 10 Sag 13 Car 10",
     "scritta": "attributi: For 15 Des 8 Cos 16 Int 10 Sag 13 Car 10"

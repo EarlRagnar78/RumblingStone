@@ -14,7 +14,7 @@ taglia: Media
 spazio: 1,5 m
 portata: 1,5 m
 ca: 20
-ca-dettaglio: touch 9, flat-footed 20 (piastre complete)
+ca-dettaglio: touch 9, flat-footed 20 (+8 piastre complete, +3 scudo pesante di acciaio +1, −1 Des)
 pf: 41
 pf-dado: 5d8+15
 ts: Temp +9, Rifl +0, Vol +7

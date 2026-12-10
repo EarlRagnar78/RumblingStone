@@ -634,6 +634,75 @@
           "nota": "in CI serve il checkout con i tag (fetch-tags o fetch-depth: 0). È l'ultimo criterio a diventare vero: il rilevatore lo usa per dire «già rilasciata», non «pronta»"
         }
       ]
+    },
+    {
+      "numero": 6,
+      "versione": "1.6.0",
+      "titolo": "v1.6.0 · Interfaccia del DM",
+      "criteri": [
+        {
+          "id": "nodi-fatti",
+          "tipo": "piano",
+          "milestone": "v1.6.0",
+          "testo": "Ogni nodo del piano master con Milestone v1.6.0 è fatto, con il suo Visto",
+          "nota": "ADR-0177: l'elenco dei nodi sta nel piano, non qui; R-235..R-241 di ADR-0181 (motore con porta sola, API REST, integrazioni, interfaccia locale, modulo Foundry). Scelta di Jfs del 10/12 sulla card della milestone"
+        },
+        {
+          "id": "fatto-link",
+          "comune": true,
+          "tipo": "comando",
+          "testo": "Documentazione: nessun link o percorso rotto nei markdown scritti a mano",
+          "comando": "python3 scripts/validate_docs.py --sorgenti"
+        },
+        {
+          "id": "fatto-indici",
+          "comune": true,
+          "tipo": "comando",
+          "testo": "Documentazione: README, AGENTS.md e docs/INDEX.md senza percorsi inesistenti, e ogni ADR del disco nell'indice di docs/INDEX.md §4",
+          "comando": "python3 scripts/validate_docs.py"
+        },
+        {
+          "id": "fatto-guide",
+          "comune": true,
+          "tipo": "dm",
+          "confermato": null,
+          "testo": "Documentazione dell'area completa: diagrammi Mermaid di docs/explanation/ARCHITETTURA.md, guida d'uso e guida di sviluppo, comando dm.py per gli strumenti nuovi della milestone",
+          "misura_mancante": "nessun comando dice se una guida copre l'area: validate_docs controlla solo che i percorsi esistano. Lo dice chi rilegge (thread padre), poi Jfs sulla PR di rilascio"
+        },
+        {
+          "id": "fatto-canali",
+          "comune": true,
+          "tipo": "dm",
+          "confermato": null,
+          "testo": "Ogni controllo nuovo della milestone nato in testing e promosso con ADR-0099",
+          "misura_mancante": "la milestone non ha ancora controlli nuovi; quando una voce ne porta uno, il criterio diventa la regex sul suo passo in ci.yml, come in v1.3.0"
+        },
+        {
+          "id": "fatto-changelog",
+          "comune": true,
+          "tipo": "file",
+          "testo": "CHANGELOG.md: «Non rilasciato» spostato sotto ## [1.4.0] con la data",
+          "file": "CHANGELOG.md",
+          "regex": "^## \\[1\\.4\\.0\\] - \\d{4}-\\d{2}-\\d{2}$",
+          "deve": "comparire"
+        },
+        {
+          "id": "fatto-versione",
+          "comune": true,
+          "tipo": "comando",
+          "testo": "PR di rilascio unita: sulla linea principale c'è il commit in cui __version__ dice per la prima volta 1.4.0",
+          "comando": "python3 scripts/release_plan.py 1.4.0",
+          "nota": "legge la storia first-parent: in CI serve il checkout con fetch-depth: 0. Resta vero anche dopo i rilasci successivi, a differenza di una regex su scripts/dmcore/__init__.py"
+        },
+        {
+          "id": "fatto-tag",
+          "comune": true,
+          "tipo": "comando",
+          "testo": "Workflow Release verde: il tag v1.4.0 esiste (lo crea solo release.yml, ADR-0100)",
+          "comando": "git rev-parse -q --verify refs/tags/v1.4.0",
+          "nota": "in CI serve il checkout con i tag (fetch-tags o fetch-depth: 0). È l'ultimo criterio a diventare vero: il rilevatore lo usa per dire «già rilasciata», non «pronta»"
+        }
+      ]
     }
   ]
 }

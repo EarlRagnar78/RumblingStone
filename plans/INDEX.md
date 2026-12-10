@@ -273,6 +273,7 @@
 - ⬜ _(collaudo DM: hero map su una mappa chiave. Il setup di ComfyUI è superato il 2026-11-09: gira in distrobox con la GPU sulla macchina del DM, Debian, RESA-ASSET R4-quinquies)_
 
 ### PIANO-CICLO-DI-SESSIONE-E-MENU
+- 🔀 _(Fase 3, 3a e 3b superate il 2026-12-10 da [ADR-0181](adr/ADR-0181-il-motore-del-dm-ha-una-porta-e-le-interfacce-sono-adattatori.md): la UX del DM è un adattatore sopra un'API REST, nodi R-235..R-241 del piano master; la Fase 4 diventa R-241)_
 - ⬜ _(Fase 0: ADR-0068 «il menu è un guscio, ogni modulo ha un gemello in JSON» e i contratti versionati; le risposte del DM a D1-D7 sono arrivate il 2026-09-30, 0b ✅. Ripresi il 2026-11-27 senza il menu: 0a, poi 0c)_
 - ⬜ _(Fase 1: motore dei moduli, proposte → domande (ex 4f-5), cronaca automatica, catena di chiusura. 1b è il lotto a valore più alto dopo ADR-0149, insieme a 1a)_
 - ✅ _(2f, 2026-09-25: la norma del **corredo della serata** in `rumblingstone-automation`, il contratto `corredo_serata.schema.json`, `validate_corredo.py` in CI e `dm.py corredo --stampa`; applicata al corredo di ARC-07: sei box spezzati, il confronto immagine-scheda nel file dei prompt. Nello stesso lotto `art-direction` §7-bis e `mapmaking` regola 8)_

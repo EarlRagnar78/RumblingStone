@@ -303,7 +303,7 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
 
 ## 6. Ondata D · Milestone e rilascio
 
-Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.0). Il 2026-12-02
+Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.0); il 2026-12-10 Jfs ha scelto di aggiungere la sesta, v1.6.0 «Interfaccia del DM» (ADR-0181), che è nel registro `plans/milestone.json` e da creare su GitHub. Il 2026-12-02
 `milestone_pronte.py` le dà tutte «non pronte»; i criteri falsi sono quelli sotto.
 
 - [ ] **R-030** Criteri comuni falsi in quasi tutte le milestone: `fatto-guide`, `fatto-adr-stato`, `fatto-canali`
@@ -483,6 +483,88 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
     - [ ] ogni nodo non fatto ha il campo · `python3 scripts/piano_ripresa.py --check`
     - [ ] il criterio `piano` è nel registro e lo script lo valuta · `python3 scripts/milestone_pronte.py --check --solo-integrita`
     - [ ] le prove del campo, del riepilogo e del criterio passano · `python3 -m pytest -q scripts/tests/test_piano_ripresa.py scripts/tests/test_milestone_pronte.py`
+
+### Interfaccia del DM separata dal motore (ADR-0181)
+
+- [ ] **R-234** Il motore del DM ha una porta sola e le interfacce sono adattatori: l'ADR e i nodi
+  - Padre: D · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-10 · Fonte: Jfs 10/12 («non un menu ma una UX per il DM, con il motore diviso dall'interfaccia»), ADR-0181 · Budget: 30 · Thread: Progettare la UX del DM separata dal motore · Milestone: continuo
+  - Chiusura: ADR-0181 è accettata con le fonti lette e le alternative scartate; i nodi R-235..R-241 sono nel piano con dipendenze e criteri; `PIANO-CICLO-DI-SESSIONE-E-MENU.md` dichiara superata la pausa del menu e rimanda ad ADR-0181. Nessuna implementazione in questa PR. I nodi R-235..R-241 sono sulla milestone v1.6.0 «Interfaccia del DM», scelta da Jfs sulla card del 10/12 (nuova, per non ritardare v1.5.0 Piattaforma).
+  - Misura: `python3 scripts/piano_ripresa.py --check` esce 0 e `python3 scripts/validate_docs.py` passa.
+  - Criteri:
+    - [x] ADR-0181 esiste ed è accettata · `grep -q "Stato\*\*: accettata" plans/adr/ADR-0181-il-motore-del-dm-ha-una-porta-e-le-interfacce-sono-adattatori.md`
+    - [x] i sette nodi figli sono nel piano · `test "$(grep -c '^- \[.\] \*\*R-23[5-9]\*\*\|^- \[.\] \*\*R-24[01]\*\*' plans/PIANO-RIPRESA-ORCHESTRATA.md)" = 7`
+    - [x] il piano del ciclo cita ADR-0181 · `grep -q "superata" plans/PIANO-CICLO-DI-SESSIONE-E-MENU.md && grep -q "ADR-0181" plans/PIANO-CICLO-DI-SESSIONE-E-MENU.md`
+
+- [ ] **R-235** La porta del motore: l'esecutore del manifest esce dal server MCP e la busta JSON ha una versione
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-178 · Dal: 2026-12-10 · Fonte: ADR-0181 §1, §8; bozza di ADR-0068 nel §7 di PIANO-CICLO-DI-SESSIONE-E-MENU · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: `dmcore/esecutore.py` applica le sei difese S-1..S-6 e restituisce una busta JSON con versione; `mcp_server.py` lo usa e non ha più una sua copia; l'uscita dei 179 tool (o quanti il manifest ne conta allora) è identica a prima; `dm.py` ha `--json` su almeno `sistemi`, `doctor` e `bestiario` con stdout di soli dati; i codici di uscita sono nel manifest. Misura prima e dopo dichiarata nella PR. Parte dopo R-178, che tocca lo stesso `mcp_server.py`, e solo quando quel nodo ha davvero esposto `motore` nel server MCP (`grep -q motore scripts/mcp_server.py`). Prima del refactoring il thread salva la foto delle uscite dei tool in `scripts/tests/dati/uscite-tool-prima.json`: è la baseline del banco. <!-- validate-docs: futuro -->
+  - Misura: `python3 scripts/mcp_server.py --self-check` esce 0 e `python3 -m pytest -q scripts/tests/test_esecutore.py` passa con il banco prima/dopo.
+  - Criteri:
+    - [ ] la baseline delle uscite dei tool è nel repo, presa prima del refactoring · `test -s scripts/tests/dati/uscite-tool-prima.json`
+    - [ ] l'esecutore è in dmcore e il server MCP non ne ha una copia · `test -f scripts/dmcore/esecutore.py && grep -q "^def esegui" scripts/dmcore/esecutore.py && ! grep -q "^def esegui" scripts/mcp_server.py && grep -q "dmcore.esecutore" scripts/mcp_server.py`
+    - [ ] le uscite dei tool sono identiche alla baseline · `python3 -m pytest -q scripts/tests/test_esecutore.py -k invarianza`
+    - [ ] `dm.py sistemi --json`, `doctor --json` e `bestiario --json` scrivono solo JSON su stdout · `python3 -m pytest -q scripts/tests/test_esecutore.py -k json_dm`
+    - [ ] i codici di uscita sono nel manifest · `python3 scripts/tools_manifest.py --check`
+
+- [ ] **R-236** Le integrazioni di `dm.py` si accendono e si spengono: `integrazioni.toml` e pluggy dentro il pacchetto
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm` con `piattaforma`, poi `autore-documenti` · Dip: R-235 · Dal: 2026-12-10 · Fonte: ADR-0181 §4; ADR-0112 I3 (entry point bocciati) · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: prima il confronto fra un registro minimo e pluggy sulle due integrazioni pilota (errori di firma presi alla registrazione, righe di codice, ordine degli hook), scritto in `docs/audit/integrazioni-pluggy.md`; se pluggy vince su almeno uno, è in `scripts/dmcore/_vendor/` con versione e sha256 in `LIBRERIE.toml`, controllati da un test, altrimenti resta il registro nel formato di ADR-0111. `integrazioni.toml` dichiara per ogni integrazione modulo, stato e capacità (rete, scrittura di canone, GPU); `dm.py integrazioni elenca|abilita|disabilita|--check` funzionano; il caricamento è da elenco con `importlib`, e un modulo non in elenco o fuori dalle cartelle del repo non si carica (prova ostile); due integrazioni pilota (ComfyUI e la pubblicazione Homebrewery) passano dal nuovo meccanismo con uscite identiche.  <!-- validate-docs: futuro -->
+  - Misura: `python3 scripts/dm.py integrazioni --check` esce 0 e `python3 -m pytest -q scripts/tests/test_integrazioni.py` passa, compresa la prova ostile.
+  - Criteri:
+    - [ ] il confronto fra registro e pluggy ha le misure e la decisione · `grep -q "^Decisione:" docs/audit/integrazioni-pluggy.md`
+    - [ ] se pluggy entra, è fissato con sha256 e il test lo ricontrolla · `python3 -m pytest -q scripts/tests -k librerie`
+    - [ ] il cancello delle integrazioni esce 0 · `python3 scripts/dm.py integrazioni --check`
+    - [ ] un modulo non in elenco non si carica · `python3 -m pytest -q scripts/tests/test_integrazioni.py -k ostile`
+    - [ ] disabilitare ComfyUI toglie i suoi comandi e riabilitarlo li rimette · `python3 -m pytest -q scripts/tests/test_integrazioni.py -k abilita`
+
+- [ ] **R-237** L'API REST locale: contratto OpenAPI 3.1 generato dal manifest e server a libreria standard
+  - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `integratore-dm`, poi `autore-documenti` · Dip: R-235 · Dal: 2026-12-10 · Fonte: ADR-0181 §3 · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: `dm.py api` serve su `127.0.0.1` con token, in sola lettura per difetto; il file OpenAPI 3.1 è generato dal manifest e committato, e un cancello in CI boccia il disallineamento; un lavoro lungo risponde 202 con un identificativo e si interroga; un tool che scrive canone è rifiutato; il contratto sta in `interfacce/api/openapi.json`; le soglie di ADR-0181 (`wc -l` di `scripts/api_rotte.py` entro 400, lo script `scripts/tests/carico_api.py` a 20 richieste al secondo per 10 secondi con mediana sotto 200 ms, nessun caso vero che chieda WebSocket) sono misurate e riportate nella PR. Se una fallisce, il nodo propone Starlette con uvicorn con una card. <!-- validate-docs: futuro -->
+  - Misura: `python3 scripts/dm.py api --check` esce 0 e `python3 -m pytest -q scripts/tests/test_api.py` passa.
+  - Criteri:
+    - [ ] il contratto è generato e allineato al manifest · `python3 scripts/dm.py api --check`
+    - [ ] un tool che scrive canone è rifiutato in sola lettura · `python3 -m pytest -q scripts/tests/test_api.py -k canone`
+    - [ ] un lavoro lungo risponde 202 e si interroga · `python3 -m pytest -q scripts/tests/test_api.py -k lavoro`
+    - [ ] una richiesta senza token è rifiutata · `python3 -m pytest -q scripts/tests/test_api.py -k senza_token`
+    - [ ] il server si lega solo a 127.0.0.1 · `python3 -m pytest -q scripts/tests/test_api.py -k solo_loopback`
+    - [ ] le rotte restano entro 400 righe · `test "$(wc -l < scripts/api_rotte.py)" -le 400`
+    - [ ] il carico regge: 20 richieste al secondo, mediana sotto 200 ms · `python3 scripts/tests/carico_api.py --check`
+
+- [ ] **R-238** L'interfaccia locale, ripiego senza Foundry: schermate dalle funzioni essenziali, solo via API
+  - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `piattaforma`, poi `lettore-a-freddo` e `autore-documenti` · Dip: R-237 · Dal: 2026-12-10 · Fonte: ADR-0181 §6; lotti 0c e 1a/1b di PIANO-CICLO-DI-SESSIONE-E-MENU (schemi `--domande` e `--answers`) · Budget: 80 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: un adattatore separato (`interfacce/locale/`) che non importa `dmcore` e parla solo con l'API; htmx fissato con sha256 in `LIBRERIE.toml`; un'interfaccia generica disegna i moduli dagli schemi del contratto, e un tool nuovo del manifest compare senza codice di interfaccia (prova con un tool finto); schermate curate per le funzioni essenziali: preparare la serata, cercare una scheda, leggere lo stato e il cruscotto §0, chiudere la sessione a domande, produrre recap, handout e booklet, rendere una mappa (sei gruppi). I flag `--domande` e `--answers` esistono già in `dm.py`; i lotti 0c e 1b del piano del ciclo, che ne fissano lo schema, non sono nodi del piano master: se non sono fatti, questo nodo scrive lo schema solo per la chiusura a domande e lo dice nella PR. Gira con Foundry spento e senza rete. Il tracker di combattimento è fuori ambito, dichiarato in ADR-0181.
+  - Misura: `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py` passa; la ricerca di `import dmcore` nel pacchetto dell'interfaccia non trova nulla.
+  - Criteri:
+    - [ ] l'interfaccia non importa il motore · `! grep -rq "dmcore" interfacce/locale/`
+    - [ ] un tool finto del manifest compare nell'interfaccia senza codice nuovo · `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k tool_finto`
+    - [ ] i sei gruppi di funzioni essenziali hanno ciascuno una schermata provata con risposte registrate · `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k essenziali`
+    - [ ] funziona senza rete · `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k senza_rete`
+
+- [ ] **R-239** Il motore di regole si sceglie dall'interfaccia: `motore` nell'API e il selettore
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm`, poi `autore-documenti` · Dip: R-175, R-178, R-237, R-238 · Dal: 2026-12-10 · Fonte: ADR-0181 §7; richiesta di Jfs del 10/12 (gestione di più motori di regole) · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: l'API espone l'elenco dei sistemi attivi di `sistemi.py` e il parametro `motore` (srd35, dnd35, pf1e, rumblingstone) come enumerazione del contratto; l'interfaccia mostra un selettore e lo passa ai tool; un valore fuori elenco è rifiutato con un errore del contratto. Parte dopo R-175 e R-178, che definiscono il parametro e lo espongono nel server MCP.
+  - Misura: `python3 -m pytest -q scripts/tests/test_api.py -k motore` e `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k motore` passano.
+  - Criteri:
+    - [ ] il contratto ha l'enumerazione dei motori · `python3 scripts/dm.py api --check && grep -q '"pf1e"' interfacce/api/openapi.json`
+    - [ ] un motore fuori elenco è rifiutato · `python3 -m pytest -q scripts/tests/test_api.py -k motore_sconosciuto`
+
+- [ ] **R-240** Il modulo di Foundry VTT: scene da UVTT e handout dall'API, attori per il PF1e
+  - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `cartografo`, poi `autore-documenti` · Dip: R-237 · Dal: 2026-12-10 · Fonte: ADR-0181 §5; scelta di Jfs del 10/12 (Foundry principale al tavolo); roadmap «Foundry al tavolo, aperta» · Budget: 80 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: prima un esperimento misurato su come il modulo raggiunge l'API da Foundry installato in locale (desktop o Node.js, `127.0.0.1:30000`): CORS, contenuto misto se Foundry va in HTTPS, token. Se non si può, il modulo è un esportatore di file e lo dice. Poi il modulo, in licenza aperta e senza Product Identity, importa le scene dai `.uvtt` e consegna gli handout; per il PF1e popola gli attori; per il 3.5 dichiara che il solo sistema verificato è archiviato dal 2022 e non fa attori. La versione di Foundry supportata è fissata e scritta. Il collaudo richiede che Jfs abbia Foundry con licenza attiva.
+  - Misura: `non verificabile:` il modulo gira dentro Foundry, che non sta in CI; restano verificabili le prove del lato API e il confronto fra la scena importata e il `.uvtt` di origine, descritto nel rapporto dell'esperimento.
+  - Criteri:
+    - [ ] l'esperimento ha un rapporto con la tabella delle prove (CORS, contenuto misto, token) e l'esito · `grep -c "^| " docs/audit/foundry-api-esperimento.md | awk '$1>=5{ok=1} END{exit !ok}'`
+    - [ ] il modulo ha licenza aperta e non contiene nomi di Product Identity del repo · `test -f interfacce/foundry/LICENSE && python3 scripts/controlla_marche.py interfacce/foundry`
+    - [ ] il limite sul 3.5 è scritto nel modulo · `grep -q "3.5" interfacce/foundry/README.md`
+
+- [ ] **R-241** Collaudo al tavolo con le due interfacce: una serata con Foundry e una senza
+  - Padre: R-234 · Canale: unstable · Resp: Jfs con `rumblingstone-playtest` · Dip: R-238, R-239, R-240 · Dal: 2026-12-10 · Fonte: ADR-0181; lotto 4a di PIANO-CICLO-DI-SESSIONE-E-MENU · Budget: 30 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: un ciclo intero (prepara, tavolo, chiudi) con Foundry e uno col ripiego locale, cronometrati contro i 10 e 15 minuti del Playbook, con la scheda di feedback compilata e le correzioni aperte come nodi nuovi.
+  - Misura: `non verificabile:` è una serata di gioco; la prova è la scheda di feedback del DM.
+  - Criteri:
+    - [ ] la scheda ha i tempi con Foundry e col ripiego, in due colonne · `grep -c "^| .* | .* | .* |" docs/audit/collaudo-interfacce.md | awk '$1>=4{ok=1} END{exit !ok}'`
+    - [ ] ogni correzione trovata è un nodo aperto · `grep -q "Nodi aperti:" docs/audit/collaudo-interfacce.md`
+
 
 ## 7. Ondata E · ARC-08 e gioco
 

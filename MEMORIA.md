@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-10 | sistemi/dnd35/dati/creature_base_dndtoo… | R-218: creature base di srd.dndtools.org a una fonte sola (mind flayer); Zarim… | ✅ 1 riga chiusa su 24 del gruppo E; il resto senza dati o con violazioni da decidere |
 | 2026-12-10 | scripts/verifica_scheda.py | R-220: più righe della CA con la stessa armatura valgono una per la velocità; l… | ✅ 218 → 212 non verificabili; restano scudi non riconosciuti, CA con oggetti senza bonus, talenti bonus, prezzi |
 | 2026-12-10 | scripts/verifica_scheda.py | R-219: il titolo che è il nome di una creatura base dà la base per il dado degl… | ✅ 223 → 218 non verificabili; restano 37 righe di creature non SRD, uniche o avanzate |
 | 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-224, i linguaggi automatici PF1e | R-224: il plugin `pf1e` ha i linguaggi automatici delle sette razze del Core e il Druidico del druido, dal PRD; `verifica_scheda` li giudica come nel 3.5. Diff… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-178, avvio: il nodo dichiara la dipendenza vera da R-175, perché gli strument… | 🟡 in PR; MS-0386 |
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-057: l'intestazione di TRASVERSALE diceva ~98% e «restano due voci: T9-bis» m… | ✅ `grep -n "T9-bis"` sul piano non dà più «restano»; l'intestazione non dice più «restano due voci» |
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-173: nodo aperto per la tattica del re Thorek I contro Skullcrusher (ARC07-DE… | in corso: PR non aperta, master non toccato da questo lotto |
-| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-186: `catena_agenti.py --misura` separa richiamo (0,72) e precisione (0,90) e… | 🟡 in PR; MS-0376 |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 388 voci, l'ultima MS-0388 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 389 voci, l'ultima MS-0389 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

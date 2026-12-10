@@ -43,6 +43,7 @@ outsider = 2
 "hell hound" = "hellhound"
 "segugio infernale" = "hellhound"
 "gufo gigante" = "owl, giant"
+"illithid" = "mind flayer"
 
 [gs.modelli_gs]  # i modelli dell'SRD col loro conto del grado di sfida (lotto 5, settima parte)
 # SRD, riga «Challenge Rating» di ogni «Creating a …» (monsters-b-c, e-f, g, h-i, k-l, s, t-z).

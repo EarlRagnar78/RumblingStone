@@ -100,13 +100,6 @@ monsters:
     role: melee-heavy
     environment: underdark
     source_file: "Bestiario/villain/phantom-fungus-cr3.md"
-  - id: myconid-guard-guardia-2382a2
-    name: "Myconid Guard (guardia)"
-    cr: 4.0
-    faction: aberration
-    role: melee-heavy
-    environment: underdark
-    source_file: "Bestiario/mostri/myconid-guard-cr4.md"
   - id: grimlock-ceremorfo-326e16
     name: "Grimlock Ceremorfo"
     cr: 5.0
@@ -114,13 +107,13 @@ monsters:
     role: melee-heavy
     environment: underdark
     source_file: "Bestiario/mostri/grimlock-ceremorfo-cr5.md"
-  - id: myconid-elite-guard-guardia-scelta-f9194e
-    name: "Myconid Elite Guard (guardia scelta)"
+  - id: myconid-guard-guardia-2382a2
+    name: "Myconid Guard (guardia)"
     cr: 5.0
     faction: aberration
     role: melee-heavy
     environment: underdark
-    source_file: "Bestiario/mostri/myconid-elite-guard-cr5.md"
+    source_file: "Bestiario/mostri/myconid-guard-cr4.md"
   - id: stanza-celebromorfosi-fc73d2
     name: "Stanza Celebromorfosi"
     cr: 5.0
@@ -156,13 +149,13 @@ monsters:
     role: generalist
     environment: dungeon
     source_file: "01_LaMiniera/grell necromante.txt"
-  - id: myconid-sovereign-sovrano-miconide-222ed9
-    name: "Myconid Sovereign (sovrano miconide)"
+  - id: myconid-elite-guard-guardia-scelta-f9194e
+    name: "Myconid Elite Guard (guardia scelta)"
     cr: 7.0
     faction: aberration
-    role: caster-boss
+    role: melee-heavy
     environment: underdark
-    source_file: "Bestiario/mostri/myconid-sovereign-cr7.md"
+    source_file: "Bestiario/mostri/myconid-elite-guard-cr5.md"
   - id: 00-cubo-gelatinoso-powerup-3b3bd0
     name: "00 Cubo Gelatinoso Powerup"
     cr: 8.0
@@ -184,6 +177,13 @@ monsters:
     role: melee-heavy
     environment: underdark
     source_file: "Bestiario/mostri/carcassa-vivente-cr9.md"
+  - id: myconid-sovereign-sovrano-miconide-222ed9
+    name: "Myconid Sovereign (sovrano miconide)"
+    cr: 9.0
+    faction: aberration
+    role: caster-boss
+    environment: underdark
+    source_file: "Bestiario/mostri/myconid-sovereign-cr7.md"
   - id: 00-cr10-guardiano-delle-rovine-prima-della-cattedrale-srd-bebilith-d-d-wiki-ae0d28
     name: "00 Cr10 Guardiano Delle Rovine Prima Della Cattedrale Srd Bebilith   D&D Wiki"
     cr: 10.0

@@ -1549,7 +1549,12 @@ def creatura_base(p: Path) -> "tuple[list[dict], list[dict]]":
         from dmcore import gs as GS
         from dmcore import sistemi as S
         dichiarato = voce.get("drago") and GS.modello(sb.tipo or "", S.dati(sis, "creature.costruzione").get("gs") or {})
-        if nat and dichiarato:
+        if "naturale" not in voce:
+            # la fonte della base (new.dndtools) non dà l'armatura naturale: un dato mancante non è uno zero
+            if nat:
+                nv.append(dict(base, regola="numero.CA.naturale",
+                               testo=f"armatura naturale {nat.group(1)}: la base {nome} non ha l'armatura naturale nei dati"))
+        elif nat and dichiarato:
             # un modello dichiarato nel tipo («Avanzato») cambia l'armatura naturale del drago
             nv.append(dict(base, regola="numero.CA.naturale",
                            testo=f"«{dichiarato}» nel tipo: l'armatura naturale di {nome} ({voce['naturale']:+d}) "

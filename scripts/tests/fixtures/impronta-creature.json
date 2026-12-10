@@ -173,7 +173,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 4721,
+    "senza_note": 4763,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -11589,7 +11589,7 @@
     [
      "array elite del Manuale del DM (creatura)",
      "variazione a seme fisso: Des +1, Sag −1",
-     "creatura: la principale sale ogni 2 GS, le due dopo ogni 4 (GS 5) — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
+     "creatura: la principale sale ogni 2 GS, le due dopo ogni 4 (GS 7) — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
      "Des 14 **letta da ca-dettaglio** — il vincolo batte l'array",
      "Cos 18 **ricavata da pf 85 su 10 DV** — il vincolo batte l'array",
      "For 24 **ricavata da BAB e lotta** — il vincolo batte l'array"
@@ -11699,7 +11699,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "trascritte",
-    "senza_note": 1221,
+    "senza_note": 1270,
     "sestine_citate": [
      [
       "pregen-pcgen/00_scaladossa-abbattor-funghi/Fight_fungi_colony-formatted.txt",
@@ -11841,7 +11841,7 @@
       "nome": "plant"
      }
     ],
-    "gs": 5.0,
+    "gs": 7.0,
     "lotta": 14,
     "mischia": "schianto +14 (1d8+7)",
     "pf": 85,
@@ -11883,7 +11883,7 @@
     [
      "array elite del Manuale del DM (creatura)",
      "variazione a seme fisso: Int +1, Des −1",
-     "creatura: la principale sale ogni 2 GS, le due dopo ogni 4 (GS 4) — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
+     "creatura: la principale sale ogni 2 GS, le due dopo ogni 4 (GS 5) — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
      "Des 12 **letta da ca-dettaglio** — il vincolo batte l'array",
      "Cos 18 **ricavata da pf 68 su 8 DV** — il vincolo batte l'array",
      "For 22 **ricavata da BAB e lotta** — il vincolo batte l'array"
@@ -11993,7 +11993,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "trascritte",
-    "senza_note": 1124,
+    "senza_note": 1245,
     "sestine_citate": [
      [
       "pregen-pcgen/00_scaladossa-abbattor-funghi/Fight_fungi_colony-formatted.txt",
@@ -12132,7 +12132,7 @@
       "nome": "plant"
      }
     ],
-    "gs": 4.0,
+    "gs": 5.0,
     "lotta": 12,
     "mischia": "schianto +12 (1d8+6)",
     "pf": 68,
@@ -12164,7 +12164,7 @@
    ],
    "genera_senza_fonte": [
     {
-     "Car": 18,
+     "Car": 19,
      "Cos": 18,
      "Des": 10,
      "For": 26,
@@ -12174,7 +12174,7 @@
     [
      "array elite del Manuale del DM (creatura)",
      "variazione a seme fisso: Int +1, For −1",
-     "creatura: la principale sale ogni 2 GS, le due dopo ogni 4 (GS 7) — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
+     "creatura: la principale sale ogni 2 GS, le due dopo ogni 4 (GS 9) — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
      "taglia (SRD, Improving Monsters): For +8, Des -2, Cos +4",
      "Des 10 **derivata dalla CA di contatto** — il vincolo batte l'array",
      "Cos 18 **ricavata da pf 119 su 14 DV** — il vincolo batte l'array",
@@ -12300,7 +12300,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "trascritte",
-    "senza_note": 1462,
+    "senza_note": 1578,
     "sestine_citate": [
      [
       "pregen-pcgen/00_scaladossa-abbattor-funghi/Fight_fungi_colony-formatted.txt",
@@ -12443,9 +12443,9 @@
       "nome": "plant"
      }
     ],
-    "gs": 7.0,
+    "gs": 9.0,
     "lotta": 22,
-    "mischia": "schianto +17 (2d6+8)",
+    "mischia": "schianto +17 (1d8+8)",
     "pf": 119,
     "provenienza": "trascritte",
     "tipo": "Large plant, 14d8+56",
@@ -45304,7 +45304,7 @@
        "Sag": 16
       },
       {
-       "Car": 18,
+       "Car": 19,
        "Cos": 18,
        "Des": 10,
        "For": 26,
@@ -45411,10 +45411,10 @@
     "entro_1_mod": 0.87,
     "file": 19,
     "insieme": "fonti",
-    "mae": 1.21,
+    "mae": 1.22,
     "mae_mod": 0.54,
     "per_caratteristica": {
-     "Car": 1.58,
+     "Car": 1.63,
      "Cos": 0.89,
      "Des": 0.32,
      "For": 1.16,

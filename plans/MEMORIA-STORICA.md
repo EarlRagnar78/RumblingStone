@@ -4576,3 +4576,20 @@ repo scritto con altre parole.
 - **Origine:** richiesta di Jfs del 10/12 («completare il più possibile») e classificazione dei 223 non verificabili.
 - **Testo:** la velocità si rifiutava di giudicare ogni scheda con più righe della CA (il blocco e la prosa che lo ripete). Ora le righe valgono una sola se danno la stessa categoria d'armatura e lo stesso scudo; con armature diverse resta un dubbio, con un testo che lo dice. L'allineamento del tipo si legge anche quando sta fra due virgole («(elf), NE, Ladro 5 / Assassino 4»), non solo in coda.
 - **Misura:** `verifica_scheda.py Bestiario --json`, 133 schede: 0 violazioni prima e dopo; non verificabili 218 → 212 (cinque velocità e un requisito d'allineamento di prestigio chiusi; una riga della velocità cambia testo, hobgoblin bladebearer: due armature diverse).
+
+### MS-0389 · 2026-12-10 · R-218: il mind flayer di dndtools chiude Zarim; il resto del gruppo E non ha dati, o ne ha che danno violazioni
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-218
+- **Temi:** creature-base dndtools mind-flayer githyanki gruppo-e residui
+- **Origine:** richiesta di Jfs del 10/12 («cerca meglio» su srd.dndtools.org, new.dndtools.org e il wiki italiano) e classificazione dei 223 non verificabili.
+- **Testo:** nuovo `sistemi/dnd35/dati/creature_base_dndtools.toml`, a una fonte sola (srd.dndtools.org, pagina dei mostri M-N), con il mind flayer: Medium aberration, 8d8, +3 naturale, 4 tentacoli 1d4, LA +7, GS 8. `tabella()` lo fonde dopo le creature dell'SRD del repo, che vincono. «illithid» è un nome del mind flayer. Zarim ha il grado di sfida giudicato (illithid 8 + Psion 4 = 12).
+- **Misura:** `verifica_scheda.py Bestiario --json`, 133 schede: 0 violazioni; non verificabili 223 → 223 su main 60a0eb32 (una riga chiusa, Zarim; una nuova, la velocità di Maewen, viene da R-223 su main). Una riga sola: il resto del gruppo E non si chiude con questi dati.
+- **Cercato e non trovato:** nelle pagine dei mostri di srd.dndtools.org (core A-Z, Libris Mortis, Sandstorm, Planar, Psionic, Epic, libri MM III-V, Monsters of Faerûn) zero occorrenze di abishai, miconidi, loxo, orog, razorfiend, tiranno della morte, ariete, Tiamat, Karruk, Krusk. new.dndtools.org: dominio negato dalla rete (403 del proxy). dungeonsanddragons.fandom.com/it: pagina Cloudflare «Just a moment», non aggirata.
+- **Nel repo:** tiranno della morte (PDF Realms Helps dal FRCS, 11d12, +11 naturale, GS 13; la scheda ha +13 e GS 14) e miconidi (documento homebrew che la scheda trascrive). Dati non aggiunti: darebbero violazioni da decidere.
+- **Githyanki e drow:** srd.dndtools ha il githyanki (1d8+2, GS 1, LA +2) e il drow come razza; non entrano perché la scheda githyanki-warrior3 darebbe una violazione vera (3d10+3d10 contro 1d8 razziale). Card a Jfs.
+- **Aperte:** card di Jfs sui gruppi A-D, tiranno della morte, githyanki e deathlock.
+- **Aggiunta del 10/12 (card di Jfs):** abishai-azzurro-mano dichiarato avanzato a 14 DV dall'abishai blu (conto: 14d8+84, BAB +14, TS +15/+13/+12, GS 11 contro 10 variante del DM). Miconidi, «GS alla regola»: guardia 4 → 5, sovrano 7 → 9, guardia d'élite 5 → 7 (+1 ogni 4 DV in più sulla base di new.dndtools); i nomi dei file restano (`GS_COL_NOME_VECCHIO`). L'operaio resta a 2 contro 1 della regola, più forte, senza modifiche. Da riallineare a mano: XP dell'incontro di ARC-02.
+- **Dopo il riallineo a #766 (R-219):** myconid-sovereign-cr7, schianto 2d6+8 contro l'1d8 della base: ora due schianti 1d8+8 (la base ne ha due), più danno in totale; 0 violazioni sulla scheda.

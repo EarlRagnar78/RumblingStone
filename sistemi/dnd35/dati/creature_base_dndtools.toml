@@ -1,0 +1,19 @@
+# sistemi/dnd35/dati/creature_base_dndtools.toml — creature base 3.5 che l'SRD del repo non ha (R-218)
+#
+# Solo nomi e numeri, da srd.dndtools.org (mind flayer) e da new.dndtools.org (le altre, con
+# plans/esperimenti/r218-dndtools-2026-12-10/estrai_creature_dndtools.py), a UNA fonte sola:
+# non verificate da una seconda. Ogni voce dice la sua pagina in `fonte`. Stesso formato di
+# creature_base.toml; tabella() le fonde dopo, e una voce dell'SRD del repo vince su questa.
+# mind flayer: monstersMtoN.html (ancora «mindflayer»). Le voci di new.dndtools non hanno `naturale`: la pagina non lo dà,
+# e il verificatore lo tratta come dato mancante (non verificabile), mai come zero. Il githyanki (monstersG.html: 1d8+2,
+# GS 1, LA +2) non entra: è umanoide con 1 DV, e l'SRD (Humanoid Type) lo fa sostituire dal primo livello di classe.
+
+[creature_base_dndtools]
+"mind flayer" = { taglia = "Medium", tipo = "aberration", dv = 8, dado = 8, naturale = 3, car = { for = 12, des = 14, cos = 12, int = 19, sag = 17, car = 17 }, attacchi = { tentacle = { dado = "1d4", n = 4 } }, vel = 30, mdl = 7, avanza = "classe", gs = 8, fonte = "srd.dndtools.org monstersMtoN.html" }
+"abishai, blue" = { taglia = "Medium", tipo = "outsider", sottotipi = ["evil", "extraplanar", "lawful"], dv = 7, dado = 8, car = { for = 16, des = 16, cos = 16, int = 11, sag = 13, car = 15 }, mdl = 6, gs = 7, fonte = "new.dndtools.org/monsters/abishai-blue" }
+"myconid sovereign" = { taglia = "Large", tipo = "plant", dv = 6, dado = 8, car = { for = 18, des = 12, cos = 17, int = 12, sag = 17, car = 17 }, attacchi = { slam = { dado = "1d8", n = 2 } }, mdl = 6, gs = 7, fonte = "new.dndtools.org/monsters/myconid-sovereign" }
+"myconid guard" = { taglia = "Medium", tipo = "plant", dv = 4, dado = 8, car = { for = 14, des = 12, cos = 15, int = 11, sag = 15, car = 14 }, mdl = 4, gs = 4, fonte = "new.dndtools.org/monsters/myconid-guard" }
+"myconid circle leader" = { taglia = "Large", tipo = "plant", dv = 5, dado = 8, car = { for = 16, des = 12, cos = 17, int = 11, sag = 16, car = 15 }, attacchi = { slam = { dado = "1d8", n = 2 } }, mdl = 5, gs = 6, fonte = "new.dndtools.org/monsters/myconid-circle-leader" }
+"myconid average worker" = { taglia = "Small", tipo = "plant", dv = 2, dado = 8, car = { for = 11, des = 14, cos = 12, int = 10, sag = 13, car = 13 }, mdl = 2, gs = 1, fonte = "new.dndtools.org/monsters/myconid-average-worker" }
+"myconid elder worker" = { taglia = "Medium", tipo = "plant", dv = 3, dado = 8, car = { for = 12, des = 13, cos = 13, int = 10, sag = 15, car = 14 }, mdl = 3, gs = 2, fonte = "new.dndtools.org/monsters/myconid-elder-worker" }
+"loxo" = { taglia = "Large", tipo = "monstrous humanoid", dv = 5, dado = 8, car = { for = 19, des = 12, cos = 13, int = 10, sag = 11, car = 8 }, mdl = 2, gs = 2, fonte = "new.dndtools.org/monsters/loxo" }

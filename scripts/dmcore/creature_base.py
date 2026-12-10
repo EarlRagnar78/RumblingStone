@@ -46,7 +46,9 @@ _ATTACCHI = (
 def tabella(sistema: str = "dnd35") -> dict:
     """Le creature base del `sistema` (capacità `creature.base`); vuota se il sistema non l'ha."""
     try:
-        return S.dati(sistema, "creature.base").get("creature_base", {})
+        dati = S.dati(sistema, "creature.base")
+        # le creature di dndtools (una fonte sola) dopo quelle dell'SRD del repo, che vincono
+        return {**dati.get("creature_base_dndtools", {}), **dati.get("creature_base", {})}
     except S.ErroreSistemi:
         return {}
 

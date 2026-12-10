@@ -1,9 +1,9 @@
 # Myconid Elite Guard (guardia scelta) [TRANSCRIBED — homebrew 3.5, L1 2026-07-08]
-**Faction**: aberration | **Role**: melee-heavy | **Environment**: underdark | **CR**: 5 | **Source**: encounter homebrew 3.5 `Bestiario/pregen-pcgen/00_scaladossa-abbattor-funghi/Fight_fungi_colony-formatted.txt` | **Status**: transcribed
+**Faction**: aberration | **Role**: melee-heavy | **Environment**: underdark | **CR**: 7 | **Source**: SRD Myconid Circle Leader (avanzamento a 10 DV), encounter homebrew 3.5 `Bestiario/pregen-pcgen/00_scaladossa-abbattor-funghi/Fight_fungi_colony-formatted.txt` | **Status**: transcribed
 
 
 ```statblocco
-gs: 5
+gs: 7
 tipo: Medium plant, 10d8+40
 taglia: Media
 spazio: 1,5 m

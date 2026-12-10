@@ -46,7 +46,8 @@ CR_NEL_NOME = re.compile(r"-cr(\d{1,2})\.md$", re.I)
 FRAZIONI = {"05": "1/2", "025": "1/4"}
 #: Schede il cui grado di sfida è cambiato per decisione del DM col nome del file rimasto com'era
 #: (card del 2026-11-13: il goblin combattente di 1° è GS 1/3 come nell'SRD, «il nome del file resta»).
-GS_COL_NOME_VECCHIO = {"goblin-warrior1-cr05.md": "1/3"}
+GS_COL_NOME_VECCHIO = {"goblin-warrior1-cr05.md": "1/3",
+                       "myconid-guard-cr4.md": "5", "myconid-sovereign-cr7.md": "9", "myconid-elite-guard-cr5.md": "7"}
 
 
 def gs_numerico(v: str) -> float | None:

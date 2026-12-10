@@ -91,7 +91,8 @@ def banda(cr: float):
 #: Schede il cui grado di sfida è cambiato per decisione del DM col nome del file rimasto com'era
 #: (card del 2026-11-13: goblin combattente di 1° a GS 1/3, «il nome del file resta»). La stessa
 #: eccezione sta in `extract_statblocks.GS_COL_NOME_VECCHIO`.
-GS_COL_NOME_VECCHIO = {"goblin-warrior1-cr05.md": 1 / 3}
+GS_COL_NOME_VECCHIO = {"goblin-warrior1-cr05.md": 1 / 3,
+                       "myconid-guard-cr4.md": 5, "myconid-sovereign-cr7.md": 9, "myconid-elite-guard-cr5.md": 7}
 
 
 def filename_cr(name: str):

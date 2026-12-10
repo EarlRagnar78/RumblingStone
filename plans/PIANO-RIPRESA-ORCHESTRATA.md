@@ -826,6 +826,7 @@ Mermaid fra quelli di `docs/`, `plans/` e README (1 nel README), 31 file in `doc
     - [x] ogni verificatore è in CI, nel registro o con una ragione · `python3 scripts/tools_manifest.py --ci`
     - [x] il manifest ha le sue prove · `python3 -m pytest -q scripts/tests/test_tools_manifest.py`
     - [x] il passo dei verificatori è nel job · `grep -q 'Verificatori con --check lanciati davvero (R-185)' .github/workflows/ci.yml`
+    - [x] il passo non dipende dal ramo: `state_apply.py --check` salta la guardia di ADR-0007, che su `main` lo faceva uscire 1 · `grep -q 'state_apply.py --check --no-guard' .github/workflows/ci.yml`
 
 - [ ] **R-187** Il cancello del push ritrova la storia della sessione dal registro quando la trascrizione non c'è
   - Padre: A · Resp: `sviluppatore`, `verificatore` poi `autore-documenti` · Dip: R-007 · Dal: 2026-12-09 · Fonte: thread regole v1.2.0 via coordinatore 9/12 16:39 (difetto bloccante dell'hook, ADR-0146); blocca la #728 · Budget: 5 · Milestone: v1.5.0

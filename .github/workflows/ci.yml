@@ -1018,7 +1018,7 @@ jobs:
           python scripts/misura_box_telecomando.py --check > /dev/null
           python scripts/provenienza_immagini.py --check
           python scripts/regole_claude.py --check
-          python scripts/state_apply.py --check > /dev/null
+          python scripts/state_apply.py --check --no-guard > /dev/null
           python scripts/voto_scrittura.py --check
           python scripts/raccogli_casi_agenti.py --check
           python scripts/fase1.py --check scripts/tools_manifest.py > /dev/null

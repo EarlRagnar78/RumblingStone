@@ -93,3 +93,47 @@ class TestPercorsiVeri(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestConfidenza(unittest.TestCase):
+    def test_messaggio_breve_con_segnale_e_alta(self) -> None:
+        self.assertEqual(ca.confidenza("correggi lo script del test"), "alta")
+
+    def test_messaggio_lungo_senza_diff_e_media(self) -> None:
+        self.assertEqual(ca.confidenza("correggi lo script " + "parola " * 70), "media")
+
+    def test_percorso_del_diff_alza_il_messaggio_lungo(self) -> None:
+        self.assertEqual(ca.confidenza("correggi lo script " + "parola " * 70,
+                                       ["scripts/x.py"]), "alta")
+
+    def test_silenzio_in_un_messaggio_non_breve_e_bassa(self) -> None:
+        self.assertEqual(ca.confidenza("parola " * 25), "bassa")
+        self.assertEqual(ca.confidenza("ok grazie"), "alta")
+
+    def test_solo_segnale_debole_e_bassa(self) -> None:
+        self.assertEqual(ca.confidenza("aggiorna la memoria"), "bassa")
+
+
+class TestMisuraDettaglio(unittest.TestCase):
+    def test_richiamo_e_precisione_separati(self) -> None:
+        casi = [{"testo": "correggi lo script", "catena_attesa": ["sviluppatore", "regolista", "autore-documenti"]},
+                {"testo": "correggi lo script", "catena_attesa": ["sviluppatore"]}]
+        d = ca.misura_dettaglio(casi)
+        self.assertEqual(d["con_omissioni"], 1)
+        self.assertEqual(d["con_eccessi"], 1)
+        self.assertAlmostEqual(d["richiamo"], (2 / 3 + 1.0) / 2)
+        self.assertAlmostEqual(d["precisione"], (1.0 + 0.5) / 2)
+
+    def test_senza_attesa_non_conta(self) -> None:
+        self.assertEqual(ca.misura_dettaglio([{"testo": "x"}])["casi"], 0)
+
+
+class TestContestoConConfidenza(unittest.TestCase):
+    def test_confidenza_non_alta_si_dice(self) -> None:
+        t = "aggiorna la memoria del progetto"
+        c = ia.contesto(["autore-documenti"], t)
+        self.assertIn("confidenza bassa", c)
+
+    def test_confidenza_alta_non_aggiunge_righe(self) -> None:
+        c = ia.contesto(["sviluppatore"], "correggi lo script del test")
+        self.assertNotIn("confidenza", c)

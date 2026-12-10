@@ -21,3 +21,7 @@
 - Il set d'oro non cambia: 4 su 22 giusti sul test prima e dopo, macro-F1 358/2145.
 - Le regole sono parole e prefissi: producono falsi positivi («test», «piano») e il lotto non li ha misurati su messaggi veri.
 - `CATENE` resta com'è; renderla derivata richiede la misura sui casi misti.
+
+## Aggiornamento del 9/12 (R-186): la confidenza
+
+La misura separata dice che sul set d'oro gli errori della catena composta sono omissioni più che eccessi: richiamo medio 0,72, precisione media 0,90, tre casi su sei con agenti mancanti e uno con agenti in più. Il compositore resta un suggerimento (D5), ma dichiara quanto è sicuro: `confidenza()` dà alta, media o bassa con regole fisse (messaggio oltre 60 parole senza prova dal diff, silenzio in un messaggio da 20 parole in su, segnale solo debole come `memoria` o `documento`). Il contesto dell'hook lo scrive quando non è alta e chiede di controllare se manca lavoro. Sui sei casi le quattro catene sbagliate escono tutte non alte e una esatta esce bassa (falso allarme): con sei casi è un indizio, non una prova. Un classificatore appreso o un modello su menu chiuso aspettano circa cento casi veri e una card a Jfs.

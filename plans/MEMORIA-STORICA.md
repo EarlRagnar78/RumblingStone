@@ -4414,3 +4414,14 @@ repo scritto con altre parole.
 - **Testo:** `scripts/misura_documentazione.py` richiama `validate_docs` (link, «N ADR», numeri del README), `documentazione_allineata` (debito di struttura) e `misura_craft.gulpease`, e aggiunge pagine di `docs/` non nominate dagli indici, età dall'ultimo commit, diagrammi Mermaid per cartella, righe e badge del README e rimandi a roadmap e milestone. `--check` esce 1 su link rotti, README sopra il tetto di `plans/misura-documentazione.json` (329 righe, cricchetto), rimandi mancanti, «N ADR» sbagliato, debito sopra il tetto. Voce nel manifest, riga in `docs/INDEX.md`, norma nel registro (G3).
 - **Verifica:** 12 test passano; sul repo, 329 righe di README, 12 badge, diagrammi Mermaid docs 35 e README 2, 34 pagine di `docs/` tutte nominate, età mediana 25 giorni e massima 138 (2 pagine oltre 90), Gulpease mediana 73,0 su 30 pagine, debito 106 su tetto 106; `--check` esce 0.
 - **Questioni aperte:** le pagine non nominate, l'età e Gulpease si riportano e non bloccano, perché nessuna soglia è misurata; l'età in un clone superficiale è sbagliata; il nome di una pagina citato con altro nome non si vede; R-082 deve abbassare il tetto dopo il taglio del README.
+### MS-0376 · 2026-12-09 · R-186: il compositore della catena dichiara la confidenza
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0175
+- **Nodo:** R-186
+- **Temi:** agenti catene instradamento confidenza richiamo precisione catena_agenti
+- **Origine:** Jfs, 9/12: tecniche per diminuire l'incertezza e far scegliere meglio al compositore invece di suggerire.
+- **Testo:** la misura separata mostra che gli errori sono omissioni (richiamo 0,72, precisione 0,90; agenti mancanti in 3 casi su 6, agenti in più in 1), quindi la prima leva è far dichiarare l'incertezza dove l'omissione è probabile. `confidenza()` usa regole fisse e il contesto dell'hook la scrive quando non è alta. Il classificatore appreso, i segnali dai percorsi per ogni strato e il modello su menu chiuso restano fuori: servono circa cento casi veri.
+- **Verifica:** `catena_agenti.py --misura`: 2 esatte su 6, Jaccard 0,62 (invariati), esatte per confidenza alta 1/1, media 0/2, bassa 1/3; set d'oro 4 su 22 e macro-F1 358/2145 invariati; test della catena e dell'instradamento passano.
+- **Questioni aperte:** sei casi non dimostrano nulla; il falso allarme (catena esatta con confidenza bassa) è il messaggio del coordinatore senza lavoro. Lotti 3 e 4 sono nodi a parte; il modello su menu chiuso chiede card a Jfs dopo la misura.

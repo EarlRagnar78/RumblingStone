@@ -282,8 +282,14 @@ def contesto(agenti: "list[str]", testo: str = "") -> str:
     for a in agenti:
         righe.append(f"- catena: {' → '.join(CATENE[a])}")
     composta = ca.componi(ca.segnali(testo)) if testo else []
-    if len(composta) > 2:  # richiesta mista: la catena a strati (ADR-0175), suggerimento
+    conf = ca.confidenza(testo) if testo else "alta"
+    if len(composta) > 2 or (composta and conf != "alta"):
+        # richiesta mista: la catena a strati (ADR-0175), suggerimento; con confidenza non
+        # alta lo dice, perché gli errori misurati sono omissioni (R-186): chiedi se manca lavoro.
         righe.append(f"- richiesta mista, catena composta: {' → '.join(composta)}")
+        if conf != "alta":
+            righe.append(f"- confidenza {conf}: la catena composta può essere corta; "
+                         "controlla se il messaggio chiede altro lavoro e, nel dubbio, chiedi.")
     righe.append("Ogni resoconto chiude con «Documentazione da aggiornare:»; passala ad "
                  "`autore-documenti` insieme al diff. Se il riconoscimento sbaglia, "
                  "ignoralo e scrivi nel resoconto perché.")

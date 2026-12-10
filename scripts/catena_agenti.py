@@ -87,6 +87,66 @@ def componi(sig: "list[str]") -> "list[str]":
     return out + [ULTIMO]
 
 
+# Sopra questa lunghezza (in parole) un messaggio può nascondere lavoro che le parole non nominano.
+PAROLE_LUNGO = 60
+# Senza segnali, da questa lunghezza in su il silenzio è sospetto (può non essere «nessun lavoro»).
+PAROLE_SILENZIO = 20
+# Segnali che da soli non dicono quale lavoro sia: tengono la confidenza bassa.
+SEGNALI_DEBOLI = {"memoria", "documento"}
+
+
+def confidenza(prompt: str, percorsi: "list[str] | tuple[str, ...]" = ()) -> str:
+    """``alta``, ``media`` o ``bassa``: quanto ci si può fidare che la catena composta sia intera.
+
+    La misura sul set d'oro (R-186) dice che gli errori sono quasi tutti omissioni: la catena
+    composta è corta, non sbagliata. Quindi la confidenza scende dove l'omissione è probabile:
+    messaggio lungo (poche parole nominano tutto il lavoro), nessun segnale in un messaggio non
+    breve, segnale solo debole. Un percorso del diff che combacia è una prova dura e la alza.
+    Regole fisse, non tarate sui casi: sono la prima ipotesi, e la misura le giudica."""
+    sig = segnali(prompt, percorsi)
+    parole = len((prompt or "").split())
+    if not sig:
+        return "bassa" if parole >= PAROLE_SILENZIO else "alta"
+    if set(sig) <= SEGNALI_DEBOLI:
+        return "bassa"
+    sul_diff = bool(percorsi) and set(segnali("", percorsi)) >= set(sig)
+    if parole > PAROLE_LUNGO and not sul_diff:
+        return "media"
+    return "alta"
+
+
+def misura_dettaglio(casi: "list[dict]") -> dict:
+    """Sui casi con ``catena_attesa``: richiamo (agenti attesi che la catena ha) e precisione
+    (agenti composti che erano attesi), medie per caso; i casi con catena e attesa entrambe
+    vuote contano 1 su entrambi. Più la confidenza di ogni caso e se la catena era esatta."""
+    righe = []
+    for c in casi:
+        att = c.get("catena_attesa")
+        if att is None:
+            continue
+        got = componi(segnali(c["testo"]))
+        a, g = set(att), set(got)
+        righe.append({
+            "mancano": [x for x in att if x not in g],
+            "in_piu": [x for x in got if x not in a],
+            "richiamo": len(a & g) / len(a) if a else 1.0,
+            "precisione": len(a & g) / len(g) if g else 1.0,
+            "esatta": att == got,
+            "confidenza": confidenza(c["testo"]),
+        })
+    n = len(righe)
+    por = {k: [r for r in righe if r["confidenza"] == k] for k in ("alta", "media", "bassa")}
+    return {
+        "casi": n,
+        "richiamo": sum(r["richiamo"] for r in righe) / n if n else 0.0,
+        "precisione": sum(r["precisione"] for r in righe) / n if n else 0.0,
+        "con_omissioni": sum(bool(r["mancano"]) for r in righe),
+        "con_eccessi": sum(bool(r["in_piu"]) for r in righe),
+        "per_confidenza": {k: (sum(r["esatta"] for r in v), len(v)) for k, v in por.items()},
+        "righe": righe,
+    }
+
+
 def misura(casi: "list[dict]") -> "tuple[int, int, float]":
     """Sui casi con ``catena_attesa``: (esatte, totali, Jaccard medio fra attesa e composta).
     La catena attesa è il bersaglio, non una regola: la misura dice quanto ci si avvicina."""
@@ -116,9 +176,16 @@ def main(argv: "list[str] | None" = None) -> int:
         oro = Path(__file__).resolve().parents[1] / "plans" / "instradamento" / "agenti-oro.json"
         e, t, j = misura(json.loads(oro.read_text(encoding="utf-8"))["casi"])
         print(f"catena_attesa: {e}/{t} esatte, Jaccard medio {j:.2f}")
+        d = misura_dettaglio(json.loads(oro.read_text(encoding="utf-8"))["casi"])
+        print(f"richiamo medio {d['richiamo']:.2f}, precisione media {d['precisione']:.2f}; "
+              f"casi con agenti mancanti {d['con_omissioni']}/{d['casi']}, "
+              f"con agenti in più {d['con_eccessi']}/{d['casi']}")
+        print("esatte per confidenza: " + ", ".join(
+            f"{k} {v[0]}/{v[1]}" for k, v in d["per_confidenza"].items()))
         return 0
     catena = componi(segnali(a.prova, a.percorso))
     print(" → ".join(catena) if catena else "nessuna catena: il messaggio non chiede lavoro")
+    print(f"confidenza: {confidenza(a.prova, a.percorso)}")
     return 0
 
 

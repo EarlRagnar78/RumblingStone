@@ -1541,3 +1541,11 @@ Nella variante non c'è nessuna ibrida: ogni elemento sta nel sistema della sua 
 **Decisione.** `_oggetti_pf1e`, in `scripts/verifica_scheda.py`, porta il PF1e nella forma dei dati del 3.5, e la ricchezza si giudica con lo stesso conto. Il tetto è la Tabella 14-9 del PRD: colonna «PNG base» se tutte le classi della scheda sono da PNG, «eroico» altrimenti. I prezzi vengono da `prezzi.toml`. Test in `scripts/tests/test_ricchezza_pf1e.py`; i moduli PF1e e il Bestiario non cambiano.
 
 **Conseguenze.** Le righe del lotto 8 e dell'addendum R-177 che dicono il contrario valgono fino a questa data. Restano fuori dal conto, che somma come minimo, scudi, materiali, pergamene e archi compositi, e hanno modificatore di livello 0 solo le sette razze del Core. Le 198 armi dei manuali restano non lette: il danno non cambia rispetto all'addendum R-215.
+
+### Addendum 2026-12-10: le armi dei manuali PF1e si giudicano (nodo R-217)
+
+**Contesto.** L'addendum R-177 lasciava fuori le 198 armi di `armi_manuali.toml`, e quello di R-215 le ripeteva fra i residui: un'arma che la tabella non aveva restava non verificabile.
+
+**Decisione.** `creature.armi` del pf1e legge anche `sistemi/pf1e/dati/armi_manuali.toml`, e `_armi_dei_manuali` in `scripts/dmcore/danno.py` ne porta le voci nella forma della tabella del Core. Il nome è quello inglese del PRD. Sui nomi uguali vince il Core. L'estrattore scrive anche `impugnatura`, ricavata dalla sezione della tabella del PRD (181 armi su 198). Il dado «Special» di 4 armi e il bonus di Forza delle armi a distanza non si giudicano.
+
+**Conseguenze.** Dado e critico delle armi dei libri si verificano nei moduli PF1e. Una scheda in italiano che usa un nome senza equivalente inglese nel lessico resta «arma che la tabella non ha». Le righe di R-177 e R-215 che dicono il contrario valgono fino a questa data.

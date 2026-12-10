@@ -382,6 +382,14 @@ Le milestone GitHub sono cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.
     - [x] la ricchezza PF1e si giudica con la Tabella 14-9 e i prezzi del PRD, e il 3.5 non cambia · `python3 -m pytest -q scripts/tests/test_ricchezza_pf1e.py`
   - Residui dichiarati (10/12): scudi, materiali (adamantio, mithral), pergamene e archi compositi non entrano nel conto PF1e; il modificatore di livello vale 0 solo per le sette razze del Core, le altre restano non verificabili; i moduli PF1e del repo hanno più schede per file e la ricchezza non le giudica (come nel 3.5); le 198 armi dei manuali sono il nodo seguente.
 
+- [ ] **R-217** `verifica_scheda` legge le 198 armi dei manuali PF1e
+  - Padre: D · Resp: thread di rilascio con `regolista` e `integratore-dm` · Dip: R-215 · Dal: 2026-12-10 · Fonte: ADR-0126; PRD PF1e (tabelle di armi di apg, uc, ue, arg, tech) · Milestone: v1.2.0
+  - Chiusura: dado, critico e impugnatura delle armi di `armi_manuali.toml` stanno nella tabella del danno PF1e, col nome inglese del PRD; il Core vince su un nome uguale; un dado «Special» e la Forza nel danno delle armi a distanza dei libri non si giudicano e restano dichiarati non verificabili.
+  - Misura: `python3 -m pytest -q scripts/tests/test_danno_pf1e.py`; i due moduli PF1e danno lo stesso risultato di prima (0 violazioni).
+  - Criteri:
+    - [x] le armi dei manuali PF1e si giudicano per dado e critico, e il 3.5 non cambia · `python3 -m pytest -q scripts/tests/test_danno_pf1e.py`
+  - Residui dichiarati (10/12): nessun nome italiano per le armi dei libri (il lessico PF1e non ha le armi: una scheda in italiano con «katana» o «kusarigama» fuori da questi nomi resta «arma che la tabella non ha»); 4 armi con dado «Special» (id rifle, mindrender, nuclear resonator, stun baton); la Forza nel danno di un'arma a distanza dei libri; 17 armi senza sezione nella tabella del PRD, quindi senza impugnatura.
+
 - [ ] **R-178** Regole complete, lotto 12: MCP, documentazione e chiusura del programma
   - Padre: D · Resp: thread di rilascio con `integratore-dm` e `autore-documenti` · Dip: R-177 · Dal: 2026-12-05 · Fonte: ADR-0126 · Milestone: v1.2.0
   - Chiusura: gli strumenti MCP espongono `motore` e la verifica completa; le guide dicono lo stato vero; l'ADR-0126 passa a «attuata» con l'elenco dei residui promessi (prezzi, mostri dei manuali, dadi degli attacchi naturali, razza e ira, derivati e copie in prosa) chiusi o dichiarati.

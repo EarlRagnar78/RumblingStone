@@ -57,6 +57,24 @@ class Attacco:
     seconda: bool = False  # viene dopo «e» nella stessa riga: con due armi è la mano secondaria
 
 
+def _armi_dei_manuali(d: dict) -> "list[dict]":
+    """Le armi di `armi_manuali` (PF1e, R-177) nella forma della tabella del Core.
+
+    Hanno il nome inglese del PRD e nessun nome italiano. Un'arma con il dado «Special» non si giudica
+    (`speciale`: il dado non c'è). L'impugnatura viene dalla sezione della tabella del PRD; a distanza o
+    ignota vale «ignota», e il bonus di Forza non si giudica (nessuna regola scritta qui)."""
+    out = []
+    for a in d.get("armi_manuali", []):
+        if a.get("speciale"):
+            continue
+        imp = a.get("impugnatura")
+        out.append({"nome": a["nome"].title(), "nomi": [a["nome"].lower()], "dado": a["dado"],
+                    "minaccia": a["minaccia"], "moltiplicatore": a["moltiplicatore"],
+                    "impugnatura": imp if imp in ("leggera", "una mano", "due mani") else "ignota",
+                    "manuale": True})
+    return out
+
+
 @functools.lru_cache(maxsize=None)
 def tabella(sistema: str = "dnd35") -> dict:
     d = S.dati(sistema, "creature.armi")
@@ -64,6 +82,10 @@ def tabella(sistema: str = "dnd35") -> dict:
     for a in d["armi"]:
         for n in a["nomi"]:
             nomi[n.lower()] = a
+    for a in _armi_dei_manuali(d):
+        # il Core vince: un'arma dei libri col nome di una del Core ha gli stessi numeri
+        for n in a["nomi"]:
+            nomi.setdefault(n.lower(), a)
     schema = re.compile(r"(?<!\w)(" + "|".join(sorted((re.escape(n) for n in nomi), key=len, reverse=True))
                         + r")(?!\w)", re.I)
     taglie = re.compile(r"(?<!\w)(" + "|".join(sorted(map(re.escape, d["taglie"]), key=len, reverse=True))
@@ -213,6 +235,9 @@ def giudica(riga: str, mod_for: "int | None", tipo: str = "", talenti: str = "",
                            "atteso": forma(doppia if minacce == {doppia} else base, arma["moltiplicatore"]),
                            "nota": f"«{chi}»: {arma['nome']}"})
         # bonus
+        if arma.get("impugnatura") == "ignota":
+            nv.append({"campo": "danno", "nota": f"«{chi}»: arma dei manuali PF1e, la Forza nel danno non si giudica"})
+            continue
         if mod_for is None:
             nv.append({"campo": "danno", "nota": f"«{chi}»: Forza non leggibile, il bonus non si giudica"})
             continue

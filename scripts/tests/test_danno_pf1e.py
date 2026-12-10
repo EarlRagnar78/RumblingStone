@@ -38,5 +38,34 @@ class TestDannoPF1e(unittest.TestCase):
         self.assertEqual([s["campo"] for s in scarti], ["danno.bonus"])
 
 
+class TestArmiDeiManuali(unittest.TestCase):
+    """R-217: le armi di `armi_manuali.toml` col nome inglese del PRD: dado e critico si giudicano."""
+
+    def giudica(self, riga, mod_for=3):
+        return D.giudica(riga, mod_for, "Umano guerriero 10", "", False, "", "pf1e")
+
+    def test_katana_giusta_e_sbagliata(self):
+        # PRD, Ultimate Combat: katana 1d8 (Media), 18-20/x2, a una mano: For +3 più +1
+        self.assertEqual(self.giudica("Katana +1 +10/+5 (1d8+4/18-20)"), ([], []))
+        self.assertEqual([s["campo"] for s in self.giudica("Katana +1 +10/+5 (1d10+4/19-20)")[0]],
+                         ["danno.dado", "danno.critico"])
+
+    def test_il_dado_special_non_si_giudica(self):
+        scarti, nv = self.giudica("Stun baton +10 (1d6+3)")
+        self.assertEqual(scarti, [])
+        self.assertIn("arma che la tabella non ha", nv[0]["nota"])
+
+    def test_un_arma_a_distanza_non_giudica_la_forza(self):
+        # pistola (Early Firearms): dado 1d8, critico x4; la Forza nel danno non si giudica
+        scarti, nv = self.giudica("Pistol +5 (1d8+9/x4)")
+        self.assertEqual(scarti, [])
+        self.assertIn("la Forza nel danno non si giudica", nv[0]["nota"])
+        self.assertEqual([s["campo"] for s in self.giudica("Pistol +5 (1d6/x2)")[0]], ["danno.dado", "danno.critico"])
+
+    def test_il_core_vince(self):
+        # «light hammer» sta nei libri e nel Core: stesso dado, stesso critico
+        self.assertEqual(self.giudica("Light hammer +5 (1d4+3)")[0], [])
+
+
 if __name__ == "__main__":
     unittest.main()

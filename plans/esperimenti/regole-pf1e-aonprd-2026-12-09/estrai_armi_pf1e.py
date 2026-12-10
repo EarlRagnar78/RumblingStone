@@ -37,6 +37,19 @@ def critico(testo: str) -> "tuple[int, int] | None":
     return (int(m.group(1) or 20), int(m.group(2))) if m else None
 
 
+def impugnatura(sezione: str) -> "str | None":
+    """«Light Melee Weapons» → leggera, «One-Handed …» → una mano, «Two-Handed …» → due mani, a distanza → distanza."""
+    t = sezione.lower()
+    if re.search(r"ranged|firearm|thrown|projectile|ammunition", t) and "melee" not in t and "two-handed" not in t.split("firearm")[0]:
+        return "distanza"
+    if "firearm" in t:
+        return "distanza"
+    for chiave, valore in (("light", "leggera"), ("one-handed", "una mano"), ("two-handed", "due mani")):
+        if chiave in t:
+            return valore
+    return None
+
+
 def nome_arma(testo: str) -> str:
     return P._chiave(re.sub(r"\s*\(\d+\)$", "", html.unescape(testo).replace("\xa0", " ")))
 
@@ -52,7 +65,11 @@ def armi_del_libro(db: sqlite3.Connection) -> "list[dict]":
         ix = {n: testa.index(n) for n in ("Dmg (S)", "Dmg (M)", "Critical", "Range") if n in testa}
         prezzo_ix = next((i for i, n in enumerate(testa) if n in ("Cost", "Price")), None)
         tipo_ix = next((i for i, n in enumerate(testa) if n.startswith("Type")), None)
+        sezione = ""
         for r in righe:
+            if len(r) == 1:
+                sezione = r[0]                      # «Light Melee Weapons», «Ranged Weapons», «One-Handed Firearms»
+                continue
             if len(r) != len(testa) or r == testa or "Critical" not in ix:
                 continue
             c = critico(r[ix["Critical"]])
@@ -73,6 +90,9 @@ def armi_del_libro(db: sqlite3.Connection) -> "list[dict]":
                     v["gittata"] = int(m.group(1))
             if tipo_ix is not None:
                 v["danno"] = r[tipo_ix]
+            imp = impugnatura(sezione)
+            if imp:
+                v["impugnatura"] = imp
             out.append(v)
     return out
 
@@ -116,6 +136,8 @@ def testo(cartella: Path) -> str:
         for campo in ("mo", "gittata"):
             if campo in v:
                 out.append(f"{campo} = {v[campo]}")
+        if "impugnatura" in v:
+            out.append(f'impugnatura = "{v["impugnatura"]}"')
         if "danno" in v:
             out.append(f'danno = "{v["danno"]}"')
         if v.get("speciale"):

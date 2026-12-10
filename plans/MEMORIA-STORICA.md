@@ -4389,3 +4389,16 @@ repo scritto con altre parole.
 - **Decisioni:** (1) la somma è un minimo: scudi, materiali, pergamene e archi compositi non entrano nel conto PF1e, perché il PRD non li prezza in una tabella sola; meglio un falso verde che un falso rosso. (2) Il modificatore di livello vale 0 solo per le sette razze del Core; le altre restano non verificabili. (3) Nel dubbio sulla colonna vale la più alta.
 - **Verifica:** 5 test nuovi (`test_ricchezza_pf1e.py`) e quelli del 3.5 verdi; Giardino e Drappo PF1e 0 violazioni e gli stessi non verificabili di prima; nessuna scheda PF1e del repo ha una statistica sola, quindi il Bestiario e i moduli non cambiano.
 - **Questioni aperte:** prezzi di scudi, mithral, adamantio e pergamene PF1e; RI/RD, velocità, linguaggi e modificatori di livello delle altre razze PF1e; le 198 armi dei manuali (nodo seguente).
+
+### MS-0374 · 2026-12-09 · R-082: audit del README contro gli standard e regola delle fonti lette
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0179, ADR-0123
+- **Nodo:** R-082
+- **Temi:** readme documentazione standard diataxis community-health fonti
+- **Origine:** Jfs, 2026-12-09 15:10 UTC: il README segue lo standard dei progetti grandi o va riorganizzato, e ogni decisione su uno standard ha nella documentazione le fonti verificate. Il coordinatore aveva dato R-085; il nodo giusto è R-082.
+- **Testo:** nuovo `docs/audit/AUDIT-README-STANDARD.md` (fonti lette con indirizzo e data, misure, proposta in tre passi) e ADR-0179 (indirizzo, data di lettura e riga ricavata in ogni scelta su uno standard). README: «170 ADR» al posto di 169, per il cancello `readme-adr`. Nessun taglio di testo. Poi, per scelta di Jfs su card (2026-12-09), `CONTRIBUTING.md` con la sezione «Contribuire» spostata dal README (329 → 313 righe) e `SECURITY.md` breve; il «Report a vulnerability» di GitHub non è verificato come attivo. Badge del README da 12 a 4 (CI, Release, Ultimo rilascio, licenza del testo): Jfs, 2026-12-09, tieni quelli che si aggiornano da soli.
+- **Verifica:** README 329 righe, 17.923 byte, 12 badge; Kubernetes 100 righe e 1 badge, Rust 79 e 0, Home Assistant 33 e 2, FastAPI 534 e 6. Nel repo mancano CONTRIBUTING, SECURITY, SUPPORT, CODE_OF_CONDUCT, CITATION.cff e i modelli di issue. 78 link relativi, 0 rotti. `validate_prosa --documenti` sui due file e `validate_docs` verdi.
+- **Decisioni:** due card a Jfs (file di comunità; taglio del README a circa 150 righe), Jfs ha scelto «solo questi due» file e il taglio in due passi. R-082 non si chiude: dipende da R-081 (`misura_documentazione.py` assente).
+- **Questioni aperte:** la sonda dei file di comunità non vede i predefiniti d'organizzazione; non letta la lista «community standards» di GitHub; ADR-0123 cita Canonical, Cloudflare e NumPy senza data di lettura.

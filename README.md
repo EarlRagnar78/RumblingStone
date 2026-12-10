@@ -11,16 +11,7 @@ Faerûn, 1372 DR), per un tavolo adulto di PG al 13° livello.
 [![CI](https://github.com/gsamuele78/RumblingStone/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/gsamuele78/RumblingStone/actions/workflows/ci.yml)
 [![Release](https://github.com/gsamuele78/RumblingStone/actions/workflows/release.yml/badge.svg)](https://github.com/gsamuele78/RumblingStone/actions/workflows/release.yml)
 [![Ultimo rilascio](https://img.shields.io/github/v/release/gsamuele78/RumblingStone?label=rilascio&sort=semver)](https://github.com/gsamuele78/RumblingStone/releases)
-[![Keep a Changelog](https://img.shields.io/badge/changelog-Keep%20a%20Changelog-E05735)](CHANGELOG.md)
-[![SemVer](https://img.shields.io/badge/versioni-SemVer%202.0-blue)](https://semver.org/lang/it/)
-
-[![Python 3.13](https://img.shields.io/badge/python-3.13-3776AB?logo=python&logoColor=white)](plans/adr/ADR-0099-la-piattaforma-ha-tre-canali-come-debian.md)
 [![Testo: CC BY-NC-SA 4.0](https://img.shields.io/badge/testo-CC%20BY--NC--SA%204.0-lightgrey)](LICENSE)
-[![Strumenti: MIT](https://img.shields.io/badge/strumenti-MIT-yellow)](LICENSES.md)
-[![OGL 1.0a](https://img.shields.io/badge/regole-OGL%201.0a-8B0000)](OGL.txt)
-[![D&D 3.5](https://img.shields.io/badge/sistema-D%26D%203.5-red)](skills/dnd-35-srd/SKILL.md)
-[![Dependabot](https://img.shields.io/badge/Dependabot-attivo-025E8C?logo=dependabot)](.github/dependabot.yml)
-[![Sigstore](https://img.shields.io/badge/rilasci-attestati%20Sigstore-6E40C9)](docs/how-to/RILASCIO.md)
 
 [Architettura](docs/explanation/ARCHITETTURA.md) ·
 [Indice dei documenti](docs/INDEX.md) ·
@@ -78,7 +69,7 @@ corregge solo il master, e PDF, mappe, recap e pacchetti si rigenerano.
 | 🧩 | Quattro moduli autonomi, fuori dalla campagna o agganciati a un solo punto | [`10-stand-alone/`](10-stand-alone/), [sotto](#i-moduli-autonomi) |
 | 🔄 | Convertitori di contenuto (PDF, HTML e immagini verso markdown e webp), distinti dall'automazione del DM | [`converters/`](converters/) |
 | 📦 | Materiale esterno al repo, con la sua provenienza e licenza | [`asset-esterni/`](asset-esterni/) |
-| 🧭 | Piani, 172 ADR, decisioni del DM tracciate | [`plans/`](plans/) |
+| 🧭 | Piani, 173 ADR, decisioni del DM tracciate | [`plans/`](plans/) |
 | ✍️ | Misure della prosa e voto al cieco del DM | ADR-0093 |
 
 ## Come funziona
@@ -286,26 +277,10 @@ Debian ([ADR-0099](plans/adr/ADR-0099-la-piattaforma-ha-tre-canali-come-debian.m
 
 ## Contribuire
 
-Il lavoro passa da un ramo e da una PR, con il modello in
-[`.github/pull_request_template.md`](.github/pull_request_template.md): in testa
-un riassunto leggibile da chi non apre il diff (che cosa fa, perché, in quale
-parte del progetto, come si verifica, rischi e limiti), sotto le righe tecniche.
-Prima di aprirla:
-
-- la CI deve essere verde: `python3 -m pytest scripts/tests -q` e i cancelli
-  `validate_*` in locale danno lo stesso esito;
-- un lotto chiuso aggiorna nello stesso commit il piano, `plans/INDEX.md` e
-  `plans/CHANGELOG.md` (skill [rumblingstone-plans](skills/rumblingstone-plans/SKILL.md));
-- un cambiamento per chi usa gli strumenti va sotto «Non rilasciato» in
-  [CHANGELOG.md](CHANGELOG.md);
-- una scelta strutturale diventa un ADR, con il numero prenotato in
-  `plans/adr-prenotati.json`;
-- una skill nuova chiude con la sezione «Cancelli deterministici», i comandi
-  che la verificano ([ADR-0108](plans/adr/ADR-0108-i-cancelli-deterministici-stanno-in-ogni-skill.md));
-  una tecnica nuova diventa standard solo se una prova ne misura il guadagno
-  sul repo;
-- i documenti seguono [rumblingstone-prosa-documenti](skills/rumblingstone-prosa-documenti/SKILL.md),
-  la prosa di gioco [rumblingstone-narrative-style](skills/rumblingstone-narrative-style/SKILL.md).
+Il lavoro passa da un ramo e da una PR, con la CI verde e il piano, l'indice e
+il changelog aggiornati nello stesso commit. Le regole intere sono in
+[CONTRIBUTING.md](CONTRIBUTING.md); le segnalazioni di sicurezza in
+[SECURITY.md](SECURITY.md).
 
 ## Licenze e proprietà intellettuale
 

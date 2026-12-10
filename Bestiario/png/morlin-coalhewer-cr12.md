@@ -42,9 +42,9 @@ voci:
 - 3° — *dissolvi magie*, *cerchio magico contro il male* (D), *luce incandescente*, *preghiera*, *veste magica*, *cura ferite gravi*
 - 2° — *aiuto* (D), *blocca persone* (CD 16), *resistere all'energia*, *arma spirituale*, *forza del toro*, *silenzio* (uno slot in meno: lo prende lo specialista del martello)
 - 1° — *benedizione*, *comando* (CD 15), *favore divino*, *protezione dal male* (D), *scudo della fede*, *rimuovi paura*, *santuario*
-- 0 — *individuazione del magico*, *individuazione del veleno*, *guida*, *lettura del magico*, *evocare simbolo sacro*, *resistenza*
+- 0 — *individuazione del magico*, *individuazione del veleno*, *guida*, *lettura del magico*, *Summon Holy Symbol*, *resistenza*
 
-> Nota sulle fonti: *evocare simbolo sacro* non è SRD, `[Private source — Complete Champion, p. 128]`.
+> Nota sulle fonti: *Summon Holy Symbol* (nome inglese: il supplemento non ha un nome italiano ufficiale) non è SRD, `[Private source — Complete Champion, p. 128]`.
 
 **Tattiche**
 - *Prima del combattimento*: è un fabbro prima che un guerriero, e lo scontro gli arriva in bottega o sulle mura. Se ha dieci minuti si lancia *cerchio magico contro il male* e *aiuto*; se ha un round, *scudo della fede* (CA 25) e *benedizione* sugli alleati.

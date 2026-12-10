@@ -208,7 +208,12 @@ REGISTRO_MISURE = REPO / "plans" / "eval" / "componenti.json"
 #: con la ragione. Una riga qui è una scelta: si scrive il perché, o lo strumento
 #: entra in CI. Oggi è vuota: ogni verificatore in coda è un lavoro aperto, non
 #: un'eccezione (ADR-0124, ADR-0099).
-ESENTI_CI: dict[str, str] = {}
+ESENTI_CI: dict[str, str] = {
+    "scripts/misura_contesto.py": "serve la tabella di /context di un thread vero (claude -p): su un runner di CI non c'è e un file finto misurerebbe il finto",
+    "scripts/contenuti_nei_rami.py": "giudica i rami vivi di origin (--fetch), che cambiano ogni ora: in CI darebbe un esito che non dipende dalla PR; oggi esce 1 su un ramo reale",
+    "scripts/build_oggetti_cc0.py": "le tessere degli oggetti non sono ancora fatte: --check esce 0 senza misurare niente, una prova finta; si lancia quando ci sono",
+    "scripts/misura_ripetizioni_frasi.py": "serve sentence-transformers (canale unstable, ADR-0099): il pacchetto non è in requirements-dev e il job non lo installa",
+}
 
 
 def e_verificatore(t: dict) -> bool:

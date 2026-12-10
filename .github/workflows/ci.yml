@@ -1006,6 +1006,26 @@ jobs:
           python scripts/migliora_prosa.py dataset > /dev/null
           python scripts/migliora_prosa.py modello > /dev/null
 
+      # R-185: i verificatori che nessun workflow lanciava (tools_manifest --ci).
+      # Ognuno è lanciato col suo --check vero; una misura che esce 0 senza
+      # misurare niente (clone shallow, tessere non ancora fatte) non conta.
+      - name: Verificatori con --check lanciati davvero (R-185)
+        run: |
+          python scripts/azzera_partita.py --check > /dev/null
+          python scripts/build_emoji_noto.py --check
+          python scripts/build_texture_cc0.py --check
+          python scripts/claudeignore_deny.py --check
+          python scripts/misura_box_telecomando.py --check > /dev/null
+          python scripts/provenienza_immagini.py --check
+          python scripts/regole_claude.py --check
+          python scripts/state_apply.py --check > /dev/null
+          python scripts/voto_scrittura.py --check
+          python scripts/raccogli_casi_agenti.py --check
+          python scripts/fase1.py --check scripts/tools_manifest.py > /dev/null
+          python scripts/contatore_token.py stato > /dev/null
+          mkdir -p "$RUNNER_TEMP/coda-vuota"
+          python scripts/memoria_coda.py --check "$RUNNER_TEMP/coda-vuota"
+
       - name: Test fuori da scripts/tests (esperimento degli scontri epici)
         run: python -m pytest plans/esperimenti/scontri-epici-pregen-2026-11-25/test_simula_scontri_epici.py -q -o addopts=""
 

@@ -4439,3 +4439,13 @@ repo scritto con altre parole.
 - **Verifica:** 83 coppie del DM (59 qualità, 24 ritmo), set ricostruito da `costruisci_set.py` con sha256 d97003cd…2dc4ca. Qwen3-4B-Instruct-2507 Q4_K_M su CPU, qualità: diretto 0,644 [0,517; 0,754] κ 0,286; rubrica 0,458 κ −0,124; assoluto 0,576 κ 0,150; fewshot 0,492 κ −0,040; cot (36 coppie) 0,542 con 11 pari, κ 0,192. Ritmo, diretto: 0,708 [0,508; 0,851]. Coerenza fra i due ordini 0,25-0,46: bias di posizione. Base spaCy 39/59 = 0,661 [0,534; 0,769]. Licenze tutte Apache 2.0, MIT o BSD-3, nessuna deroga.
 - **Decisioni:** ogni pratica (rubrica, esempi, voto assoluto, ragionamento) si è provata da sola sul diretto e quattro su cinque l'hanno peggiorato, quindi non si tiene nessuna; con 83 coppie un reward model non si addestra (LitBench ne usa migliaia); il giudice Claude via API resta una strada dichiarata, con costo e auto-preferenza.
 - **Questioni aperte:** il 14B nf4 su Kaggle (kernel privato `rs-r168-giudice`) è in coda dalle 11:35 UTC del 5/12, ancora fermo alle 17:17 per la quota di due sessioni GPU; il suo cot ha 400 token e un verdetto non letto vale 0,5, da rifare forse con più spazio; il cot del 4B è parziale per il limite di 2 ore; il set è rumoroso (un solo votante); ADR-0174 è dichiarato nel corpo della PR perché 0171 e 0172 sono nelle PR #654 e #661 e `adr-prenotati.json` si cambia solo su main; il numero MS si rinumera al merge.
+
+### MS-0378 · 2026-12-10 · R-185: i 17 verificatori fuori da CI girano nel job, con quattro eccezioni dichiarate
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0171
+- **Nodo:** R-185
+- **Temi:** ci copertura verificatori tools_manifest esenzioni
+- **Origine:** coordinatore, 9/12 e 10/12: i 17 verificatori fuori da CI e dal registro si portano in una PR piccola a parte, senza allentare il cancello.
+- **Testo:** `tools_manifest.py --ci` dava 17 verificatori fuori da CI e dal registro su 71 (fase1, azzera_partita, state_apply, voto_scrittura e altri). Un passo del job `copertura-script` ne lancia 14 con `--check` (`contatore_token.py stato`, `memoria_coda.py --check` su una cartella vuota); quattro vanno in `ESENTI_CI` con la ragione: `misura_contesto.py` (serve un thread vero), `misura_ripetizioni_frasi.py` (sentence-transformers, canale unstable di ADR-0099), `build_oggetti_cc0.py` (tessere non fatte, `--check` esce 0 senza misurare), `contenuti_nei_rami.py` (giudica i rami vivi di origin; con la storia intera oggi esce 1). La soglia del cancello non cambia. Misura: da 17 su 71 fuori a tutti in CI, nel registro o con una ragione; `test_tools_manifest.py` 9 passati. Limite: il passo gira nel job in testing, non bloccante, e le quattro eccezioni non girano in nessuna CI. Il numero MS si rinumera al via.

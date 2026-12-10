@@ -1031,6 +1031,10 @@ jobs:
         if: always()
         run: python scripts/verifica_scheda.py Bestiario --check
 
+      - name: Registro delle forme ibride (motore_scheda, ADR-0126 D-B-ter)
+        if: always()
+        run: python scripts/motore_scheda.py
+
   build:
     name: Build skill packages
     runs-on: ubuntu-24.04

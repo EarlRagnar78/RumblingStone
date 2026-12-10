@@ -156,6 +156,7 @@ grande si lancia in background.
 | `--json` | per l'agente: `schede`, `violazioni`, `non_verificabili` con file, riga, regola e fonte |
 | `--fatti` | non giudica; stampa in JSON, per scheda, talenti, incantesimi, capacità speciali e le righe di «Tattiche» e «Descrizione» |
 | `--tolleranza` | rimette la tolleranza di prima su tiri salvezza (+4) e attacco (da −1 a +2). Il difetto è tolleranza zero (scelta del DM, 2026-11-12) |
+| `--motore srd35\|dnd35\|pf1e\|rumblingstone` | vincola la scheda a un sistema: un talento o un incantesimo di un altro sistema è `motore.fuori`. Con `rumblingstone` vale ciò che sta in uno dei tre, e un elemento che il sistema della scheda non ha passa solo se è in `sistemi/rumblingstone/ibride.toml` (`ibrida.non_dichiarata` altrimenti). Copre talenti e incantesimi scritti per livello; `motore.scelte` nel JSON dice quale sistema decide ogni elemento |
 
 `--fatti` è il ponte verso chi giudica a mano o con un modello: la macchina
 estrae i fatti, il giudizio resta fuori. Sulla scheda dell'abishai dà un

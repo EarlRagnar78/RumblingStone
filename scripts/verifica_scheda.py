@@ -3052,6 +3052,43 @@ def invocazioni(p: Path) -> "tuple[list[dict], list[dict]]":
                          "testo": f"{nome} {n}, la tabella del Warlock {liv} dà {attesi[cosa]}"})
     return viol, nv
 
+def motore(p: Path, scelto: str) -> "tuple[list[dict], dict]":
+    """(violazioni, esito) del motore di gioco (ADR-0126, D-B-bis e D-B-ter, lotto 11).
+
+    Talenti e incantesimi scritti per livello sono giudicati dal motore dichiarato
+    (`motore_scheda.py`): fuori motore è `motore.fuori`, una forma ibrida non
+    registrata è `ibrida.non_dichiarata`. Limite ereditato da `fatti`: dei talenti conta
+    la prima riga «Talenti» del file, quindi un file con più schede (PREGEN) ne copre una. `esito` conta gli elementi `giudicati`,
+    quelli di cui nessuna fonte dice il sistema (`sconosciuti`, non giudicabili) e
+    `scelte`: per ogni elemento giudicato, il sistema che lo decide (nella
+    variante, il primo di SRD → 3.5 → PF1e dove l'elemento sta)."""
+    import motore_scheda as MS
+    f = fatti(p)
+    it = _incantesimi_it() if f["sistema"] == "dnd35" else {}
+    viol, esito = [], {"giudicati": 0, "sconosciuti": 0, "scelte": []}
+    for tipo, voci in (("talento", f["talenti"]), ("incantesimo", f["incantesimi"])):
+        visti: set = set()
+        for v in voci:
+            nome = v["nome"]
+            if (tipo, nome) in visti:
+                continue
+            visti.add((tipo, nome))
+            presenti = MS.sistemi_del_talento(nome) if tipo == "talento" else MS.sistemi_dell_incantesimo(nome, it)
+            canonico = MS.nome_inglese_talento(nome) if tipo == "talento" else MS.nome_inglese_incantesimo(nome, it)
+            r = MS.giudica(scelto, f["sistema"], tipo, nome, presenti, canonico=canonico)
+            if r["esito"] == "sconosciuto":
+                esito["sconosciuti"] += 1
+                continue
+            esito["giudicati"] += 1
+            if r["esito"] == "violazione":
+                viol.append({"file": f["file"], "riga": v.get("riga"), "verifica": "motore", "regola": r["regola"],
+                             "atteso": scelto, "ha": ", ".join(s for s in MS.ORDINE if s in presenti),
+                             "testo": r["testo"], "fonte": f["sistema"]})
+            else:
+                esito["scelte"].append({"file": f["file"], "riga": v.get("riga"), "tipo": tipo,
+                                        "elemento": nome, "sistema": r["sistema"]})
+    return viol, esito
+
 
 def main(argv: "list[str] | None" = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0],
@@ -3064,6 +3101,11 @@ def main(argv: "list[str] | None" = None) -> int:
                          "e le righe di «Tattiche» e «Descrizione»")
     ap.add_argument("--tolleranza", action="store_true",
                     help="rimette la tolleranza di prima su tiri salvezza (+4) e attacco (−1…+2)")
+    ap.add_argument("--motore", choices=("srd35", "dnd35", "pf1e", "rumblingstone"), default=None,
+                    help="vincola il motore di gioco (ADR-0126, D-B-bis): un talento o un incantesimo di un altro "
+                         "sistema è `motore.fuori`; con `rumblingstone` vale ciò che sta in uno dei tre sistemi e "
+                         "una forma ibrida non registrata in sistemi/rumblingstone/ibride.toml è "
+                         "`ibrida.non_dichiarata`. Senza, vale il sistema dichiarato dal file")
     a = ap.parse_args(argv)
     global SEVERO
     SEVERO = not a.tolleranza
@@ -3079,7 +3121,21 @@ def main(argv: "list[str] | None" = None) -> int:
         print()
         return 0
     viol, nv, lette = [], [], 0
+    if a.motore:
+        import motore_scheda as MS
+        try:
+            MS.valida_registro()
+        except MS.ErroreMotore as e:
+            print(f"verifica_scheda: {e}", file=sys.stderr)
+            return 2
+    dal_motore = {"valore": a.motore, "giudicati": 0, "sconosciuti": 0, "scelte": []}
     for p in VT.schede(percorsi):
+        if a.motore:
+            mv, esito = motore(p, a.motore)
+            viol += mv
+            dal_motore["giudicati"] += esito["giudicati"]
+            dal_motore["sconosciuti"] += esito["sconosciuti"]
+            dal_motore["scelte"] += esito["scelte"]
         tv, tn, ti = talenti(p)
         nvv, nn = numeri(p)
         av, an = abilita(p)
@@ -3104,8 +3160,10 @@ def main(argv: "list[str] | None" = None) -> int:
         viol += tv + nvv + cv + dv + av + iv + mv + pv + qv + bv + gv + ev + fv + lv + rv + sv + wv
         nv += tn + ti + nn + cn + dn + an + inn + mn + pn + qn + bn + gn + en_ + fn + ln + rn + sn + wn
     if a.json:
-        json.dump({"schede": lette, "violazioni": viol, "non_verificabili": nv}, sys.stdout,
-                  ensure_ascii=False, indent=1)
+        uscita = {"schede": lette, "violazioni": viol, "non_verificabili": nv}
+        if a.motore:
+            uscita["motore"] = dal_motore
+        json.dump(uscita, sys.stdout, ensure_ascii=False, indent=1)
         print()
     else:
         for v in viol:
@@ -3114,6 +3172,9 @@ def main(argv: "list[str] | None" = None) -> int:
             print(f"{dove}: [{v['verifica']}] {nome}{v['testo']}  [regola {v['regola']}, fonte {v['fonte']}]")
         print(f"{'✗' if viol else '✓'} verifica_scheda: {lette} schede, {len(viol)} violazioni in "
               f"{len({v['file'] for v in viol})} schede, {len(nv)} voci non verificabili")
+        if a.motore:
+            print(f"  motore {a.motore}: {dal_motore['giudicati']} elementi giudicati, "
+                  f"{dal_motore['sconosciuti']} senza sistema noto (non giudicati)")
     return 1 if (a.check and viol) else 0
 
 

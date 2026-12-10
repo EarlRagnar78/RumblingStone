@@ -4653,3 +4653,15 @@ repo scritto con altre parole.
 - **Origine:** card di Jfs del 10/12, «Sì, prosa in nota» (tap diretto, 09:21 UTC), taglio di testo approvato solo per queste righe.
 - **Testo:** la prosa e i tag `[Private source …]` tolti dalle righe dei talenti e degli incantesimi di githyanki-captain-gish (la nota diventa «Scelta dei talenti»), Varis Seta Argento, Avarthel e Morlin e portati in una nota sotto la riga; il testo è lo stesso, nessun talento o incantesimo cambia. Misura sulle quattro schede: 0 violazioni, le righe «non è un talento di nessuna fonte» spariscono.
 - **Non fatte, con la ragione:** «Critico Potente» (hobgoblin veterani) e «Specializzazione nello Scudo» (Bothor) sono talenti non SRD senza nome italiano con due fonti; i nove nomi italiani di incantesimi di Avarthel e Morlin restano fuori dalle liste. Vanno a R-227.
+
+### MS-0395 · 2026-12-10 · R-218, scarti del gruppo B: i TS dello sciamano loxo alla regola
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126, ADR-0118
+- **Nodo:** R-218
+- **Temi:** tiri-salvezza loxo gruppo-b schede violazioni
+- **Origine:** card di Jfs del 10/12, «Alzo al valore della regola» (tap diretto, 11:24 UTC).
+- **Testo:** loxo-shaman6-cr7: scritta la composizione «Large monstrous humanoid, Druid 6» e alzati i TS da +8/+3/+9 a +9/+6/+12 (tipo mostruoso umanoide + druido 6, Cos 16, Sag 18), anche nella riga in inglese. Prima e dopo: nessuna violazione; il GS resta non verificabile perché la scheda scrive 3d10 razziali contro i 5d8 del loxo di new.dndtools (fonte unica).
+- **Non fatto:** drow-warrior-cr1, Vol +2 contro +1: nessun bonus dichiarato che lo spieghi, serve la scelta di Jfs sulla sorgente.
+- **Build legale (regola di Jfs del 10/12, via coordinatore):** il loxo non resta con 3d10 razziali: scheda ricostruita su 5d8 (base new.dndtools) + Druid 6, 82 pf, BAB +9/+18, TS +9/+7/+13, bastone +13; il verificatore non dà più né violazioni né il GS non verificabile, senza eccezioni dichiarate.

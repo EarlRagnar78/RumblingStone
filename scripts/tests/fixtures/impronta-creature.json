@@ -10703,15 +10703,15 @@
      "Des": 12,
      "For": 20,
      "Int": 7,
-     "Sag": 18
+     "Sag": 16
     },
     [
-     "array elite del Manuale del DM (creatura)",
+     "array elite del Manuale del DM (PNG con classe)",
      "variazione a seme fisso: Des +1, Int −1",
-     "creatura: la principale sale ogni 2 GS, le due dopo ogni 4 (GS 7) — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
+     "un avanzamento ogni 4 livelli, contati sul GS 7 — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
      "taglia (SRD, Improving Monsters): For +8, Des -2, Cos +4",
      "Des 12 **letta da ca-dettaglio** — il vincolo batte l'array",
-     "Cos 16 **ricavata da pf 64 su 9 DV** — il vincolo batte l'array",
+     "Cos 16 **ricavata da pf 82 su 11 DV** — il vincolo batte l'array",
      "For 20 **ricavata da BAB e lotta** — il vincolo batte l'array"
     ]
    ],
@@ -10719,11 +10719,37 @@
     "come_la_fonte": [],
     "decisione": null,
     "esito": {
-     "lotta": [
-      16,
-      16,
+     "BAB": [
+      9,
+      9,
       0
-     ]
+     ],
+     "Rifl": [
+      7,
+      7,
+      0
+     ],
+     "Temp": [
+      9,
+      9,
+      0
+     ],
+     "Vol": [
+      13,
+      13,
+      0
+     ],
+     "lotta": [
+      18,
+      18,
+      0
+     ],
+     "pf": [
+      82,
+      "44-121",
+      0
+     ],
+     "pf_media": 82
     },
     "file": "Bestiario/mostri/loxo-shaman6-cr7.md",
     "provenienza": "copiate",
@@ -10736,6 +10762,16 @@
     "composizione": [
      [
       {
+       "bab": 1.0,
+       "buoni": [
+        "rifl",
+        "vol"
+       ],
+       "dado": 8,
+       "n": 5,
+       "nome": "monstrous humanoid"
+      },
+      {
        "bab": 0.75,
        "buoni": [
         "temp",
@@ -10746,12 +10782,12 @@
        "nome": "Druid"
       }
      ],
-     false
+     true
     ],
     "dadi_di_pf": [
      [
-      3,
-      10
+      5,
+      8
      ],
      [
       6,
@@ -10761,15 +10797,15 @@
     "dadi_vita": [
      [
       [
-       3,
-       10
+       5,
+       8
       ],
       [
        6,
        8
       ]
      ],
-     27,
+     33,
      "formula scritta"
     ],
     "dalla_fonte": null,
@@ -10784,22 +10820,35 @@
      },
      "letta dalla riga delle caratteristiche della scheda stessa"
     ],
-    "dv_totali": 9,
+    "dv_totali": 11,
     "iniziativa_ambigua": null,
     "numeri_della_fonte": {},
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "copiate",
-    "senza_note": 844,
+    "senza_note": 884,
     "sestine_citate": [],
     "taglia": -1,
     "talenti": {},
     "template_dichiarati": [],
-    "tetti_dai_ts": {},
+    "tetti_dai_ts": {
+     "Cos": [
+      3,
+      "ricavata da Temp +9 (base +6)"
+     ],
+     "Des": [
+      1,
+      "ricavata da Rifl +7 (base +6)"
+     ],
+     "Sag": [
+      4,
+      "ricavata da Vol +13 (base +9)"
+     ]
+    },
     "vincoli": {
      "cos_da_pf": [
       16,
-      "ricavata da pf 64 su 9 DV"
+      "ricavata da pf 82 su 11 DV"
      ],
      "des_da_iniziativa": null,
      "des_vincolata": [
@@ -10817,16 +10866,16 @@
     "bonus": "è quello scritto nella formula",
     "dadi": "dalla formula che la scheda scrive",
     "fascia": [
-     36,
-     105
+     44,
+     121
     ],
     "file": "Bestiario/mostri/loxo-shaman6-cr7.md",
     "legale": true,
-    "media": 70,
+    "media": 82,
     "motivo": null,
-    "nuovo": "3d10+6d8+27",
-    "pf": 64,
-    "vecchio": "3d10+6d8+27"
+    "nuovo": "5d8+6d8+33",
+    "pf": 82,
+    "vecchio": "5d8+6d8+33"
    },
    "scheda": {
     "attributi": {
@@ -10837,9 +10886,19 @@
      "Int": 10,
      "Sag": 18
     },
-    "bab": 7,
-    "composizione_nota": false,
+    "bab": 9,
+    "composizione_nota": true,
     "gruppi": [
+     {
+      "bab": 1.0,
+      "buoni": [
+       "rifl",
+       "vol"
+      ],
+      "dado": 8,
+      "n": 5,
+      "nome": "monstrous humanoid"
+     },
      {
       "bab": 0.75,
       "buoni": [
@@ -10852,15 +10911,15 @@
      }
     ],
     "gs": 7.0,
-    "lotta": 16,
+    "lotta": 18,
     "mischia": "",
-    "pf": 64,
+    "pf": 82,
     "provenienza": "copiate",
-    "tipo": "",
+    "tipo": "Large monstrous humanoid, Druid 6",
     "ts": [
-     8,
-     3,
-     9
+     9,
+     7,
+     13
     ]
    }
   },
@@ -45840,7 +45899,7 @@
        "Des": 12,
        "For": 20,
        "Int": 7,
-       "Sag": 18
+       "Sag": 16
       }
      ],
      [
@@ -46208,15 +46267,15 @@
     "entro_1_mod": 0.85,
     "file": 39,
     "insieme": "schede",
-    "mae": 1.4,
-    "mae_mod": 0.62,
+    "mae": 1.41,
+    "mae_mod": 0.63,
     "per_caratteristica": {
      "Car": 2.67,
      "Cos": 0.33,
      "Des": 0.23,
      "For": 0.67,
      "Int": 2.82,
-     "Sag": 1.64
+     "Sag": 1.69
     }
    }
   }

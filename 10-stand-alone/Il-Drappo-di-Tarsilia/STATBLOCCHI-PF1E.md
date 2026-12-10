@@ -134,11 +134,11 @@ ts: Tem +1, Rif +0, Vol +2
 attributi: For 12 Des 11 Cos 12 Int 10 Sag 11 Car 10
 attacchi:
   - Mischia bastone da tinozza +1 (1d6 non letale)
-  - Mischia pugno +1 (1d3 non letale)
+  - Mischia pugno +1 (1d3+1 non letale)
 ```
 **Difesa** **CA** 12 · **pf** 6 · TS Tem +1, Rif +0, Vol +2
 
-**Attacco** **Mischia** bastone da tinozza +1 *(1d6 non letale)* · pugno +1 (1d3 non letale)
+**Attacco** **Mischia** bastone da tinozza +1 *(1d6 non letale)* · pugno +1 (1d3+1 non letale)
 
 **Tattiche** Male, e in gruppo. Si ferma se vede una lama vera, se vede sangue, o se qualcuno più anziano di lui alza la voce.
 
@@ -190,12 +190,12 @@ pf: 20
 ts: Tem +5, Rif +1, Vol +0
 attributi: For 15 Des 12 Cos 14 Int 10 Sag 11 Car 10
 attacchi:
-  - Mischia lancia lunga +5 (1d8+3)
+  - Mischia lancia lunga +5 (1d8+3/×3)
   - Mischia spada corta +4 (1d6+2/19–20)
 ```
 **Difesa** **CA** 18 (+5 corazza a scaglie, +2 scudo, +1 Des) · **pf** 20 · TS Tem +5, Rif +1, Vol +0
 
-**Attacco** **Mischia** lancia lunga +5 (1d8+3) · spada corta +4 (1d6+2/19–20) · **BAB** +2
+**Attacco** **Mischia** lancia lunga +5 (1d8+3/×3) · spada corta +4 (1d6+2/19–20) · **BAB** +2
 
 **Tattiche** In formazione, con le lance, e mai da soli. Trenchi ne ha **dodici** e li usa tutti insieme o nessuno.
 

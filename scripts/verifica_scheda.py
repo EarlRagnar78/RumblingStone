@@ -1765,8 +1765,6 @@ def danno(p: Path) -> "tuple[list[dict], list[dict]]":
     from dmcore import danno as D
     testo = p.read_text(encoding="utf-8")
     sis = VT.sistema_di(p, testo)
-    if sis != "dnd35":
-        return [], []          # le armi del PF1e fuori dal manuale base arrivano col lotto 10
     viol, nv = [], []
     with contextlib.redirect_stderr(io.StringIO()):
         blocchi = list(C._recinti_del_master(testo))

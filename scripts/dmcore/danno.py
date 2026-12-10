@@ -68,8 +68,9 @@ def tabella(sistema: str = "dnd35") -> dict:
                         + r")(?!\w)", re.I)
     taglie = re.compile(r"(?<!\w)(" + "|".join(sorted(map(re.escape, d["taglie"]), key=len, reverse=True))
                         + r")(?!\w)", re.I)
-    sorgenti = [dict(s, _re=re.compile(s["schema"] + r"(?:\s*[(:]\s*([^),;·\n]+))?", re.I))
-                for s in d.get("sorgenti", [])]
+    sorgenti = [dict(s, _re=re.compile(s["schema"] if s.get("variabile") else
+                                       s["schema"] + r"(?:\s*[(:]\s*([^),;·\n]+))?", re.I))
+                for s in d.get("sorgenti", []) + d.get("sorgenti_aggiunte", [])]
     return {"nomi": nomi, "schema": schema, "scala": d["scala"], "taglie": d["taglie"],
             "taglie_re": taglie, "sorgenti": sorgenti}
 
@@ -217,8 +218,14 @@ def giudica(riga: str, mod_for: "int | None", tipo: str = "", talenti: str = "",
             continue
         pot = _POTENZIAMENTO.search(chi)
         pot = int(pot.group(1)) if pot and not arma["nome"].startswith(("Shield", "Spiked shield")) else 0
-        esiti = [(s["valore"], ("si" if arma["nome"] in s["armi"] and s["_re"].search(talenti) else "no")
-                  if "armi" in s else _talento_su(s["_re"], arma, talenti)) for s in t["sorgenti"]]
+        esiti = []
+        for s in t["sorgenti"]:
+            if s.get("variabile"):        # il valore sta nel testo e l'arma non si lega al gruppo: «forse»
+                m = s["_re"].search(talenti)
+                esiti.append((int(m.group(m.lastindex)) if m else 0, "forse" if m else "no"))
+            else:
+                esiti.append((s["valore"], ("si" if arma["nome"] in s["armi"] and s["_re"].search(talenti) else "no")
+                              if "armi" in s else _talento_su(s["_re"], arma, talenti)))
         spec = sum(v for v, e in esiti if e == "si")
         forse = sum(v for v, e in esiti if e == "forse")
         distanza = arma["impugnatura"] == "distanza" and not arma["nome"] in ("Javelin", "Dart", "Sling", "Bolas", "Shuriken (5)")

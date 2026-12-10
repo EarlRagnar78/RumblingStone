@@ -1498,3 +1498,12 @@ Lo Swordsage ha una fonte sola (dndtools): PCGen tiene soltanto la prosa, che ri
 **Decisione.** Il plugin `pf1e` prende due file generati dal PRD: `prezzi.toml` (2.544 voci con prezzo di tutti i libri, 514 nomi senza prezzo fisso dichiarati a parte) e `armi_manuali.toml` (198 armi di apg, uc, ue, arg e tech). La misura `misura_plugin_regole.py` li legge dall'HTML del PRD e non dai file: 457 prezzi e 198 armi, tutti coperti.
 
 **Conseguenze.** La misura del plugin PF1e arriva a 1063 righe coperte (1059 giuste, 4 non verificabili). Restano aperti, e dichiarati nel nodo: `verifica_scheda` non legge ancora né i prezzi né le armi dei manuali (la ricchezza di una scheda PF1e e il danno delle armi non sono verificati); 4 armi hanno un nome senza traduzione nel lessico; RI/RD, velocità, linguaggi e modificatore di livello delle razze PF1e non hanno ancora un file come nel 3.5. Il lotto 10 non è chiuso.
+
+### Addendum 2026-12-09: il danno delle armi del Core si giudica anche nel PF1e (nodo R-215)
+
+**Contesto.** Il lotto 2 diceva che il plugin `pf1e` ereditava `creature.armi` e che la verifica del danno restava sul 3.5 fino al lotto 10. Era un guard in `danno()`: ogni scheda non 3.5 usciva senza giudizio, e le due righe sbagliate del Drappo di Tarsilia non comparivano.
+
+**Decisione.** Il guard è tolto. `creature.armi` del pf1e non eredita più da dnd35: legge `sistemi/dnd35/dati/armi.toml` (le 72 armi del Core sono uguali) più `sistemi/pf1e/dati/armi_sorgenti.toml`, sotto la chiave `sorgenti_aggiunte`, perché `S.dati` fonde per chiave e una chiave `sorgenti` la cancellerebbe. Il file porta l'Addestramento nelle armi del Guerriero, che vale «forse»: il gruppo non si lega all'arma, quindi non nasce un falso rosso e nessuna omissione passa per giusta. Giardino e Drappo escono a 0 violazioni; nel Drappo sono corretti il pugno (1d3+1) e il critico ×3 della lancia lunga.
+
+**Conseguenze.** Il danno delle armi del Core si verifica nei moduli PF1e. Restano fuori le 198 armi dei manuali (arma che la tabella non ha: non verificabile) e il danno degli attacchi naturali PF1e. Le righe del lotto 2 e dell'addendum R-177 che dicono il contrario valgono fino a questa data.
+

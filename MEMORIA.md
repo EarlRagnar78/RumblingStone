@@ -96,13 +96,13 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-140, passo e: la sveglia avvia i nodi pronti (`avvia`), propone il Visto dei… | in corso: PR non unita; misura prima su 248 giri (4-9/12): 96% delle azioni trovate ripetuta dal giro prima, 0 con prova, 0 nodi avviati, 264 thread senza nodo… |
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-176, prima fetta (lotto 9 di ADR-0126): `verifica_scheda` giudica i punti pot… | in corso: PR non unita |
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-176, seconda fetta (lotto 9 di ADR-0126): `verifica_scheda` giudica i dadi di… | in corso: PR non unita Inventario di copertura (COPERTURA-DNDTOOLS): seconda misura su equipaggiamento, combattimento, ambiente e magia; candidati lotto E (ogg… |
+| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-215, `verifica_scheda` e il danno PF1e | R-215: `verifica_scheda` giudica anche il danno delle armi del Core nei moduli PF1e (era saltato con un guard sul sistema). Nuova chiave `sorgenti_aggiunte` e… |
 | 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-177, lotto 10 | R-177, regole complete lotto 10 (PF1e da aonprd, senza R-176, che tocca altri file): `sistemi/pf1e/dati/prezzi.toml` (2.544 prezzi di tutti i libri del PRD, 74… |
-| 2026-12-09 | PIANO-RIPRESA-ORCHESTRATA | R-183: gli .sh con i comandi di sistema finti si provano con bats-core 1.13.0 (… | in corso: nodo aperto fino al Visto della PR; il job resta in testing fino al 2026-12-19 |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 370 voci, l'ultima MS-0370 del 2026-12-09 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 371 voci, l'ultima MS-0371 del 2026-12-09 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

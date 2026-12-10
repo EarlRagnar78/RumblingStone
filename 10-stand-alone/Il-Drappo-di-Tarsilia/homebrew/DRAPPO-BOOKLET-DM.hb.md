@@ -4236,7 +4236,7 @@ ___
 
 **ATTACCO**
 ___
-**Mischia** bastone da tinozza +1 *(1d6 non letale)* · pugno +1 (1d3 non letale)  
+**Mischia** bastone da tinozza +1 *(1d6 non letale)* · pugno +1 (1d3+1 non letale)  
 
 **TATTICHE**
 ___
@@ -4289,7 +4289,7 @@ ___
 
 **ATTACCO**
 ___
-**Mischia** lancia lunga +5 (1d8+3) · spada corta +4 (1d6+2/19–20) · **BAB** +2  
+**Mischia** lancia lunga +5 (1d8+3/×3) · spada corta +4 (1d6+2/19–20) · **BAB** +2  
 
 **TATTICHE**
 ___

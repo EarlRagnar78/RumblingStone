@@ -1,0 +1,10 @@
+# sistemi/pf1e/dati/armi_sorgenti.toml — fonti di bonus al danno del PF1e che il 3.5 non ha (R-215)
+#
+# Si sommano alle `sorgenti` dell'SRD 3.5 (Arma Specializzata, Superiore): stanno sotto un'altra
+# chiave perché `S.dati` fonde per chiave di primo livello e una `sorgenti` qui cancellerebbe le loro.
+
+[[sorgenti_aggiunte]]
+nome = "Addestramento nelle armi (Guerriero)"
+schema = '(?:addestramento nelle armi|weapon training)\s*\(([^)]*)\)\s*\+(\d)'
+variabile = true   # il valore è il numero scritto dopo il gruppo, da +1 a +4
+fonte = "PRD PF1e, Fighter, «Weapon Training»: +1, +2, +3, +4 ad attacco e danno con le armi del gruppo; il gruppo non si mappa sull'arma, quindi vale «forse»"

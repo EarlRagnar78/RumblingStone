@@ -50,7 +50,7 @@ Mezza-elfa di 64 anni, **bassa per gli standard elfici** (1m55), **densa di musc
 - Una **cordicella di canapa** alla cintura, annodata 9 volte (un nodo per ogni anno di servizio come messaggera della Confraternita).
 - **Bastone da viaggio in cedro** (1.5 m) che usa anche come arma. Inciso con il sigillo di Ilmater.
 - Una **borsa di pelle** contenente **5 sigilli del Torneo** (5 inviti formali, identici, da consegnare a 5 destinatari diversi che la Confraternita ha individuato come "campioni meritevoli").
-- Niente armatura. Niente scudo.
+- Niente armatura e niente da imbracciare.
 
 **Postura:** quieta, attenta, mai di fretta. Ha un modo di **non sembrare mai in cammino** anche quando è in cammino — sta arrivata alla cerimonia silenziosa che molti ranger elfici impiegano una vita per imparare.
 

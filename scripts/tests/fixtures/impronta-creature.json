@@ -11705,7 +11705,7 @@
      "Car": 6,
      "Cos": 12,
      "Des": 14,
-     "For": 10,
+     "For": 16,
      "Int": 8,
      "Sag": 10
     },
@@ -11715,13 +11715,11 @@
      "un avanzamento ogni 4 livelli, contati sul GS 7 — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
      "modificatori razziali SRD: goblin For -2 Des +2 Car -2",
      "Des 14 **ricavata dall'iniziativa** — il vincolo batte l'array",
-     "For 10 **ricavata da BAB e lotta** — il vincolo batte l'array"
+     "For 16 **ricavata da BAB e lotta** — il vincolo batte l'array"
     ]
    ],
    "giudica": {
-    "come_la_fonte": [
-     "lotta"
-    ],
+    "come_la_fonte": [],
     "decisione": null,
     "esito": {
      "BAB": [
@@ -11755,9 +11753,9 @@
       0
      ],
      "lotta": [
-      9,
       12,
-      -3
+      12,
+      0
      ],
      "pf": [
       52,
@@ -11768,13 +11766,7 @@
     },
     "file": "Bestiario/mostri/monaco-pugno-del-destino-cr7.md",
     "provenienza": "trascritte",
-    "scarti": {
-     "lotta": [
-      9,
-      12,
-      -3
-     ]
-    },
+    "scarti": {},
     "template": null,
     "template_dichiarati": [],
     "verificabile": true
@@ -11824,7 +11816,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "trascritte",
-    "senza_note": 2021,
+    "senza_note": 2022,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/monaco pugno del destino cr7.htm",
@@ -11869,7 +11861,7 @@
      ],
      "des_vincolata": null,
      "for_da_lotta": [
-      10,
+      16,
       "ricavata da BAB e lotta"
      ]
     }
@@ -11901,7 +11893,7 @@
      }
     ],
     "gs": 7.0,
-    "lotta": 9,
+    "lotta": 12,
     "mischia": "catena chiodata perfetta a due mani +10 (2d4+4); raffica di colpi +7/+7 (1d8+3, ki = magico)",
     "pf": 52,
     "provenienza": "trascritte",
@@ -44663,13 +44655,13 @@
   "conformita_controlla_pf_dado": [],
   "conformita_proponi_pf_dado": [],
   "conformita_riepilogo": {
-   "come_la_fonte": 2,
+   "come_la_fonte": 1,
    "da_correggere": 0,
    "decisioni_aperte": 0,
    "del_generatore": 0,
    "spiegati_da_template": 0,
    "statblocchi": 121,
-   "tornano": 118,
+   "tornano": 119,
    "verificabili": 120
   },
   "genera_attributi_controlla": [],
@@ -45396,7 +45388,7 @@
        "Car": 6,
        "Cos": 12,
        "Des": 14,
-       "For": 10,
+       "For": 16,
        "Int": 8,
        "Sag": 10
       }
@@ -45554,16 +45546,16 @@
       }
      ]
     ],
-    "entro_1_mod": 0.87,
+    "entro_1_mod": 0.88,
     "file": 19,
     "insieme": "fonti",
-    "mae": 1.22,
-    "mae_mod": 0.54,
+    "mae": 1.17,
+    "mae_mod": 0.52,
     "per_caratteristica": {
      "Car": 1.63,
      "Cos": 0.89,
      "Des": 0.32,
-     "For": 1.16,
+     "For": 0.84,
      "Int": 2.11,
      "Sag": 1.21
     }

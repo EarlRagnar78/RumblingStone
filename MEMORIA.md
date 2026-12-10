@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-10 | Bestiario/ (3 schede: Maewen, monaco de… | R-218, lotto minori di sola scheda: Maewen senza la frase «niente scudo» che il… | ✅ 3 schede; restano i nomi dei talenti (R-227), gli incantesimi non SRD e i prestigi (requisiti speciali, motore) |
 | 2026-12-10 | Bestiario/ (4 schede: duergar chierico,… | R-218, lotto «CA con oggetti senza bonus»: le voci della CA scritte con i bonus… | ✅ 4 schede; dovil runecaster resta (la Des 14 dell'iniziativa non regge il tetto della corazza), Xilthra resta (la pietra di Ioun +1 intuizione non è nel letto… |
 | 2026-12-10 | .github/workflows/piano.yml, .github/wo… | R-243, ADR-0183: il riallineo del README non scavalca le PR del piano in auto-m… | ⏳ partenza 9-10/12: 20 riallinei, 424 min (mediana 17), 16 PR colpite, tutte entrate in coda dopo l'apertura; criteri a 24 ore dopo il merge |
 | 2026-12-10 | Bestiario/mostri/razorfiend-green-cr9.m… | R-228: i razorfiend verde, blu, rosso e blackspawn alfa ripartono dal blocco de… | ✅ 0 violazioni; 3 voci di CA e velocità chiuse |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-10 | Bestiario/mostri/loxo-shaman6-cr7.md (1… | R-218, scarti del gruppo B: i TS dello sciamano loxo alzati al valore della reg… | ✅ 1 scheda; il GS si ricostruisce |
 | 2026-12-10 | Bestiario/ (4 schede) | R-218, gruppo D: la prosa tolta dalle righe di talenti e incantesimi e portata… | ✅ 4 schede su 8; restano i nomi italiani senza due fonti (R-227) |
 | 2026-12-10 | Bestiario/mostri/ (10 schede) | R-218, gruppo C: le voci della CA scritte in dieci schede su venti dove la somm… | ✅ 10 schede su 20; 10 senza somma che torni o con fonte non SRD |
-| 2026-12-10 | Bestiario/villain/Ghaurush_Cenerevento/… | R-218, gruppo B: «Sorcerer 10» nel tipo di ghaurush-cenerevento-secondo-incontr… | ✅ 1 scheda su 20; 9 con scarti da decidere, 10 senza composizione scritta |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 404 voci, l'ultima MS-0404 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 405 voci, l'ultima MS-0405 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

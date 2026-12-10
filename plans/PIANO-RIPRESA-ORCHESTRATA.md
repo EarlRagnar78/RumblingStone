@@ -1201,6 +1201,15 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] La voce di memoria storica delle cifre delle armate c'è · `git grep -n "^### MS-0297" -- plans/MEMORIA-STORICA.md`
     - [ ] La coda del thread è valida · `python3 scripts/memoria_coda.py /mnt/project-files/memoria-storica-coda --thread "Ricalcolare la cronologia fino all'assedio di Rethmar"`
 
+- [ ] **R-242** Gli scenari di Rethmar in `campaign/state.yaml` e `state.md` sono quelli ricalcolati di CALCOLI §6
+  - Padre: B · Canale: unstable · Resp: `sincronizzatore-giocato`, `custode-canone`, `autore-documenti` · Dip: R-151 · Dal: 2026-12-10 · Fonte: Jfs 10/12 (card state.yaml, «Sì, orda e difensori dal CALCOLI»), coordinatore 10/12 17:21 · Budget: 20 · Milestone: continuo
+  - Chiusura: `scenari_rethmar` di `state.yaml` ha le cinque righe con orda, difensori e rapporto di CALCOLI §6 (base 8.390, ADR-0118); `state.md` è rigenerato da `render_state.py` e le due frasi di prosa del §2.3-2.4 dicono gli stessi numeri. `campaign/DM-DOSSIER.hb.md` è generato e non si tocca a mano: va rigenerato, e se non è stato rigenerato lo dice la PR.
+  - Misura: `python3 scripts/render_state.py --check` esce 0; `git grep -nE "12,700|4\.5:1" -- campaign/state.md campaign/state.yaml` non trova nulla; `python3 scripts/piano_ripresa.py --check` esce 0.
+  - Criteri:
+    - [x] Le cinque righe di `scenari_rethmar` hanno le cifre ricalcolate · `git grep -nE "9,790|7,590" -- campaign/state.yaml`
+    - [x] La prosa di `state.md` non cita più 12,700 né 4.5:1 · `! git grep -qE "12,700|4\.5:1" -- campaign/state.md`
+    - [x] Il dossier del DM è rigenerato · `! git grep -qE "12,700|12\.700" -- campaign/DM-DOSSIER.hb.md`
+
 - [ ] **R-154** `--stato` allineato a `--ordine`, con i pronti già su main esclusi
   - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: R-127 · Dal: 2026-12-03 · Fonte: prova a freddo R-127 (coordinatore nuovo, lacune 2 e 3), coordinatore 3/12 12:58 · Budget: 20 · Milestone: continuo
   - Chiusura: `piano_ripresa.py --stato` elenca i «Prossimi pronti» nell'ordine di `--ordine` (campo `Ordine`, poi ondata e id), senza i nodi già `[~]`, e per i nodi con una PR entrata senza «Chiude: sì» (letta da `git log`) scrive una riga a parte che manda a `--rientro` per il Visto. `--ordine` marca la stessa cosa nella sequenza concordata: «pronto, ma ha già una PR su main: serve il Visto». Le lacune 4 (falsi allarmi di `--rientro`) e 6 (istantanea dei consumi) restano a R-143 e R-152.

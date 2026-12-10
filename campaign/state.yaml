@@ -578,25 +578,25 @@ difensori_rethmar:
   condizione: Instabile
 scenari_rethmar:
 - scenario: Worst (Ghostlord ostile, Xal'thor allea, 0 quest)
-  orda: 12,700
+  orda: 9,790
   difensori: 2,200
-  rapporto: '**5.8:1** ☠'
+  rapporto: '**4.4:1** ☠'
 - scenario: Baseline (0 quest)
-  orda: 9,400
+  orda: 8,790
   difensori: 2,200
-  rapporto: '**4.3:1**'
+  rapporto: '**4.0:1**'
 - scenario: Medio (2–3 quest + sabotaggi parziali)
-  orda: 8,000
-  difensori: 2,620
-  rapporto: '**3.1:1**'
+  orda: 8,140
+  difensori: 3,100
+  rapporto: '**2.6:1**'
 - scenario: Ottimale (tutte quest + Lhesper + Tower)
-  orda: 6,800
-  difensori: 3,770
-  rapporto: '**1.80:1**'
+  orda: 7,990
+  difensori: 3,220
+  rapporto: '**2.5:1**'
 - scenario: Leggendario (ottimale + Ghostlord redento + Collezionista stop)
-  orda: 6,400
-  difensori: 4,370
-  rapporto: '**1.46:1**'
+  orda: 7,590
+  difensori: 3,820
+  rapporto: '**2.0:1**'
 
 # ---------------------------------------------------------------------------
 # March Clock (§2.1) — decisione D14, chiusa dal DM il 2026-09-16

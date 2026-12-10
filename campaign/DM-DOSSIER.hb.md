@@ -16,7 +16,7 @@ ___
 {{banner ⚠️ SOLO DM}}
 
 {{footnote
-  Generato il 2026-11-25 · Flamerule, 1372 DR (piena estate — Valle di Channath; Giorno di Marcia 19 = 19 Flamerule) · 19 Flamerule (Giorno 19 della Marcia) · fonte: campaign/state.md · Red Hand of Doom, Faerûn 1372 DR
+  Generato il 2026-12-10 · Flamerule, 1372 DR (piena estate — Valle di Channath; Giorno di Marcia 19 = 19 Flamerule) · 19 Flamerule (Giorno 19 della Marcia) · fonte: campaign/state.md · Red Hand of Doom, Faerûn 1372 DR
 }}
 
 \page
@@ -41,9 +41,9 @@ Cruscotto sintetico. Aggiornato a fine sessione. Vedi sezioni successive per det
 | 04 Tomba di Belkram | ✅ | completato | — | 12 | — |
 | 05 Stanza Runica | ✅ | completato | — | 12 | — |
 | 06 Corona di Adamantio | ✅ | completato | — | 13 | — |
-| 07 Portale della Forgia Eterna | 🟡 | **in corso** | — | 13 (14 dai PX, al primo riposo dopo Hammerfist) | Giocati: Forgia (P1-P2), Piano del Fuoco/Topazio (P3), viaggio spirituale Hella+Durik (P3B-spirito); **in corso: Piano della Terra (P4)** |
+| 07 Portale della Forgia Eterna | 🟡 | **in corso** | — | 13 (14 dai PX, si prende nel salto del Rubino, DM 2026-12-01) | Giocati: Forgia (P1-P2), Piano del Fuoco/Topazio (P3), viaggio spirituale Hella+Durik (P3B-spirito); **in corso: Piano della Terra (P4)** |
 | 07 P3B Resurrezione di Hella + P5 Viaggio 1.000 anni | ⬜ | da giocare | — | 13 | Si gioca DOPO la Terra (ARC-07 D2); raccordo D16 (Rubino) riporta i PG al 1372, Cuore della Montagna → ARC-08 |
-| 08 Battaglia di Hammerfist | ⬜ | **pianificato — canone preparato, NON giocato** | **Day 19 (target sync)** | 13 (consolida, D9) | Esito atteso: vittoria, Cerimonia 100 Asce, Custodi Eterni (piano ARC-08 §0, E1-E8) |
+| 08 Battaglia di Hammerfist | ⬜ | **pianificato — canone preparato, NON giocato** | **Day 19 (target sync)** | 14 dall'arrivo (salto del Rubino); D9 vale per i PX, non per il livello | Esito atteso: vittoria, Cerimonia 100 Asce, Custodi Eterni (piano ARC-08 §0, E1-E8) |
 | 09 P1A Quest Hella (Cerchio Sacro) | ⬜ | **preparato in anticipo** | Day 20-30 window | 13 | Deadline Day 30 |
 | 09 P1B Cerchio Treant | ⬜ | **preparato in anticipo** | Day 22-28 | 13 | — |
 | 09 P1C Rituale Hella | ⬜ | **preparato in anticipo** | Day 25-30 | 13 | — |
@@ -55,7 +55,7 @@ Cruscotto sintetico. Aggiornato a fine sessione. Vedi sezioni successive per det
 | 09 P3 Ghostlord | ⬜ | **preparato in anticipo** | Day 25-32 | 13-14 | 3 branch: ostile/neutralizzato/alleato |
 | 09 P3 Sabotaggio Campi Drow | ⬜ | **preparato in anticipo** | Day 30-36 | 13-14 | -Fase 0 + -75 esperimenti fungini (45 Servitori + 30 Sporeborn; 8 Guardiani Neri sopravvivono) |
 | 09 P3 Missioni Brevi CR12 | ⬜ | **preparato in anticipo** | Day 30-38 | 13-14 | — |
-| **09 P3 Battaglia Finale Rethmar** | ⬜ | **preparato in anticipo** | **Day 42** | 14 | Fase 0-4 |
+| **09 P3 Battaglia Finale Rethmar** | ⬜ | **preparato in anticipo** | **Day 42 (arrivo) → Fase 1 al Day 43** | 14 | Fase 0-4 |
 <!-- /gen:state:archi -->
 
 **Legenda**: ✅ completato · 🟡 in corso / imminente · ⬜ non iniziato · ❌ fallito · ⏸ sospeso
@@ -123,7 +123,7 @@ trascorso.** Terrelton cadrà mentre la Battaglia di Hammerfist si chiude, e la
 Battaglia **non è stata giocata**. Il Giorno 19 non è «dove siamo»: è **dove il
 calendario tornerà**, perché i PG viaggiano indietro nel tempo nel P5 e
 riemergono al Cuore della Montagna al Giorno 3 dell'orologio interno, che è il
-March Clock Day 18-19 (`ARC08-00-INDICE` §17-19; `ARC07-DEF-5` §94; §0 riga «Day
+March Clock Day 18-19 (`ARC08-00-INDICE` §17-19; `ARC07-DEF-5` §0-bis; §0 riga «Day
 19 (target sync)»). *Il calendario avanti non è un difetto: è la Forgia Eterna
 che fa il suo mestiere — DM 2026-09-11, D3.*
 
@@ -141,7 +141,7 @@ che fa il suo mestiere — DM 2026-09-11, D3.*
 | Giganti + Ogre + Ettin | 180 | NO PG alliance — stay with Red Hand |
 | Forze Alate (Manticore, Wyvern, Hell Hounds, Chimera) | 140 | |
 | Casters Mano Rossa (War Adepts, Blue, Warpriests di Tiamat) | 55 | |
-| **Dragons (5 AP-original upscaled)** | 5 | Abithriax (Red adult) / Regiarix (Black young, Lhesper) / Ozyrrandion (Green adult, Tower — colore RHoD) / **Tyrgarun (Blue Very Old, CR 19 — sky-terror of the battle, NOT Azarr Kul's mount, D11 v2)** / **Fauci di Palude** (Black adult, Hammerfist vanguard — **conditional branch, D10, not yet resolved**: default = flees gravely wounded, may return later as a narrative hook, not guaranteed at Rethmar; PG-kill branch = dies at Hammerfist, −1 dragon, see §2.3) |
+| **Dragons (5 AP-original upscaled)** | 5 | Abithriax (Red young adult) / Regiarix (Black young adult, Lhesper) / Ozyrrandion (Green adult, Tower — colore RHoD) / **Tyrgarun (Blue Very Old, CR 19 — sky-terror of the battle, NOT Azarr Kul's mount, D11 v2)** / **Fauci di Palude** (Black adult, Hammerfist vanguard — **conditional branch, D10, not yet resolved**: default = flees gravely wounded, may return later as a narrative hook, not guaranteed at Rethmar; PG-kill branch = dies at Hammerfist, −1 dragon, see §2.3) |
 | **Draconic spawn = Razorfiend (Tiamat colors)** | 8 | Assigned to Wyrmlord villains upscaled — **tier élite CR 13 «Blackspawn Alfa»** (`Bestiario/mostri/razorfiend-blackspawn-alfa-cr13.md`, DM 2026-07-20); i razorfiend CR 8-9 restano truppa d'ondata |
 | Compagnia Drow di Sonjak | 305 | |
 | Githyanki di Vaereth | 375 | |
@@ -176,12 +176,12 @@ B1 (not yet written), not in this tracker.
 | PG kill Fauci di Palude at Hammerfist (D10 alternate branch, before he flees under 50 hp) | −1 dragon (removed from Rethmar pool entirely) |
 | Fauci di Palude flees under 50 hp (D10 **default** branch — Hammerfist Schede §1 Tattiche) | No change to horde total; he is simply absent from Rethmar unless a later narrative hook brings him back (piano ARC-08 C2/EVENT-DECK, not yet written) |
 
-**Worst-case horde at Rethmar:** ~12,700 | **Best-case (all PG
-sabotages):** ~7,200
+**Worst-case horde at Rethmar:** ~9,790 | **Best-case (all PG
+sabotages, Ghostlord redento):** ~7,590
 
 ### 2.4 Rethmar Defenders — PG-Dependent Balance
 
-**Baseline (no PG quests completed):** ~2,200 → ratio **4.5:1** → sconfitta
+**Baseline (no PG quests completed):** ~2,200 → ratio **4.0:1** → sconfitta
 quasi certa.
 
 <!-- gen:state:difensori -->
@@ -219,11 +219,11 @@ Difensori con la stessa metodologia dual-clock di §2 qui sopra).
 
 | Scenario PG | Horde | Difensori | Rapporto |
 |---|---|---|---|
-| Worst (Ghostlord ostile, Xal'thor allea, 0 quest) | 12,700 | 2,200 | **5.8:1** ☠ |
-| Baseline (0 quest) | 9,400 | 2,200 | **4.3:1** |
-| Medio (2–3 quest + sabotaggi parziali) | 8,000 | 2,620 | **3.1:1** |
-| Ottimale (tutte quest + Lhesper + Tower) | 6,800 | 3,770 | **1.80:1** |
-| Leggendario (ottimale + Ghostlord redento + Collezionista stop) | 6,400 | 4,370 | **1.46:1** |
+| Worst (Ghostlord ostile, Xal'thor allea, 0 quest) | 9,790 | 2,200 | **4.4:1** ☠ |
+| Baseline (0 quest) | 8,790 | 2,200 | **4.0:1** |
+| Medio (2–3 quest + sabotaggi parziali) | 8,140 | 3,100 | **2.6:1** |
+| Ottimale (tutte quest + Lhesper + Tower) | 7,990 | 3,220 | **2.5:1** |
+| Leggendario (ottimale + Ghostlord redento + Collezionista stop) | 7,590 | 3,820 | **2.0:1** |
 <!-- /gen:state:scenari -->
 
 **Riferimento Hammerfist:** 900/300 = **3:1** (battaglia vinta con
@@ -275,7 +275,7 @@ the listed consequence triggers.
 | Wyrmlord Saarvith + Regiarix | 🔴 attivo | Lhesper ruins | Rebuild dragonrider corps from black dragon spawn | 3/8 | Lhesper becomes a fortified war camp; CR +1 to assault |
 | Xal'thor (Illithid Coordinator, psionic) | 🔴 attivo | En route with an Illithid invasion force (psionic thralls, larvae, a small core of dominated Githyanki — NOT the free Githyanki dragon-rider force led by Vaereth, which is a separate and hostile faction) | Day 3 fixed assault on the Dauth Tournament to seize Tordek's **Bracieri Gemelli** (planar keys to the Eternal Forge); does NOT target the Orbe delle Otto Porte | Fixed: triggers Day 3 of Tournament regardless | Tournament becomes combat encounter |
 | Sethrax il Velato (Illithid emissary, Zalkatar's conclave) | 🔴 attivo | Dauth — infiltrated as tournament finalist "Kethran Mano di Pietra" | Extract a "Seme di Porta" from the Orbe delle Otto Porte during the Tournament's peak resonance, deliver it to Zalkatar at the Invisible Tower | Sync to Tournament (Day 1 = arrival; Day 2 = entered as finalist; Day 3 Round 7 = forced unmasking by Xal'thor's portal) | Sethrax flees to Invisible Tower with the seed → Zalkatar gains +2 effective CR + new orb-derived Mind Blast in P2A finale (Artemis's quest) |
-| Azarr Kul (High Wyrmlord) — **Ritual Clock, see §2.0** (NOT the March Clock; the horde's physical approach is tracked separately in §2.1, currently Day 19 of 42) | 🔴 attivo | Fane of Tiamat (Shaar) | Ritual sacrifices/planar conjunctions to summon the Avatar of Tiamat during the Rethmar siege (Day 40-42, Phase 2). Advances only on explicit triggers: +1 per Warpriest élite mass sacrifice (Day 35-38), +2 if Giant Wave ×1 breaches the walls (Phase 1), +3 if Giant Wave ×2 breaches (Phase 3) — see `00_Red Hand Of Doom/Armate-SINCRONIZZAZIONE-CAMPAGNA.md` §4b | 9/18 | Avatar of Tiamat manifests over Rethmar during Phase 2's 10-round ritual (D8) |
+| Azarr Kul (High Wyrmlord) — **Ritual Clock, see §2.0** (NOT the March Clock; the horde's physical approach is tracked separately in §2.1, currently Day 19 of 42) | 🔴 attivo | Fane of Tiamat (Shaar) | Ritual sacrifices/planar conjunctions to summon the Avatar of Tiamat during the Rethmar siege (Day 43-45, Phase 2 on Day 44). Advances only on explicit triggers: +1 per Warpriest élite mass sacrifice (Day 35-38), +2 if Giant Wave ×1 breaches the walls (Phase 1), +3 if Giant Wave ×2 breaches (Phase 3) — see `00_Red Hand Of Doom/Armate-SINCRONIZZAZIONE-CAMPAGNA.md` §4b | 9/18 | Avatar of Tiamat manifests over Rethmar during Phase 2's 10-round ritual (D8) |
 | Conte Valerius (manipulator) | 🔴 attivo | Capital city | Legalize horde funding via "patriotic emergency" loans | 2/8 | Party loses access to legitimate guild merchants |
 | **Mira Serani «l'Aranea»** (aranea mutaforma, Red Hand intel) — canonizzata 2026-07-20, `Bestiario/villain/Mira_Serani/` | 🔴 attivo | Mobile — infiltrata nell'onda profughi (Guado → Rethmar) | Raccogliere intel su difese di Rethmar e **artefatti dei PG** per l'orda; spacciarsi per la figlia morta di Lorana (bimba/adolescente); **evitare Lorana** | Trigger, non clock numerico | **Hard counter**: se incrocia Lorana → smascherata a vista, combatte solo per fuggire. Ogni intel raccolta **alimenta i clock esistenti** (Sal/Sonjak/Fase 0-1), non ne apre uno nuovo |
 | **Ghaurush «Cenerevento»** (Ogre magi/Stregone 8, GS 16; GS 18 al secondo incontro) — approvato 2026-08-05, `Bestiario/villain/Ghaurush_Cenerevento/` | 🔴 attivo | Retrovie dell'orda, dove ci sono acqua corrente e roccia | Negoziare, o prendere con la forza, le gallerie alte di Hammerfist. **Non serve Tiamat: incassa** | 0/6 | Prende le gallerie alte senza trattare: **+1 CS alla Fase 1 di Rethmar**, e le due lettere che prova i traffici Sonjak↔Collezionista restano inutilizzate |

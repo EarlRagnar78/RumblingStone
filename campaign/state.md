@@ -220,12 +220,12 @@ B1 (not yet written), not in this tracker.
 | PG kill Fauci di Palude at Hammerfist (D10 alternate branch, before he flees under 50 hp) | −1 dragon (removed from Rethmar pool entirely) |
 | Fauci di Palude flees under 50 hp (D10 **default** branch — Hammerfist Schede §1 Tattiche) | No change to horde total; he is simply absent from Rethmar unless a later narrative hook brings him back (piano ARC-08 C2/EVENT-DECK, not yet written) |
 
-**Worst-case horde at Rethmar:** ~12,700 | **Best-case (all PG
-sabotages):** ~7,200
+**Worst-case horde at Rethmar:** ~9,790 | **Best-case (all PG
+sabotages, Ghostlord redento):** ~7,590
 
 ### 2.4 Rethmar Defenders — PG-Dependent Balance
 
-**Baseline (no PG quests completed):** ~2,200 → ratio **4.5:1** → sconfitta
+**Baseline (no PG quests completed):** ~2,200 → ratio **4.0:1** → sconfitta
 quasi certa.
 
 <!-- gen:state:difensori -->
@@ -263,11 +263,11 @@ Difensori con la stessa metodologia dual-clock di §2 qui sopra).
 
 | Scenario PG | Horde | Difensori | Rapporto |
 |---|---|---|---|
-| Worst (Ghostlord ostile, Xal'thor allea, 0 quest) | 12,700 | 2,200 | **5.8:1** ☠ |
-| Baseline (0 quest) | 9,400 | 2,200 | **4.3:1** |
-| Medio (2–3 quest + sabotaggi parziali) | 8,000 | 2,620 | **3.1:1** |
-| Ottimale (tutte quest + Lhesper + Tower) | 6,800 | 3,770 | **1.80:1** |
-| Leggendario (ottimale + Ghostlord redento + Collezionista stop) | 6,400 | 4,370 | **1.46:1** |
+| Worst (Ghostlord ostile, Xal'thor allea, 0 quest) | 9,790 | 2,200 | **4.4:1** ☠ |
+| Baseline (0 quest) | 8,790 | 2,200 | **4.0:1** |
+| Medio (2–3 quest + sabotaggi parziali) | 8,140 | 3,100 | **2.6:1** |
+| Ottimale (tutte quest + Lhesper + Tower) | 7,990 | 3,220 | **2.5:1** |
+| Leggendario (ottimale + Ghostlord redento + Collezionista stop) | 7,590 | 3,820 | **2.0:1** |
 <!-- /gen:state:scenari -->
 
 **Riferimento Hammerfist:** 900/300 = **3:1** (battaglia vinta con

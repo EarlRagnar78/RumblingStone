@@ -984,6 +984,12 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: I · Ordine: 8 · Resp: Jfs su card (opzione consigliata: accenderlo solo se R-125 mostra che serve) · Dip: R-119 · Dal: 2026-12-02 · Fonte: coordinatore 2/12 (09:47) · Milestone: continuo
   - Chiusura: il permesso è letto dalle impostazioni del repository e il suo stato è scritto qui; se è spento, i job `visto` e `promozioni` non possono aprire PR e Jfs sceglie su card se accenderlo o lasciare quei due passi a mano. Da questa sessione non si può leggere: l'accesso a quel percorso passa da un proxy che lo nega.
   - Misura: `gh api repos/gsamuele78/RumblingStone/actions/permissions/workflow --jq .can_approve_pull_request_reviews` risponde `true`, o la card di Jfs dice di lasciarlo spento.
+  - Esito (5/12, thread «Provare i job del piano (fase A)», prova di R-125): il permesso non serve ai job `visto`, `promozioni` e `readme`. Le PR le apre la GitHub App `rumblingstone-piano[bot]` col token del passo «Token della GitHub App», e `GITHUB_TOKEN` non entra. Lo mostrano l'autore delle PR #582, #609, #615 e #636 e il passo verde nelle corse. Da questa sessione il valore del permesso non si legge (il proxy nega `actions/permissions/workflow`), ma acceso o spento non cambia i job. Il nodo resta aperto: la misura vuole la risposta della card di Jfs, e qui si propone di lasciarlo spento.
+  - Decisione di Jfs: 9/12 19:06 UTC, su card (cmsg_019sykApdKEBBe8D8NJyiFEG7HgBpZ2iHMMLMp7SWed45n), «Lascialo spento». Nessun cambio alle impostazioni: i job `visto`, `promozioni` e `readme` aprono le PR con la App `rumblingstone-piano[bot]`.
+  - Criteri:
+    - [x] le PR del Visto sono aperte dalla App, non da `github-actions` · `gh api repos/gsamuele78/RumblingStone/pulls/615 --jq .user.login | grep -q "rumblingstone-piano"`
+    - [x] l'esito della prova è scritto in questo nodo · `grep -q "il permesso non serve ai job" plans/PIANO-RIPRESA-ORCHESTRATA.md`
+    - [x] Jfs ha risposto alla card sul permesso (accenderlo o lasciarlo spento) · `grep -q "^  - Decisione di Jfs:" plans/PIANO-RIPRESA-ORCHESTRATA.md`
 
 - [x] **R-127** Ripresa a freddo: un coordinatore nuovo riparte usando solo il repo
   - Padre: I · Ordine: 9 · Resp: coordinatore nuovo (thread senza memoria della sessione) con `custode-memoria` · Dip: R-119 · Dal: 2026-12-02 · Fonte: coordinatore 2/12 (09:47), ADR-0161 regola 17.6 · Milestone: continuo · Visto: #687 · 1e8660bc · 2026-12-09 · coordinatore

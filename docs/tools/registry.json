@@ -2,7 +2,7 @@
   "generated_by": "scripts/tools_manifest.py",
   "source": "scripts/tools.manifest.json",
   "manifest_version": "1.0.0",
-  "tool_count": 178,
+  "tool_count": 179,
   "tools": [
     {
       "id": "suggest_encounter",
@@ -13411,6 +13411,88 @@
       "docs": [
         "plans/esperimenti/drappo-palio-2026-11-01/RAPPORTO.md",
         "plans/PIANO-TRAVASO-DRAPPO-CAMPAGNA.md"
+      ]
+    },
+    {
+      "id": "misura_documentazione",
+      "path": "scripts/misura_documentazione.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/misura_documentazione.py --json",
+      "summary": "Un solo comando misura la documentazione (R-081): link rotti dei tre documenti d'ingresso, righe e badge del README contro il tetto di plans/misura-documentazione.json, rimandi del README a roadmap e milestone, «N ADR» del README, diagrammi Mermaid per cartella, pagine di docs/ che gli indici non nominano, età di ogni pagina dall'ultimo commit, Gulpease, debito di struttura. Richiama validate_docs, documentazione_allineata e misura_craft; con --check esce 1 se un controllo bloccante è rosso.",
+      "use_case": "«Com'è la documentazione prima e dopo la revisione di un rilascio? Il README è sotto il tetto e rimanda a roadmap e milestone?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [
+        "git"
+      ],
+      "args": [
+        {
+          "name": "--json",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Uscita JSON."
+        },
+        {
+          "name": "--check",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Esce 1 se un controllo bloccante è rosso."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "plans/debito-documentazione.json",
+          "kind": "json",
+          "required": false,
+          "schema": null
+        },
+        {
+          "path": ".claude/settings.json",
+          "kind": "json",
+          "required": false,
+          "schema": null
+        }
+      ],
+      "outputs": [
+        {
+          "path": "stdout",
+          "kind": "text",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "niente di nuovo scoperto, o debito entro il tetto; con --attiva sempre",
+        "1": "un elemento nuovo non citato, o debito oltre il tetto",
+        "2": "errore d'uso (revisione inesistente, git assente, tetto illeggibile)"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": ""
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python scripts/documentazione_allineata.py --help",
+      "tests": [
+        "scripts/tests/test_documentazione_allineata.py"
+      ],
+      "docs": [
+        "docs/INDEX.md"
       ]
     },
     {

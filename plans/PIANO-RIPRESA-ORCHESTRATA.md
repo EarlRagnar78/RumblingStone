@@ -733,6 +733,11 @@ Mermaid fra quelli di `docs/`, `plans/` e README (1 nel README), 31 file in `doc
   - Resp: `sviluppatore` poi `autore-documenti` · Dip: — · Dal: 2026-12-02 · Fonte: richiesta di Jfs; riusa `validate_docs.py --sorgenti`, `documentazione_allineata.py --debito`, `misura_craft.py --stile` (una norma, un rilevatore)
   - Chiusura: uno script di misura della documentazione (da creare) (solo stdlib, `--json`, `--check`) richiama i tre rilevatori esistenti, aggiunge solo ciò che manca (conteggio dei diagrammi, età dalla data dell'ultimo commit, rimandi del README a roadmap e milestone) e scrive la riga di misura; ha test, voce nel manifest e la norma nel registro delle norme (G3).
   - Misura: `python3 scripts/misura_documentazione.py --check` esce 0 (script oggi assente).
+  - Criteri:
+    - [x] lo script esiste ed esce 0 sul repo · `python3 scripts/misura_documentazione.py --check`
+    - [x] i suoi test passano · `python3 -m pytest scripts/tests/test_misura_documentazione.py -q`
+    - [x] il manifest lo copre · `python3 scripts/tools_manifest.py --check`
+    - [ ] la PR è unita su main
 
 - [ ] **R-082** README riscritto come punto di partenza: che cosa è il progetto, come si parte, mappa della documentazione in forma Diátaxis, roadmap e milestone con stato misurato, dove si decide (ADR), come si contribuisce
   - Padre: H · Milestone: v1.5.0

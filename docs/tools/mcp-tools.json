@@ -5336,6 +5336,36 @@
       "deterministic": true
     },
     {
+      "name": "misura_documentazione",
+      "description": "«Com'è la documentazione prima e dopo la revisione di un rilascio? Il README è sotto il tetto e rimanda a roadmap e milestone?»\n\nUn solo comando misura la documentazione (R-081): link rotti dei tre documenti d'ingresso, righe e badge del README contro il tetto di plans/misura-documentazione.json, rimandi del README a roadmap e milestone, «N ADR» del README, diagrammi Mermaid per cartella, pagine di docs/ che gli indici non nominano, età di ogni pagina dall'ultimo commit, Gulpease, debito di struttura. Richiama validate_docs, documentazione_allineata e misura_craft; con --check esce 1 se un controllo bloccante è rosso.",
+      "use_case": "«Com'è la documentazione prima e dopo la revisione di un rilascio? Il README è sotto il tetto e rimanda a roadmap e milestone?»",
+      "invocation": "python3 scripts/misura_documentazione.py --json",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "json": {
+            "type": "boolean",
+            "description": "Uscita JSON."
+          },
+          "check": {
+            "type": "boolean",
+            "description": "Esce 1 se un controllo bloccante è rosso."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "stdout"
+      ],
+      "exit_codes": {
+        "0": "niente di nuovo scoperto, o debito entro il tetto; con --attiva sempre",
+        "1": "un elemento nuovo non citato, o debito oltre il tetto",
+        "2": "errore d'uso (revisione inesistente, git assente, tetto illeggibile)"
+      },
+      "deterministic": true
+    },
+    {
       "name": "misura_sintassi",
       "description": "«Quanti calchi sintattici e quante frasi oltre i due livelli di subordinate hanno i box di questo master?»\n\nI calchi sintattici di Cerruti (soggetto preverbale indefinito, aggettivo complesso anteposto, stare + gerundio, pronome soggetto) e i tratti alla Profiling-UD (profondità, livelli di subordinate, lunghezza delle dipendenze, MATTR e ripetizione dei lemmi) sui box read-aloud, con spaCy e it_core_news_md. Misura, non cancello: senza spaCy dice che salta ed esce 0.",
       "use_case": "«Quanti calchi sintattici e quante frasi oltre i due livelli di subordinate hanno i box di questo master?»",

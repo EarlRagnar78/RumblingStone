@@ -17047,6 +17047,33 @@
           "desc": "Corse attese, riuscite e giorni saltati negli ultimi N giorni finiti"
         },
         {
+          "name": "--coda-readme",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Esce 3 se una PR aperta e non in bozza ha l'auto-merge attivo: il riallineo del README aspetta (R-243)"
+        },
+        {
+          "name": "--misura-readme",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Riallinei del README nelle ultime --ore ore e PR in coda che hanno colpito (R-243)"
+        },
+        {
+          "name": "--ore",
+          "type": "int",
+          "required": false,
+          "default": "24",
+          "choices": null,
+          "repeatable": false,
+          "desc": "Finestra di --misura-readme in ore"
+        },
+        {
           "name": "--giorni",
           "type": "int",
           "required": false,

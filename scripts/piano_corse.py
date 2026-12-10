@@ -27,6 +27,21 @@ rifare un conto senza rete.
 Uscita: 0 sempre, salvo errori d'uso (2) o un'API che non risponde (3). Il
 turno, con un'API muta, risponde «sì» per entrambi i job: meglio una corsa in
 più che una saltata.
+
+Il riallineo del blocco del README e la coda di merge (R-243, ADR-0183). Il job
+`readme` apre una PR a ramo fisso `piano/readme` a ogni merge su main. Con i
+controlli richiesti in modo stretto, il suo merge rende «behind» la PR del
+piano che aspetta in auto-merge, e se quella tocca il README la rende «dirty».
+`--coda-readme` dice se il riallineo deve aspettare: esce 3 (attesa, non
+errore) se una PR aperta, non in bozza e diversa da `piano/readme`, ha
+l'auto-merge attivo; 0 se la via è libera o se l'API non risponde (meglio un
+riallineo in più che un blocco fermo). `--misura-readme` conta, nelle ultime
+`--ore` ore, i riallinei uniti, i loro minuti dall'apertura al merge e i
+«colpi»: le PR che al momento di un merge del riallineo avevano l'auto-merge
+attivo e non erano ancora unite. Ogni colpo dice se la PR era in coda già
+all'apertura del riallineo (lo ferma `--coda-readme`) o ci è entrata dopo (lo
+ferma il workflow `piano-readme-cede.yml`, che toglie l'auto-merge al
+riallineo aperto).
 """
 
 from __future__ import annotations
@@ -148,6 +163,94 @@ def scarica(repo: str, dal: dt.date) -> list[dict]:
     return jobs
 
 
+RAMO_README = "piano/readme"
+ATTIVA = ("auto_merge_enabled", "auto_squash_enabled", "auto_rebase_enabled")
+
+
+def coda_readme(aperte: list[dict]) -> list[int]:
+    """Le PR aperte che il riallineo deve aspettare: non bozze, auto-merge attivo, non `piano/readme`."""
+    return sorted(
+        p["number"] for p in aperte
+        if not p.get("draft") and p.get("auto_merge") and (p.get("head") or {}).get("ref") != RAMO_README
+    )
+
+
+def istante(s: str) -> dt.datetime:
+    return dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+
+
+def in_coda(eventi: list[dict], t: dt.datetime) -> bool:
+    """L'auto-merge della PR era attivo all'istante `t` e la PR non era ancora unita né chiusa?"""
+    attiva = False
+    for e in sorted(eventi, key=lambda e: e["quando"]):
+        if istante(e["quando"]) >= t:
+            break
+        if e["evento"] in ATTIVA:
+            attiva = True
+        elif e["evento"] in ("auto_merge_disabled", "merged", "closed"):
+            attiva = False
+    return attiva
+
+
+def misura_readme(dati: dict) -> dict:
+    """Riallinei, minuti dall'apertura al merge e colpi sulle PR in coda."""
+    riallinei = [r for r in dati.get("riallinei", []) if r.get("unita")]
+    colpi = []
+    for r in riallinei:
+        aperta, unita = istante(r["aperta"]), istante(r["unita"])
+        for p in dati.get("pr", []):
+            if p["numero"] == r["numero"] or not in_coda(p["eventi"], unita):
+                continue
+            colpi.append({"riallineo": r["numero"], "pr": p["numero"],
+                          "quando": "in coda all'apertura" if in_coda(p["eventi"], aperta)
+                          else "entrata in coda dopo l'apertura"})
+    minuti = [(istante(r["unita"]) - istante(r["aperta"])).total_seconds() / 60 for r in riallinei]
+    return {"riallinei": len(riallinei), "minuti": round(sum(minuti)),
+            "mediana": round(sorted(minuti)[len(minuti) // 2], 1) if minuti else 0, "colpi": colpi}
+
+
+def misura_readme_md(m: dict, ore: int) -> str:
+    righe = [f"### Riallinei del README nelle ultime {ore} ore (R-243)", "",
+             f"Riallinei uniti: {m['riallinei']} · minuti dall'apertura al merge: {m['minuti']} "
+             f"(mediana {m['mediana']}) · PR in coda colpite: {len(m['colpi'])}"]
+    for c in m["colpi"]:
+        righe.append(f"- #{c['riallineo']} ha colpito #{c['pr']}: {c['quando']}")
+    return "\n".join(righe) + "\n"
+
+
+def gh_lista(percorso: str) -> list:
+    out = subprocess.run(["gh", "api", "--paginate", percorso], capture_output=True, text=True, timeout=120)
+    if out.returncode != 0:
+        raise RuntimeError(out.stderr.strip() or f"gh api {percorso}: uscita {out.returncode}")
+    return json.loads(out.stdout.replace("][", ","))
+
+
+def scarica_readme(repo: str, dal: dt.datetime) -> dict:
+    """I riallinei uniti da `dal` e la storia dell'auto-merge delle PR aggiornate da allora."""
+    proprietario = repo.split("/")[0]
+    chiuse = gh_lista(f"repos/{repo}/pulls?state=closed&head={proprietario}:{RAMO_README}&per_page=100")
+    riallinei = [{"numero": p["number"], "aperta": p["created_at"], "unita": p["merged_at"]}
+                 for p in chiuse if p.get("merged_at") and istante(p["merged_at"]) >= dal]
+    pr = []
+    pagina = 1
+    while True:
+        lotto = gh_json(f"repos/{repo}/pulls?state=all&sort=updated&direction=desc&per_page=100&page={pagina}")
+        for p in lotto:
+            if istante(p["updated_at"]) < dal:
+                break
+            if p["head"]["ref"] == RAMO_README:
+                continue
+            eventi = [{"evento": e["event"], "quando": e["created_at"]}
+                      for e in gh_lista(f"repos/{repo}/issues/{p['number']}/timeline?per_page=100")
+                      if e.get("event") in ATTIVA + ("auto_merge_disabled", "merged", "closed") and e.get("created_at")]
+            if any(e["evento"] in ATTIVA for e in eventi):
+                pr.append({"numero": p["number"], "eventi": eventi})
+        if len(lotto) < 100 or (lotto and istante(lotto[-1]["updated_at"]) < dal):
+            break
+        pagina += 1
+    return {"riallinei": riallinei, "pr": pr}
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     azione = ap.add_mutually_exclusive_group(required=True)
@@ -155,6 +258,11 @@ def main(argv: list[str] | None = None) -> int:
                         help="Dice per promozioni e lunedi se la corsa di oggi serve ancora; con $GITHUB_OUTPUT scrive promozioni=… e lunedi=….")
     azione.add_argument("--misura", action="store_true",
                         help="Corse attese, riuscite e giorni saltati negli ultimi N giorni finiti.")
+    azione.add_argument("--coda-readme", action="store_true",
+                        help="Esce 3 se una PR aperta e non in bozza ha l'auto-merge attivo: il riallineo del README aspetta (R-243).")
+    azione.add_argument("--misura-readme", action="store_true",
+                        help="Riallinei del README nelle ultime --ore ore e PR in coda che hanno colpito (R-243).")
+    ap.add_argument("--ore", type=int, default=24, help="Finestra di --misura-readme in ore (predefinito 24).")
     ap.add_argument("--giorni", type=int, default=7, help="Finestra della misura in giorni (predefinito 7).")
     ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", "gsamuele78/RumblingStone"))
     ap.add_argument("--evento", default=os.environ.get("GITHUB_EVENT_NAME", "schedule"),
@@ -165,6 +273,8 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     if a.giorni < 1:
         ap.error("--giorni vuole almeno 1")
+    if a.coda_readme or a.misura_readme:
+        return main_readme(a)
     oggi = dt.date.fromisoformat(a.oggi) if a.oggi else dt.datetime.now(dt.timezone.utc).date()
     run_corrente = int(os.environ["GITHUB_RUN_ID"]) if os.environ.get("GITHUB_RUN_ID", "").isdigit() else None
 
@@ -204,6 +314,35 @@ def main(argv: list[str] | None = None) -> int:
         return 3
     m = misura(jobs, oggi, a.giorni)
     print(json.dumps(m, ensure_ascii=False, indent=1) if a.json else misura_md(m), end="" if not a.json else "\n")
+    return 0
+
+
+def main_readme(a: argparse.Namespace) -> int:
+    """`--coda-readme` e `--misura-readme` (R-243)."""
+    try:
+        if a.da_file:
+            with open(a.da_file, encoding="utf-8") as f:
+                dati = json.load(f)
+        elif a.coda_readme:
+            dati = gh_lista(f"repos/{a.repo}/pulls?state=open&per_page=100")
+        else:
+            dati = scarica_readme(a.repo, dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=a.ore))
+    except (OSError, RuntimeError, ValueError, KeyError, subprocess.TimeoutExpired) as e:
+        if a.coda_readme:
+            print(f"API muta ({e}): il riallineo procede, come prima di R-243.")
+            return 0
+        print(f"misura non disponibile: {e}", file=sys.stderr)
+        return 3
+    if a.coda_readme:
+        coda = coda_readme(dati)
+        if coda:
+            print("Il riallineo del README aspetta: in auto-merge " + ", ".join(f"#{n}" for n in coda)
+                  + ". Riparte al merge dell'ultima, con il blocco di tutte.")
+            return 3
+        print("Nessuna PR in auto-merge: il riallineo del README procede.")
+        return 0
+    m = misura_readme(dati)
+    print(json.dumps(m, ensure_ascii=False, indent=1) if a.json else misura_readme_md(m, a.ore), end="" if not a.json else "\n")
     return 0
 
 

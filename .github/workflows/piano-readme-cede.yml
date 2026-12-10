@@ -1,0 +1,42 @@
+name: Piano · il riallineo cede alla coda
+
+# R-243, ADR-0183. Il job «readme» di piano.yml apre la PR a ramo fisso piano/readme
+# 30-40 secondi dopo ogni merge su main, con l'auto-merge. Con i controlli richiesti in
+# modo stretto, il suo merge rende «behind» (o «dirty», se tocca il README) la PR del
+# piano che il coordinatore mette in auto-merge subito dopo: 16 colpi su 20 riallinei
+# fra il 9 e il 10/12, tutti con la PR entrata in coda dopo l'apertura del riallineo
+# (`python3 scripts/piano_corse.py --misura-readme --ore 30`).
+# Qui, quando una PR diversa da piano/readme attiva l'auto-merge, il riallineo aperto
+# lo perde: resta aperto e il job «readme» lo riaggiorna e lo rimette in coda al merge
+# seguente, se allora la coda è vuota. Nessun checkout: solo l'API, con il token del job.
+
+on:
+  pull_request:
+    types: [auto_merge_enabled]
+
+permissions:
+  contents: read
+
+jobs:
+  cede:
+    name: Il riallineo del README cede alla PR in coda
+    if: github.event.pull_request.head.ref != 'piano/readme' && vars.PIANO_OFF != '1'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Toglie l'auto-merge al riallineo aperto
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          n=$(gh api "repos/$GH_REPO/pulls?state=open&head=${GITHUB_REPOSITORY_OWNER}:piano/readme" --jq '.[0] | select(.auto_merge != null) | .number' || true)
+          if [ -z "$n" ]; then
+            echo "Nessun riallineo del README in auto-merge: niente da fare per la #$PR." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          gh pr merge "$n" --disable-auto \
+            && echo "La #$PR è in auto-merge: il riallineo #$n la aspetta e torna in coda al prossimo merge con la coda vuota." | tee -a "$GITHUB_STEP_SUMMARY" \
+            || echo "Non ho tolto l'auto-merge al riallineo #$n: la #$PR può finire behind, la riallinea il coordinatore." | tee -a "$GITHUB_STEP_SUMMARY"

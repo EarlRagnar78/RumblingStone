@@ -138,5 +138,51 @@ class Cli(unittest.TestCase):
             self.assertEqual(uscita.read_text(encoding="utf-8").split(), ["promozioni=true", "lunedi=true"])
 
 
+
+def pr(numero, ramo="claude/x", bozza=False, auto=True):
+    return {"number": numero, "draft": bozza, "auto_merge": {"merge_method": "squash"} if auto else None,
+            "head": {"ref": ramo}}
+
+
+class Readme(unittest.TestCase):
+    """R-243: il riallineo del README aspetta le PR in auto-merge e si misura."""
+
+    def test_coda_solo_pr_pronte_in_auto_merge(self):
+        aperte = [pr(800), pr(801, ramo="piano/readme"), pr(802, bozza=True), pr(803, auto=False), pr(799)]
+        self.assertEqual(m.coda_readme(aperte), [799, 800])
+
+    def test_in_coda_segue_l_ultimo_evento_prima_dell_istante(self):
+        ev = [{"evento": "auto_squash_enabled", "quando": "2026-12-10T10:00:00Z"},
+              {"evento": "auto_merge_disabled", "quando": "2026-12-10T10:20:00Z"},
+              {"evento": "auto_merge_enabled", "quando": "2026-12-10T10:40:00Z"},
+              {"evento": "merged", "quando": "2026-12-10T11:00:00Z"}]
+        self.assertFalse(m.in_coda(ev, m.istante("2026-12-10T09:59:00Z")))
+        self.assertTrue(m.in_coda(ev, m.istante("2026-12-10T10:10:00Z")))
+        self.assertFalse(m.in_coda(ev, m.istante("2026-12-10T10:30:00Z")))
+        self.assertTrue(m.in_coda(ev, m.istante("2026-12-10T10:50:00Z")))
+        self.assertFalse(m.in_coda(ev, m.istante("2026-12-10T11:30:00Z")))
+
+    def test_misura_distingue_coda_all_apertura_e_dopo(self):
+        dati = {"riallinei": [{"numero": 801, "aperta": "2026-12-10T10:00:00Z", "unita": "2026-12-10T10:17:00Z"},
+                              {"numero": 805, "aperta": "2026-12-10T12:00:00Z", "unita": None}],
+                "pr": [{"numero": 800, "eventi": [{"evento": "auto_squash_enabled", "quando": "2026-12-10T09:00:00Z"}]},
+                       {"numero": 802, "eventi": [{"evento": "auto_squash_enabled", "quando": "2026-12-10T10:01:00Z"}]},
+                       {"numero": 803, "eventi": [{"evento": "auto_squash_enabled", "quando": "2026-12-10T10:30:00Z"}]}]}
+        r = m.misura_readme(dati)
+        self.assertEqual((r["riallinei"], r["minuti"], r["mediana"]), (1, 17, 17.0))
+        self.assertEqual(sorted((c["pr"], c["quando"]) for c in r["colpi"]),
+                         [(800, "in coda all'apertura"), (802, "entrata in coda dopo l'apertura")])
+
+    def test_cli_coda_esce_3_con_la_coda_e_0_senza(self):
+        with tempfile.TemporaryDirectory() as d:
+            piena, vuota = Path(d, "piena.json"), Path(d, "vuota.json")
+            piena.write_text(json.dumps([pr(800)]), encoding="utf-8")
+            vuota.write_text(json.dumps([pr(801, ramo="piano/readme"), pr(802, bozza=True)]), encoding="utf-8")
+            self.assertEqual(m.main(["--coda-readme", "--da-file", str(piena)]), 3)
+            self.assertEqual(m.main(["--coda-readme", "--da-file", str(vuota)]), 0)
+            # API muta: il riallineo procede come prima di R-243.
+            self.assertEqual(m.main(["--coda-readme", "--da-file", str(Path(d, "manca.json"))]), 0)
+
+
 if __name__ == "__main__":
     unittest.main()

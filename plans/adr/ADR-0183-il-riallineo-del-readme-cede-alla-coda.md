@@ -1,0 +1,45 @@
+# ADR-0183: Il riallineo del README cede alle PR in auto-merge
+
+**Stato**: proposta (2026-12-10)
+**Data**: 2026-12-10
+**Decisione-fonte**: coordinatore, 10/12 20:54 (trovare chi apre i riallinei e proporre una modifica misurata) e 20:56 (via alla proposta consigliata, nodo R-243, tipo CI/workflow).
+**Rapporti**: corregge un effetto di ADR-0161 e di R-142 (il blocco `piano:inizio/fine` del README scritto da un solo job, con una PR a ramo fisso). Numero dichiarato qui: `plans/adr-prenotati.json` si aggiorna dal ramo che lo porta su main.
+
+## Contesto
+
+A ogni push su main il job «readme» di `.github/workflows/piano.yml` lancia `piano_ripresa.py --aggiorna-readme`. Se il blocco cambia, forza il ramo `piano/readme`, apre o aggiorna la PR e le accende l'auto-merge. La regola di main vuole i controlli richiesti aggiornati alla punta (`strict_required_status_checks_policy`), quindi ogni merge del riallineo rende behind le PR già in coda, e dirty quelle che toccano il README.
+
+`python3 scripts/piano_corse.py --misura-readme --ore 30` sul 9-10/12: 20 riallinei uniti, 424 minuti dall'apertura al merge (mediana 17), 16 PR in auto-merge colpite. Tutte e 16 sono entrate in coda dopo l'apertura del riallineo: il coordinatore accoda la PR seguente una quarantina di secondi dopo ogni merge, quando il riallineo è appena partito. Un controllo solo all'apertura del riallineo, la proposta consigliata del 20:54, avrebbe evitato 0 colpi su 16.
+
+## Decisione
+
+1. `piano_corse.py --coda-readme` legge le PR aperte ed esce 3 se ce n'è una non bozza con l'auto-merge acceso, fuori da `piano/readme`; esce 0 se non ce n'è o se l'API non risponde, così il riallineo procede come prima.
+2. Il job «readme» chiama `--coda-readme` prima di forzare il ramo: con la coda piena non apre e non aggiorna niente. Il merge dell'ultima PR in coda è un push su main e fa ripartire il job, che scrive il blocco di tutte in una volta.
+3. Dopo aver acceso l'auto-merge il job rilegge la coda e, se nel frattempo una PR vi è entrata, lo spegne.
+4. Il nuovo `.github/workflows/piano-readme-cede.yml` scatta su `pull_request: auto_merge_enabled`: se la PR non è `piano/readme`, spegne l'auto-merge del riallineo aperto. Il riallineo resta aperto e torna in coda al merge seguente. Sta in un file a parte perché un evento `pull_request` nuovo dentro `piano.yml` farebbe ripartire o saltare gli altri job di quel workflow.
+5. `piano_corse.py --misura-readme --ore N` dà riallinei, minuti e PR colpite, con il momento in cui ciascuna è entrata in coda. È la misura dei criteri del nodo.
+
+## Alternative considerate
+
+| Opzione | A favore | Contro |
+|---|---|---|
+| **Aspettare all'apertura e cedere quando una PR entra in coda** (scelta) | ferma anche i 16 colpi della misura; nessun permesso nuovo | il blocco resta indietro mentre la coda si muove |
+| Solo il controllo all'apertura | una riga nel job | 0 colpi evitati su 16 |
+| Merge queue di GitHub | è lo standard di fatto per questo problema | non disponibile per un repo di un utente (fino a dove so); cambierebbe tutta la coda |
+| Togliere `strict` dalla regola di main | nessuna PR diventa behind | allenta un cancello della CI: serve il sì diretto di Jfs, e le PR entrerebbero senza CI sulla punta |
+| Unire il blocco dentro ogni PR del piano | niente PR a parte | è il conflitto che R-142 ha tolto |
+
+## Le conseguenze
+
+Il blocco del README converge quando la coda si ferma: con una PR in coda dietro l'altra, il riallineo aspetta l'ultima. Prima del merge la stima è una ventina di minuti di ritardo per ciclo di merge, la mediana del riallineo di oggi.
+
+Quello che si paga:
+- ogni volta che il job riforza `piano/readme` la CI del riallineo riparte, anche se poi cede: i minuti di CI scendono solo se i riallinei uniti scendono, e lo dice la misura a 24 ore;
+- se una PR in coda viene chiusa senza merge non c'è push, e il blocco aspetta il merge seguente;
+- con l'API muta il job torna al comportamento di prima e il colpo può ripetersi;
+- il workflow nuovo spegne l'auto-merge con il token del job: se il permesso manca lo scrive nel riassunto e la PR in coda può finire behind come oggi.
+- una PR in auto-merge con i controlli rossi resta in coda finché qualcuno non la sblocca, e per tutto quel tempo il blocco non si riallinea;
+- dopo una cessione la PR `piano/readme` resta aperta senza auto-merge: se il blocco torna allineato per un'altra via resta lì, superata, finché non ricapita un diff;
+- l'interruttore `PIANO_OFF` è letto nell'`if` del job, come negli altri job di `piano.yml`: vale se la variabile è del repository, non se sta solo nell'environment `piano`.
+
+I criteri a 24 ore (0 PR colpite, meno dei 14 riallinei del 10/12, nessun diff a coda vuota) si leggono dopo il merge con `--misura-readme --ore 24`.

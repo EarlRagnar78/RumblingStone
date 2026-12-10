@@ -6,7 +6,7 @@ name: Piano
 #  - al merge su main: se il corpo dice «Chiude: sì» apre una PR che mette [x] e
 #    il Visto sul nodo, una alla volta e dopo i nodi da cui dipende (R-142);
 #  - al merge su main, il job «readme» riallinea il blocco del README con una sola
-#    PR a ramo fisso (R-142);
+#    PR a ramo fisso (R-142), ma non con una PR del piano in auto-merge (R-243);
 #  - il lunedì: riconciliazione con git, nodi oltre soglia e misura del
 #    mese, nel riepilogo del job e in un commento della issue «Stato del piano»;
 #  - ogni giorno, la promozione dei canali (ADR-0099): chi è pronto a
@@ -259,6 +259,18 @@ jobs:
             echo "Il blocco del README è già allineato." | tee -a "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
+          # R-243: con una PR in auto-merge il riallineo aspetta (uscita 3, non errore): il merge
+          # di quella PR fa ripartire questo job, che scrive il blocco di tutte in una volta.
+          rc=0
+          python3 scripts/piano_corse.py --coda-readme > "$RUNNER_TEMP/coda-readme.txt" || rc=$?
+          cat "$RUNNER_TEMP/coda-readme.txt" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$rc" = "3" ]; then
+            # Il riallineo già aperto perde l'auto-merge anche qui: il workflow cede non parte
+            # se la PR in coda è in conflitto o ha attivato l'auto-merge con GITHUB_TOKEN.
+            v=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=${GITHUB_REPOSITORY_OWNER}:piano/readme" --jq '.[0] | select(.auto_merge != null) | .number' || true)
+            [ -n "$v" ] && { gh pr merge "$v" --disable-auto --repo "$GITHUB_REPOSITORY" || true; }
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           ramo="piano/readme"
@@ -275,6 +287,12 @@ jobs:
           fi
           gh pr merge "$n" --auto --squash --repo "$GITHUB_REPOSITORY" \
             || echo "Auto-merge non attivato sulla PR #$n: la unisce il coordinatore." | tee -a "$GITHUB_STEP_SUMMARY"
+          # R-243: se nel frattempo una PR è entrata in auto-merge, il riallineo cede subito
+          # (lo stesso fa piano-readme-cede.yml quando la PR entra in coda dopo).
+          if ! python3 scripts/piano_corse.py --coda-readme >/dev/null; then
+            gh pr merge "$n" --disable-auto --repo "$GITHUB_REPOSITORY" \
+              && echo "Una PR è entrata in coda durante il riallineo: la #$n aspetta." | tee -a "$GITHUB_STEP_SUMMARY" || true
+          fi
 
   turno:
     name: Turno delle corse programmate

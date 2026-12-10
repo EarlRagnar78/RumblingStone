@@ -236,6 +236,13 @@ _NUMERI = {"one": 1, "two": 2, "three": 3, "four": 4}
 _TS_INGLESE = {"fortitude": "temp", "reflex": "rifl", "will": "vol"}
 
 
+def sigla_allineamento(tipo: "str | None") -> "str | None":
+    """La sigla dell'allineamento nel tipo: in coda («Medium humanoid, NE») o fra due virgole
+    («…(elf), NE, Ladro 5 / Assassino 4»); «B» e «M» valgono G ed E. Un numero dopo la virgola no."""
+    sigla = re.search(r"(?:,|\s)\s*\**([LNC][GNEBM]|N)\**\s*(?:\.?\s*$|,(?!\s*\d))", (tipo or "").strip())
+    return sigla.group(1).upper().translate(str.maketrans("BM", "GE")) if sigla else None
+
+
 def fatti_fisici(s: "L.Scheda") -> dict:
     """Quello che la scheda scrive di movimento, taglia, tipo e attacchi naturali.
 
@@ -271,8 +278,7 @@ def fatti_fisici(s: "L.Scheda") -> dict:
         base = L.ts_base(s.gruppi)[0]
     tra_parentesi = re.search(r"\(([^)]*)\)", s.tipo or "")
     sottotipi = {x.strip().lower() for x in tra_parentesi.group(1).split(",")} if tra_parentesi else None
-    sigla = re.search(r"(?:,|\s)\s*\**([LNC][GNEBM]|N)\**\s*\.?\s*$", (s.tipo or "").strip())
-    allineamento = sigla.group(1).upper().translate(str.maketrans("BM", "GE")) if sigla else None
+    allineamento = sigla_allineamento(s.tipo)
     return {"sottotipi": sottotipi, "allineamento": allineamento,
             "movimenti": movimenti, "taglia": L.taglia_di(testo) if s.tipo else None,
             "tipo": T_tipo(s.tipo), "attacchi_naturali": naturali, "attacco_completo": completo,

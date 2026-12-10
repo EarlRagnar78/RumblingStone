@@ -2044,22 +2044,30 @@ def _velocita_di_una_scheda(p: Path, testo: str, riga0: int, dal_nome: str) -> "
         return [], [{**base, "regola": "numero.velocita",
                      "testo": "velocità non ricostruibile: " + ", ".join(ignote) + " fuori dalle regole del plugin"}]
     oggetti = _oggetti_della_ca(s.testo, sistema)
-    if len(oggetti) > 1:
-        return [], [{**base, "regola": "numero.velocita",
-                     "testo": "velocità non ricostruibile: più di una riga della CA con un'armatura"}]
     per_armatura = {(a["ca"], a["des_max"]): a["categoria"] for a in mv["armature"].values()}
     ordine = ["leggera", "media", "pesante"]
-    categoria, scudo, nome_armatura = None, False, ""
-    for tipo, nome, ca, des_max, voce in (oggetti[0] if oggetti else []):
-        if tipo == "scudo":
-            scudo = True
-            continue
-        c = (mv["armature"].get(nome) or {}).get("categoria") or per_armatura.get((ca, des_max))
-        if c is None:
-            continue
-        if _MATERIALI[0][1].search(voce):               # mithral: una categoria più leggera
-            c = ordine[max(0, ordine.index(c) - 1)]
-        categoria, nome_armatura = c, nome
+
+    def _riga_della_ca(voci) -> "tuple[str | None, bool, str]":
+        categoria, scudo, nome_armatura = None, False, ""
+        for tipo, nome, ca, des_max, voce in voci:
+            if tipo == "scudo":
+                scudo = True
+                continue
+            c = (mv["armature"].get(nome) or {}).get("categoria") or per_armatura.get((ca, des_max))
+            if c is None:
+                continue
+            if _MATERIALI[0][1].search(voce):               # mithral: una categoria più leggera
+                c = ordine[max(0, ordine.index(c) - 1)]
+            categoria, nome_armatura = c, nome
+        return categoria, scudo, nome_armatura
+
+    # più righe della CA (il blocco e la prosa che lo ripete) valgono come una sola se dicono la stessa
+    # cosa per la velocità: stessa categoria d'armatura e stesso scudo
+    giudizi = [_riga_della_ca(voci) for voci in oggetti]
+    if len({g[:2] for g in giudizi}) > 1:
+        return [], [{**base, "regola": "numero.velocita",
+                     "testo": "velocità non ricostruibile: più righe della CA con un'armatura diversa"}]
+    categoria, scudo, nome_armatura = giudizi[0] if giudizi else (None, False, "")
     atteso, perche = velocita_razze[razza], [f"{razza} {velocita_razze[razza]}"]
     barbaro = mv["classi"].get("barbarian") or {}
     if livelli.get("barbarian") and barbaro and categoria not in barbaro.get("non_in", []):

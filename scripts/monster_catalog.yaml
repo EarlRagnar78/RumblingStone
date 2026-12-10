@@ -1282,8 +1282,8 @@ monsters:
     role: divine-caster
     environment: any
     source_file: "Bestiario/mostri/gnoll-cleric-yeenoghu-cr7.md"
-  - id: gnoll-chieftain-barbarian-8-786e10
-    name: "Gnoll Chieftain (Barbarian 8)"
+  - id: gnoll-chieftain-barbarian-9-786e10
+    name: "Gnoll Chieftain (Barbarian 9)"
     cr: 10.0
     faction: gnoll
     role: melee-boss

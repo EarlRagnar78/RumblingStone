@@ -2333,8 +2333,8 @@ monsters:
     role: mounted-elite
     environment: any
     source_file: "Bestiario/mostri/thayan-knight-cr8.md"
-  - id: thayan-red-wizard-7-evoker-50abb1
-    name: "Thayan Red Wizard 7 (Evoker)"
+  - id: thayan-red-wizard-9-evoker-50abb1
+    name: "Thayan Red Wizard 9 (Evoker)"
     cr: 9.0
     faction: teschio-nero-thay
     role: arcane-blaster

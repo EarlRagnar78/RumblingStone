@@ -4702,3 +4702,14 @@ repo scritto con altre parole.
 - **Misura:** `stato_compito.py calcola R-126 --esegui` 100% (3/3); `piano_ripresa.py --check` integro.
 - **Documentazione allineata (`autore-documenti`):** cruscotto del README (7/62 nel gruppo I), riga dell'Esito del nodo, `docs/explanation/PIANO-DI-RIPRESA-PERCHE.md` e `docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md`, che davano R-126 come aperto.
 - **Limite dichiarato:** il valore del permesso non si legge da qui (il proxy nega `actions/permissions/workflow`): la misura del nodo è soddisfatta dalla seconda alternativa, la card di Jfs. Numero MS provvisorio, il coordinatore rinumera al via.
+
+### MS-0399 · 2026-12-10 · R-140: i thread col nodo in una PR aperta o nella coda non sono «senza nodo»
+
+- **Data:** 2026-12-10
+- **PR:** #793
+- **ADR:** ADR-0161
+- **Nodo:** R-140
+- **Temi:** thread fermi, collegamento ai nodi, censimento, sveglia, regola 10
+- **Origine:** richiesta di Jfs del 10/12 17:09 («ci sono altri thread senza nodi assegnati inattivi?») e via del coordinatore delle 17:15.
+- **Testo:** Dei 22 thread non risolti tutti hanno un nodo: 18 su main (4 col campo `Thread:`), 4 solo in una PR aperta. `piano_ripresa --thread --check` ne dava 18 senza nodo e la sveglia senza `--git` 11. Una PR sul piano non può scrivere `Thread:` su più nodi (`diff_nodo`, regola 10): ogni thread lo scrive nella PR del suo nodo. Aggiunto `--thread-fonti`, che legge l'uscita della sveglia. Nessun nodo nuovo.
+- **Non fatto:** il criterio 3 di R-140 resta aperto; il comando del criterio parla di /mnt/project-files/thread.tsv, che non esiste.

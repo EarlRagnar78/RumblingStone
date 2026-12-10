@@ -1,6 +1,6 @@
 # ADR-0126 — Una scheda si verifica senza omissioni, senza tolleranza e col motore di gioco dichiarato
 
-**Stato**: accettata (2026-12-05), con i lotti 9-12 ancora da fare; D-B, D-B-bis, D-B-ter e D-C scelte dal DM il 2026-11-12
+**Stato**: attuata (2026-12-10), con i residui dichiarati nell'addendum del 2026-12-10 e tracciati dai nodi R-218..R-222; D-B, D-B-bis, D-B-ter e D-C scelte dal DM il 2026-11-12
 **Data**: 2026-11-12
 **Decisione-fonte**: il DM (Jfs), 2026-11-12: completare le regole di SRD d20, D&D 3.5 e PF1e «senza omettere nulla», stringere la tolleranza sui bonus («un +4 è un bonus davvero importante»), aggiungere la variante della campagna (il risultato più forte fra SRD → 3.5 → PF1e) con una logica deterministica, poter vincolare il motore di gioco, accettare le forme ibride solo nella variante.
 **Rapporti**: prosegue [ADR-0124](ADR-0124-le-regole-si-verificano-in-python-e-l-llm-riceve-regola-e-controesempio.md) (verifica via MCP); applica [ADR-0118](ADR-0118-un-numero-entra-solo-se-la-regola-lo-calcola.md) (il numero più forte vale solo se si ricostruisce) e [ADR-0121](ADR-0121-un-plugin-di-regole-si-misura-contro-la-fonte.md) (un plugin si misura contro la fonte). È un ADR di programma: una sezione per lotto, aggiunta quando il lotto arriva.
@@ -1565,3 +1565,20 @@ Nella variante non c'è nessuna ibrida: ogni elemento sta nel sistema della sua 
 **Decisione.** `sistemi/pf1e/dati/linguaggi.toml` è scritto dal PRD da `estrai_linguaggi_pf1e.py`: la voce «Languages» delle sette razze del Core e «Bonus Languages» del druido. `verifica_scheda` usa lo stesso conto del 3.5; per riconoscere la razza prende da quello i nomi delle sette razze del Core (`_con_le_razze_del_core`). Il gnomo PF1e parla anche Silvano. I linguaggi a scelta per l'Intelligenza non si giudicano.
 
 **Conseguenze.** Nei moduli PF1e e nel Bestiario nessuna violazione, e nessuna scheda in più giudicata: oggi nessuna scheda PF1e di una razza del Core ha la riga dei linguaggi. Le razze fuori dal Core restano non verificabili fino ai modificatori di livello (R-225).
+
+### Addendum 2026-12-10: lotto 12, i residui dichiarati e la proposta di chiusura (nodo R-178)
+
+**Contesto.** I lotti 9, 10 e 11 sono su main: psionici, invocazioni e le classi e gli incantesimi dei manuali da dndtools (R-176, R-212, R-213, R-214), i dati PF1e di aonprd con i prezzi e il danno delle armi del Core (R-177, R-215), il parametro `motore` con la variante `rumblingstone` e il registro delle ibride (R-175). Il lotto 12 chiede che gli strumenti MCP espongano `motore` e la verifica completa, che le guide dicano lo stato vero e che i residui promessi siano chiusi o dichiarati.
+
+**Misura.** Gli strumenti MCP vengono dal manifest: `verifica_scheda` ha `motore` fra i suoi argomenti e `motore_scheda` è uno strumento a sé (`docs/tools/mcp-tools.json`, `tools_manifest.py --check` conforme). `verifica_scheda.py Bestiario --json` su main 60a0eb32: 133 schede, 0 violazioni, 223 non verificabili. Per regola, i non verificabili sono: grado di sfida 65 (razza senza dado vita noto, composizione dei dadi vita non scritta, modello), danno 51 (attacchi naturali con il dado che viene dalla creatura, armi fuori tabella), CA 26 (voci non elencate), nome di talento 12, nome di incantesimo 11, velocità 10 (armatura con più righe di CA), prestigio 10, e gli altri 38 sparsi in una ventina di regole da uno a quattro casi (somma 223).
+
+**Residui dichiarati, non chiusi.**
+1. Mostri dei manuali e razze fuori dalla fonte: abishai, flind, naga d'ossa, githyanki, orog, myconid, razorfiend. Il grado di sfida non si ricostruisce senza il dado vita e il grado della base (65 schede).
+2. Il dado degli attacchi naturali coi modelli e le armi fuori tabella (51 righe).
+3. Razza e ira del verificatore cieco, derivati e copie in prosa: promessi dall'addendum del 5/12 e non misurati in questo giro.
+4. Di R-176: manovre e poteri per nome, truename, patto, ombra e incarnum. I dati di Warlock, Swordsage e psionici ci sono, questi cinque no.
+5. Le nove pagine di manuali di dndtools che danno 404 (spellsca, cadv, cc, cdiv, cmage, cscou, cwar, fc1, fc2) e le 198 armi PF1e oltre il Core.
+
+**Decisione.** Il DM (Jfs, 2026-12-10, card) sceglie «attuata, residui dichiarati»: l'ADR passa ad attuata con l'elenco misurato qui sopra come limite scritto. Il programma dei dodici lotti è finito; i residui non sono lavoro nascosto ma nodi del piano. Le altre due strade, lasciare «accettata» con un nodo per residuo o tenere aperto il lotto 12, non sono state scelte.
+
+**I residui come nodi.** I residui diventano nodi del piano master, con una PR e la misura prima e dopo ciascuno: R-218 (grado di sfida delle razze e dei modelli), R-219 (dado degli attacchi naturali coi modelli), R-220 (CA, velocità, prestigi), R-221 (manovre, poteri, truename, patto, ombra, incarnum), R-222 (le nove pagine di dndtools in 404). Le 198 armi dei manuali, e con esse le armi fuori tabella, sono di R-217 nel thread PF1e; il danno degli attacchi naturali PF1e non ha nodo qui. I nodi sono nel piano in v1.3.0, milestone confermata dal coordinatore.

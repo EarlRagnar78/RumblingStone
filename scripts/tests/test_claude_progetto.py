@@ -69,6 +69,62 @@ class TestClaudeProgetto(unittest.TestCase):
         self.lancia()
         self.assertEqual((self.casa / ".claude" / "settings.json").read_text(encoding="utf-8"), prima)
 
+    def _comandi(self, impostazioni: dict, evento: str) -> list[str]:
+        return [h["command"] for g in impostazioni["hooks"].get(evento, []) for h in g["hooks"] if h.get("type") == "command"]
+
+    def test_l_hook_di_collocazione_arriva_al_livello_utente_una_volta_sola(self) -> None:
+        # R-139: nei thread gli hook vengono da ~/.claude/settings.json, non dal settings del repo.
+        # `--hook-prompt` deve esserci, a percorso assoluto e senza duplicati, a ogni lancio.
+        self.lancia()
+        self.lancia()
+        for destinazione in (self.casa / ".claude" / "settings.json", self.tmp / ".claude" / "settings.json"):
+            with self.subTest(file=str(destinazione)):
+                utente = json.loads(destinazione.read_text(encoding="utf-8"))
+                prompt = self._comandi(utente, "UserPromptSubmit")
+                collocatori = [c for c in prompt if c.endswith('piano_ripresa.py" --hook-prompt')]
+                self.assertEqual(len(collocatori), 1, prompt)
+                self.assertNotIn("$CLAUDE_PROJECT_DIR", collocatori[0])
+                self.assertIn(str(self.repo), collocatori[0])
+                self.assertEqual(len(prompt), len(set(prompt)), "nessun comando doppio")
+                originale = json.loads((ROOT / ".claude" / "settings.json").read_text(encoding="utf-8"))
+                self.assertEqual(len(prompt), len(self._comandi(originale, "UserPromptSubmit")))
+
+    def test_un_settings_nostro_vecchio_si_riallinea_al_repo(self) -> None:
+        # Il difetto: il file utente nasce all'avvio del container e resta com'era; se il repo guadagna un hook
+        # dopo, nei thread già avviati non parte. Rilanciare lo script (o l'avvio di sessione) lo riallinea.
+        self.lancia()
+        file = self.casa / ".claude" / "settings.json"
+        vecchio = json.loads(file.read_text(encoding="utf-8"))
+        vecchio["hooks"]["UserPromptSubmit"][0]["hooks"] = [
+            h for h in vecchio["hooks"]["UserPromptSubmit"][0]["hooks"] if "--hook-prompt" not in h["command"]]
+        file.write_text(json.dumps(vecchio, indent=2) + "\n", encoding="utf-8")
+        self.assertFalse([c for c in self._comandi(json.loads(file.read_text(encoding="utf-8")), "UserPromptSubmit")
+                          if "--hook-prompt" in c])
+        self.lancia()
+        nuovo = json.loads(file.read_text(encoding="utf-8"))
+        self.assertEqual(len([c for c in self._comandi(nuovo, "UserPromptSubmit") if "--hook-prompt" in c]), 1)
+
+    def test_il_rilancio_senza_build_conserva_le_skill_spente_e_non_riscrive_il_file(self) -> None:
+        # L'avvio di sessione rilancia lo script con RS_SALTA_SKILL=1 (la build l'ha già fatta lui): le copie
+        # annidate spente dalla build precedente restano, e un file già uguale non si tocca (mtime).
+        self._skill_e_build(0)
+        file = self.casa / ".claude" / "settings.json"
+        prima = json.loads(file.read_text(encoding="utf-8"))["skillOverrides"]
+        self.assertEqual(prima["Repo Con Spazio:skill-a"], "off")
+        self.lancia()
+        dopo = json.loads(file.read_text(encoding="utf-8"))["skillOverrides"]
+        self.assertEqual(dopo, prima)
+        for bersaglio in (file, self.tmp / ".claude" / "settings.json"):
+            m = bersaglio.stat().st_mtime_ns
+            self.lancia()
+            self.assertEqual(bersaglio.stat().st_mtime_ns, m, f"{bersaglio} uguale: non si riscrive")
+
+    def test_l_avvio_di_sessione_riallinea_la_configurazione_dei_thread(self) -> None:
+        testo = (ROOT / ".claude" / "hooks" / "session-start.sh").read_text(encoding="utf-8")
+        self.assertIn("RS_SALTA_SKILL=1", testo)
+        self.assertIn("scripts/claude-progetto.sh", testo)
+        self.assertIn(".generato-da-rumblingstone", testo, "solo dove lo script ha già scritto lui")
+
     def _skill_e_build(self, esito: int) -> dict:
         for nome in ("skill-a", "skill-b"):
             (self.repo / "skills" / nome).mkdir(parents=True)

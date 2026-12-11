@@ -105,7 +105,7 @@ Cambiare la fiducia (i pesi, i voti) sposta tutte e tre le costanti: Platt e il 
 
 ## Registrare l'esito e leggere la percentuale
 
-Il registro `plans/colloca-esiti.jsonl` dice quante collocazioni automatiche erano giuste su richieste vere. Si riempie in due tempi: la collocazione quando arriva la richiesta, l'esito quando il nodo nasce. Oggi il secondo tempo è a mano.
+Il registro `plans/colloca-esiti.jsonl` dice quante collocazioni automatiche erano giuste su richieste vere. Si riempie in due tempi: la collocazione quando arriva la richiesta, l'esito quando il nodo si chiude. Per un nodo che l'hook ha scritto il secondo tempo è automatico (sotto); a mano resta per i nodi nati in altro modo e per le card.
 
 1. **La collocazione.** La scrive l'hook alla prima richiesta di un thread (e solo se la richiesta è lunga cinque parole o più, e non cita già un nodo). A mano: `python3 scripts/piano_ripresa.py --colloca "testo" --colloca-registra`; l'uscita JSON porta l'id nel campo `id_registro`. L'id è `C-` più otto caratteri, e l'hook lo scrive nella riga che passa all'agente, dentro il comando da lanciare.
 2. **L'esito.** Quando il nodo è nato, si dice sotto quale ondata:
@@ -116,9 +116,11 @@ Il registro `plans/colloca-esiti.jsonl` dice quante collocazioni automatiche era
    ```
 
    Esce 2 se l'id non è nel registro o se l'ondata non esiste. Un esito sbagliato si corregge ripetendo il comando: vince l'ultimo.
+
+   Un nodo con `Collocato-da: hook C-…` non ha bisogno del comando: `--visto`, quando lo chiude, registra come esito la radice dei suoi `Padre`, cioè l'ondata davvero scelta. Lo fa una volta sola (se l'ultimo esito è già quello, non scrive), in silenzio se il registro o l'id mancano, e non blocca mai il Visto. Il passo `visto` di `piano.yml` fa già `git commit -a`, quindi la riga arriva nella PR del Visto.
 3. **La lettura.** `python3 scripts/piano_ripresa.py --colloca-esiti` (con `--json` i numeri separati) stampa le collocazioni automatiche giuste (la proposta uguale all'ondata scelta, contate solo con l'esito noto), le card (quante, e in quante la consigliata coincideva con la scelta) e i senza esito. Con il registro vuoto dice «nessuna collocazione registrata»; con collocazioni ma senza esiti dice «nessun esito ancora» e non una percentuale. La stessa riga esce nel riepilogo del lunedì (job `lunedi` di `piano.yml`, sezione «Collocazioni automatiche (R-139)»).
 
-La percentuale vale quanto il numero di esiti: con pochi casi un solo errore la sposta di molti punti, e il livello di confronto è quello del test (72% fuori campione, 81-82% sopra soglia nella misura sul piano). Il file si scrive solo in coda; non si riordina e non si cancella una riga. Nel checkout di un thread resta non committato: finché non si decide chi lo porta su main, la percentuale vale per quel checkout.
+La percentuale vale quanto il numero di esiti: con pochi casi un solo errore la sposta di molti punti, e il livello di confronto è quello del test (72% fuori campione, 81-82% sopra soglia nella misura sul piano). Il file si scrive solo in coda; non si riordina e non si cancella una riga. Lo committa il thread che ha ricevuto la collocazione, nella sua PR e insieme al nodo: `piano_ripresa.py --check` boccia un nodo `Collocato-da: hook C-…` senza la riga di collocazione nel registro (il controllo è nel ramo `--check` del comando, non in `controlla()`). `.gitattributes` dichiara `plans/colloca-esiti.jsonl merge=union`, lo standard git per i file solo in coda, e due PR che accodano righe diverse si fondono senza conflitto; con il pulsante di merge di GitHub non è provato. Resta scoperto il caso di una collocazione suggerita o in card che non diventa un nodo: la riga sta nel checkout e non ha chi la committi.
 
 ## Provare un'altra tecnica con il banco
 

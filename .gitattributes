@@ -1,0 +1,3 @@
+# Registri solo in coda: ogni riga è un fatto a sé. Due rami che accodano righe diverse si
+# fondono senza conflitto (driver `union` di git, standard dei file append-only; R-139).
+plans/colloca-esiti.jsonl merge=union

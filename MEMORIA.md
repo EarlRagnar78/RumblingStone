@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-11 | scripts/piano_ripresa.py · scripts/clau… | R-139, seguito: l'hook `--hook-prompt` non partiva nei thread già avviati perch… | 🟡 provato con `claude -p --include-hook-events` non autenticato (configurazione vecchia: un hook; rigenerata: anche `--hook-prompt`); 206 test passati, 15 nuov… |
 | 2026-12-11 | 10-stand-alone/L'abbazia Della Rotta Si… | Le 5 violazioni di critico del 3.5: pugnale, scimitarra, lancia e balestra a ma… | Cinque righe di attacco (e le righe «Attacco» gemelle, 10 in tutto nei .md, 5 nei .html) tacevano il critico: ora 19-20 per pugnale e balestra a mano, 18-20 pe… |
 | 2026-12-11 | sistemi/dnd35/dati/gs.toml, Bestiario/… | R-245, blocco 2: l'archetipo Avanzato del PF1e vale +1 al grado di sfida; «Volt… | ✅ 124 → 121 non verificabili, 0 violazioni; [MS-0426](plans/MEMORIA-STORICA.md) |
 | 2026-12-11 | Bestiario/ (4 schede: sacerdotessa drow… | R-218, lotto F, build legali: sacerdotessa e trickster erano falsi scarti (tale… | ✅ 128 → 124 non verificabili; Thayan knight e blue psion restano: creature e prestigio non SRD senza dati (R-245) |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-248, carico e peso, e gli scudi PF1e sul PRD | R-248: nessuna scheda del repo dichiara un carico o un peso, quindi non si aggiunge una tabella senza chi la legga; il Core Rulebook è in cache (`book-cr.db`)… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-247, le 70 creature PF1e senza velocità a terra | R-247: le 70 creature base PF1e senza `vel` hanno nel PRD solo velocità di volo (48), nuoto (21) o entrambe (1): non camminano, quindi non c'è un numero da agg… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-246, gli scudi PF1e nella riga della CA | R-246: la CA delle schede PF1e riconosce gli scudi del PRD («shield, heavy steel», «heavy steel shield», «scudo pesante di acciaio»; leggero +1, pesante +2, to… |
-| 2026-12-11 | scripts/verifica_scheda.py, scripts/tes… | R-244, lotto E, stivali: il verificatore conosce gli stivali della falcata e de… | ✅ 136 → 134 non verificabili; i prestigi (6 speciali, 4 gradi) restano non verificabili: sono requisiti non numerici o schede senza riga delle abilità |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 427 voci, l'ultima MS-0427 del 2026-12-11 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 428 voci, l'ultima MS-0428 del 2026-12-11 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

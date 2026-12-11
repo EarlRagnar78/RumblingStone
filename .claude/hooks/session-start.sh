@@ -64,4 +64,15 @@ else
   echo "RumblingStone hook: skill build FAILED — see /tmp/rumblingstone-skill-build.log; agents may be reading stale skill mirrors"
 fi
 
+# ── Hook dei thread al passo col repo (R-139) ────────────────────────────
+# Nei thread gli hook vengono da ~/.claude/settings.json, che scripts/claude-progetto.sh scrive
+# all'avvio del container e che altrimenti resta com'era: un hook aggiunto al repo dopo non
+# partirebbe nei thread già avviati. Se quel file è nostro lo si riallinea qui (la build delle
+# skill l'ha appena fatta questo hook: RS_SALTA_SKILL=1 la salta); un file già uguale non si
+# tocca. Vale dalla sessione successiva.
+if [ "${CLAUDE_CODE_REMOTE:-}" = "true" ] && [ -f "${HOME}/.claude/.generato-da-rumblingstone" ]; then
+  RS_SALTA_SKILL=1 ./scripts/claude-progetto.sh >/tmp/rumblingstone-progetto.log 2>&1 \
+    || echo "RumblingStone hook: configurazione dei thread non riallineata — vedi /tmp/rumblingstone-progetto.log"
+fi
+
 exit 0

@@ -1752,6 +1752,141 @@ class CollocaRegistro(_RadiceColloca, unittest.TestCase):
         self.assertIn("100%", r.stdout)
 
 
+class CollocaEsitoAlVisto(_RadiceColloca, unittest.TestCase):
+    """R-139: quando un nodo `Collocato-da: hook C-…` riceve il Visto, il registro registra l'ondata davvero scelta."""
+
+    def _prepara(self, padre="B", id_hook="C-aaaa1111", registro=True):
+        piano = self.radice / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md"
+        testo = piano.read_text(encoding="utf-8").replace(
+            "  - Padre: A · Resp: Jfs · Dip: — · Dal: 2026-12-02 · Fonte: prova\n  - Chiusura: il renderer",
+            f"  - Padre: {padre} · Resp: Jfs · Dip: — · Dal: 2026-12-02 · Fonte: prova · Collocato-da: hook {id_hook}\n  - Chiusura: il renderer")
+        piano.write_text(testo, encoding="utf-8")
+        if registro:
+            self._scrivi([{"id": "C-aaaa1111", "data": "2026-12-10", "richiesta": "x", "modo": "base", "proposta": "A",
+                           "probabilita": 0.7, "fiducia": 0.7, "azione": "scritto", "esito_reale": None}])
+
+    def _scrivi(self, righe):
+        (self.radice / "plans" / "colloca-esiti.jsonl").write_text("\n".join(json.dumps(r) for r in righe) + "\n", encoding="utf-8")
+
+    def _visto(self, nodo="R-001"):
+        return subprocess.run([sys.executable, str(SCRIPT), "--radice", str(self.radice), "--oggi", "2026-12-11",
+                               "--visto", nodo, "77", "abcdef0123456789", "azione piano"],
+                              capture_output=True, text=True, timeout=60)
+
+    def test_il_visto_registra_l_ondata_del_padre(self):
+        self._prepara(padre="B")
+        r = self._visto()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        ultima = self.registro()[-1]
+        self.assertEqual((ultima["id"], ultima["esito_reale"]), ("C-aaaa1111", "B"))
+        s = self.m.esiti_colloca(self.radice)
+        self.assertEqual((s["automatiche_con_esito"], s["automatiche_giuste"], s["percentuale"]), (1, 0, 0.0))
+        self.assertIn("esito", r.stdout)
+
+    def test_padre_un_altro_nodo_si_risolve_nella_sua_ondata(self):
+        self._prepara(padre="R-004")  # R-004 sta nell'ondata B
+        self._visto()
+        self.assertEqual(self.registro()[-1]["esito_reale"], "B")
+
+    def test_idempotente_se_l_esito_c_e_gia(self):
+        self._prepara(padre="A")
+        self._visto()
+        self.assertEqual(len(self.registro()), 2, "una riga nuova: l'esito")
+        piano = self.radice / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md"
+        piano.write_text(piano.read_text(encoding="utf-8").replace("- [x] **R-001**", "- [ ] **R-001**"), encoding="utf-8")
+        self._visto()
+        self.assertEqual(len(self.registro()), 2, "stesso esito già registrato: niente riga nuova")
+
+    def test_silenzioso_senza_registro_o_con_id_ignoto(self):
+        self._prepara(registro=False)
+        r = self._visto()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertFalse((self.radice / "plans" / "colloca-esiti.jsonl").exists(), "il registro mancante non si crea")
+        self._prepara(id_hook="C-ignoto000")
+        self._scrivi([{"id": "C-altro", "data": "d", "richiesta": "x", "modo": "base", "proposta": "A", "probabilita": 0.5,
+                       "fiducia": 0.5, "azione": "scritto", "esito_reale": None}])
+        r = self._visto()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(len(self.registro()), 1)
+
+    def test_un_nodo_senza_collocato_da_non_tocca_il_registro(self):
+        self._prepara()
+        self._visto("R-002")
+        self.assertEqual(len(self.registro()), 1)
+
+    def test_registro_rotto_non_blocca_il_visto(self):
+        self._prepara()
+        (self.radice / "plans" / "colloca-esiti.jsonl").write_bytes(b"\xff\xfe non utf8\n")
+        r = self._visto()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("- [x] **R-001**", (self.radice / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md").read_text(encoding="utf-8"))
+
+
+class CollocaRigaDelRegistro(_RadiceColloca, unittest.TestCase):
+    """R-139: un nodo `Collocato-da: hook C-…` arriva su main con la sua riga di `plans/colloca-esiti.jsonl` (--check)."""
+
+    def _nodo(self, cid="C-bbbb2222"):
+        piano = self.radice / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md"
+        piano.write_text(piano.read_text(encoding="utf-8").replace(
+            "  - Padre: A · Resp: Jfs · Dip: — · Dal: 2026-12-02 · Fonte: prova\n  - Chiusura: il renderer",
+            f"  - Padre: A · Resp: Jfs · Dip: — · Dal: 2026-12-02 · Fonte: prova · Collocato-da: hook {cid}\n  - Chiusura: il renderer"),
+            encoding="utf-8")
+
+    def _check(self):
+        return subprocess.run([sys.executable, str(SCRIPT), "--radice", str(self.radice), "--oggi", "2026-12-11", "--check"],
+                              capture_output=True, text=True, timeout=60)
+
+    def test_senza_riga_il_check_e_rosso_e_dice_cosa_fare(self):
+        self._nodo()
+        r = self._check()
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("C-bbbb2222", r.stdout)
+        self.assertIn("colloca-esiti.jsonl", r.stdout)
+
+    def test_con_la_riga_e_verde(self):
+        self._nodo()
+        (self.radice / "plans" / "colloca-esiti.jsonl").write_text(json.dumps(
+            {"id": "C-bbbb2222", "data": "2026-12-10", "richiesta": "x", "modo": "base", "proposta": "A", "probabilita": 0.7,
+             "fiducia": 0.7, "azione": "scritto", "esito_reale": None}) + "\n", encoding="utf-8")
+        self.assertEqual(self._check().returncode, 0)
+
+    def test_un_esito_senza_la_collocazione_non_basta(self):
+        self._nodo()
+        (self.radice / "plans" / "colloca-esiti.jsonl").write_text(
+            json.dumps({"id": "C-bbbb2222", "esito_reale": "A", "data": "d"}) + "\n", encoding="utf-8")
+        self.assertEqual(self._check().returncode, 1)
+
+    def test_senza_collocato_da_non_chiede_niente(self):
+        self.assertEqual(self._check().returncode, 0)
+
+    def test_il_registro_si_fonde_senza_conflitti(self):
+        """Due rami che accodano righe diverse allo stesso registro si uniscono (`merge=union` di .gitattributes)."""
+        import shutil
+        if not shutil.which("git"):
+            self.skipTest("git non c'è")
+        d = self.radice / "repo"
+        d.mkdir()
+        def git(*a, **kw):
+            return subprocess.run(["git", "-C", str(d), "-c", "user.email=t@t", "-c", "user.name=t", *a],
+                                  capture_output=True, text=True, **kw)
+        git("init", "-q", "-b", "main")
+        (d / ".gitattributes").write_text((REPO / ".gitattributes").read_text(encoding="utf-8"), encoding="utf-8")
+        (d / "plans").mkdir()
+        reg = d / "plans" / "colloca-esiti.jsonl"
+        reg.write_text(json.dumps({"id": "C-0", "data": "d"}) + "\n", encoding="utf-8")
+        git("add", "-A"); git("commit", "-qm", "base")
+        for ramo in ("a", "b"):
+            git("checkout", "-q", "-b", ramo, "main")
+            with reg.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps({"id": f"C-{ramo}", "data": "d"}) + "\n")
+            git("commit", "-qam", ramo)
+        git("checkout", "-q", "a")
+        m = git("merge", "--no-edit", "b")
+        self.assertEqual(m.returncode, 0, m.stdout + m.stderr)
+        ids = {json.loads(r)["id"] for r in reg.read_text(encoding="utf-8").splitlines()}
+        self.assertEqual(ids, {"C-0", "C-a", "C-b"})
+
+
 class CollocaHook(_RadiceColloca, unittest.TestCase):
     RICHIESTA = "vorrei esportare la mappa in render SVG dal contratto JSON per il tavolo"
 
@@ -1792,6 +1927,15 @@ class CollocaHook(_RadiceColloca, unittest.TestCase):
         for p in ("ok", "sì procedi pure", "/lavoro-in-corso", "continua con il nodo R-003 come detto prima sul piano",
                   "zzzz qqqq wwww eeee rrrr tttt"):
             self.assertEqual(self.hook(p, "x" + p[:3]), (0, ""), p)
+
+    def test_gli_avvisi_automatici_non_sono_richieste(self):
+        """Visto in un thread vero (11/12): una notifica di sistema arrivava come prompt e veniva collocata."""
+        for p in ("[SYSTEM NOTIFICATION - NOT USER INPUT] " + self.RICHIESTA,
+                  "<task-notification> " + self.RICHIESTA,
+                  "<coordinator-relay> " + self.RICHIESTA):
+            self.assertEqual(self.hook(p, "n1"), (0, ""), p)
+        self.assertEqual(self.registro(), [])
+        self.assertNotEqual(self.hook(self.RICHIESTA, "n1")[1], "")  # il thread non è stato marcato
 
     def test_errori_non_bloccano(self):
         self.assertEqual(self.m.esegui_hook_prompt("non json", self.radice, marcatori=self.marcatori), 0)

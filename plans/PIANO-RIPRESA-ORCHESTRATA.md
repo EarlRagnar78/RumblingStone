@@ -1307,8 +1307,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] nessun job di CI chiede più `--check-readme` · `! grep -rq -e '--check-readme' .github/workflows`
     - [x] la PR del README entra con auto-merge · `grep -q 'gh pr merge .* --auto' .github/workflows/piano.yml`
 
-- [ ] **R-257** Il job dei Visti calcola lo Stato con le dipendenze e non lo inventa
-  - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: R-142 · Dal: 2026-12-11 · Fonte: nota del coordinatore dell'11/12 19:18 (Visto di R-255, #854) · Budget: 10 · Milestone: continuo
+- [x] **R-257** Il job dei Visti calcola lo Stato con le dipendenze e non lo inventa
+  - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: R-142 · Dal: 2026-12-11 · Fonte: nota del coordinatore dell'11/12 19:18 (Visto di R-255, #854) · Budget: 10 · Milestone: continuo · Visto: #858 · e2960aff · 2026-12-11 · azione piano
   - Chiusura: il job `visto` di `piano.yml` calcolava la percentuale con `calcola --esegui` senza aver installato `requirements-dev.txt`: i criteri che lanciano pytest risultavano falliti e la PR #854 usciva con «0% (0/1 criteri; falliti)» pur con il criterio vero. Ora il job installa le dipendenze (e bats) una volta, solo quando scrive un Visto, e il blocco Stato lo stampa `stato_compito.py dichiara`, con le quattro righe. Se non si calcola, il corpo porta «Stato: da calcolare» e il controllo del corpo fallisce: il ripiego «100% (criteri chiusi dal Visto)» non esiste più.
   - Misura: sul Visto di R-255 (#854) il blocco calcolato in locale è «100% (1/1 criteri)» contro «0% (0/1)» dell'azione; la prova vera è il primo Visto uscito dopo il merge, da leggere con `gh api repos/gsamuele78/RumblingStone/pulls?state=open`.
   - Criteri:

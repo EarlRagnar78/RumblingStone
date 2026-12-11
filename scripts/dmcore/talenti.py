@@ -72,6 +72,11 @@ def dati(sistema: str) -> dict:
     d = dict(_S.regole(sistema).dati("creature.talenti"))
     if d.get("talenti_manuali"):
         d["talenti"] = {**d.pop("talenti_manuali"), **d["talenti"]}
+    # R-249: i nomi italiani dei talenti mitici («Acrobatico (Mitico)») stanno a parte, perché il lessico li esclude
+    mitici = d.pop("talenti_mitici_it", None)
+    if mitici:
+        d["talenti"] = {n: ({**v, "it": mitici[n]} if n in mitici and not v.get("it") else v)
+                        for n, v in d["talenti"].items()}
     return d
 
 
@@ -89,7 +94,9 @@ def _per_chiave(sistema: str) -> "dict[str, str]":
 
 def nome_inglese(sistema: str, nome: str) -> "str | None":
     """Il nome della fonte di un talento, dal nome inglese o italiano."""
-    return _per_chiave(sistema).get(_k(re.sub(r"\s*\(.*\)$", "", nome)))
+    chiavi = _per_chiave(sistema)
+    # R-249: «Acrobatico (Mitico)» è il talento mitico, non quello di base; prima il nome intero, poi senza la scelta
+    return chiavi.get(_k(nome)) or chiavi.get(_k(re.sub(r"\s*\(.*\)$", "", nome)))
 
 
 def italiano(sistema: str, en: str) -> str:

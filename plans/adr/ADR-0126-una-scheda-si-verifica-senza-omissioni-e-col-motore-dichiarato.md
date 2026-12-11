@@ -1631,3 +1631,11 @@ Nella variante non c'è nessuna ibrida: ogni elemento sta nel sistema della sua 
 **Decisione.** Il Core Rulebook è in cache come `book-cr.db`. Un test riscontra sulla sua tabella «Armor and Shields» i sei scudi del plugin (CA, Des massima, penalità, fallimento arcano): coincidono. Il carico non entra nei dati, perché nessuna scheda lo dichiara e il motore non lo calcola per nessun sistema.
 
 **Conseguenze.** 0 schede in più. Il calcolo del carico (tabella per Forza, ×4 ogni +10, quadrupedi, effetti su velocità e Des massima) resta da fare quando una scheda o il motore lo chiederà; le tabelle sono nel PRD alle sezioni «Carrying Capacity» ed «Encumbrance Effects».
+
+### Addendum 2026-12-11: i nomi italiani di talenti mitici e incantesimi PF1e (nodo R-249)
+
+**Contesto.** Il lessico italiano PF1e, preso da Golarion Insider il 7/11, dà il nome a 1060 talenti su 1227 e a 1480 incantesimi su 1536. Il resto sembrava un buco di fonte.
+
+**Decisione.** Riletta la colonna «Nome Originale» delle pagine salvate a mano da Jfs il 10/12: nessun conflitto con i nomi che ci sono. I talenti mitici (162) mancavano perché il lessico li esclude di proposito; `talenti_mitici_it.toml`, generato da `estrai_nomi_mitici_pf1e.py`, dà 159 nomi abbinati per nome originale. Otto incantesimi erano nel lessico con la barra scritta in altro modo: il generatore confronta ora senza maiuscole né punteggiatura. `dmcore.talenti.nome_inglese` prova prima il nome intero.
+
+**Conseguenze.** Talenti con nome italiano 1219 su 1227, incantesimi 1488 su 1536. Nel repo nessuna scheda PF1e li usa: 0 schede in più. Restano senza nome 8 talenti e 48 incantesimi.

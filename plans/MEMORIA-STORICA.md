@@ -4934,3 +4934,17 @@ repo scritto con altre parole.
 - **Verifica:** `test_classe_armatura.py` verde (22), il test sul PRD si salta se la cache manca; 0 schede in più.
 - **Esito del regolista a freddo:** non fatto, perché non cambia nessun dato; il riscontro è meccanico sul PRD.
 - **Questioni aperte:** il calcolo del carico (capacità per Forza, quadrupedi, effetti sulla velocità) se una scheda o il motore lo chiederanno.
+
+### MS-0417 · 2026-12-11 · R-249: i nomi italiani dei talenti mitici e degli incantesimi con la barra, da Golarion Insider
+
+- **Data:** 2026-12-11
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-249
+- **Temi:** pf1e talenti incantesimi nomi italiani golarion mitici lessico
+- **Origine:** thread «Completare le regole PF1e per la v1.2.0», elenco del coordinatore dell'11/12 01:59, quarto punto («nomi italiani di talenti e incantesimi da Golarion»); pagine salvate a mano da Jfs il 10/12 (il sito ha un controllo anti-bot: non si aggira).
+- **Testo:** il lessico `lessico_it_pf1.tsv` (già preso da Golarion il 7/11) copre 1060 talenti su 1227 e 1480 incantesimi su 1536. Letta di nuovo la colonna «Nome Originale» delle due pagine, non c'è nessun conflitto con quei nomi e non c'è nessun nome in più per i talenti non mitici. I 162 talenti mitici senza nome sono esclusi dal lessico di proposito (il nome inglese coinciderebbe con quello di base): le righe di tipo «Mitici» danno 159 nomi, abbinati per nome originale a «<originale>, Mythic». Otto incantesimi erano già nel lessico con la barra scritta in altro modo e si perdevano per un confronto troppo stretto.
+- **Decisioni:** (1) i nomi mitici stanno in un file a parte (`talenti_mitici_it.toml`, chiave propria, generato) e non nel lessico, che non si tocca. (2) `nome_inglese` prova prima il nome intero, poi quello senza la scelta fra parentesi: senza questo «Acrobatico (Mitico)» si leggeva come «Acrobatico». (3) Il generatore dell'elenco degli incantesimi confronta senza maiuscole né punteggiatura.
+- **Verifica:** `test_talenti_mitici_it_pf1e.py` (6) e le suite di talenti, incantesimi, riferimento e verifica verdi; `estrai_nomi_mitici_pf1e.py --check` e `estrai_prd_pf1e.py --check` verdi; su tutto il repo 143 schede, 5 violazioni, 228 non verificabili prima e dopo: 0 schede in più.
+- **Esito del regolista a freddo:** non fatto: sono nomi, abbinati per nome originale e solo se univoci; l'unico numero che cambia è il conto dei nomi, fissato da un test.
+- **Questioni aperte:** 8 talenti e 48 incantesimi senza nome italiano; «Open/Close» ora è «Aprire/Chiudere» (la prima delle due righe del lessico).

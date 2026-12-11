@@ -47,6 +47,7 @@
   "scripts/dmcore/_vendor/simpleeval.py": 50.0,
   "scripts/dmcore/bonus.py": 100.0,
   "scripts/dmcore/caratteristiche.py": 98.0,
+  "scripts/dmcore/carico.py": 93.9,
   "scripts/dmcore/carte_tavolo.py": 92.8,
   "scripts/dmcore/censimento.py": 95.7,
   "scripts/dmcore/chi_si_incontra.py": 95.5,

@@ -1,0 +1,72 @@
+# sistemi/pf1e/dati/carico.toml — la capacità di carico PF1e (R-254)
+#
+# GENERATO da plans/esperimenti/regole-pf1e-aonprd-2026-12-09/estrai_carico_pf1e.py
+# dal PRD PF1e (PSRD-Data@76ea4784, book-cr.db, OGL; stesso testo di aonprd.com). Non si corregge a mano.
+# Pesi in libbre (lb.), per un bipede Medio. La velocità ridotta dal carico è `[movimento.ridotta]`.
+
+[carico]
+# PRD, «Tremendous Strength»: oltre 29 si prende la riga 20-29 con la stessa cifra delle unità e si moltiplica per 4 ogni 10 punti
+ogni_10_per = 4
+# PRD, «Lifting and Dragging»: il carico massimo (colonna pesante) si alza sopra la testa; da terra il doppio; si trascina il quintuplo
+da_terra_per = 2
+trascinare_per = 5
+
+[carico.forza]
+# Forza = [fino a carico leggero, fino a carico medio, fino a carico pesante]
+"1" = [3, 6, 10]
+"2" = [6, 13, 20]
+"3" = [10, 20, 30]
+"4" = [13, 26, 40]
+"5" = [16, 33, 50]
+"6" = [20, 40, 60]
+"7" = [23, 46, 70]
+"8" = [26, 53, 80]
+"9" = [30, 60, 90]
+"10" = [33, 66, 100]
+"11" = [38, 76, 115]
+"12" = [43, 86, 130]
+"13" = [50, 100, 150]
+"14" = [58, 116, 175]
+"15" = [66, 133, 200]
+"16" = [76, 153, 230]
+"17" = [86, 173, 260]
+"18" = [100, 200, 300]
+"19" = [116, 233, 350]
+"20" = [133, 266, 400]
+"21" = [153, 306, 460]
+"22" = [173, 346, 520]
+"23" = [200, 400, 600]
+"24" = [233, 466, 700]
+"25" = [266, 533, 800]
+"26" = [306, 613, 920]
+"27" = [346, 693, 1040]
+"28" = [400, 800, 1200]
+"29" = [466, 933, 1400]
+
+[carico.effetti]
+# PRD, «Table: Encumbrance Effects»: Des massima alla CA, penalità di prova, moltiplicatore di corsa; il carico leggero non pesa
+medio = { des_max = 3, prova = -3, corsa = 4 }
+pesante = { des_max = 1, prova = -6, corsa = 3 }
+
+[carico.bipede]
+# PRD, «Bigger and Smaller Creatures»: moltiplicatore per taglia (frazione)
+"Fine" = "1/8"
+"Diminutive" = "1/4"
+"Tiny" = "1/2"
+"Small" = "3/4"
+"Medium" = "1/1"
+"Large" = "2/1"
+"Huge" = "4/1"
+"Gargantuan" = "8/1"
+"Colossal" = "16/1"
+
+[carico.quadrupede]
+"Fine" = "1/4"
+"Diminutive" = "1/2"
+"Tiny" = "3/4"
+"Small" = "1/1"
+"Medium" = "3/2"
+"Large" = "3/1"
+"Huge" = "6/1"
+"Gargantuan" = "12/1"
+"Colossal" = "24/1"

@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-254, il carico PF1e | R-254: `carico.toml` (capacità per Forza e taglia, effetti del carico, sollevare e trascinare, dal Core Rulebook) e `dmcore/carico.py` con limiti, categoria, e… |
 | 2026-12-11 | Bestiario/ (5 schede: Zin'thara, assass… | R-244, gradi dei prestigi: ogni scheda scrive la riga delle abilità con gradi l… | ✅ 117 non verificabili (121 prima), 0 violazioni, nessun `prestigio.gradi`; [MS-0429](plans/MEMORIA-STORICA.md) |
 | 2026-12-11 | scripts/piano_ripresa.py · scripts/clau… | R-139, seguito: l'hook `--hook-prompt` non partiva nei thread già avviati perch… | 🟡 provato con `claude -p --include-hook-events` non autenticato (configurazione vecchia: un hook; rigenerata: anche `--hook-prompt`); 206 test passati, 15 nuov… |
 | 2026-12-11 | 10-stand-alone/L'abbazia Della Rotta Si… | Le 5 violazioni di critico del 3.5: pugnale, scimitarra, lancia e balestra a ma… | Cinque righe di attacco (e le righe «Attacco» gemelle, 10 in tutto nei .md, 5 nei .html) tacevano il critico: ora 19-20 per pugnale e balestra a mano, 18-20 pe… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-250, impugnatura e Forza a distanza delle armi PF1e dei libri | R-250: le armi PF1e dei libri senza impugnatura scendono da 17 a 3 (il primo gruppo di ogni tabella era nella cella di testa) e le cinque armi pesanti della Te… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-249, nomi italiani di talenti mitici e incantesimi PF1e | R-249: 159 talenti mitici PF1e hanno il nome italiano di Golarion Insider (pagina salvata a mano), 8 incantesimi con la barra lo trovano nel lessico che già c'… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-248, carico e peso, e gli scudi PF1e sul PRD | R-248: nessuna scheda del repo dichiara un carico o un peso, quindi non si aggiunge una tabella senza chi la legga; il Core Rulebook è in cache (`book-cr.db`)… |
-| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-247, le 70 creature PF1e senza velocità a terra | R-247: le 70 creature base PF1e senza `vel` hanno nel PRD solo velocità di volo (48), nuoto (21) o entrambe (1): non camminano, quindi non c'è un numero da agg… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 429 voci, l'ultima MS-0429 del 2026-12-11 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 430 voci, l'ultima MS-0430 del 2026-12-11 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

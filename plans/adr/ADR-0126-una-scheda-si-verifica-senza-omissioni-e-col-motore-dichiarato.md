@@ -1675,3 +1675,11 @@ Nella variante non c'è nessuna ibrida: ogni elemento sta nel sistema della sua 
 ## Addendum (11/12/2026): i gradi dei prestigi e la penalità d'armatura (nodo R-244)
 
 Ogni scheda con una classe di prestigio che chiede gradi scrive la riga delle abilità, con gradi che stanno nel budget di punti della sua build. Per le abilità di Forza e Destrezza il lettore somma ai gradi che il bonus regge la penalità di armatura e scudo, la più bassa possibile, come già fa il controllo delle abilità: una scheda in armatura completa non resta non verificabile solo perché porta l'armatura. Zin'thara Vel'Ryn passa a Ladra 1 / Maga 9 / Danzatrice delle Ombre 2 (scelta di Jfs, card dell'11/12), perché un Mago puro non arriva a 10 gradi di Nascondersi prima del 17° livello.
+
+### Addendum 2026-12-11: il carico PF1e (nodo R-254)
+
+**Contesto.** R-248 aveva lasciato il carico come residuo: il PRD lo ha, il repo no, e nessuna scheda lo dichiara.
+
+**Decisione.** Il plugin `pf1e` ha `carico.toml`, scritto dal Core Rulebook, e `dmcore/carico.py` calcola limiti, categoria ed effetti. I limiti per taglia sono frazioni esatte. Il 3.5 non ha il dato e non cambia.
+
+**Conseguenze.** Il carico è disponibile a chi costruisce un PG o una cavalcatura; il giudizio sulle schede e la somma dei pesi restano fuori finché una scheda non li chiede.

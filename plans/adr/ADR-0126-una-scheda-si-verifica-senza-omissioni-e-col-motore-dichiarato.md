@@ -1656,6 +1656,14 @@ Nella variante non c'è nessuna ibrida: ogni elemento sta nel sistema della sua 
 
 **Conseguenze.** 0 schede in più, nessun codice in più. Il sottotipo elementale chiederebbe di far leggere a `_immunita_del_tipo` anche la parentesi del tipo; la resistenza all'energia di razza chiederebbe un lettore nuovo.
 
+### Addendum 2026-12-11: i requisiti narrativi dei prestigi li dichiara la scheda (nodo R-244)
+
+**Contesto.** Sei schede restavano non verificabili per un requisito di prestigio che non è un numero: l'omicidio d'ingresso dell'Assassino, il contatto pacifico con un esterno malvagio della Guardia Nera, regione, divinità e appartenenza del Martello di Moradin. Le fonti (SRD d20srd.org, realmshelps.net, dndtools.net) li confermano come fatti di storia; una scheda non li mostra.
+
+**Decisione.** Jfs, sulla card dell'11/12: la scheda dichiara come li ha soddisfatti, in una riga `> Requisito speciale (Classe): voce; voce`, con una voce per requisito non numerico e il marcatore INFERRED dove il repo non racconta il fatto. Il verificatore conta le voci: tante quante i requisiti dei dati, il non verificabile cade; meno, resta con «N su M». In più il deep diviner passa a zero requisiti non numerici, perché due fonti non gliene danno (la seconda scrive 5 gradi in Knowledge (Underdark local), la prima e PCGen 8: si tiene 8), e il Martello di Moradin da quattro a tre.
+
+**Conseguenze.** Cinque schede chiuse sul fatto narrativo, una (dovil runecaster) sul dato corretto. Il fatto dichiarato non è giudicato: è scritto, e le cinque righe portano l'INFERRED da sciogliere con il DM. Restano quattro non verificabili «gradi» (drow assassina, Guardia Nera di Abbathor, Zin'thara, dovil) perché quelle schede non hanno una riga delle abilità: sono lavoro di build.
+
 ### Addendum 2026-12-11: le razze ARG con dati mancanti (nodo R-252)
 
 **Contesto.** Dopo R-230 lo svirfneblin non aveva velocità e 16 razze dell'Advanced Race Guide non avevano linguaggi.

@@ -25,6 +25,8 @@ voci:
   - Incantesimi: paladino 8, LI 5, 2/1, CD 12 + livello
 ```
 
+> Requisito speciale (Hammer of Moradin): è membro dei Martelli di Moradin (fazione della scheda); ha Moradin per divinità patrona; viene dallo Spine of the World (regione richiesta dal Player's Guide to Faerûn p. 56) `[INFERRED — Dove ha servito Rurik?; base: la regione la chiede il manuale, la scheda non la dice]`
+
 > **Caratteristiche trascritte a mano dall'export PCGen** (le stesse che `genera_attributi.py` aveva copiato). La CA di contatto 10 con Des 8 non è un errore: è l'anello di protezione +1 dell'export (10 −1 +1).
 
 > **I dadi vita** (il d10 del Martello di Moradin è verificato su dnd.arkalseif.info il 2026-11-19, *Player's Guide to Faerûn* p. 56). I pf dell'export sono 80, tirati livello per livello (10+6+5+6+5+6+5+6 da paladino, 5+6 da Martello di Moradin, +2 di Cos a livello): il d10 da paladino è SRD, quello della classe di prestigio è letto dai tiri dell'export, nessuno sopra 10. Da qui `pf-dado` 10d10+20.

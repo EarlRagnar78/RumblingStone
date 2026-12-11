@@ -1096,6 +1096,18 @@ def _gradi_che_il_bonus_regge(s: "L.Scheda", sistema: str) -> "tuple[dict[str, i
     return regge, {k for k, c in chiave.items() if c in ("For", "Des")}
 
 
+#: «Requisito speciale (Assassino): ha ucciso …; …» — come la scheda ha soddisfatto i requisiti non numerici
+_REQUISITO_SPECIALE = re.compile(r"^[>*\s-]*\**Requisit[oi] special[ei]\**\s*\(([^)]+)\)\s*:\**\s*(.+)$", re.I | re.M)
+
+
+def _speciali_dichiarati(testo: str, nomi: "set[str]") -> int:
+    """Quante voci dichiara la scheda per la classe di prestigio (una per «;»); 0 se non c'è la riga."""
+    for m in _REQUISITO_SPECIALE.finditer(testo):
+        if m.group(1).strip().lower() in nomi:
+            return len([v for v in m.group(2).split(";") if len(v.strip()) >= 8])
+    return 0
+
+
 def prestigio(p: Path) -> "tuple[list[dict], list[dict]]":
     """(violazioni, non verificabili) dei requisiti delle classi di prestigio
     (ADR-0126, lotto 3-bis). Regole `prestigio.bab`, `.gradi.massimo`, `.gradi`,
@@ -1156,6 +1168,7 @@ def prestigio(p: Path) -> "tuple[list[dict], list[dict]]":
             "car": {k: v for k, v in s.attributi.items() if isinstance(v, int)},
             "classi_ignote": any(c in ignote or c in di_prestigio or _classi_it().get(c, c) in di_prestigio
                                  for c in livelli if c != nome),
+            "speciali_dichiarati": _speciali_dichiarati(s.testo, {k, en.lower(), PR.senza_parentesi(nome)}),
         }
         scarti, incerti = PR.giudica(req, fatti, sistema)
         chi = f"{nome} {n}"

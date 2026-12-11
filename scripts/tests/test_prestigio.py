@@ -178,11 +178,38 @@ class TestScheda(unittest.TestCase):
         import verifica_scheda as V
         self.assertEqual(V.prestigio(next((RADICE / "Bestiario").rglob("krusk-sfondacancelli-cr14.md"))), ([], []))
 
-    def test_i_requisiti_speciali_restano_fra_i_non_verificabili(self):
+    def test_i_requisiti_speciali_senza_la_riga_restano_non_verificabili(self):
         import verifica_scheda as V
-        v, nv = V.prestigio(next((RADICE / "Bestiario").rglob("rurik-gorunn-cr10.md")))
+        p = next((RADICE / "Bestiario").rglob("rurik-gorunn-cr10.md"))
+        testo = "".join(r for r in p.read_text(encoding="utf-8").splitlines(True)
+                        if "Requisito speciale" not in r)
+        with tempfile.TemporaryDirectory() as d:
+            q = Path(d) / p.name
+            q.write_text(testo, encoding="utf-8")
+            v, nv = V.prestigio(q)
         self.assertEqual(v, [])
         self.assertEqual([x["regola"] for x in nv], ["prestigio.speciali"])
+
+    def test_la_scheda_che_dichiara_i_requisiti_speciali_li_chiude(self):
+        import verifica_scheda as V
+        v, nv = V.prestigio(next((RADICE / "Bestiario").rglob("rurik-gorunn-cr10.md")))
+        self.assertEqual((v, nv), ([], []))
+
+    def test_dichiararne_meno_del_dovuto_resta_un_dubbio(self):
+        import verifica_scheda as V
+        p = next((RADICE / "Bestiario").rglob("rurik-gorunn-cr10.md"))
+        testo = p.read_text(encoding="utf-8")
+        riga = next(r for r in testo.splitlines() if "Requisito speciale" in r)
+        corta = "> Requisito speciale (Hammer of Moradin): è membro dei Martelli di Moradin"
+        with tempfile.TemporaryDirectory() as d:
+            q = Path(d) / p.name
+            q.write_text(testo.replace(riga, corta), encoding="utf-8")
+            _, nv = V.prestigio(q)
+        self.assertEqual([x["regola"] for x in nv], ["prestigio.speciali"])
+        self.assertIn("1 su 3", nv[0]["testo"])
+
+    def test_il_deep_diviner_non_ha_requisiti_speciali(self):
+        self.assertEqual(PR.classe("deep diviner")["non_verificati"], 0)
 
 
 class TestCancello(unittest.TestCase):

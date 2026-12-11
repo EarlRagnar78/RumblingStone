@@ -1352,8 +1352,9 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Chiusura: `_velocita_di_una_scheda` conosce gli stivali che aggiungono 3 m (falcata e balzo) e i requisiti dei prestigi con speciali e gradi sono letti dai dati SRD con la fonte dichiarata, senza eccezioni. Contesto: Emissario e Ushgar restano non verificabili per gli stivali; i prestigi non verificabili sono 10 (speciali 6, gradi 4). Se un numero della scheda sta sopra la regola, la scheda si rifà a build legale, non si dichiara un'eccezione.
   - Misura: `verifica_scheda.py Bestiario --json` contro main: i non verificabili `numero.velocita` e `prestigio.*` scendono dai conti di oggi, 0 violazioni prima e dopo; numeri nuovi nella PR.
   - Criteri:
-    - [ ] gli stivali di falcata e di balzo sono letti dal verificatore · `python3 -m pytest -q scripts/tests/test_ca_velocita.py`
-    - [ ] i requisiti dei prestigi con speciali e gradi sono letti · `python3 -m pytest -q scripts/tests/test_prestigi_requisiti.py`
+    - [x] gli stivali di falcata e di balzo sono letti dal verificatore · `python3 -m pytest -q scripts/tests/test_ca_velocita.py`
+    - [x] i requisiti dei prestigi con speciali sono letti o dichiarati dalla scheda · `python3 -m pytest -q scripts/tests/test_prestigio.py -k speciali`
+    - [ ] nessuna scheda del Bestiario ha i gradi di un prestigio non verificabili · `! python3 scripts/verifica_scheda.py Bestiario --json | grep -q '"prestigio.gradi"'`
 
 - [ ] **R-245** Regole complete: razze, creature base, modelli e classi PG+PNG fuori dai dati del grado di sfida
   - Padre: D · Canale: unstable · Resp: `regolista`, `integratore-dm`, `autore-documenti` · Dip: R-218, R-220 · Dal: 2026-12-11 · Fonte: coordinatore 11/12 01:10, esito del lotto D (36 schede con il GS non ricostruibile) · Budget: 40 · Milestone: v1.3.0

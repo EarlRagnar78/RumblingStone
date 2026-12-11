@@ -25,6 +25,8 @@ voci:
 fonte: ricostruzione del repo su SRD 3.5 e archetipo Avanzato PF1e, 2026-11-09
 ```
 
+> Requisito speciale (Assassino): ha ucciso qualcuno con l'unico scopo di entrare tra gli assassini (requisito speciale dell'Assassino, SRD 3.5) `[INFERRED — Chi uccise Vreek per entrare?; base: l'SRD chiede un omicidio per ogni assassino, la scheda non lo racconta]`
+
 **Iniziativa** +11 · **Sensi** scurovisione 18 m; Ascoltare +13, Osservare +13
 
 **Difesa** CA 23 (+5 giaco di maglia in mithral +1, +6 Des, il massimo che il giaco lascia, +2 naturale dall'archetipo Avanzato), contatto 16, colto alla sprovvista 17 ma conserva la Des (schivare prodigioso migliorato) · **pf 70** (9d6+36: primo dado al massimo, gli altri alla media) · TS Temp +6, Rifl +15, Vol +3; +1 contro i veleni · eludere · percepire trappole +2 · **Debolezze** sensibilità alla luce (abbagliato in piena luce solare o in *luce diurna*)

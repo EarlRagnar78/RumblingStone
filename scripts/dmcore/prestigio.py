@@ -155,8 +155,17 @@ def giudica(req: dict, fatti: dict, sistema: str = "dnd35") -> "tuple[list[dict]
                                                          "incantesimi"}:
         incerto("speciali", "i dati non hanno nessun requisito per questa classe: va letta sul manuale")
     if req.get("non_verificati"):
-        incerto("speciali", f"{req['non_verificati']} requisiti della classe non si riducono a un numero "
-                            "(speciale, divinità, lingua): vanno letti sul manuale")
+        # la scheda dichiara come li ha soddisfatti (card di Jfs, 11/12): una voce per requisito, separate da «;»
+        dichiarati = fatti.get("speciali_dichiarati", 0)
+        if dichiarati >= req["non_verificati"]:
+            pass
+        elif dichiarati:
+            incerto("speciali", f"la scheda ne dichiara {dichiarati} su {req['non_verificati']} requisiti della classe "
+                                "che non si riducono a un numero (speciale, divinità, regione)")
+        else:
+            incerto("speciali", f"{req['non_verificati']} requisiti della classe non si riducono a un numero "
+                                "(speciale, divinità, lingua): vanno letti sul manuale, o dichiarati nella scheda "
+                                "con «Requisito speciale (classe): …»")
     return scarti, nv
 
 

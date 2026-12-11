@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-247, le 70 creature PF1e senza velocità a terra | R-247: le 70 creature base PF1e senza `vel` hanno nel PRD solo velocità di volo (48), nuoto (21) o entrambe (1): non camminano, quindi non c'è un numero da agg… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-246, gli scudi PF1e nella riga della CA | R-246: la CA delle schede PF1e riconosce gli scudi del PRD («shield, heavy steel», «heavy steel shield», «scudo pesante di acciaio»; leggero +1, pesante +2, to… |
 | 2026-12-11 | scripts/verifica_scheda.py, scripts/tes… | R-244, lotto E, stivali: il verificatore conosce gli stivali della falcata e de… | ✅ 136 → 134 non verificabili; i prestigi (6 speciali, 4 gradi) restano non verificabili: sono requisiti non numerici o schede senza riga delle abilità |
 | 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-233, i nomi italiani delle armi PF1e | R-233: 80 armi PF1e dei libri hanno il nome italiano di Golarion Insider (pagine salvate a mano), abbinato per firma numerica e con la fonte su ogni voce;… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-10 | Bestiario/mostri/deathlock-cr8.md (1 sc… | R-218, deathlock: scritta la variante del DM già decisa (8d12, GS 8 contro il 3… | ✅ 1 scheda; i non verificabili non scendono (1 prima, 1 dopo), la nota registra la scelta |
 | 2026-12-10 | Bestiario/ (3 schede: Maewen, monaco de… | R-218, lotto minori di sola scheda: Maewen senza la frase «niente scudo» che il… | ✅ 3 schede; restano i nomi dei talenti (R-227), gli incantesimi non SRD e i prestigi (requisiti speciali, motore) |
 | 2026-12-10 | Bestiario/ (4 schede: duergar chierico,… | R-218, lotto «CA con oggetti senza bonus»: le voci della CA scritte con i bonus… | ✅ 4 schede; dovil runecaster resta (la Des 14 dell'iniziativa non regge il tetto della corazza), Xilthra resta (la pietra di Ioun +1 intuizione non è nel letto… |
-| 2026-12-10 | .github/workflows/piano.yml, .github/wo… | R-243, ADR-0183: il riallineo del README non scavalca le PR del piano in auto-m… | ⏳ partenza 9-10/12: 20 riallinei, 424 min (mediana 17), 16 PR colpite, tutte entrate in coda dopo l'apertura; criteri a 24 ore dopo il merge |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 414 voci, l'ultima MS-0414 del 2026-12-11 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 415 voci, l'ultima MS-0415 del 2026-12-11 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

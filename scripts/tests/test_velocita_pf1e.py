@@ -116,5 +116,18 @@ class TestVelocitaPF1e(unittest.TestCase):
         self.assertEqual(giudica("9 m", ca="+11 armatura, +3 scudo, +1 deviazione"), ([], []))
 
 
+class TestSenzaVelocitaATerra(unittest.TestCase):
+    """R-247: le creature del PRD con solo volo o nuoto non hanno `vel`, e la scheda resta non verificabile."""
+
+    def test_le_70_creature_senza_vel_sono_quelle_che_non_camminano(self):
+        base = S.dati("pf1e", "creature.base")["creature_base"]
+        senza = sorted(k for k, v in base.items() if "vel" not in v)
+        self.assertEqual(len(senza), 70)
+        for nome in ("shadow", "wraith", "shark", "whale", "elemental, air, large"):
+            self.assertIn(nome, senza)
+        for nome in ("aboleth", "abaia"):                    # chi cammina ha la sua velocità
+            self.assertIn("vel", base[nome])
+
+
 if __name__ == "__main__":
     unittest.main()

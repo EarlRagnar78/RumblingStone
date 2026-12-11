@@ -1615,3 +1615,11 @@ Nella variante non c'è nessuna ibrida: ogni elemento sta nel sistema della sua 
 
 **Conseguenze.** Su tutto il repo il risultato non cambia (143 schede, 5 violazioni 3.5, 230 non verificabili): 0 schede in più, il guadagno è per le schede nuove. Restano dichiarati: valori degli scudi non riletti sul PRD (manca il Core Rulebook in cache), «+4 shield» senza asterisco letto come scudo, «scudo di fede» letto come scudo.
 
+
+### Addendum 2026-12-11: le 70 creature PF1e senza velocità a terra (nodo R-247)
+
+**Contesto.** Settanta creature di `creature_base.toml` non hanno `vel`: sembravano un dato mancante.
+
+**Decisione.** La riga «Speed» del PRD dice che hanno solo volo (48), solo nuoto (21) o entrambi (1): non camminano. `vel` resta assente e la scheda resta non verificabile; non si scrive `vel = 0`, perché il PRD non lo dice e le schede dei volanti scrivono il volo senza velocità a terra. Un test fissa il conto.
+
+**Conseguenze.** Nessun dato cambia e nessuna scheda del repo usa queste creature come base: 0 schede in più. Un giudizio sul volo e sul nuoto delle schede richiederebbe un nodo a parte.

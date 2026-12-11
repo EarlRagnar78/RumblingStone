@@ -5244,3 +5244,17 @@ repo scritto con altre parole.
 - **Misura:** in locale sul ramo del Visto di R-255 `dichiara` dà «100% (1/1 criteri)». Il job non è stato eseguito qui: la prova vera è il prossimo Visto uscito dall'azione.
 - **Questioni aperte:** se anche così il calcolo fallisse nell'azione (rete per npm, tempo), il corpo dirà «da calcolare» e servirà il passo a mano `dichiara`.
 
+
+### MS-0438 · 2026-12-11 · R-258: il modello applicato nel .pcg si somma alla razza
+
+- **Data:** 2026-12-11
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-258
+- **Temi:** verifica-scheda modelli pcg caratteristiche non-verificabili
+- **Origine:** richiesta di Jfs dell'11/12 18:17; ordine del coordinatore D → A → B → I → F.
+- **Testo:** la causa B della tabella dei limiti elencava sei schede con un modello. Misurate una per una: il hell hound mezzo-immondo era non verificabile solo perché `caratteristiche_dalla_fonte` rinunciava a ogni .pcg con un modello. Ora, se il modello è in `[gs.modelli_gs]` con aumenti fissi, li somma a punteggio del .pcg più razza (nei dati il nome era «hellhound», nel .pcg «Hell Hound»: trovato anche senza spazio). Le caratteristiche tornano (For 17, Des 17, Cos 15, Int 10, Car 8), 0 violazioni.
+- **Decisioni:** il modello senza aumenti fissi (scheletro, zombi: tolgono o fissano punteggi) o non nei dati (Draconic Creature) resta non verificabile; la scheda cita due .pcg e basta che uno combaci, quindi il secondo non conta più.
+- **Misura:** `verifica_scheda.py Bestiario --json`: non verificabili 106 → 104 voci, schede invariate (il hell hound ha altre righe), violazioni 0 prima e dopo. `test_modelli_pcg.py`: 2 passati, con la prova a contrario (For 18 → violazione).
+- **Questioni aperte:** le altre cinque della B non scendono con i soli dati SRD. Ghost lion: «ghost» e «fantasma» nel titolo e nel tipo sono lo stesso modello, ma la base «leone crudele» non è dichiarata e il GS 8 supererebbe quello della regola (leone crudele + fantasma): probabile violazione, da portare su card. Gnoll in sella e ogre micelio («graft» fatto in casa): non SRD. Azarr Kul «augmented»: modello non nei dati. Draxoksus: half-fiend su hobgoblin, serve la base dichiarata nella riga Fonte.
+

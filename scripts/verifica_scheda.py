@@ -1633,12 +1633,30 @@ def _modificatori_della_razza(razza: str, sistema: str) -> "dict[str, int] | Non
     for r in S.dati(sistema, "creature.costruzione").get("razze") or []:
         if r["nome"] == nome:
             return dict(r["modificatori"])
-    voce = CB.tabella(sistema).get(nome)
+    voce = CB.tabella(sistema).get(nome) or CB.tabella(sistema).get(nome.replace(" ", ""))   # «Hell Hound» → «hellhound»
     if voce is None or len(voce.get("car") or {}) != 6:
         return None
     return {it: v - (10 if v % 2 == 0 else 11) for (_, it), v in
             zip(_STAT_PCG, (voce["car"][k] for k in ("for", "des", "cos", "int", "sag", "car")))
             if v - (10 if v % 2 == 0 else 11)}
+
+
+def _aumenti_dei_modelli(nomi: "list[str]", sistema: str) -> "dict[str, int] | None":
+    """Gli aumenti alle caratteristiche dei modelli che un .pcg applica (`[gs.modelli_gs]`, riga «Abilities»
+    dei «Creating a …» dell'SRD), sommati; None se un modello non è nei dati o non ha aumenti fissi
+    (un modello con punteggi tolti o fissati, come lo scheletro, non si somma e resta non verificabile)."""
+    from dmcore import sistemi as S
+    dati = (S.dati(sistema, "creature.costruzione").get("gs") or {}).get("modelli_gs") or {}
+    somma: "dict[str, int]" = {}
+    for nome in nomi:
+        voce = next((dati[m] for m in dati.get("ordine", [])
+                     if any(re.search(e, nome, re.I) for e in dati[m]["nomi"])), None)
+        car = (voce or {}).get("caratteristiche") or {}
+        if not car.get("piu") or car.get("senza") or car.get("fisse") or car.get("almeno"):
+            return None
+        for k, v in car["piu"].items():
+            somma[k.capitalize()] = somma.get(k.capitalize(), 0) + v   # nei dati «for», qui «For»
+    return somma
 
 
 def caratteristiche_dalla_fonte(p: Path) -> "tuple[list[dict], list[dict]]":
@@ -1683,6 +1701,14 @@ def caratteristiche_dalla_fonte(p: Path) -> "tuple[list[dict], list[dict]]":
         modelli = [x.strip() for x in re.findall(r"TEMPLATESAPPLIED:\[NAME:([^]|~]*)", pcg)
                    if _MODELLO_PCG.search(x)]
         mod = _modificatori_della_razza(razza, sistema)
+        # Un modello dell'SRD con gli aumenti nei dati (mezzo-immondo, mezzo-celestiale…) si somma alla razza:
+        # il .pcg scrive i punteggi prima della razza e del modello. Un modello senza aumenti noti
+        # (Draconic Creature, di un manuale) lascia la scheda non verificabile.
+        if modelli and mod is not None:
+            aumenti = _aumenti_dei_modelli(modelli, sistema)
+            if aumenti is not None:
+                mod = {k: mod.get(k, 0) + aumenti.get(k, 0) for k in set(mod) | set(aumenti)}
+                modelli = []
         if modelli or mod is None or len(stat) < 6:
             nv.append(dict(base, testo=f"{q.name}: " + (f"modello {', '.join(modelli)} nel .pcg" if modelli else
                                                         f"razza «{razza}» senza modificatori noti" if mod is None else

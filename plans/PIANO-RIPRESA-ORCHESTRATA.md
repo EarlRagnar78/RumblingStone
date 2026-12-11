@@ -1474,6 +1474,13 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [x] il ruolo di Azarr Kul è dichiarato e il catalogo dice villain · `python3 -m pytest -q scripts/tests/test_ca_voci.py`
 
+- [ ] **R-258** I non verificabili del Bestiario: i modelli dell'SRD applicati nel .pcg
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-178 · Dal: 2026-12-11 · Fonte: richiesta di Jfs dell'11/12 18:17 («superiamo i limiti e riduciamo i non verificati»); ordine del coordinatore, causa B di `/mnt/project-files/validatore/limiti-del-validatore-2026-12-11.md` · Budget: 15 · Milestone: v1.2.0
+  - Chiusura: una scheda che cita un .pcg con un modello dell'SRD che cambia le caratteristiche (mezzo-immondo, mezzo-celestiale, mezzo-drago) si giudica: il punteggio del .pcg più la razza più gli aumenti del modello (`[gs.modelli_gs]`) deve dare la riga `attributi`. La razza «Hell Hound» si trova anche scritta «hellhound». Resta non verificabile il modello che non è nei dati (Draconic Creature) e lo scheletro o lo zombi, che tolgono o fissano punteggi.
+  - Misura: `python3 scripts/verifica_scheda.py Bestiario --json` contro main (4d86e019): non verificabili 106 → 104 voci, violazioni 0 prima e dopo; chiude le due voci `numero.caratteristiche.fonte` del hell hound mezzo-immondo.
+  - Criteri:
+    - [x] il mezzo-immondo del .pcg si giudica e un punteggio sbagliato diventa violazione · `python3 -m pytest -q scripts/tests/test_modelli_pcg.py`
+
 - [ ] **R-154** `--stato` allineato a `--ordine`, con i pronti già su main esclusi
   - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: R-127 · Dal: 2026-12-03 · Fonte: prova a freddo R-127 (coordinatore nuovo, lacune 2 e 3), coordinatore 3/12 12:58 · Budget: 20 · Milestone: continuo
   - Chiusura: `piano_ripresa.py --stato` elenca i «Prossimi pronti» nell'ordine di `--ordine` (campo `Ordine`, poi ondata e id), senza i nodi già `[~]`, e per i nodi con una PR entrata senza «Chiude: sì» (letta da `git log`) scrive una riga a parte che manda a `--rientro` per il Visto. `--ordine` marca la stessa cosa nella sequenza concordata: «pronto, ma ha già una PR su main: serve il Visto». Le lacune 4 (falsi allarmi di `--rientro`) e 6 (istantanea dei consumi) restano a R-143 e R-152.

@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import warnings
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -1367,9 +1368,10 @@ class Colloca(unittest.TestCase):
             self.assertEqual(f.read_text(encoding="utf-8"), piano_colloca())
 
     def test_colloca_misura_sul_piano_vero(self):
-        """Il corpus è il piano del repo (170 nodi al 10/12; la richiesta è il titolo del nodo, provata senza il nodo).
+        """Il corpus è il piano del repo (196 nodi all'11/12; la richiesta è il titolo del nodo, provata senza il nodo).
         Sopra la soglia l'ondata giusta è almeno il 75%, la copertura almeno il 30%, e l'ondata scelta batte la base.
-        La soglia per validazione incrociata sta vicino a quella fissata."""
+        Si controllano le proprietà delle costanti in uso (calibrazione, copertura conforme, precisione), non l'uguaglianza
+        con costanti stimate: aggiungere nodi al piano non rompe il test, la deriva è un avviso della misura."""
         r = subprocess.run([sys.executable, str(SCRIPT), "--colloca-misura", "--colloca-modo", "base", "--json"],
                            capture_output=True, text=True, timeout=120, cwd=REPO)
         self.assertEqual(r.returncode, 0, r.stderr)
@@ -1378,22 +1380,32 @@ class Colloca(unittest.TestCase):
         self.assertGreaterEqual(m["precisione_automatici"], 0.75, m)
         self.assertGreaterEqual(m["copertura"], 0.30, m)
         self.assertGreater(m["esattezza"], m["base"], m)
-        self.assertLess(abs(m["cv"]["soglia_mediana"] - m["soglia"]), 0.10, m)
-        inc = m["incertezza"]
-        # le costanti del codice vengono da questa misura: se il piano cambia molto, `--colloca-misura` le ristampa
         sys.path.insert(0, str(REPO / "scripts"))
         import piano_ripresa as pr
-        self.assertLess(abs(inc["platt"]["a"] - pr.PLATT_A), 1.5, inc)
-        self.assertLess(abs(inc["platt"]["b"] - pr.PLATT_B), 0.6, inc)
-        self.assertLess(abs(inc["conformale"]["q"] - pr.CONFORMALE_Q), 0.06, inc)
-        self.assertLess(inc["platt"]["ece_dopo"], inc["platt"]["ece_prima"], inc)  # la calibrazione migliora fuori campione
+        inc = m["incertezza"]
+        # Le PROPRIETÀ delle costanti in uso, non l'uguaglianza con costanti stimate: la costante giusta cambia col corpus
+        # (R-139, misura dell'11/12: togliendo 5-60 nodi a, b e q si muovono di 2 punti e più, ECE in uso 0,03-0,09, copertura
+        # conforme 0,79-0,84). La deriva delle costanti è un avviso della misura (`deriva`), non un errore.
+        u = inc["costanti_in_uso"]
+        self.assertLess(u["platt"]["ece_in_uso"], u["platt"]["ece_grezzo"], u)  # le costanti calibrano meglio del grezzo
+        self.assertLessEqual(u["platt"]["ece_in_uso"], 0.12, u)  # tetto: peggiore visto 0,093 con 136 nodi, oggi 0,06
+        self.assertLess(u["platt"]["brier_in_uso"], u["platt"]["brier_grezzo"], u)
+        self.assertGreaterEqual(u["conformale"]["copertura"], 0.75, u)  # nominale 0,80; visto 0,79-0,84
+        self.assertGreaterEqual(u["soglia"]["precisione"], 0.75, u)  # = precisione_automatici: visto 0,76-0,89
+        self.assertGreaterEqual(u["soglia"]["copertura"], 0.30, u)  # visto 0,31-0,49
+        self.assertLess(inc["platt"]["ece_dopo"], inc["platt"]["ece_prima"], inc)  # anche la ristima fuori campione migliora
         self.assertGreaterEqual(inc["conformale"]["copertura"], 0.75, inc)  # copertura attesa 0,80
-        self.assertGreaterEqual(m["cv"]["precisione"], 0.72, m)  # bersaglio 0,80, fuori campione scende di qualche punto
+        self.assertGreaterEqual(m["cv"]["precisione"], 0.72, m)  # bersaglio 0,80, fuori campione scende di qualche punto (visto 0,76-0,80)
+        d = inc["deriva"]
+        self.assertIn("ricalibrare", d)
+        self.assertEqual(d["ricalibrare"], d["avviso"] is not None)
+        if d["avviso"]:
+            warnings.warn("R-139: " + d["avviso"], stacklevel=1)  # un avviso, non un errore
         s = m["scrittura"]  # la soglia di scrittura dell'hook (0,60): fuori campione almeno l'80% giusto (misura del 10/12: 85%)
         self.assertEqual(s["soglia"], pr.SOGLIA_COLLOCA_SCRIVI["base"])
-        self.assertGreaterEqual(s["cv"]["precisione"], 0.80, s)
-        self.assertGreaterEqual(s["hook"]["precisione"], 0.80, s)
-        self.assertGreaterEqual(s["hook"]["copertura"], 0.05, s)  # se scende sotto, l'hook non scrive quasi mai
+        self.assertGreaterEqual(s["cv"]["precisione"], 0.80, s)  # visto 0,82-0,89
+        self.assertGreaterEqual(s["hook"]["precisione"], 0.80, s)  # visto 0,82-0,95
+        self.assertGreaterEqual(s["hook"]["copertura"], 0.05, s)  # visto 0,08-0,12; se scende sotto, l'hook non scrive quasi mai
         r2 = subprocess.run([sys.executable, str(SCRIPT), "--colloca-misura", "--colloca-modo", "base", "--json"],
                             capture_output=True, text=True, timeout=120, cwd=REPO)
         self.assertEqual(r.stdout, r2.stdout, "la misura deve essere deterministica")
@@ -1421,6 +1433,115 @@ class Colloca(unittest.TestCase):
         att = dict(zip(clf.classes_, clf.predict_proba(v.transform([q]))[0]))
         for k, x in att.items():
             self.assertAlmostEqual(mio[k], x, places=9)
+
+
+def _righe_sintetiche(a, b, n=400, seme=0):
+    """Fiducia uniforme e esito estratto con probabilità Platt(a, b): la calibrazione vera è nota."""
+    import math
+    import random
+    rnd = random.Random(seme)
+    righe = []
+    for _ in range(n):
+        x = rnd.random()
+        p = 1 / (1 + math.exp(-(a * x + b)))
+        righe.append((x, rnd.random() < p))
+    return righe
+
+
+class CollocaCostantiInUso(unittest.TestCase):
+    """R-139: la misura valuta le costanti del codice (proprietà) e dichiara la deriva come avviso, mai come errore."""
+
+    def setUp(self):
+        sys.path.insert(0, str(REPO / "scripts"))
+        import piano_ripresa
+        self.pr = piano_ripresa
+
+    def test_costanti_in_uso_calibrano_meglio_del_grezzo(self):
+        righe = _righe_sintetiche(8.6, -3.2)
+        vere = [0.9 if g else 0.1 for _, g in righe]
+        c = self.pr.costanti_in_uso(righe, vere, {"soglia": 0.44, "platt_a": 8.6, "platt_b": -3.2, "q": 0.94})
+        self.assertLess(c["platt"]["ece_in_uso"], c["platt"]["ece_grezzo"], c)
+        self.assertLess(c["platt"]["brier_in_uso"], c["platt"]["brier_grezzo"], c)
+        self.assertEqual(c["conformale"]["q"], 0.94)
+        self.assertEqual(c["conformale"]["copertura"], 1.0)  # con q 0,94 si copre ogni punteggio >= 0,06
+
+    def test_costanti_sbagliate_non_migliorano(self):
+        righe = _righe_sintetiche(8.6, -3.2)
+        vere = [0.5] * len(righe)
+        c = self.pr.costanti_in_uso(righe, vere, {"soglia": 0.44, "platt_a": -8.0, "platt_b": 4.0, "q": 0.5})
+        self.assertGreaterEqual(c["platt"]["ece_in_uso"], c["platt"]["ece_grezzo"], c)
+        self.assertEqual(c["conformale"]["copertura"], 1.0)
+
+    def test_deriva_dentro_la_tolleranza_non_avvisa(self):
+        cost = {"soglia": 0.44, "platt_a": 8.6, "platt_b": -3.2, "q": 0.94}
+        inc = {"platt": {"a": 9.0, "b": -3.4}, "conformale": {"q": 0.95},
+               "costanti_in_uso": {"platt": {"ece_in_uso": 0.06, "ece_grezzo": 0.18}, "conformale": {"copertura": 0.85}}}
+        d = self.pr.deriva_costanti(inc, 0.41, cost)
+        self.assertFalse(d["ricalibrare"], d)
+        self.assertEqual(d["supera"], [])
+        self.assertAlmostEqual(d["platt_a"]["differenza"], 0.4)
+
+    def test_deriva_oltre_la_tolleranza_e_un_avviso_con_le_righe_da_cambiare(self):
+        cost = {"soglia": 0.44, "platt_a": 8.6, "platt_b": -3.2, "q": 0.94}
+        inc = {"platt": {"a": 12.0, "b": -5.0}, "conformale": {"q": 0.70},
+               "costanti_in_uso": {"platt": {"ece_in_uso": 0.06, "ece_grezzo": 0.18}, "conformale": {"copertura": 0.85}}}
+        d = self.pr.deriva_costanti(inc, 0.60, cost)
+        self.assertTrue(d["ricalibrare"], d)
+        self.assertEqual(set(d["supera"]), {"platt_a", "platt_b", "q", "soglia"})
+        self.assertIn("ricalibrare", d["avviso"])
+        self.assertIn("PLATT_A, PLATT_B = 12.0, -5.0", d["avviso"])
+        self.assertIn("CONFORMALE_Q = 0.7", d["avviso"])
+
+    def test_costanti_peggiori_del_grezzo_sono_un_avviso(self):
+        cost = {"soglia": 0.44, "platt_a": 8.6, "platt_b": -3.2, "q": 0.94}
+        inc = {"platt": {"a": 8.6, "b": -3.2}, "conformale": {"q": 0.94},
+               "costanti_in_uso": {"platt": {"ece_in_uso": 0.2, "ece_grezzo": 0.1}, "conformale": {"copertura": 0.6}}}
+        d = self.pr.deriva_costanti(inc, 0.44, cost)
+        self.assertTrue(d["ricalibrare"])
+        self.assertEqual(d["supera"], [])
+        self.assertIn("ricalibrare", d["avviso"])
+
+    def test_la_ristima_su_sottocampioni_ha_un_rumore_dichiarato(self):
+        """Quanto «rumore» è normale: la ristima di Platt e del quantile conforme su sottocampioni (80%, 12 semi) di un
+        corpus sintetico non si scosta da quella dell'intero corpus più della tolleranza dichiarata."""
+        import random
+        righe = _righe_sintetiche(8.6, -3.2, n=300)
+        a_p, b_p = self.pr._adatta_platt(righe)
+        q_p = self.pr._quantile_conforme([0.1 if g else 0.9 for _, g in righe], 0.2)
+        tol = self.pr.DERIVA_TOLLERANZA
+        for seme in range(12):
+            sub = random.Random(seme).sample(righe, 240)
+            a, b = self.pr._adatta_platt(sub)
+            q = self.pr._quantile_conforme([0.1 if g else 0.9 for _, g in sub], 0.2)
+            self.assertLess(abs(a - a_p), tol["platt_a"], (seme, a, a_p))
+            self.assertLess(abs(b - b_p), tol["platt_b"], (seme, b, b_p))
+            self.assertLess(abs(q - q_p), tol["q"] + 1e-9, (seme, q, q_p))
+
+
+    def test_la_ristima_sul_piano_vero_ha_un_rumore_dichiarato(self):
+        """Quanto «rumore» è normale: ristimando a, b, q e la soglia su sottocampioni all'80% del leave-one-out del piano vero,
+        lo scarto dalla ristima sul piano intero (non dalle costanti in uso, che dipendono dal corpus) sta dentro
+        `DERIVA_TOLLERANZA`. Misura dell'11/12 su 40 sottocampioni: a [-1,5; +1,2], b [-0,65; +0,59], q [-0,01; 0], soglia
+        [-0,04; 0]. Se esce, la tolleranza è stretta rispetto al rumore della ristima."""
+        import random
+        pr = self.pr
+        testo = (REPO / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md").read_text(encoding="utf-8")
+        pv = pr._prove_colloca(pr.leggi(testo), pr.ondate_del_testo(testo), None, "base", "titolo")
+        righe, vere = pv["righe"], pv["veri"]
+        tol = pr.DERIVA_TOLLERANZA
+        a0, b0 = pr._adatta_platt(righe)
+        q0 = pr._quantile_conforme([1 - x for x in vere], pr.CONFORMALE_ALPHA)
+        s0 = pr.soglia_cv(righe, semi=3)["soglia_mediana"]
+        for seme in range(8):
+            ix = random.Random(seme).sample(range(len(righe)), int(len(righe) * 0.8))
+            sub, v = [righe[i] for i in ix], [vere[i] for i in ix]
+            a, b = pr._adatta_platt(sub)
+            q = pr._quantile_conforme([1 - x for x in v], pr.CONFORMALE_ALPHA)
+            soglia = pr.soglia_cv(sub, semi=3)["soglia_mediana"]
+            self.assertLess(abs(a - a0), tol["platt_a"], (seme, a, a0))
+            self.assertLess(abs(b - b0), tol["platt_b"], (seme, b, b0))
+            self.assertLess(abs(q - q0), tol["q"], (seme, q, q0))
+            self.assertLess(abs(soglia - s0), tol["soglia"], (seme, soglia, s0))
 
 
 def _ha(*moduli):
@@ -1586,19 +1707,31 @@ class CollocaCompleto(unittest.TestCase):
 
     @unittest.skipUnless(os.environ.get("RS_COLLOCA_LENTO"), "misura sul piano vero: RS_COLLOCA_LENTO=1 (circa 4 minuti)")
     def test_misura_completo_sul_piano_vero(self):
+        """Come il base: si controllano le PROPRIETÀ delle costanti del completo in uso, non l'uguaglianza con costanti
+        stimate. Margini dalla misura del 11/12 sul piano vero (196 nodi) e su sei piani ridotti (181, 166 e 136 nodi, ultimi
+        per Dal e casuali con seme fisso): ECE in uso 0,021-0,082 (grezzo 0,21-0,24), copertura conforme 0,75-0,82, precisione
+        sopra soglia 0,72-0,85 a copertura 0,50-0,64, precisione cv 0,79-0,80. La deriva delle costanti è solo un avviso."""
         r = subprocess.run([sys.executable, str(SCRIPT), "--colloca-misura", "--colloca-modo", "completo", "--json"],
                            capture_output=True, text=True, timeout=900, cwd=REPO)
         self.assertEqual(r.returncode, 0, r.stderr)
         m = json.loads(r.stdout)
-        pr, _ = _carica()
-        k = pr.COSTANTI_COLLOCA["completo"]
         self.assertEqual(m["modo"], "completo")
-        self.assertGreater(m["esattezza"], m["base"])
-        self.assertLess(abs(m["cv"]["soglia_mediana"] - k["soglia"]), 0.10, m)
-        self.assertLess(abs(m["incertezza"]["conformale"]["q"] - k["q"]), 0.06, m)
-        self.assertTrue(m["incertezza"]["conformale"]["mapie_uguale_al_calcolo_a_mano"])
-        self.assertGreaterEqual(m["cv"]["precisione"], 0.72, m)
-
+        self.assertGreater(m["esattezza"], m["base"], m)  # visto 0,58-0,67 contro 0,27-0,37
+        inc = m["incertezza"]
+        u = inc["costanti_in_uso"]
+        self.assertLess(u["platt"]["ece_in_uso"], u["platt"]["ece_grezzo"], u)  # le costanti del completo calibrano meglio del grezzo
+        self.assertLessEqual(u["platt"]["ece_in_uso"], 0.12, u)  # tetto: peggiore visto 0,082 con 136 nodi, oggi 0,021
+        self.assertLess(u["platt"]["brier_in_uso"], u["platt"]["brier_grezzo"], u)
+        self.assertGreaterEqual(u["conformale"]["copertura"], 0.75, u)  # nominale 0,80; visto 0,75-0,82
+        self.assertGreaterEqual(u["soglia"]["precisione"], 0.70, u)  # visto 0,72-0,85 (0,83 oggi)
+        self.assertGreaterEqual(u["soglia"]["copertura"], 0.30, u)  # visto 0,50-0,64
+        self.assertTrue(inc["conformale"]["mapie_uguale_al_calcolo_a_mano"])
+        self.assertGreaterEqual(inc["conformale"]["copertura_mapie"], 0.75, inc)  # copertura attesa 0,80
+        self.assertGreaterEqual(m["cv"]["precisione"], 0.72, m)  # bersaglio 0,80, visto 0,79-0,80
+        d = inc["deriva"]
+        self.assertEqual(d["ricalibrare"], d["avviso"] is not None)
+        if d["avviso"]:
+            warnings.warn("R-139 (completo): " + d["avviso"], stacklevel=1)  # un avviso, non un errore
 
 if __name__ == "__main__":
     unittest.main()

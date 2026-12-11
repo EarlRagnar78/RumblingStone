@@ -1381,9 +1381,15 @@ SOGLIA_COLLOCA = 0.44
 # (`--colloca-misura`, chiave `scrittura`). Il completo non è misurato in questo ambiente: None = non scrive.
 SOGLIA_COLLOCA_SCRIVI = {"base": 0.60, "completo": None}
 # Calibrazione di Platt (regressione logistica sulla sola fiducia) e insieme conformale (LAC, alpha 0,2), calcolati da
-# `--colloca-misura` sul leave-one-out del piano; il test li ricontrolla e `--colloca-misura` li ristampa se il piano cambia.
+# `--colloca-misura` sul leave-one-out del piano. Il test non li confronta con numeri fissi: controlla che calibrino (ECE, Brier,
+# copertura conforme); se il piano cambia, `--colloca-misura` scrive «ricalibrare» (`incertezza.deriva`) e dà le righe da cambiare.
 PLATT_A, PLATT_B = 8.6, -3.2  # rimisurati l'11/12 su 196 nodi (R-232 aggiunto): erano 6,7 e -2,5
 CONFORMALE_ALPHA, CONFORMALE_Q = 0.2, 0.94
+# Quanto le costanti ristimate da `--colloca-misura` possono scostarsi da quelle in uso prima che la misura scriva «ricalibrare»
+# (un avviso, mai un errore: la costante giusta cambia col corpus). Misura dell'11/12 sul piano di 196 nodi: ristimando su 40
+# sottocampioni all'80% lo scarto sta in a [-1,5; +1,2], b [-0,65; +0,59], q [-0,01; 0], soglia [-0,04; 0] (fino a 0,12 con 136 nodi); togliendo 30 nodi
+# (casuali, 15%) arriva a a -2,0, b +1,0, q -0,12. La tolleranza sta sopra il peggiore dei due.
+DERIVA_TOLLERANZA = {"platt_a": 2.5, "platt_b": 1.2, "q": 0.15, "soglia": 0.15}
 # Costanti del modo completo (S10, scripts/colloca_ml.py): ricalcolate con la stessa procedura sul modo completo
 # (`--colloca-misura --colloca-modo completo`: soglia_cv, _adatta_platt, quantile conforme), mai copiate dal base.
 # Misura del 2026-12-10 sui 170 nodi, serie titolo: soglia mediana 0,36; Platt a 8,0 b -2,6; q conforme 0,86.
@@ -1739,6 +1745,61 @@ def incertezza_colloca(righe: list[tuple[float, bool]], vere: list[float], piegh
             "conformale": conf}
 
 
+def costanti_in_uso(righe: list[tuple[float, bool]], vere: list[float], cost: dict) -> dict:
+    """Le costanti del codice (Platt a/b, q conforme, soglia del modo) applicate alle previsioni fuori campione del corpus:
+    errore di calibrazione e Brier con le costanti in uso contro la fiducia grezza, e la copertura dell'insieme conformale con
+    q in uso. È la proprietà che il test deve proteggere; le costanti stesse possono cambiare col corpus."""
+    n = len(righe)
+    giusti = [r[1] for r in righe]
+    prob = [_platt(r[0], cost["platt_a"], cost["platt_b"]) for r in righe]
+    sopra = [r for r in righe if r[0] >= cost["soglia"]]
+    return {"platt": {"a": cost["platt_a"], "b": cost["platt_b"],
+                      "ece_grezzo": round(_ece([r[0] for r in righe], giusti), 3), "ece_in_uso": round(_ece(prob, giusti), 3),
+                      "brier_grezzo": round(sum((r[0] - r[1]) ** 2 for r in righe) / n, 3),
+                      "brier_in_uso": round(sum((prob[i] - giusti[i]) ** 2 for i in range(n)) / n, 3)},
+            "conformale": {"alpha": CONFORMALE_ALPHA, "q": cost["q"],
+                           "copertura": round(sum(v >= 1 - cost["q"] for v in vere) / n, 2)},
+            "soglia": {"valore": cost["soglia"], "automatici": len(sopra),
+                       "precisione": round(sum(r[1] for r in sopra) / len(sopra), 2) if sopra else 0.0,
+                       "copertura": round(len(sopra) / n, 2)}}
+
+
+def deriva_costanti(inc: dict, soglia_cv: float | None, cost: dict, modo: str = "base", tolleranza: dict | None = None) -> dict:
+    """Differenza fra le costanti ristimate da questa misura (Platt a/b e q di `inc`, soglia mediana della validazione
+    incrociata) e quelle in uso. Oltre la tolleranza, o con costanti in uso che non calibrano meglio del grezzo, `avviso` dice
+    «ricalibrare» e le righe da cambiare: è un avviso (la misura esce 0), non un errore."""
+    tol = tolleranza or DERIVA_TOLLERANZA
+    stima = {"platt_a": inc["platt"]["a"], "platt_b": inc["platt"]["b"], "q": inc["conformale"]["q"], "soglia": soglia_cv}
+    d: dict = {"tolleranza": tol}
+    supera = []
+    for k, v in stima.items():
+        if v is None:
+            continue
+        d[k] = {"in_uso": cost[k], "ristimata": v, "differenza": round(v - cost[k], 3)}
+        if abs(v - cost[k]) > tol[k]:
+            supera.append(k)
+    d["supera"] = supera
+    uso = inc.get("costanti_in_uso") or {}
+    motivi = [f"{k} si scosta di {d[k]['differenza']:+} (tolleranza {tol[k]})" for k in supera]
+    if uso and uso["platt"]["ece_in_uso"] >= uso["platt"]["ece_grezzo"]:
+        motivi.append(f"con le costanti in uso l'errore di calibrazione ({uso['platt']['ece_in_uso']}) non scende sotto il grezzo "
+                      f"({uso['platt']['ece_grezzo']})")
+    if uso and uso["conformale"]["copertura"] < 1 - CONFORMALE_ALPHA - 0.05:
+        motivi.append(f"la copertura conforme in uso è {uso['conformale']['copertura']:.0%}, sotto il nominale {1 - CONFORMALE_ALPHA:.0%}")
+    d["ricalibrare"] = bool(motivi)
+    d["avviso"] = None
+    if motivi:
+        if modo == "completo":
+            nuove = (f'COSTANTI_COLLOCA["completo"] = {{"soglia": {soglia_cv}, "platt_a": {stima["platt_a"]}, '
+                     f'"platt_b": {stima["platt_b"]}, "q": {stima["q"]}}}')
+        else:
+            nuove = (f"PLATT_A, PLATT_B = {stima['platt_a']}, {stima['platt_b']}; CONFORMALE_Q = {stima['q']}; "
+                     f"SOGLIA_COLLOCA = {soglia_cv}")
+        d["avviso"] = ("ricalibrare: " + "; ".join(motivi) + f". Costanti suggerite (scripts/piano_ripresa.py): {nuove}. "
+                       "Poi rimisurare e aggiornare la riga di data e nodi accanto alla costante.")
+    return d
+
+
 def _aurc(righe: list[tuple[float, bool]]) -> float:
     """Area sotto la curva precisione-copertura: precisione media delle prime k collocazioni più sicure, per k = 1..n."""
     r = sorted(righe, key=lambda t: -t[0])
@@ -1829,18 +1890,24 @@ def misura_colloca(punti: list[dict], ondate: set[str], solo_dal: str | None = N
         veri = [matrice[i][y[i]] for i in range(n)]
         dimensioni = [sum(1 for x in r if x >= 1 - cost["q"]) for r in matrice]
         coperti = [veri[i] >= 1 - cost["q"] for i in range(n)]
+    cv = soglia_cv(righe) if n >= 30 else None
+    inc = None
+    if cv:
+        inc = incertezza_colloca(righe, veri, matrice=matrice, y=y)
+        inc["costanti_in_uso"] = costanti_in_uso(righe, veri, cost)
+        inc["deriva"] = deriva_costanti(inc, cv["soglia_mediana"], cost, modo)
     return {"modo": modo, "serie": serie, "nodi": n, "esatti": giuste, "esattezza": round(giuste / n, 2) if n else 0.0,
             "aurc": round(_aurc(righe), 3),
             "automatici": auto, "automatici_giusti": auto_giuste,
             "precisione_automatici": round(auto_giuste / auto, 2) if auto else 0.0,
             "copertura": round(auto / n, 2) if n else 0.0,
             "base": round(max(tutte.values()) / n, 2) if n else 0.0, "soglia": cost["soglia"],
-            "cv": soglia_cv(righe) if n >= 30 else None, "scrittura": scrittura,
-            "incertezza": (incertezza_colloca(righe, veri, matrice=matrice, y=y)
+            "cv": cv, "scrittura": scrittura,
+            "incertezza": (inc
                            | {"dubbie": round(1 - len(sopra) / n, 2),
                               "insieme_medio": round(sum(dimensioni) / n, 2),
                               "insieme_singoli": round(sum(d == 1 for d in dimensioni) / n, 2),
-                              "coperti_con_costanti": round(sum(coperti) / n, 2)}) if n >= 30 else None}
+                              "coperti_con_costanti": round(sum(coperti) / n, 2)}) if inc else None}
 
 
 def confronto_modi(punti: list[dict], ondate: set[str], serie: str = "titolo", solo_dal: str | None = None,
@@ -1915,6 +1982,15 @@ def testo_misura_colloca(m: dict) -> str:
               f"q {i['conformale']['q']}, copertura fuori campione {i['conformale']['copertura']:.0%}, "
               f"{i['insieme_medio']} ondate in media, {i['insieme_singoli']:.0%} con una sola; "
               f"dubbie (sotto soglia) {i['dubbie']:.0%}")
+        u, dv = i["costanti_in_uso"], i["deriva"]
+        r += (f"\ncostanti in uso (a {u['platt']['a']}, b {u['platt']['b']}, q {u['conformale']['q']}, soglia {u['soglia']['valore']}): "
+              f"errore di calibrazione {u['platt']['ece_grezzo']} grezzo → {u['platt']['ece_in_uso']}, Brier {u['platt']['brier_grezzo']} → "
+              f"{u['platt']['brier_in_uso']}, copertura conforme {u['conformale']['copertura']:.0%}; sopra la soglia "
+              f"{u['soglia']['automatici']} nodi ({u['soglia']['copertura']:.0%}), precisione {u['soglia']['precisione']:.0%}")
+        r += "; deriva ristimate - in uso: " + ", ".join(f"{k} {dv[k]['differenza']:+}" for k in ("platt_a", "platt_b", "q", "soglia") if k in dv)
+        r += f" (tolleranza {', '.join(f'{k} {v}' for k, v in dv['tolleranza'].items())})"
+        if dv["avviso"]:
+            r += "\nAVVISO " + dv["avviso"]
         if "copertura_mapie" in i["conformale"]:
             c = i["conformale"]
             r += (f"; MAPIE: copertura {c['copertura_mapie']:.0%}, {c['insieme_medio_fuori_campione']} ondate in media fuori campione, "

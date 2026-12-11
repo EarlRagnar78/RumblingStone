@@ -2114,7 +2114,7 @@ monsters:
     name: "AZARR KUL — ALTO WYRMLORD DI TIAMAT"
     cr: 17.0
     faction: red-hand
-    role: boss
+    role: villain
     environment: any
     source_file: "Bestiario/villain/Azarr_Kul/Azarr_Kul/Azarr_Kul.md"
   - id: avatar-tiamat-cr17-f1141f

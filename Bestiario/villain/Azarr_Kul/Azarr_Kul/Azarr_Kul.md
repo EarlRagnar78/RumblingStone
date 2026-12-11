@@ -1,5 +1,6 @@
 # AZARR KUL — ALTO WYRMLORD DI TIAMAT
 ## *Il Portatore della Mano Rossa, Servo Scelto della Regina Cromatica*
+**Role**: villain
 
 
 ```statblocco

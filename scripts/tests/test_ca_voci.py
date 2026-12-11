@@ -47,6 +47,17 @@ class TestVociDellaCA(unittest.TestCase):
         self.assertEqual(tipi["+4 scudo della fede"], "deviazione")
         self.assertEqual(tipi["+1 pietra di Ioun rosa polvere"], "intuizione")
 
+    def test_il_ruolo_di_azarr_kul_e_dichiarato_e_non_dipende_dalle_parole_chiave(self):
+        """Il ruolo del catalogo è indovinato dal testo (`guess_role`) solo se la scheda non lo dichiara:
+        con una riga in più nei primi 500 caratteri Azarr Kul era passato da villain a boss."""
+        import re as _re
+        p = next((ROOT / "Bestiario").rglob("Azarr_Kul.md"))
+        self.assertRegex(p.read_text(encoding="utf-8")[:600], r"\*\*Role\*\*:\s*villain")
+        cat = (ROOT / "scripts" / "monster_catalog.yaml").read_text(encoding="utf-8")
+        m = _re.search(r"role: (\S+)\n(?:(?!\n  - id:).)*?source_file: \"Bestiario/villain/Azarr_Kul/Azarr_Kul/Azarr_Kul.md\"", cat, _re.S)
+        self.assertIsNotNone(m)
+        self.assertEqual(m.group(1), "villain")
+
 
 if __name__ == "__main__":
     unittest.main()

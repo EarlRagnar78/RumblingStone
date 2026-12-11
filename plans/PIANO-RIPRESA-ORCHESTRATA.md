@@ -1460,6 +1460,13 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [x] le cinque schede hanno le voci della CA e nessuna violazione di CA · `python3 -m pytest -q scripts/tests/test_ca_voci.py`
 
+- [ ] **R-256** I non verificabili del Bestiario: il ruolo di Azarr Kul dichiarato nella scheda
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-255 · Dal: 2026-12-11 · Fonte: nota del coordinatore dell'11/12 19:14 (regressione della #853) · Budget: 5 · Milestone: v1.2.0
+  - Chiusura: la #853 aveva portato Azarr Kul da villain a boss nel catalogo dei mostri: senza `**Role**` il builder indovina il ruolo dai primi 500 caratteri del file, e la riga `ca-dettaglio` spostava le parole che lo facevano restare villain. Ora la scheda dichiara `**Role**: villain` e un test fissa dichiarazione e voce del catalogo.
+  - Misura: `build_monster_catalog.py` contro main: una sola riga cambia nel catalogo (Azarr Kul boss → villain, cioè il valore di prima della #853); nessun numero di scheda cambia.
+  - Criteri:
+    - [x] il ruolo di Azarr Kul è dichiarato e il catalogo dice villain · `python3 -m pytest -q scripts/tests/test_ca_voci.py`
+
 - [ ] **R-154** `--stato` allineato a `--ordine`, con i pronti già su main esclusi
   - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: R-127 · Dal: 2026-12-03 · Fonte: prova a freddo R-127 (coordinatore nuovo, lacune 2 e 3), coordinatore 3/12 12:58 · Budget: 20 · Milestone: continuo
   - Chiusura: `piano_ripresa.py --stato` elenca i «Prossimi pronti» nell'ordine di `--ordine` (campo `Ordine`, poi ondata e id), senza i nodi già `[~]`, e per i nodi con una PR entrata senza «Chiude: sì» (letta da `git log`) scrive una riga a parte che manda a `--rientro` per il Visto. `--ordine` marca la stessa cosa nella sequenza concordata: «pronto, ma ha già una PR su main: serve il Visto». Le lacune 4 (falsi allarmi di `--rientro`) e 6 (istantanea dei consumi) restano a R-143 e R-152.

@@ -1382,7 +1382,7 @@ SOGLIA_COLLOCA = 0.44
 SOGLIA_COLLOCA_SCRIVI = {"base": 0.60, "completo": None}
 # Calibrazione di Platt (regressione logistica sulla sola fiducia) e insieme conformale (LAC, alpha 0,2), calcolati da
 # `--colloca-misura` sul leave-one-out del piano; il test li ricontrolla e `--colloca-misura` li ristampa se il piano cambia.
-PLATT_A, PLATT_B = 6.7, -2.5
+PLATT_A, PLATT_B = 8.6, -3.2  # rimisurati l'11/12 su 196 nodi (R-232 aggiunto): erano 6,7 e -2,5
 CONFORMALE_ALPHA, CONFORMALE_Q = 0.2, 0.94
 # Costanti del modo completo (S10, scripts/colloca_ml.py): ricalcolate con la stessa procedura sul modo completo
 # (`--colloca-misura --colloca-modo completo`: soglia_cv, _adatta_platt, quantile conforme), mai copiate dal base.

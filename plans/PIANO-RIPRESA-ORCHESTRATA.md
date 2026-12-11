@@ -697,6 +697,18 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
     - [ ] il regolista ha riconfermato i numeri di A.5 prima del tavolo · `non verificabile: il giudizio del regolista non lascia un file`
     - [ ] la lettura a freddo di A.5 è registrata · `grep -q "R-173" plans/letture-a-freddo.json`
 
+- [ ] **R-232** Ogni DEF ha il suo manifest e un pacchetto generato con solo ciò che gli serve, con controlli di coerenza, misura e documentazione
+  - Padre: E · Ordine: 90 · Milestone: continuo
+  - Resp: `sviluppatore`, poi `lettore-a-freddo` e `autore-documenti` · Dip: — (in coda dopo le PR aperte, via del coordinatore) · Dal: 2026-12-10 · Fonte: Jfs 9/12 19:22, card «Come organizzare i DEF degli archi» (scelta: manifest per DEF + pacchetto generato); analisi in `/mnt/project-files/struttura-archi-def-2026-12-09/ANALISI.md` · Budget: 80 · Thread: Valutare cartelle degli archi per DEF
+  - Chiusura: per ARC-07 DEF-1..5 e ARC-08 DEF-1..2 esiste un manifest `*.def.json` (schema versionato) con i percorsi reali di master, apparato, mappe, immagini, booklet, schede, handout e prompt del DEF e di ciò che è condiviso con l'arco; `dm.py def-pacchetto <DEF>` compone in `build/` il pacchetto del DEF (non versionato) con i rimandi tradotti. Nessun percorso esistente cambia. ADR breve (contesto, decisione, conseguenze; scartati lo spostamento fisico e la copia degli asset, ADR-0017 e ADR-0054), `docs/` e README aggiornati.
+  - Misura: file di ARC-07 e ARC-08 fuori da `_ARCHIVIO` non assegnati a un DEF né dichiarati condivisi, da non misurato (ARC-07: 151 file di testo, 102 senza DEF citato) a 0, con un modo nuovo di `validate_modules.py` che esce 1 altrimenti; percorsi inesistenti o file in due DEF non dichiarati condivisi: 0; link rotti nel pacchetto di ogni DEF (`verifica_rimandi`): 0 e impronta uguale in due generazioni; `git diff --stat -M` contro main: 0 file spostati. Non verificato: se `validate_modules.py` e `adozioni_in_attesa.py` reggono un `*.def.json` (primo passo dell'audit).
+  - Criteri:
+    - [ ] l'audit assegna ogni file di ARC-07 e ARC-08 a un DEF o a «condiviso» · `python3 scripts/validate_modules.py`
+    - [ ] il pacchetto del DEF-3 si compone senza link rotti e due generazioni hanno la stessa impronta · `python3 scripts/dm.py def-pacchetto ARC07-DEF-3 --check`
+    - [ ] il controllo boccia un manifest a cui si toglie una mappa (prova di mutazione) · `python3 -m pytest -q scripts/tests/test_def_pacchetto.py`
+    - [ ] nessun file spostato rispetto a main · `test -z "$(git diff --name-status -M origin/main | grep '^R')"`
+    - [ ] la lettura a freddo del pacchetto del DEF-3 non lascia 🔴 aperti · `non verificabile: il giudizio del lettore non lascia un file`
+
 ## 8. Ondata F · Casi in sospeso e disciplina
 
 - [!] **R-050** #519 (il prompt d'immagine si scrive per il modello che lo esegue, ADR-0150): attende il cieco A/B

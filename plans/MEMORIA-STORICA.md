@@ -5151,3 +5151,17 @@ repo scritto con altre parole.
 - **Verifica:** `test_carico_pf1e.py` (righe 1, 10, 18, 29, Forza 34 e 44, taglie, quadrupedi, soglie, effetti, sollevare); `estrai_carico_pf1e.py --check` a 0.
 - **Esito del regolista a freddo:** non fatto: il file è l'estrazione diretta della tabella e il test ne riscontra le righe.
 - **Questioni aperte:** il carico scritto in una scheda e il peso dell'equipaggiamento, se una scheda li chiede.
+
+### MS-0431 · 2026-12-11 · R-232: i DEF degli archi non si spostano, hanno un manifest e un pacchetto generato
+
+- **Data:** 2026-12-11
+- **PR:** #786
+- **ADR:** ADR-0017, ADR-0054, ADR-0144
+- **Nodo:** R-232
+- **Temi:** archi def cartelle manifest pacchetto stand-alone percorsi
+- **Origine:** domanda di Jfs del 9/12: ha senso organizzare le cartelle degli archi con ogni DEF come sottocartella stand-alone? Scelta di Jfs il 9/12 19:22 su card: manifest per DEF più pacchetto generato, con controlli di coerenza, misura e documentazione, in coda dopo le PR aperte.
+- **Testo:** analisi di sola lettura (percorsi contati con git grep, non con una prova di spostamento). In ARC-07, su 151 file di testo fuori dall'archivio, 102 non citano alcun DEF, 29 ne citano uno, 9 ne citano tre o più; le sette mappe stanno in `ARC07-MAPPE-DEFINITIVO` e le usano tutti e cinque i DEF; mappe (155 file) e immagini (57) sono dell'arco. 253 file citano percorsi completi a master e apparati DEF (2.111 occorrenze, di cui 1.846 in storia che non si riscrive); 20 script e 36 test hanno percorsi d'arco; `catena_agenti.py:28` e `coerenza_campagna.py:976` assumono il DEF a profondità 1. Nessun ADR decide la struttura interna degli archi; ADR-0017 definisce «stand-alone» come modulo senza dipendenza dal canone e vuole gli asset citati, non copiati. Scartati lo spostamento fisico e la copia degli asset. Il nodo R-232 è nel piano con sei misure prima→dopo.
+- **Decisioni:** (1) nessun percorso esistente cambia; (2) il pacchetto di un DEF non si chiama «stand-alone»; (3) il nodo parte solo con il via del coordinatore. (4) L'inventario `inventory_inferred --check` è rosso anche su main (58 contro baseline 47): il passo è non bloccante (`continue-on-error`) e non è di questa PR; la baseline non è stata toccata.
+- **Misura:** con il nodo il test `test_colloca_misura_sul_piano_vero` falliva (scarto 1,9 su Platt a, soglia 1,5; su main senza il nodo 1,3): `PLATT_A, PLATT_B` da 6,7 e -2,5 a 8,6 e -3,2, rimisurati con `--colloca-misura` su 196 nodi; `test_piano_ripresa.py` 188 passati, 7 saltati.
+- **Trovato nel repo:** `plans/PIANO-RIPRESA-ORCHESTRATA.md` (nodo R-232) · `scripts/piano_ripresa.py` (costanti Platt) · analisi in `/mnt/project-files/struttura-archi-def-2026-12-09/ANALISI.md`
+- **Questioni aperte:** non verificato se `validate_modules.py` e `adozioni_in_attesa.py` reggono un `*.def.json` (primo passo dell'audit del nodo). Numero MS-0431 confermato dal coordinatore l'11/12 (la #833 è stata chiusa senza merge); da riverificare al merge se un'altra PR prende lo stesso.

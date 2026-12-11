@@ -430,8 +430,8 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
     - [x] 80 nomi italiani delle armi PF1e dei libri, ognuno con la sua fonte e un'arma sola, e il 3.5 non cambia · `python3 -m pytest -q scripts/tests/test_armi_nomi_it_pf1e.py`
   - Residui dichiarati (10/12): 118 armi restano senza nome italiano (firme ambigue, 28 della Tecnologia assenti dal wiki, 4 col dado «Special», varianti dell'ARG); l'abbinamento per firma è un'ipotesi misurata, non un rimando del sito; le pagine non sono nel repo, quindi il `--check` si fa solo con la cartella salvata a mano; i nomi italiani di talenti e incantesimi (colonna «Nome Originale» del wiki) non entrano; due divergenze di fonte e un nome non tradotto («Scissor») sono dichiarati in MS-0409.
 
-- [ ] **R-178** Regole complete, lotto 12: MCP, documentazione e chiusura del programma
-  - Padre: D · Resp: thread di rilascio con `integratore-dm` e `autore-documenti` · Dip: R-175, R-177 · Dal: 2026-12-05 · Fonte: ADR-0126 · Milestone: v1.2.0
+- [x] **R-178** Regole complete, lotto 12: MCP, documentazione e chiusura del programma
+  - Padre: D · Resp: thread di rilascio con `integratore-dm` e `autore-documenti` · Dip: R-175, R-177 · Dal: 2026-12-05 · Fonte: ADR-0126 · Milestone: v1.2.0 · Visto: #750 · 36f24ff3 · 2026-12-11 · claude
   - Chiusura: gli strumenti MCP espongono `motore` e la verifica completa; le guide dicono lo stato vero; l'ADR-0126 passa a «attuata» con l'elenco dei residui promessi (prezzi, mostri dei manuali, dadi degli attacchi naturali, razza e ira, derivati e copie in prosa) chiusi o dichiarati.
   - Misura: `python3 scripts/validate_docs.py` e `python3 scripts/milestone_pronte.py --json` senza criteri falsi per il programma delle regole.
   - Criteri:

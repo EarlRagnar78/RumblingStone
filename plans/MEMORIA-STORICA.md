@@ -5230,3 +5230,17 @@ repo scritto con altre parole.
 - **Decisioni:** il valore tornato è quello di prima della #853; non cambio il lessico dei ruoli né `guess_role`.
 - **Misura:** `build_monster_catalog.py`: una sola riga cambia nel catalogo (boss → villain). `test_ca_voci.py`: 4 passati. La riga «Misura» del nodo R-255 dice ancora 112 → 107 voci e 60 → 56 schede: i numeri giusti, dopo la correzione del lettore, sono 106 e 55 (qui e in MS-0435).
 - **Questioni aperte:** altre schede senza `**Role**` hanno lo stesso rischio: `guess_role` sui primi 500 caratteri cambia con ogni riga aggiunta in testa. Misurato: 182 delle 391 voci del catalogo non hanno `**Role**` nei primi 600 caratteri (109 con ruolo «generalist», 29 flier, 23 caster-divine, 6 boss, altre 15); nessun altro cambiamento di ruolo è stato verificato.
+
+### MS-0437 · 2026-12-11 · R-257: il Visto calcolava lo Stato senza pytest e usciva a 0%
+
+- **Data:** 2026-12-11
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-257
+- **Temi:** piano visto workflow stato
+- **Origine:** nota del coordinatore dell'11/12 19:18: il Visto di R-255 (#854) è uscito con «0% (0/1 criteri; falliti)» mentre il criterio passa in locale.
+- **Testo:** nel job `visto` di `piano.yml` mancava l'installazione di `requirements-dev.txt` (il job «Registro, README e nodo della PR» e `ci.yml` l'hanno), quindi `calcola --esegui` non trovava pytest e dava tutti i criteri per falliti; il comando era in `2>/dev/null` e il ripiego scriveva «100% (criteri chiusi dal Visto)» solo se l'output era vuoto, perciò il 0% passava. Il job ora installa le dipendenze una volta (uv e bats) solo quando scrive un Visto e prende il blocco Stato da `stato_compito.py dichiara`; senza calcolo scrive «Stato: da calcolare» e il controllo del corpo fallisce. Un test lo fissa.
+- **Decisioni:** non si inventa una percentuale; meglio un controllo rosso visibile di un 100% falso.
+- **Misura:** in locale sul ramo del Visto di R-255 `dichiara` dà «100% (1/1 criteri)». Il job non è stato eseguito qui: la prova vera è il prossimo Visto uscito dall'azione.
+- **Questioni aperte:** se anche così il calcolo fallisse nell'azione (rete per npm, tempo), il corpo dirà «da calcolare» e servirà il passo a mano `dichiara`.
+

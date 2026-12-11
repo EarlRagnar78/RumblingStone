@@ -207,8 +207,26 @@ jobs:
             git checkout -q -b "$ramo"
             git commit -qam "Piano: Visto di $nodo dalla PR #$pr" -m "Nodo: $nodo"
             git push origin "$ramo"
-            stato=$(python3 scripts/stato_compito.py calcola --esegui "$nodo" 2>/dev/null | tail -1 | sed 's/^[^:]*: *//' || true)
-            [ -n "$stato" ] || stato="100% (criteri chiusi dal Visto)"
+            # I criteri lanciano pytest e gli script del repo: senza le dipendenze di sviluppo
+            # (come in ci.yml e nel job «Registro, README e nodo della PR») ogni criterio
+            # risulta fallito e la percentuale esce 0%, come nel Visto di R-255 (#854).
+            # Si installano una volta sola, e solo quando un Visto si scrive davvero.
+            if [ ! -f "$RUNNER_TEMP/dipendenze-ok" ]; then
+              pip install "uv==0.11.32" >/dev/null && uv pip install --system -r requirements-dev.txt >/dev/null \
+                && npm install --prefix "$RUNNER_TEMP/bats" bats@1.13.0 >/dev/null \
+                && touch "$RUNNER_TEMP/dipendenze-ok" \
+                || echo "Dipendenze dei criteri non installate: la percentuale del Visto di $nodo non si calcola." | tee -a "$GITHUB_STEP_SUMMARY"
+              export PATH="$RUNNER_TEMP/bats/node_modules/.bin:$PATH"
+            fi
+            # Il blocco Stato lo stampa `dichiara` (percentuale e k/n calcolati). Se non si
+            # calcola non si inventa una percentuale: il corpo resta senza blocco, il controllo
+            # del corpo fallisce e si vede.
+            statoblocco=$(python3 scripts/stato_compito.py dichiara "$nodo" --momento fine --esegui \
+              --fatto "Visto dalla PR #$pr" --in-corso niente --resta niente --bloccato niente 2>/dev/null || true)
+            if ! printf '%s\n' "$statoblocco" | head -1 | grep -qE '^Stato: R-[0-9]+ · [0-9]+% \([0-9]+/[0-9]+ criteri'; then
+              echo "Stato di $nodo non calcolato: il corpo della PR del Visto esce senza blocco Stato." | tee -a "$GITHUB_STEP_SUMMARY"
+              statoblocco="Stato: da calcolare (il job non è riuscito a eseguire i criteri di $nodo)"
+            fi
             corpo="## Cosa fa
           Scrive il Visto di $nodo nel piano: il nodo passa a [x] con riferimento alla PR #$pr.
 
@@ -228,11 +246,7 @@ jobs:
           Nodo: $nodo
           Chiude: sì
 
-          Stato: $nodo · $stato
-          - Fatto: Visto dalla PR #$pr
-          - In lavorazione: niente
-          - Resta: niente
-          - Bloccato su: niente"
+          $statoblocco"
             gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="Piano: Visto di $nodo (PR #$pr)" \
               -f head="$ramo" -f base=main -F draft=true -f body="$corpo"
             if [ "$CON_APP" != "true" ]; then

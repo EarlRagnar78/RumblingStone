@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-257, il job dei Visti calcola lo Stato con le dipendenze e non lo inventa | La PR #854 era uscita con «0% (0/1 criteri; falliti)»: il job `visto` non installava pytest. Ora le installa e il blocco Stato lo stampa `dichiara`; senza calc… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-256, il ruolo di Azarr Kul dichiarato nella scheda (regressione della #853: v… | Il ruolo del catalogo era indovinato dalle parole chiave dei primi 500 caratteri e la riga `ca-dettaglio` lo aveva spostato. Ora `**Role**: villain` è scritto… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-255, le voci della CA scritte in cinque schede del Bestiario e il lettore del… | Richiesta di Jfs dell'11/12 sui limiti del validatore, causa D. Le voci erano già nel corpo delle schede (Salvatore, Sonjak, Xal'thor, Conte Valerius) o nella… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-142, la PR del Visto aperta dall'azione Piano porta Chiude: sì e lo Stato | Il corpo della PR che il job `visto` apre non aveva «Chiude:» né il blocco Stato, e il controllo «Registro, README e nodo della PR» lo bocciava (visto su #833,… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-11 | scripts/piano_ripresa.py · scripts/clau… | R-139, seguito: l'hook `--hook-prompt` non partiva nei thread già avviati perch… | 🟡 provato con `claude -p --include-hook-events` non autenticato (configurazione vecchia: un hook; rigenerata: anche `--hook-prompt`); 206 test passati, 15 nuov… |
 | 2026-12-11 | 10-stand-alone/L'abbazia Della Rotta Si… | Le 5 violazioni di critico del 3.5: pugnale, scimitarra, lancia e balestra a ma… | Cinque righe di attacco (e le righe «Attacco» gemelle, 10 in tutto nei .md, 5 nei .html) tacevano il critico: ora 19-20 per pugnale e balestra a mano, 18-20 pe… |
 | 2026-12-11 | sistemi/dnd35/dati/gs.toml, Bestiario/… | R-245, blocco 2: l'archetipo Avanzato del PF1e vale +1 al grado di sfida; «Volt… | ✅ 124 → 121 non verificabili, 0 violazioni; [MS-0426](plans/MEMORIA-STORICA.md) |
-| 2026-12-11 | Bestiario/ (4 schede: sacerdotessa drow… | R-218, lotto F, build legali: sacerdotessa e trickster erano falsi scarti (tale… | ✅ 128 → 124 non verificabili; Thayan knight e blue psion restano: creature e prestigio non SRD senza dati (R-245) |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 436 voci, l'ultima MS-0436 del 2026-12-11 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 437 voci, l'ultima MS-0437 del 2026-12-11 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

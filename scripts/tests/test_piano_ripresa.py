@@ -992,9 +992,20 @@ class TestGuida(unittest.TestCase):
         """La PR aperta dall'azione supera il controllo del corpo: «Chiude: sì» e il blocco Stato con le quattro righe."""
         flusso = self.WORKFLOW.read_text(encoding="utf-8")
         blocco = flusso.split("Sceglie il Visto da scrivere", 1)[1]
-        for voce in ("Nodo: $nodo", "Chiude: sì", "Stato: $nodo · $stato", "- Fatto:", "- In lavorazione:",
-                     "- Resta:", "- Bloccato su:", "## Cosa fa", "## Rischi e limiti"):
+        for voce in ("Nodo: $nodo", "Chiude: sì", "$statoblocco", "## Cosa fa", "## Rischi e limiti"):
             self.assertIn(voce, blocco, f"il corpo della PR del Visto non ha «{voce}»")
+
+    def test_il_visto_calcola_lo_stato_con_le_dipendenze_e_non_lo_inventa(self):
+        """#854: senza pytest il job calcolava 0% (0/1 criteri, falliti). Il blocco Stato lo stampa `dichiara`
+        dopo aver installato le dipendenze dei criteri, e se non si calcola non c'è un ripiego al 100%."""
+        flusso = self.WORKFLOW.read_text(encoding="utf-8")
+        blocco = flusso.split("Sceglie il Visto da scrivere", 1)[1].split("\n  readme:", 1)[0]
+        self.assertIn("uv pip install --system -r requirements-dev.txt", blocco)
+        self.assertLess(blocco.index("requirements-dev.txt"), blocco.index("stato_compito.py dichiara"),
+                        "le dipendenze vanno installate prima di eseguire i criteri")
+        self.assertIn("stato_compito.py dichiara", blocco)
+        self.assertNotIn("criteri chiusi dal Visto", blocco, "una percentuale inventata non passa il controllo del corpo")
+        self.assertIn("Stato: da calcolare", blocco)
 
     def test_ogni_job_e_nel_riferimento(self):
         import re

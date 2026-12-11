@@ -1421,6 +1421,13 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] lo svirfneblin ha 20 piedi dal PRD, le altre 28 razze non cambiano e il 3.5 non cambia · `python3 -m pytest -q scripts/tests/test_velocita_pf1e.py`
   - Residui dichiarati (11/12): i linguaggi di 16 razze (catfolk, changeling, gillman, grippli, ifrit, merfolk, oread, strix, suli, sylph, tengu, tiefling, undine, vanara, vishkanya, wayang) restano fuori dal file: il PRD li dà («Common and Aquan»…), ma i nomi con cui una scheda scrive Aquan, Auran, Ignan, Terran, Abyssal, Aboleth e le lingue di razza non sono nel repo né nel PRD, e inventarli darebbe falsi rilievi; changeling, suli e tiefling hanno una scelta («either A or B»), non automatica; nessuna scheda del repo usa queste razze.
 
+- [ ] **R-253** Le 5 violazioni di critico del 3.5 nell'Abbazia: la scheda scrive il critico dell'SRD
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-252 · Dal: 2026-12-11 · Fonte: ADR-0126; card di Jfs 11/12 «Sì, aggiungi i 5 critici»; SRD 3.5 (Dagger, Scimitar, Spear, Crossbow hand) · Milestone: v1.2.0
+  - Chiusura: le cinque righe di attacco di `10-stand-alone/L'abbazia Della Rotta Sicura` (pugnale due volte, scimitarra, lancia, balestra a mano) scrivono il critico dell'SRD, con le righe «Attacco» gemelle e le pagine .html: 19-20, 18-20, ×3, 19-20. Le violazioni su tutto il repo passano da 5 a 0.
+  - Misura: `verifica_scheda.py "$PWD/10-stand-alone/L'abbazia Della Rotta Sicura" --json`: 0 violazioni (prima 5); `validate_standalone.py`.
+  - Criteri:
+    - [x] il verificatore non trova più violazioni di critico nell'Abbazia, e nessun altro numero cambia · `python3 scripts/validate_standalone.py`
+
 - [ ] **R-154** `--stato` allineato a `--ordine`, con i pronti già su main esclusi
   - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: R-127 · Dal: 2026-12-03 · Fonte: prova a freddo R-127 (coordinatore nuovo, lacune 2 e 3), coordinatore 3/12 12:58 · Budget: 20 · Milestone: continuo
   - Chiusura: `piano_ripresa.py --stato` elenca i «Prossimi pronti» nell'ordine di `--ordine` (campo `Ordine`, poi ondata e id), senza i nodi già `[~]`, e per i nodi con una PR entrata senza «Chiude: sì» (letta da `git log`) scrive una riga a parte che manda a `--rientro` per il Visto. `--ordine` marca la stessa cosa nella sequenza concordata: «pronto, ma ha già una PR su main: serve il Visto». Le lacune 4 (falsi allarmi di `--rientro`) e 6 (istantanea dei consumi) restano a R-143 e R-152.

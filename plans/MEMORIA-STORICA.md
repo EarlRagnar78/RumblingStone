@@ -5094,3 +5094,16 @@ repo scritto con altre parole.
 - **Testo:** il PF1e «Avanzato» (monster-advancement.md: +1 al grado di sfida) è ora un modello di `[gs.modelli_gs]`: Ur-Vrax (orco avanzato, Chierico 9) vale 9+1 e il suo 10 torna; Vreek (Ladro 7 / Assassino 2) torna a 10 sul solo grado di sfida. «Volto Fantasma» (nome di Vreek) e «Assassini Spettrali» erano letti come fantasma e spettrale: ora la regola li esclude per nome. Il worg avanzato non era un archetipo ma un avanzamento per dadi vita: scritto «avanzamento a 6 DV» in fonte e titolo, la tabella dell'SRD dà 2 (worg 4 DV, GS 2, bestia magica +1 ogni 3 DV) e chiude.
 - **Misura:** su tutto il Bestiario 0 violazioni, non verificabili 124 → 121 voci (67 → 65 schede). Su Vreek resta l'equipaggiamento (26.704 mo contro 12.000 della Tabella 4-23 al livello 9): toglierlo dal «non verificabile» lo farebbe una violazione, serve una card di Jfs come per Zin'thara.
 - **Non fatto:** flind (base non SRD: serve il blocco MM II con fonte), loxo (base dndtools 5 DV GS 2, la scheda scrive 3 DV razziali + Guerriero 3: serve una build legale con card), ogre skullcrusher (8 DV contro 4), myconid sovereign (14 contro 6), ghost lion (fantasma PF1e su leone), ogre con innesto, Azarr-Kul, gnoll in sella: il conto non esiste nelle fonti trovate, restano dichiarati.
+
+### MS-0427 · 2026-12-11 · Le 5 violazioni di critico del 3.5 in 10-stand-alone: scritto il critico mancante, per card di Jfs
+
+- **Data:** 2026-12-11
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-253
+- **Temi:** critico 10-stand-alone abbazia verifica_scheda card
+- **Origine:** misura su tutto il repo (5 violazioni `numero.danno.critico`, identiche su main da R-230); card di Jfs dell'11/12 «Sì, aggiungi i 5 critici».
+- **Testo:** nell'Abbazia della Rotta Sicura cinque righe di attacco non scrivevano il critico: pugnale (abbazia_rotta_sicura.md r.145, appendice_corsari_borgo.md r.151), scimitarra (appendice_b_oppressione.md r.196), lancia (r.421), balestra a mano (appendice_corsari_borgo.md r.179). Ora scrivono 19-20, 18-20, ×3 e 19-20, nella forma delle altre armi di quelle schede, anche nelle righe «Attacco» gemelle e nelle pagine .html.
+- **Decisioni:** (1) solo il critico dell'SRD, nessun altro numero cambia. (2) Le pagine .html del modulo seguono i .md, perché ne ripetono il testo.
+- **Verifica:** `verifica_scheda.py` sulla cartella: 0 violazioni (prima 5); `validate_standalone.py` verde.
+- **Questioni aperte:** nessuna.

@@ -142,11 +142,11 @@ ca: 20
 pf: 58
 ts: Temp +8, Rifl +8, Vol +3
 attacchi:
-  - Sciabola +1 +13/+8 (1d6+6, 18-20) e pugnale +11 (1d4+2)
+  - Sciabola +1 +13/+8 (1d6+6, 18-20) e pugnale +11 (1d4+2, 19-20)
 ```
 **Difesa** **CA 20** · **pf 58** · TS Tempra +8, Riflessi +8, Volontà +3
 
-**Attacco** **Mischia** sciabola +1 +13/+8 (1d6+6, 18-20) e pugnale +11 (1d4+2)
+**Attacco** **Mischia** sciabola +1 +13/+8 (1d6+6, 18-20) e pugnale +11 (1d4+2, 19-20)
 
 **Tattiche** **Il fulcro:** Malaluna non sa cosa sia l'abate. Crede di comprare schiavi da un prete corrotto. **Sapienza (nobiltà) o Raggirare CD 20** per convincerlo del contrario; se ci riescono, i corsari si voltano contro l'abbazia e l'EL del finale crolla di due punti. Questa è la soluzione che il documento vuole premiare.
 

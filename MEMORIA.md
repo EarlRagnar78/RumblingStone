@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-11 | Bestiario/ (4 schede: sacerdotessa drow… | R-218, lotto F, build legali: sacerdotessa e trickster erano falsi scarti (tale… | ✅ 128 → 124 non verificabili; Thayan knight e blue psion restano: creature e prestigio non SRD senza dati (R-245) |
 | 2026-12-11 | scripts/dmcore/prestigio.py, scripts/ve… | R-244, prestigi: la scheda può dichiarare come ha soddisfatto i requisiti non n… | ✅ 134 → 128 non verificabili; restano 4 «gradi» di prestigio (schede senza riga delle abilità) |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-252, le razze dell'ARG con dati mancanti | R-252: lo svirfneblin ha 20 piedi dal «Base Speed» Slow della sua scheda di razza (movimento.toml 36 razze, 0 schede in più sul repo); i linguaggi di 16 razze… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-251, le difese PF1e che restano | R-251: su tutto il repo nessuna scheda ha difese non verificabili (0 voci `difese` fra violazioni e non verificabili); le difese PF1e scritte nel repo sono que… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-11 | scripts/verifica_scheda.py, scripts/tes… | R-244, lotto E, stivali: il verificatore conosce gli stivali della falcata e de… | ✅ 136 → 134 non verificabili; i prestigi (6 speciali, 4 gradi) restano non verificabili: sono requisiti non numerici o schede senza riga delle abilità |
 | 2026-12-10 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-139: adozione in unstable delle dipendenze del modo completo di `--colloca` (… | 🟡 licenze lette nei file LICENSE, tutte compatibili; librerie e modelli in unstable, adottati nel modo completo di `--colloca` (embedding compresi), con promoz… |
 | 2026-12-10 | scripts/piano_ripresa.py · scripts/test… | R-139, seguito: risposta di Jfs alla card sull'hook, che ora scrive il nodo nel… | 🟡 la precisione di almeno 0,80 non è dimostrata (IC95 sotto); non visto che il modello usi `additionalContext`; hook da rigenerare con `claude-progetto.sh` (di… |
-| 2026-12-10 | scripts/piano_ripresa.py · .claude/sett… | R-139, seguito: l'hook `--hook-prompt` (UserPromptSubmit) suggerisce ondata, ti… | 🟡 la card di Jfs sull'hook è senza risposta: oggi solo suggerisce, non è una decisione presa; hook non provato in un thread Claude Code vero; nell'hook solo il… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 423 voci, l'ultima MS-0423 del 2026-12-11 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 424 voci, l'ultima MS-0424 del 2026-12-11 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

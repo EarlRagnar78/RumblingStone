@@ -3,6 +3,7 @@
 
 ```statblocco
 gs: 10
+tipo: Medium humanoid (elf), Chierico 9, CM
 taglia: Media
 spazio: 1,5 m
 portata: 1,5 m (4,5 m con la frusta, anche i quadretti adiacenti, senza minacciare)
@@ -27,7 +28,7 @@ iniziativa: +3
 **Spells/day (CL 9, CD 13+lvl)**: 0 — 6; 1 — 5+1; 2 — 5+1; 3 — 4+1; 4 — 2+1; 5 — 1+1.
 **Typical**: *doom, shield of faith, divine favor*; *hold person, silence, spiritual weapon*; *dispel magic, prayer, summon monster III*; *freedom of movement, divine power, unholy blight (CD 18)*; *flame strike (CD 19), slay living (CD 18)*.
 **SR**: 20 | **SLA**: *clairaudience/clairvoyance, detect good, detect magic, dispel magic, levitate, suggestion* (CL 9)
-**Feats**: Spell Focus (evocation), Extend Spell, Divine Metamagic (Extend Spell) [Private — Complete Divine], Combat Casting
+**Feats**: Spell Focus (evocation), Extend Spell, Combat Casting, Divine Metamagic (Extend Spell) [Private — Complete Divine]
 **Rebuke undead**: 5/day (3 + Cha +2, SRD); con Divine Metamagic ogni incantesimo esteso costa 2 tentativi (1 + l'aumento di livello di Extend Spell) [Private — Complete Divine], quindi 2 incantesimi estesi al giorno
 **Notes**: Usata per Notte dei Drow Fase 0 + rituale Spider-Kiss. Matrona Sajak simile ma CR 13-14.
 

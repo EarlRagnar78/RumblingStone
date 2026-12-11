@@ -3399,17 +3399,18 @@
    ],
    "genera_senza_fonte": [
     {
-     "Car": 13,
+     "Car": 15,
      "Cos": 10,
      "Des": 16,
      "For": 10,
-     "Int": 8,
-     "Sag": 20
+     "Int": 10,
+     "Sag": 17
     },
     [
-     "array elite del Manuale del DM (creatura)",
+     "array elite del Manuale del DM (PNG con classe)",
      "variazione a seme fisso: Car +1, For −1",
-     "creatura: la principale sale ogni 2 GS, le due dopo ogni 4 (GS 10) — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
+     "un avanzamento ogni 4 livelli, contati sul GS 10 — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
+     "modificatori razziali SRD: drow Des +2 Cos -2 Int +2 Car +2",
      "Des 16 **letta da ca-dettaglio** — il vincolo batte l'array",
      "Des 16 **ricavata dall'iniziativa** — il vincolo batte l'array",
      "Cos 10 **ricavata da pf 40 su 9 DV** — il vincolo batte l'array",
@@ -3427,17 +3428,17 @@
      ],
      "Rifl": [
       7,
-      "7..10",
+      7,
       0
      ],
      "Temp": [
       7,
-      "4..7",
+      7,
       0
      ],
      "Vol": [
       10,
-      "7..10",
+      10,
       0
      ],
      "iniziativa": [
@@ -3470,11 +3471,12 @@
       {
        "bab": 0.75,
        "buoni": [
-        "temp"
+        "temp",
+        "vol"
        ],
        "dado": 8,
        "n": 9,
-       "nome": "humanoid"
+       "nome": "Chierico"
       }
      ],
      true
@@ -3513,7 +3515,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 3753,
+    "senza_note": 3797,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -3524,16 +3526,16 @@
     "template_dichiarati": [],
     "tetti_dai_ts": {
      "Cos": [
-      3,
-      "ricavata da Temp +7 (base +4)"
+      0,
+      "ricavata da Temp +7 (base +7)"
      ],
      "Des": [
       3,
       "ricavata da Rifl +7 (base +4)"
      ],
      "Sag": [
-      6,
-      "ricavata da Vol +10 (base +4)"
+      3,
+      "ricavata da Vol +10 (base +7)"
      ]
     },
     "vincoli": {
@@ -3586,11 +3588,12 @@
      {
       "bab": 0.75,
       "buoni": [
-       "temp"
+       "temp",
+       "vol"
       ],
       "dado": 8,
       "n": 9,
-      "nome": "humanoid"
+      "nome": "Chierico"
      }
     ],
     "gs": 10.0,
@@ -3598,7 +3601,7 @@
     "mischia": "",
     "pf": 40,
     "provenienza": "a mano",
-    "tipo": "Medium humanoid (elf)",
+    "tipo": "Medium humanoid (elf), Chierico 9, CM",
     "ts": [
      7,
      7,
@@ -3623,17 +3626,18 @@
    ],
    "genera_senza_fonte": [
     {
-     "Car": 20,
+     "Car": 19,
      "Cos": 10,
      "Des": 16,
      "For": 8,
-     "Int": 12,
+     "Int": 14,
      "Sag": 9
     },
     [
-     "array elite del Manuale del DM (creatura)",
+     "array elite del Manuale del DM (PNG con classe)",
      "variazione a seme fisso: For +1, Sag −1",
-     "creatura: la principale sale ogni 2 GS, le due dopo ogni 4 (GS 11) — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
+     "un avanzamento ogni 4 livelli, contati sul GS 11 — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
+     "modificatori razziali SRD: drow Des +2 Cos -2 Int +2 Car +2",
      "Des 16 **letta da ca-dettaglio** — il vincolo batte l'array",
      "Cos 10 **ricavata da pf 28 su 10 DV** — il vincolo batte l'array",
      "For 8 **ricavata da BAB e lotta** — il vincolo batte l'array"
@@ -3650,17 +3654,17 @@
      ],
      "Rifl": [
       10,
-      "7..10",
+      10,
       0
      ],
      "Temp": [
       2,
-      "2..5",
+      2,
       0
      ],
      "Vol": [
       9,
-      "6..9",
+      9,
       0
      ],
      "attacco": [
@@ -3675,10 +3679,10 @@
      ],
      "pf": [
       28,
-      "10-54",
+      "10-46",
       0
      ],
-     "pf_media": 32
+     "pf_media": 28
     },
     "file": "Bestiario/mostri/drow-trickster-arcano-cr11.md",
     "provenienza": "a mano",
@@ -3693,20 +3697,11 @@
       {
        "bab": 0.75,
        "buoni": [
-        "temp"
-       ],
-       "dado": 8,
-       "n": 2,
-       "nome": "humanoid"
-      },
-      {
-       "bab": 0.75,
-       "buoni": [
         "rifl"
        ],
        "dado": 6,
        "n": 3,
-       "nome": "Ladro"
+       "nome": "Rogue"
       },
       {
        "bab": 0.5,
@@ -3715,7 +3710,17 @@
        ],
        "dado": 4,
        "n": 5,
-       "nome": "Mago"
+       "nome": "Wizard"
+      },
+      {
+       "bab": 0.5,
+       "buoni": [
+        "rifl",
+        "vol"
+       ],
+       "dado": 4,
+       "n": 2,
+       "nome": "Arcane Trickster"
       }
      ],
      true
@@ -3762,7 +3767,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 4580,
+    "senza_note": 4622,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -3775,12 +3780,12 @@
       "ricavata da Temp +2 (base +2)"
      ],
      "Des": [
-      6,
-      "ricavata da Rifl +10 (base +4)"
+      3,
+      "ricavata da Rifl +10 (base +7)"
      ],
      "Sag": [
-      4,
-      "ricavata da Vol +9 (base +5)"
+      1,
+      "ricavata da Vol +9 (base +8)"
      ]
     },
     "vincoli": {
@@ -3830,20 +3835,11 @@
      {
       "bab": 0.75,
       "buoni": [
-       "temp"
-      ],
-      "dado": 8,
-      "n": 2,
-      "nome": "humanoid"
-     },
-     {
-      "bab": 0.75,
-      "buoni": [
        "rifl"
       ],
       "dado": 6,
       "n": 3,
-      "nome": "Ladro"
+      "nome": "Rogue"
      },
      {
       "bab": 0.5,
@@ -3852,7 +3848,17 @@
       ],
       "dado": 4,
       "n": 5,
-      "nome": "Mago"
+      "nome": "Wizard"
+     },
+     {
+      "bab": 0.5,
+      "buoni": [
+       "rifl",
+       "vol"
+      ],
+      "dado": 4,
+      "n": 2,
+      "nome": "Arcane Trickster"
      }
     ],
     "gs": 11.0,
@@ -3860,7 +3866,7 @@
     "mischia": "stocco perfetto +5 (1d6−1/18-20)",
     "pf": 28,
     "provenienza": "a mano",
-    "tipo": "Medium humanoid (elf), NE",
+    "tipo": "Medium humanoid (elf), NE, Rogue 3 / Wizard 5 / Arcane Trickster 2",
     "ts": [
      2,
      10,
@@ -9191,34 +9197,36 @@
    "controlla": [],
    "genera": [
     {
-     "Car": 19,
+     "Car": 17,
      "Cos": 12,
      "Des": 10,
-     "For": 16,
+     "For": 14,
      "Int": 7,
      "Sag": 12
     },
     [
-     "array elite del Manuale del DM (creatura)",
+     "array elite del Manuale del DM (PNG con classe)",
      "variazione a seme fisso: Cos +1, Int −1",
-     "creatura: la principale sale ogni 2 GS, le due dopo ogni 4 (GS 8) — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
+     "un avanzamento ogni 4 livelli, contati sul GS 8 — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
+     "modificatori razziali SRD: hobgoblin Des +2 Cos +2",
      "Des 10 **letta da ca-dettaglio** — il vincolo batte l'array",
      "Cos 12 **ricavata da pf 52 su 8 DV** — il vincolo batte l'array"
     ]
    ],
    "genera_senza_fonte": [
     {
-     "Car": 19,
+     "Car": 17,
      "Cos": 12,
      "Des": 10,
-     "For": 16,
+     "For": 14,
      "Int": 7,
      "Sag": 12
     },
     [
-     "array elite del Manuale del DM (creatura)",
+     "array elite del Manuale del DM (PNG con classe)",
      "variazione a seme fisso: Cos +1, Int −1",
-     "creatura: la principale sale ogni 2 GS, le due dopo ogni 4 (GS 8) — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
+     "un avanzamento ogni 4 livelli, contati sul GS 8 — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
+     "modificatori razziali SRD: hobgoblin Des +2 Cos +2",
      "Des 10 **letta da ca-dettaglio** — il vincolo batte l'array",
      "Cos 12 **ricavata da pf 52 su 8 DV** — il vincolo batte l'array"
     ]
@@ -9227,6 +9235,26 @@
     "come_la_fonte": [],
     "decisione": null,
     "esito": {
+     "Rifl": [
+      2,
+      2,
+      0
+     ],
+     "Temp": [
+      7,
+      7,
+      0
+     ],
+     "Vol": [
+      3,
+      3,
+      0
+     ],
+     "attacco": [
+      10,
+      10,
+      0
+     ],
      "iniziativa": [
       0,
       0,
@@ -9250,14 +9278,16 @@
     "composizione": [
      [
       {
-       "bab": -1.0,
-       "buoni": [],
+       "bab": 1.0,
+       "buoni": [
+        "temp"
+       ],
        "dado": 10,
        "n": 8,
-       "nome": "classe non dichiarata"
+       "nome": "Fighter"
       }
      ],
-     false
+     true
     ],
     "dadi_di_pf": [
      [
@@ -9286,12 +9316,25 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 1466,
+    "senza_note": 1484,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {},
     "template_dichiarati": [],
-    "tetti_dai_ts": {},
+    "tetti_dai_ts": {
+     "Cos": [
+      1,
+      "ricavata da Temp +7 (base +6)"
+     ],
+     "Des": [
+      0,
+      "ricavata da Rifl +2 (base +2)"
+     ],
+     "Sag": [
+      1,
+      "ricavata da Vol +3 (base +2)"
+     ]
+    },
     "vincoli": {
      "cos_da_pf": [
       12,
@@ -9306,7 +9349,21 @@
     }
    },
    "pf_dado_corretto": null,
-   "pf_dado_corretto_forzato": null,
+   "pf_dado_corretto_forzato": {
+    "bonus": "da Cos 13",
+    "dadi": "dalle classi del `tipo` coi dadi SRD",
+    "fascia": [
+     16,
+     88
+    ],
+    "file": "Bestiario/mostri/hobgoblin-captain-cr8.md",
+    "legale": true,
+    "media": 52,
+    "motivo": null,
+    "nuovo": "8d10+8",
+    "pf": 52,
+    "vecchio": "8d10"
+   },
    "scheda": {
     "attributi": {
      "Car": 17,
@@ -9317,14 +9374,16 @@
      "Sag": 12
     },
     "bab": null,
-    "composizione_nota": false,
+    "composizione_nota": true,
     "gruppi": [
      {
-      "bab": -1.0,
-      "buoni": [],
+      "bab": 1.0,
+      "buoni": [
+       "temp"
+      ],
       "dado": 10,
       "n": 8,
-      "nome": "classe non dichiarata"
+      "nome": "Fighter"
      }
     ],
     "gs": 8.0,
@@ -9332,7 +9391,7 @@
     "mischia": "spada lunga +10 (1d8+2/19-20)",
     "pf": 52,
     "provenienza": "a mano",
-    "tipo": "Medium humanoid, 8d10",
+    "tipo": "Medium humanoid (goblinoid), Fighter 8",
     "ts": [
      7,
      2,
@@ -18877,7 +18936,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 6232,
+    "senza_note": 6645,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {},
@@ -18959,7 +19018,7 @@
     "mischia": "bastone ferrato +12/+7 (1d6)",
     "pf": 110,
     "provenienza": "a mano",
-    "tipo": "Medium humanoid, Druido 17, 17d8+34",
+    "tipo": "Medium humanoid (human), Druido 17",
     "ts": [
      12,
      6,

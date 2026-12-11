@@ -5056,3 +5056,15 @@ repo scritto con altre parole.
 - **Testo:** verificato sui siti: blackguard (d20srd.org: contatto pacifico con un esterno malvagio), Martello di Moradin (realmshelps.net e dndtools.net: regione, divinità, appartenenza), deep diviner (arkalseif e realmshelps: nessun requisito speciale; i gradi di Knowledge (Underdark local) sono 8 per PCGen e arkalseif, 5 per realmshelps: si tiene 8). I dati correggono due conti (deep diviner 1 → 0, Martello 4 → 3). Il verificatore legge la riga «> Requisito speciale (Classe): voce; voce»: tante voci quanti i requisiti non numerici chiudono il non verificabile, meno restano «N su M». Cinque schede la portano (due assassini e Vreek, la Guardia Nera di Abbathor, Rurik), ognuna con l'INFERRED per il fatto che il repo non racconta.
 - **Misura:** su tutto il Bestiario 0 violazioni, non verificabili 128 (main 134).
 - **Non fatto:** i quattro «gradi» di prestigio (drow assassina, Guardia Nera di Abbathor, Zin'thara, dovil runecaster): le schede non hanno una riga delle abilità, la build è del lotto F. Gli INFERRED delle cinque righe aspettano il DM.
+
+### MS-0424 · 2026-12-11 · R-218, lotto F: quattro schede a build legale, due falsi scarti
+
+- **Data:** 2026-12-11
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-218
+- **Temi:** build-legale falsi-scarti non-verificabili
+- **Origine:** ordine del coordinatore del 10/12 sera, regola di Jfs del 10/12 (scarti: build legale, mai eccezioni).
+- **Testo:** la sacerdotessa drow aveva quattro talenti, non tre: il lettore si fermava alla parentesi «[Private — Complete Divine]» di Divine Metamagic, che ora sta in fondo alla riga. Il trickster arcano ha RI 21 giusto (drow 11 + 10 livelli): il verificatore non contava i due livelli del prestigio scritti con il nome italiano, quindi `tipo:` scrive «Rogue 3 / Wizard 5 / Arcane Trickster 2» e la scheda dichiara i due requisiti speciali (mano magica e attacco furtivo +2d6, prestigi per riga, MS-0420). L'hobgoblin captain è «Fighter 8» con razza goblinoid e nota INFERRED sul dado razziale. L'arci-druido scriveva 9 m con un'armatura di pelle (media: 20 piedi): gli stivali della falcata e del balzo (SRD, 5.500 mo) la rendono legale senza toccare CA, GS e altri numeri; razza «human» segnaposto con INFERRED.
+- **Misura:** su tutto il Bestiario 0 violazioni, non verificabili 124 (128 con il lotto prestigi).
+- **Non fatto:** Thayan knight (prestigio di Complete Warrior) e blue psion (MM II): servono i dati della classe e della creatura base, nodo R-245. Restano quattro «gradi» di prestigio (drow assassina, Guardia Nera di Abbathor, Zin'thara, dovil) senza riga delle abilità: scriverla è una build; per Zin'thara la Danzatrice delle Ombre chiede Nascondersi 10 e Muoversi Silenziosamente 8, che da Mago non tornano al suo livello, quindi serve una scelta di Jfs.

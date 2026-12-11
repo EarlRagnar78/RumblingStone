@@ -4,7 +4,7 @@
 
 ```statblocco
 gs: 11
-tipo: Medium humanoid (elf), NE
+tipo: Medium humanoid (elf), NE, Rogue 3 / Wizard 5 / Arcane Trickster 2
 taglia: Media
 spazio: 1,5 m
 portata: 1,5 m
@@ -18,6 +18,8 @@ velocita: 9 m
 attacchi:
   - Mischia stocco perfetto +5 (1d6−1/18-20)
 ```
+
+> Requisito speciale (Arcane Trickster): sa lanciare *mano magica* (nella lista da mago della scheda); ha attacco furtivo +2d6 (Ladro 3), prima del +1d6 del prestigio (SRD 3.5, Prestige Classes).
 
 
 > [CANONE — DM 2026-09-23, D4] correzione 3.5 da `scripts/conformita_statblocchi.py`: **D4, deciso dal DM il 2026-09-23: BAB +5**, cioè Ladro 3 (+2), Mago 5 (+2), Trickster Arcano 2 (+1). Lotta +3 → **+4** (For 8, −1). Balestra a mano +9 torna già con +5. Lo stocco con For 8 dà +4: il +5 della scheda è di uno **stocco perfetto** (BAB +5, For −1, +1 perfetto), e il danno è 1d6−1 `[CANONE — regola, ADR-0118]`.

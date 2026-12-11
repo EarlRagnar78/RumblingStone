@@ -60,15 +60,17 @@ class Attacco:
 def _armi_dei_manuali(d: dict) -> "list[dict]":
     """Le armi di `armi_manuali` (PF1e, R-177) nella forma della tabella del Core.
 
-    Hanno il nome inglese del PRD e nessun nome italiano. Un'arma con il dado «Special» non si giudica
+    Hanno il nome inglese del PRD e, per 80 di loro, il nome italiano di `nome_it` (R-233). Un'arma con il dado «Special» non si giudica
     (`speciale`: il dado non c'è). L'impugnatura viene dalla sezione della tabella del PRD; a distanza o
     ignota vale «ignota», e il bonus di Forza non si giudica (nessuna regola scritta qui)."""
     out = []
+    it = {x["en"]: x["it"].lower() for x in d.get("nome_it", [])}      # R-233: il nome italiano, dove c'è
     for a in d.get("armi_manuali", []):
         if a.get("speciale"):
             continue
         imp = a.get("impugnatura")
-        out.append({"nome": a["nome"].title(), "nomi": [a["nome"].lower()], "dado": a["dado"],
+        out.append({"nome": a["nome"].title(), "nomi": [a["nome"].lower()] + ([it[a["nome"]]] if a["nome"] in it else []),
+                    "dado": a["dado"],
                     "minaccia": a["minaccia"], "moltiplicatore": a["moltiplicatore"],
                     "impugnatura": imp if imp in ("leggera", "una mano", "due mani") else "ignota",
                     "manuale": True})

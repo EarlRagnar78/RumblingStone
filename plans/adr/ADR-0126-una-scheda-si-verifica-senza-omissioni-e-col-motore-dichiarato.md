@@ -1598,3 +1598,11 @@ Nella variante non c'è nessuna ibrida: ogni elemento sta nel sistema della sua 
 **Decisione.** `sistemi/pf1e/dati/difese.toml` è scritto dal PRD da `estrai_difese_pf1e.py`: la RI di drow (6 + livelli) e svirfneblin (11 + livelli) dall'Advanced Race Guide, «Diamond Soul» del monaco (livello + 10 dal 13°), la RD del barbaro (1/— dal 7°, poi +1 al 10°, 13°, 16°, 19°) e le immunità dei tipi dal Bestiary. La RD del barbaro è uguale a quella del 3.5; a differenza del 3.5 i costrutti e i non morti sono immuni anche al sanguinamento. `verifica_scheda` non cambia: usa la stessa funzione e legge i dati del plugin. `senza_mente` (i tipi che perdono l'immunità alla mente con l'Intelligenza) è un dato del plugin: nel PF1e melme e parassiti, non i costrutti. Non entrano la RI dei singoli mostri, le immunità che una parola non esprime (Tempra, danni fisici alle caratteristiche, sguardi), il tipo elementale, le resistenze a energia di razza.
 
 **Conseguenze.** Su tutto il repo restano le 5 violazioni di main (3.5): nessuna scheda PF1e oggi ha una di queste difese, quindi il guadagno misurato è 0 schede. Il controllo vale per le schede nuove.
+
+### Addendum 2026-12-10: i nomi italiani delle armi PF1e dei libri (nodo R-233)
+
+**Contesto.** Le 198 armi PF1e di `armi_manuali.toml` hanno solo il nome inglese del PRD: una scheda italiana che le nomina non viene riconosciuta. Il wiki italiano Golarion Insider ha una tabella delle armi con nome italiano e numeri, ma nessun nome inglese né rimando al PRD, e non si legge in automatico.
+
+**Decisione.** Jfs ha salvato a mano le pagine «Armi» e «Armi da Fuoco». `estrai_nomi_armi_pf1e.py` abbina ogni riga a un'arma inglese per firma numerica (costo, danno Piccola e Media, critico, gittata) e scrive in `sistemi/pf1e/dati/armi_nomi_it.toml` solo il nome italiano, l'arma inglese e la fonte, per le 80 coppie in cui la firma ha una sola riga italiana e una sola arma inglese. `dmcore.danno` aggiunge il nome italiano ai nomi dell'arma. Niente testo copiato, pagine fuori dal repo.
+
+**Conseguenze.** 118 armi restano senza nome italiano. L'abbinamento è un'ipotesi misurata e va riletto da chi ha il manuale italiano; nel repo nessuna scheda PF1e usa oggi questi nomi, quindi il guadagno misurato è 0 schede.

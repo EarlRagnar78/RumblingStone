@@ -1,0 +1,409 @@
+# sistemi/pf1e/dati/armi_nomi_it.toml — i nomi italiani di armi PF1e dei libri (R-233)
+#
+# GENERATO da plans/esperimenti/regole-pf1e-aonprd-2026-12-09/estrai_nomi_armi_pf1e.py dalle tabelle «Armi»
+# e «Armi da Fuoco» di Golarion Insider (wiki italiano di Pathfinder 1e), salvate a mano: il sito non si
+# legge in automatico e le pagine non sono nel repo. Non si corregge a mano. Solo il nome italiano e la
+# corrispondenza numerica con l'arma di armi_manuali.toml (nome inglese del PRD): nessun testo copiato.
+# L'abbinamento è per firma (costo, danno Piccola e Media, minaccia e moltiplicatore, gittata); entra
+# solo chi ha una firma con una sola riga italiana e una sola arma inglese. Le altre armi dei libri
+# restano senza nome italiano. 80 nomi su 198 armi.
+
+[[nome_it]]
+en = "amentum"
+it = "Amentum"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "atlatl"
+it = "Propulsore"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "bardiche"
+it = "Berdica"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "bec de corbin"
+it = "Bec de Corbin"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "bill"
+it = "Roncone"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "blunderbuss"
+it = "Trombone"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "boomerang"
+it = "Boomerang"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "brass knuckles"
+it = "Tirapugni"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "buckler gun"
+it = "Pistola Buckler"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "butterfly sword"
+it = "Spada Farfalla"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "cestus"
+it = "Cestus"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "chain spear"
+it = "Lancia con Catena"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "chakram"
+it = "Chakram"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "culverin"
+it = "Colubrina"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "double chicken saber"
+it = "Ji Dao Lian Doppio"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "double crossbow"
+it = "Balestra Doppia"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "double hackbut"
+it = "Archibugio Lungo"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "earth breaker"
+it = "Spaccaterra"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "elven curve blade"
+it = "Sciabola Elfica"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "emei piercer"
+it = "Emeici"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "falcata"
+it = "Falcata"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "fighting fan"
+it = "Ventaglio da Guerra"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "fire lance"
+it = "Lancia da Fuoco"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "flying blade"
+it = "Lama Volante"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "gladius"
+it = "Gladio"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "halfling sling staff"
+it = "Bastone Fionda Halfling"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "harpoon"
+it = "Arpione"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "hooked axe"
+it = "Ascia Uncinata"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "hooked lance"
+it = "Lancia Uncinata"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "horsechopper"
+it = "Squartacavalli"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "hunga munga"
+it = "Hunga Munga"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "iron brush"
+it = "Pennello di Ferro"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "jutte"
+it = "Jutte"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "katana"
+it = "Katana"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "kerambit"
+it = "Kerambit"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "kestros"
+it = "Kestros"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "klar"
+it = "Klar"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "knuckle axe"
+it = "Noccoliera ad Ascia"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "kyoketsu shoge"
+it = "Kyoketsu Shoge"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "light flail"
+it = "Mazzafrusto Leggero"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "lucerne hammer"
+it = "Mazzapicchio"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "lungchuan tamo"
+it = "Lungchuan Tamo"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "mattock"
+it = "Gravina"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "mere club"
+it = "Randello Mere"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "meteor hammer"
+it = "Liuxing Chui"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "monk's spade"
+it = "Yueyachan"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "musket"
+it = "Moschetto"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "musket, double-barreled"
+it = "Moschetto a Doppia Canna"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "naginata"
+it = "Naginata"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "nine-section whip"
+it = "Frusta a Nove Sezioni"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "nodachi"
+it = "Nodachi"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "ogre hook"
+it = "Uncino Ogre"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "pata"
+it = "Pata"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "pepperbox"
+it = "Pepaiola"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "pistol"
+it = "Pistola"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "repeating hand crossbow"
+it = "Balestra a Ripetizione a Mano"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "revolver"
+it = "Revolver"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "rhoka sword"
+it = "Spada Rhoka"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "rhomphaia"
+it = "Rhomphaia"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "rifle"
+it = "Fucile"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "sawtooth sabre"
+it = "Sciabola Dentata"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "scizore"
+it = "Scissor"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "sea-knife"
+it = "Rasoio da Guerra"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "shang gou"
+it = "Shang Gou"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "shotel"
+it = "Shotel"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "shotgun"
+it = "Fucile da Caccia"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "sibat"
+it = "Sibat"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "sica"
+it = "Sica"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "sword cane"
+it = "Bastone Animato"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "temple sword"
+it = "Spada del Tempio"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "terbutje"
+it = "Terbutje"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "tetsubo"
+it = "Tetsubo"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "throwing shield"
+it = "Scudo da Lancio"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "tube arrow shooter"
+it = "Tubo Lancia Frecce"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "underwater heavy crossbow"
+it = "Balestra Subacquea Pesante"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "underwater light crossbow"
+it = "Balestra Subacquea Leggera"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "urumi"
+it = "Urumi"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "wahaika"
+it = "Wahaika"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "wakizashi"
+it = "Wakizashi"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"
+
+[[nome_it]]
+en = "wooden stake"
+it = "Paletto di Legno"
+fonte = "Golarion Insider, tabella Armi (wiki italiano di Pathfinder 1e), abbinamento per firma"

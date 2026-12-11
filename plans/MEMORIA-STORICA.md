@@ -4865,3 +4865,17 @@ repo scritto con altre parole.
 - **Decisioni:** (1) il PF1e aggiunge il sanguinamento alle immunità di costrutti e non morti. (2) La RD del barbaro è uguale a quella del 3.5 (1/— dal 7°). (3) Restano fuori la RI dei mostri, il tipo elementale e le resistenze a energia di razza.
 - **Verifica:** test in `test_difese_pf1e.py`, `test_difese.py`, `test_riferimento_plugin.py` verdi; `estrai_difese_pf1e.py --check` verde; 5 violazioni su tutto il repo, identiche a main. Il regolista a freddo ha trovato che nel PRD il costrutto è immune alla mente senza la clausola «mindless» (solo melme e parassiti): `senza_mente` ora è un dato del plugin, con il 3.5 invariato.
 - **Questioni aperte:** guadagno misurato 0 schede PF1e; immunità alla Tempra, ai danni fisici alle caratteristiche e a sguardi e illusioni dei tipi non espresse (dichiarate nell'intestazione di `difese.toml`); RI dei mostri e resistenze a energia di razza.
+
+### MS-0412 · 2026-12-10 · R-233: i nomi italiani delle armi PF1e dei libri, da Golarion Insider
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-233
+- **Temi:** pf1e armi nomi italiani verifica_scheda golarion
+- **Origine:** thread «Completare le regole PF1e per la v1.2.0», richiesta di Jfs del 10/12 («per i nomi in italiano puoi cercare su golarion online») e pagine salvate a mano da Jfs (il sito ha il controllo anti-bot: non si aggira).
+- **Testo:** `armi_nomi_it.toml` dà il nome italiano a 80 armi di `armi_manuali.toml`, con fonte su ogni voce; `estrai_nomi_armi_pf1e.py` abbina per firma numerica (costo, danno Piccola e Media, critico, gittata) e prende solo i casi univoci; `dmcore.danno` aggiunge il nome ai nomi dell'arma.
+- **Decisioni:** (1) solo il nome italiano e la corrispondenza numerica, nessun testo copiato, pagine fuori dal repo. (2) Le armi del Core si saltano (il 3.5 ha già i nomi italiani). (3) Firme ambigue o assenti restano senza nome.
+- **Verifica:** test in `test_armi_nomi_it_pf1e.py`, `test_danno_pf1e.py`, `test_danno.py`, `test_riferimento_plugin.py` verdi; `estrai_nomi_armi_pf1e.py --check` verde; nessuna scheda PF1e del repo usa i nomi (0 schede in più).
+- **Esito del regolista a freddo:** 80 firme su 80 confermate sul HTML e `--check` verde, nessun conflitto con le armi del Core; il riscontro sul PRD italiano Wyrd (solo APG) non trova errori di abbinamento. Divergenze di fonte dichiarate: Falcata ha critico 19-20/x3 in Golarion e nel PRD inglese, 19-20/×2 nel PRD italiano; «Mazzapicchio» è il nome di Golarion, il PRD italiano scrive «Mazzapizzico»; «Scissor» è l'inglese lasciato dal wiki; «Rasoio da Guerra» per sea-knife ha confidenza bassa; «Pistola» e «Fucile» sono parole comuni (il parser guarda le righe delle armi, il rischio di un aggancio in prosa è dichiarato).
+- **Questioni aperte:** 118 armi senza nome italiano; l'abbinamento per firma va riletto contro un manuale italiano; talenti e incantesimi («Nome Originale» del wiki) non entrano.

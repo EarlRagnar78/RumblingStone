@@ -11811,6 +11811,7 @@
      "variazione a seme fisso: Des +1, Car −1",
      "un avanzamento ogni 4 livelli, contati sul GS 7 — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
      "modificatori razziali SRD: goblin For -2 Des +2 Car -2",
+     "Des 14 **letta da ca-dettaglio** — il vincolo batte l'array",
      "Des 14 **ricavata dall'iniziativa** — il vincolo batte l'array",
      "For 16 **ricavata da BAB e lotta** — il vincolo batte l'array"
     ]
@@ -11913,7 +11914,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "trascritte",
-    "senza_note": 2022,
+    "senza_note": 2121,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/monaco pugno del destino cr7.htm",
@@ -11956,7 +11957,10 @@
       14,
       "ricavata dall'iniziativa"
      ],
-     "des_vincolata": null,
+     "des_vincolata": [
+      14,
+      "letta da ca-dettaglio"
+     ],
      "for_da_lotta": [
       16,
       "ricavata da BAB e lotta"

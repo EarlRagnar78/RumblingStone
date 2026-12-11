@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import riscontro_libro as RL  # noqa: E402
 import verifica_scheda as V  # noqa: E402
 
-ESITI = {"torna", "potenziato", "scarto", "non_letto"}
+ESITI = {"torna", "potenziato", "regola", "scarto", "non_letto"}
 
 
 def _libro(tipo="Hobgoblin warrior 2", gs="1", **campi):
@@ -93,6 +93,28 @@ class Registro(unittest.TestCase):
     def test_niente_filigrana_ne_ordine_nel_registro(self):
         testo = RL.REGISTRO.read_text(encoding="utf-8")
         self.assertNotRegex(testo, r"Order #|\(Order|@[\w.]+\.\w+")
+
+
+class CaEClasse(unittest.TestCase):
+    def test_ca_diversa_con_le_voci_elencate_e_una_regola(self):
+        libro = _libro(ca="15", tipo="Hobgoblin monk 4")
+        s = _scheda(tipo="Medium humanoid (goblinoid), Monk 7, LE", ca="19",
+                    ca_dettaglio="touch 17, flat-footed 17 (+2 Des, +2 Sag, +2 bonus del monaco, +2 bracciali, +1 anello)")
+        esiti, _ = RL.confronta(libro, s)
+        self.assertEqual(esiti["ca"], "regola")
+
+    def test_ca_diversa_senza_voci_resta_uno_scarto(self):
+        libro = _libro(ca="15", tipo="Hobgoblin monk 4")
+        s = _scheda(tipo="Medium humanoid (goblinoid), Monk 4, LE", ca="19", dv="4", ca_dettaglio="touch 17, flat-footed 16")
+        esiti, _ = RL.confronta(libro, s)
+        self.assertEqual(esiti["ca"], "scarto")
+
+    def test_popolano_diventa_combattente_a_pari_livelli(self):
+        libro = _libro(tipo="Human commoner 1", dv="1", ca="12")
+        s = _scheda(tipo="Warrior 1", dv="1", ca="15")
+        esiti, ricetta = RL.confronta(libro, s)
+        self.assertEqual(esiti["livelli"], "potenziato")
+        self.assertIn("commoner 1 → scheda: warrior 1", ricetta)
 
 
 class ChiusuraSulLibro(unittest.TestCase):

@@ -21,19 +21,21 @@ Distruggerlo impedisce alla Red Hand di dispiegare queste “armi viventi” all
 
 ## 3. Nemici (versione CR 13 per PG 11–13)
 
-- 1 Greenspawn Razorfiend avanzato (CR 9 → trattalo come CR 10 con DV/pf aumentati).  
-- 1 Greenspawn Razorfiend base (CR 9).[web:80]
+- 1 Greenspawn Razorfiend avanzato (GS 10): la scheda del verde con 3 DV in più.  
+- 1 Greenspawn Razorfiend base (GS 9): `Bestiario/mostri/razorfiend-green-cr9.md`, 12 DV, CA 24, 126 pf.[web:80]
 
-Totale combinato ~CR 12–13 a seconda dell’ottimizzazione del party.
+Totale combinato ~GS 12–13 a seconda dell'ottimizzazione del party.
 
-### Razorfiend avanzato (linee guida)
+### Razorfiend avanzato (ricetta)
 
-- DV: +2 DV rispetto a quello base di RHoD, pf +30 circa.  
-- Attacco:
-  - artigli/lamine con +2 al tiro per colpire rispetto alla versione base.  
-- CA: +2 rispetto alla base.  
-- Danni: +2 per attacco.  
-- Talenti: Spring Attack/Improved Initiative se non li ha già, per colpire e ritirarsi.
+Partenza: la scheda del verde (`razorfiend-green-cr9.md`, mezzo-drago sul Greenspawn del libro). +3 DV, che per una bestia magica fanno +1 GS (SRD, «Improving Monsters»): 15 DV, GS 10.
+
+- pf 157 (15d12+60), cioè +31 sul base.  
+- Attacchi: lame d'ala +25 (2d6+10/18-20/×3), morso +19 (1d8+5), artigli +19 (1d6+5): +3 al tiro per colpire, perché il BAB segue i DV.  
+- TS: Temp +13, Rifl +12, Vol +8.  
+- CA 24, come il base: la CA non cresce con i DV.  
+- Talenti: 6 (uno in più del base, 1 + 1 ogni 3 DV): Riflessi in Combattimento, per colpire e ritirarsi insieme a Spring Attack e Iniziativa migliorata, che il base ha già.  
+- Soffio, volo (30 m), nuoto e immunità come il base.
 
 ---
 

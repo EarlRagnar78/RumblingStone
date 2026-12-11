@@ -19,6 +19,8 @@ Che cosa esce, e che cosa mai
     potenziato  la scheda ha più livelli del libro: il numero cambia per regola, la
                 scheda è la versione potenziata di quel blocco (regola del Bestiario:
                 base + livelli, mai un'eccezione)
+    regola      la CA diversa dal libro a parità di Destrezza, con le voci elencate nella scheda
+                (armatura, scudo, oggetti, classe): `verifica_scheda` ne controlla la somma
     scarto      stesso numero di livelli, numero diverso: va guardato
 
 Uso
@@ -123,7 +125,10 @@ def campi_scheda(p: Path) -> dict:
     def g(k: str):
         m = re.search(rf"^{k}:\s*(.*)$", sb, re.M)
         return m.group(1).strip() if m else None
-    d = {"gs": g("gs"), "ca": g("ca"), "pf": g("pf"), "tipo": g("tipo"), "taglia": g("taglia")}
+    titolo = re.search(r"^# .*?\(([^)]*)\)", p.read_text(encoding="utf-8"), re.M)
+    d = {"gs": g("gs"), "ca": g("ca"), "pf": g("pf"), "tipo": g("tipo") or (titolo.group(1) if titolo else None),
+         "taglia": g("taglia"),
+         "ca_dettaglio": g("ca-dettaglio")}
     att = re.search(r"^attacchi:\n((?:[ \t]+- .*\n?)+)", sb, re.M)
     d["dadi"] = re.findall(r"\((\d+d\d+)", att.group(1)) if att else []
     dadi = re.findall(r"(\d+)d\d+", g("pf-dado") or "")
@@ -163,6 +168,21 @@ def _passi(taglia: "str | None") -> "int | None":
 
 def _modello(tipo: "str | None") -> "str | None":
     return next((m for m in MODELLI_GS if m in (tipo or "").lower()), None)
+
+
+#: la classe del libro che la scheda sostituisce con una più forte a pari livelli (SRD: popolano → combattente)
+CLASSI_PIU_FORTI = {("commoner", "warrior")}
+
+
+def _classe_piu_forte(lc: "dict[str, int]", sc: "dict[str, int]") -> bool:
+    return bool(lc and sc) and sum(lc.values()) == sum(sc.values()) and any(
+        (a, b) in CLASSI_PIU_FORTI for a in lc for b in sc if a not in sc and b not in lc)
+
+
+def _voci_della_ca(dettaglio: "str | None") -> int:
+    """Quanti bonus la parentesi del `ca-dettaglio` elenca («+2 Des, +7 corazza di bande +1»)."""
+    m = re.search(r"\(([^)]*)\)", dettaglio or "")
+    return len(re.findall(r"[+−-]\d+ ", m.group(1) + " ")) if m else 0
 
 
 def gs_da_ricetta(libro: dict, scheda: dict) -> "float | None":
@@ -215,7 +235,8 @@ def confronta(libro: dict, scheda: dict) -> "tuple[dict[str, str], str]":
         lib_liv, sch_liv = sum(lc.values()), sum(sc.values())
     else:
         lib_liv, sch_liv = int(libro["campi"]["dv"] or 0), int(scheda["dv"] or 0)
-    potenziata = (bool(lib_liv) and sch_liv > lib_liv) or _modello(scheda.get("tipo")) is not None
+    potenziata = ((bool(lib_liv) and sch_liv > lib_liv) or _modello(scheda.get("tipo")) is not None
+                  or _classe_piu_forte(lc, sc))
     esiti: "dict[str, str]" = {}
 
     def uno(campo: str, vero: "str | None", scritto: "str | None") -> None:
@@ -238,6 +259,11 @@ def confronta(libro: dict, scheda: dict) -> "tuple[dict[str, str], str]":
     else:
         esiti["ca"] = ("potenziato" if (libro["campi"]["dex"] != scheda["dex"] or _modello(scheda.get("tipo")))
                        and potenziata else "scarto")
+        # una CA diversa dal libro a parità di Destrezza va spiegata: se la scheda ne elenca le voci
+        # (bonus per bonus, che `verifica_scheda` somma) la differenza viene da armatura, scudo, oggetti o
+        # classe e l'esito è «regola», non «scarto»
+        if esiti["ca"] == "scarto" and _voci_della_ca(scheda.get("ca_dettaglio")) >= 2:
+            esiti["ca"] = "regola"
     if lib_liv and sch_liv:
         esiti["livelli"] = "torna" if (lc == sc if lc and sc else lib_liv == sch_liv) else (
             "potenziato" if potenziata else "scarto")

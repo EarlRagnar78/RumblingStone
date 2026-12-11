@@ -988,6 +988,14 @@ class TestGuida(unittest.TestCase):
         mancanti = sorted(m for m in modi if not re.search(rf"(?<![\w-]){re.escape(m)}(?![\w-])", testo))
         self.assertEqual(mancanti, [], f"modi non citati nel riferimento: {mancanti}")
 
+    def test_il_corpo_della_pr_del_visto_ha_chiude_e_lo_stato(self):
+        """La PR aperta dall'azione supera il controllo del corpo: «Chiude: sì» e il blocco Stato con le quattro righe."""
+        flusso = self.WORKFLOW.read_text(encoding="utf-8")
+        blocco = flusso.split("Sceglie il Visto da scrivere", 1)[1]
+        for voce in ("Nodo: $nodo", "Chiude: sì", "Stato: $nodo · $stato", "- Fatto:", "- In lavorazione:",
+                     "- Resta:", "- Bloccato su:", "## Cosa fa", "## Rischi e limiti"):
+            self.assertIn(voce, blocco, f"il corpo della PR del Visto non ha «{voce}»")
+
     def test_ogni_job_e_nel_riferimento(self):
         import re
         flusso = self.WORKFLOW.read_text(encoding="utf-8")

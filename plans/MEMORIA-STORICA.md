@@ -5191,3 +5191,16 @@ repo scritto con altre parole.
 - **Decisioni:** (1) la dichiarazione basta senza il livello effettivo, perché è la scelta del DM su card; senza dichiarazione un modello nel titolo resta non verificabile (test `test_un_modello_non_si_giudica`). (2) Scartate: alzare il livello (cambia il GS) e togliere gli oggetti.
 - **Misura:** `verifica_scheda.py Bestiario --json` contro main: non verificabili 114 → 112 (Vreek e Therysol, che aveva già la dichiarazione ma un modello nel titolo), file con non verificabili 61 → 60, violazioni 0 prima e dopo. `test_ricchezza.py`: 49 passati.
 - **Questioni aperte:** la dichiarazione non controlla più la somma quando il livello è ignoto: il totale scritto nella riga è del DM, non ricalcolato.
+
+### MS-0434 · 2026-12-11 · R-142: la PR del Visto aperta dall'azione Piano supera da sola il controllo del corpo
+
+- **Data:** 2026-12-11
+- **PR:** —
+- **ADR:** ADR-0161
+- **Nodo:** R-142
+- **Temi:** visto azione-piano corpo-pr chiude stato
+- **Origine:** quattro PR di Visto (#833, #834, #839, #845) sono state bocciate da «Registro, README e nodo della PR» finché non ho riscritto il corpo a mano: mancavano «Chiude: sì», il blocco «Stato: R-nnn · P%» e le righe In lavorazione, Resta, Bloccato su. Il coordinatore ha chiesto la correzione il 11/12.
+- **Testo:** nel job `visto` di `piano.yml` il corpo ha le sezioni «Cosa fa», «Perché», «Parte del progetto», «Come si verifica», «Rischi e limiti», poi `Nodo`, `Chiude: sì` e lo Stato con la percentuale letta da `stato_compito.py calcola --esegui` (ripiego «100% (criteri chiusi dal Visto)»). Il nodo R-142 è chiuso, la PR è «Chiude: no».
+- **Decisioni:** (1) «Chiude: sì» fisso: il Visto chiude per costruzione il nodo che scrive. (2) Test sul testo del workflow, perché il job gira solo su GitHub.
+- **Misura:** `pytest scripts/tests/test_piano_ripresa.py`: 196 passati, 7 saltati, con un test nuovo.
+- **Questioni aperte:** il job non è provato su GitHub fino al prossimo merge che chiude un nodo; se la percentuale non si calcola in CI il ripiego è scritto sopra. Il corpo non è provato contro il controllo reale finché non gira.

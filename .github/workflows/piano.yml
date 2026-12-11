@@ -207,11 +207,34 @@ jobs:
             git checkout -q -b "$ramo"
             git commit -qam "Piano: Visto di $nodo dalla PR #$pr" -m "Nodo: $nodo"
             git push origin "$ramo"
-            gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="Piano: Visto di $nodo (PR #$pr)" \
-              -f head="$ramo" -f base=main -F draft=true \
-              -f body="Generata dall'azione Piano al merge della #$pr. Mette [x] e il Visto su $nodo. Il README lo riallinea il job «readme» dopo il merge.
+            stato=$(python3 scripts/stato_compito.py calcola --esegui "$nodo" 2>/dev/null | tail -1 | sed 's/^[^:]*: *//' || true)
+            [ -n "$stato" ] || stato="100% (criteri chiusi dal Visto)"
+            corpo="## Cosa fa
+          Scrive il Visto di $nodo nel piano: il nodo passa a [x] con riferimento alla PR #$pr.
 
-          Nodo: $nodo"
+          ## Perché
+          La PR #$pr è l'ultima che ne ha reso veri i criteri. Generata dall'azione Piano al merge; il README lo riallinea il job «readme» dopo il merge.
+
+          ## Parte del progetto
+          Piano di ripresa orchestrata (ADR-0161), catena dei Visti.
+
+          ## Come si verifica
+          \`python3 scripts/piano_ripresa.py --check\` esce senza errori.
+
+          ## Rischi e limiti
+          Cambia solo il piano.
+
+          ---
+          Nodo: $nodo
+          Chiude: sì
+
+          Stato: $nodo · $stato
+          - Fatto: Visto dalla PR #$pr
+          - In lavorazione: niente
+          - Resta: niente
+          - Bloccato su: niente"
+            gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="Piano: Visto di $nodo (PR #$pr)" \
+              -f head="$ramo" -f base=main -F draft=true -f body="$corpo"
             if [ "$CON_APP" != "true" ]; then
               gh workflow run ci.yml --ref "$ramo" </dev/null \
                 && echo "Senza token dell'App ho lanciato ci.yml sul ramo $ramo: i controlli richiesti partono, ma imposta PIANO_APP_ID e PIANO_APP_PRIVATE_KEY (docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md)." | tee -a "$GITHUB_STEP_SUMMARY" \

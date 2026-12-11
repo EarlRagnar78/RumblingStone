@@ -282,6 +282,26 @@ LIBRERIE = (
         ripiego="nessuno: `instradamento_agenti.py --eval` e `raccogli_casi_agenti.py` "
                 "non misurano senza; l'hook dei prompt gira lo stesso.",
     ),
+    # R-139 (ADR-0180): il modo completo di `piano_ripresa.py --colloca`, canale
+    # unstable (ADR-0099), versioni fissate in requirements-completo.txt.
+    Libreria(
+        nome="bm25s", modulo="bm25s",
+        a_cosa_serve="il voto BM25 del modo completo di `piano_ripresa.py --colloca` "
+                     "(`colloca_ml.py`, dove sta nel piano una richiesta nuova)",
+        installa="  pip install -r requirements-completo.txt",
+        obbligatoria=False,
+        ripiego="`--colloca` ripiega sul modo base (BM25 e Complement Naive Bayes in "
+                "stdlib) e lo dichiara nell'uscita.",
+    ),
+    Libreria(
+        nome="mapie", modulo="mapie",
+        a_cosa_serve="l'insieme conformale delle ondate possibili nella misura del "
+                     "modo completo di `piano_ripresa.py --colloca-misura`",
+        installa="  pip install -r requirements-completo.txt",
+        obbligatoria=False,
+        ripiego="`--colloca` ripiega sul modo base, che ha il suo conformale in "
+                "stdlib (stessi insiemi).",
+    ),
     Libreria(
         nome="torch", modulo="torch",
         a_cosa_serve="il secondo parere della misura della resa (`misura_resa_appresa.py`, D26)",
@@ -364,7 +384,7 @@ LIBRERIE = (
         nome="sentence-transformers", modulo="sentence_transformers",
         a_cosa_serve="le ripetizioni fra box frase per frase "
                      "(`misura_ripetizioni_frasi.py`, modello MiniLM multilingue)",
-        installa="  pip install sentence-transformers   (porta torch; solo in locale)",
+        installa="  pip install -r requirements-completo.txt   (porta torch; solo in locale)",
         obbligatoria=False,
         ripiego="`misura_ripetizioni_frasi.py` esce con 2 e dice come installarla. "
                 "Nessun cancello della CI ne dipende.",
@@ -407,6 +427,7 @@ CATENE = {
     "prosa misurata (misura, ciclo, mqm, cieco)": (),
     "coerenza fra scene e archi": ("pyyaml",),
     "sintassi della prosa": ("spacy",),
+    "collocazione completa delle richieste (S10)": ("scikit-learn", "bm25s", "mapie", "sentence-transformers", "torch"),
     "secondo lettore LanguageTool": ("java", "mvn"),
 }
 
@@ -520,6 +541,9 @@ CANALI = {
     "piq": ("testing", None, "requirements-completo.txt, fuori CI (ADR-0084)"),
     "spacy": ("unstable", None, "misura_sintassi, PR #264 e #270"),
     "it-core-news-md": ("unstable", None, "modello di spaCy"),
+    "bm25s": ("unstable", None, "modo completo di --colloca, R-139 (ADR-0180), ==0.3.17"),
+    "mapie": ("unstable", None, "modo completo di --colloca, R-139 (ADR-0180), ==1.6.0"),
+    "sentence-transformers": ("unstable", None, "embedding del modo completo di --colloca, R-139 (ADR-0180), ==6.3.0"),
 }
 
 CANALI_VALIDI = ("unstable", "testing", "stable")

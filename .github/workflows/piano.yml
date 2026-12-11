@@ -364,6 +364,9 @@ jobs:
             echo "### Riga del mese per il CHANGELOG"
             python3 scripts/piano_ripresa.py --misura-mensile
             echo
+            echo "### Collocazioni automatiche (R-139)"
+            python3 scripts/piano_ripresa.py --colloca-esiti
+            echo
             echo "### Messaggi di rientro"
             python3 scripts/piano_ripresa.py --rientro
           } > riepilogo.md

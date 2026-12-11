@@ -26,8 +26,28 @@ bpy>=5.2; python_version == "3.13"
 # CPU hanno la versione locale «+cpu», che per PEP 440 viene prima della stessa
 # versione senza etichetta.
 --extra-index-url https://download.pytorch.org/whl/cpu
-torch>=2.5
+# 2026-12-10 (R-139): fissata a 2.15.0+cpu, la wheel verificata sull'indice CPU
+# (sha256 0f6f6970…, 209 MB). Era un pavimento >=2.5.
+torch==2.15.0+cpu
 piq>=0.8
+
+# R-139 (ADR-0180), canale UNSTABLE (ADR-0099). Il modo completo di `--colloca`.
+# Ogni versione è fissata e la sua licenza è stata letta nel file LICENSE della
+# wheel: plans/esperimenti/colloca-adozione-2026-12-10/MISURE.md. Nessuna entra
+# in CI né nel percorso del DM, che resta stdlib.
+# BM25 (MIT).
+bm25s==0.3.17
+# Insieme conformale delle ondate possibili (BSD-3-Clause).
+mapie==1.6.0
+# Gli embedding del modo completo di `--colloca` (multilingual-e5-small e
+# paraphrase-multilingual-MiniLM-L12-v2: regressione logistica e kNN su e5, kNN su
+# MiniLM). Fanno parte dei dieci voti di S10 (ADR-0180): sui titoli il modo
+# completo batte il base con AURC +0,055 [+0,020; +0,093]; sulle Chiusure no.
+# Unstable fino a una misura su richieste vere e all'ok del DM. I modelli non si
+# scaricano a runtime: vanno in cache con HF_HUB_DISABLE_XET=1
+# (docs/how-to/GUIDA-MISURA-COLLOCA.md).
+# Apache-2.0. Porta transformers 5.x e torch.
+sentence-transformers==6.3.0
 
 # ADR-0101 (catena della prosa): la sintassi dei box con spaCy, facoltativa
 # (`misura_sintassi.py`, `dm.py prosa sintassi`). spaCy e' MIT; il modello

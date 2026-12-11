@@ -84,6 +84,11 @@
             "type": "command",
             "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/instradamento_agenti.py\" --prompt",
             "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/piano_ripresa.py\" --hook-prompt",
+            "timeout": 10
           }
         ]
       }

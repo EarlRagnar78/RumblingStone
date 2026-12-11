@@ -19,6 +19,12 @@
   },
   {
    "file": [
+    "scripts/colloca_ml.py"
+   ],
+   "ragione": "Il modo completo di `piano_ripresa.py --colloca` (R-139, ADR-0180, canale unstable): vuole scikit-learn, bm25s, MAPIE, sentence-transformers, torch e due modelli (circa 940 MB) già nella cache locale di Hugging Face, che il runner non ha (requirements-completo.txt, non requirements.txt). Dalla docstring: senza il necessario `disponibile()` lo dice e `--colloca` ripiega sul modo base, che la CI prova (classi `Colloca*` di test_piano_ripresa.py, con `--colloca-modo base`). I test del completo girano sulla macchina di chi sviluppa e si saltano altrove. Esce da qui quando il canale sale a testing e la CI ha le librerie."
+  },
+  {
+   "file": [
     "scripts/prove-4050/*.py"
    ],
    "ragione": "Prove sulla scheda grafica del DM (RTX 4050) dentro il box distrobox «comfyui»: scaricano pesi FLUX e usano la GPU, che il runner di GitHub non ha. Gli .sh della stessa cartella girano invece nel test con i comandi finti (livello T)."

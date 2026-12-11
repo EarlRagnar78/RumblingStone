@@ -94,15 +94,15 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-247, le 70 creature PF1e senza velocità a terra | R-247: le 70 creature base PF1e senza `vel` hanno nel PRD solo velocità di volo (48), nuoto (21) o entrambe (1): non camminano, quindi non c'è un numero da agg… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-246, gli scudi PF1e nella riga della CA | R-246: la CA delle schede PF1e riconosce gli scudi del PRD («shield, heavy steel», «heavy steel shield», «scudo pesante di acciaio»; leggero +1, pesante +2, to… |
 | 2026-12-11 | scripts/verifica_scheda.py, scripts/tes… | R-244, lotto E, stivali: il verificatore conosce gli stivali della falcata e de… | ✅ 136 → 134 non verificabili; i prestigi (6 speciali, 4 gradi) restano non verificabili: sono requisiti non numerici o schede senza riga delle abilità |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-233, i nomi italiani delle armi PF1e | R-233: 80 armi PF1e dei libri hanno il nome italiano di Golarion Insider (pagine salvate a mano), abbinato per firma numerica e con la fonte su ogni voce;… |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-231, RI, RD e immunità dei tipi PF1e | R-231: il plugin `pf1e` ha la RI di drow e svirfneblin, il Diamond Soul del monaco, la RD del barbaro dal 7° e le immunità dei tipi (con il sanguinamento di co… |
-| 2026-12-10 | Bestiario/villain/ (Zarim, Il Collezion… | R-218, lotto C, dadi dei danni naturali: la base nella riga `**Source**` (Zarim… | ✅ 138 → 136 non verificabili; i dadi per creatura non hanno tabella generale, il lotto copre solo le due schede |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-230, le razze dell'Advanced Race Guide PF1e | R-230: il plugin `pf1e` riconosce le 29 razze dell'Advanced Race Guide con tipo, `mdl = 0` (il PRD non ha modificatore di livello), velocità e, dove il testo l… |
+| 2026-12-10 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-139: adozione in unstable delle dipendenze del modo completo di `--colloca` (… | 🟡 licenze lette nei file LICENSE, tutte compatibili; librerie e modelli in unstable, adottati nel modo completo di `--colloca` (embedding compresi), con promoz… |
+| 2026-12-10 | scripts/piano_ripresa.py · scripts/test… | R-139, seguito: risposta di Jfs alla card sull'hook, che ora scrive il nodo nel… | 🟡 la precisione di almeno 0,80 non è dimostrata (IC95 sotto); non visto che il modello usi `additionalContext`; hook da rigenerare con `claude-progetto.sh` (di… |
+| 2026-12-10 | scripts/piano_ripresa.py · .claude/sett… | R-139, seguito: l'hook `--hook-prompt` (UserPromptSubmit) suggerisce ondata, ti… | 🟡 la card di Jfs sull'hook è senza risposta: oggi solo suggerisce, non è una decisione presa; hook non provato in un thread Claude Code vero; nell'hook solo il… |
+| 2026-12-10 | scripts/piano_ripresa.py | R-139: `--colloca`, `--colloca-misura`, `--colloca-modo`, `--serie` e… | 🟡 sulle prime 15 parole della Chiusura il completo non è distinguibile dal base (+0,009, IC95 [−0,026; +0,044]) e la soglia non si trasferisce (0,36 contro 0,4… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 420 voci, l'ultima MS-0420 del 2026-12-11 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 422 voci, l'ultima MS-0422 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

@@ -7,6 +7,7 @@ Solo `unittest` (parità dei due corridori).
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -1295,5 +1296,822 @@ class StatoEOrdine(unittest.TestCase):
         self.assertIn("Git non letto", m.stato(punti, set(), {}, None, m.dt.date(2026, 12, 2)))
 
 
+def piano_colloca():
+    def n(i, ondata, titolo, chiusura):
+        return (f"- [ ] **{i}** {titolo}\n  - Padre: {ondata} · Resp: Jfs · Dip: — · Dal: 2026-12-02 · Fonte: prova\n"
+                f"  - Chiusura: {chiusura}.\n  - Misura: `true`\n")
+    return ("**Schema**: 1\n\n## 1. Ondata A · Mappe\n\n"
+            + n("R-001", "A", "Render SVG delle mappe tattiche", "il renderer disegna la mappa dal contratto JSON")
+            + n("R-002", "A", "Export UVTT di una mappa", "la mappa esce per Foundry con muri e luci")
+            + n("R-003", "A", "Watabou importa la mappa della città", "la mappa della città entra nel contratto JSON")
+            + "\n## 2. Ondata B · Stampa\n\n"
+            + n("R-004", "B", "Impaginare il booklet in typst", "il booklet esce in PDF con il tema")
+            + n("R-005", "B", "Font e copertina del booklet", "il PDF del booklet ha la copertina e i font fissati")
+            + n("R-006", "B", "Segnalibri del PDF", "il PDF ha i segnalibri dei capitoli")
+            + "\n## 3. Ondata C · Regole\n\n"
+            + n("R-007", "C", "Statblock dei mostri", "ogni mostro ha la scheda con i dadi vita e la classe armatura")
+            + n("R-008", "C", "Talenti e incantesimi", "i talenti citano la fonte SRD e il livello dell'incantesimo")
+            + "\n## 4. Ondata D · Piano\n\n"
+            + n("R-009", "D", "Piano di ripresa", "il registro dei nodi ha il padre e le dipendenze")
+            + n("R-010", "D", "Changelog dei lotti", "ogni lotto chiuso lascia una riga nel registro"))
+
+
+def esegui_colloca(testo, *args):
+    with tempfile.TemporaryDirectory() as d:
+        (Path(d) / "plans").mkdir()
+        (Path(d) / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md").write_text(testo, encoding="utf-8")
+        modo = [] if "--colloca-modo" in args else ["--colloca-modo", "base"]  # i test del modo base non dipendono dall'ambiente
+        return subprocess.run([sys.executable, str(SCRIPT), "--radice", d, "--oggi", "2026-12-10", *modo, *args],
+                              capture_output=True, text=True, timeout=300)
+
+
+class Colloca(unittest.TestCase):
+    """R-139: `--colloca` (BM25, soglia misurata) e `--colloca-misura`, modo base (stdlib)."""
+
+    def test_colloca_sopra_la_soglia_aggiunge(self):
+        r = esegui_colloca(piano_colloca(), "--colloca", "esportare la mappa in render SVG dal contratto JSON", "--json")
+        self.assertEqual(r.returncode, 0, r.stdout)
+        e = json.loads(r.stdout)
+        self.assertEqual((e["azione"], e["padre"]["ondata"]), ("aggiungi", "A"))
+        self.assertGreaterEqual(e["fiducia"], e["soglia"])
+        self.assertIn("A", e["ondate_possibili"])
+        self.assertGreater(e["probabilita"], 0.5)
+        self.assertEqual(e["prossimo_id"], "R-011")
+        self.assertEqual(len(e["vicini"]), 3)
+
+    def test_colloca_altra_ondata(self):
+        r = esegui_colloca(piano_colloca(), "--colloca", "il PDF del booklet con i segnalibri", "--json")
+        self.assertEqual(json.loads(r.stdout)["padre"]["ondata"], "B")
+
+    def test_colloca_sotto_la_soglia_chiede_la_card(self):
+        # due ondate quasi alla pari: la fiducia scende sotto la soglia e l'uscita è 3
+        r = esegui_colloca(piano_colloca(), "--colloca", "PDF città", "--json")
+        self.assertEqual(r.returncode, 3, r.stdout)
+        e = json.loads(r.stdout)
+        self.assertEqual(e["azione"], "card")
+        self.assertLess(e["fiducia"], e["soglia"])
+        self.assertTrue({"A", "B"} <= {x["ondata"] for x in e["posizioni"]})
+
+    def test_colloca_senza_parole_note(self):
+        r = esegui_colloca(piano_colloca(), "--colloca", "zzzz qqqq")
+        self.assertEqual(r.returncode, 3)
+        self.assertIn("nessuna parola", r.stdout)
+
+    def test_colloca_non_scrive_nel_piano(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md"
+            f.parent.mkdir()
+            f.write_text(piano_colloca(), encoding="utf-8")
+            subprocess.run([sys.executable, str(SCRIPT), "--radice", d, "--colloca", "render SVG della mappa", "--colloca-modo", "base"],
+                           capture_output=True, text=True, timeout=60)
+            self.assertEqual(f.read_text(encoding="utf-8"), piano_colloca())
+
+    def test_colloca_misura_sul_piano_vero(self):
+        """Il corpus è il piano del repo (170 nodi al 10/12; la richiesta è il titolo del nodo, provata senza il nodo).
+        Sopra la soglia l'ondata giusta è almeno il 75%, la copertura almeno il 30%, e l'ondata scelta batte la base.
+        La soglia per validazione incrociata sta vicino a quella fissata."""
+        r = subprocess.run([sys.executable, str(SCRIPT), "--colloca-misura", "--colloca-modo", "base", "--json"],
+                           capture_output=True, text=True, timeout=120, cwd=REPO)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        m = json.loads(r.stdout)
+        self.assertGreaterEqual(m["nodi"], 100)
+        self.assertGreaterEqual(m["precisione_automatici"], 0.75, m)
+        self.assertGreaterEqual(m["copertura"], 0.30, m)
+        self.assertGreater(m["esattezza"], m["base"], m)
+        self.assertLess(abs(m["cv"]["soglia_mediana"] - m["soglia"]), 0.10, m)
+        inc = m["incertezza"]
+        # le costanti del codice vengono da questa misura: se il piano cambia molto, `--colloca-misura` le ristampa
+        sys.path.insert(0, str(REPO / "scripts"))
+        import piano_ripresa as pr
+        self.assertLess(abs(inc["platt"]["a"] - pr.PLATT_A), 1.5, inc)
+        self.assertLess(abs(inc["platt"]["b"] - pr.PLATT_B), 0.6, inc)
+        self.assertLess(abs(inc["conformale"]["q"] - pr.CONFORMALE_Q), 0.06, inc)
+        self.assertLess(inc["platt"]["ece_dopo"], inc["platt"]["ece_prima"], inc)  # la calibrazione migliora fuori campione
+        self.assertGreaterEqual(inc["conformale"]["copertura"], 0.75, inc)  # copertura attesa 0,80
+        self.assertGreaterEqual(m["cv"]["precisione"], 0.72, m)  # bersaglio 0,80, fuori campione scende di qualche punto
+        s = m["scrittura"]  # la soglia di scrittura dell'hook (0,60): fuori campione almeno l'80% giusto (misura del 10/12: 85%)
+        self.assertEqual(s["soglia"], pr.SOGLIA_COLLOCA_SCRIVI["base"])
+        self.assertGreaterEqual(s["cv"]["precisione"], 0.80, s)
+        self.assertGreaterEqual(s["hook"]["precisione"], 0.80, s)
+        self.assertGreaterEqual(s["hook"]["copertura"], 0.05, s)  # se scende sotto, l'hook non scrive quasi mai
+        r2 = subprocess.run([sys.executable, str(SCRIPT), "--colloca-misura", "--colloca-modo", "base", "--json"],
+                            capture_output=True, text=True, timeout=120, cwd=REPO)
+        self.assertEqual(r.stdout, r2.stdout, "la misura deve essere deterministica")
+
+    def test_colloca_complement_nb_uguale_a_scikit_learn(self):
+        """Il Naive Bayes in stdlib dà le stesse probabilità di `ComplementNB(alpha=1)` su TF-IDF sublineare."""
+        try:
+            import numpy  # noqa: F401
+            from sklearn.feature_extraction.text import TfidfVectorizer
+            from sklearn.naive_bayes import ComplementNB
+        except ImportError:
+            self.skipTest("scikit-learn è solo in requirements-dev")
+        sys.path.insert(0, str(REPO / "scripts"))
+        import piano_ripresa as pr
+        testo = (REPO / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md").read_text(encoding="utf-8")
+        punti = pr.leggi(testo)
+        ondate = pr.ondate_del_testo(testo)
+        per_id = {x["id"]: x for x in punti}
+        docs = [pr._parole_colloca(x["titolo"] + " " + x["campi"].get("Chiusura", "")) for x in punti]
+        et = [pr.radice_ondata(x, per_id, ondate) for x in punti]
+        q = pr._parole_colloca(punti[20]["titolo"])
+        mio = pr._complement_nb(docs, et, q)
+        v = TfidfVectorizer(analyzer=lambda d: d, sublinear_tf=True)
+        clf = ComplementNB(alpha=1).fit(v.fit_transform(docs), et)
+        att = dict(zip(clf.classes_, clf.predict_proba(v.transform([q]))[0]))
+        for k, x in att.items():
+            self.assertAlmostEqual(mio[k], x, places=9)
+
+
+def _ha(*moduli):
+    import importlib.util
+    return all(importlib.util.find_spec(m) is not None for m in moduli)
+
+
+def _carica():
+    sys.path.insert(0, str(REPO / "scripts"))
+    import colloca_ml
+    import piano_ripresa
+    return piano_ripresa, colloca_ml
+
+
+class CollocaModi(unittest.TestCase):
+    """R-139, modo completo (S10): la scelta del modo, il ripiego e lo stdlib che resta stdlib."""
+
+    def test_il_modo_base_non_importa_le_librerie_pesanti(self):
+        codice = ("import sys; sys.path.insert(0, %r); import piano_ripresa, colloca_ml; "
+                  "bad = [m for m in ('torch','sklearn','bm25s','mapie','sentence_transformers','numpy') if m in sys.modules]; "
+                  "sys.exit(1 if bad else 0)" % str(REPO / "scripts"))
+        r = subprocess.run([sys.executable, "-c", codice], capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, "gli import devono essere pigri: " + r.stderr)
+
+    def test_ripiego_con_librerie_finte_assenti(self):
+        """Con bm25s e mapie «non installate» l'auto ripiega sul base e lo dichiara; il completo forzato esce 2."""
+        from unittest import mock
+        pr, ml = _carica()
+        with mock.patch.dict(sys.modules, {"bm25s": None, "mapie": None}):
+            self.assertIn("bm25s", ml.mancanti())
+            modo, motivo = pr.scegli_modo_colloca("auto")
+            self.assertEqual(modo, "base")
+            self.assertIn("mancano", motivo)
+            self.assertIn("mapie", motivo)
+            self.assertEqual(pr.scegli_modo_colloca("completo")[0], "")
+            self.assertEqual(pr.scegli_modo_colloca("base"), ("base", ""))
+
+    def test_ripiego_dichiarato_in_testo_e_json(self):
+        from unittest import mock
+        import contextlib
+        import io
+        pr, ml = _carica()
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "plans").mkdir()
+            (Path(d) / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md").write_text(piano_colloca(), encoding="utf-8")
+            with mock.patch.dict(sys.modules, {"bm25s": None}):
+                for extra, cerca in (([], "modo base, ripiego: mancano: bm25s"), (["--json"], '"ripiego": "mancano: bm25s')):
+                    out, err = io.StringIO(), io.StringIO()
+                    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                        rc = pr.main(["--radice", d, "--oggi", "2026-12-10", "--colloca", "render SVG della mappa", *extra])
+                    self.assertEqual(rc, 0, out.getvalue())
+                    self.assertIn(cerca, out.getvalue())
+                    if extra:
+                        j = json.loads(out.getvalue())
+                        self.assertEqual((j["modo"], j["modo_richiesto"]), ("base", "auto"))
+                out, err = io.StringIO(), io.StringIO()
+                with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                    rc = pr.main(["--radice", d, "--colloca", "render SVG", "--colloca-modo", "completo"])
+                self.assertEqual(rc, 2)
+                self.assertIn("non disponibile", err.getvalue())
+
+    def test_il_json_dichiara_sempre_il_modo(self):
+        r = esegui_colloca(piano_colloca(), "--colloca", "il PDF del booklet con i segnalibri", "--json")
+        e = json.loads(r.stdout)
+        self.assertEqual((e["modo"], e["modo_richiesto"]), ("base", "base"))
+        self.assertIn("modo base", esegui_colloca(piano_colloca(), "--colloca", "render SVG").stdout)
+
+    def test_modello_senza_cache_non_e_disponibile(self):
+        pr, ml = _carica()
+        with tempfile.TemporaryDirectory() as d:
+            self.assertIsNone(ml.percorso_modello("e5", Path(d)))
+            self.assertTrue(any("modello" in x for x in ml.mancanti(Path(d))))
+
+
+@unittest.skipUnless(_ha("bm25s", "numpy"), "bm25s non installato (requirements-completo.txt)")
+class CollocaBm25s(unittest.TestCase):
+    def test_bm25s_uguale_al_bm25_stdlib_per_k1_piu_uno(self):
+        """bm25s (lucene, float64) dà i punteggi del `_bm25` del modo base divisi per (k1+1)."""
+        import bm25s
+        pr, ml = _carica()
+        testo = piano_colloca()
+        punti = pr.leggi(testo)
+        docs = [pr._parole_colloca(p["titolo"] + " " + p["campi"].get("Chiusura", "")) for p in punti]
+        for richiesta in ("render SVG della mappa", "il PDF del booklet con i segnalibri", "talenti dei mostri e piano"):
+            q = list(dict.fromkeys(pr._parole_colloca(richiesta)))
+            mio, _ = pr._bm25(docs, q)
+            r = bm25s.BM25(k1=ml.K1, b=ml.B, method="lucene", dtype="float64")
+            r.index(docs, show_progress=False)
+            for a, b in zip(mio, r.get_scores(q) * (ml.K1 + 1)):
+                self.assertAlmostEqual(a, float(b), places=9)
+
+
+@unittest.skipUnless(_ha("mapie", "sklearn", "numpy"), "mapie non installato (requirements-completo.txt)")
+class CollocaMapie(unittest.TestCase):
+    def test_mapie_lac_uguale_al_conformale_a_mano(self):
+        """`SplitConformalClassifier(lac, prefit)` dà gli stessi insiemi del quantile `_quantile_conforme`."""
+        import random
+        pr, ml = _carica()
+        rnd = random.Random(3)
+        for alpha in (0.1, 0.2, 0.3):
+            S = []
+            for _ in range(80):
+                v = [rnd.random() ** 2 for _ in range(5)]
+                S.append([x / sum(v) for x in v])
+            y = [max(range(5), key=lambda c: S[i][c] * rnd.uniform(0.4, 1.6)) for i in range(80)]
+            q = pr._quantile_conforme([1 - S[i][y[i]] for i in range(60)], alpha)
+            ins = ml.insiemi_mapie(S[:60], y[:60], S[60:], alpha)
+            for riga, s in zip(ins, S[60:]):
+                self.assertEqual([bool(c) for c in riga], [x >= 1 - q for x in s])
+
+    def test_mapie_e_il_pareggio_sul_quantile(self):
+        """Un punteggio di prova uguale a quello che definisce q sta nell'insieme: lo dice 1 - s <= q (MAPIE e a mano), mentre
+        «s >= 1 - q» lo perde per l'arrotondamento (0,3 contro 1 - 0,7). Fu il difetto del confronto nella misura di Chiusura15."""
+        pr, ml = _carica()
+        cal = [[0.9, 0.1], [0.8, 0.2], [0.7, 0.3], [0.6, 0.4], [0.5, 0.5]]
+        y = [0, 0, 0, 0, 1]
+        q = pr._quantile_conforme([1 - cal[i][y[i]] for i in range(5)], 0.2)  # 1 - 0,5 = 0,5: il massimo
+        prova = [[0.5, 0.5], [0.3, 0.7]]
+        ins = ml.insiemi_mapie(cal, y, prova, 0.2)
+        for riga, s in zip(ins, prova):
+            self.assertEqual([bool(c) for c in riga], [(1 - x) <= q for x in s])
+        import math as _m
+        self.assertNotEqual(0.3 >= 1 - 0.7, (1 - 0.3) <= 0.7)  # la forma «s >= 1 - q» sbaglia proprio qui
+        self.assertTrue(_m.isclose(1 - 0.7, 0.3))
+
+
+class CollocaCompleto(unittest.TestCase):
+    """Il modo completo vero: si salta se mancano librerie o modelli in cache locale."""
+
+    @classmethod
+    def setUpClass(cls):
+        pr, ml = _carica()
+        ok, motivo = ml.disponibile()
+        if not ok:
+            raise unittest.SkipTest(motivo)
+
+    def test_colloca_completo_dichiara_il_modo_ed_e_deterministico(self):
+        r1 = esegui_colloca(piano_colloca(), "--colloca", "il PDF del booklet con i segnalibri", "--colloca-modo", "completo", "--json")
+        r2 = esegui_colloca(piano_colloca(), "--colloca", "il PDF del booklet con i segnalibri", "--colloca-modo", "completo", "--json")
+        self.assertIn(r1.returncode, (0, 3), r1.stderr)
+        e = json.loads(r1.stdout)
+        self.assertEqual((e["modo"], e["modo_richiesto"]), ("completo", "completo"))
+        self.assertEqual(e["padre"]["ondata"], "B")
+        self.assertEqual(r1.stdout, r2.stdout, "due esecuzioni devono dare lo stesso esito")
+
+    def test_auto_sceglie_il_completo(self):
+        r = esegui_colloca(piano_colloca(), "--colloca", "render SVG della mappa", "--colloca-modo", "auto", "--json")
+        self.assertEqual(json.loads(r.stdout)["modo"], "completo", r.stderr)
+
+    def test_dieci_voti_distribuzioni_sulle_ondate(self):
+        pr, ml = _carica()
+        punti = pr.leggi(piano_colloca())
+        ondate = pr.ondate_del_testo(piano_colloca())
+        m = pr._modello_completo(punti, ondate)
+        d = m.distribuzioni("render SVG della mappa", escludi=0)
+        self.assertEqual(sorted(d["voti"]), sorted(ml.Completo.NOMI))
+        self.assertEqual(len(d["voti"]), 10)
+        for nome, v in d["voti"].items():
+            self.assertLessEqual(float(v.sum()), 1.0 + 1e-6, nome)  # un kNN senza voti positivi resta a zero
+        s, _ = m.punteggi("render SVG della mappa", 0)
+        self.assertAlmostEqual(sum(s.values()), 1.0, places=6)
+        self.assertEqual(max(s, key=s.get), "A")
+
+    @unittest.skipUnless(os.environ.get("RS_COLLOCA_LENTO"), "misura sul piano vero: RS_COLLOCA_LENTO=1 (circa 4 minuti)")
+    def test_misura_completo_sul_piano_vero(self):
+        r = subprocess.run([sys.executable, str(SCRIPT), "--colloca-misura", "--colloca-modo", "completo", "--json"],
+                           capture_output=True, text=True, timeout=900, cwd=REPO)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        m = json.loads(r.stdout)
+        pr, _ = _carica()
+        k = pr.COSTANTI_COLLOCA["completo"]
+        self.assertEqual(m["modo"], "completo")
+        self.assertGreater(m["esattezza"], m["base"])
+        self.assertLess(abs(m["cv"]["soglia_mediana"] - k["soglia"]), 0.10, m)
+        self.assertLess(abs(m["incertezza"]["conformale"]["q"] - k["q"]), 0.06, m)
+        self.assertTrue(m["incertezza"]["conformale"]["mapie_uguale_al_calcolo_a_mano"])
+        self.assertGreaterEqual(m["cv"]["precisione"], 0.72, m)
+
+
 if __name__ == "__main__":
     unittest.main()
+
+
+# ---- R-139, seguito: hook all'avvio, card sotto soglia, registro degli esiti ----
+
+def _modulo():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("pr_colloca", SCRIPT)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+class _RadiceColloca:
+    """Una radice finta col piano sintetico, per gli hook e il registro."""
+
+    def setUp(self):
+        self._d = tempfile.TemporaryDirectory()
+        self.addCleanup(self._d.cleanup)
+        self.radice = Path(self._d.name)
+        (self.radice / "plans").mkdir()
+        (self.radice / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md").write_text(piano_colloca(), encoding="utf-8")
+        self.marcatori = self.radice / "marcatori"
+        self.m = _modulo()
+        self.m.RADICE = self.radice
+        self.m.HOOK_COLLOCA_AZIONE = "suggerisce"  # le classi dei suggerimenti provano questo valore; la modalità a soglia ha la sua classe
+
+    def registro(self):
+        f = self.radice / "plans" / "colloca-esiti.jsonl"
+        return [json.loads(r) for r in f.read_text(encoding="utf-8").splitlines()] if f.exists() else []
+
+    def hook(self, prompt, sessione="s1", **kw):
+        import contextlib
+        import io
+        ev = json.dumps({"prompt": prompt, "session_id": sessione})
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = self.m.esegui_hook_prompt(ev, self.radice, marcatori=self.marcatori, **kw)
+        return rc, out.getvalue()
+
+
+class CollocaCard(unittest.TestCase):
+    """La card sotto soglia: testo e JSON per il coordinatore, senza postare niente."""
+
+    def test_card_nel_json_solo_sotto_soglia(self):
+        dubbia = json.loads(esegui_colloca(piano_colloca(), "--colloca", "PDF città", "--json").stdout)
+        self.assertEqual(dubbia["azione"], "card")
+        c = dubbia["card"]
+        self.assertEqual(c["consigliata"]["ondata"], dubbia["padre"]["ondata"])
+        self.assertGreaterEqual(len(c["opzioni"]), 2)
+        self.assertEqual([o["consigliata"] for o in c["opzioni"]].count(True), 1)
+        self.assertTrue(all(0 <= o["probabilita"] <= 1 for o in c["opzioni"] if o.get("ondata")))
+        self.assertIn(c["consigliata"]["nodo_padre"], {"R-001", "R-002", "R-003", "R-004", "R-005", "R-006"})
+        sicura = json.loads(esegui_colloca(piano_colloca(), "--colloca", "esportare la mappa in render SVG dal contratto JSON", "--json").stdout)
+        self.assertNotIn("card", sicura)
+
+    def test_colloca_card_testo(self):
+        r = esegui_colloca(piano_colloca(), "--colloca", "PDF città", "--colloca-card")
+        self.assertEqual(r.returncode, 3, r.stdout)
+        self.assertIn("Consigliata:", r.stdout)
+        self.assertIn("CONSIGLIATA", r.stdout)
+        self.assertIn("ondata A", r.stdout)
+        self.assertIn("ondata B", r.stdout)
+        sopra = esegui_colloca(piano_colloca(), "--colloca", "esportare la mappa in render SVG dal contratto JSON", "--colloca-card")
+        self.assertEqual(sopra.returncode, 0)
+        self.assertIn("nessuna card", sopra.stdout)
+
+    def test_card_senza_parole_note(self):
+        e = json.loads(esegui_colloca(piano_colloca(), "--colloca", "zzzz qqqq", "--json").stdout)
+        self.assertEqual(e["card"]["opzioni"][0]["ondata"], None)
+        self.assertIsNone(e["card"]["consigliata"])
+
+
+class CollocaRegistro(_RadiceColloca, unittest.TestCase):
+    def test_richiesta_breve_toglie_i_dati_personali(self):
+        b = self.m.richiesta_breve("scrivi a mario.rossi@example.com e guarda https://x.it/a?b=1 @jfs card cmsg_019sykApdKEBBe8D "
+                                   "chiama 3331234567 per aggiungere il render della mappa in modo che la cosa sia fatta bene ok")
+        for x in ("@", "http", "cmsg_", "3331234567"):
+            self.assertNotIn(x, b)
+        self.assertLessEqual(len(b.split()), 12)
+        self.assertLessEqual(len(b), 100)
+
+    def test_registra_accoda_e_non_duplica(self):
+        e = self.m.colloca("render SVG della mappa tattica", *self._piano())
+        a = self.m.registra_colloca(e, self.radice, "2026-12-10")
+        b = self.m.registra_colloca(e, self.radice, "2026-12-10")
+        self.assertEqual(a, b)
+        righe = self.registro()
+        self.assertEqual(len(righe), 1)
+        r = righe[0]
+        self.assertEqual((r["modo"], r["proposta"], r["azione"], r["esito_reale"]), ("base", "A", "suggerito", None))
+        self.assertEqual(set(r), {"id", "data", "richiesta", "modo", "proposta", "probabilita", "fiducia", "azione", "esito_reale"})
+
+    def _piano(self):
+        t = (self.radice / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md").read_text(encoding="utf-8")
+        punti = self.m.leggi(t)
+        ond = self.m.ondate_del_testo(t)
+        return punti, ond, self.m.titoli_ondate(t)
+
+    def _scrivi(self, righe):
+        (self.radice / "plans" / "colloca-esiti.jsonl").write_text("\n".join(json.dumps(r) for r in righe) + "\n", encoding="utf-8")
+
+    def test_esiti_percentuale(self):
+        def rec(i, prop, az, es=None):
+            return {"id": i, "data": "2026-12-10", "richiesta": "x", "modo": "base", "proposta": prop,
+                    "probabilita": 0.7, "fiducia": 0.5, "azione": az, "esito_reale": es}
+        self._scrivi([rec("C-1", "A", "suggerito", "A"), rec("C-2", "B", "suggerito"), rec("C-3", "C", "suggerito"),
+                      rec("C-4", "A", "card", "B"), rec("C-5", "B", "card"),
+                      {"id": "C-2", "esito_reale": "A", "data": "2026-12-11"}, {"id": "C-3", "esito_reale": "C", "data": "2026-12-11"}])
+        s = self.m.esiti_colloca(self.radice)
+        self.assertEqual((s["automatiche"], s["automatiche_con_esito"], s["automatiche_giuste"]), (3, 3, 2))
+        self.assertAlmostEqual(s["percentuale"], 2 / 3)
+        self.assertEqual((s["card"], s["card_con_esito"], s["card_consigliata_giusta"]), (2, 1, 0))
+        self.assertEqual(s["senza_esito"], 1)
+
+    def test_esiti_senza_registro_o_senza_esiti(self):
+        s = self.m.esiti_colloca(self.radice)
+        self.assertEqual((s["automatiche"], s["percentuale"]), (0, None))
+        self.assertIn("nessuna collocazione registrata", self.m.testo_esiti_colloca(s))
+        self._scrivi([{"id": "C-1", "data": "d", "richiesta": "x", "modo": "base", "proposta": "A", "probabilita": 0.5,
+                       "fiducia": 0.5, "azione": "suggerito", "esito_reale": None}])
+        t = self.m.testo_esiti_colloca(self.m.esiti_colloca(self.radice))
+        self.assertIn("nessun esito ancora", t)
+
+    def test_righe_rotte_si_saltano(self):
+        f = self.radice / "plans" / "colloca-esiti.jsonl"
+        f.write_text("non json\n" + json.dumps({"id": "C-1", "data": "d", "richiesta": "x", "modo": "base", "proposta": "A",
+                     "probabilita": 0.5, "fiducia": 0.5, "azione": "suggerito", "esito_reale": "A"}) + "\n\n", encoding="utf-8")
+        self.assertEqual(self.m.esiti_colloca(self.radice)["automatiche_giuste"], 1)
+
+    def test_cli_esito_e_esiti(self):
+        piano = self.radice / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md"
+        def cli(*args):
+            return subprocess.run([sys.executable, str(SCRIPT), "--radice", str(self.radice), "--oggi", "2026-12-10", *args],
+                                  capture_output=True, text=True, timeout=60)
+        e = self.m.colloca("render SVG della mappa tattica", *self._piano())
+        i = self.m.registra_colloca(e, self.radice, "2026-12-10")
+        r = cli("--colloca-esito", "C-nonesiste", "A")
+        self.assertEqual(r.returncode, 2)
+        self.assertEqual(cli("--colloca-esito", i, "Z").returncode, 2)
+        before = piano.read_text(encoding="utf-8")
+        self.assertEqual(cli("--colloca-esito", i, "R-004").returncode, 0)  # un nodo si risolve nella sua ondata (B)
+        self.assertEqual(piano.read_text(encoding="utf-8"), before)  # il piano non si tocca
+        j = json.loads(cli("--colloca-esiti", "--json").stdout)
+        self.assertEqual((j["automatiche_con_esito"], j["automatiche_giuste"], j["percentuale"]), (1, 0, 0.0))
+        self.assertEqual(cli("--colloca-esito", i, "A").returncode, 0)  # l'ultimo esito vince
+        r = cli("--colloca-esiti")
+        self.assertEqual(r.returncode, 0)
+        self.assertIn("100%", r.stdout)
+
+
+class CollocaHook(_RadiceColloca, unittest.TestCase):
+    RICHIESTA = "vorrei esportare la mappa in render SVG dal contratto JSON per il tavolo"
+
+    def test_sopra_soglia_suggerisce_e_registra(self):
+        rc, out = self.hook(self.RICHIESTA)
+        self.assertEqual(rc, 0)
+        d = json.loads(out)["hookSpecificOutput"]
+        self.assertEqual(d["hookEventName"], "UserPromptSubmit")
+        c = d["additionalContext"]
+        self.assertIn("ondata A", c)
+        self.assertIn("R-011", c)
+        self.assertIn("non scrive", c.lower())
+        self.assertIn("--colloca-esito", c)
+        r = self.registro()
+        self.assertEqual((len(r), r[0]["azione"], r[0]["proposta"], r[0]["modo"]), (1, "suggerito", "A", "base"))
+
+    def test_non_scrive_il_piano(self):
+        piano = self.radice / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md"
+        prima = piano.read_text(encoding="utf-8")
+        self.hook(self.RICHIESTA)
+        self.assertEqual(piano.read_text(encoding="utf-8"), prima)
+
+    def test_una_volta_per_thread(self):
+        self.assertNotEqual(self.hook(self.RICHIESTA)[1], "")
+        self.assertEqual(self.hook(self.RICHIESTA, "s1"), (0, ""))
+        self.assertEqual(len(self.registro()), 1)
+        self.assertNotEqual(self.hook("il PDF del booklet con la copertina e i font", "s2")[1], "")
+
+    def test_sotto_soglia_dice_che_serve_una_card(self):
+        rc, out = self.hook("vorrei un PDF della città da stampare")
+        self.assertEqual(rc, 0)
+        c = json.loads(out)["hookSpecificOutput"]["additionalContext"]
+        self.assertIn("dubbia", c)
+        self.assertIn("--colloca-card", c)
+        self.assertEqual(self.registro()[0]["azione"], "card")
+
+    def test_non_disturba(self):
+        for p in ("ok", "sì procedi pure", "/lavoro-in-corso", "continua con il nodo R-003 come detto prima sul piano",
+                  "zzzz qqqq wwww eeee rrrr tttt"):
+            self.assertEqual(self.hook(p, "x" + p[:3]), (0, ""), p)
+
+    def test_errori_non_bloccano(self):
+        self.assertEqual(self.m.esegui_hook_prompt("non json", self.radice, marcatori=self.marcatori), 0)
+        self.assertEqual(self.m.esegui_hook_prompt('{"prompt": 5}', self.radice, marcatori=self.marcatori), 0)
+        with tempfile.TemporaryDirectory() as d:  # senza piano
+            self.assertEqual(self.m.esegui_hook_prompt(json.dumps({"prompt": self.RICHIESTA}), Path(d), marcatori=Path(d) / "m"), 0)
+
+    def test_timeout_esce_zero_e_non_marca(self):
+        import time as _t
+        vero = self.m.colloca
+        self.m.colloca = lambda *a, **k: _t.sleep(5)
+        try:
+            t0 = _t.perf_counter()
+            rc, out = self.hook(self.RICHIESTA, "lento", timeout=0.2)
+            self.assertLess(_t.perf_counter() - t0, 3)
+        finally:
+            self.m.colloca = vero
+        self.assertEqual((rc, out), (0, ""))
+        self.assertEqual(self.registro(), [])
+
+    def test_interruttori(self):
+        self.m.HOOK_COLLOCA_AZIONE = "spento"
+        self.assertEqual(self.hook(self.RICHIESTA, "a"), (0, ""))
+        self.m.HOOK_COLLOCA_AZIONE = "suggerisce"
+        os.environ["PIANO_RIPRESA_OFF"] = "1"
+        try:
+            self.assertEqual(self.hook(self.RICHIESTA, "b"), (0, ""))
+        finally:
+            del os.environ["PIANO_RIPRESA_OFF"]
+        os.environ["COLLOCA_HOOK"] = "spento"
+        try:
+            self.assertEqual(self.hook(self.RICHIESTA, "c"), (0, ""))
+        finally:
+            del os.environ["COLLOCA_HOOK"]
+        self.assertEqual(self.registro(), [])
+
+    def test_valore_sconosciuto_della_costante_non_scrive(self):
+        self.m.HOOK_COLLOCA_AZIONE = "scrive"  # riservato: oggi non esiste, e non deve scrivere nel piano
+        self.assertEqual(self.hook(self.RICHIESTA, "d"), (0, ""))
+
+    def test_cli_hook_prompt(self):
+        ev = json.dumps({"prompt": self.RICHIESTA, "session_id": "cli"})
+        r = subprocess.run([sys.executable, str(SCRIPT), "--radice", str(self.radice), "--hook-prompt"], input=ev,
+                           capture_output=True, text=True, timeout=60, env={**os.environ, "TMPDIR": str(self.radice)})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("ondata A", json.loads(r.stdout)["hookSpecificOutput"]["additionalContext"])
+        r = subprocess.run([sys.executable, str(SCRIPT), "--radice", str(self.radice), "--hook-prompt"], input="rotto",
+                           capture_output=True, text=True, timeout=60)
+        self.assertEqual((r.returncode, r.stdout), (0, ""))
+
+    def test_il_registro_non_ha_dati_personali(self):
+        self.hook("scrivi a mario.rossi@example.com sul render SVG della mappa tattica https://x.it/q @jfs card cmsg_019sykApdKEBBe8D")
+        riga = json.dumps(self.registro())
+        for x in ("@", "http", "cmsg_"):
+            self.assertNotIn(x, riga)
+
+    def test_settings_registra_l_hook(self):
+        s = json.loads((REPO / ".claude" / "settings.json").read_text(encoding="utf-8"))
+        cmds = [h["command"] for g in s["hooks"]["UserPromptSubmit"] for h in g["hooks"]]
+        self.assertTrue(any("piano_ripresa.py" in c and "--hook-prompt" in c for c in cmds), cmds)
+
+
+def _git(radice, *args):
+    return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-C", str(radice), *args],
+                          capture_output=True, text=True, timeout=30)
+
+
+class CollocaHookSoglia(_RadiceColloca, unittest.TestCase):
+    """R-139, modalità a soglia: sopra la soglia di SCRITTURA l'hook aggiunge il nodo al piano; sotto resta il suggerimento.
+    Piano sintetico in una cartella git temporanea (l'hook scrive solo su un piano pulito in git)."""
+    RICHIESTA = "vorrei esportare la mappa in render SVG dal contratto JSON per il tavolo"
+    PIANO = Path("plans") / "PIANO-RIPRESA-ORCHESTRATA.md"
+
+    def setUp(self):
+        super().setUp()
+        self.m.HOOK_COLLOCA_AZIONE = "soglia"
+        _git(self.radice, "init", "-q")
+        _git(self.radice, "add", "-A")
+        self.assertEqual(_git(self.radice, "commit", "-qm", "piano").returncode, 0)
+
+    def piano(self):
+        return (self.radice / self.PIANO).read_text(encoding="utf-8")
+
+    def contesto(self, out):
+        return json.loads(out)["hookSpecificOutput"]["additionalContext"]
+
+    def test_scrive_sopra_la_soglia(self):
+        prima = self.piano()
+        rc, out = self.hook(self.RICHIESTA)
+        self.assertEqual(rc, 0)
+        nuovo = self.piano()
+        self.assertNotEqual(nuovo, prima)
+        punti = self.m.leggi(nuovo)
+        self.assertEqual(len(punti), 11)
+        n = punti[-1] if punti[-1]["id"] == "R-011" else next(p for p in punti if p["id"] == "R-011")
+        self.assertEqual((n["stato"], n["campi"]["Padre"], n["campi"]["Dip"], n["campi"]["Milestone"]), (" ", "A", "—", "da-collocare"))
+        self.assertNotIn("Visto", n["campi"])
+        self.assertNotIn("Budget", n["campi"])
+        self.assertTrue(n["campi"]["Collocato-da"].startswith("hook C-"))
+        # sta nell'ondata A, dopo l'ultimo nodo di A e prima dell'intestazione di B
+        righe = nuovo.splitlines()
+        a = next(i for i, r in enumerate(righe) if "Ondata A" in r)
+        b = next(i for i, r in enumerate(righe) if "Ondata B" in r)
+        i = next(i for i, r in enumerate(righe) if "**R-011**" in r)
+        self.assertTrue(a < i < b)
+        self.assertEqual(righe[i - 1], "")
+        # ogni altra riga è com'era: la differenza è solo il blocco aggiunto (una riga vuota più il nodo di quattro righe)
+        self.assertEqual(len(righe) - len(prima.splitlines()), 5)
+        self.assertEqual(sum(1 for r in righe if r not in prima.splitlines()), 4)
+        self.assertEqual(self.m.controlla(punti, self.m.ondate_del_testo(nuovo), None), [])
+        r = subprocess.run([sys.executable, str(SCRIPT), "--radice", str(self.radice), "--check"], capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        c = self.contesto(out)
+        self.assertIn("R-011", c)
+        self.assertIn("AGGIUNTO", c)
+        self.assertIn("git checkout -- plans/PIANO-RIPRESA-ORCHESTRATA.md", c)
+        self.assertIn("Nodo: R-011", c)
+        reg = self.registro()
+        self.assertEqual((len(reg), reg[0]["azione"], reg[0]["proposta"]), (1, "scritto", "A"))
+        self.assertIn(reg[0]["id"], n["campi"]["Collocato-da"])
+
+    def test_si_annulla_con_git_checkout(self):
+        prima = self.piano()
+        self.hook(self.RICHIESTA)
+        self.assertEqual(_git(self.radice, "checkout", "--", str(self.PIANO)).returncode, 0)
+        self.assertEqual(self.piano(), prima)
+
+    def test_non_scrive_sotto_la_soglia_di_scrittura(self):
+        self.m.SOGLIA_COLLOCA_SCRIVI = {"base": 0.99, "completo": None}
+        prima = self.piano()
+        rc, out = self.hook(self.RICHIESTA)
+        self.assertEqual(self.piano(), prima)
+        c = self.contesto(out)
+        self.assertIn("non scrive", c.lower())
+        self.assertIn("soglia di scrittura", c)
+        self.assertEqual(self.registro()[0]["azione"], "suggerito")
+
+    def test_non_scrive_un_doppione_di_un_nodo_che_c_e(self):
+        prima = self.piano()
+        rc, out = self.hook("Render SVG delle mappe tattiche, dal contratto JSON del renderer")
+        self.assertEqual(self.piano(), prima)
+        c = self.contesto(out)
+        self.assertIn("doppione", c)
+        self.assertIn("R-001", c)
+        self.assertEqual(self.registro()[0]["azione"], "suggerito")
+
+    def test_il_modo_senza_soglia_non_scrive(self):
+        self.m.SOGLIA_COLLOCA_SCRIVI = {"base": None, "completo": None}
+        prima = self.piano()
+        self.hook(self.RICHIESTA)
+        self.assertEqual(self.piano(), prima)
+
+    def test_sotto_la_soglia_del_suggerimento_resta_la_card(self):
+        prima = self.piano()
+        rc, out = self.hook("vorrei un PDF della città da stampare")
+        self.assertEqual(self.piano(), prima)
+        self.assertIn("--colloca-card", self.contesto(out))
+        self.assertEqual(self.registro()[0]["azione"], "card")
+
+    def test_ripristina_se_il_controllo_fallisce(self):
+        prima = self.piano()
+        vero = self.m.controlla
+
+        def guasto(punti, *a, **k):
+            return vero(punti, *a, **k) + (["R-011: guasto finto"] if any(p["id"] == "R-011" for p in punti) else [])
+        self.m.controlla = guasto
+        rc, out = self.hook(self.RICHIESTA)
+        self.assertEqual(rc, 0)
+        self.assertEqual(self.piano(), prima)  # ripristinato byte per byte
+        self.assertEqual(_git(self.radice, "status", "--porcelain", "--", str(self.PIANO)).stdout, "")
+        self.assertIn("non scrive", self.contesto(out).lower())  # ripiega sul suggerimento
+        self.assertEqual(self.registro()[0]["azione"], "suggerito")
+
+    def test_ripristina_se_la_scrittura_si_rompe(self):
+        prima = self.piano()
+        self.m._inserisci_nodo = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("rotto"))
+        rc, out = self.hook(self.RICHIESTA)
+        self.assertEqual(rc, 0)
+        self.assertEqual(self.piano(), prima)
+
+    def test_non_scrive_due_volte_nello_stesso_thread(self):
+        self.hook(self.RICHIESTA, "uno")
+        dopo = self.piano()
+        self.assertEqual(self.hook("vorrei il PDF del booklet con i segnalibri dei capitoli", "uno"), (0, ""))
+        self.assertEqual(self.piano(), dopo)
+        self.assertEqual(len(self.m.leggi(dopo)), 11)
+
+    def test_non_scrive_la_stessa_richiesta_in_un_altro_thread(self):
+        self.hook(self.RICHIESTA, "uno")
+        _git(self.radice, "add", "-A")
+        _git(self.radice, "commit", "-qm", "il thread uno ha committato")
+        dopo = self.piano()
+        rc, out = self.hook(self.RICHIESTA, "due")
+        self.assertEqual(self.piano(), dopo)  # già scritta oggi: non si raddoppia
+        self.assertEqual(len(self.m.leggi(dopo)), 11)
+
+    def test_non_scrive_con_il_piano_sporco(self):
+        f = self.radice / self.PIANO
+        f.write_text(self.piano() + "\n<!-- modifica di un altro nodo, non committata -->\n", encoding="utf-8")
+        prima = self.piano()
+        rc, out = self.hook(self.RICHIESTA)
+        self.assertEqual(self.piano(), prima)
+        self.assertIn("non scrive", self.contesto(out).lower())
+        self.assertEqual(self.registro()[0]["azione"], "suggerito")
+
+    def test_non_scrive_fuori_da_git(self):
+        import shutil
+        shutil.rmtree(self.radice / ".git")
+        prima = self.piano()
+        rc, out = self.hook(self.RICHIESTA)
+        self.assertEqual(self.piano(), prima)
+        self.assertIn("non scrive", self.contesto(out).lower())
+
+    def test_senza_session_id_non_fa_niente(self):
+        import contextlib
+        import io
+        prima = self.piano()
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = self.m.esegui_hook_prompt(json.dumps({"prompt": self.RICHIESTA}), self.radice, marcatori=self.marcatori)
+        self.assertEqual((rc, out.getvalue()), (0, ""))
+        self.assertEqual(self.piano(), prima)
+        self.assertEqual(self.registro(), [])
+        self.assertFalse(self.marcatori.exists())
+
+    def test_il_thread_che_dichiara_il_nodo_non_scrive(self):
+        prima = self.piano()
+        for p in ("vorrei esportare la mappa in render SVG dal contratto JSON\nNodo: nuovo",
+                  "vorrei esportare la mappa in render SVG dal contratto JSON\nNodo: nessuno (domanda)"):
+            self.assertEqual(self.hook(p, "d" + str(len(p))), (0, ""))
+        self.assertEqual(self.piano(), prima)
+
+    def test_interruttori(self):
+        prima = self.piano()
+        os.environ["COLLOCA_HOOK"] = "spento"
+        try:
+            self.assertEqual(self.hook(self.RICHIESTA, "a"), (0, ""))
+        finally:
+            del os.environ["COLLOCA_HOOK"]
+        os.environ["PIANO_RIPRESA_OFF"] = "1"
+        try:
+            self.assertEqual(self.hook(self.RICHIESTA, "b"), (0, ""))
+        finally:
+            del os.environ["PIANO_RIPRESA_OFF"]
+        os.environ["COLLOCA_HOOK"] = "suggerisce"  # l'ambiente batte la costante: suggerisce e basta
+        try:
+            rc, out = self.hook(self.RICHIESTA, "c")
+        finally:
+            del os.environ["COLLOCA_HOOK"]
+        self.assertEqual(self.piano(), prima)
+        self.assertIn("non scrive", self.contesto(out).lower())
+
+    def test_il_valore_suggerisce_resta_quello_di_prima(self):
+        self.m.HOOK_COLLOCA_AZIONE = "suggerisce"
+        prima = self.piano()
+        rc, out = self.hook(self.RICHIESTA)
+        self.assertEqual(self.piano(), prima)
+        c = self.contesto(out)
+        self.assertIn("non scrive il piano", c)
+        self.assertEqual(self.registro()[0]["azione"], "suggerito")
+
+    def test_il_titolo_viene_dalla_richiesta(self):
+        t = self.m.titolo_nodo("Vorrei esportare la mappa in SVG.\nPoi scrivi a mario@example.com e guarda https://x.it/a, grazie " + "molto " * 40)
+        self.assertEqual(t, "Vorrei esportare la mappa in SVG")
+        lungo = self.m.titolo_nodo("esportare " * 30)
+        self.assertLessEqual(len(lungo), 90)
+        self.assertNotIn("\n", lungo)
+        self.assertEqual(self.m.titolo_nodo("scrivi **molto** `forte` per R-5 qui ora"), "Scrivi molto forte per qui ora")
+
+    def test_ogni_ondata_ha_la_sua_posizione(self):
+        rc, out = self.hook("vorrei impaginare il booklet in PDF con il tema e la copertina dei font", "b")
+        righe = self.piano().splitlines()
+        b = next(i for i, r in enumerate(righe) if "Ondata B" in r)
+        c = next(i for i, r in enumerate(righe) if "Ondata C" in r)
+        i = next(i for i, r in enumerate(righe) if "**R-011**" in r)
+        self.assertTrue(b < i < c)
+
+    def test_il_predefinito_e_la_soglia_misurata(self):
+        m = _modulo()
+        self.assertEqual(m.HOOK_COLLOCA_AZIONE, "soglia")
+        self.assertEqual(m.SOGLIA_COLLOCA_SCRIVI["base"], 0.60)
+        self.assertIsNone(m.SOGLIA_COLLOCA_SCRIVI["completo"])  # non misurato: il completo non scrive
+        self.assertGreater(m.SOGLIA_COLLOCA_SCRIVI["base"], m.COSTANTI_COLLOCA["base"]["soglia"])
+
+    def test_scritto_e_nei_conteggi_degli_esiti(self):
+        self.hook(self.RICHIESTA)
+        s = self.m.esiti_colloca(self.radice)
+        self.assertEqual((s["automatiche"], s["scritte"]), (1, 1))
+        self.assertIn("scritte", self.m.testo_esiti_colloca(s))
+
+
+class CollocaMisuraScrittura(unittest.TestCase):
+    def test_wilson(self):
+        m = _modulo()
+        lo, hi = m.wilson(26, 28)
+        self.assertAlmostEqual(lo, 0.77, places=2)
+        self.assertAlmostEqual(hi, 0.98, places=2)
+        self.assertEqual(m.wilson(0, 0), (0.0, 0.0))
+
+    def test_cv_annidata_deterministica_e_onesta(self):
+        m = _modulo()
+        # fiducia alta quasi sempre giusta, bassa 50-50: la soglia sale e la precisione fuori campione segue
+        righe = [(0.9 - 0.01 * (i % 30), (i % 30) < 25 or i % 7 == 0) for i in range(120)]
+        a, b = m.cv_annidata(righe, 0.80, semi=3, boot=200), m.cv_annidata(righe, 0.80, semi=3, boot=200)
+        self.assertEqual(a, b)
+        self.assertGreaterEqual(a["precisione"], 0.75)
+        self.assertLessEqual(a["ic95"][0], a["precisione"])
+        self.assertLessEqual(a["precisione"], a["ic95"][1])
+        self.assertEqual(m.cv_annidata([(0.5, False)] * 40, 0.9)["soglia_mediana"], None)
+
+    def test_misura_scrittura_conta_senza_le_espansioni(self):
+        m = _modulo()
+        righe = [(0.7, True), (0.7, True), (0.65, False), (0.5, True), (0.3, False)]
+        s = m.misura_scrittura(righe, ["espansione di R-1", "foglia nuova", "foglia nuova", "foglia nuova", "ramo nuovo"], 0.6, 0.44)
+        self.assertEqual((s["sopra"]["automatici"], s["sopra"]["giusti"], s["sopra"]["sbagliati"]), (3, 2, 1))
+        self.assertEqual((s["hook"]["automatici"], s["hook"]["giusti"]), (2, 1))
+        self.assertEqual((s["suggerimento"]["automatici"], s["suggerimento"]["giusti"]), (4, 3))
+        self.assertIsNone(m.misura_scrittura(righe, [""] * 5, None))
+
+    def test_la_serie_fonte_prova_la_richiesta_com_e_scritta(self):
+        r = esegui_colloca(piano_colloca(), "--colloca-misura", "--serie", "fonte", "--json")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(json.loads(r.stdout)["serie"], "fonte")

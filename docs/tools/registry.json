@@ -2,7 +2,7 @@
   "generated_by": "scripts/tools_manifest.py",
   "source": "scripts/tools.manifest.json",
   "manifest_version": "1.0.0",
-  "tool_count": 180,
+  "tool_count": 181,
   "tools": [
     {
       "id": "suggest_encounter",
@@ -13921,7 +13921,7 @@
       "category": "G-orchestration-governance",
       "language": "python",
       "invocation": "python3 scripts/piano_ripresa.py --json",
-      "summary": "Legge il registro plans/PIANO-RIPRESA-ORCHESTRATA.md (punti R-nnn con casella, responsabile, dipendenze, data, chiusura e misura) e dà percentuale di chiusi, età dei punti aperti, punti non verificabili, fermi e pronti a partire, e le PR aperte non citate. Con --check esce 1 se il registro è rotto (id doppio, dipendenza inesistente o in ciclo, campo mancante, WIP superato). Misura, non scrive niente, salvo --visto e --aggiorna-readme. Altri modi: --ordine, --paralleli N (fino a N nodi da avviare insieme, col tetto di contatore_token), --rientro, --ramo, --stato, --potatura, --ricostruisci, --cruscotto, --check-readme, --nodo-in, --diff-nodo, --misura-mensile, --hook (ADR-0161).",
+      "summary": "Legge il registro plans/PIANO-RIPRESA-ORCHESTRATA.md (punti R-nnn con casella, responsabile, dipendenze, data, chiusura e misura) e dà percentuale di chiusi, età dei punti aperti, punti non verificabili, fermi e pronti a partire, e le PR aperte non citate. Con --check esce 1 se il registro è rotto (id doppio, dipendenza inesistente o in ciclo, campo mancante, WIP superato). Misura, non scrive niente, salvo --visto, --aggiorna-readme e il registro degli esiti di --colloca (plans/colloca-esiti.jsonl, solo in coda: --colloca-registra, --colloca-esito e l'hook). Altri modi: --ordine, --paralleli N (fino a N nodi da avviare insieme, col tetto di contatore_token), --rientro, --ramo, --stato, --potatura, --ricostruisci, --cruscotto, --check-readme, --nodo-in, --diff-nodo, --misura-mensile, --hook (ADR-0161), --colloca e --colloca-misura (R-139: dove sta una richiesta nuova; modo base stdlib, modo completo S10 con le librerie standard via colloca_ml.py, scelto da --colloca-modo auto|base|completo, che l'uscita dichiara sempre; seguito: --colloca-card, --colloca-esito, --colloca-esiti e --hook-prompt, l'hook UserPromptSubmit che alla prima richiesta di un thread suggerisce ondata e prossimo id, senza scrivere nel piano).",
       "use_case": "«Che cosa resta del lavoro rimasto e che punto tocca adesso?»",
       "stability": "beta",
       "stdlib_only": true,
@@ -13994,7 +13994,8 @@
       "exit_codes": {
         "0": "registro integro, o misura senza --check",
         "1": "registro rotto sotto --check",
-        "2": "errore d'uso o file mancante"
+        "2": "errore d'uso o file mancante",
+        "3": "--colloca sotto la soglia: la collocazione è dubbia e serve una card"
       },
       "determinism": {
         "deterministic": true,
@@ -17754,6 +17755,53 @@
         "network": false
       },
       "idempotent": true
+    },
+    {
+      "id": "colloca_ml",
+      "path": "scripts/colloca_ml.py",
+      "category": "lib",
+      "language": "python",
+      "invocation": "python3 scripts/colloca_ml.py",
+      "summary": "Il modo completo (S10) di `piano_ripresa.py --colloca` (R-139, ADR-0180, canale unstable di ADR-0099): la media a pesi uguali di dieci voti con le librerie standard di fatto, Complement Naive Bayes su parole e caratteri, LinearSVC e regressione logistica di scikit-learn, kNN BM25 con bm25s, kNN a n-grammi, e tre voti su due embedding (multilingual-e5-small e paraphrase-multilingual-MiniLM-L12-v2) letti dalla cache locale alla revisione fissata, senza scaricare niente. Offre `disponibile()` (cosa manca fra librerie e modelli: da lì `--colloca` ripiega sul modo base) e `insiemi_mapie` (l'insieme conformale LAC con MAPIE). Semi e thread fissi, esito deterministico. Le librerie si importano dentro le funzioni, così `piano_ripresa.py --hook` resta stdlib. Eseguito da solo dice se il modo completo è disponibile.",
+      "use_case": "«Il modo completo di --colloca può girare qui, o mancano librerie e modelli?»",
+      "stability": "beta",
+      "stdlib_only": false,
+      "external_bins": [],
+      "args": [],
+      "inputs": [],
+      "outputs": [
+        {
+          "path": "stdout",
+          "kind": "text",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "modo completo disponibile",
+        "2": "mancano librerie o modelli (il motivo è stampato)"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "semi a 0, un solo thread, algoritmi deterministici di torch; stesso esito a ogni esecuzione sulla stessa macchina"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_piano_ripresa.py"
+      ],
+      "docs": [
+        "plans/adr/ADR-0180-la-collocazione-delle-richieste-e-la-media-di-dieci-voti-standard-con-il-modo-base-come-ripiego.md"
+      ]
     },
     {
       "id": "dmcore",

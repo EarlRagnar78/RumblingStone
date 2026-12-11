@@ -10,6 +10,7 @@ taglia: Media
 spazio: 1,5 m
 portata: 1,5 m
 ca: 13
+ca-dettaglio: contatto 11, colto alla sprovvista 12 (+1 Des, +2 armatura); il +2 è il gilet nascosto
 pf: 43
 ts: Temp +3, Rifl +3, Vol +13
 ```

@@ -8,6 +8,7 @@ taglia: Media
 spazio: 1,5 m
 portata: 1,5 m
 ca: 22
+ca-dettaglio: contatto 16, colto alla sprovvista 18 (+4 Des, +6 giaco di maglia in mithral +2, +2 deviazione)
 pf: 79
 ts: Temp +8, Rifl +13, Vol +11
 velocita: 9 m

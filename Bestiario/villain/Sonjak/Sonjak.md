@@ -10,6 +10,7 @@ taglia: Media
 spazio: 1,5 m
 portata: 1,5 m
 ca: 22
+ca-dettaglio: contatto 16, colto alla sprovvista 18 (+6 corazza a scaglie di mithral +2, +4 Des, +2 deflessione)
 pf: 91
 ts: Temp +11, Rifl +9, Vol +14
 velocita: 9 m

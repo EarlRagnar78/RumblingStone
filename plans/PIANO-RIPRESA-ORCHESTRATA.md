@@ -1453,6 +1453,13 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] il carico PF1e (limiti, categoria, effetti, sollevare) segue il PRD e il 3.5 non cambia · `python3 -m pytest -q scripts/tests/test_carico_pf1e.py`
   - Residui dichiarati (11/12): `verifica_scheda` non giudica ancora un carico scritto in una scheda (nessuna lo scrive); il peso dell'equipaggiamento di una scheda non si somma (i pesi degli oggetti non sono tutti nei dati); l'arrotondamento dei limiti per taglia non è nel PRD, quindi si tiene la frazione esatta; la tabella del 3.5 SRD, identica, non è nel plugin `dnd35`.
 
+- [ ] **R-255** I non verificabili del Bestiario: le voci della CA scritte nelle schede
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-178 · Dal: 2026-12-11 · Fonte: richiesta di Jfs dell'11/12 18:17 («superiamo i limiti e riduciamo i non verificati»); ordine del coordinatore 18:26; `/mnt/project-files/validatore/limiti-del-validatore-2026-12-11.md` (causa D) · Budget: 20 · Milestone: v1.2.0
+  - Chiusura: le schede dove la CA non si giudicava per mancanza delle voci le scrivono nel `ca-dettaglio`, dalle voci già scritte nel corpo della scheda (nessun numero cambia) e dal corredo, e `verifica_scheda` le controlla davvero. Il lettore della CA riconosce lo scudo della fede (deviazione, +4 al 12°) e la pietra di Ioun rosa polvere (intuizione), e Xilthra si verifica. Restano fuori, dichiarate: il dovil (il generatore degli attributi legge il «+1 Des» del tetto dell'armatura come la Des e rifiuta la Des 14 del .pcg) e Lirien (il file non ha le caratteristiche, servono dalla scheda del giocatore).
+  - Misura: `python3 scripts/verifica_scheda.py Bestiario --json` contro main: i non verificabili `numero.CA` scendono di 5 (112 → 107 voci, 60 → 56 schede); 0 violazioni prima e dopo.
+  - Criteri:
+    - [x] le cinque schede hanno le voci della CA e nessuna violazione di CA · `python3 -m pytest -q scripts/tests/test_ca_voci.py`
+
 - [ ] **R-154** `--stato` allineato a `--ordine`, con i pronti già su main esclusi
   - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: R-127 · Dal: 2026-12-03 · Fonte: prova a freddo R-127 (coordinatore nuovo, lacune 2 e 3), coordinatore 3/12 12:58 · Budget: 20 · Milestone: continuo
   - Chiusura: `piano_ripresa.py --stato` elenca i «Prossimi pronti» nell'ordine di `--ordine` (campo `Ordine`, poi ondata e id), senza i nodi già `[~]`, e per i nodi con una PR entrata senza «Chiude: sì» (letta da `git log`) scrive una riga a parte che manda a `--rientro` per il Visto. `--ordine` marca la stessa cosa nella sequenza concordata: «pronto, ma ha già una PR su main: serve il Visto». Le lacune 4 (falsi allarmi di `--rientro`) e 6 (istantanea dei consumi) restano a R-143 e R-152.

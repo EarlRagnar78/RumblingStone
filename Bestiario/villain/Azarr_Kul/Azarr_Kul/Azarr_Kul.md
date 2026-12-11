@@ -8,6 +8,7 @@ taglia: Media
 spazio: 1,5 m
 portata: 1,5 m
 ca: 31
+ca-dettaglio: contatto 13, colto alla sprovvista 30 (+10 armatura completa +2, +4 scudo pesante animato +2, +1 Des, +4 naturale, +2 deflessione)
 pf: 156
 ts: Temp +19, Rifl +8, Vol +17
 velocita: 9 m

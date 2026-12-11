@@ -50,12 +50,17 @@ _REGOLE = (  # (schema, tipo): la prima che corrisponde decide
     (re.compile(r"\b(?:amuleto|amulet|pelle coriacea|barkskin)\b", re.I), "potenziamento_naturale"),
     (re.compile(r"\bnatural\w*\s+(?:migliorata|improved)|improved natural", re.I), "naturale_in_piu"),
     (re.compile(r"\bnatural", re.I), "naturale"),
+    # SRD, «Shield of Faith»: +2 di deviazione (+1 ogni sei livelli dell'incantatore): non è un bonus di scudo
+    (re.compile(r"\b(?:scudo della fede|shield of faith)\b", re.I), "deviazione"),
+    # SRD, «Ioun Stones»: la pietra rosa polvere (dusty rose prism) dà +1 di intuizione alla CA, anche di contatto
+    (re.compile(r"\b(?:ioun rosa polvere|dusty rose|intuizione|insight)\b", re.I), "intuizione"),
     (re.compile(r"\b(?:deflessione|deviazione|deflect\w*|anello|ring)\b", re.I), "deviazione"),
     (re.compile(r"\b(?:schivare|dodge)\b", re.I), "schivare"),
     (re.compile(r"\b(?:ottimizzazione delle armature|armor optimization)", re.I), "armatura_in_piu"),
     (re.compile(r"\b(?:specializzazione nello scudo|shield specialization)", re.I), "scudo_in_piu"),
     (re.compile(r"\b(?:sag|wis|monaco|monk)\b", re.I), "senza_tipo"),
 )
+_SCUDO_DELLA_FEDE = re.compile(r"\bscudo della fede\b|\bshield of faith\b", re.I)
 _INCANTESIMO_SCUDO = re.compile(r"\bscudo\b.*\*|\bshield\b.*\*", re.I)
 _ARMATURA_GENERICA = re.compile(r"\b(?:armatura|armor|bracciali|bracers|tuta)\b", re.I)
 _DES = re.compile(r"\b(?:des|dex)\b", re.I)
@@ -159,7 +164,8 @@ def leggi(dettaglio: str, sistema: str = "dnd35") -> "list[VoceCA]":
             if numeri and _CONDIZIONE.search(c):
                 continue                                      # «+1 vs trappole»: a condizione
             if "*" in c and numeri:                           # un incantesimo: vale quanto scrive
-                tipo = ("scudo" if _INCANTESIMO_SCUDO.search(c) else
+                tipo = (next((t for r, t in _REGOLE if r.search(c)), None) if _SCUDO_DELLA_FEDE.search(c) else None) or (
+                        "scudo" if _INCANTESIMO_SCUDO.search(c) else
                         next((t for r, t in _REGOLE if r.search(c)), "armatura"))
                 voci.append(VoceCA(numeri[0], tipo, c))
                 continue

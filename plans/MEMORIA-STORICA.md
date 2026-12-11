@@ -5204,3 +5204,16 @@ repo scritto con altre parole.
 - **Decisioni:** (1) «Chiude: sì» fisso: il Visto chiude per costruzione il nodo che scrive. (2) Test sul testo del workflow, perché il job gira solo su GitHub.
 - **Misura:** `pytest scripts/tests/test_piano_ripresa.py`: 196 passati, 7 saltati, con un test nuovo.
 - **Questioni aperte:** il job non è provato su GitHub fino al prossimo merge che chiude un nodo; se la percentuale non si calcola in CI il ripiego è scritto sopra. Il corpo non è provato contro il controllo reale finché non gira.
+
+### MS-0435 · 2026-12-11 · R-255: le voci della CA scritte in cinque schede e il lettore della CA corretto per Xilthra
+
+- **Data:** 2026-12-11
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-255
+- **Temi:** verifica-scheda ca voci non-verificabili
+- **Origine:** richiesta di Jfs dell'11/12 18:17 («cerchiamo i limiti del validatore così superiamo i limiti e riduciamo i non verificati»); ordine del coordinatore D → A → B → I → F.
+- **Testo:** nove schede non avevano le voci della CA leggibili. Cinque le ho scritte nel `ca-dettaglio`, prendendole dal corpo della scheda o dal corredo, senza cambiare numeri: Salvatore (10 + 4 Des + 6 giaco di maglia in mithral +2 + 2 deviazione), Sonjak (corazza a scaglie di mithral +2, 4 Des, 2 deflessione), Xal'thor (4 armatura, 2 Des, 4 deflessione, 4 naturale), Conte Valerius (1 Des, 2 armatura del gilet nascosto), Azarr-Kul (armatura completa +2, scudo pesante animato +2, 1 Des, 4 naturale, 2 deflessione).
+- **Decisioni:** (1) Lirien resta non verificabile: il file non riporta le caratteristiche, che stanno nella scheda del giocatore. (2) Il dovil resta non verificabile: le sue voci (armatura completa +8, Des +1 per il massimo dell'armatura, anello +1) tornano col flat-footed 19 che la scheda ha, ma `genera_attributi.py` legge il «+1 Des» come la Des e fa fallire il gate con Des 12 contro la 14 del .pcg; serve correggere il generatore (tetto dell'armatura), non la scheda. (3) Xilthra non era una scelta di canone: un mio conto sbagliato (+3 per lo scudo della fede al 12°) l'aveva fatta sembrare tale. L'SRD 3.5 dà +2 di deviazione più +1 ogni sei livelli dell'incantatore, quindi +4 al 12°, come scrive la scheda. Il difetto era nel lettore della CA, che trattava lo scudo della fede come bonus di scudo e non conosceva la pietra di Ioun rosa polvere (+1 intuizione): ora li legge come deviazione e intuizione e la CA 30 e il contatto 17 si ricostruiscono da soli, senza toccare la scheda e senza card.
+- **Misura:** `verifica_scheda.py Bestiario --json` contro main: non verificabili 112 → 107 voci, 60 → 56 schede, violazioni 0 prima e dopo. `test_ca_voci.py`: 2 passati, con la prova a contrario (un +1 nella CA di Salvatore esce come violazione).
+- **Questioni aperte:** Lirien (caratteristiche) e il generatore degli attributi per il dovil. Le altre tre cause della tabella dei limiti (A, B, I, F) hanno ciascuna il suo nodo.

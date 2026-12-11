@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-250, impugnatura e Forza a distanza delle armi PF1e dei libri | R-250: le armi PF1e dei libri senza impugnatura scendono da 17 a 3 (il primo gruppo di ogni tabella era nella cella di testa) e le cinque armi pesanti della Te… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-249, nomi italiani di talenti mitici e incantesimi PF1e | R-249: 159 talenti mitici PF1e hanno il nome italiano di Golarion Insider (pagina salvata a mano), 8 incantesimi con la barra lo trovano nel lessico che già c'… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-248, carico e peso, e gli scudi PF1e sul PRD | R-248: nessuna scheda del repo dichiara un carico o un peso, quindi non si aggiunge una tabella senza chi la legga; il Core Rulebook è in cache (`book-cr.db`)… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-247, le 70 creature PF1e senza velocità a terra | R-247: le 70 creature base PF1e senza `vel` hanno nel PRD solo velocità di volo (48), nuoto (21) o entrambe (1): non camminano, quindi non c'è un numero da agg… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-230, le razze dell'Advanced Race Guide PF1e | R-230: il plugin `pf1e` riconosce le 29 razze dell'Advanced Race Guide con tipo, `mdl = 0` (il PRD non ha modificatore di livello), velocità e, dove il testo l… |
 | 2026-12-10 | Bestiario/png/ (Avarthel, Morlin) | R-218, incantesimi non SRD: i nove nomi che il verificatore non trovava (card d… | ✅ 2 schede, 9 voci; restano due nomi di talenti (Iniziato della Natura, Anima Forte) che, scritti in inglese, aprirebbero quattro requisiti non letti |
 | 2026-12-10 | Bestiario/ (6 schede: minotauro di Kark… | R-218, lotto «base e composizione dichiarate»: il minotauro dichiara la base SR… | ✅ 6 schede; restano GS 44 e danno naturale 43 (dati e modelli) |
-| 2026-12-10 | Bestiario/mostri/deathlock-cr8.md (1 sc… | R-218, deathlock: scritta la variante del DM già decisa (8d12, GS 8 contro il 3… | ✅ 1 scheda; i non verificabili non scendono (1 prima, 1 dopo), la nota registra la scelta |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 417 voci, l'ultima MS-0417 del 2026-12-11 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 418 voci, l'ultima MS-0418 del 2026-12-11 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

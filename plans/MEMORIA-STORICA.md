@@ -4948,3 +4948,17 @@ repo scritto con altre parole.
 - **Verifica:** `test_talenti_mitici_it_pf1e.py` (6) e le suite di talenti, incantesimi, riferimento e verifica verdi; `estrai_nomi_mitici_pf1e.py --check` e `estrai_prd_pf1e.py --check` verdi; su tutto il repo 143 schede, 5 violazioni, 228 non verificabili prima e dopo: 0 schede in più.
 - **Esito del regolista a freddo:** non fatto: sono nomi, abbinati per nome originale e solo se univoci; l'unico numero che cambia è il conto dei nomi, fissato da un test.
 - **Questioni aperte:** 8 talenti e 48 incantesimi senza nome italiano; «Open/Close» ora è «Aprire/Chiudere» (la prima delle due righe del lessico).
+
+### MS-0418 · 2026-12-11 · R-250: l'impugnatura delle armi PF1e dei libri e la Forza nel danno a distanza
+
+- **Data:** 2026-12-11
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-250
+- **Temi:** pf1e armi impugnatura forza distanza danno verifica_scheda
+- **Origine:** thread «Completare le regole PF1e per la v1.2.0», elenco del coordinatore dell'11/12 01:59, quinto punto («armi: nomi mancanti, impugnatura, bonus di Forza a distanza»).
+- **Testo:** nelle tabelle del PRD il primo gruppo di armi sta nella cella di testa e non in una riga a una cella: 17 armi dei libri non avevano l'impugnatura e ora sono 3. Il regolista a freddo ha trovato che «Two-Handed Ranged Weapons (Heavy Weaponry)» della Technology Guide dava «due mani» (Forza ×1,5) invece di «distanza»: corretto, 5 armi. La Forza nel danno a distanza segue il PRD: da lancio per intero (Core, «Thrown Weapons»; atlatl, kestros e halfling sling staff lo dicono con le stesse parole), nessuna per i proiettili («cannot apply his Strength modifier… unless it's a sling or a specially built composite…», Ultimate Equipment).
+- **Decisioni:** (1) `forza_distanza.toml` elenca solo armi su cui il PRD dice qualcosa; le altre restano non giudicate. (2) INFERRED dichiarati: amentum e throwing shield (da lancio per regola generale), le armi da fuoco (proiettili, nessuna Forza per deduzione dalla regola generale: «Firearm Rules» non nomina la Forza). (3) Il confronto con i nomi del Core nel generatore non si cambia: le armi duplicate hanno numeri uguali e il Core vince nella tabella; cambiarlo sposterebbe i nomi italiani di R-233.
+- **Verifica:** `test_armi_impugnatura_forza_pf1e.py`, `test_danno_pf1e.py`, `test_danno.py`, `test_armi_nomi_it_pf1e.py`, `test_riferimento_plugin.py` verdi; `estrai_armi_pf1e.py --check` verde; su tutto il repo 143 schede, 5 violazioni, 228 non verificabili prima e dopo: 0 schede in più.
+- **Esito del regolista a freddo:** impugnatura delle 14 armi nuove confermata sul PRD; errore vero sulle 5 armi pesanti della Technology Guide, corretto; balestre confermate; amentum, throwing shield e armi da fuoco non dimostrati, marcati INFERRED nel file.
+- **Questioni aperte:** 118 armi senza nome italiano; brass knuckles, sea-knife e jolting dart senza impugnatura; il generatore non esclude i nomi del Core scritti con la virgola.

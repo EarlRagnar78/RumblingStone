@@ -62,18 +62,29 @@ def _armi_dei_manuali(d: dict) -> "list[dict]":
 
     Hanno il nome inglese del PRD e, per 80 di loro, il nome italiano di `nome_it` (R-233). Un'arma con il dado «Special» non si giudica
     (`speciale`: il dado non c'è). L'impugnatura viene dalla sezione della tabella del PRD; a distanza o
-    ignota vale «ignota», e il bonus di Forza non si giudica (nessuna regola scritta qui)."""
+    ignota vale «ignota», e il bonus di Forza non si giudica, salvo per le armi che `forza_distanza.toml` (R-250)
+    dichiara da lancio (Forza per intero) o senza Forza (balestre e armi da fuoco)."""
     out = []
     it = {x["en"]: x["it"].lower() for x in d.get("nome_it", [])}      # R-233: il nome italiano, dove c'è
+    fd = d.get("forza_distanza", {})                                  # R-250: la Forza nel danno a distanza
+    lancio, nessuna = set(fd.get("lancio", [])), set(fd.get("nessuna", []))
+    da_fuoco = set(fd.get("tabelle_da_fuoco", []))
     for a in d.get("armi_manuali", []):
         if a.get("speciale"):
             continue
         imp = a.get("impugnatura")
-        out.append({"nome": a["nome"].title(), "nomi": [a["nome"].lower()] + ([it[a["nome"]]] if a["nome"] in it else []),
-                    "dado": a["dado"],
-                    "minaccia": a["minaccia"], "moltiplicatore": a["moltiplicatore"],
-                    "impugnatura": imp if imp in ("leggera", "una mano", "due mani") else "ignota",
-                    "manuale": True})
+        arma = {"nome": a["nome"].title(), "nomi": [a["nome"].lower()] + ([it[a["nome"]]] if a["nome"] in it else []),
+                "dado": a["dado"],
+                "minaccia": a["minaccia"], "moltiplicatore": a["moltiplicatore"],
+                "impugnatura": imp if imp in ("leggera", "una mano", "due mani") else "ignota",
+                "manuale": True}
+        # a distanza: solo le armi di cui il PRD dice come vale la Forza (`forza_distanza.toml`), le altre restano «ignota»
+        if imp == "distanza" or a["nome"] in lancio:
+            if a["nome"] in lancio:
+                arma["impugnatura"], arma["forza_distanza"] = "distanza", "lancio"
+            elif a["nome"] in nessuna or (a.get("tabella") in da_fuoco and imp == "distanza"):
+                arma["impugnatura"], arma["forza_distanza"] = "distanza", "nessuna"
+        out.append(arma)
     return out
 
 
@@ -256,7 +267,11 @@ def giudica(riga: str, mod_for: "int | None", tipo: str = "", talenti: str = "",
         spec = sum(v for v, e in esiti if e == "si")
         forse = sum(v for v, e in esiti if e == "forse")
         distanza = arma["impugnatura"] == "distanza" and not arma["nome"] in ("Javelin", "Dart", "Sling", "Bolas", "Shuriken (5)")
-        if distanza:
+        if arma.get("forza_distanza") == "lancio":       # R-250: arma da lancio dei libri, la Forza vale per intero
+            forze = {mod_for}
+        elif arma.get("forza_distanza") == "nessuna":    # R-250: balestra o arma da fuoco, nessuna Forza
+            forze = {0}
+        elif distanza:
             composito = bool(_COMPOSITO.search(chi)) or "composite" in arma["nome"]
             forze = {min(mod_for, 0)} if not composito else set(range(min(mod_for, 0), max(mod_for, 0) + 1))
             if "Crossbow" in arma["nome"]:

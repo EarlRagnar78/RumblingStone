@@ -1639,3 +1639,11 @@ Nella variante non c'è nessuna ibrida: ogni elemento sta nel sistema della sua 
 **Decisione.** Riletta la colonna «Nome Originale» delle pagine salvate a mano da Jfs il 10/12: nessun conflitto con i nomi che ci sono. I talenti mitici (162) mancavano perché il lessico li esclude di proposito; `talenti_mitici_it.toml`, generato da `estrai_nomi_mitici_pf1e.py`, dà 159 nomi abbinati per nome originale. Otto incantesimi erano nel lessico con la barra scritta in altro modo: il generatore confronta ora senza maiuscole né punteggiatura. `dmcore.talenti.nome_inglese` prova prima il nome intero.
 
 **Conseguenze.** Talenti con nome italiano 1219 su 1227, incantesimi 1488 su 1536. Nel repo nessuna scheda PF1e li usa: 0 schede in più. Restano senza nome 8 talenti e 48 incantesimi.
+
+### Addendum 2026-12-11: impugnatura e Forza a distanza delle armi PF1e dei libri (nodo R-250)
+
+**Contesto.** Delle 198 armi PF1e dei libri, 17 non avevano l'impugnatura e tutte le armi a distanza avevano il bonus di Forza non giudicato.
+
+**Decisione.** Il primo gruppo di ogni tabella del PRD sta nella cella di testa: `estrai_armi_pf1e.py` lo legge e le armi senza impugnatura scendono a 3; le armi «Ranged» di qualunque gruppo sono «distanza», anche quelle a due mani della Technology Guide. `forza_distanza.toml` dà la Forza per intero a 9 armi da lancio e nessuna Forza a balestre e armi da fuoco, con la fonte del PRD e l'INFERRED dichiarato per amentum, throwing shield e armi da fuoco; `dmcore.danno` lo applica.
+
+**Conseguenze.** Nessuna scheda del repo usa queste armi: 0 schede in più. Le armi della Technology Guide, rope dart, tube arrow shooter e autograpnel restano non giudicate; 118 armi restano senza nome italiano.

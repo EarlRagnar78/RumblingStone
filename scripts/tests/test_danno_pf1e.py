@@ -55,12 +55,22 @@ class TestArmiDeiManuali(unittest.TestCase):
         self.assertEqual(scarti, [])
         self.assertIn("arma che la tabella non ha", nv[0]["nota"])
 
-    def test_un_arma_a_distanza_non_giudica_la_forza(self):
-        # pistola (Early Firearms): dado 1d8, critico x4; la Forza nel danno non si giudica
-        scarti, nv = self.giudica("Pistol +5 (1d8+9/x4)")
+    def test_un_arma_a_distanza_senza_regola_non_giudica_la_forza(self):
+        # pistola laser (Technology Guide): il PRD non dice come vale la Forza, e non si giudica
+        scarti, nv = self.giudica("Laser pistol +5 (1d8+9/x2)")
         self.assertEqual(scarti, [])
         self.assertIn("la Forza nel danno non si giudica", nv[0]["nota"])
-        self.assertEqual([s["campo"] for s in self.giudica("Pistol +5 (1d6/x2)")[0]], ["danno.dado", "danno.critico"])
+
+    def test_forza_a_distanza_dei_libri(self):
+        """R-250: da lancio la Forza vale per intero; balestre e armi da fuoco non ne hanno (`forza_distanza.toml`)."""
+        # amentum (Ultimate Combat), 1d6 Media, x2: da lancio, For +3
+        self.assertEqual(self.giudica("Amentum +5 (1d6+3)")[0], [])
+        self.assertEqual([s["campo"] for s in self.giudica("Amentum +5 (1d6)")[0]], ["danno.bonus"])
+        # moschetto (Early Firearms), 1d12, x4: nessuna Forza
+        self.assertEqual(self.giudica("Musket +5 (1d12/x4)")[0], [])
+        self.assertEqual([s["campo"] for s in self.giudica("Musket +5 (1d12+3/x4)")[0]], ["danno.bonus"])
+        # balestra doppia (Advanced Player's Guide): nessuna Forza
+        self.assertEqual([s["campo"] for s in self.giudica("Double crossbow +5 (1d8+3/19-20)")[0]], ["danno.bonus"])
 
     def test_il_core_vince(self):
         # «light hammer» sta nei libri e nel Core: stesso dado, stesso critico

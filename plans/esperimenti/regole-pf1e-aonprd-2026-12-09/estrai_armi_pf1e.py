@@ -40,7 +40,8 @@ def critico(testo: str) -> "tuple[int, int] | None":
 def impugnatura(sezione: str) -> "str | None":
     """«Light Melee Weapons» → leggera, «One-Handed …» → una mano, «Two-Handed …» → due mani, a distanza → distanza."""
     t = sezione.lower()
-    if re.search(r"ranged|firearm|thrown|projectile|ammunition", t) and "melee" not in t and "two-handed" not in t.split("firearm")[0]:
+    # R-250: «Two-Handed Ranged Weapons (Heavy Weaponry)» della Technology Guide è a distanza, non «due mani»
+    if re.search(r"ranged|firearm|thrown|projectile|ammunition", t) and "melee" not in t:
         return "distanza"
     if "firearm" in t:
         return "distanza"
@@ -65,7 +66,10 @@ def armi_del_libro(db: sqlite3.Connection) -> "list[dict]":
         ix = {n: testa.index(n) for n in ("Dmg (S)", "Dmg (M)", "Critical", "Range") if n in testa}
         prezzo_ix = next((i for i, n in enumerate(testa) if n in ("Cost", "Price")), None)
         tipo_ix = next((i for i, n in enumerate(testa) if n.startswith("Type")), None)
-        sezione = ""
+        # R-250: il primo gruppo di armi della tabella sta nella cella di testa («Light Melee Weapons», «One-Handed
+        # Ranged Weapons (Early Firearms)»), non in una riga a una cella: «Simple Weapons» e «Martial Weapons» non
+        # sono un gruppo d'impugnatura e `impugnatura` dà None
+        sezione = testa[0]
         for r in righe:
             if len(r) == 1:
                 sezione = r[0]                      # «Light Melee Weapons», «Ranged Weapons», «One-Handed Firearms»

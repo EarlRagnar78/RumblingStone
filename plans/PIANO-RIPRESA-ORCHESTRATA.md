@@ -1326,6 +1326,23 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [ ] Nelle 24 ore dopo il merge i riallinei uniti sono meno dei 14 del 10/12, a parità di merge del piano
     - [ ] A coda vuota, dopo un ciclo del job, `piano_ripresa.py --aggiorna-readme` su main non lascia diff
 
+- [ ] **R-244** Regole complete: gli stivali di velocità e i requisiti dei prestigi che il verificatore non legge, con i dati SRD
+  - Padre: D · Canale: unstable · Resp: `regolista`, `integratore-dm`, `autore-documenti` · Dip: R-218, R-220 · Dal: 2026-12-11 · Fonte: coordinatore 11/12 01:10, richiesta di Jfs del 10/12 («finiamo prima i non verificabili») · Budget: 20 · Milestone: v1.3.0
+  - Chiusura: `_velocita_di_una_scheda` conosce gli stivali che aggiungono 3 m (falcata e balzo) e i requisiti dei prestigi con speciali e gradi sono letti dai dati SRD con la fonte dichiarata, senza eccezioni. Contesto: Emissario e Ushgar restano non verificabili per gli stivali; i prestigi non verificabili sono 10 (speciali 6, gradi 4). Se un numero della scheda sta sopra la regola, la scheda si rifà a build legale, non si dichiara un'eccezione.
+  - Misura: `verifica_scheda.py Bestiario --json` contro main: i non verificabili `numero.velocita` e `prestigio.*` scendono dai conti di oggi, 0 violazioni prima e dopo; numeri nuovi nella PR.
+  - Criteri:
+    - [ ] gli stivali di falcata e di balzo sono letti dal verificatore · `python3 -m pytest -q scripts/tests/test_ca_velocita.py`
+    - [ ] i requisiti dei prestigi con speciali e gradi sono letti · `python3 -m pytest -q scripts/tests/test_prestigi_requisiti.py`
+
+- [ ] **R-245** Regole complete: razze, creature base, modelli e classi PG+PNG fuori dai dati del grado di sfida
+  - Padre: D · Canale: unstable · Resp: `regolista`, `integratore-dm`, `autore-documenti` · Dip: R-218, R-220 · Dal: 2026-12-11 · Fonte: coordinatore 11/12 01:10, esito del lotto D (36 schede con il GS non ricostruibile) · Budget: 40 · Milestone: v1.3.0
+  - Chiusura: entrano nei dati solo numeri SRD con la fonte, niente eccezioni, in tre blocchi con una PR ciascuno, nell'ordine di resa: (1) razze e creature base fuori dati (githyanki, orog, gigante, lucertola del tuono, ariete di Moradin, myconid, wyrmlord, tiamat warpriest, bruto deforme e simili, 15 schede); (2) modelli e avanzamenti (ghost, graft, augmented, avanzato, in sella, flind, loxo, 11 schede); (3) classi da PG e da PNG insieme (2 schede). Poi le 10 schede senza composizione dei dadi vita si chiudono scrivendola, appena il motore la legge.
+  - Misura: `verifica_scheda.py Bestiario --json` contro main: i non verificabili `numero.gs` scendono dal 37 di oggi (11/12); 0 violazioni prima e dopo; per ogni blocco il numero nuovo è scritto nella PR.
+  - Criteri:
+    - [ ] i dati delle razze e delle creature base del blocco 1 esistono e un test li legge · `python3 -m pytest -q scripts/tests/test_gs_razze.py`
+    - [ ] i modelli e gli avanzamenti del blocco 2 sono giudicati · `python3 -m pytest -q scripts/tests/test_gs_modelli.py`
+    - [ ] le classi PG+PNG del blocco 3 sono sommate secondo la fonte · `python3 -m pytest -q scripts/tests/test_gs_classi_miste.py`
+
 - [ ] **R-154** `--stato` allineato a `--ordine`, con i pronti già su main esclusi
   - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: R-127 · Dal: 2026-12-03 · Fonte: prova a freddo R-127 (coordinatore nuovo, lacune 2 e 3), coordinatore 3/12 12:58 · Budget: 20 · Milestone: continuo
   - Chiusura: `piano_ripresa.py --stato` elenca i «Prossimi pronti» nell'ordine di `--ordine` (campo `Ordine`, poi ondata e id), senza i nodi già `[~]`, e per i nodi con una PR entrata senza «Chiude: sì» (letta da `git log`) scrive una riga a parte che manda a `--rientro` per il Visto. `--ordine` marca la stessa cosa nella sequenza concordata: «pronto, ma ha già una PR su main: serve il Visto». Le lacune 4 (falsi allarmi di `--rientro`) e 6 (istantanea dei consumi) restano a R-143 e R-152.

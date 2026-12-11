@@ -2816,7 +2816,8 @@ def ricchezza(p: Path) -> "tuple[list[dict], list[dict]]":
     (SRD, «Improving Monsters»): lo scarto è un non verificabile
     `equipaggiamento.da_png` e la tabella non la giudica. Una riga
     «Equipaggiamento sopra la tabella: … DM …» dichiara lo scarto come scelta
-    del DM, e la verifica tace."""
+    del DM, e la verifica tace, anche se un modello nel titolo non lascia
+    leggere il livello effettivo."""
     return _scheda_per_scheda(p, _ricchezza_di_una_scheda)
 
 
@@ -2914,6 +2915,10 @@ def _ricchezza_di_una_scheda(p: Path, testo: str, riga0: int, dal_nome: str) -> 
                                    f"non la giudica")]
         if trovata and isinstance(trovata[1].get("mdl"), int):
             mdl = trovata[1]["mdl"]
+    if mdl is None and _SOPRA_LA_TABELLA.search(s.testo):
+        # il DM ha dichiarato lo scarto: se il modello nel titolo impedisce di leggere il livello effettivo,
+        # la dichiarazione basta (card 11/12/2026, Vreek: orco avanzato, il modificatore di livello è 0)
+        return [], []
     if mdl is None:
         return [], [dict(base, testo=f"equipaggiamento per almeno {totale} mo ({elenco}) contro i "
                                      f"{tabella[min(dadi_vita, len(tabella)) - 1]} mo di un PNG di {dadi_vita} dadi "

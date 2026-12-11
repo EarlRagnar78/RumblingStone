@@ -294,6 +294,11 @@ class TestRicchezza(unittest.TestCase):
         self.assertEqual(v, [])
         self.assertEqual(len(n), 1)
 
+    def test_la_dichiarazione_del_dm_basta_con_un_modello_nel_titolo(self):
+        coda = ("**Equipaggiamento** amuleto della salute +2\n\n"
+                "> Equipaggiamento sopra la tabella: scelta del DM (2026-12-11), conta nel GS.")
+        self.assertEqual(giudica(coda, titolo="Hobgoblin mezzo-drago", tipo="Medium humanoid (goblinoid)"), ([], []))
+
     def test_tabella_dei_modificatori_di_livello(self):
         d = S.dati("dnd35", "creature.costruzione")["mdl"]
         self.assertEqual({k: v["mdl"] for k, v in d["razze"].items()},

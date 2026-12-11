@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-245, l'equipaggiamento di Vreek sopra la tabella, dichiarato dal DM | Card di Jfs dell'11/12 («Calcolo e dichiaro»): Vreek tiene gli oggetti, 26.704 mo contro i 12.000 della Tabella 4-23 al livello 9, GS 10 invariato, riga «Equip… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-139, il test della misura di `--colloca` controlla la calibrazione, non costa… | `--colloca-misura` riporta `incertezza.costanti_in_uso` (ECE, Brier, copertura conforme con le costanti del codice) e `incertezza.deriva` (avviso «ricalibrare»… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-232, manifest per DEF e pacchetto generato (nodo in coda) | R-232: nuovo nodo in ondata E, scelto da Jfs il 9/12 (manifest per DEF + pacchetto generato, in coda dopo le PR aperte, nessuna implementazione). Con un nodo i… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-254, il carico PF1e | R-254: `carico.toml` (capacità per Forza e taglia, effetti del carico, sollevare e trascinare, dal Core Rulebook) e `dmcore/carico.py` con limiti, categoria, e… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-11 | scripts/dmcore/prestigio.py, scripts/ve… | R-244, prestigi: la scheda può dichiarare come ha soddisfatto i requisiti non n… | ✅ 134 → 128 non verificabili; restano 4 «gradi» di prestigio (schede senza riga delle abilità) |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-252, le razze dell'ARG con dati mancanti | R-252: lo svirfneblin ha 20 piedi dal «Base Speed» Slow della sua scheda di razza (movimento.toml 36 razze, 0 schede in più sul repo); i linguaggi di 16 razze… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-251, le difese PF1e che restano | R-251: su tutto il repo nessuna scheda ha difese non verificabili (0 voci `difese` fra violazioni e non verificabili); le difese PF1e scritte nel repo sono que… |
-| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-250, impugnatura e Forza a distanza delle armi PF1e dei libri | R-250: le armi PF1e dei libri senza impugnatura scendono da 17 a 3 (il primo gruppo di ogni tabella era nella cella di testa) e le cinque armi pesanti della Te… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 432 voci, l'ultima MS-0432 del 2026-12-11 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 433 voci, l'ultima MS-0433 del 2026-12-11 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

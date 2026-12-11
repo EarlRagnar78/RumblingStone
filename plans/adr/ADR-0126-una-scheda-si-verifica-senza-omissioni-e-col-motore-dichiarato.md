@@ -1647,3 +1647,11 @@ Nella variante non c'è nessuna ibrida: ogni elemento sta nel sistema della sua 
 **Decisione.** Il primo gruppo di ogni tabella del PRD sta nella cella di testa: `estrai_armi_pf1e.py` lo legge e le armi senza impugnatura scendono a 3; le armi «Ranged» di qualunque gruppo sono «distanza», anche quelle a due mani della Technology Guide. `forza_distanza.toml` dà la Forza per intero a 9 armi da lancio e nessuna Forza a balestre e armi da fuoco, con la fonte del PRD e l'INFERRED dichiarato per amentum, throwing shield e armi da fuoco; `dmcore.danno` lo applica.
 
 **Conseguenze.** Nessuna scheda del repo usa queste armi: 0 schede in più. Le armi della Technology Guide, rope dart, tube arrow shooter e autograpnel restano non giudicate; 118 armi restano senza nome italiano.
+
+### Addendum 2026-12-11: le difese PF1e che restano (nodo R-251)
+
+**Contesto.** Le difese lasciate fuori da R-231 (sottotipo elementale, resistenza all'energia di razza, immunità a Tempra, danni fisici e sguardi, RI dei singoli mostri) restavano residui dichiarati.
+
+**Decisione.** La misura su tutto il repo non trova nessuna scheda con difese non verificabili: le uniche difese PF1e scritte sono quelle di Karkator, numeri del mostro letti senza rilievi. Non entra nessun dato nuovo; i residui restano scritti nel nodo e si aprono quando una scheda li chiede.
+
+**Conseguenze.** 0 schede in più, nessun codice in più. Il sottotipo elementale chiederebbe di far leggere a `_immunita_del_tipo` anche la parentesi del tipo; la resistenza all'energia di razza chiederebbe un lettore nuovo.

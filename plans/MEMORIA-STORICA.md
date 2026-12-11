@@ -4962,3 +4962,17 @@ repo scritto con altre parole.
 - **Verifica:** `test_armi_impugnatura_forza_pf1e.py`, `test_danno_pf1e.py`, `test_danno.py`, `test_armi_nomi_it_pf1e.py`, `test_riferimento_plugin.py` verdi; `estrai_armi_pf1e.py --check` verde; su tutto il repo 143 schede, 5 violazioni, 228 non verificabili prima e dopo: 0 schede in più.
 - **Esito del regolista a freddo:** impugnatura delle 14 armi nuove confermata sul PRD; errore vero sulle 5 armi pesanti della Technology Guide, corretto; balestre confermate; amentum, throwing shield e armi da fuoco non dimostrati, marcati INFERRED nel file.
 - **Questioni aperte:** 118 armi senza nome italiano; brass knuckles, sea-knife e jolting dart senza impugnatura; il generatore non esclude i nomi del Core scritti con la virgola.
+
+### MS-0419 · 2026-12-11 · R-251: le difese PF1e che restano non sono una lacuna delle schede del repo
+
+- **Data:** 2026-12-11
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-251
+- **Temi:** pf1e difese immunita resistenza elementale verifica_scheda
+- **Origine:** thread «Completare le regole PF1e per la v1.2.0», elenco del coordinatore dell'11/12 01:59, sesto punto («le difese che restano»).
+- **Testo:** su tutto il repo (143 schede) nessuna violazione e nessun non verificabile ha `verifica = difese`; i non verificabili sono 133 `numeri`, 42 `grado_di_sfida`, 11 `incantatori`, 11 `talenti`, 10 `prestigio`, 5 `creatura_base`, 4 `abilita`, 4 `ricchezza`, 3 `caratteristiche`, 2 `velocita`, 2 `numero_talenti`, 1 `psionici`. Le difese PF1e scritte nel repo sono quelle di Karkator, nell'appendice del Giardino PF1e: RI 26, RD 10/magia, resistenza 10 ad acido, elettricità, freddo e fuoco, immune al veleno. Sono numeri del mostro (un aboleth mastodontico con il Cuore), non regole di razza, e il verificatore le legge senza rilievi.
+- **Decisioni:** (1) nessun dato nuovo: sarebbe codice senza una scheda che lo chieda. (2) I residui di R-231 restano scritti nel nodo: sottotipo elementale (il PRD dà immunità a sanguinamento, paralisi, veleno, sonno e stordimento; `_immunita_del_tipo` legge il tipo prima della parentesi, dove il sottotipo non sta), resistenza all'energia di razza (nessun lettore), immunità a Tempra, danni fisici e sguardi.
+- **Verifica:** `test_difese_pf1e.py` verde; misura sul repo raggruppata per `verifica`: 0 voci `difese`.
+- **Esito del regolista a freddo:** non fatto: nessun dato cambia.
+- **Questioni aperte:** se una scheda PF1e nuova scrive un elementale, un tiefling o un aasimar, il lettore di difese va esteso a sottotipi e resistenze di razza.

@@ -1467,8 +1467,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [x] le cinque schede hanno le voci della CA e nessuna violazione di CA · `python3 -m pytest -q scripts/tests/test_ca_voci.py`
 
-- [ ] **R-256** I non verificabili del Bestiario: il ruolo di Azarr Kul dichiarato nella scheda
-  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-255 · Dal: 2026-12-11 · Fonte: nota del coordinatore dell'11/12 19:14 (regressione della #853) · Budget: 5 · Milestone: v1.2.0
+- [x] **R-256** I non verificabili del Bestiario: il ruolo di Azarr Kul dichiarato nella scheda
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-255 · Dal: 2026-12-11 · Fonte: nota del coordinatore dell'11/12 19:14 (regressione della #853) · Budget: 5 · Milestone: v1.2.0 · Visto: #855 · 4d86e019 · 2026-12-11 · azione piano
   - Chiusura: la #853 aveva portato Azarr Kul da villain a boss nel catalogo dei mostri: senza `**Role**` il builder indovina il ruolo dai primi 500 caratteri del file, e la riga `ca-dettaglio` spostava le parole che lo facevano restare villain. Ora la scheda dichiara `**Role**: villain` e un test fissa dichiarazione e voce del catalogo.
   - Misura: `build_monster_catalog.py` contro main: una sola riga cambia nel catalogo (Azarr Kul boss → villain, cioè il valore di prima della #853); nessun numero di scheda cambia.
   - Criteri:

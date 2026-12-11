@@ -45,6 +45,8 @@ Medium humanoid (dwarf), ex-Paladin 7 / Blackguard 3, LE.
 
 **Statistiche** For 18, Des 12, Cos 16, Int 10, Sag 16, Car 16 · BAB +10; Lotta +14 · **Talenti** Incalzare, Spezzare Migliorato, Attacco Poderoso, Arma Focalizzata (spada lunga) · **Equipaggiamento** armatura completa +2, scudo pesante d'acciaio +2, spada lunga sacrilega +1, mantello della resistenza +1, amuleto dell'armatura naturale +1, periapto della saggezza +4, mantello del carisma +2, 2 pozioni di *cura ferite moderate*, 2 pozioni di *forza del toro*
 
+**Abilità** Nascondersi +0, Conoscenze (religioni) +6, Diplomazia +8, Percepire Intenzioni +6, Guarire +5 (26 gradi su 26: Paladino 7, Cavaliere Nero 3; Int 10). Nascondersi è abilità di classe incrociata fino al Cavaliere Nero: 5 gradi costano 10 punti, e armatura completa e scudo pesante tolgono 6 (+1 Des). Requisiti del Cavaliere Nero (SRD): Nascondersi 5, Conoscenze (religioni) 2 gradi.
+
 **Capacità speciali**
 - **Benedizione oscura** (Sop): Car ai TS, già nel conto.
 - **Imposizione delle mani rovesciata** (Sop): una volta al giorno cura sé stesso di 30 pf (Car 3 × livello 10; voce del paladino caduto, SRD).

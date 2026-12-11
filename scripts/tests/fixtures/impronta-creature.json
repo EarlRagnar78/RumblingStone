@@ -2805,7 +2805,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 4905,
+    "senza_note": 5396,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -3767,7 +3767,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 4622,
+    "senza_note": 5187,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -17765,7 +17765,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "trascritte",
-    "senza_note": 1891,
+    "senza_note": 2242,
     "sestine_citate": [
      [
       "pregen-pcgen/png_La_mano_rossa_del_destino/Underdark dovil runecaster deep diviner cr7.htm",
@@ -23714,7 +23714,7 @@
      "un avanzamento ogni 4 livelli, contati sul GS 12 — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
      "modificatori razziali SRD: elf Des +2 Cos -2",
      "Des 18 **letta da ca-dettaglio** — il vincolo batte l'array",
-     "Cos 12 **ricavata da pf 47 su 12 DV** — il vincolo batte l'array",
+     "Cos 12 **ricavata da pf 49 su 12 DV** — il vincolo batte l'array",
      "For 8 **ricavata da BAB e lotta** — il vincolo batte l'array"
     ]
    ],
@@ -23723,13 +23723,13 @@
     "decisione": null,
     "esito": {
      "BAB": [
-      6,
-      6,
+      5,
+      5,
       0
      ],
      "Rifl": [
-      12,
-      12,
+      14,
+      14,
       0
      ],
      "Temp": [
@@ -23738,26 +23738,26 @@
       0
      ],
      "Vol": [
-      10,
-      10,
+      9,
+      9,
       0
      ],
      "attacco": [
-      8,
-      8,
+      7,
+      7,
       0
      ],
      "lotta": [
-      5,
-      5,
+      4,
+      4,
       0
      ],
      "pf": [
-      47,
-      "24-68",
+      49,
+      "24-70",
       0
      ],
-     "pf_media": 46
+     "pf_media": 47
     },
     "file": "Bestiario/villain/Zin_thara_Vel_Ryn/zin-thara-vel-ryn-cr12.md",
     "provenienza": "copiate",
@@ -23770,12 +23770,21 @@
     "composizione": [
      [
       {
+       "bab": 0.75,
+       "buoni": [
+        "rifl"
+       ],
+       "dado": 6,
+       "n": 1,
+       "nome": "Rogue"
+      },
+      {
        "bab": 0.5,
        "buoni": [
         "vol"
        ],
        "dado": 4,
-       "n": 10,
+       "n": 9,
        "nome": "Wizard"
       },
       {
@@ -23792,7 +23801,11 @@
     ],
     "dadi_di_pf": [
      [
-      10,
+      1,
+      6
+     ],
+     [
+      9,
       4
      ],
      [
@@ -23803,7 +23816,11 @@
     "dadi_vita": [
      [
       [
-       10,
+       1,
+       6
+      ],
+      [
+       9,
        4
       ],
       [
@@ -23832,7 +23849,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "copiate",
-    "senza_note": 9546,
+    "senza_note": 11057,
     "sestine_citate": [],
     "taglia": 0,
     "talenti": {
@@ -23848,17 +23865,17 @@
      ],
      "Des": [
       4,
-      "ricavata da Rifl +12 (base +8)"
+      "ricavata da Rifl +14 (base +10)"
      ],
      "Sag": [
       1,
-      "ricavata da Vol +10 (base +9)"
+      "ricavata da Vol +9 (base +8)"
      ]
     },
     "vincoli": {
      "cos_da_pf": [
       12,
-      "ricavata da pf 47 su 12 DV"
+      "ricavata da pf 49 su 12 DV"
      ],
      "des_da_iniziativa": null,
      "des_vincolata": [
@@ -23877,15 +23894,15 @@
     "dadi": "dalla formula che la scheda scrive",
     "fascia": [
      24,
-     68
+     70
     ],
     "file": "Bestiario/villain/Zin_thara_Vel_Ryn/zin-thara-vel-ryn-cr12.md",
     "legale": true,
-    "media": 46,
+    "media": 47,
     "motivo": null,
-    "nuovo": "10d4+2d8+12",
-    "pf": 47,
-    "vecchio": "10d4+2d8+12"
+    "nuovo": "1d6+9d4+2d8+12",
+    "pf": 49,
+    "vecchio": "1d6+9d4+2d8+12"
    },
    "scheda": {
     "attributi": {
@@ -23896,16 +23913,25 @@
      "Int": 23,
      "Sag": 12
     },
-    "bab": 6,
+    "bab": 5,
     "composizione_nota": true,
     "gruppi": [
+     {
+      "bab": 0.75,
+      "buoni": [
+       "rifl"
+      ],
+      "dado": 6,
+      "n": 1,
+      "nome": "Rogue"
+     },
      {
       "bab": 0.5,
       "buoni": [
        "vol"
       ],
       "dado": 4,
-      "n": 10,
+      "n": 9,
       "nome": "Wizard"
      },
      {
@@ -23919,15 +23945,15 @@
      }
     ],
     "gs": 12.0,
-    "lotta": 5,
-    "mischia": "pugnale +3 +8 (1d4+2/19-20)",
-    "pf": 47,
+    "lotta": 4,
+    "mischia": "pugnale +3 +7 (1d4+2/19-20)",
+    "pf": 49,
     "provenienza": "copiate",
-    "tipo": "Medium humanoid (elf), Wizard 10, Shadowdancer 2",
+    "tipo": "Medium humanoid (elf), Rogue 1 / Wizard 9 / Shadowdancer 2",
     "ts": [
      6,
-     12,
-     10
+     14,
+     9
     ]
    }
   },
@@ -24088,7 +24114,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 5684,
+    "senza_note": 6079,
     "sestine_citate": [
      [
       "pregen-pcgen/00_scaladossa-abbattor-funghi/Epic_fight_dwarf_duergar.txt",

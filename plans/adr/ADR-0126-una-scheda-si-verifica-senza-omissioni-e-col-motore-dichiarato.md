@@ -1671,3 +1671,7 @@ Nella variante non c'è nessuna ibrida: ogni elemento sta nel sistema della sua 
 **Decisione.** Lo svirfneblin prende 20 piedi dal «Base Speed» Slow della sua scheda di razza e dalla voce generica «Slow Speed» del PRD. I linguaggi restano fuori finché non c'è il nome di scheda delle lingue: il PRD non lo dà e un nome inventato darebbe falsi rilievi.
 
 **Conseguenze.** `movimento.toml` ha 36 razze; nessuna scheda del repo usa queste razze (0 schede in più). Le razze con lingua a scelta (changeling, suli, tiefling) restano non automatiche.
+
+## Addendum (11/12/2026): i gradi dei prestigi e la penalità d'armatura (nodo R-244)
+
+Ogni scheda con una classe di prestigio che chiede gradi scrive la riga delle abilità, con gradi che stanno nel budget di punti della sua build. Per le abilità di Forza e Destrezza il lettore somma ai gradi che il bonus regge la penalità di armatura e scudo, la più bassa possibile, come già fa il controllo delle abilità: una scheda in armatura completa non resta non verificabile solo perché porta l'armatura. Zin'thara Vel'Ryn passa a Ladra 1 / Maga 9 / Danzatrice delle Ombre 2 (scelta di Jfs, card dell'11/12), perché un Mago puro non arriva a 10 gradi di Nascondersi prima del 17° livello.

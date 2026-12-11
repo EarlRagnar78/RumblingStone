@@ -212,6 +212,31 @@ class TestScheda(unittest.TestCase):
         self.assertEqual(PR.classe("deep diviner")["non_verificati"], 0)
 
 
+class TestGradiDeiPrestigi(unittest.TestCase):
+    """R-244: ogni scheda con un prestigio a gradi scrive la riga delle abilità, e la penalità
+    di armatura non nasconde i gradi che il bonus regge."""
+
+    @staticmethod
+    def _verifica(*nomi: str) -> dict:
+        import json
+        import subprocess
+        percorsi = [str(next((RADICE / "Bestiario").rglob(n))) for n in nomi]
+        r = subprocess.run([sys.executable, str(RADICE / "scripts" / "verifica_scheda.py"), *percorsi, "--json"],
+                           capture_output=True, text=True, check=False)
+        return json.loads(r.stdout)
+
+    def test_le_cinque_schede_non_hanno_gradi_non_verificabili(self):
+        d = self._verifica("zin-thara-vel-ryn-cr12.md", "drow-assassina-lolth-cr10.md", "drow-trickster-arcano-cr11.md",
+                           "abbathor-blackguard-cr10.md", "underdark-dovil-runecaster-cr7.md")
+        self.assertEqual(d["violazioni"], [])
+        self.assertNotIn("prestigio.gradi", {i["regola"] for i in d["non_verificabili"]})
+
+    def test_zin_thara_e_ladra_1_maga_9_danzatrice_2(self):
+        p = next((RADICE / "Bestiario").rglob("zin-thara-vel-ryn-cr12.md"))
+        self.assertIn("Rogue 1 / Wizard 9 / Shadowdancer 2", p.read_text(encoding="utf-8"))
+        self.assertEqual(self._verifica("zin-thara-vel-ryn-cr12.md")["violazioni"], [])
+
+
 class TestCancello(unittest.TestCase):
     """Le violazioni trovate nel Bestiario aspettano il DM: cambiare i livelli di
     un PNG è una scelta sua. Nessun'altra scheda ne ha."""

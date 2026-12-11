@@ -38,6 +38,8 @@ Medium humanoid (elf), NE. **DV 9d6**. **hp 34**. **CA 20** (+4 Des, +5 giaco di
 **Qualità speciali** Scurovisione 36 m, cecità alla luce solare, uso dei veleni (mai auto-avvelenamento), schivare prodigioso, individuazione delle trappole.
 **Capacità magiche** (1/giorno, CL 9): *luci danzanti*, *oscurità*, *fuoco fatuo*.
 **Talenti** Iniziativa Migliorata, Tiro Ravvicinato, Tiro Preciso, Arma Accurata (spada corta).
+
+**Abilità** Nascondersi +16, Muoversi Silenziosamente +16, Camuffare +6, Ascoltare +10, Osservare +10, Cercare +13, Acrobazia +12, Disattivare Congegni +9, Scassinare +12, Utilizzare Oggetti Magici +6, Raggirare +6 (88 gradi su 116: Ladro 5, Assassino 4; Int 16). La razza dà +2 ad Ascoltare, Cercare e Osservare; il giaco di maglia in mithral non ha penalità. Requisiti dell'Assassino (SRD): Camuffare 4, Nascondersi 8, Muoversi Silenziosamente 8 gradi, con un massimo di 8 al 5° livello.
 **Veleni** veleno drow (Tempra CD 13, incosciente), 3 dosi di *sangue nero di Lolth* (**Tempra CD 17, 1d6 Cos / 1d6 Cos** — veleno di ragno gigante concentrato; veleno della casa, non SRD, preparato dalle sacerdotesse di Lolth: non ha prezzo, non entra nel valore del corredo né nel bottino `[CANONE — DM 2026-11-26, card «Come dichiaro il sangue nero di Lolth»]`).
 
 **Incantesimi da Assassino (CL 4; CD 10 + livello + 3; 3/1 della classe più i bonus di Int 16)**

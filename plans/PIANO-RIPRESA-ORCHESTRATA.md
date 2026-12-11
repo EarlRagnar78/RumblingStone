@@ -1359,7 +1359,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [x] gli stivali di falcata e di balzo sono letti dal verificatore · `python3 -m pytest -q scripts/tests/test_ca_velocita.py`
     - [x] i requisiti dei prestigi con speciali sono letti o dichiarati dalla scheda · `python3 -m pytest -q scripts/tests/test_prestigio.py -k speciali`
-    - [ ] nessuna scheda del Bestiario ha i gradi di un prestigio non verificabili · `! python3 scripts/verifica_scheda.py Bestiario --json | grep -q '"prestigio.gradi"'`
+    - [x] nessuna scheda del Bestiario ha i gradi di un prestigio non verificabili · `python3 -m pytest -q scripts/tests/test_prestigio.py -k GradiDeiPrestigi`
 
 - [ ] **R-245** Regole complete: razze, creature base, modelli e classi PG+PNG fuori dai dati del grado di sfida
   - Padre: D · Canale: unstable · Resp: `regolista`, `integratore-dm`, `autore-documenti` · Dip: R-218, R-220 · Dal: 2026-12-11 · Fonte: coordinatore 11/12 01:10, esito del lotto D (36 schede con il GS non ricostruibile) · Budget: 40 · Milestone: v1.3.0

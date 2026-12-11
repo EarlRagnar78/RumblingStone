@@ -1083,8 +1083,16 @@ def _gradi_che_il_bonus_regge(s: "L.Scheda", sistema: str) -> "tuple[dict[str, i
                  if (m := RIGA_ABILITA.search(r)) and re.search(r"[+−-]\d", m.group(1))), None)
     if riga is None:
         return None
-    chiave = S.dati(sistema, "creature.gradi")["chiave"]
+    regole_g = S.dati(sistema, "creature.gradi")
+    chiave = regole_g["chiave"]
     car = {k: v for k, v in s.attributi.items() if isinstance(v, int)}
+    # la penalità di armatura e scudo (la più bassa possibile, come nel lotto 6) abbassa il bonus scritto:
+    # i gradi che il bonus regge sono quelli di prima della penalità
+    pp = regole_g.get("penalita_di_prova") or {}
+    penalita, _ = _penalita_di_prova(s.testo, regole_g, sistema)
+
+    def pen_di(en: str) -> int:
+        return penalita * (2 if en in pp.get("doppia", ()) else 1) if en in pp.get("abilita", ()) else 0
     regge: dict[str, int] = {}
     for nome, _, bonus in VOCE_ABILITA.findall(re.sub(r"[*_`]", "", riga)):
         en = _abilita_it().get(LR.norma(nome.strip()), nome.strip().lower())
@@ -1092,7 +1100,7 @@ def _gradi_che_il_bonus_regge(s: "L.Scheda", sistema: str) -> "tuple[dict[str, i
         if en is None:
             continue
         mod = M_mod(car.get(chiave[en], 10)) if chiave[en] else 0
-        regge[en] = max(regge.get(en, -99), int(bonus.replace("−", "-")) - mod)
+        regge[en] = max(regge.get(en, -99), int(bonus.replace("−", "-")) - mod + pen_di(en))
     return regge, {k for k, c in chiave.items() if c in ("For", "Des")}
 
 

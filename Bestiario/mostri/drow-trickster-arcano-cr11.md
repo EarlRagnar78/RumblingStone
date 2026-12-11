@@ -35,6 +35,8 @@ Medium humanoid (elf), NE. **DV 3d6 + 7d4**. **hp 28**. **CA 18** (+3 Des, +4 *a
 **Capacità magiche** (1/giorno, CL 10): *luci danzanti*, *oscurità*, *fuoco fatuo*.
 **Talenti** Scrivere Pergamene, Iniziativa Migliorata, Furtivo, Tiro Ravvicinato, Tiro Preciso (*Precise Shot*), Incantesimi Focalizzati (Invocazione).
 
+**Abilità** Decifrare Scritture +13, Artista della Fuga +12, Disattivare Congegni +11, Conoscenze (arcane) +14, Sapienza Magica +14, Concentrazione +8, Nascondersi +11, Muoversi Silenziosamente +11, Scassinare +11, Utilizzare Oggetti Magici +7, Acrobazia +9, Cercare +12, Osservare +9, Ascoltare +7, Raggirare +7 (113 gradi su 118: Ladro 3, Mago 5, Trickster Arcano 2; Int 19). La razza dà +2 ad Ascoltare, Cercare e Osservare. Requisiti del Trickster Arcano (SRD): Decifrare Scritture 7, Disattivare Congegni 7, Artista della Fuga 7, Conoscenze (arcane) 4 gradi.
+
 **Prestidigitazione a Distanza (Str, 1/giorno)**: usa **Rapidità di Mano**, Disattivare Congegni o Scassinare Serrature **a 9 m di distanza**, come azione standard. La prova subisce +5 alla CD e provoca un attacco di opportunità se il DM lo ritiene percepibile.
 
 **Incantesimi da Mago (CL 7; CD 10 + livello + 4)**

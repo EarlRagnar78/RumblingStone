@@ -1351,6 +1351,14 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [ ] i modelli e gli avanzamenti del blocco 2 sono giudicati · `python3 -m pytest -q scripts/tests/test_gs_modelli.py`
     - [ ] le classi PG+PNG del blocco 3 sono sommate secondo la fonte · `python3 -m pytest -q scripts/tests/test_gs_classi_miste.py`
 
+- [ ] **R-246** La riga della CA legge gli scudi PF1e, che il PRD scrive con la virgola
+  - Padre: D · Resp: thread di rilascio con `regolista` e `integratore-dm` · Dip: R-223 · Dal: 2026-12-11 · Fonte: ADR-0126; coordinatore 11/12 01:59 (difetto del lettore) · Milestone: v1.2.0
+  - Chiusura: `classe_armatura.tabelle('pf1e')` legge la tabella degli scudi PF1e (dict con `ca` e `des_max`) e i nomi nelle tre forme della scheda: «shield, heavy steel», «heavy steel shield», «scudo pesante di acciaio»; «light shield»/«scudo leggero» valgono +1, «heavy shield»/«scudo pesante» e «shield»/«scudo» da soli valgono +2 come nel 3.5. Il dubbio «armatura senza nome» scatta anche quando la CA riconosce solo lo scudo. Il monaco con scudo riconosciuto perde la velocità (`scudo_toglie`).
+  - Misura: `python3 -m pytest -q scripts/tests/test_classe_armatura.py scripts/tests/test_velocita_pf1e.py`; `verifica_scheda.py $PWD/10-stand-alone $PWD/Bestiario --json` contro main: 143 schede, 5 violazioni (3.5, `numero.danno.critico`) e 230 non verificabili prima e dopo, quindi 0 schede in più.
+  - Criteri:
+    - [x] gli scudi PF1e si leggono in ogni forma e il 3.5 non cambia · `python3 -m pytest -q scripts/tests/test_classe_armatura.py`
+  - Residui dichiarati (11/12): i valori degli scudi (buckler +1, leggeri +1, pesanti +2, torre +4 con Des max 2) non si sono potuti rileggere sul PRD, che nella cache non ha il Core Rulebook; «+4 shield» (l'incantesimo senza asterisco) è letto come scudo di base 2 e dà una violazione, come già nel 3.5; «scudo di fede» è letto come scudo di base 2 (deviazione, come nel 3.5); nel Giardino PF1e (`appendice_creature.md`, righe 88 e 123) la pipeline non raggiunge la riga della CA e il conto non gira.
+
 - [ ] **R-154** `--stato` allineato a `--ordine`, con i pronti già su main esclusi
   - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: R-127 · Dal: 2026-12-03 · Fonte: prova a freddo R-127 (coordinatore nuovo, lacune 2 e 3), coordinatore 3/12 12:58 · Budget: 20 · Milestone: continuo
   - Chiusura: `piano_ripresa.py --stato` elenca i «Prossimi pronti» nell'ordine di `--ordine` (campo `Ordine`, poi ondata e id), senza i nodi già `[~]`, e per i nodi con una PR entrata senza «Chiude: sì» (letta da `git log`) scrive una riga a parte che manda a `--rientro` per il Visto. `--ordine` marca la stessa cosa nella sequenza concordata: «pronto, ma ha già una PR su main: serve il Visto». Le lacune 4 (falsi allarmi di `--rientro`) e 6 (istantanea dei consumi) restano a R-143 e R-152.

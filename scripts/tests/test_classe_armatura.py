@@ -84,6 +84,33 @@ class TestGiudizio(unittest.TestCase):
         self.assertEqual(len(nv), 1)
 
 
+class TestScudiPF1e(unittest.TestCase):
+    """R-246: la tabella degli scudi PF1e ha nomi inglesi «shield, heavy steel» e la CA li legge in ogni forma."""
+
+    def _scudo(self, testo):
+        v = [x for x in CA.leggi(f"({testo})", "pf1e") if x.tipo == "scudo"]
+        return [(x.valore, x.atteso, x.des_max) for x in v]
+
+    def test_i_nomi_con_la_virgola_si_leggono_in_ogni_forma(self):
+        for nome in ("heavy steel shield", "shield, heavy steel", "scudo pesante di acciaio"):
+            self.assertEqual(self._scudo(f"+2 {nome}, +1 Des"), [(2, 2, None)], nome)
+
+    def test_lo_scudo_torre_porta_il_suo_tetto_alla_destrezza(self):
+        self.assertEqual(self._scudo("+4 tower shield"), [(4, 4, 2)])
+
+    def test_lo_scudo_generico_vale_il_pesante(self):
+        self.assertEqual(self._scudo("+2 shield"), [(2, 2, None)])
+
+    def test_leggero_e_pesante_senza_materiale_hanno_la_loro_base(self):
+        self.assertEqual(self._scudo("+3 light shield +1"), [(3, 2, None)])      # base 1 + 1: il +3 è sbagliato
+        self.assertEqual(self._scudo("+1 scudo pesante"), [(1, 2, None)])        # il pesante dà +2
+        self.assertEqual(self._scudo("+2 scudo leggero +1"), [(2, 2, None)])
+
+    def test_il_3_5_non_cambia(self):
+        v = [x for x in CA.leggi("(+2 heavy steel shield, +1 Des)", "dnd35") if x.tipo == "scudo"]
+        self.assertEqual([(x.valore, x.atteso) for x in v], [(2, 2)])
+
+
 class TestCancello(unittest.TestCase):
     """Quello che il controllo ha trovato è stato corretto: da qui in poi è un cancello."""
 

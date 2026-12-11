@@ -1606,3 +1606,12 @@ Nella variante non c'è nessuna ibrida: ogni elemento sta nel sistema della sua 
 **Decisione.** Jfs ha salvato a mano le pagine «Armi» e «Armi da Fuoco». `estrai_nomi_armi_pf1e.py` abbina ogni riga a un'arma inglese per firma numerica (costo, danno Piccola e Media, critico, gittata) e scrive in `sistemi/pf1e/dati/armi_nomi_it.toml` solo il nome italiano, l'arma inglese e la fonte, per le 80 coppie in cui la firma ha una sola riga italiana e una sola arma inglese. `dmcore.danno` aggiunge il nome italiano ai nomi dell'arma. Niente testo copiato, pagine fuori dal repo.
 
 **Conseguenze.** 118 armi restano senza nome italiano. L'abbinamento è un'ipotesi misurata e va riletto da chi ha il manuale italiano; nel repo nessuna scheda PF1e usa oggi questi nomi, quindi il guadagno misurato è 0 schede.
+
+### Addendum 2026-12-11: gli scudi PF1e nella riga della CA (nodo R-246)
+
+**Contesto.** La tabella degli scudi PF1e usa i nomi del PRD con la virgola («shield, heavy steel») e valori con `ca` e `des_max`; la riga della CA delle schede non li riconosceva e il conto avrebbe fallito sul tipo.
+
+**Decisione.** `classe_armatura.tabelle('pf1e')` legge i valori come numeri e aggiunge ogni nome in ordine di lettura e in italiano, più i generici: «shield», «scudo», «heavy shield», «scudo pesante» valgono +2; «light shield», «scudo leggero» +1. `verifica_scheda` dà il dubbio «armatura senza nome» anche quando la CA riconosce solo lo scudo. Il monaco con scudo riconosciuto perde la velocità.
+
+**Conseguenze.** Su tutto il repo il risultato non cambia (143 schede, 5 violazioni 3.5, 230 non verificabili): 0 schede in più, il guadagno è per le schede nuove. Restano dichiarati: valori degli scudi non riletti sul PRD (manca il Core Rulebook in cache), «+4 shield» senza asterisco letto come scudo, «scudo di fede» letto come scudo.
+

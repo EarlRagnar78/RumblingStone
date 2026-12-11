@@ -94,11 +94,11 @@ class TestVelocitaPF1e(unittest.TestCase):
         m = {"classe": "Monk 9", "dadi": "9d8+18"}
         self.assertEqual(giudica("18 m", **m), ([], []))
         # PRD, «Weapon and Armor Proficiency»: «wearing armor, using a shield…» perde la velocità (`scudo_toglie`).
-        # La tabella degli scudi PF1e ha solo i nomi inglesi del PRD, con la virgola («shield, heavy steel»), che la
-        # riga della CA non sa leggere: lo scudo nominato si dichiara un dubbio.
-        # uno scudo con un nome che la tabella PF1e non ha (solo l'inglese del PRD) è un dubbio, non una violazione
-        v, n = giudica("18 m", ca="+2 scudo pesante, +1 Des", **m)
-        self.assertEqual((v, len(n)), ([], 1))
+        # R-246: la riga della CA legge anche i nomi PF1e degli scudi («shield, heavy steel» con la virgola,
+        # «heavy steel shield», «scudo pesante di acciaio»): il monaco con lo scudo perde la velocità
+        self.assertEqual(giudica("18 m", ca="+2 scudo pesante di acciaio, +1 Des", **m), ([(30, 60)], []))
+        self.assertEqual(giudica("9 m", ca="+2 heavy steel shield, +1 Des", **m), ([], []))
+        self.assertEqual(giudica("9 m", ca="+2 shield, heavy steel, +1 Des", **m), ([], []))
         self.assertEqual(giudica("9 m", ca="+4 chain shirt, +1 Des", **m), ([], []))
 
     def test_il_barbaro(self):

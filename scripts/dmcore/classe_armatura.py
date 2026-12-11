@@ -80,7 +80,27 @@ class VoceCA:
 def tabelle(sistema: str = "dnd35") -> "tuple[dict, dict]":
     d = S.dati(sistema, "creature.costruzione")
     armature = {k.lower(): (v["ca"], v["des_max"]) for k, v in d["armature"].items()}
-    scudi = {k.lower(): (v, None) for k, v in d["scudi"].items()}
+    # 3.5: «scudo» = bonus di CA; PF1e (R-246): una tabella con `ca`, `prova`, `fallimento` e, per lo scudo torre, `des_max`
+    scudi = {k.lower(): ((v["ca"], v.get("des_max")) if isinstance(v, dict) else (v, None))
+             for k, v in d["scudi"].items()}
+    # R-246: il PF1e scrive i nomi come il PRD, «shield, heavy steel», con la virgola: la scheda dice «heavy steel
+    # shield» o «scudo pesante di acciaio», che il taglio sulle virgole non trova. Il nome si aggiunge in ordine
+    # di lettura e nella forma italiana della tabella (campo `it`). Il 3.5 non ha virgole né `it`: non cambia.
+    for t, voci in ((armature, d["armature"]), (scudi, d["scudi"])):
+        for k, v in voci.items():
+            k = k.lower()
+            if k not in t:
+                continue
+            if ", " in k:
+                testa, coda = k.split(", ", 1)
+                t.setdefault(f"{coda} {testa}", t[k])
+            if isinstance(v, dict) and v.get("it"):
+                t.setdefault(v["it"].lower(), t[k])
+    if "shield, heavy steel" in scudi:                         # «shield» e «scudo» da soli: come nel 3.5, il pesante
+        for nome in ("shield", "scudo", "heavy shield", "scudo pesante"):
+            scudi.setdefault(nome, scudi["shield, heavy steel"])
+        for nome in ("light shield", "scudo leggero"):         # leggero in legno e in acciaio: stesso +1
+            scudi.setdefault(nome, scudi["shield, light steel"])
     for alias, vero in _ALIAS.items():
         for t in (armature, scudi):
             if vero in t:

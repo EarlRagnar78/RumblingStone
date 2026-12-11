@@ -2101,7 +2101,7 @@ def _velocita_di_una_scheda(p: Path, testo: str, riga0: int, dal_nome: str) -> "
     if ha == atteso:
         return [], []
     testo = f"velocità {m.group(1)} {m.group(2)} ({ha} piedi), la regola dà {atteso} piedi ({', '.join(perche)})"
-    if not oggetti and ha == mv["ridotta"].get(str(atteso)) and (
+    if categoria is None and ha == mv["ridotta"].get(str(atteso)) and (
             not _CA_CON_LE_VOCI.search(s.testo) or _ARMATURA_SENZA_NOME.search(s.testo)):
         # la velocità è quella di chi porta un'armatura media o pesante, e la scheda non scompone la CA
         # o scrive «+11 armatura» senza dire quale (il nome sta nell'equipaggiamento, R-223)

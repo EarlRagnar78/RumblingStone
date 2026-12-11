@@ -19,6 +19,23 @@ def _testo(corpo: "str | None") -> str:
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", corpo or "")).strip()
 
 
+def _velocita_della_scheda(db: sqlite3.Connection, razza: str) -> "int | None":
+    """La velocità dal blocco «Base Speed» della scheda di razza (race builder), se i tratti non la scrivono.
+
+    «Slow» e «Normal» valgono quanto dicono le voci generiche «Slow Speed» e «Normal Speed» del builder
+    («The race has a base speed of N feet»); la scheda scrive solo la qualità."""
+    for (corpo,) in db.execute("SELECT body FROM sections WHERE name = ? AND body LIKE '%Base Speed%'", (razza,)):
+        m = re.search(r"Base Speed (Slow|Normal|Fast)\b", _testo(corpo))
+        if not m:
+            continue
+        for (g,) in db.execute("SELECT body FROM sections WHERE name = ? AND body LIKE '%The race has a base speed of%'",
+                               (m.group(1) + " Speed",)):
+            n = re.search(r"base speed of (\d+) feet", _testo(g))
+            if n:
+                return int(n.group(1))
+    return None
+
+
 def _linguaggi(testo: str) -> "list[str] | None":
     """Quelli automatici di «begin play speaking X, Y, and Z», o None se la frase non c'è o ha una scelta."""
     m = re.search(r"begin play speaking (?:only )?([^.]+)\.", testo)
@@ -54,6 +71,8 @@ def razze_arg(cartella: Path) -> "list[dict]":
                 if k == "Slow Speed" and any(kk == "Medium" for kk, _ in figli):
                     ferma = True
                 break
+        if vel is None:                    # R-252: senza velocità fra i tratti (svirfneblin), vale il «Base Speed» della scheda di razza
+            vel = _velocita_della_scheda(db, razza)
         lingue = next((_linguaggi(_testo(b)) for k, b in figli if k == "Languages"), None)
         if tipo is None:
             continue

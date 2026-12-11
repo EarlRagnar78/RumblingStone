@@ -4976,3 +4976,17 @@ repo scritto con altre parole.
 - **Verifica:** `test_difese_pf1e.py` verde; misura sul repo raggruppata per `verifica`: 0 voci `difese`.
 - **Esito del regolista a freddo:** non fatto: nessun dato cambia.
 - **Questioni aperte:** se una scheda PF1e nuova scrive un elementale, un tiefling o un aasimar, il lettore di difese va esteso a sottotipi e resistenze di razza.
+
+### MS-0420 · 2026-12-11 · R-252: lo svirfneblin ha la velocità, i linguaggi delle razze ARG restano fuori
+
+- **Data:** 2026-12-11
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-252
+- **Temi:** pf1e razze arg movimento linguaggi svirfneblin
+- **Origine:** thread «Completare le regole PF1e per la v1.2.0», elenco del coordinatore dell'11/12 01:59, settimo punto («razze ARG con dati mancanti»).
+- **Testo:** i «Racial Traits» dello svirfneblin non hanno una voce di velocità; la sua scheda di razza (race builder, book-arg.db) scrive «Base Speed Slow», e la voce generica «Slow Speed» dice «base speed of 20 feet». `razze_arg_pf1e.py` ora legge la qualità dalla scheda e il numero dalla voce generica: `movimento.toml` passa da 35 a 36 razze. Lo svirfneblin è Piccolo e gnomo, quindi l'armatura lo rallenta come al gnomo (20).
+- **Decisioni:** (1) velocità dal PRD, non inventata. (2) I linguaggi di 16 razze restano fuori: il PRD li dà, ma i nomi di scheda di Aquan, Auran, Ignan, Terran, Abyssal, Aboleth e delle lingue di razza non sono nel repo, e senza il nome una scheda scritta in italiano darebbe falsi rilievi; changeling, suli e tiefling hanno una scelta. (3) Nessuna scheda del repo nomina queste razze: 0 schede in più.
+- **Verifica:** `--check` dei tre estrattori a 0; test velocita, mdl, linguaggi e riferimento verdi (23).
+- **Esito del regolista a freddo:** non fatto: cambia una sola velocità, derivata da due voci del PRD, e nessuna scheda la usa.
+- **Questioni aperte:** per i linguaggi servono i nomi di scheda delle lingue (in italiano da Golarion o dal wiki), da fissare con Jfs se una scheda di quelle razze entra nel repo.

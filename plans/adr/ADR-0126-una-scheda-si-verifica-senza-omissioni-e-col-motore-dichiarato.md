@@ -1655,3 +1655,11 @@ Nella variante non c'è nessuna ibrida: ogni elemento sta nel sistema della sua 
 **Decisione.** La misura su tutto il repo non trova nessuna scheda con difese non verificabili: le uniche difese PF1e scritte sono quelle di Karkator, numeri del mostro letti senza rilievi. Non entra nessun dato nuovo; i residui restano scritti nel nodo e si aprono quando una scheda li chiede.
 
 **Conseguenze.** 0 schede in più, nessun codice in più. Il sottotipo elementale chiederebbe di far leggere a `_immunita_del_tipo` anche la parentesi del tipo; la resistenza all'energia di razza chiederebbe un lettore nuovo.
+
+### Addendum 2026-12-11: le razze ARG con dati mancanti (nodo R-252)
+
+**Contesto.** Dopo R-230 lo svirfneblin non aveva velocità e 16 razze dell'Advanced Race Guide non avevano linguaggi.
+
+**Decisione.** Lo svirfneblin prende 20 piedi dal «Base Speed» Slow della sua scheda di razza e dalla voce generica «Slow Speed» del PRD. I linguaggi restano fuori finché non c'è il nome di scheda delle lingue: il PRD non lo dà e un nome inventato darebbe falsi rilievi.
+
+**Conseguenze.** `movimento.toml` ha 36 razze; nessuna scheda del repo usa queste razze (0 schede in più). Le razze con lingua a scelta (changeling, suli, tiefling) restano non automatiche.

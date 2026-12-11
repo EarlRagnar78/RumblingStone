@@ -25,7 +25,7 @@ class TestMdlPf1e(unittest.TestCase):
         r = self.d["razze"]
         self.assertEqual(set(r), set(self.d["nomi"]))
         mv = S.dati("pf1e", "creature.costruzione")["movimento"]["razze"]
-        self.assertEqual(sorted(set(r) - set(mv)), ["svirfneblin"])
+        self.assertEqual(sorted(set(r) - set(mv)), [])  # R-252: lo svirfneblin ha 20 dalla scheda di razza
 
     def test_nomi(self):
         n = self.d["nomi"]

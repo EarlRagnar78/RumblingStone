@@ -4840,3 +4840,15 @@ repo scritto con altre parole.
 - **Decisioni:** (1) `mdl = 0` per tutte, scritto come scelta di lettura del PRD, non come regola. (2) Le razze con linguaggi a scelta o assenti nel file non hanno linguaggi nei dati (dubbio, non violazione). (3) Nomi delle razze: 3.5 dove esistono, inglese altrove, «non dal PRD».
 - **Verifica:** test in `test_mdl_pf1e.py`, `test_velocita_pf1e.py`, `test_linguaggi_pf1e.py`, `test_riferimento_plugin.py` verdi; `estrai_*_pf1e.py --check` verdi; 5 violazioni su tutto il repo, identiche a main. Il regolista a freddo ha trovato un errore vero: merfolk e oread (Medi, «Slow Speed») non rallentano in armatura (ARG, «Base Speed Quality»); corretto con test.
 - **Questioni aperte:** RI e RD razziali (R-231); svirfneblin senza velocità nel file; 13 razze con una lingua fissa senza nome nella mappa non hanno nemmeno il Comune nei dati (dubbio, non violazione); guadagno di schede giudicate da misurare dopo il merge.
+
+### MS-0410 · 2026-12-10 · R-218, lotto C: i dadi dei danni naturali si leggono dalla base, e la base si dichiara nella riga Source
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-218
+- **Temi:** danni-naturali creatura-base non-verificabili
+- **Origine:** ordine del coordinatore del 10/12 sera, dopo il «continua e finisci» di Jfs.
+- **Testo:** la base si legge solo dalla riga `**Source**` dell'intestazione, non dal campo `fonte:` del blocco. Zarim passa a «SRD Mind Flayer + Psion 4»; il Collezionista a «SRD Rakshasa (7 DV) + Stregone 11» col `tipo:` di sole classi. Per i miconidi i dadi vengono da realmshelps.net (riga «Damage» del blocco) confermati da dndtools.one; solo nomi e numeri entrano nel repo.
+- **Misura:** su tutto il Bestiario 0 violazioni, non verificabili 136 (main 138).
+- **Non fatto:** myconid-guard dichiara 1d8 di schianto, la regola dà 1d6: un valore sopra la regola si risolve con una build, non con un'eccezione (Jfs 10/12), quindi i dati della guardia non sono stati aggiunti. Myconid worker ed elite guard restano non verificabili (armatura naturale della base assente nei dati, taglia della base diversa). Abishai azzurro 404 su realmshelps. Non esiste una tabella generale dei dadi per taglia.

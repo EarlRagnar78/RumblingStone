@@ -1,13 +1,13 @@
 # IL COLLEZIONISTA
 
-
+**Source**: SRD 3.5 *Rakshasa* (7 DV) + Stregone 11, rifatto a mano (Boost log in fondo)
 
 
 
 
 ```statblocco
 gs: 18
-tipo: Medium outsider (native, evil, lawful), rakshasa / Stregone 11 (18 DV), LM
+tipo: Medium outsider (native, evil, lawful), Stregone 11, LM
 taglia: Media
 spazio: 1,5 m
 portata: 1,5 m

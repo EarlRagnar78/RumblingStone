@@ -30,7 +30,7 @@ voci:
 fonte: illithid [Private source — Monster Manual] 8 DV + Psion 4 (SRD 3.5, psionici), dalla scheda d'arco del Torneo di Dauth; rifatto a mano, vedi Boost log
 ```
 
-**Source**: illithid [Private source — Monster Manual] + Psion 4 (SRD 3.5, regole psioniche) → Torneo di Dauth, statistiche dei villain iconici, §3 «Zarim il Collezionista di Cervelli»
+**Source**: SRD *Mind Flayer* (illithid) + Psion 4 (SRD 3.5, regole psioniche) → Torneo di Dauth, statistiche dei villain iconici, §3 «Zarim il Collezionista di Cervelli»
 **Status**: accepted — numeri riallineati alla scheda d'arco e ai conti 3.5 (Boost log in fondo)
 
 Medium aberration, illithid 8 DV / Psion 4, Legale Malvagio.

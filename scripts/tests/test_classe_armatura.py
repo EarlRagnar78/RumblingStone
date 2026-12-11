@@ -111,6 +111,38 @@ class TestScudiPF1e(unittest.TestCase):
         self.assertEqual([(x.valore, x.atteso) for x in v], [(2, 2)])
 
 
+_PRD = Path.home() / ".cache/rumblingstone/srd/PSRD-Data-76ea47846041/book-cr.db"
+
+
+@unittest.skipUnless(_PRD.exists(), "il PRD PF1e non è nella cache")
+class TestScudiContoIlPRD(unittest.TestCase):
+    """R-248: i valori degli scudi PF1e riletti sulla tabella «Armor and Shields» del Core Rulebook (book-cr.db)."""
+
+    def test_ca_prova_e_fallimento_di_ogni_scudo(self):
+        import re
+        import sqlite3
+        from dmcore import sistemi as S
+        corpo = sqlite3.connect(_PRD).execute(
+            "select body from sections where name = 'Table: Armor and Shields'").fetchone()[0]
+        righe = re.findall(r"<tr[^>]*>(.*?)</tr>", corpo, re.S)
+        prd = {}
+        for r in righe:
+            c = [re.sub(r"<[^>]+>|&nbsp;", "", x).replace("&ndash;", "-").replace("&mdash;", "").strip()
+                 for x in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", r, re.S)]
+            if c and (c[0].lower().startswith("shield, ") or c[0].lower() == "buckler"):
+                prd[c[0].lower()] = c
+        tab = S.dati("pf1e", "creature.costruzione")["scudi"]
+        self.assertEqual(len(prd), 6)
+        for nome, v in tab.items():
+            riga = prd[nome]
+            # la nota 3 dello scudo torre resta attaccata al «+4» nella cella
+            self.assertEqual(f"+{v['ca']}", re.sub(r"\d$", "", riga[2]) if nome == "shield, tower" else riga[2], nome)
+            self.assertEqual(f"+{v['des_max']}" if "des_max" in v else "", riga[3], nome)
+            self.assertEqual(str(v["prova"]), riga[4], nome)
+            self.assertEqual(f"{v['fallimento']}%", riga[5], nome)
+
+
+
 class TestCancello(unittest.TestCase):
     """Quello che il controllo ha trovato è stato corretto: da qui in poi è un cancello."""
 

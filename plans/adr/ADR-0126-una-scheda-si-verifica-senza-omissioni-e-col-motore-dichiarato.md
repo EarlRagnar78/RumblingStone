@@ -1623,3 +1623,11 @@ Nella variante non c'è nessuna ibrida: ogni elemento sta nel sistema della sua 
 **Decisione.** La riga «Speed» del PRD dice che hanno solo volo (48), solo nuoto (21) o entrambi (1): non camminano. `vel` resta assente e la scheda resta non verificabile; non si scrive `vel = 0`, perché il PRD non lo dice e le schede dei volanti scrivono il volo senza velocità a terra. Un test fissa il conto.
 
 **Conseguenze.** Nessun dato cambia e nessuna scheda del repo usa queste creature come base: 0 schede in più. Un giudizio sul volo e sul nuoto delle schede richiederebbe un nodo a parte.
+
+### Addendum 2026-12-11: carico e peso, e gli scudi PF1e sul Core Rulebook (nodo R-248)
+
+**Contesto.** «Carico e peso» era un residuo dichiarato. Insieme, i valori degli scudi PF1e di R-246 restavano non riletti, perché il Core Rulebook sembrava assente dalla cache.
+
+**Decisione.** Il Core Rulebook è in cache come `book-cr.db`. Un test riscontra sulla sua tabella «Armor and Shields» i sei scudi del plugin (CA, Des massima, penalità, fallimento arcano): coincidono. Il carico non entra nei dati, perché nessuna scheda lo dichiara e il motore non lo calcola per nessun sistema.
+
+**Conseguenze.** 0 schede in più. Il calcolo del carico (tabella per Forza, ×4 ogni +10, quadrupedi, effetti su velocità e Des massima) resta da fare quando una scheda o il motore lo chiederà; le tabelle sono nel PRD alle sezioni «Carrying Capacity» ed «Encumbrance Effects».

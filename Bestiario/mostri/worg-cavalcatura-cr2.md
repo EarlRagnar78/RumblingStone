@@ -1,10 +1,10 @@
-# Worg (cavalcatura avanzata, 6 HD) [TRANSCRIBED — PCGen, L1 2026-07-08]
-**Faction**: red-hand | **Role**: mount | **Environment**: any | **CR**: 2 | **Source**: PCGen export `Bestiario/pregen-pcgen/png_La_mano_rossa_del_destino/Worg.htm` | **Status**: transcribed-pcgen
+# Worg (cavalcatura, avanzamento a 6 DV) [TRANSCRIBED — PCGen, L1 2026-07-08]
+**Faction**: red-hand | **Role**: mount | **Environment**: any | **CR**: 2 | **Source**: SRD *Worg* (avanzamento a 6 DV), PCGen export `Bestiario/pregen-pcgen/png_La_mano_rossa_del_destino/Worg.htm` | **Status**: transcribed-pcgen
 
 
 ```statblocco
 gs: 2
-tipo: Medium magical beast, NE, 6 HD (avanzato dal worg MM 4 HD)
+tipo: Medium magical beast, NE, 6 HD (avanzamento a 6 DV dal worg MM 4 HD)
 taglia: Media
 spazio: 1,5 m
 portata: 1,5 m

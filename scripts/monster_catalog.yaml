@@ -1624,8 +1624,8 @@ monsters:
     role: generalist
     environment: any
     source_file: "Bestiario/pregen-pcgen/png_La_mano_rossa_del_destino/Worg.htm"
-  - id: worg-cavalcatura-avanzata-6-hd-515e5f
-    name: "Worg (cavalcatura avanzata, 6 HD)"
+  - id: worg-cavalcatura-avanzamento-a-6-dv-515e5f
+    name: "Worg (cavalcatura, avanzamento a 6 DV)"
     cr: 2.0
     faction: red-hand
     role: mount

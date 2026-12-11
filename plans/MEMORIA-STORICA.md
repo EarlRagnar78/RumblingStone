@@ -5082,3 +5082,15 @@ repo scritto con altre parole.
 - **Trovato nel repo:** `scripts/riscontro_libro.py` · `sistemi/dnd35/dati/libro_rhod.toml` · `Bestiario/mostri/monaco-pugno-del-destino-cr7.md` · `09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2-LHESPER-ENCOUNTER-RAZORFIEND-NIDO.md`
 - **Solo qui:** il numero MS è provvisorio fino al via. Il libro resta in /mnt.
 
+
+### MS-0426 · 2026-12-11 · R-245, blocco 2: l'archetipo Avanzato vale +1, tre schede avanzate si chiudono
+
+- **Data:** 2026-12-11
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-245
+- **Temi:** modelli avanzamenti grado-di-sfida non-verificabili
+- **Origine:** ordine del coordinatore dell'11/12 (R-245, blocco 2), regola di Jfs del 10/12 (build legale, mai eccezioni).
+- **Testo:** il PF1e «Avanzato» (monster-advancement.md: +1 al grado di sfida) è ora un modello di `[gs.modelli_gs]`: Ur-Vrax (orco avanzato, Chierico 9) vale 9+1 e il suo 10 torna; Vreek (Ladro 7 / Assassino 2) torna a 10 sul solo grado di sfida. «Volto Fantasma» (nome di Vreek) e «Assassini Spettrali» erano letti come fantasma e spettrale: ora la regola li esclude per nome. Il worg avanzato non era un archetipo ma un avanzamento per dadi vita: scritto «avanzamento a 6 DV» in fonte e titolo, la tabella dell'SRD dà 2 (worg 4 DV, GS 2, bestia magica +1 ogni 3 DV) e chiude.
+- **Misura:** su tutto il Bestiario 0 violazioni, non verificabili 124 → 121 voci (67 → 65 schede). Su Vreek resta l'equipaggiamento (26.704 mo contro 12.000 della Tabella 4-23 al livello 9): toglierlo dal «non verificabile» lo farebbe una violazione, serve una card di Jfs come per Zin'thara.
+- **Non fatto:** flind (base non SRD: serve il blocco MM II con fonte), loxo (base dndtools 5 DV GS 2, la scheda scrive 3 DV razziali + Guerriero 3: serve una build legale con card), ogre skullcrusher (8 DV contro 4), myconid sovereign (14 contro 6), ghost lion (fantasma PF1e su leone), ogre con innesto, Azarr-Kul, gnoll in sella: il conto non esiste nelle fonti trovate, restano dichiarati.

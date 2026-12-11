@@ -1362,7 +1362,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Misura: `verifica_scheda.py Bestiario --json` contro main: i non verificabili `numero.gs` scendono dal 37 di oggi (11/12); 0 violazioni prima e dopo; per ogni blocco il numero nuovo è scritto nella PR.
   - Criteri:
     - [ ] i dati delle razze e delle creature base del blocco 1 esistono e un test li legge · `python3 -m pytest -q scripts/tests/test_gs_razze.py`
-    - [ ] i modelli e gli avanzamenti del blocco 2 sono giudicati · `python3 -m pytest -q scripts/tests/test_gs_modelli.py`
+    - [x] i modelli e gli avanzamenti del blocco 2 sono giudicati · `python3 -m pytest -q scripts/tests/test_gs_modelli.py`
     - [ ] le classi PG+PNG del blocco 3 sono sommate secondo la fonte · `python3 -m pytest -q scripts/tests/test_gs_classi_miste.py`
 
 - [ ] **R-246** La riga della CA legge gli scudi PF1e, che il PRD scrive con la virgola

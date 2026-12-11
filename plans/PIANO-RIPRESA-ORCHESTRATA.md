@@ -332,8 +332,8 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
     - [x] le prove del `--check` passano · `python3 -m pytest -q scripts/tests/test_misura_plugin_regole.py`
     - [x] il criterio `misura-plugin-100` di v1.2.0 è un comando · `grep -A6 '"misura-plugin-100"' plans/milestone.json | grep -q '"tipo": "comando"'`
 
-- [ ] **R-179** Nomi ufficiali degli incantesimi: le tre scelte di Jfs del 29/11 su ARC-08, Salvatore e Abbathor
-  - Padre: D · Canale: testing · Resp: `regolista` con `custode-canone` e `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: card di Jfs del 29/11 (ARC-08 «Sì, ovunque in ARC-08»; Salvatore «Sì, con lo stesso livello»; Abbathor «Invisibilità e visione falsa»), seguito della PR #543 e di MS-0255; ADR-0126 · Budget: 10 · Milestone: v1.2.0
+- [x] **R-179** Nomi ufficiali degli incantesimi: le tre scelte di Jfs del 29/11 su ARC-08, Salvatore e Abbathor
+  - Padre: D · Canale: testing · Resp: `regolista` con `custode-canone` e `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: card di Jfs del 29/11 (ARC-08 «Sì, ovunque in ARC-08»; Salvatore «Sì, con lo stesso livello»; Abbathor «Invisibilità e visione falsa»), seguito della PR #543 e di MS-0255; ADR-0126 · Budget: 10 · Milestone: v1.2.0 · Visto: #681 · b2ba9ab0 · 2026-12-11 · claude
   - Chiusura: in ARC-08 *Potere della Giustizia* diventa *giusto potere* e *Urlo Superiore* diventa *grido superiore* in guida, schede, handout e libretto; Salvatore ha *ninna nanna* e *frastornare* al livello 0, *suono dirompente* al 2°, *chiaroudienza/chiaroveggenza* al 3°; Abbathor ha *invisibilità* (2°, D), *anti-individuazione* (3°, D), *confusione* (4°, D) e *visione falsa* (5°, D), dominio Inganno (card di Jfs del 5/12 per il 3° e il 4°). Con fonte SRD (ADR-0118) si correggono anche la carta di Harbek con *giusto potere*, il tiro salvezza di *grido superiore*, il Collezionista e il glossario §6. Restano fuori, dichiarati: i file di MS-0255.
   - Misura: `python3 scripts/verifica_scheda.py Bestiario 0*/ --json`, `incantesimo.nome` e `incantesimo.lista` prima e dopo nella PR.
   - Criteri:

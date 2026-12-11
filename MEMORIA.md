@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-231, RI, RD e immunità dei tipi PF1e | R-231: il plugin `pf1e` ha la RI di drow e svirfneblin, il Diamond Soul del monaco, la RD del barbaro dal 7° e le immunità dei tipi (con il sanguinamento di co… |
 | 2026-12-10 | Bestiario/villain/ (Zarim, Il Collezion… | R-218, lotto C, dadi dei danni naturali: la base nella riga `**Source**` (Zarim… | ✅ 138 → 136 non verificabili; i dadi per creatura non hanno tabella generale, il lotto copre solo le due schede |
 | 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-230, le razze dell'Advanced Race Guide PF1e | R-230: il plugin `pf1e` riconosce le 29 razze dell'Advanced Race Guide con tipo, `mdl = 0` (il PRD non ha modificatore di livello), velocità e, dove il testo l… |
 | 2026-12-10 | Bestiario/png/ (Avarthel, Morlin) | R-218, incantesimi non SRD: i nove nomi che il verificatore non trovava (card d… | ✅ 2 schede, 9 voci; restano due nomi di talenti (Iniziato della Natura, Anima Forte) che, scritti in inglese, aprirebbero quattro requisiti non letti |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-10 | Bestiario/mostri/razorfiend-green-cr9.m… | R-228: i razorfiend verde, blu, rosso e blackspawn alfa ripartono dal blocco de… | ✅ 0 violazioni; 3 voci di CA e velocità chiuse |
 | 2026-12-10 | scripts/riscontro_libro.py, sistemi/dnd… | R-228, ADR-0182: danno dei colpi e GS si chiudono dalla ricetta (dado del libro… | ✅ 206 → 203 non verificabili; 16 schede nel registro; 2 scarti veri da decidere (razorfiend-green-cr9, rethmar-militia-cr05) |
 | 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-242, scenari di Rethmar: `state.yaml` e `state.md` alle cifre ricalcolate di… | Scelta di Jfs su card del 10/12. Dossier del DM rigenerato con `dm.py dossier`. ✅ |
-| 2026-12-10 | PIANO-RIPRESA-ORCHESTRATA | R-126: Visto di R-126 (PR #685, 79091bad) a mano; Jfs ha scelto il 9/12 su card… | Nessun codice toccato: `stato_compito.py calcola R-126 --esegui` dà 100% (3/3) su main 3855eff7; il job `visto` non l'aveva scritto perché la #685 aveva il nod… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 410 voci, l'ultima MS-0410 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 411 voci, l'ultima MS-0411 del 2026-12-10 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

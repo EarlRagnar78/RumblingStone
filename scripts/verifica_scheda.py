@@ -2235,7 +2235,8 @@ def _immunita_del_tipo(s, dati: dict, righe: "list[tuple[int, str]]", base: dict
     if re.search(rf"tratti\s+(?:(?:de[il]|dei|degli|da|del tipo)\s+)?(?:{nome})|\b{tipo} traits\b", testo, re.I):
         return [], []
     attese = list(dati["tipi"][tipo])
-    senza_mente = tipo in ("construct", "ooze", "vermin")
+    # chi è «mindless» perde l'immunità se ha Intelligenza; il PRD PF1e dà al costrutto l'immunità senza condizione
+    senza_mente = tipo in dati.get("senza_mente", ("construct", "ooze", "vermin"))
     if senza_mente and re.search(r"\bInt\.?\s+\d", testo):
         attese = [x for x in attese if x != "influenza mentale"]
     di_immunita = " ".join(r for _, r in righe if re.search(r"immun", r, re.I))

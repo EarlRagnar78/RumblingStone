@@ -4852,3 +4852,16 @@ repo scritto con altre parole.
 - **Testo:** la base si legge solo dalla riga `**Source**` dell'intestazione, non dal campo `fonte:` del blocco. Zarim passa a «SRD Mind Flayer + Psion 4»; il Collezionista a «SRD Rakshasa (7 DV) + Stregone 11» col `tipo:` di sole classi. Per i miconidi i dadi vengono da realmshelps.net (riga «Damage» del blocco) confermati da dndtools.one; solo nomi e numeri entrano nel repo.
 - **Misura:** su tutto il Bestiario 0 violazioni, non verificabili 136 (main 138).
 - **Non fatto:** myconid-guard dichiara 1d8 di schianto, la regola dà 1d6: un valore sopra la regola si risolve con una build, non con un'eccezione (Jfs 10/12), quindi i dati della guardia non sono stati aggiunti. Myconid worker ed elite guard restano non verificabili (armatura naturale della base assente nei dati, taglia della base diversa). Abishai azzurro 404 su realmshelps. Non esiste una tabella generale dei dadi per taglia.
+
+### MS-0411 · 2026-12-10 · R-231: RI, RD e immunità dei tipi delle schede PF1e si giudicano, dal PRD
+
+- **Data:** 2026-12-10
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-231
+- **Temi:** pf1e difese RI RD immunità verifica_scheda
+- **Origine:** thread «Completare le regole PF1e per la v1.2.0», ultimo dei residui di R-177 aperti come nodi nuovi.
+- **Testo:** il plugin `pf1e` non aveva `difese`. Ora `difese.toml` viene dal PRD (`estrai_difese_pf1e.py`, con `--check`): RI di drow e svirfneblin, Diamond Soul, RD del barbaro, immunità dei tipi. `verifica_scheda.difese` è la stessa del 3.5.
+- **Decisioni:** (1) il PF1e aggiunge il sanguinamento alle immunità di costrutti e non morti. (2) La RD del barbaro è uguale a quella del 3.5 (1/— dal 7°). (3) Restano fuori la RI dei mostri, il tipo elementale e le resistenze a energia di razza.
+- **Verifica:** test in `test_difese_pf1e.py`, `test_difese.py`, `test_riferimento_plugin.py` verdi; `estrai_difese_pf1e.py --check` verde; 5 violazioni su tutto il repo, identiche a main. Il regolista a freddo ha trovato che nel PRD il costrutto è immune alla mente senza la clausola «mindless» (solo melme e parassiti): `senza_mente` ora è un dato del plugin, con il 3.5 invariato.
+- **Questioni aperte:** guadagno misurato 0 schede PF1e; immunità alla Tempra, ai danni fisici alle caratteristiche e a sguardi e illusioni dei tipi non espresse (dichiarate nell'intestazione di `difese.toml`); RI dei mostri e resistenze a energia di razza.

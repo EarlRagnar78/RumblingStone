@@ -414,6 +414,14 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
     - [x] le razze dell'ARG hanno tipo, velocità e linguaggi dal PRD e il 3.5 non cambia · `python3 -m pytest -q scripts/tests/test_mdl_pf1e.py`
   - Residui dichiarati (10/12): la velocità dello svirfneblin e i linguaggi di 16 razze (a scelta o non scritti nel file) non entrano; la resistenza agli incantesimi e la riduzione del danno razziali sono di R-231; il tiefling e le altre razze con tratti a scelta non si giudicano nei tratti.
 
+- [ ] **R-231** `verifica_scheda` giudica RI, RD e immunità dei tipi delle schede PF1e
+  - Padre: D · Resp: thread di rilascio con `regolista` e `integratore-dm` · Dip: R-230 · Dal: 2026-12-10 · Fonte: ADR-0126; PRD PF1e (book-arg: «Spell Resistance» di drow e svirfneblin; book-cr: «Diamond Soul», «Damage Reduction» del barbaro; book-b1: «Traits» dei tipi) · Milestone: v1.2.0
+  - Chiusura: il plugin `pf1e` ha `difese.toml` scritto da un estrattore con `--check`, e `verifica_scheda` giudica come nel 3.5 la RI di razza (drow 6, svirfneblin 11, più i livelli di classe), il monaco (livello + 10 dal 13°), la RD del barbaro (1/— dal 7°, +1 ogni tre livelli) e le immunità del tipo (con il sanguinamento in più per costrutti e non morti).
+  - Misura: `python3 -m pytest -q scripts/tests/test_difese_pf1e.py scripts/tests/test_difese.py`; `estrai_difese_pf1e.py --check`; su tutto il repo le stesse 5 violazioni di main.
+  - Criteri:
+    - [x] RI, RD e immunità PF1e si giudicano col PRD e il 3.5 non cambia · `python3 -m pytest -q scripts/tests/test_difese_pf1e.py`
+  - Residui dichiarati (10/12): la RI dei mostri (azer, rakshasa e simili) e le immunità del tipo elementale non entrano, perché il PRD le dà scheda per scheda; le resistenze a energia di razza (aasimar, tiefling…) e la RI condizionata di aasimar e nano non si giudicano; nel repo nessuna scheda PF1e ha oggi un caso di questi, quindi il guadagno misurato è 0 schede.
+
 - [ ] **R-178** Regole complete, lotto 12: MCP, documentazione e chiusura del programma
   - Padre: D · Resp: thread di rilascio con `integratore-dm` e `autore-documenti` · Dip: R-175, R-177 · Dal: 2026-12-05 · Fonte: ADR-0126 · Milestone: v1.2.0
   - Chiusura: gli strumenti MCP espongono `motore` e la verifica completa; le guide dicono lo stato vero; l'ADR-0126 passa a «attuata» con l'elenco dei residui promessi (prezzi, mostri dei manuali, dadi degli attacchi naturali, razza e ira, derivati e copie in prosa) chiusi o dichiarati.

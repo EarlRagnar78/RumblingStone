@@ -1589,4 +1589,12 @@ Nella variante non c'è nessuna ibrida: ogni elemento sta nel sistema della sua 
 
 **Decisione.** Le razze giocabili dell'Advanced Race Guide sono per un personaggio di 1° livello senza dadi vita razziali, quindi `mdl = 0`. `estrai_mdl_pf1e.py` scrive `sistemi/pf1e/dati/mdl.toml` (tipo dal PRD; nomi con cui una scheda scrive la razza: quelli del 3.5 dove esistono, il nome inglese altrove, dichiarati «non dal PRD»), e gli estrattori di movimento e linguaggi leggono le stesse 29 razze da `razze_arg_pf1e.py`. Il duergar, il merfolk e l'oread (Media con «Slow Speed») non rallentano in armatura. Le razze con linguaggi a scelta o senza linguaggi nel file non entrano in `linguaggi.toml`.
 
-**Conseguenze.** 35 razze con velocità (le sette del Core più 28 dell'ARG), 20 con linguaggi (le sette del Core più 13 dell'ARG), 29 ARG riconosciute. Su tutto il repo le violazioni restano le 5 di main (3.5, abbazia). Residui: RI e RD razziali (R-231).
+**Conseguenze.** 35 razze con velocità (le sette del Core più 28 dell'ARG), 20 con linguaggi (le sette del Core più 13 dell'ARG), 29 ARG riconosciute. Su tutto il repo le violazioni restano le 5 di main (3.5, abbazia). Residui: RI e RD (R-231, addendum seguente).
+
+### Addendum 2026-12-10: RI, RD e immunità dei tipi delle schede PF1e si giudicano (nodo R-231)
+
+**Contesto.** Il plugin `pf1e` non aveva la voce `difese`: `difese()` usciva senza dire nulla per ogni scheda PF1e.
+
+**Decisione.** `sistemi/pf1e/dati/difese.toml` è scritto dal PRD da `estrai_difese_pf1e.py`: la RI di drow (6 + livelli) e svirfneblin (11 + livelli) dall'Advanced Race Guide, «Diamond Soul» del monaco (livello + 10 dal 13°), la RD del barbaro (1/— dal 7°, poi +1 al 10°, 13°, 16°, 19°) e le immunità dei tipi dal Bestiary. La RD del barbaro è uguale a quella del 3.5; a differenza del 3.5 i costrutti e i non morti sono immuni anche al sanguinamento. `verifica_scheda` non cambia: usa la stessa funzione e legge i dati del plugin. `senza_mente` (i tipi che perdono l'immunità alla mente con l'Intelligenza) è un dato del plugin: nel PF1e melme e parassiti, non i costrutti. Non entrano la RI dei singoli mostri, le immunità che una parola non esprime (Tempra, danni fisici alle caratteristiche, sguardi), il tipo elementale, le resistenze a energia di razza.
+
+**Conseguenze.** Su tutto il repo restano le 5 violazioni di main (3.5): nessuna scheda PF1e oggi ha una di queste difese, quindi il guadagno misurato è 0 schede. Il controllo vale per le schede nuove.

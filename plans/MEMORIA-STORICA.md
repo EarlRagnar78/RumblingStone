@@ -4879,3 +4879,15 @@ repo scritto con altre parole.
 - **Verifica:** test in `test_armi_nomi_it_pf1e.py`, `test_danno_pf1e.py`, `test_danno.py`, `test_riferimento_plugin.py` verdi; `estrai_nomi_armi_pf1e.py --check` verde; nessuna scheda PF1e del repo usa i nomi (0 schede in più).
 - **Esito del regolista a freddo:** 80 firme su 80 confermate sul HTML e `--check` verde, nessun conflitto con le armi del Core; il riscontro sul PRD italiano Wyrd (solo APG) non trova errori di abbinamento. Divergenze di fonte dichiarate: Falcata ha critico 19-20/x3 in Golarion e nel PRD inglese, 19-20/×2 nel PRD italiano; «Mazzapicchio» è il nome di Golarion, il PRD italiano scrive «Mazzapizzico»; «Scissor» è l'inglese lasciato dal wiki; «Rasoio da Guerra» per sea-knife ha confidenza bassa; «Pistola» e «Fucile» sono parole comuni (il parser guarda le righe delle armi, il rischio di un aggancio in prosa è dichiarato).
 - **Questioni aperte:** 118 armi senza nome italiano; l'abbinamento per firma va riletto contro un manuale italiano; talenti e incantesimi («Nome Originale» del wiki) non entrano.
+
+### MS-0413 · 2026-12-11 · R-244, stivali: +10 piedi alla velocità base, e Ushgar con la cotta di mithral
+
+- **Data:** 2026-12-11
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-244
+- **Temi:** velocita stivali mithral non-verificabili
+- **Origine:** ordine del coordinatore del 10/12 sera, dopo il «continua e finisci» di Jfs.
+- **Testo:** SRD 3.5 (d20srd.org, Wondrous Items): gli stivali della falcata e del balzo alzano la velocità base di 10 piedi, bonus di potenziamento; l'armatura riduce poi la velocità nuova (tabella 40 → 30, 50 → 35). Il verificatore ora lo somma, con due test. Emissario (hobgoblin 30 + 10, armatura completa → 30 piedi) torna. Ushgar scriveva 15 m (50 piedi) con una cotta di maglia +2 che è armatura media: la regola dà 35 piedi. Per non abbassare la scheda si è rifatta la build: la cotta è di mithral (SRD: una categoria più leggera, quindi leggera, Des massima +4), 4.000 gp in più, CA 21 e ogni altro numero uguali.
+- **Misura:** su tutto il Bestiario 0 violazioni, non verificabili 134 (main 136).
+- **Non fatto:** i requisiti dei prestigi (6 speciali: assassino, blackguard, deep diviner, hammer of moradin; 4 gradi: schede senza riga delle abilità) restano non verificabili e a Jfs: R-220 li dichiara non numerici. Ordine di somma stivali e riduzione: l'SRD dice «base land speed», quindi prima la somma; il caso di Emissario dà lo stesso 30 piedi in entrambi gli ordini.

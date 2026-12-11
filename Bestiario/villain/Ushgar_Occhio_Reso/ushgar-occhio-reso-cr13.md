@@ -9,7 +9,7 @@ taglia: Media
 spazio: 1,5 m
 portata: 1,5 m
 ca: 21
-ca-dettaglio: (+7 cotta di maglia +2, +2 Des, +1 anello, +1 armatura naturale), contatto 13, colto alla sprovvista 19
+ca-dettaglio: (+7 cotta di maglia di mithral +2, +2 Des, +1 anello, +1 armatura naturale), contatto 13, colto alla sprovvista 19
 pf: 140
 pf-dado: 13d12+55
 ts: Temp +14, Rifl +8, Vol +8
@@ -23,7 +23,7 @@ attacchi:
 
 **Iniziativa** +6 · **Sensi** scurovisione 18 m; Osservare e Cercare −2 (Occhio Reso)
 
-**Difesa** CA 21 (+7 cotta di maglia +2, +2 Des, +1 anello, +1 armatura naturale), contatto 13, colto alla sprovvista 19 · **pf 140** (DV 13d12) · **TS** Temp +14, Rifl +8, Vol +8 (mantello di resistenza +2 incluso) · **RD 3/—**; schivare prodigioso migliorato, intuizione delle trappole +4 · **Debolezza** sensibilità alla luce
+**Difesa** CA 21 (+7 cotta di maglia di mithral +2, +2 Des, +1 anello, +1 armatura naturale), contatto 13, colto alla sprovvista 19 · **pf 140** (DV 13d12) · **TS** Temp +14, Rifl +8, Vol +8 (mantello di resistenza +2 incluso) · **RD 3/—**; schivare prodigioso migliorato, intuizione delle trappole +4 · **Debolezza** sensibilità alla luce
 
 **Attacco** Vel 15 m (movimento veloce, stivali degli scatti e dei salti) · **Mischia** ascia bipenne +1 **+20/+15/+10** (1d12+10/×3) · **Attacchi speciali** ira furente 4/giorno
 
@@ -33,7 +33,7 @@ attacchi:
 - *Misura* (Monte Carlo, `plans/esperimenti/tattiche-2026-11-15/profili_villain.py`, scontro `ushgar-carica`, 20.000 prove, da solo e in ira, PG coi numeri della carta del 05/11, STIMA, senza i critici ×3): da solo Ushgar muore sempre, in 1,8 round, e uccide un PG nel 5% degli scontri. La tattica scritta è la migliore delle tre provate, se l'incantatore che punta è Hella, che sta a terra: contro Artemis, che vola, perde metà dei round (2%); l'Attacco Poderoso solo contro CA 22 o meno rende di meno (1%). Conferma il Benchmark: va in campo con il chierico e il bruto, o come secondo tempo.
 - *Morale*: se scende sotto ~40 pf beve, se scende di nuovo **non fugge**: Gruumsh non contempla la ritirata, e questo è un dato tattico, non di colore.
 
-**Statistiche** For 22, Des 14, Cos 18, Int 6, Sag 10, Car 6 · **BAB/Lotta** +13/+19 · **Talenti** Attacco Poderoso, Robustezza, Volontà di Ferro, Iniziativa Migliorata, **Combattere alla Cieca** · **Qualità speciali** movimento veloce · **Equipaggiamento** ascia bipenne +1, cotta di maglia +2, anello di protezione +1, amuleto dell'armatura naturale +1, mantello di resistenza +2, stivali degli scatti e dei salti, 2 pozioni di *cura ferite critiche*
+**Statistiche** For 22, Des 14, Cos 18, Int 6, Sag 10, Car 6 · **BAB/Lotta** +13/+19 · **Talenti** Attacco Poderoso, Robustezza, Volontà di Ferro, Iniziativa Migliorata, **Combattere alla Cieca** · **Qualità speciali** movimento veloce · **Equipaggiamento** ascia bipenne +1, cotta di maglia di mithral +2, anello di protezione +1, amuleto dell'armatura naturale +1, mantello di resistenza +2, stivali degli scatti e dei salti, 2 pozioni di *cura ferite critiche*
 
 **Capacità speciali**
 - **Ira furente (4/giorno, 10 round)**: For 28, Cos 24 → **hp 179**, ascia **+23/+18/+13 (1d12+14)**, **CA 19**, Temp +17, Vol +11.
@@ -54,8 +54,9 @@ Notes: comanda una parte dei **1.800 ausiliari orcheschi** della Mano Rossa (`ca
 
 Boost log: creato a GS 13 come personaggio classato (SRD *Orc* + Barbaro 13, classe da PG ⇒ GS = livello). Nessun template applicato. Benchmark PF T1-1 GS 13 dichiarato sopra: sopra su attacco/danno, sotto su CA/pf — mitigazione per composizione dell'incontro, non per ritocco dei numeri.
 
-> **Conti rifatti sul SRD**: la scheda scriveva «giaco di maglia +2» ma contava +7 all'armatura, che è la **cotta di maglia** +2 (armatura media, Des massima +2: il movimento veloce vale ancora). Si tiene la CA 21 e cambia il nome dell'armatura. Gli stivali degli scatti e dei salti danno +3 m alla velocità: 15 m, 30 m in carica. Il Barbaro 13 ha **RD 3/—** (2/— è del 10°), e l'ira furente dura 3 + mod Cos in ira (24 → +7) = **10 round**, non 11. `pf-dado` con la Cos e Robustezza: 13d12 + 52 + 3.
+> **Conti rifatti sul SRD**: la scheda scriveva «giaco di maglia +2» ma contava +7 all'armatura, che è la **cotta di maglia** +2 (di mithral: armatura leggera, Des massima +4: il movimento veloce vale ancora). Si tiene la CA 21 e cambia il nome dell'armatura. Gli stivali degli scatti e dei salti danno +3 m alla velocità: 15 m, 30 m in carica. Il Barbaro 13 ha **RD 3/—** (2/— è del 10°), e l'ira furente dura 3 + mod Cos in ira (24 → +7) = **10 round**, non 11. `pf-dado` con la Cos e Robustezza: 13d12 + 52 + 3.
 
+Boost log: la cotta di maglia è di mithral (SRD: una categoria più leggera, quindi leggera, Des massima +4): senza, gli stivali e il movimento veloce davano 50 piedi e la media li riduceva a 35, mentre la scheda ne scrive 50 (15 m); costo in più 4.000 gp di mithral per un'armatura media (SRD, Special Materials) nel conto dell'equipaggiamento — GS 13 → 13.
 Boost log: correzione dei conti sul SRD — GS 13 → 13 — RD 3/— al 13°, velocità 15 m con gli stivali che la scheda già portava, ira di 10 round; la CA 21 resta, con la cotta di maglia al posto del giaco.
 
 <!-- storico -->

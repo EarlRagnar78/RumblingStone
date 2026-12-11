@@ -24,6 +24,20 @@ class TestPiuRigheDellaCA(unittest.TestCase):
         self.assertIn("armatura diversa", n[0])
 
 
+class TestStivaliDelBalzo(unittest.TestCase):
+    """SRD 3.5, Boots of Striding and Springing: +10 piedi alla velocità base; l'armatura riduce la nuova."""
+
+    def test_con_la_corazza_completa_si_arriva_a_30_piedi(self):
+        coda = "\nEquipaggiamento: stivali della falcata e del balzo\n"
+        self.assertEqual(giudica("9 m", ca="+8 full plate, +1 Des", coda=coda), ([], []))
+        self.assertEqual(giudica("12 m", ca="+8 full plate, +1 Des", coda=coda)[0], [("numero.velocita", 30, 40)])
+
+    def test_senza_armatura_sale_di_dieci(self):
+        coda = "\nEquipaggiamento: boots of striding and springing\n"
+        self.assertEqual(giudica("12 m", coda=coda), ([], []))
+        self.assertEqual(giudica("9 m", coda=coda)[0], [("numero.velocita", 40, 30)])
+
+
 class TestAllineamento(unittest.TestCase):
     def test_in_coda_e_fra_due_virgole(self):
         self.assertEqual(VT.sigla_allineamento("Medium humanoid, NE"), "NE")

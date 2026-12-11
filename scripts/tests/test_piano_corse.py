@@ -183,6 +183,22 @@ class Readme(unittest.TestCase):
             # API muta: il riallineo procede come prima di R-243.
             self.assertEqual(m.main(["--coda-readme", "--da-file", str(Path(d, "manca.json"))]), 0)
 
+    def test_quiete_conta_i_minuti_dall_ultimo_commit(self):
+        adesso = m.istante("2026-12-11T22:00:00Z")
+        self.assertEqual(m.quiete_readme("2026-12-11T21:40:00Z", adesso), 20.0)
+        self.assertEqual(m.quiete_readme("2026-12-11T21:59:30Z", adesso), 0.5)
+
+    def test_cli_quiete_esce_3_con_main_in_movimento_e_0_con_main_fermo(self):
+        with tempfile.TemporaryDirectory() as d:
+            mosso, fermo = Path(d, "mosso.json"), Path(d, "fermo.json")
+            mosso.write_text(json.dumps({"ultimo": "2026-12-11T21:45:00Z", "adesso": "2026-12-11T22:00:00Z"}), encoding="utf-8")
+            fermo.write_text(json.dumps({"ultimo": "2026-12-11T21:40:00Z", "adesso": "2026-12-11T22:00:00Z"}), encoding="utf-8")
+            self.assertEqual(m.main(["--quiete-readme", "--da-file", str(mosso)]), 3)
+            self.assertEqual(m.main(["--quiete-readme", "--da-file", str(fermo)]), 0)
+            self.assertEqual(m.main(["--quiete-readme", "--minuti", "10", "--da-file", str(mosso)]), 0)
+            # API muta: il riallineo procede, il tetto lo dà già il cron.
+            self.assertEqual(m.main(["--quiete-readme", "--da-file", str(Path(d, "manca.json"))]), 0)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-243, il riallineo del README va a finestre di tre ore con `main` fermo | A 24 ore 0 PR colpite ma 15 riallinei su 50 merge, uno più dei 14 del 10/12: il criterio non passa. Il job parte dal cron ogni tre ore e salta se l'ultimo comm… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-258, i modelli dell'SRD applicati nel .pcg si sommano alla razza | Il hell hound mezzo-immondo si verifica: non verificabili 106 → 104 voci, violazioni 0 prima e dopo. Il modello senza aumenti fissi o fuori dai dati resta non… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-257, il job dei Visti calcola lo Stato con le dipendenze e non lo inventa | La PR #854 era uscita con «0% (0/1 criteri; falliti)»: il job `visto` non installava pytest. Ora le installa e il blocco Stato lo stampa `dichiara`; senza calc… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-256, il ruolo di Azarr Kul dichiarato nella scheda (regressione della #853: v… | Il ruolo del catalogo era indovinato dalle parole chiave dei primi 500 caratteri e la riga `ca-dettaglio` lo aveva spostato. Ora `**Role**: villain` è scritto… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-254, il carico PF1e | R-254: `carico.toml` (capacità per Forza e taglia, effetti del carico, sollevare e trascinare, dal Core Rulebook) e `dmcore/carico.py` con limiti, categoria, e… |
 | 2026-12-11 | Bestiario/ (5 schede: Zin'thara, assass… | R-244, gradi dei prestigi: ogni scheda scrive la riga delle abilità con gradi l… | ✅ 117 non verificabili (121 prima), 0 violazioni, nessun `prestigio.gradi`; [MS-0429](plans/MEMORIA-STORICA.md) |
 | 2026-12-11 | scripts/piano_ripresa.py · scripts/clau… | R-139, seguito: l'hook `--hook-prompt` non partiva nei thread già avviati perch… | 🟡 provato con `claude -p --include-hook-events` non autenticato (configurazione vecchia: un hook; rigenerata: anche `--hook-prompt`); 206 test passati, 15 nuov… |
-| 2026-12-11 | 10-stand-alone/L'abbazia Della Rotta Si… | Le 5 violazioni di critico del 3.5: pugnale, scimitarra, lancia e balestra a ma… | Cinque righe di attacco (e le righe «Attacco» gemelle, 10 in tutto nei .md, 5 nei .html) tacevano il critico: ora 19-20 per pugnale e balestra a mano, 18-20 pe… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 438 voci, l'ultima MS-0438 del 2026-12-11 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 439 voci, l'ultima MS-0439 del 2026-12-11 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

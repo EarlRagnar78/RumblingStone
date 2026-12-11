@@ -5,8 +5,9 @@ name: Piano
 #    quel nodo (regole 8 e 10); il blocco del README non si controlla più qui;
 #  - al merge su main: se il corpo dice «Chiude: sì» apre una PR che mette [x] e
 #    il Visto sul nodo, una alla volta e dopo i nodi da cui dipende (R-142);
-#  - al merge su main, il job «readme» riallinea il blocco del README con una sola
-#    PR a ramo fisso (R-142), ma non con una PR del piano in auto-merge (R-243);
+#  - ogni tre ore (cron «23 */3»), il job «readme» riallinea il blocco del README con
+#    una sola PR a ramo fisso (R-142), solo con la coda vuota e main fermo da 20 minuti
+#    (R-243); il cron del README non fa partire «turno», «lunedi» e «promozioni»;
 #  - il lunedì: riconciliazione con git, nodi oltre soglia e misura del
 #    mese, nel riepilogo del job e in un commento della issue «Stato del piano»;
 #  - ogni giorno, la promozione dei canali (ADR-0099): chi è pronto a
@@ -34,6 +35,9 @@ on:
     - cron: "43 6 * * *"
     - cron: "11 8 * * *"
     - cron: "29 10 * * *"
+    # R-243: il riallineo del README, a finestre e non a ogni merge. La stringa è
+    # confrontata con github.event.schedule nei job «readme» e «turno»: cambiarla in tre posti.
+    - cron: "23 */3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -263,7 +267,9 @@ jobs:
     # R-142: il blocco piano:inizio/fine cambia a ogni Visto e a ogni promozione. Lo scrive
     # un solo job, su main, con una sola PR a ramo fisso (come il gestore degli ADR
     # prenotati prende il numero): niente conflitti fra PR parallele.
-    if: github.event_name == 'push' && vars.PIANO_OFF != '1'
+    # R-243 (correzione dell'11/12): non più a ogni push su main, che con 50 merge al giorno
+    # dava 15 riallinei uniti, ma ogni tre ore e solo con main fermo; a mano, sempre.
+    if: (github.event.schedule == '23 */3 * * *' || github.event_name == 'workflow_dispatch') && vars.PIANO_OFF != '1'
     runs-on: ubuntu-24.04
     environment: piano
     concurrency:
@@ -291,13 +297,21 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.app.outputs.token || github.token }}
         run: |
+          # R-243: con main in movimento (ultimo commit da meno di 20 minuti) il riallineo
+          # aspetta la corsa seguente; un lancio a mano non aspetta.
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
+            rc=0
+            python3 scripts/piano_corse.py --quiete-readme --minuti 20 > "$RUNNER_TEMP/quiete-readme.txt" || rc=$?
+            cat "$RUNNER_TEMP/quiete-readme.txt" | tee -a "$GITHUB_STEP_SUMMARY"
+            [ "$rc" = "3" ] && exit 0
+          fi
           python3 scripts/piano_ripresa.py --aggiorna-readme
           if git diff --quiet; then
             echo "Il blocco del README è già allineato." | tee -a "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          # R-243: con una PR in auto-merge il riallineo aspetta (uscita 3, non errore): il merge
-          # di quella PR fa ripartire questo job, che scrive il blocco di tutte in una volta.
+          # R-243: con una PR in auto-merge il riallineo aspetta (uscita 3, non errore): la corsa
+          # seguente del cron scrive il blocco di tutte in una volta.
           rc=0
           python3 scripts/piano_corse.py --coda-readme > "$RUNNER_TEMP/coda-readme.txt" || rc=$?
           cat "$RUNNER_TEMP/coda-readme.txt" | tee -a "$GITHUB_STEP_SUMMARY"
@@ -335,7 +349,8 @@ jobs:
     name: Turno delle corse programmate
     # R-157: con un lancio a mano entrambi i job passano; con il cron passa solo
     # quello che oggi non ha ancora una corsa riuscita su main (e «lunedi» solo di lunedì).
-    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && vars.PIANO_OFF != '1'
+    # R-243: il cron del README («23 */3») non conta come tentativo del turno.
+    if: (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule != '23 */3 * * *')) && vars.PIANO_OFF != '1'
     runs-on: ubuntu-24.04
     permissions:
       contents: read

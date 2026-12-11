@@ -42,6 +42,13 @@ attivo e non erano ancora unite. Ogni colpo dice se la PR era in coda già
 all'apertura del riallineo (lo ferma `--coda-readme`) o ci è entrata dopo (lo
 ferma il workflow `piano-readme-cede.yml`, che toglie l'auto-merge al
 riallineo aperto).
+
+`--quiete-readme` (R-243, correzione dell'11/12) è il secondo cancello del
+riallineo: esce 3 se l'ultimo commit su main ha meno di `--minuti` minuti
+(predefinito 20), 0 se la coda di merge è ferma da almeno tanto o se l'API non
+risponde. Il job `readme` non gira più a ogni merge ma da cron, ogni tre ore, e
+parte solo con la coda vuota e main fermo: con 50 merge al giorno la sola
+cessione dava ancora 15 riallinei uniti in 24 ore.
 """
 
 from __future__ import annotations
@@ -192,6 +199,11 @@ def in_coda(eventi: list[dict], t: dt.datetime) -> bool:
     return attiva
 
 
+def quiete_readme(ultimo: str, adesso: dt.datetime) -> float:
+    """Minuti passati dall'ultimo commit su main (`ultimo`, ISO 8601) ad `adesso`."""
+    return round((adesso - istante(ultimo)).total_seconds() / 60, 1)
+
+
 def misura_readme(dati: dict) -> dict:
     """Riallinei, minuti dall'apertura al merge e colpi sulle PR in coda."""
     riallinei = [r for r in dati.get("riallinei", []) if r.get("unita")]
@@ -262,6 +274,9 @@ def main(argv: list[str] | None = None) -> int:
                         help="Esce 3 se una PR aperta e non in bozza ha l'auto-merge attivo: il riallineo del README aspetta (R-243).")
     azione.add_argument("--misura-readme", action="store_true",
                         help="Riallinei del README nelle ultime --ore ore e PR in coda che hanno colpito (R-243).")
+    azione.add_argument("--quiete-readme", action="store_true",
+                        help="Esce 3 se l'ultimo commit su main ha meno di --minuti minuti: il riallineo del README aspetta una coda ferma (R-243).")
+    ap.add_argument("--minuti", type=int, default=20, help="Soglia di --quiete-readme in minuti (predefinito 20).")
     ap.add_argument("--ore", type=int, default=24, help="Finestra di --misura-readme in ore (predefinito 24).")
     ap.add_argument("--giorni", type=int, default=7, help="Finestra della misura in giorni (predefinito 7).")
     ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", "gsamuele78/RumblingStone"))
@@ -273,7 +288,7 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     if a.giorni < 1:
         ap.error("--giorni vuole almeno 1")
-    if a.coda_readme or a.misura_readme:
+    if a.coda_readme or a.misura_readme or a.quiete_readme:
         return main_readme(a)
     oggi = dt.date.fromisoformat(a.oggi) if a.oggi else dt.datetime.now(dt.timezone.utc).date()
     run_corrente = int(os.environ["GITHUB_RUN_ID"]) if os.environ.get("GITHUB_RUN_ID", "").isdigit() else None
@@ -318,21 +333,35 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def main_readme(a: argparse.Namespace) -> int:
-    """`--coda-readme` e `--misura-readme` (R-243)."""
+    """`--coda-readme`, `--quiete-readme` e `--misura-readme` (R-243)."""
     try:
         if a.da_file:
             with open(a.da_file, encoding="utf-8") as f:
                 dati = json.load(f)
+        elif a.quiete_readme:
+            commit = json.loads(subprocess.run(["gh", "api", f"repos/{a.repo}/commits/main"], capture_output=True,
+                                               text=True, timeout=60, check=True).stdout)
+            dati = {"ultimo": commit["commit"]["committer"]["date"]}
         elif a.coda_readme:
             dati = gh_lista(f"repos/{a.repo}/pulls?state=open&per_page=100")
         else:
             dati = scarica_readme(a.repo, dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=a.ore))
-    except (OSError, RuntimeError, ValueError, KeyError, subprocess.TimeoutExpired) as e:
-        if a.coda_readme:
+    except (OSError, RuntimeError, ValueError, KeyError, subprocess.TimeoutExpired,
+            subprocess.CalledProcessError) as e:
+        if a.coda_readme or a.quiete_readme:
             print(f"API muta ({e}): il riallineo procede, come prima di R-243.")
             return 0
         print(f"misura non disponibile: {e}", file=sys.stderr)
         return 3
+    if a.quiete_readme:
+        adesso = istante(dati["adesso"]) if dati.get("adesso") else dt.datetime.now(dt.timezone.utc)
+        passati = quiete_readme(dati["ultimo"], adesso)
+        if passati < a.minuti:
+            print(f"Il riallineo del README aspetta: l'ultimo commit su main ha {passati} minuti, "
+                  f"meno di {a.minuti}. Riprova alla corsa seguente.")
+            return 3
+        print(f"Main è fermo da {passati} minuti (soglia {a.minuti}): il riallineo del README procede.")
+        return 0
     if a.coda_readme:
         coda = coda_readme(dati)
         if coda:

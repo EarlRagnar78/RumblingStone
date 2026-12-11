@@ -5258,3 +5258,17 @@ repo scritto con altre parole.
 - **Misura:** `verifica_scheda.py Bestiario --json`: non verificabili 106 → 104 voci, schede invariate (il hell hound ha altre righe), violazioni 0 prima e dopo. `test_modelli_pcg.py`: 2 passati, con la prova a contrario (For 18 → violazione).
 - **Questioni aperte:** le altre cinque della B non scendono con i soli dati SRD. Ghost lion: «ghost» e «fantasma» nel titolo e nel tipo sono lo stesso modello, ma la base «leone crudele» non è dichiarata e il GS 8 supererebbe quello della regola (leone crudele + fantasma): probabile violazione, da portare su card. Gnoll in sella e ogre micelio («graft» fatto in casa): non SRD. Azarr Kul «augmented»: modello non nei dati. Draxoksus: half-fiend su hobgoblin, serve la base dichiarata nella riga Fonte.
 
+
+### MS-0439 · 2026-12-11 · R-243: a 24 ore i riallinei sono 15, il job va a finestre di tre ore
+
+- **Data:** 2026-12-11
+- **PR:** —
+- **ADR:** ADR-0183
+- **Nodo:** R-243
+- **Temi:** piano readme workflow coda auto-merge misura
+- **Origine:** misura a 24 ore chiesta dal coordinatore l'11/12 21:42; 21:46 «il criterio non si cambia», proposta di correzione; 21:47 via alla bozza con la condizione sulla CI delle altre PR.
+- **Testo:** `--misura-readme --ore 24` su main 84920a830: 0 PR colpite, 15 riallinei uniti (611 minuti, mediana 18,1) contro 50 altri merge. Il criterio «meno dei 14 del 10/12» non passa; nel giorno solare del 10/12 erano 15 su 45, sulla base di 30 ore 20 su 50. Il job partiva a ogni push su `main` e a coda vuota apriva un riallineo dopo quasi ogni merge. Ora parte dal cron `23 */3 * * *` (e a mano) e con il cron esce se l'ultimo commit su `main` ha meno di 20 minuti (`piano_corse.py --quiete-readme`, esce 3). Il cron del README non avvia `turno`, `lunedi` e `promozioni`.
+- **Decisioni:** il criterio non si legge a rapporto per farlo passare; si cambia il meccanismo e si rimisura. La condizione del coordinatore (un README indietro non deve far diventare rossa la CI) è verificata prima del merge, senza adattare controlli.
+- **Misura:** `test_piano_corse.py`: 19 passati (due nuovi sulla quiete). Su main con il blocco indietro: `piano_ripresa.py --check-readme` esce 1 ma non è in nessun workflow; `piano_ripresa.py --check`, `documentazione_allineata.py --debito --check`, `misura_documentazione.py --check` escono 0.
+- **Questioni aperte:** il terzo criterio (nessun diff a coda vuota) non è stato valutabile: la coda non si è fermata. Il workflow non è eseguito qui; la prova è la prima corsa del cron dopo il merge.
+

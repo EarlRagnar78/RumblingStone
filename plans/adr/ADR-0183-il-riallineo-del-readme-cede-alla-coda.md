@@ -43,3 +43,18 @@ Quello che si paga:
 - l'interruttore `PIANO_OFF` è letto nell'`if` del job, come negli altri job di `piano.yml`: vale se la variabile è del repository, non se sta solo nell'environment `piano`.
 
 I criteri a 24 ore (0 PR colpite, meno dei 14 riallinei del 10/12, nessun diff a coda vuota) si leggono dopo il merge con `--misura-readme --ore 24`.
+
+## Correzione dell'11/12: il riallineo va a finestre
+
+La misura a 24 ore dal merge (`--misura-readme --ore 24` su main all'11/12 sera) dà 0 PR colpite, ma 15 riallinei uniti su 50 altri merge, uno più dei 14 del 10/12; nel giorno solare del 10/12 erano 15 su 45. Il criterio non passa e non si cambia: il job partiva a ogni push su `main` e, con la coda vuota, apriva un riallineo dopo quasi ogni merge.
+
+Il job «readme» ora parte dal cron `23 */3 * * *` e a mano, non più dal push. Con il cron, prima di tutto, `piano_corse.py --quiete-readme --minuti 20` legge la data dell'ultimo commit su `main`: se ha meno di 20 minuti il job esce senza aprire niente. La cessione alla coda (`--coda-readme`) e il workflow `piano-readme-cede.yml` restano come sopra; la PR ceduta torna in coda alla corsa seguente del cron.
+
+Quello che si paga:
+- il blocco del README resta indietro fino a tre ore, più il tempo della coda;
+- al più otto riallinei al giorno, di solito meno, perché una finestra con `main` in movimento salta;
+- con l'API muta la quiete vale 0 minuti e il job prosegue, come prima.
+
+Verificato prima del merge, su main con il blocco indietro: `piano_ripresa.py --check-readme` esce 1, ma nessun workflow lo chiama; `piano_ripresa.py --check` (il job «Registro, README e nodo»), `documentazione_allineata.py --debito --check` e `misura_documentazione.py --check` escono 0. Un README indietro non fa diventare rossa la CI delle altre PR.
+
+Si rimisura a 24 ore dall'ingresso della correzione, con gli stessi criteri.

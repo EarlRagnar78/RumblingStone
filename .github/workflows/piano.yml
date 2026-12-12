@@ -8,6 +8,11 @@ name: Piano
 #  - ogni tre ore (cron «23 */3»), il job «readme» riallinea il blocco del README con
 #    una sola PR a ramo fisso (R-142), solo con la coda vuota e main fermo da 20 minuti
 #    (R-243); il cron del README non fa partire «turno», «lunedi» e «promozioni»;
+#  - R-259: GitHub fa partire queste corse schedule con 12-17 ore di ritardo (misura del
+#    7-12/12), così il riallineo lo lancia anche il giro dei 20 minuti, quando
+#    `piano_corse.py --serve-readme` dice di sì, con un dispatch che fa girare solo «readme»:
+#    workflow_dispatch con `job=readme` oppure repository_dispatch `piano-readme`. Il cron
+#    resta come rete di sicurezza;
 #  - il lunedì: riconciliazione con git, nodi oltre soglia e misura del
 #    mese, nel riepilogo del job e in un commento della issue «Stato del piano»;
 #  - ogni giorno, la promozione dei canali (ADR-0099): chi è pronto a
@@ -39,6 +44,15 @@ on:
     # confrontata con github.event.schedule nei job «readme» e «turno»: cambiarla in tre posti.
     - cron: "23 */3 * * *"
   workflow_dispatch:
+    inputs:
+      job:
+        description: "tutti: readme e turno; readme: solo il blocco del README (R-259)"
+        type: choice
+        options: [tutti, readme]
+        default: tutti
+  # R-259: il giro dei 20 minuti lancia il solo riallineo anche da qui (event_type piano-readme).
+  repository_dispatch:
+    types: [piano-readme]
 
 permissions:
   contents: read
@@ -269,7 +283,8 @@ jobs:
     # prenotati prende il numero): niente conflitti fra PR parallele.
     # R-243 (correzione dell'11/12): non più a ogni push su main, che con 50 merge al giorno
     # dava 15 riallinei uniti, ma ogni tre ore e solo con main fermo; a mano, sempre.
-    if: (github.event.schedule == '23 */3 * * *' || github.event_name == 'workflow_dispatch') && vars.PIANO_OFF != '1'
+    # R-259: anche dal giro, con repository_dispatch «piano-readme», che passa dalla quiete.
+    if: (github.event.schedule == '23 */3 * * *' || github.event_name == 'workflow_dispatch' || (github.event_name == 'repository_dispatch' && github.event.action == 'piano-readme')) && vars.PIANO_OFF != '1'
     runs-on: ubuntu-24.04
     environment: piano
     concurrency:
@@ -350,7 +365,8 @@ jobs:
     # R-157: con un lancio a mano entrambi i job passano; con il cron passa solo
     # quello che oggi non ha ancora una corsa riuscita su main (e «lunedi» solo di lunedì).
     # R-243: il cron del README («23 */3») non conta come tentativo del turno.
-    if: (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule != '23 */3 * * *')) && vars.PIANO_OFF != '1'
+    # R-259: nemmeno il dispatch con job=readme, né repository_dispatch (che qui non entra).
+    if: ((github.event_name == 'workflow_dispatch' && inputs.job != 'readme') || (github.event_name == 'schedule' && github.event.schedule != '23 */3 * * *')) && vars.PIANO_OFF != '1'
     runs-on: ubuntu-24.04
     permissions:
       contents: read

@@ -49,6 +49,15 @@ riallineo: esce 3 se l'ultimo commit su main ha meno di `--minuti` minuti
 risponde. Il job `readme` non gira più a ogni merge ma da cron, ogni tre ore, e
 parte solo con la coda vuota e main fermo: con 50 merge al giorno la sola
 cessione dava ancora 15 riallinei uniti in 24 ore.
+
+`--serve-readme` (R-259) dice al giro dei 20 minuti se lanciare il job
+`readme` con un dispatch: esce 0 se il blocco del README su main non è
+allineato, se l'ultimo riallineo (unito, o aperto e aggiornato) ha almeno
+`--intervallo` ore (predefinito 3) e se main è fermo da almeno `--minuti`
+minuti; 3 altrimenti, e 3 anche se l'API non risponde, perché resta il cron.
+Serve perché GitHub fa partire le corse schedule di `piano.yml` con 12-17 ore
+di ritardo (misura del 7-12/12): il cron da solo non dà più la finestra di tre
+ore.
 """
 
 from __future__ import annotations
@@ -59,6 +68,7 @@ import json
 import os
 import subprocess
 import sys
+from pathlib import Path
 from collections import Counter
 
 NOMI_JOB = {
@@ -204,6 +214,29 @@ def quiete_readme(ultimo: str, adesso: dt.datetime) -> float:
     return round((adesso - istante(ultimo)).total_seconds() / 60, 1)
 
 
+def ultimo_riallineo(prs: list[dict]) -> str | None:
+    """L'istante dell'ultimo riallineo: `merged_at` delle PR `piano/readme` unite, `updated_at` di quelle aperte."""
+    tempi = [p["merged_at"] if p.get("merged_at") else p["updated_at"]
+             for p in prs if p.get("merged_at") or p.get("state") == "open"]
+    return max(tempi, key=istante) if tempi else None
+
+
+def serve_readme(ultimo: str, riallineo: str | None, allineato: bool, adesso: dt.datetime,
+                 ore: float = 3, minuti: float = 20) -> tuple[bool, str]:
+    """Il giro deve lanciare il job `readme`? Blocco storto, `ore` dall'ultimo riallineo, main fermo da `minuti`."""
+    if allineato:
+        return False, "il blocco del README su main è già allineato"
+    if riallineo:
+        passate = round((adesso - istante(riallineo)).total_seconds() / 3600, 2)
+        if passate < ore:
+            return False, f"l'ultimo riallineo ha {passate} ore, meno di {ore}"
+    fermo = quiete_readme(ultimo, adesso)
+    if fermo < minuti:
+        return False, f"l'ultimo commit su main ha {fermo} minuti, meno di {minuti}"
+    da = f"ultimo riallineo {riallineo}" if riallineo else "nessun riallineo precedente"
+    return True, f"blocco storto, {da}, main fermo da {fermo} minuti"
+
+
 def misura_readme(dati: dict) -> dict:
     """Riallinei, minuti dall'apertura al merge e colpi sulle PR in coda."""
     riallinei = [r for r in dati.get("riallinei", []) if r.get("unita")]
@@ -276,7 +309,10 @@ def main(argv: list[str] | None = None) -> int:
                         help="Riallinei del README nelle ultime --ore ore e PR in coda che hanno colpito (R-243).")
     azione.add_argument("--quiete-readme", action="store_true",
                         help="Esce 3 se l'ultimo commit su main ha meno di --minuti minuti: il riallineo del README aspetta una coda ferma (R-243).")
-    ap.add_argument("--minuti", type=int, default=20, help="Soglia di --quiete-readme in minuti (predefinito 20).")
+    azione.add_argument("--serve-readme", action="store_true",
+                        help="Esce 0 se il giro deve lanciare il job readme: blocco storto, --intervallo ore dall'ultimo riallineo, main fermo da --minuti (R-259).")
+    ap.add_argument("--minuti", type=int, default=20, help="Soglia di --quiete-readme e --serve-readme in minuti (predefinito 20).")
+    ap.add_argument("--intervallo", type=float, default=3, help="Ore minime fra due riallinei per --serve-readme (predefinito 3).")
     ap.add_argument("--ore", type=int, default=24, help="Finestra di --misura-readme in ore (predefinito 24).")
     ap.add_argument("--giorni", type=int, default=7, help="Finestra della misura in giorni (predefinito 7).")
     ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", "gsamuele78/RumblingStone"))
@@ -288,6 +324,8 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     if a.giorni < 1:
         ap.error("--giorni vuole almeno 1")
+    if a.serve_readme:
+        return main_serve_readme(a)
     if a.coda_readme or a.misura_readme or a.quiete_readme:
         return main_readme(a)
     oggi = dt.date.fromisoformat(a.oggi) if a.oggi else dt.datetime.now(dt.timezone.utc).date()
@@ -373,6 +411,33 @@ def main_readme(a: argparse.Namespace) -> int:
     m = misura_readme(dati)
     print(json.dumps(m, ensure_ascii=False, indent=1) if a.json else misura_readme_md(m, a.ore), end="" if not a.json else "\n")
     return 0
+
+
+def main_serve_readme(a: argparse.Namespace) -> int:
+    """`--serve-readme` (R-259): esce 0 se il giro deve lanciare il job `readme`, 3 se no o se l'API è muta."""
+    try:
+        if a.da_file:
+            with open(a.da_file, encoding="utf-8") as f:
+                dati = json.load(f)
+        else:
+            commit = json.loads(subprocess.run(["gh", "api", f"repos/{a.repo}/commits/main"], capture_output=True,
+                                               text=True, timeout=60, check=True).stdout)
+            proprietario = a.repo.split("/")[0]
+            prs = gh_lista(f"repos/{a.repo}/pulls?state=all&head={proprietario}:{RAMO_README}&per_page=100")
+            radice = Path(__file__).resolve().parents[1]
+            controllo = subprocess.run([sys.executable, "scripts/piano_ripresa.py", "--check-readme"],
+                                       cwd=radice, capture_output=True, text=True, timeout=120)
+            dati = {"ultimo": commit["commit"]["committer"]["date"], "riallineo": ultimo_riallineo(prs),
+                    "allineato": controllo.returncode == 0}
+        adesso = istante(dati["adesso"]) if dati.get("adesso") else dt.datetime.now(dt.timezone.utc)
+        vai, motivo = serve_readme(dati["ultimo"], dati.get("riallineo"), bool(dati["allineato"]), adesso,
+                                   a.intervallo, a.minuti)
+    except (OSError, RuntimeError, ValueError, KeyError, subprocess.TimeoutExpired,
+            subprocess.CalledProcessError) as e:
+        print(f"API muta ({e}): il giro non lancia, resta il cron.")
+        return 3
+    print(("Il giro lancia il riallineo: " if vai else "Il giro non lancia il riallineo: ") + motivo + ".")
+    return 0 if vai else 3
 
 
 if __name__ == "__main__":

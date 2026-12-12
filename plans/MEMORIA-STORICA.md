@@ -5272,3 +5272,16 @@ repo scritto con altre parole.
 - **Misura:** `test_piano_corse.py`: 19 passati (due nuovi sulla quiete). Su main con il blocco indietro: `piano_ripresa.py --check-readme` esce 1 ma non è in nessun workflow; `piano_ripresa.py --check`, `documentazione_allineata.py --debito --check`, `misura_documentazione.py --check` escono 0.
 - **Questioni aperte:** il terzo criterio (nessun diff a coda vuota) non è stato valutabile: la coda non si è fermata. Il workflow non è eseguito qui; la prova è la prima corsa del cron dopo il merge.
 
+
+### MS-0440 · 2026-12-12 · R-259: i cron arrivano con 12-17 ore di ritardo, il riallineo lo lancia il giro
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0183
+- **Nodo:** R-259
+- **Temi:** piano readme workflow cron ritardo dispatch giro
+- **Origine:** il coordinatore il 12/12 00:51 chiede perché la finestra delle 00:23 non è partita; 01:35 lettura di `github.event.schedule` della corsa delle 01:28; 01:36 scelta del dispatch dal giro, nodo a parte, testa e test prima del via.
+- **Testo:** le corse schedule di `piano.yml` su `main` partono da 12 a 17 ore dopo l'orario: il 7/12 le finestre delle 05:17-10:29 alle 17:09-23:58; l'11/12 01:31 e 03:45 quelle delle 08:11 e 10:29 del 10/12; il 12/12 01:28 (corsa 48913072784) quella delle 08:11 dell'11/12. Quella corsa ha `event.schedule` diverso da `23 */3 * * *`: «readme» saltato a ragione, l'if è giusto. `piano_corse.py --serve-readme` (blocco storto, 3 ore dall'ultimo riallineo, `main` fermo da 20 minuti) dice al giro quando mandare `repository_dispatch` `piano-readme`; `workflow_dispatch` ha l'input `job` (tutti, readme) e con `readme` non fa partire «turno».
+- **Decisioni:** dispatch dal giro e non un servizio esterno (coordinatore 01:36). `repository_dispatch` per il giro, perché è la via che il giro usa già; `workflow_dispatch` da un thread aveva dato 403 il 4/12. Il cron resta come rete di sicurezza. Il limite del turno di R-157 (corsa in ritardo di un giorno contata per il giorno sbagliato) si segna e non si tocca.
+- **Misura:** `test_piano_corse.py`: 23 passati (quattro nuovi: decisione, ultimo riallineo, CLI, if del workflow). Prova dal vivo su main il 12/12 alle 01:40: `--serve-readme` esce 0, blocco storto, ultimo riallineo l'11/12 22:23, main fermo da 176 minuti.
+- **Questioni aperte:** il passo nel giro entra dopo il merge (CONTROLLO-PROGRAMMATO.md, fuori dal repo). Il `repository_dispatch` verso `piano.yml` non è provato prima del merge, perché il workflow lo legge solo dal ramo predefinito.

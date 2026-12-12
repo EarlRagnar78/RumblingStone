@@ -1481,6 +1481,15 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [x] il mezzo-immondo del .pcg si giudica e un punteggio sbagliato diventa violazione · `python3 -m pytest -q scripts/tests/test_modelli_pcg.py`
 
+- [ ] **R-259** Il riallineo del README lo lancia il giro dei 20 minuti, perché i cron arrivano con 12-17 ore di ritardo
+  - Padre: I · Canale: unstable · Resp: `sviluppatore`, `piattaforma`, `autore-documenti` · Dip: R-243 · Dal: 2026-12-12 · Fonte: coordinatore 12/12 01:36 (scelta del dispatch dal giro), ADR-0183 · Budget: 10 · Milestone: continuo
+  - Chiusura: il giro dei 20 minuti chiede `piano_corse.py --serve-readme` e, se esce 0 (blocco storto, ultimo riallineo da almeno 3 ore, main fermo da almeno 20 minuti), lancia il solo job «readme» di `piano.yml`: con `repository_dispatch` `piano-readme`, o con `workflow_dispatch` e `job=readme`. Nessuno dei due fa partire «turno», «lunedi» e «promozioni». Il cron `23 */3` resta come rete di sicurezza. Misura del ritardo dei cron (corse schedule di `piano.yml` su main, 7-12/12): il 7/12 alle 17:09, 20:11, 21:50 e 23:58 sono partite le finestre delle 05:17, 06:43, 08:11 e 10:29, da 12 a 13,5 ore dopo; l'11/12 alle 01:31 e 03:45 quelle delle 08:11 e 10:29 del 10/12, circa 17 ore dopo; il 12/12 alle 01:28 (corsa 48913072784) quella delle 08:11 dell'11/12, 17,3 ore dopo; la finestra delle 00:23 del 12/12 alle 01:35 non era ancora partita. Limite, non toccato qui: il turno di R-157 ragiona sul giorno UTC in cui la corsa parte, e una corsa in ritardo di un giorno conta per il giorno sbagliato.
+  - Misura: dopo il merge e il passo nel giro, `python3 scripts/piano_corse.py --misura-readme --ore 24`: almeno un riallineo unito nelle 24 ore e nessuna finestra di più di 6 ore con il blocco storto e main fermo.
+  - Criteri:
+    - [x] `--serve-readme` decide su blocco, intervallo e quiete, e il dispatch del giro fa girare solo «readme» · `python3 -m pytest -q scripts/tests/test_piano_corse.py -k "serve_readme or ultimo_riallineo or workflow_il_dispatch"`
+    - [x] `piano.yml` accetta il dispatch del giro · `grep -q "types: \[piano-readme\]" .github/workflows/piano.yml`
+    - [ ] Nelle 24 ore dopo il passo nel giro c'è almeno un riallineo unito, misurato con `--misura-readme --ore 24`
+
 - [ ] **R-154** `--stato` allineato a `--ordine`, con i pronti già su main esclusi
   - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: R-127 · Dal: 2026-12-03 · Fonte: prova a freddo R-127 (coordinatore nuovo, lacune 2 e 3), coordinatore 3/12 12:58 · Budget: 20 · Milestone: continuo
   - Chiusura: `piano_ripresa.py --stato` elenca i «Prossimi pronti» nell'ordine di `--ordine` (campo `Ordine`, poi ondata e id), senza i nodi già `[~]`, e per i nodi con una PR entrata senza «Chiude: sì» (letta da `git log`) scrive una riga a parte che manda a `--rientro` per il Visto. `--ordine` marca la stessa cosa nella sequenza concordata: «pronto, ma ha già una PR su main: serve il Visto». Le lacune 4 (falsi allarmi di `--rientro`) e 6 (istantanea dei consumi) restano a R-143 e R-152.

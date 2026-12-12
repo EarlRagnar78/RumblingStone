@@ -3,6 +3,7 @@
 import datetime as dt
 import json
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -199,6 +200,49 @@ class Readme(unittest.TestCase):
             # API muta: il riallineo procede, il tetto lo dà già il cron.
             self.assertEqual(m.main(["--quiete-readme", "--da-file", str(Path(d, "manca.json"))]), 0)
 
+    def test_serve_readme_vuole_blocco_storto_tre_ore_e_main_fermo(self):
+        adesso = m.istante("2026-12-12T04:00:00Z")
+        fermo, mosso = "2026-12-12T03:30:00Z", "2026-12-12T03:50:00Z"
+        vecchio, recente = "2026-12-12T00:30:00Z", "2026-12-12T02:00:00Z"
+        self.assertEqual(m.serve_readme(fermo, vecchio, False, adesso)[0], True)
+        self.assertEqual(m.serve_readme(fermo, None, False, adesso)[0], True)
+        self.assertEqual(m.serve_readme(fermo, vecchio, True, adesso)[0], False)
+        self.assertEqual(m.serve_readme(fermo, recente, False, adesso)[0], False)
+        self.assertEqual(m.serve_readme(mosso, vecchio, False, adesso)[0], False)
+        self.assertEqual(m.serve_readme(mosso, vecchio, False, adesso, minuti=5)[0], True)
+        self.assertEqual(m.serve_readme(fermo, recente, False, adesso, ore=1)[0], True)
+
+    def test_ultimo_riallineo_conta_le_unite_e_le_aperte(self):
+        prs = [{"state": "closed", "merged_at": "2026-12-11T20:00:00Z", "updated_at": "2026-12-11T20:00:00Z"},
+               {"state": "closed", "merged_at": None, "updated_at": "2026-12-12T01:00:00Z"},
+               {"state": "open", "merged_at": None, "updated_at": "2026-12-11T22:00:00Z"}]
+        self.assertEqual(m.ultimo_riallineo(prs), "2026-12-11T22:00:00Z")
+        self.assertIsNone(m.ultimo_riallineo(prs[1:2]))
+
+    def test_cli_serve_readme_esce_0_solo_quando_il_giro_deve_lanciare(self):
+        with tempfile.TemporaryDirectory() as d:
+            base = {"ultimo": "2026-12-12T03:30:00Z", "riallineo": "2026-12-12T00:30:00Z",
+                    "allineato": False, "adesso": "2026-12-12T04:00:00Z"}
+            casi = {"vai": ({}, 0), "allineato": ({"allineato": True}, 3),
+                    "recente": ({"riallineo": "2026-12-12T02:00:00Z"}, 3),
+                    "mosso": ({"ultimo": "2026-12-12T03:50:00Z"}, 3), "mai": ({"riallineo": None}, 0)}
+            for nome, (diff, atteso) in casi.items():
+                f = Path(d, nome + ".json")
+                f.write_text(json.dumps({**base, **diff}), encoding="utf-8")
+                self.assertEqual(m.main(["--serve-readme", "--da-file", str(f)]), atteso, nome)
+            # API muta: il giro non lancia, resta il cron.
+            self.assertEqual(m.main(["--serve-readme", "--da-file", str(Path(d, "manca.json"))]), 3)
+    def test_workflow_il_dispatch_del_giro_fa_girare_solo_readme(self):
+        """R-259: job=readme e repository_dispatch piano-readme entrano in «readme» e non in «turno»."""
+        wf = (Path(__file__).resolve().parents[2] / ".github" / "workflows" / "piano.yml").read_text(encoding="utf-8")
+        blocchi = dict(re.findall(r"^  ([a-z]+):\n(.*?)(?=^  [a-z]+:\n|\Z)", wf.split("\njobs:", 1)[1], re.M | re.S))
+        se = {j: re.search(r"^    if: (.+)$", blocchi[j], re.M).group(1) for j in ("readme", "turno")}
+        self.assertIn("types: [piano-readme]", wf)
+        self.assertIn("options: [tutti, readme]", wf)
+        self.assertIn("github.event.action == 'piano-readme'", se["readme"])
+        self.assertIn("inputs.job != 'readme'", se["turno"])
+        self.assertNotIn("repository_dispatch", se["turno"])
+        self.assertIn("schedule != '23 */3 * * *'", se["turno"])
 
 if __name__ == "__main__":
     unittest.main()

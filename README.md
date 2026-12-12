@@ -231,7 +231,7 @@ moduli sono autoconclusivi: [ADR-0017](plans/adr/ADR-0017-moduli-autoconclusivi-
 Come funziona il registro, i canali e gli automatismi, con i limiti: [riferimento](docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md) e [spiegazione](docs/explanation/PIANO-DI-RIPRESA-PERCHE.md).
 
 <!-- piano:inizio -->
-Registro del lavoro rimasto: 207 punti, 18.4% chiusi ([piano](plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --cruscotto`).
+Registro del lavoro rimasto: 208 punti, 18.3% chiusi ([piano](plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --cruscotto`).
 
 ```mermaid
 graph LR
@@ -239,7 +239,7 @@ graph LR
   B["B · Piattaforma<br/>0/10"]:::aperto
   C["C · Contesto<br/>0/8"]:::aperto
   D["D · Milestone e rilascio<br/>16/55"]:::incorso
-  E["E · ARC-08 e gioco<br/>1/15"]:::incorso
+  E["E · ARC-08 e gioco<br/>1/16"]:::incorso
   F["F · Casi in sospeso e…<br/>4/27"]:::incorso
   G["G · Questo piano e la sua…<br/>2/7"]:::incorso
   H["H · Documentazione e README a…<br/>1/9"]:::incorso
@@ -255,7 +255,7 @@ graph LR
 | B · Piattaforma | 0/10 | aperta |
 | C · Contesto | 0/8 | aperta |
 | D · Milestone e rilascio | 16/55 | iniziata |
-| E · ARC-08 e gioco | 1/15 | iniziata |
+| E · ARC-08 e gioco | 1/16 | iniziata |
 | F · Casi in sospeso e disciplina | 4/27 | iniziata |
 | G · Questo piano e la sua misura | 2/7 | iniziata |
 | H · Documentazione e README a ogni rilascio di piattaforma | 1/9 | iniziata |

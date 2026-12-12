@@ -718,7 +718,7 @@ davanti al re; ma in `DEF-3` §5 Thorik se la toglie per la seconda volta in vit
 sua, sul petto di Hella, e il master lo dice. Il re scende i gradini e la guarda
 dov'è: due pietre accese e un incasso vuoto.
 <!-- /storico -->
-⚠️ **Thorik non si toglie la Corona.** Se l'è già tolta una volta, sul petto di
+⚠️ **Thorik non si toglie la Corona.** Se l'è già tolta due volte, la seconda sul petto di
 Hella (`DEF-3` §5). Il re scende i gradini e la guarda dov'è: due pietre accese
 e un incasso vuoto.
 

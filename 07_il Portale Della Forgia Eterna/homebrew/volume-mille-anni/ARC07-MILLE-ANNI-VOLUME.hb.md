@@ -740,7 +740,7 @@ vedere da vicino la Corona che suo nonno perse contro Skullcrusher cinquant'anni
 fa. La riconosce, e si inginocchia; con lui si inginocchiano le quindici guardie
 della sala. Poi, ancora in ginocchio, recita la profezia.
 
-⚠️ **Thorik non si toglie la Corona.** Se l'è già tolta una volta, sul petto di
+⚠️ **Thorik non si toglie la Corona.** Se l'è già tolta due volte, la seconda sul petto di
 Hella («La Resurrezione di Hella» §5). Il re scende i gradini e la guarda dov'è: due pietre accese
 e un incasso vuoto.
 

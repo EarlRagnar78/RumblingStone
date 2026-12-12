@@ -230,6 +230,12 @@ jobs:
           python scripts/validate_pg.py
           python scripts/render_pg.py --check
 
+      # Gli specchietti lato giocatore degli artefatti (R-172): cosa fa, cosa NON
+      # fa, che azione costa, cosa chiedere al DM. Il formato e' sempre
+      # bloccante, e con --richiedi-tutti anche uno specchietto che manca (5/5).
+      - name: Specchietti degli artefatti — formato e copertura (R-172)
+        run: python scripts/validate_specchietti.py --richiedi-tutti
+
       # 🔴 BLOCCANTE, ADR-0148, per la regola di Jfs «ciò che un controllo trova
       # si corregge e il controllo diventa cancello»: il registro dei PX torna
       # con le somme (R1), la tabella dei PX (R2), un livello alla volta (R3) e

@@ -122,6 +122,7 @@ EOF
 | `rumblingstone-module-standard` §7 · l'area chiave | le voci di *Dungeon* nell'ordine (read-aloud senza creature, Dati per il DM con la riga SRD degli oggetti, creature, tattiche, trappole, tesoro, sviluppo) | **minore** | 🟡 `domande_developer.py --check` ne guarda una parte: lo **Sviluppo** che dice chi sente lo scontro e in quanti round arriva (D4). L'ordine delle voci e la riga degli oggetti non li guarda nessuno: vale per i master nuovi, e i nuovi nascono sotto `componenti.py`, dove una forma fissa è il passo naturale |
 | `ADR-0007` · `ADR-0090` · agente `sincronizzatore-giocato` regola 2 | **i campi aperti al DM non si chiudono senza la sua decisione**: nel log delle sessioni e in `campaign/state.yaml` un `[INFERRED`, un «______», un «da compilare», «da confermare», «da decidere», «da tirare» o «non ancora tirati» resta finché il DM non decide, e la riga che lo chiude cita la decisione con la marca `[CANONE — DM 2026-11-21, <codice>]` (GUIDA-MARCATURE) | **maggiore** | 🟢 `sincronia_giocato.py` — S4 conta i campi per file sul ramo di gruppo (occorrenze, intestazioni escluse, i `[INFERRED` con i criteri di `inventory_inferred.py`); S6 segnala la patch che li fa scendere senza la decisione datata (🟡) e, con `--ref HEAD`, il push che lo farebbe (🔴). 🔎 Nasce dal 2026-11-21: una patch di un thread ha portato i campi aperti delle sessioni 5 e 6 da 32 a 5 «ricostruendo» chi era presente; sul ramo vero S6 ne segnala 19 su 27 senza decisione |
 | `rumblingstone-prosa-documenti` | norme sui **documenti** del repo (non sul contenuto di gioco) | **minore** | 🟢 `validate_prosa.py --documenti` |
+| `PG/Artefatti/Artefatti-Pg/*/*SPECCHIETTO-GIOCATORE.md` · nodo R-172 | lo **specchietto** di ogni artefatto dei PG dice, per potere, cosa fa e cosa **non** fa: cinque righe `- **Etichetta:**` in ordine (Fa, Non fa, Tipo di azione e usi, Dopo l'uso, Chiedi al DM), nessuna vuota (≥ 15 caratteri), azione tra quelle ammesse, commento `NOTE PER IL DM` con fonte | **maggiore** | 🟢 `validate_specchietti.py` — il formato è sempre bloccante; un artefatto senza specchietto è avviso finché il nodo non chiude, errore con `--richiedi-tutti`; gli esclusi (Cerebromorphosis, PrestigeClass) sono un dato dichiarato nello script col motivo. Non giudica se **quello che dice** è vero: i poteri veri sono nella scheda e nell'SRD (giudizio del DM) |
 | `rumblingstone-editoria` | impaginazione, riquadri, statblocchi in stampa | **maggiore** | 🟢 `validate_booklets.py --stampa` |
 | `rumblingstone-editoria` §2 · §4.4 | una **mappa** in un booklet **entra in colonna (≤ 48 celle) o va su una pagina A4** a una colonna, e non va mai a capo; oltre 110 celle scende sotto i 9 pt | **maggiore** | 🟢 `validate_booklets.py --stampa` — compila ogni volume con l'esportatore che applica la regola da sé (`CELLE_COLONNA`, `#griglia`), e `TestMappeCheNonEntranoInColonna` ne tiene i casi. La soglia delle 110 celle è un **avviso** dell'esportatore, non un rosso: la mappa resta leggibile, solo più piccola. 🔎 Nasce dalle mappe di `DEF-2` uscite a brandelli nel volume della serata, 2026-09-25 |
 | `rumblingstone-editoria` §2 · §4.7 | una **tabella che in colonna va a capo in ogni cella scavalca le due colonne** (≥ 4 colonne, o alta in colonna più di 1,8 volte che a tutta pagina), con la riga della sezione; `<!-- tabella: larga -->` / `<!-- tabella: colonna -->` la forzano | **maggiore** | 🟢 `TestTabelleLargheCompilate` (in `test_booklets.py`) — compila e misura se la tabella è uscita dalla colonna, e `validate_booklets.py --stampa` compila ogni volume con la regola attiva. ⚠️ **Quanto lontano finisce il float non lo misura nessun cancello**: il 2026-09-25 era 60% nella stessa pagina, 6% a due pagine o più. 🔎 Richiesta del DM, 2026-09-25 |
@@ -187,7 +188,7 @@ EOF
 
 | | Norme registrate |
 |---|---:|
-| 🟢 misurate | 46 |
+| 🟢 misurate | 47 |
 | 🟡 misurate in parte, con il limite scritto | 43 |
 | 🔴 **non misurate, con la ragione scritta** | 14 |
 | ⚪ non applicabili | 0 |
@@ -215,7 +216,7 @@ punteggio e restano indicatori.
 | Severità | Peso | Quante | Cosa ci finisce |
 |---|---:|---:|---|
 | **critico** | 25 | **1** | solo `EL ≤ APL+4` senza `Boost log:`. È l'unica norma **di questo registro** che rende un documento ingiocabile: gli altri due critici di ADR-0059 — statblocco inventato, contraddizione con `state.md` — sono norme di **canone**, e il canone qui non ci abita |
-| **maggiore** | 5 | **27** | le norme **prescrittive** con una forma o un numero: box ≤ 12 righe, la forma del dialogo, le 16 sezioni obbligatorie, lo spotlight sotto il 40%, le tre porte per nodo |
+| **maggiore** | 5 | **28** | le norme **prescrittive** con una forma o un numero: box ≤ 12 righe, la forma del dialogo, le 16 sezioni obbligatorie, lo spotlight sotto il 40%, le tre porte per nodo |
 | **minore** | 1 | **26** | i congegni assenti dove sarebbero serviti e le prassi disattese: `[HDYWTDT]`, i tic dell'IA, la regola Paizo sui read-aloud, le maiuscole di caratteristica |
 | — | — | **3** | e la ragione è scritta accanto: due non sono norme che un documento possa violare (i repertori di pattern, il punteggio stesso), una non è applicabile |
 

@@ -98,6 +98,7 @@
 
 ### PIANO-RIPRESA-ORCHESTRATA
 - ⬜ _(ADR-0161 accettata il 2026-12-02 (#560 unita); canali R-119..R-127; le card su TRASVERSALE/BANCHI, #548 e ordine delle ondate sono aperte; ondata H: revisione di README e documentazione a ogni rilascio, prima volta sul rilascio 1.1.0)_
+- ⬜ _(2026-12-05, R-172: specchietto giocatore per i cinque artefatti dei PG e `validate_specchietti.py` in CI con `--richiedi-tutti`; si chiude al merge. I conflitti fra scheda e `state.md` che i fogli hanno fatto emergere sono su card a Jfs)_
 - ⬜ _(2026-12-03, R-155, l'orchestratore dei motori GPU gratuiti, ADR-0167: codice e 42 test sul canale unstable; manca la prova su un servizio vero con un token di Jfs, la misura del tempo GPU e il job pianificato del controllo settimanale)_
 - ⬜ _(2026-12-05, R-161, ADR-0171: il job `copertura-script` è in testing e non ha ancora girato su un runner; da leggere il riepilogo della prima corsa su main. Promozione a stabile dal 2026-12-19, con 14 giorni di verde. Gli `.sh` partono con i comandi finti (livello T) nella prova bats di R-183, bats-core 1.13.0 in testing; restano esenti 4, con ragione misurata)_
 - ⬜ _(2026-12-05, R-167, i prompt media in un albero per arco con indice generato, ADR-0172: PR aperta; `indice_prompt.py` in testing, promozione dopo 14 giorni e 10 esecuzioni su main; nessun prompt è stato eseguito su Gemini, quindi nessuno è «provato»; il lettore audio e video per il tavolo è solo una direzione scritta nel nodo)_

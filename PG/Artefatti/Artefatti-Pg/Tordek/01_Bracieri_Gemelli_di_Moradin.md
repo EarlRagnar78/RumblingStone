@@ -182,7 +182,7 @@ Leggenda narra che, nelle ere in cui i draghi credevano di dominare sia il cielo
 | **Maestria PA** | Riduzione penalità (Talento) | **~5,000 gp** |
 | **Pugno di Moradin** | 3/giorno Buff Sacro (Swift) | **~5,400 gp** |
 | **Colpi del Fuoco** | 3/giorno Blast (Standard) | **~3,000 gp** |
-| **Cuore di Brace** | Resistenza Fuoco 20 (Continuo) | **~24,000 gp** |
+| **Cuore di Brace** | Resistenza Fuoco 10 (Continuo) | **~24,000 gp** |
 | **Salto Infuocato** | 3/giorno Movimento+Danno | **~10,000 gp** |
 | **Bonus Skill** | +10 Saltare (Competenza) | **~5,000 gp** |
 | **Fattore Artefatto** | Moltiplicatore x1.5 (Leggendario) | *incluso* |

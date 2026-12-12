@@ -64,7 +64,7 @@ La presenza della Terra stabilizza la furia del Fuoco, mentre il Fuoco infonde e
         *   1 carica: **+2d6 danni da forza**.
         *   2 cariche: **+3d6 danni da forza**.
         *   3 cariche: **+4d6 danni da forza**.
-    *   **Ricarica:** Se ottieni un **18-20 naturale** al TxC (dopo aver speso cariche), tira un d20. Se il risultato conferma la minaccia, recuperi 1 carica (max 3, o 4 se benedetto).
+    *   **Ricarica (Jfs, 5/12):** vale solo se il critico è confermato e il tiro per colpire era un **18-20 naturale**: allora, dopo aver speso le cariche, recuperi 1 carica (max 3, o 4 se benedetto). Senza critico confermato non succede nulla. [CANONE — Jfs 2026-12-05]
 *   **Benedizione della Forgia — Frantumare (Su):**
     *   1/giorno, dopo un **critico confermato** puoi lanciare *Shatter* (CL 13, CD 16) sul nemico colpito — **azione gratuita**. Devastante contro strutture e oggetti fragili (danno doppio al cristallo); 1d6 sonoro/CL contro creature con parti cristalline.
     *   *(potere presente nella scheda HTML della Forgia, assente dalla vecchia bozza `.md` — aggiunto in riconciliazione 2026-07-04.)*
@@ -170,7 +170,7 @@ Ignora le regole normali. Unico tiro: **1d20 + Mod. Forza + Gradi in Saltare**. 
 Si contano i **punti**: le decine del tiro (`⌊tiro/10⌋`) + Mod. Sag + 1 punto ogni 3 m interi di velocità oltre i 12 m.
 *   **Salto Verticale:** `punti × 1,5 m`
 *   **Salto Orizzontale:** `punti × 3 m`
-*   **Salto in diagonale:** sale di `(punti − ⌈punti/4⌉) × 1,5 m` e avanza di `(punti + ⌊punti/2⌋) × 1,5 m`, cioè tre quarti dell'alto e tre quarti del lungo `[CANONE — DM 2026-12-01]`.
+*   **Salto obliquo:** avanza come il salto in lungo (`punti × 3 m`) e sale la metà di quanto avanza (`punti × 1,5 m` al massimo), per difetto al quadretto `[CANONE — Jfs 2026-12-05]`.
 
 **3) Anello di Fuoco all’Arrivo**
 *   **Area:** Raggio di 3 m.
@@ -182,12 +182,13 @@ Finché resta almeno un uso del Salto Fiammeggiante, +10 di competenza alle prov
 ---
 
 **Esempio Pratico:**
-*   **Livello:** Monaco nano di 10°: velocità 6 m + 9 m di movimento veloce = 15 m (il Passo di Brace non si somma al movimento veloce).
-*   **Dati:** Tiro Totale (1d20+For+Saltare) = **27**, quindi 2 punti dalle decine. Mod. Saggezza = **+3**, 3 punti. Velocità 15 m, 1 punto. Totale **6 punti**.
-*   **Salto Verticale:** 6 × 1,5 m = **9 m**
-*   **Salto Orizzontale:** 6 × 3 m = **18 m**
-*   **Salto in diagonale:** sale di (6 − 2) × 1,5 m = **6 m** e avanza di (6 + 3) × 1,5 m = **13,5 m**
-*   **Impatto:** Atterrando, infliggi 2d6 fuoco in un raggio di 3 m, **CD = 10 + metà del livello + Mod. Saggezza** (al 10° con Saggezza +3: CD 18).
+*   **Livello:** Tordek, Guerriero 4 / Monaco 9 (13° livello): velocità 6 m + 9 m di movimento veloce = 15 m (il Passo di Brace non si somma al movimento veloce).
+*   **Dati:** Tiro Totale (1d20+For+Saltare) = 11 + 5 + 12 = **28**, quindi 2 punti dalle decine. Mod. Saggezza = **+4** (con la Fascia), 4 punti. Velocità 15 m, 1 punto. Totale **7 punti**.
+*   **Salto Verticale:** 7 × 1,5 m = **10,5 m**
+*   **Salto Orizzontale:** 7 × 3 m = **21 m**
+*   **Salto obliquo:** avanza 7 × 3 m = **21 m** e sale la metà, **10,5 m**
+*   **Impatto:** Atterrando, infliggi 2d6 fuoco in un raggio di 3 m, **CD = 10 + metà del livello + Mod. Saggezza** (al 13° con Saggezza +4: 10 + 6 + 4 = **CD 20**).
+*   **Fonti dei dati:** esportazione PCGen al 12° (Guerriero 4 / Monaco 8, Forza 20, Saggezza 18, Saltare 12 gradi) e `campaign/state.md` r.94 (Monaco 9, velocità 15 m). I gradi di Saltare al 13° non sono attestati: si usa 12.
 
 Il foglio con la tabella completa, i casi al tavolo e il confronto col salto normale: [`05b_Bracieri_Salto_Fiammeggiante.md`](05b_Bracieri_Salto_Fiammeggiante.md).
 
@@ -222,15 +223,15 @@ Eterna (evento ARC-07), i Bracieri e la Cintura hanno ricevuto un
 Cintura, Frantumare sui Bracieri):
 
 - **Cariche di Devastazione**: 3/giorno → **4/giorno**.
-- **Bonus critico**: quando confermi un critico, prima di spendere Cariche
-  tira 1d20 — su **18-20 naturale** 1 Carica è **gratuita** (ottieni il danno
-  bonus senza consumarla).
+- **Bonus critico**: se il tiro per colpire era un **18-20 naturale** e il
+  critico è confermato, dopo aver speso le Cariche recuperi 1 Carica (max 4).
+  Senza critico confermato non succede nulla [CANONE — Jfs 2026-12-05].
 - **Frantumare (Shatter)** 1/giorno su critico confermato (vedi Poteri
   Costanti sopra).
 
 > ✅ **Decisione DM (2026-07-04) — durata della Benedizione**: vale per la
 > **campagna intera**. «Fino al completamento dell'avventura» = fino alla
-> fine della campagna: 4 cariche/giorno, carica gratuita su 18-20 naturale
+> fine della campagna: 4 cariche/giorno, recupero di 1 carica su 18-20 naturale con critico confermato
 > e Frantumare restano attivi in modo permanente. Nessun ritorno a 3
 > cariche/giorno.
 
@@ -254,7 +255,7 @@ Se soddisfatto, i guanti possono occasionalmente agire di propria volontà per p
 | **Ancoraggio** | (Su) | Imm | 2/gg | Nega movimento forzato, +4 TS vs effetto. |
 | **Salto Fiammeggiante** | (Su) | Mov | 3/gg | Super Salto (Tiro Unico) + AoE 3m Fuoco all'arrivo. |
 | **Martello (Sinergia)** | (Su) | Free | 1/rnd | Su **Critico**: attiva *Colpi del Fuoco* o *Pugno Frana* gratis. |
-| **Cariche Devastazione**| (Su) | Free | 3/gg (**4** benedetto) | Su **Critico**: 1C→+2d6F / 2C→+3d6F / 3C→+4d6F. Su 18-20 nat: 1 carica gratis. |
+| **Cariche Devastazione**| (Su) | Free | 3/gg (**4** benedetto) | Su **Critico**: 1C→+2d6F / 2C→+3d6F / 3C→+4d6F. Su 18-20 nat con critico confermato: recuperi 1 carica. |
 | **Frantumare (Shatter)**| (Su) | Free | 1/gg | Dopo critico: *Shatter* CL 13 CD 16 sul nemico. Devastante vs strutture/cristallo. |
 | **Diventare una Collina** | (Su) | Mov (1ª volta: **auto**) | 1/gg | Taglia **Grande**: FOR +2, DES −2, portata ×2, **+4 spinta/lotta**, danno senz'armi +1 dado. Solo in condizioni di pericolo (vedi §7). |
 

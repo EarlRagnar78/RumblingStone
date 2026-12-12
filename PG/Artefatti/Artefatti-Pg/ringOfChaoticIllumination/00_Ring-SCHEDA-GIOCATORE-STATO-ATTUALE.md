@@ -43,7 +43,7 @@ Forgia. Sussurra segreti del divino e dell'arcano a chi lo porta.*
 | **Luce di Lathander** (Mag) | rapida · 1/giorno | *Luce del Giorno* (CL 15) raggio 18 m per 10 min; alleati nel raggio **+2 morale al colpo** per 3 round; nemici sensibili alla luce (draghi neri, creature di palude) **−2 al colpo e ai danni** |
 | **Ombra di Mask** (Mag) | rapida · 1/giorno | *Invisibilità Superiore* (CL 15) su di te **e** un alleato consenziente toccato, **5 round**; non richiede concentrazione |
 | **Dono dell'Unità** (Sop) | rapida · 1/giorno | un alleato entro **9 m** ottiene subito **un'azione standard extra** (non cambia la sua iniziativa) |
-| **Invocazione Tempesta di Fuoco** (Mag) | standard · 1/giorno | **8d6 fuoco** in raggio 9 m (gittata media); **Riflessi CD 19** dimezza; **gli alleati sono immuni** a questo scoppio |
+| **Invocazione Tempesta di Fuoco** (Mag) | standard · 1/giorno | **8d6 fuoco** in raggio 9 m (gittata media); **Riflessi CD 20** (la più alta fra 19 e 10 + metà del livello da warlock + Car; oggi 20) dimezza; **gli alleati sono immuni** a questo scoppio |
 
 **Ciò che dorme nell'Anello**: se Artemis venisse trasformato contro la sua
 volontà, l'Anello reagisce **da solo**. Non sai cosa farà finché non accade —

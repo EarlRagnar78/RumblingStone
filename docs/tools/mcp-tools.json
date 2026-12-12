@@ -1424,6 +1424,38 @@
       "deterministic": true
     },
     {
+      "name": "validate_specchietti",
+      "description": "«Il giocatore sa cosa NON puo' fare con questo artefatto, e ogni artefatto ha la sua pagina?»\n\nGate sugli specchietti lato giocatore degli artefatti (PG/Artefatti/Artefatti-Pg/*/*SPECCHIETTO-GIOCATORE.md): ogni potere un blocco `##` con le cinque etichette in ordine (Fa, Non fa, Tipo di azione e usi, Dopo l'uso, Chiedi al DM), nessuna vuota, azione tra quelle ammesse, commento «NOTE PER IL DM» con fonte; segnala gli artefatti senza specchietto (avviso, errore con --richiedi-tutti) e i poteri della scheda senza blocco (avviso). Esce 0/1, --json.",
+      "use_case": "«Il giocatore sa cosa NON puo' fare con questo artefatto, e ogni artefatto ha la sua pagina?»",
+      "invocation": "python3 scripts/validate_specchietti.py",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "json": {
+            "type": "boolean",
+            "description": "Uscita machine-readable."
+          },
+          "richiedi-tutti": {
+            "type": "boolean",
+            "description": "Modo severo: un artefatto senza specchietto e' un errore."
+          },
+          "radice": {
+            "type": "string",
+            "description": "Cartella degli artefatti (default PG/Artefatti/Artefatti-Pg)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "formato valido (e senza mancanti con --richiedi-tutti)",
+        "1": "errori di formato o specchietti mancanti in modo severo",
+        "2": "errore d'uso"
+      },
+      "deterministic": true
+    },
+    {
       "name": "validate_state",
       "description": "«Questo file di stato e' ancora coerente, e quanti fatti sono rimasti senza un tempo?»\n\nGate su campaign/state.yaml: lo schema piu' le regole di coerenza che uno schema non esprime, fra cui R7 — le righe che NON dichiarano il proprio tempo si contano invece di indovinarle (oggi 58). Limite dichiarato: uno schema vincola la forma, non la verita'; cio' che rende impossibile e' scrivere un fatto senza dire a quale tempo appartiene, dove il canone quel tempo lo dichiara.",
       "use_case": "«Questo file di stato e' ancora coerente, e quanti fatti sono rimasti senza un tempo?»",

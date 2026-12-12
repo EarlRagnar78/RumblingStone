@@ -5,9 +5,9 @@
 
 > Vista umana del contratto machine-readable [`registry.json`](registry.json). Fonte di verita': `scripts/tools.manifest.json`.
 
-**181 tool** · convenzione exit code `0=ok · 1=errore-dominio · 2=errore-uso`.
+**182 tool** · convenzione exit code `0=ok · 1=errore-dominio · 2=errore-uso`.
 
-**Da un client MCP** ([`mcp-tools.json`](mcp-tools.json), [ADR-0030](../../plans/adr/ADR-0030-server-mcp-sui-tool.md)): `python3 scripts/mcp_server.py` — JSON-RPC su stdio, catalogo preso da questo stesso manifest. È **read-only per difetto**: i tool marcati «Canone» qui sotto sono elencati ma non partono senza `--allow-write`, perché il canone si scrive su un branch di gruppo con l'occhio del DM sopra (ADR-0007). Le voci esposte sono 170: le cartelle di `converters/` non sono programmi e non compaiono.
+**Da un client MCP** ([`mcp-tools.json`](mcp-tools.json), [ADR-0030](../../plans/adr/ADR-0030-server-mcp-sui-tool.md)): `python3 scripts/mcp_server.py` — JSON-RPC su stdio, catalogo preso da questo stesso manifest. È **read-only per difetto**: i tool marcati «Canone» qui sotto sono elencati ma non partono senza `--allow-write`, perché il canone si scrive su un branch di gruppo con l'occhio del DM sopra (ADR-0007). Le voci esposte sono 171: le cartelle di `converters/` non sono programmi e non compaiono.
 
 ## A · Session Prep (incontri · mappe · tesoro)
 
@@ -59,6 +59,7 @@
 | `state_sync.py` | «Cosa è cambiato nel mondo dopo le ultime sessioni, e quali righe di state.md andrebbero toccate?»<br>Propone (mai applica) diff a campaign/state.md dai trigger nei session log; report markdown per revisione DM. | --since · --session | ✔ | — | — | `0` · `2` |
 | `update_xp.py` | «A che punto sono con gli XP i quattro PG, contando tutte le sessioni e non a memoria?»<br>Registro XP cumulativo per PG dai blocchi '## XP awarded' dei session log; scrive campaign/pg/xp-ledger.md. | --check | ✔ | — | — | `0` |
 | `validate_pg.py` | «Il −2 DES della Corona e' ancora scritto da qualche parte, con la sua fonte, o e' sparito un'altra volta?»<br>Gate sulle schede PG in PG/schede/*.yaml: ogni modificatore permanente ha una fonte che esiste e (se `cita`) dice ancora quella frase; base + delta = attuale; ogni costo affermato «permanente» nei .md e' sulla scheda o dismesso con una ragione in scripts/data/pg_modificatori_ignorati.yaml; le fonti primarie quadrano con le schede; i PG sono quelli di `party` in state.yaml, e classe, PF, stato e artefatti non si copiano sulla scheda (RIPRESA-PR 4g-1, ADR-0088). | --json · --verbose | ✔ | — | — | `0` · `1` · `2` |
+| `validate_specchietti.py` | «Il giocatore sa cosa NON puo' fare con questo artefatto, e ogni artefatto ha la sua pagina?»<br>Gate sugli specchietti lato giocatore degli artefatti (PG/Artefatti/Artefatti-Pg/*/*SPECCHIETTO-GIOCATORE.md): ogni potere un blocco `##` con le cinque etichette in ordine (Fa, Non fa, Tipo di azione e usi, Dopo l'uso, Chiedi al DM), nessuna vuota, azione tra quelle ammesse, commento «NOTE PER IL DM» con fonte; segnala gli artefatti senza specchietto (avviso, errore con --richiedi-tutti) e i poteri della scheda senza blocco (avviso). Esce 0/1, --json. | --json · --richiedi-tutti · --radice | ✔ | — | — | `0` · `1` · `2` |
 | `validate_state.py` | «Questo file di stato e' ancora coerente, e quanti fatti sono rimasti senza un tempo?»<br>Gate su campaign/state.yaml: lo schema piu' le regole di coerenza che uno schema non esprime, fra cui R7 — le righe che NON dichiarano il proprio tempo si contano invece di indovinarle (oggi 58). Limite dichiarato: uno schema vincola la forma, non la verita'; cio' che rende impossibile e' scrivere un fatto senza dire a quale tempo appartiene, dove il canone quel tempo lo dichiara. | --json · --verbose | ✔ | — | — | `0` · `1` · `2` |
 
 ## D · Materiali giocatore / DM (Homebrewery V3)

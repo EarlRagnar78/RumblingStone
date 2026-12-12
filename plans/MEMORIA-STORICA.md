@@ -5326,3 +5326,18 @@ repo scritto con altre parole.
 - **Decisioni:** il dato del modello sta in `[gs.modelli_gs]` come `attacchi_medio` e vale solo per taglia Media; per le altre taglie la base resta senza il modello e la voce resta non verificabile. `forme_equivalenti` vale anche per il mezzo-immondo, come per il fantasma, e non per il mezzo-drago.
 - **Misura:** `verifica_scheda.py Bestiario --json` contro main (42ccaea0): non verificabili 103 → 100, violazioni 0 e 0, verificate sul libro 21 e 21. `test_mezzoimmondo_attacchi.py`: 3 passati, con due prove a contrario (artiglio 1d6, morso 1d6).
 - **Questioni aperte:** Draxoksus (mezzo-immondo su hobgoblin) ha 3 voci senza la base nella riga Fonte; ghost lion, bruto deforme, lucertola del tuono e le altre schede senza base dichiarata restano; le 8 armi che la tabella non ha richiedono dati con una fonte.
+
+### MS-0444 · 2026-12-05 · R-172: uno specchietto per il giocatore di ogni artefatto, e un validatore che lo esige
+
+- **Data:** 2026-12-05
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-172
+- **Temi:** specchietto artefatti giocatore Salto della Fiamma Bracieri Aegis Fang Corona Ring Collana validate_specchietti poteri non fa
+- **Origine:** richiesta di Jfs del 3-5/12 dopo la serata del 30/11, in cui il giocatore di Tordek ha usato il Salto della Fiamma a metà salto per colpire un drago, cosa che il potere non permette.
+- **Testo:** ogni artefatto ha un foglio in `PG/Artefatti/Artefatti-Pg/` con, per potere, cinque righe: Fa, Non fa, Tipo di azione e usi, Dopo l'uso, Chiedi al DM. Il foglio dice ciò che il potere NON fa, perché la svista nasce da lì. `scripts/validate_specchietti.py` controlla le cinque righe in ordine e non vuote; con `--richiedi-tutti` esige lo specchietto per ogni artefatto (CI, passo bloccante). Il regolista ha corretto i fogli dopo il custode del canone.
+- **Verifica:** `validate_specchietti.py --richiedi-tutti` esce 0: 5/5 artefatti, 0 errori, 7 avvisi (poteri della scheda di Tordek e della Corona senza un blocco `##` proprio); `pytest scripts/tests/test_validate_specchietti.py -q`: 28 passati con i controlli di CI sulle prove (22 test e 25 sottoprove).
+- **Decisioni:** le schede, `campaign/state.md` e i file di stato non si toccano da questo nodo: lo specchietto riporta lo stato della scheda e dichiara dove diverge.
+- **Questioni aperte:** cinque conflitti di stato vanno a Jfs su card: `campaign/state.md` r.405 (DES 10, 8, 6); la Collana (rito non giocato); Mente Vuota (scheda contro HTML); la ricarica delle Cariche (scheda 05 r.66 contro r.223-225); la resistenza del Cuore di Brace (10 contro 20). I sette avvisi di copertura restano finché le schede non hanno un blocco per potere.
+
+Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'altezza è la metà della distanza orizzontale, per semplificare il gioco; sostituisce i tre quarti. Lettura scelta: avanti 3 m per punto, su la metà; l'alternativa prudente (un solo budget da dividere) non è scelta. Il salto normale resta ai tre quarti, da chiedere a Jfs. Tabelle del 05c e 05b ricalcolate; esempio della scheda 05 corretto con i dati veri di Tordek (SAG +4, 7 punti, CD 20).

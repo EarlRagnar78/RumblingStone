@@ -2,7 +2,7 @@
   "generated_by": "scripts/tools_manifest.py",
   "source": "scripts/tools.manifest.json",
   "manifest_version": "1.0.0",
-  "tool_count": 181,
+  "tool_count": 182,
   "tools": [
     {
       "id": "suggest_encounter",
@@ -3551,6 +3551,86 @@
       "docs": [
         "plans/adr/ADR-0088-la-pr-99-si-chiude-e-le-schede-pg-ripartono-da-main.md",
         "plans/PIANO-RIPRESA-PR-ABBANDONATE.md"
+      ]
+    },
+    {
+      "id": "validate_specchietti",
+      "path": "scripts/validate_specchietti.py",
+      "category": "C-post-session-canon",
+      "language": "python",
+      "invocation": "python3 scripts/validate_specchietti.py",
+      "summary": "Gate sugli specchietti lato giocatore degli artefatti (PG/Artefatti/Artefatti-Pg/*/*SPECCHIETTO-GIOCATORE.md): ogni potere un blocco `##` con le cinque etichette in ordine (Fa, Non fa, Tipo di azione e usi, Dopo l'uso, Chiedi al DM), nessuna vuota, azione tra quelle ammesse, commento «NOTE PER IL DM» con fonte; segnala gli artefatti senza specchietto (avviso, errore con --richiedi-tutti) e i poteri della scheda senza blocco (avviso). Esce 0/1, --json.",
+      "use_case": "«Il giocatore sa cosa NON puo' fare con questo artefatto, e ogni artefatto ha la sua pagina?»",
+      "stability": "stable",
+      "stdlib_only": true,
+      "external_bins": [
+        "python3"
+      ],
+      "external_deps": [],
+      "args": [
+        {
+          "name": "--json",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Uscita machine-readable."
+        },
+        {
+          "name": "--richiedi-tutti",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Modo severo: un artefatto senza specchietto e' un errore."
+        },
+        {
+          "name": "--radice",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Cartella degli artefatti (default PG/Artefatti/Artefatti-Pg)."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "PG/Artefatti/Artefatti-Pg/",
+          "kind": "directory",
+          "required": true,
+          "schema": null
+        }
+      ],
+      "outputs": [],
+      "exit_codes": {
+        "0": "formato valido (e senza mancanti con --richiedi-tutti)",
+        "1": "errori di formato o specchietti mancanti in modo severo",
+        "2": "errore d'uso"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": ""
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false,
+        "notes": ""
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python3 scripts/validate_specchietti.py",
+      "tests": [
+        "scripts/tests/test_validate_specchietti.py"
+      ],
+      "docs": [
+        "skills/REGISTRO-NORME-EDITORIALI.md",
+        "plans/PIANO-RIPRESA-ORCHESTRATA.md"
       ]
     },
     {

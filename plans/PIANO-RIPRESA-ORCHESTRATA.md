@@ -684,6 +684,16 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
     - [ ] DEF-4 dice il 14° livello del gruppo · `grep -qE '14° livello' "07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md"`
     - [x] i volumi passano il validatore · `python3 scripts/validate_booklets.py`
 
+- [ ] **R-172** Specchietto giocatore per ogni artefatto dei PG: cosa fa, cosa non fa, che azione costa, cosa chiedere al DM
+  - Padre: F · Milestone: continuo
+  - Resp: `regolista` con `custode-canone` e `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: richiesta di Jfs del 3-5/12 sugli specchietti degli artefatti (il Salto della Fiamma usato a metà salto il 30/11)
+  - Chiusura: i cinque artefatti hanno il loro specchietto in `PG/Artefatti/Artefatti-Pg/` e il validatore, in CI con `--richiedi-tutti`, ne esige il formato e la presenza. I conflitti fra scheda e `state.md` restano su card a Jfs.
+  - Misura: `python3 scripts/validate_specchietti.py --richiedi-tutti` esce 0 (5/5 artefatti, 0 errori); `python3 -m pytest scripts/tests/test_validate_specchietti.py -q` passa.
+  - Criteri:
+    - [x] i cinque artefatti hanno lo specchietto e il validatore esce 0 · `python3 scripts/validate_specchietti.py --richiedi-tutti`
+    - [x] i test del validatore passano · `python3 -m pytest scripts/tests/test_validate_specchietti.py -q`
+    - [ ] la #664 è unita su main · `gh api repos/gsamuele78/RumblingStone/pulls/664 --jq '.merged or error("non unita")'`
+
 - [ ] **R-173** La tattica del re Thorek I contro Skullcrusher: scheda, congegno degli argani e card aperte in ARC07-DEF-4 (Scena 11, A.5)
   - Padre: E · Ramo: campagna · Milestone: continuo
   - Resp: thread dell'arco (file: `ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md`) con `regolista`, `autore-master`, `custode-canone`, `lettore-a-freddo`, `autore-prosa-gioco`, `autore-documenti` (catena in quest'ordine) · Dip: — · Dal: 2026-12-05 · Fonte: Jfs 5/12, serata del 2026-12-05 (il DM porta il re in campo come esca); bozza `plans/esperimenti/tattica-re-r173-2026-12-05/`; condivide il file con R-148 · Budget: 60

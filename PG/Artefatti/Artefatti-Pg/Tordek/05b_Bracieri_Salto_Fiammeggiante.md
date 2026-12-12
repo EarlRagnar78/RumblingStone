@@ -107,7 +107,7 @@ Dati di Tordek, livello 12 (scheda PCGen; i numeri sono quelli che la scheda rip
 | Bonus base di attacco | +10/+5 | PCGen |
 | Forza | 20 (+5) | PCGen: 18 di base, +2 dal potere dei Guanti dell'Ogre, passato sulla cintura (canone di Jfs, 6/12): lo slot Mani resta ai Bracieri |
 | Saggezza | 18 (+4) | PCGen: 16, +2 dalla fascia |
-| Velocità a terra | 12 m | PCGen: 6 m del nano, +6 m di movimento veloce del monaco all'8° (SRD, *Monk*: +20 piedi all'8°) |
+| Velocità a terra | 12 m | PCGen: 6 m del nano, +6 m di movimento veloce del monaco (SRD, *Monk*: +20 piedi dal 6° livello di monaco; l'8° non cambia il numero) |
 | Saltare | 12 gradi, totale 23 = 5 (Forza) + 12 (gradi) + 6 (misc) | PCGen |
 | Misc di Saltare | +4 per la velocità (40 piedi: +4 per ogni 10 piedi oltre 30) + 2 per Acrobazia (13 gradi in Acrobazia, sinergia da 5 gradi) | SRD, *Jump* (velocità e sinergia Tumble) |
 | Colpo senz'armi | +16/+11 = 10 + 5 + 1 (Focus sul colpo senz'armi); 1d10+5; critico 19-20/×2 | PCGen. Il dado è 1d10 perché il livello di monaco è 8 (SRD, *Monk*, tabella: 8°-11°) |
@@ -136,9 +136,9 @@ Dati di Tordek, livello 12 (scheda PCGen; i numeri sono quelli che la scheda rip
 
 | Talento | Requisiti | Tordek | Fonte |
 |---|---|---|---|
-| Attacco in Salto (*Leap Attack*, *Complete Adventurer*) | Attacco Poderoso, Saltare 8 gradi | Sì | Requisiti da `dndtools`, non verificati sul libro. Testo da PCGen |
-| Calcio Volante (*Flying Kick*, *Complete Warrior*) | Forza 13, Saltare 4, Colpo Senz'armi Migliorato, Attacco Poderoso (da estratti, non verificati sul libro). Effetto: +1d12 sui colpi senz'armi in carica, senza scelta | Sì | PCGen ed estratti. Non letto sul libro |
-| Calcio Rotante (*Roundabout Kick*, *Complete Warrior*) | Dopo un critico a segno, un attacco in più contro lo stesso bersaglio, con lo stesso bonus. Requisiti da verificare | Sì | PCGen. Non letto sul libro |
+| Attacco in Salto (*Leap Attack*, *Complete Adventurer*, p. 110) | Attacco Poderoso, Saltare 8 gradi | Sì | Requisiti da `dndtools`, non verificati sul libro. Testo da PCGen |
+| Calcio Volante (*Flying Kick*, *Complete Warrior*, p. 99) | Forza 13, Saltare 4 gradi, Colpo Senz'armi Migliorato, Attacco Poderoso. Effetto: +1d12 sui colpi senz'armi in carica, senza scelta | Sì | PCGen e `dndtools.org` (R-225, 10/12). Non letto sul libro |
+| Calcio Rotante (*Roundabout Kick*, *Complete Warrior*, p. 105) | Colpo Senz'armi Migliorato, Attacco Poderoso, Forza 15 (Tordek ha 20). Dopo un critico senz'armi a segno, un attacco senz'armi in più contro lo stesso bersaglio, con lo stesso bonus d'attacco del critico. Nella raffica, «stesso bonus» e «stesso bonus base» di PCGen possono differire: non verificato | Sì | PCGen e `dndtools.org` (R-225, 10/12). Non letto sul libro |
 | Attacco Rapido (*Spring Attack*, SRD) | Destrezza 13, Schivare, Mobilità, bonus base di attacco +4 | No: manca Mobilità. Tordek ha Destrezza 16, Schivare e il bonus base di attacco | SRD, *Feats*: prerequisiti letti. PCGen non elenca Mobilità |
 | Mobilità (*Mobility*, SRD) | Destrezza 13, Schivare | No: PCGen non la elenca | SRD, *Feats* |
 
@@ -152,8 +152,8 @@ I conti sono al livello 12, con i dati della scheda PCGen. La colonna del 13° �
 
 - Tiro per colpire: 10 + 5 + 1 + 2 = **+18**.
 - Con Attacco Poderoso −10: **+8**. Con la Maestria dell'Attacco Poderoso (`05`: dichiari −10, tiri −9): **+9**, il danno non cambia.
-- Danno: 1d10 + 5 + 10 = **1d10+15**, da 16 a 25.
-- Critico (19-20, poi conferma): 2 × (1d10 + 15) = **2d10+30**, da 32 a 50.
+- Danno: 1d10 + 5 + 10 = **1d10+15**, da 16 a 25. Con Calcio Volante (+1d12 in carica): **1d10+1d12+15**, da 17 a 37.
+- Critico (19-20, poi conferma): 2 × (1d10 + 15) = **2d10+30**, da 32 a 50. Con Calcio Volante, che non si moltiplica (stessa assunzione della sezione B): da 33 a 62.
 - CA −2 fino al turno dopo.
 - `[IPOTESI 13°]` Monaco 9, velocità 15 m: la carica arriva a 30 m. Tiro e danno non cambiano (bonus base di attacco +10, dado 1d10 ancora fino all'11°).
 
@@ -225,7 +225,7 @@ Lo SRD (*Jump*) dice che la distanza saltata conta contro il movimento massimo d
 
 - Carica con Attacco in Salto: 15 m di movimento (6 m di rincorsa + 9 m di salto), dentro i 24 m. Nessun conflitto.
 - Salto Fiammeggiante a 7 punti: 21 m in un'azione di movimento, contro i 12 m. Supera il tetto. Il canone del foglio dice che il Salto Fiammeggiante non ha tetto: è una differenza dichiarata, non una svista.
-- Passo di Brace (`05`): +3 m di potenziamento alla velocità, finché resta un uso. Il movimento veloce del monaco è anch'esso un potenziamento alla velocità: non si sommano, vale il più alto. A 12° il monaco dà +6 m, quindi il Passo di Brace non cambia nulla. A 13° il monaco dà +9 m, quindi il Passo di Brace non cambia nulla nemmeno lì.
+- Passo di Brace (`05`): +3 m di potenziamento alla velocità, finché resta un uso. Il movimento veloce del monaco è anch'esso un potenziamento alla velocità: non si sommano, vale il più alto. Con il monaco di livello 8 il bonus è +6 m (dal 6° al 8°), quindi il Passo di Brace non cambia nulla. Con il monaco di livello 9 (13° personaggio) il bonus è +9 m, quindi il Passo di Brace non cambia nulla nemmeno lì.
 - Caduta: lo SRD (*Jump*, «Jumping Down») dà una CD 15 per saltare giù da un'altezza: con successo la caduta conta per 10 piedi in meno (3 m). Il Salto Fiammeggiante non fa danni da caduta, né a chi salta né per la discesa dal punto più alto. È una divergenza dichiarata. Le altre cadute seguono lo SRD.
 
 

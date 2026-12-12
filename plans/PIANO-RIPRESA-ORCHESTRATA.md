@@ -684,6 +684,16 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
     - [ ] DEF-4 dice il 14° livello del gruppo · `grep -qE '14° livello' "07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md"`
     - [x] i volumi passano il validatore · `python3 scripts/validate_booklets.py`
 
+- [ ] **R-225** Le regole di Tordek non ancora verificate sul libro: Attacco in Salto, Calcio Volante, Calcio Rotante e il bonus dei Bracieri
+  - Padre: E · Ramo: campagna · Resp: thread delle regole di Tordek con `regolista`, poi `custode-canone`, `lettore-a-freddo` e `autore-documenti` · Dip: — (si parte dopo il merge della #716, nodo R-147, che porta il canone sul ramo di gruppo) · Dal: 2026-12-10 · Fonte: Jfs 10/12 08:42 · Budget: 40 · Milestone: continuo
+  - Chiusura: ogni regola ha la sua fonte dichiarata (SRD/PRD o libro, con pagina) o resta marcata come non verificabile: il testo di Attacco in Salto (Complete Adventurer, p. 110), Calcio Volante e Calcio Rotante nel foglio `05b_Bracieri_Salto_Fiammeggiante.md`, e il bonus di potenziamento dei Bracieri sui colpi (`05_Bracieri_Gemelli_Scheda_PG_Completa.md`, riga 56) con la colonna del 13°. Ogni scelta di canone passa da Jfs su card. Il giocato delle schede arriva poi sul ramo di gruppo con il sincronizzatore, come per la #716.
+  - Misura: `python3 scripts/verifica_scheda.py "PG/Artefatti/Artefatti-Pg/Tordek" --json`; oggi le quattro regole sono scritte nelle schede ma non riscontrate sul libro (voce di coda «Salto Fiammeggiante», 9/12).
+  - Criteri:
+    - [ ] il foglio 05b nomina Attacco in Salto, Calcio Volante e Calcio Rotante · `grep -q "Attacco in Salto" "PG/Artefatti/Artefatti-Pg/Tordek/05b_Bracieri_Salto_Fiammeggiante.md" && grep -q "Calcio Volante" "PG/Artefatti/Artefatti-Pg/Tordek/05b_Bracieri_Salto_Fiammeggiante.md" && grep -q "Calcio Rotante" "PG/Artefatti/Artefatti-Pg/Tordek/05b_Bracieri_Salto_Fiammeggiante.md"`
+    - [ ] le schede di Tordek non hanno INFERRED aperte · `! grep -rq "\[INFERRED" "PG/Artefatti/Artefatti-Pg/Tordek"`
+    - [ ] le schede passano la verifica dei numeri · `python3 scripts/verifica_scheda.py "PG/Artefatti/Artefatti-Pg/Tordek"`
+    - [ ] lo stato non si contraddice · `python3 scripts/validate_state.py`
+
 - [ ] **R-172** Specchietto giocatore per ogni artefatto dei PG: cosa fa, cosa non fa, che azione costa, cosa chiedere al DM
   - Padre: F · Milestone: continuo
   - Resp: `regolista` con `custode-canone` e `autore-documenti` · Dip: — · Dal: 2026-12-05 · Fonte: richiesta di Jfs del 3-5/12 sugli specchietti degli artefatti (il Salto della Fiamma usato a metà salto il 30/11)

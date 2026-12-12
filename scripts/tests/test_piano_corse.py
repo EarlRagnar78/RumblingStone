@@ -211,6 +211,10 @@ class Readme(unittest.TestCase):
         self.assertEqual(m.serve_readme(mosso, vecchio, False, adesso)[0], False)
         self.assertEqual(m.serve_readme(mosso, vecchio, False, adesso, minuti=5)[0], True)
         self.assertEqual(m.serve_readme(fermo, recente, False, adesso, ore=1)[0], True)
+        # Con una PR in auto-merge il job cederebbe (R-243): il giro non lancia.
+        vai, motivo = m.serve_readme(fermo, vecchio, False, adesso, coda=[867])
+        self.assertEqual(vai, False)
+        self.assertIn("#867", motivo)
 
     def test_ultimo_riallineo_conta_le_unite_e_le_aperte(self):
         prs = [{"state": "closed", "merged_at": "2026-12-11T20:00:00Z", "updated_at": "2026-12-11T20:00:00Z"},
@@ -225,7 +229,8 @@ class Readme(unittest.TestCase):
                     "allineato": False, "adesso": "2026-12-12T04:00:00Z"}
             casi = {"vai": ({}, 0), "allineato": ({"allineato": True}, 3),
                     "recente": ({"riallineo": "2026-12-12T02:00:00Z"}, 3),
-                    "mosso": ({"ultimo": "2026-12-12T03:50:00Z"}, 3), "mai": ({"riallineo": None}, 0)}
+                    "mosso": ({"ultimo": "2026-12-12T03:50:00Z"}, 3), "mai": ({"riallineo": None}, 0),
+                    "coda": ({"coda": [867, 868]}, 3), "coda vuota": ({"coda": []}, 0)}
             for nome, (diff, atteso) in casi.items():
                 f = Path(d, nome + ".json")
                 f.write_text(json.dumps({**base, **diff}), encoding="utf-8")

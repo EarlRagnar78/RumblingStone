@@ -54,7 +54,8 @@ cessione dava ancora 15 riallinei uniti in 24 ore.
 `readme` con un dispatch: esce 0 se il blocco del README su main non è
 allineato, se l'ultimo riallineo (unito, o aperto e aggiornato) ha almeno
 `--intervallo` ore (predefinito 3) e se main è fermo da almeno `--minuti`
-minuti; 3 altrimenti, e 3 anche se l'API non risponde, perché resta il cron.
+minuti e se nessuna PR è in auto-merge (`coda_readme`, la stessa coda a cui
+il job cede); 3 altrimenti, e 3 anche se l'API non risponde, perché resta il cron.
 Serve perché GitHub fa partire le corse schedule di `piano.yml` con 12-17 ore
 di ritardo (misura del 7-12/12): il cron da solo non dà più la finestra di tre
 ore.
@@ -222,10 +223,13 @@ def ultimo_riallineo(prs: list[dict]) -> str | None:
 
 
 def serve_readme(ultimo: str, riallineo: str | None, allineato: bool, adesso: dt.datetime,
-                 ore: float = 3, minuti: float = 20) -> tuple[bool, str]:
-    """Il giro deve lanciare il job `readme`? Blocco storto, `ore` dall'ultimo riallineo, main fermo da `minuti`."""
+                 ore: float = 3, minuti: float = 20, coda: list[int] | tuple = ()) -> tuple[bool, str]:
+    """Il giro deve lanciare il job `readme`? Blocco storto, `ore` dall'ultimo riallineo, main fermo da `minuti`
+    e nessuna PR in auto-merge (`coda`, da `coda_readme`): con la coda piena il job cederebbe comunque (R-243)."""
     if allineato:
         return False, "il blocco del README su main è già allineato"
+    if coda:
+        return False, "in auto-merge " + ", ".join(f"#{n}" for n in coda) + ": il job cederebbe"
     if riallineo:
         passate = round((adesso - istante(riallineo)).total_seconds() / 3600, 2)
         if passate < ore:
@@ -310,7 +314,7 @@ def main(argv: list[str] | None = None) -> int:
     azione.add_argument("--quiete-readme", action="store_true",
                         help="Esce 3 se l'ultimo commit su main ha meno di --minuti minuti: il riallineo del README aspetta una coda ferma (R-243).")
     azione.add_argument("--serve-readme", action="store_true",
-                        help="Esce 0 se il giro deve lanciare il job readme: blocco storto, --intervallo ore dall'ultimo riallineo, main fermo da --minuti (R-259).")
+                        help="Esce 0 se il giro deve lanciare il job readme: blocco storto, --intervallo ore dall'ultimo riallineo, main fermo da --minuti, nessuna PR in auto-merge (R-259).")
     ap.add_argument("--minuti", type=int, default=20, help="Soglia di --quiete-readme e --serve-readme in minuti (predefinito 20).")
     ap.add_argument("--intervallo", type=float, default=3, help="Ore minime fra due riallinei per --serve-readme (predefinito 3).")
     ap.add_argument("--ore", type=int, default=24, help="Finestra di --misura-readme in ore (predefinito 24).")
@@ -427,11 +431,12 @@ def main_serve_readme(a: argparse.Namespace) -> int:
             radice = Path(__file__).resolve().parents[1]
             controllo = subprocess.run([sys.executable, "scripts/piano_ripresa.py", "--check-readme"],
                                        cwd=radice, capture_output=True, text=True, timeout=120)
+            aperte = gh_lista(f"repos/{a.repo}/pulls?state=open&per_page=100")
             dati = {"ultimo": commit["commit"]["committer"]["date"], "riallineo": ultimo_riallineo(prs),
-                    "allineato": controllo.returncode == 0}
+                    "allineato": controllo.returncode == 0, "coda": coda_readme(aperte)}
         adesso = istante(dati["adesso"]) if dati.get("adesso") else dt.datetime.now(dt.timezone.utc)
         vai, motivo = serve_readme(dati["ultimo"], dati.get("riallineo"), bool(dati["allineato"]), adesso,
-                                   a.intervallo, a.minuti)
+                                   a.intervallo, a.minuti, dati.get("coda") or [])
     except (OSError, RuntimeError, ValueError, KeyError, subprocess.TimeoutExpired,
             subprocess.CalledProcessError) as e:
         print(f"API muta ({e}): il giro non lancia, resta il cron.")

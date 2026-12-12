@@ -5299,3 +5299,16 @@ repo scritto con altre parole.
 - **Decisioni:** il tipo non morto accetta la base animale solo con la base dichiarata nella Fonte e solo per il blocco non morto; `forme_equivalenti = true` vale solo per il fantasma, perché la stessa correzione su tutti i modelli spostava le cinque schede razorfiend (mezzo-drago, thread R-228) da «chiuse sul libro» a non verificabili.
 - **Misura:** `verifica_scheda.py Bestiario --json` contro main (84920a83): non verificabili 104 → 103, violazioni 0 e 0, verificate sul libro 21 e 21. `test_fantasma_su_animale.py` e `test_modelli_pcg.py`: 4 passati, con la prova a contrario (GS 9 → violazione).
 - **Questioni aperte:** il tiro salvezza di Tempra +10 resta quello della scheda, dato per buono dal verificatore; il controllo sul ricalcolo dei tiri salvezza secondo la regola PF1e «non ricalcolare» non esiste. Il tocco corruttore resta non verificabile (attacco naturale, il dado viene dalla creatura).
+
+### MS-0442 · 2026-12-12 · R-259: `--serve-readme` guarda anche la coda dell'auto-merge
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0183
+- **Nodo:** R-259
+- **Temi:** readme riallineo dispatch coda auto-merge giro
+- **Origine:** prima prova del dispatch `piano-readme` dal giro, 12/12 02:21 (corsa 48918646588); scelta del coordinatore del 12/12 02:38 («apri la PR piccola su R-259 con `--coda-readme` dentro `--serve-readme` e un test»).
+- **Testo:** la corsa 48918646588 ha fatto girare il solo job «readme» (gli altri cinque saltati, il filtro funziona), ha trovato main fermo da 21 minuti, ha aggiornato il blocco e poi ha ceduto: «aspetta: in auto-merge #867». `--serve-readme` guardava blocco, intervallo e quiete ma non la coda a cui il job cede, quindi con una PR in auto-merge il giro lanciava una corsa destinata a cedere. Ora `serve_readme` riceve la lista di `coda_readme` sulle PR aperte e con una PR in coda risponde no, con il numero nel motivo.
+- **Decisioni:** si riusa `coda_readme`, la stessa funzione del job, invece di una seconda lettura della coda; l'API muta resta un no (il cron è la rete).
+- **Misura:** `test_piano_corse.py`: 21 passati e 2 falliti prima della modifica (i casi nuovi), 23 passati dopo. `--serve-readme` dal vivo alle 02:40: 3, «il blocco del README su main è già allineato».
+- **Questioni aperte:** il terzo criterio di R-259 (un riallineo unito nelle 24 ore dopo il passo nel giro) resta da misurare; il passo del dispatch non è ancora scritto in `CONTROLLO-PROGRAMMATO.md`.

@@ -186,6 +186,43 @@ _MONACO = re.compile(r"\b(?:monaco|monk)\b", re.I)
 _SENZ_ARMI = "Unarmed strike"
 
 
+_LIVELLI_MONACO = re.compile(r"\b(?:monaco|monk)\s+(\d+)\b", re.I)
+_RAFFICA = re.compile(r"\b(?:raffica|flurry)\b", re.I)
+_PUGNI_POTENTI = re.compile(r"(?:pugni (?:potenti|possenti)|mighty fists)\s*\+(\d+)", re.I)
+#: SRD 3.5, «Monk», tabella dei privilegi di classe: il danno del colpo senz'armi di un monaco Medio per livello
+_COLPO_DEL_MONACO = ((3, "1d6"), (7, "1d8"), (11, "1d10"), (15, "2d6"), (19, "2d8"), (20, "2d10"))
+
+
+def _colpo_senz_armi_del_monaco(a, chi: str, tipo: str, mod_for: "int | None", talenti: str, passi: int,
+                                sistema: str, scarti: list, nv: list) -> None:
+    """Il dado e il bonus del colpo senz'armi del monaco (e della raffica di colpi, che è lo stesso colpo).
+
+    Il dado viene dal livello da monaco, scritto nel tipo («Monaco 9 / Chierico 2», «Monk 7»), e dalla taglia;
+    il bonus è la Forza piena, più il potenziamento dei pugni (amuleto dei pugni potenti) se la scheda lo nomina."""
+    m = _LIVELLI_MONACO.search(tipo)
+    if not m:
+        nv.append({"campo": "danno", "nota": f"«{chi}»: colpo senz'armi del monaco, il livello da monaco non si legge"})
+        return
+    liv = int(m.group(1))
+    medio = next((d for fino, d in _COLPO_DEL_MONACO if liv <= fino), None)
+    atteso = dado_per_taglia(medio, passi, sistema) if medio else None
+    if atteso is None:
+        nv.append({"campo": "danno", "nota": f"«{chi}»: colpo senz'armi del monaco di livello {liv}, il dado non si legge"})
+        return
+    if a.dado != atteso:
+        scarti.append({"parentesi": a.testo, "campo": "danno.dado", "scritto": a.dado, "atteso": atteso,
+                       "nota": f"«{chi}»: colpo senz'armi del monaco {liv}° livello, {medio} per taglia Media"
+                               + (f", {passi:+d} di taglia" if passi else "")})
+    if mod_for is None:
+        nv.append({"campo": "danno", "nota": f"«{chi}»: Forza non leggibile, il bonus non si giudica"})
+        return
+    pot = _PUGNI_POTENTI.search(talenti)
+    pot = int(pot.group(1)) if pot else 0
+    if a.bonus != mod_for + pot:
+        scarti.append({"parentesi": a.testo, "campo": "danno.bonus", "scritto": a.bonus, "atteso": mod_for + pot,
+                       "nota": f"«{chi}»: Forza {mod_for:+d}" + (f", pugni potenti {pot:+d}" if pot else "")})
+
+
 _NATURALE_MIGLIORATO = re.compile(r"improved natural attack|attacco naturale migliorato", re.I)
 
 
@@ -205,6 +242,9 @@ def giudica(riga: str, mod_for: "int | None", tipo: str = "", talenti: str = "",
         if a.nome.startswith("\0"):
             continue
         arma = arma_di(a.nome, sistema)
+        if arma is None and _RAFFICA.search(a.nome) and _MONACO.search(tipo):
+            _colpo_senz_armi_del_monaco(a, a.nome.strip(), tipo, mod_for, talenti, passi, sistema, scarti, nv)
+            continue
         if arma is None:
             if not _NATURALI.search(a.nome):
                 nv.append({"campo": "danno", "nota": f"«{a.nome.strip()}»: arma che la tabella non ha"})
@@ -221,8 +261,8 @@ def giudica(riga: str, mod_for: "int | None", tipo: str = "", talenti: str = "",
                                "nota": f"«{a.nome.strip()}»: {nat['nome']} della creatura base {creatura[0]}"})
             continue
         chi = a.nome.strip()
-        if arma["nome"] == _SENZ_ARMI and _MONACO.search(tipo + " " + talenti):
-            nv.append({"campo": "danno", "nota": f"«{chi}»: colpo senz'armi del monaco, il dado viene dalla classe"})
+        if arma["nome"] == _SENZ_ARMI and _MONACO.search(tipo):
+            _colpo_senz_armi_del_monaco(a, chi, tipo, mod_for, talenti, passi, sistema, scarti, nv)
             continue
         # dado
         atteso = dado_per_taglia(arma["dado"], passi, sistema)

@@ -5355,3 +5355,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** si alza la baseline, non si tolgono i marcatori: aggiungere un INFERRED con domanda e base è legittimo (ADR-0088) e meglio di un'invenzione. Il passo del ratchet in `ci.yml` (riga 250) resta non bloccante: è il canale testing (ADR-0099) e promuoverlo a bloccante è una scelta del DM, non di questo nodo.
 - **Misura:** `inventory_inferred.py --check` su main (2baf91a4): esce 1 con 58 contro 47; dopo il nodo esce 0 con 58.
 - **Questioni aperte:** finché il passo ha `continue-on-error`, una PR che aggiunge INFERRED senza aggiornare la baseline passa verde: è successo tre volte in un giorno. Promuoverlo a bloccante va chiesto a Jfs (canale testing → stable).
+
+### MS-0446 · 2026-12-12 · R-262: il colpo senz'armi e la raffica di colpi del monaco si giudicano dal livello
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-262
+- **Temi:** verifica-scheda danno monaco colpo-senz-armi non-verificabili
+- **Origine:** richiesta di Jfs dell'11/12 18:17; gruppo B della classificazione di `numero.danno` mandata al coordinatore il 12/12; coordinatore 12/12 05:27: la PR sul danno ha la precedenza nella coda alternata.
+- **Testo:** il verificatore lasciava non verificabile il colpo senz'armi del monaco («il dado viene dalla classe») e la raffica di colpi («arma che la tabella non ha»), in tre voci su due schede (monaco Pugno del Destino 7°, Maewen monaca 9°). Ora il dado si legge dal livello da monaco nel tipo, con la tabella «The Monk» dell'SRD per taglia Media (d20srd.org/srd/classes/monk.htm: 1d6 fino al 3°, 1d8 al 4°-7°, 1d10 all'8°-11°, 2d6 al 12°-15°, 2d8 al 16°-19°, 2d10 al 20°), e il bonus è la Forza intera (il monaco non ha mano secondaria, la raffica usa la Forza piena) più i pugni potenti solo se la scheda li nomina. Il monaco 7° con For 16 dà 1d8+3, Maewen 9° con For 11 e amuleto dei pugni potenti +1 dà 1d10+1: tornano.
+- **Decisioni:** per le altre taglie il dado scala come un'arma (un passo per taglia), che l'SRD conferma nella tabella «Small or Large Monk Unarmed Damage»; nessuna scheda del repo è Piccola o Grande e monaca. Il potenziamento dei pugni si legge dal testo come `pugni potenti +N`, `mighty fists +N`; altri bonus (guanti, incantesimi) farebbero una violazione e la scheda li dichiara.
+- **Misura:** `verifica_scheda.py Bestiario --json` contro main (2baf91a4): non verificabili 100 → 97, violazioni 0 e 0, verificate sul libro 21 e 21. `test_colpo_del_monaco.py`: 4 passati, con tre prove a contrario (dado 1d10 al 7°, Forza +4 con For 16, pugni potenti +2 con l'amuleto +1); `test_danno*.py`: 66 passati.
+- **Questioni aperte:** il bonus di attacco della raffica (−1/−1 al 5°-8°, nessun malus dal 9°) non è controllato qui: Maewen ha ancora una voce `numero.attacco` («attacco 8, la regola dà 7»), da leggere a parte. Restano le armi che la tabella non ha (scudo, spuntone dello scudo, balista, tre righe senza nome).

@@ -1828,6 +1828,30 @@ def grado_di_sfida(p: Path) -> "tuple[list[dict], list[dict]]":
                        f"uno scarto va dichiarato con la sua ragione")], []
 
 
+def _base_col_modello_di_attacchi(p: Path, testo: str, sb, sistema: str) -> "tuple[str, dict, bool] | None":
+    """La base dichiarata con gli attacchi naturali che un modello dell'SRD le aggiunge (mezzo-immondo).
+
+    SRD 3.5, «Half-Fiend»: due artigli e un morso; dove la base ha già l'attacco si usa il dado migliore.
+    I dadi del modello valgono per una creatura Media: per le altre taglie la base resta senza il modello."""
+    from dmcore import gs as GS
+    from dmcore import sistemi as S
+    trovata = _base_del_blocco(testo, sb, True, sistema, dal_titolo=True, col_modello=True)
+    if trovata is None or not trovata[2] or trovata[1].get("taglia") != "Medium":
+        return None
+    tabella = S.dati(sistema, "creature.costruzione").get("gs") or {}
+    noto = GS.modello_noto(" ".join((sb.tipo or "", p.stem.replace("-", " "))), tabella)
+    if noto is None or "attacchi_medio" not in noto[1]:
+        return None
+    def media(d: str) -> float:
+        n, f = d.split("d")
+        return int(n) * (int(f) + 1) / 2
+    uniti = {k: dict(v) for k, v in (trovata[1].get("attacchi") or {}).items()}
+    for k, v in noto[1]["attacchi_medio"].items():
+        if k not in uniti or media(v["dado"]) > media(uniti[k]["dado"]):
+            uniti[k] = dict(v)
+    return trovata[0], dict(trovata[1], attacchi=uniti), True
+
+
 def danno(p: Path) -> "tuple[list[dict], list[dict]]":
     """Dado, bonus e critico delle armi della tabella (ADR-0126, lotto 2)."""
     import conformita_statblocchi as C
@@ -1850,6 +1874,8 @@ def danno(p: Path) -> "tuple[list[dict], list[dict]]":
                          if att.strip()[:40] in righe[n]), b["riga"])
             base = {"file": VT_rel(p), "riga": riga, "verifica": "numeri", "fonte": "srd"}
             trovata = _base_del_blocco(testo, sb, len(blocchi) == 1, sis, dal_titolo=True)
+            if trovata is None and len(blocchi) == 1:
+                trovata = _base_col_modello_di_attacchi(p, testo, sb, sis)
             scarti, non = D.giudica(att, mod_for, sb.tipo or "", intorno, scudo, sb.ca_dettaglio or "", sis,
                                     creatura=trovata[:2] if trovata and trovata[2] else None)
             for x in scarti:

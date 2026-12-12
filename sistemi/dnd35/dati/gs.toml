@@ -65,7 +65,7 @@ ordine = ["advanced", "half-celestial", "half-fiend", "half-dragon", "celestial"
 neutri = ["template", "archetipo", "augmented", "(?<!assassini )spettral"]  # parole che accompagnano un modello riconosciuto
 advanced = { nomi = ["\\bavanzat[oa]\\b"], piu = 1 }  # archetipo Avanzato del PF1e (monster-advancement.md): grado di sfida +1
 "half-celestial" = { nomi = ["half-celestial", "mezz[oa]?[- ]?celest\\w*"], soglie = [[5, 1], [10, 2], [999, 3]], naturale = { piu = 1 }, caratteristiche = { piu = { for = 4, des = 2, cos = 4, int = 2, sag = 4, car = 4 } } }
-"half-fiend" = { nomi = ["half-fiend", "mezz[oa]?[- ]?(?:immond|demon|diavol)\\w*"], soglie = [[4, 1], [10, 2], [999, 3]], naturale = { piu = 1 }, caratteristiche = { piu = { for = 4, des = 4, cos = 2, int = 4, car = 2 } } }
+"half-fiend" = { nomi = ["half-fiend", "mezz[oa]?[- ]?(?:immond|demon|diavol)\\w*"], forme_equivalenti = true, attacchi_medio = { claw = { dado = "1d4", n = 2 }, bite = { dado = "1d6", n = 1 } }, soglie = [[4, 1], [10, 2], [999, 3]], naturale = { piu = 1 }, caratteristiche = { piu = { for = 4, des = 4, cos = 2, int = 4, car = 2 } } }
 "half-dragon" = { nomi = ["half-dragon", "mezz[oa]?[- ]?drag\\w*"], piu = 2, minimo = 3, naturale = { piu = 4 }, caratteristiche = { piu = { for = 8, cos = 2, int = 2, car = 2 } } }
 celestial = { nomi = ["celestial\\w*"], soglie = [[3, 0], [7, 1], [999, 2]], caratteristiche = { almeno = { int = 3 } } }
 fiendish = { nomi = ["fiendish", "immond\\w*"], soglie = [[3, 0], [7, 1], [999, 2]], caratteristiche = { almeno = { int = 3 } } }

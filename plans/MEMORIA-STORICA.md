@@ -5312,3 +5312,17 @@ repo scritto con altre parole.
 - **Decisioni:** si riusa `coda_readme`, la stessa funzione del job, invece di una seconda lettura della coda; l'API muta resta un no (il cron è la rete).
 - **Misura:** `test_piano_corse.py`: 21 passati e 2 falliti prima della modifica (i casi nuovi), 23 passati dopo. `--serve-readme` dal vivo alle 02:40: 3, «il blocco del README su main è già allineato».
 - **Questioni aperte:** il terzo criterio di R-259 (un riallineo unito nelle 24 ore dopo il passo nel giro) resta da misurare; il passo del dispatch non è ancora scritto in `CONTROLLO-PROGRAMMATO.md`.
+
+
+### MS-0443 · 2026-12-12 · R-261: gli attacchi naturali del mezzo-immondo si sommano a quelli della base
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-261
+- **Temi:** verifica-scheda danno attacchi-naturali mezzo-immondo non-verificabili
+- **Origine:** richiesta di Jfs dell'11/12 18:17; coordinatore 12/12 03:29: «passa a numero.danno: mandami prima la classificazione delle 38 voci».
+- **Testo:** classificazione delle 38 voci di `numero.danno` (23 schede, main 42ccaea0): 8 armi che la tabella non ha, 1 colpo senz'armi del monaco, 5 con la base trovata ma l'attacco non nei dati (abishai azzurro ×3, myconid guard, ogre frantumapietra), 24 su schede senza base dichiarata. Le cinque con la base trovata non si chiudono: la pagina di dndtools dell'abishai azzurro dà i bonus ma non i dadi, il myconid guard ha due schianti 1d6 nei libri e la scheda ne scrive uno da 1d8 (decisione di Jfs già in card), il tiro di rocce dell'ogre non è un attacco dell'SRD. Si chiude il segugio infernale mezzo-immondo: la base SRD è dichiarata («SRD 3.5 Hell Hound + modello Half-Fiend») e il modello aggiunge due artigli (1d4) e un morso (1d6) a una creatura Media, o i dadi della base se più grandi (d20srd.org, Half-Fiend, tabella «Half-Fiend Damage»). Il morso del segugio, 1d8, resta.
+- **Decisioni:** il dato del modello sta in `[gs.modelli_gs]` come `attacchi_medio` e vale solo per taglia Media; per le altre taglie la base resta senza il modello e la voce resta non verificabile. `forme_equivalenti` vale anche per il mezzo-immondo, come per il fantasma, e non per il mezzo-drago.
+- **Misura:** `verifica_scheda.py Bestiario --json` contro main (42ccaea0): non verificabili 103 → 100, violazioni 0 e 0, verificate sul libro 21 e 21. `test_mezzoimmondo_attacchi.py`: 3 passati, con due prove a contrario (artiglio 1d6, morso 1d6).
+- **Questioni aperte:** Draxoksus (mezzo-immondo su hobgoblin) ha 3 voci senza la base nella riga Fonte; ghost lion, bruto deforme, lucertola del tuono e le altre schede senza base dichiarata restano; le 8 armi che la tabella non ha richiedono dati con una fonte.

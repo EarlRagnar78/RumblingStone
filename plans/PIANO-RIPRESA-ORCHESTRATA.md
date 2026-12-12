@@ -1497,6 +1497,13 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [ ] il leone fantasma si giudica e un GS sbagliato diventa violazione · `python3 -m pytest -q scripts/tests/test_fantasma_su_animale.py`
 
+- [ ] **R-261** I non verificabili del Bestiario: gli attacchi naturali del mezzo-immondo si sommano a quelli della base
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-178 · Dal: 2026-12-12 · Fonte: richiesta di Jfs dell'11/12 18:17 («superiamo i limiti e riduciamo i non verificati»); classificazione delle 38 voci di `numero.danno` mandata al coordinatore il 12/12 · Budget: 15 · Milestone: v1.2.0
+  - Chiusura: una scheda con la base SRD dichiarata e il modello mezzo-immondo (Half-Fiend) si giudica sugli attacchi naturali: due artigli e un morso con il dado della sua taglia, o quello della base se è più grande (SRD, «Half-Fiend», tabella «Half-Fiend Damage»: Medio morso 1d6, artiglio 1d4). Il dato sta in `[gs.modelli_gs]` (`attacchi_medio`), vale solo per taglia Media; il mezzo-immondo si riconosce anche scritto in forme diverse nello stesso nome (`forme_equivalenti`).
+  - Misura: `python3 scripts/verifica_scheda.py Bestiario --json` contro main (42ccaea0): non verificabili 103 → 100 voci, violazioni 0 prima e dopo, verificate sul libro 21 → 21; con l'artiglio a 1d6 la scheda dà una violazione.
+  - Criteri:
+    - [ ] gli attacchi del segugio infernale mezzo-immondo si giudicano e un dado sbagliato diventa violazione · `python3 -m pytest -q scripts/tests/test_mezzoimmondo_attacchi.py`
+
 - [ ] **R-154** `--stato` allineato a `--ordine`, con i pronti già su main esclusi
   - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: R-127 · Dal: 2026-12-03 · Fonte: prova a freddo R-127 (coordinatore nuovo, lacune 2 e 3), coordinatore 3/12 12:58 · Budget: 20 · Milestone: continuo
   - Chiusura: `piano_ripresa.py --stato` elenca i «Prossimi pronti» nell'ordine di `--ordine` (campo `Ordine`, poi ondata e id), senza i nodi già `[~]`, e per i nodi con una PR entrata senza «Chiude: sì» (letta da `git log`) scrive una riga a parte che manda a `--rientro` per il Visto. `--ordine` marca la stessa cosa nella sequenza concordata: «pronto, ma ha già una PR su main: serve il Visto». Le lacune 4 (falsi allarmi di `--rientro`) e 6 (istantanea dei consumi) restano a R-143 e R-152.

@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-260, il leone fantasma a 11 dadi vita: GS 8 per costruzione | Non verificabili 104 → 103 voci, violazioni 0 prima e dopo, schede RHoD invariate. La scheda passa da 9 a 11 DV (126 pf, BAB +8, Vol +8, tocco +11, CD 22) e il… |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-259, il riallineo del README lo lancia il giro dei 20 minuti | GitHub fa partire le corse schedule di `piano.yml` con 12-17 ore di ritardo (7-12/12). `piano_corse.py --serve-readme` dice al giro quando lanciare il solo job… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-243, il riallineo del README va a finestre di tre ore con `main` fermo | A 24 ore 0 PR colpite ma 15 riallinei su 50 merge, uno più dei 14 del 10/12: il criterio non passa. Il job parte dal cron ogni tre ore e salta se l'ultimo comm… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-258, i modelli dell'SRD applicati nel .pcg si sommano alla razza | Il hell hound mezzo-immondo si verifica: non verificabili 106 → 104 voci, violazioni 0 prima e dopo. Il modello senza aumenti fissi o fuori dai dati resta non… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-139, il test della misura di `--colloca` controlla la calibrazione, non costa… | `--colloca-misura` riporta `incertezza.costanti_in_uso` (ECE, Brier, copertura conforme con le costanti del codice) e `incertezza.deriva` (avviso «ricalibrare»… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-232, manifest per DEF e pacchetto generato (nodo in coda) | R-232: nuovo nodo in ondata E, scelto da Jfs il 9/12 (manifest per DEF + pacchetto generato, in coda dopo le PR aperte, nessuna implementazione). Con un nodo i… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-254, il carico PF1e | R-254: `carico.toml` (capacità per Forza e taglia, effetti del carico, sollevare e trascinare, dal Core Rulebook) e `dmcore/carico.py` con limiti, categoria, e… |
-| 2026-12-11 | Bestiario/ (5 schede: Zin'thara, assass… | R-244, gradi dei prestigi: ogni scheda scrive la riga delle abilità con gradi l… | ✅ 117 non verificabili (121 prima), 0 violazioni, nessun `prestigio.gradi`; [MS-0429](plans/MEMORIA-STORICA.md) |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 440 voci, l'ultima MS-0440 del 2026-12-12 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 441 voci, l'ultima MS-0441 del 2026-12-12 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

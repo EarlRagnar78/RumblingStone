@@ -74,7 +74,9 @@ def modello_noto(dove: str, tabella: dict) -> "tuple[str, dict, str] | None":
     for nome in dati.get("ordine", []):
         for espr in dati[nome]["nomi"]:
             if re.search(espr, resto, re.I):
-                resto = re.sub(espr, " ", resto, flags=re.I)
+                # il fantasma si scrive in più modi (ghost, fantasma, spettrale): le altre forme non sono un secondo modello
+                for tolta in (dati[nome]["nomi"] if dati[nome].get("forme_equivalenti") else [espr]):
+                    resto = re.sub(tolta, " ", resto, flags=re.I)
                 trovati.append(nome)
                 break
     for parola in dati.get("neutri", []):

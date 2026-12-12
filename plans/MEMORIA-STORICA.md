@@ -5285,3 +5285,17 @@ repo scritto con altre parole.
 - **Decisioni:** dispatch dal giro e non un servizio esterno (coordinatore 01:36). `repository_dispatch` per il giro, perché è la via che il giro usa già; `workflow_dispatch` da un thread aveva dato 403 il 4/12. Il cron resta come rete di sicurezza. Il limite del turno di R-157 (corsa in ritardo di un giorno contata per il giorno sbagliato) si segna e non si tocca.
 - **Misura:** `test_piano_corse.py`: 23 passati (quattro nuovi: decisione, ultimo riallineo, CLI, if del workflow). Prova dal vivo su main il 12/12 alle 01:40: `--serve-readme` esce 0, blocco storto, ultimo riallineo l'11/12 22:23, main fermo da 176 minuti.
 - **Questioni aperte:** il passo nel giro entra dopo il merge (CONTROLLO-PROGRAMMATO.md, fuori dal repo). Il `repository_dispatch` verso `piano.yml` non è provato prima del merge, perché il workflow lo legge solo dal ramo predefinito.
+
+
+### MS-0441 · 2026-12-12 · R-260: il leone fantasma a 11 dadi vita, GS 8 per costruzione
+
+- **Data:** 2026-12-12
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-260
+- **Temi:** verifica-scheda grado-di-sfida fantasma modelli non-verificabili
+- **Origine:** richiesta di Jfs dell'11/12 18:17; decisione del coordinatore dell'11/12 20:09: niente card, build legale a 11 DV con la fonte PF1e nella PR; coordinatore 12/12 01:33 («a che punto sei?»).
+- **Testo:** la scheda del leone fantasma (`gs: 8`, 9d8) dava per regola GS 7: leone crudele SRD 8 DV, GS 5, più 1 ogni 3 dadi vita in più di un animale (`animal = 3`), più 2 del fantasma PF1e. Con 9 DV il +1 non scatta. A 11 DV il conto è 5 + 1 + 2 = 8, il GS della scheda. La scheda ha ora 11d8+77 = 126 pf, BAB +8, Vol +8 (la regola dà 8), tocco corruttore +11, CD 22; Tempra +10, Riflessi +7, CA 20 e il tocco 8d6 non cambiano. Fonte PF1e verificata su aonprd.com (Monster Templates, Ghost): CR +2; non si ricalcolano BAB, tiri salvezza e punti abilità; dadi vita d8 e Car per i pf; CA di deviazione pari alla Car, niente armatura naturale. Il verificatore non vedeva la base per due motivi: la riga Fonte non nominava «SRD *dire lion*» e il tipo non morto non coincideva con quello animale della base; e «ghost», «fantasma» e «spettrale» nello stesso nome contavano come due modelli.
+- **Decisioni:** il tipo non morto accetta la base animale solo con la base dichiarata nella Fonte e solo per il blocco non morto; `forme_equivalenti = true` vale solo per il fantasma, perché la stessa correzione su tutti i modelli spostava le cinque schede razorfiend (mezzo-drago, thread R-228) da «chiuse sul libro» a non verificabili.
+- **Misura:** `verifica_scheda.py Bestiario --json` contro main (84920a83): non verificabili 104 → 103, violazioni 0 e 0, verificate sul libro 21 e 21. `test_fantasma_su_animale.py` e `test_modelli_pcg.py`: 4 passati, con la prova a contrario (GS 9 → violazione).
+- **Questioni aperte:** il tiro salvezza di Tempra +10 resta quello della scheda, dato per buono dal verificatore; il controllo sul ricalcolo dei tiri salvezza secondo la regola PF1e «non ricalcolare» non esiste. Il tocco corruttore resta non verificabile (attacco naturale, il dado viene dalla creatura).

@@ -6105,8 +6105,8 @@
     "decisione": null,
     "esito": {
      "BAB": [
-      6,
-      6,
+      8,
+      8,
       0
      ],
      "Rifl": [
@@ -6120,13 +6120,13 @@
       0
      ],
      "Vol": [
-      7,
-      7,
+      8,
+      8,
       0
      ],
      "attacco": [
-      9,
-      9,
+      11,
+      11,
       0
      ],
      "iniziativa": [
@@ -6135,11 +6135,11 @@
       0
      ],
      "pf": [
-      103,
-      "72-135",
+      126,
+      "88-165",
       0
      ],
-     "pf_media": 103
+     "pf_media": 126
     },
     "file": "Bestiario/mostri/ghost-lion-spettrale-cr8.md",
     "provenienza": "a mano",
@@ -6157,7 +6157,7 @@
         "vol"
        ],
        "dado": 8,
-       "n": 9,
+       "n": 11,
        "nome": "undead"
       }
      ],
@@ -6165,23 +6165,23 @@
     ],
     "dadi_di_pf": [
      [
-      9,
+      11,
       8
      ]
     ],
     "dadi_vita": [
      [
       [
-       9,
+       11,
        8
       ]
      ],
-     63,
+     77,
      "pf-dado"
     ],
     "dalla_fonte": null,
     "dalla_scheda": null,
-    "dv_totali": 9,
+    "dv_totali": 11,
     "iniziativa_ambigua": [
      0,
      4
@@ -6190,7 +6190,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "a mano",
-    "senza_note": 2108,
+    "senza_note": 2150,
     "sestine_citate": [],
     "taglia": -1,
     "talenti": {},
@@ -6206,13 +6206,13 @@
      ],
      "Sag": [
       1,
-      "ricavata da Vol +7 (base +6)"
+      "ricavata da Vol +8 (base +7)"
      ]
     },
     "vincoli": {
      "cos_da_pf": [
       24,
-      "ricavata da pf 103 su 9 DV"
+      "ricavata da pf 126 su 11 DV"
      ],
      "des_da_iniziativa": null,
      "des_vincolata": [
@@ -6227,16 +6227,16 @@
     "bonus": "è zero: un non morto non ha Costituzione",
     "dadi": "dalle classi del `tipo` coi dadi SRD e dai DV razziali dichiarati",
     "fascia": [
-     9,
-     72
+     11,
+     88
     ],
     "file": "Bestiario/mostri/ghost-lion-spettrale-cr8.md",
     "legale": false,
-    "media": 40,
+    "media": 49,
     "motivo": null,
-    "nuovo": "9d8",
-    "pf": 103,
-    "vecchio": "9d8+63"
+    "nuovo": "11d8",
+    "pf": 126,
+    "vecchio": "11d8+77"
    },
    "scheda": {
     "attributi": {
@@ -6247,7 +6247,7 @@
      "Int": 11,
      "Sag": 12
     },
-    "bab": 6,
+    "bab": 8,
     "composizione_nota": true,
     "gruppi": [
      {
@@ -6256,20 +6256,20 @@
        "vol"
       ],
       "dado": 8,
-      "n": 9,
+      "n": 11,
       "nome": "undead"
      }
     ],
     "gs": 8.0,
     "lotta": null,
-    "mischia": "tocco corruttore +9 (8d6, contatto incorporeo; Tempra CD 21 dimezza)",
-    "pf": 103,
+    "mischia": "tocco corruttore +11 (8d6, contatto incorporeo; Tempra CD 22 dimezza)",
+    "pf": 126,
     "provenienza": "a mano",
-    "tipo": "Large undead (incorporeal), fantasma PF1e su leone crudele, 9d8",
+    "tipo": "Large undead (incorporeal), fantasma PF1e su dire lion (leone crudele), 11d8",
     "ts": [
      10,
      7,
-     7
+     8
     ]
    }
   },

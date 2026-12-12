@@ -1326,7 +1326,7 @@ def _nome_del_titolo(testo: str) -> str:
 
 
 def _base_del_blocco(testo: str, sb, un_blocco: bool, sistema: str,
-                     dal_titolo: bool = False) -> "tuple[str, dict, bool] | None":
+                     dal_titolo: bool = False, col_modello: bool = False) -> "tuple[str, dict, bool] | None":
     """(nome, voce, stessa taglia) della creatura base che la scheda dichiara, o None.
 
     La dichiara la riga della fonte («SRD *Ogre* + …», solo se il file ha un
@@ -1344,7 +1344,7 @@ def _base_del_blocco(testo: str, sb, un_blocco: bool, sistema: str,
     trovata = None
     if un_blocco:
         m = _FONTE_SCHEDA.search(testo)
-        trovata = CB.dichiarata(m.group(1), sistema) if m else None
+        trovata = CB.dichiarata(m.group(1), sistema, col_modello=col_modello) if m else None
     if trovata is None and un_blocco and dal_titolo:
         # il titolo è il nome della creatura e basta («Bebilith (guardiano) [SRD]»): vale solo se
         # è proprio il nome di una creatura base, mai se la contiene («Ogre Skullcrusher»)
@@ -1355,7 +1355,10 @@ def _base_del_blocco(testo: str, sb, un_blocco: bool, sistema: str,
         trovata = CB.drago((sb.tipo or "") + (" " + testo.split("\n", 1)[0] if un_blocco else ""), taglia, sistema)
         if trovata:
             return trovata[0], trovata[1], True
-    if trovata is None or trovata[1]["tipo"] not in tipo_:
+    if trovata is None:
+        return None
+    # un modello che cambia il tipo (il fantasma fa morto vivente un animale): il tipo del blocco non è quello della base
+    if trovata[1]["tipo"] not in tipo_ and not (col_modello and "undead" in tipo_):
         return None
     return trovata[0], trovata[1], taglia == trovata[1]["taglia"]
 
@@ -1795,6 +1798,8 @@ def grado_di_sfida(p: Path) -> "tuple[list[dict], list[dict]]":
     with contextlib.redirect_stderr(io.StringIO()):
         blocchi = list(C._recinti_del_master(s.testo))
     trovata = _base_del_blocco(s.testo, blocchi[0]["sb"], len(blocchi) == 1, sistema) if blocchi else None
+    if trovata is None and blocchi and "undead" in (blocchi[0]["sb"].tipo or "").lower():     # la base dichiarata accanto a un modello, che qui sa applicare il suo grado
+        trovata = _base_del_blocco(s.testo, blocchi[0]["sb"], len(blocchi) == 1, sistema, col_modello=True)
     dove = " ".join((s.tipo or "", righe[0] if righe else "", p.stem.replace("-", " ")))
     voce = trovata[1] if trovata else None
     if voce is None and dv_razziali > 1:

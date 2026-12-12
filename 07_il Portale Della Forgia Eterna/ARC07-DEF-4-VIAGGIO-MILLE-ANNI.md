@@ -3897,9 +3897,8 @@ non ce ne sono di nuovi.
 | **Thorik** | non vola; Aegis Fang scagliata: «Momento Aegis Fang» | Consapevolezza della Pietra e Volontà Adamantina in volo, legate a terra o pietra; il Giudizio della Montagna sul drago in volo <!-- apparato -->`[INFERRED — Il terremoto tocca un drago in volo?; base: SRD, Earthquake, che colpisce il suolo]`<!-- /apparato --> |
 | **Chi vola con *volare*** | 18 m a round, 12 m in armatura media o pesante | — |
 
-⚠ Il livello di Tordek è una card: la prima stima lo conta al 12°, lo stato
-della campagna lo dà al 13° (Guerriero 4, Monaco 9). Con l'uno o con l'altro l'arma resta
-sotto i 19,5 m.<!-- apparato -->`[INFERRED — card aperta: Tordek è al 12° o al 13° livello per il salto?; base: la stima del salto e lo stato della campagna]`<!-- /apparato -->
+Tordek è al 13° livello (Guerriero 4, Monaco 9) `[CANONE — DM 2026-12-12, 07:39]`.
+Con questo livello l'arma resta sotto i 19,5 m.
 
 #### 🪂 Chi non vola — cosa fa nei round in quota
 
@@ -5132,14 +5131,14 @@ Punti del congegno già decisi o ancora in card (n. 10-13 in «Le card aperte di
   agganciato parte da 19,5 m e perde 6,5 m di tetto per argano vinto: 13 m, 6,5 m,
   a terra al terzo. Servono tutti e tre gli argani, e a parità di d20 vince il
   drago, per cui ogni round se ne può vincere uno o più (30% ciascuno).
-- ⚠ **Le guardie.** Il re porta in cortile 15 guardie reali e 2 sergenti. Nel
+- **Le guardie.** Il re porta in cortile 15 guardie reali e 2 sergenti. Nel
   repo non c'è la scheda di una guardia reale. L'ascia da guerra nanica +1 del
-  gelo è una sola, fatta per una guardia (Scena 5, «L'ascia nel panno»).<!-- apparato -->`[INFERRED — card aperta: che scheda usano le guardie reali?; base: nessuna nel repo]`<!-- /apparato -->
+  gelo è una sola, fatta per una guardia (Scena 5, «L'ascia nel panno»).<!-- apparato -->`[CANONE — DM 2026-12-12, 07:39: la scheda è quella di A.5, Guerriero 11]`<!-- /apparato -->
 - ⚠ **Il grido degli argani.** «Drakh gorûn» è un nome provvisorio, inventato
   per la scena. Lo grida il re quando il drago picchia, ed è il segnale per gli
   argani.<!-- apparato -->`[INFERRED — card aperta: si tiene «Drakh gorûn»?; base: nessuna fonte, nome inventato nella bozza]`<!-- /apparato -->
 
-**Le guardie reali**.<!-- apparato -->`[INFERRED — la scheda numerica non è nel repo; base: il master archiviato del Portale (r.292 «15 guerrieri Elite (Nano Grr 10-12)» e r.368 «15 Guardia Reale (Grr 10-12)»); la forbice si legge come Guerriero 11, il punto medio]`<!-- /apparato --> Quindici guerrieri nani, uno stesso schema per tutti. Nessun +N sull'arma: l'ascia è da guerra nanica normale, e la sola ascia +1 del gelo è quella di Scena 5. Equipaggiamento e talenti sono INFERRED, come sotto.
+**Le guardie reali**.<!-- apparato -->`[CANONE — DM 2026-12-12, 07:39: Guerriero 11, il punto medio della forbice «Grr 10-12» del master archiviato del Portale, r.292 e r.368]`<!-- /apparato --> Quindici guerrieri nani, uno stesso schema per tutti. Nessun +N sull'arma: l'ascia è da guerra nanica normale, e la sola ascia +1 del gelo è quella di Scena 5. Equipaggiamento e talenti sono INFERRED, come sotto.
 
 <!-- blocco: guardia-reale-scheda -->
 ```statblocco
@@ -5228,7 +5227,7 @@ attuale». Ogni card ha la sua marca nel punto indicato.
 | 9 | Il regolista conferma i danni medi del drago contro il re? **Verificata dal regolista**: CD del soffio del Vecchio 31 (10 + ½ × 25 HD + Cos 25 = +7, più 2 di Capacità Focalizzata, già nel blocco) | quelli di «Il drago contro il re» | A.5, «Il drago contro il re» |
 | 10 | ~~Si tiene il tetto di +4 per argano?~~ **Chiusa** `[CANONE — DM 2026-12-09, 18:33]`: sì, detto al tavolo | sì | A.5, elenco del congegno |
 | 11 | ~~A terra con due argani vinti o con tre?~~ **Chiusa** `[CANONE — DM 2026-12-09, 18:08]`: 6,5 m per argano, a terra con tre | tetto = 19,5 − 6,5 × vittorie | A.5, elenco del congegno |
-| 12 | Che scheda usano le guardie reali? Fonte trovata: il master archiviato del Portale, r.292, 15 guerrieri nani d'élite, Grr 10-12 (il DM, 13:05: «guarda il def 05»); scheda numerica costruita in A.5, numeri INFERRED dove la fonte tace (equipaggiamento, talenti) | Grr 10-12, scheda costruita | A.5, elenco del congegno |
+| 12 | ~~Che scheda usano le guardie reali?~~ **Chiusa** `[CANONE — DM 2026-12-12, 07:39]`: Guerriero 11. Fonte trovata: il master archiviato del Portale, r.292, 15 guerrieri nani d'élite, Grr 10-12 (il DM, 13:05: «guarda il def 05»); scheda numerica costruita in A.5, numeri INFERRED dove la fonte tace (equipaggiamento, talenti) | Guerriero 11, scheda di A.5 | A.5, elenco del congegno |
 | 13 | ~~Si tiene «Drakh gorûn»?~~ **Chiusa** `[CANONE — DM 2026-12-05, 13:21 e 13:42]`: comando in nanico, segnale solo alla picchiata | sì | A.5, elenco del congegno |
 | 14 | ~~G2-08 vale sopra i pf della scheda, si contano i pf, o si abbassano?~~ **Chiusa** `[CANONE — DM 2026-12-09, 18:33]`: G2-08 vale come regola di scena | G2-08 vale | A.5, «G2-08, card aperta» |
 | 15 | Quando avanza il re? | **Chiusa**: al corno `[CANONE — DM 2026-12-09, 17:40]` | Scena 11, «Ordine di scena col re» |

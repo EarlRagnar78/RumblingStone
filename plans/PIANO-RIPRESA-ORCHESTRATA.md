@@ -1524,6 +1524,13 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [ ] gli attacchi del segugio infernale mezzo-immondo si giudicano e un dado sbagliato diventa violazione · `python3 -m pytest -q scripts/tests/test_mezzoimmondo_attacchi.py`
 
+- [ ] **R-263** La baseline degli INFERRED aperti sale da 47 a 58, con i marcatori elencati
+  - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: — · Dal: 2026-12-12 · Fonte: coordinatore 12/12 05:40 (la #778, nodo R-226, aspetta questo controllo) · Budget: 10 · Milestone: continuo
+  - Chiusura: `docs/audit/inferred-baseline.json` dice 58, tanti quanti gli [INFERRED] aperti dei documenti vivi, e `python3 scripts/inventory_inferred.py --check` esce 0. Gli 11 in più sono tutti dichiarati con domanda e base (ADR-0109): cerchio-druid7:3, rethmar-city-guard:3, rethmar-militia:3 e arcimago-circolo-otto:4 (#803, la razza che la fonte non scrive); bugbear-assassino:28, drow-assassina:25, rurik-gorunn:28, abbathor:26 e vreek:28 (#824, righe «Requisito speciale»); hobgoblin-captain:5 e arci-druido-circolo:5 (#825). Le tre PR li avevano aggiunti senza aggiornare la baseline; il ratchet non l'ha fermata perché il passo di `ci.yml` (riga 250) ha `continue-on-error: true` (canale testing, ADR-0088).
+  - Misura: `python3 scripts/inventory_inferred.py --check` su main (2baf91a4): «58 contro baseline 47 (+11)», esce 1; con la baseline a 58 esce 0.
+  - Criteri:
+    - [ ] il ratchet degli INFERRED esce 0 con 58 aperti · `python3 scripts/inventory_inferred.py --check`
+
 - [ ] **R-154** `--stato` allineato a `--ordine`, con i pronti già su main esclusi
   - Padre: I · Resp: `sviluppatore` con `autore-documenti` · Dip: R-127 · Dal: 2026-12-03 · Fonte: prova a freddo R-127 (coordinatore nuovo, lacune 2 e 3), coordinatore 3/12 12:58 · Budget: 20 · Milestone: continuo
   - Chiusura: `piano_ripresa.py --stato` elenca i «Prossimi pronti» nell'ordine di `--ordine` (campo `Ordine`, poi ondata e id), senza i nodi già `[~]`, e per i nodi con una PR entrata senza «Chiude: sì» (letta da `git log`) scrive una riga a parte che manda a `--rientro` per il Visto. `--ordine` marca la stessa cosa nella sequenza concordata: «pronto, ma ha già una PR su main: serve il Visto». Le lacune 4 (falsi allarmi di `--rientro`) e 6 (istantanea dei consumi) restano a R-143 e R-152.

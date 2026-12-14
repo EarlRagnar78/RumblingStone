@@ -5381,3 +5381,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** si fonde una alla volta, come ogni PR di Dependabot; la #898 aspetta il suo via.
 - **Misura:** CI della #897 verde sul commit a6b2660a (compreso «Test sulle versioni minime»), mergeable clean il 14/12 alle 06:10 UTC.
 - **Questioni aperte:** pymupdf passa di versione maggiore (1.x → 2.x) e ruff di minore (0.16 → 0.17, che può portare regole nuove): la CI verde li copre per quello che i test toccano, non per i convertitori usati a mano.
+
+### MS-0448 · 2026-12-14 · Dependabot: il gruppo convertitori-settimanale, e la riga «Nodo:» che il push di un umano rende obbligatoria
+
+- **Data:** 2026-12-14
+- **PR:** #898
+- **ADR:** ADR-0099
+- **Nodo:** —
+- **Temi:** dependabot pip convertitori requirements piano nodo actor corpo
+- **Origine:** coordinatore 14/12 06:33 UTC: via alla #898 dopo il merge della #897 (7e478777), con riallineo a main, riga di CHANGELOG, voce storica e riga «Nodo:» nel corpo.
+- **Testo:** Dependabot ha aperto la #898 con un commit solo (2273e51f) su `converters/pdf-to-md-engine/`: `requirements.txt` lxml ≥6.1.3 → ≥6.2.1; `ai_requirements.txt` transformers ≥5.24.1 → ≥5.27.0, spacy ≥3.8.18 → ≥3.8.21, ollama ≥0.6.3 → ≥0.6.5, scikit-learn ≥1.9.1 → ≥1.10.0. Sulla #897 il job «Registro, README e nodo della PR» è fallito dopo il push della riga di CHANGELOG: il passo «Il corpo dichiara il nodo» salta solo se `github.actor` è `dependabot[bot]`, e un push di un altro rende actor chi ha spinto. Il corpo di Dependabot non ha «Nodo:», quindi si aggiunge «Nodo: nessuno (aggiornamento di Dependabot, PI-3)» in fondo al corpo, prima del push. Sulla #897 il corpo era già al tetto di 65.536 caratteri e per fare posto si è tolto l'ultimo elenco dei commit (scikit-learn), già troncato da Dependabot.
+- **Decisioni:** il workflow non si tocca: allentare il cancello (per esempio guardare l'autore della PR invece dell'actor) è una scelta che chiede il sì di Jfs.
+- **Misura:** #897: job fallito alle 06:17, verde alle 06:18 dopo la modifica del corpo (evento edited), unita alle 06:33 in 7e478777. #898: CI verde sul commit di Dependabot 2273e51f prima del riallineo.
+- **Questioni aperte:** ogni PR di Dependabot che riceve la riga di CHANGELOG avrà lo stesso inciampo; chi la prende in carico aggiunge la riga «Nodo:» al corpo prima del push.

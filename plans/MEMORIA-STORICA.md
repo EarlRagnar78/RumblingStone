@@ -5368,3 +5368,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** per le altre taglie il dado scala come un'arma (un passo per taglia), che l'SRD conferma nella tabella «Small or Large Monk Unarmed Damage»; nessuna scheda del repo è Piccola o Grande e monaca. Il potenziamento dei pugni si legge dal testo come `pugni potenti +N`, `mighty fists +N`; altri bonus (guanti, incantesimi) farebbero una violazione e la scheda li dichiara.
 - **Misura:** `verifica_scheda.py Bestiario --json` contro main (2baf91a4): non verificabili 100 → 97, violazioni 0 e 0, verificate sul libro 21 e 21. `test_colpo_del_monaco.py`: 4 passati, con tre prove a contrario (dado 1d10 al 7°, Forza +4 con For 16, pugni potenti +2 con l'amuleto +1); `test_danno*.py`: 66 passati.
 - **Questioni aperte:** il bonus di attacco della raffica (−1/−1 al 5°-8°, nessun malus dal 9°) non è controllato qui: Maewen ha ancora una voce `numero.attacco` («attacco 8, la regola dà 7»), da leggere a parte. Restano le armi che la tabella non ha (scudo, spuntone dello scudo, balista, tre righe senza nome).
+
+### MS-0447 · 2026-12-14 · Dependabot: il gruppo pip-settimanale, 11 aggiornamenti in una PR
+
+- **Data:** 2026-12-14
+- **PR:** #897
+- **ADR:** ADR-0099
+- **Nodo:** —
+- **Temi:** dependabot pip requirements pymupdf ruff scikit-learn aggiornamenti
+- **Origine:** coordinatore 14/12 06:12 UTC: via alla #897 da sola, con la riga di CHANGELOG e la voce storica; la #898 (convertitori-settimanale) solo dopo, con un via separato.
+- **Testo:** Dependabot ha aperto la #897 con un commit solo (a6b2660a) su tre file di requisiti. `requirements.txt`: pyyaml 6.0.3 → 6.0.4, markdown-it-py 4.2.0 → 4.3.0. `requirements-dev.txt`: pytest ≥9.1.1 → ≥9.2.0, pymupdf ≥1.28.2 → ≥2.2, tcod 21.2.1 → 21.2.5, numpy 2.5.3 → 2.5.5, scikit-learn 1.9.1 → 1.10.0, fonttools 4.66.1 → 4.69.1, scikit-image ≥0.25 → ≥0.26.0, ruff 0.16.9 → 0.17.7. `requirements-completo.txt`: spacy ≥3.8 → ≥3.8.21. Come per le #207-#212, la riga di CHANGELOG e questa voce si scrivono sul ramo di Dependabot prima del merge, perché il cancello le esige.
+- **Decisioni:** si fonde una alla volta, come ogni PR di Dependabot; la #898 aspetta il suo via.
+- **Misura:** CI della #897 verde sul commit a6b2660a (compreso «Test sulle versioni minime»), mergeable clean il 14/12 alle 06:10 UTC.
+- **Questioni aperte:** pymupdf passa di versione maggiore (1.x → 2.x) e ruff di minore (0.16 → 0.17, che può portare regole nuove): la CI verde li copre per quello che i test toccano, non per i convertitori usati a mano.

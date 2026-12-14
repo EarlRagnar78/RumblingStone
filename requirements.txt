@@ -25,7 +25,7 @@
 # Pavimento 6.0.2 dal 2026-10-10 (Python 3.13, ADR-0081): la 6.0 non ha wheel
 # per 3.13 e il build dal sorgente fallisce con il Cython di oggi. 6.0.3 dal
 # 2026-10-11, con gli aggiornamenti di Dependabot della #228.
-pyyaml>=6.0.3
+pyyaml>=6.0.4
 
 # ── opzionali, con degradazione dichiarata ───────────────────────────────
 # build_image_derivatives.py (stampa come installarla ed esce 1) e
@@ -45,7 +45,7 @@ tiktoken>=0.14.0
 # 2026-11-11). Senza, il validatore ripiega su una regola stdlib e lo dice:
 # stesso richiamo sul banco di semina (3.944 su 3.944), 184 righe classificate
 # in altro modo.
-markdown-it-py>=4.2.0
+markdown-it-py>=4.3.0
 
 # export_booklet_typst.py, misura_stampa.py, varianti_stampa.py e i validatori
 # con --stampa, tutti attraverso typst_motore.py (ADR-0116, quarta eccezione di

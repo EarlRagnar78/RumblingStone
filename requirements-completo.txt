@@ -54,5 +54,5 @@ sentence-transformers==6.3.0
 # italiano `it_core_news_md` e' CC BY-NC-SA 3.0, quindi si installa qui nel
 # .venv e non entra nel repo. Circa 45 MB. Prova sui 38 voti ciechi del DM in
 # plans/esperimenti/qualita-misurabile-2026-10-22/sintassi/.
-spacy>=3.8
+spacy>=3.8.21
 it_core_news_md @ https://github.com/explosion/spacy-models/releases/download/it_core_news_md-3.8.0/it_core_news_md-3.8.0-py3-none-any.whl

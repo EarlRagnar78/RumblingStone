@@ -779,8 +779,8 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
   - Chiusura: cinque risposte con fonte, o INFERRED con domanda e base (ADR-0109).
   - Misura: `python3 scripts/memoria_storica.py MS-0262` non elenca più le questioni aperte come tali.
 
-- [ ] **R-048** I 23 INFERRED restanti di altri archi e di Fauci
-  - Padre: E · Ordine: 34 · Ramo: campagna · Milestone: continuo
+- [x] **R-048** I 23 INFERRED restanti di altri archi e di Fauci
+  - Padre: E · Ordine: 34 · Ramo: campagna · Milestone: continuo · Visto: #738 · 3546917e · 2026-12-16 · azione piano
   - Resp: thread dell'arco con `regolista` · Dip: — · Dal: 2026-11-25 · Fonte: memoria, stato-aperto
   - Chiusura: ogni INFERRED è risolto con fonte o ha domanda e base.
   - Misura: `python3 scripts/inventory_inferred.py` mostra il conteggio sceso.

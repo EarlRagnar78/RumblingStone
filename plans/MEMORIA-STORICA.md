@@ -5406,3 +5406,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** `raccogli_casi_agenti.py applica` porta nel set otto casi (piattaforma 2, sviluppatore 2, autore-documenti 2, integratore-dm 1, nessuno 1), 0 tolti, tetto rimesso con l'hook invariato. Il set passa da 34 a 42 casi.
 - **Misura:** test prima/dopo: giusti 4/22 → 5/28, macro-F1 358/2145 → 1205/8568 (0,167 → 0,141); dev 4/12 → 4/14; tutto 8/34 → 9/42. Con n=28 sul test la differenza non è significativa: il limite della misura resta n.
 - **Questioni aperte:** il caso 1 della W51 resta in coda finché Jfs non risponde.
+### MS-0450 · 2026-12-09 · R-072: tre piani di mappe e script chiusi con la prova, AUTOMAZIONE-STATO-SESSIONI resta aperto
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0117
+- **Nodo:** R-072
+- **Temi:** chiusura piani render-mappe import-ultraclear audit-scripts automazione-stato-sessioni milestone-1.5.0
+- **Origine:** il coordinatore, 9/12, sul nodo R-072 dell'audit del 30/11.
+- **Testo:** PIANO-RENDER-MAPPE-FEDELTA-DETTAGLI, PIANO-IMPORT-ULTRACLEAR-ASCII-TO-JSON e PIANO-AUDIT-SCRIPTS-QUALITA-E-CONTRATTI passano a «✅ completo» in testa al piano, in INDEX (100%) e in CHANGELOG. I residui sono condizioni scritte, non lavoro aperto: i callout ancorati di RENDER aspettano «un caso vero» (Jfs, 13/11); il gancio `--json-report` di IMPORT è dell'editor visuale (PIANO-EDITOR-VISUALE-MAPPE, §8 ed E5); shellcheck bloccante e convertitori con i test di AUDIT sono criteri della milestone v1.5.0 (`shellcheck-bloccante`, `convertitori-test` in `plans/milestone.json`).
+- **Decisioni:** PIANO-AUTOMAZIONE-STATO-SESSIONI non si chiude: manca il collaudo di `dm.py session end` su una sessione vera, e l'ultima sessione sul ramo di gruppo è la 6 del 20/11, niente del 30/11. Il nodo R-072 resta `[ ]` con la nota «3 piani su 4». Le voci ⬜ del gancio e della migrazione in INDEX (IMPORT) sono passate a ✅ con la data, non cancellate.
+- **Verifica:** il 9/12 `render_map_svg.py --strict --tutti-i-master` esce 0; `validate_maps.py` dà 73 SVG in 10 cartelle e 47 master, tutti allineati; `tools_manifest.py --check` dà 176 tool conformi, 0 warning; pytest su `test_import_ultraclear.py`, `test_contratti_mappe.py` e `test_tools_manifest.py` 32 passati; `test_tools_manifest.py` e `test_determinism.py` 11 passati. Il «70/70 test» del 24/7 non si è potuto riprodurre come cifra e non è stato ripetuto come misura attuale.
+- **Questioni aperte:** AUTOMAZIONE-STATO-SESSIONI aspetta il collaudo di `session end`: Jfs il 10/12 ha scelto di farlo alla fine della prossima sessione giocata (la serata del 30/11 non ha un resoconto). In CI shellcheck resta non bloccante (`.github/workflows/ci.yml`, righe 79-81 e 970-972) fino alla 1.5.0. `validate_maps.py` non ha `--strict`: il controllo rigido sta in `render_map_svg.py`.

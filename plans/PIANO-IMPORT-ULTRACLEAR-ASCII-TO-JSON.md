@@ -22,6 +22,17 @@
 > `rumblingstone-mapmaking`, `rumblingstone-debugging`. Regola d'oro dei piani:
 > chi chiude un lotto aggiorna checklist + `plans/INDEX.md` + `plans/CHANGELOG.md`.
 
+## Stato: ✅ completo (2026-12-09, R-072)
+
+Prova, rilanciata il 2026-12-09: `test_import_ultraclear.py` e
+`test_contratti_mappe.py` passano insieme a `test_tools_manifest.py` (32 test in
+tutto); `render_map_svg.py --strict --tutti-i-master` esce 0. F1-F7 sono del
+2026-07-24, la migrazione delle mappe vive (25 griglie) del 2026-11-09
+(ADR-0117). Due cose restano fuori per scelta e non sono lavoro di questo piano:
+le cartelle `_ARCHIVIO/` (decisione del DM, 2026-11-09) e il gancio «l'editor
+visuale consuma `--json-report`», che appartiene a
+[PIANO-EDITOR-VISUALE-MAPPE](PIANO-EDITOR-VISUALE-MAPPE-TATTICHE.md) (§8 ed E5).
+
 ---
 
 ## §0 — TL;DR

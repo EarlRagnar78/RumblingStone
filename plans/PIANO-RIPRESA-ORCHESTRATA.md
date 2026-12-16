@@ -885,6 +885,12 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
   - Resp: thread «Chiusura piano…» con `autore-documenti`; collaudo di `session end` con `sincronizzatore-giocato` · Dip: — · Dal: 2026-11-30 · Fonte: audit 30/11 §2 e §4 punto 5
   - Chiusura: i piani sono ✅ in INDEX con la prova, e `session end` collaudato sulla serata del 30/11.
   - Misura: `grep -c "✅" plans/INDEX.md` sale dei quattro piani.
+  - Stato 2026-12-09: 3 piani su 4 chiusi (RENDER-MAPPE, IMPORT-ULTRACLEAR, AUDIT-SCRIPTS, con la prova in testa a ciascuno, MS-0450). Resta AUTOMAZIONE-STATO-SESSIONI: il collaudo di `session end` aspetta la card di Jfs, e l'ultima sessione sul ramo di gruppo è la 6 del 20/11, niente del 30/11. Jfs, 10/12: il collaudo si fa alla fine della prossima sessione giocata, e solo allora AUTOMAZIONE passa a ✅.
+  - Criteri:
+    - [x] RENDER-MAPPE è ✅ in INDEX con la prova · `grep -c "RENDER-MAPPE.*✅ completo" plans/INDEX.md`
+    - [x] IMPORT-ULTRACLEAR è ✅ in INDEX con la prova · `grep -c "IMPORT-ULTRACLEAR.*✅ completo" plans/INDEX.md`
+    - [x] AUDIT-SCRIPTS è ✅ in INDEX con la prova · `grep -c "AUDIT-SCRIPTS.*✅ completo" plans/INDEX.md`
+    - [ ] AUTOMAZIONE-STATO-SESSIONI è ✅ dopo il collaudo di `session end` su una sessione vera · `grep -c "AUTOMAZIONE-STATO-SESSIONI.*✅ completo" plans/INDEX.md`
 
 - [ ] **R-073** Coda di chiusura dei piani rimasti: REVISIONE-TRASVERSALE (T10-h aspetta il DM), MASTER-DEF (INVENTARIO-GEMINI e AVVENTURE-COMMUNITY), LEVEL-DESIGN (C2 sul Torrione prima di ARC-08), BOX-DI-LUOGO, STANDALONE-GIARDINO
   - Padre: F · Milestone: continuo

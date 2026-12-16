@@ -1628,8 +1628,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [x] il verificatore non trova più violazioni di critico nell'Abbazia, e nessun altro numero cambia · `python3 scripts/validate_standalone.py`
 
-- [ ] **R-254** Il carico PF1e: capacità per Forza e taglia, categoria di carico ed effetti, dal Core Rulebook
-  - Padre: D · Resp: thread di rilascio con `regolista` e `integratore-dm` · Dip: R-253 · Dal: 2026-12-11 · Fonte: ADR-0126; coordinatore 11/12 06:26 (richiesta di Jfs: regole finite, il carico serve a ogni PG); PRD PF1e, Core Rulebook (`book-cr.db`: «Table: Carrying Capacity», «Table: Encumbrance Effects», «Lifting and Dragging», «Bigger and Smaller Creatures», «Tremendous Strength») · Milestone: v1.2.0
+- [x] **R-254** Il carico PF1e: capacità per Forza e taglia, categoria di carico ed effetti, dal Core Rulebook
+  - Padre: D · Resp: thread di rilascio con `regolista` e `integratore-dm` · Dip: R-253 · Dal: 2026-12-11 · Fonte: ADR-0126; coordinatore 11/12 06:26 (richiesta di Jfs: regole finite, il carico serve a ogni PG); PRD PF1e, Core Rulebook (`book-cr.db`: «Table: Carrying Capacity», «Table: Encumbrance Effects», «Lifting and Dragging», «Bigger and Smaller Creatures», «Tremendous Strength») · Milestone: v1.2.0 · Visto: #832 · dc5faefb · 2026-12-16 · claude
   - Chiusura: il plugin `pf1e` ha `carico.toml` (le righe per Forza da 1 a 29, «+10 ×4», i moltiplicatori di bipedi e quadrupedi per taglia, gli effetti del carico medio e pesante, sollevare e trascinare) scritto da `estrai_carico_pf1e.py` con `--check`, e `dmcore/carico.py` dà i limiti in libbre, la categoria di un peso, gli effetti con la velocità ridotta e quanto si solleva. Il 3.5 non ha il dato e le funzioni tornano None: non cambia.
   - Misura: `python3 -m pytest -q scripts/tests/test_carico_pf1e.py`; `estrai_carico_pf1e.py --check`; nessuna scheda del repo dichiara un carico (R-248): 0 schede in più.
   - Criteri:

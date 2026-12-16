@@ -253,16 +253,6 @@ NORME_SCOPERTE = (
         "sblocca": "PIANO-BOX-DI-LUOGO-E-AREA-CHIAVE B2, D3",
     },
     {
-        "chiave": "fatto_da_due_nodi",
-        "norma": "nodi-e-sei-porte.md — ogni fatto raggiungibile da >=2 nodi",
-        "prerequisito": "le conclusioni e gli indizi sono marcati",
-        "forma": r"<!--\s*indizio\s+C\d+",
-        "dove": "la marcatura `<!-- conclusione C1: … -->` e `<!-- indizio C1 -->` di "
-                "`sviluppo-degli-incontri.md` §21 (2026-10-22): nessun master la usa ancora",
-        "rilevatore_pronto": "domande_developer.py (D21)",
-        "sblocca": "il primo master con un'indagine che la marca",
-    },
-    {
         "chiave": "gradi_dei_pg",
         "norma": "registro-e-ricompense.md — tetto livello+3, max +6, 1 grado/PG/livello",
         "prerequisito": "esiste una scheda personaggio leggibile per i quattro PG",

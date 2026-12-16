@@ -13448,7 +13448,7 @@
      "creatura: la principale sale ogni 2 GS, le due dopo ogni 4 (GS 9) — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
      "taglia (SRD, Improving Monsters): For +8, Des -2, Cos +4",
      "Des 8 **derivata dalla CA di contatto** — il vincolo batte l'array",
-     "Cos 14 **ricavata da pf 77 su 10 DV** — il vincolo batte l'array",
+     "Cos 14 **ricavata da pf 80 su 10 DV** — il vincolo batte l'array",
      "For 24 **ricavata da BAB e lotta** — il vincolo batte l'array",
      "Sag 10 **ricavata da Vol +3 (base +3)** — il tetto del TS batte l'array"
     ]
@@ -13488,7 +13488,7 @@
       0
      ],
      "pf": [
-      77,
+      80,
       "33-127",
       0
      ],
@@ -13567,7 +13567,7 @@
     "pf_dado_sospetto": null,
     "pf_dado_sospetto_col_gs": null,
     "provenienza": "copiate",
-    "senza_note": 3210,
+    "senza_note": 3289,
     "sestine_citate": [],
     "taglia": -1,
     "talenti": {},
@@ -13589,7 +13589,7 @@
     "vincoli": {
      "cos_da_pf": [
       14,
-      "ricavata da pf 77 su 10 DV"
+      "ricavata da pf 80 su 10 DV"
      ],
      "des_da_iniziativa": null,
      "des_vincolata": [
@@ -13615,7 +13615,7 @@
     "media": 80,
     "motivo": null,
     "nuovo": "4d8+6d12+23",
-    "pf": 77,
+    "pf": 80,
     "vecchio": "4d8+6d12+23"
    },
    "scheda": {
@@ -13652,7 +13652,7 @@
     "gs": 9.0,
     "lotta": 20,
     "mischia": "randello enorme +15/+10 (2d8+10) — in ira +17/+12 (2d8+13); con Attacco Poderoso −5: +12/+7 (2d8+23)",
-    "pf": 77,
+    "pf": 80,
     "provenienza": "copiate",
     "tipo": "Large giant, CE",
     "ts": [

@@ -20,6 +20,8 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | **Grimjaw** | SCENA 4 | il Re in ginocchio davanti all'orda, e Hammerfist intera: una fortezza che si arrende vale più di una che brucia | frasi lunghe, da uomo che ha studiato; parla in comune ai nani perché lo capiscano tutti, e in orchesco ai suoi |
 | le Cantitrici | SCENA 4 | — | cantano; fra un canto e l'altro, niente |
 | la guardia nera | SCENA 4 | — | non parlano: parla Grimjaw per loro |
+| i capitani delle torri | SCENA 5 | — | vengono dal pregen del loro settore per una cosa sola, e la dicono a bassa voce |
+| i guastatori | SCENA 5 | — | in goblin, a mezza voce; l'ogre conta i colpi in gigante |
 | il cavaliere | SCENA 6 | — | grida in goblin al drago, che non risponde |
 | le Guardie Reali | SCENA 6 | — | non dicono niente; nessuno scende se il Re non scende |
 | i portatori | SCENA 7 | — | contano i passi a voce bassa |
@@ -46,6 +48,25 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | e prendono 12d6, metà col Riflessi | 22 |
 | SCENA 4 | allora tirano Volontà | 15 |
 | SCENA 4 | Coro della Montagna (terremoto sulla roccia | 22 |
+| SCENA 5 | la prova di Forza è | 35 |
+| SCENA 5 | chi non è nano, 4d8, Riflessi | 14 |
+| SCENA 5 | Cercare e Disattivare Congegni | 28 |
+| SCENA 5 | alla parete della cantina tira Ascoltare | 15 |
+| SCENA 5 | Con Artigianato (pietra) | 15 |
+| SCENA 5 | Cercare | 20 |
+| SCENA 5 | e Artigianato (pietra) | 15 |
+| SCENA 5 | Chi tira Conoscenze (storia) | 20 |
+| SCENA 5 | Ragnhild +23) o sapere bardico | 20 |
+| SCENA 5 | galleria dove fa freddo. Sapienza Magica | 15 |
+| SCENA 5 | reparto portato giù con Artigianato (pietra) | 20 |
+| SCENA 5 | spezza con una prova di Forza | 20 |
+| SCENA 5 | 8d6 danni, Riflessi | 15 |
+| SCENA 5 | 3d6, e niente con Riflessi | 15 |
+| SCENA 5 | tempo del ritorno, tira Sapienza Magica | 15 |
+| SCENA 5 | +25, Harbek +16) o Decifrare Scritture | 20 |
+| SCENA 5 | lì si sa con Conoscenze (storia) | 18 |
+| SCENA 6 | nella zona di scivolamento (3d6, Riflessi | 15 |
+| SCENA 6 | zona di seppellimento, 8d6, Riflessi | 15 |
 | SCENA 6 | se è sulle Mura, tira Riflessi | 29 |
 | SCENA 6 | Volontà | 25 |
 | SCENA 6 | centrato sul Re, 14d4 acido, Riflessi | 29 |
@@ -87,6 +108,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | le Mura, al tramonto | Tolkien lead | 6 |
 | SCENA 4 | il cortile esterno, la riserva | Casa di Davide lead | 6 |
 | SCENA 5 | la Porta Interna, di notte | Casa di Davide lead | 7 |
+| SCENA 5 | le gallerie di Zeth | Tolkien lead, Salvatore support | 8 |
 | SCENA 6 | il cancello, il terzo giorno | Salvatore lead | 6 |
 | SCENA 6 | il cielo, il corno | Tolkien lead | 7 |
 | SCENA 6 | il round 2, il drago che cerca | Salvatore lead | 6 |

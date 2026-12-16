@@ -105,7 +105,7 @@ EOF
 | File | Norma verificabile | Severità | Stato |
 |---|---|---|---|
 | `nodi-e-sei-porte.md` · `congegno-e-enigmi.md` · `famiglie-di-caso.md` · `ricomposizione.md` | i nodi del caso: **≥3 porte** per nodo e **≥1 fisica** (FOR/DES/COS); **6-9 nodi** per caso; **mai più di 9** elementi nella ricomposizione | **maggiore** | 🔴 non misurato — le tre norme hanno lo stesso prerequisito, i nodi marcati nei moduli, e lo sblocca lo stesso gate, **I6** del `PIANO-INDAGINE-E-DEDUZIONE` (⬜, gated su I5). Erano tre righe fino al 2026-10-22 |
-| `nodi-e-sei-porte.md` | ogni fatto raggiungibile da **≥2 nodi diversi** | **maggiore** | 🔴 non misurato — la marcatura esiste dal 2026-10-22 (`<!-- conclusione C1: … -->` e `<!-- indizio C1 -->`, §21 di `sviluppo-degli-incontri.md`) e `domande_developer.py` la conta (D21), ma nessun master la usa ancora: superficie vuota |
+| `nodi-e-sei-porte.md` | ogni fatto raggiungibile da **≥2 nodi diversi** | **maggiore** | 🟢 `domande_developer.py` conta la marcatura (`<!-- conclusione C1: … -->` e `<!-- indizio C1 -->`, §21 di `sviluppo-degli-incontri.md`, D21); dal 2026-12-16 la usa la Scena 5 di `ARC08-DEF-2` (5 occorrenze della forma `<!--\s*indizio\s+C\d+`) |
 | `registro-e-ricompense.md` | tetto **livello + 3** per abilità di classe; **max +6**; 1 grado per PG per livello (ADR-0022) | **maggiore** | 🔴 non misurato — 🔎 **trovato dal cancello stesso, al primo giro**: avevo scritto «`validate_pg.py`», che **non esiste**. Nessuno script del repo controlla i gradi dei PG |
 | `documento-ed-errore-fecondo.md` | box **≤ ~12 righe**, un solo nome proprio | **maggiore** | 🟢 `misura_craft --box` — **stessa norma** di `read-aloud-adulti.md`, ripetuta qui |
 
@@ -188,9 +188,9 @@ EOF
 
 | | Norme registrate |
 |---|---:|
-| 🟢 misurate | 47 |
+| 🟢 misurate | 48 |
 | 🟡 misurate in parte, con il limite scritto | 43 |
-| 🔴 **non misurate, con la ragione scritta** | 14 |
+| 🔴 **non misurate, con la ragione scritta** | 13 |
 | ⚪ non applicabili | 0 |
 
 Il 2026-10-22 (lotto 7e di PIANO-AVVENTURE-COMMUNITY) il conto è passato da 112

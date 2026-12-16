@@ -5534,3 +5534,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Verifica:** `piano_ripresa.py --check` integro a 217 punti; `validate_docs.py --sorgenti` e `validate_prosa.py --documenti` verdi sulla ricerca.
 - **Questioni aperte:** card su YouTube; il PRD del PF1e per la regola dei modificatori; la specifica Universal VTT; Fantasy Grounds e il formato dati di Dungeon Revealer non letti.
 
+### MS-0460 · 2026-12-16 · ARC-08 DEF-2: le analisi esterne verificate e il fronte sotterraneo dalle gallerie di Zeth
+
+- **Data:** 2026-12-16
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-286
+- **Temi:** arc08 hammerfist def-2 gallerie-zeth mina railroad nani-al-cuore camera-di-mina
+- **Origine:** richiesta di Jfs del 15/12 («analizza e integra correggendo gli errori nell'ARC-08 per eliminare il railroad»), le sue card del 15 e 16/12, e la riga del 16/12 in `plans/CHANGELOG.md`.
+- **Testo:** Le quattro analisi esterne sono dati, non canone, e sono state confrontate col repo riga per riga (`/mnt/project-files/arc08-analisi-esterne-2026-12-15/VERIFICA-ANALISI.md`). Il report definitivo era corretto nei difetti (90 nani contro 82 all'incrocio, commento HTML su Grimjaw, capitano al posto di Grimjaw, Dara, default del flashback, «colpo a segno» contro RD e RI, battente ovest) anche se citava file con nomi sbagliati; le altre tre analisi poggiavano su un modulo che non è il nostro («il Salto del Rubino» come luogo, Re Thrain, Ugar, un secondo contatore di Punti Difesa). Si è salvata l'idea di una mina sotto le torri, riscritta con le gallerie di Zeth del 372 DR e con il Morale della rocca come unico contatore. In `ARC08-DEF-2` Scena 5 è entrato il fronte sotterraneo: i guastatori vengono da una frattura sotto lo sfiato di drenaggio murato sul fianco nord-ovest; la rete è mista (tratti di Zeth e rami nanici scavati dopo il 372); la mina scatta nella notte del Giorno 2 e nessun esito è scritto prima dei dadi. L'ogre Frantumapietra passa da 77 a 80 pf (100 in ira) in `Bestiario/mostri/ogre-frantumapietra-barbaro6-cr9.md`.
+- **Decisioni:** D23-D27 del piano master (tabella `decisioni-dm`, eco del 15 e del 16/12); `[CANONE — DM 2026-12-15]` per «fronte sotterraneo» e «il +1 al morale per il drago ferito»; `[CANONE — DM 2026-12-16]` per le scelte sul fronte, per «posizione della camera di mina» e per «quanti nani al Cuore».
+- **Misura:** `ARC08-DEF-2` 2.846 → 3.428 righe; marche `[INFERRED —` 0 → 36 in DEF-2 e 0 in `ARC08-10`; `validate_modules.py` 0 errori prima e dopo; `conformita_statblocchi.py --master` 0 conti che non tornano prima e dopo; `coerenza_campagna.py fatti` su `08_La Battaglia Di Hammerfist` 0 contraddizioni prima e dopo, con 85 → 89 entità e 350 → 360 occorrenze.
+- **Questioni aperte:** il master resta alfa: manca il lettore a freddo sul testo definitivo e il voto cieco di Jfs sul box (ADR-0075, ADR-0093); le 36 marche aperte (la frattura, la scala dei livelli, i rimandi alle griglie); G1 e G2 delle griglie da rifare con R-268.
+- **Solo qui:** la scelta A su «posizione della camera di mina» (camera subito sotto le fondamenta, scala murata dalla cantina) e su «quanti nani al Cuore» (somma dei PFU del Registro, 90 solo massimo) è del 16/12 12:54 (ora di Roma), thread ARC-08; il criterio di R-286 sul testo fuori dallo storico perché «bocca nascosta» sta nei blocchi storici.

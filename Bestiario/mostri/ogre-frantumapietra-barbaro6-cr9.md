@@ -10,7 +10,7 @@ spazio: 3 m
 portata: 3 m
 ca: 18
 ca-dettaglio: (−1 taglia, +5 naturale, +5 cotta di maglia, −1 Des), contatto 8, colto alla sprovvista 18 — 16 in ira
-pf: 77
+pf: 80
 pf-dado: 4d8+6d12+23
 ts: Temp +11, Rifl +2, Vol +3
 attributi: For 25 Des 8 Cos 15 Int 6 Sag 10 Car 7
@@ -25,7 +25,7 @@ attacchi:
 
 > [GENERATO] `attributi` copiati dalla riga delle caratteristiche di questa stessa scheda da `scripts/genera_attributi.py`.
 
-Large giant, CE. **DV 4d8 + 6d12**. **hp 77** (**97 in ira**). **CA 18** (−1 taglia, +5 naturale, +5 cotta di maglia, −1 Des), contatto 8, colto alla sprovvista 18 — **16 in ira**. Iniziativa −1. Vel 10,5 m in cotta di maglia (15 m senza armatura).
+Large giant, CE. **DV 4d8 + 6d12**. **hp 80** (**100 in ira**; media di 4d8+6d12+23, Robustezza +3 compresa: Cos 15 = +2 per DV, +20 in ira). **CA 18** (−1 taglia, +5 naturale, +5 cotta di maglia, −1 Des), contatto 8, colto alla sprovvista 18 — **16 in ira**. Iniziativa −1. Vel 10,5 m in cotta di maglia (15 m senza armatura).
 **TS** Temp +11, Rifl +2, Vol +3 (**+13/+2/+5 in ira**). **BAB/Lotta** +9/**+20**.
 **Mischia** randello enorme +15/+10 (2d8+10) — **in ira +17/+12 (2d8+13)**; con Attacco Poderoso −5: **+12/+7 (2d8+23)**.
 **Distanza** roccia +7 (2d6+7, gittata 36 m).

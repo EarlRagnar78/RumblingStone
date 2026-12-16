@@ -1707,6 +1707,15 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [ ] il comando riporta la baseline · `python3 scripts/sovrapposizione_372_1372.py | grep -q "oggetti 1/8 presenti"`
     - [ ] il manifest degli strumenti è allineato · `python3 scripts/tools_manifest.py --check`
     - [ ] le tolleranze (asse 1 colonna, torre nord 4, atrio 2 e 1) sono confermate da Jfs · `non verificabile: la risposta sta nella chat`
+- [ ] **R-286** ARC-08 DEF-2 senza railroad: il fronte sotterraneo dalle gallerie di Zeth, le correzioni del report esterno e le scelte di Jfs del 15 e 16/12
+  - Padre: E · Ordine: 93 · Milestone: continuo
+  - Resp: thread dell'arco con `autore-master`, `regolista`, `autore-prosa-gioco`, `custode-canone`, `lettore-a-freddo`, `autore-documenti` · Dip: R-265 · Dal: 2026-12-16 · Fonte: Jfs 15/12 («analizza e integra correggendo gli errori nell'ARC-08 per eliminare il railroad») e 16/12 (card: gallerie di Zeth, Morale della rocca come unico contatore, mina nella notte del Giorno 2, frattura sotto lo sfiato murato, rete mista, +1 al morale solo con danno effettivo); coordinatore 16/12 12:28
+  - Chiusura: `ARC08-DEF-2` Scena 5 ha il fronte sotterraneo (guastatori dalla frattura sotto lo sfiato di drenaggio, rete mista di tratti di Zeth e rami nanici, livelli G1/G2/G3, mina fermata o no) senza esiti scritti in anticipo e con il Morale della rocca come unico contatore; i sette rilievi del report esterno (90 nani, capitano al posto di Grimjaw, Dara, default del flashback, danno effettivo, battente ovest, copertura del Re) sono applicati; le quattro analisi esterne sono verificate con file e riga in `/mnt/project-files/arc08-analisi-esterne-2026-12-15/VERIFICA-ANALISI.md`. Le mappe HF-6 non sono in questa PR: le rifà il nodo R-268.
+  - Misura: `python3 scripts/validate_modules.py` e `python3 scripts/conformita_statblocchi.py --master` escono 0 prima e dopo; `python3 scripts/coerenza_campagna.py fatti` da 2 contraddizioni nuove a 0; la riga «ARC-08 Hammerfist» di `python3 scripts/misura_craft.py` non peggiora nessuna norma. Il master resta alfa finché non passa il lettore a freddo e il voto cieco di Jfs sul box (ADR-0075, ADR-0093).
+  - Criteri:
+    - [ ] la Scena 5 ha la mina sotto le torri e il Morale della rocca · `grep -q "La mina sotto le torri" "08_La Battaglia Di Hammerfist/ARC08-DEF-2-TRE-GIORNI-DI-SANGUE.md"`
+    - [ ] nessun ingresso dal Cuore per i guastatori · `! perl -0pe 's/<!-- storico -->.*?<!-- \/storico -->//gs' "08_La Battaglia Di Hammerfist/ARC08-DEF-2-TRE-GIORNI-DI-SANGUE.md" | tr '\n' ' ' | grep -qi "bocca nascosta"`
+    - [ ] il master passa i controlli di modulo · `python3 scripts/validate_modules.py`
 
 - [ ] **R-262** I non verificabili del Bestiario: il colpo senz'armi e la raffica di colpi del monaco
   - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-178 · Dal: 2026-12-12 · Fonte: richiesta di Jfs dell'11/12 18:17 («superiamo i limiti e riduciamo i non verificati»); classificazione delle 38 voci di `numero.danno`, gruppo B, coordinatore 12/12 05:27 («la tua prossima PR sul danno ha la precedenza») · Budget: 15 · Milestone: v1.2.0

@@ -1,10 +1,10 @@
 {
  "nota": "Set d'oro dell'instradamento degli agenti (ADR-0154). Messaggi veri: le radici dei thread del progetto scritte da Jfs (dal 10/10 al 27/11), più gli avvisi del coordinatore e i resoconti dei sottoagenti che l'hook UserPromptSubmit riceve come se fossero messaggi. «atteso» è il primo agente che il lavoro chiede, o «nessuno» se il messaggio non chiede lavoro a uno specialista; etichetta del thread «Misurare e migliorare agenti, skill e automatismi», poi una seconda etichettatura alla cieca (annotatore_b, un sottoagente che non vedeva le prime: kappa di Cohen 0,78 sui primi 28, accordo 23 su 28). Dove le due etichette differiscono, quella di B è fra le «accettabili». Split temporale: «dev» prima del 2026-11-19, «test» dal 2026-11-19; le regole si tarano solo sul dev. I testi lunghi con un articolo incollato tengono solo la parte scritta da Jfs. Etichette confermate dal DM caso per caso su card il 2026-11-27 (scelte in /mnt/project-files/agenti-eval-2026-11-27/SCELTE-JFS.tsv): cambiati i casi «stack MCP» (→ piattaforma), «ricerca accanto al changelog» (→ autore-documenti), «Skullcrusher nel cortile» (→ autore-master), «best practice di Claude Code» (→ sviluppatore), «uso reale di connettori» (→ piattaforma); tolto «Sì grazie» perché senza contesto non si etichetta. Dopo l'arrivo di custode-memoria (#529, ADR-0151), Jfs ha rietichettato «memoria del progetto oltre il limite» da sviluppatore a custode-memoria (card del 2026-11-27). Il kappa sopra è quello misurato prima della conferma. Dal 2026-11-27 i casi raccolti ogni settimana dai thread nuovi (raccogli_casi_agenti.py, etichetta confermata da Jfs su card) portano id_messaggio e hanno lo split per hash: sha256 dell'id, pari dev e dispari test, come gli split stabili di TFDS e Hugging Face, che non si rimescolano quando il set cresce.",
  "tetto": {
-  "nota": "Cricchetto di instradamento_agenti.py --check sullo split test (ADR-0154): conteggi interi minimi e macro-F1 esatta. Rimesso il 2026-11-27 dopo la conferma delle etichette da parte del DM: è cambiato il set, non l'hook (prima 4/18, 107/1155 sulle etichette non confermate), poi alzato dopo il riallineo a main 77748c5b con la rietichettatura di custode-memoria. Alzato il 2026-11-27 dalla macro-F1 41/252 a 58/315 con gli omonimi dei trigger (M2, tecnica 2; giusti invariati). Si alza a mano quando --check avvisa che la misura è salita; non si abbassa. Ultima rimessa (raccogli_casi_agenti.py applica): 2026-12-05, entrati 1 casi confermati da Jfs; è cambiato il set, non l'hook (prima sul test giusti 4/21, indulgenti 4/21, macro-F1 329/1950). Il tetto si rimette solo con applica, che misura l'hook invariato sul set nuovo: a mano non si abbassa.",
-  "giusti": 4,
-  "giusti_indulgenti": 4,
-  "macro_f1": "358/2145"
+  "nota": "Cricchetto di instradamento_agenti.py --check sullo split test (ADR-0154): conteggi interi minimi e macro-F1 esatta. Rimesso il 2026-11-27 dopo la conferma delle etichette da parte del DM: è cambiato il set, non l'hook (prima 4/18, 107/1155 sulle etichette non confermate), poi alzato dopo il riallineo a main 77748c5b con la rietichettatura di custode-memoria. Alzato il 2026-11-27 dalla macro-F1 41/252 a 58/315 con gli omonimi dei trigger (M2, tecnica 2; giusti invariati). Si alza a mano quando --check avvisa che la misura è salita; non si abbassa. Ultima rimessa (raccogli_casi_agenti.py applica): 2026-12-16, entrati 8 casi confermati da Jfs; è cambiato il set, non l'hook (prima sul test giusti 4/22, indulgenti 4/22, macro-F1 358/2145). Il tetto si rimette solo con applica, che misura l'hook invariato sul set nuovo: a mano non si abbassa.",
+  "giusti": 5,
+  "giusti_indulgenti": 5,
+  "macro_f1": "1205/8568"
  },
  "casi": [
   {
@@ -419,6 +419,94 @@
     "sviluppatore",
     "autore-documenti"
    ]
+  },
+  {
+   "data": "2026-12-10",
+   "fonte": "thread «Verificare le schede con il libro RHoD»",
+   "tipo": "dm",
+   "testo": "per la lettura del libro cosa aspetti ps magari ha senso usare  https://github.com/ocrmypdf/OCRmyPDF se la licenza lo permette e ha senso utilizzarlo ed integratro tra i tool del repo anche per leggere il libro ?",
+   "atteso": "piattaforma",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "dev",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEG4yp34EwVr4WQQRnYtPxxLR"
+  },
+  {
+   "data": "2026-12-10",
+   "fonte": "thread «Progettare la UX del DM separata dal motore»",
+   "tipo": "dm",
+   "testo": "aggiungili quando ha più senso aggiungerli come nodi non credi valuta e aggiungili dove inzia ad avere senso anche dm deve avere dei plugin ed integration che devon oessere facili da abilitare e disbilitare quindi non un menu a una ux per dm direi magari gia pensata con api rest se ha senso in modo che sia + facile cambiare ed aggiornare l'intefaccia grafica e la ux e divide l'engine dal interfaccia se ha senso e segue  le best pratices dello sviluppo softare e ingegneristico",
+   "atteso": "integratore-dm",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "test",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEG9ck461QxMArDL3tbQeJCBa"
+  },
+  {
+   "data": "2026-12-10",
+   "fonte": "thread «Collegare ai nodi i thread fermi»",
+   "tipo": "dm",
+   "testo": "ci sono altri threads senza nodi assegnati inattivi che dovrebbero averlo in mod da non dimenticarli ? controlla ed aggiornali se necessario",
+   "atteso": "autore-documenti",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "test",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEG8rJw7XYwQYs6KC1f9jzeCp"
+  },
+  {
+   "data": "2026-12-13",
+   "fonte": "thread «Sistemare il notebook giudice su Kaggle»",
+   "tipo": "dm",
+   "testo": "Senti ho fatto partire a mano il notebook giudice 169 ed ora e partito e mi ja dato questo errore in testa che ti incollati possono risolvere e poi vedere se si puo fare partire un job in batch con ip notebook corretto se non altri job in coda?",
+   "atteso": "sviluppatore",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "test",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGXqj9nMRfiaVLxaLjMXxhYS"
+  },
+  {
+   "data": "2026-12-09",
+   "fonte": "thread «Legare le milestone al piano master»",
+   "tipo": "dm",
+   "testo": "quali sono i migliori metodi per gestire coerentemente le milestone con il completamento del pinao e la sua futura espansione raffinamentio quali sono le best pratices della communiti si possono applicare le nostro Repo e plan e progetto ?",
+   "atteso": "piattaforma",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "test",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGXTDL8vAmRbfQLASBPJwohh"
+  },
+  {
+   "data": "2026-12-09",
+   "fonte": "thread «Far avanzare il piano in automatico»",
+   "tipo": "dm",
+   "testo": "si grazie per favore avviaalo e correggi tutto altrimenti aumentano solo threads il piano non fva avanti e si aprono solo casistiche che non si chudono mai",
+   "atteso": "sviluppatore",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "dev",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGWBguuaVfVbm7G1ZeafJNfj"
+  },
+  {
+   "data": "2026-12-09",
+   "fonte": "thread «Riorganizzare il README sugli standard enterprise»",
+   "tipo": "dm",
+   "testo": "no le voglio nella documentazione per tutte le decisione che si rifanno  a standard che mi sembrerebbe normale per un progetto del genere o mi sbaglio . Ps il readme segue lo standar dei migliori progetti enterprise like presenti su github o potrebbe essere migliorato o riorganizzato meglio ?",
+   "atteso": "autore-documenti",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "test",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGPqwoyJFNier3hawjWnCE9u"
+  },
+  {
+   "data": "2026-12-09",
+   "fonte": "avviso del coordinatore nel canale",
+   "tipo": "coordinatore",
+   "testo": "Ho chiuso #705, #706 e #636, ognuna con il rimando alla PR già unita che ne contiene il lavoro: #707 e #708 per le prime due, #675 per la #636.",
+   "atteso": "nessuno",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "test",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGL8wJUNXe6DeEEEu5hrAH4W"
   }
  ]
 }

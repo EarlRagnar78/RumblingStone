@@ -388,9 +388,9 @@ class TestRegistroVero(unittest.TestCase):
         r = E.esegui(self.reg, E.RADICE)
         self.assertEqual(r["esito"], 0, r)
         val = {(v["id"], m["nome"]): m["valore"] for v in r["voci"] for m in v["metriche"]}
-        self.assertEqual(val[("instradamento_agenti", "giusti")], "4")
-        self.assertEqual(val[("instradamento_agenti", "giusti_indulgenti")], "4")
-        self.assertEqual(val[("instradamento_agenti", "macro_f1")], "358/2145")
+        self.assertEqual(val[("instradamento_agenti", "giusti")], "5")
+        self.assertEqual(val[("instradamento_agenti", "giusti_indulgenti")], "5")
+        self.assertEqual(val[("instradamento_agenti", "macro_f1")], "1205/8568")
         self.assertEqual(val[("instradamento_skill", "omissioni")], "17")
         self.assertEqual(val[("instradamento_skill", "violazioni")], "1")
         self.assertEqual(val[("instradamento_skill", "conflitti_l1")], "0")

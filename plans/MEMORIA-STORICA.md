@@ -5494,3 +5494,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** vale il testo del libretto (insieme al gesto Combattere); la regola del gesto dal 3° scritta nelle carte il 16/12 mattina è superata dalla card delle 11:09.
 - **Verifica:** `grep -c "in quel round non fai Combattere"` nell'handout = 0; `grep -c "10/male"` = 0.
 - **Questioni aperte:** TS di Dara e BAB di Nala restano su card (classi non SRD).
+
+### MS-0457 · 2026-12-16 · Audit di ARC-08: mancano DEF-3 e DEF-4, e il cortile del 1372 non riprende quello del 372
+
+- **Data:** 2026-12-16
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-265
+- **Temi:** arc08 hammerfist 372 1372 mappe def-3 def-4 coerenza-epoche
+- **Origine:** Jfs 16/12 (portare l'ARC-08 al livello delle AP, mappe coerenti fra il 372 e il 1372); la riga del 16/12 in `plans/CHANGELOG.md`.
+- **Testo:** `ARC08-DEF-3` e `ARC08-DEF-4` non esistono: le Sessioni 3 e 4 vivono nella Guida DM. Nelle mappe del 1372 la porta del 372 (Porta Interna) e la statua non stanno più sullo stesso asse (6 colonne, 9 m), «B2 è la torre nord del 372» sta a 57 m dalla statua mentre nel 372 la torre è a 10,5 m, e sette oggetti su otto del cortile del 372 non compaiono in nessun file del 1372. Nessuna decisione datata di Jfs conferma «B2 = torre del 372»: nella ZONE è `[INFERRED]`. I verificatori di mappe danno 0 errori e voto medio 97 ma non confrontano le epoche.
+- **Trovato nel repo:** `plans/esperimenti/arc08-def-2026-12-16/AUDIT-E-PIANO-ARC08.md` · `plans/esperimenti/a3-arc08/ZONE-HAMMERFIST-372-1372.md` · `08_La Battaglia Di Hammerfist/Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md` · `07_il Portale Della Forgia Eterna/Mappe/ARC07-MAPPE-DEFINITIVO.md` (M7-B).
+- **Misura:** oggetti del cortile del 372 presenti nel 1372, 1 su 8; scarto porta-statua, 9 m.
+- **Questioni aperte:** card S1 (dove sta il nucleo del 372) e S2 (quali oggetti restano) a Jfs; S3 (dove stanno 3Y e 3Z rispetto a M7-E e M7-F) dopo la PR del thread sul fronte sotterraneo.

@@ -24,7 +24,10 @@ Quattro tipi di criterio, ognuno vero o falso:
 
 Una milestone è **pronta** se tutti i criteri sono veri tranne i tre del
 rilascio stesso (`fatto-changelog`, `fatto-versione`, `fatto-tag`), e
-**rilasciata** se sono veri anche quelli; altrimenti **non pronta**, con l'id
+**rilasciata** se sono veri anche quelli. Se la radice è un repo git senza nessun
+tag (clone che non li ha presi), `fatto-tag` sarebbe falso anche per una versione
+già rilasciata: lo stato è allora **tag non letti**, mai «pronta», e `--pronte` la
+lascia fuori con un avviso su stderr. Altrimenti **non pronta**, con l'id
 dei criteri falsi.
 
 Il registro è **rotto** (exit 2, sempre, prima di valutare) se non è JSON, se
@@ -228,8 +231,28 @@ def _valuta_comando(c: dict, radice: Path, timeout: float, memo: dict) -> tuple[
     return memo[cmd]
 
 
+def tag_non_letti(radice: Path) -> bool:
+    """Vero se la radice è un repo git senza nessun tag: il clone non li ha presi.
+
+    Senza tag `fatto-tag` è falso per ogni versione, anche per una già rilasciata,
+    e una milestone rilasciata comparirebbe come «pronta» (falso positivo). Fuori
+    da un repo git (le prove, un'esportazione) non c'è niente da dire: falso.
+    """
+    try:
+        dentro = subprocess.run(["git", "-C", str(radice), "rev-parse", "--git-dir"],
+                                capture_output=True, text=True, timeout=30)
+        if dentro.returncode != 0:
+            return False
+        tag = subprocess.run(["git", "-C", str(radice), "tag", "-l"],
+                             capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    return tag.returncode == 0 and not tag.stdout.strip()
+
+
 def valuta(reg: dict, radice: Path, timeout: float = TIMEOUT) -> list[dict]:
     memo: dict = {}
+    senza_tag = tag_non_letti(radice)
     uscita = []
     for m in reg["milestone"]:
         criteri = []
@@ -254,6 +277,8 @@ def valuta(reg: dict, radice: Path, timeout: float = TIMEOUT) -> list[dict]:
             stato = "non pronta"
         elif all(c["vero"] for c in criteri):
             stato = "rilasciata"
+        elif senza_tag:
+            stato = "tag non letti"
         else:
             stato = "pronta"
         uscita.append({"numero": m["numero"], "versione": m["versione"], "titolo": m["titolo"],
@@ -343,6 +368,10 @@ def main(argv: list[str] | None = None) -> int:
 
     esiti = valuta(reg, radice, a.timeout)
     pronte = [m["versione"] for m in esiti if m["stato"] == "pronta"]
+    for m in esiti:
+        if m["stato"] == "tag non letti":
+            print(f"! {m['versione']}: il clone non ha tag (git fetch --tags): non si può dire "
+                  "se è già rilasciata, quindi non è «pronta»", file=sys.stderr)
     github = confronta_github(reg, radice) if a.github else None
 
     if a.pronte:

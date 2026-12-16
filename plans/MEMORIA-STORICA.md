@@ -5418,3 +5418,28 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** PIANO-AUTOMAZIONE-STATO-SESSIONI non si chiude: manca il collaudo di `dm.py session end` su una sessione vera, e l'ultima sessione sul ramo di gruppo è la 6 del 20/11, niente del 30/11. Il nodo R-072 resta `[ ]` con la nota «3 piani su 4». Le voci ⬜ del gancio e della migrazione in INDEX (IMPORT) sono passate a ✅ con la data, non cancellate.
 - **Verifica:** il 9/12 `render_map_svg.py --strict --tutti-i-master` esce 0; `validate_maps.py` dà 73 SVG in 10 cartelle e 47 master, tutti allineati; `tools_manifest.py --check` dà 176 tool conformi, 0 warning; pytest su `test_import_ultraclear.py`, `test_contratti_mappe.py` e `test_tools_manifest.py` 32 passati; `test_tools_manifest.py` e `test_determinism.py` 11 passati. Il «70/70 test» del 24/7 non si è potuto riprodurre come cifra e non è stato ripetuto come misura attuale.
 - **Questioni aperte:** AUTOMAZIONE-STATO-SESSIONI aspetta il collaudo di `session end`: Jfs il 10/12 ha scelto di farlo alla fine della prossima sessione giocata (la serata del 30/11 non ha un resoconto). In CI shellcheck resta non bloccante (`.github/workflows/ci.yml`, righe 79-81 e 970-972) fino alla 1.5.0. `validate_maps.py` non ha `--strict`: il controllo rigido sta in `render_map_svg.py`.
+
+### MS-0451 · 2026-12-09 · #695 entrata senza riga in changelog: Salto Fiammeggiante dopo l'atterraggio, poteri dei guanti sulla Cintura
+
+- **Data:** 2026-12-09
+- **PR:** #695
+- **ADR:** —
+- **Nodo:** R-147
+- **Temi:** tordek artefatti salto-fiammeggiante bracieri cintura guanti canone
+- **Origine:** audit del 7/12 del coordinatore: la #695 non aveva né riga in `plans/CHANGELOG.md` né voce qui (il corpo diceva `MS: MS-NNNN`).
+- **Testo:** La #695 è entrata il 6/12. Il foglio `05b` riscrive la sezione sul Salto Fiammeggiante e la carica, calcolata sul monaco di Tordek (Guerriero 4 / Monaco 8, Forza 20). Due scelte di Jfs: l'attacco viene dopo l'atterraggio, senza caduta; il Salto Fiammeggiante non entra in una carica (si carica con Attacco in Salto). Canone di Jfs del 6/12: i poteri dei Guanti dell'Ogre (+2 Forza) e le cariche dei Guanti della Devastazione stanno sulla Cintura, lo slot Mani resta ai Bracieri. Allineate le schede `05`, `00` e `02`.
+- **Verifica:** `conformita_statblocchi.py --cancello-numeri` senza scarti nuovi; calcoli riletti da un verificatore indipendente. Non verificati sul libro: testi di Attacco in Salto, Calcio Volante e Calcio Rotante; bonus di potenziamento dei Bracieri sui colpi; colonna del 13°.
+- **Questioni aperte:** le cariche si spendono alla conferma del critico (scheda `05`), la PCGen le dichiara prima del tiro; restano le conferme di Roberto e il ramo di gruppo con il sincronizzatore.
+
+### MS-0452 · 2026-12-09 · R-138: la milestone «pronta» non si dice su un clone senza tag
+
+- **Data:** 2026-12-09
+- **PR:** —
+- **ADR:** ADR-0152
+- **Nodo:** R-138
+- **Temi:** milestone rilascio tag falso-positivo rilevatore
+- **Origine:** audit del 7/12 del coordinatore: `milestone_pronte.py --pronte` dà un falso positivo perché non guarda i tag.
+- **Testo:** `fatto-tag` è `git rev-parse refs/tags/vX.Y.Z`: in un clone senza tag è falso anche per una versione già uscita, e una milestone rilasciata risultava «pronta». Ora, se la radice è un repo git senza alcun tag, lo stato è «tag non letti», `--pronte` la esclude e scrive un avviso su stderr. Il caso era dedotto dal codice e non riprodotto: il workflow `milestone.yml` prende i tag (`fetch-tags`), e i suoi run del 7/12 sono verdi; il rischio è nella routine del lunedì o in un clone locale che lancia `--pronte` senza tag.
+- **Decisioni:** conservativo: un clone senza tag con una milestone davvero pronta non la segnala finché non prende i tag. Fuori da un repo git (le prove) il comportamento non cambia.
+- **Verifica:** 28 test di `test_milestone_pronte.py` passati, 2 nuovi.
+- **Questioni aperte:** se il falso positivo visto dall'audit era un altro (per esempio una versione con tag ma con il criterio `fatto-changelog` falso), va detto e si corregge qui. La milestone 1 (v1.1.0) su GitHub resta aperta: chiuderla è una scrittura su GitHub che aspetta il sì di Jfs.

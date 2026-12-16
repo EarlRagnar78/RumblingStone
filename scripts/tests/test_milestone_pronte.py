@@ -191,6 +191,37 @@ class TestPronta(_ConRepo):
         self.assertIn("1.1.0", p.stdout)
 
 
+class TestCloneSenzaTag(_ConRepo):
+    """Un clone senza tag non può dire «pronta»: la versione potrebbe essere già uscita."""
+
+    def _git(self, *args: str) -> None:
+        subprocess.run(["git", "-C", str(self.repo.radice), *args], check=True,
+                       capture_output=True, text=True)
+
+    def _repo_git(self) -> None:
+        self._git("init", "-q")
+        self._git("-c", "user.email=t@example.test", "-c", "user.name=t",
+                  "commit", "-q", "--allow-empty", "-m", "x")
+
+    def test_repo_git_senza_tag_non_dice_pronta(self):
+        self.repo.scrivi([milestone(1, "1.1.0", criteri_di_lavoro() + criteri_di_rilascio(False))])
+        self._repo_git()
+        p = self.repo.lancia("--pronte")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertEqual(p.stdout.strip(), "")
+        self.assertIn("non ha tag", p.stderr)
+        dati = json.loads(self.repo.lancia("--json").stdout)
+        self.assertEqual(dati["milestone"][0]["stato"], "tag non letti")
+        self.assertEqual(dati["pronte"], [])
+
+    def test_repo_git_con_un_tag_torna_pronta(self):
+        self.repo.scrivi([milestone(1, "1.1.0", criteri_di_lavoro() + criteri_di_rilascio(False))])
+        self._repo_git()
+        self._git("tag", "v1.0.0")
+        p = self.repo.lancia("--pronte")
+        self.assertEqual(p.stdout.split(), ["1.1.0"])
+
+
 class TestNonPronta(_ConRepo):
     def test_un_criterio_file_falso(self):
         self.repo.scrivi([milestone(1, "1.1.0",

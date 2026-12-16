@@ -1573,8 +1573,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] gli scudi PF1e si leggono in ogni forma e il 3.5 non cambia · `python3 -m pytest -q scripts/tests/test_classe_armatura.py`
   - Residui dichiarati (11/12): i valori degli scudi (buckler +1, leggeri +1, pesanti +2, torre +4 con Des max 2) non si sono potuti rileggere sul PRD, che nella cache non ha il Core Rulebook; «+4 shield» (l'incantesimo senza asterisco) è letto come scudo di base 2 e dà una violazione, come già nel 3.5; «scudo di fede» è letto come scudo di base 2 (deviazione, come nel 3.5); nel Giardino PF1e (`appendice_creature.md`, righe 88 e 123) la pipeline non raggiunge la riga della CA e il conto non gira.
 
-- [ ] **R-247** Le 70 creature PF1e senza velocità a terra: sono creature che non camminano, non un dato mancante
-  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-223 · Dal: 2026-12-11 · Fonte: ADR-0126; coordinatore 11/12 01:59; PRD PF1e (PSRD-Data@76ea4784, `creature_details.speed`) · Milestone: v1.2.0
+- [x] **R-247** Le 70 creature PF1e senza velocità a terra: sono creature che non camminano, non un dato mancante
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-223 · Dal: 2026-12-11 · Fonte: ADR-0126; coordinatore 11/12 01:59; PRD PF1e (PSRD-Data@76ea4784, `creature_details.speed`) · Milestone: v1.2.0 · Visto: #817 · 50ae0168 · 2026-12-16 · claude
   - Chiusura: la misura sulla riga «Speed» del PRD dice che le 70 creature di `creature_base.toml` senza `vel` hanno solo volo (48), solo nuoto (21) o volo e nuoto (1, nightshade nightwave): nessuna ha una velocità a terra, quindi non c'è un numero da aggiungere e `vel` resta assente (la scheda resta non verificabile, come prima). Un test fissa il conto.
   - Misura: `python3 -m pytest -q scripts/tests/test_velocita_pf1e.py`; nel repo nessuna scheda PF1e ha una di queste creature come base: 0 schede in più, e nessuna in meno.
   - Criteri:

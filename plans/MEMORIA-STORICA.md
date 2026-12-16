@@ -5547,3 +5547,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** `ARC08-DEF-2` 2.846 → 3.428 righe; marche `[INFERRED —` 0 → 36 in DEF-2 e 0 in `ARC08-10`; `validate_modules.py` 0 errori prima e dopo; `conformita_statblocchi.py --master` 0 conti che non tornano prima e dopo; `coerenza_campagna.py fatti` su `08_La Battaglia Di Hammerfist` 0 contraddizioni prima e dopo, con 85 → 89 entità e 350 → 360 occorrenze.
 - **Questioni aperte:** il master resta alfa: manca il lettore a freddo sul testo definitivo e il voto cieco di Jfs sul box (ADR-0075, ADR-0093); le 36 marche aperte (la frattura, la scala dei livelli, i rimandi alle griglie); G1 e G2 delle griglie da rifare con R-268.
 - **Solo qui:** la scelta A su «posizione della camera di mina» (camera subito sotto le fondamenta, scala murata dalla cantina) e su «quanti nani al Cuore» (somma dei PFU del Registro, 90 solo massimo) è del 16/12 12:54 (ora di Roma), thread ARC-08; il criterio di R-286 sul testo fuori dallo storico perché «bocca nascosta» sta nei blocchi storici.
+
+### MS-0461 · 2026-12-16 · Specchietti degli artefatti: i tre quarti battono la metà, e tre risposte di Jfs
+
+- **Data:** 2026-12-16
+- **PR:** #902
+- **ADR:** —
+- **Nodo:** R-172
+- **Temi:** specchietti, Bracieri, salto obliquo, Durik, pegno del Topazio
+- **Origine:** quattro risposte di Jfs del 16/12 (08:05-08:07 UTC) alle card nate dal lettore a freddo dopo la #664.
+- **Testo:** il salto obliquo torna ai tre quarti (su = (punti − ⌈punti/4⌉) × 1,5 m, avanti = (punti + ⌊punti/2⌋) × 1,5 m; 7 punti: 7,5 m su, 15 m avanti), anche nel salto normale; supera la metà scelta il 5/12 in 05b, 05c e scheda 05. Durik distrutto è polvere, solo il Seme III lo richiama per 1 ora. Il pegno del Topazio vale per chi non è «fedele di Moradin». La Trinità dei Bracieri vale per chi la porta con Corona e Anello entro 9 m.
+- **Misura:** `validate_specchietti --richiedi-tutti` 5/5 artefatti, 0 errori; `validate_prosa` senza tic.
+- **Questioni aperte:** la card sul «click» di Durik (Collana r.99) non ha risposta.

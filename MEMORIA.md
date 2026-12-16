@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-16 | PIANO-RIPRESA (R-172) | Specchietti degli artefatti: salto obliquo ai tre quarti e tre risposte di Jfs | ✅ 05, 05b, 05c e html tornano ai tre quarti (7 punti: 7,5 m su, 15 m avanti); Durik polvere e Seme III; pegno del Topazio «fedele di Moradin»; Trinità con Coro… |
 | 2026-12-16 | PIANO-RIPRESA (R-159) | Set d'oro degli agenti: otto casi della W51 | ✅ `plans/instradamento/agenti-oro.json` 34 → 42 casi (8 entrati, 0 tolti, tutti «tieni» su card di Jfs del 14/12; il caso 1 della W51 resta in coda, senza risp… |
 | 2026-12-16 | PIANO-RIPRESA-ORCHESTRATA | R-264: Potere Divino e Giusto Potere valgono insieme al gesto Combattere (come… | Scelta di Jfs del 16/12 (card): *potere divino* e *giusto potere* valgono per il round in cui si lanciano, insieme al gesto Combattere, come dice il libretto A… |
 | 2026-12-16 | PIANO-RIPRESA-ORCHESTRATA | R-286: ARC-08 DEF-2 senza railroad: correzioni del report esterno (DEF-1 r.1156… | 🟡 alfa: DEF-2 da 2.846 a 3.428 righe, marche… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-14 | PRATICHE (PI-3) | Dependabot · gruppo pip-settimanale, 11 aggiornamenti | ✅ Fusa da sola, su via del coordinatore, con questa riga e la voce storica aggiunte sul ramo: `requirements.txt` (pyyaml 6.0.4, markdown-it-py 4.3.0),… |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-262, il colpo senz'armi e la raffica di colpi del monaco si giudicano dal liv… | Non verificabili 100 → 97 voci, violazioni 0 prima e dopo, schede RHoD invariate. Il dado viene dalla tabella del monaco dell'SRD per livello e taglia, il bonu… |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-263, la baseline degli INFERRED aperti sale da 47 a 58 | Gli 11 INFERRED di #803, #824 e #825 sono tutti con domanda e base. Il ratchet non li aveva fermati perché il passo di `ci.yml` è non bloccante. |
-| 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-261, gli attacchi naturali del mezzo-immondo si sommano a quelli della base | Il segugio infernale mezzo-immondo si verifica sugli attacchi: non verificabili 103 → 100 voci, violazioni 0 prima e dopo, schede RHoD invariate. I dadi del mo… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 460 voci, l'ultima MS-0460 del 2026-12-16 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 461 voci, l'ultima MS-0461 del 2026-12-16 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

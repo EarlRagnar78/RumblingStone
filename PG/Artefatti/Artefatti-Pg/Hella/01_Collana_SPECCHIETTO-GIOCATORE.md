@@ -31,8 +31,8 @@ Questo foglio dice, potere per potere, cosa fanno la Collana e Durik, e cosa NON
 
 ## Evocazione dei Guardiani
 
-- **Fa:** 3 volte al giorno, un seme per volta. Semi I e II: un Treant di Adamantio per 1 ora, al massimo due (uno per seme). Seme III: Durik, ma solo se è stato distrutto: torna subito per un'ora. All'alba è di nuovo intero e resta. Il Treant di Adamantio è Grande · 90 pf · RD 10/adamantio · CA 24 · 9 m · 2 schianti +18 (2d8+9); danni ×2 a oggetti e strutture, ignora la durezza sotto 20; colpi come adamantio.
-- **Non fa:** evocare entrambi i Treant nello stesso momento spegne l'evocazione per un mese: niente Treant, e se Durik cade non lo richiami subito, torna all'alba. Il resto della Collana non si spegne. Un seme senza dono resta dormiente: evoca il suo guardiano, ma non germoglia niente sopra.
+- **Fa:** 3 volte al giorno, un seme per volta. Semi I e II: un Treant di Adamantio per 1 ora, al massimo due (uno per seme). Seme III: Durik, ma solo se è stato distrutto: lo evochi per 1 ora. All'alba è di nuovo intero e resta. Il Treant di Adamantio è Grande · 90 pf · RD 10/adamantio · CA 24 · 9 m · 2 schianti +18 (2d8+9); danni ×2 a oggetti e strutture, ignora la durezza sotto 20; colpi come adamantio.
+- **Non fa:** evocare entrambi i Treant nello stesso momento spegne l'evocazione per un mese: niente Treant. Durik distrutto è polvere e non ti obbedisce: solo il Seme III lo richiama, per 1 ora. Il resto della Collana non si spegne. Un seme senza dono resta dormiente: evoca il suo guardiano, ma non germoglia niente sopra.
 - **Tipo di azione e usi:** Standard · 3/giorno (i semi usati tornano all'alba).
 - **Dopo l'uso:** il seme è speso fino all'alba.
 - **Chiedi al DM:** se il Treant evocato a 0 pf torna in gioco o no.
@@ -120,7 +120,7 @@ Questo foglio dice, potere per potere, cosa fanno la Collana e Durik, e cosa NON
 ## Durik: Legame (18 m)
 
 - **Fa:** gli dai ordini col pensiero entro 18 m, senza parlare. Oltre 18 m, fa l'ultima cosa che gli hai chiesto, o ti protegge. Sta sempre con te: non serve evocarlo. Se non gli dai ordini, ti protegge.
-- **Non fa:** se è distrutto non ti obbedisce: torna polvere, e serve la Collana per richiamarlo.
+- **Non fa:** se è distrutto non ti obbedisce: torna polvere, e solo il Seme III lo richiama, per 1 ora. All'alba è di nuovo intero.
 - **Tipo di azione e usi:** Sempre attivo · a volontà (ordini col pensiero). Il costo in azione non è scritto sulla scheda.
 - **Dopo l'uso:** nulla da spendere.
 - **Chiedi al DM:** se dare un ordine costa un'azione di movimento o niente.

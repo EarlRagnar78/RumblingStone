@@ -20,29 +20,29 @@ Tre volte al giorno, come azione di movimento. Non serve rincorsa.
 |---|---|---|
 | In lungo | punti × 3 m | 21 m |
 | In alto | punti × 1,5 m | 10,5 m |
-| Obliquo, avanti | punti × 3 m | 21 m |
-| Obliquo, su | metà dell'avanti | 10,5 m |
+| Obliquo, su | (punti − punti ÷ 4 arrotondato per eccesso) × 1,5 m | (7 − 2) × 1,5 = 7,5 m |
+| Obliquo, avanti | (punti + punti ÷ 2 arrotondato per difetto) × 1,5 m | (7 + 3) × 1,5 = 15 m |
 
-*Nota.* Il salto obliquo avanza come il salto in lungo e sale la metà di quanto avanza (regola di Jfs, 5/12, per semplificare). Se avanzi meno del massimo, sali la metà di quel meno, per difetto al quadretto.
+*Nota.* Il salto obliquo è il salto in alto e il salto in lungo fatti insieme: si sale di tre quarti dell'alto e si avanza di tre quarti del lungo, arrotondando per difetto al quadretto (scelta di Jfs, 16/12). Le due formule fanno questo conto direttamente sui punti. «Meno di 1,5 m» vuol dire che il salto non sale di un quadretto intero.
 
 | Punti | In lungo | In alto | Obliquo su | Obliquo avanti |
 |---|---|---|---|---|
-| 1 | 3 m | 1,5 m | 1,5 m | 3 m |
-| 2 | 6 m | 3 m | 3 m | 6 m |
-| 3 | 9 m | 4,5 m | 4,5 m | 9 m |
-| 4 | 12 m | 6 m | 6 m | 12 m |
-| 5 | 15 m | 7,5 m | 7,5 m | 15 m |
-| 6 | 18 m | 9 m | 9 m | 18 m |
-| 7 | 21 m | 10,5 m | 10,5 m | 21 m |
-| 8 | 24 m | 12 m | 12 m | 24 m |
-| 9 | 27 m | 13,5 m | 13,5 m | 27 m |
-| 10 | 30 m | 15 m | 15 m | 30 m |
-| 11 | 33 m | 16,5 m | 16,5 m | 33 m |
-| 12 | 36 m | 18 m | 18 m | 36 m |
-| 13 | 39 m | 19,5 m | 19,5 m | 39 m |
-| 14 | 42 m | 21 m | 21 m | 42 m |
-| 15 | 45 m | 22,5 m | 22,5 m | 45 m |
-| 16 | 48 m | 24 m | 24 m | 48 m |
+| 1 | 3 m | 1,5 m | meno di 1,5 m | 1,5 m |
+| 2 | 6 m | 3 m | 1,5 m | 4,5 m |
+| 3 | 9 m | 4,5 m | 3 m | 6 m |
+| 4 | 12 m | 6 m | 4,5 m | 9 m |
+| 5 | 15 m | 7,5 m | 4,5 m | 10,5 m |
+| 6 | 18 m | 9 m | 6 m | 13,5 m |
+| 7 | 21 m | 10,5 m | 7,5 m | 15 m |
+| 8 | 24 m | 12 m | 9 m | 18 m |
+| 9 | 27 m | 13,5 m | 9 m | 19,5 m |
+| 10 | 30 m | 15 m | 10,5 m | 22,5 m |
+| 11 | 33 m | 16,5 m | 12 m | 24 m |
+| 12 | 36 m | 18 m | 13,5 m | 27 m |
+| 13 | 39 m | 19,5 m | 13,5 m | 28,5 m |
+| 14 | 42 m | 21 m | 15 m | 31,5 m |
+| 15 | 45 m | 22,5 m | 16,5 m | 33 m |
+| 16 | 48 m | 24 m | 18 m | 36 m |
 
 **Esempio.** Un monaco di 10° con Forza +4, 10 gradi in Saltare, Saggezza +3 e velocità 18 m tira 11: 11 + 4 + 10 = 25. Sono 2 punti dalle decine, 3 dalla Saggezza e 2 dalla velocità: **7 punti**, la riga del 7.
 
@@ -66,18 +66,18 @@ Tre volte al giorno, come azione di movimento. Non serve rincorsa.
 |---|---|
 | In lungo | 1 quadretto ogni 5 punti del tiro, mai oltre la propria velocità |
 | In alto | 1 quadretto ogni 20 punti del tiro |
-| Obliquo | avanti quanto il lungo, su la metà dell'avanti, per difetto al quadretto (scelta di Jfs, 5/12: la stessa regola del Fiammeggiante) |
+| Obliquo | tre quarti dei quadretti dell'alto e tre quarti di quelli del lungo, per difetto (scelta di Jfs, 16/12: i tre quarti valgono anche per il Fiammeggiante) |
 
 Il confronto, a parità di tiro, per un portatore con Saggezza +3 e velocità 15 m. Il salto normale si ferma a 15 m in lungo.
 
-| Tiro | Normale: lungo | Normale: alto | Normale: diagonale su / avanti | Fiammeggiante: punti | Fiammeggiante: lungo | Fiammeggiante: alto | Fiammeggiante: obliquo su / avanti |
+| Tiro | Normale: lungo | Normale: alto | Normale: obliquo su / avanti | Fiammeggiante: punti | Fiammeggiante: lungo | Fiammeggiante: alto | Fiammeggiante: obliquo su / avanti |
 |---|---|---|---|---|---|---|---|
-| 15 | 4,5 m | meno di 1,5 m | 1,5 m / 4,5 m | 5 | 15 m | 7,5 m | 7,5 m / 15 m |
-| 20 | 6 m | 1,5 m | 3 m / 6 m | 6 | 18 m | 9 m | 9 m / 18 m |
-| 25 | 7,5 m | 1,5 m | 3 m / 7,5 m | 6 | 18 m | 9 m | 9 m / 18 m |
-| 30 | 9 m | 1,5 m | 4,5 m / 9 m | 7 | 21 m | 10,5 m | 10,5 m / 21 m |
-| 35 | 10,5 m | 1,5 m | 4,5 m / 10,5 m | 7 | 21 m | 10,5 m | 10,5 m / 21 m |
-| 40 | 12 m | 3 m | 6 m / 12 m | 8 | 24 m | 12 m | 12 m / 24 m |
+| 15 | 4,5 m | meno di 1,5 m | meno di 1,5 m / 3 m | 5 | 15 m | 7,5 m | 4,5 m / 10,5 m |
+| 20 | 6 m | 1,5 m | meno di 1,5 m / 4,5 m | 6 | 18 m | 9 m | 6 m / 13,5 m |
+| 25 | 7,5 m | 1,5 m | meno di 1,5 m / 4,5 m | 6 | 18 m | 9 m | 6 m / 13,5 m |
+| 30 | 9 m | 1,5 m | meno di 1,5 m / 6 m | 7 | 21 m | 10,5 m | 7,5 m / 15 m |
+| 35 | 10,5 m | 1,5 m | meno di 1,5 m / 7,5 m | 7 | 21 m | 10,5 m | 7,5 m / 15 m |
+| 40 | 12 m | 3 m | 1,5 m / 9 m | 8 | 24 m | 12 m | 9 m / 18 m |
 
 Le differenze che contano:
 
@@ -196,7 +196,7 @@ Punti: decine del tiro + 4 (Saggezza) + 0 (velocità: 12 m non superano i 12 m, 
 
 Distanze (dalla formula del foglio):
 
-| Punti | In lungo | In alto | Diagonale su | Diagonale avanti |
+| Punti | In lungo | In alto | Obliquo su | Obliquo avanti |
 |---|---|---|---|---|
 | 5 | 15 m | 7,5 m | (5 − 2) × 1,5 = 4,5 m | (5 + 2) × 1,5 = 10,5 m |
 | 6 | 18 m | 9 m | (6 − 2) × 1,5 = 6 m | (6 + 3) × 1,5 = 13,5 m |
@@ -207,7 +207,7 @@ Poi un attacco, con la CA normale (nessuna carica, nessun +2 e nessun −2):
 - Colpo: 10 + 5 + 1 = **+16**. Con Attacco Poderoso −10: **+6**. Con la Maestria dell'Attacco Poderoso (`05`): **+7**.
 - Danno: 1d10 + 5 + 10 = **1d10+15**, da 16 a 25. Critico: 2 × (1d10 + 15) = **2d10+30**, da 32 a 50. Il Poderoso non raddoppia: non è Attacco in Salto.
 - Anello di fuoco all'atterraggio: CD 10 + 6 (metà di 12) + 4 = **20**. Il danno è 2d6 di fuoco (da 2 a 12), in raggio 3 m, dimezzato con Riflessi riuscito.
-- `[IPOTESI 13°]` Monaco 9, velocità 15 m: un punto in più dalla velocità (15 − 12 = 3 m: 1 punto). Punti = decine + 4 + 1, quindi 6, 7 o 8. Con 8 punti: in lungo 24 m, in alto 12 m, diagonale su 9 m, avanti 18 m. CD dell'anello: 10 + 6 + 4 = 20 (il 13° dà metà livello 6, come il 12°).
+- `[IPOTESI 13°]` Monaco 9, velocità 15 m: un punto in più dalla velocità (15 − 12 = 3 m: 1 punto). Punti = decine + 4 + 1, quindi 6, 7 o 8. Con 8 punti: in lungo 24 m, in alto 12 m, obliquo su 9 m, avanti 18 m. CD dell'anello: 10 + 6 + 4 = 20 (il 13° dà metà livello 6, come il 12°).
 
 **Il confronto.** Contro un bersaglio a terra a 9 m: la carica con Attacco in Salto dà +8 e 1d10+25 con CA −2. Il Salto Fiammeggiante (7 punti) dà +6 e 1d10+15 con CA normale, più l'anello di fuoco, e arriva fino a 21 m. Il primo colpisce più forte; il secondo arriva più lontano e non scopre la guardia.
 
@@ -234,7 +234,7 @@ NOTE PER IL DM (non per i giocatori; non compaiono nel PDF)
 
 1. Gradi massimi: SRD, Skills Summary: abilità di classe livello + 3, fuori classe la metà. Saltare è di classe per il monaco (SRD, Monk). Al 13° il massimo è 16.
 2. Punto: 3 m in lungo e 1,5 m in alto (card di Jfs, 1/12 11:17Z: «3 m, come il PDF del giocatore»). L'esempio della scheda dei Bracieri chiamava «monaco 10» un personaggio da 15 m, che torna solo come nano (6 m) con il +9 m del monaco: corretto nel .md il 2026-12-01 (si corregge l'esempio, non la formula).
-3. Obliquo (Jfs, 5/12, per semplificare il gioco): avanti = punti × 3 m, su = metà dell'avanti, per difetto al quadretto. Sostituisce i tre quarti della card del 1/12 (11:23Z) e le formule in punti delle 12:23Z, che restano nella storia. Con 1 punto: 3 m avanti e 1,5 m su, quindi la domanda sul minimo di un quadretto cade. Anche il salto normale obliquo segue la metà (Jfs, 5/12): su = metà dell'avanti.
+3. Obliquo (Jfs, 16/12, risposta alla card sul «sostituisce i tre quarti»): valgono i tre quarti della card del 1/12 (11:23Z), per il Fiammeggiante e per il salto normale: su = (punti − ⌈punti/4⌉) × 1,5 m, avanti = (punti + ⌊punti/2⌋) × 1,5 m, per difetto al quadretto. La metà del 5/12 è superata e non si usa. Con 1 punto il salto non sale di un quadretto intero.
 5. Salto normale in quadretti: SRD Jump, lungo = tanti piedi quanto il tiro, alto = tiro ÷ 4 piedi (cioè ⌊tiro/5⌋ e ⌊tiro/20⌋ quadretti); rincorsa 6 m o CD doppia; la distanza conta contro il movimento del round.
 6. Passo di Brace (+3 m) e movimento veloce del monaco sono bonus di potenziamento alla velocità: non si sommano, vale il più alto (SRD, Monk, «Fast Movement»; Basics, bonus dello stesso tipo).
 7. +10 a Saltare: nelle schede HTML (r.762 e r.918 della Completa); aggiunto al .md il 2026-12-01. Vale solo nel salto normale.

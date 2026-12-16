@@ -170,7 +170,7 @@ Ignora le regole normali. Unico tiro: **1d20 + Mod. Forza + Gradi in Saltare**. 
 Si contano i **punti**: le decine del tiro (`⌊tiro/10⌋`) + Mod. Sag + 1 punto ogni 3 m interi di velocità oltre i 12 m.
 *   **Salto Verticale:** `punti × 1,5 m`
 *   **Salto Orizzontale:** `punti × 3 m`
-*   **Salto obliquo:** avanza come il salto in lungo (`punti × 3 m`) e sale la metà di quanto avanza (`punti × 1,5 m` al massimo), per difetto al quadretto `[CANONE — Jfs 2026-12-05]`.
+*   **Salto obliquo:** sale di `(punti − ⌈punti/4⌉) × 1,5 m` e avanza di `(punti + ⌊punti/2⌋) × 1,5 m`, cioè tre quarti dell'alto e tre quarti del lungo `[CANONE — Jfs 2026-12-16]`.
 
 **3) Anello di Fuoco all’Arrivo**
 *   **Area:** Raggio di 3 m.
@@ -186,7 +186,7 @@ Finché resta almeno un uso del Salto Fiammeggiante, +10 di competenza alle prov
 *   **Dati:** Tiro Totale (1d20+For+Saltare) = 11 + 5 + 12 = **28**, quindi 2 punti dalle decine. Mod. Saggezza = **+4** (con la Fascia), 4 punti. Velocità 15 m, 1 punto. Totale **7 punti**.
 *   **Salto Verticale:** 7 × 1,5 m = **10,5 m**
 *   **Salto Orizzontale:** 7 × 3 m = **21 m**
-*   **Salto obliquo:** avanza 7 × 3 m = **21 m** e sale la metà, **10,5 m**
+*   **Salto obliquo:** sale di (7 − 2) × 1,5 m = **7,5 m** e avanza di (7 + 3) × 1,5 m = **15 m**
 *   **Impatto:** Atterrando, infliggi 2d6 fuoco in un raggio di 3 m, **CD = 10 + metà del livello + Mod. Saggezza** (al 13° con Saggezza +4: 10 + 6 + 4 = **CD 20**).
 *   **Fonti dei dati:** esportazione PCGen al 12° (Guerriero 4 / Monaco 8, Forza 20, Saggezza 18, Saltare 12 gradi) e `campaign/state.md` r.94 (Monaco 9, velocità 15 m). I gradi di Saltare al 13° non sono attestati: si usa 12.
 

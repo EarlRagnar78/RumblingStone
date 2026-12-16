@@ -106,7 +106,11 @@ Questo foglio dice, potere per potere, cosa fa la Corona e cosa NON fa. Se una c
 - **Fa:** 1 volta al mese, da un Nodo Terrestre, con un rituale di 1 ora: porta te e fino a 8 creature consenzienti in un punto di forgiatura del passato. Sempre: Percezione del Tempo (sai quanto tempo passa e quanti giorni e ore mancano a Hammerfist). A volte: Visione Temporale (rivedi un evento grosso del passato, nel luogo dove è successo).
 - **Non fa:** non si attiva fuori da un Nodo Terrestre. Non si fa in meno di 1 ora. Non è gratuito: a ogni viaggio Thorik invecchia 1d10 anni, permanenti. Non porta chi non è consenziente.
 - **Tipo di azione e usi:** Minuti · rituale di 1 ora, 1/mese, solo da un Nodo Terrestre.
-- **Dopo l'uso:** l'invecchiamento arriva subito ed è permanente. L'uso si ricarica con il mese. Pegno per chi non è nano né fedele di Moradin: scegli insieme un punto permanente di Costituzione, un tesoro da almeno 5.000 mo, o un servizio futuro e vincolante. Se il pegno non si paga, chi non è benedetto fa un TS Tempra CD 25, oppure resta in parte pietrificato (−3 m di velocità, −2 DES) finché non lo curano.
+- **Dopo l'uso:** l'invecchiamento arriva subito ed è permanente. L'uso si ricarica con il mese.
+  - Pegno per chi non è fedele di Moradin: scegli insieme un punto permanente di Costituzione, un tesoro da almeno 5.000 mo, o un servizio futuro e vincolante.
+  - Se il pegno non si paga, chi non è fedele di Moradin fa un TS Tempra CD 25.
+  - Se fallisce, resta in parte pietrificato: −3 m di velocità, −2 DES.
+  - Resta così finché non lo curano.
 - **Chiedi al DM:** quale pegno si paga, e come vale il viaggio per un gruppo di soli nani.
 
 ## Smeraldo — Vera Terra (acceso)
@@ -159,7 +163,7 @@ Casi dubbi, da portare a Jfs (CARD per Jfs):
 2. CARD per Jfs: raggio del Giudizio della Montagna, 15 m (dal centro o dal bordo?). Opzioni: (a) dal centro; (b) dal bordo. Consigliata: (a), la lettura più semplice. Riga: scheda 00, Smeraldo.
 3. CARD per Jfs: Richiamo Ancestrale a più di 30 m di linea (una stanza di distanza). Opzioni: (a) solo entro 30 m; (b) anche fuori linea di vista. Consigliata: (a), perché la scheda dice 30 m senza altro.
 
-Viaggi nel tempo (Topazio): gli errori tipici da evitare, e che lo specchietto scrive in Non fa, sono: credere che il viaggio sia gratuito (1d10 anni a ogni viaggio, permanenti); dimenticare che il pegno vale per chi non è nano né fedele (per Thorik, nano, il pegno non si paga); pensare che il Topazio si attivi fuori da un Nodo Terrestre; contare che il Rubino riapra un viaggio (speso e non riattivabile).
+Viaggi nel tempo (Topazio): gli errori tipici da evitare, e che lo specchietto scrive in Non fa, sono: credere che il viaggio sia gratuito (1d10 anni a ogni viaggio, permanenti); dimenticare che il pegno vale per chi non è fedele di Moradin (per Thorik, nano, il pegno non si paga); pensare che il Topazio si attivi fuori da un Nodo Terrestre; contare che il Rubino riapra un viaggio (speso e non riattivabile).
 
 Comandi: nessun altro controllo di canone da fare su questo foglio: i poteri di stadio 4 non ci sono.
 -->

@@ -661,6 +661,10 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
   - Resp: thread dell'arco con `regolista` · Dip: — · Dal: 2026-11-25 · Fonte: memoria, stato-aperto
   - Chiusura: ogni INFERRED è risolto con fonte o ha domanda e base.
   - Misura: `python3 scripts/inventory_inferred.py` mostra il conteggio sceso.
+  - Criteri:
+    - [x] nessun INFERRED aperto su Fauci e sul Signore della Guerra (ARC08-01, ARC08-02, ARC08-DEF-2, Generale_Grimjaw) · `! grep -rq "\[INFERRED —" "08_La Battaglia Di Hammerfist/ARC08-01-GUIDA-DM.md" "08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md" "08_La Battaglia Di Hammerfist/ARC08-DEF-2-TRE-GIORNI-DI-SANGUE.md" Bestiario/villain/Generale_Grimjaw.md`
+    - [x] nessun INFERRED aperto nelle schede di Bestiario/villain · `! grep -rq "\[INFERRED —" Bestiario/villain`
+    - [x] nessun INFERRED aperto in ARC08-DEF-1, nel Palio, nel tesoro e in OGGETTI-DELLA-CAMPAGNA · `! grep -rq "\[INFERRED —" "08_La Battaglia Di Hammerfist/ARC08-DEF-1-OMBRA-SULLA-MONTAGNA.md" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2D-PALIO-STATBLOCCHI.md" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-TESORO-WBL-AUDIT.md" campaign/OGGETTI-DELLA-CAMPAGNA.md`
 
 - [x] **R-049** D2 del Drappo: guardare i confronti FLUX di Kaggle (21/11) o lanciare `scripts/prove-4050/drappo-flux.sh`, poi scegliere A o B
   - Padre: E · Ramo: campagna · Visto: #590 · 352c2178 · 2026-12-03 · azione piano · Milestone: continuo

@@ -23,7 +23,7 @@ voci:
   - Colpire il bene 4/giorno, attacco furtivo +1d6, aura di disperazione
 ```
 
-> Requisito speciale (Blackguard): ha avuto un contatto pacifico con un esterno malvagio evocato da lui o da altri (requisito speciale della Guardia Nera, SRD 3.5) `[INFERRED — Quale esterno incontrò il duergar?; base: l'SRD chiede il contatto, la scheda non lo racconta]`
+> Requisito speciale (Blackguard): ha avuto un contatto pacifico con un esterno malvagio evocato da lui o da altri (requisito speciale della Guardia Nera, SRD 3.5) Il contatto fu con un *barbazu* (diavolo barbuto, SRD 3.5, legale malvagio), che gli concesse il patto dell'avidità in cambio di tesori `[CANONE — DM 2026-12-16, card]`
 
 > **Versione scelta**: quella dell'incontro epico della scala di ossa (Blackguard 10, GS 10, 98 pf, CA 25), più forte dell'export PCGen (Ladro 1 / ex-Paladino 6 / Blackguard 2, 68 pf, CA 22) e scritta per questo scontro. Il testo lo fa umano; qui resta **nano**, come la fazione e il culto di Abbathor, e alla sua serie (For 18 Des 12 Cos 14 Int 10 Sag 12 Car 16) si applicano i modificatori del nano (Cos +2, Car −2). Con Cos 16 torna anche il «10d10+30» del testo, che con Cos 14 non tornava. Sag e Car salgono con due oggetti (nota qui sotto).
 

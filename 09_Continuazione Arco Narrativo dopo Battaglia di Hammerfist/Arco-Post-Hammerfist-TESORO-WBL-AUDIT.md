@@ -58,7 +58,7 @@ inoltre **personali/non vendibili** → non liquidabili per comprare altro. Quin
 |---|---|---|---|
 | **Sacred Forest (Hella, P1)** | Cerchio della Quercia; nido drow | Doni druidici, componenti rari, oggetti minori dei piromanti drow | **~25.000** |
 | **Lhesper — Saarvith** (P2-LHESPER) | Campo di guerra fra le rovine allagate | Arco lungo composito +3, pozioni, cifra di comando, gemme del riscatto | **~30.000** |
-| **Lhesper — Tesoro di Regiarix** (P2-LHESPER STATBLOCCHI §2) | Addosso al drago e nella tana | Tesoro triplo di un drago di grado di sfida 9: 4.500 × 3 = 13.500 mo (Guida del DM 3.5, «Treasure Values per Encounter»; il triplo è dell'SRD). Addosso 4.800 (anello di protezione +1, mantello della resistenza +1, 2 pozioni, 2 pergamene): li trovano solo se muore, meno i consumabili usati; se fugge li porta via. Il resto, 8.700, nella tana `[INFERRED — Il resto del tesoro di Regiarix sta nella tana sommersa?; base: STATBLOCCHI §2 r.78 dice solo che il corredo esce dal suo tesoro triplo]` | **~13.500** |
+| **Lhesper — Tesoro di Regiarix** (P2-LHESPER STATBLOCCHI §2) | Addosso al drago e nella tana | Tesoro triplo di un drago di grado di sfida 9: 4.500 × 3 = 13.500 mo (Guida del DM 3.5, «Treasure Values per Encounter»; il triplo è dell'SRD). Addosso 4.800 (anello di protezione +1, mantello della resistenza +1, 2 pozioni, 2 pergamene): li trovano solo se muore, meno i consumabili usati; se fugge li porta via. Il resto, 8.700, nella tana `[CANONE — DM 2026-12-09, card]` | **~13.500** |
 | **Lhesper — Tesoro di Lhesper sommersa** (P2-LHESPER FASE4) | Rovine sommerse attorno alla tana del drago | **Il grande tesoro**: monete, gemme, arte, 2-3 oggetti magici (vedi §3.1) | **~90.000** |
 | **Torre Invisibile (Artemis, P2A)** | Laboratori/biblioteca di Zalkatar | Oggetti arcani, pergamene, bacchette, il "seme di Porta" (se recuperato) | **~70.000** |
 | **Torneo di Dauth (Tordek, P2B)** | Borse, scommesse, premio del campione | Premio in mo, contratto mercenari, oggetto-trofeo dell'Orbe (scenico) | **~45.000** |
@@ -97,9 +97,7 @@ drago ha usato; se fugge lo porta via. Il corredo di Regiarix è già nella sua 
 
 Non è il tesoro di Regiarix. Un drago nero giovane adulto di GS 9 ha tesoro triplo
 di 13.500 mo (§2), e i ~90k vengono dalle rovine elfiche sommerse attorno alla sua
-tana `[INFERRED — Il grosso del tesoro di Lhesper sta nelle rovine sommerse e non è del
-drago?; base: la tabella chiama già «reliquie elfiche di Lhesper sommersa» gli oggetti
-d'arte, e il tesoro triplo di un GS 9 è 13.500 mo]`. Ripartizione tipo, arrotondata:
+tana `[CANONE — DM 2026-12-09, card]`. Ripartizione tipo, arrotondata:
 
 | Voce | Valore |
 |---|---|

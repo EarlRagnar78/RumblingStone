@@ -62,7 +62,7 @@ Il *comando* fra gli slot di 5° è preparato rapido, con Incantesimi Rapidi (1�
 **Tattiche** `[CANONE — DM 2026-11-15, card]` (schema dei draghi)
 - *Carattere*: comandante di Lolth, non soldato. Vuole tenere il Patto e restare viva per la Matrona; il campo lo sacrifica, se serve.
 - *Obiettivo*: proteggere il **Patto Insanguinato** sul piedistallo (Sala della Corte, `…-MAPPE.md` r.77 e r.124) o portarlo via, e far pagare ogni round ai PG.
-- *Cosa sa dei PG*: se un campo prima di questo è stato sabotato o una sentinella ha dato l'allarme (stato C della tabella in `…-MAPPE.md`), sa che arrivano e che vengono per il Patto. `[INFERRED — Xilthra risponde a Sonjak?; base: Sonjak comanda i campi drow sotto la Cannath Vale e ordinò il raid alla Corona, Bestiario Sonjak.md r.19 e r.72; se sì, sa della Corona di Thorik e che Hella è tornata dalla morte]`
+- *Cosa sa dei PG*: se un campo prima di questo è stato sabotato o una sentinella ha dato l'allarme (stato C della tabella in `…-MAPPE.md`), sa che arrivano e che vengono per il Patto. Risponde a Sonjak, e da lui sa della Corona di Thorik e che Hella è tornata dalla morte `[CANONE — DM 2026-12-09, card]`.
 - *Ambiente*: sta sul balcone o accanto al trono, mai al centro della sala; gli arcieri drow tirano dalle terrazze. Le ragnatele sono terreno difficile e fermano chi vola.
 - *Prima del combattimento*: *veste magica* sulla corazza e sullo scudo (dura 12 ore); all'allarme *scudo della fede* e *libertà di movimento*.
 - *Round 1*: *barriera di lame* fra i PG e il balcone, così chi vuole arrivare a lei passa nella lama. Nello stesso round, *comando* rapido («a terra», slot di 5°) sul primo combattente che corre verso di lei. Se i PG sono già vicini, *influenza sacrilega* sul gruppo al posto della barriera.

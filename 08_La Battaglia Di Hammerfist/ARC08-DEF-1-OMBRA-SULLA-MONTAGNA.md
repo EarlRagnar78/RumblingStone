@@ -1241,8 +1241,7 @@ pregen del capitano).
 L'eccezione è Dara: se nessuno ha preso la gemma viola, va in ricognizione
 come guida, mossa dal DM `[CANONE — DM 2026-11-30]`. Non ruba la scena: le
 prove di furtività restano quelle dei quattro eroi scelti, e Dara non tira
-`[INFERRED — domanda: Dara guida tira anche lei le prove di gruppo? base: le
-prove della Scena 4 sono contate su quattro eroi]`.
+`[CANONE — DM 2026-12-09, card]`.
 I loro posti nell'assedio sono in `ARC08-DEF-2`, §0-bis.
 
 Nella battaglia campale Yrsa combatte a **+23**, il suo bonus senza Attacco

@@ -87,6 +87,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
 | 2026-12-16 | PIANO-RIPRESA (R-159) | Set d'oro degli agenti: otto casi della W51 | ✅ `plans/instradamento/agenti-oro.json` 34 → 42 casi (8 entrati, 0 tolti, tutti «tieni» su card di Jfs del 14/12; il caso 1 della W51 resta in coda, senza risp… |
+| 2026-12-16 | PIANO-RIPRESA-ORCHESTRATA | R-264: Potere Divino e Giusto Potere valgono insieme al gesto Combattere (come… | Scelta di Jfs del 16/12 (card): *potere divino* e *giusto potere* valgono per il round in cui si lanciano, insieme al gesto Combattere, come dice il libretto A… |
 | 2026-12-15 | PIANO-RIPRESA-ORCHESTRATA | R-264: le schede dei sei pregen di ARC-08 hanno incantesimi al giorno e CD (Har… | La carta di Harbek aveva 3 incantesimi oltre gli slot (Moderate ×3, Gravi ×2, Critiche ×2) e i domini Guerra del 19/11 superati; attacco +14 → +13, Potere Divi… |
 | 2026-12-14 | PRATICHE (PI-3) | Dependabot · gruppo convertitori-settimanale, 5 aggiornamenti | ✅ Fusa da sola dopo la #897, su via del coordinatore, riallineata a main 7e478777 e con questa riga e la voce storica aggiunte sul ramo:… |
 | 2026-12-14 | PRATICHE (PI-3) | Dependabot · gruppo pip-settimanale, 11 aggiornamenti | ✅ Fusa da sola, su via del coordinatore, con questa riga e la voce storica aggiunte sul ramo: `requirements.txt` (pyyaml 6.0.4, markdown-it-py 4.3.0),… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-260, il leone fantasma a 11 dadi vita: GS 8 per costruzione | Non verificabili 104 → 103 voci, violazioni 0 prima e dopo, schede RHoD invariate. La scheda passa da 9 a 11 DV (126 pf, BAB +8, Vol +8, tocco +11, CD 22) e il… |
 | 2026-12-12 | PIANO-RIPRESA-ORCHESTRATA | R-259, il riallineo del README lo lancia il giro dei 20 minuti | GitHub fa partire le corse schedule di `piano.yml` con 12-17 ore di ritardo (7-12/12). `piano_corse.py --serve-readme` dice al giro quando lanciare il solo job… |
 | 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-243, il riallineo del README va a finestre di tre ore con `main` fermo | A 24 ore 0 PR colpite ma 15 riallinei su 50 merge, uno più dei 14 del 10/12: il criterio non passa. Il job parte dal cron ogni tre ore e salta se l'ultimo comm… |
-| 2026-12-11 | PIANO-RIPRESA-ORCHESTRATA | R-258, i modelli dell'SRD applicati nel .pcg si sommano alla razza | Il hell hound mezzo-immondo si verifica: non verificabili 106 → 104 voci, violazioni 0 prima e dopo. Il modello senza aumenti fissi o fuori dai dati resta non… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 455 voci, l'ultima MS-0455 del 2026-12-15 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 456 voci, l'ultima MS-0456 del 2026-12-16 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

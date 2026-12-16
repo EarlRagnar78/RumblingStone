@@ -237,8 +237,7 @@
 > lanciano in più, senza costare il gesto, e nella battaglia campale valgono
 > solo dove l'ultima colonna lo dice. Un effetto su di te che dura 10 round o
 > più vale per il round di battaglia in cui lo lanci, insieme al gesto
-> Combattere (se l'incantesimo è di 3° livello o più, lanciarlo è già il tuo
-> gesto: il bonus vale dal round dopo); uno più corto non vale. Gli aiuti che durano tutto il giorno non
+> Combattere; uno più corto non vale. Gli aiuti che durano tutto il giorno non
 > si sommano fra loro: un reparto ne ha uno solo.
 > **Danni a un reparto nemico**: il DM tira il tiro salvezza del reparto, d20+4
 > contro la CD dell'incantesimo; se riesce, i PFU si dimezzano (per difetto).
@@ -301,7 +300,7 @@ questi slot e non oltre.
 | ***Barriera di Lame*** (6°) | fino a 66 m, dura 12 minuti | un muro di lame lungo fino a 72 m, o un anello di 9 m di raggio: chi lo attraversa prende **12d6** (in media 42; TS Riflessi CD 22, metà) | **1d4+1 PFU** a un reparto |
 | ***Pelle di Pietra*** (6°, dominio) | tocco, dura 120 minuti | riduzione del danno **10/adamantio** finché non ha assorbito 120 danni. Serve polvere di diamante da 250 mo | no |
 | ***Cura Ferite Leggere di Massa*** (5°) | fino a 16,5 m | cura **1d8+12** (in media 16,5) a 12 creature a non più di 9 m l'una dall'altra | **+1d4 PFU** a un reparto |
-| ***Giusto Potere*** (5°) | su di te, dura 12 round | diventi Grande: martello **+14/+9**, danni **2d6+7**, CA 23, +12 pf (dalla Costituzione, non temporanei), riduzione del danno 6/male | lanciarlo è il tuo gesto del round (Incantesimo): in quel round non fai Combattere; dal round dopo, Combattere +14 |
+| ***Giusto Potere*** (5°) | su di te, dura 12 round | diventi Grande: martello **+14/+9**, danni **2d6+7**, CA 23, +12 pf (dalla Costituzione, non temporanei), riduzione del danno 6/male | Combattere +14 nel round di battaglia in cui lo lanci, insieme al gesto |
 | ***Rianimare Morti*** (5°) | tocco | riporta in vita un morto da non più di 12 giorni; serve un diamante da 5.000 mo | no |
 | ***Colpo Infuocato*** (5°) | fino a 66 m | colonna di fuoco sacro di 3 m di raggio e 12 m d'altezza: **12d6** (in media 42; TS Riflessi CD 21, metà) | **1d4+1 PFU** a un reparto |
 | ***Muro di Pietra*** (5°, dominio) | fino a 66 m, permanente | 12 riquadri da 1,5 m di pietra spessa 7,5 cm (o il doppio della superficie, spessa la metà): chiude una breccia | no |
@@ -309,7 +308,7 @@ questi slot e non oltre.
 | ***Immunità agli Incantesimi*** (4°, dominio) | tocco, dura 120 minuti | il bersaglio ignora **3** incantesimi di 4° livello o meno, scelti da te | no |
 | ***Libertà di Movimento*** (4°) | tocco, dura 120 minuti | niente lotta, paralisi, ragnatele né rallentamenti | no |
 | ***Neutralizzare Veleno*** (4°) | tocco | toglie un veleno, o rende immuni per 120 minuti | no |
-| ***Potere Divino*** (4°) | su di te, dura 12 round | martello **+20/+15/+10**, danni **1d8+8**, +12 pf temporanei | lanciarlo è il tuo gesto del round (Incantesimo): in quel round non fai Combattere; dal round dopo, Combattere +20 |
+| ***Potere Divino*** (4°) | su di te, dura 12 round | martello **+20/+15/+10**, danni **1d8+8**, +12 pf temporanei | Combattere +20 nel round di battaglia in cui lo lanci, insieme al gesto |
 | ***Cura Ferite Gravi*** (3°) | tocco | cura **3d8+12** (in media 25,5) | no |
 | ***Preghiera*** (3°) | entro 12 m da te, dura 12 round | alleati **+1** a colpire, danni, TS e prove; nemici −1 | **+1** ai tuoi reparti per il giorno |
 | ***Dissolvi Magie*** (3°) | fino a 66 m | tira 1d20+10 contro 11 + livello dell'incantatore nemico | no |

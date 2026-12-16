@@ -1613,8 +1613,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] i dati di difesa PF1e di R-231 continuano a leggersi e il 3.5 non cambia · `python3 -m pytest -q scripts/tests/test_difese_pf1e.py`
   - Residui dichiarati (11/12): il sottotipo elementale (il PRD gli dà immunità a sanguinamento, paralisi, veleno, sonno e stordimento) non entra, perché `_immunita_del_tipo` legge il tipo prima della parentesi e il sottotipo sta dentro; la resistenza all'energia di razza (tiefling, aasimar, i figli degli elementi) non ha un lettore, né in 3.5 né in PF1e; l'immunità a Tempra, ai danni fisici e agli sguardi resta fuori (ADR-0126, R-231); la RI dei singoli mostri è un numero della scheda del mostro.
 
-- [ ] **R-252** Le razze dell'ARG con dati mancanti: lo svirfneblin ha la velocità, i linguaggi restano dichiarati
-  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-251 · Dal: 2026-12-11 · Fonte: ADR-0126; coordinatore 11/12 01:59; PRD PF1e (book-arg.db: scheda «Svirfneblin», «Base Speed» Slow; «Slow Speed» del race builder, «base speed of 20 feet») · Milestone: v1.2.0
+- [x] **R-252** Le razze dell'ARG con dati mancanti: lo svirfneblin ha la velocità, i linguaggi restano dichiarati
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-251 · Dal: 2026-12-11 · Fonte: ADR-0126; coordinatore 11/12 01:59; PRD PF1e (book-arg.db: scheda «Svirfneblin», «Base Speed» Slow; «Slow Speed» del race builder, «base speed of 20 feet») · Milestone: v1.2.0 · Visto: #823 · 577c55a2 · 2026-12-16 · claude
   - Chiusura: `movimento.toml` ha 36 razze: lo svirfneblin, senza velocità fra i tratti, la prende dal «Base Speed» Slow della sua scheda di razza (20 piedi, come il gnomo; Piccolo, quindi l'armatura lo rallenta). `razze_arg_pf1e.py` legge la qualità dalla scheda e il numero dalla voce generica «Slow Speed».
   - Misura: `estrai_movimento_pf1e.py --check`, `estrai_mdl_pf1e.py --check` e `estrai_linguaggi_pf1e.py --check` (0); nessuna scheda del repo nomina lo svirfneblin, quindi 0 schede in più su 143.
   - Criteri:

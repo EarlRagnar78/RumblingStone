@@ -792,15 +792,16 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Caratteristiche:** For 20, Des 13, Cos 20, Int 10, Sag 10, Car 12
 **CA:** 25 (+1 Des, +10 armatura, +3 scudo, +1 schivare), contatto 12, colto alla sprovvista 23
 **PF:** 142 (10d10+3d12+68)
-**TS:** Tempra +13, Riflessi +6, Volontà +8
+**TS:** Tempra +15, Riflessi +5, Volontà +8
 **Velocità:** 6m
 **Attacco Base:** +13; 
 **Lotta:** +18
 **Attacco:** *Martello da Guerra degli Avi +2* +21 in mischia (1d8+9/x3)
 **Attacco Completo:** *Martello da Guerra degli Avi +2* +21/+16/+11 in mischia (1d8+9/x3)
-**Abilità Speciali:** Postura Difensiva (+4 For/Cos, +2 TS Vol, 3/giorno), Colpo Devastante (+4d6 danni, 3/giorno), Presenza Comandante (+2 morale alleati entro 9m).
-**Talenti:** Attacco Poderoso, Incalzare, Arma Focalizzata (Martello da Guerra), Arma Specializzata (Martello da Guerra), Robustezza, Schivare, Volontà di Ferro, Resistenza Fisica, Spezzare Migliorato, Riflessi in Combattimento (gli ultimi tre aggiunti dal lotto, confermati dal DM il 2026-10-18).
-**Abilità:** Intimidire +17, Artigianato (pietra) +12, Ascoltare +2, Osservare +2, Percepire Intenzioni +2, Diplomazia +1, Scalare −1, Nascondersi −5, Muoversi Silenziosamente −5 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`).
+**Attacco Poderoso (a una mano con lo scudo: i danni crescono di 1× la penalità, SRD):** togli 3: +18/+13/+8 (1d8+12/×3); togli 6: +15/+10/+5 (1d8+15/×3); togli 10: +11/+6/+1 (1d8+19/×3).
+**Abilità Speciali:** Postura Difensiva (2/giorno al 3° livello di Campione Nanico: +2 For, +4 Cos, +2 resistenza a tutti i TS, +4 CA schivare; durata 10 round (3 + mod Cos 24), poi senza fiato: −2 For fino a fine scontro), Schivare Prodigioso (Campione Nanico 2°, SRD Dwarven Defender), Colpo Devastante (+4d6 danni, 3/giorno) [Private source], Presenza Comandante (+2 morale ai tiri salvezza degli alleati entro 9 m) [Private source].
+**Talenti:** Attacco Poderoso, Incalzare, Arma Focalizzata (Martello da Guerra), Arma Specializzata (Martello da Guerra), Robustezza, Schivare, Volontà di Ferro, Resistenza Fisica, Spezzare Migliorato, Riflessi in Combattimento (gli ultimi tre aggiunti dal lotto, confermati dal DM il 2026-10-18), Incalzare Potenziato (`[CANONE — DM 2026-12-16, card «Borin: Incalzare Potenziato»]`: l'undicesimo talento, quello generale del 12° livello, che non cambia nessun numero).
+**Abilità:** Intimidire +17, Artigianato (pietra) +12, Ascoltare +2, Osservare +2, Percepire Intenzioni +2, Diplomazia +1, Sopravvivenza +0, Scalare −1, Nascondersi −5, Muoversi Silenziosamente −5 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`).
 **Lingue:** Comune, Nanico.
 **Equipaggiamento:** *Armatura Completa Nanica +2*, *Scudo Pesante Runico +1*, *Martello da Guerra degli Avi +2* (Ritornante), 3 *Pozioni di Cura Ferite Gravi*.
 
@@ -842,8 +843,8 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Attacco Completo:** *Arco Lungo Composito +3* +19/+14/+9 a distanza (1d8+6/x3), o *Asce Gemelle +2* +16/+11 (1d6+5) con una, +14/+9 (1d6+5) e +14 (1d6+3) con due
 **Abilità Speciali:** Nemico Prescelto (Orchi +6, Giganti +4, Draghi +2, a colpire e ai danni), Stile di Combattimento Migliorato (Tiro Rapido, Tiro Multiplo), Andatura Montana (ignora terreno difficile in montagna), Comando Balestrieri (+4 attacco a unità di tiratori entro 18m).
 **Caratteristiche:** For 16, Des 18, Cos 18, Int 12, Sag 14, Car 10 (Cos 18 per i pf)
-**Talenti:** Tiro Ravvicinato, Tiro Preciso, Resistenza Fisica, Combattere con Due Armi, Arma Focalizzata (Arco Lungo Composito), Schivare (la CA conta il bonus di schivare).
-**Abilità:** Osservare +18, Ascoltare +18 (+24 contro gli orchi), Nascondersi +24 (con il *mantello elfico*), Muoversi Silenziosamente +19, Sopravvivenza +17 (+19 all'aperto, +23 sulle tracce degli orchi), Scalare +18, Conoscenze (natura) +18 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). Il punto in più di Osservare e Ascoltare (+18 contro il +17 del conto) si legge come un bonus dell'Esploratrice dei Picchi `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`.
+**Talenti:** Tiro Ravvicinato, Tiro Preciso (prerequisito: Tiro Ravvicinato), Resistenza Fisica (è l'Endurance dell'SRD: bonus del Ranger al 3°), Arma Focalizzata (Arco Lungo Composito), Schivare (la CA conta il bonus di schivare), Tiro Lontano (Far Shot, prerequisito Tiro Ravvicinato) (`[CANONE — DM 2026-12-16, card «Dara: Tiro Lontano»]`: occupa lo spazio generale che Resistenza Fisica lasciava libero; porta l'incremento di gittata dell'arco lungo composito a 49,5 m, come scrivono carta e ARC08-02). Sono sei: cinque da livello (1°, 3°, 6°, 9°, 12°: Tiro Ravvicinato, Tiro Preciso, Arma Focalizzata, Schivare, Tiro Lontano) più Resistenza Fisica, bonus del Ranger al 3° (SRD feats.md). Combattere con Due Armi esce.
+**Abilità:** Osservare +18, Ascoltare +18 (+24 contro gli orchi), Nascondersi +24 (con il *mantello elfico*), Muoversi Silenziosamente +19, Sopravvivenza +17 (+19 all'aperto, +25 sulle tracce degli orchi all'aperto), Scalare +18, Conoscenze (natura) +18, Percepire Intenzioni +2, Diplomazia +0, Intimidire +0 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). Il punto in più di Osservare e Ascoltare (+18 contro il +17 del conto) si legge come un bonus dell'Esploratrice dei Picchi `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`.
 **Lingue:** Comune, Nanico, Gigante.
 **Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito Elfico +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, *Asce Naniche Gemelle +2*, *Mantello Elfico*, cannocchiale (senza, le CD per contare l'orda dal crinale salgono di 10).
 
@@ -883,7 +884,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Sensi:** Scurovisione 18m; Ascoltare +6, Osservare +6
 **CA:** 22 (+1 Des, +8 armatura, +3 scudo), contatto 11, colto alla sprovvista 21
 **PF:** 114 (12d8+60)
-**TS:** Tempra +13, Riflessi +7, Volontà +16
+**TS:** Tempra +14, Riflessi +5, Volontà +17
 **Caratteristiche:** For 16, Des 12, Cos 20, Int 13, Sag 22, Car 15 (For e Cos, Cos con *Amuleto della Salute +2*)
 **Velocità:** 6m
 **Attacco Base:** +8; 
@@ -920,6 +921,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 > [Private source — Forgotten Realms Campaign Setting], che chiede il talento
 > Incidere Rune: è fra i talenti, e per stare nei cinque di un 12° livello
 > esce Scrivere Pergamene (scelta del DM sulla card del 2026-11-19).
+> `[CANONE — DM 2026-12-16, card «Harbek: competenza del martello»: la classe di prestigio Runecaster gli dà la competenza nelle armi da guerra, quindi il martello da guerra sacro vale +13/+8]`
 > Incidere Rune chiede Int 13 e il Runecaster 8 gradi in Artigianato
 > (FRCS p. 36 e p. 51, verificato su dnd.arkalseif.info il 2026-11-19):
 > l'aumento del 12° va su Int (Car 16 → 15, Scacciare 10 → 9) e 8 gradi
@@ -959,7 +961,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Talenti:** Schivare, Mobilità, Arma Accurata, Volontà di Ferro, Abilità Focalizzata (Raggirare) (Arma Accurata al posto della Competenza nello Stocco, che un bardo ha già).
 **Abilità:** Diplomazia +23, Raggirare +22, Intrattenere (canto) +16, Ascoltare +15, Osservare +15, Camuffare +14 (+16 per recitare una parte), Nascondersi +14, Muoversi Silenziosamente +14, Raccogliere Informazioni +12, Percepire Intenzioni +10, Sapere bardico +10, Acrobazia +9, Intimidire +6, Falsificare +6, Conoscenze (locali) +7 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). I punti abilità della Spia Maestra (8 + Int a livello) e Osservare come sua abilità di classe sono `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`.
 **Lingue:** Comune, Nanico, Orchesco, Goblin: capisce gli ordini dell'orda entro 9 m con Ascoltare CD 15.
-**Equipaggiamento:** *Armatura di Cuoio +2* (Senza Tracce), *Stocco Elfico Affilato +1*, 8 *Pugnali da Lancio +1*, *Kit da Scasso Perfetto*.
+**Equipaggiamento:** *Armatura di Cuoio +2* `[CANONE — DM 2026-12-16, card «Nala: kit e armatura»: il *Kit da Scasso Perfetto* torna sulla scheda; l'armatura resta di cuoio +2, senza effetto «Senza Tracce»]`, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*, *Amuleto dell'Armatura Naturale +1* (2.000 mo), *Kit da Scasso Perfetto*.
 
 **Tattiche di Combattimento:**
 - **Inizio Battaglia:** Buff alleati con Inspire Courage e Haste
@@ -3058,6 +3060,8 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 
 *(Da stampare e consegnare ai giocatori per le Sessioni 1 e 2)*
 
+> Copia ridotta: lingue, equipaggiamento, abilità complete e (per Ragnhild e Yrsa) le schede intere stanno in `ARC08-02` §3 e negli handout 1-4b di `ARC08-15`, con le carte dei poteri (incantesimi al giorno, CD, punto eroe). Se i numeri differiscono, valgono quelli di ARC08-02 §3.
+
 ---
 ### **Scheda 1: BORIN GIURAFERRO, Colui che non arretra**
 **Classe:** Nano Guerriero 10°/Campione Nanico 3° (GS 13)
@@ -3069,7 +3073,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **PF** | **142** | |
 | **CA** | **25** | (Arm. Completa +2, Scudo Pesante +1, Des +1, Schivare +1) |
 | **Velocità** | 6m | |
-| **TS** | Temp **+13**, Rifl **+6**, Vol **+8** | |
+| **TS** | Temp **+15**, Rifl **+5**, Vol **+8** | |
 | **Attacco Base** | +13 | |
 | **Attacco Melee**| **+21/+16/+11** | *Martello da Guerra degli Avi +2* (1d8+9, critico x3) |
 | **For** 20, **Des** 13, **Cos** 20 | | |
@@ -3122,7 +3126,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **PF** | **114** | |
 | **CA** | **22** | (Armatura a Bande +2, Scudo Pesante +1, Des +1) |
 | **Velocità** | 6m | |
-| **TS** | Temp **+13**, Rifl **+7**, Vol **+16** | |
+| **TS** | Temp **+14**, Rifl **+5**, Vol **+17** | |
 | **Attacco Base** | +8 | |
 | **Attacco Melee** | **+13** | *Martello da Guerra Sacro +2* (1d8+5) |
 | **For** 16, **Cos** 20, **Int** 13, **Sag** 22, **Car** 15 | | |
@@ -3131,10 +3135,11 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 *   **Scacciare Non Morti (9/giorno):** Bonus di +4 al tiro.
 *   **Rune di Potere (3/giorno):** Come azione di round completo, puoi incidere una runa su un'arma. L'arma ottiene un **bonus di potenziamento di +1** per 1 ora (non cumulabile con bonus esistenti).
 *   **Incantesimi Chiave:**
-    *   **Guarigione:** *Guarigione*, *Cura Ferite Critiche* (x2), *Cura Ferite Gravi* (x2), *Cura Ferite Moderate* (x3).
+    *   **Al giorno** (Sag 22, CD 16 + livello dell'incantesimo): 6 trucchetti, 8 di 1°, 7 di 2°, 6 di 3°, 5 di 4°, 5 di 5°, 4 di 6°, di cui uno per livello di dominio. La lista pregata ogni mattina e la carta dei poteri stanno nell'handout 3.
+    *   **Guarigione:** *Guarigione*, *Cura Ferite Critiche*, *Cura Ferite Gravi*, *Cura Ferite Moderate*, *Cura Ferite Leggere* (x4).
     *   **Supporto:** *Potere Divino* (+bonus attacco, PF temp), *Preghiera* (+1 a tutti i tiri alleati, -1 nemici), *Forza del Toro* (x2).
     *   **Attacco:** *Colpo Infuocato*, *Ferire*.
-    *   **Domini:** Protezione (1/giorno, +9 al prossimo TS di chi tocca), Terra (*Scolpire Pietra*).
+    *   **Domini:** Protezione (1/giorno, +9 al prossimo TS di chi tocca), Terra (*Scolpire Pietra*, *Muro di Pietra*, *Pelle di Pietra*).
     <!-- storico: fino al 2026-11-19 Guerra (competenza e focus nelle armi), che Moradin non dà; attacco +14 (scelta del DM sulla card del 2026-11-19) -->
 
 ---
@@ -3161,6 +3166,7 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 *   **Musica Bardica (8/giorno):**
     *   **Ispirare Coraggio (+2):** Come azione standard, fornisci **+2 ai tiri per colpire e ai danni** a tutti gli alleati che ti sentono. Dura finché canti + 5 round. È la tua abilità più importante.
     *   **Suggestione:** Puoi influenzare le azioni di una creatura.
+*   **Incantesimi** (CD 14 + livello): al giorno 3 trucchetti, 4 di 1°, 4 di 2°, 2 di 3°; ne conosci 6, 4, 4 e 3.
 *   **Incantesimi Chiave:**
     *   **Velocità (3° liv):** L'incantesimo più potente del tuo arsenale. Fornisce un attacco extra e altri bonus a un alleato per round.
     *   **Invisibilità (2° liv):** Per le tue missioni di infiltrazione.

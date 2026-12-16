@@ -1621,8 +1621,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] lo svirfneblin ha 20 piedi dal PRD, le altre 28 razze non cambiano e il 3.5 non cambia · `python3 -m pytest -q scripts/tests/test_velocita_pf1e.py`
   - Residui dichiarati (11/12): i linguaggi di 16 razze (catfolk, changeling, gillman, grippli, ifrit, merfolk, oread, strix, suli, sylph, tengu, tiefling, undine, vanara, vishkanya, wayang) restano fuori dal file: il PRD li dà («Common and Aquan»…), ma i nomi con cui una scheda scrive Aquan, Auran, Ignan, Terran, Abyssal, Aboleth e le lingue di razza non sono nel repo né nel PRD, e inventarli darebbe falsi rilievi; changeling, suli e tiefling hanno una scelta («either A or B»), non automatica; nessuna scheda del repo usa queste razze.
 
-- [ ] **R-253** Le 5 violazioni di critico del 3.5 nell'Abbazia: la scheda scrive il critico dell'SRD
-  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-252 · Dal: 2026-12-11 · Fonte: ADR-0126; card di Jfs 11/12 «Sì, aggiungi i 5 critici»; SRD 3.5 (Dagger, Scimitar, Spear, Crossbow hand) · Milestone: v1.2.0
+- [x] **R-253** Le 5 violazioni di critico del 3.5 nell'Abbazia: la scheda scrive il critico dell'SRD
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-252 · Dal: 2026-12-11 · Fonte: ADR-0126; card di Jfs 11/12 «Sì, aggiungi i 5 critici»; SRD 3.5 (Dagger, Scimitar, Spear, Crossbow hand) · Milestone: v1.2.0 · Visto: #828 · 3ad7c72f · 2026-12-16 · claude
   - Chiusura: le cinque righe di attacco di `10-stand-alone/L'abbazia Della Rotta Sicura` (pugnale due volte, scimitarra, lancia, balestra a mano) scrivono il critico dell'SRD, con le righe «Attacco» gemelle e le pagine .html: 19-20, 18-20, ×3, 19-20. Le violazioni su tutto il repo passano da 5 a 0.
   - Misura: `verifica_scheda.py "$PWD/10-stand-alone/L'abbazia Della Rotta Sicura" --json`: 0 violazioni (prima 5); `validate_standalone.py`.
   - Criteri:

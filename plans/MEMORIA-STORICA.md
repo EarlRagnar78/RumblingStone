@@ -5520,3 +5520,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Trovato nel repo:** `scripts/sovrapposizione_372_1372.py` · `plans/sovrapposizione-372-1372.json` · `scripts/tests/test_sovrapposizione_372_1372.py` · `.github/workflows/ci.yml`.
 - **Misura:** oggetti presenti 1/8; scarti 3/3.
 - **Questioni aperte:** le tolleranze e il passaggio da testing a stable (R-129).
+
+### MS-0459 · 2026-12-16 · R-274..R-285, il tavolo del DM: lo stato della scena è dato nostro, il resto si prende dalla community
+
+- **Data:** 2026-12-16
+- **PR:** —
+- **ADR:** ADR-0181
+- **Nodo:** R-274
+- **Temi:** tavolo-del-dm stato-scena dadi audio youtube foundry dungeon-revealer maptool
+- **Origine:** Jfs, 16/12 (caricare una mappa, salvare posizione, quota e iniziativa invece delle foto; dadi con modificatori semplici; audio con playlist ed effetti da eventi dei token; spunto da MapTool; riusare ciò che esiste).
+- **Testo:** Foundry resta il tavolo e le sue posizioni, quote, iniziativa e dadi non si riscrivono; il ripiego locale ha una pagina minimale (scelta A di Jfs). Owlbear 2.0 è un servizio ospitato (SDK MIT, app non autoospitabile) e non è un ripiego. Dungeon Revealer (ISC, attivo) non ha tracker, quota né iniziativa documentati: prova A+B solo in testing e dopo A stabile (R-281). MapTool (AGPL-3.0, Java) è spunto per l'interfaccia, non componente. L'unico pezzo scritto da noi è `stato_scena` con il suo verificatore (R-274), condiviso con il thread ARC-08; i numeri R-270..R-273 erano prenotati da ARC-08. YouTube: le Developer Policies letti il 16/12 vietano di scaricare, tenere offline e suonare da un lettore non visibile; NewPipe e yt-dlp non entrano nel repo. Perimetro di YouTube su card.
+- **Decisioni:** pagina minimale nostra; regola dei tipi dei modificatori spenta per difetto (somma in chiaro) e accesa dai dati del sistema; la semplicità si misura in passi contro Foundry, Fantasy Grounds e MapTool, con Fantasy Grounds ancora non letto.
+- **Verifica:** `piano_ripresa.py --check` integro a 217 punti; `validate_docs.py --sorgenti` e `validate_prosa.py --documenti` verdi sulla ricerca.
+- **Questioni aperte:** card su YouTube; il PRD del PF1e per la regola dei modificatori; la specifica Universal VTT; Fantasy Grounds e il formato dati di Dungeon Revealer non letti.
+

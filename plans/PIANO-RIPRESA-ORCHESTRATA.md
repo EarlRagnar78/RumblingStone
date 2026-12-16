@@ -606,6 +606,129 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
     - [ ] ogni correzione trovata è un nodo aperto · `grep -q "Nodi aperti:" docs/audit/collaudo-interfacce.md`
 
 
+### Il tavolo del DM: mappa, token, quota, iniziativa, dadi e audio (ricerca del 16/12)
+
+Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina minimale (scelta di Jfs del 16/12, «A»), e lo stato di una scena è un dato del repo. La variante A+B, con la nebbia di Dungeon Revealer, si prova solo in testing e solo dopo che A è in stable (R-281). Ogni nodo che ha un'interfaccia si misura contro Foundry e Fantasy Grounds per numero di passi, e deve farne meno: Jfs vuole uno strumento che aiuti il DM e non lo complichi. Scelte e fonti in `docs/audit/ricerca-tavolo-del-dm.md`. Il numero R-274 è quello che il thread ARC-08 chiama da R-267, non ancora su main.
+
+- [ ] **R-274** `stato_scena`: lo schema dello stato di una scena e il verificatore, condivisi con ARC-08
+  - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `cartografo`, poi `autore-documenti` · Dip: nessuna · Dal: 2026-12-16 · Fonte: richiesta di Jfs del 16/12; `docs/audit/ricerca-tavolo-del-dm.md` · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: `scripts/schemas/stato_scena.schema.json` descrive un momento di una scena: mappa di riferimento, fase, `round`, `ingressi` (celle da cui si parte per la raggiungibilità) e, per ogni token, `id`, nome, fazione, cella `[col, riga]` intera con origine in alto a sinistra (la convenzione di `at` nel contratto e di `lights` in `export_uvtt.py`), più i facoltativi `quota_m`, `iniziativa` (risultato e modificatore totale) e `condizioni`. `scripts/stato_scena.py` verifica uno stato contro il contratto della mappa: cella dentro la mappa, non dentro un muro, nessuna sovrapposizione, accesso raggiungibile da un ingresso, linea di vista fra due celle contro i muri; la quota `quota_m` si confronta con la quota della mappa solo se questa è un numero in metri (il campo `quota` del contratto è testo libero: se non si legge, avviso e non errore, tolleranza 0,5 m); con `--immagine` rifiuta una cella non quadrata oltre il 2% (misura del thread ARC-08 sull'atlante Hammerfist, 30 mappe su 34, nel suo resoconto del 16/12 e non ancora nel repo: qui si rifà). Prima di scrivere lo schema si legge la specifica Universal VTT e si annota come le celle si traducono nelle sue unità. Il thread ARC-08 chiama il verificatore da R-267 e dal verificatore di sovrapposizione 372/1372. <!-- validate-docs: futuro -->
+  - Misura: `python3 scripts/stato_scena.py --check` esce 0 e `python3 -m pytest -q scripts/tests/test_stato_scena.py` passa, comprese le prove ostili.
+  - Criteri:
+    - [ ] lo schema esiste e uno stato di esempio lo rispetta · `python3 scripts/stato_scena.py --check`
+    - [ ] cella fuori mappa, in un muro o sovrapposta sono rifiutate, ciascuna con il suo messaggio · `python3 -m pytest -q scripts/tests/test_stato_scena.py -k rifiuti`
+    - [ ] l'accesso non raggiungibile e la linea di vista bloccata sono segnalati · `python3 -m pytest -q scripts/tests/test_stato_scena.py -k raggiungibilita`
+    - [ ] una cella non quadrata oltre il 2% è un errore · `python3 -m pytest -q scripts/tests/test_stato_scena.py -k quadratura`
+    - [ ] una quota in metri fuori tolleranza è un errore e una quota illeggibile è un avviso · `python3 -m pytest -q scripts/tests/test_stato_scena.py -k quota`
+    - [ ] le coordinate coincidono con quelle di `export_uvtt.py` (centro cella a +0.5) · `python3 -m pytest -q scripts/tests/test_stato_scena.py -k uvtt_coordinate`
+    - [ ] i 12 contratti di Hammerfist si caricano come mappa di riferimento · `python3 -m pytest -q scripts/tests/test_stato_scena.py -k contratti_hammerfist`
+
+- [ ] **R-275** Il lanciatore di dadi: notazione di Roll20 e Foundry, modificatori con il loro tipo, tool del manifest
+  - Padre: R-234 · Canale: unstable · Resp: `integratore-dm` con `regolista`, poi `autore-documenti` · Dip: R-235 · Dal: 2026-12-16 · Fonte: richiesta di Jfs del 16/12; `docs/audit/ricerca-tavolo-del-dm.md` · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: prima il confronto, scritto in `docs/audit/dadi-notazione.md` con una riga `Decisione:`, fra `avrae/d20` (MIT, `lark-parser ~=0.9.0` come dipendenza vecchia), `rpg-dice-roller` (solo se il tiro deve girare nel browser) e un lanciatore minimo sul sottoinsieme `NdM`, `kh`/`kl`, `+`/`-`, misurando righe, dipendenze, rifiuto di espressioni ostili e determinismo con un seme; se vince una libreria, entra in `scripts/dmcore/_vendor/` con versione e sha256 in `scripts/dmcore/_vendor/LIBRERIE.toml`. Il tool `tira` del manifest accetta una notazione e una lista di modificatori con etichetta, e per difetto li somma in chiaro, che è la forma semplice. La regola dei tipi è un'opzione del sistema, letta dai dati di `sistemi/` e mai assunta uguale fra edizioni. Nel 3.5 (SRD, «Stacking»): modificatori di tipo diverso o senza tipo si sommano; quelli dello stesso tipo o della stessa fonte no, vale il bonus migliore e la penalità peggiore (la regola vale anche per le penalità); la schivata si somma con tutto, la circostanza con altre circostanze di fonte diversa; i tipi che non si sommano fra loro sono competenza, potenziamento, intuizione, fortuna, morale, profano, resistenza e sacro. Sinergia e razziale: la SRD non dichiara il tipo, si marcano `[INFERRED]`. Nel PF1e le penalità di norma si sommano (fonte secondaria letta, Core Rulebook p. 13 citato da un thread Paizo; il PRD non era raggiungibile): si verifica sul PRD prima di scrivere il dato. Il tiro non scrive nulla: l'uscita è la busta JSON con dadi, somma e modificatori applicati e scartati. <!-- validate-docs: futuro -->
+  - Misura: `python3 -m pytest -q scripts/tests/test_dadi.py` passa e `python3 scripts/tools_manifest.py --check` esce 0.
+  - Criteri:
+    - [ ] il confronto ha le misure e la decisione · `grep -q "^Decisione:" docs/audit/dadi-notazione.md`
+    - [ ] con lo stesso seme il tiro è identico · `python3 -m pytest -q scripts/tests/test_dadi.py -k seme`
+    - [ ] 200000 tiri di 1d20 con seme fisso danno ogni faccia entro 0,2 punti percentuali dal 5% · `python3 -m pytest -q scripts/tests/test_dadi.py -k distribuzione`
+    - [ ] per difetto i modificatori si sommano in chiaro, con la regola dei tipi spenta · `python3 -m pytest -q scripts/tests/test_dadi.py -k somma_semplice`
+    - [ ] con la regola dei tipi accesa due bonus dello stesso tipo non si sommano e due di schivata sì · `python3 -m pytest -q scripts/tests/test_dadi.py -k stacking`
+    - [ ] un'espressione ostile (`__import__`, attributi, pesi enormi) è rifiutata senza eseguire nulla · `python3 -m pytest -q scripts/tests/test_dadi.py -k ostile`
+    - [ ] il tool è nel manifest e dichiarato in sola lettura · `python3 scripts/tools_manifest.py --check`
+
+- [ ] **R-276** Il tavolo nel ripiego locale: carica una mappa, muovi i token, salva posizione, quota e iniziativa
+  - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `autore-master`, poi `lettore-a-freddo` e `autore-documenti` · Dip: R-238, R-274, R-275, R-278 · Dal: 2026-12-16 · Fonte: richiesta di Jfs del 16/12; `docs/audit/ricerca-tavolo-del-dm.md`; scelta di Jfs del 16/12 (pagina minimale nostra) · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: prima un audit scritto in `docs/audit/tavolo-confronto-passi.md`: i passi che servono a tre compiti (caricare una mappa e metterci i token; spostare un token e cambiarne la quota; fissare l'iniziativa e salvare lo stato) in Foundry, in Fantasy Grounds, in MapTool e nella nostra pagina, con la fonte letta per ciascuno (manuali ufficiali; Fantasy Grounds non è ancora letto e il rapporto dice `non letto` finché non lo è). Poi una settima schermata dell'interfaccia locale, solo via API e senza `dmcore`, che legge il contratto di una mappa (anche quello prodotto da R-278), disegna la griglia con lo SVG del repo, lascia trascinare i token con aggancio alla cella, accetta quota e iniziativa per token, ordina l'iniziativa con la regola 3.5 (risultato, poi modificatore totale, poi nuovo tiro; round di sorpresa solo se alcuni ma non tutti sono consapevoli, e chi non lo è non agisce; il punteggio resta fermo anche se non si può agire) e salva un `stato_scena` valido; un salvataggio che il verificatore rifiuta non scrive nulla. Il salvataggio scrive solo nella cartella dichiarata (percorsi confinati, S-4) e lo stato di una serata giocata passa dalla pipeline del ramo di gruppo, mai su main. Il lanciatore di R-275 compare nella pagina. Le prove di pagina usano `pytest` con richieste HTTP; `playwright-python` (Apache-2) si valuta solo se non bastano. Fuori ambito, dichiarato: nebbia di guerra, schermo dei giocatori, tracker di combattimento completo (R-281 prova la nebbia). <!-- validate-docs: futuro -->
+  - Misura: `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k tavolo` passa; i passi misurati dalla prova registrata non superano quelli di Foundry nel rapporto; lettura a freddo di un DM con una mappa vera (ARC08 DEF-2).
+  - Criteri:
+    - [ ] il rapporto dei passi ha una riga per compito con Foundry, Fantasy Grounds e la nostra pagina, con la fonte · `grep -c "^| Compito" docs/audit/tavolo-confronto-passi.md | awk '$1==3{ok=1} END{exit !ok}'`
+    - [ ] i tre compiti si fanno in non più passi di Foundry, misurati dalla prova registrata · `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k tavolo_passi`
+    - [ ] la pagina disegna la griglia di `map_size` celle quadrate · `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k tavolo_griglia`
+    - [ ] un token si trascina e si aggancia alla cella · `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k tavolo_trascina`
+    - [ ] spostare un token e salvare scrive uno stato valido · `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k tavolo_salva`
+    - [ ] un salvataggio con una cella in un muro è rifiutato e non scrive · `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k tavolo_rifiuto`
+    - [ ] ricaricando il file posizioni, quote e iniziative tornano uguali · `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k tavolo_ricarica`
+    - [ ] la parità si risolve per modificatore e poi con un nuovo tiro; la sorpresa segue la SRD · `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k tavolo_iniziativa`
+    - [ ] un tiro di dadi dalla pagina usa il tool di R-275 · `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k tavolo_dadi`
+    - [ ] il salvataggio non scrive fuori dalla cartella dichiarata · `python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k tavolo_percorsi`
+    - [ ] la pagina non importa il motore e gira senza rete · `test -d interfacce/locale && ! grep -rq "dmcore" interfacce/locale/ && python3 -m pytest -q scripts/tests/test_interfaccia_locale.py -k senza_rete`
+
+- [ ] **R-277** Foundry ⇄ `stato_scena`: a fine serata lo stato della scena esce da Foundry nel formato del repo
+  - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `cartografo`, poi `autore-documenti` · Dip: R-240, R-274 · Dal: 2026-12-16 · Fonte: richiesta di Jfs del 16/12; `docs/audit/ricerca-tavolo-del-dm.md`; ADR-0181 §5 · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: prima si leggono dall'API di Foundry (versione fissata da R-240) il modello di `Scene` con griglia e padding, di `TokenDocument` (`x`, `y`, `elevation`, che sono pixel dell'angolo del token; `MOVEMENT_FIELDS` letto sulla v14 il 16/12) e di `Combat` e `Combatant` con l'iniziativa, e si scrive in `docs/audit/foundry-stato-scena.md` come si passa dai pixel alla cella e dalla quota di Foundry ai metri, con la fonte di ogni campo. Poi il modulo di `interfacce/foundry/` aggiunge un gesto «Salva stato scena» che produce uno `stato_scena` valido, e il percorso inverso carica uno stato nei token di una scena importata. Le conversioni sono funzioni pure e si provano in CI con una scena di esempio registrata; il resto gira dentro Foundry e lo prova Jfs nel collaudo di R-241. <!-- validate-docs: futuro -->
+  - Misura: `non verificabile:` il gesto gira dentro Foundry, che non sta in CI; restano verificabili le conversioni con `python3 -m pytest -q scripts/tests/test_foundry_stato.py` e il rapporto di lettura dell'API.
+  - Criteri:
+    - [ ] il rapporto ha le conversioni pixel-cella e quota-metri e nomina i campi `x`, `y`, `elevation`, `initiative` e il padding della scena · `for k in elevation initiative padding; do grep -qi "$k" docs/audit/foundry-stato-scena.md || exit 1; done`
+    - [ ] stato → token di Foundry → stato dà lo stesso file · `python3 -m pytest -q scripts/tests/test_foundry_stato.py -k andata_e_ritorno`
+    - [ ] uno stato non valido non viene caricato nella scena · `python3 -m pytest -q scripts/tests/test_foundry_stato.py -k rifiuto`
+
+- [ ] **R-278** Caricare una mappa che non è nostra: da UVTT o da immagine con griglia dichiarata al contratto JSON
+  - Padre: R-234 · Canale: unstable · Resp: `cartografo` con `sviluppatore`, poi `autore-documenti` · Dip: R-274 · Dal: 2026-12-16 · Fonte: richiesta di Jfs del 16/12; `docs/audit/ricerca-tavolo-del-dm.md`; richiesta «caricare una mappa di gioco» · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: oggi il contratto esiste solo per le mappe del repo; il nodo aggiunge l'importazione di un `.dd2vtt` o `.uvtt` (muri da `line_of_sight`, porte da `portals`, luci, griglia da `pixels_per_grid`) e di una sola immagine con colonne e righe dichiarate dal DM, e le porta al contratto, estendendo `scripts/import_watabou.py` dove serve e non scrivendo un secondo importatore. Una cella non quadrata oltre il 2% è un rifiuto con il messaggio. Un file esterno è un dato non fidato: si legge senza eseguire nulla e con un limite di dimensione.
+  - Misura: `python3 -m pytest -q scripts/tests/test_importa_mappa.py` passa.
+  - Criteri:
+    - [ ] un `.dd2vtt` con muri e porte diventa un contratto valido con gli stessi muri · `python3 -m pytest -q scripts/tests/test_importa_mappa.py -k uvtt`
+    - [ ] un'immagine con griglia dichiarata diventa un contratto senza muri · `python3 -m pytest -q scripts/tests/test_importa_mappa.py -k immagine`
+    - [ ] la cella non quadrata oltre il 2% è rifiutata · `python3 -m pytest -q scripts/tests/test_importa_mappa.py -k quadratura`
+    - [ ] un file ostile o troppo grande è rifiutato · `python3 -m pytest -q scripts/tests/test_importa_mappa.py -k ostile`
+
+- [ ] **R-279** L'audio locale del DM: musica di fondo per serata, playlist e scaletta di effetti, da file con licenza nota
+  - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `piattaforma`, poi `autore-master` e `autore-documenti` · Dip: R-238 · Dal: 2026-12-16 · Fonte: richiesta di Jfs del 16/12; `docs/audit/ricerca-tavolo-del-dm.md`; richiesta di Jfs del 16/12 (playlist, effetti, musica di fondo per sessione, stile Pocket Bard) · Budget: 60 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: un modulo audio locale, integrazione accendibile e spegnibile come le altre (R-236), con una libreria di file in cartella, ciascuno con licenza e fonte dichiarate in un registro (CC0, CC-BY, domini pubblici; il cancello rifiuta un file senza licenza); una scaletta per serata (elenco ordinato di tracce di fondo e di effetti con titolo, volume e dissolvenza) in un file del repo; riproduzione nel browser con l'elemento audio nativo e, se la misura lo giustifica, `howler.js` (MIT, push 2025-11-23) fissato con sha256; la scaletta di una serata si esegue dalla pagina senza altro. Il registro delle licenze dice dove ogni file è stato preso. Nessun codice scarica o estrae audio da YouTube (vedi la ricerca, §6; scelta di Jfs del 16/12: per ora YouTube resta fuori). <!-- validate-docs: futuro -->
+  - Misura: `python3 -m pytest -q scripts/tests/test_audio.py` passa.
+  - Criteri:
+    - [ ] ogni file della libreria ha licenza e fonte nel registro, e uno senza licenza è rifiutato · `python3 -m pytest -q scripts/tests/test_audio.py -k licenze`
+    - [ ] la scaletta di una serata si carica e si esegue nell'ordine, con volume e dissolvenza · `python3 -m pytest -q scripts/tests/test_audio.py -k scaletta`
+    - [ ] l'integrazione si accende e si spegne senza lasciare comandi · `python3 -m pytest -q scripts/tests/test_audio.py -k abilita`
+    - [ ] nessun codice del repo usa estrattori o scaricatori di YouTube · `! grep -rEqi "yt[-_]dlp|youtube[-_]dl|googlevideo|pytube" interfacce scripts/dmcore scripts/audio* 2>/dev/null`
+    - [ ] i passi per avviare la musica di una serata non superano quelli di Foundry nel rapporto del tavolo · `python3 -m pytest -q scripts/tests/test_audio.py -k passi`
+
+- [ ] **R-280** L'audio che parte da un evento: un token entra in un'area e suona l'effetto
+  - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `cartografo`, poi `autore-master` e `autore-documenti` · Dip: R-274, R-276, R-279 · Dal: 2026-12-16 · Fonte: richiesta di Jfs del 16/12; `docs/audit/ricerca-tavolo-del-dm.md`; richiesta di Jfs del 16/12 (effetti da spostamento dei token in certe aree) · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: una regola «quando il token X, o un token della fazione Y, entra nell'area Z, parte la traccia T» nella scaletta; le aree sono le `regions` del contratto della mappa, e l'evento nasce dal confronto fra due stati successivi di `stato_scena`, non da un secondo tracciamento. Un solo suono per ingresso, mai ripetuto finché il token resta nell'area, con un modo per sospendere tutto. In Foundry esistono già gli Ambient Sounds a raggio (letti il 16/12: suonano quando un token controllato da un giocatore entra nell'area): lì non si riscrive nulla e il nodo dice come la scaletta si mappa sulle sue playlist. <!-- validate-docs: futuro -->
+  - Misura: `python3 -m pytest -q scripts/tests/test_audio_eventi.py` passa.
+  - Criteri:
+    - [ ] un token che entra in un'area fa partire la traccia una volta sola · `python3 -m pytest -q scripts/tests/test_audio_eventi.py -k ingresso`
+    - [ ] restare nell'area non la ripete e uscire e rientrare sì · `python3 -m pytest -q scripts/tests/test_audio_eventi.py -k ripetizione`
+    - [ ] la regola per fazione si applica a tutti i token della fazione · `python3 -m pytest -q scripts/tests/test_audio_eventi.py -k fazione`
+    - [ ] il comando di sospensione ferma ogni traccia · `python3 -m pytest -q scripts/tests/test_audio_eventi.py -k sospendi`
+
+- [ ] **R-281** Prova A+B: la nebbia di guerra e lo schermo dei giocatori con Dungeon Revealer, solo in testing
+  - Padre: R-234 · Canale: testing · Resp: `piattaforma` con `sviluppatore`, poi `autore-documenti` · Dip: R-276 · Dal: 2026-12-16 · Fonte: richiesta di Jfs del 16/12; `docs/audit/ricerca-tavolo-del-dm.md`; scelta di Jfs del 16/12 (A+B in test solo dopo che A è perfettamente funzionante e stabile) · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: parte solo quando R-276 è in stable. Prima si legge il formato in cui Dungeon Revealer salva mappe e token (oggi non letto), poi un esperimento misurato: un ponte da `stato_scena` alla sua mappa, con un rapporto che dice cosa si perde (quota e iniziativa non hanno posto nei suoi token). Se il ponte regge, entra come integrazione accendibile in testing; la promozione a stable passa da una card a Jfs. <!-- validate-docs: futuro -->
+  - Misura: `non verificabile:` il nodo non parte prima che R-276 sia in stable; il rapporto dell'esperimento è la prova.
+  - Criteri:
+    - [ ] il rapporto dice che cosa si legge e che cosa si perde nel passaggio · `grep -q "^Decisione:" docs/audit/dungeon-revealer-ponte.md`
+    - [ ] resta in testing finché una card a Jfs non lo promuove · `grep -q "Canale: testing" plans/PIANO-RIPRESA-ORCHESTRATA.md`
+
+- [ ] **R-282** Prova di `hypothesis` sui verificatori nuovi: si adotta solo se la misura lo giustifica
+  - Padre: R-234 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-274 · Dal: 2026-12-16 · Fonte: proposta della ricerca `docs/audit/ricerca-tavolo-del-dm.md` §7 (best-of-python, punteggio 33); decisione del coordinatore del 16/12 · Budget: 15 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: priorità bassa, non prima che i nodi del tavolo (R-274..R-280) siano chiusi. Si scrivono due prove per proprietà sul verificatore di `stato_scena` (una cella valida resta valida dopo il salvataggio; nessuna sovrapposizione dopo uno spostamento valido) e si confronta con i test a esempi già scritti: difetti trovati in più, secondi in più in CI, righe in più. Prima si legge la licenza MPL-2.0 per capire se si può mettere in `requirements-dev.txt` senza obblighi per il repo. Se la misura non trova nulla che gli esempi non trovino, il nodo si chiude con `Decisione: non adottata`.
+  - Misura: `non verificabile:` il valore si decide dal rapporto; il comando controlla solo che la decisione sia scritta.
+  - Criteri:
+    - [ ] il rapporto riporta difetti trovati, tempo in CI e licenza letta, e chiude con una decisione · `grep -q "^Decisione:" docs/audit/prova-hypothesis.md`
+
+- [ ] **R-283** Prova di `playwright-python` sulla pagina del tavolo: si adotta solo se la misura lo giustifica
+  - Padre: R-234 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-276 · Dal: 2026-12-16 · Fonte: proposta della ricerca `docs/audit/ricerca-tavolo-del-dm.md` §7 (best-of-python-dev, punteggio 34); decisione del coordinatore del 16/12 · Budget: 15 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: priorità bassa, dopo R-276. Si confronta la copertura delle prove di pagina con sole richieste HTTP contro quella con un browser vero (il trascinamento di un token è la prova che le richieste non vedono): casi coperti in più, secondi in CI, peso dell'installazione di Chromium nel flusso di CI. Apache-2; oggi non è in `requirements-dev.txt`. Se le richieste bastano, `Decisione: non adottata`.
+  - Misura: `non verificabile:` come R-282, decide il rapporto.
+  - Criteri:
+    - [ ] il rapporto confronta richieste e browser sui casi della pagina e chiude con una decisione · `grep -q "^Decisione:" docs/audit/prova-playwright.md`
+
+- [ ] **R-284** Prova di `python-slugify` al posto delle cinque funzioni `slug` di `scripts/`: si adotta solo se la misura lo giustifica
+  - Padre: R-234 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: nessuna · Dal: 2026-12-16 · Fonte: proposta della ricerca `docs/audit/ricerca-tavolo-del-dm.md` §7 (best-of-python, punteggio 32); decisione del coordinatore del 16/12 · Budget: 15 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: priorità bassa. La licenza della trasliterazione è letta il 16/12: `python-slugify` 9.2.1 è MIT e dipende per difetto da `text-unidecode` 1.3, che è «GPL o GPLv2+, oppure Artistic License» a scelta (README e LICENSE del progetto), quindi non è solo GPL e il nodo non si chiude per questo; la dipendenza facoltativa `Unidecode` è invece solo GPL e non si installa mai. Resta da misurare: le cinque funzioni, su un insieme di titoli italiani con accenti, apostrofi e `ß`/`œ`, danno risultati identici ai file e agli ancoraggi già esistenti? Se anche un solo slug esistente cambia, si adotta solo con una tabella di eccezioni che non cresca più del codice che toglie; altrimenti `Decisione: non adottata`.
+  - Misura: `misura:` il numero di slug esistenti che cambiano, sul corpus dei titoli di `docs/` e `plans/`, scritto nel rapporto.
+  - Criteri:
+    - [ ] il rapporto riporta licenze lette, slug cambiati e decisione · `grep -q "^Decisione:" docs/audit/prova-slugify.md`
+
+- [ ] **R-285** Prova di `bandit` sul codice del server locale e dell'esecutore: si adotta solo se la misura lo giustifica
+  - Padre: R-234 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-235 · Dal: 2026-12-16 · Fonte: proposta della ricerca `docs/audit/ricerca-tavolo-del-dm.md` §7 (best-of-python-dev, punteggio 30); decisione del coordinatore del 16/12 · Budget: 15 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0
+  - Chiusura: priorità bassa. Si lancia `bandit` sui percorsi di R-235 e R-237 e si confrontano i suoi rilievi con quelli che le regole di sicurezza già selezionate in `ruff.toml` danno sugli stessi file: rilievi veri in più, falsi allarmi, tempo in CI. Apache-2. Se non aggiunge nulla a `ruff`, `Decisione: non adottata`.
+  - Misura: `non verificabile:` come R-282.
+  - Criteri:
+    - [ ] il rapporto confronta bandit e ruff sugli stessi file e chiude con una decisione · `grep -q "^Decisione:" docs/audit/prova-bandit.md`
+
 ## 7. Ondata E · ARC-08 e gioco
 
 - [ ] **R-040** #559 (ARC-08 al 14° e Fauci di Palude Vecchio da GS 15 a GS 16, proposta non ancora su main): revisione e merge

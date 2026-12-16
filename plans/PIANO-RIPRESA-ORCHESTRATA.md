@@ -1864,8 +1864,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] `md_to_typ` riconosce la citazione rientrata e la voce dopo il riquadro porta il numero del sorgente, con gli otto test · `python3 -m pytest -q scripts/tests/test_citazioni_rientrate.py`
     - [x] sul sorgente Typst dei 23 manifest i segni `>` stampati passano da 77 a 0, con le pagine dei PDF di ARC07 invariate
 
-- [ ] **R-212** Regole complete: la classe base Ninja (Complete Adventurer) entra in `classi_manuali.toml`
-  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-176 · Dal: 2026-12-09 · Fonte: ADR-0126; richiesta di Jfs del 9/12; srd.dndtools.org/srd/classes/baseCad/ninja.html (pagina fuori sitemap, una sola fonte) · Milestone: v1.2.0
+- [x] **R-212** Regole complete: la classe base Ninja (Complete Adventurer) entra in `classi_manuali.toml`
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-176 · Dal: 2026-12-09 · Fonte: ADR-0126; richiesta di Jfs del 9/12; srd.dndtools.org/srd/classes/baseCad/ninja.html (pagina fuori sitemap, una sola fonte) · Milestone: v1.2.0 · Visto: #741 · 9a23a996 · 2026-12-16 · claude
   - Chiusura: `estrai_classi.py scarica` prende anche le pagine che l'indice collega e la sitemap non elenca (`FUORI_SITEMAP`), `classi_manuali.toml` ha la classe Ninja (d6, BAB 3/4, Riflessi, 6 punti abilità, 20 livelli) e il resto del file è identico; la classe ha una sola fonte e resta dichiarata tale.
   - Misura: `python3 plans/esperimenti/classi-manuali-35-2026-11-12/estrai_classi.py PAGINE --pcgen CLONE --check` esce 0 (PCGen d353e9b); il conto passa da 658 a 659 classi, 658 voci invariate.
   - Criteri:

@@ -1574,6 +1574,17 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] l'audit dice le tre scelte per Jfs · `grep -q "S3. Dove stanno 3Y e 3Z" "plans/esperimenti/arc08-def-2026-12-16/AUDIT-E-PIANO-ARC08.md"`
     - [ ] le card S1 e S2 hanno risposta di Jfs · `non verificabile: la risposta sta nella chat`
 
+- [ ] **R-266** Un verificatore deterministico della coerenza fra Hammerfist del 372 e del 1372
+  - Padre: E · Ordine: 93 · Milestone: continuo
+  - Resp: `sviluppatore` con `cartografo` e `autore-documenti` · Dip: — · Dal: 2026-12-16 · Fonte: audit di R-265 (#905); Jfs 16/12 (le mappe del 1372 devono riprendere la mappa e gli oggetti del 372); AUDIT-E-PIANO-ARC08 §3.2 · Budget: 20 · Canale: testing · Thread: Rendere giocabile l'ARC-08 a livello AP
+  - Chiusura: `scripts/sovrapposizione_372_1372.py` legge le ancore del cortile del 372 (M7-B) e le confronta con 2A e H3-1 del 1372: presenza di otto oggetti, asse porta-statua, distanza torre nord-statua, posizione e larghezza dell'atrio. Le dichiarazioni «assente per scelta» e «scarto dichiarato» valgono solo con un motivo e il riferimento a una decisione di Jfs. Il passo in CI nasce in testing, non bloccante.
+  - Misura: `python3 scripts/sovrapposizione_372_1372.py` sul corpus di main: oggetti presenti 1 su 8 (7 mancanti), scarti 3 su 3 (asse 6 colonne, torre nord 31 colonne, atrio 3 colonne), 0 ancore rotte. Il lotto L2 lo porta a 0 rilievi non dichiarati.
+  - Criteri:
+    - [ ] i test del verificatore passano · `python3 -m pytest -q scripts/tests/test_sovrapposizione_372_1372.py`
+    - [ ] il comando riporta la baseline · `python3 scripts/sovrapposizione_372_1372.py | grep -q "oggetti 1/8 presenti"`
+    - [ ] il manifest degli strumenti è allineato · `python3 scripts/tools_manifest.py --check`
+    - [ ] le tolleranze (asse 1 colonna, torre nord 4, atrio 2 e 1) sono confermate da Jfs · `non verificabile: la risposta sta nella chat`
+
 - [ ] **R-262** I non verificabili del Bestiario: il colpo senz'armi e la raffica di colpi del monaco
   - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-178 · Dal: 2026-12-12 · Fonte: richiesta di Jfs dell'11/12 18:17 («superiamo i limiti e riduciamo i non verificati»); classificazione delle 38 voci di `numero.danno`, gruppo B, coordinatore 12/12 05:27 («la tua prossima PR sul danno ha la precedenza») · Budget: 15 · Milestone: v1.2.0
   - Chiusura: il colpo senz'armi di un monaco e la sua raffica di colpi si giudicano: il dado viene dal livello da monaco scritto nel tipo («Monaco 9 / Chierico 2», «Monk 7») secondo la tabella del monaco dell'SRD per taglia Media (1d6 fino al 3°, 1d8 al 4°-7°, 1d10 all'8°-11°, 2d6 al 12°-15°, 2d8 al 16°-19°, 2d10 al 20°), scalato per taglia; il bonus è la Forza intera più il potenziamento dei pugni solo se la scheda lo nomina (amuleto dei pugni potenti). Un livello da monaco non leggibile resta non verificabile.

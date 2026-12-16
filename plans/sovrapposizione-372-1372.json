@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "nota": "Ancore e tolleranze di scripts/sovrapposizione_372_1372.py (R-266). Il 372 si legge dalle celle e dai simboli della MAPPA M7-B; il 1372 dalle direttive @zone e @mark e dai contratti JSON. Le tolleranze sono in colonne da 1,5 m e sono una proposta da confermare con Jfs. Un oggetto o uno scarto si dichiara con «assente_per_scelta» o «dichiarato»: {\"motivo\": \"...\", \"decisione\": \"riferimento alla decisione di Jfs\"}. Senza decisione non vale.",
+  "baseline": "2026-12-16",
+  "scala_m": 1.5,
+  "mappa372": {
+    "file": "07_il Portale Della Forgia Eterna/Mappe/ARC07-MAPPE-DEFINITIVO.md",
+    "titolo": "CORTILE INTERNO"
+  },
+  "mappe1372": [
+    {
+      "id": "2A",
+      "file": "08_La Battaglia Di Hammerfist/Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md",
+      "titolo": "MAPPA 2A",
+      "contratto": "08_La Battaglia Di Hammerfist/Mappe/fortezza-json/HF-2A-fortezza.json",
+      "cortile": {"righe": [1, 40]}
+    },
+    {
+      "id": "H3-1",
+      "file": "08_La Battaglia Di Hammerfist/Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md",
+      "titolo": "MAPPA H3-1",
+      "contratto": "08_La Battaglia Di Hammerfist/Mappe/fortezza-json/HF-H3-1-cortile-sfondato.json",
+      "cortile": {"righe": [1, 36]}
+    }
+  ],
+  "ancore372": {
+    "fucina": {"celle": ["B05-E05"], "simboli": ["⬛", "🏮"]},
+    "incudine": {"celle": ["C07"], "simboli": ["⚒"]},
+    "pozzo": {"celle": ["T08"], "simboli": ["🟦"]},
+    "campane": {"celle": ["T04"], "simboli": ["🔔"]},
+    "gru": {"celle": ["B10", "W10"], "simboli": ["🏗"]},
+    "postierla": {"celle": ["W18"], "simboli": ["🚪"]},
+    "torre-est": {"celle": ["X18"], "simboli": ["🗼"]},
+    "statua": {"celle": ["L05-M05"], "simboli": ["🗿"]},
+    "porta-principale": {"celle": ["L18-M18"], "simboli": ["🚪"]},
+    "torre-nord": {"celle": ["S04-T04"], "simboli": ["🗼"]},
+    "atrio": {"celle": ["O04-P04"], "simboli": ["🚪"]}
+  },
+  "ancore1372": {
+    "statua": {"zona": "^Statua del Re Antenato"},
+    "porta-interna": {"zona": "^PORTA INTERNA"},
+    "torre-nord": {"zona": "torre nord del 372"},
+    "atrio": {"zona": "^Porta dell'atrio"}
+  },
+  "oggetti": [
+    {"id": "fucina", "nome": "Fucina originale", "ancora372": "fucina",
+     "cerca1372": {"testo": ["fucina"]}},
+    {"id": "incudine", "nome": "Incudine del rito", "ancora372": "incudine",
+     "cerca1372": {"testo": ["incudine"]}},
+    {"id": "pozzo", "nome": "Pozzo sulla cisterna", "ancora372": "pozzo",
+     "cerca1372": {"testo": ["\\bpozzo\\b"]}},
+    {"id": "campane", "nome": "Campane della torre nord", "ancora372": "campane",
+     "cerca1372": {"testo": ["\\bcampan[ae]\\b"]}},
+    {"id": "gru", "nome": "Gru con le corde", "ancora372": "gru",
+     "cerca1372": {"testo": ["\\bgru\\b", "\\bgrue\\b"]}},
+    {"id": "postierla", "nome": "Postierla", "ancora372": "postierla",
+     "cerca1372": {"testo": ["postierla"]}},
+    {"id": "torre-est", "nome": "Torre est del cortile", "ancora372": "torre-est",
+     "cerca1372": {"testo": ["torre est"]}},
+    {"id": "statua", "nome": "Statua del re", "ancora372": "statua",
+     "cerca1372": {"testo": ["statua"]}}
+  ],
+  "scarti": [
+    {"id": "asse", "nome": "Asse porta-statua",
+     "da372": "porta-principale", "su372": "statua", "da1372": "porta-interna", "su1372": "statua",
+     "metriche": [{"tipo": "dx", "tolleranza_colonne": 1}]},
+    {"id": "torre-nord", "nome": "Distanza torre nord - statua",
+     "da372": "torre-nord", "su372": "statua", "da1372": "torre-nord", "su1372": "statua",
+     "metriche": [{"tipo": "dx", "tolleranza_colonne": 4}]},
+    {"id": "atrio", "nome": "Atrio e porta della montagna rispetto alla statua",
+     "da372": "atrio", "su372": "statua", "da1372": "atrio", "su1372": "statua",
+     "metriche": [{"tipo": "dx", "tolleranza_colonne": 2}, {"tipo": "larghezza", "tolleranza_colonne": 1}]}
+  ]
+}

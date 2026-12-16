@@ -1335,6 +1335,119 @@
       ]
     },
     {
+      "id": "sovrapposizione_372_1372",
+      "path": "scripts/sovrapposizione_372_1372.py",
+      "category": "B-maps-pipeline",
+      "language": "python",
+      "invocation": "python3 scripts/sovrapposizione_372_1372.py [--json OUT] [--strict]",
+      "summary": "Canale testing (ADR-0099, R-266). La coerenza fra il cortile di Hammerfist del 372 (ARC-07, MAPPA M7-B) e quello del 1372 (ARC-08, MAPPA 2A e H3-1): quali degli oggetti del cortile del 372 (fucina, incudine, pozzo, campane, gru, postierla, torre est, statua) ci sono ancora, se l'asse porta-statua, la distanza torre nord-statua e la posizione e larghezza dell'atrio cadono entro le tolleranze. Ancore e tolleranze stanno in plans/sovrapposizione-372-1372.json (schema_version); il 372 si legge dai simboli della griglia, il 1372 da @zone, @mark e contratti JSON con il parser di render_map_svg. Un'assenza o uno scarto si dichiara nel file dati con motivo e decisione di Jfs. Misura e basta: non tocca le mappe.",
+      "use_case": "«Il cortile del 1372 e' lo stesso del 372 invecchiato, o l'abbiamo disegnato altrove?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_deps": [],
+      "external_bins": [],
+      "args": [
+        {
+          "name": "--dati",
+          "type": "path",
+          "required": false,
+          "default": "plans/sovrapposizione-372-1372.json",
+          "choices": null,
+          "repeatable": false,
+          "desc": "Il file dati con le ancore e le tolleranze."
+        },
+        {
+          "name": "--radice",
+          "type": "path",
+          "required": false,
+          "default": ".",
+          "choices": null,
+          "repeatable": false,
+          "desc": "La radice da cui si leggono i master (default: il repo)."
+        },
+        {
+          "name": "--json",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Scrive il rapporto in JSON (schema_version 1.0)."
+        },
+        {
+          "name": "--strict",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Esce 1 se resta un rilievo non dichiarato."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "plans/sovrapposizione-372-1372.json",
+          "kind": "json",
+          "required": true
+        },
+        {
+          "path": "07_il Portale Della Forgia Eterna/Mappe/ARC07-MAPPE-DEFINITIVO.md",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "path": "08_La Battaglia Di Hammerfist/Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "path": "08_La Battaglia Di Hammerfist/Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md",
+          "kind": "text",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "path": "<stdout>",
+          "kind": "text",
+          "overwrites": false,
+          "generated_header": false
+        },
+        {
+          "path": "<--json>",
+          "kind": "json",
+          "overwrites": true,
+          "generated_header": false
+        }
+      ],
+      "exit_codes": {
+        "0": "rapporto prodotto, anche con rilievi",
+        "1": "rilievi non dichiarati con --strict",
+        "2": "errore d'uso, dati o master illeggibili"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "Nessun caso e nessun orologio: stesso repo, stesso JSON al byte."
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false,
+        "notes": "Sola lettura; scrive solo il JSON di --json."
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python scripts/sovrapposizione_372_1372.py --help",
+      "tests": [
+        "scripts/tests/test_sovrapposizione_372_1372.py"
+      ],
+      "docs": [
+        "plans/adr/ADR-0099-la-piattaforma-ha-tre-canali-come-debian.md"
+      ]
+    },
+    {
       "id": "build_legenda_skill",
       "path": "scripts/build_legenda_skill.py",
       "category": "F-skill-pipeline",

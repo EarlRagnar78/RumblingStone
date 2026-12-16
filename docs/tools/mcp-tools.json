@@ -1075,6 +1075,45 @@
       "deterministic": true
     },
     {
+      "name": "sovrapposizione_372_1372",
+      "description": "«Il cortile del 1372 e' lo stesso del 372 invecchiato, o l'abbiamo disegnato altrove?»\n\nCanale testing (ADR-0099, R-266). La coerenza fra il cortile di Hammerfist del 372 (ARC-07, MAPPA M7-B) e quello del 1372 (ARC-08, MAPPA 2A e H3-1): quali degli oggetti del cortile del 372 (fucina, incudine, pozzo, campane, gru, postierla, torre est, statua) ci sono ancora, se l'asse porta-statua, la distanza torre nord-statua e la posizione e larghezza dell'atrio cadono entro le tolleranze. Ancore e tolleranze stanno in plans/sovrapposizione-372-1372.json (schema_version); il 372 si legge dai simboli della griglia, il 1372 da @zone, @mark e contratti JSON con il parser di render_map_svg. Un'assenza o uno scarto si dichiara nel file dati con motivo e decisione di Jfs. Misura e basta: non tocca le mappe.",
+      "use_case": "«Il cortile del 1372 e' lo stesso del 372 invecchiato, o l'abbiamo disegnato altrove?»",
+      "invocation": "python3 scripts/sovrapposizione_372_1372.py [--json OUT] [--strict]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dati": {
+            "type": "string",
+            "description": "Il file dati con le ancore e le tolleranze."
+          },
+          "radice": {
+            "type": "string",
+            "description": "La radice da cui si leggono i master (default: il repo)."
+          },
+          "json": {
+            "type": "string",
+            "description": "Scrive il rapporto in JSON (schema_version 1.0)."
+          },
+          "strict": {
+            "type": "boolean",
+            "description": "Esce 1 se resta un rilievo non dichiarato."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "<stdout>",
+        "<--json>"
+      ],
+      "exit_codes": {
+        "0": "rapporto prodotto, anche con rilievi",
+        "1": "rilievi non dichiarati con --strict",
+        "2": "errore d'uso, dati o master illeggibili"
+      },
+      "deterministic": true
+    },
+    {
       "name": "validate_maps",
       "description": "«Ho toccato un master di mappe: gli SVG committati corrispondono ancora, o ne ho lasciato indietro uno?»\n\nGate CI: coerenza fra le griglie-emoji master e gli SVG renderizzati (i master sono la fonte, gli SVG artefatti).",
       "use_case": "«Ho toccato un master di mappe: gli SVG committati corrispondono ancora, o ne ho lasciato indietro uno?»",

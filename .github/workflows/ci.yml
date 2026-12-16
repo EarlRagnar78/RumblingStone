@@ -434,6 +434,17 @@ jobs:
         continue-on-error: true
         run: python scripts/qualita_mappe.py --solo-errori
 
+      # R-266: le mappe di Hammerfist del 372 (ARC-07) e del 1372 (ARC-08) si
+      # sovrappongono: oggetti del cortile, asse porta-statua, torre nord,
+      # atrio. Oggi 7 oggetti su 8 mancano e 3 scarti sono aperti, in attesa
+      # del lotto L2 e delle scelte di Jfs: per questo il passo non blocca.
+      # Nessuna libreria di terzi: solo il parser di render_map_svg.
+      # canale: testing dal 2026-12-16 (ADR-0099), non bloccante finche' non
+      # ha 14 giorni e 10 corse su main con zero falsi allarmi spiegati.
+      - name: Sovrapposizione 372-1372 delle mappe di Hammerfist (R-266, non bloccante)
+        continue-on-error: true
+        run: python scripts/sovrapposizione_372_1372.py --strict
+
       # D23 di RESA-ASSET: la resa delle mappe si misura simbolo per simbolo e
       # terreno per terreno, e nessuna misura peggiora oltre il 5% rispetto a
       # scripts/scheda-resa.json senza che la scheda sia stata riscritta (e
@@ -457,6 +468,7 @@ jobs:
           python scripts/import_ultraclear.py --help > /dev/null
           python scripts/collaudo_mappe.py --help > /dev/null
           python scripts/qualita_mappe.py --help > /dev/null
+          python scripts/sovrapposizione_372_1372.py --help > /dev/null
           python scripts/update_xp.py --check > /dev/null
           python scripts/hype_homebrew.py --help > /dev/null
           python scripts/dm_dossier.py --help > /dev/null

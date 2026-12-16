@@ -1565,8 +1565,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] i modelli e gli avanzamenti del blocco 2 sono giudicati · `python3 -m pytest -q scripts/tests/test_gs_modelli.py`
     - [ ] le classi PG+PNG del blocco 3 sono sommate secondo la fonte · `python3 -m pytest -q scripts/tests/test_gs_classi_miste.py`
 
-- [ ] **R-246** La riga della CA legge gli scudi PF1e, che il PRD scrive con la virgola
-  - Padre: D · Resp: thread di rilascio con `regolista` e `integratore-dm` · Dip: R-223 · Dal: 2026-12-11 · Fonte: ADR-0126; coordinatore 11/12 01:59 (difetto del lettore) · Milestone: v1.2.0
+- [x] **R-246** La riga della CA legge gli scudi PF1e, che il PRD scrive con la virgola
+  - Padre: D · Resp: thread di rilascio con `regolista` e `integratore-dm` · Dip: R-223 · Dal: 2026-12-11 · Fonte: ADR-0126; coordinatore 11/12 01:59 (difetto del lettore) · Milestone: v1.2.0 · Visto: #815 · 80f473b7 · 2026-12-16 · claude
   - Chiusura: `classe_armatura.tabelle('pf1e')` legge la tabella degli scudi PF1e (dict con `ca` e `des_max`) e i nomi nelle tre forme della scheda: «shield, heavy steel», «heavy steel shield», «scudo pesante di acciaio»; «light shield»/«scudo leggero» valgono +1, «heavy shield»/«scudo pesante» e «shield»/«scudo» da soli valgono +2 come nel 3.5. Il dubbio «armatura senza nome» scatta anche quando la CA riconosce solo lo scudo. Il monaco con scudo riconosciuto perde la velocità (`scudo_toglie`).
   - Misura: `python3 -m pytest -q scripts/tests/test_classe_armatura.py scripts/tests/test_velocita_pf1e.py`; `verifica_scheda.py $PWD/10-stand-alone $PWD/Bestiario --json` contro main: 143 schede, 5 violazioni (3.5, `numero.danno.critico`) e 230 non verificabili prima e dopo, quindi 0 schede in più.
   - Criteri:

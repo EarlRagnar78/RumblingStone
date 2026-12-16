@@ -322,7 +322,7 @@ jobs:
           fi
           python3 scripts/piano_ripresa.py --aggiorna-readme
           if git diff --quiet; then
-            echo "Il blocco del README è già allineato." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "Il blocco del cruscotto (docs/reference/LAVORO-RIMASTO.md) è già allineato." | tee -a "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           # R-243: con una PR in auto-merge il riallineo aspetta (uscita 3, non errore): la corsa
@@ -347,7 +347,7 @@ jobs:
           if [ -z "$n" ]; then
             n=$(gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="Piano: riallinea il blocco del README" \
               -f head="$ramo" -f base=main -F draft=false --jq .number \
-              -f body="Blocco piano:inizio/fine rigenerato da \`piano_ripresa.py --aggiorna-readme\`. Lo scrive solo il job «readme», con questa PR a ramo fisso.
+              -f body="Blocco piano:inizio/fine di docs/reference/LAVORO-RIMASTO.md rigenerato da \`piano_ripresa.py --aggiorna-readme\`. Lo scrive solo il job «readme», con questa PR a ramo fisso.
 
           Nodo: nessuno (blocco generato)")
           fi

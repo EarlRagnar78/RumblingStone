@@ -385,11 +385,12 @@ def esegui_file(testo, *args, readme=None):
         (radice / "plans").mkdir()
         (radice / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md").write_text(testo, encoding="utf-8")
         if readme is not None:
-            (radice / "README.md").write_text(readme, encoding="utf-8")
+            (radice / "docs" / "reference").mkdir(parents=True)
+            (radice / "docs" / "reference" / "LAVORO-RIMASTO.md").write_text(readme, encoding="utf-8")
         r = subprocess.run([sys.executable, str(SCRIPT), "--radice", d, "--oggi", "2026-12-02", *args],
                            capture_output=True, text=True, timeout=60)
         piano = (radice / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md").read_text(encoding="utf-8")
-        rd = (radice / "README.md").read_text(encoding="utf-8") if readme is not None else None
+        rd = (radice / "docs" / "reference" / "LAVORO-RIMASTO.md").read_text(encoding="utf-8") if readme is not None else None
         return r, piano, rd
 
 

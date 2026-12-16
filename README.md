@@ -57,7 +57,7 @@ corregge solo il master, e PDF, mappe, recap e pacchetti si rigenerano.
 
 | | Cosa | Dove |
 |---|---|---|
-| 📜 | Archi della campagna, master **DEF** al livello di un Adventure Path | `00_…` → `09_…` |
+| 📜 | Archi della campagna, master **DEF** al livello di un Adventure Path | `00_…` → `09_…`, elenco in [La campagna in breve](docs/reference/LA-CAMPAGNA.md) |
 | 👹 | Bestiario: mostri, PNG, villain con statblocco e dossier a sezioni fisse | [`Bestiario/`](Bestiario/) |
 | 🧝 | Schede dei quattro PG | [`PG/`](PG/) |
 | 🗺️ | Mappe a scala reale: griglia, JSON, SVG pergamena, PNG, UVTT per Foundry e Roll20 | [GUIDA-MAPPE](docs/how-to/GUIDA-MAPPE.md) |
@@ -133,54 +133,10 @@ tre livelli, il prima, durante e dopo della serata, gli orologi, e come
 ripartire con un gruppo nuovo (`python3 scripts/dm.py gruppo nuovo`, un
 questionario, nessun YAML a mano). Ogni gruppo gioca sul suo ramo
 `campaign-group-<nome>` ([ADR-0007](plans/adr/ADR-0007-scritture-canone-triplo-vincolo.md)).
+Per una serata: `python3 scripts/dm.py session next` (prepara il brief per il DM e il teaser per i giocatori, senza spoiler), poi la [checklist del Playbook](campaign/DM-CAMPAIGN-PLAYBOOK.md#2--pre-session-checklist-15-min-prima-del-tavolo). L'installazione serve una volta per macchina: [GUIDA-SETUP-MACCHINA](docs/tutorials/GUIDA-SETUP-MACCHINA.md).
 
-<details>
-<summary><b>Gli archi</b></summary>
-
-| Arco | Cartella |
-|---|---|
-| 00 · L'adattamento di *Red Hand of Doom* | `00_Red Hand Of Doom` |
-| 01 · La miniera | `01_LaMiniera` |
-| 02 · La Scala d'Ossa e l'Abbattor dei funghi | `02_scaladossa-abbattor-funghi` |
-| 03 · La Cittadella | `03_la Cittadella` |
-| 04 · La tomba di Belkram | `04_tomba_di_Belkram` |
-| 05 · La stanza runica | `05_aa-stanza-runica` |
-| 06 · La stanza della Corona di Adamantio | `06_Stanza-corona-di-adamantio` |
-| 07 · Il Portale della Forgia Eterna | `07_il Portale Della Forgia Eterna` |
-| 08 · La battaglia di Hammerfist | `08_La Battaglia Di Hammerfist` |
-| 09 · Dopo Hammerfist: Rethmar, Dauth, Channathgate | `09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist` |
-
-</details>
-
-<details>
-<summary><b>I personaggi giocanti</b></summary>
-
-| PG | Classe | Al tavolo |
-|---|---|---|
-| **Thorik** | Guerriero 13 | lo stratega, l'erede della Corona di Adamantio |
-| **Tordek** | Guerriero 4 / Monaco 9 | l'ingegnere del campo di battaglia, i Bracieri Gemelli |
-| **Hella** | Ranger / Druido | la bussola morale, con il compagno rinoceronte di pietra |
-| **Artemis** | Warlock 13 | l'analista: furtività, commercio planare |
-
-</details>
-
-<details>
-<summary><b>PNG e villain principali</b></summary>
-
-- **Azarr Kul**, Gran Signore dei Wyrm di Tiamat, il comandante dell'orda della Mano Rossa.
-- **Il Collezionista**, rakshasa collezionista di artefatti e segreti, la mente nell'ombra.
-- **Sonjak**, matrona drow che muove le forze del Sottosuolo nella Valle.
-- **Conte Valerius**, che finanzia l'orda con prestiti «patriottici»: non si batte con la spada.
-- **Salvatore «Sal» della Luna d'Argento**, spia temporale e mercante del deserto.
-- **Maestro Varis «Seta-Argento»**, mediatore di Rethmar che vende statue che erano vive.
-- **Zeth il Murato**, il lich druido del Thornwaste, alleato o nemico secondo le scelte del gruppo.
-- **Xal'thor**, comandante githyanki illithid sulle tracce dei Bracieri.
-- **Therysol**, **Capitana Lorana**, il **Consiglio di Rethmar**.
-
-Schede e dossier in [`Bestiario/villain/`](Bestiario/villain/) e
-[`Bestiario/png/`](Bestiario/png/), costruiti con lo standard di ADR-0091.
-
-</details>
+Gli archi con la cartella di ciascuno, i personaggi giocanti, i PNG e i villain principali stanno in
+[La campagna in breve](docs/reference/LA-CAMPAGNA.md).
 
 Lo stile del tavolo: conseguenze che durano archi interi, intrigo politico,
 ambienti distruttibili e un momento di gloria scritto per ogni PG, senza
@@ -228,39 +184,7 @@ moduli sono autoconclusivi: [ADR-0017](plans/adr/ADR-0017-moduli-autoconclusivi-
 
 ## Il lavoro rimasto
 
-Come funziona il registro, i canali e gli automatismi, con i limiti: [riferimento](docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md) e [spiegazione](docs/explanation/PIANO-DI-RIPRESA-PERCHE.md).
-
-<!-- piano:inizio -->
-Registro del lavoro rimasto: 208 punti, 18.8% chiusi ([piano](plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --cruscotto`).
-
-```mermaid
-graph LR
-  A["A · Debito di infrastruttura<br/>5/10"]:::incorso
-  B["B · Piattaforma<br/>0/10"]:::aperto
-  C["C · Contesto<br/>0/8"]:::aperto
-  D["D · Milestone e rilascio<br/>16/55"]:::incorso
-  E["E · ARC-08 e gioco<br/>1/16"]:::incorso
-  F["F · Casi in sospeso e…<br/>4/27"]:::incorso
-  G["G · Questo piano e la sua…<br/>2/7"]:::incorso
-  H["H · Documentazione e README a…<br/>1/9"]:::incorso
-  I["I · Gli automatismi del grafo…<br/>10/66"]:::incorso
-  classDef fatto fill:#2e7d32,color:#fff
-  classDef incorso fill:#f9a825
-  classDef aperto fill:#eceff1,color:#000
-```
-
-| Ondata | Fatti | Stato |
-|---|---|---|
-| A · Debito di infrastruttura | 5/10 | iniziata |
-| B · Piattaforma | 0/10 | aperta |
-| C · Contesto | 0/8 | aperta |
-| D · Milestone e rilascio | 16/55 | iniziata |
-| E · ARC-08 e gioco | 1/16 | iniziata |
-| F · Casi in sospeso e disciplina | 4/27 | iniziata |
-| G · Questo piano e la sua misura | 2/7 | iniziata |
-| H · Documentazione e README a ogni rilascio di piattaforma | 1/9 | iniziata |
-| I · Gli automatismi del grafo e i messaggi di rientro | 10/66 | iniziata |
-<!-- piano:fine -->
+Il registro dei punti ancora aperti, con le ondate e la percentuale di chiusi, sta nel [cruscotto](docs/reference/LAVORO-RIMASTO.md); il piano intero in [plans/PIANO-RIPRESA-ORCHESTRATA.md](plans/PIANO-RIPRESA-ORCHESTRATA.md). Una milestone è una versione con criteri misurabili, in [plans/milestone.json](plans/milestone.json); ogni punto del piano dichiara a quale appartiene ([ADR-0177](plans/adr/ADR-0177-ogni-nodo-del-piano-dichiara-la-sua-milestone.md)), e `python3 scripts/milestone_pronte.py --pronte` stampa le versioni pronte (tutti i criteri veri, salvo changelog, versione e tag), una per riga; se non stampa niente, nessuna è pronta. Nel campo `Milestone:` del punto, `continuo` vuol dire lavoro che non blocca un rilascio e `da-collocare` un punto appena nato, in attesa di una versione.
 
 ## Versioni e rilasci
 

@@ -901,7 +901,16 @@ def main(argv: list[str] | None = None) -> int:
 
     p = sub.add_parser("session",
                        help="ciclo sessione su branch-per-gruppo (ADR-0007): "
-                            "end / next / status / branch")
+                            "end / next / status / branch",
+                       formatter_class=argparse.RawDescriptionHelpFormatter,
+                       epilog="azioni:\n"
+                              "  end     chiude la serata: wizard guidato, log canonico in campaign/sessions/\n"
+                              "  next    prepara la serata dopo: brief solo-DM (finestre quest, clock, hook aperti)\n"
+                              "          e teaser per i giocatori, senza spoiler (--hype: anche Homebrewery)\n"
+                              "  recap   recap di gruppo o, con --pg, personale di un PG\n"
+                              "  status  stato del ramo e delle guardie\n"
+                              "  branch  crea il ramo di gruppo (--group NOME la prima volta)\n"
+                              "La checklist di una serata: campaign/DM-CAMPAIGN-PLAYBOOK.md, sezione 2.")
     p.add_argument("action", choices=["end", "next", "recap", "status", "branch"])
     p.add_argument("--session", help="(end) file di sessione sotto campaign/sessions/; "
                                      "se assente parte il wizard guidato")

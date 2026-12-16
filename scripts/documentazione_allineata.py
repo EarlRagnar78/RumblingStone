@@ -18,6 +18,8 @@ Cosa controlla
     cartella  ogni cartella di primo livello tracciata in git (le nascoste no)
                                                   → il suo nome in `README.md`
     standalone ogni cartella di `10-stand-alone/`  → il suo nome in `README.md`
+  Per le cartelle vale anche `docs/reference/LA-CAMPAGNA.md`, la pagina che il
+  README rimanda per gli archi (`INDICE_CARTELLE_EXTRA`, R-082).
   Il README è il punto di partenza: una parte nuova del repo, o un modulo
   autonomo nuovo, non c'è per chi legge finché non è nominata lì (R-174, dopo
   il rilascio 1.1.0 in cui il README non nominava tre moduli su quattro).
@@ -94,6 +96,9 @@ INDICE_AGENTI = "AGENTS.md"
 INDICE_SCRIPT = "docs/INDEX.md"
 INDICE_HOOK = "docs/how-to/GUIDA-CONFIGURAZIONE-CLAUDE.md"
 INDICE_CARTELLE = "README.md"
+# Pagine che il README rimanda per la mappa delle cartelle: un nome citato lì vale come citato
+# nel README (R-082: la tabella degli archi sta in La campagna in breve, a un salto dal README).
+INDICE_CARTELLE_EXTRA = ("docs/reference/LA-CAMPAGNA.md",)
 STANDALONE = "10-stand-alone"
 SETTINGS = ".claude/settings.json"
 ARCHITETTURA = "docs/explanation/ARCHITETTURA.md"
@@ -202,6 +207,8 @@ def scoperti(radice: Path, elementi: "list[tuple[str, str, str, str]]") -> "list
     for tipo, percorso, nome, indice in elementi:
         if indice not in testi:
             testi[indice] = _leggi(radice, indice)
+            if indice == INDICE_CARTELLE:
+                testi[indice] += "\n" + "\n".join(_leggi(radice, x) for x in INDICE_CARTELLE_EXTRA)
         ok = (citata_cartella(nome, testi[indice], fratelli[tipo]) if tipo in TIPI_CARTELLA
               else citato(nome, testi[indice]))
         if not ok:

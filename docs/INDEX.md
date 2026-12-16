@@ -119,6 +119,8 @@ un compito a chi sa già, un **riferimento** descrive com'è fatta una cosa, una
 | [`docs/reference/TOOL-AUTHORING-STANDARD.md`](reference/TOOL-AUTHORING-STANDARD.md) | **Standard obbligatorio** per ogni nuovo tool (checklist + verifica CI) |
 | [`docs/reference/LEGENDA-FUNZIONALE-SPEC.md`](reference/LEGENDA-FUNZIONALE-SPEC.md) | **Legenda funzionale**: lo schema neutro di `function`, i profili 3.5, PF1e e 5e, la tabella dei simboli, i confini di licenza, i limiti dichiarati (ADR-0048, ADR-0039) |
 | [`docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md`](reference/RIFERIMENTO-PIANO-DI-RIPRESA.md) | **Piano di ripresa** (riferimento): il formato del registro, ogni modo di `piano_ripresa.py` con il suo test, i sei job di `piano.yml` e `piano-readme-cede.yml`, l'hook, l'interruttore, le soglie dei canali, i limiti e che cosa è codice e che cosa no |
+| [`docs/reference/LAVORO-RIMASTO.md`](reference/LAVORO-RIMASTO.md) | **Il lavoro rimasto** (riferimento): il cruscotto del piano di ripresa, generato da `piano_ripresa.py --aggiorna-readme`; era nel README fino al 2026-12-10 |
+| [`docs/reference/LA-CAMPAGNA.md`](reference/LA-CAMPAGNA.md) | **La campagna in breve** (riferimento): i quattro PG, i PNG e i villain principali; era nel README fino al 2026-12-10 |
 | [`scripts/colloca_ml.py`](../scripts/colloca_ml.py) | **Il modo completo di `--colloca`** (R-139, *unstable*): media di dieci voti con scikit-learn, bm25s e due embedding in cache locale, MAPIE nelle misure; import pigri, ripiego dichiarato sul modo base. Cifre in `plans/esperimenti/colloca-adozione-2026-12-10/MISURE-modo-completo.md` |
 | [`docs/tools/README.md`](tools/README.md) | **Registro dei tool**, generato dal manifest (§2) |
 

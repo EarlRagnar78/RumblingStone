@@ -1035,9 +1035,11 @@ def stato(punti: list[dict], ondate: set[str], titoli_o: dict[str, str], titoli:
 
 
 INIZIO, FINE = "<!-- piano:inizio -->", "<!-- piano:fine -->"
+# Dove vive il blocco generato: era il README, dal 2026-12-10 (R-082) è una pagina di docs/.
+CRUSCOTTO = "docs/reference/LAVORO-RIMASTO.md"
 
 
-def _corto(t: str, n: int = 26) -> str:
+def _corto(t: str, n: int = 60) -> str:
     return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
 
 
@@ -1085,12 +1087,12 @@ def esegui_hook(grezzo: str, cwd: Path | None = None) -> int:
 
 
 def cruscotto(punti: list[dict], ondate: set[str], titoli_o: dict[str, str], oggi: dt.date) -> str:
-    """Il blocco del README: un diagramma Mermaid per ondata e la tabella, tutto dal registro."""
+    """Il blocco del cruscotto (docs/reference/LAVORO-RIMASTO.md): un diagramma Mermaid per ondata e la tabella, tutto dal registro."""
     so = stato_ondate(punti, ondate)
     m = metriche(punti, oggi)
     cls = {"fatta": "fatto", "iniziata": "incorso", "aperta": "aperto"}
     righe = [INIZIO, f"Registro del lavoro rimasto: {m['punti']} punti, {m['chiusi_percento']}% chiusi "
-             f"([piano](plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --cruscotto`).", "",
+             f"([piano](../../plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --aggiorna-readme`).", "",
              "```mermaid", "graph LR"]
     for o, v in so.items():
         righe.append(f'  {o}["{o} · {_corto(titoli_o.get(o, ""))}<br/>{v["fatti"]}/{v["totale"]}"]:::{cls[v["stato"]]}')
@@ -2690,19 +2692,19 @@ def main(argv: list[str] | None = None) -> int:
         if a.cruscotto:
             print(blocco)
             return 0
-        rf = RADICE / "README.md"
+        rf = RADICE / CRUSCOTTO
         nuovo = sostituisci_blocco(rf.read_text(encoding="utf-8"), blocco)
         if nuovo is None:
-            print(f"piano_ripresa: nel README mancano i marcatori {INIZIO} e {FINE}", file=sys.stderr)
+            print(f"piano_ripresa: in {CRUSCOTTO} mancano i marcatori {INIZIO} e {FINE}", file=sys.stderr)
             return 2
         if a.aggiorna_readme:
             rf.write_text(nuovo, encoding="utf-8")
-            print("README aggiornato")
+            print(f"{CRUSCOTTO} aggiornato")
             return 0
         if nuovo != rf.read_text(encoding="utf-8"):
-            print("il blocco del piano nel README non è allineato: python3 scripts/piano_ripresa.py --aggiorna-readme")
+            print(f"il blocco del piano in {CRUSCOTTO} non è allineato: python3 scripts/piano_ripresa.py --aggiorna-readme")
             return 1
-        print("README allineato")
+        print(f"{CRUSCOTTO} allineato")
         return 0
     if a.paralleli is not None:
         if a.paralleli < 1:

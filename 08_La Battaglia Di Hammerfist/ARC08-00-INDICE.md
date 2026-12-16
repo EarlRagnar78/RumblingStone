@@ -113,7 +113,7 @@ master** rilevanti alla sessione.
 | `ARC08-10-ESITI-E-CONTINGENZE.md` | Rami d'esito + conversione flashback→bonus (B1) | Canonico |
 | `ARC08-11-PONTE-ARRIVO.md` | Cucitura D16, passaggio pregen→PG (B2) | Canonico |
 | `ARC08-12-CRONOLOGIA-MARCH-CLOCK.md` | Cronologia Day X→19 (B6) | Canonico |
-| `ARC08-13-TESORO-WBL-AUDIT.md` | Audit tesoro/WBL 13°, handoff ARC-09 (B4) | Canonico |
+| `ARC08-13-TESORO-WBL-AUDIT.md` | Audit tesoro/WBL 14°, handoff ARC-09 (B4) | Canonico |
 | `ARC08-14-ATLANTE-IMMAGINI.md` | Classificazione immagini→scene→prompt (C3) | Canonico |
 | `ARC08-15-HANDOUTS-GIOCATORE.md` | Handout stampabili: pregen, runa, canto, mappa giocatore (C4) | Canonico |
 | `ARC08-16-CUE-SONORI.md` | Cue sonori dell'arco (apparato d'uso [ADR-0018](../plans/adr/ADR-0018-apparato-uso-obbligatorio.md) §5) | Canonico |
@@ -201,6 +201,6 @@ Cast già schedato altrove: `Bestiario/png/Lythiel/Lythiel.md` (Sacred Forest, E
 
 Per far ripartire questo arco con un nuovo gruppo senza perdere niente,
 vedi la procedura in `campaign/DM-CAMPAIGN-PLAYBOOK.md` (reset
-branch-per-group). Lo **stato in ingresso** dell'arco (party al 13°,
+branch-per-group). Lo **stato in ingresso** dell'arco (party al 14°,
 Hella risorta, Corona a 3 gemme, Cuore di Moradin speso) è fissato in
 `campaign/state.md` §1/§6 e va rispettato come punto di partenza.

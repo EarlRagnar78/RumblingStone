@@ -16,7 +16,7 @@
 | Blocco | Esito |
 |---|---|
 | Cavaliere Hobgoblin (Guerriero 8/Guardia Nera 2) | ⚠️ **2 errori corretti in place** |
-| Fauci di Palude (Black adult avanzato, GS 15) | ⚠️ **1 house-rule flaggata in place** (soffio a cono) |
+| Fauci di Palude (Black adult avanzato, <!-- storico -->GS 15<!-- /storico -->) | ⚠️ **1 house-rule flaggata in place** (soffio a cono) |
 | 4 pregen "Eroi di Hammerfist" | ✅ **Verificati, pronti da stampare** (ricontati: §3, «Superata nei numeri») |
 | Sistema di combattimento di massa (AU/DU/PFU/Morale) | ✅ **Compatibile 3.5** (nessun 5e-ismo) |
 | Gear di Tordek (D17) | ✅ Coerente (Bracieri ai polsi + Cintura della Devastazione) |
@@ -55,10 +55,10 @@ Tempra +10 coerente con Guerriero 8/GN 2 + Cos.
 
 ---
 
-## 2. Fauci di Palude — Black Adult avanzato (GS 15)
+## 2. Fauci di Palude — Black Adult avanzato <!-- storico -->(GS 15, superato)<!-- /storico -->
 
 > ⚠️ **Superata nei numeri.** La scheda ora si legge come drago nero adulto
-> maturo avanzato a 25 DV: CA 29 (+21 naturale), 337 pf, linea di 30 m,
+> maturo avanzato a 25 DV: <!-- storico -->CA 29 (+21 naturale), 337 pf<!-- /storico -->, linea di 30 m,
 > Multiattacco. La house-rule del cono resta come scritta qui.
 
 **House-rule flaggata — Soffio a Cono**
@@ -70,8 +70,8 @@ Tempra +10 coerente con Guerriero 8/GN 2 + Cos.
   nota in place. Alternativa SRD: rimuovere e usare solo il soffio in
   linea.
 
-**Verifiche superate**: soffio in linea 24m, 14d4 acido, TS Riflessi CD
-29, 1/1d4 round ✅ (coerente con SRD dragon breath); CA 28 / contatto 8
+**Verifiche superate**: soffio in linea <!-- storico -->24m, 14d4<!-- /storico --> acido, TS Riflessi CD
+29, 1/1d4 round ✅ (coerente con SRD dragon breath); <!-- storico -->CA 28<!-- /storico --> / contatto 8
 / colto 28 ✅; Lotta +43 (BAB +25 + For +10 + taglia Enorme +8) ✅.
 **Nota carry-over**: i numeri di partenza restano soggetti alla tabella
 ARC-07 B4 (A12, **consegnata e validata dal DM 2026-07-03**) — le
@@ -118,7 +118,7 @@ Regole in `ARC08-02-...` §4 (AU/DU/PFU, morale, danni strutturali).
   è un'astrazione d20 pulita, coerente con la matematica 3.5 dei tiri
   contrapposti.
 - **Interazione PG**: attacchi ad area = 1d4 PFU con TS; attacco singolo
-  ≥25 danni = 1 PFU → ragionevole per APL 13.
+  ≥25 danni = 1 PFU → ragionevole per APL <!-- storico -->13<!-- /storico --> (oggi 14).
 - **Morale** (-5..+5 su AU/DU): tabella eventi coerente; nessun termine
   5e.
 

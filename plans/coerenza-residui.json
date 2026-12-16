@@ -1,4 +1,10 @@
 {
   "nota": "Contraddizioni fra scene e archi che coerenza_campagna.py trova e che aspettano la decisione del DM. Una riga si toglie quando i master sono allineati; una contraddizione nuova blocca la CI.",
-  "residui": []
+  "residui": [
+    {
+      "chiave": "tordek",
+      "attributo": "classi",
+      "ragione": "Non è un errore: ARC07-DEF-1 (Terros) è prima del salto del Rubino e Tordek è guerriero 4/monaco 9; in ARC-08 è al 14°, guerriero 4/monaco 10 [CANONE — DM 2026-12-05, card classi al 14°/15°]. Resta finché il rilevatore non distingue gli archi"
+    }
+  ]
 }

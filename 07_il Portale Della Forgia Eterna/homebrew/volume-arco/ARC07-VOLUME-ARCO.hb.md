@@ -12979,7 +12979,7 @@ Questo capitolo è materiale del DM: non mostrarlo ai giocatori.
 > **Stato (B4)**: ⭐ deliverable cross-arc più importante dell'arco. Traduce
 > l'**esito del duello con Skullcrusher** (oggi cap. VI, Scena 11; nel vecchio P5 fast-play era la Scena 5) in un
 > **effetto quantificato** sullo statblock di **Fauci di Palude** nell'ARC-08
-> (GS 15, 337 PF).
+> (GS 16, 337 PF).
 >
 > **Fonte narrativa**: Moradin, *«Ogni ferita che
 > infliggi ora all'antenato, la mia Forgia la ricorderà quando affronterai il
@@ -13007,7 +13007,7 @@ Dalla **Scena 11 di cap. VI**, il duello, si registrano due dati (nel vecchio P5
 
 ## 2. TABELLA ESITO → EFFETTO SU FAUCI DI PALUDE (1372)
 
-| Esito del duello | Effetto sullo statblock di Fauci (GS 15, 337 PF) | Razionale |
+| Esito del duello | Effetto sullo statblock di Fauci (GS 16, 337 PF) | Razionale |
 |---|---|---|
 | **UCCISO** (Skullcrusher a 0 pf) | **Cicatrice ancestrale attiva**: Fauci entra in campo con **−10% PF** (337 → **303 PF**) e **Presenza Terrificante CD 25 → 23** contro i **portatori degli artefatti** (Thorik/Corona, Tordek/Bracieri+Cintura, Hella/Collana, Artemis/Ring). | La stirpe porta la ferita mortale del capostipite: il sangue "ricorda" di poter cadere. |
 | **FERITO GRAVE** (fugge sotto ⅓ pf) | **−1 uso del soffio**: il primo **Soffio a Cono** (1/giorno) è **indisponibile**; il soffio in linea parte comunque ma la **prima** volta a −2 alla CD (27 invece di 29). Nessuna riduzione di PF. | La ferita non è letale ma "storpia" l'arma migliore del sangue. |

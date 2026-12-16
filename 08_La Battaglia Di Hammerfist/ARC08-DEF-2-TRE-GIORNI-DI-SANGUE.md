@@ -335,8 +335,8 @@ sono quelle del manuale o delle schede.
 | la Presenza intimidatoria di Grimjaw | Volontà **CD 19**, o −2 a colpire entro 9 m | Scena 4 |
 | la palla di fuoco degli adepti (carta) | il reparto tira d20 + 5 contro **16**: se riesce, dimezza | Scene 2 e 4 |
 | la palla di fuoco degli adepti, su un pregen | Riflessi **CD 16**, 7d6 fuoco | Scene 2 e 4 |
-| il soffio in linea di Fauci | Riflessi **CD 29** dimezza 14d4 acido | Scene 2 e 6 |
-| il soffio a cono sul Re | Riflessi **CD 29** dimezza 14d4 acido | Scena 6 |
+| il soffio in linea di Fauci | Riflessi **CD 29** dimezza 16d4 acido | Scene 2 e 6 |
+| il soffio a cono sul Re | Riflessi **CD 29** dimezza 16d4 acido | Scena 6 |
 | spostare il Re fuori dal cono (Borin) | Forza contrapposta: Borin +5 (+7 in Postura) contro il Re +9 | Scena 6 |
 | la statua del Re Antenato | Forza **CD 20**, o Conoscenze (storia) o sapere bardico **CD 15** | Scena 7 |
 | salire sulla stalagmite (Dara) | Scalare **CD 10** | Scena 8 |
@@ -351,7 +351,7 @@ sono quelle del manuale o delle schede.
 | murare la camera di mina con un reparto | Artigianato (pietra) **CD 20**, una notte | Scena 5 |
 | spezzare un puntello della mina | Forza **CD 20** (durezza 5, 60 pf): la torre cede stanotte | Scena 5 |
 | il crollo della torre, nella camera di mina | Riflessi **CD 15** dimezza 8d6; accanto alla camera, Riflessi **CD 15** annulla 3d6 | Scena 5 |
-| dissolvere lo *scudo* o l'*armatura magica* di Fauci | *dissolvi magie* mirato, d20 + livello (massimo +10) contro **CD 18** | Scene 2 e 6 |
+| dissolvere l'*armatura magica* di Fauci | *dissolvi magie* mirato, d20 + livello (massimo +10) contro **CD 18** | Scene 2 e 6 |
 
 ### I nemici in una riga (numeri completi in Appendice A)
 
@@ -361,13 +361,13 @@ sono quelle del manuale o delle schede.
 | troll dell'ariete (10 DV) | 2 | 16 | 105 | 2 artigli +13 (1d6+7), morso +8 (1d6+3), sbranare 2d6+10; rigenerazione 5 | quando Gorthak fugge, lo seguono; se è abbattuto, per default lasciano il ponte (sotto, «La scorta») |
 | **Grimjaw** | 1 | 27 | 122 (+28 in Furia, dal round 2) | *spada bastarda* +24/+19/+14 (1d10+10, 17-20); in Furia +26/+21/+16 (1d10+12) | sotto **61** ripiega dietro la guardia e beve, sotto **30** o se cade Fauci si ritira `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`; a 0 pf o meno è abbattuto |
 | orog della guardia nera | 4 | 21 | 45 | ascia bipenne +14/+9 (1d12+12) | mai: se Grimjaw fugge lo copre e resta indietro, se cade due guardie lo riportano al campo e le altre coprono la ritirata fino alla morte (§0-bis, «La scorta») `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]` |
-| **Fauci di Palude** | 1 | 33 (41 con *armatura magica* e *scudo*) ¹ | 337 | soffio 14d4, Riflessi CD 29; a terra morso +34 (2d8+10), artigli, ali e coda +31 | il Giorno 1 dopo un passaggio; il Giorno 3 sotto ~**230** sale in quota |
+| **Fauci di Palude** | 1 | 36 (40 con *armatura magica*; niente *scudo*) ¹ | 337 | soffio 16d4, Riflessi CD 29; a terra morso +34 (2d8+10), artigli, ali e coda +31 | il Giorno 1 dopo un passaggio; il Giorno 3 sotto ~**230** sale in quota |
 | il cavaliere | 1 | 23 | 95 | *lancia da cavaliere* +16 (1d8+7, triplo in carica) | resta in sella finché Fauci vola |
 | bugbear assassino | 8 | 20 | 58 | morning star +11 (1d8+3), furtivo +4d6, attacco mortale | quando ne cadono più di 4, o se scoperti prima del colpo |
 | hobgoblin della diversione | 7 | 19 | 43 | spada lunga +10/+5 (1d8+2) | mai |
 | giganti delle colline (sulla strada, non sul campo) | 8 | 20 | 102 | macigno (la carta) | non si combattono: Dara può fermare un macigno (Scena 2) |
 
-¹ Col corredo della scheda (anello e amuleto); senza, 29 (37 con *armatura magica* e *scudo*). Con o senza: A.5.
+¹ Col corredo della scheda (anello e amuleto) CA 36; senza, 32 (36 con *armatura magica*). Con o senza: A.5.
 
 **EL**: Gorthak coi due troll circa **13** (12,6); Grimjaw con quattro guardie circa
 **16** (15,6); l'imboscata dei bugbear circa **15** (15,0; 15,6 con la
@@ -680,7 +680,7 @@ reparti, non ai gesti.
 | un comandante nemico fugge | +2 |
 | un comandante nemico è abbattuto `[CANONE — DM 2026-11-26, card «comandante a 0 pf nell'assedio»]` | +2, al posto del +2 della fuga, non in più |
 | un giorno senza brecce | +1, la notte |
-| il sorvolo: un eroe fa al drago almeno 1 danno effettivo, superando la RD 10/magia o, se l'incantesimo la consente, la RI 21 (Scena 2) `[CANONE — DM 2026-12-15, card «il +1 al morale per il drago ferito»]` <!-- storico -->fino al 2026-12-15: «il sorvolo: un eroe colpisce il drago», `[CANONE — DM 2026-11-04, P16, il morale]`<!-- /storico --> | +1 |
+| il sorvolo: un eroe fa al drago almeno 1 danno effettivo, superando la RD 10/magia o, se l'incantesimo la consente, la RI 22 (Scena 2) `[CANONE — DM 2026-12-15, card «il +1 al morale per il drago ferito»]` <!-- storico -->fino al 2026-12-15: «il sorvolo: un eroe colpisce il drago», `[CANONE — DM 2026-11-04, P16, il morale]`<!-- /storico --> | +1 |
 | il Re cade sul cancello `[CANONE — DM 2026-11-04, P16, il morale]` | −2 |
 | la mina sotto una torre fermata nella notte del Giorno 2: all'alba nessuno può più bruciarne i puntelli (Scena 5, «Quando la mina è fermata») `[INFERRED — Fermare la mina vale +1 al morale per torre, come un giorno senza brecce?; base: «un giorno senza brecce: +1, la notte» (libretto §6)]` | +1 per torre, all'alba del Giorno 3 |
 | una torre minata cede: al round 1 del Giorno 3, o nella notte se i puntelli si spezzano o bruciano prima (Scena 5, «Se nessuno scende») `[INFERRED — vedi Scena 5; base: «un settore cede: −2» (libretto §6)]` | −2 per torre |
@@ -1216,7 +1216,7 @@ Al round 4, dopo la palla di fuoco `[CANONE — DM 2026-11-04, P16, il drago e i
 > stretto al collo e lo stendardo rosso che schiocca. Non scende sui cortili.
 > Gira sopra la Torre Ovest, una volta, piano. Poi apre la bocca. Che fate?*
 
-**Scheda d'entrata — Fauci di Palude, il drago della Mano Rossa** *(statistiche: Appendice A.5; `ARC08-02` §1; `Bestiario/villain/Fauci_di_Palude.md`. CA 33, 337 pf)* · I numeri di questa scena contano il corredo; senza, sono nella tabella di A.5.
+**Scheda d'entrata — Fauci di Palude, il drago della Mano Rossa** *(statistiche: Appendice A.5; `ARC08-02` §1; `Bestiario/villain/Fauci_di_Palude.md`. CA 36, 337 pf)* · I numeri di questa scena contano il corredo; senza, sono nella tabella di A.5.
 
 | | |
 |---|---|
@@ -1232,7 +1232,7 @@ Al round 4, dopo la palla di fuoco `[CANONE — DM 2026-11-04, P16, il drago e i
    (+2 entro 9 m da Borin): chi fallisce è scosso per 4d6 round, cioè −2 al
    gesto per il round di battaglia. Il morale non si muove: la rocca il drago
    l'ha già visto (`ARC08-DEF-1`, Scena 7).
-2. **Il soffio in linea** sulla Torre Ovest: 14d4 acido, Riflessi **CD 29**
+2. **Il soffio in linea** sulla Torre Ovest: 16d4 acido, Riflessi **CD 29**
    dimezza. Lo tirano Dara e chiunque sia sulla torre. I balestrieri della
    torre perdono **1d4 PFU**, senza tiro, come la carta del soffio del Giorno 3.
 3. **Se ne va.** Al round dopo sale in quota e torna verso la palude: il
@@ -1242,13 +1242,14 @@ Al round 4, dopo la palla di fuoco `[CANONE — DM 2026-11-04, P16, il drago e i
 drago, al posto del gesto del round.
 
 - **Dara**: arco +21 con Nemico Prescelto (draghi), −2 per il secondo
-  incremento, contro CA **41** (Fauci lancia *armatura magica* all'alba, che
-  dura 7 ore, e *scudo* prima di ogni passaggio, che ne dura 7 minuti):
-  colpisce solo col 20 naturale. Danni 1d8+8 ×3 al critico.
-- **Harbek**: *colpo infuocato* (12d6, Riflessi CD 21 dimezza) contro RI 21:
-  1d20+12 contro 21. Oppure *dissolvi magie* mirato (d20 + 10 contro CD 18,
-  uno per incantesimo): senza *scudo* Fauci ha CA 37, senza i due 33. Il
-  drago non li rilancia in questo passaggio.
+  incremento: +19 contro Fauci. Contro CA **40** (con *armatura magica*,
+  lanciata ore prima e durata 7 ore) colpisce solo col 20 naturale. Senza
+  l'*armatura magica* (CA **36**, col corredo) col 17 o più, cioè 20%; senza
+  il corredo (CA **32**) col 13 o più, cioè 40%. Danni 1d8+8 ×3 al critico.
+- **Harbek**: *colpo infuocato* (12d6, Riflessi CD 21 dimezza) contro RI 22:
+  1d20+12 contro 22. Oppure *dissolvi magie* mirato (d20 + 10 contro CD 18,
+  uno per incantesimo) sull'*armatura magica*: CA **36** col corredo, **32** senza. Il
+  drago non la rilancia in questo passaggio.
 - **Nala**: *dissolvi magie* come Harbek, con d20 + 8; o Ispirare Coraggio,
   che dà +2 ai TS contro la paura a chi la sente, cioè contro la Presenza; o
   un'*immagine silenziosa* (216 m) di una balista che si alza sull'altra
@@ -1266,7 +1267,7 @@ Un colpo che fa **almeno 1 danno effettivo** vale **+1** al morale
 `[CANONE — DM 2026-12-15, card «il +1 al morale per il drago ferito»]`: la
 rocca vede che sanguina.
 Effettivo vuol dire che passa la RD 10/magia, con un'arma o una munizione
-magica, o la RI 21, con un incantesimo (A.5), e che dopo la riduzione resta
+magica, o la RI 22, con un incantesimo (A.5), e che dopo la riduzione resta
 almeno un punto. Una freccia normale o un dardo di balista che colpisce e non
 passa la RD non vale: il drago non se ne accorge, e le mura lo vedono.
 
@@ -1285,9 +1286,9 @@ i danni del Giorno 3, per le due soglie della Scena 6.
 baliste tirano (*Guida del DM* 3.5, fuori SRD: balista, incremento 36 m,
 quindi −2 a 45 m; la balista pesante di PF1e, 54 m senza penalità, non si usa).
 Le due baliste della torre che il drago sorvola tirano una volta a testa: +16
-(il +18 della MAPPA 3, −2) contro CA 41, 3d8+10, cioè solo col 20 naturale;
-dopo un *dissolvi magie* contro 37 ancora solo col 20, e contro 33, dopo due,
-con 17. Ricaricano in due round:
+(il +18 della MAPPA 3, −2) contro CA **40**, 3d8+10, cioè solo col 20 naturale;
+dissolta l'*armatura magica*, CA **36**, ancora solo col 20; senza il
+corredo, CA **32**, col 16 o più (25%). Ricaricano in due round:
 al passaggio dopo non sono pronte. Il d20 + 10 del libretto è la balista
 contro i reparti, e qui non vale. La nota delle mappe («sorvoli a 45 m, fuori
 gittata baliste») è superata.
@@ -2425,7 +2426,7 @@ corrono al cancello (Dara resta sulla Torre Ovest e tira da lì), e ogni
 settore lasciato da un eroe prende le sue tacche, come per chi scende a un
 duello; la Torre Ovest no, se non ha ceduto, perché Dara tira dalla torre (`[CANONE — DM
 2026-10-22]`, domanda 14; prima qui nessun settore prendeva tacche). Il soffio sulle Mura viene prima del corno: Harbek, se è sulle
-Mura, tira Riflessi CD 29 contro 14d4 come i suoi reparti.
+Mura, tira Riflessi CD 29 contro 16d4 come i suoi reparti.
 
 Nei round 3 e 4 ogni eroe sceglie: resta col Re (il suo settore tira senza
 di lui e prende le tacche) o torna al settore, un round di corsa dalla
@@ -2488,7 +2489,7 @@ di corsa: arriva al round 2 della sequenza.
 | **1** | in quota, a 60 m: il soffio è appena passato sulle Mura, e deve tornare (1d4 round, SRD). Il cavaliere tiene alto lo stendardo | prepararsi: incantesimi, spostarsi, azioni preparate |
 | **2** | scende a 45 m e gira sopra il fossato, cercando il Re. **Presenza terrificante**: Volontà CD 25 per tutti entro 90 m | Dara mira; Nala lancia l'illusione; Harbek protegge |
 | **3** | prepara il **soffio a cono** con un round completo (house-rule della scheda, 1/giorno) e si mette in posizione, a 30 m sopra il fossato, sud | l'ultimo round per spostare il Re, o per colpire prima |
-| **4** | **il soffio a cono**: con Attacco in Volo scende, soffia e risale nello stesso round. 18 m centrato sul Re, 14d4 acido, Riflessi **CD 29** dimezza | vedi sotto |
+| **4** | **il soffio a cono**: con Attacco in Volo scende, soffia e risale nello stesso round. 18 m centrato sul Re, 16d4 acido, Riflessi **CD 29** dimezza | vedi sotto |
 | **5** | **la picchiata**: Fauci carica la piattaforma e passa senza fermarsi; il cavaliere, in sella, colpisce il Re con la lancia (+18 in carica contro CA 30, 3d8+21 con Carica Devastante, e Punire il Bene +2/+4) `[CANONE — DM 2026-11-04, P16, il drago e il cavaliere]`. Un soffio e una carica non stanno nello stesso round: per questo la lancia viene dopo | l'ultimo round per mettersi davanti al Re, o per tirare al cavaliere |
 
 Al round 2, quando il drago scende:
@@ -2542,11 +2543,12 @@ opzioni vengono dalle schede di `ARC08-02` §3.
   lo prevede `[CANONE — DM 2026-11-04, P16: la guida dava +1, tolto]`. Dal
   round 3 tira con **+17**: il +21 contro i draghi di A.11 (Nemico
   Prescelto compreso), −4 per la distanza (circa 80 m, terzo incremento). I
-  numeri di Fauci in tutta la scena contano il corredo (A.5). Contro CA 41
-  colpisce solo col 20; contro CA 37, senza *scudo*, solo col 20; contro CA
-  33, se Harbek o Nala hanno dissolto *scudo* e *armatura magica*, con 16 o
-  più. Con Tiro Rapido quattro frecce, già con la distanza: +15/+15/+10/+5.
-  Le prime due colpiscono la CA 33 con 18 o più, la 41 e la 37 solo col 20.
+  numeri di Fauci in tutta la scena contano il corredo (A.5). Contro CA 40
+  colpisce solo col 20; contro CA 36, se Harbek o Nala hanno dissolto
+  l'*armatura magica*, con 19 o più (10%); contro CA 32, senza il corredo,
+  con 15 o più (30%). Con Tiro Rapido quattro frecce, già con la distanza:
+  +15/+15/+10/+5. Le prime due colpiscono la CA 32 con 17 o più (20%), la 40
+  e la 36 solo col 20.
 - **Oppure il cavaliere**: CA 23, 95 pf, a cavallo del collo. Con +15 (+19
   senza Nemico Prescelto, −4 di distanza) colpisce con 8: con Tiro Rapido fa
   circa 15 danni a round, e gliene servono sei. Da sola non lo abbatte prima
@@ -2568,8 +2570,7 @@ opzioni vengono dalle schede di `ARC08-02` §3.
   *colpo infuocato*, baliste), al round 6 il drago atterra su un bastione
   invece di risalire (MAPPA 2B, «Tattiche»), e la scena va avanti sulla
   griglia coi suoi attacchi in mischia (Appendice A.5). Sotto i ~**230 pf**
-  sale in quota e se ne va. Con *scudo* e *armatura magica* su, le sole frecce
-  di Dara non ci arrivano quasi mai: serve Harbek, o un *dissolvi magie*.
+  sale in quota e se ne va. Con *armatura magica* su (CA 40), le sole frecce di Dara ci arrivano solo col 20 naturale: serve Harbek, o un *dissolvi magie*.
 
 **Harbek** — il miracolo.
 - ***Protezione dall'energia*** (acido) sul Re, se l'ha preparata: assorbe 120
@@ -2578,8 +2579,7 @@ opzioni vengono dalle schede di `ARC08-02` §3.
   Se Harbek sa del drago (lo ha divinato, o se lo aspetta), è la cosa giusta
   da fare, e compra tempo. Il Re prende lo stesso la lancia del cavaliere.
 - ***Dissolvi magie*** mirato su Fauci, al round 2 o 3, a 66 m: d20 + 10
-  contro CD 18, uno per incantesimo. Senza *scudo* il drago ha CA 37, senza
-  i due 33: Fauci non li rilancia prima del soffio.
+  contro CD 18, uno per incantesimo, sull'*armatura magica*: CA **36** col corredo, **32** senza: Fauci non la rilancia prima del soffio.
 - *Immunità agli incantesimi* **non serve**: il soffio è una capacità
   soprannaturale, non un incantesimo (SRD). La prima stesura la dava.
 - ***Guarigione*** sul Re dopo la lancia, al round 6: 120 pf. Lo tengono vivo
@@ -2614,7 +2614,7 @@ si alza: Fauci e il cavaliere sono già tre punti sopra l'APL (§0-bis), e il co
   round, e al secondo round è giù. È una strada che il modulo ha già: senza
   il cavaliere la picchiata non ha la lancia. Le due palle prendono anche
   Fauci, che è immune all'acido e non al fuoco: per lui conta la resistenza
-  agli incantesimi (RI 21: d20 + 13 della maga, passa con 8 o più), poi il
+  agli incantesimi (RI 22: d20 + 13 della maga, passa con 9 o più), poi il
   Riflessi, che per Fauci è +19. Il fuoco che passa conta nei **50 danni** di
   sopra: se tutte e due le palle passano la RI, ci arrivano una volta su tre;
   contando la RI, una volta su sei in tutto. Allora al round 6 il drago
@@ -2634,7 +2634,7 @@ si alza: Fauci e il cavaliere sono già tre punti sopra l'APL (§0-bis), e il co
   di pietra come tetto»]`.
   Al LI 13 sono 13 quadretti da 1,5 m in piano, 6 ad arco, spessi 7,5 cm:
   durezza 8, 45 pf a quadretto. Sei quadretti coprono il Re e chi gli sta
-  accanto, non la piattaforma. Il soffio, 14d4 (35 di media) meno la durezza, non lo passa
+  accanto, non la piattaforma. Il soffio, 16d4 (40 di media) meno la durezza, non lo passa
   in un colpo. Il tetto ritarda l'acido, come la *protezione dall'energia* di
   Harbek, ma il Re resta a 8 pf al passo 6 del conto: gli schizzi passano
   dai lati `[CANONE — DM 2026-11-25, card «muro di pietra come tetto»]`.
@@ -2652,7 +2652,7 @@ si alza: Fauci e il cavaliere sono già tre punti sopra l'APL (§0-bis), e il co
   pochi punti, e l'acido nelle giunture quasi mai. Anche qui il Re resta a 8
   pf al passo 6, come col tetto.
 - ***Disintegrazione*** su Fauci: prima un attacco di contatto a distanza,
-  contro il suo contatto 10; poi la RI 21. Se passa, Fauci tira Tempra +24
+  contro il suo contatto 10; poi la RI 22. Se passa, Fauci tira Tempra +24
   contro CD 23 e la passa: prende 5d6 (17,5 in media), che contano nei 50
   danni `[SRD: Disintegrate]`. I 26d6 (91 in media) arrivano solo con l'1
   naturale, che fallisce sempre un tiro salvezza `[SRD: Saving Throws]`: una
@@ -2683,7 +2683,7 @@ appena il Re è in ginocchio: le cure lo tengono vivo, non lo rimettono in
 piedi. Al tavolo si conta così.
 
 1. **Il soffio** (round 4). Il Re ha Riflessi +8: contro CD 29 lo prende
-   pieno quasi sempre, 14d4 (35 di media). Niente se Borin lo ha spinto sulla
+   pieno quasi sempre, 16d4 (40 di media). Niente se Borin lo ha spinto sulla
    terrazza; con la
    *protezione dall'energia*, lo assorbe lei.
 2. **La lancia** (round 5): +18 contro CA 30 meno l'1d4 che il cono ha tolto alla sua armatura (sotto, «Gli effetti del soffio»), 3d8+21, più Punire il Bene se
@@ -2926,7 +2926,9 @@ una velocità di 9 m, con l'anello chiuso in mezzo, e la carica vuole la via
 libera `[SRD: Charge]`. Gli orchi entrano solo a diversione caduta
 `[CANONE — DM 2026-11-25, card «orchi della Scena 8»]`: così l'EL è 15,8,
 mentre otto bugbear, la diversione e trenta orchi insieme farebbero 16,3,
-sopra il tetto di 16.
+sopra il tetto di 16. Se il DM fa entrare gli orchi prima, l'EL 16,3 è
+un'eccezione al tetto ammessa `[CANONE — DM 2026-12-01, card «Come riporto il
+Giorno 3 del DEF-2 sotto il tetto?»]`.
 
 | Round | Cosa succede | Il tiro |
 |---|---|---|
@@ -3092,7 +3094,8 @@ ordini dei pregen.*
 
 - **Gli orchi e il tetto.** Bugbear, diversione e trenta orchi tutti
   insieme fanno EL 16,3, sopra il tetto di 16: per questo gli orchi entrano
-  solo a diversione caduta (EL 15,8).
+  solo a diversione caduta (EL 15,8). Se entrano tutti insieme, l'EL 16,3 è
+  un'eccezione al tetto ammessa `[CANONE — DM 2026-12-01, card]`.
 - **Il tavolo è in ritardo**: niente orchi dal sud, e i bugbear svaniscono al
   terzo caduto invece che al quinto.
 - **Tre o cinque giocatori**: con tre, sei bugbear (tre per lato); con
@@ -3338,19 +3341,19 @@ Fino al 2026-11-26: orog Guerriero 10 / Signore della Guerra 3 · GS 14 · Iniz 
 
 **A.4 · Orog della guardia nera** (×4) · `Bestiario/mostri/orog-guardia-nera-guerriero6-cr7.md`, ⚠️ non SRD (orog) · GS 7 · Guerriero 6, Medio, LM · Iniz +4 · scurovisione 18 m · CA **21**, contatto 10, colto alla sprovvista 21 · pf **45** · Temp +7, Rifl +2, Vol +4 · velocità 6 m · *ascia bipenne +1* +14/+9 (1d12+12, ×3); con Attacco Poderoso a −3: +11/+6, 1d12+18 · Incalzare, Incalzare Potenziato · **guardia del corpo**: chi attacca Grimjaw in mischia deve prima superarne uno; immune alla paura finché Grimjaw è vivo. Grimjaw con quattro guardie: **EL** circa 16 (15,6).
 
-**A.5 · Fauci di Palude** · `ARC08-02` §1; `Bestiario/villain/Fauci_di_Palude.md` · drago nero adulto maturo a 25 DV (potenziamento dichiarato) · GS 15 · Enorme · CA **33**, contatto 10 `[CANONE — DM 2026-11-21, card]` (**41** con *armatura magica*, che lancia all'alba e dura tutto il giorno, e *scudo*, che dura 7 minuti e rilancia a ogni passaggio; il 33 conta l'*anello di protezione +2* e l'*amuleto dell'armatura naturale +2*) · pf **337** · Temp +24, Rifl +19, Vol +22 (*mantello della resistenza +3*) · RD 10/magia, RI **21**, immune all'acido · volare 45 m (scarsa), Fluttuare, Attacco in Volo · **soffio** in linea di 30 m, 14d4 acido, Riflessi **CD 29**, ogni 1d4 round · a terra: **morso** +34 (2d8+10, 19-20), **2 artigli** +31 (2d6+5), **2 ali** +31 (1d8+5), **colpo di coda** +31 (2d6+15); Spazio 4,5 m, Portata 3 m · **soffio a cono** di 18 m, 1/giorno, con un round completo per prepararlo (⚠️ house-rule della scheda: l'SRD dà ai draghi neri solo la linea) · **Presenza terrificante** 90 m, Volontà **CD 25** (⚠️ potenziamento: 63 m nell'SRD per l'adulto maturo) · *dissolvi magie*, *nube maleodorante*, *immagine speculare* da stregone di 7° · il Giorno 3 sale in quota sotto ~**230** pf; atterra su un bastione se ha preso più di 50 danni nella scena. Porta anche 2 pergamene di *invisibilità superiore*, 2 di *nebbia acida* e 2 pozioni di *cura ferite gravi* (il corredo della card del 21/11, marca qui sopra), ma in questa sessione non le usa: il Giorno 1 vuole che le mura lo vedano, il Giorno 3 la sequenza è il cono e la lancia sul Re, e nella nebbia il Re avrebbe occultamento contro la lancia; la pozione la beve sotto i 150 pf, e qui se ne va prima, sotto ~230 `[CANONE — DM 2026-12-09, card]`.
+**A.5 · Fauci di Palude** · `ARC08-02` §1; `Bestiario/villain/Fauci_di_Palude.md` · drago nero Vecchio a 25 DV (potenziamento dichiarato) · GS 16 · Enorme · CA **36**, contatto 10 `[CANONE — DM 2026-12-01, versione A]` (**40** con *armatura magica*, lanciata ore prima e durata 7 ore; lo *scudo* non lo lancia, `ARC08-02` §1; il 36 conta l'*anello di protezione +2* e l'*amuleto dell'armatura naturale +2*) · pf **337** · Temp +24, Rifl +19, Vol +22 (*mantello della resistenza +3*) · RD 10/magia, RI **22**, immune all'acido · volare 45 m (scarsa), Fluttuare, Attacco in Volo · **soffio** in linea di 30 m, 16d4 acido, Riflessi **CD 29**, ogni 1d4 round · a terra: **morso** +34 (2d8+10, 19-20), **2 artigli** +31 (2d6+5), **2 ali** +31 (1d8+5), **colpo di coda** +31 (2d6+15); Spazio 4,5 m, Portata 3 m · **soffio a cono** di 18 m, 1/giorno, con un round completo per prepararlo (⚠️ house-rule della scheda: l'SRD dà ai draghi neri solo la linea) · **Presenza terrificante** 90 m, Volontà **CD 25** (⚠️ potenziamento: 72 m nell'SRD per il Vecchio) · *dissolvi magie*, *nube maleodorante*, *immagine speculare* da stregone di 7° · il Giorno 3 sale in quota sotto ~**230** pf; atterra su un bastione se ha preso più di 50 danni nella scena. Porta anche 2 pergamene di *invisibilità superiore*, 2 di *nebbia acida* e 2 pozioni di *cura ferite gravi* (il corredo della card del 21/11, marca qui sopra), ma in questa sessione non le usa: il Giorno 1 vuole che le mura lo vedano, il Giorno 3 la sequenza è il cono e la lancia sul Re, e nella nebbia il Re avrebbe occultamento contro la lancia; la pozione la beve sotto i 150 pf, e qui se ne va prima, sotto ~230 `[CANONE — DM 2026-12-09, card]`.
 
-Fauci con e senza il corredo, per le scene 2 e 6. La CA si legge così: con *armatura magica* e *scudo* / senza *scudo* / senza i due. «20» vuol dire solo il 20 naturale.
+Fauci con e senza il corredo, per le scene 2 e 6. La CA si legge così: con *armatura magica* / col corredo normale / senza il corredo (ring e amuleto tolti). «20» vuol dire solo il 20 naturale.
 
-| | con il corredo | senza |
-|---|---|---|
-| CA | 41 / 37 / 33 | 37 / 33 / 29 |
-| contatto | 10 | 8 |
-| Tempra · Riflessi · Volontà | +24 · +19 · +22 | +21 · +16 · +19 |
-| Dara nella Scena 2 (arco +19 a 45 m) | 20 / 18 / 14 | 18 / 14 / 10 |
-| Dara nella Scena 6 (arco +17 a 80 m) | 20 / 20 / 16 | 20 / 16 / 12 |
-| baliste (+16) | 20 / 20 / 17 | 20 / 17 / 13 |
-| *freccia assassina* (Tempra CD 20) e *immagine silenziosa* (Volontà CD 15) | fallisce solo con l'1 | fallisce solo con l'1 |
+| | con *armatura magica* (40) | col corredo (36) | senza il corredo (32) |
+|---|---|---|---|
+| CA | 40 | 36 | 32 |
+| contatto | 10 | 10 | 8 |
+| Tempra · Riflessi · Volontà | +24 · +19 · +22 | +24 · +19 · +22 | +21 · +16 · +19 |
+| Dara nella Scena 2 (arco +19 a 45 m), tiro minimo | 20 | 17 | 13 |
+| Dara nella Scena 6 (arco +17 a 80 m), tiro minimo | 20 | 19 | 15 |
+| baliste (+16), tiro minimo | 20 | 20 | 16 |
+| *freccia assassina* (Tempra CD 20) e *immagine silenziosa* (Volontà CD 15) | fallisce solo con l'1 | fallisce solo con l'1 | fallisce solo con l'1 |
 | pergamene e pozioni | 2 di *invisibilità superiore*, 2 di *nebbia acida*, 2 di *cura ferite gravi* | nessuna |
 
 **A.6 · Il cavaliere di Fauci** · `ARC08-02` §1 · hobgoblin Guerriero 6 / Guardia Nera 4 · GS 10 · CA **23**, pf **95** · Temp +15, Rifl +6, Vol +6 · *lancia da cavaliere +1* +16/+11 (1d8+7, ×3; in carica in sella danni tripli con Carica Devastante) · **Aura di disperazione**: −2 ai TS dei nemici entro 3 m · Punire il Bene 1/giorno (+2 a colpire, +4 danni) · Comando Tattico: +2 morale agli hobgoblin entro 9 m · resta in sella finché Fauci vola.

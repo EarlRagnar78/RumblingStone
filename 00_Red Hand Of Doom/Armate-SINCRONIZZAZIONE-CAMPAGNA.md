@@ -137,7 +137,7 @@ logistico, +rischio igiene/cibo).
 
 | Day / Trigger | Unità (CR) | Dove | Effetto narrativo |
 |---|---|---|---|
-| **Day 19** (Hammerfist end) | Fauci di Palude (drago CR 15) — **ramo condizionale, non ancora deciso** (D10): default = fugge gravemente ferito, può tornare; alternativa = ucciso dai PG | Hammerfist | Default: resta nel pool draghi ma assente da Rethmar salvo ritorno narrativo. Alternativa: rimosso dall'orda, −1 drago |
+| **Day 19** (Hammerfist end) | Fauci di Palude (drago CR 16) — **ramo condizionale, non ancora deciso** (D10): default = fugge gravemente ferito, può tornare; alternativa = ucciso dai PG | Hammerfist | Default: resta nel pool draghi ma assente da Rethmar salvo ritorno narrativo. Alternativa: rimosso dall'orda, −1 drago |
 | **Day 20-22** | Wyrmlord Karruk (CR 10) si palesa pubblicamente | Channath settentrionale | Voci arrivano a Rethmar: "un nuovo comandante guida la Mano Rossa" |
 | **Day 25-27** | Ghost Lion Spettrali (CR 8, ~6-12) | Ghostlord pride, Thornwaste | Prima apparizione se P3 Ghostlord non agganciato |
 | **Day 25-32** | Saarvith + Regiarix (CR 11 + dragon 10) attivi | Lhesper / Lhespenbog | Window PG per P2 Lhesper |

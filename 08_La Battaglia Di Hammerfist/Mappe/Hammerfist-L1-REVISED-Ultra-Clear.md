@@ -633,7 +633,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 6 ; B15 ; Worg nel recinto, coi cavalieri goblin (GS 3 cad.)
 @mark 7 ; AE23 ; Doom Hand Warpriests e Shamani Draconici, sparsi fra i blocchi (chierici e adepti)
 @mark 8 ; AC30 ; Sentinelle hobgoblin ai varchi dello steccato
-@mark 9 ; AE59 ; Fauci di Palude, sommerso nell'acqua nera (Drago Nero Adulto Avanzato)
+@mark 9 ; AE59 ; Fauci di Palude, sommerso nell'acqua nera (Drago Nero Vecchio)
 @mark 10 ; AH56 ; Il cavaliere hobgoblin, in piedi sulla riva accanto alla sella
 @path Pattuglia perimetrale worg (loop) ; B3 BG3 BG52 B52 loop ; #d62828
 @zone AB36-AG39 ; La tenda nera di Grimjaw: padiglione a tre pali, 18 × 12 m col telo, sola in mezzo alla piazza

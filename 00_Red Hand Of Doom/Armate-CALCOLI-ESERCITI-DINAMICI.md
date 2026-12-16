@@ -68,7 +68,7 @@
 | **Regiarix** (Black young adult) | Lhesper/Saarvith, P2 Arco-09 | AP canon | **A rischio PG** (P2-LHESPER-FASE4) |
 | **Ozyrrandion** (Green adult, CR 14) | Torre Invisibile / Wyrmlord Tower | AP canon | **A rischio PG** (P2A-Torre-Zalkatar) |
 | **Tyrgarun** (Black adult, hell-themed reserve) | Riserva aerea Rethmar | AP upscaled | Vivo |
-| **Fauci di Palude** (Black adult) | Vanguard Hammerfist | Canon campagna | **Ramo condizionale D10, non deciso** (default: fugge <50 PF, assente da Rethmar; alternativa: ucciso ad Hammerfist) |
+| **Fauci di Palude** (Black Vecchio) | Vanguard Hammerfist | Canon campagna | **Ramo condizionale D10, non deciso** (default: fugge sotto i 112 PF, un terzo dei 337 [CANONE — DM 2026-12-01], assente da Rethmar; alternativa: ucciso ad Hammerfist) |
 
 **Note**: Abithriax, Regiarix, Ozyrrandion, Tyrgarun sono i 4 dragoni
 AP originali (Regiarix young + 3 adults). Fauci di Palude è la 5ª

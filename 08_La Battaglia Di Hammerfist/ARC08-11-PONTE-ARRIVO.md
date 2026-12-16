@@ -174,8 +174,11 @@ All'arrivo nel Cuore della Montagna:
   l'eccedenza si perde. Il salto non dà PX. Per il gruppo di oggi Thorik,
   Tordek e Artemis prendono il 14° e restano a 104.999, un punto sotto il 15°
   (105.000), e i PX dei beat giocati prima del salto per loro sono persi.
-  Hella prende il 14° se il registro del ramo di gruppo le dà almeno 91.000
-  PX: le mancavano 4.646 PX, quelli della tenda, di Vatore e delle mura;
+  Con i PX della battaglia passano di nuovo la soglia e prendono il 15° al
+  primo riposo dopo la battaglia `[CANONE — DM 2026-12-01, card «prendono il
+  15°?»]`.
+  Hella prende il 14° anche lei: il registro le dà 91.066 PX, oltre i 91.000.
+  Le mancavano 4.646 PX, quelli della tenda, di Vatore e delle mura;
 - il pegno di Artemis **non** passa col salto: resta fino all'alba dopo
   l'arrivo (§3.2);
 - i bonus del §3.3 restano tutti: pagano il lavoro dei pregen, non il livello.

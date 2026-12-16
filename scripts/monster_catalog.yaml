@@ -639,13 +639,6 @@ monsters:
     role: flier-boss
     environment: mountain
     source_file: "Bestiario/villain/abithriax-drago-rosso-cr15.md"
-  - id: b4-la-forgia-ricorda-le-ferite-tabella-di-carry-over-7302c8
-    name: "B4 — \"LA FORGIA RICORDA LE FERITE\" (tabella di carry-over)"
-    cr: 15.0
-    faction: dragon
-    role: generalist
-    environment: swamp
-    source_file: "07_il Portale Della Forgia Eterna/PortaleForgia-P5-B4-CARRYOVER-Forgia-Ricorda.md"
   - id: drago-rosso-adulto-cavalcatura-dei-githyanki-di-vaereth-6c6fff
     name: "Drago Rosso Adulto (cavalcatura dei Githyanki di Vaereth)"
     cr: 15.0
@@ -653,9 +646,16 @@ monsters:
     role: flier
     environment: aerial
     source_file: "Bestiario/mostri/drago-rosso-adulto-cr15.md"
+  - id: b4-la-forgia-ricorda-le-ferite-tabella-di-carry-over-7302c8
+    name: "B4 — \"LA FORGIA RICORDA LE FERITE\" (tabella di carry-over)"
+    cr: 16.0
+    faction: dragon
+    role: generalist
+    environment: swamp
+    source_file: "07_il Portale Della Forgia Eterna/PortaleForgia-P5-B4-CARRYOVER-Forgia-Ricorda.md"
   - id: fauci-di-palude-f22d50
     name: "Fauci di Palude"
-    cr: 15.0
+    cr: 16.0
     faction: dragon
     role: villain
     environment: aerial

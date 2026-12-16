@@ -165,8 +165,8 @@
     21.0,
     3.0
    ],
-   "label": "Cono del soffio, 18 m: acido 14d4, Riflessi CD 29 dimezza",
-   "effect": "14d4 acido, Riflessi CD 29 dimezza; dopo, terreno difficile per 10 minuti"
+   "label": "Cono del soffio, 18 m: acido 16d4, Riflessi CD 29 dimezza",
+   "effect": "16d4 acido, Riflessi CD 29 dimezza; dopo, terreno difficile per 10 minuti"
   },
   {
    "type": "🟥",
@@ -208,7 +208,7 @@
  "units": [
   {
    "faction": "Mano Rossa",
-   "name": "Fauci di Palude, Enorme 3 × 3, 15 m sopra il camminamento (Drago Nero Adulto Avanzato)",
+   "name": "Fauci di Palude, Enorme 3 × 3, 15 m sopra il camminamento (Drago Nero Vecchio)",
    "token": "🟣",
    "area": {
     "rect": [

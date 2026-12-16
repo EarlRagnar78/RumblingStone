@@ -57,7 +57,7 @@ annientata/dispersa.
 | Orda avanguardia in campo | 900 | E8 |
 | Perdite orda | **−900 effettivi** (~500 morti + ~400 dispersi in rotta, non si ricongiungono) | D11; state.md §2.2 |
 | Fine battaglia | **Day 19** del March Clock (= caduta di Terrelton, sync ARC-09) | E3 |
-| Livello party | 13 alla partenza, **14 dall'arrivo** (salto del Rubino, `ARC08-11` §3.2-bis); i PX dell'arco non fanno scattare il 15° (un livello alla volta) | E4/D9; DM 2026-12-01 |
+| Livello party | 13 alla partenza, **14 dall'arrivo** (salto del Rubino, `ARC08-11` §3.2-bis); Thorik, Tordek e Artemis prendono il 15° al primo riposo dopo la battaglia, Hella resta al 14° | E4/D9; DM 2026-12-01 (card «prendono il 15°?») |
 
 <!-- storico -->
 *Fino al 2026-12-15 la riga «Nani superstiti» diceva: «90, guidati da Re
@@ -308,7 +308,7 @@ risposto alla card «quanti nani al Cuore» con la somma dei PFU del Registro
   **caduta** (§3) — ma i Rumbling Stones al finale possono ancora
   ribaltarla: è il loro momento (E6).
 - **In nessun caso** questi bonus diventano PX (D9). Il finale assegna
-  PX da APL 13 dosati a parte (`ARC08-01-GUIDA-DM.md` Appendice C /
+  PX dosati a parte (1.980 per il 3B e 3.504 per la Sessione 4, ricalcolati per il 14° dalla proposta tarata sul 13°, che il DM ritocca al tavolo `[CANONE — DM 2026-12-06, risposta sulla card PX di Hammerfist: al −1000 i PG sono al 13°, a Hammerfist nel presente al 14°, il livello passa durante il salto del Rubino]`) (`ARC08-01-GUIDA-DM.md` Appendice C /
   `hammerfist_encounters-...-final.md` §RIASSUNTO XP).
 
 

@@ -602,7 +602,7 @@ DIMENSIONI: 60 colonne × 108 righe · 3 m/quadretto
 @mark 10 ; W72 ; Giganti delle Colline (GS 7)
 @mark 11 ; AJ72 ; Ettin (GS 6)
 @mark 12 ; AE88 ; War Adepts (Incantatori)
-@mark 13 ; AD98 ; Fauci di Palude + Cavaliere (Drago Nero Adulto Avanzato)
+@mark 13 ; AD98 ; Fauci di Palude + Cavaliere (Drago Nero Vecchio)
 @path FASE 1 (round 1-5): fanteria avanza 200→80 m ; AD72 AD32 ; #e0a100
 @path FASE 2 (round 6-10): carica finale 80→0 m ; AD32 AD6 ; #d62828
 @path FASE 2: aggiramento Worg Riders (sinistra) ; G25 D13 K5 ; #8c2fb8
@@ -638,7 +638,7 @@ Le tre rotte tratteggiate sulla griglia sopra SONO la MAPPA 3 della guida. Fasi 
 - 150 orchi caricano 80→0 m (2 round) con scale improvvisate — carne da cannone
 - 500 hobgoblin seguono in formazione; ariete di Gorthak sul Cancello: **3d10+20/round**
 - Worg Riders (rotte viola): aggirano i fianchi cercando sortite/brecce — se trovano un varco, disastro nel cortile
-- Fauci di Palude: sorvoli a 45 m (le baliste tirano a −2, *Guida del DM* 3.5: DM 2026-11-04), Presenza Terrificante CD 25, soffio 1/1d4 round (linea 30 m, 14d4)
+- Fauci di Palude: sorvoli a 45 m (le baliste tirano a −2, *Guida del DM* 3.5: DM 2026-11-04), Presenza Terrificante CD 25, soffio 1/1d4 round (linea 30 m, 16d4)
 - **Risultato atteso:** Cancello a 120 PF a fine Giorno 1 (−80 in tutto), 20% breccia Muro Est, 30-40 nani KO, 50+ orchi e 30+ hobgoblin KO
 
 **FASE 3 — PRESSIONE CONTINUA (round 11-15 + notte):**
@@ -744,7 +744,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @quota 615 m ; s.l.m., la piattaforma sopra il cancello
 @dislivello +15 m ; sul cortile esterno (+95 m sulla piana)
 @taglia T24 ; Enorme
-@mark 1 ; T24 ; Fauci di Palude, Enorme 3 × 3, 15 m sopra il camminamento (Drago Nero Adulto Avanzato)
+@mark 1 ; T24 ; Fauci di Palude, Enorme 3 × 3, 15 m sopra il camminamento (Drago Nero Vecchio)
 @mark 2 ; U18 ; Guardie Reali (Elite, PF ~42)
 @mark 3 ; T19 ; Re Thorek XIII (Ftr/Nobile, PF 195): salito sul cancello al corno del drago, per tenere i nani ai posti
 @mark 4 ; S19 ; Borin Giuraferro (Ftr)
@@ -760,12 +760,12 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @zone W14-AF21 ; Bastione G2, 15 m sul cortile esterno: 15 × 12 m
 @zone S18-V20 ; Sopra il cancello, 15 m sul cortile esterno: il cancello è sotto, sfondato
 @zone S22-V25 ; Relitto del ponte levatoio nel fossato (crollato il Giorno 2)
-@zone N18-AA19 ; Cono del soffio, 18 m: acido 14d4, Riflessi CD 29 dimezza
+@zone N18-AA19 ; Cono del soffio, 18 m: acido 16d4, Riflessi CD 29 dimezza
 ```
 
 ### ⚡ MECCANICA DEL SOFFIO (round 4 della sequenza della guida):
 - **Area:** cono di acido 18 m centrato su **Re Thorek (T19)**: copre la piattaforma sopra il cancello e il bordo interno dei due bastioni (N-AA, righe 17-21)
-- **Danni:** 14d4 acido (media 35) · **TS:** Riflessi **CD 29** dimezza (scheda del Bestiario)
+- **Danni:** 16d4 acido (media 40) · **TS:** Riflessi **CD 29** dimezza (scheda del Bestiario)
 - **Bersagli tipici:** Re Thorek + Borin + 12 Guardie Reali sulla piattaforma (6-8 guardie KO probabili)
 - **Effetti collaterali:** armature 1d4 danni permanenti CA; armi metalliche 25% corrose; quadretti colpiti = terreno difficile (acido residuo, 10 min)
 

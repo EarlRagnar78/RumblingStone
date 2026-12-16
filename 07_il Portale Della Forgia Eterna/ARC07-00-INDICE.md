@@ -54,7 +54,7 @@ non la duplicano, vi rimandano).
 | Resurrezione di Hella | `ARC07-DEF-3-RESURREZIONE-HELLA.md` | schede Collana/Durik in `PG/Artefatti/` | `P3B-ResurrezioneHella-COMPLETO`, `P3B-...-RICALIBRATO-alternative`, file-risultati del viaggio |
 | Viaggio a 1.000 anni | `ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md` | `P5-B4-CARRYOVER-Forgia-Ricorda.md` (tabella DM-approved, citata anche da ARC-08); `Bestiario/villain/Salvatore/Salvatore.md` (Vatore/Sal) | `P5-FASTPLAY`, `P5-DEFINITIVO-PARTE1/2`, `P5-RICALIBRATO`, `PortaleForgia-FINAL-P5` |
 | Ritorno a Hammerfist | `ARC07-DEF-5-RITORNO-HAMMERFIST.md` | ponte lato ARC-08: `08_.../ARC08-11-PONTE-ARRIVO.md` (vivo, non si duplica) | `P6-INTEGRAZIONE-Completa` (sez. «battaglia antica/1372» deprecata) |
-| Boss Fauci | statblock vivo = **ARC-08 §FAUCI** (GS 15) | `CORREZIONE-Boss-Fauci.md` (profilo storico) | profilo GS 12 superato |
+| Boss Fauci | statblock vivo = **ARC-08 §FAUCI** (GS 16) | `CORREZIONE-Boss-Fauci.md` (profilo storico) | profilo GS 12 superato |
 | Errata / audit | `ERRATA-ARC07-35-Verification.md`, `ARC07-TESORO-WBL-AUDIT.md` | `ARC07-CONSEGUENZE-ECHI.md`, `ARC07-ATLANTE-ASSET.md` | — |
 
 > **Nota beat NON consolidati**: P1 (Stanza Corona iniziale), P2 (primo arrivo

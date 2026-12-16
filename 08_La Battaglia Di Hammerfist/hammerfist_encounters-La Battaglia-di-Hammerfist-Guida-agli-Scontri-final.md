@@ -526,7 +526,7 @@ SOFFIO DRACONICO - AREA EFFETTO (Round 3)
 
 **BORIN GIURAFERRO - "Il Sacrificio del Comandante"**
 - **Opzione A:** Interporsi tra drago e Re Thorek
-  - Subisce il soffio al posto del Re (TS Riflessi CD 29, 14d4 acido)
+  - Subisce il soffio al posto del Re (TS Riflessi CD 29, 16d4 acido)
   - Re Thorek subisce solo danni dimezzati da splash
   - Borin ottiene +4 TS per atto eroico
 
@@ -572,7 +572,7 @@ SOFFIO DRACONICO - AREA EFFETTO (Round 3)
 **ROUND 4 - IL SOFFIO DEVASTANTE:**
 **Risoluzione dell'Attacco:**
 - **Area:** Cono 60ft centrato su Re Thorek
-- **Danni:** 14d4 acido (media 35 danni)
+- **Danni:** 16d4 acido (media 40 danni)
 - **Tiro Salvezza:** Riflessi CD 29 per dimezzare
 - **Bersagli nell'Area:** Re Thorek + Borin + 15 Guardie Reali
 
@@ -819,12 +819,14 @@ TERZA ONDATA - INFILTRAZIONE (Round 7-8)
 ---
 
 ## **INCONTRO 3B: I RUMBLING STONES ENTRANO IN AZIONE**
-*PE: Appendice C della guida, 2.600 al gruppo (650 a testa). È una rotta, e i PE sono quelli di una rotta: nessun EL dichiarato `[CANONE — DM 2026-10-19, D19]`*
+*PE: Appendice C della guida, 1.980 al gruppo (495 a testa), ricalcolati per il 14° dai PE tarati sul 13°, a GS costante: ×14/13×2^(−1/2) ≈ 0,7615 (DMG tabella 2-6, che a pari GS dà 300 × livello e dimezza ogni due livelli di scarto) `[Private source — DMG 3.5 p. 38]`. È una rotta, e i PE sono quelli di una rotta: nessun EL dichiarato `[CANONE — DM 2026-10-19, D19]` `[CANONE — DM 2026-12-06, risposta sulla card PX di Hammerfist: al −1000 i PG sono al 13°, a Hammerfist nel presente al 14°, il livello passa durante il salto del Rubino]`*
+
+> **Controllo EL (solo verifica, non dichiarato):** GS più alto 15 (Grimjaw), con le guardie orog GS 7. Tetto APL 14: 18. Sotto il tetto.
 
 > **Scalare lo scontro** `[CANONE — DM 2026-10-19, D19]` *(i PE restano quelli dell'Appendice C; la riga dice solo chi c'è)*
 > - **Con 3 PG**: Grimjaw entra con cinque guardie invece di dieci; le altre cinque restano nel tunnel a coprire i bugbear in fuga, e il corno del round 11 è l'unico segnale.
 > - **Con 5 PG**: Grimjaw entra con tutte e dieci le guardie, e il sergente hobgoblin della seconda ondata, se è vivo, raduna i suoi quindici in ritirata e li riporta dentro al round 12.
-> - **Stasera**: il gruppo è di 4 PG di 13° (`campaign/state.md` del ramo di gruppo). Non vale nessuna delle due righe: si gioca com'è scritto.
+> - **Stasera**: il gruppo è di 4 PG di 14° (`campaign/state.md` del ramo di gruppo; il 14° si prende al salto del Rubino, `ARC08-11` §3.2-bis). Non vale nessuna delle due righe: si gioca com'è scritto.
 
 ### **OBIETTIVO:**
 I giocatori prendono controllo dei loro veri PG (Rumbling Stones) e ribaltano immediatamente la situazione, trasformando una sconfitta certa in contrattacco vittorioso.
@@ -869,22 +871,22 @@ DOPO L'APPARIZIONE - NUOVE FORZE (Round 11-15)
 
 **AZIONI INIZIALI RUMBLING STONES** *(proposte: decide il giocatore, e valgono i numeri della sua scheda)*:
 
-**THORIK (guerriero 13, Corona di Adamantio, Aegis Fang):**
+**THORIK (guerriero 14, Corona di Adamantio, Aegis Fang)** `[CANONE — DM 2026-12-05, card classi al 14°/15°]` `[INFERRED — talenti del 14° e 15° non registrati in PG/schede/thorik.yaml; base: talento bonus del guerriero ai livelli pari, SRD. Domanda al DM: quale talento, con la versione più forte coerente col build (Aegis Fang, ascia da guerra nanica 1d10)]`:
 - **Aura della Forgia Eterna** (Corona, Rituale 4): 1/settimana, +4 di morale ai nani entro 30 m. Se l'ha già spesa nella battaglia antica, dove la prima volta dura fino all'alba, questa settimana non c'è: conta il tempo di Thorik, per cui sono passati pochi giorni, non i mille anni del mondo `[CANONE — DM 2026-11-04, P16]`. La «Presenza Regale +6 a 18 m» della prima stesura non è un potere della Corona.
 - **Aegis Fang** (+2 Ritornante *Dragondoom*, 1d10): un bersaglio per attacco. Lanciata vale come arma da lancio improvvisata (−4, incremento 3 m, gittata massima 15 m: SRD) e torna in mano.
 - **Movimento:** si mette davanti a Re Thorek.
 
-**HELLA (ranger 1 / druida 12, Ibrido Treant):**
+**HELLA (ranger 1 / druida 13, Ibrido Treant)** `[CANONE — DM 2026-12-05, card classi al 14°/15°]`:
 - **Evocare alleato naturale V:** 1d4+1 lupi crudeli (dalla lista di 3°: SRD), oppure un solo alleato della lista di 5°.
-- **Pelle coriacea:** +5 all'armatura naturale (LI 12: SRD).
+- **Pelle coriacea:** +5 all'armatura naturale (LI 13: SRD; il tetto di *Pelle coriacea* è +5 dal 12°).
 - **Movimento:** controllo del campo. *Intralciare* qui non prende: nella caverna non ci sono piante (SRD).
 
-**TORDEK (guerriero 4 / monaco 9):**
-- **Raffica di colpi** sul bugbear più vicino; **Pugno stordente** con TS su Tempra, CD 16 + mod. di Sag della sua scheda (SRD).
+**TORDEK (guerriero 4 / monaco 10)** `[CANONE — DM 2026-12-05, card classi al 14°/15°]`:
+- **Raffica di colpi** sul bugbear più vicino; **Pugno stordente** con TS su Tempra, CD 17 + mod. di Sag della sua scheda (SRD: 10 + ½ del livello del personaggio, 14 → +7; con Sag 18, CD 21).
 - **Movimento:** attraversa il campo con Acrobazia.
 
-**ARTEMIS (warlock 13, Anello dell'Illuminazione Caotica):**
-- **Deflagrazione occulta 5d6** (dal dono del 2026-09-25, `campaign/state.md` §1) `[Private source — Complete Arcane]`.
+**ARTEMIS (warlock 14, Anello dell'Illuminazione Caotica)** `[CANONE — DM 2026-12-05, card classi al 14°/15°]`:
+- **Deflagrazione occulta 6d6**: la tabella del warlock dà 7d6 al 14° (6d6 dall'11° al 13°), meno 1d6 per il Dono del 2026-09-25 (`campaign/state.md` §1; scelta di Jfs del 2026-12-09, MS-0365: 5d6 al 13° dopo il Dono); 7d6 se il Dono non è stato versato `[Private source — Complete Arcane]`.
 - **Oscurità:** dentro la *luce del giorno* permanente dell'Apparizione si annulla dove le due aree si toccano (SRD *Daylight*). Artemis è umano: se la scheda non ha *Vista del Diavolo*, nel buio che crea non vede.
 - **Movimento:** vola con le Ali d'Ombra (18 m).
 
@@ -910,7 +912,7 @@ CONTRATTACCO COORDINATO (Round 12-13)
          VELOCITÀ SUPERIORE
 
 🟠🟠 HOBGOBLIN 🟠🟠 → RITIRATA
-    ↗️ [ARTEMIS] DEFLAGRAZIONE 5d6
+    ↗️ [ARTEMIS] DEFLAGRAZIONE 6d6
        SUI FUGGITIVI
 
 🟡🟡 ORCHI 🟡🟡 → ULTIMA CARICA
@@ -925,7 +927,7 @@ CONTRATTACCO COORDINATO (Round 12-13)
 - **Thorik:** guida la carica nanica; Aegis Fang colpisce un bersaglio per attacco
 - **Monaco:** Intercetta fuggitivi, Stunning Fist in serie
 - **Hella:** *muro di pietra* sulla porta di mithral, l'unico varco (MAPPA 5), per tagliare la fuga; gli animali evocati a finire
-- **Artemis:** Deflagrazione occulta 5d6 sui fuggitivi; ad area solo con l'invocazione di forma che la sua scheda abbia
+- **Artemis:** Deflagrazione occulta 6d6 sui fuggitivi; ad area solo con l'invocazione di forma che la sua scheda abbia
 
 ### **ROUND 12-15: L'ARRIVO DI GRIMJAW** *(corno al round 11, ingresso al round 12)*
 
@@ -972,12 +974,14 @@ RESA DEI CONTI FINALE (Round 12-15)
 ## *Quando i Cieli si Aprono*
 
 ## **INCONTRO 4A: LA BATTAGLIA AEREA SUPREMA**
-*PE: Appendice C della guida, 4.600 al gruppo per la Sessione 4 (1.150 a testa). Nessun EL dichiarato: i PE sono quelli dell'appendice `[CANONE — DM 2026-10-19, D19]`*
+*PE: Appendice C della guida, 3.504 al gruppo per la Sessione 4 (876 a testa), ricalcolati per il 14° come nel 3B `[CANONE — DM 2026-12-06, risposta sulla card PX di Hammerfist: al −1000 i PG sono al 13°, a Hammerfist nel presente al 14°, il livello passa durante il salto del Rubino]`. Nessun EL dichiarato: i PE sono quelli dell'appendice `[CANONE — DM 2026-10-19, D19]`*
+
+> **Controllo EL (solo verifica, non dichiarato):** Fauci GS 16, cavaliere GS 10, Gorthak GS 12. Tetto APL 14: 18. Fauci sta sotto il tetto da solo (+2 sull'APL).
 
 > **Scalare lo scontro** `[CANONE — DM 2026-10-19, D19]` *(i PE restano quelli dell'Appendice C; la riga dice solo chi c'è)*
 > - **Con 3 PG**: il cavaliere non è in sella. È a terra, con Gorthak, a tenere insieme la prima linea; Fauci scende ai round 18-20 da solo, e il duello resta quello dei round 21-23.
 > - **Con 5 PG**: il cavaliere resta in sella per tutto il duello, e i due ettin del Registro stanno accanto a Gorthak invece che nelle retrovie.
-> - **Stasera**: il gruppo è di 4 PG di 13° (`campaign/state.md` del ramo di gruppo). Non vale nessuna delle due righe: si gioca com'è scritto.
+> - **Stasera**: il gruppo è di 4 PG di 14° (`campaign/state.md` del ramo di gruppo; il 14° si prende al salto del Rubino, `ARC08-11` §3.2-bis). Non vale nessuna delle due righe: si gioca com'è scritto.
 
 > **La linea del tempo della Sessione 4** `[CANONE — DM 2026-10-19, D9]` *(vale per questa guida, per la «Guida agli Scontri», per la MAPPA 4 di `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` e per l'Atlante)*
 > - **Round 1-3**: sui bastioni il discorso del Re (round 1) e il cuneo si forma; in aria l'apertura dei gufi (round 1-2), Orion salta al round 3, il cavaliere può cadere ai round 3-4.
@@ -1102,7 +1106,7 @@ BATTAGLIA AEREA (Altitudine 30-60m)
 - **Thorik:** Aegis Fang lanciata arriva al massimo a 15 m (arma da lancio improvvisata, SRD): contro un drago a 30-45 m non arriva. Serve volare (una pozione di *volare*) o aspettare che scenda. Quando lo raggiunge, il castigo *Dragondoom* è suo: 3/giorno contro draghi Grandi o più, +2d6 contro Fauci, che è Enorme (`campaign/state.md` del ramo di gruppo, artefatti: «3/day smite vs Large+ dragons, +1d6 per size above Medium», D14) [Private source — Magic Item Compendium]
 - **Hella:** *invocare il fulmine*, 3d10 a fulmine nella tempesta (3d6 fuori), gittata media (SRD)
 - **Monaco:** Readied action per colpire drago se scende troppo
-- **Artemis:** Deflagrazione occulta 5d6 sul cavaliere, gittata 18 m `[Private source — Complete Arcane]`
+- **Artemis:** Deflagrazione occulta 6d6 sul cavaliere, gittata 18 m `[Private source — Complete Arcane]`
 
 **L'INVIATA DELLA FORESTA (Round 1-2)** `[CANONE — DM 2026-10-19, D16]`: Lythiel Alar-Wen (`Bestiario/png/Lythiel/Lythiel.md`) cavalca coi gufi, ma non è dei ranger di Lunapiena: è l'inviata della Foresta Sacra. In Sessione 4 riconosce Hella, canone del ramo di gruppo (`campaign/state.md`, tabella dei PNG: «Direct recognition during Hammerfist Battle Sessione 4»). La Ghianda la consegna dopo, alla Cerimonia (`Cerimonia-delle-100-Asce.md` §3.2). Il suo gufo, Inathiel (`Lythiel.md`), si gioca con `Bestiario/mostri/gufo-gigante-celestiale-cr6.md` `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`. La sua scheda dice che atterra vicino a Hella: il box la fa posare sul bastione.
 
@@ -1292,7 +1296,7 @@ Fauci resta in aria e logora fino al round 17, e scende quando lo decide lui.
 
 **Se i PG volano** (lo zaino ha 5 pozioni di *volare*: 18 m, 12 m in armatura media o pesante, manovrabilità buona, 5 minuti a LI 5, SRD) — **Fauci combatte in aria, non fugge**:
 - **Fluttuare** (SRD): resta sospeso e fa l'attacco completo senza le ali, morso +34 (2d8+10), 2 artigli +31 (2d6+5), coda +31 (2d6+15); contro Thorik +4 al colpire e ai danni. Oppure soffia.
-- **Il soffio in linea** (30 m, 14d4, Riflessi CD 29) sui PG in volo che si allineano.
+- **Il soffio in linea** (30 m, 16d4, Riflessi CD 29) sui PG in volo che si allineano.
 - **Ghermire** (SRD) solo su Thorik: è la presa della scheda, e gli altri PG in volo non li prende. Se Thorik vola, prima gli toglie il volo con *dissolvi magie* (LI 7°: d20+7 contro CD 16 per una pozione di LI 5°, SRD), poi lo prende; se il volo regge, alla fine non lo lascia ma lo scaglia (azione standard: 1d6×3 m, 1d6 ogni 3 m, SRD). Chi tiene in bocca non ha il TS contro il soffio.
 - **Attacco in Volo** per staccarsi dal più lento: vola a 45 m, un PG in armatura pesante a 12 m.
 - **Il cavaliere** carica in sella e copre il fianco del drago.
@@ -1439,23 +1443,27 @@ CERIMONIA DELLE ASCE - TRAMONTO
 - **Bonus per il finale** (da quantificare in B1): posizioni difensive tenute, Re Thorek stabilizzato
 
 ### **SESSIONE 3b — Rumbling Stones (da qui i PG reali giocano, D6/E6):**
-- **TOTALE:** 2.600 XP (650 per PG) (proposta dosata: il DM la
-  ritocca al tavolo contro la XP reale del gruppo a inizio Arco 08)
+- **TOTALE:** 1.980 XP (495 per PG), ricalcolati per il 14° dai PE tarati sul 13°, a GS costante: ×14/13×2^(−1/2) ≈ 0,7615 (DMG tabella 2-6, che a pari GS dà 300 × livello e dimezza ogni due livelli di scarto) `[Private source — DMG 3.5 p. 38]` (proposta dosata: il DM la
+  ritocca al tavolo contro la XP reale del gruppo)
 
 ### **SESSIONE 4 (Rumbling Stones — Battaglia Finale + Bonus Narrativo):**
-- **TOTALE:** 4.600 XP (1.150 per PG) (stessa riserva)
+- **TOTALE:** 3.504 XP (876 per PG), ricalcolati per il 14° come la 3b (stessa riserva)
 
-### **GRAN TOTALE PX REALE (solo Rumbling Stones):** 7.200 XP (1.800 per PG)
-*Dal 2026-12-01 il gruppo arriva al 14° (salto del Rubino, `ARC08-11` §3.2-bis), e i PX dell'arco non fanno scattare il 15°. Prima:*
-*Party APL 13 in ingresso (ARC-07 D8) → resta saldamente 13° a fine
+### **GRAN TOTALE PX REALE (solo Rumbling Stones):** 5.484 XP (1.371 per PG), al 14° `[CANONE — DM 2026-12-06, risposta sulla card PX di Hammerfist: al −1000 i PG sono al 13°, a Hammerfist nel presente al 14°, il livello passa durante il salto del Rubino]`
+<!-- storico: 7.200 XP (1.800 per PG), tarati sull'ingresso al 13° -->
+*Dal 2026-12-01 il gruppo arriva al 14° (salto del Rubino, `ARC08-11` §3.2-bis). Thorik, Tordek e Artemis arrivano a 104.999 PX: con i PX di questo arco passano la soglia del 15° (105.000) e lo prendono al primo riposo dopo la battaglia `[CANONE — DM 2026-12-01, card «prendono il 15°?»]`. Hella, entrata al 14° con poco più di 91.000 PX, resta al 14°.*
+
+<!-- storico -->
+Prima: *Party APL 13 in ingresso (ARC-07 D8) → resta saldamente 13° a fine
 arco (D9: "Hammerfist consolida il 13°"). Il grosso dell'esperienza
 matura nelle quest personali di ARC-09, non qui. **Nessun passaggio
 13°→15°: il totale non deve far scattare il 14°.***
+<!-- /storico -->
 
 > **EL e PE** `[CANONE — DM 2026-10-19, D19]`: il 3B e la 4A non hanno
 > più un EL dichiarato (erano 17 e 20). Valgono i PE di questa appendice
-> e dell'Appendice C della guida: 2.600 al gruppo per il 3B, 4.600 per la
-> Sessione 4. Le righe di scala per 3 e 5 PG stanno in testa ai due
+> e dell'Appendice C della guida: 1.980 al gruppo per il 3B, 3.504 per la
+> Sessione 4, al 14° `[CANONE — DM 2026-12-06, risposta sulla card PX di Hammerfist: al −1000 i PG sono al 13°, a Hammerfist nel presente al 14°, il livello passa durante il salto del Rubino]`. Le righe di scala per 3 e 5 PG stanno in testa ai due
 > incontri.
 
 ---

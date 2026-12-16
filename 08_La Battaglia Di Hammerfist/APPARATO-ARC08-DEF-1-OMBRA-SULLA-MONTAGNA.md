@@ -44,7 +44,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 6 | Diplomazia | 16 |
 | SCENA 6 | Intimidire | 20 |
 | SCENA 7 | mura entro 90 m tira Volontà | 25 |
-| SCENA 7 | partito il colpo, 14d4 acido, Riflessi | 29 |
+| SCENA 7 | partito il colpo, 16d4 acido, Riflessi | 29 |
 | SCENA 7 | resta entro 3 m tira Tempra | 15 |
 | SCENA 7 | davanti al soffio (Riflessi +9 contro | 29 |
 | SCENA 8 | Con immagine silenziosa | 15 |

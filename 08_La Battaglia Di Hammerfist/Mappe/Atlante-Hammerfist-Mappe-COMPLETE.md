@@ -599,7 +599,7 @@ Mappa mostra tre fasi distinte attacco coordinato Mano Rossa Giorno 1. Frecce in
 **Fauci di Palude:** Inizia sorvoli (Preparazione picchiata Giorno 2)
 - Quota: 45m (Fuori gittata baliste 120m)
 - Vola sopra bastioni, torri (Intimidazione, Presenza Terrificante CD 25)
-- Soffio occasionale: 1 volta ogni 1d4 round, linea 24m acido, 14d4 danni
+- Soffio occasionale: 1 volta ogni 1d4 round, linea 30m acido, 16d4 danni
   - Target priorità: Concentrazioni difensori, baliste crew
 
 **Risultato Fase 2:**
@@ -783,7 +783,7 @@ Momento ICONICO campagna: Fauci di Palude dragon dive attack vs Re Thorek. Al co
 
 **Meccaniche Soffio Cono:**
 - **Area:** Cono 18m (Copre TUTTA walkway bastioni centrali)
-- **Danni:** 14d4 acido (Media 35 danni)
+- **Danni:** 16d4 acido (Media 40 danni)
 - **TS:** Riflessi CD 29 dimezza (VERY hard)
 - **Targets:** Re Thorek + 10 Guardie + Borin + Harbek (13 totali)
 - **Risultato Probabile:** 

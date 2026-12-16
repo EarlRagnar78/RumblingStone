@@ -101,6 +101,8 @@ ogni PG **50.000 mo in gemme**, armi e armature perfette personalizzate, un
 titolo con le terre e un oggetto magico creato apposta dai mastri fabbri. L'audit
 del tesoro (`ARC08-13-TESORO-WBL-AUDIT.md` §2-§3) ha già ridotto la prima voce
 a circa **30.000 mo** per PG, per non spingere il gruppo oltre il WBL del 13°.
+Con il gruppo al 14° dal salto del Rubino la cifra torna al DM: le opzioni
+sono in `ARC08-13-TESORO-WBL-AUDIT.md` §3.
 Resta la domanda del DM: la rocca può darle?
 
 | Promessa | Cosa c'è davvero | Quando |

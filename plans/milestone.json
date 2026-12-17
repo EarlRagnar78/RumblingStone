@@ -114,7 +114,7 @@
             "plans/adr/ADR-0121-un-plugin-di-regole-si-misura-contro-la-fonte.md",
             "plans/adr/ADR-0123-la-documentazione-segue-diataxis.md"
           ],
-          "regex": "^\\*\\*Stato\\*\\*:\\s*(\\*\\*)?(accettata|superata)",
+          "regex": "^\\*\\*Stato\\*\\*:\\s*(\\*\\*)?(accettata|attuata|superata)",
           "deve": "comparire"
         },
         {
@@ -222,7 +222,7 @@
             "plans/adr/ADR-0126-una-scheda-si-verifica-senza-omissioni-e-col-motore-dichiarato.md",
             "plans/adr/ADR-0134-l-equipaggiamento-standard-viene-dai-codex-pf1e-entro-il-valore-del-3-5.md"
           ],
-          "regex": "^\\*\\*Stato\\*\\*:\\s*(\\*\\*)?(accettata|superata)",
+          "regex": "^\\*\\*Stato\\*\\*:\\s*(\\*\\*)?(accettata|attuata|superata)",
           "deve": "comparire"
         },
         {
@@ -355,7 +355,7 @@
             "plans/adr/ADR-0145-l-ordine-del-booklet-della-serata-si-misura.md",
             "plans/adr/ADR-0147-l-introduzione-del-capitolo-promette-e-non-conta.md"
           ],
-          "regex": "^\\*\\*Stato\\*\\*:\\s*(\\*\\*)?(accettata|superata)",
+          "regex": "^\\*\\*Stato\\*\\*:\\s*(\\*\\*)?(accettata|attuata|superata)",
           "deve": "comparire"
         },
         {
@@ -592,7 +592,7 @@
             "plans/adr/ADR-0148-i-fatti-si-verificano-con-script-e-gli-agenti-con-prove-fisse.md",
             "plans/adr/ADR-0149-il-giocato-arriva-sul-ramo-di-gruppo-con-un-agente-e-una-misura.md"
           ],
-          "regex": "^\\*\\*Stato\\*\\*:\\s*(\\*\\*)?(accettata|superata)",
+          "regex": "^\\*\\*Stato\\*\\*:\\s*(\\*\\*)?(accettata|attuata|superata)",
           "deve": "comparire"
         },
         {

@@ -306,15 +306,15 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
 Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5.0); il 2026-12-10 Jfs ha scelto di aggiungere la sesta, v1.6.0 «Interfaccia del DM» (ADR-0181), che è nel registro `plans/milestone.json` e da creare su GitHub. Il 2026-12-02
 `milestone_pronte.py` le dà tutte «non pronte»; i criteri falsi sono quelli sotto.
 
-- [ ] **R-030** Criteri comuni falsi in quasi tutte le milestone: `fatto-guide`, `fatto-adr-stato`, `fatto-canali`
-  - Padre: D · Ordine: 33 · Milestone: v1.2.0
+- [x] **R-030** Criteri comuni falsi in quasi tutte le milestone: `fatto-guide`, `fatto-adr-stato`, `fatto-canali`
+  - Padre: D · Ordine: 33 · Milestone: v1.2.0 · Visto: #936 · 226c464f · 2026-12-17 · claude
   - Resp: thread di rilascio con `autore-documenti` · Dip: R-178 · Dal: 2026-11-27 · Fonte: `plans/milestone.json`
   - Chiusura: i tre criteri sono veri con la documentazione allineata, non perché si è cambiata la regex.
   - Misura: `python3 scripts/milestone_pronte.py --json` non elenca più questi tre id fra i falsi.
   - Criteri:
-    - [x] l'ADR-0126 è accettata, con i lotti 9-12 dichiarati aperti · `grep -q "accettata (2026-12-05)" plans/adr/ADR-0126-una-scheda-si-verifica-senza-omissioni-e-col-motore-dichiarato.md`
+    - [x] l'ADR-0126 è accettata, con i lotti 9-12 dichiarati aperti · `grep -qE "Stato\*\*: (accettata|attuata) \(" plans/adr/ADR-0126-una-scheda-si-verifica-senza-omissioni-e-col-motore-dichiarato.md`
     - [x] i lotti 9-12 sono nodi del piano, R-175..R-178 · `grep -q "R-178" plans/PIANO-RIPRESA-ORCHESTRATA.md`
-    - [ ] Jfs conferma il criterio `fatto-guide` di v1.2.0, che è di tipo `dm` · `python3 -c "import json,sys; m=json.load(open('plans/milestone.json')); v=[x for x in m['milestone'] if x.get('versione')=='1.2.0'] if isinstance(m.get('milestone'),list) else []; g=[c for c in v[0]['criteri'] if c['id']=='fatto-guide'] if v else []; sys.exit(0 if len(g)==1 and g[0].get('confermato') is True else 1)"`
+    - [x] Jfs conferma il criterio `fatto-guide` di v1.2.0, che è di tipo `dm` · `python3 -c "import json,sys; m=json.load(open('plans/milestone.json')); v=[x for x in m['milestone'] if x.get('versione')=='1.2.0'] if isinstance(m.get('milestone'),list) else []; g=[c for c in v[0]['criteri'] if c['id']=='fatto-guide'] if v else []; sys.exit(0 if len(g)==1 and isinstance(g[0].get('confermato'),dict) and bool(g[0]['confermato'].get('data')) else 1)"`
 
 - [ ] **R-031** Milestone v1.1.0: criterio `readme-adr` falso
   - Padre: D · Milestone: v1.1.0

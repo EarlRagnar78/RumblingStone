@@ -44,7 +44,7 @@ python3 scripts/kaggle_attesa.py semina RIEPILOGO.json SLUG # a corsa finita, re
 kaggle kernels output SLUG -p OUT
 ```
 
-Da `OUT` si copiano i `<cfg>.jsonl` in `risultati/qwen3-14b/` e si rilancia `strumenti/tabella.py`. Le configurazioni valide per il kernel sono `diretto, rubrica, fewshot, cot, cot5` (cinque campioni a 0,7, maggioranza); l'assoluto non è nel kernel. Nota: nella prova, il kernel del 14B era ancora in coda dopo ore, quindi i suoi risultati non ci sono.
+Da `OUT` si copiano i `<cfg>.jsonl` in `risultati/qwen3-14b/` e si rilancia `strumenti/tabella.py`. Le configurazioni valide per il kernel sono `diretto, rubrica, fewshot, cot, cot5` (cinque campioni a 0,7, maggioranza); l'assoluto non è nel kernel. I risultati del 14B (v5 del kernel, 16/12, circa 9 ore su due T4) stanno in `risultati/qwen3-14b/`.
 
 ## Licenze (dai metadati dei pacchetti e delle schede dei modelli)
 

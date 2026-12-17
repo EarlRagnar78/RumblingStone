@@ -5588,3 +5588,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** gli estrattori veri non sono stati lanciati via dm.py perché riscrivono i dati; la suite pytest completa non è stata eseguita in locale. La conferma di `fatto-guide` è di Jfs.
 - **Trovato nel repo:** `scripts/dm.py` · `scripts/tests/test_dm_regole.py` · `scripts/tools.manifest.json` · `scripts/README-automation.md`
 - **Solo qui:** gli estrattori non hanno `--help`: passato come primo argomento è letto come percorso e ha riscritto `classi_manuali.toml` e `liste_incantesimi_dndtools.toml` a zero voci (ripristinati con git checkout, fuori dal diff). Per questo `dm.py regole estrai-* -h` stampa l'uso ed esce 2 senza lanciarli.
+
+### MS-0464 · 2026-12-17 · R-168: anche il 14B pareggia la linea di base e non la supera, il giudice resta fuori
+
+- **Data:** 2026-12-17
+- **PR:** #935
+- **ADR:** ADR-0174
+- **Nodo:** R-168
+- **Temi:** giudice automatico prosa, Qwen3-14B, Kaggle, linea di base spaCy, kappa, bias di posizione
+- **Origine:** card di Jfs del 15/12 «Rilancio adesso il 14B su Kaggle?», scelta «Rilancia ora» il 16/12; R-168 aspettava solo questa misura.
+- **Testo:** la v4 del kernel `rs-r168-giudice` era stata annullata in coda senza girare. La v5, identica (nf4, `device_map={"": 0}`), è partita il 16/12 alle 08:02 UTC ed è finita alle 17:07: carico 258 s, diretto 131, rubrica 177, fewshot 450, cot 4.413, cot5 27.278. Sul sottoinsieme qualità, diretto 0,661 [0,534; 0,769] κ 0,333; cot 0,661 con 35 pari su 59; cot5 0,644; rubrica 0,627; fewshot 0,576. Il diretto sceglie A nel 13,6% dei casi e la coerenza fra ordini è 0,271: il verdetto segue più la posizione che il testo.
+- **Decisioni:** ADR-0174 scarta anche il 14B; il nodo R-168 si chiude con esito negativo. Dal 4B al 14B l'accordo sale di 0,017 e il κ di 0,047: la taglia, nella stessa famiglia, non basta.
+- **Misura:** `misura.py` sui cinque jsonl, set sha256 `d97003cd…2dc4ca`; `tabella.py` rigenera `RISULTATI.md`.
+- **Questioni aperte:** le strade del punto 6 di ADR-0174 (giudice Claude via API, reward model) restano chiuse finché il DM non vota altre coppie.

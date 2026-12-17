@@ -22,6 +22,7 @@ python3 scripts/dm.py recap --hype                # player recap + Homebrewery V
 python3 scripts/dm.py handout --tipo profezia --da <file> --sezione "HANDOUT 1"
 python3 scripts/dm.py maps validate               # or: maps render <file.md>
 python3 scripts/dm.py bestiario creatura --gs 7 --ruolo bruto   # or: estrai/deriva/attributi/conformita
+python3 scripts/dm.py regole verifica Bestiario --check        # or: estrai-classi/estrai-liste
 python3 scripts/dm.py dossier                     # ⚠️ SOLO DM: dossier trame → DM-DOSSIER.hb.md
 python3 scripts/dm.py hype setup && dm.py hype start   # Homebrewery locale (localhost:8000)
 python3 scripts/dm.py skills build --no-deploy    # rebuild pacchetti skill multi-agente
@@ -49,6 +50,7 @@ python3 scripts/dm.py doctor                      # environment diagnosis
 | `recap` | `--last-n N` · `--pdf` · `--hype` | `session_recap` (+ `hype_homebrew`) | §4.6 |
 | `handout` | `--tipo T` (obbl.) · `--da <file>` · `--out <file>` | `hype_homebrew --handout` | prep |
 | `bestiario` | `estrai`\|`deriva`\|`attributi`\|`creatura`\|`conformita` + i flag dello script (anche `--help`) | `extract_statblocks` / `derive_statblocks` / `genera_attributi` / `genera_creatura` / `conformita_statblocchi` | prep (creature; il codice d'uscita è quello dello script) |
+| `regole` | `verifica`\|`estrai-classi`\|`estrai-liste` + i flag dello script (`verifica --help` sì; gli estrattori non hanno `--help` e scrivono i dati, quindi `dm.py` lo rifiuta) | `verifica_scheda` / `estrai_classi` / `estrai_liste_dndtools` (gli ultimi due in `plans/esperimenti/`, ADR-0099) | prep (lavoro sulle regole, [`GUIDA-AGGIUNGERE-REGOLE`](../docs/how-to/GUIDA-AGGIUNGERE-REGOLE.md); il codice d'uscita è quello dello script) |
 | `sistemi` | i flag di `sistemi.py` (anche `--help`): nessuno = sistemi attivi e matrice strumenti × sistemi · `--di FILE` · `--check` · `--json` · `--skill` · `--skill-escluse` | `sistemi` | tutte (ADR-0111; guida in [`GUIDA-SISTEMI-DI-GIOCO`](../docs/how-to/GUIDA-SISTEMI-DI-GIOCO.md)) |
 | `hype` | `setup`\|`start`\|`docker`\|`docker-stop` | wrapper `homebrew-local/*.sh` | prep |
 | `dossier` | *(nessuno)* | `dm_dossier` | §4 (solo DM) |

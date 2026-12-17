@@ -33,6 +33,11 @@ python3 scripts/dm.py sistemi --check                      # il plugin è coeren
 python3 scripts/verifica_scheda.py Bestiario --check       # 133 schede: dura circa 4 minuti
 ```
 
+Gli stessi strumenti passano da un solo ingresso: `python3 scripts/dm.py regole
+verifica|estrai-classi|estrai-liste` inoltra i flag allo script. Gli estrattori
+non hanno `--help` e riscrivono i dati: `dm.py` rifiuta l'aiuto invece di
+lanciarli.
+
 ## 1 · Una classe dei manuali
 
 Le classi fuori SRD stanno in `sistemi/dnd35/dati/classi_manuali.toml`

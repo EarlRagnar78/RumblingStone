@@ -5576,3 +5576,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Fuori dal repo:** card di Jfs del 2026-12-01 («A · Vecchio pieno (GS 16)», «CA 40, solo armatura magica», «prendono il 15°?»)
 - **Solo qui:** rinumerata da MS-0263 a MS-0339, MS-0340, MS-0345 e infine MS-0462 ai riallinei con main del 2026-12-05, del 2026-12-06 e del 2026-12-16, dopo MS-0461. Al riallineo del 16/12 Fauci tiene la versione A (CA 36/40, RI 22) contro la CA 33/41 con *scudo* che main aveva in `ARC08-DEF-2`, e prende da main il CANONE del 9/12 sulla fuga sotto ~230, il morale del 15/12 e la Disintegrazione riscritta.
 
+### MS-0463 · 2026-12-17 · R-030: dm.py regole e la guardia sull'aiuto degli estrattori
+
+- **Data:** 2026-12-17
+- **PR:** #933
+- **ADR:** ADR-0099 ADR-0126
+- **Temi:** r-030 v1.2.0 fatto-guide dm-py regole estrattori verifica-scheda
+- **Origine:** riga del 2026-12-17 «R-030: `dm.py regole`» in `plans/CHANGELOG.md`
+- **Testo:** Il criterio `fatto-guide` della v1.2.0 chiede un comando dm.py per gli strumenti nuovi. Jfs ha scelto su card «Colma prima, poi confermo» (17/12 06:24 UTC). `dm.py regole` ha tre azioni (`verifica`, `estrai-classi`, `estrai-liste`) e inoltra gli argomenti agli script, che restano in `plans/esperimenti/` (ADR-0099). Senza azione elenca le azioni ed esce 2.
+- **Verifica:** test nuovo rosso prima del codice (6 falliti, 3 passati), poi verde; `pytest` sui test `dm_*` 42 passati; `tools_manifest.py --check` 183 conformi; `validate_docs.py --sorgenti` verde; `gate_locale.py --pre-push` 61 passi, 0 rossi.
+- **Questioni aperte:** gli estrattori veri non sono stati lanciati via dm.py perché riscrivono i dati; la suite pytest completa non è stata eseguita in locale. La conferma di `fatto-guide` è di Jfs.
+- **Trovato nel repo:** `scripts/dm.py` · `scripts/tests/test_dm_regole.py` · `scripts/tools.manifest.json` · `scripts/README-automation.md`
+- **Solo qui:** gli estrattori non hanno `--help`: passato come primo argomento è letto come percorso e ha riscritto `classi_manuali.toml` e `liste_incantesimi_dndtools.toml` a zero voci (ripristinati con git checkout, fuori dal diff). Per questo `dm.py regole estrai-* -h` stampa l'uso ed esce 2 senza lanciarli.

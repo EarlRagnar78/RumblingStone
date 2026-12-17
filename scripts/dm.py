@@ -27,6 +27,8 @@ Sottocomandi (fase del Playbook tra parentesi):
     handout   (prep) handout giocatori in markdown Homebrewery V3
     bestiario (prep) i cinque script delle creature: estrai, deriva, attributi,
                      creatura, conformita
+    regole    (prep) il lavoro sulle regole: verifica (verifica_scheda), estrai-classi,
+                     estrai-liste (gli estrattori di plans/esperimenti/, ADR-0099)
     prosa     (prep) la catena della prosa in ordine (ADR-0101): misura, ciclo,
                      mqm, sintassi, coerenza, domande, migliora, cieco, banco, voto
     sistemi   (tutte) i sistemi di gioco (ADR-0111): quali sono attivi, il sistema
@@ -42,6 +44,7 @@ Esempi:
     python3 scripts/dm.py recap --hype
     python3 scripts/dm.py handout --tipo lettera --da bozza.md
     python3 scripts/dm.py bestiario creatura --gs 7 --ruolo bruto
+    python3 scripts/dm.py regole verifica Bestiario --check
     python3 scripts/dm.py prosa coerenza fatti "07_il Portale Della Forgia Eterna"
     python3 scripts/dm.py sistemi --di "10-stand-alone/Il-Drappo-di-Tarsilia/README.md"
     python3 scripts/dm.py doctor
@@ -182,6 +185,16 @@ PROSA = {
 }
 
 
+#: `dm.py regole <azione>` → lo strumento del lavoro sulle regole (GUIDA-AGGIUNGERE-REGOLE).
+#: I due estrattori restano in `plans/esperimenti/` (ADR-0099, nessuna promozione):
+#: i percorsi sono assoluti, `run()` li usa così come sono.
+REGOLE = {
+    "verifica": "verifica_scheda.py",
+    "estrai-classi": str(REPO / "plans/esperimenti/classi-manuali-35-2026-11-12/estrai_classi.py"),
+    "estrai-liste": str(REPO / "plans/esperimenti/incantesimi-35-2026-11-12/estrai_liste_dndtools.py"),
+}
+
+
 def cmd_asset(args: argparse.Namespace, extra: list[str]) -> int:
     if args.action == "texture":
         return run("build_texture_cc0.py", *extra)
@@ -214,6 +227,22 @@ def cmd_prosa(args: argparse.Namespace, extra: list[str]) -> int:
         print("[dm] i flag passano allo script: `dm.py prosa <azione> --help`")
         return 2
     return run(PROSA[args.action], *extra)
+
+
+def cmd_regole(args: argparse.Namespace, extra: list[str]) -> int:
+    if not args.action:
+        print("[dm] uso: dm.py regole <azione> [flag dello script]")
+        for azione, script in REGOLE.items():
+            print(f"      {azione:14} → {Path(script).name}")
+        print("[dm] i flag passano allo script: `dm.py regole verifica --help`")
+        return 2
+    if args.action != "verifica" and {"-h", "--help"} & set(extra):
+        # gli estrattori leggono il primo argomento come percorso: con `--help`
+        # riscriverebbero il file di dati del plugin. Non si lanciano.
+        print(f"[dm] {args.action}: lo script non ha --help e scrive i dati; "
+              "uso: <cartella delle pagine> [--pcgen <clone>] [--check] (vedi GUIDA-AGGIUNGERE-REGOLE)")
+        return 2
+    return run(REGOLE[args.action], *extra)
 
 
 def cmd_sistemi(args: argparse.Namespace, extra: list[str]) -> int:
@@ -821,6 +850,11 @@ def main(argv: list[str] | None = None) -> int:
                             "conformita (i flag passano allo script)")
     p.add_argument("action", nargs="?", choices=list(BESTIARIO))
 
+    p = sub.add_parser("regole", add_help=False,
+                       help="il lavoro sulle regole: verifica / estrai-classi / estrai-liste "
+                            "(i flag passano allo script)")
+    p.add_argument("action", nargs="?", choices=list(REGOLE))
+
     p = sub.add_parser("prosa", add_help=False,
                        help="la catena della prosa (ADR-0101): misura / ciclo / mqm / sintassi / "
                             "coerenza / domande / migliora / cieco / banco / voto")
@@ -941,7 +975,7 @@ def main(argv: list[str] | None = None) -> int:
     return {
         "prep": cmd_prep, "maps": cmd_maps, "post": cmd_post, "recap": cmd_recap,
         "handout": cmd_handout, "hype": cmd_hype, "dossier": cmd_dossier,
-        "booklet": cmd_booklet, "prompts": cmd_prompts, "bestiario": cmd_bestiario, "prosa": cmd_prosa, "ambiente": cmd_ambiente,
+        "booklet": cmd_booklet, "prompts": cmd_prompts, "bestiario": cmd_bestiario, "prosa": cmd_prosa, "regole": cmd_regole, "ambiente": cmd_ambiente,
         "sistemi": cmd_sistemi,
         "session": cmd_session, "asset": cmd_asset, "volume": cmd_volume, "corredo": cmd_corredo, "skills": cmd_skills, "doctor": cmd_doctor,
         "gruppo": cmd_gruppo,

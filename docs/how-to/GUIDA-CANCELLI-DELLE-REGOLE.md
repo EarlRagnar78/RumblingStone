@@ -169,6 +169,26 @@ creatura». Il conto va letto, non azzerato.
 
 I punti potere di Psion, Wilder e Psychic Warrior si giudicano con la regola `numero.psionici.punti`: punti scritti uguali alla tabella dell'SRD più i punti in più della caratteristica chiave, senza tolleranza. Un talento, una razza o un oggetto che danno punti in più (Psionic Talent, Elan, Duergar, Half-giant, Maenad, Skin of the Psion), un prestigio che manifesta o una seconda classe psionica mandano la voce fra i non verificabili. Nel PF1e la regola non c'è.
 
+Un caso con una classe dei manuali: il mezzo-immondo `Dragon Shaman 6` di
+`Bestiario/villain/draxoksus-shamano-draconico-cr8.md`. Il Dragon Shaman non è
+nell'SRD; sta in `sistemi/dnd35/dati/classi_manuali.toml` con dado vita, BAB e
+tiri salvezza da due fonti (`dndtools+pcgen`), e il cancello lo conta come una
+classe nota. Lanciato il 2026-12-17 (2,2 secondi):
+
+```bash
+python3 scripts/verifica_scheda.py Bestiario/villain/draxoksus-shamano-draconico-cr8.md --json
+```
+
+La scheda esce con 0 violazioni e quattro voci non verificabili, nessuna sulla
+classe: i tre attacchi naturali (riga 21: «morso»; riga 22: «Mischia 2 artigli»
+e «morso», con regola `numero.danno`, «il dado viene dalla creatura») e il
+modello (riga 5, regola `numero.caratteristiche.modello`: «half-fiend», che la
+fonte non lega a una creatura base dell'SRD, quindi gli aumenti di
+caratteristica non si riscontrano). Senza `--json` la riga finale è sempre la
+stessa: `✓ verifica_scheda: 1 schede, 0 violazioni in 0 schede, 4 voci non verificabili`.
+Il conto non si azzera: ogni voce dice la riga, la regola e perché la regola
+non decide.
+
 Per vedere un rosso ho copiato la scheda dell'abishai in una cartella di
 lavoro e ho tolto Destrezza (18 → 10) e aggiunto *Mobilità*:
 

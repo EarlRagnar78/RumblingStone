@@ -1363,10 +1363,110 @@ sono rimaste identiche byte per byte.
 | Funzioni registrate nel plugin | `[moduli]`, `sistemi/<id>/codice/` | fatto (F5): «potenze» e «somma_px» |
 | Schema JSON per ogni file di dati (ADR-0112 §3) | — | **non ancora nel codice**: `sistemi.py --check` controlla la struttura del plugin, non i campi dei file di dati |
 | Regole complete delle creature (lotti 1-5, #369-#375) | capacità `creature.talenti` (`sistemi/<id>/dati/talenti.toml`, regola in `dmcore/talenti.py`; in PF1e anche i requisiti di 18 classi di prestigio in `[requisiti]`); in `creature.toml` le tabelle `[tratti_tipo]` (costrutti e non morti senza Costituzione, melme e parassiti senza Intelligenza) e `[pf_bonus_costrutti]` (pf bonus per taglia) | fatto: tratti dei tipi 45/45 in 3.5 e PF1e, bonus dei costrutti 9/9; li usa `genera_creatura` (e `creature_pf1e` per PF1e) |
-| Verifica di una scheda via MCP (ADR-0124, proposta) | `scripts/verifica_talenti.py`, `scripts/verifica_scheda.py`, capacità `creature.gradi` e `creature.liste_incantesimi`; talenti e classi dei manuali 3.5 fuori SRD solo con nomi e numeri | fatto: prerequisiti dei talenti nell'ordine SRD d20 → 3.5 → PF1e, gradi, incantesimi per livello, numeri di `conformita_statblocchi` in una chiamata |
+| Verifica di una scheda via MCP (ADR-0124, accettata il 2026-12-05) | `scripts/verifica_talenti.py`, `scripts/verifica_scheda.py`, capacità `creature.gradi` e `creature.liste_incantesimi`; talenti e classi dei manuali 3.5 fuori SRD solo con nomi e numeri | fatto: prerequisiti dei talenti nell'ordine SRD d20 → 3.5 → PF1e, gradi, incantesimi per livello, numeri di `conformita_statblocchi` in una chiamata |
 | Cumulo dei bonus per tipo (ADR-0126, attuata; lotti 9-12 fatti, residui nei nodi R-218..R-222) | capacità `bonus.cumulo` in `sistemi/d20/dati/bonus.toml`, `dmcore/bonus.py` | lotto 1 di 12 del programma «regole senza omissioni»: `verifica_scheda` giudica TS e attacco senza tolleranza; gli altri lotti cambieranno questa riga |
 | Coerenza della storia (ADR-0125, accettata) | `coerenza_campagna.py fatti … --state` contro `campaign/state.yaml` | in testing, solo sui fatti strutturati |
 | Prova con un plugin d20 finto e uno non d20 | `scripts/tests/dati/prova-d20-due/`, `prova-mucchio-d10/` | fatto: d20 senza toccare il nucleo; non d20 lavorato per intero da 4 strumenti e in parte da 3 (suggest_encounter, genera_creatura, verifica_scheda), 15 lo rifiutano. Resta una prova, non un sistema supportato |
+
+### 19.1 Una scheda, le capacità `creature.*` e i dati dei manuali
+
+`verifica_scheda.py` non porta con sé nessuna tabella. Legge la scheda, chiede
+il sistema del file a `dmcore.sistemi` e interroga le capacità `creature.*` del
+plugin; i prerequisiti dei talenti li fa giudicare a `verifica_talenti.py`, che
+legge `creature.talenti`. Le voci che la regola non sa decidere escono come
+«non verificabili», mai come violazioni.
+
+```mermaid
+flowchart LR
+    SCH["scheda<br/>Bestiario/…-crN.md"] --> VS["verifica_scheda.py"]
+    VS -->|"sistema_di(file)"| SIS["dmcore/sistemi.py"]
+    VS --> VT["verifica_talenti.py"]
+    VS -->|"giudica i numeri"| CF["conformita_statblocchi.py"]
+    SIS --> CAP
+    subgraph CAP["Capacità creature.* di sistemi/dnd35/"]
+        C1["creature.costruzione<br/>tipi, BAB, taglie, classi dei manuali"]
+        C2["creature.gradi<br/>gradi massimi, effetti dei talenti"]
+        C3["creature.liste_incantesimi<br/>incantesimi per classe e livello"]
+        C4["creature.talenti<br/>prerequisiti, talenti dei manuali"]
+        C5["creature.base · incantatori<br/>prestigio · psionici · invocazioni · armi"]
+    end
+    VT --> C4
+    VS --> C1
+    VS --> C2
+    VS --> C3
+    VS --> C5
+    CAP --> ESITO{"violazione<br/>o non verificabile"}
+    ESITO -->|"riga, regola, fonte"| OUT(["testo, --json o --check"])
+```
+
+### 19.2 I dati dei manuali: quattro file, fonti singole o doppie
+
+I manuali 3.5 fuori SRD non entrano come testo: nel repo restano nomi e numeri
+(ADR-0124 §8). Quattro file di `sistemi/dnd35/dati/` li portano, e ognuno
+dichiara nell'intestazione da quale fonte viene e quale script lo scrive. Dove
+le fonti sono due, una voce nel campo `dati` dice `dndtools+pcgen`; dove la
+fonte è una sola, dice `dndtools` o `pcgen`, e il riscontro incrociato manca.
+Un nome dell'SRD vince sempre sul manuale.
+
+```mermaid
+flowchart TB
+    subgraph FONTI["Fonti, solo nomi e numeri"]
+        DT["srd.dndtools.org"]
+        ND["new.dndtools.org"]
+        PC["PCGen<br/>BahamutDragon/pcgen"]
+    end
+    subgraph FILE["sistemi/dnd35/dati/"]
+        CM["classi_manuali.toml<br/>660 classi"]
+        LM["liste_incantesimi_manuali.toml<br/>liste dei manuali"]
+        LD["liste_incantesimi_dndtools.toml<br/>incantesimi che PCGen non ha"]
+        CB["creature_base_dndtools.toml<br/>creature che l'SRD non ha"]
+    end
+    DT -->|"pagine delle classi"| CM
+    PC -->|"*classes*.lst"| CM
+    PC -->|"*spells*.lst, *class*.lst"| LM
+    DT -->|"pagine degli incantesimi"| LD
+    DT -->|"mind flayer"| CB
+    ND -->|"monsters/nome"| CB
+    CM -->|"dndtools+pcgen: diverge<br/>vince il manuale"| CAP2(["creature.costruzione<br/>creature.gradi"])
+    LM -->|"vince l'SRD sul livello diverso"| CAP3(["creature.liste_incantesimi"])
+    LD -->|"una fonte sola"| CAP3
+    CB -->|"una fonte sola, vince l'SRD"| CAP4(["creature.base"])
+    NIN["Ninja (R-212)<br/>Lord of Tides (R-213)<br/>FUORI_SITEMAP"] -.->|"pagine fuori elenco"| DT
+```
+
+Il Ninja (Complete Adventurer) non è nella sitemap del sito; il Lord of Tides
+(Sandstorm) è nell'indice con un collegamento rotto, e la pagina vera ha
+un'altra maiuscola. Lo script le scarica da un elenco a parte,
+`FUORI_SITEMAP`: sono i due casi dei nodi R-212 e R-213.
+
+### 19.3 Gli estrattori: dal sito al cancello
+
+I file dei manuali non si scrivono a mano. Ogni estrattore ha un `--check` che
+esce 1 se il file sul disco non è quello che le fonti darebbero, e la
+misura dei plugin gira dopo di loro. Gli script stanno in
+`plans/esperimenti/`, in attesa della promozione di ADR-0099.
+
+```mermaid
+flowchart LR
+    SRC1["srd.dndtools.org<br/>sitemap e pagine"] --> E1["estrai_classi.py<br/>scarica · PAGINE · --pcgen · --check"]
+    SRC2["PCGen<br/>clone di pcgen"] --> E1
+    SRC2 --> E2["estrai_liste_manuali.py<br/>CLONE · --check"]
+    SRC1 --> E3["estrai_liste_dndtools.py<br/>scarica · CARTELLA · --check"]
+    SRC3["new.dndtools.org<br/>monsters/"] --> E4["estrai_creature_dndtools.py<br/>R-218"]
+    E1 --> T["TOML in sistemi/dnd35/dati/"]
+    E2 --> T
+    E3 --> T
+    E4 --> T
+    T --> CAPA["capacità del plugin<br/>sistemi/dnd35/sistema.toml"]
+    CAPA --> VS2["verifica_scheda.py"]
+    CAPA --> MIS["misura_plugin_regole.py --check"]
+    VS2 --> CI(["job verificatori-regole<br/>non bloccante"])
+```
+
+Nei nodi R-212..R-214 questo percorso è stato percorso tre volte: il Ninja e
+il Lord of Tides in `classi_manuali.toml`, poi 152 incantesimi che né l'SRD né
+PCGen nominano in `liste_incantesimi_dndtools.toml`. Come si ripete lo si legge
+nella [guida per aggiungere regole](../how-to/GUIDA-AGGIUNGERE-REGOLE.md).
 
 Riferimenti: [ADR-0111](../../plans/adr/ADR-0111-il-sistema-di-gioco-e-un-plugin-di-dati.md),
 [ADR-0112](../../plans/adr/ADR-0112-il-motore-e-agnostico-e-le-regole-d20-sono-dati-e-formule.md),

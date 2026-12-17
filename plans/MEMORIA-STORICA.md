@@ -5601,3 +5601,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Decisioni:** ADR-0174 scarta anche il 14B; il nodo R-168 si chiude con esito negativo. Dal 4B al 14B l'accordo sale di 0,017 e il κ di 0,047: la taglia, nella stessa famiglia, non basta.
 - **Misura:** `misura.py` sui cinque jsonl, set sha256 `d97003cd…2dc4ca`; `tabella.py` rigenera `RISULTATI.md`.
 - **Questioni aperte:** le strade del punto 6 di ADR-0174 (giudice Claude via API, reward model) restano chiuse finché il DM non vota altre coppie.
+
+### MS-0465 · 2026-12-17 · R-030: fatto-guide della v1.2.0 confermato, estrattori rieseguiti
+
+- **Data:** 2026-12-17
+- **PR:** #936
+- **ADR:** ADR-0099 ADR-0126
+- **Temi:** r-030 v1.2.0 fatto-guide estrattori dndtools pcgen
+- **Origine:** riga del 2026-12-17 «R-030: `fatto-guide`» in `plans/CHANGELOG.md`
+- **Testo:** Su card Jfs ha scelto «a+b»: confermare la guida e rieseguire gli estrattori (17/12 15:18 UTC). Gli estrattori sono stati lanciati in modalità `--check`, senza scrivere, con le pagine scaricate in una cartella fuori dal repo (338 pagine di classi, 24 di incantesimi) e un clone di PCGen: i due file di dati risultano aggiornati.
+- **Verifica:** `estrai_classi.py PAGINE --pcgen CLONE --check` «classi_manuali.toml aggiornato»; `estrai_liste_dndtools.py PAGINE --check` «liste_incantesimi_dndtools.toml aggiornato»; `milestone_pronte.py` per la 1.2.0 resta con `nodi-fatti` da chiudere.
+- **Questioni aperte:** la scelta c (rendere i diagrammi con mmdc) non è stata presa; i diagrammi restano non resi.
+- **Trovato nel repo:** `plans/milestone.json`
+- **Solo qui:** il download delle pagine ha avuto un timeout su una pagina di classi (curl, 40 s) al primo giro e nessuno al secondo; github.com via curl dà 403 ma `git clone` funziona.

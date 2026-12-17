@@ -207,7 +207,10 @@
           "id": "fatto-guide",
           "comune": true,
           "tipo": "dm",
-          "confermato": null,
+          "confermato": {
+            "data": "2026-12-17",
+            "dove": "messaggio di Jfs cmsg_019sykApdKEBBe8D8NJyiFEG5rT6ZVHWwC2MGGpWnqpP5C (17/12 15:18): guida completa, scelta a+b; estrattori rieseguiti con --check il 17/12: classi_manuali.toml e liste_incantesimi_dndtools.toml aggiornati"
+          },
           "testo": "Documentazione dell'area completa: diagrammi Mermaid di docs/explanation/ARCHITETTURA.md, guida d'uso e guida di sviluppo, comando dm.py per gli strumenti nuovi della milestone",
           "misura_mancante": "nessun comando dice se una guida copre l'area: validate_docs controlla solo che i percorsi esistano. Lo dice chi rilegge (thread padre), poi Jfs sulla PR di rilascio"
         },

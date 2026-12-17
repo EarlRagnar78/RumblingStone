@@ -1871,8 +1871,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [ ] la classe Ninja entra nei conti della progressione con i numeri della pagina · `python3 -m pytest -q scripts/tests/test_verifica_scheda.py -k classe_dei_manuali`
 
-- [ ] **R-213** Regole complete: la classe di prestigio Lord of Tides (Sandstorm) entra in `classi_manuali.toml`
-  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-212 · Dal: 2026-12-09 · Fonte: ADR-0126; richiesta di Jfs del 9/12; srd.dndtools.org/srd/classes/prestigeSand/lordOfTides.html (l'indice collega `lordofTides.html`, che risponde 404; una sola fonte) · Milestone: v1.2.0
+- [x] **R-213** Regole complete: la classe di prestigio Lord of Tides (Sandstorm) entra in `classi_manuali.toml`
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-212 · Dal: 2026-12-09 · Fonte: ADR-0126; richiesta di Jfs del 9/12; srd.dndtools.org/srd/classes/prestigeSand/lordOfTides.html (l'indice collega `lordofTides.html`, che risponde 404; una sola fonte) · Milestone: v1.2.0 · Visto: #742 · 5214910d · 2026-12-16 · claude
   - Chiusura: `FUORI_SITEMAP` di `estrai_classi.py` ha la pagina vera e `classi_manuali.toml` ha il Lord of Tides (d8, BAB 3/4, Tempra e Volontà, 4 punti abilità, 10 livelli); il resto del file è identico. I requisiti di ingresso (Sopravvivenza 8, talento Scorpion's Resolve, incantesimi divini di 2° grado) restano fuori da `prestigio.toml`, che viene da PCGen e non ha la classe.
   - Misura: `estrai_classi.py PAGINE --pcgen CLONE --check` esce 0 (PCGen d353e9b); il conto passa da 659 a 660 classi, 659 voci invariate.
   - Criteri:

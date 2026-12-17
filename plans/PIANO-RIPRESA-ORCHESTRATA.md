@@ -1849,8 +1849,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Chiusura: quando il nodo parte si apre una card a Jfs sulla licenza (soglia di 1 M$, obblighi di attribuzione); con il suo sì, gli effetti d'ambiente delle sei clip di R-163 generati su Kaggle e confrontati con l'audio delle clip Gemini (CLAP, ascolto cieco). Con il no, il nodo si chiude e gli effetti restano a Stable Audio Open o a nessun motore.
   - Misura: non verificabile: la scelta sulla licenza non è ancora fatta e lo script non esiste.
 
-- [ ] **R-214** Regole complete: gli incantesimi 3.5 che PCGen non ha, da srd.dndtools.org
-  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-176 · Dal: 2026-12-09 · Fonte: ADR-0126; richiesta di Jfs del 9/12; pagine degli incantesimi di srd.dndtools.org (24 raggiungibili, una sola fonte) · Milestone: v1.2.0
+- [x] **R-214** Regole complete: gli incantesimi 3.5 che PCGen non ha, da srd.dndtools.org
+  - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-176 · Dal: 2026-12-09 · Fonte: ADR-0126; richiesta di Jfs del 9/12; pagine degli incantesimi di srd.dndtools.org (24 raggiungibili, una sola fonte) · Milestone: v1.2.0 · Visto: #744 · 406b43f2 · 2026-12-17 · claude
   - Chiusura: `estrai_liste_dndtools.py` scrive `sistemi/dnd35/dati/liste_incantesimi_dndtools.toml` con i 152 incantesimi che né l'SRD né PCGen hanno (nome, scuola, livello per classe o dominio); `verifica_scheda` li legge come le liste dei manuali e il generatore ne prende la scuola. Nove pagine di manuali rispondono 404 e restano non misurate.
   - Misura: `python3 plans/esperimenti/incantesimi-35-2026-11-12/estrai_liste_dndtools.py PAGINE --check` esce 0; `python3 -m pytest -q scripts/tests/test_liste_dndtools.py` passa; violazioni e non verificabili su `Bestiario` e `Bestiario 0*/` dichiarati prima e dopo nella PR.
   - Criteri:

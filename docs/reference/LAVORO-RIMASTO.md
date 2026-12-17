@@ -9,14 +9,14 @@ Tre parole del blocco: un **punto** è un nodo `R-nnn` del [piano di ripresa](..
 Nel diagramma, il verde è un'ondata chiusa, l'ambra un'ondata iniziata e il grigio un'ondata ancora aperta; la colonna «Stato» della tabella dice lo stesso a parole.
 
 <!-- piano:inizio -->
-Registro del lavoro rimasto: 224 punti, 27.7% chiusi ([piano](../../plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --aggiorna-readme`).
+Registro del lavoro rimasto: 224 punti, 28.1% chiusi ([piano](../../plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --aggiorna-readme`).
 
 ```mermaid
 graph LR
   A["A · Debito di infrastruttura<br/>5/10"]:::incorso
   B["B · Piattaforma<br/>0/10"]:::aperto
   C["C · Contesto<br/>0/8"]:::aperto
-  D["D · Milestone e rilascio<br/>37/67"]:::incorso
+  D["D · Milestone e rilascio<br/>38/67"]:::incorso
   E["E · ARC-08 e gioco<br/>2/20"]:::incorso
   F["F · Casi in sospeso e disciplina<br/>4/27"]:::incorso
   G["G · Questo piano e la sua misura<br/>2/7"]:::incorso
@@ -32,7 +32,7 @@ graph LR
 | A · Debito di infrastruttura | 5/10 | iniziata |
 | B · Piattaforma | 0/10 | aperta |
 | C · Contesto | 0/8 | aperta |
-| D · Milestone e rilascio | 37/67 | iniziata |
+| D · Milestone e rilascio | 38/67 | iniziata |
 | E · ARC-08 e gioco | 2/20 | iniziata |
 | F · Casi in sospeso e disciplina | 4/27 | iniziata |
 | G · Questo piano e la sua misura | 2/7 | iniziata |

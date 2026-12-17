@@ -322,8 +322,8 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
   - Chiusura: il README rimanda agli ADR come il criterio chiede.
   - Misura: `python3 scripts/milestone_pronte.py --pronte` elenca v1.1.0.
 
-- [ ] **R-032** Milestone v1.2.0: criterio `misura-plugin-100` falso
-  - Padre: D · Milestone: v1.2.0
+- [x] **R-032** Milestone v1.2.0: criterio `misura-plugin-100` falso
+  - Padre: D · Milestone: v1.2.0 · Visto: #680 · 067acbaa · 2026-12-17 · claude
   - Resp: thread di rilascio con `regolista` · Dip: R-030 · Dal: 2026-11-27 · Fonte: audit 30/11 §5
   - Chiusura: fatta nel ramo, da spuntare al merge con la PR e lo SHA (R-030 non è ancora `[x]`). `misura_plugin_regole.py --check [--soglia N]` esce 1 sotto N% (100 di default, conto esatto) e se mancano le fonti in cache; le tre scelte dichiarate (umanoide, «seguire tracce», «utilizzare congegni magici») stanno in `SCELTE_DICHIARATE` e non contano come errori. Il criterio passa da `dm` a `comando` ed è vero: 791/791 giuste per il 3.5 e 217/217 per PF1e. Nessun dato dei plugin è cambiato. Limite: il passo di `ci.yml` è non bloccante (testing) e il criterio vuole la cache SRD e PRD (`riscontro_srd.py scarica`); il doppione «utilizzare congegni magici» e «utilizzare oggetti magici» in `abilita.toml` del 3.5 resta.
   - Misura: `python3 scripts/milestone_pronte.py --pronte` elenca v1.2.0.

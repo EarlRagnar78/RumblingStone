@@ -5614,3 +5614,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** la scelta c (rendere i diagrammi con mmdc) non è stata presa; i diagrammi restano non resi.
 - **Trovato nel repo:** `plans/milestone.json`
 - **Solo qui:** il download delle pagine ha avuto un timeout su una pagina di classi (curl, 40 s) al primo giro e nessuno al secondo; github.com via curl dà 403 ma `git clone` funziona.
+
+### MS-0466 · 2026-12-17 · Specchietto della Collana: il click di Durik vuol dire «il bersaglio è sotto»
+
+- **Data:** 2026-12-17
+- **PR:** #940
+- **ADR:** —
+- **Nodo:** R-172
+- **Temi:** specchietti, Collana, Durik, percezione tellurica
+- **Origine:** scelta di Jfs del 17/12 sulla card del click di Durik, opzione consigliata, riferita dal coordinatore.
+- **Testo:** nello specchietto della Collana di Hella (r.99) il click di Durik è scritto «Durik ti avvisa con un click: il bersaglio è sotto». Chiude la quinta e ultima card nata dal lettore a freddo dopo la #664.
+- **Misura:** `validate_specchietti --richiedi-tutti` 5/5 artefatti, 0 errori.
+- **Questioni aperte:** nessuna su questo punto.

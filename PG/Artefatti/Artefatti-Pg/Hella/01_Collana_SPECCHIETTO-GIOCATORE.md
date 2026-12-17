@@ -96,7 +96,7 @@ Questo foglio dice, potere per potere, cosa fanno la Collana e Durik, e cosa NON
 ## Durik: Percezione tellurica
 
 - **Fa:** sente chi si muove a terra entro 18 m, anche al buio, anche invisibile.
-- **Non fa:** non sente chi vola. Il click vuol dire: sotto.
+- **Non fa:** non sente chi vola. Durik ti avvisa con un click: il bersaglio è sotto.
 - **Tipo di azione e usi:** Sempre attivo · costante, solo a terra.
 - **Dopo l'uso:** nulla da spendere.
 - **Chiedi al DM:** se una creatura che salta e torna a terra conta come «a terra».

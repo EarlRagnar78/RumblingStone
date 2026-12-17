@@ -9,7 +9,7 @@ Tre parole del blocco: un **punto** è un nodo `R-nnn` del [piano di ripresa](..
 Nel diagramma, il verde è un'ondata chiusa, l'ambra un'ondata iniziata e il grigio un'ondata ancora aperta; la colonna «Stato» della tabella dice lo stesso a parole.
 
 <!-- piano:inizio -->
-Registro del lavoro rimasto: 224 punti, 26.8% chiusi ([piano](../../plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --aggiorna-readme`).
+Registro del lavoro rimasto: 224 punti, 27.2% chiusi ([piano](../../plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --aggiorna-readme`).
 
 ```mermaid
 graph LR
@@ -21,7 +21,7 @@ graph LR
   F["F · Casi in sospeso e disciplina<br/>4/27"]:::incorso
   G["G · Questo piano e la sua misura<br/>2/7"]:::incorso
   H["H · Documentazione e README a ogni rilascio di piattaforma<br/>1/9"]:::incorso
-  I["I · Gli automatismi del grafo e i messaggi di rientro<br/>10/66"]:::incorso
+  I["I · Gli automatismi del grafo e i messaggi di rientro<br/>11/66"]:::incorso
   classDef fatto fill:#2e7d32,color:#fff
   classDef incorso fill:#f9a825
   classDef aperto fill:#eceff1,color:#000
@@ -37,7 +37,7 @@ graph LR
 | F · Casi in sospeso e disciplina | 4/27 | iniziata |
 | G · Questo piano e la sua misura | 2/7 | iniziata |
 | H · Documentazione e README a ogni rilascio di piattaforma | 1/9 | iniziata |
-| I · Gli automatismi del grafo e i messaggi di rientro | 10/66 | iniziata |
+| I · Gli automatismi del grafo e i messaggi di rientro | 11/66 | iniziata |
 <!-- piano:fine -->
 
 ## Come si rigenera

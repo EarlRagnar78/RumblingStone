@@ -861,6 +861,17 @@ jobs:
           python scripts/misura_distanza_pagine.py --volume --tutti --check | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
+      # R-287, ADR-0184, canale TESTING: la linguetta del margine esterno sta dentro
+      # l'area stampabile (5 mm), non copre il testo, non ha niente sotto e il suo
+      # testo ha contrasto 4,5. Il confronto con main (`--base`) si fa a mano.
+      - name: Il fregio del margine, misurato (R-287, testing, non bloccante)
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          M="07_il Portale Della Forgia Eterna/homebrew/sessione-notte-e-alba/ARC07-NOTTE-E-ALBA-GIOCATORI"
+          python scripts/export_booklet_typst.py "$M.manifest.json"
+          python scripts/misura_fregio.py "$M-STAMPA.pdf" --check | tee -a "$GITHUB_STEP_SUMMARY"
+
       # R-161: varianti_stampa compila il booklet tre volte e le misura. Lo
       # girano qui, dove typst e pymupdf ci sono, con un booklet vero.
       - name: Varianti di stampa compilate e misurate (testing, non bloccante)

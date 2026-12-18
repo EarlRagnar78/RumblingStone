@@ -202,6 +202,44 @@ def area_di_stampa(area, pagina: int, formato: str):
                         area.x1 - destro * pt + TOLLERANZA_PT, area.y1 - BORDO_CM * pt)
 
 
+def _fregio(pagina):
+    """Il rettangolo della linguetta del margine esterno (scripts/misura_fregio.py), o None."""
+    from misura_fregio import _linguette
+    lg = _linguette(pagina, "nostro")
+    return lg[0]["rect"] if lg else None
+
+
+def _zona_senza_fregio(pagina):
+    """Il rettangolo della linguetta (allargato di un punto), o None.
+
+    Il testo della linguetta (il nome della sezione, il numero del capitolo)
+    non è testo della pagina e non conta né come fuori margine né come parola
+    ripetuta. Si toglie solo quello: il resto della striscia del margine
+    resta misurato, così il testo che sconfina oltre la linguetta si vede."""
+    import pymupdf
+    if not hasattr(pagina, "get_drawings"):
+        return None     # una pagina finta (i test) non ha disegni, quindi nemmeno linguetta
+    rc = _fregio(pagina)
+    if rc is None:
+        return None
+    return pymupdf.Rect(rc.x0 - 1, rc.y0 - 1, rc.x1 + 1, rc.y1 + 1)
+
+
+def _testo_fuori_fregio(pagina) -> str:
+    """Il testo della pagina senza le righe che stanno dentro la linguetta."""
+    z = _zona_senza_fregio(pagina)
+    if z is None:
+        return pagina.get_text()
+    import pymupdf
+    out = []
+    for blocco in pagina.get_text("dict")["blocks"]:
+        for riga in blocco.get("lines", []):
+            if z.contains(pymupdf.Rect(riga["bbox"])):
+                continue
+            out.append("".join(s["text"] for s in riga["spans"]))
+    return "\n".join(out) + "\n"
+
+
 def misura_pdf(pdf: Path, schede: list[dict], formato: str = "a4") -> dict:
     import pymupdf
     doc = pymupdf.open(pdf)
@@ -218,11 +256,14 @@ def misura_pdf(pdf: Path, schede: list[dict], formato: str = "a4") -> dict:
                 font_mancanti.add(f[3])
         area = pagina.rect
         dentro = area_di_stampa(area, n, formato)
+        zona = _zona_senza_fregio(pagina)
         for blocco in pagina.get_text("rawdict")["blocks"]:
             for riga in blocco.get("lines", []):
                 piccola = None
                 for span in riga["spans"]:
                     glifi = [c for c in span["chars"] if c["c"].strip()]
+                    if zona is not None:
+                        glifi = [c for c in glifi if not zona.contains(pymupdf.Rect(c["bbox"]))]
                     if not glifi:
                         continue
                     testo = "".join(c["c"] for c in span["chars"]).strip()
@@ -358,7 +399,7 @@ def parole_ripetute(doc, passo: int = PASSO_RIPETUTO) -> tuple[int, int, list[tu
     # Le righe in testa e in coda che tornano uguali su un'altra pagina sono
     # testatine e piè di pagina: fuori prima di contare, anche nei capitoli
     # corti, dove il conto delle pagine non le riconosce.
-    pagine = [pagina.get_text().replace("\xad", "").split("\n") for pagina in doc]
+    pagine = [_testo_fuori_fregio(pagina).replace("\xad", "").split("\n") for pagina in doc]
     bordo: dict[str, int] = {}
     for righe in pagine:
         for r in {x.strip() for x in righe[:RIGHE_DI_BORDO] + righe[-RIGHE_DI_BORDO:]}:

@@ -1,0 +1,19 @@
+{
+  "file": "new-serata.pdf",
+  "tipo": "nostro",
+  "pagine": 152,
+  "pagine_destre_con_fregio": 75,
+  "pagine_sinistre_con_fregio": 0,
+  "etichette_nel_fregio": 135,
+  "larghezza_pagina": 0.0319,
+  "altezza_pagina": 0.36,
+  "distanza_bordo_mm": 5.0,
+  "distanza_dal_testo_pt": 2.2,
+  "colori_distinti": 5,
+  "posizione_costante": true,
+  "pagine_con_qualcosa_sotto_il_fregio": 0,
+  "contrasto_etichetta": 6.6,
+  "pagine_base": 152,
+  "pagine_con_testo_orizzontale_diverso": 0,
+  "testo_orizzontale_uguale": true
+}

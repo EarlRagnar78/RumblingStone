@@ -1864,6 +1864,15 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] `md_to_typ` riconosce la citazione rientrata e la voce dopo il riquadro porta il numero del sorgente, con gli otto test · `python3 -m pytest -q scripts/tests/test_citazioni_rientrate.py`
     - [x] sul sorgente Typst dei 23 manifest i segni `>` stampati passano da 77 a 0, con le pagine dei PDF di ARC07 invariate
 
+- [ ] **R-287** I booklet portano nel margine esterno la linguetta della sezione e del capitolo, e il carattere è misurato contro gli AP
+  - Padre: B · Canale: testing · Resp: `impaginatore` con `autore-documenti` · Dip: — · Dal: 2026-12-18 · Fonte: Jfs 18/12 06:13-06:17 («il carattere scelto è leggibile […] misurandolo con gli AP Paizo e Wizards», «nelle pagine destre degli AP […] c'è un fregio con la sezione dell'avventura e sotto il capitolo») · Budget: 10 · Milestone: v1.5.0
+  - Chiusura: `fregio-margine` nel tema typst disegna nel margine esterno una linguetta con il titolo del volume e il numero del capitolo, solo sulle pagine destre (`fregio=entrambe` anche a sinistra, `fregio=nessuno` il libro di prima); il carattere EB Garamond resta, con il verdetto in `plans/esperimenti/fregio-margine-2026-12-18/MISURE.md` (ADR-0184); la linguetta del Paizo (angolo, un colore per sezione, solo a destra) e l'etichetta di Wizards (ruotata, su tutte le pagine) sono misurate sui PDF originali, che restano in /mnt.
+  - Misura: `python3 scripts/misura_fregio.py NUOVO.pdf --base MAIN.pdf --check` esce 0 sul volume ARC07 (303 = 303 pagine) e sulla serata (152 = 152): testo orizzontale identico a main, linguetta a 5 mm dal bordo, contrasto 6,6, nessun contenuto sotto; `python3 scripts/misura_stampa.py` dà gli stessi numeri di main; l'altezza della x è 4,2 pt contro 3,12 (Paizo) e 3,96 (Wizards).
+  - Criteri:
+    - [x] la linguetta sta nel margine esterno, fuori dall'area stampabile non esce, e il corpo di ogni pagina è identico a main · `python3 -m pytest -q scripts/tests/test_misura_fregio.py -k "linguetta or corpo_uguale or check_esce"`
+    - [x] il carattere è misurato contro i due AP con il metodo e i limiti dichiarati · `python3 -m pytest -q scripts/tests/test_misura_fregio.py -k carattere`
+    - [ ] Jfs sceglie il lato (solo destre, come Paizo, o entrambe, come Wizards) e il nome da mettere nella linguetta · `non verificabile: la scelta sta su card`
+
 - [x] **R-212** Regole complete: la classe base Ninja (Complete Adventurer) entra in `classi_manuali.toml`
   - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-176 · Dal: 2026-12-09 · Fonte: ADR-0126; richiesta di Jfs del 9/12; srd.dndtools.org/srd/classes/baseCad/ninja.html (pagina fuori sitemap, una sola fonte) · Milestone: v1.2.0 · Visto: #741 · 9a23a996 · 2026-12-16 · claude
   - Chiusura: `estrai_classi.py scarica` prende anche le pagine che l'indice collega e la sitemap non elenca (`FUORI_SITEMAP`), `classi_manuali.toml` ha la classe Ninja (d6, BAB 3/4, Riflessi, 6 punti abilità, 20 livelli) e il resto del file è identico; la classe ha una sola fonte e resta dichiarata tale.

@@ -165,8 +165,92 @@
   // «riquadro»: il box sul fondo colorato; «colore»: corsivo colorato nel testo,
   // senza riquadro, come fanno WotC e Paizo
   leggi: sys.inputs.at("leggi", default: "riquadro"),
+  // il fregio del margine esterno (vedi `fregio-margine`): «destra» solo sulle
+  // pagine destre, come Paizo; «entrambe» anche a sinistra, come Wizards;
+  // «nessuno» è il libro di prima
+  fregio: sys.inputs.at("fregio", default: "destra"),
 )
 #let inchiostroLeggi = rgb("#5b3417")
+
+// Il fregio del margine esterno: la linguetta che dice dove sei prima che si
+// legga una riga. La misura sugli AP (2026-12-18, plans/esperimenti/fregio-margine-2026-12-18/):
+// Paizo (*Burnt Offerings*) ha sulle sole pagine destre una linguetta piena nell'angolo in
+// alto del margine esterno, 31 x 45 pt su 603 x 783, di un colore per sezione
+// del libro (marrone avventura, azzurro Sandpoint, rosso Thassilon), e il nome
+// della sezione nella testatina; Wizards (*Red Hand of Doom*) ha su tutte le
+// pagine, a destra e a sinistra, un'etichetta ruotata «PART I / THE WITCHWOOD»
+// nel margine esterno a un quinto dell'altezza. Questa unisce le due: la
+// linguetta parte dall'angolo in alto, porta il nome della sezione ruotato e
+// sotto il numero del capitolo in cifre arabe (1, 2, 3…) in un medaglione; il colore cambia a ogni
+// capitolo.
+//
+// Sta TUTTA nel margine esterno e dentro l'area che una stampante di casa
+// riesce a stampare (5 mm dal bordo), quindi non cambia lo spazio del testo.
+#let _fregio-colori = (rosso, seppia, rgb("#3b5a3a"), rgb("#2d4a62"), rgb("#55375c"))
+#let _fregio-romano = regex("^([IVXL]+)\s*[·.\-–—]\s*")
+#let fregio-margine(titolo: "", capitolo: "") = context {
+  let pag = here().page()
+  if pag == 1 or VARIANTE.fregio == "nessuno" { return }
+  // con rilegatura a sinistra le pagine dispari sono le destre
+  let destra = calc.odd(pag)
+  if not destra and VARIANTE.fregio != "entrambe" { return }
+  let qui = query(selector(heading.where(level: 1, outlined: true)).before(here()))
+  let n = qui.len()
+  let romano = ""
+  if n > 0 {
+    let m = to-string(qui.last().body).match(_fregio-romano)
+    if m != none { romano = m.captures.at(0) }
+  }
+  // il colore segue il NUMERO del capitolo (I, II, ...), non la posizione fra
+  // i titoli: un titolo di livello 1 senza numero non sposta la tavolozza
+  let valori = (I: 1, V: 5, X: 10, L: 50)
+  let numero = 0
+  let prec = 0
+  for c in romano.rev().clusters() {
+    let v = valori.at(c, default: 0)
+    if v < prec { numero -= v } else { numero += v; prec = v }
+  }
+  let colore = if numero == 0 { seppia } else { _fregio-colori.at(calc.rem(numero - 1, _fregio-colori.len())) }
+  let W = 19pt            // larghezza della linguetta
+  let sbalzo = 0.5cm      // dal bordo: dentro l'area stampabile
+  let H = page.height * 0.36
+  let etichetta = upper(if titolo != "" { titolo } else { capitolo })
+  let giro = if destra { 90deg } else { -90deg }
+  let dx = if destra { -sbalzo } else { sbalzo }
+  // decorazione: un artefatto, fuori dall'albero dei tag (PDF/UA-1)
+  pdf.artifact(place(top + (if destra { right } else { left }), dx: dx, dy: 0pt)[
+    #block(width: W, height: H, fill: colore, radius: (bottom-left: 2pt, bottom-right: 2pt), clip: true)[
+      #set text(font: TITOLI, fill: avorio, weight: 600, hyphenate: false)
+      // 7 pt come minimo (misura_stampa: nessun testo sotto 7 pt): se il nome
+      // della sezione non ci sta si accorcia, non si rimpicciolisce
+      #let provo(t) = text(size: 7pt, tracking: 0.9pt)[#t]
+      #let disponibile = H - 10pt - if numero > 0 { 24pt } else { 0pt }
+      #let testo = {
+        let t = etichetta
+        if measure(provo(t)).width > disponibile {
+          let parole = t.split(" ")
+          while parole.len() > 1 and measure(provo(parole.join(" ") + "…")).width > disponibile {
+            parole = parole.slice(0, parole.len() - 1)
+          }
+          t = parole.join(" ") + "…"
+        }
+        t
+      }
+      #align(center + top)[
+        #v(7pt)
+        #rotate(giro, reflow: true)[#box(width: disponibile)[#align(if destra { left } else { right })[#provo(testo)]]]
+      ]
+    ]
+    #if numero > 0 {
+      place(top + center, dy: H - 20pt)[
+        #box(fill: avorio, stroke: 1pt + colore, radius: 8pt, inset: (x: 3pt, y: 2pt))[
+          #text(font: TITOLI, size: 7pt, weight: 700, fill: colore, tracking: 0pt)[#numero]
+        ]
+      ]
+    }
+  ])
+}
+
 
 // Read-aloud: il testo che si legge ad alta voce al tavolo.
 // Il segnaposto <leggi> dice in che pagine stanno i box (scripts/varianti_stampa.py).
@@ -923,6 +1007,9 @@
       set text(size: 9pt, fill: seppia)
       align(center)[#text(size: 7pt)[⬦]~#counter(page).display()~#text(size: 7pt)[⬦]]
     },
+    // Il fregio del margine esterno: vedi `fregio-margine`. Sta nel margine,
+    // fuori dall'area del testo: non toglie una riga.
+    foreground: fregio-margine(titolo: titolo, capitolo: capitolo),
   )
   set text(font: SERIF, size: if a5 { 9.6pt } else { 10.2pt },
            fill: inchiostro, lang: "it")

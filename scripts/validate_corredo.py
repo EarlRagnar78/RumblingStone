@@ -265,6 +265,13 @@ def sovrapposizioni(righe: "list[tuple[tuple[float, float, float, float], str]]"
     return fuori
 
 
+def _linguetta(pagina):
+    """Il rettangolo della linguetta del margine esterno (scripts/misura_fregio.py), o None."""
+    from misura_fregio import _linguette
+    lg = _linguette(pagina, "nostro")
+    return lg[0]["rect"] if lg else None
+
+
 def fuori_margine(righe, larghezza: float, altezza: float) -> "list[str]":
     """Le righe di testo a meno di `MARGINE_PT` dal bordo del foglio."""
     return [t for (x0, y0, x1, y1), t in righe
@@ -381,8 +388,14 @@ def misura_pdf(pdf: Path, manifest: "Path | None" = None) -> "tuple[list[str], s
     with pymupdf.open(pdf) as doc:
         for n, pagina in enumerate(doc, 1):
             righe = []
+            # La linguetta del margine esterno (R-287, ADR-0184) sta a 5 mm dal
+            # bordo di proposito e il suo testo non è testo uscito dalla colonna:
+            # non entra nei controlli di sovrapposizione e di margine.
+            linguetta = _linguetta(pagina)
             for blocco in pagina.get_text("dict")["blocks"]:
                 for riga in blocco.get("lines", []):
+                    if linguetta is not None and pymupdf.Rect(riga["bbox"]).intersects(linguetta):
+                        continue
                     t = "".join(s["text"] for s in riga["spans"]).strip()
                     # Il versale d'apertura è una lettera sola a più di 20 pt,
                     # e il riquadro del suo glifo scende sulle righe accanto per

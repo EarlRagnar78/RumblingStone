@@ -1480,7 +1480,7 @@ def titoli_annidati(src: str) -> str:
 
 
 def compila(motore: str, typ: Path, pdf: Path,
-            esito_completo: list | None = None) -> tuple[subprocess.CompletedProcess, bool]:
+            esito_completo: list | None = None, ingressi: dict[str, str] | None = None) -> tuple[subprocess.CompletedProcess, bool]:
     """Un `typst compile` (ADR-0116), col ripiego sui tag PDF dichiarato dal chiamante.
 
     Typst 0.15.1 ha un bug interno nella costruzione dell'albero dei tag PDF
@@ -1494,7 +1494,7 @@ def compila(motore: str, typ: Path, pdf: Path,
     # come misura_stampa e varianti_stampa: emoji e simboli non cadono più su
     # un font della macchina che compila (ADR-0130).
     e = typst_motore.compila(typ, pdf, root=ROOT, font=FONTS, pacchetti=PACCHETTI,
-                             solo_font_del_repo=True, pdfua=True, pdfa=PDFA)
+                             solo_font_del_repo=True, pdfua=True, pdfa=PDFA, ingressi=ingressi)
     if esito_completo is not None:
         esito_completo.append(e)
     return subprocess.CompletedProcess([motore, "compile", str(typ)], 0 if e.ok else 1, "", e.errore), e.senza_tag
@@ -1552,6 +1552,10 @@ def main() -> int:
                     help="«a5» compone il libretto a una colonna (9.6 pt): si impone poi "
                          "due pagine per foglio A4 con «dm volume --imposto», e il corpo "
                          "resta leggibile invece di scendere al 71%%")
+    ap.add_argument("--fregio", choices=("destra", "entrambe", "nessuno"), default=None,
+                    help="la linguetta del margine esterno (ADR-0184): «destra» solo sulle "
+                         "pagine destre (default del tema, come Paizo), «entrambe» anche a "
+                         "sinistra (come Wizards), «nessuno» il libro di prima")
     ap.add_argument("--per-scheda", action="store_true",
                     help="in più, un PDF per ogni scheda in schede/ (da mandare a un giocatore solo)")
     args = ap.parse_args()
@@ -1573,6 +1577,7 @@ def main() -> int:
     # La regola di degradazione pulita sta in `binari.py` (ADR-0027): se manca,
     # dice come installarlo ed esce con 2 — prima di aprire qualunque file.
     binario = typst_motore.esigi()
+    ingressi = {"fregio": args.fregio} if args.fregio else None
 
     typ = base / f"{mp.stem.replace('.manifest', '')}.typ"
     pdf = base / f"{mp.stem.replace('.manifest', '')}-STAMPA.pdf"
@@ -1589,7 +1594,7 @@ def main() -> int:
     typ.write_text(src, encoding="utf-8")
 
     completo: list = []
-    esito, degradato = compila(binario, typ, pdf, completo)
+    esito, degradato = compila(binario, typ, pdf, completo, ingressi)
 
     if not args.keep_typ:
         typ.unlink(missing_ok=True)

@@ -262,6 +262,18 @@ I primi da cercare quando «il PDF viene male».
    stessa riga si stampa in un volume e non in un altro; ogni volume ha il suo
    tetto, col perché, in `scripts/apparato-residui.json`, e il bersaglio è zero.
 
+### Il fregio del margine e il carattere (ADR-0184)
+
+Il tema disegna una linguetta nel margine esterno delle pagine destre (colore
+per capitolo, nome del volume ruotato, numero di capitolo in pillola), come i
+Paizo. Si regola con l'input `fregio=destra|entrambe|nessuno` (default
+`destra`, scelta di Jfs del 18/12). Si misura con
+`python3 scripts/misura_fregio.py PDF --base MAIN.pdf --check` (5 mm dal
+bordo, contrasto 4,5, niente sotto, corpo uguale a main) e il carattere con
+`python3 scripts/misura_carattere.py PDF --pagine A-B` contro gli AP. Il
+fregio è un artefatto del PDF (`pdf.artifact`) e `misura_stampa` e
+`validate_corredo` ne escludono il testo.
+
 ### Il controllo a vista, prima di consegnare
 
 Un PDF che compila non è un PDF giusto: il difetto 4 compilava. Prima di

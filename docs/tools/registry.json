@@ -2,7 +2,7 @@
   "generated_by": "scripts/tools_manifest.py",
   "source": "scripts/tools.manifest.json",
   "manifest_version": "1.0.0",
-  "tool_count": 183,
+  "tool_count": 185,
   "tools": [
     {
       "id": "suggest_encounter",
@@ -4965,6 +4965,83 @@
       ]
     },
     {
+      "id": "misura_carattere",
+      "path": "scripts/misura_carattere.py",
+      "category": "D-materials",
+      "language": "python",
+      "invocation": "python3 scripts/misura_carattere.py PDF --pagine 21-38 --json",
+      "summary": "Misura il carattere del corpo di un PDF per metterlo accanto a un AP (R-287, ADR-0184): corpo, altezza della x sui pixel e a 40 cm, interlinea, caratteri per riga, inchiostro per carattere, contrasto WCAG e densità. Indicatore, non cancello: non misura la bellezza.",
+      "use_case": "«Il carattere dei booklet è leggibile quanto quello di Burnt Offerings e di Red Hand of Doom?»",
+      "stability": "beta",
+      "stdlib_only": false,
+      "external_deps": [
+        "pymupdf"
+      ],
+      "external_bins": [],
+      "args": [
+        {
+          "name": "pdf",
+          "type": "path",
+          "required": true,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "il PDF da misurare"
+        },
+        {
+          "name": "--pagine",
+          "type": "str",
+          "required": true,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "pagine di testo corrente, es. 21-26,33-38"
+        },
+        {
+          "name": "--json",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "stampa JSON"
+        }
+      ],
+      "inputs": [
+        {
+          "path": "build/**/*.pdf",
+          "kind": "pdf",
+          "required": true,
+          "schema": null
+        }
+      ],
+      "outputs": [],
+      "exit_codes": {
+        "0": "la misura è stampata",
+        "2": "manca una libreria"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "legge il testo delle pagine, nessun modello"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "tests": [
+        "scripts/tests/test_misura_fregio.py"
+      ],
+      "docs": [
+        "plans/adr/ADR-0184-il-booklet-ha-un-fregio-nel-margine-esterno.md",
+        "plans/esperimenti/fregio-margine-2026-12-18/MISURE.md"
+      ]
+    },
+    {
       "id": "misura_distanza_pagine",
       "path": "scripts/misura_distanza_pagine.py",
       "category": "D-materials",
@@ -5202,6 +5279,110 @@
       "docs": [
         "plans/RICERCA-GUARDRAIL-E-TECNICHE-2026-11.md",
         "plans/adr/ADR-0108-i-cancelli-deterministici-stanno-in-ogni-skill.md"
+      ]
+    },
+    {
+      "id": "misura_fregio",
+      "path": "scripts/misura_fregio.py",
+      "category": "D-materials",
+      "language": "python",
+      "invocation": "python3 scripts/misura_fregio.py NUOVO.pdf --base MAIN.pdf --check",
+      "summary": "Misura la linguetta del margine esterno di un booklet stampato (R-287, ADR-0184): su quante pagine c'è e da che lato, la quota della pagina, la distanza dal bordo (sotto 5 mm la stampante di casa la taglia) e dal testo, i colori, il contrasto WCAG dell'etichetta, che non ci sia nulla sotto, e col --base che il testo orizzontale di ogni pagina e il numero di pagine siano identici al PDF di main. Legge anche la linguetta di Paizo (--tipo paizo) e l'etichetta ruotata di Wizards (--tipo wizards) dai PDF originali, che restano in /mnt/project-files.",
+      "use_case": "«Il fregio nuovo toglie spazio al testo? Sta dentro l'area stampabile? Come si confronta con quello degli AP?»",
+      "stability": "beta",
+      "stdlib_only": false,
+      "external_deps": [
+        "pymupdf"
+      ],
+      "external_bins": [],
+      "args": [
+        {
+          "name": "pdf",
+          "type": "path",
+          "required": true,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "il PDF da misurare"
+        },
+        {
+          "name": "--tipo",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "nostro (default), paizo o wizards"
+        },
+        {
+          "name": "--base",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "il PDF di main da confrontare"
+        },
+        {
+          "name": "--pagine",
+          "type": "str",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "intervallo, es. 21-117"
+        },
+        {
+          "name": "--json",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "stampa JSON"
+        },
+        {
+          "name": "--check",
+          "type": "bool",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "esce 1 se una soglia è violata"
+        }
+      ],
+      "inputs": [
+        {
+          "path": "build/**/*.pdf",
+          "kind": "pdf",
+          "required": true,
+          "schema": null
+        }
+      ],
+      "outputs": [],
+      "exit_codes": {
+        "0": "misura stampata",
+        "1": "con --check: fuori dall'area stampabile, sopra il testo, contrasto sotto 4,5 o corpo cambiato rispetto al --base"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "legge il testo delle pagine, nessun modello"
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "tests": [
+        "scripts/tests/test_misura_fregio.py"
+      ],
+      "docs": [
+        "plans/adr/ADR-0184-il-booklet-ha-un-fregio-nel-margine-esterno.md",
+        "plans/esperimenti/fregio-margine-2026-12-18/MISURE.md"
       ]
     },
     {

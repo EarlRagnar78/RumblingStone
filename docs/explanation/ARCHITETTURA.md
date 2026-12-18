@@ -832,6 +832,7 @@ flowchart LR
     ALL --> TYP
     VOL --> VB{"validate_booklets --stampa"}
     VOL --> MS{"misura_stampa<br/>tetti per booklet"}
+    VOL --> FR{"misura_fregio, misura_carattere<br/>linguetta nel margine, carattere contro gli AP<br/>testing, ADR-0184"}
     VOL --> MD["misura_distanza_pagine<br/>scena → numeri, indicatore"]
     VOL --> SV{"misura_distanza_pagine --volume<br/>S1-S5 contro Burnt Offerings e RHoD<br/>testing, ADR-0122"}
     RIF["riferimenti annotati<br/>chiavi delle mappe di carta"] -.-> SV
@@ -855,6 +856,7 @@ booklet; Terros resta fuori perché la misura peggiorava.
 | `misura_statblocchi_booklet --check` | le schede che non escono nel riquadro, per booklet | bloccante, tetto che scende |
 | `misura_stampa --tutti --check` | corpo sotto 7 pt, testo oltre la gabbia, immagini sotto 300 dpi, riquadri spezzati, font | job `stampa-misurata`, tetti in `docs/audit/stampa-booklet.json` |
 | `misura_standard_tavolo` | per capitolo e persona: numeri, aspetto, ritratto, chi è, cosa vuole, tattica, mappa; note di lavoro in stampa | cricchetto nei test sulle note di lavoro |
+| `misura_fregio --base main --check` | la linguetta del margine esterno (ADR-0184): 5 mm dal bordo, contrasto ≥ 4,5, nulla sotto, testo del corpo uguale a main; `misura_carattere` misura corpo, x-height e contrasto contro gli AP | passo non bloccante nel job `stampa-misurata` |
 | `misura_distanza_pagine` | sul PDF, le pagine fra dove una persona agisce e la pagina con CA e pf | indicatore, a mano |
 | `misura_distanza_pagine --volume` | lo standard del volume (ADR-0122): introduzione di capitolo (S1), chiavi d'area testo ↔ mappa (S2), mappa entro una pagina (S3), appendice regione e PNG (S4), ritratto dei PNG principali (S5), con le soglie prese da *Burnt Offerings* e *Red Hand of Doom* in `docs/audit/volume-booklet.json` | job `stampa-misurata`, passo non bloccante (testing) |
 
@@ -863,6 +865,7 @@ Riferimenti: [ADR-0105](../../plans/adr/ADR-0105-ogni-creatura-esce-nello-stesso
 [ADR-0107](../../plans/adr/ADR-0107-chi-si-incontra-sta-nel-capitolo.md) (chi si incontra sta nel capitolo),
 [ADR-0108](../../plans/adr/ADR-0108-i-cancelli-deterministici-stanno-in-ogni-skill.md) (cricchetti e distanza in pagine),
 [ADR-0122](../../plans/adr/ADR-0122-il-volume-segue-lo-schema-degli-adventure-path.md) (lo standard del volume),
+[ADR-0184](../../plans/adr/ADR-0184-il-booklet-ha-un-fregio-nel-margine-esterno.md) (il fregio del margine e il carattere misurato),
 [GUIDA-BOOKLET-E-PDF](../how-to/GUIDA-BOOKLET-E-PDF.md).
 
 ## 13. La catena delle skill

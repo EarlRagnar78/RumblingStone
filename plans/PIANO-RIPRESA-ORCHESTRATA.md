@@ -1898,6 +1898,14 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Criteri:
     - [x] una tabella a tre colonne messa a metà colonna comincia sempre alla stessa x, cioè non si spezza fra le colonne · `python3 -m pytest -q scripts/tests/test_tabella_colonna.py`
     - [ ] Jfs rivede le due pagine (volume dell'arco, «Chi sgancia» e le contingenze) · `non verificabile: la rilettura sta a Jfs`
+
+- [ ] **R-291** Le tabelle da una a tre colonne restano in colonna, come negli AP: scavalcano solo se in colonna sono più alte di 12 cm
+  - Padre: B · Canale: testing · Resp: `impaginatore` con `autore-documenti` · Dip: R-289 · Dal: 2026-12-18 · Fonte: Jfs 18/12 card «Come gli AP, con guardia 12 cm» · Budget: 4 · Milestone: v1.5.0
+  - Chiusura: nel tema typst la funzione `tabella` non scavalca più da tre colonne in su né per rapporto 1,8 (tolte `TABELLA-COLONNE-LARGHE` e `TABELLA-SOGLIA`); da una a tre colonne scavalca solo se in colonna è più alta di 12 cm e a tutta pagina ci sta come float (non oltre 20 cm). Da quattro colonne in su resta come prima. Il marcatore `<!-- tabella: larga -->` o `colonna` vince sempre (ADR-0185 superata in parte).
+  - Misura: sul volume dell'arco 07 le tabelle misurate in due colonne sono 241 (di 271): prima 214 a tutta pagina e 27 in colonna, dopo 128 e 113; 86 passano da tutta pagina a colonna, nessuna il contrario; restano 10 tabelle in colonna più alte di una colonna (oltre 25,6 cm), che si spezzano come prima; `python3 scripts/misura_stampa.py --tutti --check` esce 0 sui 22 booklet, e `python3 scripts/validate_booklets.py --stampa` esce 0 (22 manifest compilati davvero).
+  - Criteri:
+    - [x] una tabella da tre colonne bassa resta in colonna, una da due o tre colonne in colonna più alta di 12 cm scavalca, e il tema di main fallisce questi test · `python3 -m pytest -q scripts/tests/test_booklets.py scripts/tests/test_tabella_colonna.py`
+    - [ ] Jfs rivede le pagine · `non verificabile: la rilettura sta a Jfs`
 - [x] **R-212** Regole complete: la classe base Ninja (Complete Adventurer) entra in `classi_manuali.toml`
   - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-176 · Dal: 2026-12-09 · Fonte: ADR-0126; richiesta di Jfs del 9/12; srd.dndtools.org/srd/classes/baseCad/ninja.html (pagina fuori sitemap, una sola fonte) · Milestone: v1.2.0 · Visto: #741 · 9a23a996 · 2026-12-16 · claude
   - Chiusura: `estrai_classi.py scarica` prende anche le pagine che l'indice collega e la sitemap non elenca (`FUORI_SITEMAP`), `classi_manuali.toml` ha la classe Ninja (d6, BAB 3/4, Riflessi, 6 punti abilità, 20 livelli) e il resto del file è identico; la classe ha una sola fonte e resta dichiarata tale.

@@ -373,21 +373,33 @@ class TestTabelleLargheCompilate(unittest.TestCase):
                 pacchetti=REPO / "scripts" / "typst" / "packages")
             return 1 if float(salto) < 0.5 else 0
 
-    def _tab(self, testo: str, colonne: int = 3, **kw) -> str:
+    def _tab(self, testo: str, colonne: int = 3, righe: int = 1, **kw) -> str:
         extra = "".join(f"{k}: {v}, " for k, v in kw.items())
         intestazione = ", ".join(f"[*{c}*]" for c in "ABC"[:colonne])
-        celle = ", ".join(f"[{testo}]" for _ in range(3 * colonne))
+        celle = ", ".join(f"[{testo}]" for _ in range(3 * colonne * righe))
         return f"#tabella({colonne}, {extra}{intestazione}, {celle})\n"
 
-    def test_quella_che_va_a_capo_scavalca(self):
-        self.assertEqual(self._float(self._tab(self.CELLA)), 1)
+    def test_quella_alta_in_colonna_scavalca(self):
+        # scelta di Jfs, 2026-12-18 («Come gli AP, con guardia 12 cm»): in colonna
+        # è più alta di 12 cm (22 cm), e a tutta pagina ci sta come float (10 cm)
+        self.assertEqual(self._float(self._tab(self.CELLA, righe=2)), 1)
 
     def test_quella_corta_a_due_colonne_resta_in_colonna(self):
         self.assertEqual(self._float(self._tab("x", colonne=2)), 0)
 
-    def test_da_tre_colonne_scavalca_anche_se_corta(self):
-        # scelta di Jfs, 2026-12-18 (ADR-0185): le tabelle larghe stanno a tutta pagina
-        self.assertEqual(self._float(self._tab("x")), 1)
+    def test_tre_colonne_corte_restano_in_colonna(self):
+        # scelta di Jfs, 2026-12-18: da tre colonne non scavalca più se è bassa
+        self.assertEqual(self._float(self._tab("x")), 0)
+
+    def test_tre_colonne_che_vanno_a_capo_ma_basse_restano_in_colonna(self):
+        self.assertEqual(self._float(self._tab(self.CELLA)), 0)
+
+    def test_il_tema_non_ha_piu_le_regole_di_rapporto_e_di_tre_colonne(self):
+        # ADR-0185 superata in parte: tolte la soglia 1,8 e la regola da tre colonne
+        tema = (REPO / "scripts" / "typst" / "tema-rumblingstone.typ").read_text(encoding="utf-8")
+        self.assertNotIn("TABELLA-SOGLIA", tema)
+        self.assertNotIn("TABELLA-COLONNE-LARGHE", tema)
+        self.assertIn("stretta > TABELLA-INTERA-IN-COLONNA", tema)
 
     def test_su_una_pagina_a_una_colonna_non_scavalca(self):
         self.assertEqual(self._float(self._tab(self.CELLA), colonne=1), 0)

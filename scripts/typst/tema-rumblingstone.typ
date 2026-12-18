@@ -470,19 +470,22 @@
 // Chi decide:
 // - `larga: true` / `false`: l'autore, con `<!-- tabella: larga -->` o
 //   `<!-- tabella: colonna -->` sopra la tabella nel master;
-// - `auto`: la misura. Da quattro colonne in su scavalca sempre; sotto,
-//   scavalca se in colonna diventa più alta di `TABELLA-SOGLIA` volte quanto
-//   sarebbe a tutta pagina. Misurato sui tre volumi della #169: 125 tabelle in
-//   colonna, e 100 erano alte il doppio o quasi, cioè andavano a capo in ogni
-//   cella.
-// - una tabella da due o tre colonne più alta di `TABELLA-FLOAT-MAX` a tutta
-//   pagina resta in colonna, dove scorre: un float non si spezza. Da quattro
-//   colonne in su scavalca comunque, perché in colonna le celle si
-//   sovrappongono (l'Abbazia, pagina 26, provato il 2026-09-25); oltre le 30
-//   righe l'esportatore la manda su una pagina A4.
+// - `auto`: la misura. Da quattro colonne in su scavalca sempre, perché in
+//   colonna le celle si sovrappongono (l'Abbazia, pagina 26, provato il
+//   2026-09-25). Da una a tre colonne resta in colonna, come le tabelle dei
+//   volumi di Burnt Offerings e Red Hand of Doom, salvo la guardia dell'altezza
+//   sotto. Oltre le 30 righe l'esportatore la manda su una pagina A4.
+// - una tabella da una a tre colonne più alta di `TABELLA-INTERA-IN-COLONNA` in
+//   colonna scavalca, se a tutta pagina ci sta come float (non oltre
+//   `TABELLA-FLOAT-MAX`): in una colonna non ci sta senza spezzarsi. Oltre
+//   `TABELLA-FLOAT-MAX` a tutta pagina scorre in colonna, perché un float non si
+//   spezza.
 // `pagina`: la tabella sta già su un foglio a una colonna, e lì non scavalca
 // niente (l'indice delle 48 aree dell'Abbazia si stampava sopra se stesso).
-#let TABELLA-SOGLIA = 1.8
+// Origine della regola (ADR-0185 superata in parte, card di Jfs del 18/12 «Come
+// gli AP, con guardia 12 cm»): le tabelle larghe stanno in colonna come negli AP
+// (Burnt Offerings, Red Hand of Doom), e scavalcano solo se in colonna sono
+// alte più di 12 cm. Non scavalcano più da tre colonne in su, né per rapporto.
 #let TABELLA-FLOAT-MAX = 20cm
 // Una tabella in colonna più alta di questo non ci sta in una colonna A4 senza
 // spezzarsi fra le due colonne (una colonna è alta circa 24 cm, e un titolo e
@@ -492,9 +495,6 @@
 // si spezza (`breakable: false`) fu provato e scartato: dietro una catena di
 // titoli sticky esce dalla pagina (Giardino di Sale e Calce, p. 37).
 #let TABELLA-INTERA-IN-COLONNA = 12cm
-// Da tre colonne in su una tabella ha più testo che spazio in 8 cm: scavalca (la scelta
-// consigliata a Jfs il 2026-12-18, coppia 1 del voto cieco).
-#let TABELLA-COLONNE-LARGHE = 3
 #let TABELLA-COLONNA = 8.1cm
 #let TABELLA-PAGINA = 17.5cm
 // `sezione`: il titolo della sezione in cui la tabella è citata. Un float sale
@@ -558,8 +558,6 @@
       let stretta = measure(griglia, width: TABELLA-COLONNA).height
       if n >= 4 { if troppo-alta() { su-pagina } else { scavalca } }
       else if alta > TABELLA-FLOAT-MAX { corpo }
-      else if n >= TABELLA-COLONNE-LARGHE { scavalca }
-      else if stretta > TABELLA-SOGLIA * alta { scavalca }
       else if stretta > TABELLA-INTERA-IN-COLONNA { scavalca }
       else { corpo }
     }

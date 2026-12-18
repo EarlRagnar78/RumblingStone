@@ -1,6 +1,7 @@
 # ADR-0185 — Le tabelle larghe stanno a tutta pagina
 
-**Stato**: accettata (2026-12-18)
+**Stato**: accettata (2026-12-18), superata in parte da [ADR-0188](ADR-0188-le-tabelle-seguono-gli-ap-con-una-guardia-sull-altezza.md)
+**Superata in parte da ADR-0188**: da tre colonne a tutta pagina e soglia 1,8 tolte; restano la guardia dei 12 cm e il limite dei 20 cm.
 **Data**: 2026-12-18
 **Decisione-fonte**: Jfs, voto cieco del 2026-12-18 sul fascicolo del giudice dell'impaginazione (R-169), coppie 1 e 24, e card «a tutta pagina se sono larghe» dello stesso giorno: la tabella «Chi sgancia» e la tabella «Mossa / Risposta del modulo» stavano su due colonne invece che su una
 **Rapporti**: tocca `scripts/typst/tema-rumblingstone.typ` (`tabella`); nodo R-289 sotto l'ondata B; segue la regola della soglia 1,8 della #169.

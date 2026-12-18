@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-18 | PIANO-RIPRESA (R-291) | Le tabelle dei booklet seguono gli AP: da una a tre colonne restano in colonna,… | ✅ Scelta di Jfs su card («Come gli AP, con guardia 12 cm»); ADR-0188 supera in parte ADR-0185. Nel tema tolte `TABELLA-SOGLIA` e `TABELLA-COLONNE-LARGHE`. Volu… |
 | 2026-12-18 | PIANO-RIPRESA-ORCHESTRATA | R-169, giudice d'impaginazione a tre strati e nuovo default dei booklet (corpo… | 🟡 Giudice VLM bocciato a verità nota (13/20, 8/20); misure fisse contro Jfs 13/23; fascicolo 3: variante più leggibile 16 a 4. Default nuovo: pagine 1.355 → 1.… |
 | 2026-12-18 | PIANO-RIPRESA (R-289) | Le tabelle dei booklet da tre colonne in su stanno a tutta pagina (scelta di Jf… | ✅ Voto cieco di Jfs, coppie 1 e 24; ADR-0185 |
 | 2026-12-18 | PIANO-RIPRESA (R-287) | I booklet portano nel margine esterno la linguetta della sezione e del capitolo… | ✅ Nel tema typst `fregio-margine`: linguetta di 19 pt per il 36 % dell'altezza, a 5 mm dal bordo, con il titolo del volume ruotato e il numero del capitolo in… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-17 | PIANO-RIPRESA-ORCHESTRATA | R-030: `dm.py regole`, un ingresso unico per `verifica_scheda.py` e i due estra… | Azioni `verifica`, `estrai-classi`, `estrai-liste` che inoltrano a script e estrattori senza logica nuova; `-h` sugli estrattori stampa l'uso e non li lancia.… |
 | 2026-12-17 | PIANO-RIPRESA-ORCHESTRATA | R-030: `fatto-guide` della v1.2.0 confermato da Jfs | Jfs ha confermato la guida completa (scelta a+b, 17/12 15:18 UTC). Estrattori delle classi e delle liste rieseguiti con `--check` su pagine scaricate da dndtoo… |
 | 2026-12-16 | PIANO-RIPRESA-ORCHESTRATA | R-264: il BAB di Nala è +9 (Bardo 8 + Spia Maestra 4), attacco +14/+9; Dara BAB… | Scelta di Jfs («Ricalcolo dalle classi»): la Spia Maestra è lo Spymaster del Complete Adventurer p. 76 (BAB +3, Tempra +1, Riflessi +4, Volontà +1 al 4°; dnd.a… |
-| 2026-12-16 | PIANO-RIPRESA (R-172) | Specchietti degli artefatti: salto obliquo ai tre quarti e tre risposte di Jfs | ✅ 05, 05b, 05c e html tornano ai tre quarti (7 punti: 7,5 m su, 15 m avanti); Durik polvere e Seme III; pegno del Topazio «fedele di Moradin»; Trinità con Coro… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 473 voci, l'ultima MS-0473 del 2026-12-05 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 474 voci, l'ultima MS-0474 del 2026-12-18 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

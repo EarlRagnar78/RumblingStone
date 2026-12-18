@@ -75,6 +75,18 @@ class SottosistemiResiduiTob(unittest.TestCase):
         self.assertEqual((v["disciplina"], v["tipo"], v["livello"]), ("Desert Wind", "Boost", 2))
         self.assertEqual(set(v["fonti"]), FONTI_AMMESSE)
 
+    def test_i_nomi_che_iniziano_come_una_disciplina_restano_interi(self):
+        # Rilievo di Codex sulla #948: «Iron Guard's Glare», «Shadow Garrote» e «Shadow Noose»
+        # erano tagliati come se il primo termine fosse il titolo di una disciplina.
+        per_nome = {(v["disciplina"], v["nome"]): v for v in self.m}
+        for chiave in (("Devoted Spirit", "Iron Guard's Glare"), ("Shadow Hand", "Shadow Garrote"),
+                       ("Shadow Hand", "Shadow Noose")):
+            self.assertIn(chiave, per_nome)
+            self.assertEqual(set(per_nome[chiave]["fonti"]), FONTI_AMMESSE)
+        nomi = {v["nome"] for v in self.m}
+        for tagliato in ("Guard's Glare", "Garrote", "Noose"):
+            self.assertNotIn(tagliato, nomi)
+
     def test_fonti_dichiarate_nel_file(self):
         self.assertIn("dndtools", self.tob["fonti"])
         self.assertIn("pcgen", self.tob["fonti"])

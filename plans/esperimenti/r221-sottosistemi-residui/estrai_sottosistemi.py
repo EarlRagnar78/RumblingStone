@@ -55,7 +55,7 @@ def testo_dndtools(percorso: Path) -> str:
     return re.sub(r"\s+", " ", "".join(lettore.pezzi))
 
 
-def manovre_dndtools(percorso: Path) -> dict:
+def manovre_dndtools(percorso: Path, nomi_pcgen: "frozenset[str]" = frozenset()) -> dict:
     """Ritorna {(disciplina, nome): (tipo, livello)} dall'elenco per livello del sito."""
     s = testo_dndtools(percorso)
     s = s[s.index("MANEUVER AND STANCE LISTS"):]
@@ -69,7 +69,10 @@ def manovre_dndtools(percorso: Path) -> dict:
         for e in ENTRATA.finditer(blocco):
             nome = e.group(1).strip()
             prima, _, resto = nome.partition(" ")
-            if prima in DISCIPLINE and resto:
+            # Un nome che inizia come una disciplina («Iron Guard's Glare», «Shadow Garrote») è un nome,
+            # non un titolo: dentro un blocco già aperto, se PCGen conosce il nome intero lo si tiene intero.
+            e_nome_intero = disciplina is not None and chiave_nome(nome) in nomi_pcgen
+            if prima in DISCIPLINE and resto and not e_nome_intero:
                 disciplina, nome = DISCIPLINE[prima], resto
             nome = nome.replace("’", "'")
             if disciplina is None:
@@ -156,8 +159,8 @@ def main(argv: list) -> int:
     if len(argv) != 3:
         print("uso: estrai_sottosistemi.py <maneuvers.html> <tob_abilities.lst>", file=sys.stderr)
         return 2
-    dnd = manovre_dndtools(Path(argv[1]))
     pc = manovre_pcgen(Path(argv[2]))
+    dnd = manovre_dndtools(Path(argv[1]), frozenset(chiave_nome(n) for (_, n) in pc))
     manovre, discordanze = [], []
     dnd = {(d, chiave_nome(n)): (v, n) for (d, n), v in dnd.items()}
     pc = {(d, chiave_nome(n)): (v, n) for (d, n), v in pc.items()}

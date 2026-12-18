@@ -470,7 +470,7 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
 - [ ] **R-221** Regole complete: manovre e poteri per nome, truename, patto, ombra e incarnum
   - Padre: D · Resp: thread di rilascio con `regolista` · Dip: R-178 · Dal: 2026-12-10 · Fonte: ADR-0126, addendum del 2026-12-10 (residui dichiarati); richiesta di Jfs del 10/12 · Milestone: v1.3.0
   - Chiusura: per ciascun sottosistema entrano solo nomi e numeri, con due fonti per dato (ADR-0126 D-D) o una sola dichiarata; l'inventario `COPERTURA-DNDTOOLS-2026-12-09.md` dice da quale pagina. Contesto: R-176 ha chiuso psionici, Warlock e Swordsage; restano le manovre dei Tome of Battle oltre la Swordsage, i poteri per nome, il truenaming, il patto, la magia delle ombre e l'incarnum, tutti fuori SRD.
-  - Lotto 1 (2026-12-18): manovre dei Tome of Battle fatte (219 voci, 185 con due fonti, 34 con una; MS-0471); restano truenaming, patto, magia delle ombre, incarnum e i poteri psionici per nome.
+  - Lotto 1 (2026-12-18): manovre dei Tome of Battle fatte (204 voci, 200 con due fonti, 4 con una; MS-0471; conti corretti dal lotto 2); restano truenaming, patto, magia delle ombre, incarnum e i poteri psionici per nome.
   - Misura: `misura_plugin_regole.py --check` esce 0; violazioni e non verificabili sul Bestiario dichiarati prima e dopo.
   - Criteri:
     - [x] manovre dei Tome of Battle per nome (lotto 1) · `python3 -m pytest -q scripts/tests/test_sottosistemi_residui.py -k Tob`

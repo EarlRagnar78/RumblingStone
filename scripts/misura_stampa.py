@@ -359,13 +359,20 @@ def rimandi_sbagliati(doc) -> list[tuple]:
     testi = [_piano(p.get_text()) for p in doc]
     sbagliati = []
     for n, pagina in enumerate(doc, 1):
+        prima = ""   # il primo pezzo del blocco precedente
         for blocco in pagina.get_text("dict")["blocks"]:
             righe = [[s["text"] for s in r["spans"] if s["text"].strip()] for r in blocco.get("lines", [])]
+            righe = [r for r in righe if r]
             for parti in righe:
                 testo = _piano(" ".join(parti))
                 if m := re.search(r"scheda a pagina (\d+)", testo):
                     # Il nome apre la riga dell'incontro: è il primo pezzo del blocco.
+                    # Quando il nome è lungo e va a capo da solo, PyMuPDF 2.3 lo
+                    # mette in un blocco suo, e questo comincia da «GS N» o dal
+                    # rimando: allora il nome è il blocco di prima.
                     nome, dove = _piano(righe[0][0]), int(m.group(1))
+                    if re.fullmatch(r"(GS \S+|scheda a pagina \d+)", nome) and prima:
+                        nome = prima
                     # senza trattini né spazi: «mezzo-immondo» spezzato a fine riga
                     # nel titolo della scheda torna dal PDF come «mezzo- immondo»
                     stretto = lambda t: re.sub(r"[-\s]", "", t)  # noqa: E731
@@ -377,6 +384,8 @@ def rimandi_sbagliati(doc) -> list[tuple]:
                         sbagliati.append((n, "", f"continua a pagina {dove}"))
                 elif "continua nella colonna accanto" in testo and "(segue)" not in testi[n - 1]:
                     sbagliati.append((n, "", "continua nella colonna accanto"))
+            if righe:
+                prima = _piano(righe[0][0])
     return sbagliati
 
 

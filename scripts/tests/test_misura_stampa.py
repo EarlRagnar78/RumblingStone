@@ -109,6 +109,27 @@ class TestPdf(unittest.TestCase):
         doc.save(pdf2)
         self.assertEqual(ms.rimandi_sbagliati(pymupdf.open(pdf2)), [])
 
+    def test_nome_in_un_blocco_suo(self):
+        """Giardino di Sale e Calce, 2026-12-18: col corpo 10,8 il nome lungo
+        «Mastro Tariq, ingegnere delle acque» va a capo da solo, PyMuPDF 2.3 lo
+        mette in un blocco suo e il blocco del rimando comincia da «scheda a
+        pagina 43». Il nome si prende dal blocco di prima."""
+        doc = pymupdf.open()
+        for _ in range(2):
+            doc.new_page(width=595.28, height=841.89)
+        doc[0].insert_text((60, 100), "Mastro Tariq, ingegnere delle acque", fontsize=10)
+        doc[0].insert_text((60, 160), "scheda a pagina 2", fontsize=10)
+        doc[0].insert_text((60, 300), "Ragno delle Catene", fontsize=10)
+        doc[0].insert_text((60, 360), "GS 10", fontsize=10)
+        doc[0].insert_text((60, 372), "scheda a pagina 2", fontsize=10)
+        doc[1].insert_text((60, 100), "Mastro Tariq, ingegnere delle acque", fontsize=10)
+        doc[1].insert_text((60, 200), "Ragno delle Catene", fontsize=10)
+        pdf = self.cartella / "nome-a-capo.pdf"
+        doc.save(pdf)
+        blocchi = [b for b in pymupdf.open(pdf)[0].get_text("dict")["blocks"] if b.get("lines")]
+        self.assertGreaterEqual(len(blocchi), 3)   # il caso: nome e rimando in blocchi diversi
+        self.assertEqual(ms.rimandi_sbagliati(pymupdf.open(pdf)), [])
+
     def test_immagine_che_esce_dal_foglio(self):
         """Il ritratto di Vatore nella serata di ARC-07 (2026-11-19): messo sotto
         un float, scendeva 80 pt oltre il bordo del foglio e la stampa lo

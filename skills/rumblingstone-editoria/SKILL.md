@@ -122,7 +122,8 @@ Non si ridiscutono a ogni volume. Se una serve diversa, si cambia **il tema**.
 | **Immagine** | orizzontale (larghezza ≥ 1.25 × altezza) → piena larghezza; verticale → dentro la colonna | un'illustrazione ridotta a francobollo non è un'illustrazione |
 | **Mappa** | entra in colonna (≤ 48 celle) o va su una **pagina A4 a una colonna**, col suo titolo. Mai a capo, mai rimpicciolita dentro la colonna. Vale per la griglia e per la mappa disegnata verticale | una mappa che va a capo è una fila di simboli; in una colonna da 8 cm una pianta non si legge |
 | **Schema o comando largo** | non è una mappa: scende di corpo in colonna fino a 5,5 pt, oltre le 78 celle scavalca le due colonne | una pagina A4 per una riga di `bash` lascia mezza colonna vuota |
-| **Riquadro** | `#leggi` = si legge ad alta voce · `#nota` = regia del DM · `#riquadro` = regola opzionale | tre casi diversi che a occhio nudo devono restare diversi |
+| **Corpo del testo** | 10,8 pt, interlinea 1,27 (ADR-0187; prima 10,2 pt) | voto cieco di Jfs 18/12: la variante più leggibile vince 16 a 4; costa il 5,5% di pagine (1.355 → 1.430 sui 23 manifest) |
+| **Riquadro** | `#leggi` = si legge ad alta voce, testo in tondo a 10 pt (prima corsivo a 9,4; ADR-0187) · `#nota` = regia del DM · `#riquadro` = regola opzionale | tre casi diversi che a occhio nudo devono restare diversi |
 | **Titolo** | `sticky`: non resta in fondo alla colonna senza il suo testo | è il difetto che si nota per primo sfogliando |
 | **Apertura di capitolo** | fregio + titolo a piena larghezza, e un **versale** sul primo paragrafo | dice dove sei prima che tu legga il titolo |
 | **Statistiche** | `#statblocco()`, mai prosa (ADR-0021) | a metà combattimento la CA non si cerca dentro un paragrafo |
@@ -275,6 +276,14 @@ fregio è un artefatto del PDF (`pdf.artifact`) e `misura_stampa` e
 `validate_corredo` ne escludono il testo.
 
 ### Il controllo a vista, prima di consegnare
+
+**Chi giudica fra due composizioni** (ADR-0187): tre strati, in ordine. La
+guardia di `scripts/misura_stampa.py` scarta i difetti grossi (fuori margine,
+schede spezzate, pagine corte, sovrapposizioni). Poi i vincoli di leggibilità
+con fonte, che valgono insieme: occhio ≥ 1,46 mm, interlinea 1,20-1,45 e ≥ 3
+volte l'occhio, 45-66 caratteri per riga, contrasto ≥ 7:1. Fra ciò che resta
+decide il voto cieco di Jfs. Le misure fisse da sole concordano con lui in 13
+coppie su 23: non scelgono la bellezza. Un modello visivo non decide.
 
 Un PDF che compila non è un PDF giusto: il difetto 4 compilava. Prima di
 mandare un volume si guardano **le pagine con le mappe**. Le trova Typst: una

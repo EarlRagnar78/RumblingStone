@@ -77,6 +77,13 @@ class TestSchedaDueColonne(unittest.TestCase):
         self.assertLessEqual(len(sinistra), 1)
         self.assertLessEqual(len(destra), 1)
 
+    def test_in_fondo_alla_pagina_passa_intera_alla_dopo(self):
+        """Con «qui» (il modo di default) una scheda che sta in una pagina non si
+        spezza: va intera alla pagina dopo (R-169, il Treant di Adamantio nel
+        volume dei giocatori della serata, pp. 11-12)."""
+        righe = _righe(self._compila("col_fondo", "#v(21cm)\n" + _scheda("Fondo", 160)))
+        self.assertEqual({n for n, _, _ in righe}, {2}, "la scheda deve stare tutta a pagina 2")
+
     def test_scheda_piu_alta_di_una_pagina_non_perde_testo(self):
         pdf = self._compila("col_alta", _scheda("Altissima", 4000))
         righe = _righe(pdf)

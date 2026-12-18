@@ -5665,3 +5665,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** la causa era che una tabella in colonna era un blocco spezzabile e finiva metà in una colonna e metà nell'altra. Jfs ha scelto su card (18/12 15:17) «a tutta pagina se sono larghe»: da tre colonne in su la tabella scavalca; a due colonne, se in colonna è più alta di 12 cm e a tutta pagina ci sta, scavalca. Un blocco non spezzabile era stato provato e tolto: al Giardino di Sale e Calce p. 37 usciva dalla pagina.
 - **Misura:** volume dell'arco 07: 303 pagine prima e dopo, 34 pagine rifatte, `misura_stampa` sotto i tetti; il test `test_tabella_colonna.py` fallisce con il tema di main e passa con il nuovo.
 - **Questioni aperte:** la tabella più alta di 20 cm a tutta pagina si spezza ancora; Jfs deve rivedere le pagine rifatte; le tabelle di due colonne basse possono ancora spezzarsi fra colonne.
+
+### MS-0470 · 2026-12-18 · R-222: nove manuali di dndtools in 404, la seconda fonte è PCGen
+
+- **Data:** 2026-12-18
+- **PR:** —
+- **ADR:** ADR-0126
+- **Temi:** r-222 dndtools pcgen manuali incantesimi non-raggiungibili fiendish-codex
+- **Origine:** riga del 2026-12-18 «R-222» in `plans/CHANGELOG.md`
+- **Testo:** Le nove pagine `spellsca`, `cadv`, `cc`, `cdiv`, `cmage`, `cscou`, `cwar`, `fc1`, `fc2` rispondono ancora 404 e non sono nella sitemap (al primo giro tre davano errore di rete o 522, al secondo tutte 404). PCGen ha gli incantesimi di sette libri e del Fiendish Codex II; nessun file per il Fiendish Codex I.
+- **Verifica:** nomi degli incantesimi con lista di classe o dominio nei file `*_spells.lst` di PCGen, senza le righe `.MOD`, confrontati con le tre liste dei dati: Complete Arcane 99, Adventurer 70, Champion 52, Divine 131, Mage 160, Scoundrel 28, Warrior 8, Fiendish Codex II 18; 0 senza lista. `estrai_liste_dndtools.py --check` «aggiornato»; `pytest test_liste_dndtools.py` 14 passati.
+- **Questioni aperte:** Fiendish Codex I (`fc1`) non misurato da nessuna fonte; le classi dei nove libri non riscontrate; il confronto è per nome, non per livello.
+- **Trovato nel repo:** `plans/esperimenti/incantesimi-35-2026-11-12/estrai_liste_dndtools.py` · `scripts/tests/test_liste_dndtools.py` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
+- **Solo qui:** il confronto è stato fatto con uno script temporaneo, non committato; la prima versione contava anche le righe `.MOD` e le invocazioni di Complete Arcane come «mancanti» (420 su 567), un falso allarme: le invocazioni non hanno liste di classe.

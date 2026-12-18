@@ -115,3 +115,16 @@ class TestDati(unittest.TestCase):
         import genera_creatura as G
         import lessico_regole as LR
         self.assertEqual(G._scuole_per_nome()[LR.norma("Twilight Luck")], "abjuration")
+
+
+class ManualiNonRaggiungibili(unittest.TestCase):
+    """R-222: i nove manuali con la pagina in 404 sono elencati, con la seconda fonte."""
+
+    def test_nove_manuali_e_nessuno_fra_le_pagine_lette(self):
+        elenco = X.MANUALI_NON_RAGGIUNGIBILI
+        self.assertEqual(len(elenco), 9)
+        self.assertFalse(set(elenco) & set(X.PAGINE))
+
+    def test_un_solo_libro_senza_seconda_fonte(self):
+        senza = [k for k, (_, n) in X.MANUALI_NON_RAGGIUNGIBILI.items() if n is None]
+        self.assertEqual(senza, ["fc1"])

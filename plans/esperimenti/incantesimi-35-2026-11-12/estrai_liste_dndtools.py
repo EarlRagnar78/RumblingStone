@@ -35,6 +35,19 @@ PAGINE = ("boed", "storm", "hob", "tom", "rotw", "drac", "mh", "phb2", "ph", "ho
           "frost", "sand", "dragonmagic", "city", "moi", "dotu", "lm", "lom", "rod", "ros", "rotd", "wol",
           "mm4", "mm5")
 
+# Le nove pagine che il menu del sito dà ai manuali e che rispondono 404 (riprovate il 2026-12-18: tutte 404,
+# nessuna nella sitemap). Per ciascuna: il libro e la seconda fonte. PCGen ha gli incantesimi di sette libri su
+# nove (`estrai_liste_manuali.py`, già nei dati: 548 voci con lista di classe o dominio, 0 senza lista nei dati);
+# non ha nessun file del Fiendish Codex I (`fc1`), che resta non misurato. `fc2` è il Fiendish Codex II (18 voci).
+# Chiave: la sigla di dndtools; valore: (libro, voci di PCGen con lista, None se PCGen non ha il libro).
+MANUALI_NON_RAGGIUNGIBILI = {
+    "spellsca": ("Complete Arcane", 99), "cadv": ("Complete Adventurer", 70),
+    "cc": ("Complete Champion", 52), "cdiv": ("Complete Divine", 131),
+    "cmage": ("Complete Mage", 160), "cscou": ("Complete Scoundrel", 28),
+    "cwar": ("Complete Warrior", 8), "fc1": ("Fiendish Codex I", None),
+    "fc2": ("Fiendish Codex II", 18),
+}
+
 # Domini che i manuali 3.5 hanno e i dati no; le pagine li scrivono anche in prima posizione.
 DOMINI_DEI_MANUALI = frozenset({"blackwater", "seafolk", "sky", "oneiromancy", "corrupt"})
 

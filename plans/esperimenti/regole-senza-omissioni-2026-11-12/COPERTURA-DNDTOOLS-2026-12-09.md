@@ -28,6 +28,8 @@ spellsdragonmagic 3/42, spellscity 2/8, spellsmoi 1/37; zero mancanti in dotu, l
 Nove pagine di manuali (`spellsca`, `cadv`, `cc`, `cdiv`, `cmage`, `cscou`, `cwar`, `fc1`, `fc2`) rispondono 404 con il
 nome che il menu dà: i loro incantesimi **non sono misurati** da questa fonte. Il libro di ogni sigla va riscontrato dal nodo.
 
+**Aggiornamento del 2026-12-18 (R-222).** Gli indirizzi sono stati riprovati: tutte e nove rispondono ancora 404 e nessuna è nella sitemap. La seconda fonte è PCGen, che l'estrattore dei manuali (`estrai_liste_manuali.py`) legge già: ha gli incantesimi di Complete Arcane, Adventurer, Champion, Divine, Mage, Scoundrel e Warrior (548 voci con lista di classe o dominio, tutte già nei dati: 0 senza lista) e di Fiendish Codex II (`fc2`, 18 voci, tutte nei dati). Resta **non misurato** il Fiendish Codex I (`fc1`): PCGen non ha nessun file di quel libro e dndtools risponde 404. L'elenco è in `MANUALI_NON_RAGGIUNGIBILI` di `estrai_liste_dndtools.py`, con una prova in `test_liste_dndtools.py`. Le classi di quei nove libri non sono state riscontrate in questo lotto: restano come erano.
+
 ## Che cosa tocca le schede del Bestiario (viene prima)
 
 1. **Artemis, Warlock 13** (nei master di ARC07, fuori da `Bestiario/`): 7d6 di eldritch blast contro 6d6 della tabella

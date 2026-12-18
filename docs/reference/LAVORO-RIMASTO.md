@@ -9,12 +9,12 @@ Tre parole del blocco: un **punto** è un nodo `R-nnn` del [piano di ripresa](..
 Nel diagramma, il verde è un'ondata chiusa, l'ambra un'ondata iniziata e il grigio un'ondata ancora aperta; la colonna «Stato» della tabella dice lo stesso a parole.
 
 <!-- piano:inizio -->
-Registro del lavoro rimasto: 224 punti, 28.1% chiusi ([piano](../../plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --aggiorna-readme`).
+Registro del lavoro rimasto: 225 punti, 28.0% chiusi ([piano](../../plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --aggiorna-readme`).
 
 ```mermaid
 graph LR
   A["A · Debito di infrastruttura<br/>5/10"]:::incorso
-  B["B · Piattaforma<br/>0/10"]:::aperto
+  B["B · Piattaforma<br/>0/11"]:::aperto
   C["C · Contesto<br/>0/8"]:::aperto
   D["D · Milestone e rilascio<br/>38/67"]:::incorso
   E["E · ARC-08 e gioco<br/>2/20"]:::incorso
@@ -30,7 +30,7 @@ graph LR
 | Ondata | Fatti | Stato |
 |---|---|---|
 | A · Debito di infrastruttura | 5/10 | iniziata |
-| B · Piattaforma | 0/10 | aperta |
+| B · Piattaforma | 0/11 | aperta |
 | C · Contesto | 0/8 | aperta |
 | D · Milestone e rilascio | 38/67 | iniziata |
 | E · ARC-08 e gioco | 2/20 | iniziata |

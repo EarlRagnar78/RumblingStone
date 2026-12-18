@@ -1,6 +1,6 @@
 # ADR-0184 — Il booklet ha un fregio nel margine esterno, e il carattere resta
 
-**Stato**: proposta (2026-12-18), in attesa della scelta di Jfs sul lato (card)
+**Stato**: accettata (2026-12-18), Jfs ha scelto «solo destre» su card
 **Data**: 2026-12-18
 **Decisione-fonte**: Jfs, messaggi del 2026-12-18 06:13-06:17 UTC nel thread «Misurare il carattere e aggiungere il fregio dei booklet»
 **Rapporti**: segue lo standard di fatto (2026-11-08) e ADR-0179 (fonti lette); toccano il tema `tema-rumblingstone.typ` e `misura_stampa.py`; nodo R-287 sotto l'ondata B.

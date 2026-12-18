@@ -454,6 +454,17 @@
 // niente (l'indice delle 48 aree dell'Abbazia si stampava sopra se stesso).
 #let TABELLA-SOGLIA = 1.8
 #let TABELLA-FLOAT-MAX = 20cm
+// Una tabella in colonna più alta di questo non ci sta in una colonna A4 senza
+// spezzarsi fra le due colonne (una colonna è alta circa 24 cm, e un titolo e
+// un po' di testo le stanno sopra): una tabella a metà colonna e a metà nella
+// vicina non si legge (Jfs, voto cieco 18/12, coppie 1 e 24). Sopra questa
+// altezza, se a tutta pagina è un float che ci sta, scavalca. Un blocco che non
+// si spezza (`breakable: false`) fu provato e scartato: dietro una catena di
+// titoli sticky esce dalla pagina (Giardino di Sale e Calce, p. 37).
+#let TABELLA-INTERA-IN-COLONNA = 12cm
+// Da tre colonne in su una tabella ha più testo che spazio in 8 cm: scavalca (la scelta
+// consigliata a Jfs il 2026-12-18, coppia 1 del voto cieco).
+#let TABELLA-COLONNE-LARGHE = 3
 #let TABELLA-COLONNA = 8.1cm
 #let TABELLA-PAGINA = 17.5cm
 // `sezione`: il titolo della sezione in cui la tabella è citata. Un float sale
@@ -500,7 +511,9 @@
       let stretta = measure(griglia, width: TABELLA-COLONNA).height
       if n >= 4 { scavalca }
       else if alta > TABELLA-FLOAT-MAX { corpo }
+      else if n >= TABELLA-COLONNE-LARGHE { scavalca }
       else if stretta > TABELLA-SOGLIA * alta { scavalca }
+      else if stretta > TABELLA-INTERA-IN-COLONNA { scavalca }
       else { corpo }
     }
   }

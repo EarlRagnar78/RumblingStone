@@ -1,0 +1,189 @@
+"""R-221: estrae nomi, disciplina, tipo e livello delle manovre dei Tome of Battle.
+
+Fonti (cache fuori dal repo, in /tmp/est/r221):
+- srd.dndtools.org, srd/magic/bladeMagic/maneuvers.html (elenco per livello)
+- PCGen (BahamutDragon/pcgen, data/35e), tome_of_battle/tob_abilities.lst (solo campi di chiave e di tipo)
+
+Non copia testo di regola: le descrizioni non si leggono. Scrive solo
+sistemi/dnd35/dati/sottosistemi_residui.toml. Lanciare con: python3 -I <questo file> <cache> <pcgen-lst>
+"""
+from __future__ import annotations
+
+import html
+from html.parser import HTMLParser
+import re
+import sys
+from pathlib import Path
+
+DISCIPLINE = {  # il sito le scrive abbreviate nei titoli di livello: Devo, Diam, Set
+    "Desert": "Desert Wind", "Devo": "Devoted Spirit", "Diam": "Diamond Mind",
+    "Iron": "Iron Heart", "Set": "Setting Sun", "Shadow": "Shadow Hand",
+    "Stone": "Stone Dragon", "Tiger": "Tiger Claw", "White": "White Raven",
+}
+TIPI = ("Strike", "Boost", "Counter", "Stance")
+ENTRATA = re.compile(r"([A-Z][A-Za-z'’\- ]{1,60}?): (Strike|Boost|Counter|Stance)—")
+LIVELLO = re.compile(r"(\d)(?:ST|ND|RD|TH) LEVEL")
+
+
+class _SoloTesto(HTMLParser):
+    """Il testo di una pagina, senza script e stile; ogni tag separa con uno spazio."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.pezzi: "list[str]" = []
+        self._muto = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style"):
+            self._muto += 1
+        self.pezzi.append(" ")
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style") and self._muto:
+            self._muto -= 1
+        self.pezzi.append(" ")
+
+    def handle_data(self, data):
+        if not self._muto:
+            self.pezzi.append(data)
+
+
+def testo_dndtools(percorso: Path) -> str:
+    lettore = _SoloTesto()
+    lettore.feed(percorso.read_text(encoding="utf-8", errors="replace"))
+    lettore.close()
+    return re.sub(r"\s+", " ", "".join(lettore.pezzi))
+
+
+def manovre_dndtools(percorso: Path) -> dict:
+    """Ritorna {(disciplina, nome): (tipo, livello)} dall'elenco per livello del sito."""
+    s = testo_dndtools(percorso)
+    s = s[s.index("MANEUVER AND STANCE LISTS"):]
+    marcatori = list(LIVELLO.finditer(s))
+    out: dict = {}
+    for i, m in enumerate(marcatori):
+        fine = marcatori[i + 1].start() if i + 1 < len(marcatori) else len(s)
+        blocco = s[m.end():fine]
+        livello = int(m.group(1))
+        disciplina = None
+        for e in ENTRATA.finditer(blocco):
+            nome = e.group(1).strip()
+            prima, _, resto = nome.partition(" ")
+            if prima in DISCIPLINE and resto:
+                disciplina, nome = DISCIPLINE[prima], resto
+            nome = nome.replace("’", "'")
+            if disciplina is None:
+                raise SystemExit(f"disciplina non trovata per {nome!r} (livello {livello})")
+            chiave = (disciplina, nome)
+            if chiave in out:
+                raise SystemExit(f"duplicato dndtools {chiave}")
+            out[chiave] = (e.group(2), livello)
+    return out
+
+
+def manovre_pcgen(percorso: Path) -> dict:
+    """Ritorna {(disciplina, nome): (tipo, livello)} dai campi strutturati di PCGen."""
+    out: dict = {}
+    for riga in percorso.read_text(encoding="utf-8", errors="replace").splitlines():
+        if "Martial Discipline" not in riga or "Martial Study" in riga:
+            continue
+        campi = riga.split("\t")
+        nome = campi[0].strip()
+        if nome.endswith(", Novice"):  # la variante da Novizio è un'altra voce: fuori da questo giro
+            continue
+        if nome.endswith(", Greater"):  # PCGen scrive «Nome, Greater» dove il sito scrive «Greater Nome»
+            nome = "Greater " + nome[: -len(", Greater")]
+        tipo_campo = re.search(r"TYPE:SpecialAttack\.([^\t]*)", riga)
+        livello = re.search(r"PREVARGTEQ:InitiatorManueverLVL,(\d)", riga)
+        if not tipo_campo or not livello:
+            continue
+        parti = tipo_campo.group(1).split("\t")[0].split(".")
+        tipo = next((p for p in reversed(parti) if p in TIPI), None)
+        disc = next((p for p in parti if p.endswith(" Discipline")), None)
+        if not tipo or not disc:
+            continue
+        chiave = (disc.replace(" Discipline", ""), nome)
+        val = (tipo, int(livello.group(1)))
+        if chiave in out and out[chiave] != val:
+            raise SystemExit(f"PCGen discorde con sé stesso per {chiave}: {out[chiave]} / {val}")
+        out[chiave] = val
+    return out
+
+
+def chiave_nome(nome: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", nome.lower().replace("’", "'").replace("'", ""))
+
+
+def scrivi(manovre: list, discordanze: list, destinazione: Path) -> None:
+    righe = [
+        "# Scritto da plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py:",
+        "# non si modifica a mano. Fonti: srd.dndtools.org (elenco manovre) e PCGen (tob_abilities.lst).",
+        "# Solo nomi, disciplina, tipo e livello: nessuna descrizione di regola.",
+        "",
+        "[tob]",
+        'fonti = ["dndtools", "pcgen"]',
+        'nota = "una voce con una sola fonte è dichiarata con fonti = [una]; le discordanze sono fuori dalle voci"',
+        "",
+        f"conti = {{ voci = {len(manovre)}, con_due_fonti = {sum(1 for v in manovre if len(v['fonti']) == 2)}, "
+        f"con_una_fonte = {sum(1 for v in manovre if len(v['fonti']) == 1)} }}",
+        "",
+    ]
+    righe += ["manovre = ["]
+    for v in manovre:
+        f = ", ".join(f'"{x}"' for x in v["fonti"])
+        righe.append(
+            f'  {{ nome = "{v["nome"]}", disciplina = "{v["disciplina"]}", '
+            f'tipo = "{v["tipo"]}", livello = {v["livello"]}, fonti = [{f}] }},'
+        )
+    righe += ["]", "", "discordanze = ["]
+    for d in discordanze:
+        righe.append(
+            f'  {{ nome = "{d["nome"]}", disciplina = "{d["disciplina"]}", '
+            f'dndtools = {d["dndtools"]}, pcgen = {d["pcgen"]} }},'
+        )
+    righe += ["]", "", "[[non_coperti]]", 'sottosistema = "truename"', 'motivo = "elenco dei nomi non trovato nelle pagine dndtools lette"', ""]
+    for sottosistema, motivo in (
+        ("patto", "non ancora cercato in questo giro"),
+        ("ombra", "non ancora cercato in questo giro"),
+        ("incarnum", "non ancora cercato in questo giro"),
+        ("poteri_psionici_per_nome", "non ancora cercato in questo giro (R-176 lotto B)"),
+    ):
+        righe += ["[[non_coperti]]", f'sottosistema = "{sottosistema}"', f'motivo = "{motivo}"', ""]
+    destinazione.write_text("\n".join(righe), encoding="utf-8")
+
+
+def main(argv: list) -> int:
+    if len(argv) != 3:
+        print("uso: estrai_sottosistemi.py <maneuvers.html> <tob_abilities.lst>", file=sys.stderr)
+        return 2
+    dnd = manovre_dndtools(Path(argv[1]))
+    pc = manovre_pcgen(Path(argv[2]))
+    manovre, discordanze = [], []
+    dnd = {(d, chiave_nome(n)): (v, n) for (d, n), v in dnd.items()}
+    pc = {(d, chiave_nome(n)): (v, n) for (d, n), v in pc.items()}
+    tutte = sorted(set(dnd) | set(pc), key=lambda k: (k[0], k[1]))
+    for chiave in tutte:
+        disc, _ = chiave
+        nome = (dnd.get(chiave) or pc[chiave])[1]
+        a = dnd[chiave][0] if chiave in dnd else None
+        b = pc[chiave][0] if chiave in pc else None
+        if a and b:
+            if a[1] != b[1] or a[0] != b[0]:
+                discordanze.append({"nome": nome, "disciplina": disc,
+                                    "dndtools": f'"{a[0]}/{a[1]}"', "pcgen": f'"{b[0]}/{b[1]}"'})
+                continue
+            fonti = ["dndtools", "pcgen"]
+            tipo, livello = a
+        else:
+            tipo, livello = a or b
+            fonti = ["dndtools"] if a else ["pcgen"]
+        manovre.append({"nome": nome, "disciplina": disc, "tipo": tipo,
+                        "livello": livello, "fonti": fonti})
+    scrivi(manovre, discordanze, Path(__file__).resolve().parents[3] / "sistemi/dnd35/dati/sottosistemi_residui.toml")
+    print(f"voci {len(manovre)}, due fonti {sum(len(v['fonti']) == 2 for v in manovre)}, "
+          f"una fonte {sum(len(v['fonti']) == 1 for v in manovre)}, discordanze {len(discordanze)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv))

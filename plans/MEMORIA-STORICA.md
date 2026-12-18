@@ -5678,3 +5678,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** Fiendish Codex I (`fc1`) non misurato da nessuna fonte; le classi dei nove libri non riscontrate; il confronto è per nome, non per livello.
 - **Trovato nel repo:** `plans/esperimenti/incantesimi-35-2026-11-12/estrai_liste_dndtools.py` · `scripts/tests/test_liste_dndtools.py` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
 - **Solo qui:** il confronto è stato fatto con uno script temporaneo, non committato; la prima versione contava anche le righe `.MOD` e le invocazioni di Complete Arcane come «mancanti» (420 su 567), un falso allarme: le invocazioni non hanno liste di classe.
+
+### MS-0471 · 2026-12-18 · R-221, primo lotto: le manovre dei Tome of Battle per nome
+
+- **Data:** 2026-12-18
+- **PR:** —
+- **ADR:** ADR-0126 ADR-0099
+- **Nodo:** R-221
+- **Temi:** r-221 manovre tome-of-battle dndtools pcgen sottosistemi plugin-regole
+- **Origine:** nodo R-221 del piano di ripresa (residui dichiarati da ADR-0126 il 2026-12-10); riga del 2026-12-18 in `plans/CHANGELOG.md`.
+- **Testo:** il file `sistemi/dnd35/dati/sottosistemi_residui.toml` elenca 219 manovre in 9 discipline, con nome, disciplina, tipo e livello. 185 voci hanno due fonti concordi (le pagine di srd.dndtools.org e `tob_abilities.lst` di PCGen), 34 ne hanno una sola e lo dichiarano nel campo `fonti`. Per disciplina: Iron Heart 47, Desert Wind 27, Devoted Spirit 27, Stone Dragon 27, Shadow Hand 24, Tiger Claw 24, Diamond Mind 23, White Raven 22, Setting Sun 20. Una voce è esclusa perché le fonti discordano: Bloodletting Strike (Shadow Hand), Boost di 5° livello per dndtools, Strike di 5° per PCGen. Il file ha solo nomi e numeri, nessuna descrizione: le fonti non sono OGL.
+- **Verifica:** `pytest scripts/tests/test_sottosistemi_residui.py`: 10 passati, rosso prima con 10 errori per file mancante. `sistemi.py --check` 0 problemi. `misura_plugin_regole.py --check` esce 0 e non cambia (3.5: 791/791 giuste, PF1e: 1059/1059). `verifica_scheda.py Bestiario --json`: 129 schede, 0 violazioni, 97 non verificabili, 21 verificate sul libro, identico prima e dopo.
+- **Questioni aperte:** R-221 resta aperto e il criterio non è spuntato: il test copre solo le manovre. Mancano truename (l'elenco dei nomi non è nelle pagine dndtools lette), patto, magia delle ombre, incarnum, poteri psionici per nome, le manovre per classe (livello di accesso, numero di conosciute e pronte) e le varianti «Novice». La discordanza su Bloodletting Strike si risolve solo con il libro. Nessuna regola del verificatore legge ancora il file: finché non lo legge, il Bestiario non cambia.
+- **Trovato nel repo:** `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` · `scripts/tests/test_sottosistemi_residui.py` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
+- **Solo qui:** il numero MS-0471 è libero su main e su questo ramo (il controllo di sequenza lo esige), ma è già preso sui rami `origin/claude/r225-booklet-livello-notte-alba-1213-2` (0471-0474) e `origin/campaign-group-rumblingstone` (0471-0473). Chi fa il merge per secondo deve rinumerare la propria voce, e con essa i riferimenti nella riga del CHANGELOG e nel piano.

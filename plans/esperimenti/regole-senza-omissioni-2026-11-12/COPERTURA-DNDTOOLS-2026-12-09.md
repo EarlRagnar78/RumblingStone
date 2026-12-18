@@ -64,3 +64,9 @@ Stesso metodo (nomi letti da srd.dndtools.org, confronto normalizzato con `siste
 | Magia generale (panoramica, scuole) | 2 pagine | scuola di 600 incantesimi in `liste_incantesimi.toml` | regole generali | No: sono regole di testo. La scuola dei 176 incantesimi mancanti entra con il lotto A. |
 
 Esito: armi e armature sono coperte. Condizioni, combattimento e magia generale non servono come dati. Restano due candidati, gli oggetti magici (lotto E) e le trappole (lotto F), e per entrambi manca ancora la misura di quante schede li usano.
+
+## Aggiornamento del 2026-12-18 (R-221, lotto 1)
+
+Il lotto B (manovre per nome) è fatto per i Tome of Battle: `sistemi/dnd35/dati/sottosistemi_residui.toml` ha 219 manovre in 9 discipline, scritte da `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` dalle pagine di dndtools e da `tob_abilities.lst` di PCGen. 185 voci hanno le due fonti concordi su nome, disciplina, tipo e livello; 34 ne hanno una sola e lo dicono. Una voce è esclusa per discordanza (Bloodletting Strike, Shadow Hand: Boost di 5° per dndtools, Strike di 5° per PCGen). Per disciplina: Iron Heart 47, Desert Wind 27, Devoted Spirit 27, Stone Dragon 27, Shadow Hand 24, Tiger Claw 24, Diamond Mind 23, White Raven 22, Setting Sun 20. Solo nomi e numeri: le fonti non sono OGL.
+
+Il lotto B non è chiuso. Restano fuori i poteri psionici per nome, il truename (l'elenco dei nomi non è nelle pagine dndtools lette), il patto, la magia delle ombre e l'incarnum, le manovre per classe (livello di accesso, numero di conosciute e pronte) e le varianti «Novice». Nessuna regola del verificatore legge ancora il file nuovo, e infatti `verifica_scheda.py Bestiario --json` dà lo stesso risultato prima e dopo (129 schede, 0 violazioni, 97 non verificabili, 21 verificate sul libro).

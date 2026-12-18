@@ -43256,9 +43256,7 @@
     "CA: 10 + taglia +0 + Des +1 + armatura +3 = 14",
     "collaudo GS 12 [PF1e Tab. 1–1]: atteso CA 27, pf 160 → -13 CA, -64 pf ⚠ FUORI BERSAGLIO per GS 12: la tabella attende CA 27 e pf 160 (-13 / -64)"
    ],
-   "derivati": [
-    "ts"
-   ],
+   "derivati": [],
    "lettura": {
     "armatura": [
      3,
@@ -43286,7 +43284,7 @@
     "tipo": null
    },
    "manca": [],
-   "scrivibile": true
+   "scrivibile": false
   },
   "Bestiario/png/Harbek_Runaforte.md": {
    "blocco": null,

@@ -5626,3 +5626,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** nello specchietto della Collana di Hella (r.99) il click di Durik è scritto «Durik ti avvisa con un click: il bersaglio è sotto». Chiude la quinta e ultima card nata dal lettore a freddo dopo la #664.
 - **Misura:** `validate_specchietti --richiedi-tutti` 5/5 artefatti, 0 errori.
 - **Questioni aperte:** nessuna su questo punto.
+
+### MS-0467 · 2026-12-16 · R-264: Nala ha BAB +9, la Spia Maestra è lo Spymaster del Complete Adventurer
+
+- **Data:** 2026-12-16
+- **PR:** —
+- **ADR:** ADR-0118
+- **Nodo:** R-264
+- **Temi:** pregen arc-08 nala spia-maestra bab spymaster
+- **Origine:** Jfs sulle card del 16/12 («Ricalcolo dalle classi») e alle 15:03 («devi usare i siti web per controllare quelle classi di prestigio»).
+- **Testo:** La Spia Maestra di Nala è lo Spymaster del *Complete Adventurer* p. 76 (variante a 7 livelli, dnd.arkalseif.info, controllato il 16/12): al 4° livello dà BAB +3, Tempra +1, Riflessi +4, Volontà +1, furtivo +1d6 dal 3°. Con Bardo 8 (+6) il BAB è +9, non +8: stocco +14/+9, Lotta +11, Combattere +14. I tiri salvezza +7/+14/+9 erano già giusti con quei numeri. L'altra tabella (realmshelps.net, Spymaster a 10 livelli di *Song and Silence*) dà Volontà +4 e furtivo dal 1°: non è quella della scheda.
+- **Decisioni:** vale la variante del *Complete Adventurer* p. 76; ARC08-01, -02, -15, -18, DEF-1 e DEF-2 allineati.
+- **Verifica:** `grep` di «+13» accanto a Nala nei file ARC08 senza risultati; test del simulatore 11/11, `validate_bestiario` ok.
+- **Questioni aperte:** Mountain Warrior e le capacità del Cragtop Archer sono risolte il 18/12 (vedi sotto); Mountain Skin è del 5° livello e Dara ne ha quattro.
+- **Dara, 17/12:** card «Dara: Highland Stalker o Cragtop Archer di Races of Stone?», Jfs sceglie **Cragtop Archer**. Classe di prestigio di Races of Stone (5 livelli; al 4° BAB +4, Tempra +4, Riflessi +1, Volontà +1, realmshelps.net); non dà Nemico Prescelto, i +6/+4/+2 restano canone del 25/11. Con ranger 8° dell'SRD (BAB +8, Tempra +6, Riflessi +6, Volontà +2) e Cos 18, Des 18, Sag 14: BAB +12, Tempra +14, Riflessi +11, Volontà +5 (erano +11, +12/+14/+9). Ogni bonus d'attacco di Dara +1 (arco +20/+15/+10, Lotta +15). Il simulatore degli scontri epici usava ancora Nala +13/+8: rifatto con Nala +14/+9 e Dara nuova, esiti e righe di ARC08-DEF-2 aggiornati (es. Borin con Dara: Gorthak fugge 88 → 84 su cento). Sul ramo di gruppo: #938.
+- **Dara, 18/12:** Jfs sulle due card (consigliate): il Cragtop Archer chiede Mountain Warrior (Sopravvivenza 5 gradi, BAB +3), Dara lo prende al posto di Schivare (CA 21 → 20, contatto 14); capacità del 4° livello applicate (Scalatrice Abile, Vista Lontana −1 per incremento, Colpo dall'Alto +2 danni da posizione più alta, Tiro ad Arco, Tiro all'Orizzonte; Mountain Warrior +1 a colpire da posizione più alta). Nel simulatore Dara spara dalla torre: Gorthak fugge meno spesso (Borin con Dara 84 → 62 su cento, a 0 pf 16 → 38). Sul gruppo: #941, MS-0473.

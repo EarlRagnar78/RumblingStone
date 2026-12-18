@@ -14,7 +14,9 @@
 Lettura del 2026-11-25: il Nemico Prescelto vale a colpire e ai danni. È la lettura di PF1e, ⚠️ non SRD 3.5, che lo dà solo ai danni (ADR-0118) `[CANONE — DM 2026-11-25, card «schede canone di Yrsa e Dara»]`.
 
 Boost log: correzione dei conti — GS 12 → 12 — cuoio borchiato +2 vale +5 (CA 21), Cos 18 per i pf (102), arco +19/+14/+9, Schivare e Mobilità, aggiunta come prerequisito di Tiro in Corsa (2026-10-18).
-Benchmark: PF T1-1 riga 12: CA 21 vs 27 (sotto) / pf 102 vs 165 (sotto) / atk +19 vs +21 (2 sotto) / TS buono +14 vs +15 (1 sotto). Esploratrice dei Picchi non è dell'SRD; PF1e: Viandante dell'Orizzonte.
+Boost log (2026-12-17): attacco base e tiri salvezza ricalcolati dalle classi: ranger 8° dell'SRD (BAB +8, Tempra +6, Riflessi +6, Volontà +2) più Cragtop Archer 4° di Races of Stone (BAB +4, Tempra +4, Riflessi +1, Volontà +1): BAB +12, Tempra +14, Riflessi +11, Volontà +5 (erano +11, +12, +14, +9); arco +20/+15/+10, Lotta +15, ogni bonus d'attacco +1. Scelta del DM su card (Cragtop Archer, consigliata); non dà Nemico Prescelto, i +6/+4/+2 restano canone. Mountain Warrior, requisito del Cragtop, non è sulla scheda.
+Boost log (2026-12-18): Mountain Warrior, requisito del Cragtop Archer (Sopravvivenza 5 gradi, BAB +3), al posto di Schivare: CA 21 → 20, contatto 15 → 14, colto alla sprovvista 16. Capacità del Cragtop Archer 4° applicate: Scalatrice Abile, Vista Lontana (−1 per incremento di gittata, metà penalità a Osservare per la distanza), Colpo dall'Alto (+2 danni a distanza da posizione più alta), Tiro ad Arco (quindici incrementi con 12 m liberi), Tiro all'Orizzonte (azione a round completo, un attacco senza penalità di gittata); Mountain Warrior +1 a colpire da posizione più alta. Scelta del DM su due card del 18/12 (consigliata).
+Benchmark: PF T1-1 riga 12: CA 20 vs 27 (sotto) / pf 102 vs 165 (sotto) / atk +20 vs +21 (1 sotto) / TS buono +14 vs +15 (1 sotto). Esploratrice dei Picchi non è dell'SRD; PF1e: Viandante dell'Orizzonte.
 <!-- storico -->
 Prima della correzione (2026-10-16): CA 20, PF 98 (12d8+36), Tempra +11, arco +18/+13/+8, asce +15/+10.
 <!-- /storico -->

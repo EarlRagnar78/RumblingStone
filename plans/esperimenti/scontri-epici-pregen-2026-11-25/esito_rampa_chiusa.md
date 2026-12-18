@@ -10,7 +10,7 @@
 | Borin + Yrsa + Harbek | 61% | 24% | 0% | 3.4 | 3.2 | 79% | 7% |
 | Borin + Yrsa + Ragnhild | 66% | 34% | 61% | 1.5 | 1.2 | 0% | 97% |
 | Harbek + Nala | 0% | 0% | 0% | – | – | 100% | 0% |
-| Harbek + Nala + Ragnhild | 100% | 0% | 25% | 2.4 | 2.0 | 18% | 72% |
+| Harbek + Nala + Ragnhild | 100% | 0% | 26% | 2.4 | 2.0 | 18% | 71% |
 | Ragnhild | 92% | 0% | 19% | 2.6 | – | 8% | 73% |
 
 ## Grimjaw e quattro orog, la rampa chiusa: la chiudono i due orog davanti
@@ -23,7 +23,7 @@
 | Borin + Yrsa + Harbek | 61% | 24% | 0% | 3.4 | 3.2 | 79% | 7% |
 | Borin + Yrsa + Ragnhild | 65% | 35% | 61% | 1.5 | 1.3 | 0% | 98% |
 | Harbek + Nala | 0% | 0% | 0% | – | – | 100% | 0% |
-| Harbek + Nala + Ragnhild | 100% | 0% | 26% | 2.5 | – | 19% | 71% |
+| Harbek + Nala + Ragnhild | 100% | 0% | 26% | 2.4 | – | 17% | 73% |
 | Ragnhild | 92% | 0% | 19% | 2.5 | – | 8% | 74% |
 
 ## Come leggere queste cifre

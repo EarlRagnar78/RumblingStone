@@ -90,6 +90,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-17 | PIANO-RIPRESA (R-168) | Giudice automatico della prosa: il 14B misurato su Kaggle e scartato, nodo chiu… | ✅ Qwen3-14B nf4, v5 del kernel (16/12, circa 9 ore su due T4), 83 coppie: qualità al più 0,661 [0,534; 0,769] (diretto e cot), κ al più 0,333, coerenza fra ord… |
 | 2026-12-17 | PIANO-RIPRESA-ORCHESTRATA | R-030: `dm.py regole`, un ingresso unico per `verifica_scheda.py` e i due estra… | Azioni `verifica`, `estrai-classi`, `estrai-liste` che inoltrano a script e estrattori senza logica nuova; `-h` sugli estrattori stampa l'uso e non li lancia.… |
 | 2026-12-17 | PIANO-RIPRESA-ORCHESTRATA | R-030: `fatto-guide` della v1.2.0 confermato da Jfs | Jfs ha confermato la guida completa (scelta a+b, 17/12 15:18 UTC). Estrattori delle classi e delle liste rieseguiti con `--check` su pagine scaricate da dndtoo… |
+| 2026-12-16 | PIANO-RIPRESA-ORCHESTRATA | R-264: il BAB di Nala è +9 (Bardo 8 + Spia Maestra 4), attacco +14/+9; Dara BAB… | Scelta di Jfs («Ricalcolo dalle classi»): la Spia Maestra è lo Spymaster del Complete Adventurer p. 76 (BAB +3, Tempra +1, Riflessi +4, Volontà +1 al 4°; dnd.a… |
 | 2026-12-16 | PIANO-RIPRESA (R-172) | Specchietti degli artefatti: salto obliquo ai tre quarti e tre risposte di Jfs | ✅ 05, 05b, 05c e html tornano ai tre quarti (7 punti: 7,5 m su, 15 m avanti); Durik polvere e Seme III; pegno del Topazio «fedele di Moradin»; Trinità con Coro… |
 | 2026-12-16 | PIANO-RIPRESA (R-159) | Set d'oro degli agenti: otto casi della W51 | ✅ `plans/instradamento/agenti-oro.json` 34 → 42 casi (8 entrati, 0 tolti, tutti «tieni» su card di Jfs del 14/12; il caso 1 della W51 resta in coda, senza risp… |
 | 2026-12-16 | PIANO-RIPRESA-ORCHESTRATA | R-264: Potere Divino e Giusto Potere valgono insieme al gesto Combattere (come… | Scelta di Jfs del 16/12 (card): *potere divino* e *giusto potere* valgono per il round in cui si lanciano, insieme al gesto Combattere, come dice il libretto A… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-16 | PIANO-RIPRESA-ORCHESTRATA | R-265: audit di ARC-08 per il livello AP e piano a lotti | `ARC08-DEF-3` e `ARC08-DEF-4` non esistono; porta e statua del 372 sono a 9 m di scarto nel 1372 e sette oggetti su otto del cortile del 372 non compaiono nel… |
 | 2026-12-16 | PIANO-RIPRESA-ORCHESTRATA | R-266: `sovrapposizione_372_1372.py`, il verificatore che confronta il cortile… | Sul corpus di main ritrova la baseline: 1 oggetto su 8 presente, 3 scarti su 3 (asse, torre nord, atrio). Passo in CI in testing, non bloccante; tolleranze pro… |
 | 2026-12-16 | PIANO-RIPRESA-ORCHESTRATA | Il tavolo del DM: ricerca sugli strumenti della community (Foundry, Owlbear, Du… | Scelte di Jfs del 16/12: pagina minimale nostra (A), A+B in testing solo dopo A stabile, semplicità misurata in passi contro Foundry e Fantasy Grounds. YouTube… |
-| 2026-12-15 | PIANO-RIPRESA-ORCHESTRATA | R-264: le schede dei sei pregen di ARC-08 hanno incantesimi al giorno e CD (Har… | La carta di Harbek aveva 3 incantesimi oltre gli slot (Moderate ×3, Gravi ×2, Critiche ×2) e i domini Guerra del 19/11 superati; attacco +14 → +13, Potere Divi… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 466 voci, l'ultima MS-0466 del 2026-12-17 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 467 voci, l'ultima MS-0467 del 2026-12-16 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

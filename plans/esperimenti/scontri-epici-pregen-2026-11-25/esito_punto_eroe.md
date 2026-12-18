@@ -10,10 +10,10 @@ Regola opzionale di PF1e (Advanced Player's Guide, «Hero Points»): https://www
 | Harbek | +8 al primo tiro per colpire sul comandante | 95% | +0 | 5% | +0 | 1% | +0 | 0% | +0 |
 | Harbek | un'azione standard in piu' | 94% | -1 | 5% | +0 | 3% | +2 | 0% | +0 |
 | Harbek | un'azione di movimento in piu' | 95% | +0 | 5% | +0 | 1% | +0 | 0% | +0 |
-| Nala | oggi, senza punto | 92% |  | 0% |  | 0% |  | 7% |  |
-| Nala | +8 al primo tiro per colpire sul comandante | 94% | +2 | 1% | +1 | 0% | +0 | 6% | -1 |
-| Nala | un'azione standard in piu' | 95% | +3 | 1% | +1 | 2% | +2 | 5% | -2 |
-| Nala | un'azione di movimento in piu' | 92% | +0 | 0% | +0 | 0% | +0 | 7% | +0 |
+| Nala | oggi, senza punto | 95% |  | 1% |  | 0% |  | 4% |  |
+| Nala | +8 al primo tiro per colpire sul comandante | 95% | +0 | 1% | +0 | 0% | +0 | 4% | +0 |
+| Nala | un'azione standard in piu' | 97% | +2 | 1% | +0 | 1% | +1 | 2% | -2 |
+| Nala | un'azione di movimento in piu' | 95% | +0 | 1% | +0 | 0% | +0 | 4% | +0 |
 | Borin | oggi, senza punto | 57% |  | 43% |  | 50% |  | 0% |  |
 | Borin | +8 al primo tiro per colpire sul comandante | 57% | +0 | 43% | +0 | 50% | +0 | 0% | +0 |
 | Borin | un'azione standard in piu' | 41% | -16 | 59% | +16 | 84% | +34 | 0% | +0 |
@@ -31,10 +31,10 @@ Regola opzionale di PF1e (Advanced Player's Guide, «Hero Points»): https://www
 | Harbek | +8 al primo tiro per colpire sul comandante | 69% | +6 | 1% | +0 | 0% | +0 | 31% | -6 |
 | Harbek | un'azione standard in piu' | 71% | +8 | 1% | +0 | 1% | +1 | 28% | -9 |
 | Harbek | un'azione di movimento in piu' | 63% | +0 | 1% | +0 | 0% | +0 | 37% | +0 |
-| Nala | oggi, senza punto | 19% |  | 0% |  | 0% |  | 82% |  |
-| Nala | +8 al primo tiro per colpire sul comandante | 24% | +5 | 0% | +0 | 0% | +0 | 78% | -4 |
-| Nala | un'azione standard in piu' | 32% | +13 | 0% | +0 | 0% | +0 | 69% | -13 |
-| Nala | un'azione di movimento in piu' | 19% | +0 | 0% | +0 | 0% | +0 | 82% | +0 |
+| Nala | oggi, senza punto | 25% |  | 0% |  | 0% |  | 77% |  |
+| Nala | +8 al primo tiro per colpire sul comandante | 29% | +4 | 0% | +0 | 0% | +0 | 72% | -5 |
+| Nala | un'azione standard in piu' | 39% | +14 | 0% | +0 | 0% | +0 | 63% | -14 |
+| Nala | un'azione di movimento in piu' | 25% | +0 | 0% | +0 | 0% | +0 | 77% | +0 |
 | Borin | oggi, senza punto | 42% |  | 58% |  | 6% |  | 0% |  |
 | Borin | +8 al primo tiro per colpire sul comandante | 42% | +0 | 58% | +0 | 6% | +0 | 0% | +0 |
 | Borin | un'azione standard in piu' | 86% | +44 | 14% | -44 | 30% | +24 | 0% | +0 |

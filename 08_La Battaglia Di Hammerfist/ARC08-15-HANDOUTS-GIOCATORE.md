@@ -116,10 +116,10 @@
 > *Sei la migliore esploratrice di Hammerfist, occhi acuti come lame.
 > Agisci dalle ombre, eliminando i bersagli prioritari da lontano.*
 
-- **PF** 102 · **CA** 21 (Cuoio Borchiato +2, Des +4, Schivare +1, Naturale +1) · **Velocità** 9m (ignori terreno difficile in montagna)
-- **TS**: Tempra +12, Riflessi +14, Volontà +9
-- **Attacco a distanza** +19/+14/+9 — *Arco Lungo Composito +3* (1d8+6, ×3)
-- **Mischia** +16/+11 — *Asce Gemelle +2* (1d6+5); con due asce +14/+9 e +14 (1d6+3)
+- **PF** 102 · **CA** 20 (Cuoio Borchiato +2, Des +4, Naturale +1) · **Velocità** 9m (ignori terreno difficile in montagna)
+- **TS**: Tempra +14, Riflessi +11, Volontà +5
+- **Attacco a distanza** +20/+15/+10 — *Arco Lungo Composito +3* (1d8+6, ×3)
+- **Mischia** +17/+12 — *Asce Gemelle +2* (1d6+5); con due asce +15/+10 e +15 (1d6+3)
 - **For** 16, **Des** 18, **Cos** 18, **Int** 12, **Sag** 14, **Car** 10
 - **Abilità**: Osservare **+18**, Ascoltare **+18** (tutte e due +24 contro
   gli orchi), Nascondersi **+24** (con il *mantello elfico*), Muoversi
@@ -130,10 +130,10 @@
 - **Equipaggiamento**: *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, *Asce Naniche Gemelle +2*, *Mantello Elfico*, cannocchiale
 - **Cannocchiale**: quello che guardi si vede due volte più grande. Senza,
   le CD per contare l'orda dal crinale salgono di 10.
-- **Talenti**: Tiro Ravvicinato, Tiro Preciso, Resistenza Fisica, Arma Focalizzata (arco lungo composito), Schivare, Tiro Lontano, Tiro Rapido, Tiro Multiplo
+- **Talenti**: Tiro Ravvicinato, Tiro Preciso, Resistenza Fisica, Arma Focalizzata (arco lungo composito), Mountain Warrior, Tiro Lontano, Tiro Rapido, Tiro Multiplo
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito Elfico +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Mantello Elfico*, *Amuleto dell'Armatura Naturale +1* (2.000 mo), cannocchiale.
-- **Battaglia campale**: Combattere **+19**, **+25** contro un reparto d'orchi. Settore: la Torre Ovest. Reparti: due di balestrieri (AU 9, DU 18, PFU 9 l'uno); il Giorno 1 hai davanti fino a 2 reparti nemici.
+- **Battaglia campale**: Combattere **+20**, **+26** contro un reparto d'orchi. Settore: la Torre Ovest. Reparti: due di balestrieri (AU 9, DU 18, PFU 9 l'uno); il Giorno 1 hai davanti fino a 2 reparti nemici.
 
 ### HANDOUT 3 — HARBEK RUNAFORTE, *Custode dell'Ultima Runa*
 *Nano Chierico 9° / Sacerdote delle Rune 3° — GS 12*
@@ -164,7 +164,7 @@
 
 - **PF** 90 · **CA** 20 (Armatura di Cuoio +2, Des +4, Naturale +1, Schivare +1) · **Velocità** 9m
 - **TS**: Tempra +7, Riflessi +14, Volontà +9
-- **Attacco** +13 in mischia — *Stocco Affilato +1* (1d6+3, 15-20/×2)
+- **Attacco** +14/+9 in mischia — *Stocco Affilato +1* (1d6+3, 15-20/×2)
 - **Attacco Furtivo** +1d6 (bersagli colti alla sprovvista o fiancheggiati)
 - **For** 14, **Des** 18, **Cos** 18, **Int** 14, **Sag** 10, **Car** 18
 - **Abilità**: Diplomazia **+23**, Raggirare **+22**, Intrattenere (canto)
@@ -179,7 +179,7 @@
 - **Tratti nanici**: Scurovisione 18 m, +2 ai TS contro veleno, +2 ai TS contro incantesimi e capacità magiche, +1 a colpire contro orchi e goblinoidi (non è già dentro i numeri della scheda: aggiungilo tu; non nel gesto Combattere), +4 alla CA (schivare) contro i giganti, Stabilità +4 contro spinte e sbilanciamento.
 - **Equipaggiamento**: *Armatura di Cuoio +2*, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*, *Amuleto dell'Armatura Naturale +1* (2.000 mo), *Kit da Scasso Perfetto*.
 - **Componenti**: una perla da 100 mo (*identificare*)
-- **Battaglia campale**: Combattere **+13**; il suo canto vale di più (carta dei poteri). Settore: la Torre Est. Reparti: due di veterani (AU 10, DU 21, PFU 11 l'uno); il Giorno 1 hai davanti fino a 2 reparti nemici. Sulla torre c'è una balista: ogni round tiri anche d20 + 10 contro la DU di un reparto nemico del tuo settore, con la tabella del rosso.
+- **Battaglia campale**: Combattere **+14**; il suo canto vale di più (carta dei poteri). Settore: la Torre Est. Reparti: due di veterani (AU 10, DU 21, PFU 11 l'uno); il Giorno 1 hai davanti fino a 2 reparti nemici. Sulla torre c'è una balista: ogni round tiri anche d20 + 10 contro la DU di un reparto nemico del tuo settore, con la tabella del rosso.
 
 ### HANDOUT 4a — RAGNHILD MANTOFERRO, *la Mano che Scrive il Fuoco*
 *Nana Maga Invocatrice 10° / Maestra del Sapere 3° — GS 13*
@@ -258,16 +258,17 @@
 
 | Potere | Quando | Cosa fa, già calcolato | In battaglia campale |
 |---|---|---|---|
-| **Arco** | sempre | +19/+14/+9, danni 1d8+6 (×3); entro 9 m **+20/+15/+10**, danni 1d8+7 | Combattere +19 |
-| **Tiro Rapido** | in un attacco completo | una freccia in più: **+17/+17/+12/+7** | no |
-| **Tiro Multiplo** | azione standard | due frecce con un tiro solo a **+15**, ognuna 1d8+6 | no |
-| **Nemico Prescelto** | contro orchi, giganti, draghi | orchi **+6** al colpire e ai danni (arco +25, 1d8+12), giganti +4 (+23, 1d8+10), draghi +2 (+21, 1d8+8) | Combattere **+25** contro un reparto d'orchi |
+| **Arco** | sempre | +20/+15/+10, danni 1d8+6 (×3); entro 9 m **+21/+16/+11**, danni 1d8+7. Da posizione più alta del bersaglio: +1 a colpire e +2 ai danni; −1 per incremento di gittata invece di −2 | Combattere +20 |
+| **Tiro Rapido** | in un attacco completo | una freccia in più: **+18/+18/+13/+8** | no |
+| **Tiro Multiplo** | azione standard | due frecce con un tiro solo a **+16**, ognuna 1d8+6 | no |
+| **Nemico Prescelto** | contro orchi, giganti, draghi | orchi **+6** al colpire e ai danni (arco +26, 1d8+12), giganti +4 (+24, 1d8+10), draghi +2 (+22, 1d8+8) | Combattere **+26** contro un reparto d'orchi |
 | **Frecce Anatema degli Orchi** (10) | contro un orco | **+2d6** danni | no |
 | **Frecce Ricercanti** (5) | quando il bersaglio è al riparo | ignorano la copertura, tranne quella totale | no |
+| **Capacità del Cragtop Archer** (Colpo dall'Alto, Vista Lontana, Tiro ad Arco, Tiro all'Orizzonte, Scalatrice Abile) | sempre | +2 ai danni con un attacco a distanza da posizione più alta; −1 per incremento di gittata invece di −2; con 12 m liberi sopra di te la gittata massima è di quindici incrementi invece di dieci; **Tiro all'Orizzonte**: azione a round completo, un solo attacco senza penalità di gittata; scalando tieni la Destrezza alla CA. **Mountain Warrior**: +1 a colpire da posizione più alta | no |
 | **Comando Balestrieri** | azione standard, entro 18 m | **+4** al colpire di un'unità di tiratori per un round | vale come Comandare |
 | ***Passare senza Tracce*** (1°) | una volta al giorno, tocchi fino a 4 compagni | per 4 ore nessuno può seguire le vostre tracce, nemmeno col fiuto. Non vi nasconde a chi vi passa vicino: un worg vi sente comunque entro 9 m, 18 m se il vento porta il vostro odore verso di lui, 4,5 m se siete sottovento | no: è per l'avvistamento |
 | ***Intralciare*** (1°) | una volta al giorno, fino a 168 m | piante e radici in un cerchio di 12 m di raggio: chi è dentro resta impigliato (TS Riflessi CD 13 lo evita), dura 4 minuti | no |
-| ***Grazia del Gatto*** (2°) | una volta al giorno, su di te, dura 4 minuti | **+4 Destrezza**: arco **+21/+16/+11**, Tiro Rapido +19/+19/+14/+9, CA 23, Riflessi +16 | Combattere **+21** (+27 contro gli orchi) per quattro round di battaglia; lanciarlo non costa il gesto |
+| ***Grazia del Gatto*** (2°) | una volta al giorno, su di te, dura 4 minuti | **+4 Destrezza**: arco **+22/+17/+12**, Tiro Rapido +20/+20/+15/+10, CA 22, Riflessi +13 | Combattere **+22** (+28 contro gli orchi) per quattro round di battaglia; lanciarlo non costa il gesto |
 
 La scheda non elenca gli incantesimi di Dara. Un ranger di 8° con Saggezza
 14 ne ha due di 1° e uno di 2° al giorno, al 4° livello d'incantatore: sono
@@ -533,11 +534,11 @@ tirano a **+8**. Distanze al 13° livello: *vicino* 16,5 m, *medio* 69 m,
 > (SRD Power Attack); la scheda è PF1e: scelta del DM in attesa.
 > Yrsa è una Cavaliera di Pathfinder 1e: classe PF1e (era nel titolo del foglio).
 
-> Nala, Spia Maestra: le capacità della classe di prestigio le applica il DM `[INFERRED — Quali capacità dà la Spia Maestra a Nala a questo livello?; base: la classe non è nell'SRD]`. L'armatura «Senza Tracce» è tolta dalla scheda (nessuna regola SRD la descrive; esiste solo l'armatura *Silent Moves*); il *Kit da Scasso Perfetto* è tornato `[CANONE — DM 2026-12-16, card «Nala: kit e armatura»]`. Le abilità della Spia Maestra restano quelle della riga Abilità.
+> Nala, Spia Maestra: le capacità della classe di prestigio le applica il DM (la Spia Maestra è lo Spymaster del *Complete Adventurer*, ⚠️ non SRD; BAB +9 e tiri salvezza dalla tabella a 4 livelli) `[CANONE — DM 2026-12-16, card «Dara TS e BAB di Nala»]`. L'armatura «Senza Tracce» è tolta dalla scheda (nessuna regola SRD la descrive; esiste solo l'armatura *Silent Moves*); il *Kit da Scasso Perfetto* è tornato `[CANONE — DM 2026-12-16, card «Nala: kit e armatura»]`. Le abilità della Spia Maestra restano quelle della riga Abilità.
 
-> Schivare: nella CA di Borin, Dara e Nala il +1 di Schivare è sommato per intero. La regola lo darebbe solo contro un avversario scelto per round: semplificazione dichiarata della scheda, non cambia i totali stampati.
+> Schivare: nella CA di Borin e Nala il +1 di Schivare è sommato per intero. La regola lo darebbe solo contro un avversario scelto per round: semplificazione dichiarata della scheda, non cambia i totali stampati.
 
-> Dara, TS (+12/+14/+9): la progressione dell'Esploratrice dei Picchi non sta nel repo; la domanda a Jfs è in `ARC08-01`, scheda di Dara fra i PNG giocabili, «Verifica 3.5»; non ricalcolati.
+> Dara, attacco base e TS: ricalcolati sul Cragtop Archer di Races of Stone (4°: BAB +4, Tempra +4, Riflessi +1, Volontà +1) più il ranger 8° dell'SRD: BAB +12, Tempra +14, Riflessi +11, Volontà +5 `[CANONE — DM 2026-12-17, card «Dara: Highland Stalker o Cragtop Archer di Races of Stone?»: Cragtop Archer]`; tutti i bonus d'attacco di Dara salgono di +1 (arco +20/+15/+10). I conti: ranger 8° (BAB +8, Tempra +6, Riflessi +6, Volontà +2) più Cragtop Archer 4°, con Cos 18, Des 18, Sag 14. Il Cragtop Archer chiede il talento Mountain Warrior: Dara lo prende al posto di Schivare (CA 21 → 20, contatto 14) e porta le capacità del 4° livello `[CANONE — DM 2026-12-18, card «Dara: talento per Mountain Warrior» e «Dara: capacità del Cragtop Archer»]`.
 
 ## Handout 5
 > **Quando darlo**: alla **Cerimonia delle 100 Asce**, Atto 3 (Day 21),

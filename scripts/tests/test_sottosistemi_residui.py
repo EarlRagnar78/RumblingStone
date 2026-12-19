@@ -6,6 +6,7 @@ copiata: la chiave `desc` non deve esistere in nessuna voce.
 """
 from __future__ import annotations
 
+import importlib.util
 import tomllib
 import unittest
 from pathlib import Path
@@ -20,6 +21,14 @@ DISCIPLINE = {
     "Shadow Hand", "Stone Dragon", "Tiger Claw", "White Raven",
 }
 TIPI = {"Strike", "Boost", "Counter", "Stance"}
+
+
+def _estrattore():
+    percorso = ROOT / "plans" / "esperimenti" / "r221-sottosistemi-residui" / "estrai_sottosistemi.py"
+    spec = importlib.util.spec_from_file_location("estrai_sottosistemi", percorso)
+    modulo = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(modulo)
+    return modulo
 
 
 class SottosistemiResiduiTob(unittest.TestCase):
@@ -95,7 +104,7 @@ class SottosistemiResiduiTob(unittest.TestCase):
         # sottosistemi che questo giro non copre: restano scritti, non inventati
         non = self.d["non_coperti"]
         nomi = {x["sottosistema"] for x in non}
-        self.assertEqual(nomi, {"truename", "patto", "incarnum", "poteri_psionici_per_nome"})
+        self.assertEqual(nomi, {"truename", "incarnum", "poteri_psionici_per_nome"})
 
 
 class SottosistemiResiduiOmbra(unittest.TestCase):
@@ -164,6 +173,104 @@ class SottosistemiResiduiOmbra(unittest.TestCase):
         # il confronto per nome non lascia nessuna voce a una fonte sola: se cambia, va dichiarato
         self.assertEqual(self.o["conti"]["con_una_fonte"], 0)
         self.assertEqual({tuple(v["fonti"]) for v in self.m}, {("dndtools", "pcgen")})
+
+
+class SottosistemiResiduiPatto(unittest.TestCase):
+    """Patto, i vestigi del Tome of Magic: nome, livello, CD di legame, requisito speciale (R-221 lotto 4)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.d = tomllib.loads(DATI.read_text(encoding="utf-8"))
+        cls.p = cls.d["patto"]
+        cls.v = cls.p["vestigi"]
+
+    def test_patto_solo_nomi_numeri_e_fonti(self):
+        for v in self.v:
+            self.assertLessEqual(set(v), {"nome", "livello", "epico", "cd", "requisito", "fonti"}, v["nome"])
+            self.assertTrue(v["fonti"] and set(v["fonti"]) <= FONTI_AMMESSE, v["nome"])
+
+    def test_patto_i_conti_tornano_e_i_nomi_sono_unici(self):
+        conti = self.p["conti"]
+        self.assertEqual(conti["voci"], len(self.v))
+        due = sum(1 for v in self.v if len(v["fonti"]) == 2)
+        self.assertEqual(conti["con_due_fonti"], due)
+        self.assertEqual(conti["con_due_fonti"] + conti["con_una_fonte"], conti["voci"])
+        nomi = [v["nome"] for v in self.v]
+        self.assertEqual(len(nomi), len(set(nomi)))
+
+    def test_patto_livelli_come_nella_tabella_del_libro(self):
+        per_livello = {}
+        for v in self.v:
+            per_livello[v["livello"]] = per_livello.get(v["livello"], 0) + 1
+        self.assertEqual(per_livello, {0: 4, 1: 5, 2: 5, 3: 6, 4: 10, 5: 5, 6: 9, 7: 3, 8: 4})
+        self.assertEqual(self.p["conti"]["voci"], 51)
+
+    def test_patto_gli_epici_non_hanno_cd_e_gli_altri_si(self):
+        for v in self.v:
+            self.assertEqual(v["epico"], v["livello"] == 0, v["nome"])
+            self.assertEqual("cd" in v, not v["epico"], v["nome"])
+            if "cd" in v:
+                self.assertTrue(15 <= v["cd"] <= 35, v["nome"])
+
+    def test_patto_i_due_astaroth_restano_distinti(self):
+        per_nome = {v["nome"]: v for v in self.v}
+        a = per_nome["Astaroth, Diabolus of Baator"]
+        b = per_nome["Astaroth, the Unjustly Fallen"]
+        self.assertEqual((a["livello"], a["cd"], a["requisito"]), (4, 20, True))
+        self.assertEqual((b["livello"], b["cd"], b["requisito"]), (4, 22, False))
+        self.assertNotIn("Astaroth", per_nome)
+
+    def test_patto_ancore_note_su_due_fonti(self):
+        per_nome = {v["nome"]: v for v in self.v}
+        for nome, livello, cd, req in (("Amon", 1, 20, True), ("Ronove", 1, 15, True), ("Karsus", 3, 25, True),
+                                       ("Orthos", 8, 35, True), ("Tenebrous", 4, 21, True)):
+            v = per_nome[nome]
+            self.assertEqual((v["livello"], v["cd"], v["requisito"]), (livello, cd, req), nome)
+            self.assertEqual(set(v["fonti"]), FONTI_AMMESSE, nome)
+
+    def test_patto_le_voci_a_una_fonte_sono_dichiarate_e_senza_discordanze(self):
+        una = [v for v in self.v if len(v["fonti"]) == 1]
+        self.assertEqual(self.p["conti"]["con_una_fonte"], len(una))
+        self.assertTrue(all(v["fonti"] == ["dndtools"] for v in una))
+        self.assertEqual(self.p["conti"]["discordanze"], 0)
+        self.assertNotIn("discordanze", self.p)
+
+
+class ConfrontoVestigi(unittest.TestCase):
+    """unisci_vestigi: il confronto per nome non nasconde le discordanze, epici compresi."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.e = _estrattore()
+
+    def test_vestigio_concorde_ha_due_fonti(self):
+        dnd = [{"nome": "Amon", "livello": 1, "dc": 20, "requisito": True}]
+        pc = {"Amon": {"livello": 1, "dc": 20, "requisito": True}}
+        voci, disc, solo = self.e.unisci_vestigi(dnd, pc)
+        self.assertEqual((voci[0]["fonti"], disc, solo), (["dndtools", "pcgen"], [], []))
+
+    def test_cd_diversa_e_una_discordanza_fuori_dalle_voci(self):
+        dnd = [{"nome": "Amon", "livello": 1, "dc": 20, "requisito": True}]
+        pc = {"Amon": {"livello": 1, "dc": 21, "requisito": True}}
+        voci, disc, _ = self.e.unisci_vestigi(dnd, pc)
+        self.assertEqual((voci, [d["nome"] for d in disc]), ([], ["Amon"]))
+
+    def test_un_epico_senza_cd_che_in_pcgen_ha_una_cd_e_una_discordanza(self):
+        dnd = [{"nome": "Gaia", "livello": 0, "dc": None, "requisito": True}]
+        pc = {"Gaia": {"livello": 9, "dc": 30, "requisito": True}}
+        voci, disc, _ = self.e.unisci_vestigi(dnd, pc)
+        self.assertEqual((voci, [d["nome"] for d in disc]), ([], ["Gaia"]))
+
+    def test_nome_con_punteggiatura_diversa_si_riscontra_e_solo_pcgen_si_dichiara(self):
+        dnd = [{"nome": "Dahlver-Nar", "livello": 2, "dc": 17, "requisito": True}]
+        pc = {"Dahlver Nar": {"livello": 2, "dc": 17, "requisito": True}, "Fantasma": {"livello": 1, "dc": 15, "requisito": False}}
+        voci, disc, solo = self.e.unisci_vestigi(dnd, pc)
+        self.assertEqual((voci[0]["fonti"], disc, solo), (["dndtools", "pcgen"], [], ["Fantasma"]))
+
+    def test_senza_pcgen_la_voce_e_a_fonte_unica_dichiarata(self):
+        dnd = [{"nome": "Kas", "livello": 4, "dc": 25, "requisito": False}]
+        voci, disc, solo = self.e.unisci_vestigi(dnd, {})
+        self.assertEqual((voci[0]["fonti"], disc, solo), (["dndtools"], [], []))
 
 
 if __name__ == "__main__":

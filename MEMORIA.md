@@ -87,6 +87,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
 | 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 3: la magia delle ombre del Tome of Magic per nome | 69 misteri: 9 fondamentali, 21 da apprendista in 7 percorsi, 21 da iniziato in 7 percorsi, 18 da maestro in 6 percorsi. Tutti e 69 hanno due fonti (srd.dndtool… |
+| 2026-12-19 | PIANO-RIPRESA-ORCHESTRATA | R-221, lotto 4: il patto del Tome of Magic per nome | 51 vestigi: livelli 1-8 con 5, 5, 6, 10, 5, 9, 3 e 4 voci, più 4 epici senza CD di legame (tabella di srd.dndtools.org). PCGen (`tm_abilities.lst`) ne ha 32: t… |
 | 2026-12-18 | PIANO-RIPRESA-ORCHESTRATA | R-169, tracciatura del nuovo default dei booklet dopo la #658: nota di superame… | 🟡 Solo documentazione. R-169 resta aperto per la guardia su `text.costs`. |
 | 2026-12-18 | PIANO-RIPRESA (R-291) | Le tabelle dei booklet seguono gli AP: da una a tre colonne restano in colonna,… | ✅ Scelta di Jfs su card («Come gli AP, con guardia 12 cm»); ADR-0188 supera in parte ADR-0185. Nel tema tolte `TABELLA-SOGLIA` e `TABELLA-COLONNE-LARGHE`. Volu… |
 | 2026-12-18 | PIANO-RIPRESA-ORCHESTRATA | R-169, giudice d'impaginazione a tre strati e nuovo default dei booklet (corpo… | 🟡 Giudice VLM bocciato a verità nota (13/20, 8/20); misure fisse contro Jfs 13/23; fascicolo 3: variante più leggibile 16 a 4. Default nuovo: pagine 1.355 → 1.… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-18 | PIANO-RIPRESA-ORCHESTRATA | R-221, correzione del lotto 1: le manovre sono 204, non 219 | Rilievo di Codex sulla #948, verificato: nomi che iniziano come una disciplina (Iron Guard's Glare, Shadow Garrote, Shadow Noose) erano tagliati e producevano… |
 | 2026-12-17 | PIANO-RIPRESA (R-172) | Specchietto della Collana: il click di Durik vuol dire «il bersaglio è sotto» | ✅ Scelta di Jfs del 17/12 applicata alla riga 99 dello specchietto di Hella; chiude l'ultima card dei cinque dubbi di regola. `validate_specchietti` 5/5, 0 err… |
 | 2026-12-17 | PIANO-RIPRESA (R-168) | Giudice automatico della prosa: il 14B misurato su Kaggle e scartato, nodo chiu… | ✅ Qwen3-14B nf4, v5 del kernel (16/12, circa 9 ore su due T4), 83 coppie: qualità al più 0,661 [0,534; 0,769] (diretto e cot), κ al più 0,333, coerenza fra ord… |
-| 2026-12-17 | PIANO-RIPRESA-ORCHESTRATA | R-030: `dm.py regole`, un ingresso unico per `verifica_scheda.py` e i due estra… | Azioni `verifica`, `estrai-classi`, `estrai-liste` che inoltrano a script e estrattori senza logica nuova; `-h` sugli estrattori stampa l'uso e non li lancia.… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 476 voci, l'ultima MS-0476 del 2026-12-19 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 477 voci, l'ultima MS-0477 del 2026-12-19 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

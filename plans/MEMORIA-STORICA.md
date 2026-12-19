@@ -5758,3 +5758,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** il confronto è solo per nome. PCGen non porta percorso né livello, quindi questi due dati vengono da una sola fonte, dndtools, e non hanno una verifica indipendente: chi li userà in una regola dovrà riscontrarli sul libro. Restano da fare truenaming, patto, incarnum e i poteri psionici per nome; R-221 resta aperto.
 - **Trovato nel repo:** `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` · `scripts/tests/test_sottosistemi_residui.py` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
 - **Solo qui:** il numero MS-0476 è libero su main al 19/12; chi fa il merge per secondo rinumera la voce e i rimandi nel CHANGELOG e nel piano.
+
+### MS-0477 · 2026-12-19 · R-221, quarto lotto: il patto del Tome of Magic per nome
+
+- **Data:** 2026-12-19
+- **PR:** —
+- **ADR:** ADR-0126 ADR-0099
+- **Nodo:** R-221
+- **Temi:** r-221 patto vestigi tome-of-magic dndtools pcgen sottosistemi plugin-regole
+- **Origine:** nodo R-221 del piano di ripresa; riga del 2026-12-19 in `plans/CHANGELOG.md`.
+- **Testo:** la tabella `[patto]` di `sistemi/dnd35/dati/sottosistemi_residui.toml` elenca 51 vestigi con nome, livello, CD di legame, requisito e fonti. I livelli da 1 a 8 hanno 5, 5, 6, 10, 5, 9, 3 e 4 voci; i 4 epici (Amun-her Khepeshef, Gaia, Tkhaluuljin, Zuriel) non hanno CD di legame. L'estrattore ha tre funzioni nuove (`vestigi_dndtools`, `vestigi_pcgen`, `unisci_vestigi`): la prima legge `magic/pactMagic/vestiges.html` di srd.dndtools.org, la seconda le voci «Vestige ~ Nome» di `tm_abilities.lst` in PCGen. Il confronto dà 32 vestigi con due fonti che concordano su livello, CD e requisito, 0 discordanze, 0 presenti solo in PCGen. I 19 restanti hanno la sola dndtools, e il campo `fonti` lo dice: The Green Lady, Ahazu, Primus, Arete, i due Astaroth, Cabiri, Kas, Desharis, The Triad, Vanus, Zceryll, Ansitif, Abysm, Ashardalon e i 4 epici. I due Astaroth hanno lo stesso nome nella tabella e si distinguono dal titolo della scheda: «Astaroth, Diabolus of Baator» (CD 20, requisito sì) e «Astaroth, the Unjustly Fallen» (CD 22, requisito no). Nessuna descrizione di regola è copiata.
+- **Decisioni:** stessa forma dei lotti 1 e 3 (campo `fonti`, solo nomi e numeri). Un epico presente in PCGen conta come discordanza, perché PCGen non li porta; la CD vuota è ammessa solo per gli epici. Il verificatore indipendente ha trovato questi due difetti nel confronto, latenti e già corretti, con prove nuove su `unisci_vestigi`. Il regolista ha riletto i dati dalle fonti: 0 errori.
+- **Verifica:** `pytest scripts/tests/test_sottosistemi_residui.py`: 29 passati, di cui 12 con `-k patto` (classi `SottosistemiResiduiPatto` e `ConfrontoVestigi`). `misura_plugin_regole.py --check` esce 0 e non cambia. [manovre] resta 204 e [ombra] 69. Il Bestiario non è toccato.
+- **Questioni aperte:** il libro non è nel repo. Un accordo fra dndtools e PCGen mostra che le due trascrizioni coincidono, non che la stampa dica lo stesso; i 19 vestigi a fonte unica non hanno nemmeno quel riscontro, e chi li userà in una regola dovrà guardare il libro. Restano da fare truenaming, incarnum e i poteri psionici per nome; R-221 resta aperto.
+- **Trovato nel repo:** `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` · `scripts/tests/test_sottosistemi_residui.py` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
+- **Solo qui:** il numero MS-0477 è libero su main al 19/12; chi fa il merge per secondo rinumera la voce e i rimandi nel CHANGELOG e nel piano.

@@ -1,6 +1,6 @@
 # Scritto da plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py:
-# non si modifica a mano. Fonti: srd.dndtools.org (elenco manovre) e PCGen (tob_abilities.lst).
-# Solo nomi, disciplina, tipo e livello: nessuna descrizione di regola.
+# non si modifica a mano. Fonti: srd.dndtools.org (manovre, misteri delle ombre, vestigi) e PCGen (tob_abilities.lst, tm_spells.lst, tm_abilities.lst).
+# Solo nomi e numeri (disciplina, tipo, livello, CD): nessuna descrizione di regola.
 
 [tob]
 fonti = ["dndtools", "pcgen"]
@@ -296,13 +296,68 @@ misteri = [
   { nome = "Army of Shadow", categoria = "maestro", percorso = "Shadow Calling", livello = 9, fonti = ["dndtools", "pcgen"] },
 ]
 
+[patto]
+fonti = ["dndtools", "pcgen"]
+nota = "vestigi del Tome of Magic: solo nome, livello (0 = epico), CD di legame e requisito speciale; confronto per nome senza maiuscole né punteggiatura su livello, CD e requisito; PCGen ne ha 32 su 51, gli altri hanno la sola dndtools e lo dichiarano; i vestigi epici non hanno CD"
+conti = { voci = 51, con_due_fonti = 32, con_una_fonte = 19, discordanze = 0 }
+
+vestigi = [
+  { nome = "Amon", livello = 1, epico = false, cd = 20, requisito = true, fonti = ["dndtools", "pcgen"] },
+  { nome = "Aym", livello = 1, epico = false, cd = 15, requisito = false, fonti = ["dndtools", "pcgen"] },
+  { nome = "Leraje", livello = 1, epico = false, cd = 15, requisito = true, fonti = ["dndtools", "pcgen"] },
+  { nome = "Naberius", livello = 1, epico = false, cd = 15, requisito = true, fonti = ["dndtools", "pcgen"] },
+  { nome = "Ronove", livello = 1, epico = false, cd = 15, requisito = true, fonti = ["dndtools", "pcgen"] },
+  { nome = "Dahlver-Nar", livello = 2, epico = false, cd = 17, requisito = true, fonti = ["dndtools", "pcgen"] },
+  { nome = "The Green Lady", livello = 2, epico = false, cd = 17, requisito = true, fonti = ["dndtools"] },
+  { nome = "Haagenti", livello = 2, epico = false, cd = 17, requisito = true, fonti = ["dndtools", "pcgen"] },
+  { nome = "Malphas", livello = 2, epico = false, cd = 15, requisito = false, fonti = ["dndtools", "pcgen"] },
+  { nome = "Savnok", livello = 2, epico = false, cd = 20, requisito = true, fonti = ["dndtools", "pcgen"] },
+  { nome = "Ahazu", livello = 3, epico = false, cd = 20, requisito = true, fonti = ["dndtools"] },
+  { nome = "Andromalius", livello = 3, epico = false, cd = 20, requisito = true, fonti = ["dndtools", "pcgen"] },
+  { nome = "Focalor", livello = 3, epico = false, cd = 20, requisito = true, fonti = ["dndtools", "pcgen"] },
+  { nome = "Karsus", livello = 3, epico = false, cd = 25, requisito = true, fonti = ["dndtools", "pcgen"] },
+  { nome = "Paimon", livello = 3, epico = false, cd = 20, requisito = false, fonti = ["dndtools", "pcgen"] },
+  { nome = "Primus", livello = 3, epico = false, cd = 24, requisito = true, fonti = ["dndtools"] },
+  { nome = "Agares", livello = 4, epico = false, cd = 22, requisito = true, fonti = ["dndtools", "pcgen"] },
+  { nome = "Andras", livello = 4, epico = false, cd = 22, requisito = false, fonti = ["dndtools", "pcgen"] },
+  { nome = "Arete", livello = 4, epico = false, cd = 21, requisito = true, fonti = ["dndtools"] },
+  { nome = "Astaroth, Diabolus of Baator", livello = 4, epico = false, cd = 20, requisito = true, fonti = ["dndtools"] },
+  { nome = "Astaroth, the Unjustly Fallen", livello = 4, epico = false, cd = 22, requisito = false, fonti = ["dndtools"] },
+  { nome = "Buer", livello = 4, epico = false, cd = 20, requisito = true, fonti = ["dndtools", "pcgen"] },
+  { nome = "Cabiri", livello = 4, epico = false, cd = 18, requisito = true, fonti = ["dndtools"] },
+  { nome = "Eurynome", livello = 4, epico = false, cd = 21, requisito = true, fonti = ["dndtools", "pcgen"] },
+  { nome = "Kas", livello = 4, epico = false, cd = 25, requisito = false, fonti = ["dndtools"] },
+  { nome = "Tenebrous", livello = 4, epico = false, cd = 21, requisito = true, fonti = ["dndtools", "pcgen"] },
+  { nome = "Acererak", livello = 5, epico = false, cd = 25, requisito = true, fonti = ["dndtools", "pcgen"] },
+  { nome = "Balam", livello = 5, epico = false, cd = 25, requisito = true, fonti = ["dndtools", "pcgen"] },
+  { nome = "Dantalion", livello = 5, epico = false, cd = 25, requisito = false, fonti = ["dndtools", "pcgen"] },
+  { nome = "Geryon", livello = 5, epico = false, cd = 25, requisito = true, fonti = ["dndtools", "pcgen"] },
+  { nome = "Otiax", livello = 5, epico = false, cd = 25, requisito = false, fonti = ["dndtools", "pcgen"] },
+  { nome = "Chupoclops", livello = 6, epico = false, cd = 25, requisito = true, fonti = ["dndtools", "pcgen"] },
+  { nome = "Desharis", livello = 6, epico = false, cd = 27, requisito = true, fonti = ["dndtools"] },
+  { nome = "Haures", livello = 6, epico = false, cd = 25, requisito = false, fonti = ["dndtools", "pcgen"] },
+  { nome = "Ipos", livello = 6, epico = false, cd = 26, requisito = true, fonti = ["dndtools", "pcgen"] },
+  { nome = "Shax", livello = 6, epico = false, cd = 26, requisito = true, fonti = ["dndtools", "pcgen"] },
+  { nome = "The Triad", livello = 6, epico = false, cd = 26, requisito = true, fonti = ["dndtools"] },
+  { nome = "Vanus", livello = 6, epico = false, cd = 29, requisito = true, fonti = ["dndtools"] },
+  { nome = "Zagan", livello = 6, epico = false, cd = 25, requisito = true, fonti = ["dndtools", "pcgen"] },
+  { nome = "Zceryll", livello = 6, epico = false, cd = 25, requisito = false, fonti = ["dndtools"] },
+  { nome = "Ansitif", livello = 7, epico = false, cd = 30, requisito = true, fonti = ["dndtools"] },
+  { nome = "Eligor", livello = 7, epico = false, cd = 30, requisito = false, fonti = ["dndtools", "pcgen"] },
+  { nome = "Marchosias", livello = 7, epico = false, cd = 30, requisito = true, fonti = ["dndtools", "pcgen"] },
+  { nome = "Abysm", livello = 8, epico = false, cd = 34, requisito = false, fonti = ["dndtools"] },
+  { nome = "Ashardalon", livello = 8, epico = false, cd = 35, requisito = false, fonti = ["dndtools"] },
+  { nome = "Halphax", livello = 8, epico = false, cd = 32, requisito = true, fonti = ["dndtools", "pcgen"] },
+  { nome = "Orthos", livello = 8, epico = false, cd = 35, requisito = true, fonti = ["dndtools", "pcgen"] },
+  { nome = "Amun-her Khepeshef", livello = 0, epico = true, requisito = true, fonti = ["dndtools"] },
+  { nome = "Gaia", livello = 0, epico = true, requisito = true, fonti = ["dndtools"] },
+  { nome = "Tkhaluuljin", livello = 0, epico = true, requisito = false, fonti = ["dndtools"] },
+  { nome = "Zuriel", livello = 0, epico = true, requisito = true, fonti = ["dndtools"] },
+]
+
 [[non_coperti]]
 sottosistema = "truename"
 motivo = "elenco dei nomi non trovato nelle pagine dndtools lette"
-
-[[non_coperti]]
-sottosistema = "patto"
-motivo = "non ancora cercato in questo giro"
 
 [[non_coperti]]
 sottosistema = "incarnum"

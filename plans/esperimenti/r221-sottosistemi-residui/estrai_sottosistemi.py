@@ -2,11 +2,11 @@
 
 Fonti (cache fuori dal repo, in /tmp/est/r221):
 - srd.dndtools.org, srd/magic/bladeMagic/maneuvers.html (elenco per livello)
-- srd.dndtools.org, srd/magic/shadowMagic/mysteries.html (elenco dei misteri per percorso)
-- PCGen (BahamutDragon/pcgen, data/35e), tome_of_battle/tob_abilities.lst e tome_of_magic/tm_spells.lst (solo campi di chiave e di tipo)
+- srd.dndtools.org, srd/magic/shadowMagic/mysteries.html (elenco dei misteri per percorso) e srd/magic/pactMagic/vestiges.html (tabella dei vestigi)
+- PCGen (BahamutDragon/pcgen, data/35e), tome_of_battle/tob_abilities.lst tome_of_magic/tm_spells.lst e tome_of_magic/tm_abilities.lst (solo campi di chiave, tipo, livello, CD)
 
 Non copia testo di regola: le descrizioni non si leggono. Scrive solo
-sistemi/dnd35/dati/sottosistemi_residui.toml. Lanciare con: python3 -I <questo file> <maneuvers.html> <tob_abilities.lst> <mysteries.html> <tm_spells.lst>
+sistemi/dnd35/dati/sottosistemi_residui.toml. Lanciare con: python3 -I <questo file> <maneuvers.html> <tob_abilities.lst> <mysteries.html> <tm_spells.lst> <vestiges.html> <tm_abilities.lst>
 """
 from __future__ import annotations
 
@@ -175,11 +175,89 @@ def unisci_misteri(dnd: list, pc: "set[str]") -> "tuple[list, list]":
     return voci, solo_pc
 
 
-def scrivi(manovre: list, discordanze: list, ombra: list, destinazione: Path) -> None:
+ORDINALI = {"1st": 1, "2nd": 2, "3rd": 3, "4th": 4, "5th": 5, "6th": 6, "7th": 7, "8th": 8, "Epic": 0}
+RIGA_VESTIGIO = re.compile(r"(1st|2nd|3rd|[4-8]th|Epic) ([A-Z][A-Za-z'\- ]+?) (\d+|\S) (Yes|No)\b")
+
+TITOLO_VESTIGIO = re.compile(r"([A-Z][A-Z'\-, ]+?) Vestige Level: (\w+) Binding DC: (\d+)")
+
+
+def vestigi_dndtools(percorso: Path) -> list:
+    """Vestigi del patto dalla tabella della pagina: nome, livello (0 = epico), CD di legame, requisito speciale.
+    Due vestigi hanno lo stesso nome nella tabella (Astaroth): il nome intero si prende dal titolo della scheda."""
+    s = testo_dndtools(percorso)
+    tabella = s[s.index("Vestige Level"):s.index("VESTIGE DESCRIPTIONS")]
+    tabella = tabella.replace("Vestige Level Vestige Binding DC Special Requirement", " ")
+    titoli = {}
+    for m in TITOLO_VESTIGIO.finditer(s[s.index("VESTIGE DESCRIPTIONS"):]):
+        titoli.setdefault((ORDINALI.get(m.group(2)), int(m.group(3))), []).append(m.group(1).replace("VESTIGE DESCRIPTIONS ", "").title())
+    righe = []
+    for m in RIGA_VESTIGIO.finditer(tabella):
+        dc = int(m.group(3)) if m.group(3).isdigit() else None
+        if (dc is None) != (m.group(1) == "Epic"):  # la CD manca solo ai vestigi epici
+            raise SystemExit(f"CD mancante o inattesa per {m.group(2)!r} ({m.group(1)})")
+        righe.append({"nome": m.group(2).strip(), "livello": ORDINALI[m.group(1)], "dc": dc,
+                      "requisito": m.group(4) == "Yes"})
+    per_nome = {}
+    for r in righe:
+        per_nome.setdefault(r["nome"], []).append(r)
+    for nome, gruppo in per_nome.items():
+        if len(gruppo) > 1:  # stesso nome in due righe: si distingue con il titolo intero della scheda
+            for r in gruppo:
+                intero = [t for t in titoli.get((r["livello"], r["dc"]), []) if t.lower().startswith(nome.lower() + ",")]
+                if len(intero) != 1:
+                    raise SystemExit(f"vestigio omonimo non distinguibile: {nome} {r}")
+                r["nome"] = re.sub(r"\b(Of|The|And)\b", lambda x: x.group(1).lower(), intero[0])
+    for r in righe:
+        r["nome"] = r["nome"].replace("’", "'")
+    per_livello = {l: sum(1 for r in righe if r["livello"] == l) for l in range(9)}
+    if per_livello != {0: 4, 1: 5, 2: 5, 3: 6, 4: 10, 5: 5, 6: 9, 7: 3, 8: 4}:
+        raise SystemExit(f"la tabella dei vestigi non ha i conti attesi (4 epici, 5/5/6/10/5/9/3/4): {per_livello}")
+    nomi = [chiave_nome(r["nome"]) for r in righe]
+    if len(nomi) != len(set(nomi)):
+        raise SystemExit("nomi di vestigi duplicati dopo la distinzione")
+    return righe
+
+
+def vestigi_pcgen(percorso: Path) -> dict:
+    """Vestigi di PCGen (tm_abilities.lst, voci «Vestige ~ Nome»): livello, CD di legame, requisito speciale."""
+    out = {}
+    for riga in percorso.read_text(encoding="utf-8", errors="replace").splitlines():
+        m = re.search(r"KEY:Vestige ~ ([^\t]+)", riga)
+        if not m:
+            continue
+        lv = re.search(r"BinderMaxVestigeLVL,(\d)", riga)
+        dc = re.search(r"ASPECT:Binding DC\|(\d+)", riga)
+        sp = re.search(r"ASPECT:Special Requirement\|(Yes|No)", riga)
+        if not (lv and dc and sp):
+            raise SystemExit(f"voce di vestigio incompleta in PCGen: {m.group(1)}")
+        out[m.group(1).strip()] = {"livello": int(lv.group(1)), "dc": int(dc.group(1)), "requisito": sp.group(1) == "Yes"}
+    return out
+
+
+def unisci_vestigi(dnd: list, pc: dict) -> "tuple[list, list, list]":
+    """Confronto per nome: (voci, discordanze, nomi solo PCGen). Una discordanza non entra fra le voci."""
+    chiavi_pc = {chiave_nome(n): (n, v) for n, v in pc.items()}
+    voci, discordanze, visti = [], [], set()
+    for v in dnd:
+        k = chiave_nome(v["nome"])
+        visti.add(k)
+        if k not in chiavi_pc:
+            voci.append({**v, "fonti": ["dndtools"]})
+            continue
+        altro = chiavi_pc[k][1]
+        if (altro["livello"], altro["dc"], altro["requisito"]) != (v["livello"], v["dc"], v["requisito"]):
+            discordanze.append({"nome": v["nome"], "dndtools": v, "pcgen": altro})
+            continue
+        voci.append({**v, "fonti": ["dndtools", "pcgen"]})
+    solo_pc = sorted(n for k, (n, _) in chiavi_pc.items() if k not in visti)
+    return voci, discordanze, solo_pc
+
+
+def scrivi(manovre: list, discordanze: list, ombra: list, patto: list, patto_discordanze: list, destinazione: Path) -> None:
     righe = [
         "# Scritto da plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py:",
-        "# non si modifica a mano. Fonti: srd.dndtools.org (elenco manovre) e PCGen (tob_abilities.lst).",
-        "# Solo nomi, disciplina, tipo e livello: nessuna descrizione di regola.",
+        "# non si modifica a mano. Fonti: srd.dndtools.org (manovre, misteri delle ombre, vestigi) e PCGen (tob_abilities.lst, tm_spells.lst, tm_abilities.lst).",
+        "# Solo nomi e numeri (disciplina, tipo, livello, CD): nessuna descrizione di regola.",
         "",
         "[tob]",
         'fonti = ["dndtools", "pcgen"]',
@@ -219,9 +297,28 @@ def scrivi(manovre: list, discordanze: list, ombra: list, destinazione: Path) ->
             f'  {{ nome = "{v["nome"]}", categoria = "{v["categoria"]}", percorso = "{v["percorso"]}", '
             f'livello = {v["livello"]}, fonti = [{f}] }},'
         )
-    righe += ["]", "", "[[non_coperti]]", 'sottosistema = "truename"', 'motivo = "elenco dei nomi non trovato nelle pagine dndtools lette"', ""]
+    righe += ["]", ""]
+    due_p = sum(1 for v in patto if len(v["fonti"]) == 2)
+    righe += [
+        "[patto]",
+        'fonti = ["dndtools", "pcgen"]',
+        f'nota = "vestigi del Tome of Magic: solo nome, livello (0 = epico), CD di legame e requisito speciale; confronto per nome senza maiuscole né punteggiatura su livello, CD e requisito; PCGen ne ha {due_p} su {len(patto)}, gli altri hanno la sola dndtools e lo dichiarano; i vestigi epici non hanno CD"',
+        f"conti = {{ voci = {len(patto)}, con_due_fonti = {due_p}, con_una_fonte = {len(patto) - due_p}, discordanze = {len(patto_discordanze)} }}",
+        "",
+        "vestigi = [",
+    ]
+    for v in patto:
+        f = ", ".join(f'"{x}"' for x in v["fonti"])
+        cd = f'cd = {v["dc"]}, ' if v["dc"] is not None else ""
+        righe.append(
+            f'  {{ nome = "{v["nome"]}", livello = {v["livello"]}, epico = {"true" if v["livello"] == 0 else "false"}, '
+            f'{cd}requisito = {"true" if v["requisito"] else "false"}, fonti = [{f}] }},'
+        )
+    righe += ["]", ""]
+    for d in patto_discordanze:
+        righe += ["[[patto.discordanze]]", f'nome = "{d["nome"]}"', ""]
+    righe += ["[[non_coperti]]", 'sottosistema = "truename"', 'motivo = "elenco dei nomi non trovato nelle pagine dndtools lette"', ""]
     for sottosistema, motivo in (
-        ("patto", "non ancora cercato in questo giro"),
         ("incarnum", "non ancora cercato in questo giro"),
         ("poteri_psionici_per_nome", "non ancora cercato in questo giro (R-176 lotto B)"),
     ):
@@ -230,9 +327,9 @@ def scrivi(manovre: list, discordanze: list, ombra: list, destinazione: Path) ->
 
 
 def main(argv: list) -> int:
-    if len(argv) != 5:
-        print("uso: estrai_sottosistemi.py <maneuvers.html> <tob_abilities.lst> <mysteries.html> <tm_spells.lst>",
-              file=sys.stderr)
+    if len(argv) != 7:
+        print("uso: estrai_sottosistemi.py <maneuvers.html> <tob_abilities.lst> <mysteries.html> <tm_spells.lst> "
+              "<vestiges.html> <tm_abilities.lst>", file=sys.stderr)
         return 2
     pc = manovre_pcgen(Path(argv[2]))
     dnd = manovre_dndtools(Path(argv[1]), frozenset(chiave_nome(n) for (_, n) in pc))
@@ -260,10 +357,13 @@ def main(argv: list) -> int:
     ombra, solo_pcgen = unisci_misteri(misteri_dndtools(Path(argv[3])), misteri_pcgen(Path(argv[4])))
     if solo_pcgen:
         print(f"misteri solo in PCGen: {solo_pcgen}")
-    scrivi(manovre, discordanze, ombra, Path(__file__).resolve().parents[3] / "sistemi/dnd35/dati/sottosistemi_residui.toml")
+    patto, patto_discordanze, patto_solo_pcgen = unisci_vestigi(vestigi_dndtools(Path(argv[5])), vestigi_pcgen(Path(argv[6])))
+    if patto_solo_pcgen or patto_discordanze:
+        print(f"vestigi solo in PCGen: {patto_solo_pcgen}; discordanze: {[d['nome'] for d in patto_discordanze]}")
+    scrivi(manovre, discordanze, ombra, patto, patto_discordanze, Path(__file__).resolve().parents[3] / "sistemi/dnd35/dati/sottosistemi_residui.toml")
     print(f"voci {len(manovre)}, due fonti {sum(len(v['fonti']) == 2 for v in manovre)}, "
           f"una fonte {sum(len(v['fonti']) == 1 for v in manovre)}, discordanze {len(discordanze)}; "
-          f"misteri delle ombre {len(ombra)}")
+          f"misteri delle ombre {len(ombra)}; vestigi {len(patto)} ({sum(len(v['fonti']) == 2 for v in patto)} a due fonti)")
     return 0
 
 

@@ -74,3 +74,7 @@ Il lotto B non è chiuso. Restano fuori i poteri psionici per nome, il truename 
 ## Aggiornamento del 2026-12-19 (R-221, lotto 3)
 
 La magia delle ombre è fatta: la tabella `[ombra]` di `sottosistemi_residui.toml` ha 69 misteri (9 fondamentali, 21 da apprendista, 21 da iniziato, 18 da maestro), letti dalla pagina `magic/shadowMagic/mysteries.html` di dndtools e dalle voci «Shadow Mystery ~ Nome» di `tm_spells.lst` di PCGen. Tutti e 69 hanno le due fonti, nessuno ne ha una, nessuno sta solo in PCGen, nessuna discordanza. Il confronto vale per il nome: PCGen non porta percorso né livello, che vengono dalla sola dndtools. Restano fuori truename, patto, incarnum e i poteri psionici per nome.
+
+## Aggiornamento del 2026-12-19 (R-221, lotto 4)
+
+Il patto è fatto: la tabella `[patto]` di `sottosistemi_residui.toml` ha 51 vestigi, letti dalla pagina `magic/pactMagic/vestiges.html` di dndtools (livelli 1-8 con 5, 5, 6, 10, 5, 9, 3 e 4 voci, più 4 epici senza CD di legame) e dalle voci «Vestige ~ Nome» di `tm_abilities.lst` di PCGen. PCGen ne ha 32, e per tutti livello, CD e requisito concordano; i 19 restanti hanno la sola dndtools e lo dichiarano. Il libro non è nel repo, quindi l'accordo fra le due fonti non prova la stampa. Restano fuori truename, incarnum e i poteri psionici per nome.

@@ -1,5 +1,5 @@
 # Scritto da plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py:
-# non si modifica a mano. Fonti: srd.dndtools.org (manovre, misteri delle ombre, vestigi) e PCGen (tob_abilities.lst, tm_spells.lst, tm_abilities.lst).
+# non si modifica a mano. Fonti: srd.dndtools.org (manovre, misteri delle ombre, vestigi, enunciati del truenaming) e PCGen (tob_abilities.lst, tm_spells.lst, tm_abilities.lst).
 # Solo nomi e numeri (disciplina, tipo, livello, CD): nessuna descrizione di regola.
 
 [tob]
@@ -355,9 +355,78 @@ vestigi = [
   { nome = "Zuriel", livello = 0, epico = true, requisito = true, fonti = ["dndtools"] },
 ]
 
-[[non_coperti]]
-sottosistema = "truename"
-motivo = "elenco dei nomi non trovato nelle pagine dndtools lette"
+[truename]
+fonti = ["dndtools"]
+nota = "enunciati del truenaming (Tome of Magic): solo nome, lessico e livello; PCGen non elenca gli enunciati (ha solo i privilegi di classe del Truenamer), quindi ogni voce ha la sola dndtools, dichiarata (ADR-0126 D-D); la pagina serve l'apostrofo dei possessivi come carattere di sostituzione e nei dati torna apostrofo ASCII per inferenza dal modello lettera, carattere, s; i livelli dell'elenco sono riscontrati per nome con le schede di dettaglio, e «Master of the Four Winds» ha nella scheda il titolo «Master the Four Winds»: si tiene il nome dell'elenco; la deroga alle due fonti per dato viene da ADR-0126 D-D e dal nodo R-221"
+conti = { voci = 65, con_due_fonti = 0, con_una_fonte = 65 }
+
+enunciati = [
+  { nome = "Defensive Edge", lessico = "Evolving Mind", livello = 1, fonti = ["dndtools"] },
+  { nome = "Inertia Surge", lessico = "Evolving Mind", livello = 1, fonti = ["dndtools"] },
+  { nome = "Knight's Puissance", lessico = "Evolving Mind", livello = 1, fonti = ["dndtools"] },
+  { nome = "Universal Aptitude", lessico = "Evolving Mind", livello = 1, fonti = ["dndtools"] },
+  { nome = "Word of Nurturing, Minor", lessico = "Evolving Mind", livello = 1, fonti = ["dndtools"] },
+  { nome = "Archer's Eye", lessico = "Evolving Mind", livello = 2, fonti = ["dndtools"] },
+  { nome = "Hidden Truth", lessico = "Evolving Mind", livello = 2, fonti = ["dndtools"] },
+  { nome = "Perceive the Unseen", lessico = "Evolving Mind", livello = 2, fonti = ["dndtools"] },
+  { nome = "Silent Caster", lessico = "Evolving Mind", livello = 2, fonti = ["dndtools"] },
+  { nome = "Speed of the Zephyr", lessico = "Evolving Mind", livello = 2, fonti = ["dndtools"] },
+  { nome = "Strike of Might", lessico = "Evolving Mind", livello = 2, fonti = ["dndtools"] },
+  { nome = "Temporal Twist", lessico = "Evolving Mind", livello = 2, fonti = ["dndtools"] },
+  { nome = "Word of Nurturing, Lesser", lessico = "Evolving Mind", livello = 2, fonti = ["dndtools"] },
+  { nome = "Accelerated Attack", lessico = "Evolving Mind", livello = 3, fonti = ["dndtools"] },
+  { nome = "Energy Negation", lessico = "Evolving Mind", livello = 3, fonti = ["dndtools"] },
+  { nome = "Incarnation of Angels", lessico = "Evolving Mind", livello = 3, fonti = ["dndtools"] },
+  { nome = "Seek the Sky", lessico = "Evolving Mind", livello = 3, fonti = ["dndtools"] },
+  { nome = "Speed of the Zephyr, Greater", lessico = "Evolving Mind", livello = 3, fonti = ["dndtools"] },
+  { nome = "Temporal Spiral", lessico = "Evolving Mind", livello = 3, fonti = ["dndtools"] },
+  { nome = "Vision Sharpened", lessico = "Evolving Mind", livello = 3, fonti = ["dndtools"] },
+  { nome = "Word of Nurturing, Moderate", lessico = "Evolving Mind", livello = 3, fonti = ["dndtools"] },
+  { nome = "Breath of Cleansing", lessico = "Evolving Mind", livello = 4, fonti = ["dndtools"] },
+  { nome = "Caster Lens", lessico = "Evolving Mind", livello = 4, fonti = ["dndtools"] },
+  { nome = "Confounding Resistance", lessico = "Evolving Mind", livello = 4, fonti = ["dndtools"] },
+  { nome = "Magic Contraction", lessico = "Evolving Mind", livello = 4, fonti = ["dndtools"] },
+  { nome = "Morale Boost", lessico = "Evolving Mind", livello = 4, fonti = ["dndtools"] },
+  { nome = "Spell Rebirth", lessico = "Evolving Mind", livello = 4, fonti = ["dndtools"] },
+  { nome = "Word of Bolstering", lessico = "Evolving Mind", livello = 4, fonti = ["dndtools"] },
+  { nome = "Word of Nurturing, Potent", lessico = "Evolving Mind", livello = 4, fonti = ["dndtools"] },
+  { nome = "Eldritch Attraction", lessico = "Evolving Mind", livello = 5, fonti = ["dndtools"] },
+  { nome = "Energy Negation, Greater", lessico = "Evolving Mind", livello = 5, fonti = ["dndtools"] },
+  { nome = "Essence of Lifespark", lessico = "Evolving Mind", livello = 5, fonti = ["dndtools"] },
+  { nome = "Preternatural Clarity", lessico = "Evolving Mind", livello = 5, fonti = ["dndtools"] },
+  { nome = "Seek the Sky, Greater", lessico = "Evolving Mind", livello = 5, fonti = ["dndtools"] },
+  { nome = "Sensory Focus", lessico = "Evolving Mind", livello = 5, fonti = ["dndtools"] },
+  { nome = "Ward of Peace", lessico = "Evolving Mind", livello = 5, fonti = ["dndtools"] },
+  { nome = "Word of Nurturing, Critical", lessico = "Evolving Mind", livello = 5, fonti = ["dndtools"] },
+  { nome = "Breath of Recovery", lessico = "Evolving Mind", livello = 6, fonti = ["dndtools"] },
+  { nome = "Ether Reforged", lessico = "Evolving Mind", livello = 6, fonti = ["dndtools"] },
+  { nome = "Knight's Puissance, Greater", lessico = "Evolving Mind", livello = 6, fonti = ["dndtools"] },
+  { nome = "Mystic Rampart", lessico = "Evolving Mind", livello = 6, fonti = ["dndtools"] },
+  { nome = "Singular Mind", lessico = "Evolving Mind", livello = 6, fonti = ["dndtools"] },
+  { nome = "Word of Nurturing, Greater", lessico = "Evolving Mind", livello = 6, fonti = ["dndtools"] },
+  { nome = "Fortify Armor", lessico = "Crafted Tool", livello = 1, fonti = ["dndtools"] },
+  { nome = "Keen Weapon", lessico = "Crafted Tool", livello = 1, fonti = ["dndtools"] },
+  { nome = "Agitate Metal", lessico = "Crafted Tool", livello = 2, fonti = ["dndtools"] },
+  { nome = "Analyze Item", lessico = "Crafted Tool", livello = 2, fonti = ["dndtools"] },
+  { nome = "Rebuild Item", lessico = "Crafted Tool", livello = 3, fonti = ["dndtools"] },
+  { nome = "Suppress Weapon", lessico = "Crafted Tool", livello = 3, fonti = ["dndtools"] },
+  { nome = "Suppress Item", lessico = "Crafted Tool", livello = 4, fonti = ["dndtools"] },
+  { nome = "Transmute Weapon", lessico = "Crafted Tool", livello = 4, fonti = ["dndtools"] },
+  { nome = "Metamagic Catalyst", lessico = "Crafted Tool", livello = 5, fonti = ["dndtools"] },
+  { nome = "Seize Item", lessico = "Crafted Tool", livello = 5, fonti = ["dndtools"] },
+  { nome = "Fog from the Void", lessico = "Perfected Map", livello = 1, fonti = ["dndtools"] },
+  { nome = "Shield of the Landscape", lessico = "Perfected Map", livello = 1, fonti = ["dndtools"] },
+  { nome = "Shockwave", lessico = "Perfected Map", livello = 1, fonti = ["dndtools"] },
+  { nome = "Energy Vortex", lessico = "Perfected Map", livello = 2, fonti = ["dndtools"] },
+  { nome = "Speak Rock to Mud", lessico = "Perfected Map", livello = 2, fonti = ["dndtools"] },
+  { nome = "Transform the Landscape", lessico = "Perfected Map", livello = 2, fonti = ["dndtools"] },
+  { nome = "Lore of the World", lessico = "Perfected Map", livello = 3, fonti = ["dndtools"] },
+  { nome = "Master of the Four Winds", lessico = "Perfected Map", livello = 3, fonti = ["dndtools"] },
+  { nome = "Thwart the Traveler", lessico = "Perfected Map", livello = 3, fonti = ["dndtools"] },
+  { nome = "Anger the Sleeping Earth", lessico = "Perfected Map", livello = 4, fonti = ["dndtools"] },
+  { nome = "Conjunctive Gate", lessico = "Perfected Map", livello = 4, fonti = ["dndtools"] },
+  { nome = "Deny Passage", lessico = "Perfected Map", livello = 4, fonti = ["dndtools"] },
+]
 
 [[non_coperti]]
 sottosistema = "incarnum"

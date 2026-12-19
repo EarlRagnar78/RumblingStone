@@ -104,7 +104,7 @@ class SottosistemiResiduiTob(unittest.TestCase):
         # sottosistemi che questo giro non copre: restano scritti, non inventati
         non = self.d["non_coperti"]
         nomi = {x["sottosistema"] for x in non}
-        self.assertEqual(nomi, {"truename", "incarnum", "poteri_psionici_per_nome"})
+        self.assertEqual(nomi, {"incarnum", "poteri_psionici_per_nome"})
 
 
 class SottosistemiResiduiOmbra(unittest.TestCase):
@@ -234,6 +234,86 @@ class SottosistemiResiduiPatto(unittest.TestCase):
         self.assertTrue(all(v["fonti"] == ["dndtools"] for v in una))
         self.assertEqual(self.p["conti"]["discordanze"], 0)
         self.assertNotIn("discordanze", self.p)
+
+
+class SottosistemiResiduiTruename(unittest.TestCase):
+    """Truenaming, gli enunciati del Tome of Magic: nome, lessico, livello, una sola fonte dichiarata (R-221 lotto 5)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.d = tomllib.loads(DATI.read_text(encoding="utf-8"))
+        cls.t = cls.d["truename"]
+        cls.v = cls.t["enunciati"]
+
+    def test_truename_solo_nomi_numeri_e_fonte_dichiarata(self):
+        for v in self.v:
+            self.assertEqual(set(v), {"nome", "lessico", "livello", "fonti"}, v.get("nome"))
+            self.assertEqual(v["fonti"], ["dndtools"], v["nome"])
+        self.assertEqual(self.t["conti"], {"voci": 65, "con_due_fonti": 0, "con_una_fonte": 65})
+        self.assertIn("ADR-0126", self.t["nota"])
+
+    def test_truename_conti_per_lessico_e_livello(self):
+        per = {}
+        for v in self.v:
+            per[(v["lessico"], v["livello"])] = per.get((v["lessico"], v["livello"]), 0) + 1
+        self.assertEqual(len(self.v), 65)
+        self.assertEqual({k: n for k, n in per.items() if k[0] == "Evolving Mind"},
+                         {("Evolving Mind", 1): 5, ("Evolving Mind", 2): 8, ("Evolving Mind", 3): 8,
+                          ("Evolving Mind", 4): 8, ("Evolving Mind", 5): 8, ("Evolving Mind", 6): 6})
+        self.assertEqual({k: n for k, n in per.items() if k[0] == "Crafted Tool"},
+                         {("Crafted Tool", l): 2 for l in range(1, 6)})
+        self.assertEqual({k: n for k, n in per.items() if k[0] == "Perfected Map"},
+                         {("Perfected Map", l): 3 for l in range(1, 5)})
+
+    def test_truename_nomi_unici_senza_caratteri_di_sostituzione(self):
+        nomi = [v["nome"] for v in self.v]
+        self.assertEqual(len(nomi), len(set(nomi)))
+        for n in nomi:
+            self.assertNotIn("\ufffd", n)
+
+    def test_truename_ancore_note(self):
+        per_nome = {v["nome"]: v for v in self.v}
+        for nome, lessico, livello in (("Defensive Edge", "Evolving Mind", 1), ("Knight's Puissance", "Evolving Mind", 1),
+                                        ("Archer's Eye", "Evolving Mind", 2), ("Keen Weapon", "Crafted Tool", 1),
+                                        ("Word of Nurturing, Greater", "Evolving Mind", 6),
+                                        ("Deny Passage", "Perfected Map", 4),
+                                        ("Master of the Four Winds", "Perfected Map", 3)):
+            self.assertEqual((per_nome[nome]["lessico"], per_nome[nome]["livello"]), (lessico, livello), nome)
+        self.assertNotIn("Knights Puissance", per_nome)
+
+    def _pagina(self, schede_livelli=(1, 1, 2)):
+        elenco = ("LEXICON OF THE EVOLVING MIND 1ST-LEVEL UTTERANCES Knight\ufffds Puissance : Ally gains +2. "
+                  "Word of Nurturing, Minor : Heal. 2ND-LEVEL UTTERANCES Archer\ufffds Eye : See. "
+                  "LEXICON OF THE CRAFTED TOOL 1ST-LEVEL UTTERANCES Keen Weapon : Edge. ")
+        dettagli = ("LEXICON OF THE EVOLVING MIND Utterances form the bulk. "
+                    f"KNIGHT\u2019S PUISSANCE Level: {schede_livelli[0]} Duration: 1 round "
+                    f"WORD OF NURTURING, MINOR Level: {schede_livelli[1]} Duration: 1 round "
+                    f"ARCHER\u2019S EYE Level: {schede_livelli[2]} Duration: 1 round "
+                    "KEEN WEAPON Level: 1 Duration: 1 round")
+        return f"<html><body>{elenco}{dettagli}</body></html>"
+
+    def _leggi(self, pagina, **kw):
+        import tempfile
+        with tempfile.TemporaryDirectory() as cartella:
+            f = Path(cartella) / "u.html"
+            f.write_text(pagina, encoding="utf-8")
+            return _estrattore().enunciati_dndtools(f, **kw)
+
+    def test_truename_il_parser_ripristina_gli_apostrofi_e_divide_per_lessico(self):
+        voci = self._leggi(self._pagina((1, 1, 2)), attesi=4, gruppi=3)
+        per_nome = {v["nome"]: (v["lessico"], v["livello"]) for v in voci}
+        self.assertEqual(per_nome, {"Knight's Puissance": ("Evolving Mind", 1), "Word of Nurturing, Minor": ("Evolving Mind", 1),
+                                    "Archer's Eye": ("Evolving Mind", 2), "Keen Weapon": ("Crafted Tool", 1)})
+
+    def test_truename_il_parser_ferma_un_livello_discorde_fra_elenco_e_scheda(self):
+        with self.assertRaises(SystemExit) as r:
+            self._leggi(self._pagina((1, 2, 1)), attesi=4, gruppi=3)  # il livello della scheda di «Word of Nurturing» è sbagliato
+        self.assertIn("livello discorde", str(r.exception))
+
+    def test_truename_il_parser_ferma_i_conti_sbagliati(self):
+        with self.assertRaises(SystemExit) as r:
+            self._leggi(self._pagina((1, 1, 2)))  # attesi di default: i 65 del libro
+        self.assertIn("conti attesi", str(r.exception))
 
 
 class ConfrontoVestigi(unittest.TestCase):

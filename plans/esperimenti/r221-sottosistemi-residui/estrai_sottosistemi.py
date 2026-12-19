@@ -2,11 +2,11 @@
 
 Fonti (cache fuori dal repo, in /tmp/est/r221):
 - srd.dndtools.org, srd/magic/bladeMagic/maneuvers.html (elenco per livello)
-- srd.dndtools.org, srd/magic/shadowMagic/mysteries.html (elenco dei misteri per percorso) e srd/magic/pactMagic/vestiges.html (tabella dei vestigi)
+- srd.dndtools.org, srd/magic/shadowMagic/mysteries.html (elenco dei misteri per percorso) srd/magic/pactMagic/vestiges.html (tabella dei vestigi) e srd/magic/truenameMagic/utterances.html (enunciati per lessico e livello)
 - PCGen (BahamutDragon/pcgen, data/35e), tome_of_battle/tob_abilities.lst tome_of_magic/tm_spells.lst e tome_of_magic/tm_abilities.lst (solo campi di chiave, tipo, livello, CD)
 
 Non copia testo di regola: le descrizioni non si leggono. Scrive solo
-sistemi/dnd35/dati/sottosistemi_residui.toml. Lanciare con: python3 -I <questo file> <maneuvers.html> <tob_abilities.lst> <mysteries.html> <tm_spells.lst> <vestiges.html> <tm_abilities.lst>
+sistemi/dnd35/dati/sottosistemi_residui.toml. Lanciare con: python3 -I <questo file> <maneuvers.html> <tob_abilities.lst> <mysteries.html> <tm_spells.lst> <vestiges.html> <tm_abilities.lst> <utterances.html>
 """
 from __future__ import annotations
 
@@ -253,10 +253,56 @@ def unisci_vestigi(dnd: list, pc: dict) -> "tuple[list, list, list]":
     return voci, discordanze, solo_pc
 
 
-def scrivi(manovre: list, discordanze: list, ombra: list, patto: list, patto_discordanze: list, destinazione: Path) -> None:
+# Nell'elenco «Master of the Four Winds», nella scheda di dettaglio della stessa pagina «MASTER THE FOUR WINDS»:
+# si tiene il nome dell'elenco e la differenza è dichiarata nella nota del toml (il libro non c'è per decidere).
+NOMI_DIVERSI_NELLA_SCHEDA = {"masterofthefourwinds": "masterthefourwinds"}
+LESSICI = {"EVOLVING MIND": "Evolving Mind", "CRAFTED TOOL": "Crafted Tool", "PERFECTED MAP": "Perfected Map"}
+
+
+def enunciati_dndtools(percorso: Path, attesi: int = 65, gruppi: int = 15) -> list:
+    """Enunciati del truenaming (Tome of Magic) dall'elenco per lessico e livello della pagina.
+    La pagina serve l'apostrofo dei possessivi come un byte che si legge U+FFFD: nei nomi, lettera + U+FFFD + «s»
+    torna «'» (inferenza dal modello, non dal libro). Riscontro interno, per nome, fra il livello dell'elenco e quello
+    della scheda di dettaglio della stessa pagina (non è una seconda fonte). Una discordanza di nome fra elenco e
+    scheda è dichiarata in NOMI_DIVERSI_NELLA_SCHEDA, non assorbita in silenzio."""
+    s = testo_dndtools(percorso)
+    s = s[s.index("LEXICON OF THE EVOLVING MIND "):]
+    taglio = s.index("LEXICON OF THE EVOLVING MIND U", 10)
+    elenco, dettagli = s[:taglio], s[taglio:]
+    out = []
+    for blocco in re.split(r"(?=LEXICON OF THE )", elenco):
+        m = re.match(r"LEXICON OF THE ([A-Z ]+?) (?=\d)", blocco)
+        if not m:
+            continue
+        lessico = LESSICI[m.group(1)]
+        for sez in re.split(r"(?=\d(?:ST|ND|RD|TH)-LEVEL UTTERANCES)", blocco)[1:]:
+            livello = int(sez[0])
+            corpo = sez.split("UTTERANCES", 1)[1].strip()
+            for e in re.finditer(r"(?:^|\. )([A-Z][^:.]*?) : ", corpo):
+                nome = re.sub(r"(?<=[a-z])\ufffd(?=s\b)", "'", e.group(1).strip())
+                out.append({"nome": nome, "lessico": lessico, "livello": livello})
+    schede = {}
+    for nome, livello in re.findall(r"([A-Z][A-Z'\u2019\ufffd ,\-]+?) Level: (\d)", dettagli):
+        schede[chiave_nome(nome.replace("\u2019", "'"))] = int(livello)
+    for v in out:
+        k = chiave_nome(v["nome"])
+        k = NOMI_DIVERSI_NELLA_SCHEDA.get(k, k)
+        if k not in schede:
+            raise SystemExit(f"enunciato senza scheda di dettaglio: {v['nome']!r}")
+        if schede[k] != v["livello"]:
+            raise SystemExit(f"livello discorde fra elenco e scheda per {v['nome']!r}: {v['livello']} / {schede[k]}")
+    if len(out) != attesi or len({chiave_nome(v["nome"]) for v in out}) != attesi or len({(v["lessico"], v["livello"]) for v in out}) != gruppi:
+        raise SystemExit(f"la pagina non ha i conti attesi ({attesi} enunciati distinti in {gruppi} gruppi): {len(out)}")
+    if any("\ufffd" in v["nome"] for v in out):
+        raise SystemExit("un nome ha ancora un carattere di sostituzione")
+    return out
+
+
+def scrivi(manovre: list, discordanze: list, ombra: list, patto: list, patto_discordanze: list, truename: list,
+          destinazione: Path) -> None:
     righe = [
         "# Scritto da plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py:",
-        "# non si modifica a mano. Fonti: srd.dndtools.org (manovre, misteri delle ombre, vestigi) e PCGen (tob_abilities.lst, tm_spells.lst, tm_abilities.lst).",
+        "# non si modifica a mano. Fonti: srd.dndtools.org (manovre, misteri delle ombre, vestigi, enunciati del truenaming) e PCGen (tob_abilities.lst, tm_spells.lst, tm_abilities.lst).",
         "# Solo nomi e numeri (disciplina, tipo, livello, CD): nessuna descrizione di regola.",
         "",
         "[tob]",
@@ -317,7 +363,17 @@ def scrivi(manovre: list, discordanze: list, ombra: list, patto: list, patto_dis
     righe += ["]", ""]
     for d in patto_discordanze:
         righe += ["[[patto.discordanze]]", f'nome = "{d["nome"]}"', ""]
-    righe += ["[[non_coperti]]", 'sottosistema = "truename"', 'motivo = "elenco dei nomi non trovato nelle pagine dndtools lette"', ""]
+    righe += [
+        "[truename]",
+        'fonti = ["dndtools"]',
+        'nota = "enunciati del truenaming (Tome of Magic): solo nome, lessico e livello; PCGen non elenca gli enunciati (ha solo i privilegi di classe del Truenamer), quindi ogni voce ha la sola dndtools, dichiarata (ADR-0126 D-D); la pagina serve l\'apostrofo dei possessivi come carattere di sostituzione e nei dati torna apostrofo ASCII per inferenza dal modello lettera, carattere, s; i livelli dell\'elenco sono riscontrati per nome con le schede di dettaglio, e «Master of the Four Winds» ha nella scheda il titolo «Master the Four Winds»: si tiene il nome dell\'elenco; la deroga alle due fonti per dato viene da ADR-0126 D-D e dal nodo R-221"',
+        f"conti = {{ voci = {len(truename)}, con_due_fonti = 0, con_una_fonte = {len(truename)} }}",
+        "",
+        "enunciati = [",
+    ]
+    for v in truename:
+        righe.append(f'  {{ nome = "{v["nome"]}", lessico = "{v["lessico"]}", livello = {v["livello"]}, fonti = ["dndtools"] }},')
+    righe += ["]", ""]
     for sottosistema, motivo in (
         ("incarnum", "non ancora cercato in questo giro"),
         ("poteri_psionici_per_nome", "non ancora cercato in questo giro (R-176 lotto B)"),
@@ -327,9 +383,9 @@ def scrivi(manovre: list, discordanze: list, ombra: list, patto: list, patto_dis
 
 
 def main(argv: list) -> int:
-    if len(argv) != 7:
+    if len(argv) != 8:
         print("uso: estrai_sottosistemi.py <maneuvers.html> <tob_abilities.lst> <mysteries.html> <tm_spells.lst> "
-              "<vestiges.html> <tm_abilities.lst>", file=sys.stderr)
+              "<vestiges.html> <tm_abilities.lst> <utterances.html>", file=sys.stderr)
         return 2
     pc = manovre_pcgen(Path(argv[2]))
     dnd = manovre_dndtools(Path(argv[1]), frozenset(chiave_nome(n) for (_, n) in pc))
@@ -360,10 +416,12 @@ def main(argv: list) -> int:
     patto, patto_discordanze, patto_solo_pcgen = unisci_vestigi(vestigi_dndtools(Path(argv[5])), vestigi_pcgen(Path(argv[6])))
     if patto_solo_pcgen or patto_discordanze:
         print(f"vestigi solo in PCGen: {patto_solo_pcgen}; discordanze: {[d['nome'] for d in patto_discordanze]}")
-    scrivi(manovre, discordanze, ombra, patto, patto_discordanze, Path(__file__).resolve().parents[3] / "sistemi/dnd35/dati/sottosistemi_residui.toml")
+    truename = enunciati_dndtools(Path(argv[7]))
+    scrivi(manovre, discordanze, ombra, patto, patto_discordanze, truename, Path(__file__).resolve().parents[3] / "sistemi/dnd35/dati/sottosistemi_residui.toml")
     print(f"voci {len(manovre)}, due fonti {sum(len(v['fonti']) == 2 for v in manovre)}, "
           f"una fonte {sum(len(v['fonti']) == 1 for v in manovre)}, discordanze {len(discordanze)}; "
-          f"misteri delle ombre {len(ombra)}; vestigi {len(patto)} ({sum(len(v['fonti']) == 2 for v in patto)} a due fonti)")
+          f"misteri delle ombre {len(ombra)}; vestigi {len(patto)} ({sum(len(v['fonti']) == 2 for v in patto)} a due fonti); "
+          f"enunciati del truenaming {len(truename)} (una fonte)")
     return 0
 
 

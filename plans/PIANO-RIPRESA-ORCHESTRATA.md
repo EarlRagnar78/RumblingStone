@@ -484,10 +484,11 @@ Le milestone GitHub erano cinque (1 v1.1.0, 2 v1.2.0, 3 v1.3.0, 4 v1.4.0, 5 v1.5
   - Lotto 1 (2026-12-18): manovre dei Tome of Battle fatte (204 voci, 200 con due fonti, 4 con una; MS-0471; conti corretti dal lotto 2); restano truenaming, patto, magia delle ombre, incarnum e i poteri psionici per nome.
   - Lotto 3 (2026-12-19): magia delle ombre del Tome of Magic fatta (69 misteri: 9 fondamentali, 21 da apprendista, 21 da iniziato, 18 da maestro; tutti con due fonti, confrontate per nome fra dndtools e PCGen; MS-0476); restano truenaming, patto, incarnum e i poteri psionici per nome.
   - Lotto 4 (2026-12-19): patto del Tome of Magic fatto (51 vestigi: livelli 1-8 con 5, 5, 6, 10, 5, 9, 3 e 4, più 4 epici senza CD di legame; 32 a due fonti concordi su livello, CD e requisito, 19 a fonte unica dndtools dichiarata, 0 discordanze; MS-0477); restano truenaming, incarnum e i poteri psionici per nome.
+  - Lotto 5 (2026-12-19): truenaming del Tome of Magic fatto (65 enunciati in tre lessici: Evolving Mind 43 con 5, 8, 8, 8, 8 e 6 per livello da 1 a 6, Crafted Tool 10 con 2 per livello da 1 a 5, Perfected Map 12 con 3 per livello da 1 a 4; fonte unica dndtools dichiarata, perché PCGen non elenca gli enunciati; livelli riscontrati per nome con le schede della stessa pagina, 65 su 65 senza differenze; MS-0478); restano incarnum e i poteri psionici per nome.
   - Misura: `misura_plugin_regole.py --check` esce 0; violazioni e non verificabili sul Bestiario dichiarati prima e dopo.
   - Criteri:
     - [x] manovre dei Tome of Battle per nome (lotto 1) · `python3 -m pytest -q scripts/tests/test_sottosistemi_residui.py -k Tob`
-    - [ ] truenaming ha i suoi dati e un test · `python3 -m pytest -q scripts/tests/test_sottosistemi_residui.py -k truename`
+    - [x] truenaming ha i suoi dati e un test · `python3 -m pytest -q scripts/tests/test_sottosistemi_residui.py -k truename`
     - [x] il patto ha i suoi dati e un test · `python3 -m pytest -q scripts/tests/test_sottosistemi_residui.py -k patto`
     - [x] la magia delle ombre ha i suoi dati e un test · `python3 -m pytest -q scripts/tests/test_sottosistemi_residui.py -k ombra`
     - [ ] l'incarnum ha i suoi dati e un test · `python3 -m pytest -q scripts/tests/test_sottosistemi_residui.py -k incarnum`

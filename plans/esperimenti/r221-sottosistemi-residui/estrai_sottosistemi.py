@@ -2,11 +2,11 @@
 
 Fonti (cache fuori dal repo, in /tmp/est/r221):
 - srd.dndtools.org, srd/magic/bladeMagic/maneuvers.html (elenco per livello)
-- srd.dndtools.org, srd/magic/shadowMagic/mysteries.html (elenco dei misteri per percorso) srd/magic/pactMagic/vestiges.html (tabella dei vestigi) e srd/magic/truenameMagic/utterances.html (enunciati per lessico e livello)
-- PCGen (BahamutDragon/pcgen, data/35e), tome_of_battle/tob_abilities.lst tome_of_magic/tm_spells.lst e tome_of_magic/tm_abilities.lst (solo campi di chiave, tipo, livello, CD)
+- srd.dndtools.org, srd/magic/shadowMagic/mysteries.html (elenco dei misteri per percorso), srd/magic/pactMagic/vestiges.html (tabella dei vestigi) e srd/magic/truenameMagic/utterances.html (enunciati per lessico e livello)
+- PCGen (BahamutDragon/pcgen, data/35e), tome_of_battle/tob_abilities.lst tome_of_magic/tm_spells.lst e tome_of_magic/tm_abilities.lst e magic_of_incarnum/moi_abilities.lst (solo campi di chiave, tipo, livello, CD, chakra)
 
 Non copia testo di regola: le descrizioni non si leggono. Scrive solo
-sistemi/dnd35/dati/sottosistemi_residui.toml. Lanciare con: python3 -I <questo file> <maneuvers.html> <tob_abilities.lst> <mysteries.html> <tm_spells.lst> <vestiges.html> <tm_abilities.lst> <utterances.html>
+sistemi/dnd35/dati/sottosistemi_residui.toml. Lanciare con: python3 -I <questo file> <maneuvers.html> <tob_abilities.lst> <mysteries.html> <tm_spells.lst> <vestiges.html> <tm_abilities.lst> <utterances.html> <moi_abilities.lst>
 """
 from __future__ import annotations
 
@@ -298,14 +298,40 @@ def enunciati_dndtools(percorso: Path, attesi: int = 65, gruppi: int = 15) -> li
     return out
 
 
+CLASSI_INCARNUM = ("Incarnate", "Soulborn", "Totemist")
+CHAKRA_ATTESI = {"Arms", "Brow", "Crown", "Feet", "Hands", "Heart", "Shoulders", "Soul", "Throat", "Totem", "Waist"}
+
+
+def soulmeld_pcgen(percorso: Path) -> list:
+    """Soulmeld del Magic of Incarnum da PCGen (moi_abilities.lst): una voce per coppia (classe, nome), con le chakra.
+    Si leggono solo le voci base (TYPE che inizia con SpecialQuality.Soulmeld.): le varianti «(Feet)» e «(Unbound)» sono
+    gli stessi soulmeld già legati o liberi e non sono voci a sé. PCGen dà a volte più chakra per lo stesso soulmeld e
+    chakra diverse da una classe all'altra (il Totemist ha la chakra del totem): si tiene la lista di ogni classe."""
+    voci: dict = {}
+    for riga in percorso.read_text(encoding="utf-8", errors="replace").splitlines():
+        m = re.search(rf"KEY:({'|'.join(CLASSI_INCARNUM)}) Soulmeld ~ ([^\t]+)", riga)
+        tipo = re.search(r"TYPE:([^\t]+)", riga)
+        if not m or not tipo or not tipo.group(1).startswith("SpecialQuality.Soulmeld."):
+            continue
+        chakre = sorted({p[len("Chakra"):] for p in tipo.group(1).split(".") if p.startswith("Chakra")})
+        if not chakre or not set(chakre) <= CHAKRA_ATTESI:
+            raise SystemExit(f"chakra inattese per {m.group(2)!r}: {chakre}")
+        chiave = (m.group(1), m.group(2).strip())
+        if chiave in voci:
+            raise SystemExit(f"soulmeld duplicato in PCGen: {chiave}")
+        voci[chiave] = chakre
+    return [{"nome": n, "classe": c, "chakre": ch} for (c, n), ch in sorted(voci.items(), key=lambda kv: (kv[0][1], kv[0][0]))]
+
+
 def scrivi(manovre: list, discordanze: list, ombra: list, patto: list, patto_discordanze: list, truename: list,
-          destinazione: Path) -> None:
+          incarnum: list, destinazione: Path) -> None:
     righe = [
         "# Scritto da plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py:",
-        "# non si modifica a mano. Fonti: srd.dndtools.org (manovre, misteri delle ombre, vestigi, enunciati del truenaming) e PCGen (tob_abilities.lst, tm_spells.lst, tm_abilities.lst).",
-        "# Solo nomi e numeri (disciplina, tipo, livello, CD): nessuna descrizione di regola.",
+        "# non si modifica a mano. Fonti: srd.dndtools.org (manovre, misteri delle ombre, vestigi, enunciati del truenaming) e PCGen (tob_abilities.lst, tm_spells.lst, tm_abilities.lst, moi_abilities.lst).",
+        "# Solo nomi e numeri (disciplina, tipo, livello, CD, chakra): nessuna descrizione di regola.",
         "# [Private source — Tome of Battle e Tome of Magic (D&D 3.5), solo nomi e numeri]: fuori SRD, come in gs.toml e",
         "# nella GUIDA-MARCATURE; vale per le tabelle [tob], [ombra], [patto] e [truename].",
+        "# [Private source — Magic of Incarnum (D&D 3.5), solo nomi e chakra]: fuori SRD; vale per la tabella [incarnum].",
         "",
         "[tob]",
         'fonti = ["dndtools", "pcgen"]',
@@ -376,8 +402,19 @@ def scrivi(manovre: list, discordanze: list, ombra: list, patto: list, patto_dis
     for v in truename:
         righe.append(f'  {{ nome = "{v["nome"]}", lessico = "{v["lessico"]}", livello = {v["livello"]}, fonti = ["dndtools"] }},')
     righe += ["]", ""]
+    righe += [
+        "[incarnum]",
+        'fonti = ["pcgen"]',
+        'nota = "soulmeld del Magic of Incarnum: solo nome, classe e chakra, una voce per coppia classe-nome; la sola fonte è PCGen (moi_abilities.lst, voci base «Soulmeld»), dichiarata (ADR-0126 D-D e nodo R-221): srd.dndtools.org non ha un elenco dei soulmeld, solo le pagine delle classi; perimetro: le tre classi Incarnate, Soulborn e Totemist (restano fuori i soulmeld delle classi di prestigio e delle razze, come Necrocarnate e Totem Giant); alcuni soulmeld hanno due chakra e il Totemist ha in più la chakra del totem; il token spurio TotemistChakraXyX di PCGen non è una chakra e si scarta; essentia, legami e poteri non sono in questa tabella"',
+        f"conti = {{ voci = {len(incarnum)}, nomi = {len({v['nome'] for v in incarnum})}, con_due_fonti = 0, con_una_fonte = {len(incarnum)} }}",
+        "",
+        "soulmeld = [",
+    ]
+    for v in incarnum:
+        ch = ", ".join(f'"{c}"' for c in v["chakre"])
+        righe.append(f'  {{ nome = "{v["nome"]}", classe = "{v["classe"]}", chakre = [{ch}], fonti = ["pcgen"] }},')
+    righe += ["]", ""]
     for sottosistema, motivo in (
-        ("incarnum", "non ancora cercato in questo giro"),
         ("poteri_psionici_per_nome", "non ancora cercato in questo giro (R-176 lotto B)"),
     ):
         righe += ["[[non_coperti]]", f'sottosistema = "{sottosistema}"', f'motivo = "{motivo}"', ""]
@@ -385,9 +422,9 @@ def scrivi(manovre: list, discordanze: list, ombra: list, patto: list, patto_dis
 
 
 def main(argv: list) -> int:
-    if len(argv) != 8:
+    if len(argv) != 9:
         print("uso: estrai_sottosistemi.py <maneuvers.html> <tob_abilities.lst> <mysteries.html> <tm_spells.lst> "
-              "<vestiges.html> <tm_abilities.lst> <utterances.html>", file=sys.stderr)
+              "<vestiges.html> <tm_abilities.lst> <utterances.html> <moi_abilities.lst>", file=sys.stderr)
         return 2
     pc = manovre_pcgen(Path(argv[2]))
     dnd = manovre_dndtools(Path(argv[1]), frozenset(chiave_nome(n) for (_, n) in pc))
@@ -419,11 +456,12 @@ def main(argv: list) -> int:
     if patto_solo_pcgen or patto_discordanze:
         print(f"vestigi solo in PCGen: {patto_solo_pcgen}; discordanze: {[d['nome'] for d in patto_discordanze]}")
     truename = enunciati_dndtools(Path(argv[7]))
-    scrivi(manovre, discordanze, ombra, patto, patto_discordanze, truename, Path(__file__).resolve().parents[3] / "sistemi/dnd35/dati/sottosistemi_residui.toml")
+    incarnum = soulmeld_pcgen(Path(argv[8]))
+    scrivi(manovre, discordanze, ombra, patto, patto_discordanze, truename, incarnum, Path(__file__).resolve().parents[3] / "sistemi/dnd35/dati/sottosistemi_residui.toml")
     print(f"voci {len(manovre)}, due fonti {sum(len(v['fonti']) == 2 for v in manovre)}, "
           f"una fonte {sum(len(v['fonti']) == 1 for v in manovre)}, discordanze {len(discordanze)}; "
           f"misteri delle ombre {len(ombra)}; vestigi {len(patto)} ({sum(len(v['fonti']) == 2 for v in patto)} a due fonti); "
-          f"enunciati del truenaming {len(truename)} (una fonte)")
+          f"enunciati del truenaming {len(truename)} (una fonte); soulmeld {len(incarnum)} (una fonte)")
     return 0
 
 

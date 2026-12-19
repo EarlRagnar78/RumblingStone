@@ -82,3 +82,8 @@ Il patto è fatto: la tabella `[patto]` di `sottosistemi_residui.toml` ha 51 ves
 ## Aggiornamento del 2026-12-19 (R-221, lotto 5)
 
 Il truenaming è fatto: la tabella `[truename]` di `sottosistemi_residui.toml` ha 65 enunciati, letti dalla pagina `magic/truenameMagic/utterances.html` di dndtools, in tre lessici (Evolving Mind 43, Crafted Tool 10, Perfected Map 12). L'elenco dei nomi c'era: le pagine lette in precedenza non lo avevano. PCGen non elenca gli enunciati, ha solo i privilegi di classe del Truenamer, quindi ogni voce ha la sola dndtools e lo dichiara. Il livello dell'elenco combacia per nome con la scheda di dettaglio della stessa pagina in 65 casi su 65, ma è un controllo interno. Il libro non è nel repo: se ha più enunciati della pagina, la pagina è incompleta. Restano fuori l'incarnum e i poteri psionici per nome.
+
+## Aggiornamento del 2026-12-19 (R-221, lotto 6)
+
+L'incarnum è fatto per i soulmeld: la tabella `[incarnum]` di `sottosistemi_residui.toml` ha 117 voci, una per coppia classe-nome, su 89 nomi distinti (Incarnate 47, Soulborn 32, Totemist 38), ciascuna con la sua chakra. Vengono dalle voci base di `moi_abilities.lst` di PCGen. Su dndtools non c'è un elenco dei soulmeld: le pagine delle classi di baseMoi non li nominano e `powersMoi.html` ha solo quattro poteri psionici, che passano al criterio dei poteri per nome. La fonte è una sola e lo dichiara. Il libro non è nel repo e non si sa se PCGen è completo. Restano fuori essentia, legami e poteri, i soulmeld delle classi di prestigio e delle razze, e i poteri psionici per nome.
+

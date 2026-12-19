@@ -114,7 +114,7 @@ class SottosistemiResiduiTob(unittest.TestCase):
         # sottosistemi che questo giro non copre: restano scritti, non inventati
         non = self.d["non_coperti"]
         nomi = {x["sottosistema"] for x in non}
-        self.assertEqual(nomi, {"incarnum", "poteri_psionici_per_nome"})
+        self.assertEqual(nomi, {"poteri_psionici_per_nome"})
 
 
 class SottosistemiResiduiOmbra(unittest.TestCase):
@@ -324,6 +324,64 @@ class SottosistemiResiduiTruename(unittest.TestCase):
         with self.assertRaises(SystemExit) as r:
             self._leggi(self._pagina((1, 1, 2)))  # attesi di default: i 65 del libro
         self.assertIn("conti attesi", str(r.exception))
+
+
+class SottosistemiResiduiIncarnum(unittest.TestCase):
+    """Incarnum, i soulmeld del Magic of Incarnum: nome, classe, chakra, fonte unica dichiarata (R-221 lotto 6)."""
+
+    CHAKRA = {"Arms", "Brow", "Crown", "Feet", "Hands", "Heart", "Shoulders", "Soul", "Throat", "Totem", "Waist"}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.d = tomllib.loads(DATI.read_text(encoding="utf-8"))
+        cls.i = cls.d["incarnum"]
+        cls.v = cls.i["soulmeld"]
+
+    def test_incarnum_solo_nomi_classi_chakra_e_fonte_dichiarata(self):
+        for v in self.v:
+            self.assertEqual(set(v), {"nome", "classe", "chakre", "fonti"}, v.get("nome"))
+            self.assertEqual(v["fonti"], ["pcgen"], v["nome"])
+            self.assertTrue(v["chakre"] and set(v["chakre"]) <= self.CHAKRA, v["nome"])
+        self.assertEqual(self.i["fonti"], ["pcgen"])
+        self.assertIn("ADR-0126", self.i["nota"])
+
+    def test_incarnum_i_conti_tornano(self):
+        self.assertEqual(self.i["conti"], {"voci": 117, "nomi": 89, "con_due_fonti": 0, "con_una_fonte": 117})
+        self.assertEqual(len(self.v), 117)
+        self.assertEqual(len({v["nome"] for v in self.v}), 89)
+        coppie = [(v["classe"], v["nome"]) for v in self.v]
+        self.assertEqual(len(coppie), len(set(coppie)))
+        per_classe = {}
+        for v in self.v:
+            per_classe[v["classe"]] = per_classe.get(v["classe"], 0) + 1
+        self.assertEqual(per_classe, {"Incarnate": 47, "Soulborn": 32, "Totemist": 38})
+
+    def test_incarnum_senza_varianti_legate_o_libere(self):
+        for v in self.v:
+            self.assertNotIn("(", v["nome"], v["nome"])  # «Acrobat Boots (Feet)» e «(Unbound)» non sono soulmeld a sé
+
+    def test_incarnum_ancore_note(self):
+        per = {(v["classe"], v["nome"]): v["chakre"] for v in self.v}
+        self.assertEqual(per[("Incarnate", "Acrobat Boots")], ["Feet"])
+        self.assertEqual(per[("Incarnate", "Adamant Pauldrons")], ["Shoulders"])
+        self.assertEqual(per[("Incarnate", "Lammasu Mantle")], ["Arms", "Shoulders"])
+        self.assertEqual(per[("Totemist", "Lammasu Mantle")], ["Arms", "Shoulders", "Totem"])
+
+    def test_incarnum_il_parser_ignora_le_varianti_e_ferma_i_doppioni(self):
+        import tempfile
+        base = ("Boots\tKEY:Incarnate Soulmeld ~ Boots\tTYPE:SpecialQuality.Soulmeld.ChakraFeet.Incarnate\n"
+                "Boots (Feet)\tKEY:Incarnate Soulmeld ~ Boots (Feet)\tTYPE:SpecialQuality.IncarnateSoulmeldApplied.Boot\n"
+                "Boots (Unbound)\tKEY:Incarnate Soulmeld ~ Boots (Unbound)\tTYPE:SpecialQuality.IncarnateSoulmeldApplied\n")
+        with tempfile.TemporaryDirectory() as cartella:
+            f = Path(cartella) / "m.lst"
+            f.write_text(base, encoding="utf-8")
+            self.assertEqual(_estrattore().soulmeld_pcgen(f), [{"nome": "Boots", "classe": "Incarnate", "chakre": ["Feet"]}])
+            f.write_text(base + base.splitlines()[0] + "\n", encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                _estrattore().soulmeld_pcgen(f)
+            f.write_text("X\tKEY:Soulborn Soulmeld ~ X\tTYPE:SpecialQuality.Soulmeld.ChakraNowhere\n", encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                _estrattore().soulmeld_pcgen(f)
 
 
 class ConfrontoVestigi(unittest.TestCase):

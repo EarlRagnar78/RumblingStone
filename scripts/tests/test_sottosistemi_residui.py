@@ -31,6 +31,16 @@ def _estrattore():
     return modulo
 
 
+class MarcaFuoriSrd(unittest.TestCase):
+    def test_il_file_dichiara_i_manuali_fuori_srd(self):
+        # Rilievo di Codex sulla #954: le tabelle dei Tome of Battle e Tome of Magic (non SRD) portano la marca
+        # `[Private source — ...]` della GUIDA-MARCATURE, come gs.toml.
+        testa = DATI.read_text(encoding="utf-8").split("\n[tob]", 1)[0]
+        self.assertIn("[Private source — Tome of Battle e Tome of Magic", testa)
+        for tabella in ("[tob]", "[ombra]", "[patto]", "[truename]"):
+            self.assertIn(f"\n{tabella}\n", DATI.read_text(encoding="utf-8"))
+
+
 class SottosistemiResiduiTob(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

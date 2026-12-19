@@ -304,6 +304,8 @@ def scrivi(manovre: list, discordanze: list, ombra: list, patto: list, patto_dis
         "# Scritto da plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py:",
         "# non si modifica a mano. Fonti: srd.dndtools.org (manovre, misteri delle ombre, vestigi, enunciati del truenaming) e PCGen (tob_abilities.lst, tm_spells.lst, tm_abilities.lst).",
         "# Solo nomi e numeri (disciplina, tipo, livello, CD): nessuna descrizione di regola.",
+        "# [Private source — Tome of Battle e Tome of Magic (D&D 3.5), solo nomi e numeri]: fuori SRD, come in gs.toml e",
+        "# nella GUIDA-MARCATURE; vale per le tabelle [tob], [ombra], [patto] e [truename].",
         "",
         "[tob]",
         'fonti = ["dndtools", "pcgen"]',

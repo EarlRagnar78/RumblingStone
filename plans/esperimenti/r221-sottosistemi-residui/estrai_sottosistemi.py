@@ -2,15 +2,17 @@
 
 Fonti (cache fuori dal repo, in /tmp/est/r221):
 - srd.dndtools.org, srd/magic/bladeMagic/maneuvers.html (elenco per livello)
+- srd.dndtools.org, srd/magic/psionics/powers/powersAllCore.html (poteri psionici: liste Psion/Wilder e Psychic Warrior per livello)
 - srd.dndtools.org, srd/magic/shadowMagic/mysteries.html (elenco dei misteri per percorso), srd/magic/pactMagic/vestiges.html (tabella dei vestigi) e srd/magic/truenameMagic/utterances.html (enunciati per lessico e livello)
-- PCGen (BahamutDragon/pcgen, data/35e), tome_of_battle/tob_abilities.lst tome_of_magic/tm_spells.lst e tome_of_magic/tm_abilities.lst e magic_of_incarnum/moi_abilities.lst (solo campi di chiave, tipo, livello, CD, chakra)
+- PCGen (BahamutDragon/pcgen, data/35e), tome_of_battle/tob_abilities.lst tome_of_magic/tm_spells.lst e tome_of_magic/tm_abilities.lst e magic_of_incarnum/moi_abilities.lst e expanded_psionics_handbook/xph_spells.lst (solo campi di chiave, tipo, livello, CD, chakra)
 
 Non copia testo di regola: le descrizioni non si leggono. Scrive solo
-sistemi/dnd35/dati/sottosistemi_residui.toml. Lanciare con: python3 -I <questo file> <maneuvers.html> <tob_abilities.lst> <mysteries.html> <tm_spells.lst> <vestiges.html> <tm_abilities.lst> <utterances.html> <moi_abilities.lst>
+sistemi/dnd35/dati/sottosistemi_residui.toml. Lanciare con: python3 -I <questo file> <maneuvers.html> <tob_abilities.lst> <mysteries.html> <tm_spells.lst> <vestiges.html> <tm_abilities.lst> <utterances.html> <moi_abilities.lst> <powersAllCore.html> <xph_spells.lst>
 """
 from __future__ import annotations
 
 import html
+import unicodedata
 from html.parser import HTMLParser
 import re
 import sys
@@ -298,11 +300,86 @@ def enunciati_dndtools(percorso: Path, attesi: int = 65, gruppi: int = 15) -> li
     return out
 
 
+LISTE_POTERI = {"PSION/WILDER": "psion_wilder", "PSYCHIC WARRIOR": "psychic_warrior"}
+# PCGen scrive «Insanity, Psionic» dove l'SRD scrive «Insanity»: il nome dell'elenco resta quello dell'SRD
+NOMI_PCGEN_DIVERSI_POTERI = {"Insanity, Psionic": "Insanity"}
+
+
+def chiave_potere(nome: str) -> str:
+    n = unicodedata.normalize("NFKD", nome.replace("\u2019", "'")).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]", "", n.lower())
+
+
+def poteri_dndtools(percorso: Path) -> dict:
+    """Poteri psionici dell'SRD (Expanded Psionics Handbook) da powersAllCore.html: {(lista, nome): livello}.
+    Le liste sono quelle per livello di Psion/Wilder (livelli 1-9) e di Psychic Warrior (1-6); le tabelle dei
+    discipline del Psion non si leggono (dicono la disciplina, non un livello di lista). Non si copia nessuna descrizione."""
+    t = percorso.read_text(encoding="utf-8", errors="replace")
+    corrente = None
+    out: dict = {}
+    for m in re.finditer(r'<h6[^>]*>([^<]+)</h6>|<p class="initial"><b><a[^>]*>([^<]+)</a>', t):
+        if m.group(1):
+            mm = re.match(r"(\d)(?:ST|ND|RD|TH)-LEVEL (PSION/WILDER|PSYCHIC WARRIOR) POWERS", html.unescape(m.group(1)).strip())
+            corrente = (LISTE_POTERI[mm.group(2)], int(mm.group(1))) if mm else None
+        elif corrente:
+            nome = html.unescape(m.group(2)).replace("\u2019", "'").strip()
+            if (corrente[0], nome) in out:
+                raise SystemExit(f"potere duplicato nella pagina: {corrente[0]} {nome!r}")
+            out[(corrente[0], nome)] = corrente[1]
+    return out
+
+
+def poteri_pcgen(percorso: Path) -> dict:
+    """Poteri psionici dell'Expanded Psionics Handbook da xph_spells.lst di PCGen: {(lista, nome): livello}.
+    Si leggono le voci CLASSES senza condizione: Wilder (= lista Psion/Wilder) e Psychic Warrior. Le voci del Psion con
+    la condizione [PREVARGTEQ...] sono i poteri di disciplina e non si leggono."""
+    out: dict = {}
+    for riga in percorso.read_text(encoding="utf-8", errors="replace").splitlines():
+        if riga.startswith("#") or "TYPE:Psionic" not in riga:
+            continue
+        nome = riga.split("\t")[0].strip()
+        for campo in re.findall(r"CLASSES:([^\t]+)", riga):
+            for parte in campo.split("|"):
+                if "[" in parte:  # condizione di disciplina: si scarta la sola parte, non l'intero campo
+                    continue
+                mm = re.match(r"(.+)=(\d)$", parte)
+                if not mm:
+                    continue
+                for classe in mm.group(1).split(","):
+                    lista = {"Wilder": "psion_wilder", "Psychic Warrior": "psychic_warrior"}.get(classe.strip())
+                    if lista:
+                        out[(lista, nome)] = int(mm.group(2))
+    return out
+
+
+def unisci_poteri(dnd: dict, pc: dict):
+    """Due fonti per nome (senza accenti né punteggiatura). Ritorna (voci, discordanze, solo_pcgen, riscontrati_dopo_normalizzazione)."""
+    d = {(l, chiave_potere(n)): (n, v) for (l, n), v in dnd.items()}
+    c = {(l, chiave_potere(NOMI_PCGEN_DIVERSI_POTERI.get(n, n))): (n, v) for (l, n), v in pc.items()}
+    voci, discordanze = [], []
+    for chiave in sorted(d, key=lambda k: (k[0], d[k][1], d[k][0].lower())):
+        nome, livello = d[chiave]
+        if chiave in c:
+            if c[chiave][1] != livello:
+                discordanze.append({"nome": nome, "lista": chiave[0], "dndtools": livello, "pcgen": c[chiave][1]})
+                continue
+            fonti = ["dndtools", "pcgen"]
+        else:
+            fonti = ["dndtools"]
+        voci.append({"nome": nome, "lista": chiave[0], "livello": livello, "fonti": fonti})
+    solo_pcgen = sorted(c[k][0] for k in c if k not in d)
+    dopo_norm = sum(1 for k in d if k in c and c[k][0] != d[k][0])
+    return voci, discordanze, solo_pcgen, dopo_norm
+
+
 CLASSI_INCARNUM = ("Incarnate", "Soulborn", "Totemist")
 CHAKRA_ATTESI = {"Arms", "Brow", "Crown", "Feet", "Hands", "Heart", "Shoulders", "Soul", "Throat", "Totem", "Waist"}
 
 
-def soulmeld_pcgen(percorso: Path) -> list:
+ATTESI_SOULMELD = {"Incarnate": 47, "Soulborn": 32, "Totemist": 38}
+
+
+def soulmeld_pcgen(percorso: Path, attesi: dict = ATTESI_SOULMELD) -> list:
     """Soulmeld del Magic of Incarnum da PCGen (moi_abilities.lst): una voce per coppia (classe, nome), con le chakra.
     Si leggono solo le voci base (TYPE che inizia con SpecialQuality.Soulmeld.): le varianti «(Feet)» e «(Unbound)» sono
     gli stessi soulmeld già legati o liberi e non sono voci a sé. PCGen dà a volte più chakra per lo stesso soulmeld e
@@ -320,11 +397,14 @@ def soulmeld_pcgen(percorso: Path) -> list:
         if chiave in voci:
             raise SystemExit(f"soulmeld duplicato in PCGen: {chiave}")
         voci[chiave] = chakre
+    conti = {c: sum(1 for (cl, _) in voci if cl == c) for c in CLASSI_INCARNUM}
+    if conti != attesi:  # fonte unica: un .lst incompleto non passa in silenzio (rilievo Codex sulla #958)
+        raise SystemExit(f"soulmeld: conti attesi {attesi}, trovati {conti}")
     return [{"nome": n, "classe": c, "chakre": ch} for (c, n), ch in sorted(voci.items(), key=lambda kv: (kv[0][1], kv[0][0]))]
 
 
 def scrivi(manovre: list, discordanze: list, ombra: list, patto: list, patto_discordanze: list, truename: list,
-          incarnum: list, destinazione: Path) -> None:
+          incarnum: list, poteri: list, poteri_riscontrati_dopo_normalizzazione: int, destinazione: Path) -> None:
     righe = [
         "# Scritto da plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py:",
         "# non si modifica a mano. Fonti: srd.dndtools.org (manovre, misteri delle ombre, vestigi, enunciati del truenaming) e PCGen (tob_abilities.lst, tm_spells.lst, tm_abilities.lst, moi_abilities.lst).",
@@ -414,17 +494,31 @@ def scrivi(manovre: list, discordanze: list, ombra: list, patto: list, patto_dis
         ch = ", ".join(f'"{c}"' for c in v["chakre"])
         righe.append(f'  {{ nome = "{v["nome"]}", classe = "{v["classe"]}", chakre = [{ch}], fonti = ["pcgen"] }},')
     righe += ["]", ""]
+    righe += [
+        "[poteri]",
+        'fonti = ["dndtools", "pcgen"]',
+        'nota = "poteri psionici dell\'SRD (Expanded Psionics Handbook): solo nome, lista di classe e livello; dndtools da powersAllCore.html (liste per livello di Psion/Wilder e di Psychic Warrior), PCGen da xph_spells.lst (Wilder, che ha la stessa lista del Psion, e Psychic Warrior); i poteri di disciplina del Psion e i poteri dei manuali oltre l\'Expanded Psionics Handbook (Complete Psionic, Storm Front ecc.) non sono in questa tabella; PCGen scrive «Insanity, Psionic» dove l\'SRD scrive «Insanity» e «Deja Vu» senza accenti: il nome è quello dell\'SRD e i due casi si contano in nome_riscontrato_dopo_normalizzazione; i poteri non hanno costo in punti in questa tabella"',
+        f"conti = {{ voci = {len(poteri)}, psion_wilder = {sum(v['lista'] == 'psion_wilder' for v in poteri)}, psychic_warrior = {sum(v['lista'] == 'psychic_warrior' for v in poteri)}, "
+        f"con_due_fonti = {sum(len(v['fonti']) == 2 for v in poteri)}, con_una_fonte = {sum(len(v['fonti']) == 1 for v in poteri)}, "
+        f"nome_riscontrato_dopo_normalizzazione = {poteri_riscontrati_dopo_normalizzazione} }}",
+        "",
+        "poteri = [",
+    ]
+    for v in poteri:
+        fonti = ", ".join(f'"{f}"' for f in v["fonti"])
+        righe.append(f'  {{ nome = "{v["nome"]}", lista = "{v["lista"]}", livello = {v["livello"]}, fonti = [{fonti}] }},')
+    righe += ["]", ""]
     for sottosistema, motivo in (
-        ("poteri_psionici_per_nome", "non ancora cercato in questo giro (R-176 lotto B)"),
+        ("poteri_psionici_oltre_eph", "i poteri di Complete Psionic, Storm Front e degli altri manuali oltre l'Expanded Psionics Handbook, e i poteri di disciplina del Psion, non sono in tabella"),
     ):
         righe += ["[[non_coperti]]", f'sottosistema = "{sottosistema}"', f'motivo = "{motivo}"', ""]
     destinazione.write_text("\n".join(righe), encoding="utf-8")
 
 
 def main(argv: list) -> int:
-    if len(argv) != 9:
+    if len(argv) != 11:
         print("uso: estrai_sottosistemi.py <maneuvers.html> <tob_abilities.lst> <mysteries.html> <tm_spells.lst> "
-              "<vestiges.html> <tm_abilities.lst> <utterances.html> <moi_abilities.lst>", file=sys.stderr)
+              "<vestiges.html> <tm_abilities.lst> <utterances.html> <moi_abilities.lst> <powersAllCore.html> <xph_spells.lst>", file=sys.stderr)
         return 2
     pc = manovre_pcgen(Path(argv[2]))
     dnd = manovre_dndtools(Path(argv[1]), frozenset(chiave_nome(n) for (_, n) in pc))
@@ -457,11 +551,16 @@ def main(argv: list) -> int:
         print(f"vestigi solo in PCGen: {patto_solo_pcgen}; discordanze: {[d['nome'] for d in patto_discordanze]}")
     truename = enunciati_dndtools(Path(argv[7]))
     incarnum = soulmeld_pcgen(Path(argv[8]))
-    scrivi(manovre, discordanze, ombra, patto, patto_discordanze, truename, incarnum, Path(__file__).resolve().parents[3] / "sistemi/dnd35/dati/sottosistemi_residui.toml")
+    poteri, poteri_discordanze, poteri_solo_pcgen, poteri_dopo_norm = unisci_poteri(
+        poteri_dndtools(Path(argv[9])), poteri_pcgen(Path(argv[10])))
+    if poteri_discordanze or poteri_solo_pcgen:
+        raise SystemExit(f"poteri: discordanze {poteri_discordanze}, solo in PCGen {poteri_solo_pcgen}")
+    scrivi(manovre, discordanze, ombra, patto, patto_discordanze, truename, incarnum, poteri, poteri_dopo_norm, Path(__file__).resolve().parents[3] / "sistemi/dnd35/dati/sottosistemi_residui.toml")
     print(f"voci {len(manovre)}, due fonti {sum(len(v['fonti']) == 2 for v in manovre)}, "
           f"una fonte {sum(len(v['fonti']) == 1 for v in manovre)}, discordanze {len(discordanze)}; "
           f"misteri delle ombre {len(ombra)}; vestigi {len(patto)} ({sum(len(v['fonti']) == 2 for v in patto)} a due fonti); "
-          f"enunciati del truenaming {len(truename)} (una fonte); soulmeld {len(incarnum)} (una fonte)")
+          f"enunciati del truenaming {len(truename)} (una fonte); soulmeld {len(incarnum)} (una fonte); "
+          f"poteri psionici {len(poteri)} ({sum(len(v['fonti']) == 2 for v in poteri)} a due fonti)")
     return 0
 
 

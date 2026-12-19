@@ -114,7 +114,7 @@ class SottosistemiResiduiTob(unittest.TestCase):
         # sottosistemi che questo giro non copre: restano scritti, non inventati
         non = self.d["non_coperti"]
         nomi = {x["sottosistema"] for x in non}
-        self.assertEqual(nomi, {"poteri_psionici_per_nome"})
+        self.assertEqual(nomi, {"poteri_psionici_oltre_eph"})
 
 
 class SottosistemiResiduiOmbra(unittest.TestCase):
@@ -326,6 +326,9 @@ class SottosistemiResiduiTruename(unittest.TestCase):
         self.assertIn("conti attesi", str(r.exception))
 
 
+UNO_INCARNATE = {"Incarnate": 1, "Soulborn": 0, "Totemist": 0}
+
+
 class SottosistemiResiduiIncarnum(unittest.TestCase):
     """Incarnum, i soulmeld del Magic of Incarnum: nome, classe, chakra, fonte unica dichiarata (R-221 lotto 6)."""
 
@@ -375,13 +378,24 @@ class SottosistemiResiduiIncarnum(unittest.TestCase):
         with tempfile.TemporaryDirectory() as cartella:
             f = Path(cartella) / "m.lst"
             f.write_text(base, encoding="utf-8")
-            self.assertEqual(_estrattore().soulmeld_pcgen(f), [{"nome": "Boots", "classe": "Incarnate", "chakre": ["Feet"]}])
+            self.assertEqual(_estrattore().soulmeld_pcgen(f, attesi=UNO_INCARNATE), [{"nome": "Boots", "classe": "Incarnate", "chakre": ["Feet"]}])
             f.write_text(base + base.splitlines()[0] + "\n", encoding="utf-8")
             with self.assertRaises(SystemExit):
-                _estrattore().soulmeld_pcgen(f)
+                _estrattore().soulmeld_pcgen(f, attesi=UNO_INCARNATE)
             f.write_text("X\tKEY:Soulborn Soulmeld ~ X\tTYPE:SpecialQuality.Soulmeld.ChakraNowhere\n", encoding="utf-8")
             with self.assertRaises(SystemExit):
-                _estrattore().soulmeld_pcgen(f)
+                _estrattore().soulmeld_pcgen(f, attesi={"Incarnate": 0, "Soulborn": 1, "Totemist": 0})
+
+    def test_incarnum_un_lst_incompleto_ferma_l_estrattore(self):
+        import tempfile
+        riga = "Prova\tKEY:Totemist Soulmeld ~ Prova\tTYPE:SpecialQuality.Soulmeld.ChakraArms\n"
+        with tempfile.TemporaryDirectory() as cartella:
+            f = Path(cartella) / "m.lst"
+            f.write_text(riga, encoding="utf-8")
+            with self.assertRaises(SystemExit) as r:
+                _estrattore().soulmeld_pcgen(f)  # attesi di default: i conti del libro
+            self.assertIn("conti attesi", str(r.exception))
+            self.assertEqual(len(_estrattore().soulmeld_pcgen(f, attesi={"Incarnate": 0, "Soulborn": 0, "Totemist": 1})), 1)
 
 
 class ConfrontoVestigi(unittest.TestCase):
@@ -419,6 +433,95 @@ class ConfrontoVestigi(unittest.TestCase):
         dnd = [{"nome": "Kas", "livello": 4, "dc": 25, "requisito": False}]
         voci, disc, solo = self.e.unisci_vestigi(dnd, {})
         self.assertEqual((voci[0]["fonti"], disc, solo), (["dndtools"], [], []))
+
+
+class SottosistemiResiduiPoteri(unittest.TestCase):
+    """Poteri psionici dell'SRD (Expanded Psionics Handbook) per nome, lista e livello, a due fonti (R-221 lotto 7)."""
+
+    PSION_WILDER = {1: 42, 2: 29, 3: 22, 4: 17, 5: 12, 6: 12, 7: 12, 8: 8, 9: 7}
+    PSYCHIC_WARRIOR = {1: 34, 2: 23, 3: 16, 4: 11, 5: 5, 6: 5}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.d = tomllib.loads(DATI.read_text(encoding="utf-8"))
+        cls.p = cls.d["poteri"]
+        cls.v = cls.p["poteri"]
+        cls.e = _estrattore()
+
+    def test_poteri_i_conti_del_libro_per_lista_e_livello(self):
+        for lista, attesi in (("psion_wilder", self.PSION_WILDER), ("psychic_warrior", self.PSYCHIC_WARRIOR)):
+            conto = {}
+            for v in self.v:
+                if v["lista"] == lista:
+                    conto[v["livello"]] = conto.get(v["livello"], 0) + 1
+            self.assertEqual(conto, attesi, lista)
+        self.assertEqual(len(self.v), 255)
+
+    def test_poteri_conti_dichiarati_e_due_fonti_concordi(self):
+        c = self.p["conti"]
+        self.assertEqual((c["voci"], c["psion_wilder"], c["psychic_warrior"]), (255, 161, 94))
+        self.assertEqual((c["con_due_fonti"], c["con_una_fonte"]), (255, 0))
+        self.assertEqual(c["nome_riscontrato_dopo_normalizzazione"], 2)  # Déjà Vu e Insanity
+        self.assertTrue(all(v["fonti"] == ["dndtools", "pcgen"] for v in self.v))
+
+    def test_poteri_una_voce_per_lista_e_nome_senza_descrizioni(self):
+        chiavi = [(v["lista"], v["nome"]) for v in self.v]
+        self.assertEqual(len(chiavi), len(set(chiavi)))
+        for v in self.v:
+            self.assertEqual(set(v), {"nome", "lista", "livello", "fonti"})
+
+    def test_poteri_il_nome_e_quello_dell_srd(self):
+        nomi = {v["nome"] for v in self.v}
+        self.assertIn("Déjà Vu", nomi)
+        self.assertIn("Insanity", nomi)
+        self.assertNotIn("Insanity, Psionic", nomi)
+
+    def test_poteri_il_parser_legge_liste_e_livelli_e_ferma_un_doppione(self):
+        import tempfile
+        pagina = ("<h6>1ST-LEVEL PSION/WILDER POWERS</h6>"
+                  '<p class="initial"><b><a href="#a">Alfa</a></b>: x</p>'
+                  '<h6>2ND-LEVEL PSYCHIC WARRIOR POWERS</h6>'
+                  '<p class="initial"><b><a href="#b">Beta</a></b>: y</p>'
+                  '<h6>EGOIST (PSYCHOMETABOLISM) DISCIPLINE POWERS</h6>'
+                  '<p class="initial"><b><a href="#c">Gamma</a></b>: z</p>')
+        with tempfile.TemporaryDirectory() as cartella:
+            f = Path(cartella) / "p.html"
+            f.write_text(pagina, encoding="utf-8")
+            self.assertEqual(self.e.poteri_dndtools(f), {("psion_wilder", "Alfa"): 1, ("psychic_warrior", "Beta"): 2})
+            f.write_text(pagina.replace("Beta", "Alfa").replace("2ND-LEVEL PSYCHIC WARRIOR", "2ND-LEVEL PSION/WILDER"), encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                self.e.poteri_dndtools(f)
+
+    def test_poteri_pcgen_salta_le_voci_con_condizione_di_disciplina(self):
+        import tempfile
+        riga = lambda n, c: f"{n}\t\tTYPE:Psionic\t{c}\tSCHOOL:X\n"
+        testo = (riga("Uno", "CLASSES:Psychic Warrior=2\tCLASSES:Psion=2[PREVARGTEQ:PsionicEgoist,1]")
+                 + riga("Due", "CLASSES:Psion,Wilder=5") + riga("Tre", "CLASSES:Psion=4[PREVARGTEQ:PsionicSeer,1]\tCLASSES:PsiSpell=4"))
+        with tempfile.TemporaryDirectory() as cartella:
+            f = Path(cartella) / "x.lst"
+            f.write_text(testo, encoding="utf-8")
+            self.assertEqual(self.e.poteri_pcgen(f), {("psychic_warrior", "Uno"): 2, ("psion_wilder", "Due"): 5})
+
+    def test_poteri_pcgen_scarta_la_sola_parte_condizionata_di_un_campo_con_pipe(self):
+        import tempfile
+        riga = lambda n, c: f"{n}\t\tTYPE:Psionic\t{c}\tSCHOOL:X\n"
+        testo = (riga("Uno", "CLASSES:Psychic Warrior=2|Psion=3[PREVARGTEQ:PsionicNomad,1]")
+                 + riga("Due", "CLASSES:Psion=3[PREVARGTEQ:PsionicSeer,1]|Wilder=4")
+                 + riga("Tre", "CLASSES:Psychic Warrior=2|Psion,Wilder=3"))
+        with tempfile.TemporaryDirectory() as cartella:
+            f = Path(cartella) / "x.lst"
+            f.write_text(testo, encoding="utf-8")
+            self.assertEqual(self.e.poteri_pcgen(f), {("psychic_warrior", "Uno"): 2, ("psion_wilder", "Due"): 4,
+                                                      ("psychic_warrior", "Tre"): 2, ("psion_wilder", "Tre"): 3})
+
+    def test_poteri_unisci_normalizza_gli_accenti_e_ferma_i_livelli_discordi(self):
+        dnd = {("psion_wilder", "Déjà Vu"): 1, ("psion_wilder", "Insanity"): 7, ("psychic_warrior", "Alfa"): 2}
+        pc = {("psion_wilder", "Deja Vu"): 1, ("psion_wilder", "Insanity, Psionic"): 7, ("psychic_warrior", "Alfa"): 3,
+              ("psion_wilder", "Fantasma"): 1}
+        voci, disc, solo, norm = self.e.unisci_poteri(dnd, pc)
+        self.assertEqual(sorted(v["nome"] for v in voci), ["Déjà Vu", "Insanity"])
+        self.assertEqual([d["nome"] for d in disc], ["Alfa"])
+        self.assertEqual((solo, norm), (["Fantasma"], 2))
 
 
 if __name__ == "__main__":

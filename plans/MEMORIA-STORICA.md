@@ -5743,3 +5743,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Origine:** la #658 ha cambiato il default del tema (corpo da 10,2 a 10,8 pt, box read-aloud in tondo) senza toccare ADR-0122, che dice ancora «10,2 pt», né il CHANGELOG della radice né `plans/INDEX.md`.
 - **Testo:** ADR-0122 porta una nota di superamento che rimanda ad ADR-0187 e lascia intatta la decisione del 10 novembre. Il CHANGELOG della radice ha la voce «Cambiato» con le misure della MS-0473 (pagine 1.355 → 1.430, fuori margine 181 = 181, pagine corte 5 → 6). `plans/INDEX.md` ha la riga di R-169 accanto a quella di R-168.
 - **Questioni aperte:** la guardia su `text.costs` (vedove e orfane) non c'è, e R-169 resta aperto per quella. Il box in tondo a 10 pt è una combinazione non votata.
+
+### MS-0476 · 2026-12-19 · R-221, terzo lotto: la magia delle ombre del Tome of Magic per nome
+
+- **Data:** 2026-12-19
+- **PR:** —
+- **ADR:** ADR-0126 ADR-0099
+- **Nodo:** R-221
+- **Temi:** r-221 magia-delle-ombre tome-of-magic dndtools pcgen sottosistemi plugin-regole
+- **Origine:** nodo R-221 del piano di ripresa; riga del 2026-12-19 in `plans/CHANGELOG.md`.
+- **Testo:** la tabella `[ombra]` di `sistemi/dnd35/dati/sottosistemi_residui.toml` elenca 69 misteri con nome, categoria, percorso, livello e fonti: 9 fondamentali, 21 da apprendista in 7 percorsi, 21 da iniziato in 7 percorsi, 18 da maestro in 6 percorsi. L'estrattore ha tre funzioni nuove (`misteri_dndtools`, `misteri_pcgen`, `unisci_misteri`): la prima legge `magic/shadowMagic/mysteries.html` di srd.dndtools.org, la seconda le voci «Shadow Mystery ~ Nome» di `tm_spells.lst` in PCGen. Il confronto fra le fonti dà 69 voci con due fonti, 0 con una, 0 presenti solo in PCGen, 0 discordanze. Il confronto ignora maiuscole e punteggiatura: 64 nomi combaciano uguali e 5 solo dopo la normalizzazione (PCGen scrive «Flesh Fails (Greater)» dove il sito scrive «Flesh Fails, Greater», e lo stesso per Life Fades, Shadow Evocation e Shadows Fade, più «Reflections of things to Come»); i 5 sono contati a parte nel toml, e la differenza è sulla chiave di PCGen (sul nome visibile ne differisce uno solo) (`nome_riscontrato_dopo_normalizzazione`). La voce «A Dummy Entry» di PCGen è un segnaposto e viene scartata. Il file ha solo nomi e numeri, nessuna descrizione di regola.
+- **Decisioni:** si tiene la stessa forma del lotto 1 (campo `fonti`, nessun testo di regola), così il verificatore potrà leggere le due tabelle allo stesso modo. Le manovre non sono state toccate: restano 204.
+- **Verifica:** `pytest scripts/tests/test_sottosistemi_residui.py -k ombra`: 5 passati. `misura_plugin_regole.py --check` esce 0 e non cambia. Il Bestiario non è toccato.
+- **Questioni aperte:** il confronto è solo per nome. PCGen non porta percorso né livello, quindi questi due dati vengono da una sola fonte, dndtools, e non hanno una verifica indipendente: chi li userà in una regola dovrà riscontrarli sul libro. Restano da fare truenaming, patto, incarnum e i poteri psionici per nome; R-221 resta aperto.
+- **Trovato nel repo:** `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` · `scripts/tests/test_sottosistemi_residui.py` · `sistemi/dnd35/dati/sottosistemi_residui.toml` · `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`
+- **Solo qui:** il numero MS-0476 è libero su main al 19/12; chi fa il merge per secondo rinumera la voce e i rimandi nel CHANGELOG e nel piano.

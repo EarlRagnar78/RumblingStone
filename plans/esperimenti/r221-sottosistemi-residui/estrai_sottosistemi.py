@@ -2,10 +2,11 @@
 
 Fonti (cache fuori dal repo, in /tmp/est/r221):
 - srd.dndtools.org, srd/magic/bladeMagic/maneuvers.html (elenco per livello)
-- PCGen (BahamutDragon/pcgen, data/35e), tome_of_battle/tob_abilities.lst (solo campi di chiave e di tipo)
+- srd.dndtools.org, srd/magic/shadowMagic/mysteries.html (elenco dei misteri per percorso)
+- PCGen (BahamutDragon/pcgen, data/35e), tome_of_battle/tob_abilities.lst e tome_of_magic/tm_spells.lst (solo campi di chiave e di tipo)
 
 Non copia testo di regola: le descrizioni non si leggono. Scrive solo
-sistemi/dnd35/dati/sottosistemi_residui.toml. Lanciare con: python3 -I <questo file> <cache> <pcgen-lst>
+sistemi/dnd35/dati/sottosistemi_residui.toml. Lanciare con: python3 -I <questo file> <maneuvers.html> <tob_abilities.lst> <mysteries.html> <tm_spells.lst>
 """
 from __future__ import annotations
 
@@ -117,7 +118,64 @@ def chiave_nome(nome: str) -> str:
     return re.sub(r"[^a-z0-9]", "", nome.lower().replace("’", "'").replace("'", ""))
 
 
-def scrivi(manovre: list, discordanze: list, destinazione: Path) -> None:
+SEZIONI_OMBRA = (("apprendista", "APPRENTICE PATH MYSTERIES"), ("iniziato", "INITIATE PATH MYSTERIES"),
+                 ("maestro", "MASTER PATHS"))
+
+
+def misteri_dndtools(percorso: Path) -> list:
+    """Misteri della magia delle ombre dall'elenco della pagina: nome, categoria, percorso, livello."""
+    s = testo_dndtools(percorso)
+    s = s[s.index("FUNDAMENTAL MYSTERIES"):]
+    if "Level/School" in s:
+        s = s[:s.index("Level/School")]
+    nomi_fond = re.findall(r"(?:^|\. )([A-Z][A-Za-z' ,\-]+?) : ", s[len("FUNDAMENTAL MYSTERIES"):s.index("APPRENTICE PATH")].strip())
+    out = [{"nome": n.strip(), "categoria": "fondamentale", "percorso": "", "livello": 0} for n in nomi_fond]
+    inizi = [(c, s.index(m)) for c, m in SEZIONI_OMBRA]
+    for i, (categoria, a) in enumerate(inizi):
+        b = inizi[i + 1][1] if i + 1 < len(inizi) else len(s)
+        blocco = s[a:b]
+        blocco = blocco[blocco.index("MYSTERIES") + 9 if "MYSTERIES" in blocco[:40] else blocco.index("PATHS") + 5:]
+        percorso_corrente = None
+        for m in re.finditer(r"(?:([A-Z][A-Z' ]+?) )?(\d) ([A-Z][A-Za-z' ,\-]+?) : ", blocco):
+            if m.group(1):
+                percorso_corrente = re.sub(r"\b(Of|And|The)\b", lambda x: x.group(1).lower(), m.group(1).strip().title())
+            out.append({"nome": m.group(3).strip(), "categoria": categoria,
+                        "percorso": percorso_corrente, "livello": int(m.group(2))})
+    conti = {c: sum(1 for v in out if v["categoria"] == c) for c in ("fondamentale", "apprendista", "iniziato", "maestro")}
+    if conti != {"fondamentale": 9, "apprendista": 21, "iniziato": 21, "maestro": 18}:
+        raise SystemExit(f"la pagina non ha i conti del libro (9/21/21/18): {conti}")
+    return out
+
+
+def misteri_pcgen(percorso: Path) -> "set[str]":
+    """Nomi dei misteri delle ombre (voci «Shadow Mystery ~ Nome») nell'elenco di incantesimi di PCGen."""
+    nomi = set()
+    for riga in percorso.read_text(encoding="utf-8", errors="replace").splitlines():
+        m = re.search(r"KEY:Shadow Mystery ~ ([^\t]+)", riga)
+        if m:
+            nomi.add(m.group(1).strip())
+    return nomi
+
+
+def unisci_misteri(dnd: list, pc: "set[str]") -> "tuple[list, list]":
+    """Confronto per nome fra le due fonti: ritorna (voci con fonti, nomi solo PCGen)."""
+    chiavi_pc = {chiave_nome(n): n for n in pc}
+    visti = set()
+    voci = []
+    for v in dnd:
+        k = chiave_nome(v["nome"])
+        if k in visti:
+            raise SystemExit(f"duplicato dndtools {v['nome']!r}")
+        visti.add(k)
+        # il nome combacia solo dopo la normalizzazione (maiuscole, punteggiatura): lo si conta a parte
+        normalizzato = k in chiavi_pc and chiavi_pc[k] != v["nome"]
+        voci.append({**v, "fonti": ["dndtools", "pcgen"] if k in chiavi_pc else ["dndtools"],
+                     "normalizzato": normalizzato})
+    solo_pc = sorted(n for k, n in chiavi_pc.items() if k not in visti)
+    return voci, solo_pc
+
+
+def scrivi(manovre: list, discordanze: list, ombra: list, destinazione: Path) -> None:
     righe = [
         "# Scritto da plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py:",
         "# non si modifica a mano. Fonti: srd.dndtools.org (elenco manovre) e PCGen (tob_abilities.lst).",
@@ -144,10 +202,26 @@ def scrivi(manovre: list, discordanze: list, destinazione: Path) -> None:
             f'  {{ nome = "{d["nome"]}", disciplina = "{d["disciplina"]}", '
             f'dndtools = {d["dndtools"]}, pcgen = {d["pcgen"]} }},'
         )
+    righe += ["]", ""]
+    due = sum(1 for v in ombra if len(v["fonti"]) == 2)
+    righe += [
+        "[ombra]",
+        'fonti = ["dndtools", "pcgen"]',
+        'nota = "magia delle ombre del Tome of Magic: solo nomi, categoria, percorso e livello del percorso (dalla sola dndtools); confronto per nome senza maiuscole né punteggiatura, sulla chiave di PCGen (KEY), e i nomi che combaciano solo così sono contati a parte"',
+        f"conti = {{ voci = {len(ombra)}, con_due_fonti = {due}, con_una_fonte = {len(ombra) - due}, "
+        f"nome_riscontrato_dopo_normalizzazione = {sum(1 for v in ombra if v.get('normalizzato'))} }}",
+        "",
+        "misteri = [",
+    ]
+    for v in ombra:
+        f = ", ".join(f'"{x}"' for x in v["fonti"])
+        righe.append(
+            f'  {{ nome = "{v["nome"]}", categoria = "{v["categoria"]}", percorso = "{v["percorso"]}", '
+            f'livello = {v["livello"]}, fonti = [{f}] }},'
+        )
     righe += ["]", "", "[[non_coperti]]", 'sottosistema = "truename"', 'motivo = "elenco dei nomi non trovato nelle pagine dndtools lette"', ""]
     for sottosistema, motivo in (
         ("patto", "non ancora cercato in questo giro"),
-        ("ombra", "non ancora cercato in questo giro"),
         ("incarnum", "non ancora cercato in questo giro"),
         ("poteri_psionici_per_nome", "non ancora cercato in questo giro (R-176 lotto B)"),
     ):
@@ -156,8 +230,9 @@ def scrivi(manovre: list, discordanze: list, destinazione: Path) -> None:
 
 
 def main(argv: list) -> int:
-    if len(argv) != 3:
-        print("uso: estrai_sottosistemi.py <maneuvers.html> <tob_abilities.lst>", file=sys.stderr)
+    if len(argv) != 5:
+        print("uso: estrai_sottosistemi.py <maneuvers.html> <tob_abilities.lst> <mysteries.html> <tm_spells.lst>",
+              file=sys.stderr)
         return 2
     pc = manovre_pcgen(Path(argv[2]))
     dnd = manovre_dndtools(Path(argv[1]), frozenset(chiave_nome(n) for (_, n) in pc))
@@ -182,9 +257,13 @@ def main(argv: list) -> int:
             fonti = ["dndtools"] if a else ["pcgen"]
         manovre.append({"nome": nome, "disciplina": disc, "tipo": tipo,
                         "livello": livello, "fonti": fonti})
-    scrivi(manovre, discordanze, Path(__file__).resolve().parents[3] / "sistemi/dnd35/dati/sottosistemi_residui.toml")
+    ombra, solo_pcgen = unisci_misteri(misteri_dndtools(Path(argv[3])), misteri_pcgen(Path(argv[4])))
+    if solo_pcgen:
+        print(f"misteri solo in PCGen: {solo_pcgen}")
+    scrivi(manovre, discordanze, ombra, Path(__file__).resolve().parents[3] / "sistemi/dnd35/dati/sottosistemi_residui.toml")
     print(f"voci {len(manovre)}, due fonti {sum(len(v['fonti']) == 2 for v in manovre)}, "
-          f"una fonte {sum(len(v['fonti']) == 1 for v in manovre)}, discordanze {len(discordanze)}")
+          f"una fonte {sum(len(v['fonti']) == 1 for v in manovre)}, discordanze {len(discordanze)}; "
+          f"misteri delle ombre {len(ombra)}")
     return 0
 
 

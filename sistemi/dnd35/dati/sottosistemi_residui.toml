@@ -219,16 +219,89 @@ discordanze = [
   { nome = "Bloodletting Strike", disciplina = "Shadow Hand", dndtools = "Boost/5", pcgen = "Strike/5" },
 ]
 
+[ombra]
+fonti = ["dndtools", "pcgen"]
+nota = "magia delle ombre del Tome of Magic: solo nomi, categoria, percorso e livello del percorso (dalla sola dndtools); confronto per nome senza maiuscole né punteggiatura, sulla chiave di PCGen (KEY), e i nomi che combaciano solo così sono contati a parte"
+conti = { voci = 69, con_due_fonti = 69, con_una_fonte = 0, nome_riscontrato_dopo_normalizzazione = 5 }
+
+misteri = [
+  { nome = "Arrow of Dusk", categoria = "fondamentale", percorso = "", livello = 0, fonti = ["dndtools", "pcgen"] },
+  { nome = "Black Candle", categoria = "fondamentale", percorso = "", livello = 0, fonti = ["dndtools", "pcgen"] },
+  { nome = "Caul of Shadow", categoria = "fondamentale", percorso = "", livello = 0, fonti = ["dndtools", "pcgen"] },
+  { nome = "Liquid Night", categoria = "fondamentale", percorso = "", livello = 0, fonti = ["dndtools", "pcgen"] },
+  { nome = "Mystic Reflections", categoria = "fondamentale", percorso = "", livello = 0, fonti = ["dndtools", "pcgen"] },
+  { nome = "Shadow Hood", categoria = "fondamentale", percorso = "", livello = 0, fonti = ["dndtools", "pcgen"] },
+  { nome = "Sight Obscured", categoria = "fondamentale", percorso = "", livello = 0, fonti = ["dndtools", "pcgen"] },
+  { nome = "Umbral Hand", categoria = "fondamentale", percorso = "", livello = 0, fonti = ["dndtools", "pcgen"] },
+  { nome = "Widened Eyes", categoria = "fondamentale", percorso = "", livello = 0, fonti = ["dndtools", "pcgen"] },
+  { nome = "Steel Shadows", categoria = "apprendista", percorso = "Cloak of Shadows", livello = 1, fonti = ["dndtools", "pcgen"] },
+  { nome = "Sight Eclipsed", categoria = "apprendista", percorso = "Cloak of Shadows", livello = 2, fonti = ["dndtools", "pcgen"] },
+  { nome = "Sharp Shadows", categoria = "apprendista", percorso = "Cloak of Shadows", livello = 3, fonti = ["dndtools", "pcgen"] },
+  { nome = "Carpet of Shadow", categoria = "apprendista", percorso = "Dark Terrain", livello = 1, fonti = ["dndtools", "pcgen"] },
+  { nome = "Black Fire", categoria = "apprendista", percorso = "Dark Terrain", livello = 2, fonti = ["dndtools", "pcgen"] },
+  { nome = "Clinging Darkness", categoria = "apprendista", percorso = "Dark Terrain", livello = 3, fonti = ["dndtools", "pcgen"] },
+  { nome = "Voice of Shadow", categoria = "apprendista", percorso = "Ebon Whispers", livello = 1, fonti = ["dndtools", "pcgen"] },
+  { nome = "Congress of Shadows", categoria = "apprendista", percorso = "Ebon Whispers", livello = 2, fonti = ["dndtools", "pcgen"] },
+  { nome = "Flicker", categoria = "apprendista", percorso = "Ebon Whispers", livello = 3, fonti = ["dndtools", "pcgen"] },
+  { nome = "Bend Perspective", categoria = "apprendista", percorso = "Eyes of Darkness", livello = 1, fonti = ["dndtools", "pcgen"] },
+  { nome = "Piercing Sight", categoria = "apprendista", percorso = "Eyes of Darkness", livello = 2, fonti = ["dndtools", "pcgen"] },
+  { nome = "Killing Shadows", categoria = "apprendista", percorso = "Eyes of Darkness", livello = 3, fonti = ["dndtools", "pcgen"] },
+  { nome = "Dusk and Dawn", categoria = "apprendista", percorso = "Shutters and Clouds", livello = 1, fonti = ["dndtools", "pcgen"] },
+  { nome = "Shadow Skin", categoria = "apprendista", percorso = "Shutters and Clouds", livello = 2, fonti = ["dndtools", "pcgen"] },
+  { nome = "Dancing Shadows", categoria = "apprendista", percorso = "Shutters and Clouds", livello = 3, fonti = ["dndtools", "pcgen"] },
+  { nome = "Life Fades", categoria = "apprendista", percorso = "Touch of Twilight", livello = 1, fonti = ["dndtools", "pcgen"] },
+  { nome = "Flesh Fails", categoria = "apprendista", percorso = "Touch of Twilight", livello = 2, fonti = ["dndtools", "pcgen"] },
+  { nome = "Umbral Touch", categoria = "apprendista", percorso = "Touch of Twilight", livello = 3, fonti = ["dndtools", "pcgen"] },
+  { nome = "Mesmerizing Shade", categoria = "apprendista", percorso = "Umbral Mind", livello = 1, fonti = ["dndtools", "pcgen"] },
+  { nome = "Thoughts of Shadow", categoria = "apprendista", percorso = "Umbral Mind", livello = 2, fonti = ["dndtools", "pcgen"] },
+  { nome = "Afraid of the Dark", categoria = "apprendista", percorso = "Umbral Mind", livello = 3, fonti = ["dndtools", "pcgen"] },
+  { nome = "Warp Spell", categoria = "iniziato", percorso = "Black Magic", livello = 4, fonti = ["dndtools", "pcgen"] },
+  { nome = "Echo Spell", categoria = "iniziato", percorso = "Black Magic", livello = 5, fonti = ["dndtools", "pcgen"] },
+  { nome = "Flood of Shadow", categoria = "iniziato", percorso = "Black Magic", livello = 6, fonti = ["dndtools", "pcgen"] },
+  { nome = "Bolster", categoria = "iniziato", percorso = "Body and Soul", livello = 4, fonti = ["dndtools", "pcgen"] },
+  { nome = "Languor", categoria = "iniziato", percorso = "Body and Soul", livello = 5, fonti = ["dndtools", "pcgen"] },
+  { nome = "Shadow Investiture", categoria = "iniziato", percorso = "Body and Soul", livello = 6, fonti = ["dndtools", "pcgen"] },
+  { nome = "Shadow Evocation", categoria = "iniziato", percorso = "Dark Reflections", livello = 4, fonti = ["dndtools", "pcgen"] },
+  { nome = "Feign Life", categoria = "iniziato", percorso = "Dark Reflections", livello = 5, fonti = ["dndtools", "pcgen"] },
+  { nome = "Shadow Evocation, Greater", categoria = "iniziato", percorso = "Dark Reflections", livello = 6, fonti = ["dndtools", "pcgen"] },
+  { nome = "Step into Shadow", categoria = "iniziato", percorso = "Ebon Roads", livello = 4, fonti = ["dndtools", "pcgen"] },
+  { nome = "Pass into Shadow", categoria = "iniziato", percorso = "Ebon Roads", livello = 5, fonti = ["dndtools", "pcgen"] },
+  { nome = "Voyage into Shadow", categoria = "iniziato", percorso = "Ebon Roads", livello = 6, fonti = ["dndtools", "pcgen"] },
+  { nome = "Aura of Shade", categoria = "iniziato", percorso = "Elemental Shadows", livello = 4, fonti = ["dndtools", "pcgen"] },
+  { nome = "Dark Air or Water", categoria = "iniziato", percorso = "Elemental Shadows", livello = 5, fonti = ["dndtools", "pcgen"] },
+  { nome = "Shadow Storm", categoria = "iniziato", percorso = "Elemental Shadows", livello = 6, fonti = ["dndtools", "pcgen"] },
+  { nome = "Shadows Fade", categoria = "iniziato", percorso = "Unbinding Shade", livello = 4, fonti = ["dndtools", "pcgen"] },
+  { nome = "Unravel Dweomer", categoria = "iniziato", percorso = "Unbinding Shade", livello = 5, fonti = ["dndtools", "pcgen"] },
+  { nome = "Shadows Fade, Greater", categoria = "iniziato", percorso = "Unbinding Shade", livello = 6, fonti = ["dndtools", "pcgen"] },
+  { nome = "Shadow Vision", categoria = "iniziato", percorso = "Veil of Shadows", livello = 4, fonti = ["dndtools", "pcgen"] },
+  { nome = "Curtain of Shadows", categoria = "iniziato", percorso = "Veil of Shadows", livello = 5, fonti = ["dndtools", "pcgen"] },
+  { nome = "Unveil", categoria = "iniziato", percorso = "Veil of Shadows", livello = 6, fonti = ["dndtools", "pcgen"] },
+  { nome = "Life Fades, Greater", categoria = "maestro", percorso = "Breath of Twilight", livello = 7, fonti = ["dndtools", "pcgen"] },
+  { nome = "Flesh Fails, Greater", categoria = "maestro", percorso = "Breath of Twilight", livello = 8, fonti = ["dndtools", "pcgen"] },
+  { nome = "Ephemeral Storm", categoria = "maestro", percorso = "Breath of Twilight", livello = 9, fonti = ["dndtools", "pcgen"] },
+  { nome = "Ephemeral Image", categoria = "maestro", percorso = "Dark Metamorphosis", livello = 7, fonti = ["dndtools", "pcgen"] },
+  { nome = "Umbral Body", categoria = "maestro", percorso = "Dark Metamorphosis", livello = 8, fonti = ["dndtools", "pcgen"] },
+  { nome = "Shadow Time", categoria = "maestro", percorso = "Dark Metamorphosis", livello = 9, fonti = ["dndtools", "pcgen"] },
+  { nome = "Prison of Night", categoria = "maestro", percorso = "Ebon Walls", livello = 7, fonti = ["dndtools", "pcgen"] },
+  { nome = "Tomb of Night", categoria = "maestro", percorso = "Ebon Walls", livello = 8, fonti = ["dndtools", "pcgen"] },
+  { nome = "Consume Essence", categoria = "maestro", percorso = "Ebon Walls", livello = 9, fonti = ["dndtools", "pcgen"] },
+  { nome = "Truth Revealed", categoria = "maestro", percorso = "Eyes of the Night Sky", livello = 7, fonti = ["dndtools", "pcgen"] },
+  { nome = "Far Sight", categoria = "maestro", percorso = "Eyes of the Night Sky", livello = 8, fonti = ["dndtools", "pcgen"] },
+  { nome = "Reflections of Things to Come", categoria = "maestro", percorso = "Eyes of the Night Sky", livello = 9, fonti = ["dndtools", "pcgen"] },
+  { nome = "Dark Soul", categoria = "maestro", percorso = "Heart and Soul", livello = 7, fonti = ["dndtools", "pcgen"] },
+  { nome = "Soul Puppet", categoria = "maestro", percorso = "Heart and Soul", livello = 8, fonti = ["dndtools", "pcgen"] },
+  { nome = "Shadow Surge", categoria = "maestro", percorso = "Heart and Soul", livello = 9, fonti = ["dndtools", "pcgen"] },
+  { nome = "Summon Umbral Servant", categoria = "maestro", percorso = "Shadow Calling", livello = 7, fonti = ["dndtools", "pcgen"] },
+  { nome = "Shadow Plague", categoria = "maestro", percorso = "Shadow Calling", livello = 8, fonti = ["dndtools", "pcgen"] },
+  { nome = "Army of Shadow", categoria = "maestro", percorso = "Shadow Calling", livello = 9, fonti = ["dndtools", "pcgen"] },
+]
+
 [[non_coperti]]
 sottosistema = "truename"
 motivo = "elenco dei nomi non trovato nelle pagine dndtools lette"
 
 [[non_coperti]]
 sottosistema = "patto"
-motivo = "non ancora cercato in questo giro"
-
-[[non_coperti]]
-sottosistema = "ombra"
 motivo = "non ancora cercato in questo giro"
 
 [[non_coperti]]

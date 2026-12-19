@@ -17,7 +17,7 @@ misura sono in `/tmp` e non nel repo: vanno riscritti da un nodo se la misura de
 | Invocazioni (nomi e gradi) | 8 pagine | 0 | tutte | solo i numeri di classe (questo lotto); nessun nome (es. Eldritch Spear assente) |
 | Manovre e stanze (Tome of Battle) | 2 pagine | 0 | tutte | solo le tabelle di classe, a una fonte |
 | Poteri psionici (nomi, livello, punti) | 20 pagine | parziale | da misurare | i nomi stanno nelle liste dei manuali, senza costo in punti |
-| Truename, patto, ombra | 6 pagine | 0 | tutte | nessuna scheda del Bestiario li usa |
+| Truename, patto, ombra | 6 pagine | ombra: 69 misteri (lotto 3); truename e patto 0 | ombra: nome per due fonti, percorso e livello da una | nessuna scheda del Bestiario li usa |
 | Mostri | 8 pagine + indice | `mostri/` del repo | non misurato | fuori dalle regole dei plugin |
 | Oggetti magici | ~14 pagine | `oggetti.toml` (9 tabelle di prezzo) | non misurato | |
 
@@ -70,3 +70,7 @@ Esito: armi e armature sono coperte. Condizioni, combattimento e magia generale 
 Il lotto B (manovre per nome) è fatto per i Tome of Battle: `sistemi/dnd35/dati/sottosistemi_residui.toml` ha 204 manovre in 9 discipline, scritte da `plans/esperimenti/r221-sottosistemi-residui/estrai_sottosistemi.py` dalle pagine di dndtools e da `tob_abilities.lst` di PCGen. 200 voci hanno le due fonti concordi su nome, disciplina, tipo e livello; 4 ne hanno una sola e lo dicono (conti corretti il 18/12: i primi, 219 e 185/34, includevano 15 voci false da nomi tagliati). Una voce è esclusa per discordanza (Bloodletting Strike, Shadow Hand: Boost di 5° per dndtools, Strike di 5° per PCGen). Per disciplina: Desert Wind 27, Devoted Spirit 26, Stone Dragon 24, Tiger Claw 24, Diamond Mind 22, Iron Heart 21, Shadow Hand 21, Setting Sun 20, White Raven 19. Solo nomi e numeri: le fonti non sono OGL.
 
 Il lotto B non è chiuso. Restano fuori i poteri psionici per nome, il truename (l'elenco dei nomi non è nelle pagine dndtools lette), il patto, la magia delle ombre e l'incarnum, le manovre per classe (livello di accesso, numero di conosciute e pronte) e le varianti «Novice». Nessuna regola del verificatore legge ancora il file nuovo, e infatti `verifica_scheda.py Bestiario --json` dà lo stesso risultato prima e dopo (129 schede, 0 violazioni, 97 non verificabili, 21 verificate sul libro).
+
+## Aggiornamento del 2026-12-19 (R-221, lotto 3)
+
+La magia delle ombre è fatta: la tabella `[ombra]` di `sottosistemi_residui.toml` ha 69 misteri (9 fondamentali, 21 da apprendista, 21 da iniziato, 18 da maestro), letti dalla pagina `magic/shadowMagic/mysteries.html` di dndtools e dalle voci «Shadow Mystery ~ Nome» di `tm_spells.lst` di PCGen. Tutti e 69 hanno le due fonti, nessuno ne ha una, nessuno sta solo in PCGen, nessuna discordanza. Il confronto vale per il nome: PCGen non porta percorso né livello, che vengono dalla sola dndtools. Restano fuori truename, patto, incarnum e i poteri psionici per nome.

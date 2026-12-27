@@ -40,7 +40,7 @@
 <text x="38" y="116" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">AE45 — Hobgoblin Veterani + Sergenti (GS 1-2)</text>
 <circle cx="22" cy="127" r="8" fill="#7a1f1f"/>
 <text x="22" y="130.5" font-size="9.5" text-anchor="middle" fill="#fbf1dc" font-weight="bold" font-style="normal">6</text>
-<text x="38" y="131" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">AD55 — Gorthak il Trifronte + ariete gigante (Boss)</text>
+<text x="38" y="131" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">AD55 — Gorthak il Trifronte, con l'ariete portato da due troll (Boss)</text>
 <circle cx="22" cy="142" r="8" fill="#7a1f1f"/>
 <text x="22" y="145.5" font-size="9.5" text-anchor="middle" fill="#fbf1dc" font-weight="bold" font-style="normal">7</text>
 <text x="38" y="146" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">W56 — Doom Hand Warpriests (Chierici)</text>
@@ -71,7 +71,7 @@
 <text x="38" y="279" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">A101–BH108 — La piana a 520 m s.l.m.: gli accampamenti dell'orda stanno 500 m-1 km a sud delle mura, fuori</text>
 <text x="38" y="292" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">mappa</text>
 <line x1="14" y1="303" x2="30" y2="303" stroke="#e0a100" stroke-width="2" stroke-dasharray="6 3"/>
-<text x="38" y="307" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">FASE 1 (round 1-5): fanteria avanza 200→80 m: AD72 → AD32</text>
+<text x="38" y="307" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">FASE 1 (round 1-5): la via della fanteria, dal fondo del pendio a 80 m: AD72 → AD32</text>
 <line x1="14" y1="318" x2="30" y2="318" stroke="#d62828" stroke-width="2" stroke-dasharray="6 3"/>
 <text x="38" y="322" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">FASE 2 (round 6-10): carica finale 80→0 m: AD32 → AD6</text>
 <line x1="14" y1="333" x2="30" y2="333" stroke="#8c2fb8" stroke-width="2" stroke-dasharray="6 3"/>
@@ -79,7 +79,7 @@
 <line x1="14" y1="348" x2="30" y2="348" stroke="#8c2fb8" stroke-width="2" stroke-dasharray="6 3"/>
 <text x="38" y="352" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">FASE 2: aggiramento Worg Riders (destra): BB25 → BE13 → AX5</text>
 <line x1="14" y1="363" x2="30" y2="363" stroke="#1d6fd8" stroke-width="2" stroke-dasharray="6 3"/>
-<text x="38" y="367" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Sorvoli di Fauci di Palude (quota 45 m): K98 → AD61 → P9 → AS9 → AD61</text>
+<text x="38" y="367" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Sorvoli di Fauci di Palude (quota 45 m, 35 alla Torre Ovest): K98 → AD61 → P9 → AS9 → AD61</text>
 <line x1="14" y1="378" x2="30" y2="378" stroke="#8c2fb8" stroke-width="2" stroke-dasharray="6 3"/>
 <text x="38" y="382" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Giganti su per la strada fino al gomito M35 (100 m dalle mura): W72 → M73 → AW54 → M35</text>
 <text x="14" y="421" font-size="13.5" text-anchor="start" fill="#2e2316" font-weight="bold" font-style="normal">Legenda</text>

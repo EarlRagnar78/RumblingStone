@@ -8054,3 +8054,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** prova al tavolo solo simulata: giocatori 5/10 e DM 6/10 sul testo iniziale, poi 6/10 e 7/10 prima delle ultime correzioni; i giocatori restano sotto 7 perché lo scontro dura circa 2 round e la pozza pesa solo sui nani in armatura.
 - **Questioni aperte:** le ultime correzioni non hanno un voto; riquadro della pozza senza voto dei lettori (giro finale); griglia delle gallerie in lavorazione nel thread delle mappe; durata non misurata; numeri marcati `[INFERRED]` nel master.
 - **Rimandi:** `08_La Battaglia Di Hammerfist/ARC08-DEF-2-TRE-GIORNI-DI-SANGUE.md`, nodo R-268.
+
+### MS-0646 · 2026-12-26 · R-265: il testo di Hammerfist torna con la mappa 1
+
+- **Data:** 2026-12-26
+- **PR:** #1150
+- **ADR:** —
+- **Nodo:** R-265
+- **Temi:** hammerfist arc08 mappa1 giganti masso drago adepti fanteria cancello ariete scala gittata
+- **Origine:** confronto fra il testo e la mappa 1 approvata; il DM ha risposto «Sì, tutti e sei» sulla card del 26/12. Fonte: `/mnt/project-files/arc08-6-gennaio/hf1/DIVERGENZE-HF1.md`.
+- **Testo:** il disegno resta fermo e il testo lo segue. I giganti partono fuori tiro e sulla mappa tirano solo da 180 m, mentre la carta a reparti si gioca ancora al round 2. Il masso fa 2d6+8 ovunque. Il drago scende a 35 m davanti alla Torre Ovest. La fanteria all'alba è a 85-130 m. Gli adepti avanzano fino a circa 190 m per la palla di fuoco e usano il raggio rovente a 12 m. Il cancello cade il Giorno 3, ma non al primo colpo, e il ritmo di -80 al giorno resta con l'ariete che batte quando Gorthak non duella. Scala 1,5 m anche per la mappa 1; l'ariete è portato da due troll, come già deciso. Nella vecchia guida agli scontri cambia solo il danno del masso.
+- **Misura:** nella mappa gli adepti sono a 256 m; a incantatore di 6° la palla di fuoco arriva a 192 m e il raggio rovente a 12 m (SRD). Il drago da 45 m dista 32-35 m dalla cima della torre, con un soffio in linea di 30 m; da 35 m dista 25-28 m. Orchi in testa a 85-90 m, hobgoblin a 104-111, veterani a 125-132.
+- **Questioni aperte:** la MAPPA 1 nel repo (`Hammerfist-L2`) è ancora a 3 m per quadretto col gomito M35, finché non entra la tavola approvata a 1,5 m. SRD dà 2d6+7 al masso, il DM ha scelto 2d6+8 (Forza 27 della scheda). Palla di Fuoco degli adepti portata a 6d6 (stregoni di 6°): scelta del coordinatore, reversibile, da dire a Jfs. Legende di `Hammerfist-L2` (testo, legenda della MAPPA 1 e tre SVG, tre righe ciascuno) e dell'Atlante allineate nella stessa PR.
+- **Numero:** MS-0646.

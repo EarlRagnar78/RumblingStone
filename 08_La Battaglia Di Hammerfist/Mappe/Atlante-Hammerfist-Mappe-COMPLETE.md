@@ -231,7 +231,7 @@ Alba Giorno 1 assedio. Esercito Mano Rossa dispiegato formazioni militari perfet
 - 20 War Adepts sparsi (Palle Fuoco, Raggi)
 
 **200m - BOMBARDAMENTO PESANTE:**
-- 8 Giganti (il masso ha incremento 36 m e arriva al massimo a 180 m: da qui non tirano. Salgono la strada fino al gomito a ~100 m dalle mura e tirano da lì, 3d8)
+- 8 Giganti (il masso ha incremento 36 m e arriva al massimo a 180 m: da qui non tirano. Salgono la strada fino al gomito a ~100 m dalle mura e tirano quando arrivano a 180 m, 2d6+8)
 - 2 Ettin (Supporto)
 
 **170m - COMANDO CENTRALE:**
@@ -532,19 +532,19 @@ Mappa mostra tre fasi distinte attacco coordinato Mano Rossa Giorno 1. Frecce in
 
 **Attaccanti Coinvolti:**
 - **Giganti (partono a ~210 m):** Lanciano massi vs mura/torri
-  - Gittata: incremento 36 m, al massimo 180 m (SRD). Salgono la strada fino al gomito a ~100 m dalle mura e tirano da lì, a −4; sulla strada sono bersagli per le baliste
-  - Danni: 3d8 per masso
+  - Gittata: incremento 36 m, al massimo 180 m (SRD). Salgono la strada fino al gomito a ~100 m dalle mura e tirano solo da 180 m, mai prima del round 3 (dal gomito a −4); sulla strada sono bersagli per le baliste
+  - Danni: 2d6+8 per masso
   - Target prioritari: Torri (distruggere baliste), Cancello (creare breccia)
   - Frequenza: 1 masso/2 round per gigante (8 giganti = 4 massi/round)
 
-- **War Adepts (250m):** Lanciano incantesimi ad area
-  - *Palla di Fuoco* (20d6, raggio 6m) vs concentrazioni difensori
-  - *Raggio Rovente* (10d6 linea) vs baliste
+- **War Adepts (250 m):** fuori gittata finché non avanzano
+  - *Palla di Fuoco* (6d6, raggio 6 m) vs concentrazioni difensori, da 190 m
+  - *Raggio Rovente* (4d6, un raggio) vs baliste, solo a 12 m
   - Target prioritari: Bastioni (uccidere difensori), Baliste
   - Frequenza: 20 adepti, staggered (costante copertura magica)
 
 **Movimento Fanteria:**
-- Avanzano da 200m → 80m (30m/round, 4 round)
+- Avanzano dal fondo del pendio fino a 80 m (30 m/round)
 - Mantengono formazioni compatte
 - Scudi alzati vs frecce naniche (AC +2)
 

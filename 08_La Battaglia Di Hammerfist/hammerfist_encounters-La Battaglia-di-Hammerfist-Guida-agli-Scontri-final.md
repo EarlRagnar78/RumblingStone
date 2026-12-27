@@ -286,7 +286,7 @@ MURA ESTERNE - VISTA DALL'ALTO (200m x 150m)
 #### **FASE 1: IL BOMBARDAMENTO (Round 1-3)**
 
 **NEMICI ATTIVI:**
-- **6 Giganti delle Colline:** Lancio sassi (gittata 36m, 2d8+12 danni)
+- **6 Giganti delle Colline:** Lancio sassi (gittata 36m, 2d6+8 danni)
 - **4 Catapulte Orchesche:** Proiettili incendiari (3d6 fuoco, area 6m)
 - **Gorthak il Trifronte:** Coordinamento + lancio massi giganti
 

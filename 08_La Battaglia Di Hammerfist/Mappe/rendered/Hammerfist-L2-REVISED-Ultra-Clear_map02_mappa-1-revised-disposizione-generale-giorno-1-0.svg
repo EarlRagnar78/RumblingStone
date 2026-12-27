@@ -1756,7 +1756,7 @@
 <text x="68" y="3235" font-size="11" fill="#3b2e1e">AE45 — Hobgoblin Veterani + Sergenti (GS 1-2)</text>
 <circle cx="54" cy="3246" r="7" fill="#1a140a" stroke="#fff" stroke-width="1"/>
 <text x="54" y="3249.4" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">6</text>
-<text x="68" y="3250" font-size="11" fill="#3b2e1e">AD55 — Gorthak il Trifronte + ariete gigante (Boss)</text>
+<text x="68" y="3250" font-size="11" fill="#3b2e1e">AD55 — Gorthak il Trifronte, con l'ariete portato da due troll (Boss)</text>
 <circle cx="54" cy="3261" r="7" fill="#1a140a" stroke="#fff" stroke-width="1"/>
 <text x="54" y="3264.4" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">7</text>
 <text x="68" y="3265" font-size="11" fill="#3b2e1e">W56 — Doom Hand Warpriests (Chierici)</text>
@@ -1780,7 +1780,7 @@
 <text x="68" y="3355" font-size="11" fill="#3b2e1e">AD98 — Fauci di Palude + Cavaliere (Drago Nero Vecchio)</text>
 <line x1="46" y1="3366" x2="62" y2="3366" stroke="#e0a100" stroke-width="2" stroke-dasharray="6 3"/>
 <path d="M64 3366L59.67 3368.5L59.67 3363.5Z" fill="#e0a100"/>
-<text x="70" y="3370" font-size="11" fill="#3b2e1e">FASE 1 (round 1-5): fanteria avanza 200→80 m: AD72 → AD32</text>
+<text x="70" y="3370" font-size="11" fill="#3b2e1e">FASE 1 (round 1-5): la via della fanteria, dal fondo del pendio a 80 m: AD72 → AD32</text>
 <line x1="46" y1="3381" x2="62" y2="3381" stroke="#d62828" stroke-width="2" stroke-dasharray="6 3"/>
 <path d="M64 3381L59.67 3383.5L59.67 3378.5Z" fill="#d62828"/>
 <text x="70" y="3385" font-size="11" fill="#3b2e1e">FASE 2 (round 6-10): carica finale 80→0 m: AD32 → AD6</text>
@@ -1792,7 +1792,7 @@
 <text x="70" y="3415" font-size="11" fill="#3b2e1e">FASE 2: aggiramento Worg Riders (destra): BB25 → BE13 → AX5</text>
 <line x1="46" y1="3426" x2="62" y2="3426" stroke="#1d6fd8" stroke-width="2" stroke-dasharray="6 3"/>
 <path d="M64 3426L59.67 3428.5L59.67 3423.5Z" fill="#1d6fd8"/>
-<text x="70" y="3430" font-size="11" fill="#3b2e1e">Sorvoli di Fauci di Palude (quota 45 m): K98 → AD61 → P9 → AS9 → AD61</text>
+<text x="70" y="3430" font-size="11" fill="#3b2e1e">Sorvoli di Fauci di Palude (quota 45 m, 35 alla Torre Ovest): K98 → AD61 → P9 → AS9 → AD61</text>
 <line x1="46" y1="3441" x2="62" y2="3441" stroke="#8c2fb8" stroke-width="2" stroke-dasharray="6 3"/>
 <path d="M64 3441L59.67 3443.5L59.67 3438.5Z" fill="#8c2fb8"/>
 <text x="70" y="3445" font-size="11" fill="#3b2e1e">Giganti su per la strada fino al gomito M35 (100 m dalle mura): W72 → M73 → AW54 → M35</text>

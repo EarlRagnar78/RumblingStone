@@ -78,7 +78,7 @@ Le **gittate** misurano la scelta. L'arco lungo composito arriva a ~330 m
 (10 incrementi da 33 m, SRD): per questo gli accampamenti stanno a 500 m-1 km.
 Il masso di un gigante delle colline ha incremento 36 m e al massimo 5
 incrementi (180 m, SRD): per colpire le mura i giganti devono salire la
-strada fino al primo o al secondo gomito, a 50-100 m dalle mura.
+strada fino al secondo gomito, a circa 100 m dalle mura.
 
 **La fortezza del 372** (Ombra sulla Montagna, ARC-07) aveva due livelli:
 il cortile a +100 (36 × 27 m, mura bianche alte 10,5 m con camminamento di 3 m in cima, DM 22/12) con la porta che è
@@ -500,7 +500,7 @@ NORD ←────────────────────────
  +77m               🟦🟦🟦  FOSSATO al piede del muro, 3 m d'acqua (righe 74-77)
   ║
   ║     ╲  PENDIO ~27% e STRADA A TORNANTI (MAPPA 1)
-  ║      ╲   🔴 i giganti salgono la strada fino a 50-100 m dalle mura
+  ║      ╲   🔴 i giganti salgono la strada fino a ~100 m dalle mura
   0m      ╲________ PIANA, 300 m più a sud; accampamenti a 500 m-1 km
 ```
 
@@ -591,8 +591,8 @@ VISTA DAL CAMPO DI BATTAGLIA (Nemici Guardano Alto) ↑
 
 **1. CANCELLO (BG-BJ73):**
 - PF iniziali: 200
-- Danni al giorno: −80 il Giorno 1, −80 il Giorno 2, gli ultimi 80 nel primo assalto del Giorno 3 (ariete + bombardamento)
-- Inizio Giorno 3: 80 PF (con le riparazioni di +20 per notte), cede nel primo assalto = **DISTRUTTO**
+- Danni al giorno: −80 il Giorno 1, −80 il Giorno 2, gli ultimi 80 il Giorno 3, prima del round 1 di battaglia e non al primo colpo (ariete + bombardamento)
+- Inizio Giorno 3: 80 PF (con le riparazioni di +20 per notte), cede prima del round 1 di battaglia, non al primo colpo = **DISTRUTTO**
 - Conseguenza: varco di 6 m, i nemici entrano nel cortile esterno
 
 **2. MURO EST (CM-CP, righe 59-63):**
@@ -652,7 +652,7 @@ VISTA DAL CAMPO DI BATTAGLIA (Nemici Guardano Alto) ↑
 | Stato | Trigger | Cosa cambia sulla griglia | Effetto meccanico |
 |---|---|---|---|
 | A — Giorno 1-2, difesa intatta | — | tutte le strutture ai PF iniziali; difensori alle postazioni sopra | difesa piena |
-| B — Cancello distrutto | −80 PF al giorno per ariete e bombardamento (200 → 120 a fine Giorno 1 → 140 dopo la notte → 60 a fine Giorno 2 → 80 all'alba del Giorno 3, 0 nel primo assalto) | Cancello (BG-BJ73) a 0 PF | Giorno 3: varco di 6 m, nemici nel cortile esterno |
+| B — Cancello distrutto | −80 PF al giorno per ariete e bombardamento (200 → 120 a fine Giorno 1 → 140 dopo la notte → 60 a fine Giorno 2 → 80 all'alba del Giorno 3, 0 prima del round 1 di battaglia) | Cancello (BG-BJ73) a 0 PF | Giorno 3: varco di 6 m, nemici nel cortile esterno |
 | C — Breccia Muro Est | −120 PF da giganti e catapulte (240 → 120, metà Giorno 2) | breccia di 7,5 m nel Muro Est (CM-CP, righe 59-63) | secondo punto d'ingresso; Bastione G2 preso alle spalle |
 | D — Torre Est crollata | −80 PF di bombardamento continuo (160 → 80, metà Giorno 2) | cima della Torre Est collassa | perse 2 baliste e 10 balestrieri; copertura dimezzata |
 | E — Giorno 3, critico | esito combinato di B+C+D | il cortile esterno cade; l'atrio della cittadella (BJ-BM21) cede; dal colpo al Re chi è lì può provare a spostare la statua e aprire il tunnel (BH21); Harbek tiene in vita Re Thorek (BH34) | evacuazione verso il Cuore della Montagna (dettagli: `Hammerfist-L3-REVISED-Ultra-Clear.md`, MAPPA H3-1) |
@@ -806,7 +806,7 @@ DIMENSIONI: 60 colonne × 108 righe · 3 m/quadretto
 @mark 3 ; AE32 ; Fanteria Orchesca (GS 1/2)
 @mark 4 ; AE38 ; Fanteria Hobgoblin Standard (GS 1/2)
 @mark 5 ; AE45 ; Hobgoblin Veterani + Sergenti (GS 1-2)
-@mark 6 ; AD55 ; Gorthak il Trifronte + ariete gigante (Boss)
+@mark 6 ; AD55 ; Gorthak il Trifronte, con l'ariete portato da due troll (Boss)
 @mark 7 ; W56 ; Doom Hand Warpriests (Chierici)
 @mark 8 ; AM56 ; Shamani Draconici (Adepti)
 @mark 9 ; AD62 ; Generale Grimjaw + 4 Orog (Comandante)
@@ -814,11 +814,11 @@ DIMENSIONI: 60 colonne × 108 righe · 3 m/quadretto
 @mark 11 ; AJ72 ; Ettin (GS 6)
 @mark 12 ; AE88 ; War Adepts (Incantatori)
 @mark 13 ; AD98 ; Fauci di Palude + Cavaliere (Drago Nero Vecchio)
-@path FASE 1 (round 1-5): fanteria avanza 200→80 m ; AD72 AD32 ; #e0a100
+@path FASE 1 (round 1-5): la via della fanteria, dal fondo del pendio a 80 m ; AD72 AD32 ; #e0a100
 @path FASE 2 (round 6-10): carica finale 80→0 m ; AD32 AD6 ; #d62828
 @path FASE 2: aggiramento Worg Riders (sinistra) ; G25 D13 K5 ; #8c2fb8
 @path FASE 2: aggiramento Worg Riders (destra) ; BB25 BE13 AX5 ; #8c2fb8
-@path Sorvoli di Fauci di Palude (quota 45 m) ; K98 AD61 P9 AS9 AD61 ; #1d6fd8
+@path Sorvoli di Fauci di Palude (quota 45 m, 35 alla Torre Ovest) ; K98 AD61 P9 AS9 AD61 ; #1d6fd8
 @zone N1-AU2 ; Fronte sud della fortezza, 102 m: mura 12 m, torri 20 m, bastioni G1-G2 ai lati del cancello (griglia di precisione: MAPPA 2A REVISED)
 @tipo strategica esterno
 @luogo Hammerfist, porta principale
@@ -827,7 +827,7 @@ DIMENSIONI: 60 colonne × 108 righe · 3 m/quadretto
 @path Giganti su per la strada fino al gomito M35 (100 m dalle mura) ; W72 M73 AW54 M35 ; #8c2fb8
 @zone A101-BH108 ; La piana a 520 m s.l.m.: gli accampamenti dell'orda stanno 500 m-1 km a sud delle mura, fuori mappa
 @zone AW16 ; Primo gomito della strada, 50 m dalle mura
-@zone M35 ; Secondo gomito, 100 m dalle mura: da qui i giganti tirano
+@zone M35 ; Secondo gomito, 100 m dalle mura: qui si fermano i giganti, che tirano già da 180 m
 ```
 
 ### 📍 POSIZIONI CHIAVE (fronte fortezza in alto, righe 01-09):
@@ -840,16 +840,16 @@ DIMENSIONI: 60 colonne × 108 righe · 3 m/quadretto
 Le tre rotte tratteggiate sulla griglia sopra SONO la MAPPA 3 della guida. Fasi round-per-round:
 
 **FASE 1 — BOMBARDAMENTO (round 1-5), rotta gialla:**
-- Giganti: partono a ~210 m (righe 71-72), fuori gittata: il masso ha incremento 36 m e arriva al massimo a 180 m (SRD). Salgono la strada (rotta viola, 2-3 round) fino al gomito M35, a ~100 m dalle mura: da lì 4 massi/round in totale (3d8, −4 per i due incrementi oltre il primo) su torri, cancello, baliste. Sulla strada sono bersagli per le baliste
-- War Adepts (250 m): *Palla di Fuoco* (10d6, raggio 6 m) sulle concentrazioni, *Raggio Rovente* sulle baliste — a rotazione, copertura magica costante
-- Fanteria avanza compatta 200→80 m (30 m/round, scudi alzati +2 CA vs frecce)
+- Giganti: partono a ~210 m (righe 71-72), fuori gittata: il masso ha incremento 36 m e arriva al massimo a 180 m (SRD). Salgono la strada (rotta viola) fino al gomito M35, a ~100 m dalle mura, e tirano solo da 180 m, mai prima del round 3: 4 massi/round in totale (2d6+8; dal gomito −4 per i due incrementi oltre il primo) su torri, cancello, baliste. Sulla strada sono bersagli per le baliste
+- War Adepts (partono a ~250 m, fuori gittata): *Palla di Fuoco* (6d6, raggio 6 m) sulle concentrazioni quando sono a 190 m; *Raggio Rovente* solo a 12 m, sotto le mura
+- Fanteria avanza compatta, dal fondo del pendio a 80 m (30 m/round, scudi alzati +2 CA vs frecce)
 - **Risultato atteso:** Mura −30 PF, Cancello −40 PF (200 → 160), Torre Est −20 PF, 15-20 difensori KO
 
 **FASE 2 — ASSALTO DIRETTO (round 6-10), rotta rossa + viola:**
 - 150 orchi caricano 80→0 m (2 round) con scale improvvisate — carne da cannone
 - 500 hobgoblin seguono in formazione; ariete di Gorthak sul Cancello: **3d10+20/round**
 - Worg Riders (rotte viola): aggirano i fianchi cercando sortite/brecce — se trovano un varco, disastro nel cortile
-- Fauci di Palude: sorvoli a 45 m (le baliste tirano a −2, *Guida del DM* 3.5: DM 2026-11-04), Presenza Terrificante CD 25, soffio 1/1d4 round (linea 30 m, 16d4)
+- Fauci di Palude: sorvoli a 45 m, e davanti alla Torre Ovest scende a 35 per il soffio (le baliste tirano a −2, *Guida del DM* 3.5: DM 2026-11-04), Presenza Terrificante CD 25, soffio 1/1d4 round (linea 30 m, 16d4)
 - **Risultato atteso:** Cancello a 120 PF a fine Giorno 1 (−80 in tutto), 20% breccia Muro Est, 30-40 nani KO, 50+ orchi e 30+ hobgoblin KO
 
 **FASE 3 — PRESSIONE CONTINUA (round 11-15 + notte):**

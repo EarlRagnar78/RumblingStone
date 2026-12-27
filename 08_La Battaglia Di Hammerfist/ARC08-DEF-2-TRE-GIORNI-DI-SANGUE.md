@@ -30,7 +30,9 @@
 > `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` (H3-1, 3Z).
 >
 > Sistema: D&D 3.5 SRD (max PF1e), MAI 5e. Italiano, CD non DC. Scala delle
-> mappe tattiche 1,5 m/quadretto; la MAPPA 1 di regia è a 3 m.
+> mappe tattiche 1,5 m/quadretto, compresa la MAPPA 1 della tavola approvata il
+> 23/12 (la vecchia griglia in `Hammerfist-L2` è ancora a 3 m)
+> `[CANONE — DM 2026-12-26, card sui sei punti di Hammerfist]`.
 >
 > **Le domande per il DM** sono decise, e nel testo portano la marca della
 > loro card; il resto dei numeri ha una fonte. Restano aperte, con la marca
@@ -344,7 +346,7 @@ sono quelle del manuale o delle schede.
 | la Presenza terrificante di Fauci | Volontà **CD 25**, o scossi 4d6 round (+2 entro 9 m da Borin) | Scene 2 e 6 |
 | la Presenza intimidatoria di Grimjaw | Volontà **CD 19**, o −2 a colpire entro 9 m | Scena 4 |
 | la palla di fuoco degli adepti (carta) | il reparto tira d20 + 5 contro **16**: se riesce, dimezza | Scene 2 e 4 |
-| la palla di fuoco degli adepti, su un pregen | Riflessi **CD 16**, 7d6 fuoco | Scene 2 e 4 |
+| la palla di fuoco degli adepti, su un pregen | Riflessi **CD 16**, 6d6 fuoco; sulla mappa parte da 190 m al massimo | Scene 2 e 4 |
 | il soffio in linea di Fauci | Riflessi **CD 29** dimezza 16d4 acido | Scene 2 e 6 |
 | il soffio a cono di 15 m sul Re (*Shape Breath*) | Riflessi **CD 29** dimezza 16d4 acido | Scena 6 |
 | spostare il Re fuori dal cono (Borin) | Forza contrapposta: Borin +5 (+6 con Postura, +7 con *forza del toro*, +8 con tutti e due) contro il Re +9: 30, 34, 38 o 43 volte su 100 | Scena 6 |
@@ -830,8 +832,11 @@ dal DM il 2026-10-22<!-- /apparato -->: fronte sud e cortile esterno a +80 m sul
 cortile interno a +100, bastioni nord e cittadella a +120. La torre delle campane che nel 372 stava a nord è oggi
 inglobata nel muro nord, e il bastione B2 è una costruzione nuova<!-- apparato --> `[CANONE — DM 2026-12-24, card «torre delle campane»]`<!-- /apparato -->. Gli accampamenti
 dell'orda sono sulla piana, a 500 m-1 km; la strada a tornanti sale al ponte
-con cinque gomiti, e dal gomito di M35 (MAPPA 1), a circa 100 m, i giganti
-arrivano a tirare.
+con cinque gomiti, e al secondo contando dal ponte, a circa 100 m dalle mura, si
+fermano i giganti. All'alba sono ancora in fondo al
+pendio, fuori tiro. La fanteria invece è già salita: gli orchi in testa, a
+circa 85 m dalle mura, poi gli hobgoblin, poi i veterani, fino a 130
+`[CANONE — DM 2026-12-26, card sui sei punti di Hammerfist]`.
 
 **Chi si trova dove, nei tre giorni.**
 
@@ -867,7 +872,11 @@ Gorthak, Grande, ci passa solo spremendosi, con −4 a colpire e alla CA.
 Ritmo di riferimento della MAPPA 2A: −80 il Giorno 1, −80 il Giorno 2,
 crolla il Giorno 3 `[CANONE — DM 2026-10-22: il cancello crolla il Giorno 3]`.
 Gorthak e i troll all'ariete fanno 3d10+20 a round, 36,5 di media: meno la
-durezza 20 restano 16,5, e lo sfondano in circa dodici round di mischia. Se Gorthak fugge il Giorno 1, quel
+durezza 20 restano 16,5, e lo sfondano in circa dodici round di mischia. Se
+qualcuno esce a sfidare Gorthak, l'ariete batte al primo round del duello e poi
+solo nei round in cui Gorthak non duella, perché dal secondo i troll lo lasciano
+per combattere. Il ritmo di −80 al giorno resta quello
+`[CANONE — DM 2026-12-26, card sui sei punti di Hammerfist]`. Se Gorthak fugge il Giorno 1, quel
 giorno il cancello perde la metà `[CANONE — DM 2026-11-04, P16, il cancello e Gorthak]`.
 Se è abbattuto vale la stessa metà, perché i troll lasciano il ponte
 (§0-bis, «La scorta»).
@@ -1004,7 +1013,7 @@ round 1 (Scena 2).
 
 **In scena** — Dove: le mura — Chi: Gorthak il Trifronte · Fauci di Palude · i giganti
 
-**Quote**: cinta 12 m, torri 20 m, drago al sorvolo 45 m · fossato profondo 3 m, largo 6 m · caduta dalla cinta 4d6, dalle torri 6d6 (SRD); nel fossato si nuota, CD 15.
+**Quote**: cinta 12 m, torri 20 m, drago al sorvolo 45 m, 35 davanti alla Torre Ovest · fossato profondo 3 m, largo 6 m · caduta dalla cinta 4d6, dalle torri 6d6 (SRD); nel fossato si nuota, CD 15.
 
 **Domanda:** qualcuno esce dallo sportello a fermare Gorthak, o il cancello si tiene dalle mura?
 
@@ -1033,6 +1042,12 @@ poi gioca le carte.
 | **4** | **La palla di fuoco** sul settore che ha più reparti in piedi: 1d4+1 PFU a un reparto, il giocatore tira d20 + 5 contro 16 (d20 + 7 se Harbek ha avuto il presagio) per dimezzare. E **il sorvolo** (qui sotto) | gli adepti dalla strada, e il drago |
 | **5** | nessuna | l'orda si ritira al tramonto, se nessun settore ha ceduto; se uno ha ceduto, l'orda resta in quella breccia fino a buio e se ne va con la notte |
 
+**Gli adepti, sulla mappa.** Partono dalla terza linea, a circa 250 m, e da lì
+i loro incantesimi non arrivano alle mura. Per la *palla di fuoco* su mura e torri
+avanzano fino a circa **190 m** (al 6° livello la gittata è 192). Il *raggio rovente* arriva a
+**12 m**: lo usano solo se sono già sotto le mura. La carta non cambia
+`[SRD: Fireball, Scorching Ray]` `[CANONE — DM 2026-12-26, card sui sei punti di Hammerfist]`.
+
 Al round 2, con la carta dei giganti:
 
 > **Read-aloud (Andor lead) — le mura, i giganti.** *Il primo masso non si
@@ -1045,13 +1060,18 @@ Al round 2, con la carta dei giganti:
 attaccano dalle mura: vale per i reparti. Dara è l'eccezione, e il DM la dice
 solo se lei ci prova. Dal round 2 può tirare il suo gesto Combattere contro un
 gigante al gomito invece che contro un reparto: +22 (Nemico Prescelto
-compreso), con −1 o −2 per la distanza (50-100 m, l'arco ha incrementi di 49,5 m e Dara la Vista Lontana), contro **CA 20** (gigante
+compreso), con −1 o −2 per la distanza (circa 100 m, l'arco ha incrementi di 49,5 m e Dara la Vista Lontana), contro **CA 20** (gigante
 delle colline, SRD: 102 pf, e un colpo non lo abbatte). Non toglie PFU all'orda, quindi non salva il suo settore dalla tacca, ma
 se colpisce **i macigni di quel round, nel settore che sceglie, non partono**
 `[CANONE — DM 2026-11-04, P16, il drago e il cavaliere]`. Lo stesso
-vale per la balista di una torre, d20 + 10. I giganti sono otto, sulla
-strada fra il primo e il secondo gomito, a 50-100 m dalle mura
-`[CANONE — DM: otto giganti]`.
+vale per la balista di una torre, d20 + 10. I giganti sono otto
+`[CANONE — DM: otto giganti]`. All'alba stanno in fondo al pendio, fuori tiro, e
+salgono la strada fino al secondo gomito contando dal ponte, a un centinaio di
+metri dalle mura. La carta **I giganti** è un round di libretto, che dura un
+minuto: al round 2 sono già al gomito. Se invece si gioca sulla mappa, a round da
+6 secondi, tirano solo da 180 m, la gittata massima del masso: mai prima del
+round 3, di solito più tardi
+`[CANONE — DM 2026-12-26, card sui sei punti di Hammerfist]`.
 
 #### Gorthak al cancello (élite 2A)
 
@@ -1143,10 +1163,11 @@ gesto del round, e le Mura tirano senza di lui.
   provoca l'attacco d'opportunità dei nani che gli stanno accanto, e il
   round dopo la stella del mattino va raccolta, con un'altra azione di movimento che
   provoca `[SRD: Attacks of Opportunity]`. Per questo lo lancia solo quando
-  nessun nano gli è accanto. Oltre i 45 m ci arrivano solo i giganti al
-  gomito: dal round 2 due di loro tirano su chi ha colpito Gorthak dalle
+  nessun nano gli è accanto. Oltre i 45 m ci arrivano solo i
+  giganti: quando sono al gomito, due di loro tirano su chi ha colpito Gorthak dalle
   mura invece che sui reparti `[CANONE — DM 2026-11-25, card «armi di Gorthak e versione dura»]`,
-  +7 o +5, 2d6+7 a colpo. Con la ricognizione «pulita» la carta **I giganti** non si
+  a +5 (+8 il masso, +1 il morale, −4 per la distanza), 2d6+8 a colpo
+  `[CANONE — DM 2026-12-26, card sui sei punti di Hammerfist]`. Con la ricognizione «pulita» la carta **I giganti** non si
   gioca, e non partono nemmeno questi due macigni. Ragnhild sulla cinta
   sopra il ponte è nel secondo incremento; Dara sulla Torre Ovest è a 48 m,
   fuori gittata.
@@ -1259,7 +1280,9 @@ Al round 4, dopo la palla di fuoco `[CANONE — DM 2026-11-04, P16, il drago e i
 | **Sa** | dove sta il Re, ogni giorno: lo cerca dall'alto prima di fare qualsiasi altra cosa |
 | **Teme** | niente che ci sia su queste mura |
 
-**Cosa fa il drago.** Un passaggio solo, a 45 m di quota.
+**Cosa fa il drago.** Un passaggio solo, a 45 m di quota. Davanti alla Torre
+Ovest scende a 35, quanto basta perché il soffio arrivi in cima, e subito dopo
+risale `[CANONE — DM 2026-12-26, card sui sei punti di Hammerfist]`.
 
 1. **La Presenza terrificante.** I pregen entro 90 m tirano Volontà **CD 25**
    (+2 entro 9 m da Borin): chi fallisce è scosso per 4d6 round, cioè −2 al
@@ -1570,7 +1593,7 @@ di hobgoblin di scorta con le torce. Chi scende con *invisibilità* o
 ne toglie un pezzo, il fuoco no (i tronchi sono bagnati). La rampa all'alba
 c'è lo stesso, ma più bassa: il Giorno 2 Grimjaw non sale dalla rampa al
 round 1, sale con le scale al round 2. Chi è visto (Osservare dei giganti
-+8 e degli hobgoblin contro il Nascondersi) torna sotto i macigni: 2d6 a
++8 e degli hobgoblin contro il Nascondersi) torna sotto i macigni: 2d6+8 a
 testa, e la scorta lo insegue fino al fossato (scelta del modulo).
 
 **Sviluppi.** All'alba i giganti hanno finito la rampa (Scena 4).
@@ -1950,8 +1973,11 @@ La targa è quella di bronzo sopra l'arco, nera di fumo, che il re incise
 mille anni fa (`ARC08-DEF-1`, Zona 2): il box non la spiega.
 
 La notte del «Libretto» §8, come ieri. Il cancello ha 60 pf, o quelli che i
-dadi hanno lasciato, più i 20 delle riparazioni: domani crolla comunque al primo
-assalto `[CANONE — DM 2026-10-22]`.
+dadi hanno lasciato, più i 20 delle riparazioni: 80 all'alba, col
+ritmo di riferimento. Domani cade comunque, ma non al primo colpo: l'ariete ci mette circa
+cinque round, e il cancello è a terra quando comincia il round 1 di battaglia
+(Scena 6) `[CANONE — DM 2026-10-22]`
+`[CANONE — DM 2026-12-26, card sui sei punti di Hammerfist]`.
 
 Se un pregen va dal Re, il Re gli dice una cosa sola, e poi lo rimanda:
 
@@ -2051,7 +2077,9 @@ decidere dentro la notte non conta.
   `[INFERRED — Le gallerie di Zeth sono alte 3 m, e le larghezze restano queste?; base: scelta del regolista: è il minimo perché un ogre di 9-10 piedi (SRD) stia in piedi; le larghezze sono quelle delle griglie vecchie, mappa in arrivo (R-268)]`<!-- /apparato -->.
   I due rami nanici sono scalinate: tre per ramo, ognuna di 4 m di
   dislivello. Quelle asciutte non rallentano nessuno `[SRD: Stairs]`<!-- apparato -->
-  `[INFERRED — Le scalinate asciutte si percorrono a velocità normale, in salita e in discesa?; base: SRD, Stairs: sotto i 45° i gradini non toccano il movimento; la lunghezza delle scalinate aspetta la mappa (R-268), lo schizzo del 2026-12-25 le dà lunghe più del doppio dell'altezza]`<!-- /apparato -->.
+  Calcolo: nello schizzo ogni scalinata è lunga più del doppio del suo
+  dislivello, quindi sta sotto i 45°, e sotto i 45° i gradini non toccano il
+  movimento `[SRD: Stairs]`.<!-- /apparato -->.
   Nelle gallerie due pregen stanno fianco a fianco; l'ogre, Grande, occupa
   tutta la larghezza e non si spreme, ma nessuno gli passa accanto. Nei pozzi
   si spreme: −4 a colpire e alla CA, e ogni passo gli conta come due quadretti
@@ -3964,7 +3992,7 @@ Le mappe della serata sono già in griglia<!-- apparato -->, rifatte il 2026-10-
 ricopiano: si stampano a parte.
 
 - **MAPPA 2A** — la fortezza dall'alto, 120 × 80 a 1,5 m, con le viste di
-  sezione e di fronte; **MAPPA 1** di regia (60 × 108 a 3 m) con le fasi
+  sezione e di fronte; **MAPPA 1** di regia (120 × 216 a 1,5 m) con le fasi
   (MAPPA 3); **MAPPA 2** (lo schieramento dei 300) e **MAPPA 4** (gli stati
   dei danni); **MAPPA 2B-CORRETTA** (40 × 26 a 1,5 m, il soffio)<!-- apparato -->: tutte in
   `Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md`<!-- /apparato -->;

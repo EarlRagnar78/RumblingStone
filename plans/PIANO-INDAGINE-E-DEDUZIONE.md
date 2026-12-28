@@ -191,3 +191,4 @@ caso l'informazione è sparsa e il climax è **cognitivo**.
   revisione dà 5 candidati da leggere (ARC-09 B5 e C5, Drappo A3, A5 e B3). La
   regola esce in testing per 14 giorni (ADR-0099), come consigliato; I6 va
   prima di I5. Da fare.
+- **R-394**, dal 2026-12-28: due regole approvate dal DM, la quarta scelta della lettura del combattimento («so che cosa sta per fare») e l'osservazione gratuita del primo round. Testi e differenze in [PIANO-RIFORMA-DRAMMATURGIA-E-SKILL](PIANO-RIFORMA-DRAMMATURGIA-E-SKILL.md) §6-ter; prima prova in ARC-08, sull'impostore.

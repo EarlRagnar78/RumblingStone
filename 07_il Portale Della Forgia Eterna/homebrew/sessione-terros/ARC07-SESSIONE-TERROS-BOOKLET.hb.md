@@ -965,20 +965,18 @@ Benedizioni; la voce di Moradin arriva quando la preghiera finisce.
 > brace sotto la cenere, e aspettano soltanto una preghiera per riaccendersi.
 > Quando la preghiera tace, parla Moradin. La voce passa per le ossa.*
 
-> **MORADIN (attraverso Corona/Aegis):** *«Figli. Il Piano della Terra non vi
-> odierà col calore, come il Fuoco. Vi opprimerà col peso: è portare una
-> montagna sulle spalle. Ma ho preparato: la vostra Pelle di Pietra diventerà
-> Forza di Pietra. Reggerete. Cercate il Tempio di Mithral, al centro. Là
-> l'Altare della Forza custodisce lo Smeraldo, e un guardiano più duro di
-> quello del Fuoco. E incontrerete i Cristalli Viventi: non sono malvagi. Vi
-> giudicheranno. Se degni, aiuteranno. Se no… ostacoleranno.»*
+> **MORADIN (attraverso Corona/Aegis):** *«Figli. Il Fuoco l'avete passato.
+> Adesso tocca alla Terra, e la Terra non ha fretta. La pelle ve l'ho già
+> indurita. Oggi vi rinforzo la schiena, e ne avrete bisogno. Di più non vi
+> dico. Andate piano, e tornate tutti.»*
 
 *Quando la voce tace, la pelle dei PG si scalda e indurisce, un istante, e
 Aegis Fang vibra una volta.*
 
-La «Forza di Pietra» di cui parla Moradin è la Benedizione «Forza della
-Montagna», qui sotto. Non è una quarta Benedizione, e Pelle di Pietra resta
-com'è.
+La «schiena» che Moradin rinforza è la Benedizione «Forza della Montagna», qui
+sotto; la pelle già indurita è Pelle di Pietra, che resta com'è. Del Tempio,
+del guardiano e dei Cristalli Viventi Moradin non parla: lo Smeraldo lo nomina
+l'iscrizione dell'affresco A5, il resto lo scoprono i PG.
 
 **Benedizione «Forza della Montagna»** (mentre il party prega, pre-partenza):
 - **Effetto**: riduce le penalità della gravità 2× (fino a 2× normale) a
@@ -1108,16 +1106,19 @@ lontani.
     statblock, non nel naso di chi cammina (ADR-0014 §2, il mostro spiegato).
 
 > **Read-aloud — le piattaforme, l'orizzonte.** *Aegis Fang tira
-> il braccio da una parte sola. Da quella parte, a portata di mano, piattaforme
-> di cristallo unite da ponti di pietra che galleggiano. Più in là una foresta
-> di cristalli alti come torri, accesi di luce interna. Oltre ancora, in
-> silenzio, scorre lento un oceano di roccia grigia, liquida. E lontanissimo,
-> sopra quell'oceano, un cubo d'argento perfetto ruota piano su sé stesso: il
-> Tempio di Mithral.*
+> il braccio da una parte sola. Da quella parte, a portata di mano, ci sono
+> piattaforme di cristallo unite da ponti di pietra che galleggiano sul buio.
+> L'aria è densa, sa di pietra bagnata, e il rumore più forte è quello del
+> respiro. Più in là c'è una foresta di cristalli alti come torri, accesi di
+> una luce bianca e azzurra, e fra l'uno e l'altro l'ombra è nera e profonda.
+> Oltre non si vede niente. Ogni tanto, da laggiù, arriva un rintocco sordo,
+> come di una campana sepolta.*
 
-Il cubo è il **Tempio di Mithral**, cento metri di lato, nella direzione che
-indica Aegis Fang; i cristalli della foresta sono alti trenta-sessanta metri.
-Le misure restano al DM: al tavolo bastano «torri» e «lontanissimo».
+Da qui l'oceano di roccia e il **Tempio di Mithral** non si vedono: li coprono
+i cristalli della foresta, alti trenta-sessanta metri. Si vedono dalla riva,
+nel box della Scena 6 (§7a). Il Tempio è un cubo di cento metri di lato, nella
+direzione che indica Aegis Fang. Le misure restano al DM: al tavolo basta
+«torri».
 
 **Aegis Fang guida (bussola tattile).** Nell'aria densa il suono viaggia male:
 l'ascia non canta, **vibra** — pulsa più forte man mano che ti orienti verso

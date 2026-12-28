@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-28 | … | R-386: il piano approvato dal DM entra nel repo con dieci nodi in un'ondata nuo… | 🟡 Coi fatti rimessi a posto il testo nuovo è scelto 3 volte su 4; il pilastro guida si riconosce in 2 box su 5, prima e dopo. In `ARC07-DEF-1` entrano Moradin… |
 | 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-384: la deroga del cancello della catena vale per un nodo, un ramo e una PR,… | 🟡 prove verdi (136 nel file del cancello), criteri a e b spuntati, c al merge, nodo aperto |
 | 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-381: se la trascrizione non si legge, il cancello della catena conta le chiam… | 🟡 Il nodo resta aperto fino al Visto; contano anche chiamate negate o mai partite, e il registro è scrivibile da altri thread |
 | 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-225, portata di Tordek: la scelta di Jfs del 13/12 arriva su main, portata SR… | 🟡 Il nodo resta aperto. Il drago a 19,5 m non si colpisce comunque, perché l'attacco viene dopo l'atterraggio: nessuna tattica cambia |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-26 | … | R-306: confronto fra il lock con impronte di uv e il bundle offline | 🟡 il confronto è nel repo e nessun requisito né script è cambiato; R-306 resta aperto finché Jfs non lo legge e sceglie |
 | 2026-12-26 | … | R-309: nomi e firme degli hook dei plugin controllati da `dm.py doctor` e dal t… | Prove dei plugin: da 5 rosse a 70 passate; `integrazioni --check` esce 0 con 6 plugin. `integrazioni --check`, `abilita` e `disabilita` non controllano le firme |
 | 2026-12-26 | … | R-383: il riallineo del ramo di gruppo non dà più il falso rosso di S7 sulla da… | 🟡 Sul riallineo vero S7 passa da esito 1 a 0; il nodo resta aperto finché la correzione non è su main |
-| 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-268: i pericoli nelle gallerie di Zeth (Scena 5 di ARC08-DEF-2): pozza sotto… | 🟡 testo e riquadro approvati dal DM il 26/12; voto dei lettori nel giro finale, griglia delle gallerie in lavorazione, durata non misurata, nessuna prova al ta… |
 
 ## Le misure che si portano dietro
 
-- **Decisioni**: 0 aperte, 331 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 646 voci, l'ultima MS-0646 del 2026-12-26 (`memoria_storica.py`, ADR-0127).
+- **Decisioni**: 0 aperte, 338 chiuse (`decisioni_dm.py`).
+- **Memoria storica**: 647 voci, l'ultima MS-0647 del 2026-12-28 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

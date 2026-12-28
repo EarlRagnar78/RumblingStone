@@ -9,7 +9,7 @@ Tre parole del blocco: un **punto** è un nodo `R-nnn` del [piano di ripresa](..
 Nel diagramma, il verde è un'ondata chiusa, l'ambra un'ondata iniziata e il grigio un'ondata ancora aperta; la colonna «Stato» della tabella dice lo stesso a parole.
 
 <!-- piano:inizio -->
-Registro del lavoro rimasto: 307 punti, 27.7% chiusi ([piano](../../plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --aggiorna-readme`).
+Registro del lavoro rimasto: 317 punti, 26.8% chiusi ([piano](../../plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --aggiorna-readme`).
 
 ```mermaid
 graph LR
@@ -22,6 +22,7 @@ graph LR
   G["G · Questo piano e la sua misura<br/>2/7"]:::incorso
   H["H · Documentazione e README a ogni rilascio di piattaforma<br/>2/10"]:::incorso
   I["I · Gli automatismi del grafo e i messaggi di rientro<br/>11/67"]:::incorso
+  J["J · Drammaturgia e voce<br/>0/10"]:::aperto
   classDef fatto fill:#2e7d32,color:#fff
   classDef incorso fill:#f9a825
   classDef aperto fill:#eceff1,color:#000
@@ -38,6 +39,7 @@ graph LR
 | G · Questo piano e la sua misura | 2/7 | iniziata |
 | H · Documentazione e README a ogni rilascio di piattaforma | 2/10 | iniziata |
 | I · Gli automatismi del grafo e i messaggi di rientro | 11/67 | iniziata |
+| J · Drammaturgia e voce | 0/10 | aperta |
 <!-- piano:fine -->
 
 ## Come si rigenera

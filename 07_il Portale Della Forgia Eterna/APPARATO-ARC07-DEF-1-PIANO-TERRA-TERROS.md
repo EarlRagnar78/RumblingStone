@@ -110,7 +110,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 1 | l'affresco A5 e la Corona | Salvatore lead, LotR support | 9 |
 | SCENA 1 | «Il Fuoco ha purificato lo Spirito. | — | 5 |
 | SCENA 1 | l'attraversamento | Salvatore lead | 6 |
-| SCENA 2 | le piattaforme, l'orizzonte | LotR lead | 7 |
+| SCENA 2 | le piattaforme, l'orizzonte | LotR lead | 8 |
 | SCENA 2 | le piattaforme | Salvatore lead | 7 |
 | SCENA 3 | la foresta | LotR lead, Salvatore support | 8 |
 | SCENA 3 | il pilastro corroso | Salvatore lead, Mercer support | 5 |

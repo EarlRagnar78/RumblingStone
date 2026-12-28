@@ -126,7 +126,7 @@ artisti viventi]
 - **Stato**: ⬜ prompt da scrivere
 
 > *Estratto sorgente (da cui ricavare il prompt — non è il prompt):*
-> Aegis Fang tira il braccio da una parte sola. Da quella parte, a portata di mano, piattaforme di cristallo unite da ponti di pietra che galleggiano. Più in là una foresta di cristalli alti come torri, accesi di luce interna. Oltre ancora, in silenzio, scorre lento un oceano di roccia grigia, liquida. E lontanissimo, sopra quell'oceano, un cubo d'argento perfetto ruota piano su sé stesso: il Tempio di Mithral.
+> Aegis Fang tira il braccio da una parte sola. Da quella parte, a portata di mano, ci sono piattaforme di cristallo unite da ponti di pietra che galleggiano sul buio. L'aria è densa, sa di pietra bagnata, e il rumore più forte è quello del respiro. Più in là c'è una foresta di cristalli alti come torri, accesi di una luce bianca e azzurra, e fra l'uno e l'altro l'ombra è nera e profonda. Oltre non si vede niente. Ogni tanto, da laggiù, arriva un rintocco sordo, come di una campana sepolta.
 
 **Prompt (EN)**
 ```text

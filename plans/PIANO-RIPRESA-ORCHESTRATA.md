@@ -1242,6 +1242,18 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
   - Criteri:
     - [ ] la prova R-373 è chiusa · `grep -q "^- \[x\] \*\*R-373\*\*" plans/PIANO-RIPRESA-ORCHESTRATA.md`
 
+- [ ] **R-396** Vedute dell'orda in marcia su Hammerfist, dal torrione e dagli spalti, con la sua mappa tattica (ARC-08)
+  - Padre: E · Ramo: campagna · Milestone: continuo
+  - Resp: thread delle immagini ambientali con `cartografo`, `art-director`, `custode-canone` e `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 26/12 e 29/12 nel thread (il coordinatore lo chiamava R-386, numero già preso dalla #1155) · Budget: 60
+  - Chiusura: Jfs approva le vedute di un'orda di circa 900 creature in marcia verso Hammerfist, senza accampamento (al massimo fuochi), e la disposizione e le mappe dell'orda usate per disegnarle dicono la stessa cosa.
+  - Misura: non verificabile: l'approvazione è di Jfs e le immagini restano fuori dal repo finché non arriva.
+  - Limiti: la resa è su Kaggle, un lancio ogni 4 ore per tutto il progetto; nei prompt nessun titolo, nome o disegno riconoscibile del film citato da Jfs, che vale solo come effetto di massa.
+  - Criteri:
+    - [ ] a. disposizione dell'orda in marcia, senza accampamento, controllata sul master e sulle mappe di ARC-08 · `non verificabile: confronto di lettura con il master`
+    - [ ] b. mappe tattiche dell'orda rifatte dove dicono accampamento o una disposizione diversa · `non verificabile: scelta di Jfs sulla mappa`
+    - [ ] c. due o tre vedute dal punto di tiro del personaggio sul torrione, con le figure contate e i difetti scritti · `non verificabile: scelta di Jfs sulle immagini`
+    - [ ] d. una veduta dagli spalti all'alba del Giorno 1, con i reparti fra 60 e 300 m · `non verificabile: scelta di Jfs sulle immagini`
+
 ## 8. Ondata F · Casi in sospeso e disciplina
 
 - [!] **R-050** #519 (il prompt d'immagine si scrive per il modello che lo esegue, ADR-0150): cieco fatto, chiusa senza unione (MS-0283)

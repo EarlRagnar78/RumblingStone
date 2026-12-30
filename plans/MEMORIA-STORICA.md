@@ -8122,3 +8122,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** i 66 di comando e riserva non hanno nomi; ipotesi `[INFERRED]` guardia, capitano e veterani. Il 30/12 il DM sceglie: orchi di fianco a 240 m, drago in volo sopra la colonna, marcia lenta, i 66 sono guardia, capitano e veterani. Aperto: strada con tornanti e quote, e un ripiano per i 50 orchi. I testi d'arco restano da cambiare: l'elenco è in `orda-in-marcia-2026-12-30/PASSI-DI-TESTO.md` della cartella condivisa del progetto, e li porta il thread dell'arco 08.
 - **Rimandi:** `08_La Battaglia Di Hammerfist/Mappe/`, ramo `orda-in-marcia-arc08`, nodo R-346.
 - **Numero:** MS-0650, provvisorio fino all'unione su main.
+
+### MS-0651 · 2026-12-30 · Il lavoro appeso ha i suoi nodi, i Visti si firmano a lotti e le milestone non vanno in stallo
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** ADR-0161, ADR-0205
+- **Nodo:** nuovo
+- **Temi:** ordine del repo nodi R-409 R-418 lotto di visti diff-nodo appesi resta-aperto piani senza nodo milestone stallo spostato blocca-release R-322 v1.6.0 barra release rami
+- **Origine:** Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj), ordine del repo accettato con nodi, milestone e release; regola anti-stallo di Jfs del 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEG7aCphd4adzgZ3yupf44CQ1).
+- **Testo:** nodi nuovi R-409…R-419 (R-419 è il test a tempo di `test_mcp_sola_lettura` che cade con 4 processi in parallelo e passa da solo). Una PR con «Nodo: R-410» firma fino a 10 nodi fra righe `Visto-lotto:` e `Resta-aperto-lotto:`, e la CI rilancia i criteri. `--appesi` elenca il lavoro fermo. `--check` boccia un nodo su una release precedente a quella di una dipendenza aperta: R-322 passa dalla v1.2.0 alla v1.6.0, dove sta R-319.
+- **Decisioni:** milestone `continuo` per i nodi dell'ordine; la prova si rilancia in CI e non si accetta dichiarata; il lotto è ammesso dal coordinatore con «Resta-aperto:» (comando ed esito) dentro il tetto di 10; un nodo a metà si divide; un `[!]` non ferma la release salvo `Blocca-release: sì`; due spostamenti riportano il nodo a Jfs; la cancellazione dei rami non è compresa. Corretto il resoconto del mattino: fra i piani fermi non era citato nel piano master solo STANDARD-STAMPA.
+- **Misura:** `--appesi` sul piano del 30/12 prima dei nodi: 10 piani aperti senza nodo, 32 nodi provati senza Visto, 24 non verificabili; 714 s in fila, circa 150 s in parallelo su 4 core. `--appesi --senza-prove`: 79 nodi in meno di 1 s. Violazioni anti-stallo: da 1 a 0.
+- **Questioni aperte:** il job `lotto` di `piano.yml` non è fra i controlli richiesti dal ruleset di `main`, quindi la prova è ripetuta in `ci.yml`; il corpo della PR si legge all'evento; `diff_nodo` senza lotto non confronta i criteri degli altri nodi; un criterio (`misura_stampa --tutti --check`) da solo supera i 120 s.
+- **Numero:** MS-0651.

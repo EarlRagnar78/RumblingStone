@@ -717,6 +717,23 @@ jobs:
           print(f"server MCP OK — {n} tool, annotazioni presenti, S-5 attiva")
           EOF
 
+      # R-409 (ADR-0161): un lotto di Visti si dichiara con righe «…-lotto:» nel corpo. Il job «Lotto di
+      # Visti» di piano.yml non è fra i controlli richiesti dal ruleset di main, questo sì: la prova rossa
+      # ferma il merge. Ultimo passo, perché i comandi dei criteri possono scrivere nella cartella di lavoro.
+      - name: Lotto di Visti — le prove rilanciate nel controllo richiesto (R-409)
+        if: github.event_name == 'pull_request' && contains(github.event.pull_request.body, '-lotto:')
+        env:
+          CORPO: ${{ github.event.pull_request.body }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          npm install --prefix "$RUNNER_TEMP/bats" bats@1.13.0
+          export PATH="$RUNNER_TEMP/bats/node_modules/.bin:$PATH"
+          printf '%s\n' "$CORPO" > "$RUNNER_TEMP/corpo.txt"
+          nodo=$(sed -n 's/^Nodo:[[:space:]]*\(R-[0-9]*\|nuovo\|nessuno.*\)[[:space:]]*$/\1/p' "$RUNNER_TEMP/corpo.txt" | head -1)
+          git show "$BASE:plans/PIANO-RIPRESA-ORCHESTRATA.md" > "$RUNNER_TEMP/base.md"
+          python3 scripts/piano_ripresa.py --diff-nodo "$RUNNER_TEMP/base.md" plans/PIANO-RIPRESA-ORCHESTRATA.md "${nodo:-manca}" --corpo "$RUNNER_TEMP/corpo.txt"
+
   # P8 di PIANO-PIATTAFORMA, anticipata dal DM il 2026-11-09 («Accendilo
   # ora»): la stessa suite del job principale su Python 3.14, non bloccante.
   # Il resto della CI resta su 3.13 e il salto vero aspetta Debian 14 (ADR-0099

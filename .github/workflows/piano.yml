@@ -138,6 +138,7 @@ jobs:
           CORPO: ${{ github.event.pull_request.body }}
           BASE: ${{ github.event.pull_request.base.sha }}
           BASE_REF: ${{ github.event.pull_request.base.ref }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           nodo=$(printf '%s\n' "$CORPO" | sed -n 's/^Nodo:[[:space:]]*\(R-[0-9]*\|nuovo\|nessuno.*\)[[:space:]]*$/\1/p' | head -1)
           [ -n "$nodo" ] || exit 0
@@ -152,7 +153,52 @@ jobs:
                 extra=(--main "$RUNNER_TEMP/main.md")
               fi ;;
           esac
-          python3 scripts/piano_ripresa.py --diff-nodo "$RUNNER_TEMP/base.md" plans/PIANO-RIPRESA-ORCHESTRATA.md "$nodo" "${extra[@]}"
+          # R-409: con righe «Visto-lotto: R-nnn · k/n» nel corpo la PR è un lotto di Visti (ADR-0161);
+          # il comando rilancia i criteri di ogni nodo e confronta l'esito con la riga.
+          printf '%s\n' "$CORPO" > "$RUNNER_TEMP/corpo.txt"
+          python3 scripts/piano_ripresa.py --diff-nodo "$RUNNER_TEMP/base.md" plans/PIANO-RIPRESA-ORCHESTRATA.md "$nodo" --corpo "$RUNNER_TEMP/corpo.txt" "${extra[@]}"
+      - name: Il lavoro appeso (testing dal 2026-12-30)
+        # canale: testing dal 2026-12-30 (R-409). Piani aperti senza nodo, e nodi coi criteri veri e la
+        # PR unita senza Visto: avvisa e non boccia. Ultimo passo, perché esegue i criteri di più nodi.
+        if: github.actor != 'dependabot[bot]' && !endsWith(github.event.pull_request.user.login, '[bot]')
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/piano_ripresa.py --appesi --check
+
+  lotto:
+    # R-409: il lotto di Visti si prova in un job suo, che niente salta: né l'interruttore PIANO_OFF né
+    # l'autore della PR né la data. Gira se il corpo nomina «-lotto:»; le dipendenze si installano sempre,
+    # perché senza di loro ogni prova fallisce e un «Resta-aperto» passerebbe per sbaglio. Per bloccare il
+    # merge deve stare fra i controlli richiesti dal ruleset di main (impostazione del proprietario).
+    name: Lotto di Visti, prove rilanciate
+    if: github.event_name == 'pull_request' && contains(github.event.pull_request.body, '-lotto:')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.13"
+      - name: Dipendenze per eseguire i comandi dei criteri
+        run: |
+          pip install "uv==0.11.32"
+          uv pip install --system -r requirements-dev.txt
+          npm install --prefix "$RUNNER_TEMP/bats" bats@1.13.0
+          echo "$RUNNER_TEMP/bats/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Il lotto rispetta i limiti e le prove confermano ogni riga
+        env:
+          CORPO: ${{ github.event.pull_request.body }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          printf '%s\n' "$CORPO" > "$RUNNER_TEMP/corpo.txt"
+          nodo=$(sed -n 's/^Nodo:[[:space:]]*\(R-[0-9]*\|nuovo\|nessuno.*\)[[:space:]]*$/\1/p' "$RUNNER_TEMP/corpo.txt" | head -1)
+          git show "$BASE:plans/PIANO-RIPRESA-ORCHESTRATA.md" > "$RUNNER_TEMP/base.md"
+          python3 scripts/piano_ripresa.py --diff-nodo "$RUNNER_TEMP/base.md" plans/PIANO-RIPRESA-ORCHESTRATA.md "${nodo:-manca}" --corpo "$RUNNER_TEMP/corpo.txt"
 
   visto:
     name: Visto al merge

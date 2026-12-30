@@ -69,7 +69,7 @@ corregge solo il master, e PDF, mappe, recap e pacchetti si rigenerano.
 | 🧩 | Quattro moduli autonomi, fuori dalla campagna o agganciati a un solo punto | [`10-stand-alone/`](10-stand-alone/), [sotto](#i-moduli-autonomi) |
 | 🔄 | Convertitori di contenuto (PDF, HTML e immagini verso markdown e webp), distinti dall'automazione del DM; i plugin di `dm.py` si accendono da `integrazioni.toml`, con l'esempio in [`plugin-esempio/`](plugin-esempio/) e i plugin veri in [`plugins/`](plugins/); l'interfaccia locale senza Foundry sta in [`interfacce/`](interfacce/locale/__init__.py) | [`converters/`](converters/) |
 | 📦 | Materiale esterno al repo, con la sua provenienza e licenza | [`asset-esterni/`](asset-esterni/) |
-| 🧭 | Piani, 196 ADR, decisioni del DM tracciate | [`plans/`](plans/) |
+| 🧭 | Piani, 197 ADR, decisioni del DM tracciate | [`plans/`](plans/) |
 | ✍️ | Misure della prosa e voto al cieco del DM | ADR-0093 |
 
 ## Come funziona

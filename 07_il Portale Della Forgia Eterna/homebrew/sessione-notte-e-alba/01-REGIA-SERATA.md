@@ -244,8 +244,9 @@ della pergamena (`02-IL-SEME.md`).
 
 **Scena 9, Vatore** (`DEF-4` Scena 9). Dieci minuti, al ritorno. L'Anello di
 Artemis lo sente prima di chiunque: dagli lo spotlight. Se tornano in volo e
-non scendono, Vatore è sulle mura all'alba, nel caos della Scena 10 («Se
-tornano in volo»).
+non lo incontrano, anche dopo essere scesi alla tenda, Vatore è sulle mura
+all'alba, nel caos della Scena 10, o alla ripresa se l'assedio è già cominciato
+(«Se tornano in volo»).
 
 **Gli scontri che possono capitare per strada**, tutti con la loro tattica nel
 master: la pattuglia dei tre fallimenti e la squadra dei lupi (Scena 6), lo

@@ -176,9 +176,9 @@ qualitativa (nessun valore duplicato, per non divergere).
 
 | Esito del duello P5 (Skullcrusher) | Effetto su Fauci a Hammerfist (sintesi — valori nella tabella B4) |
 |---|---|
-| **Skullcrusher ucciso** | *Cicatrice ancestrale*: Fauci entra in campo con **PF ridotti** e **Presenza Terrificante meno efficace** contro i portatori d'artefatto |
+| **Skullcrusher ucciso** | *Cicatrice ancestrale*: Fauci entra in campo con **PF ridotti** e **Presenza Terrificante meno efficace** contro i portatori d'artefatto; riconosce l'ascia di Thorik dai racconti di famiglia |
 | **Skullcrusher ferito grave** (fugge) | **−1 uso del soffio** (il primo soffio a cono indisponibile; prima linea a CD ridotta) `[INFERRED — Che cosa toglie il «−1 uso» ora che con Shape Breath il cono non è più 1/giorno?; base: la tabella B4 è scritta per il cono 1/giorno di prima; il cono di 15 m torna ogni 1d4+1 round]` |
-| **Skullcrusher fuggito** (quasi illeso) | Fauci **vi riconosce** (+2 iniziativa, niente sorpresa) ma **morale fragile** → soglia di ritirata **alzata** (fugge prima) |
+| **Skullcrusher fuggito** (quasi illeso) | Fauci **riconosce l'ascia di Thorik**, non il gruppo (+2 iniziativa, niente sorpresa) ma **morale fragile** → soglia di ritirata **alzata** (fugge prima) |
 | **Ferite ancestrali segnate (N≤3)** | I portatori d'artefatto scelgono **+N al colpire** *oppure* **+Nd6 danni** contro Fauci; cicatrice fisica su un'ala = **−Volare** + bonus a colpirlo in volo |
 | **Gancio inverso — Aegis Fang** | Quando Fauci entra in scena, Aegis Fang "canta" → **Thorik +2 di circostanza** contro Fauci e preavviso del primo soffio |
 

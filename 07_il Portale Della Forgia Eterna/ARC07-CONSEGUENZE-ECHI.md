@@ -83,7 +83,7 @@ della Corona** — eco narrativa, distinta dal carry-over **meccanico** B4:
 |---|---|---|
 | **UCCISO** | *"Nessuna pietà"* — la Corona è **severa, implacabile**: la leggenda è stata scritta col sangue | Thorik parla con autorità dura; i nani lo trattano da eroe-giudice |
 | **FERITO GRAVE** | Tono **equilibrio/dovere** — la ferita ricordata, non la morte | il più neutro; la Corona "pesa" ma non domina |
-| **FUGGITO** | Tono **guardingo** — il sangue antico è sfuggito, e **sa chi siete**: la Corona è vigile, quasi inquieta | presagio: Fauci vi riconosce (coerente col ramo "fuggito" del B4) |
+| **FUGGITO** | Tono **guardingo** — il sangue antico è sfuggito, e **ricorda l'ascia**: la Corona è vigile, quasi inquieta | presagio: Fauci riconosce l'ascia di Thorik, non il gruppo (coerente col ramo "fuggito" del B4) |
 
 > ⚠️ Distinzione: questa è **atmosfera** (tono della Corona). Gli **effetti
 > numerici** su Fauci stanno SOLO in

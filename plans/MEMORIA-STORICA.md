@@ -8094,3 +8094,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** con i quattro pregen scelti e i giri contati, due richiami già per strada nel 36% dei casi (nessuno e uno 16 e 48); Dara e Nala da sole nel 2%. Le tabelle intere sono nella bozza, non nel master.
 - **Questioni aperte:** la cengia di roccia sotto i tratti dritti, da confermare a Jfs; costo doppio della salita e bonus degli spiazzi coi tornanti; dove passa oggi la strada dei carretti; minuti dell'avvicinamento; lettura a freddo della Fase 2.
 - **Numero:** MS-0648.
+
+### MS-0649 · 2026-12-30 · Fauci riconosce solo l'ascia, Vatore si vede anche dalle mura
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-385
+- **Temi:** conseguenze lunga gittata fauci ascia thorik vatore sal mura tenda resurrezione mille anni ricorda eco debito radice censimento arc-07 arc-08 arc-09
+- **Origine:** richiesta di Jfs del 26/12 sulle conseguenze a lunga gittata («devono davvero essere testate e misurate […] e altre non devono essere perse»), thread «Censire le conseguenze a lunga gittata»; card su Fauci e risposta «per le risposte consigliato ok» dello stesso giorno.
+- **Testo:** il censimento del 26/12 ha trovato 247 conseguenze uniche, di cui 145 create e mai riscosse e 34 contraddittorie. Questa PR ne chiude due. Fauci riconosce l'ascia di Thorik e non il gruppo, in ARC07-CONSEGUENZE-ECHI, ARC07-DEF-4, nei due file di ARC-08, nella regia della notte e nel riporto della Forgia; il ramo «ucciso» di ARC08-DEF-2 è allineato. La Scena 9 di ARC07-DEF-4 dà a Vatore un passaggio anche quando il gruppo torna in volo senza passare dalla tenda: chi è sulle mura lo vede fra i merli, per un round. La soglia di quella scena passa da 112 a 137 perché il riquadro nuovo conta nella lettura. La scena della degustazione di ARC-09 (P2C) ha un riquadro «Ricorda» che riporta l'incontro del 372.
+- **Decisioni:** Fauci «solo l'ascia (canone del 20/10)», card di Jfs del 26/12; Vatore sulle mura con un passaggio breve, rito di Hella il Giorno 25 e Nimon's Gap caduta il Giorno 20, «consigliate» accettate da Jfs il 26/12 (il calendario va in una PR sua, R-382).
+- **Misura:** prima, la frase «vi ha visti e riconosciuti» o «Fauci vi riconosce» stava nei master; dopo, il comando del criterio a di R-385 non trova niente. Riquadro «Ricorda» in lettura a freddo: 3 su 4 dopo due giri, e i ritocchi successivi non sono stati riletti. Il formato «torna in / viene da», provato sugli echi, è stato letto per intero 0 volte su 3 e non è entrato.
+- **Questioni aperte:** la scena del debito della radice (Thorik si è offerto), la promessa di Thorik, la cerimonia senza re e due scelte di ARC-09 sono bozze che aspettano Jfs; l'immunità di Hella e le lettere HOOKS-Thorik restano senza versione scelta; la misura delle frasi ripetute non è girata (manca `sentence-transformers`), e il box delle mura ripete di proposito un'immagine di quello fra le tende.
+- **Numero:** MS-0649.

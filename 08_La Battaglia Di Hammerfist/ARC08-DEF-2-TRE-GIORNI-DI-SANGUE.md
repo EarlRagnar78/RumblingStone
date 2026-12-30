@@ -2801,7 +2801,8 @@ contro 11 + il LI di chi l'ha lanciato. Il Re non ha tiro salvezza, e i suoi ogg
   soffio.
 - **Come lo sa, coi Rumbling Stones.** Conosce le tecniche dei nani e
   quello che in parte gli ha raccontato il suo avo Skullcrusher, scampato per
-  miracolo alla morte.
+  miracolo alla morte. Se nel duello Skullcrusher fu ucciso, lo sa dai racconti
+  di famiglia.
 - **Come lo sa, nel modulo senza il duello del ≈372.** Odia i nani e se lo
   aspetta; oppure lo capisce la prima volta che il soffio, o la *nebbia
   acida* nelle sessioni in cui la usa, non brucia chi ha preso.

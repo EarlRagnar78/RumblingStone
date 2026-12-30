@@ -177,6 +177,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 8 | la tenda, il seggio | Salvatore lead | 6 |
 | SCENA 9 | fra le tende, l'incontro che non capiscono | Andor lead | 6 |
 | SCENA 9 | l'anello | Andor lead | 2 |
+| SCENA 9 | sulle mura, lo stesso incontro | Andor lead | 6 |
 | SCENA 10 | le mura | Salvatore lead, LotR support | 9 |
 | SCENA 10 | il camminamento | Salvatore lead | 7 |
 | SCENA 11 | il cortile | Salvatore lead | 11 |

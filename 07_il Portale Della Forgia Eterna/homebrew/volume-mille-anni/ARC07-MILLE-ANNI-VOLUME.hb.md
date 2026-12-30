@@ -1900,7 +1900,8 @@ Il rischio non sparisce, si sposta alla tenda e sull'orologio del drago.
   uno alla volta. ⚠️ Un nano in armatura completa pesa più di cento chili: se
   Artemis riesce a sollevarlo lo dice la sua Forza, e con un carico pesante
   vola più piano. Chi torna a piedi incontra Vatore (Scena 9) come scritto; chi
-  torna in volo lo vede dall'alto, e la scena comincia da dove atterra.
+  torna in volo lo vede dall'alto, e la scena comincia da dove atterra; se non
+  lo incontra, vale «Se tornano in volo» (Scena 9).
 - **Chi li può scoprire in volo.** Nessuno, se restano sopra i 20 m: i lupi
   fiutano a 9 m, il drago è sulle colline. Con 3 tacche e il volo subito, il
   gruppo atterra alla 4ª e **Grask è sveglio**; con una tacca spesa prima
@@ -2856,7 +2857,7 @@ si gioca su M7-B.
 **In tre righe**
 - **Succede**: al ritorno, fra le tende, i PG incrociano Vatore, il ladro che diventerà Sal; dieci minuti.
 - **Chi vuole cosa**: Vatore vuole potere e che il conto lo paghino altri, e ha paura di quattro persone che non dovrebbero esistere.
-- **Come finisce**: Vatore sopravvive comunque (il Cronolito lo salva a 1 pf); se i PG tornano in volo senza scendere, lo si ritrova sulle mura all'alba.
+- **Come finisce**: Vatore sopravvive comunque (il Cronolito lo salva a 1 pf); se i PG tornano in volo e non lo incontrano, anche dopo essere scesi alla tenda, lo si ritrova sulle mura all'alba.
 
 **Scheda d'entrata — Vatore, il ladro che diventerà Sal**
 
@@ -2968,6 +2969,21 @@ stringe un fagotto, e l'Anello di Artemis diventa gelido. Se scendono, la
 scena comincia da dove atterrano; se no, Vatore è sulle mura all'alba, nel
 caos della Scena 10: compare dopo il primo box, e lì il suo urlo non costa
 successi, perché l'assalto è già cominciato.
+Vale anche per chi è sceso alla tenda, è rientrato in volo e non l'ha
+incontrato. Se il primo box dell'assedio è già passato, Vatore compare alla
+ripresa, anche a duello cominciato: un passaggio breve, dove si trovano i PG.
+Lassù si legge questo:
+
+> **Read-aloud — sulle mura, lo stesso incontro.** *Contro i merli
+> c'è un uomo che non è della guarnigione. Veste ombre cucite bene, e stringe al
+> petto qualcosa avvolto in un panno. Non attacca. E non scappa, non subito. Vi
+> fissa come si fissa una cosa che non dovrebbe esistere, e sussurra, più a sé
+> stesso che a voi: «…quattro. Eravate davvero in quattro.» Poi gli torna la
+> maschera: un sorriso freddo, e un passo indietro verso l'ombra. Che fate?*
+
+**Quanto resta: un round.** Compare, ogni PG ha il suo turno, poi se ne va
+com'è scritto nella tabella. Viene dal Cronolito, che porta via Vatore alla
+fine del suo turno, e dalla richiesta di un passaggio breve `[GENERATO — regia]`.
 
 **Se passano invisibili.** Vatore non li vede: nessuno dei suoi sensi li
 coglie, e il Sigillo non glieli mostra. Li **sente**, se fanno rumore
@@ -2975,8 +2991,8 @@ coglie, e il Sigillo non glieli mostra. Li **sente**, se fanno rumore
 stessa del campo). Se non li sente e non si fanno vedere, la scena la aprono loro: vedono un uomo incappucciato che si
 ferma fra due tende, si guarda alle spalle e stringe un fagotto. L'Anello di
 Artemis diventa gelido lo stesso. Se lo lasciano passare, vale la riga «Lo
-ignorano» della tabella; se si mostrano, il box comincia da *«Tra due tende, un
-uomo»* e Vatore dice la sua frase dopo averli visti.
+ignorano» della tabella; se si mostrano, il box comincia da *«Tra due tende c'è un
+uomo»* e Vatore dice la sua frase dopo averli visti. L'eco su Sal è quella di «Le risposte del party».
 
 #### Se lo divinano: Vatore, il Sigillo, Zeth
 
@@ -3199,6 +3215,11 @@ successo in più o in meno, si applica allo stesso modo.
 - **Succede**: Skullcrusher il Nero cala sul cortile con due wyvern e combatte in passate, gridando i nomi che ha sentito di notte attraverso la Catena.
 - **Chi vuole cosa**: il drago vuole vincere davanti all'orda, perché per lui il potere è quello che gli altri hanno visto; Re Thorek I è nel cortile con i PG.
 - **Come finisce**: drago ucciso, ferito grave, fuggito, o vinto sporco (§6); dopo l'esito la serata continua col Rituale (Scena 12) e si ferma dopo il Salto (Scena 13-bis).
+
+**Se Vatore non è ancora comparso**, compare alla ripresa, anche a duello
+cominciato: Scena 9, «Se tornano in volo». Che i PG
+siano nel cortile, sul camminamento o in aria, Vatore è sul camminamento, e il
+box è quello che comincia da *«Contro i merli…»*.
 
 **Dopo il barile**. Attraverso la
 gemella sul corno il drago ha sentito i gridi della notte, «Dall'alto. Hanno
@@ -3799,8 +3820,9 @@ aspetta. È il momento più grosso della campagna finora: non riempirlo tu.]`
 2. **FERITO GRAVE** (fugge quando gli resta un terzo dei pf, ~112 su 337 o ~100 su 297): esito «medio», il più probabile. →
    Fauci perde **un uso del soffio** (B4).
 3. **FUGGITO** (i PG scelgono la sopravvivenza / non lo intaccano): quasi illeso,
-   ma **vi ha visti e riconosciuti**. → Fauci **+2 iniziativa** ma morale
-   fragile (fugge sotto 75 pf invece di 50) (B4).
+   ma **ha visto l'ascia di Thorik**: Fauci riconoscerà quella, non il gruppo.
+   → Fauci **+2 iniziativa** ma morale
+   fragile (fugge sotto 137 pf invece di 112) (B4).
 **Le soglie**: a ⅓ dei pf fugge al suo turno, a meno che nel round
 prima abbia subito almeno due colpi (allora resta un round ancora). Se Balvar è
 morto si sposta tutta la soglia a **metà** pf, circa 168 col Vecchio e 149 con
@@ -5538,9 +5560,9 @@ Dalla **Scena 11 di cap. I**, il duello, si registrano due dati (nel vecchio P5 
 
 | Esito del duello | Effetto sullo statblock di Fauci (GS 16, 337 PF) | Razionale |
 |---|---|---|
-| **UCCISO** (Skullcrusher a 0 pf) | **Cicatrice ancestrale attiva**: Fauci entra in campo con **−10% PF** (337 → **303 PF**) e **Presenza Terrificante CD 25 → 23** contro i **portatori degli artefatti** (Thorik/Corona, Tordek/Bracieri+Cintura, Hella/Collana, Artemis/Ring). | La stirpe porta la ferita mortale del capostipite: il sangue "ricorda" di poter cadere. |
+| **UCCISO** (Skullcrusher a 0 pf) | **Cicatrice ancestrale attiva**: Fauci entra in campo con **−10% PF** (337 → **303 PF**) e **Presenza Terrificante CD 25 → 23** contro i **portatori degli artefatti** (Thorik/Corona, Tordek/Bracieri+Cintura, Hella/Collana, Artemis/Ring). | La stirpe porta la ferita mortale del capostipite: il sangue "ricorda" di poter cadere. Fauci riconosce l'ascia di Thorik dai racconti di famiglia. |
 | **FERITO GRAVE** (fugge sotto ⅓ pf) | **−1 uso del soffio**: il primo **Soffio a Cono** (1/giorno) è **indisponibile**; il soffio in linea parte comunque ma la **prima** volta a −2 alla CD (27 invece di 29). Nessuna riduzione di PF. | La ferita non è letale ma "storpia" l'arma migliore del sangue. |
-| **FUGGITO** (Skullcrusher si allontana quasi illeso) | Fauci **vi ha visti e riconosciuti**: **+2 iniziativa** e nessuna sorpresa contro di voi (sa chi siete) **MA morale fragile** — **fugge sotto i 137 PF** invece di 112 (soglia di ritirata alzata di 25). | Il drago è forte ma il sangue teme già i "quattro del futuro": più cauto, meno disposto a morire. |
+| **FUGGITO** (Skullcrusher si allontana quasi illeso) | Fauci **riconosce l'ascia di Thorik**, non il gruppo: **+2 iniziativa** e nessuna sorpresa contro di voi (conosce l'ascia) **MA morale fragile** — **fugge sotto i 137 PF** invece di 112 (soglia di ritirata alzata di 25). | Il drago è forte ma il sangue teme già i "quattro del futuro": più cauto, meno disposto a morire. |
 
 ---
 

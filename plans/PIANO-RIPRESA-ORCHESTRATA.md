@@ -2744,6 +2744,16 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] b. nessun percorso è più largo di prima: altro ramo, altro nodo, deroga vecchia o scaduta e trascrizione assente si fermano · `python3 -m pytest -q scripts/tests/test_instradamento_agenti.py`
     - [ ] c. la correzione è su main · `non verificabile: la prova è il Visto del merge`
 
+- [ ] **R-385** Le conseguenze a lunga gittata si censiscono, si provano e hanno una scena che le riscuote, a partire dal debito della radice
+  - Padre: B · Canale: unstable · Resp: `custode-canone`, `regolista`, poi `autore-documenti` · Dip: — · Dal: 2026-12-26 · Fonte: richiesta di Jfs del 26/12, thread «Censire le conseguenze a lunga gittata» · Budget: 12 · Milestone: v1.6.0
+  - Chiusura: (1) Fauci riconosce solo l'ascia di Thorik nei master e nelle tabelle di riporto (card di Jfs del 26/12). (2) La scena del debito e le contraddizioni di peso 3 si scrivono dopo le card di Jfs.
+  - Misura: censimento del 26/12, 247 conseguenze uniche, 145 create e mai riscosse, 34 contraddittorie, prova del formato «torna in / viene da» 0 su 3 per intero (`non verificabile`: lettura una tantum, dati fuori dal repo).
+  - Limiti: il censimento è una lettura una tantum e non ha un controllo automatico; le copie `.hb.md` si allineano alla prossima rigenerazione dei booklet.
+  - Criteri:
+    - [x] a. nessun master o tabella di ARC-07 e ARC-08 dice che Fauci riconosce il gruppo · `! grep -rn "vi ha visti e riconosciuti\|Fauci \*\*vi riconosce" --include=*.md --exclude=*.hb.md --exclude-dir=_ARCHIVIO "07_il Portale Della Forgia Eterna" "08_La Battaglia Di Hammerfist"`
+    - [ ] b. la scena del debito è approvata da Jfs · `non verificabile: la prova è la scelta di Jfs`
+    - [ ] c. la correzione è su main · `non verificabile: la prova è il Visto del merge`
+
 - [ ] **R-348** Nei booklet da stampa i titoli non portano simboli, nel testo restano solo quelli che dicono qualcosa e lo stacco ha il rombo solo dove non segue un titolo
   - Padre: B · Resp: `sviluppatore`, poi `autore-documenti` · Dip: R-355 · Dal: 2026-12-23 · Fonte: commenti di Jfs sulle pagine di Terros e scelta della versione «leggera» e del separatore «A, rombo e due punti» · Budget: 20 · Milestone: v1.6.0
   - Chiusura: le regole stanno in `scripts/typst/simboli.json`, nel tema e in `export_booklet_typst.py`; `misura_stampa.py --check` ha cinque tetti a zero (`simboli_nei_titoli`, `spunte_nel_testo`, `icone_fuori_elenco`, `pie_in_prima_pagina`, `fiorellini`). I master non cambiano. La scelta è in ADR-0199 e lo standard intero in `docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md`.

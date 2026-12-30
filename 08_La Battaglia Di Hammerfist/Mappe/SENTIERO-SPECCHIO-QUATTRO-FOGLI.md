@@ -21,37 +21,46 @@
 ```
 SALITA FOGLIO 1 DI 4: parete a est, vuoto a ovest
 COLONNE:  A B C D E F G H I J K L M N O P Q R S T
-01 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-02 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-03 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-04 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-05 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-06 🌫 🌫 🌫 🌫 🌫 🪝 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-07 🌫 🌫 🌫 🌫 🌫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-08 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-09 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⬇ ⬇ ⬇ ⬇ ⬇ ⛰ ⛰ ⛰ ⛰ ⛰
-10 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 ⬇ ⬇ ⬇ ⬇ ⬇ ⛰ ⛰ ⛰ ⛰ ⛰
-11 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-12 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰
-13 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰
-14 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-15 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-16 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 🕳 🕳 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-17 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-18 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-19 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-20 🌫 🌫 🌫 🌫 🌫 🟫 🟫 🟤 🟤 🟤 🟤 🪨 🪨 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-21 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟤 🟤 🟤 🟤 🪨 🪨 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-22 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-23 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-24 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-25 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-LEGENDA · 🪝 appiglio: ci si cala appesi sotto il ciglio
+01 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+02 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+03 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ 🟫 🟫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+04 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ ⛰ ⛰ 🪝 🟫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰
+05 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ ⛰ ⛰ ⛰ ⛰ 🟫 🟫 🟫 🟫 🟫 ⛰ ⛰
+06 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ ⛰ ⛰ ⛰ ⛰ 🟫 🟫 🟫 ⛰
+07 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ ⛰ ⛰ ⛰ 🟫 🟫 🟫
+08 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ ⛰ ⛰ 🟫 🟫 🟫 ⛰
+09 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ ⛰ ⛰ 🟫 🟫 🟫 ⛰ ⛰
+10 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ ⛰ ⛰ 🟫 🟫 🟫 ⛰ ⛰ ⛰
+11 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ ⛰ ⛰ 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰
+12 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ ⛰ ⛰ 🟫 🟫 🟫 🟤 🟤 🟤 ⬇ 🟤
+13 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ ⛰ ⛰ 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+14 🌫 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ ⛰ ⛰ 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+15 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ ⛰ 🟫 🟫 🟫 🟫 🕳 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+16 🌫 🌫 🌫 🌫 🌫 ⛰ ⛰ 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+17 🌫 🌫 🌫 ⛰ ⛰ ⛰ 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+18 🌫 🌫 🌫 ⛰ ⛰ 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+19 🌫 🌫 ⛰ ⛰ 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+20 🌫 🌫 ⛰ 🟫 🟫 🟫 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+21 🌫 🌫 🟫 🟫 🟫 🟤 🟤 🟤 🟤 🪨 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+22 🌫 🌫 🟫 🟫 🟫 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+23 🌫 🌫 ⛰ 🟫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+24 🌫 🌫 ⛰ ⛰ 🟫 🟫 🟫 🟫 🟫 🔵 🔵 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+25 🌫 🌫 🌫 ⛰ ⛰ ⛰ 🟫 🟫 🟫 🔵 🔵 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+LEGENDA · 🪝 appiglio A1
 
 @north N
 @tipo tattica esterno
 @luogo Salita di Hammerfist, versante del sentiero
 @dislivello +15 m ; ciglio del foglio, da +0 a +15 m
+@nome 🕳 ; nicchia N1
+@nome ⬇ ; fenditura F1
+@nome 🪨 ; masso (spiazzo S1, frana, sperone)
+@nome 🟤 ; riparo percorribile
+@mark 1 ; J24 ; Borin
+@mark 2 ; K24 ; Harbek
+@mark 3 ; J25 ; Dara
+@mark 4 ; K25 ; Nala
+@path Giro della pattuglia ; K1 L3 Q5 Q9 M12 J16 F19 E23 ; #c81d25
 ```
 
 ### 🌍 AMBIENTE (cosa impone il terreno — regole, non prosa)
@@ -62,6 +71,15 @@ LEGENDA · 🪝 appiglio: ci si cala appesi sotto il ciglio
 | Terreno | … | [difficile ×2, copertura +4 CA, occultamento 20%…] |
 
 ### ⚔️ TATTICHE (come si comportano i nemici — round per round)
+
+**Forze in campo** (astrazione per unità — un blocco = un'unità, non un token per creatura):
+
+| Fazione | Unità | Token | Q.tà | GS/EL | Area (coord.) |
+|---|---|---|---|---|---|
+| — | Borin | 🔵 | 1 | — | J24 |
+| — | Harbek | 🔵 | 1 | — | K24 |
+| — | Dara | 🔵 | 1 | — | J25 |
+| — | Nala | 🔵 | 1 | — | K25 |
 
 - Foglio 1, da +0 a +15 m. La pattuglia di tre goblin su worg scende e risale su questo foglio.
 - Vie di fuga, salendo: S1 (riga 21), N1 (riga 16), F1 (colonna O, riga 10), A1 (colonna F, riga 6). F1 copre tutti e quattro senza Nascondersi.
@@ -93,37 +111,42 @@ LEGENDA · 🪝 appiglio: ci si cala appesi sotto il ciglio
 ```
 SALITA FOGLIO 2 DI 4: parete a est, vuoto a ovest
 COLONNE:  A B C D E F G H I J K L M N O P Q R S T
-01 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-02 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-03 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-04 🌫 🌫 🌫 🌫 🌫 🪝 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-05 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-06 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 🟤 🟤 🟤 🟤 🪨 🪨 🟤 ⛰ ⛰ ⛰
-07 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟤 🟤 🟤 🟤 🪨 🪨 🟤 ⛰ ⛰ ⛰
-08 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-09 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰
-10 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰
-11 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-12 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 ⬇ ⬇ ⬇ ⬇ ⬇ ⬇ ⛰ ⛰ ⛰ ⛰
-13 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⬇ ⬇ ⬇ ⬇ ⬇ ⬇ ⛰ ⛰ ⛰ ⛰
-14 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 🪨 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-15 🌫 🌫 🌫 🌫 🌫 🟫 🟫 🪨 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-16 🌫 🌫 🌫 🌫 🌫 🟫 🟫 🪨 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-17 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 🪨 🪨 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-18 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 🕳 🕳 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-19 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🕳 🕳 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-20 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-21 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-22 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰
-23 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-24 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-25 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-LEGENDA · 🪝 appiglio: ci si cala appesi sotto il ciglio
+01 🌫 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+02 🌫 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+03 🌫 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+04 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ 🪝 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+05 🌫 🌫 🌫 🌫 🌫 ⛰ ⛰ 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+06 🌫 🌫 🌫 🌫 ⛰ ⛰ 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+07 🌫 🌫 🌫 🌫 ⛰ 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+08 🌫 🌫 🌫 🌫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+09 🌫 🌫 🌫 🟫 🟫 🟫 🟤 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+10 🌫 🌫 🌫 🟫 🟫 🟫 🟤 🟤 🟤 🟤 🟤 🪨 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+11 🌫 🌫 🌫 🌫 ⛰ 🟫 🟫 🟫 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+12 🌫 🌫 🌫 🌫 ⛰ ⛰ 🟫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+13 🌫 🌫 🌫 🌫 ⛰ ⛰ ⛰ 🟫 🟫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+14 🌫 🌫 🌫 🌫 🌫 ⛰ ⛰ ⛰ ⛰ ⛰ 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+15 🌫 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ ⛰ ⛰ ⛰ 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+16 🌫 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ ⛰ ⛰ ⛰ 🟫 🪨 🟫 🟤 🟤 🟤 ⬇ 🟤 ⛰
+17 🌫 🌫 🌫 🌫 🌫 ⛰ ⛰ ⛰ ⛰ ⛰ 🟫 🪨 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+18 🌫 🌫 🌫 🌫 ⛰ ⛰ ⛰ ⛰ 🟫 🟫 🪨 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+19 🌫 🌫 🌫 🌫 ⛰ ⛰ 🟫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+20 🌫 🌫 🌫 🌫 ⛰ 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+21 🌫 🌫 🌫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+22 🌫 🌫 🌫 🟫 🟫 🟫 🕳 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+23 🌫 🌫 🌫 🌫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+24 🌫 🌫 🌫 🌫 ⛰ 🟫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+25 🌫 🌫 🌫 🌫 ⛰ ⛰ ⛰ 🟫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+LEGENDA · 🪝 appiglio A2
 
 @north N
 @tipo tattica esterno
 @luogo Salita di Hammerfist, versante del sentiero
 @dislivello +30 m ; ciglio del foglio, da +15 a +30 m
+@nome 🕳 ; nicchia N2
+@nome ⬇ ; fenditura F2
+@nome 🪨 ; masso (spiazzo S2, frana, sperone)
+@nome 🟤 ; riparo percorribile
+@path Giro della pattuglia ; K1 I5 F9 I12 M15 I19 F22 J25 ; #c81d25
 ```
 
 ### 🌍 AMBIENTE (cosa impone il terreno — regole, non prosa)
@@ -165,37 +188,42 @@ LEGENDA · 🪝 appiglio: ci si cala appesi sotto il ciglio
 ```
 SALITA FOGLIO 3 DI 4: parete a est, vuoto a ovest
 COLONNE:  A B C D E F G H I J K L M N O P Q R S T
-01 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-02 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-03 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟤 🟤 🟤 🟤 🪨 🪨 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-04 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟤 🟤 🟤 🟤 🪨 🪨 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-05 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-06 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-07 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-08 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 ⬇ ⬇ ⬇ ⬇ ⬇ ⬇ ⛰ ⛰ ⛰ ⛰ ⛰
-09 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-10 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-11 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-12 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌉 🌉 🌫 🌫 🌫 🌫 🌫 🌫 🌫
-13 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌉 🌉 🌫 🌫 🌫 🌫 🌫 🌫 🌫
-14 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌉 🌉 🌫 🌫 🌫 🌫 🌫 🌫 🌫
-15 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌉 🌉 🌫 🌫 🌫 🌫 🌫 🌫 🌫
-16 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-17 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-18 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🕳 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-19 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 🕳 🕳 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-20 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ 🕳 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-21 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-22 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-23 🌫 🌫 🌫 🌫 🌫 🌫 🪝 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-24 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-25 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-LEGENDA · 🪝 appiglio: ci si cala appesi sotto il ciglio
+01 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+02 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 🟤 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰
+03 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 🟫 🟤 🟤 🟤 🟤 🪨 🟤 ⛰ ⛰ ⛰
+04 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ 🟫 🟫 🟫 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰ ⛰
+05 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ ⛰ ⛰ 🟫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+06 🌫 🌫 🌫 🌫 🌫 ⛰ ⛰ 🟫 🟫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+07 🌫 🌫 🌫 🌫 🌫 ⛰ 🟫 🟫 🟫 🟫 🟤 🟤 🟤 ⬇ 🟤 ⛰ ⛰ ⛰ ⛰ ⛰
+08 🌫 🌫 🌫 🌫 🟫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+09 🌫 🌫 🌫 🌫 🟫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+10 🌫 🌫 🌫 🌫 🌫 🟫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+11 🌫 🌫 🌫 🌫 🌫 ⛰ ⛰ 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+12 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌉 🌉 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫
+13 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌉 🌉 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫
+14 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌉 🌉 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫
+15 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌉 🌉 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫
+16 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+17 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ ⛰ 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+18 🌫 🌫 🌫 🌫 🌫 ⛰ ⛰ ⛰ 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+19 🌫 🌫 🌫 🌫 ⛰ ⛰ ⛰ 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+20 🌫 🌫 🌫 🌫 ⛰ 🟫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+21 🌫 🌫 🌫 🌫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+22 🌫 🌫 🌫 🌫 🟫 🟫 🟫 🕳 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+23 🌫 🌫 🌫 🌫 🟫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+24 🌫 🌫 🌫 🌫 ⛰ 🟫 🟫 🪝 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+25 🌫 🌫 🌫 🌫 ⛰ ⛰ ⛰ 🟫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+LEGENDA · 🪝 appiglio A3
 
 @north N
 @tipo tattica esterno
 @luogo Salita di Hammerfist, versante del sentiero
 @dislivello +45 m ; ciglio del foglio, da +30 a +45 m
+@nome 🕳 ; nicchia N3
+@nome ⬇ ; fenditura F3
+@nome 🪨 ; masso (spiazzo S3, frana, sperone)
+@nome 🟤 ; riparo percorribile
+@path Giro della pattuglia ; K1 K5 G8 J12 J17 G20 H24 ; #c81d25
 ```
 
 ### 🌍 AMBIENTE (cosa impone il terreno — regole, non prosa)
@@ -237,37 +265,45 @@ LEGENDA · 🪝 appiglio: ci si cala appesi sotto il ciglio
 ```
 SALITA FOGLIO 4 DI 4: parete a est, vuoto a ovest
 COLONNE:  A B C D E F G H I J K L M N O P Q R S T
-01 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-02 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-03 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-04 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ 🟤 🟤 🟤 🟤 🪨 🪨 🟤
-05 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 🟤 🟤 🟤 🟤 🪨 🪨 🟤
-06 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰
-07 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰
-08 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰
-09 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-10 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 ⬇ ⬇ ⬇ ⬇ ⬇ ⬇ ⛰ ⛰ ⛰ ⛰
-11 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⬇ ⬇ ⬇ ⬇ ⬇ ⬇ ⛰ ⛰ ⛰ ⛰
-12 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-13 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-14 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-15 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-16 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-17 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 🕳 🕳 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-18 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-19 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-20 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰
-21 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰
-22 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰
-23 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🪝 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-24 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-25 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-LEGENDA · 🪝 appiglio: ci si cala appesi sotto il ciglio
+01 🌫 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+02 🌫 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+03 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+04 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+05 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🟫 🔴 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+06 🌫 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ 🔴 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+07 🌫 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ 🟫 🔴 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+08 🌫 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+09 🌫 🌫 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ 🟫 🟫 🟫 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰
+10 🌫 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ 🪨 🟫 🟫 🟫 🟫 🟤 🟤 🟤 🪨 🟤 ⛰ ⛰
+11 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ ⛰ ⛰ 🟫 🟫 🟫 🟤 🟤 🟤 🟤 🟤 🟤 ⛰ ⛰
+12 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ 🟫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+13 🌫 🌫 🌫 🌫 🌫 🟫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+14 🌫 🌫 🌫 🌫 🌫 🟫 🟫 🟫 🟤 🟤 🟤 ⬇ 🟤 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+15 🌫 🌫 🌫 🌫 🌫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+16 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+17 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ ⛰ 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+18 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ ⛰ ⛰ 🟫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+19 🌫 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ ⛰ 🟫 🟫 🟫 🕳 🟤 🟤 ⛰ ⛰ ⛰ ⛰ ⛰
+20 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ ⛰ 🟫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+21 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+22 🌫 🌫 🌫 🌫 🌫 🟫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+23 🌫 🌫 🌫 🌫 🌫 🟫 🪝 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+24 🌫 🌫 🌫 🌫 🌫 🟫 🟫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+25 🌫 🌫 🌫 🌫 🌫 🌫 ⛰ 🟫 🟫 🟫 🟫 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+LEGENDA · 🪝 appiglio A4
 
 @north N
 @tipo tattica esterno
 @luogo Salita di Hammerfist, versante del sentiero
 @dislivello +60 m ; ciglio del foglio, da +45 a +60 m
+@nome 🕳 ; nicchia N4
+@nome ⬇ ; fenditura F4
+@nome 🪨 ; masso (spiazzo S4, frana, sperone)
+@nome 🟤 ; riparo percorribile
+@mark 1 ; I5 ; goblin su worg
+@mark 2 ; I6 ; goblin su worg
+@mark 3 ; J7 ; goblin su worg
+@path Giro della pattuglia ; K1 I5 K10 H15 J20 J25 ; #c81d25
 ```
 
 ### 🌍 AMBIENTE (cosa impone il terreno — regole, non prosa)
@@ -278,6 +314,14 @@ LEGENDA · 🪝 appiglio: ci si cala appesi sotto il ciglio
 | Terreno | … | [difficile ×2, copertura +4 CA, occultamento 20%…] |
 
 ### ⚔️ TATTICHE (come si comportano i nemici — round per round)
+
+**Forze in campo** (astrazione per unità — un blocco = un'unità, non un token per creatura):
+
+| Fazione | Unità | Token | Q.tà | GS/EL | Area (coord.) |
+|---|---|---|---|---|---|
+| — | goblin su worg | 🔴 | 1 | — | I5 |
+| — | goblin su worg | 🔴 | 1 | — | I6 |
+| — | goblin su worg | 🔴 | 1 | — | J7 |
 
 - Foglio 4, da +45 a +60 m. Il vento da nord, con raffiche di Forza 15.
 - Una raffica ogni 1d4+1 round. Fallita di 5 o più: il vento porta oltre il ciglio (Riflessi CD 20). Al preavviso chi si aggrappa alla parete non tira.

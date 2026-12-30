@@ -36,9 +36,11 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from types import SimpleNamespace
 
 RADICE = Path(__file__).resolve().parent.parent
 USCITA = RADICE / "08_La Battaglia Di Hammerfist" / "Mappe" / "salita-stampa"
+ARCHI_ATT = []
 RASTER = Path(__file__).resolve().with_name("genera_fogli_salita.js")
 
 CREDITO = "Icone: game-icons.net, CC BY 3.0 · falling di sbed · wind-slap e wolf-head di Lorc · ricolorate"
@@ -100,89 +102,215 @@ def porta(x, y, testo):
 
 
 # ---- geometria del sentiero: colonne e righe dall’alto, ogni foglio entra ed esce a x=10
-VIE = {1: [(10,25),(10.5,23),(14,18.5),(6,12.5),(13.5,6.5),(10,2),(10,0)],
-       2: [(10,25),(6.5,21),(14,15),(6,9),(13,4),(10,0)],
-       3: [(10,25),(14,20),(8.5,16.5),(8.5,9.5),(14,5),(10,0)],
-       4: [(10,25),(6,20),(14,13.5),(6,7),(10,2.5),(10,0)]}
+def _arco(p0,p1,lato,n=24):
+    """Semicerchio da p0 a p1; lato=+1 gonfia verso x crescente, -1 verso x calante."""
+    cx,cy=(p0[0]+p1[0])/2,(p0[1]+p1[1])/2
+    r=math.dist(p0,p1)/2
+    a0=math.atan2(p0[1]-cy,p0[0]-cx); a1=a0+math.pi
+    pts=[(cx+r*math.cos(a0+(a1-a0)*k/n),cy+r*math.sin(a0+(a1-a0)*k/n)) for k in range(n+1)]
+    if (pts[n//2][0]-cx)*lato<0:
+        pts=[(cx+r*math.cos(a0-math.pi*k/n),cy+r*math.sin(a0-math.pi*k/n)) for k in range(n+1)]
+    return pts
+def _via(seq):
+    """seq: punti (x,y) e archi ('A',lato) fra il punto prima e quello dopo."""
+    out=[seq[0]]; i=1
+    while i<len(seq):
+        if seq[i][0]=='A':
+            out+=_arco(out[-1],seq[i+1],seq[i][1])[1:]; i+=2
+        else: out.append(seq[i]); i+=1
+    fit=[out[0]]
+    for p,q in zip(out,out[1:]):
+        m=max(1,int(math.dist(p,q)/.12))
+        fit+=[(p[0]+(q[0]-p[0])*k/m,p[1]+(q[1]-p[1])*k/m) for k in range(1,m+1)]
+    for _ in range(3):
+        fit=[fit[i] if i<9 or i>len(fit)-10 else (sum(p[0] for p in fit[i-8:i+9])/17,sum(p[1] for p in fit[i-8:i+9])/17) for i in range(len(fit))]
+    return fit
+# rami quasi orizzontali: x grande = ovest (vuoto), x piccolo = est (parete)
+_SEQ={
+ 1:[(10,25),(12.5,23),('A',1),(12.5,18.5),(3.5,9),('A',-1),(3.5,4.5),(10,1.5),(10,0)],
+ 2:[(10,25),(13,23.5),('A',1),(13,19),(6.5,17.3),('A',-1),(6.5,12.8),(13,11),('A',1),(13,6.5),(9.5,4.5),(10,1.5),(10,0)],
+ 3:[(10,25),(12,23.5),('A',1),(12,19.5),(8.5,18),(8.5,10.5),(12,9.7),('A',1),(12,6.5),(8,5.9),('A',-1),(8,3),(10,1.3),(10,0)],
+ 4:[(10,25),(11,24.4),('A',1),(11,20.8),(8,20),('A',-1),(8,16.4),(11,15.6),('A',1),(11,12),(8,11.2),('A',-1),(8,7.6),(10,5.5),(10,0)],
+}
+_SCALA={1: 1.142, 2: 0.515, 3: 0.607, 4: 0.492}
+_VIE = {n: _via([p if p[0] == 'A' else (10 + (p[0] - 10) * _SCALA[n], p[1]) for p in s]) for n, s in _SEQ.items()}
+geo = SimpleNamespace(SEQ=_SEQ, SCALA=_SCALA, VIE=_VIE)
+SPOSTA = 1.5                      # la strada sta più a ovest: a est resta roccia per i ripari
+def _sp(c):
+    L = [0]
+    for p, q in zip(c, c[1:]): L.append(L[-1] + math.dist(p, q))
+    out = []
+    for (x, y), l in zip(c, L):
+        t = min(1.0, l/3.0, (L[-1]-l)/2.0)   # entrata e uscita restano in J-K
+        out.append((x + SPOSTA*max(0.0, t), y))
+    return out
+VIE = {n: _sp(c) for n, c in geo.VIE.items()}
+CURVE = VIE
+RIFUGI = {1: dict(N=14, F=11, S=20.7, A=3), 2: dict(N=21, F=15, S=9.6, A=3),
+          3: dict(N=21.5, F=6, S=2.3, A=23.8), 4: dict(N=18.2, F=13.8, S=9.4, A=22.6)}
 
-RIFUGI = {1: dict(N=15.5, F=9, S=20.5, A=5), 2: dict(N=18, F=12, S=6, A=3.5),
-          3: dict(N=18.5, F=7.5, S=3, A=22), 4: dict(N=16.5, F=10, S=4.5, A=22.5)}
-
-def spline(P, n=24):
-    Q = [P[0]] + P + [P[-1]]; out = []
-    for i in range(1, len(Q)-2):
-        p0, p1, p2, p3 = Q[i-1:i+3]
-        for k in range(n):
-            t = k/n
-            out.append(tuple(.5*((2*p1[j]) + (-p0[j]+p2[j])*t + (2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t*t + (-p0[j]+3*p1[j]-3*p2[j]+p3[j])*t**3) for j in (0, 1)))
-    out.append(P[-1])
+def archi(n):
+    """I gomiti del foglio: (centro, raggio, lato) con lato +1 = curva a ovest, sul vuoto."""
+    seq = geo.SEQ[n]; out = []
+    f = lambda p: (10+(p[0]-10)*geo.SCALA[n]+SPOSTA, p[1])
+    for i, p in enumerate(seq):
+        if p[0] == 'A':
+            a, b = f(seq[i-1]), f(seq[i+1])
+            out.append((((a[0]+b[0])/2, (a[1]+b[1])/2), math.dist(a, b)/2, p[1]))
     return out
 
-CURVE = {n: spline(v) for n, v in VIE.items()}
+def normale(c, i, lato):
+    """Normale unitaria in c[i] verso valle (lato=+1) o a monte (lato=-1)."""
+    a, b = c[max(0, i-3)], c[min(len(c)-1, i+3)]
+    dx, dy = b[0]-a[0], b[1]-a[1]; l = math.hypot(dx, dy) or 1
+    nx, ny = -dy/l, dx/l
+    x, y = c[i]
+    for (cx, cy), r, verso in ARCHI_ATT:
+        if abs(math.hypot(x-cx, y-cy)-r) < .25 and (x-cx)*verso > 0:
+            ox, oy = (x-cx)/r, (y-cy)/r
+            v = (ox, oy) if verso > 0 else (-ox, -oy)
+            return (v[0]*lato, v[1]*lato)
+    if ny < 0 or (ny == 0 and nx < 0): nx, ny = -nx, -ny
+    return (nx*lato, ny*lato)
+
+def bordo_via(c, lato, scarto=1.02):
+    return [(p[0]+normale(c, i, lato)[0]*scarto, p[1]+normale(c, i, lato)[1]*scarto) for i, p in enumerate(c)]
+
+def lato_parete(c, i):
+    """Normale verso la parete: a est, cioè x dei dati calante (il foglio è specchiato)."""
+    nx, ny = normale(c, i, 1)
+    return (nx, ny) if nx < 0 else (-nx, -ny)
+
+def cengia(n):
+    """Fascia di roccia 3-5 m sotto il ciglio, sul lato del vuoto, sotto i tratti dritti e le curve a est."""
+    c = CURVE[n]; pezzi = [[]]
+    for i, (x, y) in enumerate(c):
+        ovest_curva = any(v > 0 and abs(math.hypot(x-cx, y-cy)-r) < .25 and (x-cx)*v > 0 for (cx, cy), r, v in ARCHI_ATT)
+        ex, ey = lato_parete(c, i); p = (x-ex*1.55, y-ey*1.55)
+        fuori = ovest_curva or (n == 3 and 10.5 <= y <= 15.5) or any(math.dist(p, q) < 1.15 for q in c[::3])
+        if fuori or (pezzi[-1] and math.dist(p, pezzi[-1][-1]) > .45): pezzi.append([])
+        if not fuori: pezzi[-1].append(p)
+    return [f'<path d="{d(t)}" fill="none" stroke="#3f382e" stroke-width="{.95*S:.0f}" stroke-linejoin="round"/>'
+            f'<path d="{d(t)}" fill="none" stroke="#c3ad84" stroke-width="{.95*S-5:.0f}" stroke-linejoin="round"/>'
+            f'<path d="{d(t)}" fill="none" stroke="#6b5a3e" stroke-width="3" stroke-dasharray="2 9"/>' for t in pezzi if len(t) > 4]
 
 def xa(n, riga):
     return min(CURVE[n], key=lambda p: abs(p[1]-riga))[0]
 
 def quota(n, riga):
-    return 15*(n-1) + 15*(25-riga)/25
+    c = CURVE[n]; L = [0]
+    for p, q in zip(c, c[1:]): L.append(L[-1] + math.dist(p, q))
+    i = min(range(len(c)), key=lambda k: abs(c[k][1]-riga))
+    return 15*(n-1) + 15*L[i]/L[-1]
 
 def d(pts):
     return 'M' + ' L'.join(f'{px(x):.1f} {py(y):.1f}' for x, y in pts)
 
 
 # ---- terreno e cornice
+def spezza(t, soglia=.45):
+    out = [[t[0]]]
+    for p in t[1:]:
+        if math.dist(p, out[-1][-1]) > soglia: out.append([])
+        out[-1].append(p)
+    return [x for x in out if len(x) > 2]
+
+def targa(x, y, a, b):
+    return (f'<rect x="{x-25:.1f}" y="{y-21:.1f}" width="50" height="42" rx="7" fill="{ROSSO}" stroke="{CARTA}" stroke-width="2"/>'
+            + testo(x, y-3, a, 16, CARTA) + testo(x, y+15, b, 16, CARTA))
+
+def macchia(cx, cy, rx, ry, rnd, k=18, j=.28):
+    return [(cx+rx*math.cos(t/k*2*math.pi)*rnd.uniform(1-j, 1+j), cy+ry*math.sin(t/k*2*math.pi)*rnd.uniform(1-j, 1+j)) for t in range(k)]
+
+SPERONI = {4: [(11.75, 9.0, 1.0)]}
+
 def terreno(n):
     c = CURVE[n]; rnd = random.Random(n); o = []
     o.append('<defs><linearGradient id="vuoto" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#2c2a30"/><stop offset="1" stop-color="#050508"/></linearGradient></defs>')
     o.append(rect(0, 0, W, H, 'url(#vuoto)'))
-    for k in range(46):
-        y = rnd.uniform(0, 24); x = xa(n, y) + rnd.uniform(1.6, 9)
+    global ARCHI_ATT
+    ARCHI_ATT = archi(n)
+    env = []
+    for k in range(0, 101):
+        r = k/4
+        env.append((max(p[0] for p in c if abs(p[1]-r) <= 2.6) + 1.3, r))
+    for k in range(50):
+        y = rnd.uniform(0, 24); x = max(p[0] for p in c if abs(p[1]-y) <= 2.6) + rnd.uniform(1.8, 6)
         if x < 19.3: o.append(linea([(x, y), (x+.25, y+rnd.uniform(.7, 1.8))], '#8b8577', 1.5, 'opacity=".35"'))
-    o.append(f'<path d="{d(c)} L{px(0)} {py(0)} L{px(0)} {py(25)} Z" fill="#8a7a63"/>')   # parete a ovest
-    for _ in range(420):
-        y = rnd.uniform(.1, 24.6); lim = xa(n, y) - 1.5
-        if lim > .5:
-            x = rnd.uniform(0, lim)
+    o.append(f'<path d="{d(env)} L{px(0)} {py(25)} L{px(0)} {py(0)} Z" fill="#8a7a63"/>')
+    for _ in range(520):
+        y = rnd.uniform(.1, 24.6); lim = max(p[0] for p in c if abs(p[1]-y) <= 2.6) + .6
+        x = rnd.uniform(0, max(.6, lim))
+        if min((x-a)**2+(y-b)**2 for a, b in c[::4]) > 2.6:
             o.append(f'<path d="M{px(x):.0f} {py(y):.0f} l{rnd.randint(5,11)} {rnd.randint(-5,5)} l{rnd.randint(3,7)} {rnd.randint(3,8)}" fill="none" stroke="#5a4c3a" stroke-width="1.6" opacity=".55"/>')
     R = RIFUGI[n]
     # spiazzo col masso (5 quadretti dentro la parete) e fenditura (5 quadretti, stretta), poi la nicchia
     y = R['S']; x = xa(n, y)
-    o.append(rect(x-7, y-1, 7, 2, '#d8bd8c', 'rx="14"'))
+    sp = macchia(x-4.1, y, 3.0, 1.55, rnd)                      # spiazzo: erba e pietre, bordo irregolare
+    o.append(f'<path d="{d(sp)} Z" fill="#76784a" stroke="#3c3d22" stroke-width="2" stroke-dasharray="3 3"/>')
+    for _ in range(26):
+        gx, gy = x-4.1+rnd.uniform(-2.3, 2.3), y+rnd.uniform(-1.1, 1.1)
+        o.append(f'<path d="M{px(gx)-5:.0f} {py(gy):.0f}l3 -7l2 7l3 -6" fill="none" stroke="#c9cf86" stroke-width="1.6"/>')
+    for _ in range(9):
+        o.append(f'<circle cx="{px(x-4.1+rnd.uniform(-2.4, 2.4)):.0f}" cy="{py(y+rnd.uniform(-1.2, 1.2)):.0f}" r="{rnd.randint(2,6)}" fill="#9a958a" stroke="{INK}"/>')
     y = R['F']; x = xa(n, y)
-    o.append(f'<path d="M{px(x)} {py(y-.55)} L{px(x-2)} {py(y-.8)} L{px(x-3.5)} {py(y-.25)} L{px(x-5.8)} {py(y-.45)} L{px(x-5.8)} {py(y+.45)} L{px(x-3.3)} {py(y+.6)} L{px(x-2)} {py(y+.15)} L{px(x)} {py(y+.55)} Z" fill="#3d3226" stroke="{INK}" stroke-width="2.5"/>')
-    y = R['N']; x = xa(n, y)
-    o.append(f'<circle cx="{px(x-1.6)}" cy="{py(y)}" r="{S*1.05}" fill="#d8bd8c" stroke="{INK}" stroke-width="3"/>')
+    su = [(x-.9-k*.7, y-.5+rnd.uniform(-.3, .15)) for k in range(8)]
+    giu = [(a, y+.5+rnd.uniform(-.15, .3)) for a, _ in su]
+    o.append(f'<path d="{d(su+giu[::-1])} Z" fill="#0d0a07" stroke="#c3b59a" stroke-width="3" stroke-dasharray="7 4" stroke-linejoin="miter"/>')
+    for a, b in su+giu:
+        o.append(f'<path d="M{px(a):.0f} {py(b):.0f}l{rnd.randint(-6,6)} {rnd.randint(-7,-2)}l{rnd.randint(3,8)} {rnd.randint(2,8)}z" fill="#b8ab92" stroke="{INK}"/>')
     # cengia: 2 quadretti = 3 m
+    for (cx, cy), r, verso in ARCHI_ATT:           # piazzole: lì il carretto gira
+        o.append(f'<circle cx="{px(cx+verso*r):.1f}" cy="{py(cy):.1f}" r="{1.55*S:.1f}" fill="#e3c99c" stroke="#6d5836" stroke-width="3"/>')
     o.append(f'<path d="{d(c)}" fill="none" stroke="#6d5836" stroke-width="{2*S+5}" stroke-linejoin="round"/>')
     o.append(f'<path d="{d(c)}" fill="none" stroke="#e3c99c" stroke-width="{2*S}" stroke-linejoin="round"/>')
+    for (cx, cy), r, verso in ARCHI_ATT:
+        o.append(f'<circle cx="{px(cx+verso*r):.1f}" cy="{py(cy):.1f}" r="{1.35*S:.1f}" fill="#e3c99c"/>')
+    y = R['N']; x = xa(n, y)
+    xn = x-1.7
+    for (cx, cy), r, verso in ARCHI_ATT:                       # nel gomito a est la nicchia sta oltre la piazzola
+        if verso < 0 and abs(cy-y) < 1.6: xn = min(xn, cx-r-2.3)
+    nx_, ny_ = px(xn), py(y)
+    o.append(f'<path d="M{nx_-22:.0f} {ny_+22:.0f}v-24a22 22 0 0 1 44 0v24z" fill="#120d09" stroke="#cfc2a6" stroke-width="6"/>')
+    muro = [(p[0]+lato_parete(c, i)[0]*1.12, p[1]+lato_parete(c, i)[1]*1.12) for i, p in enumerate(c)]                  # muretto a secco a monte, rotto ai ripari
+    pezzo = []
+    for i, p in enumerate(muro):
+        fuori = all(abs(c[i][1]-RIFUGI[n][k]) > 1.3 for k in 'NFS') and not (n == 3 and 10.5 <= c[i][1] <= 15.5)
+        salto = bool(pezzo) and math.dist(p, pezzo[-1]) > .45
+        if fuori and not salto: pezzo.append(p)
+        if (not fuori or salto or i == len(muro)-1) and len(pezzo) > 2:
+            o.append(f'<path d="{d(pezzo)}" fill="none" stroke="#3f382e" stroke-width="8" stroke-linejoin="round"/>'
+                     f'<path d="{d(pezzo)}" fill="none" stroke="#b9b09c" stroke-width="5" stroke-dasharray="8 3"/>')
+        if not fuori or salto: pezzo = []
     for _ in range(160):
         k = rnd.randrange(len(c)); x, y = c[k]
         o.append(f'<circle cx="{px(x+rnd.uniform(-.7,.7)):.0f}" cy="{py(y+rnd.uniform(-.3,.3)):.0f}" r="{rnd.uniform(1,2.4):.1f}" fill="#8d744c" opacity=".7"/>')
     if n == 3:                                                  # canalone e ponte 3 x 6 m
         o.append(rect(0, 11, 20, 4, '#0c0b10'))
         o.append(linea([(0, 11), (20, 11)], '#000', 5) + linea([(0, 15), (20, 15)], '#000', 5))
-        o.append(rect(7.5, 11, 2, 4, '#cdbfa6', f'stroke="{INK}" stroke-width="3"'))
-        for k in range(1, 4): o.append(linea([(7.6, 11+k), (9.4, 11+k)], '#8d744c', 2))
-    # ciglio: riga nera sul lato del vuoto
-    cig = [(x+1.02, y) for x, y in c if not (n == 3 and 11 <= y <= 15)]
-    if n == 3:
-        a = [p for p in cig if p[1] > 15]; b = [p for p in cig if p[1] < 11]
-        o.append(f'<path d="{d(a)}" fill="none" stroke="#000" stroke-width="6"/><path d="{d(b)}" fill="none" stroke="#000" stroke-width="6"/>')
-    else:
-        o.append(f'<path d="{d(cig)}" fill="none" stroke="#000" stroke-width="6"/>')
+        xp = xa(3, 13)
+        o.append(rect(xp-1, 11, 2, 4, '#cdbfa6', f'stroke="{INK}" stroke-width="3"'))
+        for k in range(1, 4): o.append(linea([(xp-.9, 11+k), (xp+.9, 11+k)], '#8d744c', 2))
+    for (cx, cy), r, verso in ARCHI_ATT:           # riga nera: solo dove sotto c'e' il vuoto
+        if verso < 0: continue
+        arco_ = [(cx+(r+1.05)*math.cos(t/24*math.pi-math.pi/2), cy+(r+1.05)*math.sin(t/24*math.pi-math.pi/2)) for t in range(25)]
+        o.append(f'<path d="{d(arco_)}" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round"/>')
+    for u, w, rr in SPERONI.get(n, []):                        # sperone di roccia: copre la vista
+        q_ = [(u+rr*math.cos(t*math.pi/4)*(1.0 if t % 2 else .82), w+rr*math.sin(t*math.pi/4)*(1.0 if t % 2 else .82)) for t in range(8)]
+        o.append(f'<path d="{d(q_)} Z" fill="#a89c86" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/>')
+        for a_ in (1, 3, 6):
+            o.append(linea([(u, w-rr*.15), q_[a_]], '#5a4c3a', 2.5))
     # massi (spiazzo)
     y = R['S']; x = xa(n, y)
     o.append(sasso(x-6.2, y-.5))
-    if n == 2:                                                   # frana
-        ff = [p for p in c if 13.5 <= p[1] <= 16.5]
-        o.append(f'<path d="M{px(0)} {py(12.6)} L{px(xa(2,13.5)-1)} {py(13.5)} L{px(xa(2,16.5)-1)} {py(16.5)} L{px(0)} {py(14.8)} Z" fill="#6f6456" stroke="{INK}" stroke-width="2" stroke-dasharray="4 3"/>')
-        for k in range(34):
-            u = rnd.random(); yy = 13 + 2.9*u + rnd.uniform(-.5,.5); xx = rnd.uniform(.3, max(.6, xa(2,yy)-1.3))
-            o.append(f'<circle cx="{px(xx):.0f}" cy="{py(yy):.0f}" r="{rnd.randint(3,9)}" fill="#9a958a" stroke="{INK}"/>')
-        o.append(f'<path d="{d(ff)}" fill="none" stroke="#98705a" stroke-width="{2*S}"/><path d="{d(ff)}" fill="none" stroke="#4a3a28" stroke-width="3" stroke-dasharray="7 5"/>')
-        for k in range(14):
-            x, y = ff[rnd.randrange(len(ff))]
-            o.append(f'<circle cx="{px(x+rnd.uniform(-.6,.6)):.0f}" cy="{py(y):.0f}" r="{rnd.randint(3,7)}" fill="#6f6a60" stroke="{INK}"/>')
+    if n == 2:                                                   # frana: rami di sassi sul tratto
+        idx = [i for i, p in enumerate(c) if 15.2 <= p[1] <= 17.2]
+        ff = [c[i] for i in idx]
+        o.append(f'<path d="{d(ff)}" fill="none" stroke="#98705a" stroke-width="{2*S-6}"/><path d="{d(ff)}" fill="none" stroke="#4a3a28" stroke-width="3" stroke-dasharray="7 5"/>')
+        for k in range(46):
+            i = idx[rnd.randrange(len(idx))]; nx, ny = normale(c, i, rnd.choice((-1, 1, 1)))
+            u = rnd.uniform(.2, 2.0)
+            o.append(f'<circle cx="{px(c[i][0]+nx*u):.0f}" cy="{py(c[i][1]+ny*u):.0f}" r="{rnd.randint(3,8)}" fill="#9a958a" stroke="{INK}"/>')
     # griglia sopra tutto
     for i in range(1, W): o.append(linea([(i, 0), (i, H)], '#cfc4ad', .7, 'opacity=".28"'))
     for i in range(1, H): o.append(linea([(0, i), (W, i)], '#cfc4ad', .7, 'opacity=".28"'))
@@ -192,9 +320,6 @@ def salita(n):
     out = ''
     c = CURVE[n]
     for i in range(14, len(c)-8, 30):
-        for giro, lo, hi, nuova in ((1, 23.0, 26, 22.4), (2, 15.5, 17.6, 18.3)):
-            if n == giro and lo <= c[i][1] <= hi:
-                i = min(range(1, len(c)-1), key=lambda k: abs(c[k][1]-nuova))
         (ax, ay), (bx, by) = c[i-1], c[i+1]
         if n == 3 and 10.5 <= c[i][1] <= 15.5: continue
         if abs(c[i][1] - RIFUGI[n]['A']) < 1.6: continue
@@ -219,12 +344,13 @@ def sezione(y0, n):
             + '<g transform="translate(172,0) scale(-1,1)">'
             + f'<path d="M0 24 L130 24 L130 62 L96 62 L96 70 L150 70 L150 80 L130 80 Q112 96 118 124 L0 124 Z" fill="#8a7a63" stroke="{INK}" stroke-width="2"/>'
             + f'<path d="M96 62 L150 62 L150 70 L96 70 Z" fill="#e3c99c" stroke="{INK}" stroke-width="2"/>'
+            + f'<path d="M118 100 L146 100 L146 108 L117 108 Z" fill="#c3ad84" stroke="{INK}" stroke-width="2"/>'
             + f'<circle cx="123" cy="51" r="4" fill="#2a6fc9"/><path d="M123 55 L123 62" stroke="#2a6fc9" stroke-width="3"/>'
             + f'<path d="M166 66 L166 122 M160 112 L166 123 L172 112" fill="none" stroke="{ROSSO}" stroke-width="3"/>'
-            + '</g>' + testo(186, 60, 'cengia 3 m, a quota ' + q, 14, INK, '')
+            + '</g>' + testo(186, 60, 'strada 3 m, a quota ' + q, 14, INK, '')
             + testo(186, 82, 'a est la parete sale', 14, INK, '')
-            + testo(186, 104, 'a ovest la roccia rientra: sotto non c’è', 14, INK, '')
-            + testo(186, 124, 'niente fino alla piana (0 m)', 14, INK, '') + '</g>')
+            + testo(186, 104, 'sotto i tratti dritti: cengia di roccia, 3-5 m', 14, INK, '')
+            + testo(186, 124, 'sotto le curve a ovest: la piana (0 m)', 14, INK, '') + '</g>')
 
 
 # ---- disegni del progetto, griglia 48x48
@@ -289,6 +415,9 @@ def punti(n):
         xa_ = xa(n, r_)
         xp = {'N': xa_-1.6, 'F': xa_-4.8, 'S': xa_-4.4, 'A': xa_+.95}[k]
         xc = max(1.2, xp-2.2) if k != 'A' else max(1.2, xa_-3.5)
+        if k == 'N':                                           # nel gomito a est l'icona sta oltre la nicchia
+            for (cx, cy), r, verso in archi(n):
+                if verso < 0 and abs(cy-r_) < 1.6 and cx-r-2.3 < xa_-1.7: xc = max(1.2, min(xc, cx-r-4.2))
         res[k] = (xc, r_, xp)
     return res
 
@@ -315,6 +444,7 @@ def icona_punto(xc, riga, xp, sigla=None):
     if sigla == 'A4': cy -= 2.0*S
     if sigla and sigla[0] == 'S': cy += 1.8*S
     o = f'<path d="M{cx:.1f} {cy:.1f} L{cx-S*1.4:.1f} {punta:.1f} L{px(xp):.1f} {punta:.1f}" fill="none" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>'
+    if sigla and sigla[0] == 'A': o += f'<circle cx="{px(xp):.1f}" cy="{punta:.1f}" r="10" fill="{CARTA}" stroke="{INK}" stroke-width="5"/>'
     if sigla and sigla[0] in 'SA': o += etichetta(cx, cy, sigla)
     else: o += disco_m(cx, cy, CONCETTO[sigla[0]] if sigla else '')
     if sigla and sigla[0] not in 'SA':
@@ -328,21 +458,26 @@ def blind_bordo():
             + ''.join(testo(X-4, py(i+.5)+5, f'{i+1:02d}', 14, INK, 'text-anchor="end"') for i in range(H)))
 
 def foglio_m(n, dm):
-    o = [terreno(n), salita(n)]
+    o = [terreno(n)] + (cengia(n) if dm else []) + [salita(n)]
     for k, (xc, riga, xp) in punti(n).items():
         o.append(icona_punto(xc, riga, xp, f'{k}{n}'))
     if n == 1:
         o.append(tok(9, 23, 'B') + tok(10, 23, 'H') + tok(9, 24, 'D') + tok(10, 24, 'N'))
-    o.append(porta(px(xa(n, 24)-2.3), py(24), 'PARTITE QUI' if n == 1 else f'DAL {n-1}'))
-    o.append(porta(px(xa(n, 1)-2.3), py(1), f'AL {n+1}' if n < 4 else 'TORRIONE'))
-    if n == 4:
-        o.append(linea([(6.6, 7.2), (3.0, 7.5)], INK, 3))
-        o.append(disco_m(px(3.0), py(7.5), 'pattuglia'))
-    for riga in (21.5, {2: 15, 3: 9}.get(n, 12.5), 2.5):
-        x = min(17.2, max(max(xa(n, riga-.6), xa(n, riga), xa(n, riga+.6)) + 4.4, 14.5))
-        h = 3*round(quota(n, riga)/3)
-        o.append(pastiglia_m(px(x), py(riga), 'caduta', f'{h} m: {h//3}d6', ROSSO) if dm and h else
-                 f'<rect x="{px(x)-26}" y="{py(riga)-11}" width="52" height="22" rx="4" fill="{CARTA}" stroke="{INK}"/>' + testo(px(x), py(riga)-13, 'quota', 13, CARTA) + testo(px(x), py(riga)+5, f'+{h} m', 14))
+    o.append(porta(px(max(1.9, xa(n, 24)-5.6)), py(24.3), 'PARTITE QUI' if n == 1 else f'DAL {n-1}'))
+    o.append(porta(px(max(1.9, xa(n, 1)-(3.6 if n == 4 else 3.4))), py(1), f'AL {n+1}' if n < 4 else 'TORRIONE'))
+    if n == 4 and dm:
+        o.append(linea([(6.6, 3.2), (3.0, 2.8)], INK, 3))
+        o.append(disco_m(px(3.0), py(2.8), 'pattuglia'))
+    for (cx, cy), r, verso in ARCHI_ATT:
+        if verso < 0: continue
+        h = 3*round(quota(n, cy)/3) or 3
+        x = min(18.4, max(p[0] for p in CURVE[n] if abs(p[1]-cy) <= 2.6)+2.1)
+        if dm:
+            arco_ = [(cx+(r+1.75)*math.cos(t/20*math.pi-math.pi/2), cy+(r+1.75)*math.sin(t/20*math.pi-math.pi/2)) for t in range(21)]
+            o.append(f'<path d="{d(arco_)}" fill="none" stroke="{ROSSO}" stroke-width="9" stroke-linecap="round"/>')
+            o.append(targa(px(x), py(cy), f'{h} m', f'{min(20, h//3)}d6'))
+        else:
+            o.append(f'<rect x="{px(x)-26}" y="{py(cy)-11}" width="52" height="22" rx="4" fill="{CARTA}" stroke="{INK}"/>' + testo(px(x), py(cy)+5, f'+{h} m', 14))
     if n == 3:
         o.append(pastiglia_m(px(15.3), py(13), 'caduta', '36 m: 12d6', ROSSO) if dm else testo(px(14.5), py(13.2), 'CANALONE', 17, CARTA))
         if dm: o.append(badge(px(3.6), py(13), 'equilibrio', 'Equilibrio 12'))
@@ -356,7 +491,7 @@ def foglio_m(n, dm):
             cx, cy = xa(4, 5), 5
             o.append(f'<clipPath id="campo"><rect x="{X}" y="{Y}" width="560" height="700"/></clipPath><g clip-path="url(#campo)"><circle cx="{px(cx)}" cy="{py(cy)}" r="{6*S}" fill="{ROSSO}" fill-opacity=".10" stroke="{ROSSO}" stroke-width="3" stroke-dasharray="8 6"/></g>')
             for yy in (4.2, 5.4, 6.6): o.append(worg(xa(4, yy)-.5, yy-.5))
-            o.append(testo(px(xa(4, 5.4)+4.2), py(4.6), 'partono', 15, CARTA) + testo(px(xa(4, 5.4)+4.2), py(5.3), 'da qui', 15, CARTA))
+            o.append(testo(px(max(2.6, xa(4, 5.4)-4.2)), py(4.6), 'partono', 15, CARTA) + testo(px(max(2.6, xa(4, 5.4)-4.2)), py(5.3), 'da qui', 15, CARTA))
     o = [f'<clipPath id="quadro"><rect x="{X}" y="{Y}" width="560" height="700"/></clipPath><g clip-path="url(#quadro)">'] + o + ['</g>']
     bordo = (blind_bordo()
              + testo(326, -16, 'NORD', 20) + testo(326, 766, 'SUD', 20)
@@ -365,27 +500,31 @@ def foglio_m(n, dm):
              + testo(194, 783, '7,5 m (5 quadretti)', 13, INK, ''))
     q = lambda f, extra='': f'<rect x="-15" y="-15" width="30" height="30" fill="{f}" stroke="{INK}"/>{extra}'
     tondo = lambda key, f=INK: f'<g transform="translate(0,0)">{disco_m(0, 0, key, f)}</g>'
-    voci = [(q('#e3c99c'), 'Cengia di 3 m:|l’unica strada'),
+    voci = [(q('#e3c99c'), 'Strada di 3 m:|più larga nei gomiti'),
+            (q('#8a7a63', '<path d="M-15 0 L15 0" stroke="#b9b09c" stroke-width="7" stroke-dasharray="8 3"/>'), 'Muretto a secco: a monte,|dalla parte della parete'),
+            *([(q('#a89c86', '<path d="M-9 6 L-2 -9 L9 3 Z" fill="#a89c86" stroke="#2a2118" stroke-width="3"/>'), 'Sperone di roccia:|copre la vista')] if n == 4 else []),
             (q('#8a7a63', '<path d="M-9 -4 l8 -3 l5 6 M-7 8 l9 -4 l6 5" fill="none" stroke="#3f3428" stroke-width="2"/>'), 'A est: parete'),
-            (q('#17120d', '<path d="M-8 -15 L-8 15" stroke="#000" stroke-width="5"/>'), 'A ovest, oltre la riga nera:|il vuoto fino in fondo'),
+            (q('#8a7a63', '<path d="M-15 4 L15 4" stroke="#000" stroke-width="5"/>'), 'Riga nera: ciglio sul vuoto'),
+            (q('#17120d'), 'A ovest, oltre la roccia:|il vuoto fino in fondo'),
             (tondo('nicchia'), f'N{n} · nicchia: ci si nasconde'),
-            (tondo('fenditura'), f'F{n} · fenditura: dal fondo|non vi vedono'),
+            (tondo('fenditura'), f'F{n} · fenditura: ci si entra,|in fondo non vi vedono'),
             (etichetta(0, 0, f'S{n}', False), f'S{n} · spiazzo: riparo|dietro il masso'),
-            (etichetta(0, 0, f'A{n}', False), f'A{n} · appiglio: ci si cala|appesi sotto il ciglio')]
+            (etichetta(0, 0, f'A{n}', False), f'A{n} · appiglio: in fondo alla linea|ci si cala sotto il ciglio')]
     if n == 1: voci.append((tondo('eroi'), 'I vostri 4 eroi' if not dm else 'I 4 pregen'))
-    if n == 2: voci.append((sample('massi'), 'Ghiaione sulla parete:|i sassi cadono sotto'))
+    if n == 2: voci.append((sample('massi'), 'Ghiaione: i sassi cadono|sulla zona rossiccia'))
     if n == 3: voci.append((sample('ponte'), 'Ponte 3 × 6 m sul canalone:|lastra sopra il vuoto'))
     if not dm: voci.append((f'<rect x="-26" y="-11" width="52" height="22" rx="4" fill="{CARTA}" stroke="{INK}"/>' + testo(0, 5, '+6 m', 13), 'Quota del sentiero|sopra la piana'))
     if dm:
-        voci.append((tondo('caduta', ROSSO), 'Chi cade qui: metri e dadi'))
+        voci.append((f'<rect x="-16" y="-7" width="32" height="14" fill="#c3ad84" stroke="#3f382e" stroke-width="3"/>', 'Cengia 3-5 m sotto il ciglio:|chi cade si ferma qui'))
+        voci.append((f'<path d="M-12 -12 Q16 0 -12 12" fill="none" stroke="{ROSSO}" stroke-width="7"/>', 'Curva sul vuoto: si cade|fino in fondo (dadi accanto)'))
         voci.append((f'<path d="M-15 0 L15 0" stroke="{ROSSO}" stroke-width="4" stroke-dasharray="7 5"/>', 'Giro della pattuglia:|parte dalla cima'))
-        voci.append((tondo('pattuglia', ROSSO), 'Pattuglia: 3 goblin su worg'))
+        voci.append((tondo('pattuglia', ROSSO), 'Pattuglia: 3 goblin su worg|(i rombi: dove partono)'))
         if n == 4: voci.append((tondo('raffica', ROSSO), 'Raffica: vento da nord|forza indicata nella pillola'))
         voci.append((f'<circle r="14" fill="{ROSSO}" fill-opacity=".15" stroke="{ROSSO}" stroke-width="2" stroke-dasharray="4 3"/>', 'Fiuto 9 m; vento da nord:|worg più su 4,5, più giù 18'))
     voci.append(('<path d="M-6 8 L0 -6 L6 8" fill="none" stroke="#7a3b12" stroke-width="4" stroke-linecap="round"/>', 'Si sale da questa parte'))
     L, y0 = [], 797
     righe = (len(voci)+1)//2
-    alt = 30 + righe*64 + (254 if dm else 0)
+    alt = 30 + righe*64 + (320 if dm else 0)
     L.append(f'<rect x="0" y="{y0}" width="652" height="{alt}" fill="{CARTA}"/><line x1="20" y1="{y0+4}" x2="632" y2="{y0+4}" stroke="{INK}" stroke-width="2"/>')
     for k, (dis, t) in enumerate(voci):
         x, y = 22 + (k % 2)*318, y0 + 36 + (k//2)*64
@@ -397,10 +536,13 @@ def foglio_m(n, dm):
                     3: 'Ponte di corsa: Equilibrio 12, di 5 o più si scivola.',
                     4: 'Raffica: Forza 15; di 5 o più, oltre il ciglio: Riflessi 20.'}[n]
         for k, (t, peso) in enumerate(((pericolo, 'bold'), ('Per afferrarsi al ciglio: Riflessi 15 (scivolati), 20 (spinti o colpiti).', ''),
-                                       ('Risalire: Scalare 15 a round; 5 se un compagno tiene (Forza 10).', ''))):
+                                       ('Dai tratti dritti si cade sulla cengia: 3-5 m, 1d6.', ''),
+                                       ('Chi cade fa rumore: la pattuglia, Ascoltare CD 10.', ''),
+                                       ('Fra tornanti ci si vede: coprono sperone, nicchie, fenditure, massi.', ''),
+                                       ('Risalire da cengia o appesi: Scalare 15 a round; 5 se uno tiene (Forza 10).', ''))):
             L.append(testo(22, y0 + 40 + righe*64 + 22*k, t, 15, ROSSO if peso else INK, ''))
-        if n == 4: L.append(testo(22, y0 + 40 + righe*64 + 66, 'Al preavviso chi si aggrappa alla parete non tira.', 15, ROSSO, ''))
-        L.append(sezione(y0 + 128 + righe*64, n))
+        if n == 4: L.append(testo(22, y0 + 40 + righe*64 + 134, 'Al preavviso chi si aggrappa alla parete non tira.', 15, ROSSO, ''))
+        L.append(sezione(y0 + 194 + righe*64, n))
     Htot = 129 + y0 + alt
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="652" height="{Htot}" viewBox="0 -129 652 {Htot}" font-family="\'EB Garamond\', Georgia, \'DejaVu Serif\', serif">'
            f'<rect x="0" y="-129" width="652" height="{Htot}" fill="#efe4c9"/>'

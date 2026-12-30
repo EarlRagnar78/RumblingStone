@@ -1,7 +1,7 @@
 # La salita: i fogli da stampare
 
 Quattro fogli per i giocatori e quattro per il DM, approvati dal DM il
-2026-12-25. Regole, quote e celle vengono dai contratti in
+2026-12-26. Regole, quote e celle vengono dai contratti in
 `../sentiero-specchio/`. Si rigenerano dalla radice del repo:
 
 ```bash

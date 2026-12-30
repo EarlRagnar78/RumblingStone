@@ -33,6 +33,10 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | Forza | 10 |
 | SCENA 4 | a | 5 |
 | SCENA 4 | Se la Forza | 10 |
+| SCENA 4 | una prova a round, o | 5 |
+| SCENA 4 | la pattuglia è viva tira Ascoltare | 10 |
+| SCENA 4 | cerca per un round, e la | 10 |
+| SCENA 4 | card del DM dà solo «Ascoltare | 10 |
 | SCENA 4 | Con Sopravvivenza | 15 |
 | SCENA 4 | tocca o la studia tira Volontà | 15 |
 | SCENA 4 | ⚠️), e si afferra con | 20 |
@@ -44,17 +48,35 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | Forza | 15 |
 | SCENA 4 | Riflessi | 20 |
 | SCENA 4 | +3 contro | 20 |
+| SCENA 4 | Con Conoscenze (storia) o Sapere bardico | 20 |
+| SCENA 4 | Con Conoscenze (storia) o Sapere bardico, alternativa | 21 |
+| SCENA 4 | Con Conoscenze (storia) o Sapere bardico, alternativa, alternativa | 18 |
+| SCENA 4 | Osservare | 12 |
+| SCENA 4 | tira il più impacciato | 10 |
+| SCENA 4 | cade un sasso, e serve Riflessi | 15 |
 | SCENA 4 | Scalare | 12 |
-| SCENA 4 | ltre a Scalare | 12 |
+| SCENA 4 | per gli altri | 5 |
+| SCENA 4 | morso +4, 1d4−2 e veleno, Tempra | 10 |
+| SCENA 4 | sui mozziconi di scala, Equilibrio | 10 |
+| SCENA 4 | Chi riesce in Ascoltare | 15 |
+| SCENA 4 | contare le ronde, Osservare | 12 |
+| SCENA 4 | la | 5 |
+| SCENA 4 | della viola è Ascoltare +3 contro | 12 |
+| SCENA 4 | Conoscenze (storia) o Sapere bardico a | 20 |
+| SCENA 4 | Un tiro solo per squadra | 21 |
+| SCENA 4 | chi è in armatura pesante a | 12 |
 | SCENA 4 | Entro 9 m dal fuoco, Ascoltare | 15 |
 | SCENA 4 | +6 (+8) contro | 16 |
 | SCENA 4 | Ascoltare | 20 |
 | SCENA 4 | Ascoltare, alternativa | 20 |
 | SCENA 4 | Intimidire | 23 |
 | SCENA 4 | descrive le tonache, tira Conoscenze (religione) | 23 |
+| SCENA 4 | fuori due, Scalare | 12 |
+| SCENA 4 | con −5, o | 5 |
 | SCENA 4 | al posto della Destrezza tira Equilibrio | 10 |
 | SCENA 4 | foglio 3 lì tira di nuovo | 12 |
 | SCENA 4 | che ci sono sopra tirano Riflessi | 15 |
+| SCENA 4 | la fretta Dara avrebbe −1 contro | 10 |
 | SCENA 4 | da 50 o più, Tempra | 15 |
 | SCENA 4 | Equilibrio | 10 |
 | SCENA 4 | correre in discesa | 10 |
@@ -96,12 +118,15 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 2 | le mura, di notte | Salvatore lead | 5 |
 | SCENA 2 | le mura, all'alba | LotR lead | 7 |
 | SCENA 3 | la Porta Interna | Casa di Davide lead | 6 |
-| SCENA 4 | il sentiero | Salvatore lead | 11 |
+| SCENA 4 | il sentiero | Salvatore lead | 12 |
 | SCENA 4 | il sentiero, la pattuglia | Mercer lead | 5 |
-| SCENA 4 | il sentiero, i massi | Salvatore lead | 7 |
+| SCENA 4 | il sentiero, i massi | Salvatore lead | 8 |
 | SCENA 4 | il sentiero, il ponte | Tolkien lead | 7 |
 | SCENA 4 | il sentiero, il vento | Salvatore lead | 7 |
 | SCENA 4 | il torrione | LotR lead | 6 |
+| SCENA 4 | il torrione, dal prato | Andor lead | 6 |
+| SCENA 4 | il torrione, il piede | LotR lead | 6 |
+| SCENA 4 | il torrione, il piano rotto | Salvatore lead | 6 |
 | SCENA 4 | il torrione, la risposta dai tornanti (solo se la pattuglia è viva) | Salvatore lead | 4 |
 | SCENA 4 | il torrione, i due che corrono | Mercer lead | 5 |
 | SCENA 4 | round 7, i worg all'imbocco (solo se la pattuglia è viva) | Salvatore lead | 6 |

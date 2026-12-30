@@ -274,7 +274,7 @@ fronte. Quando la sua carta dice che il fronte sale di uno, il posto in più va 
 | **Un attacco suo ai reparti** | nessuno `[INFERRED — Nel round di battaglia Grimjaw toglie PFU di persona, oltre al +1 che dà ai suoi?; base: ARC08-DEF-2, Scena 4, che gli dà solo il +1]` |
 | **Nel duello** | CA 27, 122 pf; *spada bastarda* +24/+19/+14 (1d10+10, 17-20). Dal round di combattimento 2, in Furia: +28 pf, +26/+21/+16 (1d10+12). Presenza: Volontà CD 19, o −2 a colpire entro 9 m |
 | **Sotto 61 pf** | ripiega dietro la guardia: **+2** al morale della rocca, la carta esce per quel giorno |
-| **Sotto 30 pf, o se cade Fauci** | si ritira del tutto e torna al campo. Se succede nel duello, il **+2** è quello del ripiego e non si conta due volte. Il Giorno 3, se giocate la carta, torna nel settore da cui è fuggito, coi pf che la notte gli ha lasciato. È la regola provvisoria di `ARC08-DEF-2`, Scena 4: usatela stasera, la conferma del DM manca ancora |
+| **Sotto 30 pf, o se cade Fauci** | si ritira del tutto e torna fra i suoi. Se succede nel duello, il **+2** è quello del ripiego e non si conta due volte. Il Giorno 3, se giocate la carta, torna nel settore da cui è fuggito, coi pf che la notte gli ha lasciato. È la regola provvisoria di `ARC08-DEF-2`, Scena 4: usatela stasera, la conferma del DM manca ancora |
 | **A 0 pf o meno** | abbattuto: **+2** al morale della rocca, al posto di quello della fuga. La carta esce dall'assedio. Il −3 dell'orda si segna sulla scheda della serata e non tocca i dadi del libretto |
 | **Se nessuno lo sfida** | Giorno 2: alla fine del round 2 lo ricaccia il Re, a racconto. La carta esce per quel giorno, **senza** il +2, e il Re prende 4d10+20 danni. Giorno 3: al corno del drago, round 2, la guardia lo porta via, senza il +2 |
 | **Da rivedere** | il duello del Giorno 3 resta com'è scritto qui e in `ARC08-DEF-2`, Scena 6, fino alla prova del 6 gennaio. Poi si rivede coi resoconti |
@@ -286,7 +286,7 @@ fronte. Quando la sua carta dice che il fronte sale di uno, il posto in più va 
 | **Entra** | con Grimjaw: quattro orog, sulla sua stessa carta |
 | **Nel round di battaglia** | niente di suo: non riempie il fronte e non tira `[INFERRED — Nel round di battaglia la guardia nera toglie PFU o occupa un posto sul fronte?; base: ARC08-DEF-2, Scena 4, che alla carta dà solo il +1; quattro soldati non fanno un reparto da dieci (libretto §1)]` |
 | **Nel duello** | CA 21, 45 pf l'uno; *ascia bipenne* +14/+9 (1d12+12), con Attacco Poderoso +11/+6 (1d12+18). Due davanti chiudono la cima e due stanno ai lati di Grimjaw: per arrivare a lui prima si abbatte uno dei due davanti |
-| **Quando smette** | mai. Se Grimjaw ripiega, lo copre e resta indietro. Se cade, due lo riportano al campo e gli altri coprono la ritirata fino alla morte; se ne resta uno, lo trascina da solo; se non ne resta nessuno, Grimjaw resta dov'è caduto |
+| **Quando smette** | mai. Se Grimjaw ripiega, lo copre e resta indietro. Se cade, due lo riportano fra i suoi e gli altri coprono la ritirata fino alla morte; se ne resta uno, lo trascina da solo; se non ne resta nessuno, Grimjaw resta dov'è caduto |
 
 ### Le dieci guardie del capitano
 

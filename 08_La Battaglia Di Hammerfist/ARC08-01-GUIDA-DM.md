@@ -373,7 +373,7 @@ Prima della versione A (fino al 2026-11-30): *Drago Nero Adulto Avanzato, GS 15*
 **Abilità:** Intimidire +16, Cavalcare +3 `[CANONE — DM 2026-12-09, card]`
 **Equipaggiamento:** *Armatura Completa Demoniaca +2* (Resistenza al Fuoco 10), *Scudo Pesante in Acciaio +1 con Spuntoni*, *Spada Bastarda Demoniaca +1*, *Mantello della Resistenza +2*, *Arco Composito Lungo Poderoso +1 (+6 For)*, *Amuleto dell'Armatura Naturale +1*, *Anello di Protezione +1* `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]` e 2 *Pozioni di Cura Ferite Gravi*.
 
-**Tattiche:** Grimjaw è un comandante, non un combattente solitario. Rimane sempre protetto dalle sue Guardie Nere Orog. Usa Tattico Superiore ogni round per potenziare le sue truppe. Attiva la Furia Comandante solo quando la battaglia raggiunge il suo culmine o viene ingaggiato personalmente. La sua morte causa un crollo del morale di -3 a tutto l'esercito. *Morale* `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`: non combatte fino alla morte. Sotto metà dei pf (61) ripiega dietro le Guardie Nere, e lì beve una *cura ferite gravi*; sotto un quarto (30), o se cade Fauci, suona la ritirata e torna al campo. Resta solo se Thorik lo ha sfidato davanti all'esercito: lì l'arroganza è più forte della prudenza.
+**Tattiche:** Grimjaw è un comandante, non un combattente solitario. Rimane sempre protetto dalle sue Guardie Nere Orog. Usa Tattico Superiore ogni round per potenziare le sue truppe. Attiva la Furia Comandante solo quando la battaglia raggiunge il suo culmine o viene ingaggiato personalmente. La sua morte causa un crollo del morale di -3 a tutto l'esercito. *Morale* `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`: non combatte fino alla morte. Sotto metà dei pf (61) ripiega dietro le Guardie Nere, e lì beve una *cura ferite gravi*; sotto un quarto (30), o se cade Fauci, suona la ritirata e torna fra i suoi. Resta solo se Thorik lo ha sfidato davanti all'esercito: lì l'arroganza è più forte della prudenza.
 
 > **Fonti e verifica 3.5**: l'**orog** non è nell'SRD
 > [Private source — Monsters of Faerûn]; il **Signore della Guerra** non è
@@ -866,7 +866,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 *Nota sui talenti:* sei, di cui cinque a scelta (quanti ne ha un 12° livello: 1°, 3°, 6°, 9°, 12°, SRD) più Resistenza Fisica; Tiro in Movimento e Mobilità escono (scelta del DM sulla card del 2026-11-19); Schivare esce per Mountain Warrior, richiesto dal Cragtop Archer (scelta del DM, 2026-12-17).
 **Abilità:** Osservare +18, Ascoltare +18 (+22 contro gli orchi), Nascondersi +24 (con il *mantello elfico*), Muoversi Silenziosamente +19, Sopravvivenza +17 (+19 all'aperto, +23 sulle tracce degli orchi all'aperto), Scalare +18, Conoscenze (natura) +18, Percepire Intenzioni +2, Diplomazia +0, Intimidire +0 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). Il punto in più di Osservare e Ascoltare (+18 contro il +17 del conto) si legge come un bonus dell'Esploratrice dei Picchi `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`.
 **Lingue:** Comune, Nanico, Gigante.
-**Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Amuleto dell'Armatura Naturale +1* (2.000 mo), *Mantello Elfico*, cannocchiale (senza, le CD per contare l'orda dal crinale salgono di 10).
+**Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Amuleto dell'Armatura Naturale +1* (2.000 mo), *Mantello Elfico*, cannocchiale nanico ×10, non magico, senza bonus a Osservare (senza, dell'orda dal crinale si vede solo la massa).
 
 **Tattiche di Combattimento:**
 - **Posizionamento:** Cerca sempre terreno sopraelevato
@@ -2108,7 +2108,7 @@ RESA DEI CONTI FINALE (Round 12-15)
 > | Capitani su worg | 4, coi loro worg | strafing («4 rimanenti»); quante unità di worg riders restano, il Registro non lo dice `[CANONE — DM 2026-11-04, P16, le forze e i pregen]` |
 > | Altre «élite» | ~70 | l'Atlante dà 80 fra «giganti, ettin ed élite»: tolti i 10 qui sopra ne restano 70 senza nome. Proposta: le unità di worg riders dei 4 capitani (40) e 30 sergenti hobgoblin `[CANONE — DM 2026-11-04, P16, le forze e i pregen]` |
 > | Incantatori | ~20 | Atlante («20 Maghi/Chierici»): i 15 Doom Hand warpriests delle strafing e 5 war adepts `[CANONE — DM 2026-11-04, P16, le forze e i pregen]` |
-> | Grimjaw e le guardie orog | 0, o quelli usciti vivi dal 3B | Grimjaw è in campo se nel 3B ha suonato la ritirata (scheda in `ARC08-02` §1, *Morale*), con le guardie rimaste; o se è stato abbattuto nell'assedio e la guardia lo ha riportato al campo, indebolito (`ARC08-DEF-2`, §0-bis, «I bonus»; se rianimato, la scheda è `Bestiario/villain/Generale_Grimjaw.md`, «Variante: Grimjaw rianimato (GS 14)»; con sé ha solo le guardie che l'hanno portato via `[CANONE — DM 2026-11-27, card «Al finale quante guardie ha Grimjaw tornato dopo l'abbattimento?»: solo i due portatori]`) `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]` |
+> | Grimjaw e le guardie orog | 0, o quelli usciti vivi dal 3B | Grimjaw è in campo se nel 3B ha suonato la ritirata (scheda in `ARC08-02` §1, *Morale*), con le guardie rimaste; o se è stato abbattuto nell'assedio e la guardia lo ha riportato fra i suoi, indebolito (`ARC08-DEF-2`, §0-bis, «I bonus»; se rianimato, la scheda è `Bestiario/villain/Generale_Grimjaw.md`, «Variante: Grimjaw rianimato (GS 14)»; con sé ha solo le guardie che l'hanno portato via `[CANONE — DM 2026-11-27, card «Al finale quante guardie ha Grimjaw tornato dopo l'abbattimento?»: solo i due portatori]`) `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]` |
 > | Fauci di Palude e il cavaliere | 1 + 1 | `ARC08-02` §1; pf di partenza qui sotto, «FAUCI DI PALUDE» |
 >
 > Della rotta del 3B arrivano al campo solo quelli usciti dalla porta di mithral prima che si chiudesse: sono già contati nei ~400.
@@ -2568,7 +2568,7 @@ DUELLO FINALE: GORTHAK vs FORMAZIONE
 - **Testa Centrale:** Ultimo comando alle truppe rimaste
 - **Testa Destra:** Cerca vie di fuga (ormai impossibili)
 
-**SE GRIMJAW È SOPRAVVISSUTO:** (se è stato abbattuto nell'assedio e riportato al campo: pf e scheda in `ARC08-DEF-2`, §0-bis, «I bonus»)
+**SE GRIMJAW È SOPRAVVISSUTO:** (se è stato abbattuto nell'assedio e riportato fra i suoi: pf e scheda in `ARC08-DEF-2`, §0-bis, «I bonus»)
 ```
 VENDETTA DEL GENERALE
 
@@ -2735,7 +2735,7 @@ CERIMONIA DELLE ASCE - TRAMONTO
 ```
 SCALA: Ogni carattere ~ 10 metri
 PENDIO: le mura sono 80 m sopra la piana; 300 m di pendio e una strada a tornanti.
-Gli accampamenti sono sulla piana, a 500 m-1 km, fuori mappa.
+I bivacchi sono sulla piana, a 500 m-1 km, fuori mappa.
                     NORD ↑
 
 ---------------------- 300m ----------------------

@@ -32,7 +32,7 @@ lettura narrativa, le immagini e i prompt, questo file è la fonte.
 |---|---|---|---|---|---|
 | 1 | 1A-1 Il Sentiero Nascosto | a✅ b✅ c✅ (DEPRECATED) | Lotto-1 ✅ (DEPRECATED) | `SENTIERO-SPECCHIO-QUATTRO-FOGLI.md` (quattro fogli) | **questo file** (narrativo) + L1-REVISED (rimando ai fogli) |
 | 2 | 1A-2 Il Torrione di Vedetta | a✅ b✅ c✅ (DEPRECATED) | Lotto-1 ✅ (DEPRECATED) | `Hammerfist-L1-REVISED-Ultra-Clear.md` (griglia) | **questo file** (narrativo) + L1-REVISED (rimando ai fogli) |
-| 3 | 1A-3 Campo della Mano Rossa | — | Lotto-1 ✅ (DEPRECATED) | `Hammerfist-L1-REVISED-Ultra-Clear.md` → MAPPA 1A-3 REVISED (strategica, 60×60, 3 m/q) | **questo file** (narrativo) + L1-REVISED (rimando ai fogli) |
+| 3 | 1A-3 La colonna in marcia | — | Lotto-1 ✅ (DEPRECATED) | `Hammerfist-L1-REVISED-Ultra-Clear.md` → MAPPA 1A-3 REVISED (strategica, 94×112, 3 m/q) | **questo file** (narrativo) + L1-REVISED (rimando ai fogli) |
 | 4 | MAPPA 1 Disposizione Generale G1 | a✅ b✅ c✅ (DEPRECATED) | — | `Hammerfist-L2-REVISED-Ultra-Clear.md` → MAPPA 1 REVISED (regia, 3 m/q) | **questo file** (narrativo) + L2-REVISED (griglia) |
 | 5 | MAPPA 2A/2B/2C Fortezza (top-down/frontale/laterale) | a/b/c avevano un'unica "MAPPA 2 Unificata" (DEPRECATED) — qui riorganizzata in 3 viste | Lotto-2 ✅ (2A/2B/2C, DEPRECATED) | `Hammerfist-L2-REVISED-Ultra-Clear.md` (griglia 2A; 2B = VISTA 4, 2C = VISTA 3) | **questo file** (narrativo) + L2-REVISED (griglia 2A + viste) |
 | 6 | MAPPA 2 Schieramento Difensivo Truppe | — | — | `Hammerfist-L2-REVISED-Ultra-Clear.md` → MAPPA 2 REVISED (tabella su coordinate 2A) | **questo file** (narrativo) + L2-REVISED (coordinate) |
@@ -71,7 +71,7 @@ questo file resta il master narrativo (descrizioni, immagini, prompt).
 ### 🔍 SESSIONE 1: L'OMBRA SULLA MONTAGNA - Ricognizione (3 mappe)
 1. Mappa 1A-1 - La salita in quattro fogli (griglia: SENTIERO-SPECCHIO-QUATTRO-FOGLI)
 2. Mappa 1A-2 - Il Torrione di Vedetta (griglia: L1-REVISED)
-3. Mappa 1A-3 - Campo della Mano Rossa (griglia strategica: L1-REVISED → MAPPA 1A-3 REVISED)
+3. Mappa 1A-3 - La colonna in marcia (griglia strategica: L1-REVISED → MAPPA 1A-3 REVISED)
 
 ### ⚔️ SESSIONE 2: TRE GIORNI DI SANGUE E FERRO - Assedio (7 mappe)
 4. Mappa 1 - Disposizione Generale Battaglia Giorno 1 (griglia di regia: L2-REVISED → MAPPA 1 REVISED)
@@ -128,11 +128,11 @@ La salita è una cengia larga 3 m: a est la parete, a ovest il vuoto fino alla p
 
 **Tipo:** Osservazione tattica  
 **Scala:** 1 quadrato = 1,5 metri (la griglia della L1)  
-**Quota:** la base del torrione a ~580 m s.l.m., +60 m sulla piana del campo `[CANONE — DM 2026-11-04, P16, quota sul mare]`  
+**Quota:** la base del torrione a ~580 m s.l.m., +60 m sulla piana dove passa la colonna `[CANONE — DM 2026-11-04, P16, quota sul mare]`  
 **Altezza:** Torrione 18m, Dirupo 40m caduta
 
 **Descrizione Scenario:**
-Antica torre di guardia in pietra (rovina) si erge sul bordo di un dirupo scosceso. Dara Occhiolesto deve salire in cima per ottenere linea di vista pulita sul campo nemico 400m distante. Sotto, nello spiazzo, 10 soldati Hobgoblin (1 Sergente + 9 Guerrieri) sono accampati attorno a fuoco, ignari presenza PG.
+Antica torre di guardia in pietra (rovina) si erge sul bordo di un dirupo scosceso. Dara Occhiolesto deve salire in cima per ottenere linea di vista pulita sulla colonna nemica, 400 m più in là. Sotto, nello spiazzo, 10 soldati Hobgoblin (1 Sergente + 9 Guerrieri) sono accampati attorno a fuoco, ignari presenza PG.
 
 **Elementi Tattici Chiave:**
 - **Torrione:** 18m altezza, rotondo, 6 m di diametro; fuori Scalare CD 12 (4 round, fino a +12), dentro Equilibrio CD 10 (2 round, fino a +18); in cima copertura quasi totale 95%, solo da sud-ovest
@@ -147,7 +147,7 @@ Antica torre di guardia in pietra (rovina) si erge sul bordo di un dirupo scosce
 **Layout Mappa:**
 ```
 ═══════════════════════════════
-  VISTA SUL CAMPO NEMICO 400m ↑
+  VISTA SULLA COLONNA 400m ↑
 ═══════════════════════════════
       DIRUPO SCOSCESO -40m
 ═══════════════════════════════
@@ -166,10 +166,10 @@ Antica torre di guardia in pietra (rovina) si erge sul bordo di un dirupo scosce
 ```
 
 **Prove Chiave:**
-- **Dara Osservare CD 20:** Conta forze nemiche accurate (900 unità)
-- **Dara Sopravvivenza CD 22:** Identifica rotte approccio nemiche
+- **Dara Osservare CD 25 / 30 / 35**, col cannocchiale, una prova per zona: vedi la MAPPA 1A-3
+- **Rotte d'approccio nemiche:** si vedono dalla cima, senza prova
 - **Nala Nascondersi CD 22:** Infiltra camp hobgoblin, origliare ordini
-- **Harbek Conoscenze Religione CD 18:** Riconosce simboli draconici chierici
+- **Harbek Conoscenze (religione) CD 23:** Riconosce simboli draconici chierici
 
 **Ricompense Successo:**
 - Intelligence completa: +2 Iniziativa massa nani
@@ -178,33 +178,40 @@ Antica torre di guardia in pietra (rovina) si erge sul bordo di un dirupo scosce
 
 ---
 
-### MAPPA 1A-3: CAMPO DELLA MANO ROSSA
-**Griglia ultra-clear:** `Hammerfist-L1-REVISED-Ultra-Clear.md` → MAPPA 1A-3 REVISED (strategica, 60×60, 3 m/q)
-**Immagine:** [150] `hammerfist-1a3.png` — **reale (C3)**: `immagini/03.webp` (orda schierata)
+### MAPPA 1A-3: LA COLONNA IN MARCIA
+**Griglia ultra-clear:** `Hammerfist-L1-REVISED-Ultra-Clear.md` → MAPPA 1A-3 REVISED (strategica, 94×112, 3 m/q); di notte la 1A-3 REVISED B, la colonna ferma  
+**Immagine:** [150] `hammerfist-1a3.png`
 
 **Tipo:** Vista strategica narrativa  
-**Scala:** strategica, 3 m/quadretto; il campo è sulla piana (520 m s.l.m. `[CANONE — DM 2026-11-04, P16, quota sul mare]`), a qualche miglio dalle mura e a 400 m dal Torrione; nell'assedio l'orda si riaccampa a 500 m-1 km dalle mura  
+**Scala:** strategica, 3 m/quadretto; la strada è sulla piana (520 m s.l.m. `[CANONE — DM 2026-11-04, P16, quota sul mare]`), a 400 m dal Torrione; nell'assedio l'orda bivacca a 500 m-1 km dalle mura  
   ⚠️ **Vista strategica — NON è una griglia di combattimento.**
 **Visione:** Cannocchiale Dara dal Torrione
 
 **Descrizione Scenario:**
-Rappresentazione visiva di ciò che Dara vede con cannocchiale masterwork. Non è mappa combattimento, ma illustrazione strategica vastità e organizzazione esercito nemico 900 unità.
+Quello che Dara vede col cannocchiale: 900 creature in una colonna di circa 300 m, che marcia da destra a sinistra verso Hammerfist. Nessuna tenda, nessuno steccato; di sera restano i fuochi.
 
-**Composizione Esercito Visibile** (per quartiere, come nella griglia della L1; le coordinate sono lì):
+**La colonna, dalla testa alla coda** (le coordinate sono nella griglia della L1):
 
-- **Quartiere hobgoblin:** sei centurie di 12 tende da 3 × 3 m in file, con corsie da 3 m e vie da 6 m. 300 Fanteria Hobgoblin standard, 200 veterani, 30 sergenti.
-- **Piazza del comando:** al centro, dentro uno steccato con quattro varchi. La tenda nera di Grimjaw (18 × 12 m col telo) sta sola nella piazza sgombra, con 4 Orog Guardie Nere e due tende di guardia.
-- **Chierici e adepti:** 15 Doom Hand Warpriests, 10 Shamani Draconici e 20 War Adepts, fra i blocchi e nelle tende dei capi.
-- **Clan degli orchi:** 150 Fanteria Orchesca, dieci fuochi ai fianchi della piazza, un clan per fuoco.
-- **Recinto dei worg:** 25 + 25 Worg Riders, contro il fianco ovest.
-- **Parco d'assedio:** in coda, verso la palude. Gorthak Trifronte, 4 catapulte, carri e botti, 8 Giganti delle Colline e 2 Ettin seduti dietro i carri.
-- **La palude:** Fauci di Palude sommerso, il cavaliere hobgoblin sulla riva.
+| # | Reparto | Quante |
+|---|---|---|
+| 1 | Avanscoperta: worg e cavalieri goblin | 20 |
+| 2 | Fanteria orchesca, clan per clan (cinquanta di guardia lungo il sentiero del Torrione, a quattro posti, finché la colonna non si accampa) | 150 |
+| 3 | Fanteria hobgoblin, tre blocchi di cento | 300 |
+| 4 | Comando e riserva: Grimjaw, Gorthak, guardia nera, veterani di riserva | 66 |
+| 5 | Veterani e sergenti, due blocchi | 233 |
+| 6 | War Adepts 20, Warpriests 15, shamani 10 | 45 |
+| 7 | Giganti delle Colline 8, Ettin 2 | 10 |
+| 8 | Parco d'assedio e genio: 4 catapulte, 9 carri, serventi, guastatori, 2 ogre, 2 troll | 45 |
+| 9 | Worg sui fianchi, sei pattuglie da 5 | 30 |
+| 10 | Fauci di Palude col cavaliere, in volo sul fianco ovest, sopra i cinquanta orchi | 1 |
 
-**Intelligence Ottenibile:**
-- **Osservare CD 15:** Conta approssimativa (800-1000 unità)
-- **Osservare CD 20:** Conta precisa (900 unità), identifica giganti
-- **Osservare CD 25:** Identifica tutti comandanti, dragone, maghi
-- **Osservare CD 30:** Layout tattico completo, punti deboli
+**Intelligence Ottenibile** (Dara, Osservare, cinque sguardi dalla cima, uno per zona, senza ripetere):
+- **Senza prova:** la colonna in marcia, e il drago in volo sopra gli orchi del ripiano
+- **Sotto 25:** la massa, senza numeri: «sembrano migliaia»
+- **CD 25:** al centro il conto, novecento forse qualcuno di più, e i blocchi di cento; in coda gli otto giganti e il carro con la ruota storta; in testa i worg e gli orchi; sul ripiano gli orchi che guardano lo straccio
+- **CD 30:** al centro i comandi (Grimjaw e Gorthak); in coda le catapulte e i chierici di Tiamat
+- **CD 35:** in cielo la mandibola del drago, la sella e il cavaliere
+- Il cannocchiale è ×10 e la distanza è già dentro le CD; senza cannocchiale si vede solo la massa, senza prova
 
 ---
 
@@ -220,7 +227,7 @@ Rappresentazione visiva di ciò che Dara vede con cannocchiale masterwork. Non �
 **Funzione:** DM overview posizioni iniziali tutte forze
 
 **Descrizione Scenario:**
-Alba Giorno 1 assedio. Esercito Mano Rossa dispiegato formazioni militari perfette davanti mura Hammerfist. L'orda è salita all'alba dagli accampamenti della piana (520 m s.l.m., 500 m-1 km dalle mura) e si schiera sul pendio, che scende di 80 m in 300 m; l'unica via a passo pieno è la strada a tornanti larga 6 m. Vista dall'alto mostra progressione distanze: Drago 300m quota aerea, Artiglieria 200m, Fanteria 100-60m, Fossato 0m.
+Alba Giorno 1 assedio. Esercito Mano Rossa dispiegato formazioni militari perfette davanti mura Hammerfist. L'orda è salita all'alba dai bivacchi della piana (520 m s.l.m., 500 m-1 km dalle mura) e si schiera sul pendio, che scende di 80 m in 300 m; l'unica via a passo pieno è la strada a tornanti larga 6 m. Vista dall'alto mostra progressione distanze: Drago 300m quota aerea, Artiglieria 200m, Fanteria 100-60m, Fossato 0m.
 
 **Formazioni Distanza (Dal Fossato):**
 
@@ -414,7 +421,7 @@ Vista laterale sezionata (Sud-Nord) mostra tutti livelli verticali fortezza dall
 **Sezione Sud → Nord (Livelli Altezza):** le quote sono riferite alla piana; la tabella delle quote è in testa alla L2 (MISURE, «la fortezza a gradoni»).
 
 **ESTERNO SUD (Attaccanti):**
-- 0 m (520 m s.l.m. `[CANONE — DM 2026-11-04, P16, quota sul mare]`): la piana, gli accampamenti a 500 m-1 km
+- 0 m (520 m s.l.m. `[CANONE — DM 2026-11-04, P16, quota sul mare]`): la piana, i bivacchi a 500 m-1 km
 - Da 0 a +80 m: il pendio, ~300 m in pianta (~27%), e la strada a tornanti al 15%
 - Fossato: 3 m sotto il piede del muro
 
@@ -598,7 +605,7 @@ Mappa mostra tre fasi distinte attacco coordinato Mano Rossa Giorno 1. Frecce in
 **FASE 3: PRESSIONE CONTINUA (Round 11-15)**
 
 **Notte 1 → Giorno 2:**
-- Nemici si ritirano agli accampamenti della piana, a 500 m-1 km (fuori tiro d'arco lungo, ~330 m); sul pendio restano pattuglie e giganti
+- Nemici si ritirano ai bivacchi della piana, a 500 m-1 km (fuori tiro d'arco lungo, ~330 m); sul pendio restano pattuglie e giganti
 - Mantengono pressione: Adepti lanciano durante notte
 - Giganti working overnight: Creano rampa macerie verso breccia
 - Nani: Riparano CRITICAL (Cancello priority, Ingegneri, +20 pf per notte)
@@ -1293,7 +1300,7 @@ Banner Hammerfist re-raised mura. Nani cheer. PG heroes celebrated. Campagna con
 ### Sessione 1: Ricognizione (3 mappe)
 - 1A-1: La salita in quattro fogli [148]
 - 1A-2: Torrione Vedetta [149]
-- 1A-3: Campo Mano Rossa [150]
+- 1A-3: La colonna in marcia [150]
 
 ### Sessione 2: Assedio (7 mappe)
 - Map 1: Disposizione Generale [151]

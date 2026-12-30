@@ -211,14 +211,14 @@ ALTEZZA TOTALE: 18 m
 3. Il timing sulle guardie è sotto (RONDA).
 
 **FASE 3 - OSSERVAZIONE (Dara, cima a +18 m):**
-1. Dara ha **cinque round**: una prova di Osservare a round, vale la migliore. Dopo uno scontro aperto, una prova sola.
-2. Nessuna penalità di distanza per contare un esercito; senza cannocchiale le CD salgono di 10. Nessun bonus per l'altezza.
-3. Gradini: **20** il conto (novecento, gli otto giganti); **25** i comandi (Grimjaw, Gorthak, i chierici di Tiamat); **30** l'ombra del drago sopra la colonna.
+1. Dara ha **cinque sguardi**, uno a round, ognuno su una zona diversa: testa, centro, coda, cielo, ripiano. Una prova per zona, che non si ripete, senza prendere 10 né 20. Dopo uno scontro aperto, uno sguardo solo.
+2. Col cannocchiale (×10, senza bonus a Osservare) la distanza è già dentro le soglie; senza si vede solo la massa, senza prova. Nessun bonus per l'altezza.
+3. Gradini: **25** il conto al centro (novecento), i giganti in coda; **30** i comandi al centro (Grimjaw, Gorthak), le catapulte e i chierici di Tiamat in coda; **35** in cielo la mandibola, la sella e il cavaliere (il drago si vede senza prova).
 
 **FASE 4 - USCITA:**
 - **Pulito**: nessuno li vede, o chi li vede non torna e i corpi spariscono.
 - **Scontro**: EL 9 circa. Il sergente sotto i 25 pf fugge e, se ha un'azione, suona il corno.
-- **Corno**: dopo che Dara ha contato è «visti ma via»; prima, «allarme, e niente vista». Dopo il corno, cinquanta orchi in 10 round: si scappa giù per la cengia.
+- **Corno**: dopo che Dara ha contato è «visti ma via»; prima, «allarme, e niente vista». Dopo il corno gli orchi salgono a ondate, 15 al round 10, poi 5, 5 e 25: si può scappare giù per la cengia.
 
 ---
 
@@ -232,7 +232,7 @@ ALTEZZA TOTALE: 18 m
 **Torre → Campo:**
 - Bordo sud della torre (Q13) → fuoco (X25): 12 quadretti (18 m)
 - Bordo sud della torre (Q13) → tenda 1 (U21): 8 quadretti (12 m)
-- Torre → colonna nemica: 400 m a est (fuori mappa). Dara osserva dalla cima senza bonus per l'altezza e senza penalità di distanza (master, Scena 4, Fase 3).
+- Torre → colonna nemica: 400 m a est (fuori mappa). Dara osserva dalla cima senza bonus per l'altezza, e la penalità di distanza è già dentro le CD (master, Scena 4, Fase 3).
 
 **Dirupo → salita:**
 - Ciglio (J) → M12: 3 quadretti (4,5 m), passando il fossato K-L. ATTENZIONE: qualunque spinta a ovest è una caduta di 60 m.
@@ -266,7 +266,7 @@ ALTEZZA TOTALE: 18 m
 
 | Elemento | Dove | Effetto meccanico 3.5 |
 |---|---|---|
-| Torre rotonda 🏰 | N-Q, righe 10-13; cima +18 m | 6 m di diametro; fuori **Scalare CD 12** (4 round, fino a +12; con la corda CD 5), dentro **Equilibrio CD 10** (2 round); in cima copertura quasi totale solo da sud-ovest; *Osservare* a gradini 20 / 25 / 30, senza bonus d'altezza |
+| Torre rotonda 🏰 | N-Q, righe 10-13; cima +18 m | 6 m di diametro; fuori **Scalare CD 12** (4 round, fino a +12; con la corda CD 5), dentro **Equilibrio CD 10** (2 round); in cima copertura quasi totale solo da sud-ovest; *Osservare* a gradini 25 / 30 / 35, senza bonus d'altezza |
 | Dirupo Ovest ⛰ | colonne A-J, tutto il lato | **caduta 60 m = 20d6** (morte quasi certa); qualunque spinta a ovest è letale |
 | Cengia 🟤 | colonne I-J, sotto il ciglio | percorso B; **Equilibrio CD 10**; caduta a metà (B1) |
 | Fossato ⬇ | colonne K-L, righe 12-28 | nasconde: chi è dentro non si vede |
@@ -283,8 +283,8 @@ ALTEZZA TOTALE: 18 m
 
 - **10 Hobgoblin**: 1 **Sergente** sveglio al fuoco (Y24); **2 Guardie** in pattuglia (verde da R19, viola da P18, giro di 20 round); **7 dormienti** in 3 tende (U21-V22, U24-V25, W28-X29). Con tre pregen, sei più il sergente.
 - **Avvicinamento**: le tre vie A, B e C, con i punti A1, A2, B1, C1 e C2 della SEQUENZA. Nascondersi e Muoversi Silenziosamente **contrapposti** a guardie (+2/+3) e sergente (+1/+1); chi dorme tira Ascoltare a −10; il fuoco dà −5 a Nascondersi entro 12 m. Dara scala col **timing sulla ronda**.
-- **Osservazione dalla cima** (Dara): cinque round, una prova a round, gradini 20 / 25 / 30 come nel master; due round e una prova sola dopo uno scontro aperto.
-- **Se si combatte**: EL 9 circa. Il sergente sotto i **25 pf** fugge verso la colonna e, se ha un'azione, suona il corno. ⚠ **Corno → 50 orchi in 10 round**: si scappa, non si combatte.
+- **Osservazione dalla cima** (Dara): cinque sguardi, una prova per zona, gradini 25 / 30 / 35 come nel master; due round e una prova sola dopo uno scontro aperto.
+- **Se si combatte**: EL 9 circa. Il sergente sotto i **25 pf** fugge verso la colonna e, se ha un'azione, suona il corno. ⚠ **Corno → 15 orchi al round 10**, poi 5, 5 e 25: si può restare o scappare.
 - **Il prigioniero**: Intimidire CD 23 (scelta del modulo); dice da dove sale l'avanguardia e come combatte Gorthak.
 
 ### 🔄 EVOLUZIONE (companion T5b, consolidato dalle 4 fasi)
@@ -292,7 +292,7 @@ ALTEZZA TOTALE: 18 m
 | Stato | Trigger | Cosa cambia | Effetto |
 |---|---|---|---|
 | A — Avvicinamento (righe 37→parete ovest) | prove contrapposte e tiri ai punti | i PG si posizionano; chi non sale resta al riparo | nessun allarme |
-| B — Scalata + osservazione | timing della ronda | Dara sale (6 round: 4 fuori, 2 dentro), cinque round di Osservare | gradino 20 / 25 / 30 |
+| B — Scalata + osservazione | timing della ronda | Dara sale (6 round: 4 fuori, 2 dentro), cinque sguardi, uno a round | gradino 25 / 30 / 35, zona per zona |
 | C — Pulito | nessuno li vede, o i corpi spariscono | ritiro giù per la cengia | «Eliminazione silenziosa» |
 | C' — Scontro | i PG ingaggiano | il sergente fugge sotto i 25 pf | se suona dopo il conto «visti ma via», prima «allarme, e niente vista» |
 
@@ -329,7 +329,7 @@ invisibili. In cima al foglio 4 si arriva al Torrione (MAPPA 1A-2).
 **Dimensioni:** 282 m × 336 m (94 colonne × 112 righe · **3 m/quadretto**, mappa strategica: `@tipo strategica`)
 **Contratto:** `fortezza-json/HF-1A3-campo-mano-rossa.json`
 **Dove sta:** la strada della piana a 520 m s.l.m. `[CANONE — DM 2026-11-04, P16, quota sul mare]`. Il Torrione la guarda da circa 400 m a ovest, 60 m più in alto. La colonna sale verso nord, verso Hammerfist. **Nessun accampamento** `[CANONE — DM 2026-12-29, orda in marcia, al massimo fuochi]`: quando si ferma, restano i fuochi (MAPPA 1A-3 REVISED B, in fondo al file).
-  ⚠️ Vista strategica: serve all'intelligence e alla regia, **NON al combattimento a quadretti**. Una casella è una creatura, a passo di marcia, salvo le macchine: catapulte e ariete occupano 6 m di lato.
+  ⚠️ Vista strategica: serve all'intelligence e alla regia, **NON al combattimento a quadretti**. Il sentiero degli orchi è disegnato ripiegato per stare nel foglio: le distanze lungo il sentiero sono quelle scritte. Una casella è una creatura, a passo di marcia, salvo le macchine: catapulte e ariete occupano 6 m di lato.
 **Incontro:** nessuno, osservazione (Dara col cannocchiale, Incontro 1A FASE 3)
 **Quando si usa:** Sessione 1 (master: `../ARC08-DEF-1-OMBRA-SULLA-MONTAGNA.md`, Scena 4, Fase 3)
 
@@ -370,11 +370,11 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 28 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
 29 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
 30 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
-31 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
-32 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🟩 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🔴 🔴 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
-33 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
-34 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
-35 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
+31 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
+32 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🟩 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🔴 🔴 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
+33 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
+34 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
+35 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
 36 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🔴 🔴 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
 37 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
 38 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
@@ -383,11 +383,11 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 41 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
 42 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
 43 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🔴 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
-44 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
-45 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
-46 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🟩 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
-47 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
-48 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
+44 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
+45 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
+46 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🟩 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
+47 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
+48 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
 49 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰
 50 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰
 51 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰
@@ -396,40 +396,40 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 54 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟢 🟢 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
 55 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
 56 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
-57 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟢 🟢 🟢 🟩 🟩 🟩 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
-58 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟢 🟢 🟩 🟩 🟩 🟩 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
-59 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-60 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🟩 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-61 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🌲 ⛰ ⛰ ⛰ ⛰
-62 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 ⛰ 🌲 ⛰ ⛰ ⛰
-63 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-64 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🟩 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-65 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-66 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-67 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-68 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-69 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-70 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-71 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🔴 🔴 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-72 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-73 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-74 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🔴 🔴 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-75 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-76 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-77 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-78 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-79 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟡 🟡 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-80 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟡 🟡 🟡 🟡 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-81 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟡 🟡 🟡 🟡 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-82 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🔴 🔴 🔴 🟫 🟫 🟫 🟡 🟡 🟡 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-83 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟡 🟡 🟡 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-84 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟡 🟡 🟡 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-85 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟡 🟡 🟡 🟡 🟡 🟡 🟡 🟫 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-86 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟡 🟡 🟡 🟡 🟡 🟡 🟡 🟫 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-87 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟢 🟢 🟢 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟡 🟡 🟡 🟡 🟡 🟡 🟡 🟫 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-88 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟢 🟢 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟡 🟡 🟡 🟡 🟡 🟫 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-89 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-90 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+57 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟢 🟢 🟢 🟩 🟩 🟩 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
+58 🟩 🟩 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟢 🟢 🟩 🟩 🟩 🟩 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
+59 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+60 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🟩 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+61 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🌲 ⛰ ⛰ ⛰ ⛰
+62 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 ⛰ 🌲 ⛰ ⛰ ⛰
+63 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+64 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🟩 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+65 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+66 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+67 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+68 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+69 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟩 🟩 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+70 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟩 🟩 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+71 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟫 🟫 🟩 🟩 🟩 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🔴 🔴 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+72 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟫 🟩 🟩 🟩 🟩 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+73 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟫 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟫 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+74 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🔴 🔴 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+75 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🔴 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+76 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+77 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+78 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+79 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟫 🟫 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟡 🟡 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+80 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟫 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟡 🟡 🟡 🟡 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+81 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟡 🟡 🟡 🟡 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+82 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🟫 🟩 🟩 🟩 🟩 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🔴 🔴 🔴 🟫 🟫 🟫 🟡 🟡 🟡 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+83 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟫 🟩 🟩 🟩 🔴 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟡 🟡 🟡 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+84 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟫 🟩 🟩 🟩 🔴 🔴 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟡 🟡 🟡 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+85 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟫 🟩 🟩 🟩 🔴 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟡 🟡 🟡 🟡 🟡 🟡 🟡 🟫 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+86 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟫 🟩 🟩 🟩 🟩 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟡 🟡 🟡 🟡 🟡 🟡 🟡 🟫 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+87 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟢 🟢 🟢 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟡 🟡 🟡 🟡 🟡 🟡 🟡 🟫 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+88 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟢 🟢 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟡 🟡 🟡 🟡 🟡 🟫 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+89 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+90 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 91 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟣 🟣 🟣 🟣 🟣 🟣 🟣 🟫 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 92 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟣 🟫 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 93 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
@@ -462,7 +462,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @nome 🔴 ; A piedi, una creatura a casella
 @nome 🟣 ; Giganti, ettin, drago
 @nome 🟢 ; Worg e cavalieri goblin
-@nome 🟫 ; La strada
+@nome 🟫 ; La strada e il sentiero degli orchi
 @nome ⛰ ; Il fianco della valle
 @nome 🎯 ; Catapulta trainata
 @nome 🛢 ; Carro
@@ -496,7 +496,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 26 ; AC57 ; Pattuglia di fianco, 5 worg
 @mark 27 ; BC87 ; Pattuglia di fianco, 5 worg
 @mark 28 ; CI95 ; Pattuglia di fianco, 5 worg
-@mark 29 ; J57 ; Orchi di fianco, 50, a 240 m dal Torrione
+@mark 29 ; S81 ; Orchi di guardia sul sentiero, 50: 15 a 120 m, 5 a 232 m, 5 a 318 m, 25 a 412 m dal Torrione
 @mark 30 ; BU21 ; Fauci di Palude col cavaliere, in volo sopra la colonna
 @zone CB98-CC99 ; Ariete
 @zone CA100-CB101 ; Catapulta
@@ -651,31 +651,23 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @ruolo BC88-BD88 ; worg
 @ruolo CI95-CK95 ; worg
 @ruolo CI96-CJ96 ; worg
-@ruolo J31-K31 ; orco
-@ruolo J32-K32 ; orco
-@ruolo J33-K33 ; orco
-@ruolo J34-K34 ; orco
-@ruolo J35-K35 ; orco
-@ruolo J44-K44 ; orco
-@ruolo J45-K45 ; orco
-@ruolo J46-K46 ; orco
-@ruolo J47-K47 ; orco
-@ruolo J48-K48 ; orco
-@ruolo J57-K57 ; orco
-@ruolo J58-K58 ; orco
-@ruolo J59-K59 ; orco
-@ruolo J60-K60 ; orco
-@ruolo J61-K61 ; orco
-@ruolo J70-K70 ; orco
-@ruolo J71-K71 ; orco
-@ruolo J72-K72 ; orco
-@ruolo J73-K73 ; orco
-@ruolo J74-K74 ; orco
-@ruolo J83-K83 ; orco
-@ruolo J84-K84 ; orco
-@ruolo J85-K85 ; orco
-@ruolo J86-K86 ; orco
-@ruolo J87-K87 ; orco
+@ruolo W73-X73 ; orco
+@ruolo W74-X74 ; orco
+@ruolo W75-W75 ; orco
+@ruolo S80-T80 ; orco
+@ruolo S81-T81 ; orco
+@ruolo AB81-AB81 ; orco
+@ruolo T82-T82 ; orco
+@ruolo AA82-AD82 ; orco
+@ruolo Z83-AD83 ; orco
+@ruolo L84-L84 ; orco
+@ruolo Z84-AE84 ; orco
+@ruolo K85-N85 ; orco
+@ruolo Z85-AD85 ; orco
+@ruolo K86-N86 ; orco
+@ruolo AA86-AD86 ; orco
+@ruolo K87-N87 ; orco
+@ruolo L88-M88 ; orco
 @volo BU21 ; 30 m
 @ruolo BU21-BU21 ; drago
 @composizione BZ1-CF3 ; BI1 ; AVANSCOPERTA ; 20 - worg e goblin
@@ -685,19 +677,22 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @composizione AJ63-BU82 ; S63 ; VETERANI ; 233 - hobgoblin e sergenti
 @composizione BV79-CD88 ; BE79 ; INCANTATORI ; 45 - arcani e sacerdoti
 @composizione BX91-CD95 ; BG91 ; GIGANTI ; 8 - giganti ; 2 - ettin
-@composizione J31-K87 ; O31 ; ORCHI DI FIANCO ; 50 - a 240 m dal Torrione
+@composizione K84-N88 ; P91 ; ORCHI, POSTO 1 ; 15 - a 120 m
+@composizione S80-T82 ; V85 ; ORCHI, POSTO 2 ; 5 - a 232 m
+@composizione W73-X75 ; Z78 ; ORCHI, POSTO 3 ; 5 - a 318 m
+@composizione Z81-AE86 ; R89 ; ORCHI, POSTO 4 ; 25 - a 412 m
 @composizione CB98-CC99 ; BK98 ; ARIETE ; 2 - troll
 @composizione BS100-CB106 ; BB100 ; CATAPULTE ; 4 - con 16 serventi
 @composizione BP105-BT109 ; AY105 ; CARRI ; 9 - carri
 ```
 
-### 📍 LA COLONNA, DALLA TESTA ALLA CODA (900 creature, circa 550 m)
+### 📍 LA COLONNA, DALLA TESTA ALLA CODA (900 creature, circa 300 m)
 
 | # | Reparto | Quante | Come si riconosce |
 |---|---|---|---|
 | 1 | Avanscoperta: worg e cavalieri goblin | 20 | cavalli di lupi avanti a tutti |
 | 2 | Fanteria orchesca, clan per clan | 100 | file storte, pelli e asce |
-| 2b | Orchi di fianco, a circa 240 m dal Torrione `[CANONE — DM 2026-12-30]` | 50 | cinque drappelli sul lato del Torrione |
+| 2b | Orchi di guardia sul sentiero a gomiti, 495 m dal Torrione alla strada `[CANONE — DM 2026-12-30]` | 50 | di giorno 15 a 120 m, 5 a 232, 5 a 318, 25 a 412; di notte 5 a 165, 5 a 232, 15 a 318, 25 a 412 |
 | 3 | Fanteria hobgoblin, tre blocchi di cento | 300 | blocchi quadrati, scudi e lance uguali |
 | 4 | Comando e riserva: Grimjaw, Gorthak, guardia nera, veterani di riserva | 66 | stendardi, un orog e un gigante a tre teste |
 | 5 | Veterani e sergenti, due blocchi | 233 | armature scure, ordine chiuso |
@@ -705,7 +700,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 | 7 | Giganti delle Colline 8, Ettin 2 | 10 | figure alte quanto una casa |
 | 8 | Parco d'assedio e genio: 4 catapulte, 9 carri, serventi, guastatori, 2 ogre, 2 troll con l'ariete | 45 | ariete, macchine trainate e carri, la coda della colonna |
 | 9 | Worg sui fianchi, sei pattuglie da 5 | 30 | fuori dalla strada |
-| 10 | Fauci di Palude col cavaliere | 1 | in volo sopra la colonna |
+| 10 | Fauci di Palude col cavaliere | 1 | in volo sul fianco ovest, sopra gli orchi di guardia |
 
 L'ordine di marcia è una scelta del modulo `[INFERRED — in che ordine marcia la colonna?; base: ARC08-04 §2 dice solo «compatta, worg in avanscoperta», il parco in coda viene dalla disposizione del 22/10]`. La riserva senza nome è fatta di veterani `[INFERRED — chi sono i 66 di comando e riserva oltre a Grimjaw, Gorthak e le guardie?; base: ARC08-04 §2 dà solo il numero]`.
 
@@ -713,13 +708,13 @@ La pattuglia e gli esploratori mandati avanti sono già contati nei reparti.
 
 La disposizione di battaglia del Giorno 1, coi reparti sul pendio a 60-300 m dal fossato, è la MAPPA 1 REVISED di `Hammerfist-L2-REVISED-Ultra-Clear.md`.
 
-### 🎯 INTELLIGENCE A SOGLIE (Dara, Osservare, cinque round dalla cima):
+### 🎯 INTELLIGENCE A SOGLIE (Dara, Osservare — cinque sguardi dalla cima, uno per zona):
 
-- **Sotto 20:** la massa, senza numeri: «sembrano migliaia».
-- **CD 20:** il conto, novecento forse qualcuno di più, i blocchi di cento, gli otto giganti.
-- **CD 25:** i comandi, cioè Grimjaw e Gorthak in mezzo alla colonna, i chierici di Tiamat; è l'«Intelligence completa», la leva del Giorno 1.
-- **CD 30:** l'ombra del drago sopra la colonna e il suo cavaliere.
-- Nessuna penalità di distanza; senza cannocchiale le CD salgono di 10.
+- **Sotto 25:** la massa, senza numeri: «sembrano migliaia».
+- **CD 25:** al centro il conto, novecento; in coda gli otto giganti; in testa i worg e gli orchi; sul ripiano gli orchi di guardia.
+- **CD 30:** al centro i comandi, cioè Grimjaw e Gorthak: è l'«Intelligence completa», la leva del Giorno 1; in coda le catapulte e i chierici di Tiamat.
+- **CD 35:** in cielo la mandibola, la sella e il cavaliere (il drago si vede senza prova).
+- Col cannocchiale (×10, senza bonus a Osservare) la distanza è già dentro le soglie; senza si vede solo la massa. Le rotte d'approccio, il pendio davanti al Cancello, si vedono senza prova.
 
 ### 🌍 AMBIENTE / ⚔️ TATTICHE / 🔄 EVOLUZIONE
 - **Ambiente:** piana aperta, polvere e rumore; le sei pattuglie worg sono l'unica cosa che può sorprendere chi scende troppo vicino.
@@ -824,11 +819,11 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 28 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🔴 🔴 🔥 🟫 🔴 🟫 🟫 🔴 🟫 🔥 🟩 🔴 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
 29 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🔴 🔴 🟩 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🔴 🟫 🔴 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
 30 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🔴 🔴 🟩 🔴 🔴 🔥 🔴 🔴 🔥 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🔴 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
-31 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🔴 🔴 🟩 🔴 🔴 🔥 🟫 🔴 🟫 🔴 🔴 🟫 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
-32 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🟩 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🔴 🔴 🟩 🔥 🟫 🔴 🟫 🔴 🔴 🔴 🟫 🟫 🔴 🟫 🟫 🟫 🔴 🔴 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
-33 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🔥 🟫 🔴 🔴 🟫 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🟫 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
-34 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🔴 🔴 🟩 🔴 🔴 🟫 🔴 🟫 🟫 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🟫 🔥 🟫 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
-35 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟣 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🔴 🔴 🟩 🔴 🔴 🔥 🟫 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🟫 🔴 🔴 🟫 🔴 🔴 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
+31 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🔴 🔴 🟩 🔴 🔴 🔥 🟫 🔴 🟫 🔴 🔴 🟫 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
+32 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🟩 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🔴 🔴 🟩 🔥 🟫 🔴 🟫 🔴 🔴 🔴 🟫 🟫 🔴 🟫 🟫 🟫 🔴 🔴 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
+33 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🔥 🟫 🔴 🔴 🟫 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🟫 🔴 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
+34 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🔴 🔴 🟩 🔴 🔴 🟫 🔴 🟫 🟫 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🟫 🔥 🟫 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
+35 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟣 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🔴 🔴 🟩 🔴 🔴 🔥 🟫 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🟫 🔴 🔴 🟫 🔴 🔴 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
 36 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🔴 🔴 🟫 🔥 🟫 🔴 🟫 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🟫 🔴 🔴 🟫 🔥 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
 37 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🔴 🟩 🔥 🟫 🔴 🔴 🟫 🔴 🟫 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🟫 🔴 🔴 🔥 🟫 🔴 🔴 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
 38 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🔴 🔴 🟩 🔴 🔴 🟫 🔴 🟫 🟫 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🟫 🔥 🟫 🔴 🟩 🔴 🟩 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
@@ -837,11 +832,11 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 41 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⚫ 🔴 🟩 🔴 🔴 🟫 🔥 🟫 🔴 🟫 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🟫 🔴 🔴 🔥 🟩 🔴 🔴 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
 42 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🔴 🟩 🔥 🟫 🔴 🔴 🟫 🔴 🟫 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🟫 🔴 🔴 🔥 🟫 🔴 🟩 🔴 🟩 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
 43 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 ⚫ 🟩 🔴 🔴 🟫 🔴 🟫 🟫 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🟫 🔴 🟫 🔥 🟫 🔴 🟩 🔴 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
-44 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟫 🔥 🟫 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🟫 🔴 🟫 🔴 🟩 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
-45 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🟫 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🟫 🔴 🔴 🔥 🟩 🔴 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
-46 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🔴 🟫 🟫 🟫 🟫 🔴 🟫 🔴 🟫 🔴 🔴 🟫 🔴 🔴 🔥 🟩 🔴 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🟩 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
-47 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🔥 🟫 🔴 🟩 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
-48 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔥 🟫 🔴 🔴 🟩 🔴 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
+44 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟫 🔥 🟫 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🟫 🔴 🟫 🔴 🟩 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
+45 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🟫 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🟫 🔴 🔴 🔥 🟩 🔴 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
+46 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🔴 🟫 🟫 🟫 🟫 🔴 🟫 🔴 🟫 🔴 🔴 🟫 🔴 🔴 🔥 🟩 🔴 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🟩 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
+47 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟫 🔥 🟫 🔴 🟩 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
+48 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔥 🟫 🔴 🔴 🟩 🔴 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰
 49 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟫 🔴 🟫 🟫 🟫 🔴 🔴 🟫 🔥 🔴 🔴 🔴 🟩 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰
 50 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🔥 🟫 🔴 🟫 🟫 🔴 🔴 🔥 🔴 🔴 🔴 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰
 51 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟫 🔴 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰
@@ -850,40 +845,40 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 54 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🔥 🟫 🔴 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟢 🟢 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
 55 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🔴 🔴 🟫 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
 56 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🔴 🟫 🔥 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
-57 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟢 🟢 🟢 🟩 🔴 🟩 🔥 🟫 🔴 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
-58 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟢 🟢 🟩 🟩 🟩 🔴 🟫 🔴 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
-59 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🔴 🟫 🔥 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-60 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟫 🔴 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🟩 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-61 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🔥 🟫 🔴 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🌲 ⛰ ⛰ ⛰ ⛰
-62 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟫 🔴 🟫 🟫 🟫 🟫 🔴 🔴 🟫 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 ⛰ 🌲 ⛰ ⛰ ⛰
-63 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🔴 🔴 🔥 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-64 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟫 🔴 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🟩 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-65 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🔥 🟫 🔴 🟫 🟫 🟫 🔴 🔴 🔥 🔴 🔴 🟩 🔴 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-66 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟫 🔴 🟫 🟫 🟫 🟫 🔴 🔴 🔥 🔴 🔴 🔥 🟫 🔴 🔴 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-67 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🟫 🔴 🔴 🟫 🔥 🟩 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-68 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🟫 🟫 🔴 🔴 🟫 🔴 🟫 🔴 🔴 🟩 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-69 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🟫 🔥 🔴 🔴 🟩 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-70 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟫 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🟫 🔴 🟫 🔥 🔴 🔴 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-71 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🔥 🔴 🔴 🟫 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🟫 🔴 🟫 🔴 🔴 🔥 🟩 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-72 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🔴 🟫 🔥 🔴 🔴 🟫 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🟫 🔴 🟫 🔴 🔴 🔴 🟩 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-73 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🔴 🟩 🔴 🟫 🔥 🟫 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🟫 🔴 🟫 🔥 🔴 🔴 🟩 🔴 🟡 🟡 🟡 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-74 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🔴 🟩 🔴 🔴 🔴 🟫 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🟫 🔴 🟫 🔥 🟡 🔴 🟩 🟡 🟡 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-75 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🔴 🟩 🔥 🔴 🔴 🟫 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🟫 🔴 🟫 🔴 🟫 🔥 🟩 🟡 🟡 🟡 🟡 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-76 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🔴 🟫 🔥 🔴 🔴 🟫 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🟫 🟡 🟫 🟡 🟡 🟡 🟩 🟡 🟡 🟣 🟣 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-77 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🔴 🟩 🔴 🟫 🔥 🟫 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟡 🟫 🟡 🟫 🔥 🟣 🟡 🟩 🟣 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-78 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🔴 🟩 🔴 🔴 🟫 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟡 🟫 🟡 🟡 🔥 🟫 🟣 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-79 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🔥 🟫 🔴 🔴 🟫 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟡 🟫 🟣 🟫 🟣 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-80 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🔴 🔴 🟫 🔥 🔴 🔴 🟫 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟣 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-81 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🟩 🔴 🟩 🔴 🟫 🔥 🟫 🔴 🟡 🟡 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-82 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🔴 🟩 🔴 🟡 🟫 🟡 🟡 🟡 🟡 🟡 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-83 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟡 🟩 🔥 🟫 🟡 🟡 🟫 🟡 🟡 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-84 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟡 🟩 🟡 🟡 🟫 🔥 🟫 🟡 🟫 🟣 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-85 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟡 🟩 🟩 🟡 🟩 🟡 🟡 🔥 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-86 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟡 🟩 🟩 🟫 🟣 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-87 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟢 🟢 🟢 🟩 🟩 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-88 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟢 🟢 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-89 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🔴 🪵 🪵 🔴 🟫 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
-90 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🔴 🟫 🟫 🪵 🪵 🟫 🟫 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+57 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟢 🟢 🟢 🟩 🔴 🟩 🔥 🟫 🔴 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
+58 🟩 🟩 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟢 🟢 🟩 🟩 🟩 🔴 🟫 🔴 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰
+59 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🔴 🟫 🔥 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+60 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟫 🔴 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🟩 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+61 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🔥 🟫 🔴 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🌲 ⛰ ⛰ ⛰ ⛰
+62 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟫 🔴 🟫 🟫 🟫 🟫 🔴 🔴 🟫 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 ⛰ 🌲 ⛰ ⛰ ⛰
+63 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🔴 🔴 🔥 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+64 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟫 🔴 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🟩 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+65 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🔥 🟫 🔴 🟫 🟫 🟫 🔴 🔴 🔥 🔴 🔴 🟩 🔴 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+66 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟫 🔴 🟫 🟫 🟫 🟫 🔴 🔴 🔥 🔴 🔴 🔥 🟫 🔴 🔴 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+67 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🔴 🔴 🔴 🟫 🔴 🔴 🟫 🔥 🟩 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+68 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🟫 🟫 🔴 🔴 🟫 🔴 🟫 🔴 🔴 🟩 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+69 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟩 🟩 🟫 🟫 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🔴 🟫 🔥 🔴 🔴 🟩 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+70 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟩 🟩 🔴 🔴 🟫 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🟫 🔴 🟫 🔥 🔴 🔴 🟩 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+71 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟫 🟫 🟩 🔴 🟩 🔥 🔴 🔴 🟫 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🟫 🔴 🟫 🔴 🔴 🔥 🟩 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+72 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🟫 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟫 🟩 🟩 🟩 🟩 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🔴 🟫 🔥 🔴 🔴 🟫 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🟫 🔴 🟫 🔴 🔴 🔴 🟩 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+73 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟫 🟩 🟩 🟩 🔴 🔴 🔴 🔴 🟫 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🔴 🟩 🔴 🟫 🔥 🟫 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🟫 🔴 🟫 🔥 🔴 🔴 🟩 🔴 🟡 🟡 🟡 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+74 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟫 🟩 🟩 🟩 🔴 🔴 🔴 🔴 🟩 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🔴 🟩 🔴 🔴 🔴 🟫 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🟫 🔴 🟫 🔥 🟡 🔴 🟩 🟡 🟡 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+75 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟫 🟩 🟩 🟩 🔴 🔴 🔴 🔴 🟩 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🔴 🟩 🔥 🔴 🔴 🟫 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🟫 🔴 🟫 🔴 🟫 🔥 🟩 🟡 🟡 🟡 🟡 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+76 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🔴 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🔴 🟫 🔥 🔴 🔴 🟫 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🔴 🟫 🟡 🟫 🟡 🟡 🟡 🟩 🟡 🟡 🟣 🟣 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+77 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🔴 🟩 🔴 🟫 🔥 🟫 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟡 🟫 🟡 🟫 🔥 🟣 🟡 🟩 🟣 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+78 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🔴 🟩 🔴 🔴 🟫 🔴 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟡 🟫 🟡 🟡 🔥 🟫 🟣 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+79 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟫 🟫 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🔥 🟫 🔴 🔴 🟫 🔴 🔴 🔴 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟡 🟫 🟣 🟫 🟣 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+80 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟫 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🔴 🔴 🟫 🔥 🔴 🔴 🟫 🔴 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟣 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+81 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🟩 🔴 🟩 🔴 🟫 🔥 🟫 🔴 🟡 🟡 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+82 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🟫 🟩 🟩 🟩 🟩 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🔴 🟩 🔴 🟡 🟫 🟡 🟡 🟡 🟡 🟡 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+83 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟫 🟩 🟩 🟩 🔴 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟡 🟩 🔥 🟫 🟡 🟡 🟫 🟡 🟡 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+84 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟫 🟩 🟩 🟩 🔴 🔴 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟡 🟩 🟡 🟡 🟫 🔥 🟫 🟡 🟫 🟣 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+85 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟫 🟩 🟩 🟩 🔴 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟡 🟩 🟩 🟡 🟩 🟡 🟡 🔥 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+86 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟫 🟩 🟩 🟩 🟩 🔴 🔴 🔴 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🔴 🔴 🟩 🟩 🟡 🟩 🟩 🟫 🟣 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+87 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟢 🟢 🟢 🟩 🟩 🟩 🔴 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+88 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟢 🟢 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+89 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🔴 🪵 🪵 🔴 🟫 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
+90 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🔴 🟫 🟫 🪵 🪵 🟫 🟫 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 91 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🟫 🎯 🎯 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 92 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🔴 🟫 🟫 🎯 🎯 🟫 🟫 🟫 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
 93 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🌲 🌲 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟩 🟫 🟫 🟫 🎯 🎯 🔴 🔴 🔴 🟫 🟩 🟩 🟩 🟩 🟩 ⛰ ⛰ ⛰ ⛰ ⛰ ⛰
@@ -916,7 +911,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @nome 🔴 ; A piedi (coppie sparse nel prato: sentinelle)
 @nome 🟣 ; Giganti, ettin, drago
 @nome 🟢 ; Worg e cavalieri goblin
-@nome 🟫 ; La strada
+@nome 🟫 ; La strada e il sentiero degli orchi
 @nome ⛰ ; Il fianco della valle
 @nome 🎯 ; Catapulta trainata
 @nome 🛢 ; Carro
@@ -952,7 +947,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @mark 27 ; AC57 ; Pattuglia di fianco, 5 worg
 @mark 28 ; BC87 ; Pattuglia di fianco, 5 worg
 @mark 29 ; CI95 ; Pattuglia di fianco, 5 worg
-@mark 30 ; J57 ; Orchi di fianco, 50, a 240 m dal Torrione
+@mark 30 ; S81 ; Orchi di guardia sul sentiero, 50: 5 a 165 m, 5 a 232 m, 15 a 318 m, 25 a 412 m dal Torrione
 @mark 31 ; AG35 ; Fauci di Palude e il cavaliere, a terra in disparte
 @zone CB89-CC90 ; Ariete
 @zone CA91-CB92 ; Catapulta
@@ -1445,33 +1440,28 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @ruolo BC88-BD88 ; worg
 @ruolo CI95-CK95 ; worg
 @ruolo CI96-CJ96 ; worg
-@ruolo J31-K31 ; orco
-@ruolo J32-K32 ; orco
-@ruolo J33-K33 ; orco
-@ruolo J34-K34 ; orco
-@ruolo J35-K35 ; orco
-@ruolo J44-K44 ; orco
-@ruolo J45-K45 ; orco
-@ruolo J46-K46 ; orco
-@ruolo J47-K47 ; orco
-@ruolo J48-K48 ; orco
-@ruolo J57-K57 ; orco
-@ruolo J58-K58 ; orco
-@ruolo J59-K59 ; orco
-@ruolo J60-K60 ; orco
-@ruolo J61-K61 ; orco
-@ruolo J70-K70 ; orco
-@ruolo J71-K71 ; orco
-@ruolo J72-K72 ; orco
-@ruolo J73-K73 ; orco
-@ruolo J74-K74 ; orco
-@ruolo J83-K83 ; orco
-@ruolo J84-K84 ; orco
-@ruolo J85-K85 ; orco
-@ruolo J86-K86 ; orco
-@ruolo J87-K87 ; orco
+@ruolo P72-P72 ; orco
+@ruolo W72-X72 ; orco
+@ruolo O73-P73 ; orco
+@ruolo V73-Y73 ; orco
+@ruolo O74-P74 ; orco
+@ruolo V74-Y74 ; orco
+@ruolo V75-Y75 ; orco
+@ruolo W76-W76 ; orco
+@ruolo S80-T80 ; orco
+@ruolo S81-T81 ; orco
+@ruolo AB81-AB81 ; orco
+@ruolo T82-T82 ; orco
+@ruolo AA82-AD82 ; orco
+@ruolo Z83-AD83 ; orco
+@ruolo Z84-AE84 ; orco
+@ruolo Z85-AD85 ; orco
+@ruolo AA86-AD86 ; orco
 @ruolo AG35-AG35 ; drago
-@composizione J31-K87 ; O31 ; ORCHI DI FIANCO ; 50 - a 240 m dal Torrione
+@composizione O72-P74 ; R77 ; ORCHI, POSTO 1 ; 5 - a 165 m
+@composizione S80-T82 ; V85 ; ORCHI, POSTO 2 ; 5 - a 232 m
+@composizione V72-Y76 ; AA79 ; ORCHI, POSTO 3 ; 15 - a 318 m
+@composizione Z81-AE86 ; R89 ; ORCHI, POSTO 4 ; 25 - a 412 m
 @composizione CB89-CC90 ; BK89 ; ARIETE ; 2 - troll
 @composizione BX91-CB98 ; BG91 ; CATAPULTE ; 4 - con 16 serventi
 @composizione BX99-CD102 ; BG99 ; CARRI ; 9 - carri

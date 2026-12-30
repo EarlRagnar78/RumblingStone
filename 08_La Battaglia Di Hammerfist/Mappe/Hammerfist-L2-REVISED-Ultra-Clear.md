@@ -653,7 +653,7 @@ VISTA DAL CAMPO DI BATTAGLIA (Nemici Guardano Alto) ↑
 |---|---|---|---|
 | A — Giorno 1-2, difesa intatta | — | tutte le strutture ai PF iniziali; difensori alle postazioni sopra | difesa piena |
 | B — Cancello distrutto | −80 PF al giorno per ariete e bombardamento (200 → 120 a fine Giorno 1 → 140 dopo la notte → 60 a fine Giorno 2 → 80 all'alba del Giorno 3, 0 prima del round 1 di battaglia) | Cancello (BG-BJ73) a 0 PF | Giorno 3: varco di 6 m, nemici nel cortile esterno |
-| C — Breccia Muro Est | −120 PF da giganti e catapulte (240 → 120, metà Giorno 2) | breccia di 7,5 m nel Muro Est (CM-CP, righe 59-63) | secondo punto d'ingresso; Bastione G2 preso alle spalle |
+| C — Breccia Muro Est | −120 PF da giganti e catapulte (240 → 120, metà Giorno 2) | breccia di 7,5 m nel Muro Est (CM-CP, righe 59-63); 15 PF in meno per ogni catapulta sabotata (`ARC08-DEF-1`, Scena 4) | secondo punto d'ingresso; Bastione G2 preso alle spalle |
 | D — Torre Est crollata | −80 PF di bombardamento continuo (160 → 80, metà Giorno 2) | cima della Torre Est collassa | perse 2 baliste e 10 balestrieri; copertura dimezzata |
 | E — Giorno 3, critico | esito combinato di B+C+D | il cortile esterno cade; l'atrio della cittadella (BJ-BM21) cede; dal colpo al Re chi è lì può provare a spostare la statua e aprire il tunnel (BH21); Harbek tiene in vita Re Thorek (BH34) | evacuazione verso il Cuore della Montagna (dettagli: `Hammerfist-L3-REVISED-Ultra-Clear.md`, MAPPA H3-1) |
 

@@ -74,7 +74,7 @@
 |---|---|---|---|
 | **Gratitudine di Re Thorek** | Cerimonia / tesoreria reale | Gemme e metalli preziosi delle sale naniche (la "ricompensa materiale" della Guida DM) | **~120.000** (≈30k/PG) — cifra attuale, vedi opzioni sotto |
 | **Armeria di Hammerfist** | Fucine della cittadella | Accesso a 1 oggetto magico "su misura" per PG creato dai mastri fabbri superstiti — come e quando arriva lo fissa la strada B di `ARC08-17-BANCO-HAMMERFIST-1372.md` `[CANONE — DM 2026-10-07, D41]` | **~40.000** (≈10k/PG) |
-| **Bottino dell'avanguardia** | Campo della Mano Rossa dopo la rotta | Equipaggiamento recuperabile dai caduti (poco liquidabile, vendibile in blocco) | **~20.000** |
+| **Bottino dell'avanguardia** | Bivacchi della Mano Rossa dopo la rotta | Equipaggiamento recuperabile dai caduti (poco liquidabile, vendibile in blocco) | **~20.000** |
 | **Equipaggiamento dei comandanti** | Corpi/resa di Grimjaw, Gorthak, Cavaliere Hobgoblin (se uccisi) | Oggetti magici dai comandanti (*Anello di Protezione +1*, lancia/spada +1, armatura completa +1, `ARC08-02` §1) — condizionale a chi cade | **~15.000** `[condizionale ai rami]` |
 | **Plot item — runa dei Custodi Eterni** | Cerimonia (Atto 3) | Simbolo fisico, non commerciabile → **0 mo** (quantificazione meccanica in C2, non ancora scritta) | **0 (plot)** |
 | **Tesoro di Fauci di Palude** | Solo se il drago è **ucciso** (ramo D10): addosso subito, il covo solo se lo raggiungono | Tesoro triplo a GS 16, 84.000 mo `[CANONE — DM 2026-12-01, versione A]`. Addosso 25.000-36.450 (il corredo, 36.450, più pozioni e pergamene che contano se non usate: `ARC08-02` §1); covo 47.550. Se fugge, non lascia niente (ARC-10) | **25.000-36.450** addosso, **+47.550** col covo: solo nel ramo «ucciso» |

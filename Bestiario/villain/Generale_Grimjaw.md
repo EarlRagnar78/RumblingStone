@@ -1,13 +1,13 @@
 # Generale Grimjaw [RIMANDO]
 **Role**: villain (comandante di campo dell'avanguardia, Arco 08)
 **Status**: alive pre-battaglia; **esito condizionale** (☠/🏃) — vedi sotto
-**Location**: campo della Mano Rossa davanti a Hammerfist; ondata finale (Cuore della Montagna) se vivo
+**Location**: con la colonna della Mano Rossa in marcia, poi ai bivacchi davanti a Hammerfist; ondata finale (Cuore della Montagna) se vivo
 **Motivation**: sfondare le difese naniche e sfruttarne il crollo; comandante, non combattente solitario.
 **CR**: 15 | **Race/Class**: Orog, Guerriero 11 / Signore della Guerra 3 `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`
 **Key stats**: → statblock in `08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` §1 (le due copie, in ARC08-02 e ARC08-01, sono allineate); i numeri che leggono gli strumenti sono nel recinto qui sotto. Orog [Private source — Monsters of Faerûn]; Signore della Guerra non è dell'SRD (forse il Warchief, Complete Warrior); in PF1e il Cavaliere fa la stessa cosa. La sua morte causa −3 morale a tutto l'esercito (regola di massa).
 **Esiti possibili**:
 - *Default* — presente al finale; può ritirarsi strategico o sfidare Thorik (arroganza) all'apparizione dei PG.
-- Può essere abbattuto già in Sessione 2-3 (bonus "comandanti logorati", `ARC08-10-...` §5.2): la guardia nera lo riporta al campo, nella 3A lo sostituisce il capitano minore, e al finale della Sessione 4 torna indebolito, curato o rianimato dai sacerdoti di Tiamat (`ARC08-DEF-2`, §0-bis) `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`. Se torna rianimato, la scheda è la «Variante: Grimjaw rianimato (GS 14)» qui sotto.
+- Può essere abbattuto già in Sessione 2-3 (bonus "comandanti logorati", `ARC08-10-...` §5.2): la guardia nera lo riporta fra i suoi, nella 3A lo sostituisce il capitano minore, e al finale della Sessione 4 torna indebolito, curato o rianimato dai sacerdoti di Tiamat (`ARC08-DEF-2`, §0-bis) `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`. Se torna rianimato, la scheda è la «Variante: Grimjaw rianimato (GS 14)» qui sotto.
 **Notes**: adattamento RHoD (Wyrmlord-like upscalato). Distinto da Khorn (nanico) e dagli altri comandanti.
 
 ```statblocco
@@ -47,7 +47,7 @@ fonte: ricostruzione del repo, 2026-11-26 — ⚠ Non SRD (orog, Signore della G
 
 **Morale** `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`: sotto metà dei pf (**61**) ripiega dietro la guardia e poi beve una *cura ferite gravi*; sotto un quarto (**30**), o se cade Fauci, si ritira del tutto. Resta solo se Thorik lo ha sfidato davanti all'esercito.
 
-**Variante: Grimjaw rianimato (GS 14)** `[CANONE — DM 2026-11-27, card «quale livello perde Grimjaw se lo rianimano»: un livello di Guerriero, Guerriero 10 / Signore della Guerra 3, GS 14]`. Vale solo se Grimjaw muore durante l'assedio e i sacerdoti guerrieri di Tiamat del campo gli lanciano *rianimare morti* prima del finale della Sessione 4 (`ARC08-DEF-2`, §0-bis, «I bonus»). Se era soltanto morente resta la scheda di GS 15, coi pf del finale meno il 20%. Al tavolo si legge il recinto qui sopra, sostituendo le voci di questa tabella; il recinto resta uno solo perché gli strumenti del repo leggono il primo `gs:` del file.
+**Variante: Grimjaw rianimato (GS 14)** `[CANONE — DM 2026-11-27, card «quale livello perde Grimjaw se lo rianimano»: un livello di Guerriero, Guerriero 10 / Signore della Guerra 3, GS 14]`. Vale solo se Grimjaw muore durante l'assedio e i sacerdoti guerrieri di Tiamat dell'orda gli lanciano *rianimare morti* prima del finale della Sessione 4 (`ARC08-DEF-2`, §0-bis, «I bonus»). Se era soltanto morente resta la scheda di GS 15, coi pf del finale meno il 20%. Al tavolo si legge il recinto qui sopra, sostituendo le voci di questa tabella; il recinto resta uno solo perché gli strumenti del repo leggono il primo `gs:` del file.
 
 *Che cosa fa l'incantesimo* `[SRD: Raise Dead]`: chi torna perde un livello, come per un risucchio di energia, e quel livello non si recupera in nessun modo; si rialza con tanti pf quanti sono i suoi DV attuali, cioè 13; l'equipaggiamento non cambia; non funziona se è morto per un effetto di morte; il chierico spende diamanti per 5.000 mo. La perdita di incantesimi preparati non lo riguarda, perché Grimjaw non ne lancia. Quale livello perde l'ha deciso il DM, sulla card citata sopra.
 

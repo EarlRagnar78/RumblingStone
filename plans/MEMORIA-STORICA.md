@@ -8136,3 +8136,27 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** `--appesi` sul piano del 30/12 prima dei nodi: 10 piani aperti senza nodo, 32 nodi provati senza Visto, 24 non verificabili; 714 s in fila, circa 150 s in parallelo su 4 core. `--appesi --senza-prove`: 79 nodi in meno di 1 s. Violazioni anti-stallo: da 1 a 0.
 - **Questioni aperte:** il job `lotto` di `piano.yml` non è fra i controlli richiesti dal ruleset di `main`, quindi la prova è ripetuta in `ci.yml`; il corpo della PR si legge all'evento; `diff_nodo` senza lotto non confronta i criteri degli altri nodi; un criterio (`misura_stampa --tutti --check`) da solo supera i 120 s.
 - **Numero:** MS-0651.
+
+### MS-0652 · 2026-12-30 · Cannocchiale, Scena 4 e sabotaggio di notte (bozza in attesa di Jfs)
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-346
+- **Temi:** hammerfist arc08 mappe 1a3 colonna marcia bivacco fuochi danni m4 contratti
+- **Origine:** il DM il 29/12 boccia l'accampamento: l'orda è in marcia, al massimo si vedono dei fuochi.
+- **Testo:** la MAPPA 1A-3 di `Hammerfist-L1` diventa «La colonna in marcia verso Hammerfist» (94×112, 3 m per casella, una casella una creatura, 900; 76 fuochi di notte; segni per tipo, catapulte e ariete a 6 m, 50 orchi di fianco a circa 240 m, drago in volo); la nuova 1A-3 B è la sosta di notte coi fuochi. Contratti `HF-1A3` e `HF-1A3B`. Nelle note di `Hammerfist-L2` del Giorno 1 i bivacchi prendono il posto degli accampamenti.
+- **Misura:** 900 è la somma di `ARC08-04-MARCIA-MANO-ROSSA.md` §2.
+- **Questioni aperte:** i 66 di comando e riserva non hanno nomi; ipotesi `[INFERRED]` guardia, capitano e veterani. Il 30/12 il DM sceglie: orchi di fianco a 240 m, drago in volo sopra la colonna, marcia lenta, i 66 sono guardia, capitano e veterani. Aperto: strada con tornanti e quote, e un ripiano per i 50 orchi. I testi d'arco restano da cambiare: l'elenco è in `orda-in-marcia-2026-12-30/PASSI-DI-TESTO.md` della cartella condivisa del progetto, e li porta il thread dell'arco 08.
+- **Rimandi:** `08_La Battaglia Di Hammerfist/Mappe/`, ramo `orda-in-marcia-arc08`, nodo R-346.
+- **Numero:** MS-0650, provvisorio fino all'unione su main.
+
+- **Nodo:** R-265
+- **Temi:** arc-08 scena 4 cannocchiale dara osservare sabotaggio notturno carro catapulte orchi di guardia ripiano torrione ronda worg
+- **Origine:** messaggi di Jfs del 30/12 sul cannocchiale, sul sabotaggio e sulle mappe notturne; card «Carro dei viveri e catapulte» e «Togli tutte e tre».
+- **Testo:** il cannocchiale ingrandisce dieci volte e chiede una prova per zona. La discesa di notte ha una via sola di 530 m a sud della colonna, con la coppia di sentinelle A alle catapulte e la B al carro. Gli orchi di guardia stanno a circa +28 m sul versante est; la cengia dei pregen sale a ovest.
+- **Decisioni:** tre regole della Scena 4 tolte (card di Jfs); vale la panoramica per la quota del ripiano (coordinatore); la via diritta si toglie (coordinatore).
+- **Misura:** con invisibilità 48% il carro e 23% carro e una catapulta, 24% e 12% con la squadra viva; senza, 26% e 7%, 7% e 2%. Lettore a freddo: un rosso, corretto. INFERRED aperti a 228.
+- **Ondate:** card di Jfs del 30/12: di giorno 15, 5, 5 e 25 orchi ai round 10, 20, 27 e 35; di notte 5, 5, 15 e 25. La simulazione dice che quattro pregen battono i primi 15 entro il round 15.
+- **Questioni aperte:** in attesa di Jfs: la mappa del sentiero, i ripari, la squadra di notte, la prima ondata dopo la simulazione; la sosta è approvata (30/12) e applicata.
+- **Numero:** MS-0652.

@@ -11,7 +11,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | **Re Thorek Hammerfist** | SCENA 1 | che ogni nano resti al suo posto. Se Borin non l'ha convinto, il Cancello lo tiene lui | non alza la voce: la Chiamata alle Armi è una frase sola, ripetuta |
 | i capitani | SCENA 1 | — | parlano di frecce e di turni; contano i morti a fine giorno, a voce bassa |
 | il capitano della riserva | SCENA 1 | — | non chiede mai dove andare: aspetta il corno |
-| **Gorthak il Trifronte** | SCENA 2 | il cancello. La testa sinistra vuole il nano più grosso; la centrale vuole tornare al campo intera | tre voci in gigante che si danno sulla voce. «Sfonda!» a sinistra, «Aspetta» al centro; la destra parla solo per contare |
+| **Gorthak il Trifronte** | SCENA 2 | il cancello. La testa sinistra vuole il nano più grosso; la centrale vuole tornare fra i suoi intera | tre voci in gigante che si danno sulla voce. «Sfonda!» a sinistra, «Aspetta» al centro; la destra parla solo per contare |
 | **Fauci di Palude** | SCENA 2 | oggi, che le mura lo guardino. Il Giorno 3, un re davanti all'orda | non parla coi nani. Il cavaliere grida gli ordini in goblin, e il drago non li ascolta |
 | i troll dell'ariete | SCENA 2 | — | non parlano: annusano |
 | i giganti della strada | SCENA 2 | — | ridono a ogni masso che arriva |

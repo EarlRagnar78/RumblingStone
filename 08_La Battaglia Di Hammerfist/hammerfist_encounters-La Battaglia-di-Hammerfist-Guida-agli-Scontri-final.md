@@ -86,7 +86,7 @@ VALLE DELL'AVVISTAMENTO (120m x 80m)
 **NEMICI:**
 - **Pattuglia Avanzata:** 5 Orchi (CR 1) + 1 Sergente Orco (CR 3)
 - **Scouts Hobgoblin:** 3 Hobgoblin (CR 1) con cavalcature worg
-- **Campo Principale:** Visibile ma troppo lontano per scontro diretto
+- **Colonna principale:** Visibile ma troppo lontana per scontro diretto
 
 ### **OBIETTIVI TATTICI PER PNG:**
 
@@ -218,7 +218,7 @@ BASTIONI DI HAMMERFEST (150m x 100m)
 - **Attività 2:** Preparare Vie di Fuga (Cercare CD 16)
   - *Successo:* 3 tunnel di emergenza disponibili se necessaria ritirata
   - *Fallimento:* 1 tunnel crollato, opzioni ridotte
-- **Test di Sfida:** Infiltrarsi nel campo nemico per sabotaggio preliminare
+- **Test di Sfida:** Infiltrarsi nella colonna ferma di notte, per sabotaggio preliminare
 
 ### **EVENTI COLLABORATIVI:**
 I PNG possono scegliere di lavorare insieme per bonus aggiuntivi:

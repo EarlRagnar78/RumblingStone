@@ -378,7 +378,7 @@ sono quelle del manuale o delle schede.
 | **Gorthak il Trifronte** | 1 | 25 | 202 | due stelle del mattino Grandi +21/+16/+11 (2d6+10 l'una: A.1) | sotto **101**: un round di Furia, poi fugge; a 0 pf o meno è abbattuto |
 | troll dell'ariete (10 DV) | 2 | 16 | 105 | 2 artigli +13 (1d6+7), morso +8 (1d6+3), sbranare 2d6+10; rigenerazione 5 | quando Gorthak fugge, lo seguono; se è abbattuto, per default lasciano il ponte (sotto, «La scorta») |
 | **Grimjaw** | 1 | 27 | 122 (+28 in Furia, dal round 2) | *spada bastarda* +24/+19/+14 (1d10+10, 17-20); in Furia +26/+21/+16 (1d10+12) | sotto **61** ripiega dietro la guardia e beve, sotto **30** o se cade Fauci si ritira `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`; a 0 pf o meno è abbattuto |
-| orog della guardia nera | 4 | 21 | 45 | ascia bipenne +14/+9 (1d12+12) | mai: se Grimjaw fugge lo copre e resta indietro, se cade due guardie lo riportano al campo e le altre coprono la ritirata fino alla morte (§0-bis, «La scorta») `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]` |
+| orog della guardia nera | 4 | 21 | 45 | ascia bipenne +14/+9 (1d12+12) | mai: se Grimjaw fugge lo copre e resta indietro, se cade due guardie lo riportano fra i suoi e le altre coprono la ritirata fino alla morte (§0-bis, «La scorta») `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]` |
 | **Fauci di Palude** | 1 | 36 (40 con *armatura magica*; niente *scudo*) ¹ | 337 | soffio 16d4, Riflessi CD 29; a terra morso +34 (2d8+10), artigli, ali e coda +31 | il Giorno 1 dopo un passaggio; il Giorno 3 sotto ~**230** sale in quota |
 | il cavaliere | 1 | 23 | 104 | *lancia da cavaliere* +17 (1d8+7, triplo in carica); in carica in sella +21, 3d8+66 | resta in sella finché Fauci vola |
 | bugbear assassino | 8 | 20 | 58 | morning star +11 (1d8+3), furtivo +4d6, attacco mortale | quando ne cadono più di 4, o se scoperti prima del colpo |
@@ -444,13 +444,13 @@ comandante è **abbattuto**; la vittoria conta; all'ondata finale della 3A
 Grimjaw è sostituito dal capitano minore; l'orda prende −3 al morale. Chiede anche la
 riga di Gorthak, e non ne detta il contenuto. Il resto di questa voce è
 lettura delle fonti citate riga per riga, e il DM l'ha confermato il
-2026-11-27 con una differenza: Grimjaw, la sua guardia lo riporta al campo,
+2026-11-27 con una differenza: Grimjaw, la sua guardia lo riporta fra i suoi,
 e torna al finale indebolito `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`.<!-- /apparato -->
 
 Gorthak o Grimjaw a 0 pf o meno è **abbattuto**, e nell'assedio non torna.
 Gorthak resta dov'è caduto, e i suoi non lo portano via
 `[CANONE — DM 2026-11-27, card «la riga di Gorthak abbattuto» e parole del DM alle 11:26 UTC]`;
-Grimjaw, lo riporta al campo la guardia nera (sotto, «La scorta») `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`. Per l'SRD a 0 pf è inabile,
+Grimjaw, lo riporta fra i suoi la guardia nera (sotto, «La scorta») `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`. Per l'SRD a 0 pf è inabile,
 da −1 a −9 è morente e a −10 è morto `[SRD: Injury and Death]`; per la
 battaglia nell'assedio i tre casi valgono uguale (chi lo vuole vivo, o lo
 vuole finire: §8); al finale per Grimjaw no (sotto, «I bonus»). La regola vale per le tabelle di Gorthak (Scena 2), per quelle di
@@ -487,9 +487,9 @@ Grimjaw il Giorno 2 o il Giorno 3, al round 1, prima del corno del drago
   `[CANONE — DM 2026-11-26, card «capitano al posto di Grimjaw»: la scheda di Bestiario/mostri/hobgoblin-captain-cr8.md; entra al round 12 con le dieci guardie (Bestiario/mostri/orog-guardia-nera-guerriero6-cr7.md), non sfida nessuno, e al suo turno del round 13 esce dalla porta di mithral con le guardie]`.
   Al finale (Sessione 4) Grimjaw c'è, indebolito `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`: è
   il secondo in grado dopo il drago, e i sacerdoti guerrieri di Tiamat del
-  campo (chierici di 11° livello<!-- apparato -->, `Bestiario/mostri/tiamat-warpriest-elite-cr11.md`<!-- /apparato -->)
+  l'orda (chierici di 11° livello<!-- apparato -->, `Bestiario/mostri/tiamat-warpriest-elite-cr11.md`<!-- /apparato -->)
   lo curano se è morente o gli preparano *rianimare morti* all'alba
-  seguente, coi diamanti del campo, se è morto `[SRD: Raise Dead]`. Al finale
+  seguente, coi diamanti dell'orda, se è morto `[SRD: Raise Dead]`. Al finale
   ha con sé solo le guardie che l'hanno portato via `[CANONE — DM 2026-11-27, card «Al finale quante guardie ha Grimjaw tornato dopo l'abbattimento?»: solo i due portatori]`. Sotto, «I bonus», con quanti pf e con che scheda.
   **Conseguenza**: il duello fra Thorik e Grimjaw, che chiudeva la Sessione
   3 (`ARC08-01`, «L'arrivo di Grimjaw»), non si gioca, e niente lo sostituisce: il
@@ -514,7 +514,7 @@ Grimjaw il Giorno 2 o il Giorno 3, al round 1, prima del corno del drago
   `[CANONE — DM 2026-10-19, D10]`)<!-- /apparato -->: <!-- storico -->fino al 2026-11-27 la leggeva come
   «combatte fino alla morte sul suo corpo». Ora <!-- /storico -->è quella lealtà che lo porta
   via: al loro primo turno dopo la caduta due guardie lo sollevano e lo
-  riportano al campo, e le altre coprono la ritirata fino alla morte `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`. Se resta una guardia sola, lo trascina via lo stesso; se non ne resta nessuna, Grimjaw resta dov'è caduto come Gorthak, e al finale manca `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto: chi lo porta via se restano meno di due guardie?»: una lo trascina, nessuna: resta]`. Al loro turno i portatori escono dalla rampa, e si racconta; chi li insegue entra nell'orda da solo, come per la fuga. Per il finale conta lo stato di Grimjaw quando cade `[CANONE — DM 2026-11-27, card «Come lasciano la mappa le guardie che portano via Grimjaw?»: escono al loro turno, conta la caduta]`. I due
+  riportano fra i suoi, e le altre coprono la ritirata fino alla morte `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`. Se resta una guardia sola, lo trascina via lo stesso; se non ne resta nessuna, Grimjaw resta dov'è caduto come Gorthak, e al finale manca `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto: chi lo porta via se restano meno di due guardie?»: una lo trascina, nessuna: resta]`. Al loro turno i portatori escono dalla rampa, e si racconta; chi li insegue entra nell'orda da solo, come per la fuga. Per il finale conta lo stato di Grimjaw quando cade `[CANONE — DM 2026-11-27, card «Come lasciano la mappa le guardie che portano via Grimjaw?»: escono al loro turno, conta la caduta]`. I due
   troll, al loro primo turno dopo la caduta di Gorthak, lasciano il ponte senza
   il corpo, e quel giorno il cancello perde 40 pf invece di 80; se Gorthak è
   caduto il Giorno 1, il Giorno 2 tornano all'ariete
@@ -830,7 +830,7 @@ La geometria è quella della tabella MISURE della MAPPA 2A<!-- apparato -->, in 
 `Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md`<!-- /apparato -->, con le quote a gradoni<!-- apparato --> decise
 dal DM il 2026-10-22<!-- /apparato -->: fronte sud e cortile esterno a +80 m sulla piana,
 cortile interno a +100, bastioni nord e cittadella a +120. La torre delle campane che nel 372 stava a nord è oggi
-inglobata nel muro nord, e il bastione B2 è una costruzione nuova<!-- apparato --> `[CANONE — DM 2026-12-24, card «torre delle campane»]`<!-- /apparato -->. Gli accampamenti
+inglobata nel muro nord, e il bastione B2 è una costruzione nuova<!-- apparato --> `[CANONE — DM 2026-12-24, card «torre delle campane»]`<!-- /apparato -->. I bivacchi
 dell'orda sono sulla piana, a 500 m-1 km; la strada a tornanti sale al ponte
 con cinque gomiti, e al secondo contando dal ponte, a circa 100 m dalle mura, si
 fermano i giganti. All'alba sono ancora in fondo al
@@ -959,7 +959,7 @@ nominano loro, il DM conferma.
 
    | Leva | Quando vale |
    |---|---|
-   | Osservare di Dara 25 o più | il Giorno 1, a ogni round, ogni giocatore vede il primo reparto del mazzo del suo settore |
+   | Dara ha visto il comando, al centro della colonna (Osservare 30 o più) | il Giorno 1, a ogni round, ogni giocatore vede il primo reparto del mazzo del suo settore |
    | la ricognizione «pulita» | la carta **I giganti** non si gioca il Giorno 1 |
    | il prigioniero ha parlato | +2 a colpire nei primi 3 round del duello con Gorthak, per chi lo sfida |
    | il presagio di Nala | +2 al primo attacco del duello con Gorthak. Col prigioniero si somma: il primo attacco ha +4 |
@@ -968,6 +968,8 @@ nominano loro, il DM conferma.
    | *scolpire pietra* o Artigianato della Preparazione | +1 al bianco in un settore scelto, il Giorno 2 |
    | Nala fra le truppe | morale +1, già nel numero di partenza |
    | Borin che fa paura all'orda | round 1 del Giorno 1: −1 AU all'orda in tutti i settori |
+   | il carro dei viveri sabotato la notte fra il Giorno −3 e il −2 (`ARC08-DEF-1` §8) | round 1 del Giorno 1: −1 AU all'orda. Non si somma a Borin che fa paura |
+   | ogni catapulta sabotata quella notte (`ARC08-DEF-1` §8) | il Giorno 2 il Muro Est perde 15 PF in meno |
    | le rune, o un incantesimo di 3° | +1 al bianco nel settore di chi l'ha fatto, round 1 del Giorno 1 |
    | le trappole | ognuna annulla una tacca del Giorno 1 o del Giorno 2, quando il gruppo lo dice |
    | il presagio di Harbek | il Giorno 1, il TS contro la palla di fuoco a +2 |
@@ -1093,7 +1095,7 @@ vale la griglia («Chi c'è sul ponte», più sotto).
 | | |
 |---|---|
 | **Aspetto** | un ettin corazzato di piastre fatte per un gigante più piccolo, con tre teste: la sinistra sfregiata, la centrale col ghigno, la destra con un occhio solo che non sta mai fermo |
-| **Vuole** | il cancello. La testa sinistra vuole il nano più grosso; la centrale vuole tornare al campo intera |
+| **Vuole** | il cancello. La testa sinistra vuole il nano più grosso; la centrale vuole tornare fra i suoi intera |
 | **Suona** | tre voci in gigante che si danno sulla voce. «Sfonda!» a sinistra, «Aspetta» al centro; la destra parla solo per contare |
 | **Sa** | che il cancello ha i cardini nuovi, e che i nani hanno uno sportello nel battente: la testa destra l'ha visto aprirsi ieri |
 | **Teme** | la testa centrale lo sa: che la sinistra lo faccia morire per un cancello |
@@ -1466,9 +1468,9 @@ duelli sono tutta la battaglia dei pregen.
   sul posto, e lì beve una *cura ferite gravi*: beve solo quando è già
   fuori, perché bere accanto a un nano provoca un attacco d'opportunità
   `[SRD: Attacks of Opportunity]`. *Sotto 30*, o se cade Fauci, si ritira
-  del tutto e torna al campo.
+  del tutto e torna fra i suoi.
 - *A 0 pf o meno*: è abbattuto; al loro primo turno due guardie lo
-  sollevano e lo riportano al campo, e le altre coprono la ritirata fino
+  sollevano e lo riportano fra i suoi, e le altre coprono la ritirata fino
   alla morte (§0-bis, «La scorta») `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`.
   +2 alla rocca; −3 all'orda, che si segna sulla scheda della serata e per
   default nell'assedio non tocca i dadi del libretto. La sua carta si toglie subito
@@ -1851,7 +1853,7 @@ dietro la guardia, come vuole anche il «Libretto» §5: la guardia lo copre e
 resta indietro, e lì dietro beve una *cura ferite gravi* (3d8+5). **+2** al
 morale; la carta si toglie per quel giorno, e torna il Giorno 3 se il DM la
 gioca. Sotto un quarto, **30**, o se cade Fauci, si ritira del tutto e
-torna al campo. Anche allora la carta torna il Giorno 3 come dopo un
+torna fra i suoi. Anche allora la carta torna il Giorno 3 come dopo un
 ripiego, se il DM la gioca: nel settore dove è fuggito, coi pf che la notte
 gli ha lasciato (Scena 6, round 1)<!-- apparato -->
 `[INFERRED — Dopo la ritirata del tutto, sotto 30 o per la caduta di Fauci, la carta di Grimjaw torna il Giorno 3 come dopo un ripiego?; base: la card «Come rinforzo Grimjaw» del 2026-11-26 dice solo «si ritira del tutto», e la Scena 6, round 1, rimette la carta «dove è fuggito, coi pf che la notte gli ha lasciato»]`<!-- /apparato -->.
@@ -1861,7 +1863,7 @@ Fino al 2026-11-26: «Sotto metà dei suoi pf, 89, fugge (libretto §5) … La s
 
 **Se Grimjaw va a 0 pf o meno** `[CANONE — DM 2026-11-26, card «comandante a 0 pf nell'assedio»]`:
 è **abbattuto**, e la fuga non c'è. Al loro primo turno due guardie lo
-sollevano e lo riportano al campo, e le altre coprono la ritirata fino alla
+sollevano e lo riportano fra i suoi, e le altre coprono la ritirata fino alla
 morte; al finale della Sessione 4 torna indebolito (§0-bis, «La scorta» e
 «I bonus») `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`. **+2** al morale della rocca e **−3** all'orda, che si segna sulla
 scheda della serata e per default nell'assedio non tocca i dadi del libretto
@@ -3749,13 +3751,13 @@ logorati» è in §0-bis, «I bonus»: per default lo sostituisce.
 
 | Se i pregen… | Risposta |
 |---|---|
-| **vogliono fare una sortita** sul campo dell'orda | il campo è sulla piana, a 500 m-1 km, sotto settecento paia d'occhi. Il DM lo dice in chiaro, una volta. Se escono, il loro settore è senza eroe per il giorno («Libretto» §9: 1d6, con 1-2 cede), e tornano con quello che hanno visto: i giganti che dormono alla rampa |
+| **vogliono fare una sortita** sul bivacco dell'orda | il bivacco è sulla piana, a 500 m-1 km, sotto settecento paia d'occhi. Il DM lo dice in chiaro, una volta. Se escono, il loro settore è senza eroe per il giorno («Libretto» §9: 1d6, con 1-2 cede), e tornano con quello che hanno visto: i giganti che dormono alla rampa |
 | **vogliono uccidere Gorthak o Grimjaw** | possono `[CANONE — DM 2026-11-26, card «comandante a 0 pf nell'assedio»]`. Sotto metà il comandante fugge («Libretto» §5); se i dadi lo portano a 0 pf o meno prima della fuga è abbattuto, e la vittoria conta: +2 alla rocca, −3 all'orda (si segna sulla scheda della serata, e per default nell'assedio non tocca i dadi del libretto), la sua carta si toglie subito e non torna nell'assedio; al finale Gorthak manca e Grimjaw torna indebolito (§0-bis, «Il comandante a 0 pf o meno»). Se fugge e un pregen lo insegue oltre il ponte o la rampa, quel pregen entra nell'orda da solo: il DM glielo dice, e lo lascia decidere |
-| **vogliono spogliarlo, prenderlo vivo o finirlo** | a 0 pf esatti il comandante è inabile e cosciente; da −1 a −9 è morente, perde 1 pf a round e può stabilizzarsi da solo o con una cura `[SRD: Injury and Death]`. Per la battaglia è abbattuto in tutti i casi, e i numeri non cambiano. Lo finisce qualunque colpo a segno se è a 0 pf esatti, un colpo di grazia se è morente; vivo, la rocca lo tiene legato, e stasera non si interroga `[CANONE — DM 2026-11-26, card «comandante abbattuto ma vivo»: a 0 pf esatti non agisce più, e lo finisce qualunque colpo a segno; morente è indifeso, e lo finisce un colpo di grazia; vivo, la rocca lo tiene legato e stasera non si interroga; morto, finito, prigioniero o lasciato dov'è, la carta non torna e al finale manca]`. Quello che ha addosso si prende solo a scontro chiuso (§0-bis, «Il corpo»). Questo vale per Gorthak: Grimjaw, al loro primo turno, lo sollevano due guardie e lo riportano al campo, con quello che ha addosso; chi vuole finirlo lo fa prima, col colpo di grazia `[SRD: Coup de Grace]`, e allora i sacerdoti lo rianimano invece di curarlo `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]` |
+| **vogliono spogliarlo, prenderlo vivo o finirlo** | a 0 pf esatti il comandante è inabile e cosciente; da −1 a −9 è morente, perde 1 pf a round e può stabilizzarsi da solo o con una cura `[SRD: Injury and Death]`. Per la battaglia è abbattuto in tutti i casi, e i numeri non cambiano. Lo finisce qualunque colpo a segno se è a 0 pf esatti, un colpo di grazia se è morente; vivo, la rocca lo tiene legato, e stasera non si interroga `[CANONE — DM 2026-11-26, card «comandante abbattuto ma vivo»: a 0 pf esatti non agisce più, e lo finisce qualunque colpo a segno; morente è indifeso, e lo finisce un colpo di grazia; vivo, la rocca lo tiene legato e stasera non si interroga; morto, finito, prigioniero o lasciato dov'è, la carta non torna e al finale manca]`. Quello che ha addosso si prende solo a scontro chiuso (§0-bis, «Il corpo»). Questo vale per Gorthak: Grimjaw, al loro primo turno, lo sollevano due guardie e lo riportano fra i suoi, con quello che ha addosso; chi vuole finirlo lo fa prima, col colpo di grazia `[SRD: Coup de Grace]`, e allora i sacerdoti lo rianimano invece di curarlo `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]` |
 | **chiudono il Re al sicuro il Giorno 3** | il Re scende al cancello lo stesso: è la decisione del DM. Se lo chiudono a chiave, usa la Corona sulle sue guardie (*comando*, «Lascia!»: lasciano le chiavi) o la sfonda a colpi di martello (una porta di legno rinforzato, 20 pf e durezza 5: il suo martello fa 1d8+12, due o tre round), e quei round si aggiungono al suo tragitto (Scena 6, «Se i pregen lo trattengono») |
 | **esplorano il tunnel prima della ritirata** o mandano qualcuno a vederlo | il tunnel dietro la statua si apre solo spingendo la statua (Scena 7), e il Re non vuole che si apra prima del Giorno 3: chi lo apre di notte lo apre anche per l'orda. Se insistono e il Re cede, Dara in avanscoperta trova le tracce dei bugbear (Sopravvivenza CD 20 con Seguire Tracce): vale come la divinazione (§0), un'azione preparata a testa al round 1 della Scena 8 |
 | **evacuano i feriti e i civili prima** | i civili sono già al Cuore da prima dell'assedio; quanti, lo ha deciso il Consiglio della Sessione 1 (`ARC08-DEF-1`, Scena 5). I feriti restano: il tunnel non si apre (sopra), e i 90 della ritirata li comprendono già |
-| **fanno una sortita invisibili** o di notte | di notte, con *invisibilità* o *passare senza tracce*, la sola meta a portata è la rampa dei giganti: è la contingenza della Scena 3 («Se vanno a rompere la rampa»), coi suoi tiri. Il campo dell'orda resta a 500 m-1 km, e all'alba i pregen devono essere ai loro settori |
+| **fanno una sortita invisibili** o di notte | di notte, con *invisibilità* o *passare senza tracce*, la sola meta a portata è la rampa dei giganti: è la contingenza della Scena 3 («Se vanno a rompere la rampa»), coi suoi tiri. Il bivacco dell'orda resta a 500 m-1 km, e all'alba i pregen devono essere ai loro settori |
 | **combattono il drago sulla piattaforma** dopo il soffio | se è atterrato su un bastione, è la mappa: 337 pf (meno i danni), gli attacchi in mischia di A.5, e se ne va sotto i ~230. Morirebbe solo coi dadi di un altro mondo, e allora vale `ARC08-02`, «Esito della battaglia»: l'orda ha un drago in meno nel finale, a Rethmar |
 | **lasciano il Re e salvano i nani** | si può: il Re ordina di lasciarlo, e lo dice sul serio. Se i pregen obbediscono, il Re muore sulla piattaforma e vale `ARC08-10` §2 |
 | **portano il Re per un'altra via** | una c'è, e al Re non serve: il corridoio della fucina (M7-D), da cui passa anche la ritirata: ci scendono i nani che hanno sbarrato la porta dell'atrio, coi due fabbri anziani `[CANONE — DM 2026-12-23]`. Per portarci la barella bisogna togliere le sbarre a un portone di 6 m con l'orda in cortile, e dietro al Re entrano gli orchi; la statua invece si richiude. Il DM lo dice prima che ci provino `[INFERRED — È il portone dell'atrio a impedire al Re la via del livello −1?; base: la H3-1 lo dà sbarrato dall'interno e largo 6 m, e gli orchi lo sfondano; l'ultimo a entrare chiude la statua (Scena 7)]`. Altre non ce ne sono. La via del Re è già quella delle gallerie di Zeth, la M7-E, dal tunnel della statua (Scena 7; D48 (a)). La rete della Scena 5 è un altro pezzo della stessa rete: dalle cantine delle torri scende nelle camere di mina e allo Zeth-A, e arriva alla M7-E solo per la giunzione dello Zeth-B, che è il punto debole e va aperta, dopo la scala della cantina, il pozzo centrale, stretto, e i rami antichi crollati a tratti. Il Giorno 3 le torri sono sotto l'orda, il Re è sul cancello e poi sulla barella, e la barella nei pozzi non passa `[INFERRED — La barella non passa nei pozzi da un quadretto, e la via delle torri non è una via per il Re?; base: la scala delle cantine e il pozzo centrale sono larghi un quadretto (Scena 5, «La galleria»; mappa in arrivo, R-268); la Scena 7 porta il Re sulla barella]` |

@@ -11,6 +11,7 @@
   "tipo": "tattica",
   "ambiente": "interni",
   "luogo": "Rethmar, la Grande Cisterna sotto il Mercato del Ponte, 3 m sotto la volta",
+  "dislivello": "+15 m ; passerelle alte",
   "regions": [
     {
       "terrain": "🏰",

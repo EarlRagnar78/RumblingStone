@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-30 | PIANO-RIPRESA-ORCHESTRATA | R-346: cartigli delle quote per livello sulle mappe con più altezze e drago del… | ✅ 82 mappe allineate, verifica della 1A-3 senza bloccanti |
 | 2026-12-30 | PIANO-RIPRESA-ORCHESTRATA | R-265: cannocchiale di Dara ×10 con prove a 25, 30 e 35, tagli della Scena 4, s… | 🟡 Bozza: aspettano la mappa confermata, i ripari e la ronda di notte |
 | 2026-12-30 | … | R-346: su bocciatura dell'accampamento, la MAPPA 1A-3 di Hammerfist diventa la… | 🟡 i testi d'arco parlano ancora di campo: li porta il thread dell'arco 08; aperti tornanti e quote della strada |
 | 2026-12-30 | PIANO-RIPRESA-ORCHESTRATA | R-265: la carica di Hammerfist in sella, con gli arieti che tagliano i tornanti… | 🟡 Approvati da Jfs duello a piedi ai round 8-12 e scheda dell'ariete; da riconfermare la soglia della Chiamata alle Armi; lettore a freddo 6/10 (main 6, stesur… |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-28 | … | R-386: il piano approvato dal DM entra nel repo con dieci nodi in un'ondata nuo… | 🟡 Coi fatti rimessi a posto il testo nuovo è scelto 3 volte su 4; il pilastro guida si riconosce in 2 box su 5, prima e dopo. In `ARC07-DEF-1` entrano Moradin… |
 | 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-384: la deroga del cancello della catena vale per un nodo, un ramo e una PR,… | 🟡 prove verdi (136 nel file del cancello), criteri a e b spuntati, c al merge, nodo aperto |
 | 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-381: se la trascrizione non si legge, il cancello della catena conta le chiam… | 🟡 Il nodo resta aperto fino al Visto; contano anche chiamate negate o mai partite, e il registro è scrivibile da altri thread |
-| 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-225, portata di Tordek: la scelta di Jfs del 13/12 arriva su main, portata SR… | 🟡 Il nodo resta aperto. Il drago a 19,5 m non si colpisce comunque, perché l'attacco viene dopo l'atterraggio: nessuna tattica cambia |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 338 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 653 voci, l'ultima MS-0653 del 2026-12-30 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 654 voci, l'ultima MS-0654 del 2026-12-30 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

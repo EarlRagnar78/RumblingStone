@@ -1837,4 +1837,6 @@
 <use href="#pr_tower" x="886.0" y="3668" width="18" height="18"/>
 <text x="913.0" y="3681" font-size="11" fill="#3b2e1e">🗼 — Torre / struttura alta</text>
 <!-- fonte: Hammerfist-L2-REVISED-Ultra-Clear.md · SVG generato da scripts/render_map_svg.py (stile pergamena) · non modificare a mano -->
+<g class="cartiglio-quota"><rect x="50" y="140" width="288.07" height="78.41" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="194.04" y="170.57" font-size="26.58" font-weight="bold" text-anchor="middle" fill="#241c10">cancello e mura</text><text x="194.04" y="203.79" font-size="26.58" font-weight="bold" text-anchor="middle" fill="#241c10">+80 m (600 m s.l.m.)</text></g>
+<g class="cartiglio-quota"><rect x="106" y="2940" width="180.21" height="78.41" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="196.11" y="2970.57" font-size="26.58" font-weight="bold" text-anchor="middle" fill="#241c10">piana</text><text x="196.11" y="3003.79" font-size="26.58" font-weight="bold" text-anchor="middle" fill="#241c10">520 m s.l.m.</text></g>
 </svg>

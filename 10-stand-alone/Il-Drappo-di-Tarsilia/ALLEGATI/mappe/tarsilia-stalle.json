@@ -4,6 +4,7 @@
   "tipo": "tattica",
   "ambiente": "interni",
   "luogo": "Tarsilia, stalle dell'Istrice",
+  "cartellini": ["O3 ; finestra alta | +3 m"],
   "deroghe": [
     { "codice": "m4/esposizione", "motivo": "una stalla è una sala sola: le assi dei box coprono ma non nascondono, e il testo del Giorno 2 §6 vuole che dal fienile si veda tutto. La selleria e il carro del fieno spezzano la vista dove serve" }
   ],

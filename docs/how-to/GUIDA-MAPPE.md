@@ -181,6 +181,20 @@ In stampa (tema pianta) una legenda che non entra in una pagina va su più fogli
 `…_legenda.svg`, `…_legenda2.svg` e così via, e nessuna scritta scende sotto i
 7 pt. Committali tutti: `validate_maps.py` e `validate_booklets.py` li chiedono.
 
+### 2.8 Scrivere le quote sulla mappa
+
+`@quota` e `@dislivello` bastano per una mappa a un livello solo: il disegno li
+mostra in un angolo. Se la mappa ha più altezze, metti una riga `@cartellino`
+per ciascuna, sulla casella a cui si riferisce (nel JSON, il campo
+`cartellini`):
+
+```text
+@cartellino P13 ; altare di Moradin | +3 m
+```
+
+Vale anche senza `@stile simboli`. Le regole stanno nello
+[standard di qualità delle mappe](../../skills/rumblingstone-mapmaking/references/standard-qualita-mappe.md).
+
 ---
 
 ## 3. Modalità 3 — strutture ed eserciti (contratto JSON)

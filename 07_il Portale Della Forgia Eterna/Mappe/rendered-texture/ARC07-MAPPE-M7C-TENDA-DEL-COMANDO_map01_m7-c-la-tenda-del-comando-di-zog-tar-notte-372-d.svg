@@ -360,4 +360,5 @@
 <use href="#pr_table" x="46" y="1456" width="18" height="18"/>
 <text x="73" y="1469" font-size="11" fill="#3b2e1e">🪑 — Tavolo e sedie</text>
 <!-- fonte: ARC07-MAPPE-M7C-TENDA-DEL-COMANDO.md · SVG generato da scripts/render_map_svg.py (stile pergamena) · non modificare a mano -->
+<g class="cartiglio-quota"><rect x="50" y="686" width="239.29" height="25.5" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="169.65" y="703.25" font-size="15" font-weight="bold" text-anchor="middle" fill="#241c10">piana dell'orda, 520 m s.l.m.</text></g>
 </svg>

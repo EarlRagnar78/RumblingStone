@@ -130,7 +130,9 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @livello BP17 ; 10,5 m
 @luogo Hammerfist, cortile interno
 @quota 620 m ; s.l.m., il cortile interno
-@dislivello 20 m ; sul cortile esterno, oltre la scarpa
+@dislivello +20 m ; sul cortile esterno, oltre la scarpa
+@cartellino S6 ; cortile interno | +100 m (620 m s.l.m.)
+@cartellino AJ34 ; cortile esterno | +80 m (600 m s.l.m.)
 @deroga oggetti/fuoco-enorme ; sono incendi delle baracche ai lati della Porta Interna, non fuochi da campo: 6 × 3 m ciascuno
 @deroga oggetti/porta-enorme ; la porta dell'atrio è il portone della cittadella, 6 m come nella tabella MISURE in testa alla L2
 @torretta D26-F28 ; rinforzata S ; rinforzata N
@@ -725,6 +727,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @path Ondata 3: bugbear in aggiramento est ; AJ5 AQ11 AQ18 ; #8c2fb8
 @path Grimjaw e le guardie (round 12): dalla porta al centro dello schieramento ; AG2 AG6 AG12 AG18 ; #1a1a1a
 @zone AF26-AJ30 ; Altare di Moradin: piattaforma circolare 6 m, +3 m, pietra nera con rune d'oro
+@cartellino AH28 ; altare di Moradin | +3 m
 @zone U12-W14 ; Pilastro della volta (4,5 m di lato)
 @zone AQ12-AS14 ; Pilastro della volta
 @zone U42-W44 ; Pilastro della volta
@@ -913,6 +916,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @luogo Hammerfist, pendio sud
 @quota 570 m ; s.l.m., la linea hobgoblin alla riga 39
 @dislivello +50 m ; sulla piana, che comincia 300 m a sud delle mura, fuori mappa
+@cartellino F3 ; fossato e cancello | +80 m (600 m s.l.m.)
+@cartellino F39 ; linea hobgoblin | +50 m (570 m s.l.m.)
 ```
 
 ### 🦅 VISTA ALTITUDINI (battaglia aerea simultanea, 0-60 m):

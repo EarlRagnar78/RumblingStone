@@ -2582,5 +2582,9 @@
   ],
   "notes": [
     "Bozza generata da import_ultraclear da «MAPPA 4-A: Danni a fine Giorno 1» (fonte: griglia emoji (figura))."
-  ]
+  ],
+  "luogo": "Hammerfist, porta principale",
+  "quota": "600 m ; s.l.m., la soglia del cancello principale",
+  "dislivello": "+80 m ; sulla piana, in fondo alla strada a tornanti",
+  "cartellini": ["AN28 ; cortile interno | +100 m (620 m s.l.m.)", "AN56 ; cortile esterno e cancello | +80 m (600 m s.l.m.)"]
 }

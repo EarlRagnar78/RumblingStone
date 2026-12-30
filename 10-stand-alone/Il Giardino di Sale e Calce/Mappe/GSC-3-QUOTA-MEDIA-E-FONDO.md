@@ -44,6 +44,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @curva +6 m ; H3
 @curva 0 m ; H6
 @curva -6 m ; R17
+@cartellino AH14 ; Torre delle Volte, terrazzo | +12 m
 @collega AB14 ; GSC-4-TORRE-DELLE-VOLTE.md A07
 @collega B05 ; GSC-2-QUOTA-ALTA.md B05
 @collega AM23 ; GSC-2-QUOTA-ALTA.md AM23

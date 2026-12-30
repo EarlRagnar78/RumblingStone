@@ -357,6 +357,21 @@ o strategica non dichiara quota e dislivello, dà errore se il valore non è un
 numero, e confronta le quote delle mappe con lo stesso `@luogo`. Le mappe al
 chiuso e in caverna non sono obbligate; dichiararle aiuta lo stesso.
 
+Il disegno mostra la quota in un cartiglio. Una mappa senza `@curva` e senza
+`@cartellino` lo ha in un angolo, da `@quota` e `@dislivello`; un dislivello di
+zero non si scrive. Quando un punto della mappa sta a un'altra altezza,
+`@cartellino` mette un cartiglio su quel punto, uno per riga, e quello d'angolo
+non si disegna: ogni livello che serve al tavolo vuole il suo.
+
+```text
+@cartellino P13 ; altare di Moradin | +3 m
+```
+
+La casella è quella del punto, il testo dopo `;` è il soggetto e ogni `|` va a
+capo. Il cartiglio si posa sul suolo nudo più vicino, fuori dalle icone, e un
+filo lo lega al punto quando resta lontano. Nel contratto JSON le stesse righe
+stanno nel campo `cartellini`.
+
 ### Che cosa si controlla a vista
 
 - **Le carte di zona e regionali hanno il rilievo.** Isoipse, o fasce di quota

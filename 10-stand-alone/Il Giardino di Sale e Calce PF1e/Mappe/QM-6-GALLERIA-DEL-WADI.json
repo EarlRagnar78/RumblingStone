@@ -11,6 +11,7 @@
   "tipo": "tattica",
   "ambiente": "caverna",
   "luogo": "Qasr al-Milah, sotto la città fra il Santuario di Sale e il wadi fuori dalle mura",
+  "dislivello": "−12 m ; galleria del wadi",
   "regions": [
     {
       "terrain": "💧",

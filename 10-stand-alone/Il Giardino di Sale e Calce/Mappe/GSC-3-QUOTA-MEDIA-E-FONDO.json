@@ -12,6 +12,7 @@
   "tipo": "tattica",
   "ambiente": "interni",
   "luogo": "Rethmar, la Grande Cisterna sotto il Mercato del Ponte",
+  "cartellini": ["AH14 ; Torre delle Volte, terrazzo | +12 m"],
   "regions": [
     {
       "terrain": "🏰",

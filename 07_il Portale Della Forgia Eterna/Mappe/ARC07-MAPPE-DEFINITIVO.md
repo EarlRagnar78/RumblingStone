@@ -904,6 +904,7 @@ BIOLUMINESCENTI (luce piena ovunque, niente *darkness*).
 @luogo Hammerfist, il Cuore della Montagna (sotto la fucina grande, livello −3)
 @quota −150 m ; sotto il cortile di Hammerfist (livello 0) [CANONE — DM 2026-11-04, P16, poteri e luoghi]
 @dislivello +3 m ; l'altare sul pavimento della caverna; le piattaforme laterali +1,5 m
+@cartellino P13 ; altare di Moradin | +3 m
 ```
 
 ### ⏫ EVENTO CLIMAX — L'APPARIZIONE (la sfera dorata)
@@ -1031,6 +1032,7 @@ LEGENDA · I bordi est, ovest e sud sono tagli: la caverna continua (vedi CM-1).
 @north N
 @tipo tattica caverna
 @luogo Hammerfist, il Cuore della Montagna (lato nord, dalla porta all'altare)
+@cartellino O26 ; altare di Moradin | +3 m
 @deroga struttura/senza-anelli ; caverna aperta: si gira attorno all'altare e alle statue, che sono isole nel vuoto, non blocchi di muro
 @deroga m1/copertura ; la caverna è una cattedrale vuota: le sole coperture sono statue, bracieri e lo schieramento dei nani, ed è voluto
 @deroga m2/vuoto ; lo spazio fra lo schieramento e l'altare è la terra di nessuno che gli hobgoblin devono attraversare

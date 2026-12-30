@@ -11,6 +11,7 @@
   "tipo": "tattica",
   "ambiente": "interni",
   "luogo": "Qasr al-Milah, la Grande Cisterna, dentro la Torre delle Volte",
+  "dislivello": "+6 m ; ponte maestro e cornicioni",
   "regions": [
     {
       "terrain": "⬜",

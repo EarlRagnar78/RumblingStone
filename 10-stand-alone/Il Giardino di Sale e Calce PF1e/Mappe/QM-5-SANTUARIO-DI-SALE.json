@@ -11,6 +11,7 @@
   "tipo": "tattica",
   "ambiente": "caverna",
   "luogo": "Qasr al-Milah, sotto la vasca della Grande Cisterna: la vecchia sorgente salata",
+  "dislivello": "−12 m ; Santuario di Sale",
   "regions": [
     {
       "terrain": "🟤",

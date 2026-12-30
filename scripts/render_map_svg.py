@@ -3955,6 +3955,106 @@ def _posa_cartellini(svg: str, grid: dict, stampa: bool = False) -> str:
     return svg.replace("</svg>", cartellini + "\n</svg>")
 
 
+def _righe_quota(grid: dict) -> list:
+    """Le righe del cartiglio fisso, da «@quota» e «@dislivello»: numero e riferimento breve.
+    Un dislivello di zero non si scrive; nella vista dei giocatori restano solo i numeri."""
+    note = [str(n).strip() for n in grid.get("annotations", []) or []]
+    giocatori = any(re.match(r"@vista\s+giocatori\b", n, re.I) for n in note)
+    righe = {}
+    for n in note:
+        m = re.match(r"@(quota|dislivello)\s+([+\-−]?\d+(?:,\d+)?\s*m)\b\s*(?:;\s*(.*))?$", n, re.I)
+        if not m:
+            continue
+        tipo, valore, rif = m[1].lower(), m[2], (m[3] or "")
+        if tipo == "dislivello" and re.match(r"[+\-−]?0(?:,0+)?\s*m", valore):
+            continue
+        if tipo == "dislivello" and valore[0].isdigit():
+            valore = "+" + valore
+        pezzi = [p.strip() for p in re.split(r"[,:;\[(]", rif) if p.strip()]
+        if tipo == "quota":      # il soggetto: «s.l.m., il cortile interno» → «cortile interno, 620 m s.l.m.»
+            soggetto = next((p for p in pezzi if p != "s.l.m."), "")
+            soggetto = re.sub(r"^(?:il|lo|la|i|gli|le)\s+|^l['’]", "", soggetto)
+            coda = " s.l.m." if "s.l.m." in pezzi else ""
+            righe[tipo] = f"{valore}{coda}" if giocatori or not 0 < len(soggetto) <= 34 else f"{soggetto}, {valore}{coda}"
+        else:
+            breve = pezzi[0] if pezzi else ""
+            righe[tipo] = valore if giocatori or len(breve) > 34 else f"{valore} {breve}".strip()
+    return [righe[t] for t in ("quota", "dislivello") if t in righe]
+
+
+def _cartellini_punto(grid: dict) -> list:
+    """«@cartellino AA5 ; cortile interno | +100 m»: un cartellino per livello, sul punto detto."""
+    out = []
+    for n in grid.get("annotations", []) or []:
+        m = re.match(r"@cartellino\s+([A-Z]+\d+)\s*;\s*(.+)$", str(n).strip())
+        if m and (cella := coord_to_cell(m[1])):
+            out.append((cella, [r.strip() for r in m[2].split("|") if r.strip()]))
+    return out
+
+
+def _posa_cartiglio_quota(svg: str, grid: dict, stampa: bool = False) -> str:
+    """Senza «@curva», una mappa che dichiara quota o dislivello li mostra in un cartiglio fisso,
+    nel posto libero più vicino a un angolo: solo suolo nudo, mai su segni o scritte."""
+    punti = _cartellini_punto(grid)
+    righe = _righe_quota(grid)
+    origine = re.search(r'<clipPath id="(?:clipgrid|pt-telaio)"><rect x="([\d.]+)" y="([\d.]+)"', svg)
+    if not origine or not (punti or righe and not parse_annotations(grid.get("annotations", []) or [])["curve"]):
+        return svg
+    rows = grid["rows"]
+    row_nums = sorted(rows)
+    n_cols = len(rows[row_nums[0]])
+    ox, oy = float(origine[1]), float(origine[2])
+    foglio = re.search(r'<svg [^>]*width="([\d.]+)"', svg)
+    largo = float(foglio[1]) if foglio else 0.0
+    corpo = max(15.0, largo * 0.015)     # si legge a colpo d'occhio anche sul foglio di una mappa grande
+    if stampa and largo:
+        corpo = max(corpo, CORPO_STAMPA_PT * largo / LARGHEZZA_STAMPA_PT)
+    ingombri = _ingombri(svg, CELL * n_cols / 2)
+
+    def posa(righe, meta):
+        """Il cartellino nel posto libero più vicino a «meta» (o a un angolo)."""
+        w = max(_largo(t, corpo) for t in righe) + corpo
+        h = corpo * 1.25 * len(righe) + corpo * 0.45
+        destra, fondo = ox + n_cols * CELL - w - 4, oy + len(row_nums) * CELL - h - 4
+
+        def coperte(x0, y0):
+            """(caselle non vuote sotto il cartiglio, riquadri toccati)."""
+            libero = _SUOLO_LIBERO | ({"🟫", "⬜", "🟤"} if meta else set())   # sul punto detto vale ogni suolo nudo, anche di grotta
+            piene = sum(rows[row_nums[r]][c] not in libero
+                        for r in range(int((y0 - oy) // CELL), min(len(row_nums), int((y0 + h - 0.01 - oy) // CELL) + 1))
+                        for c in range(int((x0 - ox) // CELL), min(n_cols, int((x0 + w - 0.01 - ox) // CELL) + 1)))
+            tocchi = sum(x0 < b[2] and b[0] < x0 + w and y0 < b[3] and b[1] < y0 + h for b in ingombri)
+            return piene, tocchi
+
+        passo = CELL / 2
+        posti = [(ox + 4 + i * passo, oy + 4 + j * passo)
+                 for i in range(max(1, int((destra - ox - 4) / passo) + 1))
+                 for j in range(max(1, int((fondo - oy - 4) / passo) + 1))]
+        if meta:
+            mete = ((meta[0] - w / 2, meta[1] - h / 2),)
+        else:
+            mete = ((destra, oy + 4), (ox + 4, oy + 4), (destra, fondo), (ox + 4, fondo))
+        x0, y0 = min(posti, key=lambda p: (*coperte(*p)[::-1], min(math.dist(p, a) for a in mete), p))
+        ingombri.append((x0, y0, x0 + w, y0 + h))
+        filo = ""
+        if meta:       # il filo dice a che punto si riferisce, se il cartellino è finito lontano
+            bx, by = min(max(meta[0], x0), x0 + w), min(max(meta[1], y0), y0 + h)
+            if math.dist((bx, by), meta) > CELL * 2:
+                filo = (f'<path d="M{_n(bx)} {_n(by)}L{_n(meta[0])} {_n(meta[1])}" stroke="#241c10" stroke-width="2.5"/>'
+                        f'<circle cx="{_n(meta[0])}" cy="{_n(meta[1])}" r="{_n(CELL / 4)}" fill="#241c10"/>')
+        testo = "".join(f'<text x="{_n(x0 + w / 2)}" y="{_n(y0 + corpo * (1.15 + 1.25 * i))}" font-size="{_n(corpo)}" '
+                        f'font-weight="bold" text-anchor="middle" fill="#241c10">{_esc(t)}</text>' for i, t in enumerate(righe))
+        return (f'<g class="cartiglio-quota">{filo}<rect x="{_n(x0)}" y="{_n(y0)}" width="{_n(w)}" height="{_n(h)}" rx="6" '
+                f'fill="#f3ead2" stroke="#241c10" stroke-width="2"/>{testo}</g>')
+
+    if punti:
+        g = "\n".join(posa(r, (ox + (c + 0.5) * CELL, oy + (riga - row_nums[0] + 0.5) * CELL))
+                      for (c, riga), r in punti)
+    else:
+        g = posa(righe, None)
+    return svg.replace("</svg>", g + "\n</svg>")
+
+
 def _curve_sul_classico(svg: str, grid: dict) -> str:
     """Il disegno classico è congelato: le curve entrano nella sua uscita, sotto le pedine (dopo la
     griglia grossa). Senza «@curva» l'uscita non cambia."""
@@ -6630,7 +6730,11 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
                stampa: bool = False, registro: "dict | None" = None, colloca: bool = True) -> str:
     """Il disegno di una mappa, coi cartellini delle quote posati per ultimi."""
     svg = _disegna_svg(grid, source_name, tema, parte, stampa, registro, colloca)
-    return _posa_cartellini(svg, grid, stampa) if stile_nuovo(grid) and parte == "mappa" and isinstance(svg, str) else svg
+    if parte != "mappa" or not isinstance(svg, str):
+        return svg
+    if stile_nuovo(grid):
+        svg = _posa_cartellini(svg, grid, stampa)
+    return _posa_cartiglio_quota(svg, grid, stampa)
 
 
 def _disegna_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str = "mappa",

@@ -92,6 +92,11 @@
       "minLength": 3,
       "description": "Quanto quel punto sta sopra (+) o sotto (-) il terreno intorno che conta per la scena (es. «+4 m ; sul canale»). Il compilatore scrive `@dislivello` (ADR-0098)."
     },
+    "cartellini": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[A-Z]+[0-9]+ *; *.+" },
+      "description": "Un cartellino di quota per livello, sul punto detto: «AA5 ; cortile interno | +100 m» (la barra va a capo). Il compilatore scrive `@cartellino`."
+    },
     "curve": {
       "type": "array",
       "items": {"type": "string", "minLength": 3},

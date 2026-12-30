@@ -1412,4 +1412,6 @@
 <use href="#pr_swords" x="886.0" y="2615" width="18" height="18"/>
 <text x="913.0" y="2628" font-size="11" fill="#3b2e1e">⚔ — Zona di scontro</text>
 <!-- fonte: Hammerfist-L3-REVISED-Ultra-Clear.md · SVG generato da scripts/render_map_svg.py (stile pergamena) · non modificare a mano -->
+<g class="cartiglio-quota"><rect x="50" y="112" width="309.76" height="78.41" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="204.88" y="142.57" font-size="26.58" font-weight="bold" text-anchor="middle" fill="#241c10">fossato e cancello</text><text x="204.88" y="175.79" font-size="26.58" font-weight="bold" text-anchor="middle" fill="#241c10">+80 m (600 m s.l.m.)</text></g>
+<g class="cartiglio-quota"><rect x="64" y="1120" width="281.85" height="78.41" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="204.93" y="1150.57" font-size="26.58" font-weight="bold" text-anchor="middle" fill="#241c10">linea hobgoblin</text><text x="204.93" y="1183.79" font-size="26.58" font-weight="bold" text-anchor="middle" fill="#241c10">+50 m (570 m s.l.m.)</text></g>
 </svg>

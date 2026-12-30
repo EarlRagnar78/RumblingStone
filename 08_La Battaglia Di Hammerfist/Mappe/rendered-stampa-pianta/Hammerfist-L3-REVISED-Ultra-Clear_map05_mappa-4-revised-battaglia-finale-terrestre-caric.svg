@@ -12997,4 +12997,6 @@
 <text x="615" y="2113.7" font-size="26.7" text-anchor="middle" fill="#2e2316" font-weight="normal" font-style="normal">60</text>
 <text x="755" y="2113.7" font-size="26.7" text-anchor="middle" fill="#2e2316" font-weight="normal" font-style="normal">75</text>
 <text x="769" y="2087" font-size="26.7" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="italic">metri</text>
+<g class="cartiglio-quota"><rect x="59" y="175" width="312.91" height="79.21" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="215.45" y="205.88" font-size="26.85" font-weight="bold" text-anchor="middle" fill="#241c10">fossato e cancello</text><text x="215.45" y="239.44" font-size="26.85" font-weight="bold" text-anchor="middle" fill="#241c10">+80 m (600 m s.l.m.)</text></g>
+<g class="cartiglio-quota"><rect x="73" y="1183" width="284.72" height="79.21" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="215.36" y="1213.88" font-size="26.85" font-weight="bold" text-anchor="middle" fill="#241c10">linea hobgoblin</text><text x="215.36" y="1247.44" font-size="26.85" font-weight="bold" text-anchor="middle" fill="#241c10">+50 m (570 m s.l.m.)</text></g>
 </svg>

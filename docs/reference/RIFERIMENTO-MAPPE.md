@@ -567,6 +567,7 @@ righello (`M6`, `A9-C21`); i campi si separano con «;». `@sale` è in §5.7.
 | `@continua <area> ; N\|S ; testo` | il disegno prosegue oltre il bordo |
 | `@fascia <righe> ; <quota> ; <nome>` | quota del terreno, al margine |
 | `@livello <casella> ; <quota>` | indicatore di livello di un piano |
+| `@cartellino <casella> ; <soggetto> \| <quota>` | cartiglio di quota su quel punto, anche senza lo stile; ogni barra va a capo |
 | `@sezione <righe> ; <quota> ; <nome> ; <tipo>` | un pezzo del profilo nord-sud (`suolo`, `opera`, `oltre`, `acqua`, `lontano`, `rampa`) |
 | `@soffio <bocca> ; <area> ; …` | cono inclinato: bocca e caselle prese |
 | `@acido <cella>-<cella> ; testo` | strisciata di un soffio a terra |

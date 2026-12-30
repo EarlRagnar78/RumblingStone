@@ -26,6 +26,7 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
   ricalcolati.
 
 ### Aggiunto
+- Mappe: la quota si legge in un cartiglio sul disegno. Con la direttiva `@cartellino` (campo `cartellini` nel JSON) ogni livello ha il suo, sul punto a cui si riferisce. Nella 1A-3 di Hammerfist il drago passa sul fianco ovest
 - ARC-08: le schede dei sei eroi si stampano a riquadri e tabelle, compresi attacchi, Classe Armatura, talenti, tratti, equipaggiamento e Punto eroe, con la velocità anche in quadretti. Nei master da stampare c'è la direttiva `<!-- tabella: numeri -->` per i riquadri dei numeri.
 - ARC-08: Dara Occhiolesto ha il Nemico Prescelto del ranger di 8° livello: +4 contro gli orchi (era +6), +2 contro i giganti (era +4), niente contro i draghi (era +2). Chi gioca Dara ristampa il suo foglio: contro gli orchi l'arco passa da +27 a +25 e i danni da 1d8+12 a 1d8+10. Schede, assedio e percentuali dei duelli sono ricalcolati.
 - Cortile di Hammerfist nel 372 (M7-B): la mappa vera al posto dello schizzo degli argani, in copia del DM e copia dei giocatori. La porta segreta è in B10, nel muro ovest, e si scende dal fianco ovest (anche in M7-A e M7-R).

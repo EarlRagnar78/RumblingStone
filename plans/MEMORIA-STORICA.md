@@ -8175,3 +8175,22 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Sì di Jfs (30/12):** duello a piedi ai round 8-12, ariete con la sua scheda e bersaglio scelto da ogni giocatore.
 - **Questioni aperte:** il morale di partenza si legge sopra il +2 di `ARC08-02` §6 (INFERRED); il −6 della MAPPA 4 è fuori dalla scala ±5 e non entra nella stima; la soglia della Chiamata alle Armi automatica: il testo dice morale +3 o meno, la domanda posta a Jfs diceva «almeno +3».
 - **Numero:** MS-0653.
+
+### MS-0654 · 2026-12-30 · Cartigli delle quote sulle mappe con più livelli
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-346
+- **Temi:** mappe quote cartigli cartellino dislivello arc07 arc08 cisterne tarsilia drago 1a3
+- **Origine:** il DM chiede di adottare la quota leggibile al volo in tutte le mappe con quote diverse (30/12), e approva il cartiglio per livello alle 14:43 UTC.
+- **Testo:** `@cartellino CELLA ; soggetto | +N m` mette un cartiglio sul punto, con un filo se finisce lontano; si posa sul suolo nudo, pavimento di grotta compreso. Aggiunti ad ARC-07 (piano della Terra, Cuore della Montagna), Hammerfist (ARC-08), cisterne del Giardino (3.5 e PF1e), stalle di Tarsilia. Nella 1A-3 il drago passa da BU21, quasi sopra la strada, a U79, sopra gli orchi di guardia, a circa 240 m dal Torrione come nei fogli a figure e nel DEF-1.
+- **Misura:** 82 SVG allineati; verifica della 1A-3: 0 bloccanti, 47 avvisi.
+- **Questioni aperte:** senza fonte, e quindi senza cartiglio, la volta di PF-3 e i livelli delle fucine M7-D, E, F. Gialli del controllo di canone:
+  - la 1A-3 tiene il drago a 30 m di volo, mentre il box di `ARC08-DEF-1` lo vuole «appena più su della cima della torre»: difetto già su main, sceglie il DM;
+  - nelle cisterne `@dislivello` porta dopo il `;` il nome del livello e non il riferimento;
+  - in GSC-1 il +6 della navata è riferito alla cripta;
+  - i cartellini «cortile interno» (`S6` in L3) cadono dentro la Caserma ovest, e due cartellini di L2 e L3 stanno sul margine;
+  - «570 m» è scritto senza «circa» in L3 e in HF-4.
+- **Rimandi:** `skills/rumblingstone-mapmaking/references/standard-qualita-mappe.md`.
+- **Numero:** MS-0654, provvisorio fino all'unione su main.

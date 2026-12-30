@@ -30,6 +30,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z
 @north N
 @tipo tattica interni
 @luogo Rethmar, sotto la Cattedrale di Lathander (n. 18 della pianta)
+@cartellino C08 ; navata della Cattedrale | +6 m
 @collega C08 ; fuori mappa ; la navata della Cattedrale di Lathander, 6 m più su
 @collega X08 ; GSC-3-QUOTA-MEDIA-E-FONDO.md B14
 @mark 1 ; E8 ; I quattro PG, scesi dalla navata

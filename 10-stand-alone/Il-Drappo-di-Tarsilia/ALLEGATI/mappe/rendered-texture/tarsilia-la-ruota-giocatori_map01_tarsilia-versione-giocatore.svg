@@ -300,4 +300,5 @@
 <use href="#pr_door" x="46" y="1729" width="18" height="18"/>
 <text x="73" y="1742" font-size="11" fill="#3b2e1e">🚪 — Porta / ingresso</text>
 <!-- fonte: tarsilia-la-ruota-giocatori.md · SVG generato da scripts/render_map_svg.py (stile pergamena) · non modificare a mano -->
+<g class="cartiglio-quota"><rect x="1716" y="1274" width="106.6" height="83.37" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="1769.3" y="1306.5" font-size="28.26" font-weight="bold" text-anchor="middle" fill="#241c10">1,5 m</text><text x="1769.3" y="1341.82" font-size="28.26" font-weight="bold" text-anchor="middle" fill="#241c10">+1,5 m</text></g>
 </svg>

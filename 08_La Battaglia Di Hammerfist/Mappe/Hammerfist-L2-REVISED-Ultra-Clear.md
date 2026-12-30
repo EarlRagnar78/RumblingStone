@@ -236,6 +236,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @luogo Hammerfist, porta principale
 @quota 600 m ; s.l.m., la soglia del cancello principale
 @dislivello +80 m ; sulla piana, in fondo alla strada a tornanti
+@cartellino AN28 ; cortile interno | +100 m (620 m s.l.m.)
+@cartellino AN56 ; cortile esterno e cancello | +80 m (600 m s.l.m.)
 @deroga oggetti/porta-enorme ; il cancello, la Porta Interna e la porta dell'atrio hanno la luce di 6 m della tabella MISURE: sono portoni da fortezza, non porte
 @ruolo AW71-AW71 ; ingegnere
 @ruolo AX71-AX71 ; ingegnere
@@ -824,6 +826,8 @@ DIMENSIONI: 60 colonne × 108 righe · 3 m/quadretto
 @luogo Hammerfist, porta principale
 @quota 600 m ; s.l.m., la soglia del cancello
 @dislivello +80 m ; sulla piana, che comincia alla riga 101
+@cartellino F4 ; cancello e mura | +80 m (600 m s.l.m.)
+@cartellino F104 ; piana | 520 m s.l.m.
 @path Giganti su per la strada fino al gomito M35 (100 m dalle mura) ; W72 M73 AW54 M35 ; #8c2fb8
 @zone A101-BH108 ; La piana a 520 m s.l.m.: i bivacchi dell'orda stanno 500 m-1 km a sud delle mura, fuori mappa
 @zone AW16 ; Primo gomito della strada, 50 m dalle mura
@@ -954,6 +958,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @luogo Hammerfist, bastioni sud
 @quota 615 m ; s.l.m., la piattaforma sopra il cancello
 @dislivello +15 m ; sul cortile esterno (+95 m sulla piana)
+@cartellino U20 ; piattaforma sopra il cancello | 615 m s.l.m., +15 m
+@cartellino H7 ; cortile esterno | 600 m s.l.m.
 @taglia T24 ; Enorme
 @mark 1 ; T24 ; Fauci di Palude, Enorme 3 × 3, 15 m sopra il camminamento (Drago Nero Vecchio)
 @mark 2 ; U18 ; Guardie Reali (Elite, PF ~42)

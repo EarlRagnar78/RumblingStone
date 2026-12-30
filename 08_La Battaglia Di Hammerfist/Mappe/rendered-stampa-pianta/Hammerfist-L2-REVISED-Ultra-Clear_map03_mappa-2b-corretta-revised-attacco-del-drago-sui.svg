@@ -2629,4 +2629,6 @@
 <text x="270" y="870.1" font-size="18.1" text-anchor="middle" fill="#2e2316" font-weight="normal" font-style="normal">12</text>
 <text x="326" y="870.1" font-size="18.1" text-anchor="middle" fill="#2e2316" font-weight="normal" font-style="normal">15</text>
 <text x="340" y="852" font-size="18.1" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="italic">metri</text>
+<g class="cartiglio-quota"><path d="M620 448.63L620 643" stroke="#241c10" stroke-width="2.5"/><circle cx="620" cy="643" r="7" fill="#241c10"/><rect x="456" y="395" width="326.51" height="53.63" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="619.26" y="415.91" font-size="18.18" font-weight="bold" text-anchor="middle" fill="#241c10">piattaforma sopra il cancello</text><text x="619.26" y="438.63" font-size="18.18" font-weight="bold" text-anchor="middle" fill="#241c10">615 m s.l.m., +15 m</text></g>
+<g class="cartiglio-quota"><rect x="162" y="255" width="179.76" height="53.63" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="251.88" y="275.91" font-size="18.18" font-weight="bold" text-anchor="middle" fill="#241c10">cortile esterno</text><text x="251.88" y="298.63" font-size="18.18" font-weight="bold" text-anchor="middle" fill="#241c10">600 m s.l.m.</text></g>
 </svg>

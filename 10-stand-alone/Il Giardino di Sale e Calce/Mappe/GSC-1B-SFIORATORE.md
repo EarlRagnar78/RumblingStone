@@ -28,6 +28,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z
 @north N
 @tipo tattica caverna
 @luogo Rethmar, riva sud del Cannath, a valle del Ponte (n. 7 della pianta)
+@dislivello +13 m ; riva del Cannath in magra
 @collega W07 ; GSC-6-GALLERIA-DI-DRENAGGIO.md AM08
 @mark 1 ; D7 ; I quattro PG, arrivati dal fiume
 @mark 2 ; Y8 ; Pattuglia drow di passaggio (2 esploratori, ranger 6), solo con il clock di Sonjak a 5 o più

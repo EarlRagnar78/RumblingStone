@@ -41,6 +41,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @north N
 @tipo tattica interni
 @luogo Rethmar, la Grande Cisterna sotto il Mercato del Ponte, 3 m sotto la volta
+@dislivello +15 m ; passerelle alte
 @deroga percorso/solo-nel-folto ; gli ⚫ stanno nei nidi di ragnatele dei Ragni delle Catene (costo 4 a cella): il folto e' il loro nido ed e' voluto
 @collega U13 ; GSC-1C-PIAZZA-DEL-POZZO.md O12
 @collega B05 ; GSC-3-QUOTA-MEDIA-E-FONDO.md B05

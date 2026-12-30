@@ -11,6 +11,7 @@
   "tipo": "tattica",
   "ambiente": "interni",
   "luogo": "Rethmar, sotto la Cattedrale di Lathander (n. 18 della pianta)",
+  "cartellini": ["C08 ; navata della Cattedrale | +6 m"],
   "regions": [
     {
       "terrain": "⬜",

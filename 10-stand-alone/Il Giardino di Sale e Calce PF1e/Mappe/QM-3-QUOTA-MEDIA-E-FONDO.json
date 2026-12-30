@@ -12,6 +12,7 @@
   "tipo": "tattica",
   "ambiente": "interni",
   "luogo": "Qasr al-Milah, la Grande Cisterna di Tufo sotto la piazza del Pozzo dei Sospiri",
+  "cartellini": ["AH14 ; Torre delle Volte, terrazzo | +12 m"],
   "regions": [
     {
       "terrain": "🏰",

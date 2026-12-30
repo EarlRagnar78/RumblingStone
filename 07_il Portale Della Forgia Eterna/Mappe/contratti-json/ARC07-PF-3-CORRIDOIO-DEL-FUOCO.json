@@ -9,6 +9,7 @@
   ],
   "base_terrain": "🏰",
   "north": "N",
+  "cartellini": ["K3 ; fiume di lava | −3 m"],
   "regions": [
     {
       "terrain": "🟤",

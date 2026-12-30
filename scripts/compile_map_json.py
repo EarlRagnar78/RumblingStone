@@ -623,6 +623,8 @@ def _annotation_lines(spec: dict) -> list[str]:
     # le quote disegnate come cartellino sulla mappa
     for c in spec.get("curve", []) or []:
         lines.append(f"@curva {c.strip()}")
+    for c in spec.get("cartellini", []) or []:
+        lines.append(f"@cartellino {c.strip()}")
     # le soglie non rispettate di proposito, con la ragione
     for d in spec.get("deroghe", []) or []:
         lines.append(f"@deroga {d['codice'].strip()} ; {d['motivo'].strip()}")

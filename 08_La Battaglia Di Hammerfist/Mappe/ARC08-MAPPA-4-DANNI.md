@@ -137,6 +137,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @luogo Hammerfist, porta principale
 @quota 600 m ; s.l.m., la soglia del cancello principale
 @dislivello +80 m ; sulla piana, in fondo alla strada a tornanti
+@cartellino AN28 ; cortile interno | +100 m (620 m s.l.m.)
+@cartellino AN56 ; cortile esterno e cancello | +80 m (600 m s.l.m.)
 @deroga oggetti/porta-enorme ; il cancello, la Porta Interna e la porta dell'atrio hanno la luce di 6 m della tabella MISURE: sono portoni da fortezza, non porte
 @ruolo AW71-AW71 ; ingegnere
 @ruolo AX71-AX71 ; ingegnere
@@ -463,6 +465,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @luogo Hammerfist, porta principale
 @quota 600 m ; s.l.m., la soglia del cancello principale
 @dislivello +80 m ; sulla piana, in fondo alla strada a tornanti
+@cartellino AN28 ; cortile interno | +100 m (620 m s.l.m.)
+@cartellino AN56 ; cortile esterno e cancello | +80 m (600 m s.l.m.)
 @deroga oggetti/porta-enorme ; il cancello, la Porta Interna e la porta dell'atrio hanno la luce di 6 m della tabella MISURE: sono portoni da fortezza, non porte
 @ruolo AW71-AW71 ; ingegnere
 @ruolo AX71-AX71 ; ingegnere
@@ -787,6 +791,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @luogo Hammerfist, porta principale
 @quota 600 m ; s.l.m., la soglia del cancello principale
 @dislivello +80 m ; sulla piana, in fondo alla strada a tornanti
+@cartellino AN28 ; cortile interno | +100 m (620 m s.l.m.)
+@cartellino AN56 ; cortile esterno e cancello | +80 m (600 m s.l.m.)
 @deroga oggetti/porta-enorme ; il cancello, la Porta Interna e la porta dell'atrio hanno la luce di 6 m della tabella MISURE: sono portoni da fortezza, non porte
 @ruolo AW71-AW71 ; ingegnere
 @ruolo AX71-AX71 ; ingegnere

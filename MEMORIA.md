@@ -88,6 +88,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 |---|---|---|---|
 | 2026-12-30 | PIANO-RIPRESA-ORCHESTRATA | R-265: cannocchiale di Dara ×10 con prove a 25, 30 e 35, tagli della Scena 4, s… | 🟡 Bozza: aspettano la mappa confermata, i ripari e la ronda di notte |
 | 2026-12-30 | … | R-346: su bocciatura dell'accampamento, la MAPPA 1A-3 di Hammerfist diventa la… | 🟡 i testi d'arco parlano ancora di campo: li porta il thread dell'arco 08; aperti tornanti e quote della strada |
+| 2026-12-30 | PIANO-RIPRESA-ORCHESTRATA | R-265: la carica di Hammerfist in sella, con gli arieti che tagliano i tornanti… | 🟡 Approvati da Jfs duello a piedi ai round 8-12 e scheda dell'ariete; da riconfermare la soglia della Chiamata alle Armi; lettore a freddo 6/10 (main 6, stesur… |
 | 2026-12-30 | … | R-265 (resta aperto): il torrione di vedetta di ARC-08 (storia, tre vie, salita… | Fase 2 della Scena 4 sul testo approvato dal DM il 26/12; Fase 1 coi tornanti: cengia di roccia sotto i tratti dritti, 187,5 m, pattuglia 63 round; mappe appro… |
 | 2026-12-30 | … | R-385 (resta aperto): Fauci riconosce solo l'ascia di Thorik; Vatore, se il gru… | 🟡 canone del DM del 26/12 applicato ai master e ai booklet di ARC-07; la scena del debito della radice aspetta il DM |
 | 2026-12-30 | … | R-409…R-417 e R-419 (test a tempo instabile): nodi per il lavoro dell'ordine de… | ✅ nove nodi scritti; i loro criteri sono falsi alla nascita |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-384: la deroga del cancello della catena vale per un nodo, un ramo e una PR,… | 🟡 prove verdi (136 nel file del cancello), criteri a e b spuntati, c al merge, nodo aperto |
 | 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-381: se la trascrizione non si legge, il cancello della catena conta le chiam… | 🟡 Il nodo resta aperto fino al Visto; contano anche chiamate negate o mai partite, e il registro è scrivibile da altri thread |
 | 2026-12-26 | PIANO-RIPRESA-ORCHESTRATA | R-225, portata di Tordek: la scelta di Jfs del 13/12 arriva su main, portata SR… | 🟡 Il nodo resta aperto. Il drago a 19,5 m non si colpisce comunque, perché l'attacco viene dopo l'atterraggio: nessuna tattica cambia |
-| 2026-12-26 | … | R-308: ricerca su cosa GitHub o strumenti diffusi coprono di piano, sveglia, in… | 🟡 266 funzioni, una riga ciascuna con la fonte del blocco; 11 blocchi su 30 «nessuna trovata» senza query registrate; nessuna sostituzione proposta, nessuno sc… |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 338 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 652 voci, l'ultima MS-0652 del 2026-12-30 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 653 voci, l'ultima MS-0653 del 2026-12-30 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

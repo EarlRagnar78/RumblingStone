@@ -8160,3 +8160,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Ondate:** card di Jfs del 30/12: di giorno 15, 5, 5 e 25 orchi ai round 10, 20, 27 e 35; di notte 5, 5, 15 e 25. La simulazione dice che quattro pregen battono i primi 15 entro il round 15.
 - **Questioni aperte:** in attesa di Jfs: la mappa del sentiero, i ripari, la squadra di notte, la prima ondata dopo la simulazione; la sosta è approvata (30/12) e applicata.
 - **Numero:** MS-0652.
+
+### MS-0653 · 2026-12-30 · La carica in sella con gli arieti
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-265
+- **Temi:** carica hammerfist arieti cavalcare tornanti linea hobgoblin scheda del fronte ariete da guerra chiamata alle armi re thorek retroguardia gorthak thorik arc-08
+- **Origine:** card di Jfs del 30/12 «arieti» (tagliano i tornanti) e «linea hobgoblin» (resta dov'è).
+- **Testo:** in `ARC08-01-GUIDA-DM.md` il cuneo scende in sella: circa 80 m sul prato contro 140 m di strada, urto al round 6, ali a piedi al round 7. Senza arieti il cuneo urta all'8 (9) e le ali al 10 (11). Re Thorek passa in retroguardia. Entrano la «Scheda del fronte» per il DM e la scheda dell'ariete da guerra con la scelta PG per PG (in sella, a piedi, in volo). Allineati la Guida agli Scontri, la mappa L3, l'Atlante e `ARC08-DEF-2`.
+- **Decisioni:** gli arieti tagliano i tornanti, con Cavalcare CD 10 e urto al round 6; la linea hobgoblin resta dov'è in tutte e due le versioni (card di Jfs del 30/12).
+- **Misura:** lettore a freddo 6 su 10 (main 6, stesura precedente 5). La baseline degli INFERRED aperti passa da 231 a 246. Le percentuali di tenuta del fronte vengono da `plans/esperimenti/carica-arieti-2026-12-30/sim_fronte.py` (20.000 prove, senza ali né PG, contro hobgoblin guerrieri AU +5, DU 17, 11 PFU): col morale +4 o +5 il fronte tiene sempre, a 0 contro sei reparti di guerrieri 48 volte su 100; contro la fanteria (AU +6, DU 18, 10 PFU) il fronte soffre già a +2 (50 su 100 con sei reparti). La prima stesura usava i numeri dell'assedio (AU 13, DU 23): l'ha fermata il custode del canone.
+- **Sì di Jfs (30/12):** duello a piedi ai round 8-12, ariete con la sua scheda e bersaglio scelto da ogni giocatore.
+- **Questioni aperte:** il morale di partenza si legge sopra il +2 di `ARC08-02` §6 (INFERRED); il −6 della MAPPA 4 è fuori dalla scala ±5 e non entra nella stima; la soglia della Chiamata alle Armi automatica: il testo dice morale +3 o meno, la domanda posta a Jfs diceva «almeno +3».
+- **Numero:** MS-0653.

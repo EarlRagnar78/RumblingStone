@@ -505,7 +505,7 @@ Grimjaw il Giorno 2 o il Giorno 3, al round 1, prima del corno del drago
   finale Gorthak non c'è, e il suo scontro con la formazione nanica non si
   gioca<!-- apparato --> (`Bestiario/villain/Gorthak_il_Trifronte.md`: «ultimo boss a terra
   al finale se vivo»; `ARC08-01`: «se sopravvissuto»)<!-- /apparato -->. La linea del tempo
-  della Sessione 4 conta ancora su di lui ai round 6-10, e nessuno lo
+  della Sessione 4 conta ancora su di lui ai round 6-10 (a piedi 8-12), e nessuno lo
   sostituisce: la convergenza continua contro ciò che il Registro mette sulla
   linea dell'urto, e la picchiata dei round 18-20 prende Thorik lì
   `[CANONE — DM 2026-11-26, card «Thorik senza Gorthak al finale»: nessun sostituto: la convergenza continua contro ciò che il Registro mette sulla linea dell'urto, e la picchiata dei round 18-20 prende Thorik lì]`.

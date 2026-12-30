@@ -63,7 +63,7 @@ trova il successivo 20 m più in alto.
 
 | Ripiano | Sulla piana | s.l.m. | Cosa c'è |
 |---|---|---|---|
-| Piana e accampamenti | 0 m | 520 m `[CANONE — DM 2026-11-04, P16, quota sul mare]` | gli accampamenti dell'orda a 500 m-1 km dalle mura, fuori tiro d'arco lungo (~330 m) |
+| Piana e bivacchi | 0 m | 520 m `[CANONE — DM 2026-11-04, P16, quota sul mare]` | i bivacchi dell'orda (fuochi, senza tende) a 500 m-1 km dalle mura, fuori tiro d'arco lungo (~330 m) |
 | Fronte sud e cortile esterno | +80 m | 600 m `[CANONE — DM 2026-11-04, P16, quota sul mare]` | cancello, torri, bastioni G1 e G2, la cinta sud; la soglia del cancello è la quota di riferimento |
 | Cortile interno | +100 m | 620 m `[CANONE — DM 2026-11-04, P16, quota sul mare]` | oltre la Porta Interna, in cima alla scarpa di 20 m |
 | Torri nord e cittadella | +120 m | 640 m `[CANONE — DM 2026-11-04, P16, quota sul mare]` | i bastioni B1 e B2 contro la roccia; dietro il portale dell'atrio una scala interna sale di 20 m alla cittadella (da +100 a +120) |
@@ -75,7 +75,7 @@ pendenza media del 27% (80 m su 300 m): prato e sterpaglia, massi, qualche pino.
 Chi sale fuori strada va a metà velocità.
 
 Le **gittate** misurano la scelta. L'arco lungo composito arriva a ~330 m
-(10 incrementi da 33 m, SRD): per questo gli accampamenti stanno a 500 m-1 km.
+(10 incrementi da 33 m, SRD): per questo i bivacchi stanno a 500 m-1 km.
 Il masso di un gigante delle colline ha incremento 36 m e al massimo 5
 incrementi (180 m, SRD): per colpire le mura i giganti devono salire la
 strada fino al secondo gomito, a circa 100 m dalle mura.
@@ -501,7 +501,7 @@ NORD ←────────────────────────
   ║
   ║     ╲  PENDIO ~27% e STRADA A TORNANTI (MAPPA 1)
   ║      ╲   🔴 i giganti salgono la strada fino a ~100 m dalle mura
-  0m      ╲________ PIANA, 300 m più a sud; accampamenti a 500 m-1 km
+  0m      ╲________ PIANA, 300 m più a sud; bivacchi a 500 m-1 km
 ```
 
 ---
@@ -674,7 +674,7 @@ VISTA DAL CAMPO DI BATTAGLIA (Nemici Guardano Alto) ↑
 **Incontro:** Incontro 2A — L'Assalto alle Mura Esterne (mass battle)
 **Quando si usa:** Sessione 2, Giorno 1 round 1+ (guida: `../ARC08-01-GUIDA-DM.md` § Incontro 2A)
 
-### 🎯 COMPRENSIONE: tutte le forze della Mano Rossa alle posizioni di partenza sul pendio, salite dagli accampamenti della piana (a 500 m-1 km dalle mura, fuori mappa) all'alba, con le rotte delle FASI 1-2 già tracciate; le distanze in metri si misurano dal fossato (righe 03-04). Le misure del fronte sono quelle della tabella MISURE DI RIFERIMENTO in testa al file.
+### 🎯 COMPRENSIONE: tutte le forze della Mano Rossa alle posizioni di partenza sul pendio, salite dai bivacchi della piana (a 500 m-1 km dalle mura, fuori mappa) all'alba, con le rotte delle FASI 1-2 già tracciate; le distanze in metri si misurano dal fossato (righe 03-04). Le misure del fronte sono quelle della tabella MISURE DI RIFERIMENTO in testa al file.
 
 ### VISTA 1: GRIGLIA DI REGIA CON COORDINATE (60×108, 1 quadretto = 3 m)
 
@@ -825,7 +825,7 @@ DIMENSIONI: 60 colonne × 108 righe · 3 m/quadretto
 @quota 600 m ; s.l.m., la soglia del cancello
 @dislivello +80 m ; sulla piana, che comincia alla riga 101
 @path Giganti su per la strada fino al gomito M35 (100 m dalle mura) ; W72 M73 AW54 M35 ; #8c2fb8
-@zone A101-BH108 ; La piana a 520 m s.l.m.: gli accampamenti dell'orda stanno 500 m-1 km a sud delle mura, fuori mappa
+@zone A101-BH108 ; La piana a 520 m s.l.m.: i bivacchi dell'orda stanno 500 m-1 km a sud delle mura, fuori mappa
 @zone AW16 ; Primo gomito della strada, 50 m dalle mura
 @zone M35 ; Secondo gomito, 100 m dalle mura: qui si fermano i giganti, che tirano già da 180 m
 ```
@@ -833,7 +833,7 @@ DIMENSIONI: 60 colonne × 108 righe · 3 m/quadretto
 ### 📍 POSIZIONI CHIAVE (fronte fortezza in alto, righe 01-09):
 - **Mura sud + torri** (righe 01-02, col N-AU = 102 m): Torre Ovest N-P, Bastione G1 Y-AC, Bastione G2 AF-AJ, Torre Est AS-AU; griglia di precisione in MAPPA 2A REVISED
 - **Cancello** AD02-AE02 · **Ponte levatoio** AD03-AE04 · **Fossato** col L-AW, righe 03-04, al piede del muro (6 m, Nuotare CD 15) · **Pendio** da riga 05 a riga 100, ~27%, 80 m di dislivello (fuori strada metà velocità; prato, sterpi 🌿, massi 🪨, pini 🌲) · **Strada a tornanti** 🟫 larga 6 m, al 15%, gomiti AW16 (50 m dalle mura), M35 (100 m), AW54, M73, AD90
-- Ogni fascia nemica: vedi tabella FORZE nel companion (identica alla MAPPA 1A-3 REVISED di L1, vista opposta)
+- Ogni fascia nemica: vedi tabella FORZE nel companion (stessi numeri della MAPPA 1A-3 REVISED di L1: lì l'orda marcia, qui è schierata)
 
 ## MAPPA 3 REVISED: MOVIMENTI E FASI DELL'ASSALTO (overlay sulla stessa griglia)
 
@@ -853,14 +853,14 @@ Le tre rotte tratteggiate sulla griglia sopra SONO la MAPPA 3 della guida. Fasi 
 - **Risultato atteso:** Cancello a 120 PF a fine Giorno 1 (−80 in tutto), 20% breccia Muro Est, 30-40 nani KO, 50+ orchi e 30+ hobgoblin KO
 
 **FASE 3 — PRESSIONE CONTINUA (round 11-15 + notte):**
-- Di notte l'orda si ritira agli accampamenti della piana, a 500 m-1 km dalle mura, fuori tiro d'arco lungo (~330 m); restano sul pendio solo pattuglie e i giganti, che costruiscono la **rampa di macerie** verso la breccia; gli adepti salgono la strada a bombardare a turni
+- Di notte l'orda si ritira ai bivacchi della piana, a 500 m-1 km dalle mura, fuori tiro d'arco lungo (~330 m); restano sul pendio solo pattuglie e i giganti, che costruiscono la **rampa di macerie** verso la breccia; gli adepti salgono la strada a bombardare a turni
 - Nani riparano (+20 pf al cancello per notte); Giorno 2: Grimjaw guida l'assalto alla breccia
 - Il seguito strutturale è nel blocco 🔄 EVOLUZIONE della MAPPA 2A REVISED (stati B/C/D) e nella MAPPA 4 REVISED sotto
 
 ### 🌍 AMBIENTE / ⚔️ TATTICHE / 🔄 EVOLUZIONE (MAPPA 1+3)
 - **Ambiente:** pendio ~27% dalle mura alla piana (righe 05-100; fuori strada metà velocità, Equilibrio CD 12 di corsa), la strada a tornanti larga 6 m è l'unico tratto a velocità piena; fossato 6 m (Nuotare CD 15, 2 round per attraversarlo); sul pendio solo sterpi, massi e qualche pino — poca copertura per gli attaccanti fino alle mura.
 - **Tattiche:** le 3 fasi sopra; priorità di tiro nanica: capi visibili > giganti sulla strada > ondate (baliste +10, 3d8+2, incremento di gittata 36 m `[CANONE — regola, ADR-0118: il +18 non si ricostruiva; +10 è il mastro artigliere, Bestiario/mostri/nano-mastro-artigliere-guerriero8-cr8.md]`; ricarica 1 round con 4 serventi e 2 con 2, regola marcata INFERRED in `ARC08-02`).
-- **Evoluzione:** | A — schieramento (com'è disegnata) | B — round 6+: fanteria a contatto, ariete al cancello | C — notte 1: ritirata agli accampamenti (500 m-1 km) + rampa macerie | D — Giorno 2: assalto alla breccia (stati B/C/D di MAPPA 2A REVISED) |
+- **Evoluzione:** | A — schieramento (com'è disegnata) | B — round 6+: fanteria a contatto, ariete al cancello | C — notte 1: ritirata ai bivacchi (500 m-1 km) + rampa macerie | D — Giorno 2: assalto alla breccia (stati B/C/D di MAPPA 2A REVISED) |
 
 ---
 

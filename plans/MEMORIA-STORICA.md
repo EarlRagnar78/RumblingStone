@@ -8108,3 +8108,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** prima, la frase «vi ha visti e riconosciuti» o «Fauci vi riconosce» stava nei master; dopo, il comando del criterio a di R-385 non trova niente. Riquadro «Ricorda» in lettura a freddo: 3 su 4 dopo due giri, e i ritocchi successivi non sono stati riletti. Il formato «torna in / viene da», provato sugli echi, è stato letto per intero 0 volte su 3 e non è entrato.
 - **Questioni aperte:** la scena del debito della radice (Thorik si è offerto), la promessa di Thorik, la cerimonia senza re e due scelte di ARC-09 sono bozze che aspettano Jfs; l'immunità di Hella e le lettere HOOKS-Thorik restano senza versione scelta; la misura delle frasi ripetute non è girata (manca `sentence-transformers`), e il box delle mura ripete di proposito un'immagine di quello fra le tende.
 - **Numero:** MS-0649.
+
+### MS-0650 · 2026-12-30 · R-346: l'orda di Hammerfist è in marcia, non accampata
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-346
+- **Temi:** hammerfist arc08 mappe 1a3 colonna marcia bivacco fuochi danni m4 contratti
+- **Origine:** il DM il 29/12 boccia l'accampamento: l'orda è in marcia, al massimo si vedono dei fuochi.
+- **Testo:** la MAPPA 1A-3 di `Hammerfist-L1` diventa «La colonna in marcia verso Hammerfist» (94×112, 3 m per casella, una casella una creatura, 900; 76 fuochi di notte; segni per tipo, catapulte e ariete a 6 m, 50 orchi di fianco a circa 240 m, drago in volo); la nuova 1A-3 B è la sosta di notte coi fuochi. Contratti `HF-1A3` e `HF-1A3B`. Nelle note di `Hammerfist-L2` del Giorno 1 i bivacchi prendono il posto degli accampamenti.
+- **Misura:** 900 è la somma di `ARC08-04-MARCIA-MANO-ROSSA.md` §2.
+- **Questioni aperte:** i 66 di comando e riserva non hanno nomi; ipotesi `[INFERRED]` guardia, capitano e veterani. Il 30/12 il DM sceglie: orchi di fianco a 240 m, drago in volo sopra la colonna, marcia lenta, i 66 sono guardia, capitano e veterani. Aperto: strada con tornanti e quote, e un ripiano per i 50 orchi. I testi d'arco restano da cambiare: l'elenco è in `orda-in-marcia-2026-12-30/PASSI-DI-TESTO.md` della cartella condivisa del progetto, e li porta il thread dell'arco 08.
+- **Rimandi:** `08_La Battaglia Di Hammerfist/Mappe/`, ramo `orda-in-marcia-arc08`, nodo R-346.
+- **Numero:** MS-0650, provvisorio fino all'unione su main.

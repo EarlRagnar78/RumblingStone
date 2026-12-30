@@ -92,6 +92,11 @@
       "minLength": 3,
       "description": "Quanto quel punto sta sopra (+) o sotto (-) il terreno intorno che conta per la scena (es. «+4 m ; sul canale»). Il compilatore scrive `@dislivello` (ADR-0098)."
     },
+    "curve": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 3},
+      "description": "Le quote da disegnare sulla mappa, una per voce: «+40 m ; B5». Il compilatore scrive `@curva`."
+    },
     "deroghe": {
       "type": "array",
       "description": "Le soglie del collaudo o dello standard di qualita' che questa mappa non rispetta di proposito, con la ragione: il compilatore scrive `@deroga <codice> ; <motivo>`. Un motivo sotto i 15 caratteri vale come assente.",

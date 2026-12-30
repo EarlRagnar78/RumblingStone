@@ -41,6 +41,9 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @north N
 @tipo tattica interni
 @luogo Qasr al-Milah, la Grande Cisterna di Tufo sotto la piazza del Pozzo dei Sospiri
+@curva +6 m ; H3
+@curva 0 m ; H6
+@curva -6 m ; R17
 @collega AB14 ; QM-4-TORRE-DELLE-VOLTE.md A07
 @collega B05 ; QM-2-QUOTA-ALTA.md B05
 @collega AM23 ; QM-2-QUOTA-ALTA.md AM23

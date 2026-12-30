@@ -91,14 +91,14 @@
       "label": "Foresta densa (Furtività +5, copertura)"
     },
     {
-      "terrain": "🏰",
+      "terrain": "🟦",
       "rect": [
         0,
         0,
         12,
         1
       ],
-      "label": "Muro / roccia solida"
+      "label": "Acqua profonda"
     },
     {
       "terrain": "🟫",

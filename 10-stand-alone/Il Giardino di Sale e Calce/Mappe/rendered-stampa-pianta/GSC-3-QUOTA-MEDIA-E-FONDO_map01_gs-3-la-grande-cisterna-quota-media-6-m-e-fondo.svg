@@ -1390,4 +1390,7 @@
 <text x="270" y="898.1" font-size="18.1" text-anchor="middle" fill="#2e2316" font-weight="normal" font-style="normal">12</text>
 <text x="326" y="898.1" font-size="18.1" text-anchor="middle" fill="#2e2316" font-weight="normal" font-style="normal">15</text>
 <text x="340" y="880" font-size="18.1" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="italic">metri</text>
+<g class="cartellino-quota" data-quota="+6 m"><rect x="227.45" y="153.74" width="57.09" height="26.52" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="256" y="173.03" font-size="18.08" font-weight="bold" text-anchor="middle" fill="#241c10">+6 m</text></g>
+<g class="cartellino-quota" data-quota="0 m"><rect x="231.59" y="237.74" width="48.81" height="26.52" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="256" y="257.03" font-size="18.08" font-weight="bold" text-anchor="middle" fill="#241c10">0 m</text></g>
+<g class="cartellino-quota" data-quota="-6 m"><rect x="508.37" y="545.74" width="55.27" height="26.52" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="536" y="565.03" font-size="18.08" font-weight="bold" text-anchor="middle" fill="#241c10">-6 m</text></g>
 </svg>

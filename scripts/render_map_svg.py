@@ -1056,7 +1056,7 @@ LATO_TAGLIA = {"grande": 2, "enorme": 3, "mastodontica": 4, "colossale": 6}
 
 def parse_annotations(raw_lines: list[str]) -> dict:
     ann = {"north": 0, "paths": [], "marks": [], "zones": [], "taglie": {}, "sale": [], "ambiente": _ambiente(raw_lines), "volo": {}, "tratti": [], "acidi": [], "fasce": [], "ruoli": [], "forze": [], "senza_conto": [], "composizioni": [],
-           "livelli": [], "sezione": [], "punta": [], "impronte": [], "partenze": [],
+           "livelli": [], "curve": [], "sezione": [], "punta": [], "impronte": [], "partenze": [],
            "fosse": [], "tronchi": [], "legati": [], "fuori_scala": False, "fazioni": False, "nomi_interi": False,
            "scritte": [],
            "salti": [], "archi": [], "continua": [],
@@ -1236,6 +1236,13 @@ def parse_annotations(raw_lines: list[str]) -> dict:
             c = coord_to_cell(parts[0])
             if c and re.fullmatch(r"[+-]?\d+(?:,\d+)? m", parts[1]):
                 ann["livelli"].append({"coord": c, "quota": parts[1]})
+        elif kind == "curva" and len(parts) >= 2:
+            # «@curva +70 m ; A7 F8 X7 ; S»: la curva di livello per quelle caselle, i trattini verso
+            # valle; con una casella sola resta il cartellino (il ripiano, senza linea)
+            punti = [coord_to_cell(t) for t in parts[1].split()]
+            valle = _PUNTI.get(parts[2].strip().lower(), parts[2].strip().upper()) if len(parts) > 2 else "S"
+            if punti and all(punti) and valle in ("N", "S", "E", "O") and re.fullmatch(r"[+-]?\d+(?:,\d+)? m", parts[0]):
+                ann["curve"].append({"quota": parts[0], "punti": punti, "valle": valle})
         elif kind == "sezione" and len(parts) >= 4:
             # «@sezione 43-69 ; +80 m ; cortile esterno ; suolo [; altezza]»: un pezzo del profilo
             # nord-sud. Tipi: suolo, opera, oltre (dietro il taglio), acqua, lontano
@@ -2135,6 +2142,20 @@ def _bersagli(rows: dict, row_nums: list, ann: dict) -> dict:
     return esito
 
 
+def _macchine_grandi(rows: dict, row_nums: list, ann: dict) -> dict:
+    """{casella: nome} delle macchine disegnate su quattro caselle, dall'angolo in alto a
+    sinistra: una catapulta o un ariete che il master segna su un quadrato 2×2 è uno solo."""
+    bersagli = _bersagli(rows, row_nums, ann)
+    grandi, prese = {}, set()
+    for c, r in sorted(bersagli, key=lambda p: (p[1], p[0])):
+        nome = bersagli[(c, r)]
+        quadro = {(c, r), (c + 1, r), (c, r + 1), (c + 1, r + 1)}
+        if nome in ("catapulta", "ariete") and not quadro & prese and all(bersagli.get(p) == nome for p in quadro):
+            grandi[(c, r)] = nome
+            prese |= quadro
+    return grandi
+
+
 def _baliste(rows: dict, row_nums: list, ann: dict) -> set:
     return {p for p, nome in _bersagli(rows, row_nums, ann).items() if nome == "balista"}
 
@@ -2306,13 +2327,17 @@ _DISEGNI_BERSAGLIO = {"catapulta": _disegno_catapulta, "curva": _disegno_curva, 
 # lato in metri (testo di regole SRD: balista 5 ft, catapulta leggera 10 ft, pesante 15 ft) e
 # larghezza del disegno in px; ARC-08 non dice se le catapulte sono leggere o pesanti
 _INGOMBRO_MACCHINA = {"balista": (1.5, 42), "catapulta": (3.0, 40)}
+_INGOMBRO_QUADRO = {"catapulta": 40, "ariete": 30}     # larghezza del disegno che riempie il quadrato
 
 
 def _disegno_bersaglio(nome: str, rows: dict, row_nums: list, cella_: tuple, cx: float, cy: float,
-                       scala=None) -> str:
-    if nome not in _INGOMBRO_MACCHINA:
+                       scala=None, lato: int = 1) -> str:
+    if lato > 1:                     # la macchina sta su un quadrato di caselle
+        metri, largo = lato * (scala or 1.5), _INGOMBRO_QUADRO[nome]
+    elif nome not in _INGOMBRO_MACCHINA:
         return _DISEGNI_BERSAGLIO[nome](cx, cy)
-    metri, largo = _INGOMBRO_MACCHINA[nome]
+    else:
+        metri, largo = _INGOMBRO_MACCHINA[nome]
     px = metri / (scala or 1.5) * CELL
     x, y = cx - CELL / 2, cy - CELL / 2            # l'ingombro parte dall'angolo della casella
     mx, my = x + px / 2, y + px / 2
@@ -3806,6 +3831,141 @@ def _livello(quota: str, cx: float, cy: float) -> str:
             f'<circle cx="{_n(cerchio)}" cy="{_n(cy)}" r="{_n(r)}" fill="#fdf6e0" stroke="#1a140a" '
             f'stroke-width="1.6"/><path d="{quarti}" fill="#1a140a"/>'
             f'{_targa_quota(quota, tx + largo / 2, cy, largo, 18, 13.0, 1.2)}</g>')
+
+
+_SUOLO_LIBERO = legenda.cartellini()   # dove un cartellino di quota può stare (legend.yaml)
+
+
+def _punti_curva(curva: dict, ox: float, oy: float, riga0: int) -> list:
+    """La spezzata per le caselle dette, a passi di mezza casella, con un'ondulazione leggera."""
+    base = [(ox + (c + 0.5) * CELL, oy + (r - riga0 + 0.5) * CELL) for c, r in curva["punti"]]
+    if len(base) < 2:
+        return base
+    for capo, vicino in ((0, 1), (-1, -2)):     # i capi arrivano al bordo della casella
+        (x, y), (vx, vy) = base[capo], base[vicino]
+        lungo = math.hypot(x - vx, y - vy) or 1.0
+        base[capo] = (x + (x - vx) / lungo * CELL / 2, y + (y - vy) / lungo * CELL / 2)
+    seme = sum(map(ord, curva["quota"]))
+    punti, passo = [], 0
+    for (ax, ay), (bx, by) in zip(base, base[1:]):
+        lungo = math.hypot(bx - ax, by - ay) or 1.0
+        nx, ny = -(by - ay) / lungo, (bx - ax) / lungo
+        n = max(1, int(lungo / (CELL / 2)))
+        for k in range(n):
+            onda = CELL * (0.4 * math.sin(passo * 0.42 + seme) + 0.18 * math.sin(passo * 1.1 + seme / 3))
+            punti.append((ax + (bx - ax) * k / n + nx * onda, ay + (by - ay) * k / n + ny * onda))
+            passo += 1
+    return punti + [base[-1]]
+
+
+def _curve_di_livello(curve: list, ox: float, oy: float, riga0: int) -> str:
+    verso = {"N": (0, -1), "S": (0, 1), "E": (1, 0), "O": (-1, 0)}
+    g = []
+    for k in curve:
+        punti = _punti_curva(k, ox, oy, riga0)
+        if len(punti) < 2:
+            continue
+        dx, dy = verso[k["valle"]]
+        tratti = "".join(f"M{_n(x)} {_n(y)}l{_n(dx * 6 + dy * 1.5)} {_n(dy * 6 + dx * 1.5)}" for x, y in punti[1:-1])
+        g.append(f'<g class="curva-livello" data-quota="{k["quota"]}" clip-path="url(#clipgrid)" '
+                 f'fill="none" stroke="#5b3f1c">'
+                 f'<path d="M{" L".join(f"{_n(x)} {_n(y)}" for x, y in punti)}" stroke-width="2.4" opacity="0.85"/>'
+                 f'<path d="{tratti}" stroke-width="1.4" opacity="0.7"/></g>')
+    return "".join(g)
+
+
+def _cartellini_curve(curve: list, rows: dict, row_nums: list, ox: float, oy: float, ingombri: list, corpo: float = 15.0) -> list:
+    """Un cartellino per capo di ogni curva, sul prato nudo: non copre segni né caselle con qualcosa
+    dentro. Se sulla curva non c'è posto, sta appena fuori dalla griglia."""
+    n_cols, fatti, out = len(rows[row_nums[0]]), [], []
+
+    def libero(x0, y0, x1, y1):
+        if x0 < ox or y0 < oy or x1 > ox + n_cols * CELL or y1 > oy + len(row_nums) * CELL:
+            return False
+        if any(x0 < b[2] + 4 and b[0] < x1 + 4 and y0 < b[3] + 4 and b[1] < y1 + 4 for b in [*fatti, *ingombri]):
+            return False
+        return all(rows[row_nums[r]][c] in _SUOLO_LIBERO
+                   for r in range(int((y0 - oy) // CELL), int((y1 - 0.01 - oy) // CELL) + 1)
+                   for c in range(int((x0 - ox) // CELL), int((x1 - 0.01 - ox) // CELL) + 1))
+
+    for k in curve:
+        punti = _punti_curva(k, ox, oy, row_nums[0])
+        largo, alto = _largo(k["quota"], corpo) + 14 * corpo / 15, 22 * corpo / 15
+        messi = []
+        for giro in (punti[::-1], punti):
+            for x, y in ((x_, y_ + dy_) for x_, y_ in giro for dy_ in (0, -CELL / 3, CELL / 3)):
+                x0 = min(max(x - largo / 2, ox + 2), ox + n_cols * CELL - largo - 2)     # dentro la griglia
+                b = (x0, y - alto / 2, x0 + largo, y + alto / 2)
+                if libero(*b) and all(abs(x - m) > CELL * 4 for m in messi):
+                    messi.append(x)
+                    fatti.append(b)
+                    break
+        if not fatti or not messi:
+            x, y = punti[-1]
+            b = (ox + n_cols * CELL + 4, y - alto / 2, ox + n_cols * CELL + 4 + largo, y + alto / 2)
+            messi.append(x)
+            fatti.append(b)
+        for x0, y0, x1, y1 in fatti[-len(messi):]:
+            out.append(f'<g class="cartellino-quota" data-quota="{k["quota"]}"><rect x="{_n(x0)}" y="{_n(y0)}" '
+                       f'width="{_n(x1 - x0)}" height="{_n(y1 - y0)}" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/>'
+                       f'<text x="{_n((x0 + x1) / 2)}" y="{_n(y0 + 16 * corpo / 15)}" font-size="{_n(corpo)}" font-weight="bold" '
+                       f'text-anchor="middle" fill="#241c10">{_esc(k["quota"])}</text></g>')
+    return out
+
+
+_GRIGLIA_GROSSA = re.compile(r'<path d="[^"]*" stroke="#2e2313" stroke-width="1.4" opacity="0.48" fill="none"/>')
+
+
+def _ingombri(svg: str, lato_max: float) -> list:
+    """Quello che è già disegnato e che un cartellino non deve coprire: riquadri, targhe, numeri."""
+    svg = re.sub(r"<defs>.*?</defs>", "", svg, flags=re.S)
+    box = [tuple(map(float, m.split())) for m in re.findall(r'data-box="([-\d. ]+)"', svg)]
+    for x, y, w, h in re.findall(r'<rect x="(-?[\d.]+)" y="(-?[\d.]+)" width="([\d.]+)" height="([\d.]+)"', svg):
+        if float(w) < lato_max and float(h) < lato_max:
+            box.append((float(x), float(y), float(x) + float(w), float(y) + float(h)))
+    for x, y, r in re.findall(r'<circle cx="(-?[\d.]+)" cy="(-?[\d.]+)" r="([\d.]+)"', svg):
+        box.append((float(x) - float(r), float(y) - float(r), float(x) + float(r), float(y) + float(r)))
+    for attr, testo_ in re.findall(r"<text ([^>]*)>([^<]+)</text>", svg):
+        a = dict(re.findall(r'([\w-]+)="([^"]*)"', attr))
+        if "x" not in a or "y" not in a:
+            continue
+        x, y, c = float(a["x"]), float(a["y"]), float(a.get("font-size", 11))
+        w = len(testo_) * c * 0.55
+        x -= {"middle": w / 2, "end": w}.get(a.get("text-anchor"), 0)
+        box.append((x, y - c, x + w, y + c * 0.3))
+    return box
+
+
+def _posa_cartellini(svg: str, grid: dict, stampa: bool = False) -> str:
+    """I cartellini delle quote, in fondo al disegno: così non spostano niente di ciò che c'era."""
+    curve = parse_annotations(grid.get("annotations", []) or [])["curve"]
+    origine = re.search(r'<clipPath id="clipgrid"><rect x="([\d.]+)" y="([\d.]+)"', svg)
+    pianta = re.search(r'<clipPath id="pt-telaio"><rect x="([\d.]+)" y="([\d.]+)"', svg)
+    origine = origine or pianta          # le piante non hanno la griglia: l'angolo è quello del telaio
+    if not (curve and origine):
+        return svg
+    rows = grid["rows"]
+    row_nums = sorted(rows)
+    ox, oy = float(origine.group(1)), float(origine.group(2))
+    ingombri = _ingombri(svg, CELL * len(rows[row_nums[0]]) / 2)
+    corpo = 15.0
+    if stampa and (largo := re.search(r'<svg [^>]*width="([\d.]+)"', svg)):     # leggibile sul foglio
+        corpo = max(corpo, CORPO_STAMPA_PT * float(largo[1]) / LARGHEZZA_STAMPA_PT)
+    cartellini = "\n".join(_cartellini_curve(curve, rows, row_nums, ox, oy, ingombri, corpo))
+    return svg.replace("</svg>", cartellini + "\n</svg>")
+
+
+def _curve_sul_classico(svg: str, grid: dict) -> str:
+    """Il disegno classico è congelato: le curve entrano nella sua uscita, sotto le pedine (dopo la
+    griglia grossa). Senza «@curva» l'uscita non cambia."""
+    curve = parse_annotations(grid.get("annotations", []) or [])["curve"]
+    griglia = _GRIGLIA_GROSSA.search(svg)
+    origine = re.search(r'<clipPath id="clipgrid"><rect x="([\d.]+)" y="([\d.]+)"', svg)
+    if not (curve and griglia and origine):
+        return svg
+    ox, oy = float(origine.group(1)), float(origine.group(2))
+    svg = svg[:griglia.end()] + "\n" + _curve_di_livello(curve, ox, oy, sorted(grid["rows"])[0]) + svg[griglia.end():]
+    return _posa_cartellini(svg, grid)
 
 
 _PX_METRO = 9.0      # scala del profilo, uguale in orizzontale e in verticale
@@ -6468,11 +6628,21 @@ def stile_nuovo(grid: dict) -> bool:
 
 def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str = "mappa",
                stampa: bool = False, registro: "dict | None" = None, colloca: bool = True) -> str:
+    """Il disegno di una mappa, coi cartellini delle quote posati per ultimi."""
+    svg = _disegna_svg(grid, source_name, tema, parte, stampa, registro, colloca)
+    return _posa_cartellini(svg, grid, stampa) if stile_nuovo(grid) and parte == "mappa" and isinstance(svg, str) else svg
+
+
+def _disegna_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str = "mappa",
+               stampa: bool = False, registro: "dict | None" = None, colloca: bool = True) -> str:
     """`stampa`: il modo di stampa (LARGHEZZA_STAMPA_PT), dove `parte` è "mappa"
     (griglia e scritte sopra) o "legenda" (indicazioni e legenda, l'altra pagina)."""
     if not stile_nuovo(grid):
         import render_map_classico  # noqa: PLC0415 (la copia congelata, solo per chi non ha scelto)
-        return render_map_classico.render_svg(grid, source_name, tema, parte, stampa)
+        svg = render_map_classico.render_svg(grid, source_name, tema, parte, stampa)
+        if tema == "pianta":
+            return _posa_cartellini(svg, grid, stampa) if parte == "mappa" else svg
+        return _curve_sul_classico(svg, grid)
     if tema not in TEMI:
         raise ValueError(f"tema: uno di {', '.join(TEMI)}")
     if stampa and parte.startswith("legenda"):
@@ -6863,6 +7033,8 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
             out.append(f'<path class="griglia-fine" d="{fine_d}" stroke="#2e2313" stroke-width="0.4" '
                        f'opacity="0.22" stroke-dasharray="2 2" fill="none"/>')
         out.append(f'<path d="{grid5_d}" stroke="#2e2313" stroke-width="1.4" opacity="0.48" fill="none"/>')
+        if ann.get("curve"):
+            out.append(_curve_di_livello(ann["curve"], ox, oy, row_nums[0]))
         if heavy_union_d:
             # light grid pass over dark solids, so squares stay countable there
             out.append(
@@ -6905,6 +7077,8 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
         nominate = {(c, rn - row_nums[0]) for c, rn in sigle}
         nominate |= {q for coord, lato in capi.items() for q in _ingombro((coord[0], coord[1] - row_nums[0]), lato)}
         out.extend(_schiere_svg(rows, ann, ox, oy, nominate))
+        macchine_grandi = _macchine_grandi(rows, row_nums, ann)
+        coperte_macchine = {(c + i, r + j) for c, r in macchine_grandi for i, j in ((1, 0), (0, 1), (1, 1))}
         celle_torretta = set().union(set(), *(_area_zona(z, row_nums[0]) for z in ann["torrette"]))
         in_torretta: list = []
         for r, rn in enumerate(row_nums):
@@ -6916,6 +7090,12 @@ def render_svg(grid: dict, source_name: str, tema: str = "pergamena", parte: str
                 spec = SYMBOLS.get(emoji)
                 x, y = ox + c * CELL, oy + r * CELL
                 cx, cy = x + CELL / 2, y + CELL / 2
+                if (c, r) in coperte_macchine:
+                    continue
+                if (c, r) in macchine_grandi:
+                    out.append(_disegno_bersaglio(macchine_grandi[(c, r)], rows, row_nums, (c, r), cx, cy,
+                                                  ann.get("scala"), 2))
+                    continue
                 if emoji in _CON_SEGNO:
                     dx, dy = _rientro(c, r, torri)
                     x, y, cx, cy = x + dx, y + dy, cx + dx, cy + dy

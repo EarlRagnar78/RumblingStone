@@ -1431,4 +1431,7 @@
 <text x="816.7" y="1044" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Baule o forziere</text>
 <use href="#pr_stairs" x="790.7" y="1048" width="20" height="20"/>
 <text x="816.7" y="1063" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Scale / rampa</text>
+<g class="cartellino-quota" data-quota="+6 m"><rect x="232.32" y="141" width="47.36" height="22" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="256" y="157" font-size="15" font-weight="bold" text-anchor="middle" fill="#241c10">+6 m</text></g>
+<g class="cartellino-quota" data-quota="0 m"><rect x="235.75" y="225" width="40.49" height="22" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="256" y="241" font-size="15" font-weight="bold" text-anchor="middle" fill="#241c10">0 m</text></g>
+<g class="cartellino-quota" data-quota="-6 m"><rect x="513.08" y="533" width="45.85" height="22" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="536" y="549" font-size="15" font-weight="bold" text-anchor="middle" fill="#241c10">-6 m</text></g>
 </svg>

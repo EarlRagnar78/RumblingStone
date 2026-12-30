@@ -310,7 +310,7 @@ class TestStatoScena(unittest.TestCase):
                 assert stato_scena.Mappa(json.loads(contratto.read_text(encoding="utf-8"))).opache == attesi
 
     def test_contratti_hammerfist_si_caricano(self):
-        assert len(HAMMERFIST) == 14  # HF-1A1 in archivio; i tre HF-M4A-C sono i danni della mappa 4
+        assert len(HAMMERFIST) == 15  # HF-1A1 in archivio; HF-M4A-C sono i danni della mappa 4, più il bivacco di notte
         for contratto in HAMMERFIST:
             mappa = stato_scena.carica_mappa(str(contratto.relative_to(REPO)))
             assert mappa.colonne > 0 and mappa.componenti()

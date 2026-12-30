@@ -52,6 +52,8 @@ LEGENDA · 🪝 appiglio A1
 @tipo tattica esterno
 @luogo Salita di Hammerfist, versante del sentiero
 @dislivello +15 m ; ciglio del foglio, da +0 a +15 m
+@curva +15 m ; R2
+@curva +0 m ; R24
 @nome 🕳 ; nicchia N1
 @nome ⬇ ; fenditura F1
 @nome 🪨 ; masso (spiazzo S1, frana, sperone)
@@ -142,6 +144,8 @@ LEGENDA · 🪝 appiglio A2
 @tipo tattica esterno
 @luogo Salita di Hammerfist, versante del sentiero
 @dislivello +30 m ; ciglio del foglio, da +15 a +30 m
+@curva +30 m ; R2
+@curva +15 m ; R24
 @nome 🕳 ; nicchia N2
 @nome ⬇ ; fenditura F2
 @nome 🪨 ; masso (spiazzo S2, frana, sperone)
@@ -219,6 +223,8 @@ LEGENDA · 🪝 appiglio A3
 @tipo tattica esterno
 @luogo Salita di Hammerfist, versante del sentiero
 @dislivello +45 m ; ciglio del foglio, da +30 a +45 m
+@curva +45 m ; R2
+@curva +30 m ; R24
 @nome 🕳 ; nicchia N3
 @nome ⬇ ; fenditura F3
 @nome 🪨 ; masso (spiazzo S3, frana, sperone)
@@ -296,6 +302,8 @@ LEGENDA · 🪝 appiglio A4
 @tipo tattica esterno
 @luogo Salita di Hammerfist, versante del sentiero
 @dislivello +60 m ; ciglio del foglio, da +45 a +60 m
+@curva +60 m ; R2
+@curva +45 m ; R24
 @nome 🕳 ; nicchia N4
 @nome ⬇ ; fenditura F4
 @nome 🪨 ; masso (spiazzo S4, frana, sperone)

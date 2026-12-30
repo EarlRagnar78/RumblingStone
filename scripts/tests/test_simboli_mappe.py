@@ -2192,6 +2192,14 @@ class Giro37Test(unittest.TestCase):
         uno = self._svg(["🎯⬜"], ["@zone A1-A1 ; Balista"], 1.5)
         self.assertIn(f'class="balista-ingombro" data-metri="1.5"', uno)
 
+    def test_una_macchina_su_quattro_caselle_e_una_sola_a_6_metri(self):
+        for nome, classe in (("Catapulta", "catapulta"), ("Ariete", "ariete")):
+            segno = "🎯" if nome == "Catapulta" else "🪵"
+            with self.subTest(nome=nome):
+                svg = self._svg([segno * 2 + "⬜", segno * 2 + "⬜"], [f"@zone A1-B2 ; {nome}"])
+                self.assertEqual(svg.count(f'class="{classe}-ingombro" data-metri="6"'), 1)
+                self.assertNotIn(f'class="{classe}-ingombro" data-metri="3"', svg)
+
 
 if __name__ == "__main__":
     unittest.main()

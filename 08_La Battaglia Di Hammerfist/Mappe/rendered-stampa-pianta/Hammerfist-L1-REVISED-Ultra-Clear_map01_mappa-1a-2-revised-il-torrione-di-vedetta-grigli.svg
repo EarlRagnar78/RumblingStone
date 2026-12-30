@@ -3823,4 +3823,5 @@
 <text x="270" y="1262.1" font-size="18.1" text-anchor="middle" fill="#2e2316" font-weight="normal" font-style="normal">12</text>
 <text x="326" y="1262.1" font-size="18.1" text-anchor="middle" fill="#2e2316" font-weight="normal" font-style="normal">15</text>
 <text x="340" y="1244" font-size="18.1" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="italic">metri</text>
+<g class="cartellino-quota" data-quota="+60 m"><rect x="613.55" y="125.74" width="68.9" height="26.52" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="648" y="145.03" font-size="18.08" font-weight="bold" text-anchor="middle" fill="#241c10">+60 m</text></g>
 </svg>

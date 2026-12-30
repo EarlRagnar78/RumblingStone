@@ -271,6 +271,10 @@ def validate(spec: dict) -> tuple[int, int]:
                                                 spec[chiave], re.I)):
             errors.append(f"'{chiave}': un numero in metri o piedi, poi «; riferimento» "
                           f"(es. «12 m ; s.l.m.»).")
+    curve = spec.get("curve", [])
+    if not (isinstance(curve, list)
+            and all(isinstance(c, str) and re.match(r"^\s*[+\-−]?\d+(?:[.,]\d+)?\s*m\s*;\s*\S", c) for c in curve)):
+        errors.append("'curve': un elenco di «quota m ; caselle» (es. «+40 m ; B5»).")
     if "luogo" in spec and not (isinstance(spec["luogo"], str) and len(spec["luogo"].strip()) >= 3):
         errors.append("'luogo': il nome del luogo, almeno 3 caratteri.")
     for i, d in enumerate(spec.get("deroghe", []) or []):
@@ -616,6 +620,9 @@ def _annotation_lines(spec: dict) -> list[str]:
     for chiave in ("luogo", "quota", "dislivello"):
         if spec.get(chiave):
             lines.append(f"@{chiave} {spec[chiave].strip()}")
+    # le quote disegnate come cartellino sulla mappa
+    for c in spec.get("curve", []) or []:
+        lines.append(f"@curva {c.strip()}")
     # le soglie non rispettate di proposito, con la ragione
     for d in spec.get("deroghe", []) or []:
         lines.append(f"@deroga {d['codice'].strip()} ; {d['motivo'].strip()}")

@@ -75,6 +75,7 @@
 </g>
 <path d="M74 80v700M102 80v700M130 80v700M158 80v700M214 80v700M242 80v700M270 80v700M298 80v700M354 80v700M382 80v700M410 80v700M438 80v700M494 80v700M522 80v700M550 80v700M578 80v700M46 108h560M46 136h560M46 164h560M46 192h560M46 248h560M46 276h560M46 304h560M46 332h560M46 388h560M46 416h560M46 444h560M46 472h560M46 528h560M46 556h560M46 584h560M46 612h560M46 668h560M46 696h560M46 724h560M46 752h560" stroke="#2e2313" stroke-width="0.6" opacity="0.3" fill="none"/>
 <path d="M46 80v700M186 80v700M326 80v700M466 80v700M606 80v700M46 80h560M46 220h560M46 360h560M46 500h560M46 640h560M46 780h560" stroke="#2e2313" stroke-width="1.4" opacity="0.48" fill="none"/>
+
 <g clip-path="url(#clipheavy)"><path d="M74 80v700M102 80v700M130 80v700M158 80v700M214 80v700M242 80v700M270 80v700M298 80v700M354 80v700M382 80v700M410 80v700M438 80v700M494 80v700M522 80v700M550 80v700M578 80v700M46 108h560M46 136h560M46 164h560M46 192h560M46 248h560M46 276h560M46 304h560M46 332h560M46 388h560M46 416h560M46 444h560M46 472h560M46 528h560M46 556h560M46 584h560M46 612h560M46 668h560M46 696h560M46 724h560M46 752h560" stroke="#efe4c9" stroke-width="0.6" opacity="0.16" fill="none"/><path d="M46 80v700M186 80v700M326 80v700M466 80v700M606 80v700M46 80h560M46 220h560M46 360h560M46 500h560M46 640h560M46 780h560" stroke="#efe4c9" stroke-width="1.4" opacity="0.26" fill="none"/></g>
 <ellipse cx="256.0" cy="184.0" rx="7.5" ry="2.8" fill="#241c10" opacity="0.14"/>
 <use href="#nt_1fa9d" x="247" y="169" width="18" height="18"/>
@@ -170,4 +171,6 @@
 <use href="#nt_1fa9d" x="47" y="1044" width="17" height="17"/>
 <text x="73" y="1057" font-size="11" fill="#3b2e1e">🪝 — appiglio A2</text>
 <!-- fonte: SENTIERO-SPECCHIO-QUATTRO-FOGLI.md · SVG generato da scripts/render_map_svg.py (stile pergamena) · non modificare a mano -->
+<g class="cartellino-quota" data-quota="+30 m"><rect x="507.93" y="111" width="56.15" height="22" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="536" y="127" font-size="15" font-weight="bold" text-anchor="middle" fill="#241c10">+30 m</text></g>
+<g class="cartellino-quota" data-quota="+15 m"><rect x="509.94" y="727" width="52.12" height="22" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="536" y="743" font-size="15" font-weight="bold" text-anchor="middle" fill="#241c10">+15 m</text></g>
 </svg>

@@ -2,7 +2,7 @@
   "_cos_e": "Le pedine delle mappe contro le schede (scripts/misura_mappe_schede.py). In prova: --check esce 1 se «collegate» scende o le altre salgono.",
   "totale": {
     "collegate": 41,
-    "nominate": 132,
+    "nominate": 183,
     "rotte": 0,
     "taglie_discordi": 0,
     "senza_scala": 0
@@ -164,14 +164,21 @@
     },
     "08_La Battaglia Di Hammerfist/Mappe/fortezza-json/HF-1A2-torrione-di-vedetta.json": {
       "collegate": 0,
-      "nominate": 6,
+      "nominate": 3,
       "rotte": 0,
       "taglie_discordi": 0,
       "senza_scala": 0
     },
     "08_La Battaglia Di Hammerfist/Mappe/fortezza-json/HF-1A3-campo-mano-rossa.json": {
       "collegate": 0,
-      "nominate": 10,
+      "nominate": 30,
+      "rotte": 0,
+      "taglie_discordi": 0,
+      "senza_scala": 0
+    },
+    "08_La Battaglia Di Hammerfist/Mappe/fortezza-json/HF-1A3B-bivacco.json": {
+      "collegate": 0,
+      "nominate": 31,
       "rotte": 0,
       "taglie_discordi": 0,
       "senza_scala": 0
@@ -228,6 +235,34 @@
     "08_La Battaglia Di Hammerfist/Mappe/fortezza-json/HF-H3-1-cortile-sfondato.json": {
       "collegate": 0,
       "nominate": 10,
+      "rotte": 0,
+      "taglie_discordi": 0,
+      "senza_scala": 0
+    },
+    "08_La Battaglia Di Hammerfist/Mappe/sentiero-specchio/SENT-F1.json": {
+      "collegate": 0,
+      "nominate": 0,
+      "rotte": 0,
+      "taglie_discordi": 0,
+      "senza_scala": 0
+    },
+    "08_La Battaglia Di Hammerfist/Mappe/sentiero-specchio/SENT-F2.json": {
+      "collegate": 0,
+      "nominate": 0,
+      "rotte": 0,
+      "taglie_discordi": 0,
+      "senza_scala": 0
+    },
+    "08_La Battaglia Di Hammerfist/Mappe/sentiero-specchio/SENT-F3.json": {
+      "collegate": 0,
+      "nominate": 0,
+      "rotte": 0,
+      "taglie_discordi": 0,
+      "senza_scala": 0
+    },
+    "08_La Battaglia Di Hammerfist/Mappe/sentiero-specchio/SENT-F4.json": {
+      "collegate": 0,
+      "nominate": 3,
       "rotte": 0,
       "taglie_discordi": 0,
       "senza_scala": 0

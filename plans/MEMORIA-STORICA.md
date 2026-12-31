@@ -8263,3 +8263,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** errata PF1e; dominio Ocean; Dimensional Lock (chierico e stregone di 5° in Magic of Faerûn, 8° nell'SRD).
 - **Rimandi:** ADR-0206.
 - **Numero:** MS-0659.
+
+### MS-0660 · 2026-12-31 · L'ARC-09 entra nel piano con nodi propri
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-422
+- **Temi:** arc09 piano nodi debito radice anello balor sonjak anime regia mappe witchcross cerimonia durgan shining
+- **Origine:** richiesta del DM del 30/12 20:00Z: tutto il materiale dell'ARC-09 in bozza entra nel piano con nodi propri.
+- **Testo:** nodi R-422 (padre) e R-423…R-433 e R-436, padre E, canale unstable, release 1.6.0; le scelte del DM sui contenuti sono citate nei nodi con l'identificativo del messaggio. Il testo di gioco non è in questa PR: entra un nodo per volta.
+- **Questioni aperte:** la taratura del Cerchio Sacro è proposta e non applicata; le date di Lythiel e Tempestas, Witchcross e le cifre delle orde passano a R-436.
+- **Numero:** MS-0660, provvisorio fino all'unione su main.

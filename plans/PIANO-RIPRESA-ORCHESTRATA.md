@@ -1254,6 +1254,146 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
     - [ ] c. due o tre vedute dal punto di tiro del personaggio sul torrione, con le figure contate e i difetti scritti · `non verificabile: scelta di Jfs sulle immagini`
     - [ ] d. una veduta dagli spalti all'alba del Giorno 1, con i reparti fra 60 e 300 m · `non verificabile: scelta di Jfs sulle immagini`
 
+### ARC-09: dal Cerchio a Dauth (richiesta di Jfs del 30/12)
+
+- [ ] **R-422** L'arco 09 approvato il 30/12 è completo e giocabile: rito, anello, Dauth, Sonjak, anime, regia, mappe e handout
+  - Padre: E · Canale: unstable · Resp: coordinatore, poi `autore-documenti` · Dip: R-423, R-424, R-425, R-426, R-427, R-428, R-429, R-430, R-431, R-432, R-433 · Dal: 2026-12-30 · Fonte: Jfs 30/12 20:00Z (cmsg_019sykApdKEBBe8D8NJyiFEGAB3jXK71KhSR9nm5xj3Gnr) · Budget: 5 · Milestone: v1.6.0
+  - Chiusura: gli undici nodi figli sono chiusi.
+  - Misura: non verificabile: oggi mancano gli undici figli.
+  - Criteri:
+    - [ ] il piano non ha stalli né cicli · `python3 scripts/piano_ripresa.py --check`
+    - [ ] nessun figlio resta aperto · `non verificabile: la prova sono i Visti di R-423…R-433`
+
+- [ ] **R-423** Il rito al Cerchio Sacro e il debito di Thorik si giocano da un file solo, senza i testi vecchi che lo contraddicono
+  - Padre: R-422 · Canale: unstable · Resp: `custode-canone`, `regolista`, `autore-prosa-gioco`, `lettore-a-freddo`, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 20:00Z (cmsg_019sykApdKEBBe8D8NJyiFEGAB3jXK71KhSR9nm5xj3Gnr); canone del 30/12 censito in R-385 · Budget: 40 · Milestone: v1.6.0
+  - Chiusura: scena, visione della candela, zona senza magia, veleno e ondate stanno in `P1C-Debito-della-Radice-SCENA`; i due file P1C vecchi, la timeline P1A, il QUICKSTART §8.5 e le mappe non dicono il contrario; lo stato del debito va sul ramo di gruppo (`sincronizzatore-giocato`).
+  - Misura: non verificabile: il testo già scritto è in un ramo locale e arriva con la PR del nodo; oggi manca gli statblocchi legali dei drow, PE e tesoro, la mappa con sette o otto pietre decisa, le conseguenze riportate in P1A e nello stato, la lettura a freddo e la scelta di Jfs sulla taratura.
+  - Criteri:
+    - [ ] la scena c'è · `test -f "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Debito-della-Radice-SCENA.md"`
+    - [ ] nessuna domanda aperta nelle pagine del nodo · `! grep -n "INFERRED" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Debito-della-Radice-SCENA.md"`
+    - [ ] i box passano il controllo di prosa · `python3 scripts/validate_prosa.py "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Debito-della-Radice-SCENA.md"`
+    - [ ] mastini, assassino e Borin non sono più nelle ondate del Cerchio · `! grep -ni "mastin\|assassin\|Borin" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Rituale-COMPLETO-SCALE-fight.md"`
+    - [ ] statblocchi e moduli passano i controlli · `python3 scripts/validate_bestiario.py && python3 scripts/validate_modules.py`
+    - [ ] lettura a freddo di un DM e di un giocatore senza rilievi rossi · `non verificabile: la prova è il rapporto di `lettore-a-freddo``
+    - [ ] il materiale è su main · `non verificabile: la prova è il Visto del merge`
+
+- [ ] **R-424** L'anello nello Zaino viene reclamato dal doppelganger al Torneo di Dauth, con un colpo che si può giocare e smascherare
+  - Padre: R-422 · Canale: unstable · Resp: `custode-canone`, `regolista`, `autore-prosa-gioco`, `lettore-a-freddo`, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 20:00Z (cmsg_019sykApdKEBBe8D8NJyiFEGAB3jXK71KhSR9nm5xj3Gnr) · Budget: 25 · Milestone: v1.6.0
+  - Chiusura: `P2B-Torneo-DAUTH-ANELLO-RECLAMATO` ha ascolto, colpo, difese e le tre fini, con lo statblocco del doppelganger come build legale e il rimando dalla Torre.
+  - Misura: non verificabile: il testo già scritto è in un ramo locale e arriva con la PR del nodo; la caccia senza anello è scritta in ANELLO-RECLAMATO (sì di Jfs 30/12); oggi manca la lettura a freddo e il collaudo delle probabilità di ascolto.
+  - Criteri:
+    - [ ] la traccia c'è · `test -f "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2B-Torneo-DAUTH-ANELLO-RECLAMATO.md"`
+    - [ ] il doppelganger ha il suo statblocco · `ls Bestiario/png/*[Dd]oppelganger* Bestiario/villain/*[Dd]oppelganger* Bestiario/mostri/*[Dd]oppelganger* 2>/dev/null | grep -q .`
+    - [ ] nessuna domanda aperta nelle pagine del nodo · `! grep -n "INFERRED" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2B-Torneo-DAUTH-ANELLO-RECLAMATO.md"`
+    - [ ] statblocchi e moduli passano i controlli · `python3 scripts/validate_bestiario.py && python3 scripts/validate_modules.py`
+    - [ ] lettura a freddo di un DM e di un giocatore senza rilievi rossi · `non verificabile: la prova è il rapporto di `lettore-a-freddo``
+    - [ ] il materiale è su main · `non verificabile: la prova è il Visto del merge`
+
+- [ ] **R-425** Sotto Dauth il pozzo, le scosse, il balor vincolato e la Pietra Chiara si giocano al Giorno 33, con il ritorno dopo Rethmar
+  - Padre: R-422 · Canale: unstable · Resp: `custode-canone`, `regolista`, `autore-prosa-gioco`, `lettore-a-freddo`, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 20:00Z (cmsg_019sykApdKEBBe8D8NJyiFEGAB3jXK71KhSR9nm5xj3Gnr) · Budget: 35 · Milestone: v1.6.0
+  - Chiusura: `P2B-Torneo-DAUTH-BALOR-SOTTO-DAUTH` ha le tre scosse, il ponte, il patto, i tre round di fuga e la scelta con i suoi costi; il riferimento del Torneo, la Carta C e gli HOOKS rimandano lì.
+  - Misura: non verificabile: il testo già scritto è in un ramo locale e arriva con la PR del nodo; oggi manca lo statblocco degli scavatori drow, la riga del balor dal Bestiario, il prezzo della Pietra Chiara sul manuale, la regola di chi appeso fallisce Arrampicarsi, quanta gente in meno arriva a Rethmar, box, PE, tesoro e lettura a freddo.
+  - Criteri:
+    - [ ] la scena c'è · `test -f "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2B-Torneo-DAUTH-BALOR-SOTTO-DAUTH.md"`
+    - [ ] nessuna domanda aperta nelle pagine del nodo · `! grep -n "INFERRED" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2B-Torneo-DAUTH-BALOR-SOTTO-DAUTH.md"`
+    - [ ] i box passano il controllo di prosa · `python3 scripts/validate_prosa.py "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2B-Torneo-DAUTH-BALOR-SOTTO-DAUTH.md"`
+    - [ ] la caduta dal ponte ha la sua regola · `grep -qi "cade dal ponte\|caduta dal ponte" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2B-Torneo-DAUTH-BALOR-SOTTO-DAUTH.md"`
+    - [ ] statblocchi e moduli passano i controlli · `python3 scripts/validate_bestiario.py && python3 scripts/validate_modules.py`
+    - [ ] lettura a freddo di un DM e di un giocatore senza rilievi rossi · `non verificabile: la prova è il rapporto di `lettore-a-freddo``
+    - [ ] il materiale è su main · `non verificabile: la prova è il Visto del merge`
+
+- [ ] **R-426** Sonjak sceglie fra Lolth e Zuggtmoy sul destino di Xilthra, e tutte e due le schede sono pronte
+  - Padre: R-422 · Canale: unstable · Resp: `custode-canone`, `regolista`, `autore-prosa-gioco`, `lettore-a-freddo`, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 20:00Z (cmsg_019sykApdKEBBe8D8NJyiFEGAB3jXK71KhSR9nm5xj3Gnr) · Budget: 30 · Milestone: v1.6.0
+  - Chiusura: il bivio dei Giorni 35-37 è in `Sonjak.md`; la Matrona fungina ha una scheda ricalcolata con `Boost log:` dentro APL+4; Xilthra è la figlia nella sua scheda e nel sabotaggio dei campi.
+  - Misura: non verificabile: il testo già scritto è in un ramo locale e arriva con la PR del nodo; oggi manca la scheda della Matrona, il modello fungino verificato, i due indizi prima di Rethmar nel testo, il sabotaggio dei campi aggiornato e la lettura a freddo.
+  - Criteri:
+    - [ ] la Matrona ha il suo Boost log · `grep -qi "Boost log" Bestiario/villain/Sonjak/*[Mm]atrona*.md`
+    - [ ] Xilthra figlia è nella sua scheda · `grep -qi "figlia" Bestiario/villain/xilthra-velssin-cr13.md`
+    - [ ] il sabotaggio dei campi lo dice · `grep -qi "figlia di Sonjak" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P3-Sabotaggio-Campi-Drow-TESTO.md"`
+    - [ ] statblocchi e moduli passano i controlli · `python3 scripts/validate_bestiario.py && python3 scripts/validate_modules.py`
+    - [ ] lettura a freddo di un DM e di un giocatore senza rilievi rossi · `non verificabile: la prova è il rapporto di `lettore-a-freddo``
+    - [ ] il materiale è su main · `non verificabile: la prova è il Visto del merge`
+
+- [ ] **R-427** Le anime tenute da Lolth si liberano con una missione di una notte, con incontri montati e il prezzo del ritorno
+  - Padre: R-422 · Canale: unstable · Resp: `custode-canone`, `regolista`, `autore-prosa-gioco`, `lettore-a-freddo`, poi `autore-documenti`, con `cartografo` · Dip: R-423 · Dal: 2026-12-30 · Fonte: Jfs 30/12 20:00Z (cmsg_019sykApdKEBBe8D8NJyiFEGAB3jXK71KhSR9nm5xj3Gnr) · Budget: 30 · Milestone: v1.6.0
+  - Chiusura: `P1C-Anime-di-Lolth-QUEST` ha i tre passaggi con statblocchi, mappa, box, tempo limite, costo del richiamo e la parte del giocatore il cui PG è morto.
+  - Misura: non verificabile: il testo già scritto è in un ramo locale e arriva con la PR del nodo; oggi manca gli incontri montati dagli statblocchi SRD, la mappa, i box, PE e tesoro e la lettura a freddo.
+  - Criteri:
+    - [ ] la missione c'è · `test -f "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Anime-di-Lolth-QUEST.md"`
+    - [ ] ha la sua mappa · `ls "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Mappe"/*Anime* | grep -q .`
+    - [ ] nessuna domanda aperta nelle pagine del nodo · `! grep -n "INFERRED" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Anime-di-Lolth-QUEST.md"`
+    - [ ] statblocchi e moduli passano i controlli · `python3 scripts/validate_bestiario.py && python3 scripts/validate_modules.py`
+    - [ ] lettura a freddo di un DM e di un giocatore senza rilievi rossi · `non verificabile: la prova è il rapporto di `lettore-a-freddo``
+    - [ ] il materiale è su main · `non verificabile: la prova è il Visto del merge`
+
+- [ ] **R-428** La regia dell'arco 09 ha un calendario solo: due convogli, scene calme fra i colpi e nessun file che si contraddice
+  - Padre: R-422 · Canale: unstable · Resp: `custode-canone`, poi `autore-documenti` e `lettore-a-freddo` · Dip: R-423, R-425, R-382 · Dal: 2026-12-30 · Fonte: Jfs 30/12 20:00Z (cmsg_019sykApdKEBBe8D8NJyiFEGAB3jXK71KhSR9nm5xj3Gnr) · Budget: 20 · Milestone: v1.6.0
+  - Chiusura: HOOKS, QUICKSTART, riferimento di Dauth e subquest dicono gli stessi giorni (33 lance e mercenari, 36 feriti e civili); Witchcross ha un giorno solo; il titolo di P1C dice 25; ADR-0164 è aggiornato e la questione del convoglio lasciata aperta in R-151 risulta chiusa (due convogli); le tre regole di regia entrano se Jfs le approva. Scrive l'origine rigiocabile dei 300 nani di Dauth: le Shining Axes, compagnia mercenaria di RHoD («Mercenary Gold», contratto di Lord Jarmaath), diventate 300 nella campagna; la paga recuperata è un fatto giocato e sta solo sul ramo di gruppo. Le cifre degli scenari di Rethmar sono quelle di Armate-CALCOLI §6 (card di Jfs del 10/12, R-242): ARMATE-SYNC §3, RETHMAR-STRUTTURA, SINCRONIZZAZIONE e la prosa di `state.md` rimandano lì. Le date dei file P1C e di Nimon's Gap restano a R-382.
+  - Misura: non verificabile: il testo già scritto è in un ramo locale e arriva con la PR del nodo; oggi manca l'allineamento di Witchcross, del titolo di P1C, dei box d'arrivo, dell'ADR-0164 e la risposta di Jfs sulle tre regole di regia.
+  - Criteri:
+    - [ ] il secondo convoglio è scritto negli HOOKS · `grep -q "Secondo convoglio" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-HOOKS-INTEGRATION-MASTER.md"`
+    - [ ] nessun rito al Giorno 21 nei file P1C · `! grep -n "Giorno 21\|Day 21" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Rituale-COMPLETO-SCALE.md" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Rituale-COMPLETO-SCALE-fight.md"`
+    - [ ] rimandi e documenti in pari · `python3 scripts/verifica_rimandi.py && python3 scripts/validate_docs.py`
+    - [ ] il materiale è su main · `non verificabile: la prova è il Visto del merge`
+
+- [ ] **R-429** Le scene nuove dell'arco 09 hanno mappe e handout pronti per il tavolo
+  - Padre: R-422 · Canale: unstable · Resp: `cartografo`, `autore-prosa-gioco`, `impaginatore`, poi `lettore-a-freddo` · Dip: R-423, R-424, R-425, R-426, R-427 · Dal: 2026-12-30 · Fonte: Jfs 30/12 20:00Z (cmsg_019sykApdKEBBe8D8NJyiFEGAB3jXK71KhSR9nm5xj3Gnr) · Budget: 30 · Milestone: v1.6.0
+  - Chiusura: Cerchio Sacro, pozzo e caverna col ponte, piazza del tempio e la Rete hanno la mappa a griglia e il render; i box dei biglietti del round 15 e il sogno sono handout stampabili.
+  - Misura: non verificabile: oggi manca tutte le mappe nuove e gli handout.
+  - Criteri:
+    - [ ] le mappe passano il controllo · `python3 scripts/validate_maps.py`
+    - [ ] c'è la mappa del pozzo · `ls "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Mappe"/*[Pp]ozzo* | grep -q .`
+    - [ ] ci sono gli handout del Cerchio · `ls "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Immagini-Handout" | grep -qi "cerchio"`
+    - [ ] il materiale è su main · `non verificabile: la prova è il Visto del merge`
+
+- [ ] **R-430** Witchcross: il Giorno 24 Hella può portare via la gente, e all'assedio si vede se l'ha fatto
+  - Padre: R-422 · Canale: unstable · Resp: `autore-prosa-gioco`, `custode-canone`, `lettore-a-freddo`, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 20:10Z (cmsg_019sykApdKEBBe8D8NJyiFEGFVjdJnDL8uzdQLryUJmkGN), sulle tre bozze · Budget: 15 · Milestone: v1.6.0
+  - Chiusura: la scena è in HOOKS-Hella, la mappa P1B non parla più di Nimon's Gap, il costo per il gruppo e il numero dei Servitori in meno hanno una fonte o una scelta di Jfs, e l'esito entra nell'assedio.
+  - Misura: non verificabile: il testo già scritto è in un ramo locale e arriva con la PR del nodo; prezzo e Servitori sono scritti (sì di Jfs 30/12: scorta al posto dei campi, 22 invece di 45); oggi manca l'esito nel file dell'assedio.
+  - Criteri:
+    - [ ] la scena c'è · `grep -q "Witchcross: portare via la gente" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-HOOKS-Hella-SacredForest.md"`
+    - [ ] nessuna domanda aperta nella scena · `! grep -q "INFERRED — Quanto costa" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-HOOKS-Hella-SacredForest.md"`
+    - [ ] il materiale è su main · `non verificabile: la prova è il Visto del merge`
+
+- [ ] **R-431** La Cerimonia delle 100 Asce ha la variante col Re morto, e le 150 lance vengono dai clan scappati prima dell'assedio
+  - Padre: R-422 · Canale: unstable · Resp: `custode-canone`, `autore-prosa-gioco`, `lettore-a-freddo`, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 20:10Z (cmsg_019sykApdKEBBe8D8NJyiFEGFVjdJnDL8uzdQLryUJmkGN), sulle tre bozze · Budget: 15 · Milestone: v1.6.0
+  - Chiusura: la Cerimonia ha il §7-bis; ARC08-10, Khorn, la subquest di Dauth e le Armate dicono che col Re morto non partono né le lance né i 30; i due flussi D10 (300 mercenari, 150 lance) restano; il raduno dei clan sta nei giorni di marcia di Khorn (appoggio: RHoD, introduzione, Hammerfist Holds, «Clan Muster»).
+  - Misura: non verificabile: il testo già scritto è in un ramo locale e arriva con la PR del nodo; favore e raduno dei clan sono scritti (sì di Jfs 30/12); oggi mancano i box di Tempestas e Lythiel coerenti nelle date e il Visto.
+  - Criteri:
+    - [ ] la variante c'è · `grep -q "Se Re Thorek è morto" "08_La Battaglia Di Hammerfist/Cerimonia-delle-100-Asce.md"`
+    - [ ] ARC08-10 non parla più di CD +2 sulle lance · `! grep -q "CD Diplomazia +2" "08_La Battaglia Di Hammerfist/ARC08-10-ESITI-E-CONTINGENZE.md"`
+    - [ ] moduli validi · `python3 scripts/validate_modules.py`
+    - [ ] il materiale è su main · `non verificabile: la prova è il Visto del merge`
+
+- [ ] **R-432** Thorik non ha più una promessa obbligata sulla difesa di Rethmar
+  - Padre: R-422 · Canale: unstable · Resp: `custode-canone`, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 20:10Z (cmsg_019sykApdKEBBe8D8NJyiFEGFVjdJnDL8uzdQLryUJmkGN), sulle tre bozze · Budget: 5 · Milestone: v1.6.0
+  - Chiusura: state.md §5, Ushgar e il dossier del DM rigenerato non la citano; che cosa rischia Thorik firmando con Ushgar è deciso.
+  - Misura: non verificabile: il testo già scritto è in un ramo locale e arriva con la PR del nodo; oggi manca che cosa rischia Thorik con Ushgar e il dossier rigenerato.
+  - Criteri:
+    - [ ] la riga è tolta da state.md · `! grep -q "Aegis Fang as proxy" campaign/state.md`
+    - [ ] e dal dossier · `! grep -q "Aegis Fang as proxy" campaign/DM-DOSSIER.hb.md`
+    - [ ] il materiale è su main · `non verificabile: la prova è il Visto del merge`
+
+- [ ] **R-433** Il Giorno 32 Tordek può salvare Durgan, e le Shining Axes lo seguono a Rethmar
+  - Padre: R-422 · Canale: unstable · Resp: `regolista`, `autore-prosa-gioco`, `custode-canone`, `lettore-a-freddo`, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGGEchGLcrq6gVguGDLG6Ta1, cmsg_019sykApdKEBBe8D8NJyiFEG9GBuK94csYbziFPe89o4b8, cmsg_019sykApdKEBBe8D8NJyiFEGRQt3YBF6NBz2XPFBFBGRUT) · Budget: 30 · Milestone: v1.6.0
+  - Chiusura: la scena del salvataggio, il giuramento di Durgan, la paga e i tre esiti stanno nel finale del Torneo; la Porta 4 da monaco 9 ha la sua riga; il Giorno 32 sta in due serate senza tagliare scelte; le somme di Rethmar dicono il ramo di mezzo.
+  - Misura: non verificabile: il testo già scritto è in un ramo locale e arriva con la PR del nodo; scena, paga ed esiti sono scritti (sì di Jfs 30/12); il drago è uno solo e il riparo è a 36 m con le macerie (Jfs 30/12, cmsg_019sykApdKEBBe8D8NJyiFEGSb7K9EyGs4cUKyHaoJV2CW); la Porta 4 per Durgan è di Jfs (cmsg_019sykApdKEBBe8D8NJyiFEG9GBuK94csYbziFPe89o4b8), manca la lettura a freddo.
+  - Criteri:
+    - [ ] la scena è nel finale · `grep -q "Durgan" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2B-Torneo-Tordek-PARTE3-Giorno3-Finale-e-Invasione.md"`
+    - [ ] la compagnia è nella scheda di Durgan · `grep -q "Bracieri Gemelli" Bestiario/png/dauth-commander-mercenari-nani-cr12.md`
+    - [ ] moduli e bestiario validi · `python3 scripts/validate_modules.py && python3 scripts/validate_bestiario.py`
+    - [ ] il materiale è su main · `non verificabile: la prova è il Visto del merge`
+- [ ] **R-436** Le date di Lythiel e Tempestas, Witchcross e le cifre delle orde dicono una cosa sola
+  - Padre: E · Canale: unstable · Resp: `custode-canone`, poi `autore-documenti` e `lettore-a-freddo` · Dip: — · Dal: 2026-12-31 · Fonte: difetti trovati nella revisione dell'ARC-09, coordinatore 31/12 · Budget: 8 · Milestone: v1.6.0
+  - Chiusura: HOOKS-Hella usa le date della Cerimonia e del riferimento degli hook; `state.md` mette la caduta di Witchcross verso il Day 35; ARMATE-SYNC riporta le cifre di CALCOLI §6.
+  - Misura: su main c31f7d89 HOOKS-Hella manda Lythiel via il Giorno 20 e Tempestas arriva il 22, contro la Cerimonia al 21; `state.md` dà Witchcross sotto minaccia ai Day 22-25; ARMATE-SYNC ha un Worst con un'orda più piccola del Baseline.
+  - Limiti: non tocca lo stato di Hella, che su main resta quello di prima del rito di resurrezione (regola del DM del 27/11: il giocato sta sul ramo di gruppo). I trigger dei cinque scenari di ARMATE-SYNC seguono le definizioni di CALCOLI §6.
+  - Criteri:
+    - [ ] Lythiel parte il Giorno 22 · `grep -q "Giorno 22 vola via" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-HOOKS-Hella-SacredForest.md"`
+    - [ ] Witchcross cade verso il Day 35 · `grep -q "Falls around Day 35" campaign/state.md`
+    - [ ] le orde vecchie non ci sono più · `! grep -nE "~7\.400 \||~5\.800 \|" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P3-BATTAGLIA-FINALE-ARMATE-SYNC.md"`
+    - [ ] il materiale è su main · `non verificabile: la prova è il Visto del merge`
+
 ## 8. Ondata F · Casi in sospeso e disciplina
 
 - [!] **R-050** #519 (il prompt d'immagine si scrive per il modello che lo esegue, ADR-0150): cieco fatto, chiusa senza unione (MS-0283)

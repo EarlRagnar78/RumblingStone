@@ -8397,4 +8397,4 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Poi, stesso giorno:** adottate la veduta di giorno e i sette ritratti dei cattivi (Jfs 17:10:56Z) e portati nel repo i sei pregen (17:28:57Z, «le immagini dei pregen sono adottar e quindi entrano nel repo»), generati da Jfs con Gemini, prompt non conservati. La scelta supera quella precedente di tenerli fuori dal repo.
 - **Questioni aperte:** i ritratti dei sei alleati; la veduta dagli spalti. Differenze note e non corrette: nel cavaliere ala destra fuori quadro, nessuno stendardo con la mano rossa, truppa a pelle verde; nei pregen rune decorative senza significato (Borin, Harbek, Ragnhild) e corda dell'arco di Dara ambigua.
 - **Rimandi:** ADR-0019, ADR-0015.
-- **Numero:** MS-0670, provvisorio fino al via del coordinatore.
+- **Numero:** MS-0670, assegnato dal coordinatore (MS-0669 è di R-399).

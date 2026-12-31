@@ -13,6 +13,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 REPO = Path(__file__).resolve().parent.parent.parent
 MODULO = REPO / "scripts" / "render_map_blender.py"
@@ -22,6 +23,20 @@ spec = importlib.util.spec_from_file_location("render_map_blender", MODULO)
 rmb = importlib.util.module_from_spec(spec)
 sys.modules["render_map_blender"] = rmb
 spec.loader.exec_module(rmb)
+
+
+class TestImport(unittest.TestCase):
+    def test_il_driver_non_sostituisce_i_moduli_gia_importati(self):
+        """R-379: una seconda copia di render_map_svg in `sys.modules` la
+        prendono gli import pigri (render_map_pianta, render_map_classico), che
+        così leggono un altro `STILE` da quello che il chiamante ha impostato."""
+        with mock.patch.dict(sys.modules):
+            prima = {n: sys.modules[n] for n in ("compile_map_json", "render_map_svg")}
+            altro = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(altro)
+            for nome, modulo in prima.items():
+                self.assertIs(sys.modules[nome], modulo, nome)
+            self.assertIs(altro.rms, prima["render_map_svg"])
 
 
 class TestFusione(unittest.TestCase):

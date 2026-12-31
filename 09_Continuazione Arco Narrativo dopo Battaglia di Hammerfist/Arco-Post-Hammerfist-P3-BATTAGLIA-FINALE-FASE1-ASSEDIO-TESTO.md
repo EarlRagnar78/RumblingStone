@@ -13,8 +13,8 @@ Fase 1 è giocata come **3 ondate principali + 1 opzionale non morti**, ognuna i
 > **Al tavolo (D13 — C7)**: queste ondate sono **sfondo strategico lato DM** e
 > alimentano il check di Morale per ondata (STRUTTURA §9.1). Ciò che i PG
 > **giocano** sono le **carte** dell'EVENT-DECK
-> (`Arco-Post-Hammerfist-P3-BATTAGLIA-FINALE-EVENT-DECK.md`, carte 7-14 per il Day
-> 42). Usa le ondate qui sotto per colorare lo sfondo e per l'esito off-screen
+> (`Arco-Post-Hammerfist-P3-BATTAGLIA-FINALE-EVENT-DECK.md`, carte 7-14 per i Day
+> 43-45). Usa le ondate qui sotto per colorare lo sfondo e per l'esito off-screen
 > delle crisi non scelte (EVENT-DECK §4), non come combattimenti separati.
 
 Ogni ondata è CR 15–17, ma l’efficacia degli alleati (elfi, nani, druidi‑orsi, Ghostlord) la modula.

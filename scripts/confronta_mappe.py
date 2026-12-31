@@ -71,6 +71,7 @@ REPO = RADICE.parent
 sys.path.insert(0, str(RADICE))
 import collaudo_mappe as C  # noqa: E402
 import qualita_mappe as Q  # noqa: E402
+from dmcore.testo import nome_semplice  # noqa: E402
 
 R, F, MODO, FUORI = C.R, C.F, C.MODO, C.FUORI
 CLASSI = "MOPSHKU."
@@ -366,6 +367,11 @@ def versioni(a: argparse.Namespace) -> int:
         if not sep or not nome or not ref:
             print(f"✗ --versioni vuole NOME=REF, non «{v}»", file=sys.stderr)
             return 2
+        try:
+            nome_semplice(nome)   # diventa una cartella sotto --estrai
+        except argparse.ArgumentTypeError as e:
+            print(f"✗ --versioni: {e}", file=sys.stderr)
+            return 2
         refs.append((nome, ref))
     nomi = [n for n, _ in refs]
     if a.base not in nomi or len(set(nomi)) != len(nomi):
@@ -385,8 +391,8 @@ def versioni(a: argparse.Namespace) -> int:
     for nome, ref in refs:
         for rel in rels:
             try:
-                blob[(nome, rel)] = _git("rev-parse", f"{ref}:{rel}").strip()
-                testo = _git("show", f"{ref}:{rel}")
+                blob[(nome, rel)] = _git("rev-parse", "--verify", "--end-of-options", f"{ref}:{rel}").strip()
+                testo = _git("show", "--end-of-options", f"{ref}:{rel}")
             except subprocess.CalledProcessError:
                 print(f"✗ {rel} non esiste in {ref}", file=sys.stderr)
                 return 2

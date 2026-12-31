@@ -180,7 +180,7 @@ Esempio nel repo:
 | la **compilazione vera** di tutti i volumi, segnalibri compresi | `validate_booklets.py --stampa`, in CI con `typst` **a versione fissata** |
 | le sei **schede singole** | `--per-scheda` in CI (conta che siano sei) |
 | le **creature** fuori dal riquadro unico, per booklet | `misura_statblocchi_booklet.py --check`, in CI, tetto che scende soltanto |
-| la **prestampa**: corpo sotto 7 pt, testo oltre la gabbia, immagini sotto 300 dpi o tagliate dal bordo del foglio, riquadri spezzati | `misura_stampa.py --tutti --check`, job CI `stampa-misurata` |
+| la **prestampa**: corpo sotto 7 pt, testo oltre la gabbia, immagini sotto 300 dpi o tagliate dal bordo del foglio, riquadri spezzati | `misura_stampa.py --tutti --check`, job CI `stampa-misurata`; `--costi` ferma `widow` e `orphan` a `0%` nel typst |
 | **chi si incontra** nel capitolo (numeri, aspetto, ritratto, chi è, cosa vuole, tattica, mappa) e le **note di lavoro** in stampa | `misura_standard_tavolo.py`: indicatore, con cricchetto nei test sulle note |
 | quante **pagine** separano la scena dai numeri di chi c'è | `misura_distanza_pagine.py <PDF>`: indicatore, a mano |
 | lo **standard del volume** degli AP (ADR-0122): introduzione di capitolo, chiavi d'area uguali fra testo e mappa, mappa vicina alla descrizione, appendice di regione e PNG, ritratto dei PNG principali | `misura_distanza_pagine.py --volume --tutti --check`, passo non bloccante del job `stampa-misurata` (canale testing); `dm.py volume <manifest> --stampa`, passo `struttura` |
@@ -263,6 +263,36 @@ capitoli**. Tutti i percorsi sono relativi alla cartella del manifest.
 | `schede` | dove esce il riquadro intero delle creature ([ADR-0105](../../plans/adr/ADR-0105-ogni-creatura-esce-nello-stesso-riquadro.md)): `"appendice"` (predefinito) mette nell'incontro una riga con nome, GS, CA, pf, rimando e tattica e il riquadro in fondo al volume; `"qui"` lo lascia dove è scritto (volumi per i giocatori); `"entrambe"` lo lascia dove è scritto e aggiunge l'appendice, solo nel PDF |
 | `chi_si_incontra` | `true` porta in ogni capitolo, prima di stampare, le persone che vi si incontrano (scheda d'entrata con la riga **Chi è**, ritratto, riquadro con la tattica) e le piante delle mappe che nomina, prese dal master che le ha ([ADR-0107](../../plans/adr/ADR-0107-chi-si-incontra-sta-nel-capitolo.md), `dmcore/chi_si_incontra.py`). Va con `"schede": "entrambe"`. Il master non cambia. Solo catena di stampa |
 | `chapters[]` | `title` = etichetta del tab · `file` = markdown · `tag` = `dm` (⚠ SOLO DM) / `player` (✉ HANDOUT) / assente |
+
+---
+
+### 3-bis. L'indice e i rimandi
+
+In stampa (catena Typst) l'indice porta capitoli e sezioni con titoli brevi, le
+creature dell'appendice, le mappe e le lettere ai giocatori; i titoli escono
+senza «§N» e ogni rimando «§N» diventa un numero di pagina
+([ADR-0198](../../plans/adr/ADR-0198-l-indice-porta-titoli-brevi-e-i-rimandi-stampano-la-pagina.md)).
+I sorgenti tengono il «§». Con `"indice_profondita": 1` l'indice si ferma ai
+capitoli. La catena HTML toglie le direttive e lascia i «§».
+
+Le direttive sono commenti scritti sotto il titolo, fra righe vuote o altri
+commenti:
+
+| Direttiva | Che cosa fa |
+|---|---|
+| `<!-- breve: Titolo breve -->` | il titolo che leggono indice e rimandi; `-` tiene il titolo fuori dall'indice. Senza, il titolo si ricava da quello intero. Sul capitolo numerato vale solo se comincia come il titolo del manifest; se no vince il manifest |
+| `<!-- livello: EL 13 -->` | il livello dell'incontro, stampato accanto al titolo nella pagina: non entra in indice né nei segnalibri |
+| `<!-- rimandi: master 1 -->` | i «§» di questa sezione sono del master 1; al posto di `master n` va anche un nome dichiarato con `detto` |
+| `<!-- detto: supplemento -->` | sotto il primo titolo: «supplemento, §10» punta a questo capitolo |
+
+Un rimando si risolve nel capitolo che lo contiene, poi nel suo master, poi
+nell'unico master che ha quella sezione. Con due candidati l'esportazione si
+ferma (`RimandoAmbiguo`). Un documento fuori dal volume esce come «sez. N»,
+senza pagina.
+
+Il rimando risolto porta il numero di pagina. Il titolo lo accompagna solo se
+porta a un altro capitolo che non l'ha ancora nominato; fra parentesi è «vedi
+pagina N», altrove e in tabella «p. N».
 
 ---
 

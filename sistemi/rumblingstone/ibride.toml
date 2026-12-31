@@ -1,0 +1,22 @@
+# sistemi/rumblingstone/ibride.toml — il registro delle forme ibride (ADR-0126, D-B-ter)
+#
+# Una scheda che mescola regole di sistemi diversi (un talento del PF1e in una
+# scheda 3.5, o l'inverso) passa col motore `rumblingstone` solo se l'elemento
+# sta qui. Il registro è del DM: una voce si aggiunge dopo una sua scelta (card
+# o messaggio), mai per far tacere il verificatore. Una forma non registrata è
+# la violazione `ibrida.non_dichiarata`, anche nella variante.
+#
+# Questa cartella non è un plugin (non ha `sistema.toml`): `scripts/dmcore/sistemi.py`
+# non la carica. La legge `scripts/motore_scheda.py`.
+#
+# Una voce:
+#
+#   [[ibrida]]
+#   elemento = "Combat Expertise"      # nome inglese dell'elemento
+#   tipo     = "talento"               # talento | incantesimo
+#   origine  = "pf1e"                  # srd35 | dnd35 | pf1e: da dove viene la regola
+#   scheda   = "dnd35"                 # il sistema della scheda che la usa
+#   fonte    = "PRD, Feats"            # dove la regola è scritta
+#   data     = "2026-12-09"            # quando il DM l'ha accettata
+#
+# Vuoto al 2026-12-09: nessuna ibrida è ancora stata accettata dal DM.

@@ -35,6 +35,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dmcore.masters import DATI, PROSA, STORIA, destinazione  # noqa: E402
+from dmcore.testo import nome_semplice  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SESS = ROOT / "campaign" / "sessions"
@@ -148,7 +149,7 @@ def _suggest(name: str, g: tuple) -> str:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--since", default=None, help="Only sessions on/after this YYYY-MM-DD")
-    ap.add_argument("--session", default=None, help="Scan only this filename under campaign/sessions/")
+    ap.add_argument("--session", default=None, type=nome_semplice, help="Scan only this filename under campaign/sessions/")
     args = ap.parse_args()
     if not SESS.exists():
         print(f"[state_sync] No {SESS} — nothing to do."); return 0

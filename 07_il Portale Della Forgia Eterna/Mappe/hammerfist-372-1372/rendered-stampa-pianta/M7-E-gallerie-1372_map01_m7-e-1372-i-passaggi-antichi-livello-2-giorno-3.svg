@@ -498,12 +498,12 @@
 <rect x="214" y="615" width="28" height="56" fill="none" stroke="#7a1f1f" stroke-width="1.4" stroke-dasharray="6 4" opacity="0.85"/>
 <rect x="216" y="617" width="14" height="16.4" rx="2" fill="#f3e8cb" opacity="0.9"/>
 <text x="223" y="629.5" font-size="15.6" text-anchor="middle" fill="#7a1f1f" font-weight="normal" font-style="italic">a</text>
-<path d="M60 517L228 517L228 349L480 349L480 601L984 601" fill="none" stroke="#f3e8cb" stroke-width="3.6" opacity="0.6" stroke-linejoin="round"/>
-<path d="M60 517L228 517L228 349L480 349L480 601L984 601" fill="none" stroke="#2c8c3c" stroke-width="1.9" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M984 601L977.94 604.5L977.94 597.5Z" fill="#2c8c3c"/>
-<path d="M984 601L480 601L480 349L760 349L760 125" fill="none" stroke="#f3e8cb" stroke-width="3.6" opacity="0.6" stroke-linejoin="round"/>
-<path d="M984 601L480 601L480 349L760 349L760 125" fill="none" stroke="#1d6fd8" stroke-width="1.9" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M760 125L763.5 131.06L756.5 131.06Z" fill="#1d6fd8"/>
+<path d="M60 517L228 517L228 349L480 349L480 601L788 601L788 685" fill="none" stroke="#f3e8cb" stroke-width="3.6" opacity="0.6" stroke-linejoin="round"/>
+<path d="M60 517L228 517L228 349L480 349L480 601L788 601L788 685" fill="none" stroke="#2c8c3c" stroke-width="1.9" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M788 685L784.5 678.94L791.5 678.94Z" fill="#2c8c3c"/>
+<path d="M788 685L788 601L480 601L480 349L760 349L760 153L788 125" fill="none" stroke="#f3e8cb" stroke-width="3.6" opacity="0.6" stroke-linejoin="round"/>
+<path d="M788 685L788 601L480 601L480 349L760 349L760 153L788 125" fill="none" stroke="#1d6fd8" stroke-width="1.9" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M788 125L786.19 131.76L781.24 126.81Z" fill="#1d6fd8"/>
 <circle cx="321" cy="340" r="10.6" fill="#7a1f1f" stroke="#fbf1dc" stroke-width="1.4"/>
 <text x="321" y="345.6" font-size="15.6" text-anchor="middle" fill="#fbf1dc" font-weight="bold" font-style="normal">1</text>
 <circle cx="97" cy="508" r="10.6" fill="#7a1f1f" stroke="#fbf1dc" stroke-width="1.4"/>

@@ -36,6 +36,8 @@ python3 scripts/milestone_pronte.py                          # una riga per mile
 python3 scripts/milestone_pronte.py --pronte                 # solo le versioni pronte
 python3 scripts/milestone_pronte.py --check --solo-integrita # il registro, senza lanciare i comandi
 python3 scripts/milestone_pronte.py --github                 # numeri e titoli confrontati con GitHub
+python3 scripts/milestone_pronte.py --json > /tmp/ms.json
+python3 scripts/piano_ripresa.py --milestone --stati /tmp/ms.json  # avanzamento e prontezza, e le eccezioni
 ```
 
 Una milestone è **pronta** quando tutti i criteri sono veri tranne
@@ -43,10 +45,25 @@ Una milestone è **pronta** quando tutti i criteri sono veri tranne
 PR di rilascio qui sotto, e allora la milestone è **rilasciata**. Il comando
 esce 2 se il registro è rotto, 0 altrimenti, anche se niente è pronto.
 
+Un criterio può essere di tipo `piano` ([ADR-0177](../../plans/adr/ADR-0177-ogni-nodo-del-piano-dichiara-la-sua-milestone.md)):
+`nodi-fatti`, uno per v1.2.0…v1.5.0, vero se ogni nodo del piano master con
+quel `Milestone:` è `[x]` con un Visto che ha una prova. L'elenco dei nodi sta
+solo nel piano: un nodo nuovo con quella milestone riapre il criterio, e un
+nodo che va a un'altra milestone lo chiude.
+
+`piano_ripresa.py --milestone` mette accanto due numeri che non sono la stessa
+cosa: l'avanzamento (nodi fatti su nodi della milestone) e la prontezza (criteri
+veri su criteri, letti dall'uscita di `milestone_pronte.py --json` passata con
+`--stati`). Elenca anche le eccezioni: nodi aperti su una milestone già
+rilasciata, nodi `da-collocare`, nodi senza campo. Un nodo aperto su una
+milestone rilasciata si sposta alla successiva; con `--check` il comando esce 1
+finché ce n'è uno. Il 9/12 sono R-031 e R-036, aperti su v1.1.0.
+
 Il workflow [`milestone.yml`](../../.github/workflows/milestone.yml) lo lancia
 a ogni push su main e ogni lunedì alle 06:35 UTC, e scrive l'esito nel
-riepilogo del run. Finché è in testing scrive «Aprirebbe la issue: milestone
-vX.Y.Z pronta» senza aprirla; da stable apre una issue per versione.
+riepilogo del run. Quando una milestone è pronta, il job `rilascio` apre da
+solo la PR di rilascio in bozza ([ADR-0191](../../plans/adr/ADR-0191-la-pr-di-rilascio-si-apre-da-sola-in-bozza.md),
+R-296): a voi resta il merge.
 
 Il registro si aggiorna a mano, in una PR, quando:
 
@@ -57,9 +74,31 @@ Il registro si aggiorna a mano, in una PR, quando:
   `{"data": "AAAA-MM-GG", "dove": "file e riga, o voce MS, dove l'ha detto"}`.
   Una conferma senza il posto in cui è scritta non vale.
 
-## Fare un rilascio
+## La PR di rilascio che si apre da sola
 
-È una PR come le altre:
+Con la milestone pronta, `milestone.yml` prepara il ramo `rilascio/vX.Y.Z` con
+`python3 scripts/release_plan.py --prepara X.Y.Z` (sposta «Non rilasciato» sotto
+`## [X.Y.Z] - data` e alza `__version__`) e apre la PR in bozza. Che cosa fa e
+che cosa no:
+
+- Una PR alla volta, la versione pronta più bassa. Non ne apre una seconda se ce
+  n'è una aperta, se il ramo ha già una PR in qualunque stato, o se la versione
+  ha già il tag o la sezione nel CHANGELOG.
+- Una PR chiusa senza unire non si riapre: il bot rispetta chi l'ha chiusa. Per
+  farla ripartire si cancella il ramo `rilascio/vX.Y.Z`.
+- La PR non si aggiorna dopo l'apertura. Se in «Non rilasciato» su main entra
+  altro, si porta a mano sul ramo prima di unire. La data è quella di apertura.
+- Si ferma con la variabile di repository `RILASCIO_PR_OFF=1`.
+- Si prova senza GitHub: `python3 scripts/release_plan.py --decidi X.Y.Z` (dice
+  `apri` o `salta` e perché) e `python3 -m pytest scripts/tests/test_rilascio.py`
+  (il passo del workflow gira con un `gh` finto).
+
+La revisione della documentazione qui sotto resta un passo umano: va fatta sulla
+bozza prima di toglierla dalla bozza.
+
+## Fare un rilascio a mano
+
+È una PR come le altre, ed è anche quello che la PR automatica fa al posto vostro:
 
 ```bash
 # 1. CHANGELOG.md: le righe di «Non rilasciato» vanno sotto

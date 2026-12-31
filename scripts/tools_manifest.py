@@ -84,55 +84,36 @@ def load_manifest():
     return data
 
 
-def _enum(schema: dict, *path: str):
-    """Estrae una lista enum annidata dallo schema (mantiene gli enum in sync)."""
-    node = schema.get("properties", {})
-    for i, key in enumerate(path):
-        node = node.get(key, {})
-        if i < len(path) - 1:
-            # scendi in items/properties a seconda della struttura
-            if "items" in node:
-                node = node["items"].get("properties", {})
-            else:
-                node = node.get("properties", {})
-    return node.get("enum")
+# --------------------------------------------------------------------------- #
+# Validazione (R-302, ADR-0192): lo schema lo applica `jsonschema`, il resto e' semantica
+# --------------------------------------------------------------------------- #
+def _percorso(e) -> str:
+    return "/".join(str(p) for p in e.absolute_path) or "(radice)"
 
 
-# --------------------------------------------------------------------------- #
-# Validazione (subset pragmatico dello JSON Schema, stdlib-only)
-# --------------------------------------------------------------------------- #
 def validate(manifest: dict, schema: dict) -> list[str]:
+    """Gli errori del manifest. La forma (campi, enum, tipi, pattern) la giudica
+    `jsonschema` sullo schema di `scripts/schemas/`; qui restano le regole che uno
+    schema non dice: id unici, `use_case` che e' una domanda e non il `summary`,
+    il file del tool che esiste."""
+    try:                       # solo qui: il server MCP importa questo modulo e resta senza dipendenze
+        from jsonschema import Draft7Validator
+    except ImportError:        # il manifest si valida con jsonschema (R-302, requirements.txt)
+        print("[tools_manifest] manca jsonschema: pip install -r requirements.txt", file=sys.stderr)
+        raise SystemExit(2)
     errors: list[str] = []
-    required = schema.get("required", [])
-    cat_enum = schema["properties"]["category"]["enum"]
-    lang_enum = schema["properties"]["language"]["enum"]
-    stab_enum = schema["properties"]["stability"]["enum"]
-    arg_type_enum = schema["properties"]["args"]["items"]["properties"]["type"]["enum"]
-    in_kind_enum = schema["properties"]["inputs"]["items"]["properties"]["kind"]["enum"]
-    out_kind_enum = schema["properties"]["outputs"]["items"]["properties"]["kind"]["enum"]
-    id_pat = re.compile(schema["properties"]["id"]["pattern"])
-
+    validatore = Draft7Validator(schema)
     seen_ids: set[str] = set()
     for i, t in enumerate(manifest["tools"]):
-        tid = t.get("id", f"<voce #{i}>")
-        for field in required:
-            if field not in t:
-                errors.append(f"{tid}: campo obbligatorio mancante '{field}'")
-        if "id" in t:
-            if not id_pat.match(t["id"]):
-                errors.append(f"{tid}: id non conforme al pattern")
+        tid = t.get("id", f"<voce #{i}>") if isinstance(t, dict) else f"<voce #{i}>"
+        for e in sorted(validatore.iter_errors(t), key=lambda x: list(map(str, x.absolute_path))):
+            errors.append(f"{tid}: {_percorso(e)}: {e.message}")
+        if not isinstance(t, dict):
+            continue
+        if isinstance(t.get("id"), str):
             if t["id"] in seen_ids:
                 errors.append(f"{tid}: id duplicato")
             seen_ids.add(t["id"])
-        if t.get("category") not in cat_enum:
-            errors.append(f"{tid}: category '{t.get('category')}' fuori enum")
-        if t.get("language") not in lang_enum:
-            errors.append(f"{tid}: language '{t.get('language')}' fuori enum")
-        if t.get("stability") not in stab_enum:
-            errors.append(f"{tid}: stability '{t.get('stability')}' fuori enum")
-        for b in ("stdlib_only", "idempotent"):
-            if b in t and not isinstance(t[b], bool):
-                errors.append(f"{tid}: '{b}' deve essere booleano")
         # use_case: la domanda a cui il tool risponde (lotto C di
         # PIANO-QUALITA-DEL-CODICE). Un campo obbligatorio che si puo' riempire
         # copiando il summary non serve a niente, quindi qui si controlla che
@@ -145,42 +126,9 @@ def validate(manifest: dict, schema: dict) -> list[str]:
                 errors.append(f"{tid}: use_case troppo corto per dire qualcosa")
             if uc.strip() == (t.get("summary") or "").strip():
                 errors.append(f"{tid}: use_case e' una copia del summary")
-        elif "use_case" in t:
-            errors.append(f"{tid}: use_case deve essere una stringa")
-        # args
-        for a in t.get("args", []):
-            if a.get("type") not in arg_type_enum:
-                errors.append(f"{tid}: arg '{a.get('name')}' type '{a.get('type')}' fuori enum")
-            for f in ("name", "type", "required", "desc"):
-                if f not in a:
-                    errors.append(f"{tid}: arg '{a.get('name')}' privo di '{f}'")
-        # inputs / outputs
-        for inp in t.get("inputs", []):
-            if inp.get("kind") not in in_kind_enum:
-                errors.append(f"{tid}: input kind '{inp.get('kind')}' fuori enum")
-        for out in t.get("outputs", []):
-            if out.get("kind") not in out_kind_enum:
-                errors.append(f"{tid}: output kind '{out.get('kind')}' fuori enum")
-        # blocchi obbligatori annidati
-        det = t.get("determinism")
-        if not isinstance(det, dict) or "deterministic" not in det:
-            errors.append(f"{tid}: 'determinism.deterministic' mancante")
-        fx = t.get("side_effects")
-        if not isinstance(fx, dict) or not {"writes_canon", "git_commit", "network"} <= set(fx or {}):
-            errors.append(f"{tid}: 'side_effects' incompleto (servono writes_canon/git_commit/network)")
-        # sistema: le capacità chieste ai plugin dei sistemi di gioco (ADR-0111).
-        # Che ogni sistema attivo le dichiari lo verifica scripts/sistemi.py --check.
-        if "sistema" in t:
-            sis = t["sistema"]
-            cap = sis.get("capacita") if isinstance(sis, dict) else None
-            if not isinstance(cap, list) or not cap or set(sis) != {"capacita"}:
-                errors.append(f"{tid}: 'sistema' deve essere {{\"capacita\": [...]}} non vuoto")
-            elif any(not isinstance(c, str) or not re.fullmatch(r"[a-z_]+\.[a-z_]+", c) for c in cap):
-                errors.append(f"{tid}: 'sistema.capacita' ha un nome non nella forma area.nome")
         # il file esiste?
-        p = REPO / t.get("path", "")
-        if t.get("path") and not p.exists():
-            errors.append(f"{tid}: path inesistente '{t.get('path')}'")
+        if isinstance(t.get("path"), str) and t["path"] and not (REPO / t["path"]).exists():
+            errors.append(f"{tid}: path inesistente '{t['path']}'")
     return errors
 
 
@@ -208,7 +156,13 @@ REGISTRO_MISURE = REPO / "plans" / "eval" / "componenti.json"
 #: con la ragione. Una riga qui è una scelta: si scrive il perché, o lo strumento
 #: entra in CI. Oggi è vuota: ogni verificatore in coda è un lavoro aperto, non
 #: un'eccezione (ADR-0124, ADR-0099).
-ESENTI_CI: dict[str, str] = {}
+ESENTI_CI: dict[str, str] = {
+    "scripts/misura_contesto.py": "serve la tabella di /context di un thread vero (claude -p): su un runner di CI non c'è e un file finto misurerebbe il finto",
+    "scripts/contenuti_nei_rami.py": "giudica i rami vivi di origin (--fetch), che cambiano ogni ora: in CI darebbe un esito che non dipende dalla PR; oggi esce 1 su un ramo reale",
+    "scripts/build_oggetti_cc0.py": "le tessere degli oggetti non sono ancora fatte: --check esce 0 senza misurare niente, una prova finta; si lancia quando ci sono",
+    "scripts/mappa_dipinta.py": "i passi sulla CPU vogliono opencv-python-headless (canale testing, ADR-0099, requirements-dev) e il lancio spinge un kernel su Kaggle con un token: da CI girano solo i test di piano e di parametri in scripts/tests/test_mappa_dipinta.py; si toglie quando il job installa OpenCV",
+    "scripts/misura_ripetizioni_frasi.py": "serve sentence-transformers (canale unstable, ADR-0099): il pacchetto non è in requirements-dev e il job non lo installa",
+}
 
 
 def e_verificatore(t: dict) -> bool:
@@ -354,6 +308,22 @@ def mcp_eseguibile(t: dict, root: Path | None = None) -> bool:
     return ((root or REPO) / t["path"]).is_file()
 
 
+def args_mcp(t: dict) -> list[dict]:
+    """Gli argomenti che il server espone: un flag in `mcp_vietati` non compare nemmeno nello schema."""
+    vietati = set(t.get("side_effects", {}).get("mcp_vietati", []))
+    return [a for a in t.get("args", []) if not (a["name"].startswith("-") and a["name"].split("/")[0] in vietati)]
+
+
+def mcp_nome(chiave: str) -> str:
+    """Il nome MCP di un tool: `^[A-Za-z0-9_]{1,64}$`. Una regola, per tutti (R-315).
+
+    Era scritta in tre posti (manifest, esecutore, registro) e con una variante in piu':
+    una che cambia da sola fa nascere due nomi per lo stesso tool.
+    """
+    import re
+    return re.sub(r"[^A-Za-z0-9_]", "_", chiave)[:64]
+
+
 def mcp_key(nome_arg: str) -> str:
     """Il nome che un argomento CLI prende dentro l'`inputSchema` MCP.
 
@@ -384,7 +354,7 @@ def emit_mcp(manifest: dict) -> str:
         if not mcp_eseguibile(t):
             continue
         props, required = {}, []
-        for a in t.get("args", []):
+        for a in args_mcp(t):
             key = mcp_key(a["name"])
             schema = {"type": _TMAP.get(a["type"], "string"), "description": a["desc"]}
             if a.get("choices"):
@@ -393,7 +363,7 @@ def emit_mcp(manifest: dict) -> str:
             if a.get("required"):
                 required.append(key)
         tools.append({
-            "name": t["id"].replace("/", "_").replace("-", "_"),
+            "name": mcp_nome(t["id"]),
             # Il caso d'uso viene prima: chi sceglie fra 46 tool ha bisogno di
             # sapere a quale domanda rispondono, non di come sono fatti.
             "description": f'{t["use_case"]}\n\n{t["summary"]}',
@@ -439,10 +409,12 @@ def emit_markdown(manifest: dict) -> str:
              "**Da un client MCP** ([`mcp-tools.json`](mcp-tools.json), "
              "[ADR-0030](../../plans/adr/ADR-0030-server-mcp-sui-tool.md)): "
              "`python3 scripts/mcp_server.py` — JSON-RPC su stdio, catalogo preso "
-             "da questo stesso manifest. È **read-only per difetto**: i tool "
-             "marcati «Canone» qui sotto sono elencati ma non partono senza "
-             "`--allow-write`, perché il canone si scrive su un branch di gruppo "
-             "con l'occhio del DM sopra (ADR-0007). Le voci esposte sono "
+             "da questo stesso manifest. È **read-only per difetto**: senza "
+             "`--allow-write` parte solo ciò che elenca "
+             "[`sola_lettura.toml`](../../scripts/sola_lettura.toml) "
+             "([ADR-0200](../../plans/adr/ADR-0200-in-sola-lettura-il-server-dei-tool-nega-tutto-salvo-gli-ammessi.md)); "
+             "il canone si scrive su un branch di gruppo con l'occhio del DM "
+             "sopra (ADR-0007). Le voci esposte sono "
              f"{sum(1 for x in manifest['tools'] if mcp_eseguibile(x))}: le "
              "cartelle di `converters/` non sono programmi e non compaiono.", ""]
     by_cat: dict[str, list] = {}

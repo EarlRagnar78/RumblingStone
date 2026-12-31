@@ -193,13 +193,13 @@ pf-dado: 1d12
 ts: Temp +0, Rifl +2, Vol +2
 iniziativa: +5
 attacchi:
-  - Artiglio +1 (1d4+1) o scimitarra +1 (1d6+1)
+  - Artiglio +1 (1d4+1) o scimitarra +1 (1d6+1, 18-20)
 ```
 **Iniziativa** +5
 
 **Difesa** **CA 15** · **pf 6** (1d12) · TS Tempra +0, Riflessi +2, Volontà +2 · RD 5/contundente, immune al freddo, tratti dei non-morti
 
-**Attacco** **Mischia** artiglio +1 (1d4+1) o scimitarra +1 (1d6+1)
+**Attacco** **Mischia** artiglio +1 (1d4+1) o scimitarra +1 (1d6+1, 18-20)
 
 **Tattiche** A3, sei esemplari. Con A4 profanata hanno +1 e +2 pf per DV. Riconsacrare l'altare li riporta a livello base: è la ricompensa concreta per il chierico.
 
@@ -418,11 +418,11 @@ ca: 15
 pf: 9
 ts: —
 attacchi:
-  - Lancia +3 (1d8+1)
+  - Lancia +3 (1d8+1, ×3)
 ```
 **Difesa** **CA 15** · **pf 9**
 
-**Attacco** **Mischia** lancia +3 (1d8+1)
+**Attacco** **Mischia** lancia +3 (1d8+1, ×3)
 
 **Tattiche** Quattro, più Orsola. Non sono soldati: se muore uno, gli altri tre scappano a meno che Orsola non sia in vista.
 

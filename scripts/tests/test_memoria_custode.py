@@ -325,6 +325,17 @@ class TestTetto(Base):
         self.assertEqual(codice, 0)
         self.assertTrue(any("coda" in a for a in json.loads(out)["avvisi"]))
 
+    def test_l_avviso_sulla_coda_separa_le_nuove_dalle_vecchie(self):
+        vecchia = "### MS-???? · 2027-01-03 · vecchia senza campi\n"
+        (self.coda / "storta.md").write_text(
+            vecchia + "\n" + vecchia.replace("2027-01-03", "2027-01-04"), encoding="utf-8")
+        codice, out, _ = self.gira("verifica", "--json")
+        self.assertEqual(codice, 0)
+        avviso = next(a for a in json.loads(out)["avvisi"] if a.startswith("coda"))
+        self.assertIn("1 voci nuove incomplete (dal 2027-01-04)", avviso)
+        self.assertIn("1 vecchie da completare (R-372)", avviso)
+        self.assertIn("storta.md: riga 3", avviso)
+
 
 class TestCerca(Base):
     def test_tre_fonti(self):

@@ -1092,5 +1092,9 @@
   ],
   "notes": [
     "Contratto ricavato il 2026-11-09 dalla griglia di `08_La Battaglia Di Hammerfist/Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` (mappa 5) con `import_ultraclear.py`. Griglia e contratto restano identici: lo controlla `scripts/tests/test_contratti_mappe.py`. Chi cambia la mappa cambia questo file e rigenera la griglia con `compile_map_json.py`."
-  ]
+  ],
+  "luogo": "Hammerfist, pendio sud",
+  "quota": "570 m ; s.l.m. circa, la linea hobgoblin alla riga 39",
+  "dislivello": "+50 m ; sulla piana, che comincia 300 m a sud delle mura, fuori mappa",
+  "cartellini": ["F3 ; fossato e cancello | +80 m (600 m s.l.m.)", "F39 ; linea hobgoblin | +50 m (circa 570 m s.l.m.)"]
 }

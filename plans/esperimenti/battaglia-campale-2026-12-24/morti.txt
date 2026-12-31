@@ -1,0 +1,18 @@
+con cure e incantesimi - 20000 prove, seme 1372
+Gorthak Yrsa+Harbek {'un morto sul colpo': 3.7, "due o piu'": 0.1, 'almeno un morente': 1.5, 'morto o morente': 5.1, 'generale battuto o in fuga': 99.9}
+Gorthak Yrsa+Nala {'un morto sul colpo': 14.3, "due o piu'": 0.9, 'almeno un morente': 22.1, 'morto o morente': 33.2, 'generale battuto o in fuga': 98.2}
+Gorthak Borin+Yrsa {'un morto sul colpo': 22.9, "due o piu'": 0.6, 'almeno un morente': 34.7, 'morto o morente': 55.4, 'generale battuto o in fuga': 99.3}
+Gorthak Yrsa+Dara {'un morto sul colpo': 10.4, "due o piu'": 0.0, 'almeno un morente': 14.7, 'morto o morente': 25.1, 'generale battuto o in fuga': 100.0}
+Gorthak Harbek+Nala {'un morto sul colpo': 86.6, "due o piu'": 23.2, 'almeno un morente': 48.7, 'morto o morente': 94.5, 'generale battuto o in fuga': 36.2}
+Gorthak Borin+Harbek {'un morto sul colpo': 25.2, "due o piu'": 0.7, 'almeno un morente': 7.9, 'morto o morente': 31.9, 'generale battuto o in fuga': 98.4}
+Grimjaw Yrsa+Harbek {'un morto sul colpo': 6.7, "due o piu'": 1.7, 'almeno un morente': 1.3, 'morto o morente': 7.3, 'generale battuto o in fuga': 97.6}
+Grimjaw Yrsa+Nala {'un morto sul colpo': 23.6, "due o piu'": 8.0, 'almeno un morente': 13.3, 'morto o morente': 28.7, 'generale battuto o in fuga': 81.7}
+Grimjaw Borin+Yrsa {'un morto sul colpo': 16.8, "due o piu'": 2.5, 'almeno un morente': 10.1, 'morto o morente': 23.5, 'generale battuto o in fuga': 93.3}
+Grimjaw Yrsa+Dara {'un morto sul colpo': 20.1, "due o piu'": 5.6, 'almeno un morente': 13.2, 'morto o morente': 26.5, 'generale battuto o in fuga': 84.9}
+Grimjaw Harbek+Nala {'un morto sul colpo': 72.8, "due o piu'": 32.0, 'almeno un morente': 16.8, 'morto o morente': 74.7, 'generale battuto o in fuga': 53.2}
+Grimjaw Borin+Harbek {'un morto sul colpo': 31.0, "due o piu'": 6.6, 'almeno un morente': 5.5, 'morto o morente': 33.2, 'generale battuto o in fuga': 90.1}
+assedio: diamanti -> (almeno un morto %, almeno due %, morti in media)
+Borin e Yrsa due volte {'tutti e due i generali battuti o in fuga %': 92.8, 0: (36.2, 6.2, 0.43), 1: (6.2, 0.6, 0.07), 2: (0.6, 0.0, 0.01)}
+Yrsa e Dara due volte {'tutti e due i generali battuti o in fuga %': 84.6, 0: (29.0, 7.3, 0.37), 1: (7.3, 0.6, 0.08), 2: (0.6, 0.0, 0.01)}
+Yrsa e Dara, poi Yrsa e Harbek {'tutti e due i generali battuti o in fuga %': 97.3, 0: (16.6, 2.4, 0.19), 1: (2.4, 0.2, 0.03), 2: (0.2, 0.0, 0.0)}
+Yrsa e Harbek, poi Yrsa e Nala {'tutti e due i generali battuti o in fuga %': 81.6, 0: (26.5, 8.6, 0.35), 1: (8.6, 0.3, 0.09), 2: (0.3, 0.0, 0.0)}

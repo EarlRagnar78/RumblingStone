@@ -8,7 +8,18 @@
 > **Decisioni**: manifest per-tool + registry · nuova `docs/` con INDEX ·
 > de-collisione `Script/`→`converters/` · normalizzazione + refactor mirato.
 
-## Stato: 🟢 eseguito (2026-07-24)
+## Stato: ✅ completo (2026-12-09, R-072)
+
+Eseguito il 2026-07-24 (F0-F7). Prova, rilanciata il 2026-12-09:
+`tools_manifest.py --check` dice 176 tool conformi, copertura completa, 0
+warning (erano 37 al 24/7); `test_tools_manifest.py` e `test_determinism.py`
+passano (11 test). Il «70/70» del 24/7 non è stato rilanciato come cifra: non c'è più un
+comando che lo riproduca. I due residui opzionali sono già lotti della
+[milestone v1.5.0](https://github.com/gsamuele78/RumblingStone/milestone/5),
+con i criteri `shellcheck-bloccante` e `convertitori-test` in
+`plans/milestone.json`; in CI shellcheck è bloccante dal 2026-12-23, su tutti
+gli `.sh` tracciati tranne `scripts/Old/` (job `validate` di
+`.github/workflows/ci.yml`). Qui non restano lotti.
 
 ## Lotti
 
@@ -34,9 +45,9 @@
       + [`docs/reference/TOOL-AUTHORING-STANDARD.md`](../docs/reference/TOOL-AUTHORING-STANDARD.md),
       applicato dal gate CI.
 
-## Gate / follow-up (al tavolo / opzionali)
+## Condizioni scritte (rimandate alla milestone v1.5.0)
 
-- 📅 shellcheck: oggi **non bloccante** (non verificabile nell'ambiente di sviluppo);
+- ✅ 2026-12-23: shellcheck **bloccante** in CI (ok di Jfs su card). Storia della voce: era **non bloccante** (non verificabile nell'ambiente di sviluppo);
   promuovere a bloccante dopo una passata pulita su `converters/Image-to-webp`.
   *Condizione*: la passata pulita. 🔀 **Spostata il 2026-11-09 in
   [AMBIENTE A6](PIANO-AMBIENTE-RIPRODUCIBILE.md)**, che ha la stessa voce

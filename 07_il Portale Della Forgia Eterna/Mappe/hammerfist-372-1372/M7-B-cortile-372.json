@@ -1,0 +1,743 @@
+{
+ "schema_version": "1.0",
+ "title": "M7-B — L'arena del duello: Skullcrusher il Nero (tattica BOSS, ≈372 DR, cortile interno)",
+ "units_in": "squares",
+ "scale_m_per_square": 1.5,
+ "map_size": [
+  24,
+  18
+ ],
+ "base_terrain": "🟫",
+ "north": "N",
+ "tipo": "tattica",
+ "ambiente": "esterno",
+ "luogo": "Hammerfist ≈372 DR, il cortile interno e la porta principale",
+ "quota": "620 m s.l.m.",
+ "dislivello": "+100 m; sulla piana dell'orda, a sud",
+ "regions": [
+  {
+   "terrain": "⬛",
+   "rect": [
+    1,
+    4,
+    1,
+    2
+   ],
+   "label": "Edificio / corpo di fabbrica (muratura piena: blocca vista e movimento)"
+  },
+  {
+   "terrain": "⬛",
+   "rect": [
+    4,
+    4,
+    1,
+    1
+   ],
+   "label": "Edificio / corpo di fabbrica (muratura piena: blocca vista e movimento)"
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    13,
+    4,
+    3,
+    1
+   ],
+   "label": "Pavimento lavorato"
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    10,
+    5,
+    4,
+    1
+   ],
+   "label": "Pavimento lavorato"
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    11,
+    6,
+    2,
+    5
+   ],
+   "label": "Pavimento lavorato"
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    11,
+    11,
+    1,
+    1
+   ],
+   "label": "Pavimento lavorato"
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    12,
+    12,
+    1,
+    5
+   ],
+   "label": "Pavimento lavorato"
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    11,
+    13,
+    1,
+    3
+   ],
+   "label": "Pavimento lavorato"
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    21,
+    16,
+    2,
+    1
+   ],
+   "label": "Pavimento lavorato"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    0,
+    2,
+    14,
+    1
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    16,
+    2,
+    8,
+    1
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    0,
+    3,
+    6,
+    1
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    10,
+    3,
+    4,
+    1
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    16,
+    3,
+    2,
+    1
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    22,
+    3,
+    2,
+    13
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    0,
+    4,
+    1,
+    14
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    21,
+    4,
+    1,
+    1
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    1,
+    6,
+    1,
+    3
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    1,
+    10,
+    1,
+    8
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    2,
+    15,
+    1,
+    3
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    3,
+    16,
+    8,
+    2
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    13,
+    16,
+    8,
+    2
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    23,
+    16,
+    1,
+    1
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    21,
+    17,
+    2,
+    1
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🟦",
+   "rect": [
+    19,
+    7,
+    1,
+    1
+   ],
+   "label": "Acqua profonda"
+  }
+ ],
+ "structures": [
+  {
+   "type": "☁️",
+   "rect": [
+    0,
+    0,
+    21,
+    2
+   ]
+  },
+  {
+   "type": "☁️",
+   "rect": [
+    22,
+    0,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "☁️",
+   "at": [
+    21,
+    1
+   ]
+  },
+  {
+   "type": "⚒",
+   "at": [
+    3,
+    6
+   ]
+  },
+  {
+   "type": "❔",
+   "at": [
+    1,
+    9
+   ]
+  },
+  {
+   "type": "🌉",
+   "rect": [
+    4,
+    8,
+    1,
+    3
+   ]
+  },
+  {
+   "type": "🌉",
+   "at": [
+    3,
+    9
+   ]
+  },
+  {
+   "type": "🌉",
+   "at": [
+    5,
+    9
+   ]
+  },
+  {
+   "type": "🌉",
+   "rect": [
+    14,
+    13,
+    1,
+    3
+   ]
+  },
+  {
+   "type": "🌉",
+   "at": [
+    13,
+    14
+   ]
+  },
+  {
+   "type": "🌉",
+   "at": [
+    15,
+    14
+   ]
+  },
+  {
+   "type": "🌉",
+   "rect": [
+    19,
+    8,
+    1,
+    3
+   ]
+  },
+  {
+   "type": "🌉",
+   "at": [
+    18,
+    9
+   ]
+  },
+  {
+   "type": "🌉",
+   "at": [
+    20,
+    9
+   ]
+  },
+  {
+   "type": "🏗",
+   "at": [
+    3,
+    11
+   ]
+  },
+  {
+   "type": "🏗",
+   "at": [
+    20,
+    11
+   ]
+  },
+  {
+   "type": "🏮",
+   "rect": [
+    2,
+    4,
+    2,
+    1
+   ]
+  },
+  {
+   "type": "🔔",
+   "at": [
+    19,
+    3
+   ]
+  },
+  {
+   "type": "🗼",
+   "at": [
+    18,
+    3
+   ]
+  },
+  {
+   "type": "🗼",
+   "at": [
+    23,
+    17
+   ]
+  },
+  {
+   "type": "🗿",
+   "rect": [
+    11,
+    4,
+    2,
+    1
+   ]
+  },
+  {
+   "type": "🚪",
+   "rect": [
+    11,
+    16,
+    1,
+    2
+   ]
+  },
+  {
+   "type": "🚪",
+   "at": [
+    12,
+    17
+   ]
+  },
+  {
+   "type": "🚪",
+   "rect": [
+    14,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    2,
+    7,
+    1,
+    8
+   ]
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    21,
+    5,
+    1,
+    9
+   ]
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    4,
+    5,
+    2,
+    1
+   ]
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    4,
+    11,
+    2,
+    1
+   ]
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    17,
+    5,
+    2,
+    1
+   ]
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    17,
+    11,
+    2,
+    1
+   ]
+  }
+ ],
+ "notes": [
+  "Canone DM 2026-12-22: cinta alta 10,5 m; camminamento sul colmo largo 3 m = 2 quadretti (🔳). Due scale lungo le facce interne, non simmetriche. Ovest: C08-C15 (12 m, circa 41°), sale a S, piede in C08 lontano dalla porta, pianerottolo in cima in C16 accanto al colmo (B16 e C17). Est: V06-V14 (13,5 m, circa 38°), sale a N, piede a sud, pianerottolo in cima in V05 accanto al colmo (W05). Pianerottoli a +10,5 m; scale sotto i 45°, nessun costo di movimento in più (SRD, gradual stairs). Dal primo gradino al pianerottolo: 6 m, ovest 1 round ed est 2; 9 m, 1 round. Varco a terra: M17 sotto la porta principale; la postierla è una porta segreta nel muro ovest in B10, dietro la scala; la fucina in B05-B06 interrompe il colmo ovest.",
+  "Passaggio segreto non disegnato: nota DM [INFERRED] accanto alla statua (L-M05), fonte ARC08-DEF-2 r.878 (mai aperto nel 1372), decide il DM."
+ ],
+ "deroghe": [
+  {
+   "codice": "posa/nel-muro",
+   "motivo": "porta principale e porta della montagna attraversano il muro a terra, sotto il camminamento, che la griglia a un livello disegna sopra di loro"
+  }
+ ],
+ "nomi_in_legenda": {
+  "🔳": "Camminamento sulle mura, +10,5 m",
+  "🪜": "Scale a +10,5 m (6 m: ovest 1 round, est 2 / 9 m: 1 round)",
+  "🚪": "A terra: porta principale e della montagna"
+ },
+ "simboli_locali": {
+  "☁️": "zona aerea: serve volo o gittata"
+ },
+ "units": [
+  {
+   "token": "⚫",
+   "at": [
+    21,
+    0
+   ],
+   "name": "Boss / comandante"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    3,
+    8
+   ],
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    3,
+    10
+   ],
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    3,
+    15
+   ],
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    5,
+    8
+   ],
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    5,
+    10
+   ],
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "area": {
+    "rect": [
+     6,
+     3,
+     4,
+     1
+    ]
+   },
+   "quantity": 4,
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    6,
+    15
+   ],
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    9,
+    10
+   ],
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    10,
+    11
+   ],
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    10,
+    13
+   ],
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    11,
+    12
+   ],
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    12,
+    11
+   ],
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    13,
+    8
+   ],
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    13,
+    13
+   ],
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    13,
+    15
+   ],
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    15,
+    13
+   ],
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "area": {
+    "rect": [
+     15,
+     15,
+     2,
+     1
+    ]
+   },
+   "quantity": 2,
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    18,
+    8
+   ],
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    18,
+    10
+   ],
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "area": {
+    "rect": [
+     19,
+     15,
+     2,
+     1
+    ]
+   },
+   "quantity": 2,
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "area": {
+    "rect": [
+     20,
+     3,
+     2,
+     1
+    ]
+   },
+   "quantity": 2,
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    20,
+    8
+   ],
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    20,
+    10
+   ],
+   "name": "PG / alleati"
+  }
+ ]
+}

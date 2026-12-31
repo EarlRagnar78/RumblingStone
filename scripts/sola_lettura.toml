@@ -1,0 +1,265 @@
+# Ciò che il server (MCP, API, SDK) lascia partire senza --allow-write. Tutto il resto è negato:
+# un tool che qui non c'è, un argomento non elencato, un valore di sottocomando non elencato.
+#
+#   argomenti = gli argomenti ammessi (nome senza trattini)
+#   scelte    = per un sottocomando o un argomento a elenco chiuso, i soli valori ammessi
+#   richiesti = flag che devono esserci: senza, il tool scriverebbe
+#
+# Una voce entra solo se passa scripts/tests/test_sola_lettura_ammessi.py, che la lancia su una
+# copia del repo e boccia ogni file cambiato, connessione di rete o processo non previsto.
+# La riga di comando non passa di qui.
+
+# -- lettura dello stato, regole, schede --------------------------------------
+[leggi_stato]
+argomenti = ["sezione", "elenco"]
+
+[regola_consulta]
+argomenti = ["chiave", "json"]
+scelte = { capacita = "*", sistema = "*" }
+
+[cerca_scheda]
+argomenti = ["cerca", "file"]
+
+[memoria_storica]
+argomenti = ["parole", "pr", "adr", "tema", "da", "a", "id", "elenco", "limite", "pagina", "json", "check"]
+
+[memoria_custode]
+argomenti = ["parole", "tema", "senza-link", "json", "limite"]
+scelte = { comando = ["cerca"] }
+
+[sistemi]
+argomenti = ["di", "skill", "json", "check"]
+
+[fase1]
+argomenti = ["bersagli", "check", "limite"]
+
+# -- suggerimenti --------------------------------------------------------------
+[suggest_encounter]
+argomenti = ["el", "env", "factions", "alliance", "inject-npc", "wild", "seed", "list-all", "con-generatore", "piu-cattivi"]
+
+[suggest_loot]
+argomenti = ["el", "from-encounter", "factions", "pcs", "wild", "seed", "all-proposals"]
+
+[suggest_map]
+argomenti = ["env", "type", "name", "list"]
+
+[genera_creatura]
+argomenti = ["gs", "tipo", "taglia", "dv", "classe", "elite", "standard", "piu-cattivi", "quanti", "seed", "json"]
+scelte = { ruolo = "*" }
+
+[stato_scena]
+argomenti = ["stati", "check"]
+
+# -- validatori ----------------------------------------------------------------
+[validate_bestiario]
+argomenti = ["rules", "json"]
+
+[validate_booklets]
+argomenti = ["manifest", "spiega", "json"]
+
+[validate_corredo]
+argomenti = ["corredo", "rigoroso", "json"]
+
+[validate_docs]
+argomenti = ["doc", "verbose", "json", "prossimo-adr", "readme-adr", "readme-fatti"]
+
+[validate_lingua]
+argomenti = ["files", "strict", "avvisi"]
+
+[validate_maps]
+argomenti = ["repo-root", "json"]
+
+[validate_modules]
+argomenti = ["verbose", "json", "tetto-el"]
+
+[validate_norme_editoriali]
+argomenti = ["superficie", "json"]
+
+[validate_prosa]
+argomenti = ["files", "strict", "documenti", "prima-dopo", "rispetto-a", "foglio", "proponi-grafie"]
+
+[validate_skills]
+argomenti = ["repo-root", "json"]
+
+[validate_standalone]
+argomenti = ["dir"]
+
+[validate_state]
+argomenti = ["json", "verbose"]
+
+[validate_tipografia]
+argomenti = ["strict"]
+scelte = { solo = "*" }
+
+[validate_pg]
+argomenti = ["json", "verbose"]
+
+[validate_specchietti]
+argomenti = ["json", "richiedi-tutti", "radice"]
+
+# -- verifiche e misure --------------------------------------------------------
+[verifica_mappe]
+argomenti = ["files"]
+
+[collaudo_mappe]
+argomenti = ["files", "strict", "solo-errori"]
+
+[qualita_mappe]
+argomenti = ["files", "classifica", "strict", "solo-errori"]
+
+[verifica_scheda]
+argomenti = ["percorsi", "json", "check", "tolleranza"]
+scelte = { motore = "*" }
+
+[verifica_talenti]
+argomenti = ["percorsi", "json", "check"]
+
+[verifica_rimandi]
+argomenti = ["percorsi", "json", "check"]
+
+[verifica_px]
+argomenti = ["registro", "state", "json"]
+
+[misura_craft]
+argomenti = ["densita", "box", "spotlight", "copertura", "mancanti", "p1", "metrature", "costrutto-italiano", "stile"]
+
+[measure_tokens]
+argomenti = ["json"]
+scelte = { tokenizer = ["chars/4"] }
+
+[misura_box_telecomando]
+argomenti = ["file", "check"]
+
+[misura_documentazione]
+argomenti = ["json", "check"]
+
+[punteggio_mqm]
+argomenti = ["modelli", "soglia", "distribuzione", "norme", "json", "confronta"]
+
+[coerenza_campagna]
+argomenti = ["percorsi", "state", "tattiche", "bestiario", "tutti", "json", "limite"]
+scelte = { cmd = ["fronti", "fatti"] }
+
+[vista_di_chi_scorre]
+argomenti = ["master", "json"]
+
+[inventory_inferred]
+argomenti = ["path", "check", "json"]
+richiesti = ["check"]
+
+# -- cancelli del repo ---------------------------------------------------------
+[check_plans_discipline]
+argomenti = ["base", "head", "json"]
+
+[controlla_marche]
+argomenti = ["base", "rigido"]
+
+[documentazione_allineata]
+argomenti = ["rispetto-a", "debito", "json", "check"]
+
+[decisioni_dm]
+argomenti = ["check"]
+richiesti = ["check"]
+
+[memoria]
+argomenti = ["check"]
+richiesti = ["check"]
+
+[render_pg]
+argomenti = ["check"]
+richiesti = ["check"]
+
+[incorpora_immagini_artefatti]
+argomenti = ["check"]
+richiesti = ["check"]
+
+[build_font_mappe]
+argomenti = ["check"]
+richiesti = ["check"]
+
+[render_schemi]
+argomenti = ["check"]
+richiesti = ["check"]
+
+[build_legend]
+argomenti = ["check"]
+richiesti = ["check"]
+
+[build_legenda_skill]
+argomenti = ["check"]
+richiesti = ["check"]
+
+[build_monster_catalog]
+argomenti = ["check"]
+richiesti = ["check"]
+
+[claudeignore_deny]
+argomenti = ["check"]
+richiesti = ["check"]
+
+[indice_references]
+argomenti = ["check"]
+richiesti = ["check"]
+
+[indice_prompt]
+argomenti = ["check", "cerca"]
+richiesti = ["check"]
+
+[eco_decisioni]
+argomenti = ["check", "radice"]
+
+[adozioni_in_attesa]
+argomenti = ["check"]
+
+[domande_developer]
+argomenti = ["check", "file", "json"]
+
+[copertura_scene]
+argomenti = ["check", "file", "contratto"]
+
+[registro_letture]
+argomenti = ["check"]
+
+[instradamento_skill]
+argomenti = ["check", "json", "casi", "frase", "comportamentale"]
+
+[catena_agenti]
+argomenti = ["prova", "percorso"]
+
+# -- ramo, piano, lavoro in corso ---------------------------------------------
+[campaign_branch]
+scelte = { "status|guard|ensure" = ["status", "guard"] }
+
+[piano_ripresa]
+argomenti = ["json", "check", "limite", "oggi", "piano"]
+
+[lavoro_in_corso]
+argomenti = ["check"]
+richiesti = ["check"]
+
+[contenuti_nei_rami]
+argomenti = ["check", "json", "base"]
+
+[extract_statblocks]
+argomenti = ["file", "check", "json"]
+
+[tools_manifest]
+argomenti = ["check"]
+richiesti = ["check"]
+
+[regole_claude]
+argomenti = ["check"]
+richiesti = ["check"]
+
+[provenienza_immagini]
+argomenti = ["cartelle", "check", "json"]
+richiesti = ["check"]
+
+[copertura_ci]
+argomenti = ["check", "json"]
+
+[motore_scheda]
+argomenti = ["json"]
+
+[misura_standard_tavolo]
+argomenti = ["dettaglio", "json", "manifest", "soglia", "prova"]

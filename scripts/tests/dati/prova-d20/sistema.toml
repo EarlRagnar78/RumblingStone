@@ -21,9 +21,24 @@ skill = []
 "statblocco.taglie" = { eredita = "d20", motivo = "famiglia" }
 "formule.regole" = { eredita = "d20", motivo = "famiglia" }
 "creature.armi" = { eredita = "dnd35", motivo = "stesse tabelle" }
+"creature.invocazioni" = { eredita = "dnd35", motivo = "stesse invocazioni" }
+"creature.psionici" = { eredita = "dnd35", motivo = "stessi poteri psionici" }
+"regole.condizioni" = { eredita = "dnd35", motivo = "stesse condizioni" }
+"regole.modelli" = { eredita = "dnd35", motivo = "stessi modelli" }
+"regole.trappole" = { eredita = "dnd35", motivo = "stesse trappole" }
+"regole.veleni_malattie" = { eredita = "dnd35", motivo = "stessi veleni e malattie" }
+"regole.ambienti" = { eredita = "dnd35", motivo = "stessi ambienti e pericoli" }
+"regole.archetipi" = { non_supportato = "come il 3.5: solo PF1e" }
+"regole.tratti" = { non_supportato = "come il 3.5: solo PF1e" }
+"regole.domini" = { non_supportato = "come il 3.5: i domini non hanno ancora i dati" }
+"regole.epico" = { eredita = "dnd35", motivo = "stesso livello epico" }
+"regole.mitico" = { non_supportato = "come il 3.5: il mitico è solo del PF1e" }
+"regole.tabelle_gioco" = { eredita = "dnd35", motivo = "stesse tabelle" }
+"regole.abilita_usi" = { eredita = "dnd35", motivo = "stesse abilità" }
 "creature.incantatori" = { eredita = "dnd35", motivo = "stesse tabelle" }
 "creature.prestigio" = { eredita = "dnd35", motivo = "stessi requisiti" }
 "creature.base" = { eredita = "dnd35", motivo = "stesse creature base" }
+"creature.png_livelli" = { non_supportato = "come il 3.5: i PNG con livelli non hanno dati" }
 "bonus.cumulo" = { eredita = "d20", motivo = "famiglia" }
 "stampa.etichette" = { eredita = "d20", motivo = "famiglia" }
 "lessico.abilita" = { eredita = "dnd35", motivo = "stesse abilità" }

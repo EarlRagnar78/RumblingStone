@@ -95,6 +95,6 @@ def behind_main_count(repo: Path, branch: "str | None" = None,
     None se il conteggio non è possibile (es. main assente)."""
     try:
         ref = branch or "HEAD"
-        return int(_git(repo, "rev-list", "--count", f"{ref}..{main}"))
+        return int(_git(repo, "rev-list", "--count", "--end-of-options", f"{ref}..{main}"))
     except (subprocess.CalledProcessError, ValueError):
         return None

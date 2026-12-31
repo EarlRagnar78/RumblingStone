@@ -210,6 +210,16 @@ class TestIlPdf(unittest.TestCase):
         righe = [((10, 100, 200, 110), "fuori"), ((60, 100, 200, 110), "dentro")]
         self.assertEqual(vc.fuori_margine(righe, 595, 842), ["fuori"])
 
+    def test_il_numero_nella_colonna_della_linguetta_passa(self):
+        """ADR-0197: il piè mette il numero sotto la linguetta, a destra e a sinistra."""
+        righe = [((21.6, 790, 29, 804), "6"), ((566.1, 790, 573.4, 804), "7")]
+        self.assertEqual(vc.fuori_margine(righe, 595.3, 842), [])
+
+    def test_il_numero_resta_bocciato_fuori_dalla_colonna_o_in_fondo(self):
+        righe = [((5, 790, 12, 804), "8"), ((21.6, 815, 29, 830), "9"),
+                 ((21.6, 100, 29, 114), "10"), ((21.6, 790, 120, 804), "11 nani")]
+        self.assertEqual(vc.fuori_margine(righe, 595.3, 842), ["8", "9", "10", "11 nani"])
+
     @unittest.skipUnless(typst_motore.disponibile(), "typst assente")
     def test_un_pdf_difettoso_viene_bocciato(self):
         try:

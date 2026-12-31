@@ -185,3 +185,7 @@ non fa fallire il criterio, quindi il quinto rilievo è accolto solo in parte. I
 passo di download in `milestone.yml` non è stato provato su un runner reale: lo
 si vede al primo giro del workflow dopo il merge. Il download non sta solo in
 `ci.yml`: lo fanno anche le milestone.
+
+## Addendum del 2026-12-09: la milestone usa anche il piano
+
+[ADR-0177](ADR-0177-ogni-nodo-del-piano-dichiara-la-sua-milestone.md) aggiunge ai tre tipi di criterio un quarto, `piano`: vero se ogni nodo di `plans/PIANO-RIPRESA-ORCHESTRATA.md` con `Milestone:` uguale a quella del criterio è `[x]` con un `Visto` che ha una prova. Il registro ne ha uno per v1.2.0…v1.5.0 (`nodi-fatti`) e non cita nessun nodo: l'elenco sta solo nel piano. `milestone_pronte.py` importa `piano_ripresa.py` per leggerlo; il criterio non lancia comandi e non pesa sul limite di durata. Il criterio non conta fra quelli del rilascio (`fatto-changelog`, `fatto-versione`, `fatto-tag`), quindi una milestone con un nodo aperto non è pronta. Il resto di questa decisione non cambia.

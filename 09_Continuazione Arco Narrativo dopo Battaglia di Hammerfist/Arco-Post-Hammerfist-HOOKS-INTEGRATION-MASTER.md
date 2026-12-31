@@ -45,11 +45,15 @@ Day 23-28 (anywhere on the road)
         └─ All PG  → Ghostlord refugee caravan (Ren Casadipietra + 30)
                      heading for Talar (which is already sacked)
 
-Day 28-32  Tournament Days 1-3 at Dauth (P2B arc).
+Day 25-30  Hella ritual, Sacred Forest (P1).
+Day 30-32  Tournament Days 1-3 at Dauth (P2B arc).
 Day 32     Vanguard Karruk siege of Dauth (parallel to Day 3 Tournament).
-Day 33-35  Hella ritual / Artemis Tower fight.
+Day 33-35  Last days to chase the Tower (mobile after Day 30).
+Day 34-38  Palio at Channathgate (P2D, optional, whole party).
 Day 36+    Convergence on Rethmar.
-Day 40-42  Phase 0-4 of Rethmar.
+Day 40     Phase 0 of Rethmar (Night of the Drow).
+Day 42     The horde arrives and encamps.
+Day 43-45  Phase 1-4 of Rethmar.
 
 PATHS (party choice):
   PATH-A   split classico (efficient, no support)
@@ -104,18 +108,19 @@ Giorno 23-28 Possibili incontri sulla strada:
            - CAROVANA PROFUGHI dal Thornwaste (Ghostlord hook).
            - Drow scout per Artemis (se va alla Torre).
            - Voci della strada per Tordek.
-Giorno 27-36 PALIO DI CHANNATHGATE (P2D, opzionale, PARALLELO al Torneo):
-           attivita di citta sulla Dawn Way ~35 mi E di Rethmar. Corsa +
-           Consiglio; deadline rinforzi Day 37-38. Split-party lecito.
-           Vince il Drappellone = Matrice del Mythal (Fase 4). Vedi
-           P2D-PALIO-CHANNATHGATE-INTEGRAZIONE.md §3.1.
 Giorno 28  Arrivo a Dauth (per chi ci va al Torneo) — preliminari.
-Giorno 30  Cerimonia apertura Torneo (Day 1). [Palio Giorno 1 in parallelo]
+Giorno 30  Cerimonia apertura Torneo (Day 1).
 Giorno 31  Day 2 Torneo.
 Giorno 32  Day 3 Torneo + assedio Vanguard a Dauth.
-Giorno 33-35  Hella completa rituale Sacred Forest;
-              Artemis affronta Zalkatar nella Torre Invisibile
-              (se entro Flamerule = ~Day 30, altrimenti Torre cammina).
+Giorno 33-35  Artemis insegue la Torre Invisibile di Zalkatar, che dopo
+              il Day 30 cammina. Il rito di Hella nel Sacred Forest è
+              già chiuso (Day 25-30).
+Giorno 34-38 PALIO DI CHANNATHGATE (P2D, opzionale, DOPO il Torneo, a
+           gruppo unito): attivita di citta sulla Dawn Way ~35 mi E di
+           Rethmar. Corsa + Consiglio; la Seduta 2 (Giorno 33) si tiene
+           senza i PG. Rinforzi pieni se si parte entro il Giorno 38.
+           Vince il Drappellone = Matrice del Mythal (Fase 4). Vedi
+           P2D-PALIO-CHANNATHGATE-INTEGRAZIONE.md §3.1.
 Giorno 36  Convoglio dei superstiti del Torneo parte per Rethmar.
 Giorno 37  Convergenza dei PG verso Rethmar.
 Giorno 40  Notte dei Drow (Phase 0).

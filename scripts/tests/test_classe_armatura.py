@@ -84,6 +84,65 @@ class TestGiudizio(unittest.TestCase):
         self.assertEqual(len(nv), 1)
 
 
+class TestScudiPF1e(unittest.TestCase):
+    """R-246: la tabella degli scudi PF1e ha nomi inglesi «shield, heavy steel» e la CA li legge in ogni forma."""
+
+    def _scudo(self, testo):
+        v = [x for x in CA.leggi(f"({testo})", "pf1e") if x.tipo == "scudo"]
+        return [(x.valore, x.atteso, x.des_max) for x in v]
+
+    def test_i_nomi_con_la_virgola_si_leggono_in_ogni_forma(self):
+        for nome in ("heavy steel shield", "shield, heavy steel", "scudo pesante di acciaio"):
+            self.assertEqual(self._scudo(f"+2 {nome}, +1 Des"), [(2, 2, None)], nome)
+
+    def test_lo_scudo_torre_porta_il_suo_tetto_alla_destrezza(self):
+        self.assertEqual(self._scudo("+4 tower shield"), [(4, 4, 2)])
+
+    def test_lo_scudo_generico_vale_il_pesante(self):
+        self.assertEqual(self._scudo("+2 shield"), [(2, 2, None)])
+
+    def test_leggero_e_pesante_senza_materiale_hanno_la_loro_base(self):
+        self.assertEqual(self._scudo("+3 light shield +1"), [(3, 2, None)])      # base 1 + 1: il +3 è sbagliato
+        self.assertEqual(self._scudo("+1 scudo pesante"), [(1, 2, None)])        # il pesante dà +2
+        self.assertEqual(self._scudo("+2 scudo leggero +1"), [(2, 2, None)])
+
+    def test_il_3_5_non_cambia(self):
+        v = [x for x in CA.leggi("(+2 heavy steel shield, +1 Des)", "dnd35") if x.tipo == "scudo"]
+        self.assertEqual([(x.valore, x.atteso) for x in v], [(2, 2)])
+
+
+_PRD = Path.home() / ".cache/rumblingstone/srd/PSRD-Data-76ea47846041/book-cr.db"
+
+
+@unittest.skipUnless(_PRD.exists(), "il PRD PF1e non è nella cache")
+class TestScudiContoIlPRD(unittest.TestCase):
+    """R-248: i valori degli scudi PF1e riletti sulla tabella «Armor and Shields» del Core Rulebook (book-cr.db)."""
+
+    def test_ca_prova_e_fallimento_di_ogni_scudo(self):
+        import re
+        import sqlite3
+        from dmcore import sistemi as S
+        corpo = sqlite3.connect(_PRD).execute(
+            "select body from sections where name = 'Table: Armor and Shields'").fetchone()[0]
+        righe = re.findall(r"<tr[^>]*>(.*?)</tr>", corpo, re.S)
+        prd = {}
+        for r in righe:
+            c = [re.sub(r"<[^>]+>|&nbsp;", "", x).replace("&ndash;", "-").replace("&mdash;", "").strip()
+                 for x in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", r, re.S)]
+            if c and (c[0].lower().startswith("shield, ") or c[0].lower() == "buckler"):
+                prd[c[0].lower()] = c
+        tab = S.dati("pf1e", "creature.costruzione")["scudi"]
+        self.assertEqual(len(prd), 6)
+        for nome, v in tab.items():
+            riga = prd[nome]
+            # la nota 3 dello scudo torre resta attaccata al «+4» nella cella
+            self.assertEqual(f"+{v['ca']}", re.sub(r"\d$", "", riga[2]) if nome == "shield, tower" else riga[2], nome)
+            self.assertEqual(f"+{v['des_max']}" if "des_max" in v else "", riga[3], nome)
+            self.assertEqual(str(v["prova"]), riga[4], nome)
+            self.assertEqual(f"{v['fallimento']}%", riga[5], nome)
+
+
+
 class TestCancello(unittest.TestCase):
     """Quello che il controllo ha trovato è stato corretto: da qui in poi è un cancello."""
 

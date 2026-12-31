@@ -851,7 +851,8 @@ Smeraldo** (che i PG ora hanno), ma **non adesso**: se provano ad attraversarlo
 prima del rito, il varco non si apre: conta quattro, cioè si apre per i quattro
 Custodi insieme («La Resurrezione di Hella» §8-ter), e Hella è ancora morta. Lo apre la Corona alla soglia
 del «La Resurrezione di Hella»; il **Rubino NON apre il portale** — si
-accende **solo alla vittoria antica** e riporta i PG al 1372 (cucitura al
+accende **solo dopo la vittoria antica**, dopo il rito, la forgia, il vento e
+la voce di Moradin («Il Viaggio a 1.000 Anni fa» Scene 12-13), e riporta i PG al 1372 (cucitura al
 Cuore della Montagna → «Il Ritorno a Hammerfist»).
 - **Interazione (Artemis — NON la visione divina).** L'Anello vibra sul caos
   temporale; **Sapienza Magica CD 18**: Artemis capisce che la porta si sta
@@ -863,7 +864,8 @@ Cuore della Montagna → «Il Ritorno a Hammerfist»).
   scalda appena. Sotto la mano il portale dorato pulsa quattro volte, e il
   quarto battito è più debole degli altri:
   è la porta fisica del nodo N3 (§4-bis).
-- **Sviluppi.** Alla vittoria del «Il Viaggio a 1.000 Anni fa», A6 va al 100% e il Rubino si accende: la
+- **Sviluppi.** Alla vittoria del «Il Viaggio a 1.000 Anni fa», A6 va al 100%; il Rubino si accende dopo il rito,
+  alla Scena 13: la
   scena si unifica in una sola linea temporale — la profezia compiuta.
 
 ### A7 — «La Battaglia di Hammerfist» (SUD-EST · LIVE)

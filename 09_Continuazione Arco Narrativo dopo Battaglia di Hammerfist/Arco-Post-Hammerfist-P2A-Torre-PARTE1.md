@@ -12,7 +12,7 @@ Artemis (alleata/PNG chiave) ha bisogno che i PG esplorino e “ripuliscano” l
 
 ### 2. Struttura generale del Livello 1
 
-- EL medio: 11–12 per gruppo di 4 PG di livello 11–12.  
+- EL medio: 11–12 per gruppo di 4 PG di livello 13.  
 - Tema: ingresso difeso da costrutti, trappole di illusione e puzzle di percezione.[file:43]  
 - Obiettivo: raggiungere il varco per il Livello 2 sbloccando il sigillo di luce.[file:43]
 

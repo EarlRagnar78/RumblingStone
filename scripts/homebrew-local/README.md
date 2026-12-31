@@ -64,6 +64,11 @@ python3 scripts/dm.py hype setup   # = clone + NODE_ENV=local + npm install
 python3 scripts/dm.py hype start   # = NODE_ENV=local + npm start (con check mongod)
 ```
 
+I comandi `dm.py hype` (anche `docker` e `docker-stop` della Via B) passano dal
+plugin `homebrewery`, acceso nel repo. Se è spento escono con codice 2:
+`python3 scripts/dm.py integrazioni abilita homebrewery` lo riaccende. Il server
+MCP e l'API locale non li lanciano, perché cambiano la macchina.
+
 Il clone finisce in `scripts/homebrew-local/homebrewery/` (gitignorato:
 è software di terze parti, non contenuto di campagna).
 

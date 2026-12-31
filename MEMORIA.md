@@ -86,23 +86,23 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
-| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: rilascio 1.1.2 preparato (CHANGELOG `## [1.1.2]`, `__version__` 1.1.2):… | in corso: PR di rilascio non unita, nessun tag |
-| 2026-12-06 | PIANO-PIATTAFORMA-DI-SVILUPPO | R-010 (P1 per i pacchetti Python): `binari.CANALI` dà il canale a ognuno dei 24… | 🟡 R-010 al 67%: restano i binari e `converters/*/requirements.txt` |
-| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: rilascio 1.1.1 preparato come PR in bozza (CHANGELOG… | in corso: PR di rilascio non unita, nessun tag |
-| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138: dopo l'unione il job crea su EarlRagnar78 il tag e la Release del tag (… | ✅ lotto chiuso |
-| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138, il criterio «v1.1.0 allineata su EarlRagnar78» è chiuso: il run vero (47… | Misura: albero di EarlRagnar78 main 591541d5 uguale a quello del ramo `allineamento/v1.1.0`; `git diff --name-only v1.1.0 370e7774` elenca 10 file, tutti in… |
-| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-140, secondo seguito: la sveglia dichiara i thread senza nodo (`senza_nodo`,… | ✅ 225 test della sveglia; sul giro delle 05:53 del 6/12 16 thread senza nodo, 2 con proposta (R-015, R-051) e 14 da proporre; `--check-nodi` sul registro reale… |
-| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-152, quinto seguito: `scripts/rami_git.py` entra nel repo e legge per ogni ch… | ✅ 12 test di `rami_git`, 6 nuovi della sveglia; 12 PR aperte su 15 hanno run doppi sulla testa |
-| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-140, passo (b): undici nodi senza «Criteri:» ricevono i loro criteri eseguibi… | ✅ nodi con criteri da 25 a 36; cinque nodi al 100%, R-151 al 75% (la coda del thread non passa per difetti di un altro file della cartella), R-155 al 67%, R-15… |
-| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-138, il dispatch di `distribuzione-allinea.yml` normalizza il tag digitato a… | 51 test passano (tre nuovi, eseguono le righe del workflow con bash); il rilancio a secco di Jfs non è ancora avvenuto, quindi la correzione `--force` della #6… |
-| 2026-12-06 | PIANO-RIPRESA-ORCHESTRATA | R-182: i fatti del README sono un cancello. `validate_docs.py --readme-fatti` c… | in corso: nodo aperto fino al Visto della PR, R-080 resta aperto |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-170: nei PDF dei booklet le citazioni rientrate sotto una voce d'elenco non s… | ✅ |
-| 2026-12-05 | PIANO-RIPRESA-ORCHESTRATA | R-167: i prompt media in `campaign/ai-media-prompts/archi/ARCnn-<slug>/` (solo… | 🟡 PR aperta; nessun prompt eseguito su Gemini, quindi nessuno «provato»; il lettore audio e video resta una direzione scritta nel nodo |
+| 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-346: posa del cartiglio di nuovo rapida e marca di provenienza tolta dal cart… | ✅ `validate_maps.py` da 408 s a 97 s, nessun timeout alzato |
+| 2026-12-30 | PIANO-RIPRESA-ORCHESTRATA | R-265: ultimi ritocchi ai testi dell'ARC-08 per il 6/1 (tempi a piedi, Cavalier… | 🟡 Il nodo resta aperto: tempi a piedi e preparazione del cavaliere da provare al tavolo; il «35 sul drago non si è sorpresi» non è applicato perché alla prima… |
+| 2026-12-30 | PIANO-RIPRESA-ORCHESTRATA | R-346: cartigli delle quote per livello sulle mappe con più altezze e drago del… | ✅ 82 mappe allineate, verifica della 1A-3 senza bloccanti |
+| 2026-12-30 | PIANO-RIPRESA-ORCHESTRATA | R-265: cannocchiale di Dara ×10 con prove a 25, 30 e 35, tagli della Scena 4, s… | 🟡 Bozza: aspettano la mappa confermata, i ripari e la ronda di notte |
+| 2026-12-30 | … | R-346: su bocciatura dell'accampamento, la MAPPA 1A-3 di Hammerfist diventa la… | 🟡 i testi d'arco parlano ancora di campo: li porta il thread dell'arco 08; aperti tornanti e quote della strada |
+| 2026-12-30 | PIANO-RIPRESA-ORCHESTRATA | R-265: la carica di Hammerfist in sella, con gli arieti che tagliano i tornanti… | 🟡 Approvati da Jfs duello a piedi ai round 8-12 e scheda dell'ariete; da riconfermare la soglia della Chiamata alle Armi; lettore a freddo 6/10 (main 6, stesur… |
+| 2026-12-30 | … | R-265 (resta aperto): il torrione di vedetta di ARC-08 (storia, tre vie, salita… | Fase 2 della Scena 4 sul testo approvato dal DM il 26/12; Fase 1 coi tornanti: cengia di roccia sotto i tratti dritti, 187,5 m, pattuglia 63 round; mappe appro… |
+| 2026-12-30 | … | R-385 (resta aperto): Fauci riconosce solo l'ascia di Thorik; Vatore, se il gru… | 🟡 canone del DM del 26/12 applicato ai master e ai booklet di ARC-07; la scena del debito della radice aspetta il DM |
+| 2026-12-30 | … | R-409…R-417 e R-419 (test a tempo instabile): nodi per il lavoro dell'ordine de… | ✅ nove nodi scritti; i loro criteri sono falsi alla nascita |
+| 2026-12-30 | … | R-409: eccezione «lotto di Visti» in `--diff-nodo` (al massimo 10 nodi fra Vist… | 🟡 test verdi; `--appesi` in `piano.yml` è non bloccante; il job del lotto può fallire ma non è fra i controlli richiesti dal ruleset di `main`; non ancora gira… |
+| 2026-12-30 | … | R-418: le milestone non vanno in stallo (`--check` boccia la dipendenza aperta… | 🟡 `--check` integro (prima 1 violazione, R-322); R-410 resta da fare |
+| 2026-12-30 | … | Con la 1.2.0 si apre il lotto K (incontro tarato sul gruppo): la voce… | 🟡 lotto K da fare |
 
 ## Le misure che si portano dietro
 
-- **Decisioni**: 0 aperte, 326 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 357 voci, l'ultima MS-0357 del 2026-12-06 (`memoria_storica.py`, ADR-0127).
+- **Decisioni**: 0 aperte, 338 chiuse (`decisioni_dm.py`).
+- **Memoria storica**: 657 voci, l'ultima MS-0657 del 2026-12-30 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

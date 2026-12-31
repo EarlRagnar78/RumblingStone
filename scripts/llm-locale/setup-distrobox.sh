@@ -25,7 +25,8 @@ case "$(realpath "$DEST")/" in
   *) VOLUME=(--volume "$(realpath "$DEST"):$(realpath "$DEST"):rw") ;;
 esac
 
-if distrobox list --no-color 2>/dev/null | grep -qE "\|\s*$BOX\s*\|"; then
+# In variabile, non in un tubo: con pipefail grep -q può dare SIGPIPE a distrobox.
+if elenco="$(distrobox list --no-color 2>/dev/null)" && grep -qE "\|\s*$BOX\s*\|" <<<"$elenco"; then
   echo "==> 1/3 il box '$BOX' c'è già"
 else
   echo "==> 1/3 creo il box '$BOX' (Ubuntu 24.04 + driver NVIDIA dell'host)"

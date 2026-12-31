@@ -1,4 +1,5 @@
 # 🛡️ Thorik — Il Peso che Cammina Davanti
+<!-- breve: Per Thorik -->
 
 > *Per il giocatore di Thorik. Leggi in privato. Qui non ci sono istruzioni:
 > sono cose che il TUO personaggio sente, ricorda o si porta dentro — e che

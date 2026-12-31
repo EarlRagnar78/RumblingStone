@@ -10,7 +10,7 @@ spazio: 1,5 m
 portata: 1,5 m
 sensi: scurovisione 36 m
 ca: 13
-ca-dettaglio: touch 13, flat-footed 11 (+1 vs trappole)
+ca-dettaglio: touch 13, flat-footed 11 (+2 Des, +1 anello di protezione) (+1 vs trappole)
 pf: 37
 pf-dado: 3d6+4d4+14
 ts: Temp +4, Rifl +6, Vol +5

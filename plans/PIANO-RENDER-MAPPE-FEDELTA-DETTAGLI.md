@@ -20,6 +20,15 @@
 > Skill di dominio: `rumblingstone-mapmaking`. Regola d'oro dei piani: chi chiude
 > un lotto aggiorna checklist + `plans/INDEX.md` + `plans/CHANGELOG.md`.
 
+## Stato: ✅ completo (2026-12-09, R-072)
+
+Prova, rilanciata il 2026-12-09: `render_map_svg.py --strict --tutti-i-master`
+esce 0; `validate_maps.py` dice 73 SVG in 10 cartelle `rendered/` e 47 master,
+tutti ben formati e allineati; `test_contratti_mappe.py` passa (2 test).
+Il residuo, i callout grafici ancorati (F3 pieno), non è lavoro aperto: è una
+condizione scritta in §5. Si riapre se al tavolo o in un giro di lettura una
+nota di mappa non si capisce a quale casella si riferisce (Jfs, 2026-11-13).
+
 ---
 
 ## §0 — Decisione permanente (canone DM 2026-07-23)
@@ -126,7 +135,7 @@ nucleo F1→F5 in un passaggio; ambito effettivo per fase:
 | **F5 passata ARC-07** | ✅ 6 griglie rettangolari dell'Atlante (T-2, T-3, T-6, S-2, M7-B, CM-1) portate al contratto (header corretti 18×10/20×8, T-6 ripristinata 24×16, `@north S` su S-2, alcove→statue) e **rese** in `07_.../Mappe/rendered/ARC07-MAPPE-DEFINITIVO_map01…06.svg`; verifica visiva PNG su CM-1 e S-2 |
 | **F6 CI** | ✅ coperto da `validate_maps` esistente (ri-rende i master col parser nuovo e pretende byte-identità → il contratto è enforced su ogni SVG committato); `--strict` disponibile per il check dims in locale |
 
-**Residuo aperto (non bloccante)**: callout grafici ancorati (F3 pieno).
+**Residuo, ora condizione scritta (non lavoro aperto)**: callout grafici ancorati (F3 pieno).
 ⏳ **2026-11-13, Jfs sulla card (D5 del piano di recupero): «in attesa di un
 caso vero»**. *Condizione*: al tavolo o in un giro di lettura una nota di mappa
 non si capisce a quale casella si riferisce; si apre allora, con quella mappa

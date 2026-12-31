@@ -826,7 +826,7 @@ def versione_git(percorso: Path, revisione: str) -> str | None:
         rel = percorso.resolve().relative_to(ROOT)
     except ValueError:
         return None
-    fuori = subprocess.run(["git", "show", f"{revisione}:{rel.as_posix()}"],
+    fuori = subprocess.run(["git", "show", "--end-of-options", f"{revisione}:{rel.as_posix()}"],
                            cwd=ROOT, capture_output=True, text=True)
     return fuori.stdout if fuori.returncode == 0 else None
 

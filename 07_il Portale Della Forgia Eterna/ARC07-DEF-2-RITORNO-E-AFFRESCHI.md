@@ -632,7 +632,8 @@ Smeraldo** (che i PG ora hanno), ma **non adesso**: se provano ad attraversarlo
 prima del rito, il varco non si apre: conta quattro, cioè si apre per i quattro
 Custodi insieme (`DEF-3` §8-ter), e Hella è ancora morta `[CANONE — DM 2026-09-30]`. Lo apre la Corona alla soglia
 del `DEF-3`; il **Rubino NON apre il portale** — si
-accende **solo alla vittoria antica** e riporta i PG al 1372 (cucitura al
+accende **solo dopo la vittoria antica**, dopo il rito, la forgia, il vento e
+la voce di Moradin (`DEF-4` Scene 12-13) `[CANONE — DM 2026-12-13, sequenza Rubino]`, e riporta i PG al 1372 (cucitura al
 Cuore della Montagna → `DEF-5`).<!-- apparato --> Coerente con `LaCorona_di_Adamantio-DM.md`,
 state.md §6, `campaign-artifacts.md`.<!-- /apparato -->
 - **Interazione (Artemis — NON la visione divina).** L'Anello vibra sul caos
@@ -645,7 +646,8 @@ state.md §6, `campaign-artifacts.md`.<!-- /apparato -->
   scalda appena. Sotto la mano il portale dorato pulsa quattro volte, e il
   quarto battito è più debole degli altri `[CANONE — DM 2026-10-18, G2-55]`:
   è la porta fisica del nodo N3 (§4-bis).
-- **Sviluppi.** Alla vittoria del `DEF-4`, A6 va al 100% e il Rubino si accende: la
+- **Sviluppi.** Alla vittoria del `DEF-4`, A6 va al 100%; il Rubino si accende dopo il rito,
+  alla Scena 13 `[CANONE — DM 2026-12-13, sequenza Rubino]`: la
   scena si unifica in una sola linea temporale — la profezia compiuta.
 
 ### A7 — «La Battaglia di Hammerfist» (SUD-EST · LIVE)

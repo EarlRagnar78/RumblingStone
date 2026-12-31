@@ -1,6 +1,6 @@
 # ADR-0133 — La scheda a tutta pagina va su due colonne dentro il riquadro
 
-**Stato**: accettata, in prova fino al 2026-11-28
+**Stato**: accettata (2026-12-22; la prova fino al 2026-11-28 è chiusa)
 **Data**: 2026-11-14
 **Decisione-fonte**: il DM (Jfs), 2026-11-13 23:22: «verifica se nei manuali PF1e e 3.5 le schede sono a pagina piena o in colonna, misura, e adotta in testing e poi stable». Sulla card delle 23:30 ha scelto «Sì, due colonne nel riquadro», in prova 14 giorni.
 **Rapporti**: tocca il riquadro di [ADR-0105](ADR-0105-ogni-creatura-esce-nello-stesso-riquadro.md) e di [ADR-0091](ADR-0091-la-scheda-del-png-ha-una-forma.md), senza cambiarne l'ordine né i campi. Non tocca pagina, corpo e interlinea, che restano quelli del 12 novembre.
@@ -27,9 +27,10 @@ capo, e al tavolo la scheda si legge a colpo d'occhio.
 4. Una scheda più alta della pagina si spezza come prima, e le due colonne
    riprendono nella pagina dopo.
 5. Nelle pagine a due colonne non cambia niente.
-6. **In prova 14 giorni**: il 2026-11-28 il DM dice se resta, dopo averla
-   usata al tavolo. Per tornare indietro basta togliere il blocco `context`
-   in `intero` di `scripts/typst/tema-rumblingstone.typ`.
+6. **Prova chiusa il 2026-12-22**: il DM ha scelto sulla card «Tenere»,
+   dopo la stampa di prova affiancata (Resurrezione, pp. 72-73). Il riquadro
+   resta su due colonne. Per tornare indietro basta togliere il blocco
+   `context` in `intero` di `scripts/typst/tema-rumblingstone.typ`.
 
 ## Alternative
 

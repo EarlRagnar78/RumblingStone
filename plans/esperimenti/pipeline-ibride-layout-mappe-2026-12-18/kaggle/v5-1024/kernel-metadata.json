@@ -1,0 +1,18 @@
+{
+ "id": "gianfrancosamuele/rs-r288-p4",
+ "title": "rs-r288-p4",
+ "code_file": "rs-r288-p4.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "dataset_sources": [
+  "gianfrancosamuele/rs-r288-controlnet-canny-sdxl"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [],
+ "model_sources": [
+  "stabilityai/stable-diffusion-xl/pytorch/base-1-0/1"
+ ]
+}

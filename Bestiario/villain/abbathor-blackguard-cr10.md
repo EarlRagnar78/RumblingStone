@@ -23,6 +23,8 @@ voci:
   - Colpire il bene 4/giorno, attacco furtivo +1d6, aura di disperazione
 ```
 
+> Requisito speciale (Blackguard): ha avuto un contatto pacifico con un esterno malvagio evocato da lui o da altri (requisito speciale della Guardia Nera, SRD 3.5) Il contatto fu con un *barbazu* (diavolo barbuto, SRD 3.5, legale malvagio), che gli concesse il patto dell'avidità in cambio di tesori `[CANONE — DM 2026-12-16, card]`
+
 > **Versione scelta**: quella dell'incontro epico della scala di ossa (Blackguard 10, GS 10, 98 pf, CA 25), più forte dell'export PCGen (Ladro 1 / ex-Paladino 6 / Blackguard 2, 68 pf, CA 22) e scritta per questo scontro. Il testo lo fa umano; qui resta **nano**, come la fazione e il culto di Abbathor, e alla sua serie (For 18 Des 12 Cos 14 Int 10 Sag 12 Car 16) si applicano i modificatori del nano (Cos +2, Car −2). Con Cos 16 torna anche il «10d10+30» del testo, che con Cos 14 non tornava. Sag e Car salgono con due oggetti (nota qui sotto).
 
 > **pf 98**: quelli del testo, tirati e dentro la fascia legale di 10d10+30 (40-130); la media sarebbe 85. Si tengono perché sono i più alti.
@@ -42,6 +44,8 @@ Medium humanoid (dwarf), ex-Paladin 7 / Blackguard 3, LE.
 **Tattiche** Le dà l'incontro epico della scala di ossa, nell'arco 02 (il testo dell'incontro coi duergar di Abbathor, «Tactical Overview», dove gli antipaladini sono Blackguard 10): *Prima del combattimento* in «Initial Setup» (*arma corrotta* e *forza del toro*: con For 22 l'attacco sale a +18/+13, 1d8+7), *Durante il combattimento* in «Combat Tactics» (caricano la prima linea, colpire il bene e Fendere sul guerriero e sul monaco), *Morale* in «Mid-Combat Adjustments» (sotto metà pf passano alla difesa: imposizione delle mani e pozioni di *cura ferite moderate*).
 
 **Statistiche** For 18, Des 12, Cos 16, Int 10, Sag 16, Car 16 · BAB +10; Lotta +14 · **Talenti** Incalzare, Spezzare Migliorato, Attacco Poderoso, Arma Focalizzata (spada lunga) · **Equipaggiamento** armatura completa +2, scudo pesante d'acciaio +2, spada lunga sacrilega +1, mantello della resistenza +1, amuleto dell'armatura naturale +1, periapto della saggezza +4, mantello del carisma +2, 2 pozioni di *cura ferite moderate*, 2 pozioni di *forza del toro*
+
+**Abilità** Nascondersi +0, Conoscenze (religioni) +6, Diplomazia +8, Percepire Intenzioni +6, Guarire +5 (26 gradi su 26: Paladino 7, Cavaliere Nero 3; Int 10). Nascondersi è abilità di classe incrociata fino al Cavaliere Nero: 5 gradi costano 10 punti, e armatura completa e scudo pesante tolgono 6 (+1 Des). Requisiti del Cavaliere Nero (SRD): Nascondersi 5, Conoscenze (religioni) 2 gradi.
 
 **Capacità speciali**
 - **Benedizione oscura** (Sop): Car ai TS, già nel conto.

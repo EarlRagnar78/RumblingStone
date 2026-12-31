@@ -177,7 +177,7 @@ def carica_giudice():
 
 def _alla_revisione(rif: str, p: Path) -> str:
     rel = p.resolve().relative_to(ROOT).as_posix()
-    r = subprocess.run(["git", "-C", str(ROOT), "show", f"{rif}:{rel}"],
+    r = subprocess.run(["git", "-C", str(ROOT), "show", "--end-of-options", f"{rif}:{rel}"],
                        capture_output=True, text=True, errors="replace")
     return r.stdout if r.returncode == 0 else ""
 

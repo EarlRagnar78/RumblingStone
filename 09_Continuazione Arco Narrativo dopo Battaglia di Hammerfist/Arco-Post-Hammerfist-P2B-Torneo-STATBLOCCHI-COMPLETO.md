@@ -283,7 +283,7 @@ era (prima della card del 15/11): «Drago Rosso Adulto – CR 15 (Leader invasio
 - **Disguise Self psionico** (Su, sempre attivo, manifestazione gratuita): aspetto umano realistico. Annullato istantaneamente se subisce 30+ danni in un singolo colpo, se il *Disguise* viene investito da *True Seeing* / *Greater Dispel Magic* CL 11+, o se l’Orbe delle Otto Porte viene aperta a Porta 3+ entro 9 m.
 - **Slave Psionico (allievo)**: lo accompagna sempre. È un monaco umano (Adept 1) con cervello già parzialmente cerebromorfizzato — funge da “voce” per Sethrax e da bersaglio sacrificabile. Statistiche pari a un Adept 1 (PF 6, AC 12, parla con voce piatta).
 
-### Poteri psionici (5° livello, PP 37)
+### Poteri psionici (5° livello, PP 39: 25 + 12 + 2 da Psionic Talent)
 
 - *Charm Monster* (Vol CD 17), a volontà — usato in arena travestito come “Stunning Fist” mentale.
 - *Suggestion* (Vol CD 16), a volontà.

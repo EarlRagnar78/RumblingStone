@@ -275,7 +275,7 @@ def m7a() -> str:
     f.t(fx + 110, fy + 50, "cortile interno, +100", CORPO, "middle", style="italic")
     f.el(f'<rect x="{fx + fw / 2 - 9}" y="{fy + fh - 3}" width="18" height="6" fill="{C["lastre_b"]}" '
          f'stroke="{C["inchiostro"]}" stroke-width="0.8"/>')
-    f.el(f'<rect x="{fx + fw - 34}" y="{fy + fh - 3}" width="7" height="6" fill="{C["carta"]}" '
+    f.el(f'<rect x="{fx - 3}" y="{fy + 44}" width="6" height="7" fill="{C["carta"]}" '
          f'stroke="{C["inchiostro"]}" stroke-width="0.8"/>')
     for i in range(3):
         f.el(f'<path d="M{fx + fw + 2} {fy + 22 + i * 14} l7 4 l-7 4" fill="none" stroke="{C["inchiostro"]}" '
@@ -299,8 +299,8 @@ def m7a() -> str:
     py = 272
     f.el(f'<rect x="{x0}" y="{py}" width="{x1 - x0}" height="{560 - py}" fill="{C["caverna"]}" '
          f'stroke="{C["inchiostro"]}" stroke-width="0.8"/>')
-    f.t(x0 + 6, py + 11, "la piana dell'orda, quota 0 · le tende da 500 m a 1 km dalle mura", CORPO,
-        style="italic", fill=C["sbiadito"])
+    f.t(x1 - 6, py + 11, "la piana dell'orda, quota 0 · le tende da 500 m a 1 km dalle mura", CORPO,
+        "end", style="italic", fill=C["sbiadito"])
     # il blocco del comando
     bx, by, bw, bh = 150, 380, 196, 100
     for x, y in [(x, y) for x in range(26, 476, 30) for y in range(298, 548, 26)]:
@@ -333,14 +333,14 @@ def m7a() -> str:
     f.t(W / 2, 572, "a sud, oltre il campo: le colline dove dorme il drago", CORPO, "middle", style="italic",
         fill=C["sbiadito"])
     # la via dei PG
-    f.el(f'<path d="M{fx + fw - 30} {fy + fh + 4} C372 210 394 250 400 300 S410 360 380 368 '
-         f'L{bx + bw / 2 + 30} 368 L{bx + bw / 2 + 4} {by + bh / 2 - 15}" fill="none" stroke="{C["marker"]}" '
+    f.el(f'<path d="M{fx - 4} {fy + 48} C82 166 70 236 76 300 S86 360 116 368 '
+         f'L{bx + bw / 2 - 30} 368 L{bx + bw / 2 - 4} {by + bh / 2 - 15}" fill="none" stroke="{C["marker"]}" '
          f'stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#sc-freccia-r)"/>')
     # i numeri
     for n, x, y in ((1, fx + fw / 2, fy - 18), (2, fx + 18, fy + 18), (3, fx + 110, fy + 38),
-                    (4, fx + fw / 2 + 16, fy + fh + 10), (5, fx + fw - 30, fy + fh + 14), (6, fx + fw + 18, fy + 32),
+                    (4, fx + fw / 2 + 16, fy + fh + 10), (5, fx - 17, fy + 40), (6, fx + fw + 18, fy + 32),
                     (7, fx + fw + 12, fy + fh - 2), (8, fx + fw / 2 - 34, sy + 30), (9, fx + fw / 2 + 44, sy + 46),
-                    (10, 456, 168), (11, 410, 316), (12, 60, 420), (13, bx + 16, by + 34),
+                    (10, 456, 168), (11, 62, 316), (12, 60, 420), (13, bx + 16, by + 34),
                     (14, bx + bw / 2 + 36, by + bh / 2), (15, 300, 528)):
         f.num(n, x, y)
     f.h = 584
@@ -357,14 +357,14 @@ def m7a_legenda() -> str:
         (2, "Zona 1, Hammerfist giovane: mura bianche e nuove, sicura. La fucina originale e la statua del re"),
         (3, "Il cortile interno, +100: il duello con Skullcrusher, che entra dall'alto (M7-B)"),
         (4, "La porta e la targa. La rampa finale di 20 m fino alla spianata è un'inferenza da confermare"),
-        (5, "La postierla"),
+        (5, "La postierla: porta segreta nel muro ovest, dietro la scala"),
         (6, "Zona 3, le mura all'alba: le scale d'assedio sul tratto est (inferenza da confermare)"),
         (7, "La torre est"),
         (8, "La spianata degli arieti, +80, nuda"),
         (9, "La strada a tornanti, circa 500 m dal ciglio alla piana"),
         (10, "Il bosco a est e il portale d'arrivo, a circa 500 m (Scene 1-2)"),
-        (11, "La via dei PG (tratteggio rosso): dalla postierla giù per il fianco est, 100 m di dislivello, "
-             "lungo il lato est del campo, circa 1 km fino alla tenda; all'alba si risale lo stesso fianco"),
+        (11, "La via dei PG (tratteggio rosso): dalla postierla giù per il fianco ovest, 100 m di dislivello, "
+             "lungo il lato ovest del campo, circa 1 km, fino alla tenda da nord-ovest; all'alba si risale lo stesso fianco"),
         (12, "Zona 2, il mare di tende: i clan degli orchi a gruppi attorno al fuoco della banda "
              "(copertura); 10.000 dormono"),
         (13, "Le lance hobgoblin: quattro tende attorno al fuoco, ad anello attorno al capo; le vie battute "
@@ -461,12 +461,12 @@ def m7r() -> str:
          f'fill="#cdbf9c" stroke="{C["sbiadito"]}" stroke-width="1"/>')
     f.t(W / 2, 522, "LE COLLINE · dove dorme il drago", 8, "middle", fam="Cinzel")
     # la via dei PG
-    f.el(f'<path d="M{fx + fw - 6} {fy + fh + 2} C350 214 372 250 360 290 S{W / 2 + 40} 330 {W / 2 + 10} '
+    f.el(f'<path d="M{fx - 1} {fy + 24} C130 156 102 228 108 290 S180 336 {W / 2 - 10} '
          f'{py + 114}" fill="none" stroke="{C["marker"]}" stroke-width="1.6" stroke-dasharray="5 3" '
          f'marker-end="url(#sc-freccia-r)"/>')
-    for n, x, y in ((1, 40, 92), (2, fx + fw + 10, fy + 6), (3, fx - 54, fy + fh + 28), (4, fx + fw / 2 + 40,
+    for n, x, y in ((1, 40, 92), (2, fx + fw + 10, fy + 6), (3, fx - 24, fy + fh + 36), (4, fx + fw / 2 + 40,
                     fy + fh + 40), (5, 470, 196), (6, x0 + 24, py + 30), (7, W / 2 - 160, py + 90),
-                    (8, W / 2 + 22, py + 104), (9, 60, 512), (10, 362, 300)):
+                    (8, W / 2 + 22, py + 104), (9, 60, 512), (10, 86, 272)):
         f.num(n, x, y)
     return f.svg()
 
@@ -488,7 +488,7 @@ def m7r_legenda() -> str:
         (7, "Il mare di tende: una quindicina di clan, diecimila, da 500 m a 1 km dalle mura"),
         (8, "Il campo del capo e la tenda nera di Zog'tar (M7-H, M7-C)"),
         (9, "Le colline a sud, dove di notte dorme Skullcrusher"),
-        (10, "La via degli eroi nella notte: giù dal fianco est, lungo il lato est del campo"),
+        (10, "La via degli eroi nella notte: giù dal fianco ovest, lungo il lato ovest del campo"),
     ], colonne=1)
     f.h = round(yl + 6)
     return f.svg()

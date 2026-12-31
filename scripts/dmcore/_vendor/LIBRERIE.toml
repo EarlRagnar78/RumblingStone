@@ -19,3 +19,14 @@ wheel = "simpleeval-1.0.8-py3-none-any.whl"
 wheel_sha256 = "c9c4ff42879ebf0c05f6562cb81031869948916be343bcc950b81fcc081fe9ce"
 file = { "simpleeval.py" = "e5f725e0dad1cd27b846263b024efd88cde59b14d5a1670dd491a2bc9d05dcd7" }
 perche = "I1 di PIANO-MOTORE-AGNOSTICO-D20: ristretto passa 7/7 formule su 598 casi e rifiuta 50/50 espressioni ostili; CEL non è impacchettabile e tronca la divisione"
+
+[pluggy]
+versione = "1.6.0"
+licenza = "MIT"
+file_licenza = "LICENCE-pluggy"
+fonte = "https://pypi.org/project/pluggy/1.6.0/"
+repo = "https://github.com/pytest-dev/pluggy"
+wheel = "pluggy-1.6.0-py3-none-any.whl"
+wheel_sha256 = "e920276dd6813095e9377c0bc5566d94c932c33b27a3e3945d8389c374dd4746"
+file = { "pluggy/__init__.py" = "0fa769d609840e3b43a7c840c1073eaab81aba59cbe2296daea90b0ddfa0f6d8", "pluggy/_callers.py" = "804665946692615b2c676526a4d7e6602d1b755821da361b0057982afb913236", "pluggy/_hooks.py" = "13a7f79d8708e9d6c4b8ed069b2eb5a3380653fe7dfdeebd902d3c6b4e8406ea", "pluggy/_manager.py" = "2b8229fe99048ef4f6a0e21f40fa7c0b0016a1756710d81045ccbdb651a28b4a", "pluggy/_result.py" = "dd77f2ec3ae35db61bee9b91aaec98d956e274858daba3e9ed09ee12531d8fc4", "pluggy/_tracing.py" = "9d777604298381ff2327157e1cedcfab147e595e777969c5f01e001759c91a0a", "pluggy/_version.py" = "e45189369f4b924f6e3b17828d7a68086045efd02be8b18f391efe6ad06a6ffe", "pluggy/_warnings.py" = "b5dd00bd90697da9ab8820b73aab0bc31321f92cc03237e399ce7c4f9bcfde5c", "pluggy/py.typed" = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" }
+perche = "R-236, ADR-0193: gli hook dei plugin (dm_registra, dm_verifica, dm_su_sessione_chiusa); è il gestore di hook di pytest, MIT, solo libreria standard; non serve alla scoperta (entry point bocciati per misura)"

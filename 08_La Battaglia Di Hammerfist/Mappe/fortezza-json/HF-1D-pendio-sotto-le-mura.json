@@ -91,14 +91,14 @@
       "label": "Foresta densa (Furtività +5, copertura)"
     },
     {
-      "terrain": "🏰",
+      "terrain": "🟦",
       "rect": [
         0,
         0,
         12,
         1
       ],
-      "label": "Muro / roccia solida"
+      "label": "Acqua profonda"
     },
     {
       "terrain": "🟫",
@@ -214,7 +214,7 @@
         5,
         10
       ],
-      "name": "Boss / comandante"
+      "name": "Sergente"
     },
     {
       "token": "🔴",
@@ -222,7 +222,7 @@
         1,
         10
       ],
-      "name": "Nemico standard"
+      "name": "Lupo cavalcato da goblin"
     },
     {
       "token": "🔴",
@@ -230,7 +230,7 @@
         5,
         11
       ],
-      "name": "Nemico standard"
+      "name": "Hobgoblin di scorta"
     },
     {
       "token": "🔴",
@@ -238,7 +238,7 @@
         7,
         11
       ],
-      "name": "Nemico standard"
+      "name": "Hobgoblin di scorta"
     },
     {
       "token": "🔴",
@@ -246,7 +246,7 @@
         10,
         10
       ],
-      "name": "Nemico standard"
+      "name": "Lupo cavalcato da goblin"
     },
     {
       "token": "🔵",

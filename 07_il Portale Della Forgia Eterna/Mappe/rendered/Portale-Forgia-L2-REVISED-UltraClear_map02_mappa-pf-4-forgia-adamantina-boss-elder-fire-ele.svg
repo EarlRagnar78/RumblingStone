@@ -256,4 +256,5 @@
 <use href="#pr_gem" x="508.0" y="1153" width="18" height="18"/>
 <text x="535.0" y="1166" font-size="11" fill="#3b2e1e">💎 — Tesoro / oggetto magico</text>
 <!-- fonte: Portale-Forgia-L2-REVISED-UltraClear.md · SVG generato da scripts/render_map_svg.py (stile pergamena) · non modificare a mano -->
+<g class="cartiglio-quota"><path d="M480 728L480 542" stroke="#241c10" stroke-width="2.5"/><circle cx="480" cy="542" r="7" fill="#241c10"/><rect x="400" y="728" width="155.37" height="44.96" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="477.69" y="745.53" font-size="15.24" font-weight="bold" text-anchor="middle" fill="#241c10">altare levitante</text><text x="477.69" y="764.58" font-size="15.24" font-weight="bold" text-anchor="middle" fill="#241c10">+5 m</text></g>
 </svg>

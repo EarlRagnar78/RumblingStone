@@ -20,7 +20,7 @@ Thread «Scelte dell'8/11», ramo `claude/project-thread-9srfje`, una PR per voc
 - Voce 3: PR #366 unita il 2026-11-10 (873bacc). Voce 4: **PR #368** aperta il 2026-11-10 (ADR-0120, «d» eufonica), ultima del blocco; unita il 2026-11-10 (f65d78e): **blocco 1 chiuso**, thread risolto. Il controllo è in canale testing (avviso in validate_lingua, errore non bloccante con `--d-eufonica`), promozione dal 2026-11-24.
 - Lezione: un controllo nuovo nasce sempre in testing (ADR-0099), anche col corpus a zero; il padre lo verifica prima del merge.
 - Lezione: dopo ogni merge di main cercare i segni di conflitto (`git grep -nE '^(<<<<<<< |>>>>>>> )'`): la CI non li vede e la #365 li aveva lasciati in CHANGELOG.md.
-- `plans/esperimenti/sistemi-plugin-2026-11-07/impronte.py --confronta` non è in CI: dopo ogni modifica a Bestiario o conformita_statblocchi va lanciato e, se le differenze sono attese, `--scrivi`.
+- `plans/esperimenti/sistemi-plugin-2026-11-07/impronte.py --confronta` è in CI dal 24/12 (R-358): se una modifica a Bestiario, moduli o sessioni cambia un'uscita, prova incrociata e poi `--scrivi`.
 
 Lezioni sui controlli in locale: `ci.sh <dir>` con path assoluto e PATH del venv dello scratchpad davanti; `test_validate_pg` instabile in parallelo, `test_fase1` rosso anche su main. Dopo modifiche al Bestiario: `impronta_creature.py --scrivi` e `build_monster_catalog.py`; una fazione nuova con un solo membro fa fallire i test (usare una esistente). Dopo righe nei piani: `memoria.py`. Una nota in scheda che cita «Arma Focalizzata» senza arma fa contare il talento al cancello. Il ramo remoto viene cancellato al merge: `git fetch origin main` da solo, poi `checkout -B` da origin/main. → [[feedback-numeri-piu-forti-calcolati]]
 

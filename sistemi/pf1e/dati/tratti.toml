@@ -1,0 +1,1709 @@
+# sistemi/pf1e/dati/tratti.toml — generato da plans/esperimenti/r292-archetipi-tratti-domini/estrai_opzioni_classe.py
+# da PRD PF1e, devonjones/PSRD-Data@76ea4784 (Open Game Content, OGL 1.0a). Non si corregge a mano.
+# Solo nomi e numeri; nessuna descrizione (R-292, lotto 7).
+
+[[tratti]]
+nome = "Blood of Dragons"
+categoria = "bloodline"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Deathtouched"
+categoria = "bloodline"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Fiend Blood"
+categoria = "bloodline"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Black Sheep"
+categoria = "campaign"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Favored Son/Daughter"
+categoria = "campaign"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Outlander"
+categoria = "campaign"
+libro = "apg"
+
+[[tratti]]
+nome = "Anatomist"
+categoria = "combat"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Anatomist"
+categoria = "combat"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Armor Expert"
+categoria = "combat"
+libro = "apg"
+
+[[tratti]]
+nome = "Armor Expert"
+categoria = "combat"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Axe to Grind"
+categoria = "combat"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Battlefield Disciple"
+categoria = "combat"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Black Powder Bravado"
+categoria = "combat"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Black Powder Fortune"
+categoria = "combat"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Black Powder Interjection"
+categoria = "combat"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Bloodthirsty"
+categoria = "combat"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Bullied"
+categoria = "combat"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Bullied"
+categoria = "combat"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Cold and Calculating"
+categoria = "combat"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Courageous"
+categoria = "combat"
+libro = "apg"
+bonus = 2
+
+[[tratti]]
+nome = "Courageous"
+categoria = "combat"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Dedicated Defender"
+categoria = "combat"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Deft Dodger"
+categoria = "combat"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Deft Dodger"
+categoria = "combat"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Dirty Fighter"
+categoria = "combat"
+libro = "apg"
+
+[[tratti]]
+nome = "Dirty Fighter"
+categoria = "combat"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Dispelled Battler"
+categoria = "combat"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Easy Way or the Hard Way"
+categoria = "combat"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Evasive Sting"
+categoria = "combat"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Faith's Hunter"
+categoria = "combat"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Fencer"
+categoria = "combat"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Fencer"
+categoria = "combat"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Hidden Hand"
+categoria = "combat"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Hunter's Knack"
+categoria = "combat"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Indelible Ire"
+categoria = "combat"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Just Like New"
+categoria = "combat"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Killer"
+categoria = "combat"
+libro = "apg"
+
+[[tratti]]
+nome = "Killer"
+categoria = "combat"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Kin Guardian"
+categoria = "combat"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Larger Than Life"
+categoria = "combat"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Martial Performer"
+categoria = "combat"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Nature's Mimic"
+categoria = "combat"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Never Stop Shooting"
+categoria = "combat"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Reactionary"
+categoria = "combat"
+libro = "apg"
+bonus = 2
+
+[[tratti]]
+nome = "Reactionary"
+categoria = "combat"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Reckless"
+categoria = "combat"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Reckless Contempt"
+categoria = "combat"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Resilient"
+categoria = "combat"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Resilient"
+categoria = "combat"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Resolve of the Rejected"
+categoria = "combat"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Scarred Descendant"
+categoria = "combat"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Startling Report"
+categoria = "combat"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Surprise Weapon"
+categoria = "combat"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Tactician"
+categoria = "combat"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Unblemished Barrel"
+categoria = "combat"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Vigilant Battler"
+categoria = "combat"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Beacon of Faith"
+categoria = "faith"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Birthmark"
+categoria = "faith"
+libro = "apg"
+bonus = 2
+
+[[tratti]]
+nome = "Birthmark"
+categoria = "faith"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Blessed"
+categoria = "faith"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Caretaker"
+categoria = "faith"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Caretaker"
+categoria = "faith"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Child of the Temple"
+categoria = "faith"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Child of the Temple"
+categoria = "faith"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Devotee of the Green"
+categoria = "faith"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Devotee of the Green"
+categoria = "faith"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Disdainful Defender"
+categoria = "faith"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Ease of Faith"
+categoria = "faith"
+libro = "apg"
+
+[[tratti]]
+nome = "Ease of Faith"
+categoria = "faith"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Fate's Favored"
+categoria = "faith"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Fearless Defiance"
+categoria = "faith"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Focused Disciple"
+categoria = "faith"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "History of Heresy"
+categoria = "faith"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "History of Heresy"
+categoria = "faith"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Indomitable Faith"
+categoria = "faith"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Indomitable Faith"
+categoria = "faith"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Inspired"
+categoria = "faith"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Loyalty across Lifetimes"
+categoria = "faith"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Martial Manuscript"
+categoria = "faith"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Oathbound"
+categoria = "faith"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Omen"
+categoria = "faith"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Perpetual Companion"
+categoria = "faith"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Planar Savant"
+categoria = "faith"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Principled"
+categoria = "faith"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Prophesied"
+categoria = "faith"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Reincarnated"
+categoria = "faith"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Sacred Conduit"
+categoria = "faith"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Sacred Conduit"
+categoria = "faith"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Sacred Touch"
+categoria = "faith"
+libro = "apg"
+
+[[tratti]]
+nome = "Sacred Touch"
+categoria = "faith"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Scholar of the Great Beyond"
+categoria = "faith"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Scholar of the Great Beyond"
+categoria = "faith"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Schooled Inquisitor"
+categoria = "faith"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Spirit Sense"
+categoria = "faith"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Tireless Avenger"
+categoria = "faith"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Wanderer's Shroud"
+categoria = "faith"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Zealous Striker"
+categoria = "faith"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Air-Touched"
+categoria = "magic"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Alchemical Adept"
+categoria = "magic"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Alchemical Intuition"
+categoria = "magic"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Arcane Revitalization"
+categoria = "magic"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Arcane Temper"
+categoria = "magic"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Ascendant Recollection"
+categoria = "magic"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Bladed Magic"
+categoria = "magic"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Classically Schooled"
+categoria = "magic"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Classically Schooled"
+categoria = "magic"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Cross-Disciplined"
+categoria = "magic"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Cross-Knowledge"
+categoria = "magic"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Dangerously Curious"
+categoria = "magic"
+libro = "apg"
+
+[[tratti]]
+nome = "Dangerously Curious"
+categoria = "magic"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Desperate Resolve"
+categoria = "magic"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Desperate Speed"
+categoria = "magic"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Earth-Touched"
+categoria = "magic"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Eldritch Delver"
+categoria = "magic"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Enduring Mutagen"
+categoria = "magic"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Flame-Touched"
+categoria = "magic"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Focused Burn"
+categoria = "magic"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Focused Mind"
+categoria = "magic"
+libro = "apg"
+bonus = 2
+
+[[tratti]]
+nome = "Focused Mind"
+categoria = "magic"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Gifted Adept"
+categoria = "magic"
+libro = "apg"
+
+[[tratti]]
+nome = "Gifted Adept"
+categoria = "magic"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Greater Link"
+categoria = "magic"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Greater Purpose"
+categoria = "magic"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Hedge Magician"
+categoria = "magic"
+libro = "apg"
+
+[[tratti]]
+nome = "Hedge Magician"
+categoria = "magic"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Kin Bond"
+categoria = "magic"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Knowledgeable Caster"
+categoria = "magic"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Linked Surge"
+categoria = "magic"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Magic Crafter"
+categoria = "magic"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Magical Knack"
+categoria = "magic"
+libro = "apg"
+bonus = 2
+
+[[tratti]]
+nome = "Magical Knack"
+categoria = "magic"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Magical Lineage"
+categoria = "magic"
+libro = "apg"
+
+[[tratti]]
+nome = "Magical Lineage"
+categoria = "magic"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Magical Talent"
+categoria = "magic"
+libro = "apg"
+
+[[tratti]]
+nome = "Magical Talent"
+categoria = "magic"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Malleable Magic"
+categoria = "magic"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Mathematical Prodigy"
+categoria = "magic"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Meticulous Concoction"
+categoria = "magic"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Outcast's Intuition"
+categoria = "magic"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Partial Protege"
+categoria = "magic"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Perfectionist's Brew"
+categoria = "magic"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Possessed"
+categoria = "magic"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Pragmatic Activator"
+categoria = "magic"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Precise Treatment"
+categoria = "magic"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Reluctant Apprentice"
+categoria = "magic"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Resilient Caster"
+categoria = "magic"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Self-Taught Scholar"
+categoria = "magic"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Shrouded Casting"
+categoria = "magic"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Skeptic"
+categoria = "magic"
+libro = "apg"
+bonus = 2
+
+[[tratti]]
+nome = "Skeptic"
+categoria = "magic"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Storm-Touched"
+categoria = "magic"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Strength Foretold"
+categoria = "magic"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Tenacious Shifting"
+categoria = "magic"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Twinned Presence"
+categoria = "magic"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Unscathed"
+categoria = "magic"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Unseen but Not Undone"
+categoria = "magic"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Unstable Mutagen"
+categoria = "magic"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Volatile Conduit"
+categoria = "magic"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Water-Touched"
+categoria = "magic"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Brewmaster"
+categoria = "racial_dwarf"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Goldsniffer"
+categoria = "racial_dwarf"
+libro = "apg"
+bonus = 2
+
+[[tratti]]
+nome = "Goldsniffer"
+categoria = "racial_dwarf"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Tunnel Fighter"
+categoria = "racial_dwarf"
+libro = "apg"
+bonus = 2
+
+[[tratti]]
+nome = "Tunnel Fighter"
+categoria = "racial_dwarf"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Forlorn"
+categoria = "racial_elf"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Forlorn"
+categoria = "racial_elf"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Warrior of Old"
+categoria = "racial_elf"
+libro = "apg"
+bonus = 2
+
+[[tratti]]
+nome = "Warrior of Old"
+categoria = "racial_elf"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Animal Friend"
+categoria = "racial_gnome"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Animal Friend"
+categoria = "racial_gnome"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Rapscallion"
+categoria = "racial_gnome"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Rapscallion"
+categoria = "racial_gnome"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Elven Reflexes"
+categoria = "racial_half_elf"
+libro = "apg"
+bonus = 2
+
+[[tratti]]
+nome = "Elven Reflexes"
+categoria = "racial_half_elf"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Failed Apprentice"
+categoria = "racial_half_elf"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Failed Apprentice"
+categoria = "racial_half_elf"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Brute"
+categoria = "racial_half_orc"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Outcast"
+categoria = "racial_half_orc"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Freedom Fighter"
+categoria = "racial_halfling"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Freedom Fighter"
+categoria = "racial_halfling"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Well-Informed"
+categoria = "racial_halfling"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Well-Informed"
+categoria = "racial_halfling"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Scholar of Ruins"
+categoria = "racial_human"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Scholar of Ruins"
+categoria = "racial_human"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "World Traveler"
+categoria = "racial_human"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "World Traveler"
+categoria = "racial_human"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Almost Human"
+categoria = "racial_orc"
+libro = "ucampaign"
+bonus = 4
+
+[[tratti]]
+nome = "Brute"
+categoria = "racial_orc"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Outcast"
+categoria = "racial_orc"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Scrapper"
+categoria = "racial_orc"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Desert Child"
+categoria = "region"
+libro = "ucampaign"
+bonus = 4
+
+[[tratti]]
+nome = "Frontier-Forged"
+categoria = "region"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Highlander"
+categoria = "region"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Log Roller"
+categoria = "region"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Militia Veteran"
+categoria = "region"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "River Rat"
+categoria = "region"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Savanna Child"
+categoria = "region"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Sea-Souled"
+categoria = "region"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Surface Stranger"
+categoria = "region"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Tundra Child"
+categoria = "region"
+libro = "ucampaign"
+bonus = 4
+
+[[tratti]]
+nome = "Vagabond Child"
+categoria = "region"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Desert Child"
+categoria = "regional"
+libro = "apg"
+bonus = 4
+
+[[tratti]]
+nome = "Highlander"
+categoria = "regional"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Log Roller"
+categoria = "regional"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Militia Veteran"
+categoria = "regional"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "River Rat"
+categoria = "regional"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Savanna Child"
+categoria = "regional"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Vagabond Child"
+categoria = "regional"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Asmodean Demon Hunter"
+categoria = "religion"
+libro = "ucampaign"
+bonus = 3
+
+[[tratti]]
+nome = "Calistrian Courtesan"
+categoria = "religion"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Child of Nature"
+categoria = "religion"
+libro = "apg"
+bonus = 2
+
+[[tratti]]
+nome = "Child of Nature"
+categoria = "religion"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Corpse Cannibal"
+categoria = "religion"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Demon Hunter"
+categoria = "religion"
+libro = "apg"
+bonus = 3
+
+[[tratti]]
+nome = "Divine Courtesan"
+categoria = "religion"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Divine Warrior"
+categoria = "religion"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Divine Warrior"
+categoria = "religion"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Ear for Music"
+categoria = "religion"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Ear for Music"
+categoria = "religion"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Eyes and Ears of the City"
+categoria = "religion"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Eyes and Ears of the City"
+categoria = "religion"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Flame of the Dawnflower"
+categoria = "religion"
+libro = "apg"
+
+[[tratti]]
+nome = "Flame of the Dawnflower"
+categoria = "religion"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Fortified Drinker"
+categoria = "religion"
+libro = "apg"
+bonus = 2
+
+[[tratti]]
+nome = "Fortified Drinker"
+categoria = "religion"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Guardian of the Forge"
+categoria = "religion"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Guardian of the Forge"
+categoria = "religion"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Magic is Life"
+categoria = "religion"
+libro = "apg"
+bonus = 2
+
+[[tratti]]
+nome = "Magic Is Life"
+categoria = "religion"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Pain Is Pleasure"
+categoria = "religion"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Patient Optimist"
+categoria = "religion"
+libro = "apg"
+bonus = 2
+
+[[tratti]]
+nome = "Patient Optimist"
+categoria = "religion"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Shadow Whispers"
+categoria = "religion"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Starchild"
+categoria = "religion"
+libro = "apg"
+bonus = 4
+
+[[tratti]]
+nome = "Starchild"
+categoria = "religion"
+libro = "ucampaign"
+bonus = 4
+
+[[tratti]]
+nome = "Undead Slayer"
+categoria = "religion"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Undead Slayer"
+categoria = "religion"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Veteran of Battle"
+categoria = "religion"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Veteran of Battle"
+categoria = "religion"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Voice of Monsters"
+categoria = "religion"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Wisdom in the Flesh"
+categoria = "religion"
+libro = "apg"
+
+[[tratti]]
+nome = "Wisdom in the Flesh"
+categoria = "religion"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Wrecking Wrath"
+categoria = "religion"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Acrobat"
+categoria = "social"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Adopted"
+categoria = "social"
+libro = "apg"
+
+[[tratti]]
+nome = "Adopted"
+categoria = "social"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Ambitious"
+categoria = "social"
+libro = "ucampaign"
+bonus = 4
+
+[[tratti]]
+nome = "Artisan"
+categoria = "social"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Bastard"
+categoria = "social"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Beast Bond"
+categoria = "social"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Bruising Intellect"
+categoria = "social"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Bully"
+categoria = "social"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Bully"
+categoria = "social"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Canter"
+categoria = "social"
+libro = "apg"
+bonus = 5
+
+[[tratti]]
+nome = "Canter"
+categoria = "social"
+libro = "ucampaign"
+bonus = 5
+
+[[tratti]]
+nome = "Charming"
+categoria = "social"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Charming"
+categoria = "social"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Child of the Streets"
+categoria = "social"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Child of the Streets"
+categoria = "social"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Civilized"
+categoria = "social"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Criminal"
+categoria = "social"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Destined Diplomat"
+categoria = "social"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Fast Talker"
+categoria = "social"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Fast-Talker"
+categoria = "social"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Friend in Every Town"
+categoria = "social"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Grief-Filled"
+categoria = "social"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Harvester"
+categoria = "social"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Imposing Scion"
+categoria = "social"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Influence"
+categoria = "social"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Knowing the Enemy"
+categoria = "social"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Life of Toil"
+categoria = "social"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Mentored"
+categoria = "social"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Mercenary"
+categoria = "social"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Merchant"
+categoria = "social"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Natural-Born Leader"
+categoria = "social"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Natural-Born Leader"
+categoria = "social"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Ordinary"
+categoria = "social"
+libro = "ucampaign"
+bonus = 4
+
+[[tratti]]
+nome = "Orphaned"
+categoria = "social"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Poverty-Stricken"
+categoria = "social"
+libro = "apg"
+
+[[tratti]]
+nome = "Poverty-Stricken"
+categoria = "social"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Rich Parents"
+categoria = "social"
+libro = "apg"
+
+[[tratti]]
+nome = "Rich Parents"
+categoria = "social"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Savage"
+categoria = "social"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Seeker"
+categoria = "social"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Simple Disciple"
+categoria = "social"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Style Sage"
+categoria = "social"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Suspicious"
+categoria = "social"
+libro = "apg"
+bonus = 1
+
+[[tratti]]
+nome = "Suspicious"
+categoria = "social"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Talented"
+categoria = "social"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Tireless Logic"
+categoria = "social"
+libro = "ucampaign"
+
+[[tratti]]
+nome = "Trustworthy"
+categoria = "social"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Truth's Agent"
+categoria = "social"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Unintentional Linguist"
+categoria = "social"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Unnatural Revenge"
+categoria = "social"
+libro = "ucampaign"
+bonus = 2
+
+[[tratti]]
+nome = "Unpredictable"
+categoria = "social"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Veiled Disciple"
+categoria = "social"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Weathered Emissary"
+categoria = "social"
+libro = "ucampaign"
+bonus = 1
+
+[[tratti]]
+nome = "Worldly"
+categoria = "social"
+libro = "ucampaign"

@@ -108,7 +108,7 @@ def testo_a(ref: str, percorso: str) -> str:
     """Il file com'era a `ref`. Con ref vuoto, il file sul disco."""
     if not ref:
         return (ROOT / percorso).read_text(encoding="utf-8")
-    return subprocess.run(["git", "show", f"{ref}:{percorso}"], cwd=ROOT,
+    return subprocess.run(["git", "show", "--end-of-options", f"{ref}:{percorso}"], cwd=ROOT,
                           check=True, capture_output=True, text=True).stdout
 
 

@@ -20,7 +20,7 @@ esito prosa modello "$MODELLO"
 esito prosa minuti "$(minuti "$t0")"
 CORSA="$RADICE/plans/scrittura/corse/L-$ETICHETTA-$N"
 FOGLIO="$RADICE/plans/scrittura/prove-locali/foglio-$ETICHETTA-$N.md"
-cp -r "$RADICE/plans/scrittura/prove-locali/L-$ETICHETTA-tempi-$N" "$DEST/" 2>/dev/null || true
+cp -R "$RADICE/plans/scrittura/prove-locali/L-$ETICHETTA-tempi-$N" "$DEST/" 2>/dev/null || true
 if [ ! -d "$CORSA" ]; then
   esito prosa corsa "fermata dopo il caso dei tempi"
   echo
@@ -28,7 +28,7 @@ if [ ! -d "$CORSA" ]; then
   echo "I tempi sono in $DEST. Per la corsa intera rilancia: scripts/prove-4050/prosa.sh $MODELLO"
   exit 0
 fi
-cp -r "$CORSA" "$DEST/"
+cp -R "$CORSA" "$DEST/"
 if [ -f "$FOGLIO" ]; then cp "$FOGLIO" "$DEST/"; fi
 echo
 echo "Il foglio da leggere ad alta voce è $FOGLIO (copia in $DEST)."

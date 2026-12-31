@@ -1,0 +1,3 @@
+# Canale testing (ADR-0099, R-305): il server MCP con l'SDK ufficiale, accanto a quello a mano.
+# Non e' in requirements-dev.txt: lo installa solo il job `mcp-sdk` della CI, non bloccante.
+mcp==2.4.0

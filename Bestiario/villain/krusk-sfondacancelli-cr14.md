@@ -31,7 +31,7 @@ fonte: ricostruzione del repo su SRD 3.5, Complete Warrior e archetipo Gigante P
 **Attacco** Vel 12 m (9 m del mezzorco, +3 m di movimento veloce) · Spazio 3 m, portata 3 m · **Mischia** ascia bipenne Grande +2 +24/+19/+14 (3d6+17/×3) · **in ira** +26/+21/+16 (3d6+20/×3) · **in ira e frenesia** +29/+29/+24/+19 (3d6+24/×3; l'attacco in più c'è solo con l'attacco completo) · **Attacco Poderoso migliorato**: fino a −13 al tiro per colpire per **+39 ai danni** (+3 per ogni −1 con un'arma a due mani) · ira 2/giorno, frenesia 4/giorno (una per incontro), ispirare frenesia 1/giorno
 
 **Tattiche**
-- *Prima del combattimento*: avanza davanti agli ogre col cancello come unico bersaglio `[INFERRED — In quale scena di ARC-08 entra Krusk?; base: chat Gemini, Incontro 2A al cancello mentre Gorthak attacca le mura, da decidere nel lotto S1 di PIANO-MASTER-DEF]`. Entra in ira a 9 m dal nemico.
+- *Prima del combattimento*: avanza davanti agli ogre col cancello come unico bersaglio `[CANONE — DM 2026-12-09, card]`. Entra in ira a 9 m dal nemico.
 - *Durante il combattimento*: il primo round demoralizza il nano più grosso con Ira Intimidatoria, poi carica. Al primo colpo subito entra in frenesia e la ispira agli ogre vicini. Attacco Poderoso a −8 contro chi ha CA sotto 30 (+24 ai danni), Incalzare potenziato col passo di Incalzare supremo dentro una fila di difensori. Se nessuno lo ferma, rompe il cancello.
 - *Morale*: non si ritira. In frenesia continua anche sotto −10 pf e muore quando la frenesia finisce, se nessuno lo cura. Fuori dalla frenesia, sotto i 30 pf, grida il nome di Tiamat e carica comunque.
 

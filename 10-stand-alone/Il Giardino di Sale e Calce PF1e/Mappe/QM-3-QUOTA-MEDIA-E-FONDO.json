@@ -2,6 +2,7 @@
   "schema_version": "1.0",
   "title": "QM-3 — La Grande Cisterna, quota media (+6 m) e fondo: ponte maestro, navate, vasca",
   "scale_m_per_square": 1.5,
+  "curve": ["+6 m ; H3", "0 m ; H6", "-6 m ; R17"],
   "map_size": [
     40,
     27
@@ -11,6 +12,7 @@
   "tipo": "tattica",
   "ambiente": "interni",
   "luogo": "Qasr al-Milah, la Grande Cisterna di Tufo sotto la piazza del Pozzo dei Sospiri",
+  "cartellini": ["AH14 ; Torre delle Volte, terrazzo | +12 m"],
   "regions": [
     {
       "terrain": "🏰",

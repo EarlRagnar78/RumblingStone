@@ -194,7 +194,8 @@
 )[
   #{
     show heading: set block(above: 0pt, below: 0pt, sticky: false)
-    heading(level: 1, text(font: "Cinzel", size: 10pt, weight: 600, fill: seppia, tracking: 1.2pt)[#titolo])
+    // `<fuori-flusso>`: fuori dal blocco `sticky` di `libro`, come `titolo-visibile`
+    [#heading(level: 1, text(font: "Cinzel", size: 10pt, weight: 600, fill: seppia, tracking: 1.2pt)[#titolo]) <fuori-flusso>]
   }
   #v(2.5mm)
   #align(center, grid(

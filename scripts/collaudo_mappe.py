@@ -75,16 +75,24 @@ PESI = {
     "tipo/illeggibile": 1,
     "raggiungibile/unita": 5,
     "raggiungibile/obiettivo": 5,
+    "freccia/bloccata": 3,
 }
 CLASSE = {codice: "E" for codice in PESI}
 CLASSE.update({
     "zone/separate": "A",
     "ingombro/grande": "A",
+    "disegno/mancante": "A",
+    "pedine/scala": "E",
+    "posa/coperta": "A",
     "posa/sul-pavimento": "A",
     "posa/recinto": "A",
     "posa/asse-ambiguo": "A",
     "posa/verso-contro-muri": "A",
     "m1/copertura": "A",
+    "percorso/solo-a-nuoto": "A",
+    "percorso/solo-nel-pericolo": "A",
+    "percorso/solo-nel-folto": "A",
+    "percorso/solo-sul-ciglio": "A",
     "m2/vuoto": "A",
     "m4/esposizione": "A",
     "tipo/mancante": "A",
@@ -94,6 +102,11 @@ TATTICI = {"nord/mancante", "posa/nel-muro", "posa/recinto", "posa/sul-pavimento
            "raggiungibile/unita", "raggiungibile/obiettivo", "zone/separate",
            "ingombro/grande", "m1/copertura", "m2/vuoto", "m4/esposizione"}
 OBIETTIVI = {"⭐", "🎯", "💎", "🏺", "🧰"}
+# Terreno che si attraversa ma che una creatura o un'armata non prende per strada
+# (lotto A di R-331): nuoto, pericolo grave, folto (move_cost >= 4 della legenda),
+# ciglio di un dirupo. Dati letti dalla legenda funzionale, nessun simbolo qui.
+COSTO_FOLTO = 4
+GRAVITA_GRAVI = ("major", "lethal")
 INGOMBRO = {"grande": 2, "enorme": 3}
 FUORI = "FUORI"
 MOTIVO_MINIMO = 15
@@ -158,6 +171,15 @@ def direttive(annotazioni: list[str]) -> dict:
     return d
 
 
+# Un marcatore che comincia col nome di una struttura o di un oggetto: sul solo
+# terreno resta un numero in un bollino, e la cosa al tavolo non si vede.
+OGGETTO_RE = re.compile(
+    r"^(?:(?:il|la|lo|i|gli|le|un|una) |l['’])?"
+    r"(balist\w*|catapult\w*|trabucco|ariete|porta|portone|cancello|postierla|scala|scale|rampa|torre|ponte|"
+    r"pozzo|fontana|statua|altare|campan\w*|fucina|incudine|gru|argano|colonn\w*|pilastro|trono|bracier\w*|"
+    r"forziere|leva|barricata|palizzata|fossato|gabbi\w*|recinto|carro|tenda)\b", re.IGNORECASE)
+
+
 class Griglia:
     def __init__(self, g: dict):
         self.g = g
@@ -166,16 +188,50 @@ class Griglia:
         self.H = len(self.celle)
         self.W = max(len(r) for r in self.celle)
         self.locali = {n(k): v for k, v in g["local_legend"].items()}
+        self._vestite = None
+        self.spostabili: set = set()      # «@spostabile»: oggetti che il gioco sposta
 
     def at(self, x: int, y: int):
         if not (0 <= y < self.H and 0 <= x < len(self.celle[y])):
             return FUORI
         return self.celle[y][x]
 
+    def muro(self, x: int, y: int) -> bool:
+        """Muro per le regole, o disegnato come muro da `@veste`: il dato 🔳 di un
+        camminamento vestito 🏰 e' un muro col passaggio in cima, e regge una porta."""
+        if murario(self.at(x, y)):
+            return True
+        if self._vestite is None:
+            self._vestite = R._vestita(self.g)["rows"]
+        riga = self._vestite[self.righe[y]] if 0 <= y < self.H else []
+        return 0 <= x < len(riga) and murario(n(riga[x]))
+
     def tutte(self):
         for y in range(self.H):
             for x in range(len(self.celle[y])):
                 yield x, y, self.celle[y][x]
+
+
+def nuoto(c) -> bool:
+    return c not in (None, FUORI) and bool(F.get(c, {}).get("swim"))
+
+
+def pericolo_grave(c) -> bool:
+    if c in (None, FUORI):
+        return False
+    return ((F.get(c, {}).get("hazard") or {}).get("severity")) in GRAVITA_GRAVI
+
+
+def folto(c) -> bool:
+    return c not in (None, FUORI) and F.get(c, {}).get("move_cost", 1) >= COSTO_FOLTO
+
+
+def dirupo(c) -> bool:
+    """Un vuoto in cui si cade: blocca il passo e la legenda lo dice una caduta."""
+    if c in (None, FUORI):
+        return False
+    f = F.get(c, {})
+    return bool(f.get("blocks_movement")) and ((f.get("hazard") or {}).get("kind")) == "fall"
 
 
 def porta(c) -> bool:
@@ -241,8 +297,26 @@ class Collaudo:
             k += 1
         return comp
 
+    def _meno_celle(self, perc, partenze, conta) -> dict:
+        """0-1 BFS: per ogni cella raggiunta, il minimo di celle con ``conta(p)``
+        vero in cui bisogna entrare partendo da ``partenze``."""
+        dist = {p: 0 for p in partenze}
+        coda = deque(partenze)
+        while coda:
+            a = coda.popleft()
+            for b in self.vicini(*a, perc):
+                peso = int(conta(b))
+                if b not in dist or dist[a] + peso < dist[b]:
+                    dist[b] = dist[a] + peso
+                    if peso:
+                        coda.append(b)
+                    else:
+                        coda.appendleft(b)
+        return dist
+
     # --- rilievi ---------------------------------------------------------------
-    def rileva(self, codice: str, cella, messaggio: str):
+    def rileva(self, codice: str, cella, messaggio: str, **dati):
+        """``dati``: campi in piu' del rilievo nel JSON, per i codici che li hanno."""
         if codice in TATTICI and not self.tattica:
             return
         motivo = self.d["deroghe"].get(codice)
@@ -252,6 +326,7 @@ class Collaudo:
             "cella": a1(*cella, self.G.righe) if cella else None,
             "messaggio": messaggio,
             "deroga": motivo if derogato else None,
+            **dati,
         })
 
     def esegui(self) -> "Collaudo":
@@ -277,6 +352,13 @@ class Collaudo:
                 self.rileva("legenda/funzione-opposta", None,
                             f"la legenda locale dice «{k} = {v[:50]}», la universale "
                             f"«{LEG[k].get('label', '')}»: si cambia il simbolo, non la legenda")
+
+        G.spostabili = self._spostabili()
+        if R.stile_nuovo(self.G.g):      # i segni nuovi si collaudano sulle mappe che li hanno
+            self._senza_disegno()
+            self._coperture()
+            self._frecce()
+            self._pedine()
 
         if not self.d["tipo"]:
             self.rileva("tipo/mancante", None,
@@ -338,6 +420,7 @@ class Collaudo:
             else:
                 self.rileva("raggiungibile/obiettivo", (x, y),
                             f"{len(celle)} obiettivi ({simboli}) che non si raggiungono dalla zona dei PG")
+        self._percorsi_difficili(perc, comp, base, pg)
         self._taglie(perc, base, comp)
 
         # metriche dell'audit (solo mappe >= 12x12)
@@ -357,6 +440,127 @@ class Collaudo:
                             f"M4 = {m4:.2f}: da una cella qualunque si vede in media il {m4:.0%} "
                             "del percorribile (soglia euristica 0,45, non calibrata)")
         return self
+
+    def _senza_disegno(self):
+        """Marcatori che nominano una cosa su una casella di solo terreno (il
+        pozzo dal mark ha il suo disegno, R._pozzi)."""
+        G = self.G
+        ann = R.parse_annotations(G.g.get("annotations", []))
+        pozzi = {posto for posto, _ in R._pozzi(G.g["rows"], G.righe, ann)}
+        marcatori = [(m["coord"], m["text"]) for m in ann["marks"]] + \
+            [(z["a"], z["text"]) for z in ann["zones"] if z["a"] == z["b"]]
+        for (c, rn), testo in marcatori:
+            if rn not in G.righe or not OGGETTO_RE.match(testo.strip()):
+                continue
+            y = G.righe.index(rn)
+            simbolo = G.at(c, y)
+            if (c, y) not in pozzi and (simbolo == FUORI or MODO.get(simbolo) == "fill"):
+                self.rileva("disegno/mancante", (c, y),
+                            f"«{testo[:50]}» sta su «{simbolo}», solo terreno: il marcatore non ha un disegno")
+
+    def _spostabili(self) -> set:
+        """«@spostabile c1-c2 ; motivo»: le caselle di un oggetto che il gioco
+        sposta (la statua davanti alla porta segreta). Senza un motivo non vale."""
+        celle = set()
+        for riga in self.G.g["annotations"]:
+            testa, _, resto = riga.strip().partition(" ")
+            area, _, motivo = resto.partition(";")
+            if testa.lower() != "@spostabile" or len(motivo.strip()) < MOTIVO_MINIMO:
+                continue
+            capi = [_cella(t, self.G.righe) for t in area.strip().split("-")]
+            if all(capi):
+                (x0, y0), (x1, y1) = capi[0], capi[-1]
+                celle |= {(x, y) for x in range(min(x0, x1), max(x0, x1) + 1)
+                          for y in range(min(y0, y1), max(y0, y1) + 1)}
+        return celle
+
+    def _pedine(self):
+        """Con «@pedine N» il reparto di un «@mark» che comincia col numero ha
+        ceil(numero / N) pedine attaccate fra loro (🔴 🟡 🔵)."""
+        G = self.G
+        ann = R.parse_annotations(G.g["annotations"])
+        if not ann["pedine"]:
+            return
+        for m in ann["marks"]:
+            quanti = re.match(r"(\d+) ", m["text"])
+            if not quanti or m["coord"][1] not in G.righe:
+                continue
+            inizio = (m["coord"][0], G.righe.index(m["coord"][1]))
+            tipo = G.at(*inizio)
+            if tipo not in ("🔴", "🟡", "🔵"):
+                continue
+            viste, coda = {inizio}, [inizio]
+            while coda:
+                x, y = coda.pop()
+                for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if q not in viste and 0 <= q[1] < len(G.righe) and q[0] >= 0 and G.at(*q) == tipo:
+                        viste.add(q)
+                        coda.append(q)
+            attese = -(-int(quanti[1]) // ann["pedine"])
+            if len(viste) != attese:
+                self.rileva("pedine/scala", inizio,
+                            f"«{m['text'][:40]}»: {len(viste)} pedine, con 1 a {ann['pedine']} sono {attese}")
+
+    def _frecce(self):
+        """Ogni «@path» passa per caselle dove si cammina (porte aperte, anche
+        segrete), senza tagliare l'angolo di un muro, e le ultime due caselle non
+        hanno un segnalino nominato: la punta si vede."""
+        G = self.G
+        ann = R.parse_annotations(G.g["annotations"])
+        nominati = {m["coord"] for m in ann["marks"] if m.get("sigla") or m.get("capo")}
+        # tende e dirupi stanno solo nelle direttive: la griglia sotto può essere libera
+        coperte = {(c, rn): nome for chiave, nome in (("tende", "una tenda"), ("dirupi", "il dirupo"))
+                   for z in ann[chiave]
+                   for c in range(min(z["a"][0], z["b"][0]), max(z["a"][0], z["b"][0]) + 1)
+                   for rn in range(min(z["a"][1], z["b"][1]), max(z["a"][1], z["b"][1]) + 1)}
+        for path in ann["paths"]:
+            if any(r not in G.righe for _, r in path["coords"]):
+                continue
+            celle = [path["coords"][0]]
+            for a, b in zip(path["coords"], path["coords"][1:]):
+                celle += R._linea_di_celle(a, b)[1:]
+            xy = [(c, G.righe.index(r)) for c, r in celle]
+            # la freccia che parte da un oggetto pieno lo sta spostando: non blocca se stesso
+            mosso = self._blocco(*xy[0]) if blocca(G.at(*xy[0])) else set()
+            mosso |= G.spostabili
+
+            def guasto():
+                for i, (x, y) in enumerate(xy):
+                    if celle[i] in coperte:
+                        return (x, y), f"attraversa {coperte[celle[i]]}"
+                    if (x, y) not in mosso and blocca(G.at(x, y)):
+                        return (x, y), f"attraversa «{G.at(x, y)}»"
+                    if i:
+                        px, py = xy[i - 1]
+                        if px != x and py != y and any(angolo(G.at(*q)) and q not in mosso
+                                                       for q in ((px, y), (x, py))):
+                            return (x, y), "taglia l'angolo di un muro"
+                for i in range(max(1, len(xy) - 2), len(xy)):
+                    if celle[i] in nominati:
+                        return xy[i], "ha un segnalino sull'arrivo"
+                return None
+
+            trovato = guasto()
+            if trovato:
+                self.rileva("freccia/bloccata", trovato[0], f"la freccia «{path['label']}» {trovato[1]}")
+
+    def _blocco(self, x: int, y: int) -> set:
+        """Le caselle contigue con lo stesso simbolo."""
+        simbolo, viste, coda = self.G.at(x, y), {(x, y)}, deque([(x, y)])
+        while coda:
+            a, b = coda.popleft()
+            for q in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)):
+                if q not in viste and self.G.at(*q) == simbolo:
+                    viste.add(q)
+                    coda.append(q)
+        return viste
+
+    def _coperture(self):
+        """Segnalini e riquadri sopra balista o chiocciola, e riquadri accavallati."""
+        for cosa, (c, rn), altra, (c2, rn2) in R.coperture(self.G.g):
+            y = self.G.righe.index(rn)
+            self.rileva("posa/coperta", (c, y),
+                        f"{cosa} e {altra} si coprono: l'altro è in {a1(c2, self.G.righe.index(rn2), self.G.righe)}")
 
     def _assi(self, annotazioni):
         """L'asse di ogni chiusura (ADR-0083): lo stesso dato che il renderer
@@ -416,18 +620,19 @@ class Collaudo:
             xx, yy = x, y
             while F.get(G.at(xx, yy), {}).get("posa") == "nel_muro":
                 xx, yy = xx + dx, yy + dy
-            return G.at(xx, yy)
+            return G.muro(xx, yy)
 
-        oriz = murario(capo(-1, 0)) and murario(capo(1, 0))
-        vert = murario(capo(0, -1)) and murario(capo(0, 1))
+        oriz = capo(-1, 0) and capo(1, 0)
+        vert = capo(0, -1) and capo(0, 1)
         if not (oriz or vert):
             self.rileva("posa/nel-muro", (x, y), f"«{c}»{quante} non sta fra due muri (o un muro e il bordo)")
             return
 
         def lati(px, py):
-            return [G.at(px, py - 1), G.at(px, py + 1)] if oriz else [G.at(px - 1, py), G.at(px + 1, py)]
+            return [(px, py - 1), (px, py + 1)] if oriz else [(px - 1, py), (px + 1, py)]
         # una fila e' un varco solo: basta che una delle sue celle si attraversi
-        if all(all(murario(s) or s == FUORI for s in lati(px, py)) for px, py in fila):
+        if all(all(q not in G.spostabili and (murario(G.at(*q)) or G.at(*q) == FUORI)
+                   for q in lati(px, py)) for px, py in fila):
             self.rileva("posa/nel-muro", (x, y), f"«{c}»{quante} e' murata: nessuno dei due lati e' percorribile")
 
     def _fra_livelli(self, x, y, c):
@@ -505,6 +710,54 @@ class Collaudo:
                 x, y = celle[0]
                 self.rileva("posa/recinto", (x, y),
                             "una zona chiusa da sbarre non ha porta ne' grata: cella murata?")
+
+    def _percorsi_difficili(self, perc, comp, base, pg):
+        """Cio' che si raggiunge solo nuotando, nel pericolo, nel folto o lungo un dirupo.
+
+        Il collaudo dice se ci si arriva; qui si dice a che prezzo. Per ogni terreno
+        si conta il minimo di celle in cui bisogna entrare per arrivare dai PG
+        (salvo le celle di partenza dei PG e dei bersagli): chi ne ha almeno una
+        resta fuori se quel terreno si toglie. Il rilievo porta lo spessore del
+        bersaglio piu' facile da raggiungere. Stesse regole di movimento di
+        ``componenti``: nessun grafo nuovo. Avvisi, mai errori: un fossato o una
+        vasca possono essere voluti, e allora si deroga.
+        """
+        if not pg:
+            return
+        G = self.G
+        bersagli = [(x, y, c) for x, y, c in G.tutte()
+                    if (x, y) in comp and comp[(x, y)] in base
+                    and ((MODO.get(c) == "unit" and c != "🔵") or c in OBIETTIVI)]
+        if not bersagli:
+            return
+        ciglio = {(x, y) for (x, y) in perc
+                  if any(dirupo(G.at(x + a, y + b)) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))}
+        regole = (
+            ("percorso/solo-a-nuoto", lambda p: nuoto(G.at(*p)), "si raggiungono solo a nuoto"),
+            ("percorso/solo-nel-pericolo", lambda p: pericolo_grave(G.at(*p)),
+             "si raggiungono solo attraverso un pericolo grave"),
+            ("percorso/solo-nel-folto", lambda p: folto(G.at(*p)),
+             f"si raggiungono solo nel folto (costo {COSTO_FOLTO} a cella)"),
+            ("percorso/solo-sul-ciglio", lambda p: p in ciglio,
+             "si raggiungono solo camminando sul ciglio di un dirupo"),
+        )
+        liberi = {(x, y) for x, y, _ in bersagli} | set(pg)
+        partenze = [p for p in pg if p in perc]
+        for codice, tolto, dicitura in regole:
+            dist = self._meno_celle(perc, partenze, lambda p: p not in liberi and tolto(p))
+            persi = [(x, y, c) for x, y, c in bersagli if dist[(x, y)]]
+            if not persi:
+                continue
+            persi.sort(key=lambda t: (t[1], t[0]))
+            x, y, _ = persi[0]
+            simboli = "".join(sorted({c for _, _, c in persi}))
+            celle = min(dist[(px, py)] for px, py, _ in persi)
+            metri = celle * (self.G.g.get("scale_m") or legenda.METRI_PER_QUADRETTO)
+            quadretti = "quadretto" if celle == 1 else "quadretti"
+            self.rileva(codice, (x, y),
+                        f"{len(persi)} bersagli ({simboli}) {dicitura}: almeno {celle} {quadretti}, "
+                        f"{f'{metri:g}'.replace('.', ',')} m; se e' voluto, @deroga {codice} ; <motivo>",
+                        spessore={"celle": celle, "metri": metri})
 
     def _taglie(self, perc, base, comp):
         G = self.G
@@ -599,7 +852,10 @@ class Collaudo:
 def bersagli(argomenti: list[str]) -> list[Path]:
     if argomenti:
         return [Path(a).resolve() for a in argomenti]
-    return sorted(p for p in REPO.rglob("*.md") if not any(s in str(p) for s in ESCLUSI))
+    # il filtro guarda il percorso dentro il repo: un checkout sotto /docs/ o
+    # /build/ non deve svuotare il corpus
+    return sorted(p for p in REPO.rglob("*.md")
+                  if not any(s in "/" + p.relative_to(REPO).as_posix() for s in ESCLUSI))
 
 
 def main(argv=None) -> int:

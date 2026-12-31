@@ -641,7 +641,43 @@
    }
   }
  ],
- "notes": [
+ "hazards": [
+  {
+   "type": "🏮",
+   "at": [
+    15,
+    20
+   ],
+   "label": "Forge accese",
+   "effect": "fanno luce per 9 m di raggio, come ogni 🏮 della legenda"
+  }
+ ],
+ "tattiche": [
+  "**Nessuno scontro previsto.** È la notte della Scena 5 di `ARC07-DEF-4`: i PG girano per le stanze, e ogni cosa che fanno costa tacche dell'orologio.",
+  "**Chi si trova dove**: nella cappella Sorella Brynja è sveglia (Q07) e i venti chierici dormono seduti (M04–R04). Kettra riempie fiasche nella bottega (AF07). Nella fucina ci sono Gunnvor (T18), il pesatore alla bilancia (P15) e i ragazzi in fila davanti alle forge (O19–Y19). Durin accompagna i PG.",
+  "**Come reagiscono**: Gunnvor parte indifferente, e con Diplomazia 15 diventa amichevole e apre il banco. Con la fiducia piena del consiglio parte già amichevole. Tutta la trattativa costa una tacca. Brynja non vende gli incantesimi di 4° e 5°. Kettra ha tre bombe di fuoco, e poi più niente."
+ ],
+ "evoluzione": [
+  {
+   "stato": "B · Gunnvor si chiude",
+   "trigger": "un PG entra in fucina con roba d'orchi in vista",
+   "griglia": "niente",
+   "effetto": "Gunnvor parte ostile invece che indifferente"
+  },
+  {
+   "stato": "C · Un PG al banco",
+   "trigger": "un PG aiuta Gunnvor a smistare le lame: Artigianato (fabbricare armi) o Valutare CD 15",
+   "griglia": "niente",
+   "effetto": "−10% sul prezzo SRD delle armi e armature che il gruppo compra da lei"
+  },
+  {
+   "stato": "D · Verso Zeth",
+   "trigger": "i PG scendono la scala di Z20",
+   "griglia": "si passa alla M7-E",
+   "effetto": "cercare Zeth costa una tacca"
+  }
+ ],
+ "note_dm": [
   "Canone 372: DEF-4 Scena 5 (quartieri, cappella alla porta dopo i quartieri, bottega in fondo al corridoio della fucina, tre forge); D45 (tre fucine) e D47 (armeria accanto alla fucina di Gunnvor) del 2026-10-08.",
   "Le misure delle stanze sono quelle di questa griglia, approvate con D48.",
   "Sotto la fucina il caldo finisce di colpo: la scala di Z20 scende alle gallerie di Zeth (M7-E)."

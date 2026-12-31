@@ -16,7 +16,7 @@
 | Blocco | Esito |
 |---|---|
 | Cavaliere Hobgoblin (Guerriero 8/Guardia Nera 2) | ⚠️ **2 errori corretti in place** |
-| Fauci di Palude (Black adult avanzato, GS 15) | ⚠️ **1 house-rule flaggata in place** (soffio a cono) |
+| Fauci di Palude (Black adult avanzato, <!-- storico -->GS 15<!-- /storico -->) | ⚠️ **1 house-rule flaggata in place** (soffio a cono) — superata dal 2026-12-23 (cono dal talento *Shape Breath*) |
 | 4 pregen "Eroi di Hammerfist" | ✅ **Verificati, pronti da stampare** (ricontati: §3, «Superata nei numeri») |
 | Sistema di combattimento di massa (AU/DU/PFU/Morale) | ✅ **Compatibile 3.5** (nessun 5e-ismo) |
 | Gear di Tordek (D17) | ✅ Coerente (Bracieri ai polsi + Cintura della Devastazione) |
@@ -29,7 +29,7 @@ file è il registro.
 
 ## 1. Cavaliere Hobgoblin di Fauci di Palude — Guerriero 8°/Guardia Nera 2° (GS 10)
 
-> ⚠️ **Superata.** La scheda ora è Guerriero 6°/Guardia Nera 4° (GS 10): BAB +10,
+> ⚠️ **Superata.** La scheda ora è Guerriero 7°/Guardia Nera 4° (GS 11, dal 2026-12-23): BAB +10,
 > CA 23, Punire il Bene 1/giorno +4, Aura di Disperazione (che al 3° livello di
 > Guardia Nera torna legale) e Attacco Furtivo +1d6. I numeri qui sotto sono
 > quelli della versione precedente.
@@ -55,13 +55,15 @@ Tempra +10 coerente con Guerriero 8/GN 2 + Cos.
 
 ---
 
-## 2. Fauci di Palude — Black Adult avanzato (GS 15)
+## 2. Fauci di Palude — Black Adult avanzato <!-- storico -->(GS 15, superato)<!-- /storico -->
 
 > ⚠️ **Superata nei numeri.** La scheda ora si legge come drago nero adulto
-> maturo avanzato a 25 DV: CA 29 (+21 naturale), 337 pf, linea di 30 m,
-> Multiattacco. La house-rule del cono resta come scritta qui.
+> maturo avanzato a 25 DV: <!-- storico -->CA 29 (+21 naturale), 337 pf<!-- /storico -->, linea di 30 m,
+> Multiattacco. La house-rule del cono è tolta il 2026-12-23 (cono dal talento *Shape Breath*).
 
-**House-rule flaggata — Soffio a Cono**
+> ⚠️ **Superata dal 2026-12-23**: il cono ora viene dal talento *Shape Breath* (non SRD, `[Private source — Draconomicon]`), e la riga da 18 m è tolta.
+
+**House-rule flaggata — Soffio a Cono** (superata)
 - *Era*: "Soffio a Cono (Str) 1/giorno … cono di 18m".
 - *3.5 SRD*: i draghi neri hanno **solo il soffio in linea** (linea di
   acido). Il cono **non** è standard.
@@ -70,8 +72,8 @@ Tempra +10 coerente con Guerriero 8/GN 2 + Cos.
   nota in place. Alternativa SRD: rimuovere e usare solo il soffio in
   linea.
 
-**Verifiche superate**: soffio in linea 24m, 14d4 acido, TS Riflessi CD
-29, 1/1d4 round ✅ (coerente con SRD dragon breath); CA 28 / contatto 8
+**Verifiche superate**: soffio in linea <!-- storico -->24m, 14d4<!-- /storico --> acido, TS Riflessi CD
+29, 1/1d4 round ✅ (coerente con SRD dragon breath); <!-- storico -->CA 28<!-- /storico --> / contatto 8
 / colto 28 ✅; Lotta +43 (BAB +25 + For +10 + taglia Enorme +8) ✅.
 **Nota carry-over**: i numeri di partenza restano soggetti alla tabella
 ARC-07 B4 (A12, **consegnata e validata dal DM 2026-07-03**) — le
@@ -96,7 +98,7 @@ tavolo (D6: i giocatori le usano direttamente):
 | Pregen | Classe | GS | Note di verifica |
 |---|---|---|---|
 | **Borin Giuraferro** | Guerriero 10/Campione Nanico 3 | 13 | BAB +13, attacco +20/+15/+10 col Martello +2 coerente (Str 20). Colpo Devastante e Postura Difensiva = rese semplificate di talenti/abilità Dwarven Defender-like, ok per quick-ref |
-| **Dara Occhiolesto** | Ranger 8/Esploratrice dei Picchi 4 | 12 | Nemico Prescelto Orchi +6/Giganti +4/Draghi +2 coerente con progressione Ranger; Tiro Rapido/Multiplo ok |
+| **Dara Occhiolesto** | Ranger 8/Esploratrice dei Picchi 4 | 12 | Nemico Prescelto Orchi +4/Giganti +2, come il Ranger 8° (scelta del DM del 2026-12-25; la verifica precedente dava +6/+4/+2); Tiro Rapido/Multiplo ok |
 | **Harbek Runaforte** | Chierico 9/Sacerdote delle Rune 3 | 12 | Domini Guerra/Terra, Scacciare 7/giorno, incantesimi di guarigione coerenti col livello effettivo di incantatore |
 | **Nala Cantapietre** | Bardo 8/Spia Maestra 4 | 12 | Ispirare Coraggio +2, Attacco Furtivo +1d6 (Spymaster 4, corretto il 2026-11-19), *Velocità* al 3° liv coerenti |
 
@@ -118,7 +120,7 @@ Regole in `ARC08-02-...` §4 (AU/DU/PFU, morale, danni strutturali).
   è un'astrazione d20 pulita, coerente con la matematica 3.5 dei tiri
   contrapposti.
 - **Interazione PG**: attacchi ad area = 1d4 PFU con TS; attacco singolo
-  ≥25 danni = 1 PFU → ragionevole per APL 13.
+  ≥25 danni = 1 PFU → ragionevole per APL <!-- storico -->13<!-- /storico --> (oggi 14).
 - **Morale** (-5..+5 su AU/DU): tabella eventi coerente; nessun termine
   5e.
 

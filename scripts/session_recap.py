@@ -39,6 +39,7 @@ from datetime import date
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dmcore import visibility  # noqa: E402  (policy per-PG, Lotto D)
+from dmcore.testo import nome_semplice  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SESSIONS_DIR = ROOT / "campaign" / "sessions"
@@ -552,7 +553,7 @@ def main(argv=None):
                     help="Genera anche PDF A4 via pandoc (se installato).")
     ap.add_argument("--seed", type=int, default=None,
                     help="Seed RNG per output riproducibile (default: random).")
-    ap.add_argument("--pg", default=None,
+    ap.add_argument("--pg", default=None, type=nome_semplice,
                     help="Recap personale per questo PG: sezioni pubbliche + i SOLI "
                          "blocchi '## Split — …' visibili a lui (Lotto D). "
                          "Output in campaign/recaps/pg/.")

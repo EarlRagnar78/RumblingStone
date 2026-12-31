@@ -180,7 +180,8 @@ class TestLaFonteEUnaSola(unittest.TestCase):
         # simbolo nuovo con la sua funzione dal primo giorno; +2 la sera, 🔺 e 🔷
         # di RESA-ASSET R2 (ADR-0085); +1 il 2026-10-21, 🎪 il telo di tenda
         # (mappe del campo di ARC-07), con la funzione di ⛺
-        self.assertEqual(len(con), 80)
+        # +1 il 2026-12-22 (R-346): 🧫, la pozza d'acido
+        self.assertEqual(len(con), 81)
         unita = [s for s, v in legenda.simboli().items() if v["mode"] == "unit"]
         self.assertEqual(len(unita), 6)
         for u in unita:
@@ -308,7 +309,7 @@ class TestLaMigrazioneNonHaCambiatoNiente(unittest.TestCase):
         "muri": {"🏰", "⬛", "⛺", "⛰", "🟪", "🗼", "🏛", "🗿", "📦"} | {"🗄", "📚"} | {"🔷"}
                 | {"🎪"},
         "porte": {"🚪"} | {"🔒", "❔", "🥅"},
-        "pericoli": {"🔥", "💥", "💀", "🕳", "⚡", "❄", "🕸", "🌋", "🟧", "🟥"} | {"🫧"},
+        "pericoli": {"🔥", "💥", "💀", "🕳", "⚡", "❄", "🕸", "🌋", "🟧", "🟥"} | {"🫧"} | {"🧫"},
         "pesanti": {"t_wall", "t_struct", "t_pillar", "t_mountain"} | {"t_telo"},
         "piatti": {"🚪", "⬇", "🎯", "⭐", "✨", "⚔", "🖼"} | {"🔒", "❔", "🔻", "🪟"},
     }
@@ -362,13 +363,14 @@ class TestLaMigrazioneNonHaCambiatoNiente(unittest.TestCase):
         self.assertLess(a["🧱"], a["🏰"], "il muretto e' piu' basso del muro")
         self.assertLess(a["🏰"], a["🗼"], "e la torre svetta su tutto")
 
-    def test_gli_87_simboli_ci_sono_tutti(self):
+    def test_gli_88_simboli_ci_sono_tutti(self):
         """62 era il numero della spec di luglio; 🔳 e' entrato con ADR-0042, 🌫
         con RIPRESA-PR 4j-4 (2026-09-24, dal ramo della PR #42); i 20 del
         corredo di V2-bis il 2026-10-08 (COLLAUDO-MAPPE, D8); 86 la sera, con 🔺 e
         🔷 di RESA-ASSET R2 (ADR-0085); 87 il 2026-10-21 con 🎪, il telo di
-        tenda delle mappe del campo di ARC-07."""
-        self.assertEqual(len(legenda.simboli()), 87)
+        tenda delle mappe del campo di ARC-07; 88 il 2026-12-22 con 🧫, la pozza
+        d'acido (R-346)."""
+        self.assertEqual(len(legenda.simboli()), 88)
 
     def test_i_consumatori_vedono_gli_stessi_valori(self):
         import export_uvtt as eu

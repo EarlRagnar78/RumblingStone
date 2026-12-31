@@ -1,19 +1,42 @@
 # Il Giardino di Sale e Calce
 
-*Avventura autoconclusiva per D&D 3.5 nella campagna RumblingStone: Rethmar prima dell'assedio, l'acqua della città e ciò che ci vive sotto*
+*Avventura autoconclusiva per D&D 3.5 nella campagna RumblingStone: Rethmar durante l'assedio (o prima), l'acqua della città e ciò che ci vive sotto*
 
 {{note
 **Sistema:** D&D 3.5 (it). Le creature sono SRD avanzate a conti; quello che non è SRD è segnato dove compare.
-**Party:** i quattro PG della campagna al 13° livello: Thorik, Tordek, Hella e Artemis (decisione D7 del DM: Hella c'è, anche se nel canone in quel momento è morta)
+**Party:** i quattro PG della campagna al 13° livello: Thorik, Tordek, Hella e Artemis (Hella è viva, ADR-0164)
 **EL:** 12-17
 **Durata:** una sessione lunga (6-7 h) o due sedute
 **Aree:** tre ingressi e 19 aree su quattro livelli (da A1 a S2), più la città
-**Quando:** fra il Giorno 28 e il Giorno 38 del March Clock, prima che l'orda arrivi davanti a Rethmar (Giorno 42)
+**Quando:** per la campagna al Giorno 44 del March Clock, durante l'assedio, in parallelo ai ritualisti della Fase 2 (ADR-0164). La finestra fra il Giorno 28 e il Giorno 38, prima che l'orda arrivi davanti a Rethmar (Giorno 42), resta l'uso alternativo
 **Tono:** orrore acquatico, indagine in una città che si prepara alla guerra, scelte che contano per l'assedio
 }}
 
 {{note
 **Cosa è canone e cosa no.** Questa versione è canonica: si gioca a Rethmar e le sue conseguenze entrano nell'assedio di ARC-09 attraverso i contatori che la campagna ha già (Fronte, Morale Cittadino, contingenti, clock dei villain). Nessun contatore nuovo. La versione Pathfinder, nella città di Qasr al-Milah, è un'altra avventura e non tocca il canone.
+}}
+
+{{note
+**Se la giochi durante l'assedio (ADR-0164).** La Cisterna si gioca al Giorno 44, come fronte del Giorno 2 dell'assedio, in parallelo ai ritualisti della Fase 2 (CARTA 12 dell'arco). Mentre la squadra dei PG è sotto la piazza, l'altare campale resta senza di loro: chi scende rinuncia ad andare oltre le linee, e il rito avanza. Il rito riuscito porta l'Avatar a piena potenza in Fase 3 (−2 Fronte, come da esito Sconfitta). Il Giorno 44 è anche il giorno in cui la Fase 2 finisce; la Notte dei Drow (Fase 0) è già passata al Giorno 40, quindi le righe che la citano passano alla Fase 3 (Giorno 45) con lo stesso peso.
+
+Le righe della tabella delle conseguenze qui sotto che non compaiono in questa tabella valgono come scritte. Le righe qui sotto sostituiscono quelle della tabella per l'uso durante l'assedio. Ogni conversione pesa quanto l'originale: stessi numeri, spostati su Fase 2 o 3. [INFERRED — Confermi tu che queste conversioni pesano quanto l'originale?; base: ADR-0164 punto 5, STRUTTURA §5 (Fase 2), CARTA 12 dell'EVENT-DECK]
+
+| # | Cosa cambia durante l'assedio |
+|---|---|
+| 5 | nessun malus subito; se falliscono, a fine Fase 2 (Giorno 44) Morale −2 invece di −1 |
+| 6 | difensori: come scritta. Attaccanti: la consegna delle statue a Varis scatta in Fase 3 e non in Fase 4: nell'assedio le due fasi cadono lo stesso giorno (Giorno 45), quindi l'anticipo è di una fase |
+| 8 | 150 miliziani di nuovo in forza nel contingente della guarnigione; Morale +1. Scadenza: entro la fine della Fase 2 (Giorno 44) |
+| 9 | Karkator vivo e il Cuore acceso a fine Fase 2 (Giorno 44). Difensori: la guarnigione perde 150 uomini; Morale −1 se si sa. Attaccanti: in Fase 3 gli asserviti aprono la poterna: un settore parte già in breccia |
+| 10 | difensori: «Drow sabotaggio» +1 (una strada in meno per la Fase 3). Attaccanti: la prima ondata drow della Fase 3 perde un'ondata |
+| 11 | difensori invariati. Attaccanti: se fallisce, la cisterna è la testa di ponte della Fase 3 sotto il Mercato del Ponte |
+| 13 | attaccanti: in Fase 3 i ragni escono dai pozzi di luce: un assassinio automatico su un comandante |
+| 14 | attaccanti: se Karkator è fuggito, il suo rituale con Sonjak si gioca in Fase 3 e non in Fase 2: è la stessa carta evento in più, con lo stesso grado di sfida |
+| 15 | difensori: la Fase 2 si combatte senza i PG sulle mura: il rito di Carta 12 avanza |
+| 16 | difensori: il Collezionista lascia stare per una fase il Conte Valerius o un altro fronte che scegli tu. Attaccanti: il clock del Collezionista sale di 1; Sonjak non lo sa, e la Fase 3 non cambia |
+
+**Se a fine Fase 2 (Giorno 44) il Cuore è ancora acceso** valgono la riga del Morale «cisterne avvelenate non risolte» (−1), il Fronte −1 e la riga 9 di questa tabella.
+
+Nel testo restano frasi scritte per l'uso prima dell'assedio: «a due settimane dall'assedio» (Brenna, la descrizione di Rethmar, il costo di Tredora), la Notte dei Drow ancora da venire (Sonjak, la scelta 11) e i contatori che partono dal Giorno 30. Al Giorno 44 la città è già sotto assedio: adattale mentre giochi.
 }}
 
 ## La verità
@@ -247,6 +270,12 @@ Le aree sono numerate per livello: **A** la cripta e la galleria di servizio, **
 > *Sotto la Cattedrale l'aria è asciutta e sa di cera. Quattro pilastri di marmo rosa reggono una volta a crociera dipinta di stelle, e fra le stelle c'è un sole che sorge. In fondo, oltre i sarcofagi dei vescovi, una porta di ferro senza maniglia ha sull'architrave lo stesso sole, inciso così a fondo che le dita ci entrano.*
 
 Nessuno scontro. Tredora apre la porta. **Ascoltare CD 18**: qualcuno trattiene il fiato nella sacrestia bassa. È Fratello Odo (vedi il cast). Scoperto o no, cambia l'allerta della Torre.
+
+**Se la chiave non c'è.** La porta di ferro si può scassinare o buttare giù.
+
+- **Scassinare CD 30**, solo per chi è addestrato: un'azione di round completo, −2 senza arnesi da scasso `[SRD: Open Lock]`.
+- **A colpi**: durezza **10**, **60 pf**. La serratura è incassata nella porta e non si può colpire da sola `[SRD: Doors]`.
+- **Di forza**: Forza **CD 28** `[SRD: Doors]`.
 
 **La soglia.** Il sole sull'architrave è una consacrazione permanente del vecchio clero: un non morto che passa sotto prende 2d6 danni (Sapienza Magica CD 20 per riconoscerla). Qui non ci sono non morti; serve se i PG ci portano un nemico.
 
@@ -498,7 +527,7 @@ Se il Cuore viene distrutto o dato via il totale scende a circa 76.500, dentro i
 ### Fase 1 — Prima della serata
 
 - Chiedi ai giocatori chi respira sott'acqua, chi vola oltre ad Artemis e cosa portano contro il veleno e la paralisi: il repo non ha l'equipaggiamento completo di Thorik, Tordek e Hella.
-- Segna il punto del March Clock: il modulo sta fra il Giorno 28 e il 38. Ogni giorno nella cisterna conta.
+- Segna il punto del March Clock: per la campagna il modulo sta al Giorno 44, durante l'assedio; la finestra fra il Giorno 28 e il 38 resta l'uso alternativo prima dell'assedio. Ogni giorno nella cisterna conta.
 - Segna i clock di Sonjak e di Sal: decidono se ci sono i drow allo sfioratore e quanto Sal sa.
 - Decidi se Tredora può scendere (dipende dallo schieramento dei chierici, se è già stato deciso).
 

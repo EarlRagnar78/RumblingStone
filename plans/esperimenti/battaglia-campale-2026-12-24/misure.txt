@@ -1,0 +1,176 @@
+# 3 semi (1372, 2024, 7), 4000 battaglie per seme; errore al 95%
+
+== squadra A ('Borin', 'Dara', 'Harbek', 'Nala') | bene
+senza brecce g1-2 87.5±0.6 (scarto fra semi 0.8)
+novità medie 10.1 su 14; battaglie con 11+ 9.4±0.5
+breccia g1/g2/g3 0.4±0.1 / 12.1±0.6 / 15.8±0.7
+danno che pesa (breccia o reparto perso) g1/g2/g3 11.1±0.6 / 32.6±0.8 / 25.9±0.8
+fallito breccia 0.0±0.0; comandanti 0.0±0.0; cantitrici 0.0±0.0; posizioni 0.0±0.0
+non pieno breccia 12.5±0.6; comandanti 100.0±0.0; cantitrici 0.0±0.0; posizioni 1.7±0.2
+almeno un obiettivo fallito 0.0±0.0
+comandanti fuori: Gorthak 100.0±0.0, Grimjaw 0.0±0.0
+reparti vivi 7.23/8; d20 275; decisioni 157
+  Borin: gesti comandare 72%, sfidare 16%, combattere 12% | decisivo g1/g2/g3 100/94/36
+  Dara: gesti combattere 49%, comandare 26%, sfidare 14%, vicino 9%, drago 2% | decisivo g1/g2/g3 100/99/85
+  Harbek: gesti comandare 32%, aiuto 25%, cura_massa 22%, cura_singola 10%, area 8%, potere 3%, combattere 1% | decisivo g1/g2/g3 41/47/23
+  Nala: gesti comandare 71%, aiuto 25%, combattere 4% | decisivo g1/g2/g3 28/30/17
+
+== squadra A ('Borin', 'Dara', 'Harbek', 'Nala') | caso
+senza brecce g1-2 31.2±0.8 (scarto fra semi 2.7)
+novità medie 11.1 su 14; battaglie con 11+ 77.3±0.7
+breccia g1/g2/g3 11.9±0.6 / 64.0±0.9 / 84.4±0.6
+danno che pesa (breccia o reparto perso) g1/g2/g3 37.2±0.9 / 88.9±0.6 / 95.6±0.4
+fallito breccia 22.5±0.7; comandanti 43.5±0.9; cantitrici 1.6±0.2; posizioni 26.4±0.8
+non pieno breccia 68.8±0.8; comandanti 100.0±0.0; cantitrici 15.3±0.6; posizioni 83.3±0.7
+almeno un obiettivo fallito 60.5±0.9
+comandanti fuori: Gorthak 56.5±0.9, Grimjaw 0.0±0.0
+reparti vivi 3.74/8; d20 267; decisioni 143
+  Borin: gesti combattere 42%, comandare 42%, sfidare 16% | decisivo g1/g2/g3 90/90/43
+  Dara: gesti vicino 43%, comandare 23%, combattere 23%, sfidare 9%, drago 1% | decisivo g1/g2/g3 82/89/80
+  Harbek: gesti combattere 15%, comandare 15%, area 15%, cura_singola 12%, potere 12%, aiuto 11%, cura_massa 10%, sfidare 9% | decisivo g1/g2/g3 75/83/41
+  Nala: gesti combattere 36%, comandare 35%, aiuto 18%, sfidare 11% | decisivo g1/g2/g3 62/78/32
+
+== squadra A ('Borin', 'Dara', 'Harbek', 'Nala') | niente
+senza brecce g1-2 7.0±0.5 (scarto fra semi 0.8)
+novità medie 11.0 su 14; battaglie con 11+ 72.9±0.8
+breccia g1/g2/g3 13.3±0.6 / 92.8±0.5 / 99.7±0.1
+danno che pesa (breccia o reparto perso) g1/g2/g3 49.5±0.9 / 99.0±0.2 / 100.0±0.0
+fallito breccia 71.8±0.8; comandanti 100.0±0.0; cantitrici 15.0±0.6; posizioni 89.6±0.5
+non pieno breccia 93.0±0.5; comandanti 100.0±0.0; cantitrici 58.1±0.9; posizioni 99.8±0.1
+almeno un obiettivo fallito 100.0±0.0
+comandanti fuori: Gorthak 0.0±0.0, Grimjaw 0.0±0.0
+reparti vivi 1.27/8; d20 260; decisioni 5
+  Borin: gesti  | decisivo g1/g2/g3 0/8/18
+  Dara: gesti  | decisivo g1/g2/g3 1/34/14
+  Harbek: gesti  | decisivo g1/g2/g3 0/8/7
+  Nala: gesti  | decisivo g1/g2/g3 0/1/1
+
+== squadra A ('Borin', 'Dara', 'Harbek', 'Nala') | semplice
+senza brecce g1-2 55.7±0.9 (scarto fra semi 0.8)
+novità medie 10.6 su 14; battaglie con 11+ 52.0±0.9
+breccia g1/g2/g3 2.1±0.3 / 43.8±0.9 / 90.7±0.5
+danno che pesa (breccia o reparto perso) g1/g2/g3 25.2±0.8 / 77.1±0.8 / 97.5±0.3
+fallito breccia 12.4±0.6; comandanti 100.0±0.0; cantitrici 1.4±0.2; posizioni 25.4±0.8
+non pieno breccia 44.3±0.9; comandanti 100.0±0.0; cantitrici 13.3±0.6; posizioni 75.2±0.8
+almeno un obiettivo fallito 100.0±0.0
+comandanti fuori: Gorthak 0.0±0.0, Grimjaw 0.0±0.0
+reparti vivi 4.07/8; d20 294; decisioni 149
+  Borin: gesti combattere 100% | decisivo g1/g2/g3 79/88/78
+  Dara: gesti combattere 100% | decisivo g1/g2/g3 79/92/92
+  Harbek: gesti combattere 100% | decisivo g1/g2/g3 71/81/51
+  Nala: gesti combattere 100% | decisivo g1/g2/g3 53/63/39
+
+== squadra B ('Yrsa', 'Dara', 'Harbek', 'Ragnhild') | bene
+senza brecce g1-2 92.3±0.5 (scarto fra semi 0.9)
+novità medie 10.1 su 14; battaglie con 11+ 6.4±0.4
+breccia g1/g2/g3 0.3±0.1 / 7.5±0.5 / 11.2±0.6
+danno che pesa (breccia o reparto perso) g1/g2/g3 8.6±0.5 / 23.5±0.8 / 21.8±0.7
+fallito breccia 0.0±0.0; comandanti 0.0±0.0; cantitrici 0.0±0.0; posizioni 0.0±0.0
+non pieno breccia 7.7±0.5; comandanti 0.1±0.1; cantitrici 0.0±0.0; posizioni 1.0±0.2
+almeno un obiettivo fallito 0.0±0.0
+comandanti fuori: Gorthak 100.0±0.0, Grimjaw 99.9±0.1
+reparti vivi 7.41/8; d20 273; decisioni 156
+  Yrsa: gesti comandare 69%, sfidare 20%, combattere 11% | decisivo g1/g2/g3 100/100/49
+  Dara: gesti combattere 53%, comandare 30%, vicino 10%, sfidare 5%, drago 3% | decisivo g1/g2/g3 80/94/89
+  Harbek: gesti comandare 31%, aiuto 23%, cura_massa 22%, cura_singola 10%, area 7%, sfidare 4%, potere 3%, combattere 1% | decisivo g1/g2/g3 39/54/37
+  Ragnhild: gesti comandare 58%, sfidare 34%, area 8%, combattere 0% | decisivo g1/g2/g3 100/100/100
+
+== squadra B ('Yrsa', 'Dara', 'Harbek', 'Ragnhild') | caso
+senza brecce g1-2 36.4±0.9 (scarto fra semi 1.6)
+novità medie 11.0 su 14; battaglie con 11+ 72.0±0.8
+breccia g1/g2/g3 10.4±0.5 / 58.4±0.9 / 77.6±0.7
+danno che pesa (breccia o reparto perso) g1/g2/g3 35.4±0.9 / 87.2±0.6 / 92.7±0.5
+fallito breccia 15.8±0.7; comandanti 15.3±0.6; cantitrici 0.9±0.2; posizioni 18.2±0.7
+non pieno breccia 63.6±0.9; comandanti 77.7±0.7; cantitrici 11.1±0.6; posizioni 77.4±0.7
+almeno un obiettivo fallito 35.9±0.9
+comandanti fuori: Gorthak 78.6±0.7, Grimjaw 28.4±0.8
+reparti vivi 4.14/8; d20 272; decisioni 146
+  Yrsa: gesti combattere 42%, comandare 42%, sfidare 16% | decisivo g1/g2/g3 90/91/44
+  Dara: gesti vicino 45%, combattere 24%, comandare 23%, sfidare 6%, drago 1% | decisivo g1/g2/g3 77/87/78
+  Harbek: gesti combattere 16%, comandare 16%, area 16%, cura_singola 13%, potere 12%, aiuto 12%, cura_massa 10%, sfidare 6% | decisivo g1/g2/g3 69/77/38
+  Ragnhild: gesti combattere 31%, comandare 31%, area 31%, sfidare 8% | decisivo g1/g2/g3 65/77/35
+
+== squadra B ('Yrsa', 'Dara', 'Harbek', 'Ragnhild') | niente
+senza brecce g1-2 7.0±0.5 (scarto fra semi 0.8)
+novità medie 11.0 su 14; battaglie con 11+ 73.0±0.8
+breccia g1/g2/g3 13.3±0.6 / 92.8±0.5 / 99.7±0.1
+danno che pesa (breccia o reparto perso) g1/g2/g3 49.5±0.9 / 99.0±0.2 / 100.0±0.0
+fallito breccia 71.8±0.8; comandanti 100.0±0.0; cantitrici 14.9±0.6; posizioni 89.6±0.5
+non pieno breccia 93.0±0.5; comandanti 100.0±0.0; cantitrici 58.0±0.9; posizioni 99.8±0.1
+almeno un obiettivo fallito 100.0±0.0
+comandanti fuori: Gorthak 0.0±0.0, Grimjaw 0.0±0.0
+reparti vivi 1.26/8; d20 260; decisioni 5
+  Yrsa: gesti  | decisivo g1/g2/g3 0/8/21
+  Dara: gesti  | decisivo g1/g2/g3 1/34/14
+  Harbek: gesti  | decisivo g1/g2/g3 0/8/7
+  Ragnhild: gesti  | decisivo g1/g2/g3 0/0/0
+
+== squadra C ('Borin', 'Dara', 'Yrsa', 'Ragnhild') | bene
+senza brecce g1-2 91.3±0.5 (scarto fra semi 0.5)
+novità medie 10.1 su 14; battaglie con 11+ 8.8±0.5
+breccia g1/g2/g3 0.3±0.1 / 8.4±0.5 / 17.5±0.7
+danno che pesa (breccia o reparto perso) g1/g2/g3 9.8±0.5 / 30.9±0.8 / 45.4±0.9
+fallito breccia 0.0±0.0; comandanti 0.0±0.0; cantitrici 0.0±0.0; posizioni 0.0±0.0
+non pieno breccia 8.7±0.5; comandanti 0.0±0.0; cantitrici 0.1±0.0; posizioni 9.0±0.5
+almeno un obiettivo fallito 0.0±0.0
+comandanti fuori: Gorthak 100.0±0.0, Grimjaw 100.0±0.0
+reparti vivi 6.96/8; d20 272; decisioni 154
+  Borin: gesti comandare 69%, sfidare 21%, combattere 10% | decisivo g1/g2/g3 100/100/48
+  Dara: gesti combattere 49%, comandare 22%, vicino 21%, sfidare 5%, drago 2% | decisivo g1/g2/g3 84/95/93
+  Yrsa: gesti comandare 65%, combattere 32%, sfidare 3% | decisivo g1/g2/g3 50/63/39
+  Ragnhild: gesti comandare 51%, sfidare 35%, area 13%, combattere 1% | decisivo g1/g2/g3 100/100/100
+
+== squadra C ('Borin', 'Dara', 'Yrsa', 'Ragnhild') | caso
+senza brecce g1-2 35.7±0.9 (scarto fra semi 2.0)
+novità medie 11.0 su 14; battaglie con 11+ 69.2±0.8
+breccia g1/g2/g3 10.3±0.5 / 59.0±0.9 / 84.0±0.7
+danno che pesa (breccia o reparto perso) g1/g2/g3 35.8±0.9 / 89.1±0.6 / 95.6±0.4
+fallito breccia 16.1±0.7; comandanti 8.9±0.5; cantitrici 1.3±0.2; posizioni 22.9±0.8
+non pieno breccia 64.3±0.9; comandanti 60.1±0.9; cantitrici 13.4±0.6; posizioni 85.3±0.6
+almeno un obiettivo fallito 35.4±0.9
+comandanti fuori: Gorthak 83.2±0.7, Grimjaw 47.7±0.9
+reparti vivi 3.79/8; d20 270; decisioni 144
+  Borin: gesti comandare 42%, combattere 42%, sfidare 16% | decisivo g1/g2/g3 90/89/46
+  Dara: gesti vicino 44%, comandare 24%, combattere 24%, sfidare 7%, drago 2% | decisivo g1/g2/g3 78/86/78
+  Yrsa: gesti combattere 44%, comandare 44%, sfidare 12% | decisivo g1/g2/g3 81/87/45
+  Ragnhild: gesti comandare 31%, area 31%, combattere 31%, sfidare 8% | decisivo g1/g2/g3 72/82/40
+
+== squadra C ('Borin', 'Dara', 'Yrsa', 'Ragnhild') | niente
+senza brecce g1-2 7.0±0.5 (scarto fra semi 0.8)
+novità medie 11.0 su 14; battaglie con 11+ 73.5±0.8
+breccia g1/g2/g3 13.3±0.6 / 92.8±0.5 / 99.7±0.1
+danno che pesa (breccia o reparto perso) g1/g2/g3 49.5±0.9 / 99.0±0.2 / 100.0±0.0
+fallito breccia 72.0±0.8; comandanti 100.0±0.0; cantitrici 15.0±0.6; posizioni 89.6±0.5
+non pieno breccia 93.0±0.5; comandanti 100.0±0.0; cantitrici 58.1±0.9; posizioni 99.8±0.1
+almeno un obiettivo fallito 100.0±0.0
+comandanti fuori: Gorthak 0.0±0.0, Grimjaw 0.0±0.0
+reparti vivi 1.26/8; d20 260; decisioni 5
+  Borin: gesti  | decisivo g1/g2/g3 0/8/22
+  Dara: gesti  | decisivo g1/g2/g3 1/36/14
+  Yrsa: gesti  | decisivo g1/g2/g3 0/2/3
+  Ragnhild: gesti  | decisivo g1/g2/g3 0/2/3
+
+== sensibilità (squadra A, bene): senza brecce, almeno un fallito, reparti vivi
+None=None: senza 87.5 (caso 31.2); fallito 0.0; vivi 7.23
+ferocia=1: senza 94.4 (caso 53.2); fallito 0.0; vivi 7.61
+ferocia=3: senza 74.1 (caso 13.0); fallito 0.2; vivi 6.61
+trappole=0: senza 82.0 (caso 15.5); fallito 0.8; vivi 7.24
+trappole=6: senza 87.5 (caso 35.9); fallito 0.0; vivi 7.23
+morale=0: senza 82.0 (caso 15.4); fallito 0.1; vivi 7.07
+morale=2: senza 90.5 (caso 44.0); fallito 0.0; vivi 7.36
+macigni=debole: senza 87.6 (caso 29.9); fallito 0.0; vivi 7.16
+sorvolo=uno: senza 87.5 (caso 31.2); fallito 0.0; vivi 7.23
+p_drago=0: senza 87.7 (caso 31.1); fallito 0.0; vivi 7.24
+p_drago=0.5: senza 86.6 (caso 31.4); fallito 0.0; vivi 7.21
+paura_round=0: senza 88.1 (caso 31.4); fallito 0.0; vivi 7.25
+paura_round=4: senza 87.3 (caso 30.8); fallito 0.0; vivi 7.22
+breccia_cancello=solo_se_ceduto: senza 87.8 (caso 32.6); fallito 0.0; vivi 7.25
+dm_eroi=duello: senza 92.6 (caso 35.6); fallito 0.0; vivi 7.41
+dara_vicini=(): senza 88.0 (caso 36.7); fallito 0.0; vivi 7.25
+dara_vicini=('Cancello', 'Mura', 'Torre Ovest', 'Torre Est'): senza 87.0 (caso 30.9); fallito 0.0; vivi 7.20
+riserva=(): senza 87.5 (caso 31.2); fallito 0.4; vivi 7.20
+grimjaw_g3=False: senza 87.5 (caso 31.2); fallito 0.0; vivi 7.24
+re_a_terra=False: senza 87.5 (caso 31.2); fallito 0.0; vivi 7.23
+cure_singole=0: senza 87.4 (caso 31.5); fallito 0.0; vivi 7.22
+cure_singole=6: senza 87.5 (caso 31.1); fallito 0.0; vivi 7.23
+cure_massa=3: senza 87.7 (caso 31.1); fallito 0.0; vivi 7.27

@@ -1,0 +1,1787 @@
+# sistemi/pf1e/dati/veleni_malattie.toml — veleni, malattie e maledizioni del PRD PF1e
+#
+# GENERATO da plans/esperimenti/r292-veleni-malattie/estrai_veleni_malattie.py da PRD PF1e, tutti i libri (devonjones/PSRD-Data@76ea4784)
+# (Open Game Content, OGL 1.0a). Non si corregge a mano. Solo nome, via, CD, tiro salvezza, tempi,
+# danni come dadi e prezzo; nessuna descrizione (R-292, lotto 4).
+
+[[veleni]]
+nome = "0-Level Potion Poison"
+via = "injury"
+ts = "fortitude"
+cd = 10
+frequenza = "1/round for 2 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "1st-Level Potion Poison"
+via = "injury"
+ts = "fortitude"
+cd = 11
+frequenza = "1/round for 4 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "2nd-Level Potion Poison"
+via = "injury"
+ts = "fortitude"
+cd = 13
+frequenza = "1/round for 6 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "3rd-Level Potion Poison"
+via = "injury"
+ts = "fortitude"
+cd = 14
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Aghasura Venom"
+via = "injury"
+ts = "fortitude"
+cd = 23
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Amphisbaena Venom"
+via = "injury"
+ts = "fortitude"
+cd = 14
+frequenza = "1/round for 6 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Aranea Venom"
+via = "injury"
+ts = "fortitude"
+cd = 14
+frequenza = "1/round for 6 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Arsenic"
+via = "ingested"
+ts = "fortitude"
+cd = 13
+insorgenza = "10 minutes"
+frequenza = "1/minute for 4 minutes"
+cura = "1 save"
+
+[[veleni]]
+nome = "Ascomoid Spores"
+via = "inhaled"
+ts = "fortitude"
+cd = 16
+frequenza = "1/round for 6 rounds"
+cura = "2 saves"
+
+[[veleni]]
+nome = "Ash Leprosy"
+via = "injury"
+ts = "fortitude"
+cd = 23
+insorgenza = "1 minute"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Asurendra Venom"
+via = "injury"
+ts = "fortitude"
+cd = 33
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Athach Venom"
+via = "injury"
+ts = "fortitude"
+cd = 24
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Belladonna"
+via = "ingested"
+ts = "fortitude"
+cd = 14
+insorgenza = "10 minutes"
+frequenza = "1/minute for 6 minutes"
+cura = "1 save"
+
+[[veleni]]
+nome = "Black Adder Venom"
+via = "injury"
+ts = "fortitude"
+cd = 11
+frequenza = "1/round for 6 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Black Lotus Extract"
+via = "contact"
+ts = "fortitude"
+cd = 20
+insorgenza = "1 minute"
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Black Scorpion Venom"
+via = "injury"
+ts = "fortitude"
+cd = 27
+frequenza = "1/round for 6 rounds"
+cura = "3 saves"
+
+[[veleni]]
+nome = "Black Smear, Dark Creeper"
+via = "injury"
+ts = "fortitude"
+cd = 15
+frequenza = "1/round for 6 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Black Smear, Dark Stalker"
+via = "injury"
+ts = "fortitude"
+cd = 15
+frequenza = "1/round for 6 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Bloodroot"
+via = "injury"
+ts = "fortitude"
+cd = 12
+insorgenza = "1 round"
+frequenza = "1/round for 4 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Blue Whinnis"
+via = "injury"
+ts = "fortitude"
+cd = 14
+frequenza = "1/round for 2 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Bone Devil Venom"
+via = "injury"
+ts = "fortitude"
+cd = 20
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Breath weapon, Iron Golem"
+via = "inhaled"
+ts = "fortitude"
+cd = 19
+frequenza = "1/round for 4 rounds"
+cura = "2 saves"
+
+[[veleni]]
+nome = "Burnt Othur Fumes"
+via = "inhaled"
+ts = "fortitude"
+cd = 18
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Cairn Linnorm Venom"
+via = "injury"
+ts = "fortitude"
+cd = 28
+frequenza = "1/round for 10 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Catoblepas Venom"
+via = "contact"
+ts = "fortitude"
+cd = 23
+frequenza = "1/round for 6 rounds"
+cura = "3 consecutive saves"
+
+[[veleni]]
+nome = "Cave Scorpion Venom"
+via = "injury"
+ts = "fortitude"
+cd = 12
+frequenza = "1/round for 4 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Centipede Swarm Venom"
+via = "injury"
+ts = "fortitude"
+cd = 13
+frequenza = "1/round for 6 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Chernobue Venom"
+via = "injury"
+ts = "fortitude"
+cd = 23
+frequenza = "1/round for 6 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Compsognathus Venom"
+via = "injury"
+ts = "fortitude"
+cd = 12
+frequenza = "1/round for 4 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Confounding Bandersnatch Venom"
+via = "injury"
+ts = "fortitude"
+cd = 29
+frequenza = "1/minute for 6 minute"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Couatl Venom"
+via = "injury"
+ts = "fortitude"
+cd = 16
+frequenza = "1/minute for 10 minutes"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Crag Linnorm Venom"
+via = "injury"
+ts = "fortitude"
+cd = 24
+frequenza = "1/round for 10 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Dark Naga Venom"
+via = "injury"
+ts = "fortitude"
+cd = 19
+frequenza = "1 round"
+cura = "1 save"
+
+[[veleni]]
+nome = "Dark Reaver Powder"
+via = "ingested"
+ts = "fortitude"
+cd = 18
+insorgenza = "10 minutes"
+frequenza = "1/minute for 6 minutes"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Deadfall Scorpion Venom"
+via = "injury"
+ts = "fortitude"
+cd = 20
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Death Worm Venom"
+via = "injury, or skin&mdash;contact"
+ts = "fortitude"
+cd = 17
+frequenza = "1/round for 6 rounds"
+cura = "2 saves"
+
+[[veleni]]
+nome = "Death's Head Jellyfish Venom"
+via = "injury"
+ts = "fortitude"
+cd = 14
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Deathblade"
+via = "injury"
+ts = "fortitude"
+cd = 20
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Deathweb Venom"
+via = "injury"
+ts = "fortitude"
+cd = 17
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Devilfish Venom"
+via = "injury"
+ts = "fortitude"
+cd = 15
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Doru Venom"
+via = "Bite&mdash;injury"
+ts = "fortitude"
+cd = 11
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Dragon Bile"
+via = "contact"
+ts = "fortitude"
+cd = 26
+frequenza = "1/round for 6 rounds"
+
+[[veleni]]
+nome = "Drider Venom"
+via = "injury"
+ts = "fortitude"
+cd = 18
+frequenza = "1/round for 6 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Drow Poison"
+via = "injury"
+ts = "fortitude"
+cd = 13
+frequenza = "1/minute for 2 minutes"
+cura = "1 save"
+
+[[veleni]]
+nome = "Dusk Kamadan Snake Venom"
+via = "injury"
+ts = "fortitude"
+cd = 17
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Emperor Cobra Venom"
+via = "injury"
+ts = "fortitude"
+cd = 17
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Ettercap Venom"
+via = "injury"
+ts = "fortitude"
+cd = 15
+frequenza = "1/round for 10 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Fey Giant Toad Venom"
+via = "contact"
+ts = "fortitude"
+cd = 14
+frequenza = "1/round for 4 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Fiendish Bile"
+via = "injury"
+ts = "fortitude"
+cd = 25
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Fjord Linnorm Venom"
+via = "injury"
+ts = "fortitude"
+cd = 27
+frequenza = "1/round for 10 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Frog Poison"
+via = "injury"
+ts = "fortitude"
+cd = 10
+frequenza = "1/round for 6 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Fungal Crawler Venom"
+via = "injury"
+ts = "fortitude"
+cd = 14
+frequenza = "1/round for 4 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Ghawwas Venom"
+via = "injury"
+ts = "fortitude"
+cd = 23
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Ghost Scorpion Venom"
+via = "injury"
+ts = "fortitude"
+cd = 13
+frequenza = "1/round for 4 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Giant Ant Venom"
+via = "injury"
+ts = "fortitude"
+cd = 14
+frequenza = "1/round for 4 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Giant Bee Venom"
+via = "injury"
+ts = "fortitude"
+cd = 12
+frequenza = "1/round for 4 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Giant Black Widow Venom"
+via = "injury"
+ts = "fortitude"
+cd = 17
+frequenza = "1/round for 6 rounds"
+cura = "2 saves"
+
+[[veleni]]
+nome = "Giant Centipede Venom"
+via = "injury"
+ts = "fortitude"
+cd = 13
+frequenza = "1/round for 6 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Giant Crab Spider Venom"
+via = "injury"
+ts = "fortitude"
+cd = 14
+frequenza = "1/round for 4 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Giant Jellyfish Venom"
+via = "injury"
+ts = "fortitude"
+cd = 17
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Giant Octopus Venom"
+via = "injury"
+ts = "fortitude"
+cd = 19
+frequenza = "1/round for 6 rounds"
+cura = "2 saves"
+
+[[veleni]]
+nome = "Giant Queen Bee Venom"
+via = "injury"
+ts = "fortitude"
+cd = 17
+frequenza = "1/round for 4 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Giant Rot Grub Venom"
+via = "injury"
+ts = "fortitude"
+cd = 16
+frequenza = "1/round for 5 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Giant Scorpion Venom"
+via = "injury"
+ts = "fortitude"
+cd = 17
+frequenza = "1/round for 6 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Giant Sea Anemone Venom"
+via = "injury"
+ts = "fortitude"
+cd = 16
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Giant Spider Venom"
+via = "injury"
+ts = "fortitude"
+cd = 14
+frequenza = "1/round for 4 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Giant Tarantula Venom"
+via = "injury"
+ts = "fortitude"
+cd = 24
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Giant Wasp Poison"
+via = "injury"
+ts = "fortitude"
+cd = 18
+frequenza = "1/round for 6 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Giant Wasp Venom"
+via = "injury"
+ts = "fortitude"
+cd = 18
+frequenza = "1/round for 6 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Giant Whiptail Centipede Venom"
+via = "injury"
+ts = "fortitude"
+cd = 17
+frequenza = "1/round for 6 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Girtablilu Venom"
+via = "injury"
+ts = "fortitude"
+cd = 20
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Green Prismatic Poison"
+via = "spell"
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves. See prismatic sphere, prismatic spray, or prismatic wall for more details."
+
+[[veleni]]
+nome = "Greenblood Oil"
+via = "injury"
+ts = "fortitude"
+cd = 13
+frequenza = "1/round for 4 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Guardian Naga Venom"
+via = "injury or spit&mdash;contact"
+ts = "fortitude"
+cd = 21
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Hellwasp Swarm Venom"
+via = "injury"
+ts = "fortitude"
+cd = 20
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Hemlock"
+via = "ingested"
+ts = "fortitude"
+cd = 18
+insorgenza = "10 minutes"
+frequenza = "1/minute for 6 minutes"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Homunculus Venom"
+via = "injury"
+ts = "fortitude"
+cd = 13
+frequenza = "1/minute for 60 minutes"
+cura = "1 save"
+
+[[veleni]]
+nome = "Ice Linnorm Venom"
+via = "injury"
+ts = "fortitude"
+cd = 28
+frequenza = "1/round for 10 rounds"
+cura = "3 consecutive saves"
+
+[[veleni]]
+nome = "Id Moss"
+via = "ingested"
+ts = "fortitude"
+cd = 14
+insorgenza = "10 minutes"
+frequenza = "1/minute for 6 minutes"
+cura = "1 save"
+
+[[veleni]]
+nome = "Imp Venom"
+via = "injury"
+ts = "fortitude"
+cd = 13
+frequenza = "1/round for 6 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Insanity Mist"
+via = "inhaled"
+ts = "fortitude"
+cd = 15
+frequenza = "1/rounds for 6 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Jellyfish Swarm Venom"
+via = "injury"
+ts = "fortitude"
+cd = 16
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "King's Sleep"
+via = "ingested"
+ts = "fortitude"
+cd = 19
+insorgenza = "1 day"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Kraken Ink Cloud"
+via = "contact"
+ts = "fortitude"
+cd = 29
+frequenza = "1/round for 10 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Large Scorpion Venom"
+via = "injury"
+ts = "fortitude"
+cd = 17
+frequenza = "1/round for 6 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Leech Swarm Venom"
+via = "injury"
+ts = "fortitude"
+cd = 15
+frequenza = "1/round for 2 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Leng Spider Venom"
+via = "injury"
+ts = "fortitude"
+cd = 25
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Lich Dust"
+via = "ingested"
+ts = "fortitude"
+cd = 17
+insorgenza = "10 minutes"
+frequenza = "1/minute for 6 minutes"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Lunar Naga Venom"
+via = "injury"
+ts = "fortitude"
+cd = 18
+frequenza = "1/round for 6 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Magma Ooze Poison"
+via = "injury"
+ts = "fortitude"
+cd = 19
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Malyass Root Paste"
+via = "contact"
+ts = "fortitude"
+cd = 16
+insorgenza = "1 minute"
+frequenza = "1/minute for 6 minutes"
+cura = "1 save"
+
+[[veleni]]
+nome = "Mandragora Venom"
+via = "injury"
+ts = "fortitude"
+cd = 15
+frequenza = "1/round for 4 rounds"
+cura = "no saves but &ldquo;act normally&rdquo; result on the confusion behavior table ends the effect."
+
+[[veleni]]
+nome = "Medium Spider Venom"
+via = "injury"
+ts = "fortitude"
+cd = 14
+frequenza = "1/round for 4 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Medusa Venom"
+via = "injury"
+ts = "fortitude"
+cd = 18
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Megalania Venom"
+via = "injury"
+ts = "fortitude"
+cd = 19
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Monitor Lizard Venom"
+via = "injury"
+ts = "fortitude"
+cd = 14
+insorgenza = "1 minute"
+frequenza = "1/hour for 6 hours"
+cura = "1 save"
+
+[[veleni]]
+nome = "Mysterious Blood"
+via = "injury"
+ts = "fortitude"
+cd = 25
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Neh-thalggu Venom"
+via = "injury"
+ts = "fortitude"
+cd = 21
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Nereid Poison"
+via = "contact"
+ts = "fortitude"
+cd = 23
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Nettlefin Toxin"
+via = "injury"
+ts = "fortitude"
+cd = 15
+frequenza = "1/minute for 4 minute"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Nightmare Vapor"
+via = "inhaled"
+ts = "fortitude"
+cd = 20
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Nightshade Venom"
+via = "injury"
+ts = "fortitude"
+cd = 28
+frequenza = "1/round for 6 rounds"
+cura = "3 consecutive saves"
+
+[[veleni]]
+nome = "Nitharit"
+via = "contact"
+ts = "fortitude"
+cd = 13
+insorgenza = "1 minute"
+frequenza = "1/minute for 6 minutes"
+cura = "1 save"
+
+[[veleni]]
+nome = "Nue Venom"
+via = "injury"
+ts = "fortitude"
+cd = 21
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Octopus Venom"
+via = "injury"
+ts = "fortitude"
+cd = 13
+frequenza = "1/round for 6 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Ogre Spider Venom"
+via = "injury"
+ts = "fortitude"
+cd = 18
+frequenza = "1/round for 6 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Oil of Taggit"
+via = "ingested"
+ts = "fortitude"
+cd = 15
+insorgenza = "1 minute"
+cura = "1 save"
+
+[[veleni]]
+nome = "Phase Spider Venom"
+via = "injury"
+ts = "fortitude"
+cd = 18
+frequenza = "1/round for 8 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Piscodaemon Venom"
+via = "injury"
+ts = "fortitude"
+cd = 22
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Pit Fiend Venom"
+via = "injury"
+ts = "fortitude"
+cd = 32
+frequenza = "1/round for 10 rounds"
+cura = "3 consecutive saves"
+
+[[veleni]]
+nome = "Poison Oak"
+via = "contact"
+ts = "fortitude"
+cd = 13
+insorgenza = "1 hour"
+cura = "1 save"
+
+[[veleni]]
+nome = "Poison Oak (Severe Exposure)"
+via = "contact or inhaled"
+ts = "fortitude"
+cd = 16
+insorgenza = "1 hour"
+frequenza = "1/hour"
+cura = "1 save"
+
+[[veleni]]
+nome = "Pseudodragon Venom"
+via = "injury"
+ts = "fortitude"
+cd = 14
+frequenza = "1/minute for 10 minutes"
+cura = "1 save"
+
+[[veleni]]
+nome = "Pukwudgie Venom"
+via = "Claw or quill&mdash;injury"
+ts = "fortitude"
+cd = 18
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Purple Worm Poison"
+via = "injury"
+ts = "fortitude"
+cd = 24
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Purple Worm Venom"
+via = "injury"
+ts = "fortitude"
+cd = 25
+frequenza = "1/round for 6 rounds"
+cura = "3 consecutive saves"
+
+[[veleni]]
+nome = "Quasit Poison"
+via = "injury"
+ts = "fortitude"
+cd = 13
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Raktavarna Rakshasa Venom"
+via = "injury"
+ts = "fortitude"
+cd = 13
+frequenza = "1/round for 6 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Reefclaw Venom"
+via = "injury"
+ts = "fortitude"
+cd = 13
+frequenza = "1/round for 4 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Sapphire Jellyfish Venom"
+via = "injury"
+ts = "fortitude"
+cd = 23
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Sard Venom"
+via = "injury"
+ts = "fortitude"
+cd = 31
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Sassone Leaf Residue"
+via = "contact"
+ts = "fortitude"
+cd = 16
+insorgenza = "1 minute"
+frequenza = "1/minute for 6 minutes"
+cura = "1 save"
+
+[[veleni]]
+nome = "Serpentfolk Venom"
+via = "injury"
+ts = "fortitude"
+cd = 25
+frequenza = "1/round for 6 rounds"
+cura = "2 saves"
+
+[[veleni]]
+nome = "Seugathi Venom"
+via = "injury"
+ts = "fortitude"
+cd = 17
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Shadow Essence"
+via = "injury"
+ts = "fortitude"
+cd = 17
+frequenza = "1/round for 6 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Shadow essence poison"
+via = "injury"
+ts = "fortitude"
+cd = 17
+frequenza = "1/round for 6 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Small Centipede Poison"
+via = "injury"
+ts = "fortitude"
+cd = 11
+frequenza = "1/round for 4 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Snake Swarm Venom"
+via = "injury"
+ts = "fortitude"
+cd = 15
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Snake Venom"
+via = "injury"
+ts = "fortitude"
+cd = 13
+frequenza = "1/round for 6 rounds"
+cura = "cure 1 save"
+
+[[veleni]]
+nome = "Spellscorch"
+via = "contact"
+ts = "fortitude"
+cd = 14
+insorgenza = "&mdash;"
+frequenza = "1/round for 4 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Spider Eater Venom"
+via = "injury"
+ts = "fortitude"
+cd = 17
+frequenza = "1/minute for 6 minutes"
+cura = "1 save"
+
+[[veleni]]
+nome = "Spider Swarm Venom"
+via = "injury"
+ts = "fortitude"
+cd = 11
+frequenza = "1/round for 2 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Spirit Naga Venom"
+via = "injury"
+ts = "fortitude"
+cd = 20
+frequenza = "1/round for 6 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Spirit Oni Venom"
+via = "injury"
+ts = "fortitude"
+cd = 12
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Sting Ray Venom"
+via = "injury"
+ts = "fortitude"
+cd = 13
+frequenza = "1/round for 4 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Striped Toadstool"
+via = "ingested"
+ts = "fortitude"
+cd = 11
+insorgenza = "10 minutes"
+frequenza = "1/minute for 4 minutes"
+cura = "1 save"
+
+[[veleni]]
+nome = "Tarn Linnorm Venom"
+via = "injury"
+ts = "fortitude"
+cd = 32
+frequenza = "1/round for 10 rounds"
+cura = "3 consecutive saves"
+
+[[veleni]]
+nome = "Tatzlwyrm poison"
+via = "inhaled"
+ts = "fortitude"
+cd = 12
+frequenza = "1/round for 2 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Tears of Death"
+via = "contact"
+ts = "fortitude"
+cd = 22
+insorgenza = "1 minute"
+frequenza = "1/minute for 6 minutes"
+
+[[veleni]]
+nome = "Tenebrous Worm Venom"
+via = "injury"
+ts = "fortitude"
+cd = 20
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Tentamort Venom"
+via = "injury"
+ts = "fortitude"
+cd = 15
+frequenza = "2 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Terinav Root"
+via = "contact"
+ts = "fortitude"
+cd = 16
+insorgenza = "1 minute"
+frequenza = "1/minute for 6 minutes"
+cura = "1 save"
+
+[[veleni]]
+nome = "Thriae Seer Venom"
+via = "injury"
+ts = "fortitude"
+cd = 29
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Thriae Soldier Venom"
+via = "injury"
+ts = "fortitude"
+cd = 15
+frequenza = "1/round for 6 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Tiaga Linnorm Venom"
+via = "injury"
+ts = "fortitude"
+cd = 30
+frequenza = "1/round for 10 rounds"
+cura = "3 consecutive saves"
+
+[[veleni]]
+nome = "Titan Centipede Venom"
+via = "injury"
+ts = "fortitude"
+cd = 24
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Toad Venom"
+via = "contact"
+ts = "fortitude"
+cd = 14
+frequenza = "1/round for 4 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Tor Linnorm Venom"
+via = "injury"
+ts = "fortitude"
+cd = 33
+frequenza = "1/round for 10 rounds"
+cura = "3 consecutive saves"
+
+[[veleni]]
+nome = "Tripurasura Venom"
+via = "injury"
+ts = "fortitude"
+cd = 12
+frequenza = "1/round for 6 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Ungol Dust"
+via = "inhaled"
+ts = "fortitude"
+cd = 15
+frequenza = "1/round for 4 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Vargouille Venom"
+via = "injury"
+ts = "fortitude"
+cd = 12
+frequenza = "once"
+cura = "1 save"
+
+[[veleni]]
+nome = "Vile Disjunction"
+via = "injury"
+ts = "fortitude"
+cd = 25
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Violet Venom"
+via = "contact"
+ts = "fortitude"
+cd = 13
+frequenza = "1/minute for 6 minutes"
+cura = "1 save"
+prezzo_mo = 800
+
+[[veleni]]
+nome = "Viper Venom"
+via = "injury"
+ts = "fortitude"
+cd = 9
+frequenza = "1/round for 6 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Vishkanya Venom"
+via = "injury"
+ts = "fortitude"
+cd = 10
+frequenza = "1/round for 6 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Wasp Swarm Venom"
+via = "injury"
+ts = "fortitude"
+cd = 13
+frequenza = "1/round for 4 rounds"
+cura = "1 save"
+
+[[veleni]]
+nome = "Water Naga Venom"
+via = "injury"
+ts = "fortitude"
+cd = 19
+frequenza = "1/round for 6 rounds"
+cura = "2 saves"
+
+[[veleni]]
+nome = "Wolfsbane"
+via = "ingested"
+ts = "fortitude"
+cd = 16
+insorgenza = "10 minute"
+frequenza = "1/minute for 6 minutes"
+cura = "1 save"
+
+[[veleni]]
+nome = "Wyvern Poison"
+via = "injury"
+ts = "fortitude"
+cd = 17
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[veleni]]
+nome = "Wyvern Venom"
+via = "injury"
+ts = "fortitude"
+cd = 17
+frequenza = "1/round for 6 rounds"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Basidirond Spores"
+via = "inhaled"
+ts = "fortitude"
+cd = 16
+frequenza = "1/round for 6 rounds"
+cura = "1 save"
+
+[[malattie]]
+nome = "Blinding Sickness"
+via = "ingested"
+ts = "fortitude"
+cd = 16
+insorgenza = "1d3 days"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Bloodfire fever"
+via = "injury"
+ts = "fortitude"
+cd = 14
+insorgenza = "1 day"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Bubonic Plague"
+via = "injury"
+ts = "fortitude"
+cd = 21
+insorgenza = "1 days"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Cackle Fever"
+via = "inhaled"
+ts = "fortitude"
+cd = 16
+insorgenza = "1 day"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Cacodaemonia"
+via = "injury"
+ts = "fortitude"
+cd = 12
+insorgenza = "1 day"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Daemonic wasting"
+via = "injury"
+ts = "fortitude"
+cd = 22
+insorgenza = "1 day"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Demon Fever"
+via = "injury"
+ts = "fortitude"
+cd = 18
+insorgenza = "1 day"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Demon Fever, Night Hag"
+via = "injury"
+ts = "fortitude"
+cd = 20
+insorgenza = "immediate"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Devil Chills"
+via = "injury"
+ts = "fortitude"
+cd = 14
+insorgenza = "1d4 days"
+frequenza = "1/day"
+cura = "3 consecutive saves"
+
+[[malattie]]
+nome = "Devil Chills, Accuser Devil"
+via = "injury"
+ts = "fortitude"
+cd = 14
+insorgenza = "1d4 days"
+frequenza = "1 day"
+cura = "3 consecutive saves"
+
+[[malattie]]
+nome = "Devil Chills, Bearded Devil"
+via = "injury"
+ts = "fortitude"
+cd = 17
+insorgenza = "1d4 days"
+frequenza = "1/day"
+cura = "3 consecutive saves"
+
+[[malattie]]
+nome = "Devil Chills, Pit Fiend"
+via = "injury"
+ts = "fortitude"
+cd = 32
+insorgenza = "immediate"
+frequenza = "1/day"
+cura = "3 consecutive saves"
+
+[[malattie]]
+nome = "Filth Fever"
+via = "injury"
+ts = "fortitude"
+cd = 12
+insorgenza = "1d3 days"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Filth Fever, Carrion Golems"
+via = "injury"
+ts = "fortitude"
+cd = 14
+insorgenza = "1d3 days"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Filth Fever, Dire Rat"
+via = "injury"
+ts = "fortitude"
+cd = 11
+insorgenza = "1d3 days"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Filth Fever, Giant Fly"
+via = "injury"
+ts = "fortitude"
+cd = 14
+insorgenza = "1d3 days"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Filth Fever, Huecuva"
+via = "injury"
+ts = "fortitude"
+cd = 12
+insorgenza = "1d3 days"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Filth Fever, Otyugh"
+via = "injury"
+ts = "fortitude"
+cd = 14
+insorgenza = "1d3 days"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Filth Fever, Rat Swarm"
+via = "injury"
+ts = "fortitude"
+cd = 12
+insorgenza = "1d3 days"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Filth Fever, Wererat"
+via = "injury"
+ts = "fortitude"
+cd = 14
+insorgenza = "1d3 days"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Fungal rot"
+via = "contact"
+ts = "fortitude"
+cd = 16
+insorgenza = "1 day"
+frequenza = "1/day"
+cura = "1 save"
+
+[[malattie]]
+nome = "Ghoul Fever"
+via = "injury"
+ts = "fortitude"
+cd = 13
+insorgenza = "1 day"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Gray Pox"
+via = "Halberd&mdash;injury"
+ts = "fortitude"
+cd = 15
+insorgenza = "1 day"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Jorogumo Venom"
+via = "injury"
+ts = "fortitude"
+cd = 23
+frequenza = "1/round fo 6 rounds"
+cura = "3 saves"
+
+[[malattie]]
+nome = "Leprosy"
+via = "contact, inhaled, or injury"
+ts = "fortitude"
+cd = 12
+insorgenza = "2d4 weeks"
+frequenza = "1/week"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Malaria"
+via = "injury"
+ts = "fortitude"
+cd = 17
+insorgenza = "1d3 days"
+frequenza = "1 day"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Mindfire"
+via = "inhaled"
+ts = "fortitude"
+cd = 12
+insorgenza = "1 day"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Minor Addiction"
+via = "variable"
+insorgenza = "1 day"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Moderate Addiction"
+via = "variable"
+insorgenza = "1 day"
+frequenza = "1/day"
+cura = "3 consecutive saves"
+
+[[malattie]]
+nome = "Mortasheen"
+via = "contact"
+ts = "fortitude"
+cd = 21
+insorgenza = "immediate"
+frequenza = "1/day"
+cura = "2 consecutive saves. Animals take a &ndash;2 penalty on their saves against this disease."
+
+[[malattie]]
+nome = "Mummy Rot"
+via = "injury"
+ts = "fortitude"
+cd = 16
+insorgenza = "1 minute"
+frequenza = "1/day"
+cura = "&mdash;"
+
+[[malattie]]
+nome = "Necrotic Boils"
+via = "contact"
+ts = "fortitude"
+cd = 11
+insorgenza = "1 day"
+frequenza = "1/day"
+cura = "1 save"
+
+[[malattie]]
+nome = "Pairaka Bubonic Plague"
+via = "Claw&mdash;injury"
+ts = "fortitude"
+cd = 17
+insorgenza = "1 day"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Pairaka Shakes"
+via = "contact"
+ts = "fortitude"
+cd = 17
+insorgenza = "1 day"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Phycomid Spores"
+via = "injury or ingested"
+ts = "fortitude"
+cd = 15
+frequenza = "1/round for 6 rounds"
+cura = "1 save"
+
+[[malattie]]
+nome = "Purple Pox"
+via = "inhaled or injury"
+ts = "fortitude"
+cd = 15
+insorgenza = "1 minute"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Rabies"
+via = "injury"
+ts = "fortitude"
+cd = 14
+insorgenza = "2d6 weeks"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Red ache"
+via = "injury"
+ts = "fortitude"
+cd = 13
+insorgenza = "1d3 days"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Severe Addiction"
+via = "variable"
+insorgenza = "1 day"
+frequenza = "1/day"
+cura = "3 consecutive saves"
+
+[[malattie]]
+nome = "Shakes"
+via = "contact"
+ts = "fortitude"
+cd = 13
+insorgenza = "1 day"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Skaveling Ghoul Fever"
+via = "injury"
+ts = "fortitude"
+cd = 16
+insorgenza = "1 day"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Slimy Doom"
+via = "contact"
+ts = "fortitude"
+cd = 14
+insorgenza = "1 day"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Tursas"
+via = "injury"
+ts = "fortitude"
+cd = 20
+insorgenza = "1 minute"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Void Death"
+via = "injury"
+ts = "fortitude"
+cd = 12
+insorgenza = "1 hour"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[malattie]]
+nome = "Zombie Rot"
+via = "injury"
+ts = "fortitude"
+cd = 10
+insorgenza = "1d4 days"
+frequenza = "1/day"
+cura = "2 consecutive saves"
+
+[[maledizioni]]
+nome = "Animate Dream's Touch"
+via = "incorporeal touch"
+ts = "will"
+cd = 21
+frequenza = "1/day"
+cura = "3 consecutive saves or dispel evil, dream, or remove curse."
+
+[[maledizioni]]
+nome = "Baleful Polymorph Spell"
+via = "spell"
+ts = "fortitude"
+cd = 17
+
+[[maledizioni]]
+nome = "Bestow Curse Trap"
+via = "spell, trap"
+ts = "will"
+cd = 14
+
+[[maledizioni]]
+nome = "Curse of False Wisdom"
+via = "contact"
+ts = "will"
+cd = 31
+frequenza = "1/day"
+
+[[maledizioni]]
+nome = "Curse of the Ages"
+ts = "will"
+cd = 17
+frequenza = "1/day"
+
+[[maledizioni]]
+nome = "Evil Eye"
+via = "gaze"
+ts = "will"
+cd = 14
+frequenza = "1/day"
+
+[[maledizioni]]
+nome = "Howler Howl"
+via = "howl"
+ts = "fortitude"
+cd = 12
+frequenza = "1/hour"
+cura = "1 save"
+
+[[maledizioni]]
+nome = "Mummy Rot"
+via = "disease, injury"
+ts = "fortitude"
+cd = 16
+insorgenza = "1 minute"
+frequenza = "1/day"
+cura = "mummy rot can only be cured by successfully casting both remove curse and remove disease within 1 minute of each other."
+
+[[maledizioni]]
+nome = "Unluck"
+ts = "will"
+cd = 20
+frequenza = "1/hour"
+
+[[maledizioni]]
+nome = "Wendigo Psychosis"
+via = "Nightmare or wind walk"
+ts = "will"
+cd = 26
+insorgenza = "1 minute"
+frequenza = "1/day"
+cura = "3 consecutive saves"
+
+[[maledizioni]]
+nome = "Werewolf Lycanthropy"
+via = "injury"
+ts = "fortitude"
+cd = 15
+insorgenza = "the next full moon"
+frequenza = "on the night of every full moon or whenever the target is injured"

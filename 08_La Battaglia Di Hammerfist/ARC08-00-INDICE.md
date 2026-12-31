@@ -5,7 +5,7 @@
 > leggerli** prima della prima sessione.
 > **Stato**: canonico (indice; canone di trama in `campaign/state.md`,
 > **non ancora giocato** — piano ARC-08 A0). **Ultima revisione**:
-> 2026-11-25.
+> 2026-12-24.
 
 <!-- storico -->
 > 🧭 **Perché questo indice è cambiato così spesso (ottobre 2026).** Il
@@ -47,11 +47,11 @@ Hammerfist si gioca su **due livelli di personaggi**:
    `[CANONE — DM 2026-11-15]`. Chi tiene quale squadra lo dice una
    regola sola, scritta uguale in `ARC08-DEF-1` (Scena 8, «Sei eroi,
    quattro giocatori») e in `ARC08-DEF-2` («I numeri dei reparti, giorno
-   per giorno»): Dara gioca sempre; chi prende Ragnhild o Yrsa prende la
+   per giorno»): Dara è meglio se la gioca qualcuno, altrimenti la muove il DM; chi prende Ragnhild o Yrsa prende la
    squadra (nell'assedio il settore) dell'eroe non scelto fra Borin,
-   Harbek e Nala, mai quella di Dara. La regola aspetta ancora il sì del
-   DM: le domande sono in fondo alla Scena 8 di DEF-1 e alla Scena 4 di
-   DEF-2.
+   Harbek e Nala, mai quella di Dara. Regola decisa dal DM il 2026-11-25
+   (card «tabella Manca»): la tabella è in «Chi tiene cosa» di DEF-1. La guida di Dara
+   al DM è canone dal 30/11 (`ARC08-10` §5.6).
 2. **Finale dei Rumbling Stones** (i PG reali): riemergono al Cuore
    della Montagna (Giorno 3) come la riscossa, giocano **solo il
    finale** (D6/E6). Regia del passaggio in `ARC08-11-PONTE-ARRIVO.md`.
@@ -79,8 +79,12 @@ Hammerfist si gioca su **due livelli di personaggi**:
    nei tre `Mappe/Hammerfist-L{1,2,3}-REVISED-Ultra-Clear.md`
    (L1 = Sessione 1, L2 = Sessione 2, L3 = Sessioni 3-4 — lotto
    MAPPE-UC 2026-07-23).
-6. `ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` — schede PNG/unità +
-   regolamento di massa.
+6. `ARC08-18-LIBRETTO-BATTAGLIA-CAMPALE.md` e `ARC08-19-SEGRETI-DELL-ORDA.md`:
+   **la regola della battaglia campale**. Il primo è per tutti, il secondo
+   solo per il DM.
+   `ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md`: le schede dei PNG e delle
+   unità; il suo regolamento di massa (§4) e i suoi numeri dei reparti
+   nell'assedio lasciano il posto a quelli del libretto §11.
 7. `ARC08-03-REGISTRO-PERDITE.md` — tracciamento perdite da tavolo.
 8. `ARC08-11-PONTE-ARRIVO.md` (B2) — il salto pregen→PG.
 9. `ARC08-10-ESITI-E-CONTINGENZE.md` (B1) — rami d'esito + tabella
@@ -107,24 +111,29 @@ master** rilevanti alla sessione.
 | `ARC08-01-GUIDA-DM.md` | Guida DM completa (PNG, esercito, sessioni) | Canonico (master narrativo) |
 | `ARC08-DEF-1-OMBRA-SULLA-MONTAGNA.md` | Master DEF della Sessione 1 coi pregen: l'avvistamento in dieci scene, la scaramuccia dell'avanguardia (1D), la tabella che traduce gli esiti nelle leve del libretto (`APPARATO-` generato accanto) | Canonico (master DEF, scritto 2026-10-21, giro da fare) |
 | `ARC08-DEF-2-TRE-GIORNI-DI-SANGUE.md` | Master DEF della Sessione 2 coi pregen: i tre giorni dell'assedio col libretto e i duelli coi comandanti, il soffio sul Re (2B), la ritirata (H3-1), l'incrocio silenzioso (2F), la tabella dei bonus verso `ARC08-10` §5.2-5.3 (`APPARATO-` generato accanto) | Canonico (master DEF, scritto 2026-10-22, giro da fare) |
-| `ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` | Schede PNG/unità + regolamento di massa | Canonico |
+| `ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md` | Schede PNG/unità; regolamento di massa d'origine (nell'assedio vale `ARC08-18`) | Canonico |
 | `ARC08-03-REGISTRO-PERDITE.md` | Registro perdite da tavolo | Canonico |
 | `ARC08-04-MARCIA-MANO-ROSSA.md` | Scheda logistica dell'avanguardia (A6) | Canonico |
+| `ARC08-05-SCARAMUCCIA-FOGLIO-GIOCATORI.md` | Scaramuccia al ponte, la prova delle regole a reparti: il foglio dei giocatori. Luogo e fatti inventati, fuori dal canone | Proposta (manca la prova al tavolo) |
+| `ARC08-06-SCARAMUCCIA-FOGLIO-DM.md` | Scaramuccia al ponte: il foglio del DM, con le mosse del nemico | Proposta (manca la prova al tavolo) |
+| `ARC08-07-SCARAMUCCIA-FOGLIO-RESOCONTI.md` | Scaramuccia al ponte: il foglio dei resoconti, da compilare a partita finita; in fondo la parte della battaglia media | Proposta |
+| `ARC08-08-BATTAGLIA-MEDIA-FOGLIO-GIOCATORI.md` | Il mulino e il granaio, la seconda prova: due settori, sei round, un'urgenza, il duello sulla mappa. Foglio dei giocatori, fuori dal canone | Proposta (manca la prova al tavolo) |
+| `ARC08-09-BATTAGLIA-MEDIA-FOGLIO-DM.md` | Il mulino e il granaio: il foglio del DM, con le mosse, il capitano e le regole di prova (§7) | Proposta (manca la prova al tavolo) |
 | `ARC08-10-ESITI-E-CONTINGENZE.md` | Rami d'esito + conversione flashback→bonus (B1) | Canonico |
 | `ARC08-11-PONTE-ARRIVO.md` | Cucitura D16, passaggio pregen→PG (B2) | Canonico |
 | `ARC08-12-CRONOLOGIA-MARCH-CLOCK.md` | Cronologia Day X→19 (B6) | Canonico |
-| `ARC08-13-TESORO-WBL-AUDIT.md` | Audit tesoro/WBL 13°, handoff ARC-09 (B4) | Canonico |
+| `ARC08-13-TESORO-WBL-AUDIT.md` | Audit tesoro/WBL 14°, handoff ARC-09 (B4) | Canonico |
 | `ARC08-14-ATLANTE-IMMAGINI.md` | Classificazione immagini→scene→prompt (C3) | Canonico |
 | `ARC08-15-HANDOUTS-GIOCATORE.md` | Handout stampabili: pregen, runa, canto, mappa giocatore (C4) | Canonico |
 | `ARC08-16-CUE-SONORI.md` | Cue sonori dell'arco (apparato d'uso [ADR-0018](../plans/adr/ADR-0018-apparato-uso-obbligatorio.md) §5) | Canonico |
 | `ARC08-17-BANCO-HAMMERFIST-1372.md` | Il banco della rocca: chiuso durante l'assedio, socchiuso dopo la Cerimonia; le promesse della Guida e le tre strade per mantenerle (norma `il-banco.md`) | Proposta |
-| `ARC08-18-LIBRETTO-BATTAGLIA-CAMPALE.md` | Il libretto della battaglia campale per giocatori e DM: il sistema di `mass_combat_guide_Dm.md` con i dadi in mano al tavolo, tre modi di giocare i pregen ([ADR-0096](../plans/adr/ADR-0096-la-battaglia-campale-si-gioca-con-un-libretto.md)) | Proposta |
-| `ARC08-19-SEGRETI-DELL-ORDA.md` | Solo DM: capacità dei reparti dell'orda, carte dell'avanguardia, scelte fra i numeri dell'arco che non si accordavano ([ADR-0096](../plans/adr/ADR-0096-la-battaglia-campale-si-gioca-con-un-libretto.md)) | Proposta |
+| `ARC08-18-LIBRETTO-BATTAGLIA-CAMPALE.md` | **La regola della battaglia campale** dell'arco, per giocatori e DM: il sistema di `mass_combat_guide_Dm.md` con i dadi in mano al tavolo, tre modi di giocare i pregen ([ADR-0096](../plans/adr/ADR-0096-la-battaglia-campale-si-gioca-con-un-libretto.md)) | Proposta |
+| `ARC08-19-SEGRETI-DELL-ORDA.md` | **Il booklet del DM per la battaglia campale**: preparazione, che cosa dire, nemici e carte round per round, urgenze, duelli, fine giorno, rimedi; e poi capacità dei reparti dell'orda, mazzo e carte, avanguardia, schede di battaglia dei comandanti e del drago, scelte fra i numeri dell'arco che non si accordavano ([ADR-0096](../plans/adr/ADR-0096-la-battaglia-campale-si-gioca-con-un-libretto.md)) | Proposta |
 | `ERRATA-ARC08-DESCRIZIONE-EPICA.md` | Riconciliazione col testo narrativo del DM (nomi, sorte di Thorek, khuzdul, cronologia) | Canonico |
 | `ERRATA-ARC08-35-Verification.md` | Verifica meccanica 3.5 (B5) | Canonico |
 | `Cerimonia-delle-100-Asce.md` | Chiusura arco + hook ARC-09 (D3) | Canonico (benchmark, NON riscrivere) |
 | `hammerfist_encounters-...-final.md` | Guida agli scontri | Canonico |
-| `mass_combat_guide_Dm.md` | Sistema di combattimento di massa | Canonico (**fonte unica normativa**, C1; raccordo ARC-09) |
+| `mass_combat_guide_Dm.md` | Il sistema di massa d'origine: metodo e raccordo con ARC-09 | Canonico come origine del sistema (C1). Nell'assedio di Hammerfist la regola è `ARC08-18`, con `ARC08-19` per il DM |
 | `Mappe/Atlante-Hammerfist-Mappe-COMPLETE.md` | **Master visivo** (17 mappe, matrice in testa) | Canonico (master, A8) |
 | `Mappe/Hammerfist-L1-REVISED-Ultra-Clear.md` | Griglie ultra-clear Sessione 1: 1A-1, 1A-2, 1A-3, 1D (il pendio dell'avanguardia) | Canonico (master tattico, A8+MAPPE-UC) |
 | `Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md` | Griglie ultra-clear Sessione 2: 2A (+2B/2C viste), MAPPA 1/2A-1, 2, 3, 4, 2B-Corretta | Canonico (master tattico, A8+MAPPE-UC) |
@@ -201,6 +210,6 @@ Cast già schedato altrove: `Bestiario/png/Lythiel/Lythiel.md` (Sacred Forest, E
 
 Per far ripartire questo arco con un nuovo gruppo senza perdere niente,
 vedi la procedura in `campaign/DM-CAMPAIGN-PLAYBOOK.md` (reset
-branch-per-group). Lo **stato in ingresso** dell'arco (party al 13°,
+branch-per-group). Lo **stato in ingresso** dell'arco (party al 14°,
 Hella risorta, Corona a 3 gemme, Cuore di Moradin speso) è fissato in
 `campaign/state.md` §1/§6 e va rispettato come punto di partenza.

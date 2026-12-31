@@ -105,5 +105,7 @@ accorpate si leggono peggio, le schede strette «sembrano tutte attaccate», e
 alla fine «preferisco sempre la versione del 12 novembre». La chiave è tolta.
 La pagina dei booklet resta quella ariosa: 10,2 pt, interlinea 0,62em.
 
+**Nota (2026-12-18).** Il corpo da 10,2 pt è superato: [ADR-0187](ADR-0187-il-giudice-dell-impaginazione-ha-tre-strati.md) (#658) ha portato il default del tema a 10,8 pt, con il riquadro read-aloud in tondo, dopo il voto cieco di Jfs sul fascicolo 3. La decisione qui sopra resta com'era quel giorno.
+
 **Conseguenze.** La serata resta di 125 pagine. Lo scarto di densità dagli AP
 è una scelta di leggibilità del DM, non un difetto da correggere.

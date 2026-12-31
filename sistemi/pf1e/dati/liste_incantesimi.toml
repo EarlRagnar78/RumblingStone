@@ -1758,7 +1758,8 @@ fonte = "PRD PF1e, devonjones/PSRD-Data@76ea4784: tabella spell_lists di book-cr
 "Zone Of Truth" = "cr"
 
 # nome italiano dal lessico PF1e (scripts/lessico_it_pf1.tsv, righe «incantesimo»), solo dove c'è;
-# il confronto ignora le maiuscole, perché il PRD scrive «Breath Of Life» e il lessico «Breath of Life»
+# il confronto ignora maiuscole e punteggiatura: il PRD scrive «Breath Of Life» e il lessico «Breath of Life»,
+# il PRD «Blindness/Deafness» e il lessico «Blindness-Deafness» (R-249)
 [nomi_it]
 "Ablative Barrier" = "Barriera Ablativa"
 "Aboleth's Lung" = "Polmoni da Aboleth"
@@ -1906,6 +1907,7 @@ fonte = "PRD PF1e, devonjones/PSRD-Data@76ea4784: tabella spell_lists di book-cr
 "Blessing Of The Salamander" = "Benedizione della Salamandra"
 "Blight" = "Inaridire"
 "Blinding Ray" = "Raggio Accecante"
+"Blindness/Deafness" = "Cecità/Sordità"
 "Blink" = "Intermittenza"
 "Blistering Invective" = "Invettiva Feroce"
 "Bloatbomb" = "Bomba Gonfia"
@@ -1986,6 +1988,7 @@ fonte = "PRD PF1e, devonjones/PSRD-Data@76ea4784: tabella spell_lists di book-cr
 "Chord Of Shards" = "Accordo di Schegge"
 "Circle Of Clarity" = "Cerchio di Chiarezza"
 "Circle Of Death" = "Cerchio di Morte"
+"Clairaudience/Clairvoyance" = "Chiaroudienza/Chiaroveggenza"
 "Clashing Rocks" = "Rocce Cozzanti"
 "Cleanse" = "Purificare"
 "Clenched Fist" = "Pugno Serrato"
@@ -2067,6 +2070,7 @@ fonte = "PRD PF1e, devonjones/PSRD-Data@76ea4784: tabella spell_lists di book-cr
 "Curse Of Disgust" = "Maledizione del Disgusto"
 "Curse Of Magic Negation" = "Maledizione della Negazione Magica"
 "Curse Water" = "Maledire l'Acqua"
+"Curse, Major" = "Maledizione Maggiore"
 "Cursed Earth" = "Terra Maledetta"
 "Cushioning Bands" = "Bande Protettive"
 "Damp Powder" = "Inumidire Polveri"
@@ -2177,6 +2181,7 @@ fonte = "PRD PF1e, devonjones/PSRD-Data@76ea4784: tabella spell_lists di book-cr
 "Eagle Eye" = "Occhio d'Aquila"
 "Eagle's Splendor" = "Splendore dell'Aquila"
 "Eagle's Splendor, Mass" = "Splendore dell'Aquila di Massa"
+"Ear-Piercing Scream" = "Urlo Spacca Timpani"
 "Earth Glide" = "Scorrere sulla Terra"
 "Earthquake" = "Terremoto"
 "Echolocation" = "Ecolocazione"
@@ -2320,6 +2325,7 @@ fonte = "PRD PF1e, devonjones/PSRD-Data@76ea4784: tabella spell_lists di book-cr
 "Gaseous Form" = "Forma Gassosa"
 "Gate" = "Portale"
 "Geas, Lesser" = "Costrizione Inferiore"
+"Geas/Quest" = "Costrizione/Cerca"
 "Gentle Breeze" = "Brezza Gentile"
 "Gentle Repose" = "Riposo Inviolato"
 "Getaway" = "Fuga"
@@ -2356,6 +2362,7 @@ fonte = "PRD PF1e, devonjones/PSRD-Data@76ea4784: tabella spell_lists di book-cr
 "Guiding Star" = "Stella Guida"
 "Gust Of Wind" = "Folata di Vento"
 "Gusting Sphere" = "Sfera di Raffiche di Vento"
+"Half-Blood Extraction" = "Estrazione del Sangue Umano"
 "Hallow" = "Santificare"
 "Hallucinatory Terrain" = "Terreno Illusorio"
 "Halt Undead" = "Fermare Non Morti"
@@ -2476,6 +2483,7 @@ fonte = "PRD PF1e, devonjones/PSRD-Data@76ea4784: tabella spell_lists di book-cr
 "Joyful Rapture" = "Estasi Gioiosa"
 "Judgment Light" = "Luce del Giudizio"
 "Jump" = "Saltare"
+"Jury-Rig" = "Riparazione di Fortuna"
 "Karmic Blessing" = "Benedizione Karmica"
 "Keen Edge" = "Estremità Affilata"
 "Keen Senses" = "Sensi Sviluppati"
@@ -2647,7 +2655,7 @@ fonte = "PRD PF1e, devonjones/PSRD-Data@76ea4784: tabella spell_lists di book-cr
 "Obscuring Mist" = "Foschia Occultante"
 "Obsidian Flow" = "Flusso di Ossidiana"
 "Old Salt's Curse" = "Maledizione dell'Uomo di Mare"
-"Open/Close" = "Aprire Chiudere"
+"Open/Close" = "Aprire/Chiudere"
 "Oppressive Boredom" = "Monotonia Oppressiva"
 "Oracle's Burden" = "Peso dell'Oracolo"
 "Oracle's Vessel" = "Recipiente dell'Oracolo"
@@ -2788,6 +2796,7 @@ fonte = "PRD PF1e, devonjones/PSRD-Data@76ea4784: tabella spell_lists di book-cr
 "Rejuvenate Eidolon, Greater" = "Guarire Eidolon Superiore"
 "Rejuvenate Eidolon, Lesser" = "Guarire Eidolon Inferiore"
 "Reloading Hands" = "Mani Ricaricanti"
+"Remove Blindness/Deafness" = "Rimuovi Cecità/Sordità"
 "Remove Curse" = "Rimuovi Maledizione"
 "Remove Disease" = "Rimuovi Malattia"
 "Remove Fear" = "Rimuovi Paura"
@@ -3241,7 +3250,7 @@ fonte = "PRD PF1e, devonjones/PSRD-Data@76ea4784: tabella spell_lists di book-cr
 "Zone Of Silence" = "Zona di Silenzio"
 "Zone Of Truth" = "Zona di Verità"
 
-# senza nome italiano nel lessico: 56 su 1536
+# senza nome italiano nel lessico: 48 su 1536
 
 # la scuola di ogni incantesimo, dal PRD (spell_details.school); «universal» non è una scuola
 # che si possa focalizzare, e resta scritta com'è

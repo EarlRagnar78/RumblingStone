@@ -152,8 +152,8 @@ Sfida: combattimento CR 13–14 tosto.
 
 Numeri allineati a `campaign/state.md` §2.3 (D7) — usare **questi** valori, non stime generiche di CR:
 
-- **Ghostlord ostile (default, PG non intervengono o falliscono)**: la Red Hand riceve l'ondata completa pianificata, **+2.400 non-morti** a Fase 2 della battaglia finale.
-- **Ghostlord neutralizzato (distrutto, o filatteria vincolata prima che l'Orda lo sfrutti)**: solo un piccolo distaccamento già dispiegato raggiunge l'Orda, **+400 non-morti** (invece di +2.400).
+- **Ghostlord ostile (default, PG non intervengono o falliscono)**: la Red Hand riceve l'ondata completa pianificata, **+1.000 non-morti** a Fase 2 della battaglia finale.
+- **Ghostlord neutralizzato (distrutto, o filatteria vincolata prima che l'Orda lo sfrutti)**: solo un piccolo distaccamento già dispiegato raggiunge l'Orda, **+400 non-morti** (invece di +1.000).
 - **Ghostlord redento/alleato (ramo A, filatteria restituita, lich si schiera coi PG)**: **+600 non-morti "buoni"** si aggiungono ai **DIFENSORI** di Rethmar invece che agli attaccanti — un'inversione netta, non solo un'assenza.
 
 ---
@@ -169,7 +169,7 @@ quarto rigo è il **default ostile** (PG senza filatteria, o che insultano Zeth)
 | **Restituire** (ramo A, alleanza/redenzione) | **+600 non-morti "buoni"** tra i DIFENSORI; alla Notte dei Drow, +20 leoni spettrali; Zeth stermina la Red Hand nel Thornwaste | Zeth **libero**, custode di nuovo del Thornwaste; i leoni-anime di Hammerfist restano al suo fianco | *Un lich potente e in debito coi PG*: alleato ambiguo o dilemma morale (un non-morto dovrebbe esistere?). La filatteria libera è una tentazione per altri |
 | **Vincolare** (ramo C, giuramento magico) | **+400** (neutralizzato); Zeth difende **solo** il tempio alla Notte dei Drow, non aiuta l'Orda | Dopo Rethmar, il party lo aiuta a **trovare pace**; Zeth si dissolve in serenità | *Chi tiene il guinzaglio?* La filatteria vincolata è una leva che qualcuno può **rubare** (Il Collezionista, Sonjak) → faida planare/necromantica |
 | **Distruggere** (neutralizzazione definitiva) | **+400** (solo il distaccamento già dispiegato prima della morte); nessuna minaccia futura da Zeth | Zeth **riposa** finalmente; le anime dei soldati di Hammerfist sono **liberate** (debito dell'Arco 08 saldato) | Nessun Ghostlord in ARC-10; resta l'eco emotiva (il party ha dato pace, non solo vittoria). Possibili resti del laboratorio necromantico da bonificare |
-| **Ostile / insulto** (default, nessuna filatteria) | **+2.400** non-morti a Fase 2; ondate extra di leoni + wights + ghoul (+1–2 CR) | Se il party sopravvive a Rethmar, Zeth resta **schiavo** della Red Hand | Zeth **nemico** ricorrente in ARC-10, ancora incatenato al suo tradimento |
+| **Ostile / insulto** (default, nessuna filatteria) | **+1.000** non-morti a Fase 2; ondate extra di leoni + wights + ghoul (+1–2 CR) | Se il party sopravvive a Rethmar, Zeth resta **schiavo** della Red Hand | Zeth **nemico** ricorrente in ARC-10, ancora incatenato al suo tradimento |
 
 > **Coerenza**: il ramo *Restituire* è l'unico che sposta non-morti **tra i
 > difensori** (inversione netta). *Vincolare* e *Distruggere* danno lo stesso
@@ -197,7 +197,7 @@ quarto rigo è il **default ostile** (PG senza filatteria, o che insultano Zeth)
 **Se la trattativa col Ghostlord fallisce a metà** (audizione morale andata male,
 i PG attaccano e poi si ritirano, filatteria né restituita né distrutta né
 vincolata):
-- **Default ostile** (state.md §2.3, D7): il Lich resta nemico → **+2.400
+- **Default ostile** (state.md §2.3, D7): il Lich resta nemico → **+1.000
   non-morti** a Rethmar in Fase 2. È l'esito peggiore, ma **non un vicolo cieco**.
 - Se i PG lo **feriscono ma fuggono**: il Ghostlord ricorda il volto di chi lo ha
   attaccato → a Rethmar la sua ondata **punta ai PG-focus del Mythal** (eco

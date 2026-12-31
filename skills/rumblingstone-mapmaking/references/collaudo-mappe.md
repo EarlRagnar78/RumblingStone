@@ -26,6 +26,11 @@ corregge chi ha disegnato, col DM.
 
 ## Lo strumento
 
+La verifica standard è `python3 scripts/verifica_mappe.py [FILE.md]`
+([ADR-0196](../../../plans/adr/ADR-0196-la-verifica-standard-delle-mappe-e-un-comando-solo.md)):
+chiama questo strumento, quello di qualità e la sovrapposizione 372-1372, e
+decide che cosa blocca. I comandi qui sotto servono per il dettaglio.
+
 ```bash
 python3 scripts/collaudo_mappe.py FILE.md            # una mappa o un atlante
 python3 scripts/collaudo_mappe.py                    # tutto il corpus
@@ -48,9 +53,11 @@ oltre una fossa o una creatura), una creatura Grande occupa 2×2 e un'Enorme 3×
 | `posa/nel-muro` | E | una porta, una grata, una finestra fuori da un muro, o murata da due lati |
 | `posa/fra-livelli` | E | una scala o una botola senza la sua gemella, o con una gemella nello stesso verso |
 | `posa/solo-master` | E | una porta segreta nella versione per i giocatori |
+| `freccia/bloccata` | E | con `@stile simboli`: un `@path` attraversa una casella non percorribile, taglia l'angolo di un muro o ha un segnalino nominato sull'arrivo |
 | `raggiungibile/unita` · `raggiungibile/obiettivo` | E | nemici o obiettivi in una zona che i PG non raggiungono |
 | `zone/separate` | A | zone percorribili non collegate: un piano superiore lo giustifica, una svista no |
 | `ingombro/grande` | A | la creatura dichiarata con `@taglia` non arriva ai PG col suo ingombro |
+| `posa/coperta` | A | un segnalino o un riquadro di schiera copre una balista o una scala a chiocciola, o due riquadri si accavallano (geometria del renderer, `coperture`) |
 | `posa/sul-pavimento` | A | un mobile che chiude l'unico varco |
 | `posa/recinto` | A | una cella di sbarre senza porta né grata |
 | `tipo/mancante` | A | la mappa non dichiara `@tipo`: si collauda come tattica |
@@ -58,11 +65,16 @@ oltre una fossa o una creatura), una creatura Grande occupa 2×2 e un'Enorme 3×
 | `posa/verso-illeggibile` | E | una direttiva `@verso` che non si legge, o che punta a una cella senza chiusura |
 | `posa/asse-ambiguo` | A | una chiusura con muri e passaggi su tutti e due gli assi: si disegna est-ovest finché il DM non scrive `@verso` |
 | `posa/verso-contro-muri` | A | `@verso` dice un asse, i muri intorno l'altro: vince la direttiva, ma forse è un errore di battitura |
+| `percorso/solo-a-nuoto` · `percorso/solo-nel-pericolo` · `percorso/solo-nel-folto` · `percorso/solo-sul-ciglio` | A | unità o obiettivi che i PG raggiungono solo nuotando, attraverso un pericolo `major` o `lethal`, nel folto (`move_cost` da 4) o camminando sul ciglio di un vuoto in cui si cade. Si conta quante celle di quel terreno bisogna attraversare per arrivare: chi ne ha almeno una è segnalato, e il messaggio e il JSON (`spessore`) dicono il minimo fra i segnalati («almeno 3 quadretti, 4,5 m»). Vale anche per le mappe strategiche. Un fossato o una vasca possono essere voluti: si deroga con `@deroga <codice> ; <motivo>` (ADR-0194) |
 | `m1/copertura` · `m2/vuoto` · `m4/esposizione` | A | poche coperture, troppo campo aperto, troppo visibile da ovunque (M4 esatta con `tcod`, su tutte le celle; soglie euristiche, non calibrate) |
+
+`@spostabile c1-c2 ; motivo` dichiara un oggetto che il gioco sposta (la statua davanti alla porta segreta): per `posa/nel-muro` e `freccia/bloccata` quelle caselle sono libere.
 
 Gli **errori** (E) pesano nella *distanza dalla giocabilità*, la somma che il
 rapporto stampa per ogni mappa; una mappa nuova esce a zero. Gli **avvisi** (A)
-non bloccano mai: un ponte stretto sul vuoto viola M1 e M2 di proposito.
+qui non fanno uscire 1: un ponte stretto sul vuoto viola M1 e M2 di proposito.
+Fanno eccezione i `percorso/*`, che la verifica standard blocca (ADR-0196).
+Il loro spessore conta celle (in metri alla scala della griglia, 1,5 m se non la dichiara), non il movimento speso: un fossato di 1 e uno di 4 quadretti chiedono opere diverse.
 
 ## Le direttive nella griglia
 
@@ -185,9 +197,8 @@ sulla mappa.
 ## Il giro completo
 
 1. Chi disegna scrive la griglia con la legenda universale e le direttive.
-2. `collaudo_mappe.py` sul file, fino a zero errori o deroghe motivate.
-   Poi `qualita_mappe.py` sullo stesso file: zero errori, e gli avvisi
-   corretti o derogati per scritto
+2. `verifica_mappe.py` sul file, fino a zero bloccanti o deroghe motivate;
+   gli avvisi si correggono o si derogano per scritto
    ([standard-qualita-mappe.md](standard-qualita-mappe.md)).
 3. `render_map_svg.py`, poi il PNG, e la verifica a vista (STEP 5 di
    `audit-mappe-workflow.md`).

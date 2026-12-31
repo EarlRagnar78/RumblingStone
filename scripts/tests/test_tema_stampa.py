@@ -13,12 +13,21 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SCRIPTS))
 import render_map_svg as R  # noqa: E402
+import typst_motore  # noqa: E402
+
+try:
+    import pymupdf
+except ImportError:  # pragma: no cover
+    pymupdf = None
+
+ROOT = SCRIPTS.parent
 
 M7H = SCRIPTS.parent / "07_il Portale Della Forgia Eterna" / "Mappe" / \
     "ARC07-MAPPE-M7H-QUARTIERE-DEL-COMANDO.md"
@@ -132,6 +141,33 @@ class TestStandardDiRepo(unittest.TestCase):
         md, g = self._mappa("09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/"
                             "Arco-Post-Hammerfist-P1B-Foresta-In-Fiamme-MAPPA.md")
         self.assertIn("<svg", R.render_svg(g, md.name, "pianta", "mappa", True))
+
+
+@unittest.skipIf(pymupdf is None or not typst_motore.disponibile(), "PyMuPDF o typst assenti")
+class TestPrimaColonnaABandiera(unittest.TestCase):
+    """R-348: nella prima colonna, stretta, la giustificazione apriva buchi fra le parole."""
+
+    def test_gli_spazi_della_prima_colonna_sono_tutti_uguali(self):
+        cella = ("S3 Colpo dell'Alba Oscura, Aegis Fang e Anello, una volta al giorno, "
+                 "con molte parole lunghissime che vanno a capo nella cella stretta")
+        with tempfile.TemporaryDirectory(dir=ROOT) as d:
+            typ = Path(d) / "t.typ"
+            typ.write_text('#import "/scripts/typst/tema-rumblingstone.typ": *\n'
+                           '#show: libro.with(titolo: "Prova")\n'
+                           f'#tabella(2, larga: false, [a], [b], [{cella}], [x])\n', encoding="utf-8")
+            pdf = Path(d) / "t.pdf"
+            e = typst_motore.compila(typ, pdf, root=ROOT, font=ROOT / "scripts" / "fonts",
+                                     pacchetti=ROOT / "scripts" / "typst" / "packages")
+            self.assertTrue(e.ok, e.errore)
+            parole = pymupdf.open(stream=pdf.read_bytes(), filetype="pdf")[-1].get_text("words")
+        seconda = next(w[0] for w in parole if w[4] == "b")
+        righe: dict = {}
+        for x0, y0, x1, _, w, *_ in parole:
+            if x0 < seconda - 1 and w != "a" or w == "a" and y0 > 60:   # la prima colonna
+                righe.setdefault(round(y0), []).append((x0, x1))
+        spazi = [b[0] - a[1] for r in righe.values() for a, b in zip(sorted(r), sorted(r)[1:])]
+        self.assertGreater(len(spazi), 6)
+        self.assertLess(max(spazi) - min(spazi), 1.0, spazi)
 
 
 if __name__ == "__main__":

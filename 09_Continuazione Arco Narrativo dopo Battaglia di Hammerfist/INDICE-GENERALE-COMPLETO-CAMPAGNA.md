@@ -32,7 +32,7 @@ File dedicati in `Bestiario/villain/` e `Bestiario/png/`. Ogni cartella contiene
 | **Xal'thor** | `Bestiario/villain/Xal_thor/Xal_thor/Xal_thor.md` | 14 | Comandante Illithid (invasione psionica, NON Githyanki — vedi Vaereth); attacca Torneo Giorno 3 (fisso) | Fixed |
 | **Therysol** | `Bestiario/png/Therysol/Therysol/Therysol.md` | 9 | Alleata Tiefling Mezzo-Drago; caccia Il Collezionista | — |
 | **Capitana Lorana** | `Bestiario/png/Lorana/Lorana/Lorana.md` | 7 | PNG secondaria; guida rifugiati; voce non ufficiale Consiglio; NPC di riconnessione Arc 00 | — |
-| **Consiglio di Rethmar** | `Bestiario/png/Consiglio_Rethmar/Consiglio_Rethmar.md` | — | Organo collegiale 7 membri; 3 sedute Day 30/33/35; resa default senza intervento PG | — |
+| **Consiglio di Rethmar** | `Bestiario/png/Consiglio_Rethmar/Consiglio_Rethmar.md` | — | Organo collegiale 7 membri; 3 sedute Day 29/33/39; resa default senza intervento PG | — |
 
 ★ Conte Valerius GS 6 in combattimento fisico / GS 14 effettivo come villain politico-legale
 
@@ -366,7 +366,7 @@ Consiglio saltata. Split-party solo come variante.
 - Thornwaste desert trek
 - Ghostlord Lich lair (CR 14 optional combat OR diplomacy!)
 - Philactery quest (moral choice: restituire, distruggere, o vincolare)
-- 3 rami (vedi `campaign/state.md` §2.3): ostile (default) = **+2.400** non-morti per la Red Hand a Fase 2; neutralizzato = solo **+400** (distaccamento minore); redento/alleato (raro) = **+600** non-morti "buoni" tra i DIFENSORI
+- 3 rami (vedi `campaign/state.md` §2.3): ostile (default) = **+1.000** non-morti per la Red Hand a Fase 2; neutralizzato = solo **+400** (distaccamento minore); redento/alleato (raro) = **+600** non-morti "buoni" tra i DIFENSORI
 - Mappa dungeon lich "leone di pietra" 60m×80m
 
 ### PARTE 3 — Sabotaggio Campi Drow (3 Missioni)
@@ -412,7 +412,7 @@ Consiglio saltata. Split-party solo come variante.
 
 **Contenuti:**
 
-- Tre sedute del Consiglio (Day 30, 33, 35) con voto difesa vs resa
+- Tre sedute del Consiglio (Day 29, 33, 39) con voto difesa vs resa
 - Default senza intervento PG: **resa vince** per doppio voto di Kaal
 - Halveth attivo durante Fase 0: drow conoscono la pianta del tempio → **+1 CR Fase 0**
 - Azioni party → tabella impatti concreti su CR di ogni fase (7 azioni mappate)
@@ -431,7 +431,7 @@ Consiglio saltata. Split-party solo come variante.
 | `Arco-Post-Hammerfist-P3-BATTAGLIA-FINALE-STATBLOCCHI-EPICI.md` | Stat blocks epici (Azarr Kul CR 15, Avatar Tiamat CR 17, Erinni, Arcimaghi, Ghostlord ally, 300 nani, Githyanki Knights) |
 | `Arco-Post-Hammerfist-P3-BATTAGLIA-FINALE-ESITI-CONSEGUENZE.md` | Sistema VP, esiti A–F, conseguenze PG, epilogo |
 | `Arco-Post-Hammerfist-P3-BATTAGLIA-FINALE-MYTHAL-FOCUS-PG-SCENA-EROICA.md` | Scene eroiche PG-specifiche durante Mythal (+ §8 varianti per stato PG, C4) |
-| `Arco-Post-Hammerfist-P3-BATTAGLIA-FINALE-EVENT-DECK.md` | **⭐ Il Mazzo Eventi (C7)** — 14 carte-crisi giocabili sui 3 giorni (Day 40-42), la battaglia a scene scelte dai PG (D13). Motore in STRUTTURA §9 (C1) |
+| `Arco-Post-Hammerfist-P3-BATTAGLIA-FINALE-EVENT-DECK.md` | **⭐ Il Mazzo Eventi (C7)** — 14 carte-crisi giocabili dal Day 40 al Day 45, la battaglia a scene scelte dai PG (D13). Motore in STRUTTURA §9 (C1) |
 
 ### FASE 0: Notte dei Drow (Infiltrazione Interna)
 

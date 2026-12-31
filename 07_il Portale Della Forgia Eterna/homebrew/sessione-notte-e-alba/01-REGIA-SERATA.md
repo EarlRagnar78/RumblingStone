@@ -1,4 +1,5 @@
 # Regia della serata — dal barile al drago
+<!-- detto: regia -->
 
 > **Cos'è.** La scaletta della serata, in ordine di gioco. Non riscrive il
 > master: dice **quale paragrafo aprire, quando, per quanto**, cosa consegnare
@@ -143,7 +144,7 @@ partenza, non il conto.
 | Le Benedizioni della Sala | Pelle di Pietra (resistenza al fuoco 10, al freddo 5), Cuore Incrollabile, *Vigore della Forgia*: 3 cariche a PG, 3d8+5 | durano 24 ore vissute dalla preghiera all'Altare (`DEF-4` §0-bis). Quando il gruppo ha pregato l'ultima volta lo chiedi al tavolo prima dell'Atto I: se ha pregato all'ingresso nella Sala, di solito all'alba ci sono ancora `[CANONE — DM 2026-10-19, giro 4 n. 3]` |
 | La benedizione dei chierici | +2 morale al colpire e ai danni, 12 ore dal consiglio: viene con la fiducia piena (`DEF-4` Scena 4) | copre la notte e il duello. Rende **gratis** la Sapienza Magica della Via A contro Zog'tar (Scena 8). Non vale sui TS |
 | I Doni di Hella | *Scudo del Custode* (1 al giorno, azione immediata: prende su di sé, dimezzato, il danno di un alleato entro 9 m); RD 3/adamantino; *Rovo Eldritch* a volontà, 2d6 a 18 m. Guarigione rapida 1 su terra o pietra, sospesa nel round dopo un danno da fuoco `[CANONE — DM 2026-10-18]` | lo Scudo vale contro il soffio, su Durik o sul re. La RD ferma i colpi, non l'acido. Ogni volta che Hella usa lo Scudo, Thorik è accelerato per 3 round verso chi lei ha protetto (l'Eco del Custode) |
-| Artemis | *eldritch blast* a **6d6**: un dado è andato a Hella, al rito | — |
+| Artemis | *eldritch blast* a **5d6**: un dado è andato a Hella, al rito | — |
 | Tordek | l'Ancoraggio della Montagna non ce l'ha più: è il Dono passato a Hella al rito (log del 25). Contro il drago la Cintura rifiuta. I Bracieri no `[CANONE — DM 2026-10-19, giro 4 n. 5]`: Castigo del Drago (+2 al potenziamento e +2d6 contro i draghi), Salto Fiammeggiante 3 al giorno, e la Collina, che la prima volta scatta da sola quando una creatura Enorme lo porta sotto metà pf (scheda dei Bracieri) | Skullcrusher è Enorme: la prima Collina può arrivare stasera, senza preavviso |
 | Aegis Fang | *Dragondoom* vale contro Skullcrusher (`DEF-4` Scena 11). Il Bane contro Fauci (+2, +3d6, critico ×4, Scosso 1 volta a incontro CD 22) è per Fauci nel 1372 | contro il capostipite il Bane **non vale** `[CANONE — DM 2026-10-19, giro 4 n. 4]` |
 | Thorik | porta il Debito della Radice: stasera non si incassa (eco E-07g). Il **Torque** è ancora al collo del re: lo dà lui alla Scena 12, fuori da stasera | — |
@@ -243,8 +244,9 @@ della pergamena (`02-IL-SEME.md`).
 
 **Scena 9, Vatore** (`DEF-4` Scena 9). Dieci minuti, al ritorno. L'Anello di
 Artemis lo sente prima di chiunque: dagli lo spotlight. Se tornano in volo e
-non scendono, Vatore è sulle mura all'alba, nel caos della Scena 10 («Se
-tornano in volo»).
+non lo incontrano, anche dopo essere scesi alla tenda, Vatore è sulle mura
+all'alba, nel caos della Scena 10, o alla ripresa se l'assedio è già cominciato
+(«Se tornano in volo»).
 
 **Gli scontri che possono capitare per strada**, tutti con la loro tattica nel
 master: la pattuglia dei tre fallimenti e la squadra dei lupi (Scena 6), lo
@@ -315,14 +317,15 @@ nello stesso round o se il gruppo si ritira.
 passa alla regia veloce, `DEF-4` Appendice C.3, tre scambi. Le ferite si
 registrano lo stesso.
 
-**Gli scontri senza griglia.** Zog'tar sulla breccia (Scena 10) si gioca su un
-camminamento che nessuna mappa disegna: traccia una striscia larga un
-quadretto e lunga dodici, con il bordo e la caduta di 4,5 m. È il tratto est:
-dal muro sud, sul ciglio del gradone, chi cade fuori arriva sulla spianata,
-24,5 m più in basso. Il duello sulla spianata, se il tavolo ha sabotato gli
-arieti, non usa M7-B: basta un campo aperto, con le mura 24,5 m più in alto e
+**Gli scontri senza griglia.** Zog'tar sulla breccia (Scena 10) si gioca sul
+tratto est del camminamento: usa il lato est di M7-B, oppure traccia una
+striscia larga due quadretti e lunga dodici, con il bordo e la caduta di
+10,5 m (3d6). Le macerie della breccia stringono il passo, e Zog'tar si
+stringe. Dal muro sud, invece, che sta sul ciglio del gradone, chi cade fuori
+arriva sulla spianata, 30,5 m più in basso (10d6). Il duello sulla spianata, se il tavolo ha sabotato gli
+arieti, non usa M7-B: basta un campo aperto, con le mura 30,5 m più in alto e
 la rampa della porta che sale a nord. Il cortile del duello è a +100 m: dal
-camminamento sud si vedono la spianata, 20 m sotto, e la piana, 100 m sotto.
+camminamento sud si vedono la spianata, 30,5 m sotto, e la piana, circa 110 m sotto.
 
 ---
 

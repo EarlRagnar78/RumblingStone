@@ -9,7 +9,7 @@ taglia: Piccola
 spazio: 1,5 m
 portata: 1,5 m
 ca: 19
-ca-dettaglio: touch 15, flat-footed 15
+ca-dettaglio: touch 15, flat-footed 15 (+1 taglia, +4 Des, +4 cuoio borchiato +1)
 pf: 42
 pf-dado: 5d10+10
 ts: Temp +7, Rifl +6, Vol +2

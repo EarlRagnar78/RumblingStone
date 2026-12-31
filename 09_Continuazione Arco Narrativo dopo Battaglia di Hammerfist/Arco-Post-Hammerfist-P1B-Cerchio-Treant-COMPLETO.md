@@ -7,7 +7,7 @@ Arco-Post-Hammerfist-P1B-Cerchio-Treant-COMPLETO.md
 
 ## 1. Panoramica incontro
 
-- EL consigliato: 13 (4 PG di livello 11–12). [file:21]
+- EL consigliato: 13 (4 PG di livello 13). [file:21]
 - Obiettivo: difendere Hella e il Cerchio Sacro dall’assalto del Treant corrotto e dei Drow Pyromancer. [file:21]
 - Tipo di incontro: battaglia campale tattica in foresta, con forte uso di coperture e fuoco. [file:21]
 

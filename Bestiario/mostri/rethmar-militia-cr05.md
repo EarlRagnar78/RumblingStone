@@ -1,5 +1,6 @@
 # Rethmar Militia (Warrior 1) [CANONE — DM 2026-05-05]
 **Faction**: rethmar-defender | **Role**: fodder-defender | **Environment**: urban | **CR**: 0.5 | **Source**: PHB Warrior 1 | **Status**: inferred
+> [INFERRED — Di che razza è?; base: la fonte non la scrive, «umano» nel `tipo:` è un segnaposto che non cambia il grado di sfida (nessuna eccezione di razza)]
 
 
 
@@ -8,6 +9,7 @@
 
 ```statblocco
 gs: 0.5
+tipo: Medium humanoid (human), Warrior 1
 taglia: Media
 spazio: 1,5 m
 portata: 1,5 m

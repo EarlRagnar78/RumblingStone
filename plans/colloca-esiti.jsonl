@@ -1,0 +1,15 @@
+{"id": "C-f139f22b", "data": "2026-12-11", "richiesta": "<relay from=\"coordinator\" session=\"session_01KdRg4JAH8Had9J4Wi4arU1\" current-time=\"2026-12-11T15:03:", "modo": "base", "proposta": "I", "probabilita": 0.65, "fiducia": 0.44, "azione": "suggerito", "esito_reale": null}
+{"id": "C-1e3dc6ec", "data": "2026-12-16", "richiesta": "<relay from=\"coordinator\" session=\"session_01KdRg4L85EZ1gAtyBTCYmiA\" current-time=\"2026-12-16T08:11:", "modo": "base", "proposta": "I", "probabilita": 0.66, "fiducia": 0.45, "azione": "suggerito", "esito_reale": null}
+{"id": "C-bf9ebb3a", "data": "2026-12-16", "richiesta": "<relay from=\"coordinator\" session=\"session_01KdRg4L85EZ1gAtyBTCYmiA\" current-time=\"2026-12-16T12:17:", "modo": "base", "proposta": "I", "probabilita": 0.58, "fiducia": 0.41, "azione": "card", "esito_reale": null}
+{"id": "C-6cee759c", "data": "2026-12-18", "richiesta": "<wake reason=\"thread-computer-status\" current-time=\"2026-12-18T06:29:22Z\"> <project id=\"chan_019sykA", "modo": "base", "proposta": "I", "probabilita": 0.86, "fiducia": 0.58, "azione": "suggerito", "esito_reale": null}
+{"id": "C-4b0f2a8e", "data": "2026-12-20", "richiesta": "<wake reason=\"thread-computer-status\" current-time=\"2026-12-20T13:19:46Z\"> <project id=\"chan_019sykA", "modo": "base", "proposta": "I", "probabilita": 0.86, "fiducia": 0.58, "azione": "suggerito", "esito_reale": null}
+{"id": "C-4b0f2a8e", "esito_reale": "H", "data": "2026-12-20"}
+{"id": "C-547e1aae", "data": "2026-12-20", "richiesta": "<wake reason=\"thread-computer-status\" current-time=\"2026-12-20T14:33:42Z\"> <project id=\"chan_019sykA", "modo": "base", "proposta": "I", "probabilita": 0.86, "fiducia": 0.58, "azione": "suggerito", "esito_reale": null}
+{"id": "C-547e1aae", "esito_reale": "D", "data": "2026-12-20"}
+{"id": "C-c74ac93f", "data": "2026-12-21", "richiesta": "<wake reason=\"thread-computer-status\" current-time=\"2026-12-21T07:21:16Z\"> <project id=\"chan_019sykA", "modo": "base", "proposta": "I", "probabilita": 0.86, "fiducia": 0.58, "azione": "suggerito", "esito_reale": null}
+{"id": "C-c74ac93f", "esito_reale": "B", "data": "2026-12-21"}
+{"id": "C-1ba4ecab", "data": "2026-12-23", "richiesta": "<wake reason=\"thread-computer-status\" current-time=\"2026-12-23T15:49:29Z\"> <project id=\"chan_019sykA", "modo": "base", "proposta": "I", "probabilita": 0.86, "fiducia": 0.58, "azione": "suggerito", "esito_reale": null}
+{"id": "C-1ba4ecab", "esito_reale": "I", "data": "2026-12-23"}
+{"id": "C-f13fa681", "data": "2026-12-26", "richiesta": "<wake reason=\"thread-computer-status\" current-time=\"2026-12-26T07:07:40Z\"> <project id=\"chan_019sykA", "modo": "base", "proposta": "I", "probabilita": 0.86, "fiducia": 0.58, "azione": "suggerito", "esito_reale": null}
+{"id": "C-716b01c0", "data": "2026-12-26", "richiesta": "<wake reason=\"thread-computer-status\" current-time=\"2026-12-26T10:11:04Z\"> <project id=\"chan_019sykA", "modo": "base", "proposta": "I", "probabilita": 0.86, "fiducia": 0.58, "azione": "suggerito", "esito_reale": null}
+{"id": "C-716b01c0", "esito_reale": "B", "data": "2026-12-26"}

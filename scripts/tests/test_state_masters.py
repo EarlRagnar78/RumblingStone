@@ -320,8 +320,12 @@ class TestIlMarchClockEUnDato(unittest.TestCase):
         self.assertEqual(len(a), len(b))
         self.assertEqual(sum(1 for x, y in zip(a, b) if x != y), 1)
 
-    def test_i_waypoint_sono_dieci_righe_di_dato(self):
-        self.assertEqual(len(self.dati["march_clock"]["waypoints"]), 10)
+    def test_i_waypoint_sono_undici_righe_di_dato(self):
+        """Dieci tappe di marcia, piu' l'assedio dei Day 43-45 (ADR-0164)."""
+        tappe = self.dati["march_clock"]["waypoints"]
+        self.assertEqual(len(tappe), 11)
+        self.assertIn("42", tappe[-2]["giorno"])
+        self.assertIn("43–45", tappe[-1]["giorno"])
 
 
 VALORI_STATO = ("attivo", "latitante", "neutralizzato", "morto", "ignoto")

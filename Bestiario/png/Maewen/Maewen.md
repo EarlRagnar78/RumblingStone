@@ -50,7 +50,7 @@ Mezza-elfa di 64 anni, **bassa per gli standard elfici** (1m55), **densa di musc
 - Una **cordicella di canapa** alla cintura, annodata 9 volte (un nodo per ogni anno di servizio come messaggera della Confraternita).
 - **Bastone da viaggio in cedro** (1.5 m) che usa anche come arma. Inciso con il sigillo di Ilmater.
 - Una **borsa di pelle** contenente **5 sigilli del Torneo** (5 inviti formali, identici, da consegnare a 5 destinatari diversi che la Confraternita ha individuato come "campioni meritevoli").
-- Niente armatura. Niente scudo.
+- Niente armatura e niente da imbracciare.
 
 **Postura:** quieta, attenta, mai di fretta. Ha un modo di **non sembrare mai in cammino** anche quando è in cammino — sta arrivata alla cerimonia silenziosa che molti ranger elfici impiegano una vita per imparare.
 
@@ -175,7 +175,7 @@ Maewen è una **messaggera, non un'avventuriera**. Combatte solo se attaccata o 
 **BAB/Lotta:** +7 / +7
 
 **Attacchi:**
-- Colpo senz'armi +8/+3 (1d10+1); raffica di colpi +8/+8/+3 (1d10+1 ciascuno; al 9° la raffica non ha penalità); il +1 viene dall'*amuleto dei pugni possenti +1*
+- Colpo senz'armi +8/+3 (1d10+1); raffica di colpi +8/+8/+3 (1d10+1 ciascuno; al 9° la raffica non ha penalità); il +1 viene dall'*amuleto dei pugni potenti +1*
 - Bastone da viaggio +7/+2 (1d6 a due mani); può usarlo nella raffica
 
 ### CAPACITÀ DI CLASSE
@@ -243,7 +243,7 @@ Benchmark: PF T1-1 riga 11: CA 18 vs 25 (7 sotto) / pf 60 vs 145 (molto sotto) /
 
 ### Conti corretti
 
-Boost log: correzione dei conti (SRD) — GS 10 → 11 — GS uguale al livello del personaggio; pf, TS, velocità, CD del Pugno Stordente e raffica alzati dove l'SRD li dà più alti; CA 19, RI 21 e attacco tenuti con tre oggetti SRD, l'anello di protezione +2, il mantello della resistenza agli incantesimi e l'amuleto dei pugni possenti +1; il mantello supera la ricchezza SRD del suo livello (DM 2026-10-18).
+Boost log: correzione dei conti (SRD) — GS 10 → 11 — GS uguale al livello del personaggio; pf, TS, velocità, CD del Pugno Stordente e raffica alzati dove l'SRD li dà più alti; CA 19, RI 21 e attacco tenuti con tre oggetti SRD, l'anello di protezione +2, il mantello della resistenza agli incantesimi e l'amuleto dei pugni potenti +1; il mantello supera la ricchezza SRD del suo livello (DM 2026-10-18).
 
 <!-- storico -->
 > Valori superati, campo per campo (dalla scheda prima della revisione del 2026-10-16):
@@ -252,7 +252,7 @@ Boost log: correzione dei conti (SRD) — GS 10 → 11 — GS uguale al livello 
 > - era: TS Temp +9, Rifl +9, Vol +11 → ora +11/+9/+14 (le basi del chierico e Volontà di Ferro non erano sommate)
 > - era: CA 19 con «+2 monaco» e Schivare non elencato → ora 19 col bonus del monaco giusto (+1) e un anello di protezione +2; contatto e colto alla sprovvista restano 19 e 16
 > - era: iniziativa +3 con Iniziativa Migliorata fra i talenti → ora +7
-> - era: colpo senz'armi +10/+5 (1d10+2), raffica +8/+8/+3 → ora +10/+5 (1d10+3) e raffica +10/+10/+5, con l'amuleto dei pugni possenti +1
+> - era: colpo senz'armi +10/+5 (1d10+2), raffica +8/+8/+3 → ora +10/+5 (1d10+3) e raffica +10/+10/+5, con l'amuleto dei pugni potenti +1
 > - era: velocità 15 m → ora 18 m; Caduta Lenta 9 m → ora 12 m
 > - era: Pugno Stordente CD 16 → ora 18
 > - era: RI 19 come privilegio del monaco, che al 9° non ce l'ha → ora RI 21 dal mantello della resistenza agli incantesimi, confermato dal DM il 2026-10-18 oltre la ricchezza SRD

@@ -332,6 +332,12 @@ def _n(n: int, uno: str, molti: str) -> str:
     return f"{n} {uno if n == 1 else molti}"
 
 
+def _nome_file(file: Path) -> str:
+    """Il percorso dal repo, o quello dato se il file sta fuori: chi cita la voce cita il file giusto."""
+    f = file.resolve()
+    return f.relative_to(RADICE).as_posix() if f.is_relative_to(RADICE) else str(file)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("parole", nargs="*", help="Parole che devono comparire tutte nella voce "
@@ -360,7 +366,9 @@ def main(argv=None) -> int:
     ap.add_argument("--tetto", type=int, default=TETTO_MEMORIA,
                     help=f"Tetto in byte per --tetto-memoria (predefinito {TETTO_MEMORIA}).")
     ap.add_argument("--senza-git", action="store_true", help=argparse.SUPPRESS)
-    ap.add_argument("--file", type=Path, default=FILE, help=argparse.SUPPRESS)
+    ap.add_argument("--file", type=Path, default=FILE,
+                    help="Il file delle voci (predefinito plans/MEMORIA-STORICA.md). Sul ramo di gruppo "
+                         "le voci del gruppo stanno in plans/MEMORIA-STORICA-GRUPPO.md.")
     a = ap.parse_args(argv)
 
     for d in (a.da, a.a):
@@ -481,7 +489,7 @@ def main(argv=None) -> int:
         if coda:
             print(f"\n{coda}")
         elif trovate:
-            print(f"\n— {_n(len(trovate), 'voce', 'voci')} (plans/MEMORIA-STORICA.md)")
+            print(f"\n— {_n(len(trovate), 'voce', 'voci')} ({_nome_file(a.file)})")
     return 0
 
 

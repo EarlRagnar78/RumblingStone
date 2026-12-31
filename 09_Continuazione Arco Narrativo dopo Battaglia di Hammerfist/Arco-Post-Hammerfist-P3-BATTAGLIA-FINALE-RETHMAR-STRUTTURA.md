@@ -146,6 +146,11 @@ Se il rituale **riesce**:
 
 **Tyrgarun (D11 v2)**: copertura aerea mobile sui ritualisti — minaccia a orologeria che complica le squadre speciali PG senza diventare uno scontro diretto.
 
+### Fronte parallelo: la Cisterna
+
+Il Day 44 ha un secondo fronte, sotto la città: il modulo [Il Giardino di Sale e Calce](../10-stand-alone/Il%20Giardino%20di%20Sale%20e%20Calce/giardino_sale_calce.md), che si gioca durante l'assedio (ADR-0164, punto 5). I ritualisti e la Cisterna chiedono i PG nello stesso giorno; quello che resta indietro segue il suo corso. Per la Cisterna valgono la tabella delle conseguenze del modulo e il suo riquadro sull'assedio.
+
+
 ---
 
 ## 6. Fase 3 – Avatar di Tiamat & Azarr Kul (boss CR 17–18)

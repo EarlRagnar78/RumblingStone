@@ -30,6 +30,7 @@
 </g>
 <path d="M74 80v112M102 80v112M130 80v112M158 80v112M214 80v112M242 80v112M270 80v112M298 80v112M354 80v112M382 80v112M410 80v112M438 80v112M494 80v112M46 108h448M46 136h448M46 164h448M46 192h448" stroke="#2e2313" stroke-width="0.6" opacity="0.3" fill="none"/>
 <path d="M46 80v112M186 80v112M326 80v112M466 80v112M46 80h448" stroke="#2e2313" stroke-width="1.4" opacity="0.48" fill="none"/>
+
 <ellipse cx="61.0" cy="97.0" rx="9" ry="4.5" fill="#241c10" opacity="0.2"/>
 <use href="#pr_stairs_down" x="46" y="80" width="28" height="28"/>
 <ellipse cx="145.4" cy="96.2" rx="10.36" ry="8.495199999999999" fill="#241c10" opacity="0.3"/>
@@ -146,4 +147,5 @@
 <use href="#pr_stairs_down" x="46" y="494" width="18" height="18"/>
 <text x="73" y="507" font-size="11" fill="#3b2e1e">🔽 — Scala che scende</text>
 <!-- fonte: DAUTH-B-razorfiend-sui-bastioni.md · SVG generato da scripts/render_map_svg.py (stile pergamena) · non modificare a mano -->
+<g class="cartellino-quota" data-quota="+12 m"><rect x="61.47" y="139" width="53.06" height="22" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="88" y="155" font-size="15" font-weight="bold" text-anchor="middle" fill="#241c10">+12 m</text></g>
 </svg>

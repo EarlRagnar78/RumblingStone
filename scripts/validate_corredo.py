@@ -71,6 +71,9 @@ ESPORTATORE = ROOT / "scripts" / "export_booklet_typst.py"
 #: Il margine del «controllo a vista» di `rumblingstone-editoria` §4: testo
 #: più vicino di così al bordo del foglio è uscito dalla colonna.
 MARGINE_PT = 30.0
+#: la colonna della linguetta: parte a 0,5 cm dal lato ed è larga 22,5 pt
+LINGUETTA_PT = 14.0
+COLONNA_PT = 40.0
 #: Due righe si sovrappongono se l'intersezione è alta più di metà della riga
 #: più bassa e larga più di 2 pt. Tarato sui tre volumi della serata ARC-07
 #: (168 pagine, 0 rilievi) e su un PDF con due righe sovrapposte apposta.
@@ -265,11 +268,29 @@ def sovrapposizioni(righe: "list[tuple[tuple[float, float, float, float], str]]"
     return fuori
 
 
+def _linguetta(pagina):
+    """Il rettangolo della linguetta del margine esterno (scripts/misura_fregio.py), o None."""
+    from misura_fregio import _linguette
+    lg = _linguette(pagina, "nostro")
+    return lg[0]["rect"] if lg else None
+
+
 def fuori_margine(righe, larghezza: float, altezza: float) -> "list[str]":
-    """Le righe di testo a meno di `MARGINE_PT` dal bordo del foglio."""
+    """Le righe di testo a meno di `MARGINE_PT` dal bordo del foglio.
+
+    Fa eccezione il numero di pagina nella colonna della linguetta (ADR-0197):
+    solo cifre, nella metà bassa, a non meno di `LINGUETTA_PT` dal lato, e
+    sempre ad almeno `MARGINE_PT` dal fondo."""
+    def numero_in_colonna(x0, y0, x1, y1, t):
+        lato = min(x0, larghezza - x1)        # dal bordo vicino all'inizio del numero
+        dentro = min(x1, larghezza - x0)      # dal bordo vicino alla fine del numero
+        return (t.isdigit() and y0 > altezza / 2 and y1 <= altezza - MARGINE_PT
+                and lato >= LINGUETTA_PT and dentro <= COLONNA_PT)
+
     return [t for (x0, y0, x1, y1), t in righe
-            if x0 < MARGINE_PT or y0 < MARGINE_PT
-            or x1 > larghezza - MARGINE_PT or y1 > altezza - MARGINE_PT]
+            if (x0 < MARGINE_PT or y0 < MARGINE_PT
+                or x1 > larghezza - MARGINE_PT or y1 > altezza - MARGINE_PT)
+            and not numero_in_colonna(x0, y0, x1, y1, t)]
 
 
 # ─────────────────────────────────────────────── l'apparato in stampa (ADR-0070)
@@ -381,8 +402,14 @@ def misura_pdf(pdf: Path, manifest: "Path | None" = None) -> "tuple[list[str], s
     with pymupdf.open(pdf) as doc:
         for n, pagina in enumerate(doc, 1):
             righe = []
+            # La linguetta del margine esterno (R-287, ADR-0184) sta a 5 mm dal
+            # bordo di proposito e il suo testo non è testo uscito dalla colonna:
+            # non entra nei controlli di sovrapposizione e di margine.
+            linguetta = _linguetta(pagina)
             for blocco in pagina.get_text("dict")["blocks"]:
                 for riga in blocco.get("lines", []):
+                    if linguetta is not None and pymupdf.Rect(riga["bbox"]).intersects(linguetta):
+                        continue
                     t = "".join(s["text"] for s in riga["spans"]).strip()
                     # Il versale d'apertura è una lettera sola a più di 20 pt,
                     # e il riquadro del suo glifo scende sulle righe accanto per

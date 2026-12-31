@@ -466,6 +466,9 @@ def _superate_dal_gemello(root):
     return perse
 
 
+MASTER_D_ARCO = re.compile(r"-DEF-\d+")
+
+
 def scan_directory(root):
     records = []
     copertura = copertura_del_bestiario(root)
@@ -532,6 +535,9 @@ def scan_directory(root):
             'piano-revisione',
             'timeline',
             'consequenze', 'conseguenze', 'esiti',
+            # I fogli dei giocatori riportano il GS dei pregen: non sono la
+            # fonte di uno statblocco, e il loro titolo entrava come mostro.
+            'handouts-giocatore',
         ]
         if any(b in rel_lower for b in BLOCK_SUBSTR):
             continue
@@ -592,6 +598,12 @@ def scan_directory(root):
                 continue
             if len(sezioni) >= MIN_SEZIONI:
                 continue
+
+        # Il master di un arco (`*-DEF-n-*.md`) e' un modulo, non un soggetto:
+        # se il Bestiario lo dichiara fonte, le sue creature hanno gia' la voce,
+        # anche quando i titoli non portano il GS (R-336: in stampa resta l'EL).
+        if not sezioni and MASTER_D_ARCO.search(path.name) and copertura.get(rel):
+            continue
 
         records.append({
             "id": rec_id,

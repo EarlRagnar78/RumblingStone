@@ -187,7 +187,8 @@ Il telo dipinto è **un oggetto di trama**, non decorazione: al Giorno 3 §8 i
 giocatori devono poter **guardare il fondo a destra** e trovarci nove facce.
 Se produci una sola immagine di questo modulo, produci questa.
 
-<!-- img id=il-drappo size=832x1216 stile=tavola serie=base -->
+<!-- v28: pipeline ibrida R-050, vedi PROVENIENZA.txt -->
+<!-- img id=il-drappo size=864x1536 stile=tavola serie=base -->
 ```
 tall narrow painted cloth banner, vertical composition, a horse race around a
 town square in the foreground painted in a naive votive style, and in the lower

@@ -155,12 +155,63 @@ class TestCartella(unittest.TestCase):
 
 
 @unittest.skipUnless(PILLOW, "Pillow assente")
+class TestMarcatoreInProvenienza(unittest.TestCase):
+    """Manifesto senza termine IPTC: vale solo il marcatore scritto nella riga del file."""
+
+    def setUp(self):
+        self.d = Path(tempfile.mkdtemp())
+        (self.d / "web").mkdir()
+        (self.d / "m.png").write_bytes(_png(b"jumb....c2pa....Claude Content Signing"))
+        (self.d / "web" / "m.jpg").write_bytes(_jpeg())
+
+    def _riga(self, testo: str):
+        (self.d / "PROVENIENZA.txt").write_text(testo + "\n", encoding="utf-8")
+
+    def test_senza_marcatore_non_si_indovina(self):
+        self.assertEqual(pi.sorgente_del_master(self.d / "m.png"), (True, ""))
+        self._riga("m.png · pipeline ibrida IA · compositeWithTrainedAlgorithmicMedia a parole")
+        self.assertEqual(pi.sorgente_del_master(self.d / "m.png"), (True, ""))
+
+    def test_il_marcatore_nella_riga_del_file(self):
+        for termine in (pi.GENERATA, pi.COMPOSTA):
+            self._riga(f"m.png · ibrida · sorgente digitale IPTC: {termine} · chi")
+            self.assertEqual(pi.sorgente_del_master(self.d / "m.png"), (True, termine))
+
+    def test_la_riga_di_un_altro_file_o_un_commento_non_valgono(self):
+        m = f"sorgente digitale IPTC: {pi.COMPOSTA}"
+        self._riga(f"# m.png · {m}\naltro-m.png · {m}\nm.png.bak · {m}")
+        self.assertEqual(pi.sorgente_del_master(self.d / "m.png"), (True, ""))
+
+    def test_un_termine_ignoto_o_due_diversi_non_valgono(self):
+        self._riga(f"m.png · sorgente digitale IPTC: {pi.COMPOSTA}Qualcosa")
+        self.assertEqual(pi.sorgente_del_master(self.d / "m.png"), (True, ""))
+        self._riga(f"m.png · sorgente digitale IPTC: {pi.COMPOSTA} · sorgente digitale IPTC: {pi.GENERATA}")
+        self.assertEqual(pi.sorgente_del_master(self.d / "m.png"), (True, ""))
+
+    def test_il_manifesto_con_termine_prevale(self):
+        (self.d / "m.png").write_bytes(_png(MANIFESTO))
+        self._riga(f"m.png · sorgente digitale IPTC: {pi.COMPOSTA}")
+        self.assertEqual(pi.sorgente_del_master(self.d / "m.png"), (True, pi.GENERATA))
+
+    def test_check_lo_esige_e_scrivi_lo_mette(self):
+        self._riga(f"m.png · sorgente digitale IPTC: {pi.COMPOSTA}")
+        self.assertEqual(pi.main([str(self.d), "--check"]), 1)
+        self.assertEqual(pi.main([str(self.d), "--scrivi", "--check"]), 0)
+        self.assertEqual(pi.leggi_etichetta((self.d / "web" / "m.jpg").read_bytes()), pi.COMPOSTA)
+
+
+@unittest.skipUnless(PILLOW, "Pillow assente")
 class TestIlRepo(unittest.TestCase):
     """Il cancello: nel repo ogni copia dice quello che il suo master firma."""
 
     def test_ogni_copia_tiene_l_etichetta_del_master(self):
         storte = [v for c in pi.cartelle_web() for v in pi.esamina(c) if not v.a_posto]
         self.assertEqual(storte, [], "rilanciare: python3 scripts/provenienza_immagini.py --scrivi")
+
+    def test_il_drappo_dichiara_la_composizione_con_ia(self):
+        d = REPO / "10-stand-alone/Il-Drappo-di-Tarsilia/ALLEGATI/immagini"
+        voce = next(v for v in pi.esamina(d) if v.copia.endswith("/il-drappo.jpg"))
+        self.assertEqual((voce.attesa, voce.scritta), (pi.COMPOSTA, pi.COMPOSTA))
 
     def test_ci_sono_copie_etichettate(self):
         firmate = [v for c in pi.cartelle_web() for v in pi.esamina(c) if v.attesa]

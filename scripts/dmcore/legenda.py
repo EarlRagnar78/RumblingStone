@@ -59,8 +59,16 @@ def simboli() -> dict[str, dict]:
             spec["prop"] = r["prop"]
         spec["fill"] = r["fill"]
         spec["it"] = voce.get("label", "")
+        if "breve" in r:           # il nome che si scrive accanto al disegno (R-346)
+            spec["breve"] = r["breve"]
         fuori[sim] = spec
     return fuori
+
+
+@lru_cache(maxsize=1)
+def nemici() -> frozenset[str]:
+    """Le pedine dell'orda (``render.fazione: nemica``)."""
+    return frozenset(s for s, v in _dati()["symbols"].items() if v["render"].get("fazione") == "nemica")
 
 
 @lru_cache(maxsize=1)
@@ -110,6 +118,12 @@ def senza_tessera_cc0() -> frozenset[str]:
 
 
 @lru_cache(maxsize=1)
+def cartellini() -> frozenset[str]:
+    """I terreni nudi dove un cartellino di quota non copre niente."""
+    return frozenset(s for s, v in _dati()["symbols"].items()
+                     if v["render"].get("cartellino"))
+
+
 def sopra_la_tessera() -> dict[str, str]:
     """Il glifo che resta sopra la tessera di un oggetto (D22: la fiamma sul braciere)."""
     return {s: v["render"]["sopra_la_tessera"] for s, v in _dati()["symbols"].items()

@@ -219,7 +219,7 @@ class HTMLToMarkdownConverter:
         
         try:
             # Convert to WebP
-            with Image.open(image_path) as img:
+            with Image.open(image_path, formats=("PNG", "JPEG", "WEBP", "GIF")) as img:
                 # Resize if too large
                 if img.size[0] > self.config.max_image_size[0] or img.size[1] > self.config.max_image_size[1]:
                     img.thumbnail(self.config.max_image_size, Image.Resampling.LANCZOS)

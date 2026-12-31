@@ -1,0 +1,25 @@
+# plugin.toml — il plugin «asset_cc0» di dm.py (R-317, lotto 3, ADR-0193): i tool che scaricano
+# asset CC0 per le mappe (texture da Poly Haven, emoji di Noto). Spegnerlo
+# (`dm.py integrazioni disabilita asset_cc0`) li toglie dal registro, dal server MCP e dall'API; nel
+# repo resta acceso e le uscite sono identiche a prima.
+nome = "asset_cc0"
+versione = "0.1.0"
+descrizione = "Download di texture ed emoji CC0 per le mappe."
+canale = "unstable"
+modulo = "plugin.py"
+capacita = ["asset_cc0.texture", "asset_cc0.emoji"]
+
+# I tool del manifest che appartengono a questo plugin. Gli id sono quelli di scripts/tools.manifest.json.
+strumenti = ["build_texture_cc0", "build_emoji_noto"]
+
+[[dipendenze_esterne]]
+nome = "Poly Haven"
+tipo = "servizio"
+obbligatoria = false
+nota = "api.polyhaven.com e dl.polyhaven.org, solo per scaricare le texture; con --check non serve."
+
+[[dipendenze_esterne]]
+nome = "Noto Emoji"
+tipo = "servizio"
+obbligatoria = false
+nota = "raw.githubusercontent.com, solo per scaricare le emoji; con --check non serve."

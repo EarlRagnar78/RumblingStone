@@ -114,7 +114,7 @@
             "plans/adr/ADR-0121-un-plugin-di-regole-si-misura-contro-la-fonte.md",
             "plans/adr/ADR-0123-la-documentazione-segue-diataxis.md"
           ],
-          "regex": "^\\*\\*Stato\\*\\*:\\s*(\\*\\*)?(accettata|superata)",
+          "regex": "^\\*\\*Stato\\*\\*:\\s*(\\*\\*)?(accettata|attuata|superata)",
           "deve": "comparire"
         },
         {
@@ -183,6 +183,13 @@
           "deve": "comparire"
         },
         {
+          "id": "nodi-fatti",
+          "tipo": "piano",
+          "milestone": "v1.2.0",
+          "testo": "Ogni nodo del piano master con Milestone v1.2.0 è fatto, con il suo Visto",
+          "nota": "ADR-0177: l'elenco dei nodi sta nel piano, non qui; un nodo nuovo con questa Milestone riapre il criterio"
+        },
+        {
           "id": "fatto-link",
           "comune": true,
           "tipo": "comando",
@@ -200,7 +207,10 @@
           "id": "fatto-guide",
           "comune": true,
           "tipo": "dm",
-          "confermato": null,
+          "confermato": {
+            "data": "2026-12-17",
+            "dove": "messaggio di Jfs cmsg_019sykApdKEBBe8D8NJyiFEG5rT6ZVHWwC2MGGpWnqpP5C (17/12 15:18): guida completa, scelta a+b; estrattori rieseguiti con --check il 17/12: classi_manuali.toml e liste_incantesimi_dndtools.toml aggiornati"
+          },
           "testo": "Documentazione dell'area completa: diagrammi Mermaid di docs/explanation/ARCHITETTURA.md, guida d'uso e guida di sviluppo, comando dm.py per gli strumenti nuovi della milestone",
           "misura_mancante": "nessun comando dice se una guida copre l'area: validate_docs controlla solo che i percorsi esistano. Lo dice chi rilegge (thread padre), poi Jfs sulla PR di rilascio"
         },
@@ -215,7 +225,7 @@
             "plans/adr/ADR-0126-una-scheda-si-verifica-senza-omissioni-e-col-motore-dichiarato.md",
             "plans/adr/ADR-0134-l-equipaggiamento-standard-viene-dai-codex-pf1e-entro-il-valore-del-3-5.md"
           ],
-          "regex": "^\\*\\*Stato\\*\\*:\\s*(\\*\\*)?(accettata|superata)",
+          "regex": "^\\*\\*Stato\\*\\*:\\s*(\\*\\*)?(accettata|attuata|superata)",
           "deve": "comparire"
         },
         {
@@ -226,7 +236,7 @@
           "file": "plans/PIANO-PIATTAFORMA-DI-SVILUPPO.md",
           "regex": "^\\| ~~D8~~ \\| .*Decisa il 2026-11-25",
           "deve": "comparire",
-          "nota": "i controlli nati in v1.2.0 fuori da D8 (verifica_scheda di ADR-0126, coerenza di ADR-0125): la coerenza gira bloccante in ci.yml, ma verifica_scheda non vi girava affatto fino al 2026-12-05 (ora nel job verificatori-regole, testing, non bloccante, ADR-0124); il cancello bloccante delle schede è conformita_statblocchi --cancello-numeri; il registro dei canali di P1 non c'è ancora, quindi nessuno misura che siano passati da testing"
+          "nota": "i controlli nati in v1.2.0 fuori da D8 (verifica_scheda di ADR-0126, coerenza di ADR-0125): la coerenza gira bloccante in ci.yml, ma verifica_scheda non vi girava affatto fino al 2026-12-05 (ora nel job verificatori-regole, stable dal 2026-12-23 e non richiesto dal ruleset, ADR-0124); il cancello bloccante delle schede è conformita_statblocchi --cancello-numeri; il registro dei canali di P1 non c'è ancora, quindi nessuno misura che siano passati da testing"
         },
         {
           "id": "fatto-changelog",
@@ -303,6 +313,13 @@
           "nota": "il booklet di serata c'è (per esempio 07_il Portale Della Forgia Eterna/homebrew/sessione-resurrezione-mille-anni/ARC07-SERATA-RESURREZIONE-BOOKLET.manifest.json); la casella VOL-4 di PIANO-STANDARD-STAMPA è ancora vuota"
         },
         {
+          "id": "nodi-fatti",
+          "tipo": "piano",
+          "milestone": "v1.3.0",
+          "testo": "Ogni nodo del piano master con Milestone v1.3.0 è fatto, con il suo Visto",
+          "nota": "ADR-0177: l'elenco dei nodi sta nel piano, non qui; un nodo nuovo con questa Milestone riapre il criterio"
+        },
+        {
           "id": "fatto-link",
           "comune": true,
           "tipo": "comando",
@@ -341,7 +358,7 @@
             "plans/adr/ADR-0145-l-ordine-del-booklet-della-serata-si-misura.md",
             "plans/adr/ADR-0147-l-introduzione-del-capitolo-promette-e-non-conta.md"
           ],
-          "regex": "^\\*\\*Stato\\*\\*:\\s*(\\*\\*)?(accettata|superata)",
+          "regex": "^\\*\\*Stato\\*\\*:\\s*(\\*\\*)?(accettata|attuata|superata)",
           "deve": "comparire"
         },
         {
@@ -407,6 +424,13 @@
           "confermato": null,
           "testo": "Nessuna decisione aperta al DM che non sia del tavolo",
           "misura_mancante": "--check dice solo che l'aggregato è allineato; il numero delle aperte sta in STATO-E-ORDINE §4 («**N aperte**»), ma «del tavolo» non è un campo delle tabelle. Oggi 1 aperta: RIPRESA-PR#D2, che aspetta il collaudo con FLUX.2 klein 4B e non è del tavolo"
+        },
+        {
+          "id": "nodi-fatti",
+          "tipo": "piano",
+          "milestone": "v1.4.0",
+          "testo": "Ogni nodo del piano master con Milestone v1.4.0 è fatto, con il suo Visto",
+          "nota": "ADR-0177: l'elenco dei nodi sta nel piano, non qui; un nodo nuovo con questa Milestone riapre il criterio"
         },
         {
           "id": "fatto-link",
@@ -524,6 +548,13 @@
           "misura_mancante": "nessun test rende una mappa con le dimensioni dell'intestazione sbagliate senza --strict e si aspetta l'uscita 1. Una regex sulla riga argparse sarebbe una finta misura. Va misurato anche prima (roadmap del 2026-11-09)"
         },
         {
+          "id": "nodi-fatti",
+          "tipo": "piano",
+          "milestone": "v1.5.0",
+          "testo": "Ogni nodo del piano master con Milestone v1.5.0 è fatto, con il suo Visto",
+          "nota": "ADR-0177: l'elenco dei nodi sta nel piano, non qui; un nodo nuovo con questa Milestone riapre il criterio"
+        },
+        {
           "id": "fatto-link",
           "comune": true,
           "tipo": "comando",
@@ -564,7 +595,7 @@
             "plans/adr/ADR-0148-i-fatti-si-verificano-con-script-e-gli-agenti-con-prove-fisse.md",
             "plans/adr/ADR-0149-il-giocato-arriva-sul-ramo-di-gruppo-con-un-agente-e-una-misura.md"
           ],
-          "regex": "^\\*\\*Stato\\*\\*:\\s*(\\*\\*)?(accettata|superata)",
+          "regex": "^\\*\\*Stato\\*\\*:\\s*(\\*\\*)?(accettata|attuata|superata)",
           "deve": "comparire"
         },
         {
@@ -578,7 +609,7 @@
             "Agenti toccati senza esito registrato — non bloccante"
           ],
           "deve": "mancare",
-          "nota": "verifica_rimandi.py sale non prima del 2026-12-04; il cricchetto degli agenti solo dopo la misura dell'oscillazione. Python 3.14 in prova resta testing per scelta (P8) e non conta"
+          "nota": "verifica_rimandi.py è stable dal 2026-12-23; il cricchetto degli agenti sale solo dopo la misura dell'oscillazione. Python 3.14 in prova resta testing per scelta (P8) e non conta"
         },
         {
           "id": "fatto-changelog",
@@ -603,6 +634,75 @@
           "tipo": "comando",
           "testo": "Workflow Release verde: il tag v1.5.0 esiste (lo crea solo release.yml, ADR-0100)",
           "comando": "git rev-parse -q --verify refs/tags/v1.5.0",
+          "nota": "in CI serve il checkout con i tag (fetch-tags o fetch-depth: 0). È l'ultimo criterio a diventare vero: il rilevatore lo usa per dire «già rilasciata», non «pronta»"
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "versione": "1.6.0",
+      "titolo": "v1.6.0 · Interfaccia del DM",
+      "criteri": [
+        {
+          "id": "nodi-fatti",
+          "tipo": "piano",
+          "milestone": "v1.6.0",
+          "testo": "Ogni nodo del piano master con Milestone v1.6.0 è fatto, con il suo Visto",
+          "nota": "ADR-0177: l'elenco dei nodi sta nel piano, non qui; R-235..R-241 di ADR-0181 (motore con porta sola, API REST, integrazioni, interfaccia locale, modulo Foundry). Scelta di Jfs del 10/12 sulla card della milestone"
+        },
+        {
+          "id": "fatto-link",
+          "comune": true,
+          "tipo": "comando",
+          "testo": "Documentazione: nessun link o percorso rotto nei markdown scritti a mano",
+          "comando": "python3 scripts/validate_docs.py --sorgenti"
+        },
+        {
+          "id": "fatto-indici",
+          "comune": true,
+          "tipo": "comando",
+          "testo": "Documentazione: README, AGENTS.md e docs/INDEX.md senza percorsi inesistenti, e ogni ADR del disco nell'indice di docs/INDEX.md §4",
+          "comando": "python3 scripts/validate_docs.py"
+        },
+        {
+          "id": "fatto-guide",
+          "comune": true,
+          "tipo": "dm",
+          "confermato": null,
+          "testo": "Documentazione dell'area completa: diagrammi Mermaid di docs/explanation/ARCHITETTURA.md, guida d'uso e guida di sviluppo, comando dm.py per gli strumenti nuovi della milestone",
+          "misura_mancante": "nessun comando dice se una guida copre l'area: validate_docs controlla solo che i percorsi esistano. Lo dice chi rilegge (thread padre), poi Jfs sulla PR di rilascio"
+        },
+        {
+          "id": "fatto-canali",
+          "comune": true,
+          "tipo": "dm",
+          "confermato": null,
+          "testo": "Ogni controllo nuovo della milestone nato in testing e promosso con ADR-0099",
+          "misura_mancante": "la milestone non ha ancora controlli nuovi; quando una voce ne porta uno, il criterio diventa la regex sul suo passo in ci.yml, come in v1.3.0"
+        },
+        {
+          "id": "fatto-changelog",
+          "comune": true,
+          "tipo": "file",
+          "testo": "CHANGELOG.md: «Non rilasciato» spostato sotto ## [1.4.0] con la data",
+          "file": "CHANGELOG.md",
+          "regex": "^## \\[1\\.4\\.0\\] - \\d{4}-\\d{2}-\\d{2}$",
+          "deve": "comparire"
+        },
+        {
+          "id": "fatto-versione",
+          "comune": true,
+          "tipo": "comando",
+          "testo": "PR di rilascio unita: sulla linea principale c'è il commit in cui __version__ dice per la prima volta 1.4.0",
+          "comando": "python3 scripts/release_plan.py 1.4.0",
+          "nota": "legge la storia first-parent: in CI serve il checkout con fetch-depth: 0. Resta vero anche dopo i rilasci successivi, a differenza di una regex su scripts/dmcore/__init__.py"
+        },
+        {
+          "id": "fatto-tag",
+          "comune": true,
+          "tipo": "comando",
+          "testo": "Workflow Release verde: il tag v1.4.0 esiste (lo crea solo release.yml, ADR-0100)",
+          "comando": "git rev-parse -q --verify refs/tags/v1.4.0",
           "nota": "in CI serve il checkout con i tag (fetch-tags o fetch-depth: 0). È l'ultimo criterio a diventare vero: il rilevatore lo usa per dire «già rilasciata», non «pronta»"
         }
       ]

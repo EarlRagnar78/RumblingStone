@@ -222,7 +222,7 @@ Tempestas, prima di partire (mattina del Giorno 22), lascia ai PG una piccola fi
 *Contatto 14 / Colto alla sprovvista 17*
 
 **Tiri Salvezza:** Tempra +8, Riflessi +16, Volontà +13 (+2 contro ammaliamento, immune al *sonno* magico, per il sangue elfico)
-*Base: bardo 12 Temp +4, Rifl +8, Vol +8; Cantore delle tempeste 3 Temp +1, Rifl +3, Vol +3 `[Private source — Frostburn, p. 70, verificato su dnd.arkalseif.info il 2026-11-19]`; Riflessi Fulminei +2.*
+*Base: bardo 12 Temp +4, Rifl +8, Vol +8; Cantore delle tempeste 3 BAB di classe +1, Temp +1, Rifl +3, Vol +3 `[Private source — Frostburn, p. 70, verificato su dnd.arkalseif.info il 2026-11-19]`; Riflessi Fulminei +2.*
 <!-- storico: fino al 2026-11-19 Riflessi +13, senza il +3 del Cantore delle tempeste, che ha Riflessi e Volontà buoni -->
 
 **RI:** —
@@ -247,7 +247,7 @@ Un uso per livello da bardo e da Cantore. **Ispirare Coraggio** (Sop): +2 morale
 
 #### Canto della tempesta (Cantore delle tempeste 3)
 - **Folata di vento** (Mag): con un uso di musica bardica, come *folata di vento*; LI pari ai gradi in Esibirsi (canto), 18. Chiede almeno 9 gradi.
-- **Colpo di tuono** (Sop, dal 3° livello, almeno 11 gradi in Esibirsi): con un uso di musica bardica, un fulmine su una creatura entro 18 m. Attacco di contatto a distanza +13; se colpisce, i danni da elettricità sono il risultato di una prova di Esibirsi (canto), +29 con Stormpower (in media 39). Riflessi CD 19 (10 + livello da Cantore + Car) dimezza; chi fallisce fa anche un TS su Tempra con la stessa CD o resta assordato per tanti round quanti i danni subiti.
+- **Colpo di tuono** (Sop, dal 3° livello, almeno 11 gradi in Esibirsi): con un uso di musica bardica, un fulmine su una creatura entro 18 m. Attacco di contatto a distanza +13; se colpisce, i danni da elettricità sono il risultato di una prova di Esibirsi (canto), +29 con Stormpower (in media 39). Riflessi CD 17 (10 + livello da Cantore + Car) dimezza; chi fallisce fa anche un TS su Tempra con la stessa CD o resta assordato per tanti round quanti i danni subiti.
 - **Stormpower** (Str): +2 a Esibirsi (canto) per i canti della tempesta, e +2 al LI dei canti della tempesta al freddo (4 °C o meno) o dentro una tempesta: LI 20.
 - Avverte una tempesta naturale 24 ore prima che arrivi.
 

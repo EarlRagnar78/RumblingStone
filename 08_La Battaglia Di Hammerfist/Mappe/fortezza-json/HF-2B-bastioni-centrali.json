@@ -165,8 +165,8 @@
     21.0,
     3.0
    ],
-   "label": "Cono del soffio, 18 m: acido 14d4, Riflessi CD 29 dimezza",
-   "effect": "14d4 acido, Riflessi CD 29 dimezza; dopo, terreno difficile per 10 minuti"
+   "label": "Cono del soffio, 18 m: acido 16d4, Riflessi CD 29 dimezza",
+   "effect": "16d4 acido, Riflessi CD 29 dimezza; dopo, terreno difficile per 10 minuti"
   },
   {
    "type": "🟥",
@@ -208,7 +208,7 @@
  "units": [
   {
    "faction": "Mano Rossa",
-   "name": "Fauci di Palude, Enorme 3 × 3, 15 m sopra il camminamento (Drago Nero Adulto Avanzato)",
+   "name": "Fauci di Palude, Enorme 3 × 3, 15 m sopra il camminamento (Drago Nero Vecchio)",
    "token": "🟣",
    "area": {
     "rect": [
@@ -370,5 +370,6 @@
  ],
  "luogo": "Hammerfist, bastioni sud",
  "quota": "615 m ; s.l.m., la piattaforma sopra il cancello",
- "dislivello": "+15 m ; sul cortile esterno (+95 m sulla piana)"
+ "dislivello": "+15 m ; sul cortile esterno (+95 m sulla piana)",
+ "cartellini": ["U20 ; piattaforma sopra il cancello | 615 m s.l.m., +15 m", "H7 ; cortile esterno | 600 m s.l.m."]
 }

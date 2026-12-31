@@ -1,0 +1,92 @@
+
+import io
+from PIL import Image, ImageDraw, ImageFilter
+D = ("flux3-image-klein-int8-convrot.safetensors", "qwen3vl_4b_int8_convrot.safetensors")
+T0 = time.time(); RIEP = {"volti": {}}
+def salva(): (OUT / "riepilogo-v27.json").write_text(json.dumps(RIEP, indent=2, ensure_ascii=False))
+def post(path, body):
+    return urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:8188"+path, json.dumps(body).encode(), {"Content-Type": "application/json"}))
+def corri(graph, tmax=1800):
+    pid = json.load(post("/prompt", {"prompt": graph, "client_id": "rs"}))["prompt_id"]; t = time.time()
+    while time.time() - t < tmax:
+        h = json.load(urllib.request.urlopen(f"http://127.0.0.1:8188/history/{pid}"))
+        if pid in h:
+            st = h[pid].get("status", {})
+            if st.get("status_str") == "error": raise RuntimeError(str(st.get("messages"))[-600:])
+            for im in h[pid].get("outputs", {}).get("10", {}).get("images", []):
+                return Image.open(C / "output" / im.get("subfolder", "") / im["filename"]).convert("RGB")
+            raise RuntimeError("nessuna immagine")
+        time.sleep(1)
+    raise RuntimeError("tempo scaduto")
+
+def graf(testo, seed, img, mk, w, h, den, ref=None):
+    g = {"1": {"class_type": "UNETLoader", "inputs": {"unet_name": D[0], "weight_dtype": "default"}},
+         "2": {"class_type": "CLIPLoader", "inputs": {"clip_name": D[1], "type": "flux3", "device": "default"}},
+         "3": {"class_type": "VAELoader", "inputs": {"vae_name": "flux2-vae.safetensors"}},
+         "4": {"class_type": "CLIPTextEncode", "inputs": {"text": testo, "clip": ["2", 0]}},
+         "5": {"class_type": "CLIPTextEncode", "inputs": {"text": "", "clip": ["2", 0]}},
+         "11": {"class_type": "LoadImage", "inputs": {"image": img}},
+         "15": {"class_type": "LoadImageMask", "inputs": {"image": mk, "channel": "red"}},
+         "12": {"class_type": "VAEEncode", "inputs": {"pixels": ["11", 0], "vae": ["3", 0]}},
+         "16": {"class_type": "SetLatentNoiseMask", "inputs": {"samples": ["12", 0], "mask": ["15", 0]}},
+         "7": {"class_type": "ModelSamplingFlux", "inputs": {"model": ["1", 0], "max_shift": 2.77259, "base_shift": 2.77259, "width": w, "height": h}},
+         "22": {"class_type": "ReferenceLatent", "inputs": {"conditioning": ["4", 0], "latent": ["12", 0]}},
+         "8": {"class_type": "KSampler", "inputs": {"model": ["7", 0], "seed": seed, "steps": 16, "cfg": 1.0, "sampler_name": "euler", "scheduler": "simple",
+              "positive": ["22", 0], "negative": ["5", 0], "latent_image": ["16", 0], "denoise": den}},
+         "9": {"class_type": "VAEDecode", "inputs": {"samples": ["8", 0], "vae": ["3", 0]}},
+         "10": {"class_type": "SaveImage", "inputs": {"filename_prefix": "f3k4/v27", "images": ["9", 0]}}}
+    if ref:
+        g["20"] = {"class_type": "LoadImage", "inputs": {"image": ref}}
+        g["21"] = {"class_type": "VAEEncode", "inputs": {"pixels": ["20", 0], "vae": ["3", 0]}}
+        g["22"]["inputs"]["latent"] = ["21", 0]
+    else:
+        del g["22"]; g["8"]["inputs"]["positive"] = ["4", 0]
+    return g
+
+BASE = ("Close-up of one face in a fifteenth-century Flemish oil painting on old linen, fine craquelure, muted warm colours, soft daylight from the upper left. "
+        "Repaint only the face. Same head angle, same gaze direction, same size, same hair and headdress. ")
+GIOVANE_D = " Smooth clear skin, slender oval face, small chin, delicate jaw, fine nose, soft lips, bright calm eyes, no wrinkles, no heavy cheeks, serene and beautiful like an idealised court portrait."
+VECCHIO = " Keep the old age. Clear well-drawn features, crisp eyes, dignified noble expression, fine wrinkles painted cleanly, no blotches, no muddy shadows."
+S = 768
+def lavoro(n):
+    nome, prompt, dens = n
+    im = Image.open(io.BytesIO(base64.b64decode(CROPS[nome]["jpg"]))).convert("RGB")
+    lato = im.width
+    big = im.resize((S, S), Image.LANCZOS); big.save(C/"input"/f"{nome}.png")
+    fx0, fy0, fx1, fy1 = CROPS[nome]["volto"]; k = S / lato
+    cx, cy, w, h = (fx0+fx1)/2*k, (fy0+fy1)/2*k, (fx1-fx0)*k, (fy1-fy0)*k
+    mk = Image.new("L", (S, S), 0)
+    ImageDraw.Draw(mk).ellipse((cx-0.62*w, cy-0.55*h, cx+0.62*w, cy+0.68*h), fill=255)
+    mk = mk.filter(ImageFilter.GaussianBlur(10)); mk.convert("RGB").save(C/"input"/f"m_{nome}.png")
+    big.save(OUT/f"in-{nome}.png")
+    # riferimento col volto cancellato: tiene colori e composizione, non l'identita
+    rif = big.copy(); rif.paste(big.filter(ImageFilter.GaussianBlur(40)), (0, 0), mk); rif.save(C/"input"/f"r_{nome}.png")
+    return prompt, dens
+VOLTI = [
+ ("dama_davanti", "A young noblewoman of twenty-one." + GIOVANE_D, (0.6, 0.78)),
+ ("dama_reticella", "A young noblewoman of twenty, a different face from other women, dark eyebrows, straight nose." + GIOVANE_D, (0.6, 0.78)),
+ ("berretto_rosso", "A handsome man of thirty, clean shaven, firm smooth skin, full cheeks, not gaunt, no deep lines.", (0.6, 0.75)),
+ ("berretto_verde", "A boy of fifteen, adolescent, smooth round soft cheeks, small nose, no stubble, fresh youthful skin.", (0.65, 0.82)),
+ ("ragazzo_alto", "A boy of thirteen, child of the court, smooth soft round face, large clear eyes, fresh skin.", (0.65, 0.82)),
+ ("velo_bianco", "A graceful woman of thirty-two, smooth skin, gentle attentive eyes, fine features, soft mouth.", (0.55, 0.72)),
+ ("vecchio_cappello", "An old man of sixty." + VECCHIO, (0.45, 0.6)),
+ ("vecchio_libro", "An old man of sixty-five in profile, reading." + VECCHIO, (0.45, 0.6)),
+ ("barba", "An old man of fifty-five with a grey beard." + VECCHIO, (0.45, 0.6)),
+]
+pronti = {v[0]: lavoro(v) for v in VOLTI}
+SEEDS = (52323152, 771302507, 11111111, 424242424)
+PROFILO = {"vecchio_libro"}
+MODI = ((0, 0.85, False), (0, 1.0, True), (1, 1.0, False), (1, 0.85, True), (2, 0.92, False), (3, 1.0, True))
+for giro, (s, den0, conrif) in enumerate(MODI):
+    for nome, _, _ in VOLTI:
+        if time.time() - T0 > 3*3600: break
+        prompt, _ = pronti[nome]
+        den = min(den0, 0.8) if nome.startswith("vecchio") or nome == "barba" else den0
+        posa = " Face in strict profile looking left." if nome in PROFILO else " Face turned to the left in three-quarter view, eyes looking left."
+        tag = f"{nome}-s{s}-d{int(den*100)}-{'rif' if conrif else 'solo'}"; t = time.time()
+        try:
+            corri(graf(BASE + prompt + posa, SEEDS[s], f"{nome}.png", f"m_{nome}.png", S, S, den, f"r_{nome}.png" if conrif else None)).save(OUT/f"V-{tag}.png")
+            log(tag, "ok", round(time.time()-t), "s")
+        except Exception as e: log(tag, "ERRORE", repr(e))
+        RIEP["volti"][tag] = round(time.time()-t); RIEP["totale_s"] = round(time.time()-T0); salva()
+log("v27 finito")

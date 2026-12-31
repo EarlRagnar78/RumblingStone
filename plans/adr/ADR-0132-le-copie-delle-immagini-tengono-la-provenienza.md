@@ -28,6 +28,23 @@ immagini su 89 nei PDF.
 5. Cancello: `provenienza_immagini.py --check`, dentro
    `scripts/tests/test_provenienza_immagini.py`.
 
+### Aggiunta del 2026-12-25: il marcatore in `PROVENIENZA.txt` (R-050)
+
+Il master del Drappo v28 è composto in locale e porta un manifesto C2PA senza
+un termine IPTC; con i punti 1 e 3 la copia `web/` sarebbe uscita senza
+dichiarazione, mentre ADR-0019 §1-bis chiede di dichiarare l'IA. La fonte del
+termine diventa doppia:
+
+1. il manifesto C2PA del master, che prevale quando dà un termine;
+2. altrimenti il marcatore `sorgente digitale IPTC: <termine>` nella riga di
+   quel file in `PROVENIENZA.txt`, con un solo termine fra
+   `trainedAlgorithmicMedia` e `compositeWithTrainedAlgorithmicMedia`.
+
+Il «non si indovina» del punto 3 resta: la prosa della riga non conta. Si paga
+che il secondo termine è una dichiarazione scritta a mano e non firmata. La
+forma è in [GUIDA-IMMAGINI §4.2-bis](../../docs/how-to/GUIDA-IMMAGINI.md), le
+prove in `scripts/tests/test_provenienza_immagini.py`.
+
 ## Alternative
 
 - **Firmare le copie con C2PA** (`c2pa-python`): è lo standard pieno, ma chiede

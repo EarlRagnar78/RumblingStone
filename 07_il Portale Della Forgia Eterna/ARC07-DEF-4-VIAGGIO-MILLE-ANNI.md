@@ -23,14 +23,18 @@
 >
 > **Quando si gioca**: **dopo** la resurrezione di Hella (`DEF-3`):
 > il party è di **4 PG** (Hella tornata), **APL 13 pieno**. Alla vittoria il
-> **Rubino** si accende e riporta i PG al 1372 → **`DEF-5`** (raccordo al
-> Cuore della Montagna).
+> **Rubino** compare sulla Corona (rito, Scena 12); si accende dopo la forgia,
+> il vento e la voce di Moradin (Scena 13) e riporta i PG al 1372 col salto
+> (Scena 13-bis). Dopo le tre serate coi pregen, **`DEF-5`** (raccordo al
+> Cuore della Montagna) `[CANONE — DM 2026-12-13, sequenza Rubino]`.
 >
 > **Da dove riparte il gruppo di oggi** `[CANONE — DM 2026-09-27]`: dalla
 > notte del 372, con **3 tacche segnate** (§4, «Dove si riprende»). Consiglio e
 > giro della fortezza sono giocati; della Scena 5 restano solo le scelte della
 > notte (sosta, sonno, veglia dei semi), poi il campo (Scena 6). Un gruppo nuovo parte dalla Scena 1. **Canone**: la Corona ha Topazio + Smeraldo (aprono il
-> portale del Tempo); il **Rubino si accende SOLO alla vittoria antica**.
+> portale del Tempo); il **Rubino compare sulla Corona SOLO alla vittoria antica**
+> (rito, Scena 12) e **si accende** solo nella Scena 13, dopo la forgia e il
+> vento `[CANONE — DM 2026-12-13, sequenza Rubino]`.
 >
 > <!-- storico -->
 > 🧭 **Riordinato il 2026-09-25, su richiesta del DM.** Il corpo segue l'ordine
@@ -97,8 +101,8 @@
 > tabella «Dalla notte», le tre vie e la tabella dei successi (5 min) · Scena 11, la scheda d'entrata,
 > il giro round per round, «Chi sceglie» e le corde, con l'Appendice A.1-bis,
 > il Vecchio che si usa stasera, e le wyvern di A.6 (15 min). Il resto si apre quando serve. Gli scontri possibili per strada
-> (pattuglia, lupi, sciamani) hanno le statistiche in Appendice A.6. Ci si ferma sull'esito del duello, prima
-> della Scena 12 `[CANONE — DM 2026-10-12]`. Al tavolo sono circa tre ore; la
+> (pattuglia, lupi, sciamani) hanno le statistiche in Appendice A.6. Dopo l'esito del duello la serata continua
+> col Rituale (Scena 12) e si ferma dopo il Salto (Scena 13-bis) `[CANONE — DM 2026-12-12]`. Al tavolo sono circa tre ore; la
 > regia della serata, nel suo booklet, dice dove tagliare. Il resto del master
 > (Atto I, la fortezza, il banco) è già giocato: lo apri solo se ti chiedono
 > qualcosa.
@@ -161,10 +165,13 @@ Thorek, da dare al consiglio (Scena 4, handout in §9); l'**Appendice A**; le
 Eroi** i giocatori le hanno già in mano: si consegnano alla soglia, prima di
 partire (`DEF-3` §8-ter).
 
-**Come si chiude.** Vinta la battaglia antica, il **Rubino** si accende («la
-Possanza Nanica»): la profezia è compiuta — era sempre stata vostra. La luce vi
-strappa al passato. → **`DEF-5`: il ritorno a Hammerfist** (riemersione al
-Cuore della Montagna, Giorno 3 dell'assedio del 1372).
+**Come si chiude.** Vinta la battaglia antica, il **Rubino** («la Possanza
+Nanica») compare sulla Corona nel rito (Scena 12) e si accende dopo la forgia,
+il vento e la voce di Moradin (Scena 13) `[CANONE — DM 2026-12-13, sequenza Rubino]`: la profezia è compiuta — era
+sempre stata vostra. La luce vi strappa al passato nel salto (Scena 13-bis),
+poi vengono le tre serate coi pregen (`ARC08-DEF-1`). → **`DEF-5`: il ritorno
+a Hammerfist** (riemersione al Cuore della Montagna, Giorno 3 dell'assedio del
+1372).
 
 ---
 
@@ -208,12 +215,12 @@ Benedizioni ci sono ancora `[CANONE — DM 2026-10-19, giro 4 n. 3]`.
   indietro sulla stessa linea. Il PG nominato lo morde al round dopo, a +54
   (+50), e l'occultamento non lo salva. Il nome non lo chiede: lo ha sentito
   di notte attraverso il corno, o usa un epiteto `[CANONE — DM 2026-10-19]`.
-  Fra un turno e l'altro sta a più di 18 m da tutti i PG col Vecchio `[CANONE — DM 2026-11-21]`, a circa 15 m con l'Adulto<!-- storico --> (fino al 2026-11-21: circa 15 m per tutti e due)<!-- /storico --> (Scena 11, «La passata, il nome,
+  Fra un turno e l'altro sta a 19,5 m di quota col Vecchio `[CANONE — DM 2026-11-30, lavagna della serata]`, a più di 18 m da tutti i PG `[CANONE — DM 2026-11-21]`; a circa 15 m con l'Adulto<!-- storico --> (fino al 2026-11-21: circa 15 m per tutti e due)<!-- /storico --> (Scena 11, «La passata, il nome,
   la prima paura»).
 - ***Fluttuare*** **una volta sola**, a ⅓ dei pf: è la prima paura. Se Balvar è morto, a metà dei pf `[CANONE — DM 2026-11-27, serata-30-11 n. 7]`.
   ***Oscurità*** **una volta sola**, per coprire la fuga verso le paludi.
 - **Dal round 2, due wyvern** (Appendice A.6) su chi tiene la corda e su chi
-  vola. Fuggono quando il drago fugge o muore. Il duello è EL 17 col Vecchio,
+  vola (gli argani no: stanno in fosse coperte e la wyvern non li vede). Fuggono quando il drago fugge o muore. Il duello è EL 17 col Vecchio,
   EL 14 con l'Adulto.
 - **La Catena**: la runa sotto la scaglia si colpisce contro **CA 47** (in pratica il 20 naturale) (41)<!-- storico --> (fino al 2026-11-21: CA 44)<!-- /storico -->, e il
   primo colpo a segno la spezza: il drago se ne va (Scena 11).
@@ -223,7 +230,7 @@ Benedizioni ci sono ancora `[CANONE — DM 2026-10-19, giro 4 n. 3]`.
   soffio resta per i PG.
 - **Danno massiccio** (regola SRD, attiva nelle regole della casa): un
   colpo o un soffio da 50 danni o più, Tempra CD 15 o si muore.
-- **«La Forgia ricorda»**: CONTA i colpi a segno (ferite ancestrali, N≤3) e
+- **«La Forgia ricorda»**: CONTA i soli colpi a segno di Aegis Fang (ferite ancestrali, N≤3) `[CANONE — DM 2026-12-09, 17:49]` e
   l'esito → tabella B4 (§7). La Cintura di Tordek **rifiuta** di attivarsi qui.
 
 ### 🐾 Supporto Pathfinder 1e (dove il 3.5 è vago) — opzionale, dichiarato
@@ -399,7 +406,7 @@ guardia (GP1-GP4 agli angoli); la **tenda del comando** (Zog'tar) al centro;
 notte = furtività CD 20; ogni fuoco è luce fioca a 3 m. La mappa è la M7-A, in Appendice D.
 Il campo sta sulla **piana**, 100 m sotto le mura: le tende stanno fra 500 m
 e 1 km dalle mura, e dalla fortezza ci si scende per la strada a tornanti o,
-come i PG, per il fianco est `[CANONE — DM 2026-10-22]`.
+come i PG, per il fianco ovest `[CANONE — DM 2026-10-22; il lato, DM 2026-12-25]`.
 
 **Com'è fatto il campo.** Ha due facce. Fuori stanno i clan degli orchi, una
 quindicina di bande: ripari di pelle bassi e storti, a gruppi attorno al fuoco
@@ -417,15 +424,17 @@ un'orda. La tenda del comando è un padiglione a tre pali,
 Il read-aloud apre la **Scena 10**, ed è quello su cui si chiude la prima delle due
 sessioni del viaggio<!-- storico --> (la serata del 2026-09-25)<!-- /storico -->.
 
-**Terreno (callout):** camminamenti sopraelevati (+4,5 m); brecce dove gli
+**Terreno (callout):** camminamento in cima alle mura (+10,5 m,
+largo 3 m, con scale dal cortile: su M7-B due rampe lungo le facce interne, C08-C15 a ovest, col pianerottolo in C16, e V06-V14 a est, col pianerottolo in V05) `[CANONE — DM 2026-12-22]`; brecce dove gli
 arieti mordono; scale d'assedio (Forza per rovesciarle); il cortile interno
 dove, alla fine, Skullcrusher cala. Vedi M7-B (arena del duello).
 
 **Dove sale l'assalto** `[CANONE — DM 2026-11-04, P16, le mura del 372]`. Gli arieti si
 montano sulla spianata degli arieti, a +80, e salgono alla porta, a +100, per
-una rampa addossata al gradone. Le scale salgono sul tratto est, dove il fianco
-della montagna arriva al piede delle mura; sul fronte sud le mura stanno sul
-ciglio, 24,5 m sopra la spianata, e le scale non ci arrivano.
+una rampa addossata al gradone. Le scale, di circa 11 m, salgono sul tratto est, dove il fianco
+della montagna arriva al piede delle mura; alle torri d'angolo, alte 15 m, si
+arriva solo con una torre d'assedio<!-- apparato --> `[INFERRED — Quanto sono lunghe le scale d'assedio?; base: mura a 10,5 m, appoggio 1:4]`<!-- /apparato -->. Sul fronte sud la cima delle mura sta
+30,5 m sopra la spianata, e le scale non ci arrivano.
 
 ---
 
@@ -718,7 +727,7 @@ davanti al re; ma in `DEF-3` §5 Thorik se la toglie per la seconda volta in vit
 sua, sul petto di Hella, e il master lo dice. Il re scende i gradini e la guarda
 dov'è: due pietre accese e un incasso vuoto.
 <!-- /storico -->
-⚠️ **Thorik non si toglie la Corona.** Se l'è già tolta una volta, sul petto di
+⚠️ **Thorik non si toglie la Corona.** Se l'è già tolta due volte, la seconda sul petto di
 Hella (`DEF-3` §5). Il re scende i gradini e la guarda dov'è: due pietre accese
 e un incasso vuoto.
 
@@ -917,6 +926,8 @@ il bivio, ed è **vero** — non una finta scelta con una risposta giusta.
 
 **In scena** — Dove: i quartieri ospiti · la cappella · la bottega · le gallerie · la fucina — Chi: Durin · Sorella Brynja · Kettra · Zeth · Gunnvor · il pesatore
 
+**Quote:** quartieri, cappella, bottega, fucina e armeria al livello −1, gallerie di Zeth al −2, fucina grande al −3 (si vede dall'affaccio) · da un livello all'altro si scende per scale · caduta **1d6 ogni 3 m** (SRD)
+
 **Chi si trova qui** *(di notte, mentre la fortezza si prepara all'alba)*
 
 | Ruolo | Chi, e dove |
@@ -972,8 +983,8 @@ della fucina, più sotto, ha i prezzi).
 | **Teme** | di dover scegliere chi curare, e di scegliere male davanti a tutti |
 | **Suona** | conta ad alta voce, sempre. Fa ogni domanda due volte, la seconda più piano |
 | **Sa** | quanti incantesimi restano ai cinquanta chierici, e che in tutta la fortezza c'è un diamante solo |
-| **Vende** | le pozioni, le bacchette e gli incantesimi del banco della fucina. Chierica di Moradin di 9° livello, perché *rianimare morti* è di 5° |
-| **Eco** | ogni incantesimo di 4° o 5° che vende stanotte manca sulle mura: lo dice lei, se glielo chiedono |
+| **Vende** | le pozioni, le bacchette, le pergamene e gli incantesimi fino al 3° del banco della fucina. Chierica di Moradin di 9° livello, perché *rianimare morti* è di 5°. Gli slot di 4° e 5° stanotte non li vende: sono del re e della sua guardia (A.5) `[CANONE — DM 2026-12-05]` |
+| **Eco** | ogni incantesimo che vende stanotte manca sulle mura, e quelli di 4° e 5° sono già del re: lo dice lei, se glielo chiedono |
 
 **La bottega dell'alchimista.** In fondo al corridoio della fucina, dove
 l'odore di zolfo copre quello del carbone.
@@ -1620,6 +1631,7 @@ qui. Quello che hanno **venduto** resta qui, e ritorna come **reliquia** (§7).
 
 | Scena 6 · EL 10 se arriva la pattuglia | **La scheda da tavolo**: che cosa succede, chi c'è, cosa vuole e come si conduce; il testo intero segue |
 |---|---|
+| **Quote** | Postierla a **+100 m** sulla piana, per un pendio ripido. In volo, sopra i **20 m** nessuno li vede. Chi perde il *volare* scende di 18 m a round per 1d6 round, poi cade per il tratto che resta: **1d6 ogni 3 m**, massimo 20d6 (SRD) |
 | **Succede** | Dalla postierla alla tenda del generale, al centro del campo, di notte: è la prova di gruppo del viaggio |
 | **Chi c'è** | L'orda che dorme: cavalieri dei lupi fuori, ronde di orchi, squadroni hobgoblin e vedette goblin dentro. Grask col corno davanti alla tenda. La **pattuglia** di 8 hobgoblin Guerriero 4 (EL 10) solo al terzo fallimento |
 | **Chi vuole cosa** | L'orda dorme e non aspetta nessuno. Grask non lascia il corno; il corridore porta le notizie alla tenda |
@@ -1690,13 +1702,15 @@ Il campo è largo circa **2 km** `[CANONE — DM 2026-09-26]`, e la tenda del
 generale sta al centro: dalla postierla sono circa **1 km**, cioè **cinque
 blocchi** da 200 m.
 
-**La discesa** `[CANONE — DM 2026-10-22]`. La postierla è a +100 m, il campo
-sulla piana. Il primo blocco è il fianco est della montagna: 100 m di
+**La discesa** `[CANONE — DM 2026-10-22; il lato, DM 2026-12-25]`. La postierla è nel muro ovest, a +100 m, il campo
+sulla piana. Il primo blocco è il fianco ovest della montagna: 100 m di
 dislivello su un pendio ripido, per il sentiero degli esploratori, e al piede
 gira l'anello dei lupi.
 - **Prima di scendere, la vista.** Dalla postierla il campo si guarda
   dall'alto: è qui che si tira l'Osservare **CD 18** della scheda sensoriale
   (§2) per capire quale tenda è del generale, se Durin non l'ha già detto.
+- **Al piede** si costeggia il lato ovest del campo, lontano dall'assalto, e
+  alla tenda del comando si arriva da nord-ovest `[CANONE — DM 2026-12-25]`.
 - **Scalare non serve**: il fianco è un pendio ripido (DMG, Colline), non una
   parete. La prova del primo blocco resta Muoversi Silenziosamente **CD 20**,
   e la CD copre già i sassi del sentiero. Chi corre giù, inseguito, tira
@@ -1901,7 +1915,8 @@ Il rischio non sparisce, si sposta alla tenda e sull'orologio del drago.
   uno alla volta. ⚠️ Un nano in armatura completa pesa più di cento chili: se
   Artemis riesce a sollevarlo lo dice la sua Forza, e con un carico pesante
   vola più piano. Chi torna a piedi incontra Vatore (Scena 9) come scritto; chi
-  torna in volo lo vede dall'alto, e la scena comincia da dove atterra.
+  torna in volo lo vede dall'alto, e la scena comincia da dove atterra; se non
+  lo incontra, vale «Se tornano in volo» (Scena 9).
 - **Chi li può scoprire in volo.** Nessuno, se restano sopra i 20 m: i lupi
   fiutano a 9 m, il drago è sulle colline. Con 3 tacche e il volo subito, il
   gruppo atterra alla 4ª e **Grask è sveglio**; con una tacca spesa prima
@@ -1975,8 +1990,8 @@ usa due cose diverse, e tutte e due si possono fare:
   Funziona come *individuazione del magico* (SRD): un cono di 18 m, con la
   concentrazione, per 13 minuti, e il telo non lo ferma. Chi entra nei 18 m è
   letto, invisibile o no, e allora Balvar dice in nanico antico, piano, attraverso la pelle
-  della tenda: *«Non la soglia. Il telo a sinistra.»* È il telo del fianco
-  sinistro per chi arriva da nord, cioè il fianco est, non quello sopra il
+  della tenda: *«Non la soglia. Il telo a sinistra.»* È il telo est, a sinistra
+  di chi guarda la tenda da nord, non quello sopra il
   seggio che porta il glifo. Il consiglio non gli
   costa niente, e d'ora in poi i PG gli devono qualcosa.
 
@@ -2177,7 +2192,7 @@ sorpresa.
 Scena 6, e qui basta il riassunto. La soglia porta *epurare invisibilità*,
 che scatta se la varca un nano e non fa rumore. Il telo sopra il seggio
 porta un *glifo di interdizione* legato ai nani, 5d8 sonori con Riflessi
-CD 18, e il boato è l'allarme. Il telo est, a sinistra per chi arriva da
+CD 18, e il boato è l'allarme. Il telo est, a sinistra di chi guarda da
 nord, non ha niente. Grask è fuori, a due quadretti dal seggio: sveglio
 finché l'ultima tacca segnata è la 4ª, addormentato dalla 5ª. Lo stato si
 fissa all'atterraggio, e la tacca della trattativa non lo cambia `[CANONE — DM 2026-10-18, G2-29]`.
@@ -2441,7 +2456,8 @@ paura»). I nomi non li chiede: un PG sano di mente non glieli darebbe.
 - **Farlo fuggire.** Alla prima paura (⅓ dei pf, Scena 11) non passa sopra il
   campo: va basso, verso le paludi, sotto la sua *oscurità*, per non farsi
   vedere. È l'unica volta che la usa nel duello. L'orda lo vede lo
-  stesso, ed è da lì che comincia a sfaldarsi (Scena 13).
+  stesso, ma resta al suo posto: a farla fuggire sono la voce e il vento
+  della Scena 13 `[CANONE — DM 2026-12-13, 05:43]`.
 
 #### Come si combatte, se si arriva a combatterlo
 
@@ -2554,6 +2570,7 @@ Balvar è morto da mille anni comunque vada. Ma:
 
 | Scena 8 · EL 17, 16 senza Balvar | **La scheda da tavolo**: che cosa succede, chi c'è, cosa vuole e come si conduce; il testo intero segue |
 |---|---|
+| **Quote** | Tenda alta **6 m** al palo centrale e **3 m** ai lati, sulla piana: nessun dislivello. Caduta dal colmo: **2d6** (SRD) |
 | **Succede** | Lo scontro nella tenda, da quando Zog'tar si alza dal seggio |
 | **Chi c'è** | Zog'tar Deatheye: 283 pf, CA 26 (24 in Ira), iniziativa +9, ascia +29/+24/+19 in Ira (3d6+20). Le quattro guardie; il sacerdote dell'orda, che dorme dietro il seggio; Balvar, se non è passato ai PG. **EL 17** con Balvar, 16 senza. Grask è fuori col corno |
 | **Chi vuole cosa** | Zog'tar vuole abbattere chi è entrato, davanti ai suoi. Le guardie lo coprono; Grask non lascia il corno |
@@ -2846,7 +2863,7 @@ suonato, la CD sale di **+4** e il drago è in aria (Scena 6). Chi torna in volo
 segue «Il ritorno» della variante dall'alto. Vatore (Scena 9) si incontra a
 metà strada.
 
-**L'ultimo blocco è la salita** `[CANONE — DM 2026-10-22]`. Il fianco est
+**L'ultimo blocco è la salita** `[CANONE — DM 2026-10-22]`. Il fianco ovest
 si risale all'alba: 100 m di dislivello, e su un pendio ripido ogni quadretto
 in salita ne costa due (DMG, Colline). Il blocco dura il doppio, una ventina di
 minuti a passo furtivo, ma la tacca resta quella del ritorno. Scalare non
@@ -2929,7 +2946,7 @@ si gioca su M7-B `[CANONE — DM 2026-10-07, Q29-bis]`.
 **In tre righe**
 - **Succede**: al ritorno, fra le tende, i PG incrociano Vatore, il ladro che diventerà Sal; dieci minuti.
 - **Chi vuole cosa**: Vatore vuole potere e che il conto lo paghino altri, e ha paura di quattro persone che non dovrebbero esistere.
-- **Come finisce**: Vatore sopravvive comunque (il Cronolito lo salva a 1 pf); se i PG tornano in volo senza scendere, lo si ritrova sulle mura all'alba.
+- **Come finisce**: Vatore sopravvive comunque (il Cronolito lo salva a 1 pf); se i PG tornano in volo e non lo incontrano, anche dopo essere scesi alla tenda, lo si ritrova sulle mura all'alba.
 <!-- /senza-scheda -->
 
 <!-- scheda-da-tavolo -->
@@ -2946,8 +2963,9 @@ si gioca su M7-B `[CANONE — DM 2026-10-07, Q29-bis]`.
 | **Lo derubano** | Rapidità di Mano **CD 22**, solo con i gradi: chiedi al tavolo chi li ha. Chi non li ha gli strappa il fagotto di mano: Vatore attiva il Cronolito, il fagotto resta a chi lo stringeva, e Vatore sa chi è stato. Se la prova con i gradi fallisce, se ne accorge e il Cronolito lo porta via col Sigillo |
 | **Lo feriscono** | Il primo colpo a segno lo ferisce: urla, e alla fine del suo turno il Cronolito lo porta via. Un incantesimo ostile senza danno vale come un colpo. Chi lo teneva resta col mantello in mano |
 | **Provano a ucciderlo** | Non muore: il Cronolito lo salva a 1 pf |
-| **Se va male** | L'urlo di Vatore è un allarme: campo pre-allertato, un successo in meno sulle mura, e la ronda arriva in 1d4+2 round |
-| **Sviluppo** | Quello che gli fanno torna su Sal nel 1372, e va nel registro di fine serata. Se tornano in volo senza scendere, Vatore è sulle mura all'alba, e lì il suo urlo non costa successi |
+| **Se va male** | L'urlo di Vatore è un allarme: campo pre-allertato, un successo in meno sulle mura (non ad assalto cominciato), e la ronda arriva in 1d4+2 round |
+| **Da lontano** | Chi non gli arriva accanto può parlargli o colpirlo a distanza (vale «Lo feriscono»); per derubarlo serve essergli accanto |
+| **Sviluppo** | Quello che gli fanno torna su Sal nel 1372, e va nel registro di fine serata. Se tornano in volo e non lo incontrano, anche dopo essere scesi alla tenda, Vatore è sulle mura all'alba, e lì il suo urlo non costa successi |
 | **Tesoro** | Il Sigillo di Ossidiana, solo se lo derubano: artefatto minore di Shar, che contrasta l'Anello di Artemis |
 | **Come finisce** | Vatore se ne va comunque: lasciato andare, derubato o ferito |
 | **Dove guardare** | «Le risposte del party», con l'eco su Sal riga per riga; «Chi può derubarlo»; «Se lo divinano: Vatore, il Sigillo, Zeth» |
@@ -3065,6 +3083,21 @@ stringe un fagotto, e l'Anello di Artemis diventa gelido. Se scendono, la
 scena comincia da dove atterrano; se no, Vatore è sulle mura all'alba, nel
 caos della Scena 10: compare dopo il primo box, e lì il suo urlo non costa
 successi, perché l'assalto è già cominciato `[CANONE — DM 2026-10-19, giro 4 n. 11]`.
+Vale anche per chi è sceso alla tenda, è rientrato in volo e non l'ha
+incontrato. Se il primo box dell'assedio è già passato, Vatore compare alla
+ripresa, anche a duello cominciato: un passaggio breve, dove si trovano i PG
+`[CANONE — DM 2026-12-26]`. Lassù si legge questo:
+
+> **Read-aloud (Andor lead) — sulle mura, lo stesso incontro.** *Contro i merli
+> c'è un uomo che non è della guarnigione. Veste ombre cucite bene, e stringe al
+> petto qualcosa avvolto in un panno. Non attacca. E non scappa, non subito. Vi
+> fissa come si fissa una cosa che non dovrebbe esistere, e sussurra, più a sé
+> stesso che a voi: «…quattro. Eravate davvero in quattro.» Poi gli torna la
+> maschera: un sorriso freddo, e un passo indietro verso l'ombra. Che fate?*
+
+**Quanto resta: un round.** Compare, ogni PG ha il suo turno, poi se ne va
+com'è scritto nella tabella. Viene dal Cronolito, che porta via Vatore alla
+fine del suo turno, e dalla richiesta di un passaggio breve `[GENERATO — regia]`.
 
 **Se passano invisibili.** Vatore non li vede: nessuno dei suoi sensi li
 coglie, e il Sigillo non glieli mostra. Li **sente**, se fanno rumore
@@ -3072,8 +3105,8 @@ coglie, e il Sigillo non glieli mostra. Li **sente**, se fanno rumore
 stessa del campo). Se non li sente e non si fanno vedere, la scena la aprono loro: vedono un uomo incappucciato che si
 ferma fra due tende, si guarda alle spalle e stringe un fagotto. L'Anello di
 Artemis diventa gelido lo stesso. Se lo lasciano passare, vale la riga «Lo
-ignorano» della tabella; se si mostrano, il box comincia da *«Tra due tende, un
-uomo»* e Vatore dice la sua frase dopo averli visti.
+ignorano» della tabella; se si mostrano, il box comincia da *«Tra due tende c'è un
+uomo»* e Vatore dice la sua frase dopo averli visti. L'eco su Sal è quella di «Le risposte del party».
 
 #### Se lo divinano: Vatore, il Sigillo, Zeth `[CANONE — DM 2026-10-18, G2-27]`
 
@@ -3128,7 +3161,7 @@ L'artefatto che stringe al petto è in **Appendice B**.
 | Scena 10 · EL 16 se Zog'tar sale | **La scheda da tavolo**: che cosa succede, chi c'è, cosa vuole e come si conduce; il testo intero segue |
 |---|---|
 | **Succede** | Il primo ariete arriva alle mura, e il gruppo sceglie una via su tre per tenerle |
-| **Chi c'è** | Hrodgar, il capitano delle mura; Hald, il nipote di Balvar; Re Thorek I. Zog'tar e le sue guardie, solo se è vivo all'alba e i successi sono 0 o 1 (EL 16). Vatore, se i PG sono tornati in volo senza scendere |
+| **Chi c'è** | Hrodgar, il capitano delle mura; Hald, il nipote di Balvar; Re Thorek I. Zog'tar e le sue guardie, solo se è vivo all'alba e i successi sono 0 o 1 (EL 16). Vatore, se i PG sono tornati in volo e non l'hanno incontrato `[CANONE — DM 2026-12-26]` |
 | **Chi vuole cosa** | L'orda vuole la breccia prima che il sole superi il crinale. Re Thorek e Hrodgar vogliono tenere il camminamento est |
 | **Si comincia** | Una prova collettiva: il gruppo sceglie **una** via e tutti tirano quella. Il costo si paga anche riuscendo |
 | **Tenere la breccia** | Forza **CD 18**, o un attacco contro **CA 28**. Costo: −2 al primo tiro d'iniziativa del duello |
@@ -3136,7 +3169,8 @@ L'artefatto che stringe al petto è in **Appendice B**.
 | **Sabotare gli arieti** | Disattivare o Artigianato **CD 20**: due arieti fuori uso. Costo: il duello comincia fuori dalle mura, con i PG separati di 18 m |
 | **Dalla notte** | Si applica dopo i tiri. **Un successo in meno**: campo pre-allertato; Zog'tar vivo all'alba; il boato del barile. **Un successo in più**: Zog'tar catturato e portato alle mura; i due Treant sul fianco dell'orda. Zog'tar umiliato annulla il successo in meno dell'allarme. Cure comprate alla cappella: il dado dei caduti, 1d4 difensori con un nome per ogni tipo di cura |
 | **Successi su 4** | **4**: le mura reggono, il re è in piedi dietro i PG. **2-3**: reggono a stento, duello normale. **1**: il camminamento est è perso, il re è a 8 pf. **0**: la breccia cede; il re a 8 pf, e su M7-B sei quadretti di terreno difficile e due nani a terra |
-| **Zog'tar sulla breccia** | Sul camminamento Zog'tar si stringe: −4 al colpire e −4 alla CA. **Separa e finisce**: round 1 Ira, l'Occhio su Tordek e un colpo; dal round 2 il Colpo Terrificante butta Thorik nel cortile, poi l'attacco completo −5/+10 su chi resta davanti. Dopo il barile parte da 283 pf (le due pozioni della notte, A.2) e sa che i nani volano. Muore in circa 3 round; un PG muore una volta su tre. Se il drago cala, scende dalla scala. I PE sono quelli della Scena 8 e non si sommano |
+| **Quote** | Mura **10,5 m**, camminamento largo **3 m** (due nani) `[CANONE — DM 2026-12-22]`. Caduta **3d6**, nel cortile o sul pendio est; dal muro sud alla spianata sono 30,5 m, **10d6** (SRD) |
+| **Zog'tar sulla breccia** | Le macerie della breccia stringono il passo, e Zog'tar si stringe: −4 al colpire e −4 alla CA. **Separa e finisce**: round 1 Ira, l'Occhio su Tordek e un colpo; dal round 2 il Colpo Terrificante butta Thorik nel cortile, poi l'attacco completo −5/+10 su chi resta davanti. Dopo il barile parte da 283 pf (le due pozioni della notte, A.2) e sa che i nani volano. Muore in 3-4 round; un PG muore una volta su tre. Se il drago cala, scende dalla scala. I PE sono quelli della Scena 8 e non si sommano |
 | **Sviluppo** | Il fallimento è un costo, mai uno stop: comunque vada, il drago cala (Scena 11). I nomi dei caduti vanno nel registro |
 | **Come finisce** | Mura tenute saldamente, tenute a stento o breccia ceduta; poi il drago cala sul cortile |
 | **Dove guardare** | «Dove sale l'assalto»; la tabella «Dalla notte»; «Come combatte sulla breccia»; la riga di scala per tre o cinque PG |
@@ -3171,7 +3205,7 @@ leggende venute dal futuro»*. Due difetti dichiarati, non questioni di gusto:
 
 <!-- /storico -->
 **Dove sale l'assalto** `[CANONE — DM 2026-10-22]`. Dal camminamento la
-piana si vede tutta, 100 m sotto. Il primo ariete sale dalla spianata alla
+piana si vede tutta, circa 110 m sotto. Il primo ariete sale dalla spianata alla
 porta per la rampa del fronte sud; le scale arrivano sul tratto est, dove il
 fianco della montagna tocca il piede delle mura, ed è lì che sta Hrodgar
 `[CANONE — DM 2026-11-04, P16, le mura del 372]` (M7-A, «La rampa della porta»).
@@ -3187,7 +3221,7 @@ Poi, quando le prime scale arrivano in cima, arriva il capitano delle mura.
 | **Zog'tar Deatheye, se è vivo all'alba** | il generale mezzo-ogre, l'ascia in mano e la pietra nera al posto dell'occhio destro, che guida l'orda sotto le mura; con 0-1 successi sale sulla breccia (la tattica sul camminamento è sotto la tabella «Dalla notte», la scheda d'entrata nella Scena 7) | conta, sempre: *«due file», «tre ore», «cento»*. In ira: *«A ME, CANI! ABBATTETE LE OMBRE!»* |
 
 > **Read-aloud (Salvatore lead) — il camminamento.** *Il camminamento è largo
-> quanto un tavolo da pranzo e lungo quanto la fortezza. Sotto, l'orda non
+> quanto due nani spalla a spalla e lungo quanto la fortezza. Sotto, l'orda non
 > urla più: ha smesso quando ha cominciato a salire, e il silenzio che ha
 > lasciato è peggio. Un uncino morde la pietra a tre passi da voi, poi un
 > altro, poi sei insieme. Il capitano delle mura guarda voi, non i suoi.*
@@ -3236,9 +3270,9 @@ tiene: Schivare Prodigioso Migliorato (Appendice A.2) non lo lascia colto alla
 sprovvista nemmeno contro un invisibile.
 
 **Come combatte sulla breccia** `[CANONE — DM 2026-10-12]`. Il
-camminamento è largo quanto un tavolo da pranzo: ci si sta in uno, al massimo
-in due. Zog'tar è Grande e arriva a 3 m, quindi colpisce oltre il primo nano. Lassù
-**si stringe** (SRD): −4 al colpire e −4 alla CA finché resta sul camminamento,
+camminamento è largo 3 m, due nani affiancati, ma sulla breccia le macerie
+stringono il passo `[CANONE — DM 2026-12-22]`. Zog'tar è Grande e arriva a 3 m, quindi colpisce oltre il primo nano. Lassù
+**si stringe** (SRD): −4 al colpire e −4 alla CA finché resta fra le macerie,
 ed è per questo che vuole buttare giù chi ha davanti.
 
 **Che cosa sa all'alba.** Il generale che sale sulla breccia non è quello della
@@ -3263,26 +3297,27 @@ Sale lo stesso: ai suoi ha detto che chi ha attraversato il fuoco vince (BARILE
   due nani gli stanno davanti, il **Colpo Terrificante** (Appendice A.2) butta
   **Thorik** giù dal camminamento: è quello che non si piega, e senza di lui
   Tordek resta solo. Con Thorik nel cortile (due round per rialzarsi e
-  risalire la scala), l'**attacco completo** con Attacco Poderoso −5/+10 su chi
+  risalire la scala se atterra entro 4,5 m dal primo gradino, tre se cade più
+  lontano), l'**attacco completo** con Attacco Poderoso −5/+10 su chi
   resta davanti, Tordek se è in piedi. Quando Thorik torna in linea, lo butta
   giù di nuovo. **Spingere Migliorato** solo se il bersaglio è già al bordo. Thorik e Tordek hanno la stabilità dei nani,
   +4 contro la spinta (SRD). Sul camminamento non c'è dove arretrare, e un PG
   scagliato oltre il bordo cade nel cortile o fuori, fra l'orda: le mura sono
-  alte **4,5 m** (mappa M7-B), cioè 1d6 di caduta (SRD). Fa poco male; il
+  alte **10,5 m** (mappa M7-B) `[CANONE — DM 2026-12-22]`, cioè 3d6 di caduta (SRD). Fa poco male; il
   guaio è dove si atterra. Chi cade fuori ha un round per rialzarsi, e intorno
   ci sono scale e uncini. Vale per il tratto est, dove fuori c'è il pendio. Dal
-  muro sud, che sta sul ciglio del gradone, si cade sulla spianata, 24,5 m più
-  in basso: 8d6 `[CANONE — DM 2026-11-04, P16, già risolta, SRD caduta]`.
+  muro sud, che sta sul ciglio del gradone, si cade sulla spianata, 30,5 m più
+  in basso (i 20 del gradone e i 10,5 delle mura): 10d6 (SRD)<!-- storico -->; con le mura a 4,5 m erano 24,5 m e 8d6 `[CANONE — DM 2026-11-04, P16, già risolta, SRD caduta]`<!-- /storico -->.
 - **Contro chi vola**: i giavellotti, come nella tenda. Non lascia la breccia
   per inseguire nessuno: la breccia è sua.
 - **Quanto dura, misurato** (20.000 prove, PG della carta del 05/11, bonus
   d'attacco dei nani stimati<!-- apparato -->; `plans/esperimenti/tattiche-2026-11-15/`<!-- /apparato -->). Stretto
   a CA 20, con Artemis e Hella che lo colpiscono dall'alto, Zog'tar muore
-  **quasi sempre, in circa 3 round**. Con «separa e finisce» e i 283 pf delle
-  due pozioni un PG muore in una prova su tre (35%) `[CANONE — DM 2026-11-19, card]`<!-- storico -->; a 264 pf, senza pozioni, era il 28%<!-- /storico -->; con 264 pf ai PG
-  restava circa il 76% dei pf per il drago; con il
-  solo Colpo su chi ha davanti era l'11% e l'81%. **Se combatte fuori dal
-  camminamento**, dove non si stringe, le morti salgono al 69%: sulla breccia
+  **quasi sempre, in 3-4 round**. Con «separa e finisce» e i 283 pf delle
+  due pozioni un PG muore in una prova su tre (36%) `[CANONE — DM 2026-11-19, card]`<!-- storico -->; a 264 pf, senza pozioni, era il 28%<!-- /storico -->; con 264 pf ai PG
+  restava circa il 75% dei pf per il drago; con il
+  solo Colpo su chi ha davanti era il 9% e l'80%. **Se combatte fuori dalle
+  macerie**, dove non si stringe, le morti salgono al 70%: sulla breccia
   il generale è forte quanto lo spazio che ha.
 - **Sotto il 30% dei pf** fa come nella tenda: cerca di portarsi via qualcuno.
 - **Se il drago cala mentre lui è vivo**, Zog'tar scende dalla scala e resta
@@ -3332,7 +3367,7 @@ successo in più o in meno, si applica allo stesso modo.
 **In tre righe**
 - **Succede**: Skullcrusher il Nero cala sul cortile con due wyvern e combatte in passate, gridando i nomi che ha sentito di notte attraverso la Catena.
 - **Chi vuole cosa**: il drago vuole vincere davanti all'orda, perché per lui il potere è quello che gli altri hanno visto; Re Thorek I è nel cortile con i PG.
-- **Come finisce**: drago ucciso, ferito grave, fuggito, o vinto sporco (§6); con l'esito la serata si ferma, prima della Scena 12.
+- **Come finisce**: drago ucciso, ferito grave, fuggito, o vinto sporco (§6); dopo l'esito la serata continua col Rituale (Scena 12) e si ferma dopo il Salto (Scena 13-bis).
 <!-- /senza-scheda -->
 
 <!-- scheda-da-tavolo -->
@@ -3341,24 +3376,29 @@ successo in più o in meno, si applica allo stesso modo.
 | Scena 11 · EL 17 | **La scheda da tavolo**: che cosa succede, chi c'è, cosa vuole e come si conduce; il testo intero segue |
 |---|---|
 | **Succede** | Skullcrusher cala sul cortile con due wyvern e combatte in passate, gridando i nomi che ha sentito di notte attraverso la Catena |
-| **Chi c'è** | Skullcrusher il **Vecchio** (GS 17): 337 pf, CA 39 (43 con *armatura magica*), contatto 13 `[CANONE — DM 2026-11-21]`. Dal round 2 due wyvern, su chi tiene la corda e su chi vola; fuggono quando fugge lui. **EL 17**. Re Thorek è nel cortile, alle spalle dei PG, sulla porta principale |
+| **Chi c'è** | Skullcrusher il **Vecchio** (GS 17): 337 pf, CA 39 (43 con *armatura magica*), contatto 13 `[CANONE — DM 2026-11-21]`. Dal round 2 due wyvern, su chi tiene la corda e su chi vola; fuggono quando fugge lui. Re Thorek è nel cortile; come esca: argani, A.5 |
 | **Chi vuole cosa** | Il drago vuole vincere davanti all'orda: per lui il potere è quello che gli altri hanno visto |
 | **Si comincia** | Dopo il barile il drago guarda in alto: chi lo aspetta in volo non ha la sorpresa. Dalle mura arrivano: −2 alla prima iniziativa se hanno tenuto la breccia; duello fuori dalle mura, senza fucina né campane, se hanno sabotato gli arieti |
 | **Round 1** | Cala dall'alto: Presenza, Volontà **CD 26** (Thorik non tira), poi il soffio aderente sul gruppo più fitto, 16d4, Riflessi **CD 31**. Non atterra. In picchiata, con un round di sorpresa, se Zog'tar è morto in modo spettacolare: Ascoltare CD 20 per agire, e le campane glielo tolgono |
-| **Dal round 2** | Una passata a round; fra un turno e l'altro resta a più di 18 m da tutti i PG `[CANONE — DM 2026-11-21]`. A metà del movimento una cosa sola: **grida un nome**, **morde** chi ha nominato il turno prima (+54: il +34 del morso, più il nome), oppure **soffia**, se il soffio è tornato |
-| **Chi sceglie** | Nell'ordine: chi ha detto la Catena ad alta voce; chi colpisce l'orda o gli arieti dall'alto; chi tiene la corda dell'ala; chi lo ha ferito di più. Se in un round nessuno lo chiama, va sul re: due colpi lo mettono a terra, uno solo se è a 8 pf. Il re non muore |
-| **Le corde** | Azione preparata su «quando picchia». Chi lancia il gancio: contatto a distanza contro **CA 13**, incremento 3 m, entro 15 m da una gru. Chi tira: Forza **CD 25**, +2 per chi aiuta, al massimo tre per corda. Il drago resta a terra un round, e chi aveva preparato un attacco lo porta |
+| **Dal round 2** | Una passata a round; fra un turno e l'altro resta a 19,5 m `[CANONE — DM 2026-11-30]`. A metà del movimento una cosa sola: **grida un nome**, **morde** chi ha nominato il turno prima (+54: il +34 del morso, più il nome), oppure **soffia**, se il soffio è tornato |
+| **Chi sceglie** | La lista «Chi sceglie, se più cose lo chiamano», qui sotto; il re in campo, se lo ha sfidato, viene prima (A.5). Se nessuno lo chiama: balestre o campane, poi il re: due colpi lo mettono a terra, uno solo se è a 8 pf. Il re non muore |
+| **Le corde** | Ripiego, se il re non scende. Azione preparata su «quando picchia». Chi lancia il gancio: contatto a distanza contro **CA 13**, incremento 3 m, entro 15 m da una gru. Chi tira: Forza **CD 25**, +2 per chi aiuta, al massimo tre per corda. Il drago resta a terra un round, e chi aveva preparato un attacco lo porta |
 | **La Catena** | Leggerla: azione di movimento entro 9 m. Colpirla: **CA 47** (in pratica il 20 naturale); un attacco di contatto non la raggiunge. Il primo colpo a segno la spezza, e il drago se ne va |
-| **Il cortile** | La fucina: 4d6, e niente olfatto per 1d4 round. Le campane tolgono la sorpresa, e chi le suona si fa bersagliare. Chiamare i nani: arrivano, e muoiono |
+| **Quote, cortile** | Mura **10,5 m**, camminamento **3 m**; caduta **3d6**, muro sud **10d6**. La fucina: 4d6, e niente olfatto per 1d4 round. Le campane tolgono la sorpresa, e chi le suona si fa bersagliare. Chiamare i nani: arrivano, e muoiono |
 | **Artefatti** | *Dragondoom* di Aegis Fang funziona, tre volte al giorno. Il Bane contro Fauci qui non vale. La Cintura di Tordek rifiuta di attivarsi |
 | **La soglia** | A un terzo dei pf (circa 112) si ferma in aria, una volta sola, entro 15 m dai PG `[CANONE — DM 2026-11-27, serata-30-11 n. 16]`, e quel round non attacca. Al suo turno fugge, salvo due colpi presi nel round prima: allora resta un round, e lì si può uccidere. Con Balvar morto combatte a −2 e la soglia intera passa a metà dei pf, circa 168 `[CANONE — DM 2026-11-27, serata-30-11 n. 7]` |
 | **Se va male** | Due PG a terra nello stesso round, o il gruppo si ritira dal cortile: intervengono gli avi, ed è «vinto sporco» |
-| **Sviluppo** | **Conta i colpi a segno** (ferite ancestrali, al massimo 3) e segna se Aegis Fang ha colpito in volo. Esito: ucciso, ferito grave o fuggito. Il colpo finale lo racconta il giocatore |
+| **Sviluppo** | **Conta i colpi a segno di Aegis Fang** (ferite ancestrali, al massimo 3) e segna se ha colpito in volo. Esito: ucciso, ferito grave o fuggito. Il colpo finale lo racconta il giocatore |
 | **Tesoro** | La scaglia del Primo Nero (circa 1.500 mo), solo se il drago è ucciso |
 | **Come finisce** | Drago ucciso, ferito grave, fuggito, o vinto sporco |
 | **Dove guardare** | Le schede di Skullcrusher Vecchio e delle wyvern; la mappa M7-B; «Chi non vola — cosa fa nei round in quota»; «Esito del duello» |
 
 <!-- /scheda-da-tavolo -->
+
+**Se Vatore non è ancora comparso**, compare alla ripresa, anche a duello
+cominciato: Scena 9, «Se tornano in volo» `[CANONE — DM 2026-12-26]`. Che i PG
+siano nel cortile, sul camminamento o in aria, Vatore è sul camminamento, e il
+box è quello che comincia da *«Contro i merli…»*.
 
 **Dopo il barile** `[CANONE — DM 2026-10-26, B21; 2026-10-29, B10]`. Attraverso la
 gemella sul corno il drago ha sentito i gridi della notte, «Dall'alto. Hanno
@@ -3422,7 +3462,7 @@ tattiche qui sotto valgono per tutti e due; dove i numeri cambiano, il primo
 dal campo) `[CANONE — DM 2026-10-07, Q32]`.
 M7-B non serve: si gioca sulla spianata davanti alla porta, aperta e senza
 copertura, con le carcasse degli arieti come unico riparo. I nani sono sulle
-mura, a 18 m e 24,5 m più in alto (i 20 m del gradone e i 4,5 delle mura), e
+mura, a 18 m in piano e 30,5 m più in alto (i 20 m del gradone e i 10,5 delle mura), e
 le balestre tirano da lì. La fucina, la cisterna e le campane
 della tabella del cortile qui sotto non ci sono; le corde sì, quelle degli arieti
 rovesciati, con la stessa prova.
@@ -3459,6 +3499,42 @@ risucchio, le braci che si piegano, lo scudo che cade), la visione è un
 **«Che fate?»** invece di una promessa.
 <!-- /storico -->
 
+#### Ordine di scena col re — round, innesco, chi agisce `[CANONE — DM 2026-12-05]`
+
+È la scena normale: il re scende in campo `[CANONE — DM 2026-12-24]`. Se il DM
+lo tiene dentro, si gioca la Scena 11 senza di lui, con le corde delle gru dal
+ciglio del cortile.
+
+- **Dove sta il re.** All'inizio è nel cortile in L17, davanti alla porta
+  principale che gli arieti battono, alle spalle dei PG `[CANONE — DM 2026-11-15]`.
+  Se è in campo avanza da L17 a L13, davanti al punto dove il drago atterra
+  (K-M 9-11), e chiama il drago per nome. Brynja gli sta a un passo, in K14.
+- **Quando avanza: al corno** `[CANONE — DM 2026-12-09, 17:40]`. Il re avanza
+  da L17 a L13 quando il corno suona, come nella tabella di A.5, e il
+  «round 1» della tabella qui sotto è il round dell'avanzata. La sera della
+  prova è avanzato dopo i tre colpi di Artemis: è una scelta di quella
+  serata, non la regola.
+- **Le guardie.** 15 guardie reali e 2 sergenti stanno in fila ai lati del re
+  da prima dell'alba, e avanzano con lui: il segnale è il re che avanza. Nel
+  round 1 tirano con le balestre; dal round 2 attaccano in fila. Il re non le
+  mette mai sulla linea del soffio. I balestrieri restano sul camminamento nord.
+- **Quale aggancio vale.** La scena normale è il congegno degli argani di A.5,
+  col re in campo `[CANONE — DM 2026-12-24]`. Agganciato, il drago resta sotto
+  il tetto dei cavi: 13 m con un argano vinto, 6,5 m con due, a terra con tre.
+  Se il re non scende, valgono le corde delle gru dal ciglio del cortile, che lo
+  tengono a terra un round `[CANONE — DM, D18]`. I due congegni non si sommano.
+
+| Round | Innesco | Chi agisce |
+|---|---|---|
+| Prima dell'alba | — | Brynja lancia sul re *libertà di movimento* e la protezione dall'acido; la guardia è in fila ai lati del re; i cavi sono stesi, gli argani nelle fosse coperte |
+| Al corno | il re avanza (scelta del DM, sopra) | il re va da L17 a L13 e chiama il drago; Brynja lancia *benedizione*, *rimuovi paura*, *resistenza dell'orso*, *aiuto*; il drago arriva |
+| 1 | il drago picchia sul re | il drago soffia sul re (al posto del round 1 della scheda da tavolo); le baliste tirano i rampini; la guardia tira con le balestre; il re prepara un attacco su «quando i cavi lo portano a terra» |
+| 2 | i rampini hanno agganciato | gli argani tirano; se il drago tocca terra il re porta l'attacco preparato; la guardia attacca in fila; il drago morde il re o chi lo chiama («Chi sceglie») |
+| 3 | il drago è basso | il re fa l'attacco completo se il drago è a terra; il drago prova a rompere un cavo |
+| 4 e dopo | il re è sotto i 60 pf | il re arretra dietro la guardia; a 112 pf la prima paura («Soglia») |
+
+I numeri di ogni riga sono nella tabella «La tattica, round per round» di A.5.
+
 #### 🎬 La regia dei primi due round — una battuta per attore *(ADR-0014 §1)*
 
 > <!-- storico -->
@@ -3492,8 +3568,8 @@ l'iniziativa parla per primo, ma la descrizione segue sempre questo ordine)*:
 accorcia, il primo passo indietro che il drago fa senza volerlo.
 
 > **Round 1 — apertura da leggere.** *L'ombra passa sul cortile prima del
-> rumore. Quando il rumore arriva, è il vostro stesso nome gridato da ottocento
-> nani che hanno smesso di combattere per guardare in alto.*
+> rumore. Quando il rumore arriva, è un grido solo, da ottocento nani che hanno
+> smesso di combattere per guardare in alto.*
 >
 > **Che fate?**
 
@@ -3508,7 +3584,8 @@ quello che cambia davvero.
 > arroganza**: non ha mai perso, non sa ancora aver paura. È questo che i PG gli
 > insegnano — ed è questo che il suo sangue ricorderà.
 
-- **Round 1 — la Presenza.** Cala dall'alto (Presenza Terrificante CD 26 o 25:
+- **Round 1 — la Presenza.** Se il re è in campo vale il round 1 di A.5, al
+  posto di questo («Ordine di scena col re»). Cala dall'alto (Presenza Terrificante CD 26 o 25:
   chi fallisce è scosso; Thorik non tira, perché la *mente vuota* della
   Corona lo rende immune agli effetti di paura, Scena 8). Se Zog'tar è morto in modo «spettacolare» (Scena 8), arriva **già
   in picchiata**: ha un round di sorpresa (SRD), e i PG sono colti alla
@@ -3525,12 +3602,11 @@ quello che cambia davvero.
   soffio, se è tornato, lungo la linea più lunga che trova; il morso su chi
   ha nominato il turno prima; oppure il nome di un altro. Poi va oltre e
   risale. Punisce chi non ha gittata o volo. Bersaglio: «Chi sceglie», qui
-  sotto. Fra un turno e l'altro resta a più di 18 m da tutti i PG col Vecchio
+  sotto. Fra un turno e l'altro resta a 19,5 m di quota col Vecchio
+  `[CANONE — DM 2026-11-30, lavagna della serata]`, a più di 18 m da tutti i PG
   `[CANONE — DM 2026-11-21]`, a circa 15 m con l'Adulto: il blast di Artemis
-  ci arriva sempre `[CANONE — DM 2026-10-19, giro 4 n. 6]`, Aegis Fang
-  scagliata no. Cinque incrementi da 3 m fanno 15 m (SRD, armi da lancio), e
-  a fine passata il Vecchio è più lontano. Con l'Adulto, a circa 15 m, ci
-  arriva al limite.<!-- storico --> Fino al 2026-11-21: «resta a circa 15 m sopra il cortile: Aegis Fang scagliata, cinque incrementi da 3 m, ci arriva al limite».<!-- /storico --> *Corrompere l'acqua* sulle
+  ci arriva sempre `[CANONE — DM 2026-10-19, giro 4 n. 6]`. Fin dove arriva
+  Aegis Fang scagliata lo dice «Momento Aegis Fang», qui sotto.<!-- storico --> Fino al 2026-11-21: «resta a circa 15 m sopra il cortile: Aegis Fang scagliata, cinque incrementi da 3 m, ci arriva al limite».<!-- /storico --> *Corrompere l'acqua* sulle
   pozioni `[CANONE — DM 2026-10-19, giro 4 n. 7]`: un uso prende le pozioni
   di un solo PG, perché l'SRD guasta 10 piedi cubi, poco più di un quarto di
   metro cubo, entro il raggio della Presenza. Ognuna tira a parte Volontà
@@ -3588,9 +3664,11 @@ quello che cambia davvero.
   **Cicatrice a forma di martello** su un'ala (§7: −2 alla Volare di Fauci nel 1372).
   È un'ascia da guerra nanica +2 *da ritorno*: scagliata, è
   un'arma da mischia lanciata, −4 al tiro e incremento 3 m, e torna in mano a
-  Thorik prima del suo turno successivo (SRD, *da ritorno*). «Colpisce in
+  Thorik prima del suo turno successivo (SRD, *da ritorno*). Arriva a 15 m,
+  cinque incrementi; col Vecchio a 19,5 m non arriva, con l'Adulto a circa
+  15 m arriva al limite.<!-- apparato -->`[INFERRED — Quanto arriva Aegis Fang scagliata?; base: SRD, arma da mischia lanciata (−4, incremento 3 m, cinque incrementi); la scheda dell'ascia non dà la gittata]`<!-- /apparato --> «Colpisce in
   volo» vuol dire un tiro a distanza a segno mentre il drago è in quota.
-  Col Vecchio, che chiude le passate a più di 18 m, l'ascia scagliata lo
+  Col Vecchio, che chiude le passate a 19,5 m, l'ascia scagliata lo
   raggiunge solo quando lui si avvicina: con un'azione preparata su «quando
   picchia» entro 15 m, che è lo stesso innesco delle corde, o nel round
   della prima paura: lì si ferma in aria entro 15 m, sopra i PG (sopra il
@@ -3618,10 +3696,17 @@ quello che cambia davvero.
   solo chi prima ha nominato, forte, ogni volta. Il nome non lo
   chiede: o l'ha sentito al corno, o mette al suo posto un epiteto preso da
   quello che vede, che vale lo stesso `[CANONE — DM 2026-10-19]`. Fra
-  quelli che lo chiamano, nell'ordine: chi ha detto la Catena ad alta voce;
-  chi colpisce l'orda o gli arieti dall'alto, perché gli toglie il tesoro
-  davanti a tutti `[CANONE — DM 2026-11-15]`; chi tiene la corda dell'ala;
-  chi lo ha ferito di più. A parità decide
+  quelli che lo chiamano, nell'ordine:
+  1. il re, se è avanzato in campo e lo ha sfidato per nome (A.5)
+     `[CANONE — DM 2026-12-05]`;
+  2. chi ha detto la Catena ad alta voce;
+  3. chi colpisce l'orda o gli arieti dall'alto, perché gli toglie il tesoro
+     davanti a tutti `[CANONE — DM 2026-11-15]`;
+  4. chi tiene la corda dell'ala (gli argani non entrano nella lista: sono in fosse coperte e il drago non li vede, A.5);
+  5. chi lo ha ferito di più.
+
+  Se in un round non lo chiama nessuno di questi: chi tira con le balestre o
+  suona le campane; se nemmeno loro, il re (qui sotto, «Il re»). A parità decide
   l'arroganza: sceglie quello la cui caduta fa più orrore agli altri, la
   druida appena tornata dalla morte o chi porta la Corona, e lo nomina in modo
   che lo sentano tutti.
@@ -3633,9 +3718,9 @@ quello che cambia davvero.
   suona le campane lo chiama solo nei round in cui nessun PG lo chiama: in
   quei round le fa tacere con la coda, in passata (2d6+16 o 2d6+15), e viene
   prima del re. Il soffio lo tiene per i PG.
-- **Il re** `[CANONE — DM 2026-10-18]`. Re Thorek sta nel cortile alle spalle
-  dei PG, davanti alla porta principale che gli arieti battono: è per la porta
-  e per lui che il drago cala lì, e non sulle mura `[CANONE — DM 2026-11-15]`. Se in un round nessun PG ha chiamato il drago (la Catena detta, l'orda
+- **Il re** `[CANONE — DM 2026-10-18]`. Dove sta e quando avanza: «Ordine di
+  scena col re». È per la porta e per lui che il drago cala nel cortile, e non
+  sulle mura `[CANONE — DM 2026-11-15]`. Se in un round nessun PG ha chiamato il drago (la Catena detta, l'orda
   colpita dall'alto, la corda, le ferite) e nessuno ha tirato con le balestre o
   suonato le campane, Skullcrusher va su di lui: è il secondo re
   che vuole mangiare davanti all'orda. Chi sta sulla linea del soffio o
@@ -3649,6 +3734,67 @@ quello che cambia davvero.
   colpi del drago lo mettono a terra, stabile, e uno solo se è già a 8 pf
   (Scena 10) `[CANONE — DM 2026-10-18, G2-08]`. Il Rubino lo ricorda come il
   giorno in cui il re è caduto.
+  ⚠ Ora il re ha una scheda, in A.5: 143 pf, 173 con gli incantesimi di
+  Brynja, e due morsi non lo fermano. Vale la soglia a colpi di A.5
+  («G2-08 vale come regola di scena»).
+- **La sfida del re** `[CANONE — DM 2026-12-05]`. Il re esce come esca: è la
+  scena normale `[CANONE — DM 2026-12-24]`; se il DM lo tiene dentro, valgono
+  le corde delle gru. Con il re in campo posizioni, momento, guardie e round stanno in
+  «Ordine di scena col re». Le tre baliste con gli argani aspettano nelle
+  fosse coperte del cortile (M7-B, A.5). Quando il drago picchia sul re, i
+  rampini lo agganciano e i cavi gli mettono un tetto: 19,5 m, meno 6,5 m per
+  ogni argano vinto. Lì sotto si muove e soffia ancora, ma non sale oltre.
+  La scheda del re, quella di Brynja, il congegno e i numeri round per round
+  sono in A.5. Che cosa possono i PG che volano o saltano: «PG che volano o
+  saltano», più sotto. I due box qui sotto sono la versione 3, scelta dal DM
+  `[CANONE — DM 2026-12-05, 13:42]`<!-- apparato --> (bozza in
+  `plans/esperimenti/tattica-re-r173-2026-12-05/BOX-SFIDA-DEL-RE-V3.md`)<!-- /apparato -->.
+
+> **Read-aloud (Mercer lead, Casa di Davide support) — la sfida del re.** *Il re
+> attraversa il cortile col passo di chi va al mercato e si ferma nel mezzo,
+> appoggiato all'ascia come a un bastone. Si fa schermo con la mano, guarda su e ride.
+> «Tutto qui? Ali da tenda e fiato di palude. Un re l'hai già mangiato, qui, topo
+> volante, e ti è bastato per cinquant'anni di vanto.» Su «mangiato» la risata gli
+> manca un attimo, poi riparte. «Gli orchi di sotto ti guardano, lo sai? Guardano uno
+> sputa-acido che gira in tondo perché ha paura di un vecchio a piedi. Scendi, che ti
+> presento il vero potere della montagna. Ce l'hai sotto il naso: è basso, ha la
+> barba, e ti aspetta qui.» Sul filo dell'ascia la brina fuma nell'aria del mattino.
+> Lassù l'ombra si piega su un'ala, e il re smette di ridere.*
+
+> **Read-aloud (Salvatore lead) — la picchiata.** *L'ombra chiude le ali e viene giù.
+> Il re pianta i piedi e grida in nanico, con tutto il fiato che ha: «Drakh gorûn!»*
+
+**Regia della sfida e della picchiata (non da leggere).**
+
+- **Quando si legge la sfida.** Quando il re avanza da L17 a L13 e chiama il
+  drago, alla riga «Al corno» di «Ordine di scena col re». Il box si ferma sul
+  drago che vira e non chiude su «Che fate?»: il drago non è ancora sceso.
+- **Quando si legge la picchiata.** Nel turno del drago, appena dichiara la
+  passata verso il cortile e prima che tiri. Se il drago resta in quota e soffia
+  da lontano, la riga non si legge: il grido aspetta la picchiata vera.
+- **Azione immediata: parlare e posizionarsi.** Con un'azione immediata il re grida
+  e si mette in posizione (L13), nel turno del drago `[CANONE — DM 2026-12-05, 13:42]`.
+  ⚠ **Non SRD**: nell'SRD l'azione immediata vale una per round, consuma l'azione
+  veloce del round dopo e serve a incantesimi e capacità che la prevedono;
+  parlare è un'azione gratuita `[SRD: Action Types]`.
+- **Azione preparata: segnale e attacco.** Il grido è il segnale: chi aveva
+  preparato un'azione sul grido (guardie, baliste, argani) agisce adesso. Il re
+  colpisce con l'attacco preparato quando i cavi lo portano a terra (**+27** contro
+  il drago, A.5): prima fa il passo di 1,5 m in L12. In volo il drago morde da
+  4,5 m e l'ascia non ci arriva (Scena 11, «Preparare un'azione»). Se il drago
+  resta alto, l'azione è persa.<!-- apparato -->`[INFERRED — L'attacco preparato del re scatta quando il drago è a terra, non sulla picchiata?; base: portata 1,5 m contro il morso da 4,5 m, SRD Ready; l'alternativa è un'eccezione del DM]`<!-- /apparato -->
+  Il re aspetta in L13 della griglia M7-B, non sopra il pozzo.
+- **Il grido è in una lingua inventata.** «Drakh gorûn» è un comando in nanico
+  inventato per questa scena `[CANONE — DM 2026-12-05]`. La prima volta che il re lo
+  grida, il DM non dice che cos'è: i giocatori lo capiscono da quello che
+  vedono, gli argani che tirano. Se il tavolo o il DM non lo vogliono, il re grida in
+  italiano: *«Agli argani!»*.<!-- apparato -->`[INFERRED — il grido di ripiego è «Agli argani!»?; base: il grido è il segnale degli argani, A.5]`<!-- /apparato -->
+- **Il re sa dell'acido** `[CANONE — DM 2026-12-05, 13:42]`. Gli scout gli hanno detto
+  del soffio, e per questo lo chiama «sputa-acido» e «fiato di palude»; è il
+  motivo della protezione dall'acido che Brynja gli lancia prima dell'alba (A.5).
+- I due box non hanno numeri né regole: protezioni, assorbimento e prove stanno
+  nelle schede di A.5.
+
 - **Soglia: quando gli resta un terzo dei pf, ~112 col Vecchio e ~100 con l'Adulto — la prima paura.** Per la prima volta nella sua vita,
   Skullcrusher **esita**, e **si ferma in aria** (*Fluttuare*): è l'unica
   volta nel duello, e in quel round **non attacca** `[CANONE — DM 2026-11-15]`. È il momento dei tre esiti (sotto). Al suo turno
@@ -3656,9 +3802,9 @@ quello che cambia davvero.
   colpi**: allora resta fermo lì un round ancora, e lì si può uccidere (le soglie,
   più sotto). *«Qualcosa in lui — nel
   sangue — capisce che questi quattro non sarebbero dovuti esistere.»*
-- **«La Forgia ricorda» (meccanica cardine).** **CONTA i colpi a segno** su
-  Skullcrusher (ferite ancestrali, N≤3) — è il dato per il carry-over B4 (§7).
-  Moradin, nella mente di Thorik: *«Ogni ferita che infliggi ora all'antenato,
+- **«La Forgia ricorda» (meccanica cardine).** **CONTA i soli colpi a segno di Aegis Fang** su
+  Skullcrusher (ferite ancestrali, N≤3; i colpi del re e del gruppo non contano) `[CANONE — DM 2026-12-09, 17:49]` — è il dato per il carry-over B4 (§7).
+  Moradin, nella mente di Thorik: *«Ogni ferita che infliggi ora all'antenato con Aegis Fang,
   la mia Forgia la ricorderà quando affronterai il discendente.»*
 - ***Dragondoom* di Aegis Fang funziona** `[CANONE — DM 2026-10-12, D61]`:
   3 volte al giorno, come contro ogni drago Grande o più (+1d6 per
@@ -3676,10 +3822,10 @@ quello che cambia davvero.
   leccarsi le ferite e a generare la stirpe che, mille anni dopo, culminerà in
   **Fauci di Palude**. Se **ucciso**, la stirpe nasce comunque (aveva già figli):
   la profezia non spezza il sangue, lo **segna** (carry-over B4). In ogni caso,
-  con il drago via, l'orda perde lo sprone e si sfalda entro poche ore (→ Scena
-  13). Se Skullcrusher ha **visto** Aegis Fang scagliata, il terrore di
-  quell'arma entra nel sangue: Fauci, mille anni dopo, la riconoscerà (gancio
-  inverso B4).
+  con il drago via, l'orda resta senza sprone; fugge alla voce e al vento della
+  Scena 13, e si sfalda entro poche ore. Se Skullcrusher ha **visto** Aegis
+  Fang scagliata, il terrore di quell'arma entra nel sangue: Fauci, mille anni
+  dopo, la riconoscerà (gancio inverso B4).
 
 #### 🧭 Dove sono i PG all'alba — dove cala il drago, e come `[CANONE — DM 2026-11-15]`
 
@@ -3714,12 +3860,12 @@ duello. Le wyvern no: non vedono gli invisibili, li fiutano entro 9 m.
 | Dove sono i PG | Dove cala | Come combatte |
 |---|---|---|
 | **Nel cortile, col re** | il cortile, M7-B | come scritto qui sopra |
-| **Sulle mura**, dopo la Scena 10 | dietro la porta principale, sul cortile: è lì che apre la strada agli arieti, ed è lì che il re la difende | la prima passata la fa lungo il camminamento sud, se i PG ci stanno in fila: è largo un quadretto, e la linea di 30 m del soffio li prende tutti. Poi va alla porta. I PG scelgono: restare in alto, con la gittata e le gru (le corde partono dal camminamento), o scendere nel cortile (4,5 m di scala). Da lì vale M7-B |
+| **Sulle mura**, dopo la Scena 10 | dietro la porta principale, sul cortile: è lì che apre la strada agli arieti, ed è lì che il re la difende | la prima passata la fa lungo il camminamento sud, se i PG ci stanno in fila: è largo due quadretti, e la linea di 30 m del soffio prende tutta la fila. Poi va alla porta. I PG scelgono: restare in alto, con la gittata e le gru (le corde partono dal ciglio del cortile), o scendere nel cortile (10,5 m di dislivello, 13,5 m di scala). Da lì vale M7-B |
 | **Fuori dalle mura** | la spianata davanti alla porta | come «Se il duello comincia fuori dalle mura», più sopra |
 | **In volo, visibili** | dove sono loro, se lo intercettano prima della fortezza; altrimenti la porta | **La quota è sua.** Vola a 45 m, loro a 18 (12 in armatura media o pesante): decide lui quando ingaggiare, e sta sempre più in alto. **Il soffio** in linea sui volanti allineati. ***Dissolvi magie* ad area**, solo su chi in aria lo minaccia: chi lancia incantesimi o deflagra, chi porta un barile. I nani in volo che non lo raggiungono li lascia stare, perché a terra tornerebbero utili `[CANONE — DM 2026-11-15, dalla simulazione del duello]`. Raggio 6 m, gittata 51 m, prova d20+7: contro il *volare* della pozione (CD 16) riesce 6 volte su 10, contro l'invisibilità comprata (CD 14) 7 su 10, contro quella del re (incantatore di 12°, CD 23) 1 su 4. La forma selvatica di Hella è soprannaturale e non si dissolve; per le Ali d'Ombra dell'Anello di Artemis decide il DM, perché la scheda dell'Anello non lo dice. **Chi perde il volo** scende di 18 m a round per 1d6 round e atterra illeso se tocca terra in tempo; altrimenti cade per il resto, 1d6 ogni 3 m (SRD, *volare*). Sopra la piana scende in mezzo all'orda. ***Lentezza*** (Volontà CD 17, gittata 12 m) su chi lo insegue. ***Virare*** per tornare sulla stessa linea. Le **wyvern** su chi vola, come scritto. Non si ferma in aria: *Fluttuare* resta per la prima paura |
 | **In volo, invisibili** | come sopra | con *vedere invisibilità* già addosso li vede come visibili, e vale la riga sopra. Il nome gridato li trova comunque: *colpo accurato* ignora l'occultamento |
 | **Con il corno rubato** | dov'è il corno | come «Se suonano loro il corno rubato» (Scena 6): va prima su chi lo tiene |
-| **Non ci sono**: ancora nel campo, dispersi, colti fuori dall'alba | dietro la porta | fa il suo lavoro. Due colpi mettono a terra il re, stabile (il re non muore). La porta cede: su M7-B vale la riga «0 successi» della Scena 10, sei quadretti di terreno difficile e due nani a terra. Quando i PG arrivano il duello comincia dove sono, e il drago non è sorpreso |
+| **Non ci sono**: ancora nel campo, dispersi, colti fuori dall'alba | dietro la porta | fa il suo lavoro. Due colpi mettono a terra il re, stabile (il re non muore; G2-08 vale come regola di scena, A.5 `[CANONE — DM 2026-12-09, 18:33]`). La porta cede: su M7-B vale la riga «0 successi» della Scena 10, sei quadretti di terreno difficile e due nani a terra. Quando i PG arrivano il duello comincia dove sono, e il drago non è sorpreso |
 
 #### 🧠 Quando il tavolo fa una cosa che qui non è scritta — come ragiona il drago `[CANONE — DM 2026-11-15]`
 
@@ -3777,11 +3923,29 @@ finché l'assalto è aperto: il tesoro è lì.
 
 | Nel cortile c'è | Se qualcuno lo usa |
 |---|---|
-| **Le corde delle gru sulle mura**, tese e bagnate `[CANONE — DM 2026-10-07, Q33]` | tirarle mentre è basso: prova di **Forza CD 25**, e chi aiuta dà **+2** a testa (aiutare, SRD: Forza CD 10), al massimo tre per corda; i nani possono essere fra loro, e il soffio li prende come nella riga dei nani `[CANONE — DM 2026-10-12, D74]`. Non lo atterra: gli **inchioda un'ala a terra per un round**, ed è tutto quello che serve `[CANONE — DM, D18]` |
+| **Le corde delle gru sul ciglio del cortile** (se il re non scende), tese e bagnate `[CANONE — DM 2026-10-07, Q33]` | tirarle mentre è basso: prova di **Forza CD 25**, e chi aiuta dà **+2** a testa (aiutare, SRD: Forza CD 10), al massimo tre per corda; i nani possono essere fra loro, e il soffio li prende come nella riga dei nani `[CANONE — DM 2026-10-12, D74]`. Non lo atterra: gli **inchioda un'ala a terra per un round**, ed è tutto quello che serve `[CANONE — DM, D18]` |
 | **La fucina originale**, accesa da stanotte | ci si può spingere dentro qualcosa. Il drago è **immune all'acido, non al calore della forgia**: 4d6 e — più utile — il fumo gli toglie l'olfatto per 1d4 round |
 | **La cisterna sotto il pozzo** | l'acido colpisce l'acqua e **ribolle**: nuvola che oscura, −4 agli attacchi di tutti. Danneggia i PG quanto lui. È una **scelta**, non un trucco |
 | **Le campane della torre nord** | il suono nell'aria fredda copre il battito d'ali: con le campane suonate il drago **perde il round di sorpresa** della picchiata: Ascoltare CD 20 per sentirlo arrivare `[CANONE — DM 2026-09-30, D25]` (e chi le suona si fa **bersagliare**) |
 | **Ottocento nani che guardano** | chiamarli è gratis. Arrivano, **e muoiono**: il DM ne annota i nomi fra i caduti del 372. Il drago fa un attacco pieno su di loro invece che sui PG. Nessuno lo dice al tavolo prima |
+
+#### PG che volano o saltano — quota, raggio, cosa non possono fare
+
+Il drago entra a 45 m, resta a 19,5 m di quota fra un turno e l'altro
+`[CANONE — DM 2026-11-30, lavagna della serata]` e scende sotto i 9 m solo
+per mordere. I numeri dei PG vengono dalle loro schede e dalla PR #664; qui
+non ce ne sono di nuovi.
+
+| Chi | Quota o raggio | Cosa non può fare contro il drago |
+|---|---|---|
+| **Artemis** | Ali d'Ombra: vola 18 m a round, manovrabilità buona; il blast arriva al drago sempre `[CANONE — DM 2026-10-19, giro 4 n. 6]` | il Passo d'Ombra all'alba, che vuole penombra o buio; l'Ombra di Mask, perché il drago ha *vedere invisibilità* |
+| **Hella** | il Rovo arriva a 18 m, contatto a distanza | colpire il drago a 19,5 m da terra: deve salirgli vicino |
+| **Tordek** | Salto Fiammeggiante, 3 al giorno, 6-8 punti: 3 m avanti e 1,5 m in alto per punto; con 7 punti 21 m avanti e 10,5 m in alto, il colpo arriva a 12 m (13,5 m con 8) da Medio e a 13,5 m (15 m con 8) da Grande. Attacca dopo l'atterraggio, senza danno da caduta; l'anello di fuoco fa 2d6 entro 3 m, Riflessi CD 20 (PR #664) | colpire il drago in volo, perché il colpo viene dopo l'atterraggio; Pugno Frana e Tremore sul drago in volo, perché valgono a terra; la Cintura, che qui rifiuta di attivarsi |
+| **Thorik** | non vola; Aegis Fang scagliata: «Momento Aegis Fang» | Consapevolezza della Pietra e Volontà Adamantina in volo, legate a terra o pietra; il Giudizio della Montagna sul drago in volo <!-- apparato -->`[INFERRED — Il terremoto tocca un drago in volo?; base: SRD, Earthquake, che colpisce il suolo]`<!-- /apparato --> |
+| **Chi vola con *volare*** | 18 m a round, 12 m in armatura media o pesante | — |
+
+Tordek è al 13° livello (Guerriero 4, Monaco 9) `[CANONE — DM 2026-12-12, 07:39]`.
+Con questo livello, partendo dal cortile, il colpo resta sotto i 19,5 m. Dalle mura il salto può portarlo alla quota del drago, ma il colpo parte dopo l'atterraggio.
 
 #### 🪂 Chi non vola — cosa fa nei round in quota
 
@@ -3802,27 +3966,30 @@ Per tutti, tre cose SRD:
 - **Preparare un'azione, sul momento giusto.** Il morso ha portata 4,5 m: in
   volo Skullcrusher morde da lì e risale, e non entra mai nel metro e mezzo di
   un nano. Un'azione preparata su *«quando scende»* non scatta. Scatta su
-  *«quando le corde lo inchiodano»*: nel round a terra chi l'ha preparata
+  *«quando le corde lo inchiodano»* (col re in campo, su *«quando i cavi lo portano a terra»*): nel round a terra chi l'ha preparata
   colpisce per primo, poi è attacco completo. È il round di Thorik e di Tordek,
   e il colpo preparato di Tordek può essere il suo Pugno Stordente.
-- **Le corde delle gru** (la tabella qui sopra) `[CANONE — DM 2026-10-07, Q42]`. Si fa **tutto
+- **Le corde delle gru** (la tabella qui sopra) `[CANONE — DM 2026-10-07, Q42]`.
+  Sono il ripiego se il re non scende; col re vale il congegno degli argani
+  («Ordine di scena col re», «Quale aggancio vale»). Si fa **tutto
   nello stesso momento**, con azioni preparate sullo stesso innesco: *«quando
   il drago picchia sotto i 9 m»*, cioè ogni volta che scende a mordere qualcuno
   nel cortile. I ruoli:
-  - **chi lancia il gancio** (sul camminamento, accanto alla gru): attacco di
+  - **chi lancia il gancio** (nel cortile, accanto alla gru): attacco di
     contatto a distanza, incremento 3 m, contro la CA di contatto del drago (**13** col Vecchio, che ha l'anello di protezione `[CANONE — DM 2026-11-21]`; **10** con l'Adulto)<!-- storico --> (fino al 2026-11-21: 10 per entrambi)<!-- /storico -->.
     È un'arma da lancio, quindi arriva a cinque incrementi, 15 m, con −2 al
-    tiro per ogni incremento intero di distanza (SRD, gittata): dalle gru in
-    B10 e W10 il gancio prende il drago quando picchia entro 15 m da una
+    tiro per ogni incremento intero di distanza (SRD, gittata): dalle gru in D12 e U12 il gancio prende il drago quando picchia entro 15 m da una
     delle due, contando anche la quota;
   - **chi tira** (a terra, alla corda): se il gancio prende, **Forza CD 25**
     subito, nella stessa azione preparata; chi tira insieme aiuta, +2 a testa
     (aiutare, Forza CD 10);
-  - **chi colpisce**: con l'ala inchiodata il drago resta a terra **un round**,
-    e chi aveva preparato un attacco lo porta adesso.
+  - **chi colpisce**: con l'ala inchiodata il drago resta a terra per il
+    tempo della riga delle corde, qui sopra, e chi aveva preparato un attacco
+    lo porta adesso.
   Così Thorik e Tordek hanno sempre un'azione mentre il drago è in quota:
   preparano la corda. Se il gancio manca, l'azione preparata va persa, come
   dice l'SRD. È il momento in cui il drago smette di essere in cielo per tutti.
+- **Col re in campo, gli argani.** Le corde delle gru non si usano: le gru reggono solo i cavi degli argani, e il congegno è quello di A.5. Thorik e Tordek possono prendere a un argano il posto del nano che tira: la prova di Forza usa il loro modificatore invece del +3, e i tre che aiutano restano (tetto del DM, +4). Oppure preparano il colpo sul grilletto *«quando i cavi lo portano a terra»* e lo portano appena il drago tocca terra. Gli argani stanno in fosse coperte nel cortile: ci si arriva a piedi.
 - **Le balestre delle mura.** Sul camminamento ci sono le balestre pesanti dei
   difensori `[CANONE — DM 2026-10-07, Q34]`: 1d10, incremento 36 m, un
   round intero per ricaricarle. Contro la sua RD 10/magia un dardo normale non
@@ -3851,8 +4018,9 @@ aspetta. È il momento più grosso della campagna finora: non riempirlo tu.]`
 2. **FERITO GRAVE** (fugge quando gli resta un terzo dei pf, ~112 su 337 o ~100 su 297): esito «medio», il più probabile. →
    Fauci perde **un uso del soffio** (B4).
 3. **FUGGITO** (i PG scelgono la sopravvivenza / non lo intaccano): quasi illeso,
-   ma **vi ha visti e riconosciuti**. → Fauci **+2 iniziativa** ma morale
-   fragile (fugge sotto 75 pf invece di 50) (B4).
+   ma **ha visto l'ascia di Thorik**: Fauci riconoscerà quella, non il gruppo.
+   → Fauci **+2 iniziativa** ma morale
+   fragile (fugge sotto 137 pf invece di 112) (B4).
 **Le soglie** `[CANONE — DM 2026-09-30, D14]`: a ⅓ dei pf fugge al suo turno, a meno che nel round
 prima abbia subito almeno due colpi (allora resta un round ancora). Se Balvar è
 morto si sposta tutta la soglia a **metà** pf, circa 168 col Vecchio e 149 con
@@ -3874,14 +4042,21 @@ drago fugge lì, l'esito è **FERITO GRAVE**.
 
 ### SCENA 12 — Il Rituale della Forgia Eterna
 
-> **Cos'è.** Questo viaggio **è** il
-> **Rituale Legacy 4**, che la matrice degli artefatti chiama *«Siege of the
-> Eternal Forge»*: **qui si sblocca il Rubino**; la **Corona +3** e la **Senzienza** arrivano **dopo che il Rubino è stato speso**, cioè all'arrivo nel 1372 (`DEF-5` §3) `[CANONE — DM, D6]`. Fino a oggi il master consegnava il duello e basta: il DM
-> tornava dal tavolo a segnare un avanzamento che nel modulo non era successo.
+> **Regia: che cos'è.** Questo viaggio è il quarto rituale della Corona, l'Assedio
+> della Forgia Eterna: **qui si sblocca il Rubino**; la **Corona +3** e la **Senzienza** arrivano **dopo che il Rubino è stato speso**, cioè all'arrivo nel 1372 (`DEF-5` §3) `[CANONE — DM, D6]`.
 >
 > ⏱️ **Quando** *(decisione DM)*: **dopo il combattimento**, sull'esito
 > dell'incontro. Non è una prova sotto pressione ed è **senza ulteriori costi** —
 > il prezzo di questo arco Thorik lo ha già versato altrove.
+>
+> 🧭 **Dal drago alla forgia** `[CANONE — DM 2026-12-13, sequenza Rubino]`. Quando il drago cade o fugge, il duello è
+> finito ma l'orda resta al suo posto, senza sprone. Si gioca il rito: il Rubino
+> compare sulla Corona di Thorik (Momento 1), la Corona tace, Aegis Fang si
+> sveglia, l'Aura (Momento 4), il torque del re (Momento 5). Il Rubino non si
+> accende ancora. Poi la Scena 13: la forgia batte dal cuore della montagna, il
+> vento caldo soffia dalla fortezza verso fuori, le tre battute, la voce di
+> Moradin nella valle. Solo allora l'orda fugge; subito dopo, il salto (Scena
+> 13-bis).
 
 #### Il rito si fa comunque. Cambia il tono, non l'esito
 
@@ -3899,21 +4074,27 @@ che l'incontro ha appena scelto.
 
 **In scena** — Dove: l'incudine — Chi: Thorgrim · Re Thorek I
 
+**In tre righe**
+- **Succede**: il duello è finito e il Rubino compare sulla Corona di Thorik, e nessuno sa spiegarlo. La Corona lo prende da sé e Aegis Fang parla.
+- **Chi vuole cosa**: i nani antichi vogliono contare chi manca e chiudere il rito; Thorik può parlare con l'ascia, la Corona tace perché non è ancora intera.
+- **Come finisce**: nella voce che l'esito ha scelto (la tabella qui sopra); si passa alla forgia, al vento caldo e alla voce di Moradin (Scena 13).
+
 #### La scena, i primi tre momenti
 
 > ✏️ *Da dove viene il Rubino `[CANONE — DM, D6]`: **nessuno lo porta**. Appare
-> sull'incudine nel momento della vittoria, come se la Forgia l'avesse battuto da
+> incastonato sulla Corona di Thorik nel momento della vittoria
+> `[CANONE — DM 2026-12-13, 05:36]`, come se la Forgia l'avesse battuto da
 > sola. Nessun nano del 372 sa spiegarlo, e nessuno ci prova: Thorgrim e Re
 > Thorek guardano come tutti gli altri. Se il tavolo chiede «chi l'ha messo lì?»,
 > la risposta vera è «nessuno», e il silenzio del cortile la conferma.*
 
 > **Read-aloud (LotR lead) — l'incudine, e l'incasso che si chiude.** *L'altare
 > è un'incudine, e si vede: il piano è segnato da mille anni di martelli.
-> Intorno, il cortile è pieno di feriti. Nessuno l'ha toccata, eppure sul ferro,
-> dove un attimo fa non c'era niente, adesso c'è una pietra rossa grande come
+> Intorno, il cortile è pieno di feriti. Nessuno ha toccato la corona, eppure
+> nell'incasso che un attimo fa era vuoto adesso c'è una pietra rossa grande come
 > una noce, calda come se uscisse in quel momento dal fuoco. I nani più vicini
 > fanno un passo indietro, e nessuno spiega niente.
-> Tutti guardano la corona, e l'incasso vuoto si riempie. La pietra nuova non
+> Tutti guardano la corona, e l'incasso si è chiuso sulla pietra. La pietra nuova non
 > si mescola alla luce delle altre due: batte da sola, come un secondo cuore, e
 > tira verso un punto che nessuno nel cortile vede. Il metallo si scalda
 > contro la fronte, e non si raffredda.*
@@ -3921,8 +4102,9 @@ che l'incontro ha appena scelto.
 **Momento 1 — la pietra entra.** Il Rubino trova il suo incasso, quello che per
 tutto l'arco non rifletteva la luce. Il tiro non serve: **la Corona lo prende da
 sé**, come una serratura che riconosce la chiave. Ma **la Corona non cambia
-ancora** `[CANONE — DM, D6]`: il Rubino si usa **una volta sola**, e quella volta
-è il viaggio di casa. Finché non è speso resta un motore acceso nell'incasso, e
+ancora** `[CANONE — DM, D6]`: il Rubino ha un lavoro solo, il viaggio di casa
+(qui sotto, «Regia: il Rubino e i costi»). Finché non è speso resta un motore fermo nell'incasso, che
+aspetta la Scena 13 `[CANONE — DM 2026-12-13, sequenza Rubino]`, e
 la Corona resta a **+2**, muta come prima. Si completa **dopo l'uso**: il +3 e la
 Senzienza sono in `DEF-5` §3, all'arrivo.
 
@@ -3938,7 +4120,7 @@ di scheda)*<!-- /storico -->. È una scena, non una riga di scheda: l'ascia rest
 
 > **Read-aloud (Mercer lead) — l'ascia prende la parola.** *L'ascia si scalda
 > nella mano di Thorik, e non è il calore della forgia. Per la prima volta in tre
-> anni si fa sentire senza che nessuno l'abbia interrogata. Nel cortile nessuno
+> anni parla senza urlare, e senza che nessuno l'abbia interrogata. Nel cortile nessuno
 > guarda le armi.*
 
 - **AEGIS FANG (Ego 14, servo del popolo nanico prima che del portatore):**
@@ -3947,15 +4129,15 @@ di scheda)*<!-- /storico -->. È una scena, non una riga di scheda: l'ascia rest
   L'ascia non lo abbandona: lo **guarda**, e il giudizio finisce la prima volta
   che lui rischia qualcosa di suo per Hella.
 
-> **`[HDYWTDT]`** Il primo uso dello Stage 1 non lo descrive il DM. Si chiede al
-> giocatore di Thorik: *«L'ascia parla, e per la prima volta non risponde a una
+> **Regia: la prima frase dell'ascia la dice il giocatore.** Il DM non la descrive. Si chiede al
+> giocatore di Thorik: *«L'ascia parla, e per la prima volta non urla e non risponde a una
 > domanda. Cosa ti dice, e tu cosa fai con quella frase davanti a ottocento nani
 > che ti stanno guardando?»*
 
 > **Chiusura.** Due pietre accese e una che aspetta, un'ascia che ha appena parlato, e un cortile
 > che non sa ancora di essere una leggenda. **«Che fate?»**
 
-#### ⚠️ Due cose per il DM
+#### Regia: il Rubino e i costi
 
 - **Il Rubino si usa una volta sola, e la Corona si completa dopo l'uso**
   `[CANONE — DM, D6]` (`DEF-5` §3). Come **motore del viaggio** riporta i PG al
@@ -3966,9 +4148,8 @@ di scheda)*<!-- /storico -->. È una scena, non una riga di scheda: l'ascia rest
 
 #### Momento 4 — l'Aura della Forgia Eterna `[CANONE — DM 2026-09-20]`
 
-**Il quarto potere, quello che la Corona non aveva mai avuto.** La matrice
-degli artefatti lo chiama *Aura of the Eternal Forge* e lo dà al **Rituale 4,
-alla vittoria nella battaglia antica**. È adesso.
+**Il quarto potere, quello che la Corona non aveva mai avuto.** Arriva con la
+vittoria nella battaglia antica, cioè adesso.
 
 | Chi | Cosa riceve |
 |---|---|
@@ -3989,21 +4170,21 @@ non dal ritorno, e non aspetta che la Corona sia completa.
 > Nessuno grida. Ottocento nani guardano un nano con una corona, e per un
 > lungo momento, nel cortile, c'è solo il respiro della forgia.*
 
-⚠️ **Tre cose per il DM, e la prima è di bilancio.**
+La guarigione del box è dei nani del cortile, ed è colore: i PG non
+recuperano pf.
 
-- **L'Aura arriva DOPO il duello, non prima.** L'innesco è *«vittoria nella
-  battaglia antica»*, non l'arrivo: il duello (Scena 11) resta tarato come è scritto, e nessun
-  numero di Skullcrusher va toccato. 🔎 Una fonte d'artefatto più vecchia la
-  dava *«automatica all'arrivo»*, ed è una mappatura superata — quella
-  descriveva un Rituale 4 di una scena sola.
-- **Metà dell'Aura la giocate già**, sotto un altro nome. La **Guarigione del
-  passaggio** della Scena 1 — pf pieni, usi ricaricati, niente tiri — è la
-  metà curativa di questo stesso potere, attribuita al portale. Resta lì e non
-  si somma: qui arriva **solo la metà che potenzia**.
-- **Il Manto di Pietra e Spirito NON è di questo rituale**, e il giocatore lo
+**Regia: l'Aura e il bilancio.**
+
+- **L'Aura arriva dopo il duello, non prima.** L'innesco è la vittoria nella
+  battaglia antica, non l'arrivo: il duello (Scena 11) resta tarato come è scritto, e nessun
+  numero di Skullcrusher va toccato.
+- **L'Aura qui non cura.** La sua metà curativa i PG l'hanno avuta all'andata,
+  nella Guarigione del passaggio della Scena 1, e non si ripete: qui arriva
+  **solo la metà che potenzia**. Nemmeno il salto del Rubino ridà pf (il riposo
+  dell'arrivo, `DEF-5`).
+- **Il Manto di Pietra e Spirito non è di questo rituale**, e il giocatore lo
   sa: è sulla sua scheda dal **Rituale 3**, riga «Rit. 3», *Mente Vuota*
-  permanente e RD 5/epico. La riga della matrice che lo dava qui era una
-  mappatura vecchia, ed è stata corretta.
+  permanente e RD 5/epico.
 
 #### Momento 5 — il torque del re `[CANONE — DM 2026-10-11]`
 
@@ -4029,7 +4210,7 @@ torque non si dà a chi arriva. Si dà a chi resta in piedi.»*
 dà a chi è rimasto, anche quando non bastava.» Poi subito la Scena 13: il nano
 che si toglie l'elmo nella prima battuta è l'eco di questo gesto.*
 
-- **Meccanica**: §8 B, invariata.
+- **Meccanica**: nel «Tesoro pregenerato», invariata.
 - **Se la Scena 12 salta** e la luce li prende prima, il re fa murare il torque
   nell'incudine con una riga incisa, *«a chi resta in piedi»*, e i nani del 1372
   lo tirano fuori quando riconoscono la Corona. Funziona, ma è un'eco più
@@ -4039,17 +4220,30 @@ che si toglie l'elmo nella prima battuta è l'eco di questo gesto.*
 
 **In scena** — Dove: l'incudine — Chi: nessuno
 
-L'accensione si legge in tre battute, di fila, senza fermarsi per i tiri. La
-terza è la chiusa di Moradin, votata alla cieca da Jfs il 25/11 `[CANONE — DM
-2026-11-30, serata del duello]`; subito dopo viene il salto (Scena 13-bis).
+**In tre righe**
+- **Succede**: dal cuore della montagna sale il colpo del martello, il vento caldo soffia dalla fortezza verso la valle, il Rubino prende fuoco e canta.
+- **Chi vuole cosa**: Moradin vuole che il cerchio si chiuda; l'orda sente il vento e non sa ancora da dove viene.
+- **Come finisce**: si passa al salto (Scena 13-bis), che si apre con la voce di Moradin e la sua chiusa; l'orda fugge a quella voce, e solo dopo il Rubino porta i quattro avanti di mille anni.
 
-> **Read-aloud (Casa di Davide lead) — l'incudine, 1 di 3: la profezia compiuta.** *L'orda,
-> senza generale e senza drago a spronarla, si sfalda come sabbia, e
-> Hammerfist regge. All'incudine il Rubino ha preso la luce; adesso, sulla
-> fronte di Thorik, la dà: calda come sangue, e non si abbassa. Un nano
-> vicino alla forgia si toglie l'elmo e non sa perché.*
+L'accensione si legge di fila, senza fermarsi per i tiri: il box della forgia
+e del vento, poi le battute 1 e 2. La terza battuta, la chiusa di Moradin
+`[CANONE — DM 2026-11-30, serata del duello]`, apre la Scena 13-bis, e dopo
+viene il box della voce nella valle `[CANONE — DM 2026-12-13, 05:41 e 05:43]`.
 
-> **Read-aloud (Salvatore) — l'incudine, 2 di 3: il canto.** *Poi la pietra
+> **Read-aloud (LotR lead) — l'incudine: la forgia e il vento.** *Il cielo
+> sopra il cortile è vuoto. Poi, dal cuore della montagna, sale il colpo di un
+> martello sull'incudine, e dietro un altro, e un altro ancora: forte, deciso,
+> a tempo, possente, come se laggiù un fabbro avesse ripreso un lavoro lasciato
+> a metà. Dalla fortezza
+> si alza un vento caldo, fortissimo, che soffia verso fuori, oltre le mura.
+> Nella luce rossa della corona soffia sempre più forte.*
+
+> **Read-aloud (Casa di Davide lead) — l'incudine, 1 di 3: la profezia compiuta.** *Il vento
+> soffia ancora verso la valle, e Hammerfist regge. Sulla fronte di Thorik il
+> Rubino ha preso la luce del rito, e adesso la dà: calda come sangue, e
+> non si abbassa. Un nano vicino alla forgia si toglie l'elmo e non sa perché.*
+
+> **Read-aloud (Salvatore lead) — l'incudine, 2 di 3: il canto.** *Poi la pietra
 > prende fuoco. È un fuoco rosso e oro che non brucia: canta, una nota sola,
 > lunga, che vi risuona nel cranio. Thorik sente nelle ossa una forza che non
 > è sua, e davanti agli occhi gli passano dei lampi: il generale che cade
@@ -4057,40 +4251,74 @@ terza è la chiusa di Moradin, votata alla cieca da Jfs il 25/11 `[CANONE — DM
 > momento in cui ognuno di voi ha scelto. La pietra li tiene tutti, uno per
 > uno, come si tiene una cosa che servirà.*
 
-> **Read-aloud (LotR lead) — l'incudine, 3 di 3: la voce.** *Poi una voce,
-> come una campana che batte una volta sola: «Ben fatto, figli miei. Avete
-> salvato la fortezza come doveva accadere. Avete chiuso il cerchio. Questo
-> ferro l'ho messo io sul fuoco, e stamattina l'avete battuto voi, davanti a
-> tutti. Quello che è battuto non torna minerale. Ora andate: la luce del Rubino non ha finito.» Nessuno ha visto muoversi una bocca. La voce è nei
-> denti, e ci resta.*
-
 ✏️ *I lampi della battuta 2 si adattano a quello che il tavolo ha fatto davvero:
 gli alberi in marcia sono i Treant di Hella, e se non hanno caricato il lampo è
 un'altra scelta sua. Se Zog'tar è uscito vivo dalla tenda, il generale non cade:
 si inginocchia. Il resto non si tocca.*
 
+✏️ *L'orda fugge alla voce e al vento, non alla vista del drago: per questo la
+sua fuga sta qui e non nella Scena 11 `[CANONE — DM 2026-12-13, 05:41 e
+05:43]`. Si sfalda entro poche ore (Scena 11, «Sviluppi»). Se il drago è stato
+messo in fuga e non ucciso, il box della forgia e del vento resta uguale: il
+cielo è vuoto in tutti e due i casi.*
+
+<!-- storico -->
+⚠️ *Il box di prima chiamava il Rubino «la terza gemma, muta da sempre»; ma
+l'incasso è vuoto per tutto l'arco (e Balvar lo dice: «Tu ne hai
+due»), e la pietra entra solo al Rituale della Scena 12.*
+<!-- /storico -->
+- **Attivazione gemme**: portale aperto da Topazio+Smeraldo; il **Rubino
+  si accende SOLO ORA** e diventa il motore del ritorno al 1372.
+- **Raccordo**: → il salto e le sei gemme (Scena 13-bis), le tre serate coi
+  pregen (da `ARC08-DEF-1` in poi), poi la riemersione al **Cuore
+  della Montagna**, Giorno 3 dell'assedio del 1372. La **cucitura** è il **`DEF-5`**.
+- ► **Esito**: il **tono del Rubino** dipende da come è finito il duello (§7).
+  Corona ora a **3 gemme accese**.
+
 ### SCENA 13-bis — Il salto: la caduta e le sei gemme
 
 **In scena** — Dove: la caduta — Chi: nessuno
+
+**In tre righe**
+- **Succede**: il Rubino porta i quattro avanti di mille anni e il suo ultimo fuoco si divide in sei gemme; ognuno ne prende una e il suo spirito entra nel corpo di uno dei sei nani di Hammerfist.
+- **Chi vuole cosa**: i giocatori scelgono una gemma, cioè un pregen; Artemis, che non è un nano, tira Tempra CD 20 alla partenza e si porta addosso il pegno del salto.
+- **Come finisce**: ognuno ha in mano scheda e carta del suo nano; il DM dice solo che Artemis è stanco, e la serata si ferma qui.
 
 `[CANONE — DM 2026-11-30, serata del duello]` Il Rubino porta i quattro avanti
 di mille anni, e il suo ultimo fuoco si divide in sei gemme. Ogni gemma porta
 a uno dei sei eroi di Hammerfist del 1372 (Borin, Dara, Harbek, Nala,
 Ragnhild, Yrsa): l'essenza di chi la sceglie entra nel corpo di quel nano, e
 ci resta per le tre serate coi pregen, da `ARC08-DEF-1` in poi. Il ritorno nei
-corpi dei PG è al Cuore della Montagna (`DEF-5`, Scena 1). La regia stampabile,
-con le pietre di vetro e i tempi, è il fascicolo `SALTO-DM` della serata.
+corpi dei PG è al Cuore della Montagna (`DEF-5`, Scena 1). Prima della
+serata si preparano sei pietre di vetro, una per colore, e le sei schede con
+le carte dei nani (`08_La Battaglia Di Hammerfist/ARC08-15-HANDOUTS-GIOCATORE.md`).
+
+> **Read-aloud (LotR lead) — l'incudine, 3 di 3: la voce.** *Sentite tutti il
+> rumore dell'incudine echeggiare nell'aria. Poi una voce, come una campana
+> che batte una volta sola: «Ben fatto, figli miei. Avete salvato la fortezza
+> come doveva accadere. Avete chiuso il cerchio. Questo ferro l'ho messo io
+> sul fuoco, e stamattina l'avete battuto voi, davanti a tutti. Quello che è
+> battuto non torna minerale.» Un momento dopo, più piano, come si parla a chi
+> ha già la mano sul mantice: «Ora lasciate fare alla pietra rossa.»*
+
+> **Read-aloud (LotR lead) — la voce nella valle.** *La voce non resta nel
+> cortile: il vento caldo la porta oltre le mura e giù per la valle, possente
+> come la montagna, come se uscisse dalla bocca di una fornace, e anche laggiù
+> parla in nanico. Ognuno di voi vede l'orda dal punto in cui si trova: si
+> ferma tutta insieme. Le prime file gettano le insegne e corrono col vento
+> alle spalle; le altre corrono dietro di loro, e non sanno da cosa. Poi le
+> file si disfano come sabbia, e nessuno si volta.*
 
 **La regia, in dieci passi.**
 
-1. Box 1 e 2 della Scena 13.
-2. La chiusa di Moradin (box 3 della Scena 13).
+1. Il box della forgia e del vento, poi le battute 1 e 2 della Scena 13.
+2. La chiusa di Moradin (la battuta 3, qui sopra), poi il box della voce nella
+   valle.
 3. **Il pegno di carne, alla partenza** `[CANONE — DM 2026-11-30]`. Artemis,
-   l'unico che non è un nano, tira **Tempra CD 20**. Se la fallisce prende
-   **un livello negativo**; affaticato lo è **in ogni caso**. Tutti e due si
-   segnano **sulla scheda di Artemis**, che resta coperta, non sul nano che
-   il giocatore muove nelle serate dei pregen. Durano fino all'alba
-   successiva all'arrivo al Cuore della Montagna (`DEF-5`, Scena 1).
+   l'unico che non è un nano, tira **Tempra CD 20** prima di essere portato
+   via. L'esito si segna **sulla scheda di Artemis**, che resta coperta, non
+   sul nano che il giocatore muove nelle serate dei pregen. Che cosa costa e
+   quanto dura sta in un posto solo, l'arrivo (`DEF-5`, Scena 1). Ai giocatori il DM dice solo che Artemis è stanco.
 4. I tre box della caduta, di fila.
 5. Le schede dei PG si girano a faccia in giù; sei pietre di vetro in mezzo
    al tavolo, una per colore.
@@ -4124,33 +4352,41 @@ la stessa regola. Nessuna frase usa corona, ascia, pugni, bracieri, radici,
 semi, cane, anello, ombra, ali, alba o peso.
 <!-- /apparato -->
 
-> **Read-aloud (LotR lead) — la caduta, 1 di 3: la piena.** *Prima viene il
-> caldo, sulla faccia, come quando si apre la bocca di una fornace. La luce
-> del Rubino riempie il cortile fino ai merli, rossa, e dentro quella luce i
-> piedi non toccano più. Poi la montagna trema dalle radici, e la luce parte.
-> Vi porta con sé come una piena porta i tronchi: gli alberi del bosco si
-> piegano fino a terra al vostro passaggio, le voci dei nani restano
-> indietro, e non c'è niente a cui tenersi. Sotto di voi le stagioni girano
-> come i raggi di una ruota. Un nano posa una pietra, e suo nipote ne posa
-> cento sopra la sua.*
+> **Read-aloud (LotR lead) — la caduta, 1 di 3: la piena.** *La gemma al
+> centro della corona comincia a pulsare. Prima viene il
+> caldo ardente, sulla faccia, come quando si apre la bocca di una fornace.
+> Dopo un attimo la luce della gemma esce dalla corona di Thorik, riempie il
+> cortile fino ai merli, rossa, e dentro quella luce i vostri piedi non
+> toccano più la terra. Poi la montagna trema dalle radici, e la luce e la sua
+> forza ardente vi inglobano tutti e quattro. Vi porta con sé in alto come una
+> piena di un fiume tempestoso porta senza indugio i suoi tronchi. Vedete gli
+> alberi del bosco a est che si coricano tutti dalla stessa parte, come l'erba
+> investita da una folata di fortissimo vento. Sotto di voi ottocento nani
+> cadono in ginocchio, le loro voci restano indietro, così come le mura
+> bianche di Hammerfist.*
 
-> **Read-aloud (LotR lead) — la caduta, 2 di 3: la fortezza che cresce.**
-> *Hammerfist, quella che avete difeso stamattina, cresce come cresce una
-> cosa viva. Mette torri. Perde un bastione e lo rifà più largo; scava, si
-> alza, butta fuori guglie dalla roccia. I cortili si riempiono e si vuotano
-> di gente che ha appena il tempo di invecchiare. La targa di bronzo accanto
-> alla porta, lucida un momento fa, si fa bruna, poi nera, e le lettere non
-> si leggono più. Gli inverni le passano sopra a centinaia, e fanno un rumore
-> solo, lungo, di vento.*
+> **Read-aloud (LotR lead) — la caduta, 2 di 3: la fortezza che cresce.** *Poi
+> la luce vi spinge più in alto di ogni cima, e il tempo comincia a cambiare
+> attorno a voi. Il sole attraversa il cielo in un respiro, e torna, e torna ancora,
+> finché giorno e notte battono come un martello sull'incudine, troppo svelti
+> per contarli. Sotto, Hammerfist non sta ferma. Nascono nani, imbiancano,
+> scendono nella pietra, e i nipoti dei loro nipoti sono già vecchi. Una torre
+> sale accanto alla porta. Un'ala intera cede, e al suo posto ne tirano su una
+> più larga. Dove c'era roccia nuda spuntano guglie. Le mura bianche
+> ingrigiscono, poi anneriscono, e nel cortile, che si allarga, la statua del
+> re resta dov'è: ogni secolo la consuma di un dito.*
 
-> **Read-aloud (LotR lead) — la caduta, 3 di 3: sei.** *Poi la luce del
-> Rubino rallenta, o siete voi. Il suo potere vi ha portati tutti e quattro
-> attraverso tutto questo, e adesso si consuma. Davanti a voi la luce si
-> assottiglia, trema, e si divide. Sei fasci, aperti a ventaglio, a distanza
-> uguale: uno bianco, uno azzurro, uno viola, uno color del rame, uno grigio
-> come il fumo, uno bruno. A guardarli bene, ogni fascio finisce in un punto
-> fermo e duro, che la luce attraversa. Sei gemme. È l'ultimo fuoco del
-> Rubino, spartito in sei, e ognuna brucia per conto suo.*
+> **Read-aloud (LotR lead) — la caduta, 3 di 3: sei.** *E dopo in un attimo,
+> che appare interminabile, tutto si ferma. Il potere della gemma rossa che vi
+> ha trasportato attraverso le ere sembra stabilizzarsi. Il fuoco del Rubino è
+> speso, e la forza della luce rossa cala come cala un ferro tolto dalla
+> forgia; ma invece di annerire si divide come un fascio di luce che colpisce
+> un prisma. Sei fasci di luce, a raggiera, alla stessa distanza l'uno
+> dall'altro, e nessuno dei sei è più rosso, ognuno ha un colore suo: uno
+> bianco, uno azzurro, uno viola, uno color del rame, uno grigio come il fumo,
+> uno bruno. In fondo a ogni fascio la luce si stringe e si rapprende, come la
+> colata nello stampo. Sei gemme, piccole, ferme nel vuoto davanti a voi. Sono
+> quello che resta di quel fuoco. Intorno non c'è altro.*
 
 **Le sei gemme.** Si leggono a chi è di turno, toccando la pietra.
 
@@ -4166,56 +4402,46 @@ semi, cane, anello, ombra, ali, alba o peso.
 **Il corpo nuovo.** Ogni box va al giocatore del suo PG, davanti a tutti,
 nell'ordine in cui hanno scelto.
 
+<!-- apparato -->«L'ascia non canta», nel box qui sotto, è il testo votato al cieco dal DM: non si armonizza con l'ascia che urla nel duello senza un voto nuovo (ADR-0093).<!-- /apparato -->
+
 > **Read-aloud (Casa di Davide lead) — il corpo nuovo, Thorik e l'ascia.**
-> *Per te il viaggio finisce di colpo, Thorik. La tua essenza è attirata
-> verso un altro corpo, e ci arriva come un martello che trova l'incudine:
-> un colpo solo, e sei fermo. La prima cosa che manca è un suono. L'ascia
-> non canta. Non c'è, e la destra, chiusa per abitudine, stringe aria. Poi
-> manca il resto: la Corona sulla fronte, il Peso nel petto. Quello che c'è,
-> invece, è di qualcun altro. Un altro fiato. Un'altra schiena. In bocca, il
-> sapore di una cena che non hai mangiato. Quel corpo ha un nome suo. Qualcuno, lì accanto, lo dice.*
+> *Per te lo strappo finisce di colpo, Thorik, come un martello che trova
+> l'incudine: un colpo solo, e sei fermo. La prima cosa che manca è un suono.
+> L'ascia non canta. Non c'è, e la destra, chiusa per abitudine, stringe aria.
+> Poi manca il resto: la Corona sulla fronte, il Peso nel petto. Quello che
+> c'è, invece, è di qualcun altro. Un altro fiato. Un'altra schiena. In bocca,
+> il sapore di una cena che non hai mangiato. Sei nel corpo di un altro, e
+> quell'altro ha un nome suo. Qualcuno, lì accanto, lo dice.*
 
 > **Read-aloud (Salvatore lead) — il corpo nuovo, Tordek in tre respiri.**
-> *Tordek. Tre respiri. Il primo è ancora tuo, nella luce rossa. Il secondo non lo è
-> già più: il respiro entra
-> in un petto fatto in un altro modo, dove c'è già un fiato che ha il suo
-> passo. Al terzo sei in piedi su una pietra vera, ma le gambe hanno
-> un'altra misura e il pavimento non è dove l'hai sempre trovato. Barcolli,
-> e per restare in piedi ti appoggi a un muro. La mano contro il muro non è
-> la tua: altre nocche, altri calli, nessun Braciere al polso. Di un corpo
-> solo avevi fatto un attrezzo che conoscevi a occhi chiusi. Questo non lo
-> conosci. È di un altro, è vivo, è caldo, e adesso lo abiti tu.*
+> *Tordek. Tre respiri. Il primo è ancora tuo, nel rosso. Il secondo non lo è
+> già più: entra in un petto fatto in un altro modo, e dentro ci trova un
+> fiato che ha il suo passo. Al terzo sei in piedi su una pietra vera, e cadi
+> lo stesso, perché le gambe hanno un'altra misura e il pavimento non è dove
+> l'hai sempre trovato. Ti tiene su un muro. La mano contro il muro non è la
+> tua: altre nocche, altri calli, nessun Braciere al polso. Di un corpo solo
+> avevi fatto un attrezzo che conoscevi a occhi chiusi. Questo non lo conosci.
+> È di un altro, è vivo, è caldo, e adesso lo abiti tu.*
 
 > **Read-aloud (BG3 lead) — il corpo nuovo, Hella come un seme.** *Sei già
 > morta una volta, Hella, e ti sei già svegliata in una carne rifatta. Questo
 > è diverso. Tu scendi piano, come scende un seme, e dove ti fermi c'è già
-> qualcuno: un corpo intero, caldo, che respirava da prima di te. E ci entri, piano. Poi lo stupore, tutto
-> insieme. Lungo le braccia non risponde nessuna radice. Sul petto non pesa
-> la Collana, e accanto alla gamba non c'è Durik. C'è un altro sangue, più
-> svelto. Altre mani. Addosso, l'odore di una vita che non è la tua. Non sei
-> più tu, e sei sveglia.*
+> qualcuno: un corpo intero, caldo, che respirava da prima di te. Ci entri
+> come l'acqua entra nella terra. Poi lo stupore, tutto insieme. Lungo le
+> braccia non risponde nessuna radice. Sul petto non pesa la Collana, e
+> accanto alla gamba non c'è Durik. C'è un altro sangue, più svelto. Altre
+> mani. Addosso, l'odore di una vita che non è la tua. Non sei più tu, e sei
+> sveglia.*
 
 > **Read-aloud (Salvatore lead) — il corpo nuovo, Artemis buttato giù.** *Tu
-> non sei di questa pietra, Artemis, e la luce del Rubino se n'è accorta. Gli altri li ha lasciati posare; te la luce tiene un momento di più, ti rigira, e poi ti butta giù di traverso, come si butta un osso. La
-> tua essenza è attirata verso un altro corpo, che non è fatto come il tuo.
-> Il pavimento è troppo vicino. Le spalle sono larghe, le gambe corte e
-> piantate, e ogni passo ha un peso che i tuoi non hanno mai avuto. Sul dito
-> l'Anello non c'è: c'è il dito, nudo, per la prima volta da quando si è
-> legato a te. Qui non hai ali. Hai due mani forti, che non hai mai visto.*
-
-
-<!-- storico -->
-⚠️ *Il box di prima chiamava il Rubino «la terza gemma, muta da sempre»; ma
-l'incasso è vuoto per tutto l'arco (e Balvar lo dice: «Tu ne hai
-due»), e la pietra entra solo al Rituale della Scena 12.*
-<!-- /storico -->
-- **Attivazione gemme**: portale aperto da Topazio+Smeraldo; il **Rubino
-  si accende SOLO ORA** e diventa il motore del ritorno al 1372.
-- **Raccordo**: → il salto e le sei gemme (Scena 13-bis), le tre serate coi
-  pregen (da `ARC08-DEF-1` in poi), poi la riemersione al **Cuore
-  della Montagna**, Giorno 3 dell'assedio del 1372. La **cucitura** è il **`DEF-5`**.
-- ► **Esito**: il **tono del Rubino** dipende da come è finito il duello (§7).
-  Corona ora a **3 gemme accese**.
+> non sei di questa pietra, Artemis, e il rosso se n'è accorto. Gli altri li
+> posa. Te ti tiene un momento di più, ti rigira, prende qualcosa che lì per
+> lì non ha nome, e poi ti butta giù di traverso, come si butta un osso. Cadi
+> in un corpo che non è fatto come il tuo. Il pavimento è troppo vicino. Le
+> spalle sono larghe, le gambe corte e piantate, e ogni passo ha un peso che i
+> tuoi non hanno mai avuto. Sul dito l'Anello non c'è: c'è il dito, nudo, per
+> la prima volta da quando si è legato a te. Qui non hai ali. Hai due mani
+> forti, che non hai mai visto.*
 
 ---
 
@@ -4228,8 +4454,8 @@ due»), e la pietra entra solo al Rituale della Scena 12.*
 | **Attaccano la pattuglia di Durin** (Scena 2) | `[CANONE — DM 2026-10-07, Q35]` Durin è un Guerriero 6 con sei veterani: contro PG di 13° livello non regge un round, e lo sa. Alla prima ferita grave getta l'ascia e grida *«Se siete dei nostri, dimostratelo!»*. I PG arrivano alla porta lo stesso, con Durin ferito, e al consiglio (Scena 4) la CD della prova sale di **+4**. Se Durin muore, un veterano senza nome prende il suo posto, e il DM annota Durin fra i caduti del 372 |
 | **Vogliono reclutare Thorgrim / portarlo nel futuro** | Impossibile (non è «loro»): Thorgrim resta, e la sua eco è l'affresco A3 della Sala della Forgia. Commovente: si separano da un fratello che è già polvere da mille anni. |
 | **Vogliono attaccare il drago di notte, sulle colline** | `[CANONE — DM 2026-10-07, Q36]` Si può. Le colline sono a qualche chilometro, e il drago vede al buio e sente chi è invisibile entro 18 m. Di notte non combatte per l'orda: combatte due round per orgoglio, poi vola via, perché la Catena lo lega al campo e non alle colline. Il danno che ha preso **resta** all'alba, ma il duello comincia **senza sorpresa**: li conosce. Costa **2 tacche**, e la Scena 7 resta da fare |
-| **Evitano del tutto il duello con Skullcrusher** | Difficile ma possibile (montaggio): allora il Rubino si accende comunque (la fortezza regge), ma **senza ferite ancestrali** → nessun carry-over B4 (Fauci al 1372 a piena forza). La scelta ha un prezzo futuro. |
-| **FALLIMENTO — il duello va malissimo / un PG cade / fuggono sconfitti** | Non c'è TPK: la timeline **esige** che vincano (la profezia È incisa). Se il combattimento crolla (**due PG a terra nello stesso round**, o il gruppo che **si ritira dal cortile** `[CANONE — DM 2026-09-30, D15]`), gli antenati, chiamati da Thorgrim che dà l'ordine, **intervengono** e ricacciano il drago (a caro prezzo: molti nani antichi muoiono — pathos, e il DM ne annota i nomi fra i caduti del 372). I PG vincono «sporco»: **nessuna ferita ancestrale** registrata, i PX del drago a metà (§8 A) `[CANONE — DM 2026-11-27, serata-30-11 n. 11]`, il Rubino si accende col tono «misericordia/dovere», e portano il peso di essere stati salvati dagli avi che erano venuti a salvare. |
+| **Evitano del tutto il duello con Skullcrusher** | Difficile ma possibile (montaggio): allora il rito (Scena 12) e la Scena 13 si fanno comunque, e il Rubino si accende dopo la forgia, il vento e la voce di Moradin (la fortezza regge) `[CANONE — DM 2026-12-13, sequenza Rubino]`, ma **senza ferite ancestrali** → nessun carry-over B4 (Fauci al 1372 a piena forza). La scelta ha un prezzo futuro. |
+| **FALLIMENTO — il duello va malissimo / un PG cade / fuggono sconfitti** | Non c'è TPK: la timeline **esige** che vincano (la profezia È incisa). Se il combattimento crolla (**due PG a terra nello stesso round**, o il gruppo che **si ritira dal cortile** `[CANONE — DM 2026-09-30, D15]`), gli antenati, chiamati da Thorgrim che dà l'ordine, **intervengono** e ricacciano il drago (a caro prezzo: molti nani antichi muoiono — pathos, e il DM ne annota i nomi fra i caduti del 372). I PG vincono «sporco»: **nessuna ferita ancestrale** registrata, i PX del drago a metà (§8 A) `[CANONE — DM 2026-11-27, serata-30-11 n. 11]`, il rito della Scena 12 ha la voce «misericordia e dovere», e il Rubino si accende come sempre alla Scena 13 `[CANONE — DM 2026-12-13, sequenza Rubino]`, e portano il peso di essere stati salvati dagli avi che erano venuti a salvare. |
 
 ---
 
@@ -4240,7 +4466,7 @@ due»), e la pietra entra solo al Rituale della Scena 12.*
 | Evento (qui) | Eco | Quando riemerge | Dove si gestisce |
 |---|---|---|---|
 | **Esito del duello con Skullcrusher** (Scena 11) | UCCISO/FERITO/FUGGITO → effetto quantificato su Fauci di Palude | ARC-08 (boss di Hammerfist) | **«La Forgia ricorda le ferite»** + statblock Fauci ARC-08 |
-| **Ferite ancestrali segnate** (N≤3) | +N TxC **o** +Nd6 ai portatori vs Fauci; Aegis Fang in volo → cicatrice d'ala (−2 Volare Fauci) | ARC-08 | «La Forgia ricorda le ferite» §3 |
+| **Ferite ancestrali segnate** (N≤3, solo colpi di Aegis Fang) | +N TxC **o** +Nd6 ai portatori vs Fauci; Aegis Fang in volo → cicatrice d'ala (−2 Volare Fauci) | ARC-08 | «La Forgia ricorda le ferite» §3 |
 | **Aegis Fang «sente» Fauci** (gancio inverso) | +2 circostanza a Thorik vs Fauci + preavviso del soffio | ARC-08 | «La Forgia ricorda le ferite» §4 |
 | **Vatore segnato/derubato/ferito** (Scena 9) | sincronizzazione su Sal nel 1372 (sanguina / manca un asso / vi teme) | ARC-09 (Sal mercante-spia) | registro di fine serata + scheda di Sal |
 | **Seme del Ghostlord** (Scena 5, incontro con Zeth) | i PG assistono all'inizio della Lichificazione di Zeth (i componenti li porta Vatore, per il Collezionista: Q4-bis) | ARC-09 (dilemma etico di Hella su Zeth il Murato) | registro di fine serata + scheda del Ghostlord |
@@ -4250,7 +4476,7 @@ due»), e la pietra entra solo al Rituale della Scena 12.*
 | **Tono del Rubino** (esito duello) | «nessuna pietà» (UCCISO) / «dovere» (FERITO) / «vigile» (FUGGITO) → colore della Corona in ARC-08 (vedi sotto) | ARC-08 ingresso | registro delle conseguenze dell'arco |
 | **La Senzienza arriva calda o fredda** (`DEF-5` §3, dopo il Rubino) | il ramo lo ha deciso `DEF-3` §5: se Thorik ha donato il +2 di deflessione la Corona **commenta**, se ha rifiutato **informa e basta**. ⚠️ Il freddo è **reversibile** | ARC-08 e ARC-09, ogni volta che la Corona parla | stato degli artefatti · registro delle conseguenze |
 | **Aegis Fang allo Stage 1** (Scena 12) | l'ascia ha smesso di interrogare Thorik — **oppure** lo giudica, e il giudizio finisce la prima volta che lui rischia qualcosa di suo per Hella | ARC-08, alla prima scena che riguarda Hella o nani da proteggere | scheda di Aegis Fang + stato degli artefatti |
-| **La prima frase dell'ascia, detta dal giocatore** (`[HDYWTDT]`, Scena 12) | quella frase è canone: ottocento nani l'hanno sentita, e a Hammerfist qualcuno la **ripeterà storta** | ARC-08, arrivo al Cuore della Montagna | registro delle conseguenze |
+| **La prima frase dell'ascia, detta dal giocatore** (Scena 12) | quella frase è canone: ottocento nani l'hanno sentita, e a Hammerfist qualcuno la **ripeterà storta** | ARC-08, arrivo al Cuore della Montagna | registro delle conseguenze |
 | **La fucina** (Scena 5): monete, oggetti venduti, l'ascia del gelo, i due pezzi del capo fabbro | monete di re non ancora nati murate nella fortezza; le cose vendute tornano come reliquie `[CANONE — DM 2026-10-07, Q14]` | ARC-08, a Hammerfist | registro delle conseguenze |
 | **Il dado dei caduti** (Scena 5): i difensori del 372 morti per le cure comprate dai PG | nessuna perdita nel 1372: solo i nomi, nel pannello in più della Sala degli affreschi `[CANONE — DM 2026-10-12, D64]` | ARC-08 | registro di fine serata |
 | **Cronache dei Quattro Eroi compiute** | fama crescente presso i nani → Custodi Eterni | ARC-08 E5 / Cerimonia 100 Asce | ARC-08 |
@@ -4287,7 +4513,9 @@ della Corona `[CANONE — DM 2026-09-30, D16]`.
 > master. Vale la regola 3.5 di un livello alla volta: chi con i PX del beat
 > passerebbe due soglie si ferma a un PX sotto la seconda, e l'eccedenza è
 > persa `[CANONE — DM 2026-11-27, serata-30-11 n. 14]`. Il livello si prende nel salto del Rubino, che vale
-> come una notte di sonno (`DEF-5` §8, `ARC08-11` §3.2-bis) `[CANONE — DM 2026-12-01]`.<!-- storico --> Fino al 2026-12-01 si
+> come una notte di sonno (`DEF-5` §8, `ARC08-11` §3.2-bis) `[CANONE — DM 2026-12-01]`. Artemis, se ha fallito la
+> Tempra del pegno, sale al 14° con il livello negativo addosso: livello
+> effettivo 13 fino all'alba (Scena 13-bis) `[CANONE — DM 2026-12-13]`.<!-- storico --> Fino al 2026-12-01 si
 > prendeva al primo riposo dopo la battaglia `[CANONE — DM 2026-10-15, D90]`.<!-- /storico --> Le parti giocate non si ritoccano.
 >
 > <!-- storico -->Fino al 2026-11-05 qui c'era scritto che il gruppo arrivava al 14°
@@ -4357,8 +4585,10 @@ gliela portano la riprende in cambio della sua parola, non di monete `[CANONE �
 
 ## §9 — PONTE verso il ritorno a Hammerfist + HANDOUT & ASSET
 
-**Ponte.** Il Rubino acceso, la profezia compiuta, la Corona a **tre gemme**: la
-luce strappa i quattro al passato. Ma non tornano nella Sala della Forgia da cui
+**Ponte.** Il Rubino acceso nella Scena 13, la profezia compiuta, la Corona a
+**tre gemme**: nel salto (Scena 13-bis) la luce strappa i quattro al passato.
+Fra il salto e l'arrivo il tavolo gioca le tre serate coi pregen
+(`ARC08-DEF-1`) `[CANONE — DM 2026-12-13, sequenza Rubino]`. Ma non tornano nella Sala della Forgia da cui
 erano partiti — il Rubino, «la Possanza Nanica», li deposita **dove serve**:
 al **Cuore della Montagna**, sotto Hammerfist, il **Giorno 3 dell'assedio del
 1372**, mentre la fortezza brucia sopra di loro. → **il Ritorno a
@@ -4536,12 +4766,13 @@ attacchi:
 
 **Oggetti al duello** `[CANONE — DM 2026-11-21]` Dal suo tesoro triplo (SRD: 36.000 mo al GS 17, × 3 = 108.000), circa 51.900 mo a prezzo SRD: **anello di protezione +3** (18.000), **mantello della resistenza +3** (9.000), **bacchetta di *paura*** (incantatore di 7°, 21.000: cono di 9 m, Volontà CD 16, panico per 7 round, scosso per 1 round chi riesce), **2 pergamene di *dominare persone*** (incantatore di 9°, 1.125 l'una: 13,5 m, Volontà CD 17) e **1 pergamena di *suggestione di massa*** (incantatore di 11°, 1.650: gittata media, 63 m, fino a 11 creature entro 9 m l'una dall'altra, Volontà CD 19). Bacchetta e pergamene sono tutte sulla lista dello stregone: la bacchetta non chiede prove, le pergamene una prova d'incantatore, d20+7 contro CD 10 e 12 (SRD, *Pergamene*). Bacchetta e *suggestione di massa* costano un'azione standard, presa con l'artiglio: quel round non morde e non soffia. *Dominare persone* ha tempo di lancio 1 round (SRD), quindi in passata non si legge: solo da fermo o fluttuando, e l'effetto arriva all'inizio del suo turno dopo. *Dominare persone* prende solo gli umanoidi: Thorik è immune per la Mente Vuota, Hella in forma animale non è una persona
 
-**Tattiche** Il duello della Scena 11: combatte in passata, dice il nome prima di colpire e fugge a ⅓ dei pf, circa **112 pf**. Al corno, prima di partire, lancia *vedere invisibilità* e *immagine speculare* (1d4+2 immagini, 7 minuti). In passata chiude ogni turno a più di 18 m da tutti i PG, fuori dalle cariche: in mischia lo si prende solo con un'azione preparata quando passa `[CANONE — DM 2026-11-21]`. Mentre il soffio ricarica usa la bacchetta sul gruppo più fitto; la prima pergamena di *dominare* (un round fermo o fluttuando, quindi dopo la prima paura) va sul PG che fa più danno e non è Thorik, la *suggestione di massa* sui nani delle corde («lasciate le corde e salvatevi»). In A.1-ter, «Cosa cambia al tavolo», i numeri che contano nel duello.
+**Tattiche** Il duello della Scena 11: combatte in passata, dice il nome prima di colpire e fugge a ⅓ dei pf, circa **112 pf**. Al corno, prima di partire, lancia *vedere invisibilità* e *immagine speculare* (1d4+2 immagini, 7 minuti). In passata chiude ogni turno a 19,5 m di quota `[CANONE — DM 2026-11-30, lavagna della serata]`, a più di 18 m da tutti i PG, fuori dalle cariche: in mischia lo si prende solo con un'azione preparata quando passa `[CANONE — DM 2026-11-21]`. Mentre il soffio ricarica usa la bacchetta sul gruppo più fitto; la prima pergamena di *dominare* (un round fermo o fluttuando, quindi dopo la prima paura) va sul PG che fa più danno e non è Thorik, la *suggestione di massa* sui nani delle corde («lasciate le corde e salvatevi»). In A.1-ter, «Cosa cambia al tavolo», i numeri che contano nel duello.
 
 **Statistiche** For 33, Des 14, Cos 25, Int 18, Sag 19, Car 18 · BAB +25; Lotta +44 · **Talenti** Attacco in Volo, Capacità Focalizzata (soffio), Fluttuare, Iniziativa Migliorata, Riflessi Fulminei, Soffio Impregnante, Virare (non Ghermire), Volontà di Ferro, più Allerta · **Abilità** Ascoltare +31, Cercare +29, Concentrazione +32, Intimidire +29, Muoversi Silenziosamente +27, Nascondersi +19, Osservare +31, Sapienza Magica +29, Nuotare +18: come l'Adulto più Allerta (il blocco non spende i gradi dei tre DV in più)
 
 **Capacità speciali**
 - **Presenza Terrificante**: raggio 72 m, Volontà CD 26 (meno di 25 DV).
+- **Chi spaventa la Presenza** `[CANONE — DM 2026-12-09, 18:44]`. Per l'SRD la Presenza Terrificante colpisce solo gli «avversari». Fauci di Palude distingue gli alleati dai nemici. Skullcrusher no: la Catena lo costringe e non considera alleati gli orchi e gli hobgoblin, per cui spaventa orchi, hobgoblin e nani allo stesso modo. Conti: le truppe di 1-4 DV hanno Volontà da +0 a +2 e contro CD 26 passano solo con il 20 naturale, il 5%. Su un gruppo di 20 ne cedono 19 (panico per 4d6 round), su uno di 100 ne cedono 95. Chi ha 5 DV o più è scosso e non in panico, e passa solo con il 20 anche con Volontà +5. I gruppi segnati «RESISTE» sulla lavagna hanno semplicemente fatto 20 naturale al tiro `[CANONE — DM 2026-12-09, 18:51]`. Chi supera il tiro è immune per 24 ore.
 - **Soffio impregnante**, quando lo sceglie: chi ne prende danno ne riprende metà al round dopo; toglierselo è un'azione di round completo con Riflessi CD 31 (+2 rotolando a terra, e si resta proni); la ricarica sale di 1 round.
 - **Respirare sott'acqua** (Str).
 <!-- /blocco -->
@@ -4588,7 +4819,7 @@ si sommano a parte (§8 A).
   Chi ce l'ha addosso può toglierlo con un'azione di round completo e un
   Riflessi alla CD del soffio (+2 rotolando a terra, e resta prono); l'acqua
   non lo spegne, *dissolvi magie* sì, alla stessa CD (*Draconomicon* p. 67,
-  verificato su dnd.arkalseif.info il 2026-11-19).
+  verificato su dnd.arkalseif.info).
 - **La RI 21** (22 col Vecchio): un incantatore di 12°-13° livello la supera con 8 o 9 sul d20
   (d20 + livello contro 21), quindi un incantesimo su tre circa si spegne. Col
   Vecchio servono 9 o 10, e se ne spengono quattro o cinque su dieci. Le
@@ -4800,12 +5031,338 @@ cancello `--check` boccia una copia rimasta indietro (ADR-0074). BAB e Lotta
 non sono nel blocco, e `test_copertura_scene.py` li confronta a parte.
 <!-- /apparato -->
 
-### A.5 · Re Thorek I e Thorgrim Barbadiferro (Scena 4)
+### A.5 · Re Thorek I, Sorella Brynja e il congegno degli argani (Scene 4 e 11)
 
-Non combattono. Re Thorek I è un Guerriero 16 senza statblocco completo; come
-bersaglio del drago vale la soglia a colpi della Scena 11, «Il re» `[CANONE — DM 2026-10-18, G2-08]`;
-Thorgrim è un vecchio, vivo e fragile, che non combatte. Se il tavolo li porta in combattimento, è una
-scelta del DM, e va segnata nel registro della serata `[CANONE — DM 2026-10-07, Q38]`.
+Thorgrim è un vecchio, vivo e fragile, che non combatte. Il re combatte: è la
+scena normale `[CANONE — DM 2026-12-24]`, e se il DM lo tiene dentro lo segna
+nel registro della serata `[CANONE — DM 2026-10-07, Q38]`. Esce come esca nel
+cortile e sfida il drago, con Brynja alle spalle e un congegno di cavi e argani
+`[CANONE — DM 2026-12-05]`. Questa sezione dà le
+statistiche e la tattica di quella scena. Come bersaglio del drago resta valida
+la soglia a colpi della Scena 11, «Il re» `[CANONE — DM 2026-10-18, G2-08]`.
+
+Questo Re Thorek I è il capostipite, nel 372. Non va confuso con il Re Thorek
+Hammerfist del 1372 (`Bestiario/png/Re_Thorek_Hammerfist.md`) `[CANONE — DM 2026-12-05]`.
+⚠ Sul capostipite due file dicono altro: `98-APPENDICE` (righe 46-48) mette un re
+prima di Thorek I, e il master dell'ottavo arco (riga 432 del suo primo master) fa del Re Antenato il nonno di
+Thorek I. Lo decide il DM con una card; qui il testo resta com'è.
+I numeri vengono dalla bozza del nodo R-173<!-- apparato -->
+(`plans/esperimenti/tattica-re-r173-2026-12-05/STATBLOCCO-RE-E-BRYNJA.md`)<!-- /apparato -->,
+corretti dove l'SRD dice altro. Le correzioni sono marcate. Prima del tavolo li
+rivede il regolista.
+
+**Re Thorek I**
+
+<!-- blocco: re-thorek-i-scheda -->
+```statblocco
+nome: Re Thorek I, il capostipite
+gs: 16
+tipo: Umanoide (nano), legale buono · Guerriero 16, 182 anni (mezza età)
+taglia: Media
+spazio: 1,5 m
+portata: 1,5 m
+ca: 27
+ca-dettaglio: contatto 14, impreparato 25 (+10 armatura completa di mithral +2, +3 scudo pesante d'acciaio +1, +1 DES, +2 deflessione, +1 Schivare)
+pf: 143
+pf-dado: 16d10+51 (primo livello al massimo); 173 con Brynja
+ts: Temp +18, Rifl +11, Vol +10 (+2 contro veleni e incantesimi, nano)
+attributi: For 18 Des 13 Cos 16 Int 9 Sag 11 Car 13
+velocita: 6 m
+iniziativa: +5
+sensi: scurovisione 18 m
+attacchi:
+  - Mischia Frostcleaver +2 +24/+19/+14/+9 (1d10+10 più 1d6 freddo, 19-20/×3); contro i draghi +26/+21/+16/+11 (1d10+12 più 2d6 più 1d6 freddo)
+```
+**Iniziativa** +5 · **Sensi** scurovisione 18 m
+
+**Difesa** **CA 27** (+10 armatura completa di mithral +2, +3 scudo pesante d'acciaio +1, +1 DES, +2 deflessione dell'anello, +1 Schivare contro il drago designato; senza, CA 26), contatto 14, impreparato 25. Il mithral conta l'armatura come media e alza la DES massima a +3 (SRD, *Mithral*) · **pf 143** (16d10+51, primo livello al massimo, Robustezza +3), **173** con Brynja (sotto) · TS Tempra +18, Riflessi +11, Volontà +10; +2 contro veleni, incantesimi ed effetti magici (nano, SRD) · Contro l'acido, con Brynja: *protezione dall'energia* che assorbe 108 danni
+
+**Attacco** Vel 6 m · **Mischia** Frostcleaver +2 +24/+19/+14/+9 (1d10+10 più 1d6 freddo, critico 19-20/×3, con Critico Migliorato: l'ascia non è affilata; FOR 4, enh. +2, Arma Specializzata +2, Arma Specializzata Superiore +2); contro i draghi +26/+21/+16/+11 (1d10+12 più 2d6 dell'anatema più 1d6 freddo, in media 28 danni a colpo: l'anatema vale enh. +4 contro il drago) · **Attacco Poderoso** fino a −16 al colpire, +1 ai danni per ogni −1 (a una mano, con lo scudo)
+
+**Statistiche** For 18, Des 13, Cos 16, Int 9, Sag 11, Car 13, con i guanti e l'amuleto · BAB +16 · **Talenti** (15: 9 da guerriero e 6 per livello) Arma Focalizzata (ascia da guerra nanica), Arma Specializzata, Arma Focalizzata Superiore, Arma Specializzata Superiore, Critico Migliorato (ascia), Attacco Poderoso, Schivare, Mobilità, Riflessi in Combattimento, Volontà di Ferro, Riflessi Fulminei, Tempra Possente, Iniziativa Migliorata, Robustezza, Combattere alla Cieca · **Equipaggiamento** (circa 44.300 mo a prezzo SRD, Frostcleaver a parte) armatura completa di mithral +2 (14.500), scudo pesante d'acciaio +1 (1.170), anello di protezione +2 (8.000), mantello della resistenza +3 (9.000), guanti di forza orchesca (4.000), amuleto della salute +2 (4.000), 3 pozioni di *cura ferite gravi* (2.250), 2 pozioni di *resistere all'energia* (acido, 20) (1.400)
+<!-- /blocco -->
+
+I conti della scheda sono rifatti sull'SRD.<!-- apparato -->`[INFERRED — I numeri del re vanno bene così?; base: Guerriero 16 dell'SRD con i punteggi e gli oggetti della bozza R-173, ricontati]`<!-- /apparato -->
+Rispetto alla bozza cambiano due numeri:
+
+- **L'attacco è +24, non +26.** BAB 16, FOR +4, ascia +2, le due Focalizzazioni +2.
+  I +2 dell'anatema valgono solo contro i draghi. *Benedizione* e *aiuto* di
+  Brynja danno tutti e due un bonus morale, e i bonus dello stesso tipo non si
+  sommano (SRD): vale +1 solo. Contro Skullcrusher l'attacco è **+27**.
+- **I pf con Brynja sono 173, non 198.** I +9 di *potere divino* non ci sono
+  (vedi Brynja, sotto). *Resistenza dell'orso* e l'amuleto della salute danno
+  tutti e due un bonus di potenziamento alla COS, e non si sommano: la COS
+  sale da 16 a 18, +16 pf e non +32. Con i 14 temporanei di *aiuto*, 173.
+
+Contro Skullcrusher, con **CA 43** (*armatura magica*, come al duello),
+il +27 colpisce con **16** (25%), il secondo attacco, +22, solo con il 20
+naturale (5%). Se l'*armatura magica* è stata dissolta, contro CA 39 colpisce
+con 12 (45%), 17 (20%), e il terzo, +17, solo con il 20 naturale (5%).
+Nessuno l'ha dissolta né ci ha pensato, quindi al momento del re è ancora
+addosso `[CANONE — DM 2026-12-09, 17:33]`. Dura 7 ore (1 ora per livello,
+incantatore di 7°, SRD): copre il volo e il duello. Il gelo e
+l'anatema passano la RD 10/magia del drago.
+
+**Che cosa vede Artemis dell'*armatura magica*** `[CANONE — DM 2026-12-09,
+17:31]`. Artemis ha *individuazione del magico* a volontà: è una capacità di
+classe del Warlock dal 2° livello, con livello dell'incantatore 13 (SRD,
+*Warlock*, Complete Arcane). Non è sempre attiva: l'incantesimo ha durata a
+concentrazione, un cono di 18 m, e mantenerlo è un'azione standard per round
+(SRD, *Detect Magic* e *Concentration*), quindi nei round in cui lo fa non
+spara. Finora Artemis ha sempre attaccato il drago e non si è mai concentrata,
+perciò **non ha visto niente**, e finché non si concentra non vede niente.
+Se lo fa, per tre round e con il drago entro 18 m: round 1, c'è magia; round 2,
+una sola aura, debole; round 3, dove sta, e con una prova di Sapienza Magica
+CD 16 (15 + il 1° livello dell'incantesimo) che è un'*armatura magica* (SRD).
+Alla quota del re il drago passa a 19,5 m, appena fuori dal cono: serve che
+scenda sotto i 18 m. La Vista del Diavolo e l'Anello non mostrano le aure.
+Il DM non le suggerisce di guardare: se il giocatore non lo dichiara, non
+vede niente.
+
+**Il DM non suggerisce come combattere** `[CANONE — DM 2026-12-09, 17:33]`.
+Né il drago né i mostri: niente consigli ai giocatori su armatura da
+dissolvere, punti deboli o mosse da fare. Il re e Brynja agiscono, ma non
+consigliano i PG.
+
+**Frostcleaver** `[CANONE — DM 2026-12-05]`. Ascia da guerra nanica +2 del
+gelo, anatema contro i draghi. Equivale a un'arma +4, e costa **32.330 mo**
+(SRD: 32.000 più l'arma perfetta). Non ha poteri oltre a questi. Il gelo dà
++1d6 di freddo; il +1d10 sul critico è dello *scoppio gelido*, che l'ascia non
+ha (SRD, *Frost* e *Icy Burst*). L'anatema contro i draghi dà +2 al
+colpire e ai danni, più 2d6. È **nell'SRD**, alla voce *Bane* degli oggetti
+magici, e il prezzo di Jfs torna esatto.
+⚠ La bozza la segnava come non SRD, quindi la card 13 cade.
+
+**Sorella Brynja** `[CANONE — DM 2026-09-26]` (la scheda d'entrata è nella
+Scena 5). Brynja usa i suoi slot di 4° e 5° per il re e la guardia, e non li
+vende ai PG `[CANONE — DM 2026-12-05]`. Le restano le pergamene di §8 B:
+*silenzio* ×2, *rimuovi paralisi* ×3, *rimuovi maledizione* ×1.
+
+<!-- blocco: brynja-scheda -->
+```statblocco
+nome: Sorella Brynja
+gs: 9
+tipo: Umanoide (nano), legale buona · Chierica di Moradin 9
+taglia: Media
+spazio: 1,5 m
+portata: 1,5 m
+ca: 13
+ca-dettaglio: contatto 10, impreparato 13 (+3 cuoio borchiato)
+pf: 49
+pf-dado: 9d8+9
+ts: Temp +9, Rifl +3, Vol +9
+attributi: Sag 16
+velocita: 6 m
+sensi: scurovisione 18 m
+attacchi:
+  - Mischia mazza leggera +7 (1d6+1: BAB +6, FOR +1 inferita dal danno); non combatte
+```
+<!-- /blocco -->
+
+La scheda è una proposta.<!-- apparato -->`[INFERRED — Brynja ha questi numeri?; base: chierica di 9° con Sag 16, bozza R-173]`<!-- /apparato -->
+Sta a K14, un passo dal re, fuori dalla linea del soffio, e non
+attacca mai.
+
+| Quando | Incantesimo (livello) | Su chi | Effetto (SRD) |
+|---|---|---|---|
+| Prima dell'alba | *libertà di movimento* (4°) | il re | niente lentezza, reti né prese; 90 minuti |
+| Prima dell'alba | *protezione dall'energia* (acido) (3°) | il re | assorbe **108** danni da acido; 90 minuti |
+| Prima dell'alba | *resistere all'energia* (acido) (2°) | i 2 sergenti | −20 a ogni danno da acido (SRD *Resist Energy*: 10, 20 dal 7° livello d'incantatore, 30 dall'11°; Brynja è al 9°) |
+| Al corno | *benedizione* (1°) | la guardia, il re | +1 al colpire, +1 contro la paura; 9 minuti |
+| Al corno | *rimuovi paura* (1°) | il re e i 2 sergenti | +4 contro la paura; 10 minuti |
+| Al corno | *resistenza dell'orso* (2°) | il re | +4 COS di potenziamento: non si somma con l'amuleto +2, quindi +2 COS netti, +16 pf; 9 minuti |
+| Al corno | *aiuto* (2°) | il re | +1 al colpire, 1d8+9 pf temporanei (in media 14) |
+| Dal round 2 | *cura ferite critiche* (4°) | il re, sotto 60 pf | 4d8+9, in media 27 |
+| Dal round 2 | *cura ferite leggere di massa* (5°) | la guardia ferita | 1d8+9 a testa, fino a 9 creature entro 9 m |
+
+**Domini.** Brynja ha il dominio della Protezione e quello dei Nani, che Moradin concede nei Reami. Il dominio dei Nani dà il talento **Tempra Possente** gratuito (potere concesso; fonte: realmshelps.net, «Cleric Domains of Faerûn», voce Dwarf, copia web, non il libro). Ha un solo slot di dominio per livello, e lo riempie con un incantesimo di uno dei due domini, a scelta (SRD, *Cleric*: «one or the other each day in his domain spell slot»; la tabella del 9° ha un solo «+1» per livello da 1° a 5°). Il dominio dei Nani ha *arma magica* (1°), *resistenza dell'orso* (2°), *glifo di interdizione* (3°), *arma magica superiore* (4°) e *fabbricare* (5°). Il 4° e il 5° slot di dominio restano quelli sopra: *immunità agli incantesimi* e *resistenza agli incantesimi* sono di Protezione, e nessuna cifra cambia.
+
+⚠ **Due incantesimi della bozza non vanno sul re.** *Potere divino* e *favore
+divino* hanno raggio **Personale** nell'SRD: Brynja li può lanciare solo su di
+sé. Escono dalla tabella, e con loro i +9 pf e i +3 al colpire che la bozza
+dava al re. Così resta libero uno slot di 4°, ed è quello di dominio: deve contenere
+un incantesimo dei domini. La proposta è *immunità agli incantesimi*
+(Protezione 4°): al 9° livello rende il re immune a due incantesimi di 4° o
+meno, per 90 minuti. Contro il drago copre la *paura* della bacchetta (4°);
+*dominare persone* (5°) e *suggestione di massa* (6°) restano fuori, e la
+*lentezza* la ferma già *libertà di movimento*
+`[CANONE — DM 2026-12-09, 17:44]`. Brynja non sa dei poteri del Vecchio: sceglie
+quello che un chierico saprebbe dagli scout, cioè che c'è un drago nero e che
+i draghi spaventano. Quali due incantesimi nomina, lo decide il master al
+tavolo, senza cucirli sul drago.
+
+**Il 5° livello** `[CANONE — DM 2026-12-09, 17:44]`. *Cura ferite leggere di massa* nell'SRD
+è un incantesimo da chierico di 5° per tutti i chierici, non solo per il
+dominio della Guarigione: il primo slot di 5° la lancia comunque. Il secondo
+slot di 5° è quello di dominio, e deve contenere un incantesimo del dominio.
+Nei Reami, Moradin dà i domini della Terra, del Bene, della Legge, della
+Protezione e dei Nani, non la Guarigione. Con la Protezione lo slot vale
+*resistenza agli incantesimi*, che nell'SRD è un incantesimo, non solo una
+capacità: dura 9 minuti e dà RI 21 al re. Ferma anche le cure di Brynja (*harmless*, ma
+soggette alla RI), se il re non la abbassa con un'azione standard
+`[CANONE — DM 2026-12-09, 17:44]`: lo slot va su *resistenza agli incantesimi*, una
+scelta generica di chierico, non legata al drago.
+
+**Il congegno** `[CANONE — DM 2026-12-05, scelta A: esca, tre cavi, drago a terra ma libero]`.
+Il re fa da esca nel cortile (dove sta e quando avanza: Scena 11, «Ordine di
+scena col re»). Ogni argano sta in una fossa coperta di
+assi, con la sua balista accanto: argano 1 in D-F 9-11 con la balista B1 in
+D10, il cavo ancorato alla gru D12; argano 2 in S-U 9-11 con B2 in U10,
+ancorato alla gru U12; argano 3 in N-P 14-16 con B3 in O15, ancorato
+all'anello del selciato M15. I balestrieri stanno sul camminamento nord.
+Il pozzo T8 è sul lato est, accanto all'argano 2, e sopra la cisterna
+(Scena 11). Le posizioni vengono dalla mappa
+<!-- apparato -->`Immagini/mappa-argani-m7b.png`<!-- /apparato -->. `[CANONE — DM 2026-12-05: li piazza il DM sulla mappa]`
+Tre baliste con il rampino agganciano il drago quando picchia
+sul re. Agganciato, il drago non sale oltre il tetto dei cavi: parte dai 19,5 m
+della lavagna e scende di 6,5 m per ogni argano vinto, quindi a 13 m con uno,
+a 6,5 m con due e a terra con tre `[CANONE — DM 2026-12-09, 18:08]`. Finché i cavi tengono può mordere,
+soffiare e muoversi dentro il tetto, ma non salire oltre. Gli argani lo tirano giù. Con il re in campo questo congegno prende il posto delle corde
+delle gru.
+
+**Le quote dei luoghi** `[CANONE — DM 2026-12-09, 18:41]`. Dalla lavagna del 5/12: le
+torri agli angoli sono alte **15 m**, le mura **10,5 m**, con il camminamento in
+cima largo 3 m `[CANONE — DM 2026-12-22]`. Le tre baliste stanno tutte nel
+cortile, in fossa coperta, e si raggiungono a piedi: anche la B1 in D10
+`[CANONE — DM 2026-12-25, card sulla prima balista]`.<!-- storico --> Superata dalla decisione del 22/12: «le mura a **10 m**» `[CANONE — DM 2026-12-09, 21:04]`: Jfs aveva detto 10,5 «mi sembra» e poi ha rimandato alla foto della lavagna, dove accanto al tratto di mura c'è scritto «H 10», senza mezzo metro (il «10.5» scritto è solo quello di Artemis e delle viverne). Superata il 25/12: la balista «dentro la montagna» a **12 m** («BALL 3», H 12 m sulla lavagna, DM 2026-12-09, 18:41 e 20:49).<!-- /storico -->
+
+| Pezzo | Numeri | Base |
+|---|---|---|
+| Cavo | durezza 15, 30 pf; rompere: Forza **CD 31** | mithral dell'SRD, 30 pf per pollice, con una catena spessa un pollice; CD 26 della catena dell'SRD, più 5 del trattamento alchemico, che è una scelta del DM e non è SRD |
+| Il drago rompe un cavo | Forza d20+11 contro CD 31: solo con il 20, 5% per cavo, un'azione standard | For 33 del Vecchio |
+| Il drago lo morde o lo frusta | morso 20 − 15 = 5 danni, coda 23 − 15 = 8; un cavo regge circa 4 code | durezza 15 |
+| Balista con rampino | contatto +10 contro **CA 13**: aggancia con un tiro di 3 o più, il 90%; gittata: incremento 36 m, come la balista pesante nanica di ARC-08 `[INFERRED — l'incremento di 36 m vale anche per la balista del 372?; base: ARC08-02, Balista Pesante Nanica, incremento 36 m, SRD]` | contatto del Vecchio in A.1-bis |
+| Argano | 4 nani con FOR 16: d20+3, +4 dai tre che aiutano (tetto del DM) = **d20+7** contro la Forza del drago **d20+11**; a parità vince il drago: i nani vincono il **30%** | SRD, *Aiutare un altro*, +2 per aiutante; senza il tetto del DM, tre aiutanti danno +6: d20+9, il 38% |
+| Discesa | 6,5 m per argano vinto, tetto = 19,5 − 6,5 × vittorie; a terra con tre | quota del drago 19,5 m dalla lavagna; scala scelta dal DM `[CANONE — DM 2026-12-09, 18:08]` |
+| Trovare i cavi | Cercare CD 25; la percezione cieca sente i cavi stesi, non gli argani nelle fosse coperte | — |
+
+I numeri della tabella sono quelli dell'SRD.<!-- apparato -->`[INFERRED — I numeri del congegno vanno bene così?; base: SRD come scritto nella colonna, bozza R-173]`<!-- /apparato -->
+Punti del congegno già decisi o ancora in card (n. 10-13 in «Le card aperte di A.5»):
+
+- **Il tetto di +4 all'aiuto** non è nell'SRD, che non mette un tetto per le
+  prove di caratteristica. È una regola del DM, e va detta al tavolo `[CANONE — DM 2026-12-09, 18:33]`.
+- **La scala di discesa** `[CANONE — DM 2026-12-09, 18:08]`. Il drago
+  agganciato parte da 19,5 m e perde 6,5 m di tetto per argano vinto: 13 m, 6,5 m,
+  a terra al terzo. Servono tutti e tre gli argani, e a parità di d20 vince il
+  drago, per cui ogni round se ne può vincere uno o più (30% ciascuno).
+- **Le guardie.** Il re porta in cortile 15 guardie reali e 2 sergenti. L'ascia da guerra nanica +1 del
+  gelo è una sola, fatta per una guardia (Scena 5, «L'ascia nel panno»).<!-- apparato -->`[CANONE — DM 2026-12-12, 07:39: la scheda è quella di A.5, Guerriero 11]`<!-- /apparato -->
+- **Chi serve il congegno.** Quattro nani in ogni fossa, dodici in tutto, presi
+  dagli 800 veterani della guarnigione: i totali non cambiano. Al round 1 uno
+  tira la balista col rampino, un colpo solo, e gli altri tre stanno già
+  all'argano; dal round 2 lo manovrano tutti e quattro.
+  Le guardie reali restano in fila col re.<!-- apparato -->`[INFERRED — I serventi sono questi?; base: mappa degli argani M7-B, 4 nani per argano; scelta del coordinatore del 2026-12-25, reversibile]`<!-- /apparato -->
+- **Il grido degli argani** `[CANONE — DM 2026-12-05, 13:21 e 13:42]`. «Drakh
+  gorûn» è un comando in nanico: lo grida il re quando il drago picchia, ed è il
+  segnale per gli argani, solo alla picchiata.
+
+**Le guardie reali**.<!-- apparato -->`[CANONE — DM 2026-12-12, 07:39: Guerriero 11, il punto medio della forbice «Grr 10-12» del master archiviato del Portale, r.292 e r.368]`<!-- /apparato --> Quindici guerrieri nani, uno stesso schema per tutti. Nessun +N sull'arma: l'ascia è da guerra nanica normale, e la sola ascia +1 del gelo è quella di Scena 5. La scheda è la build legale più forte di un Guerriero 11 nano con questa armatura e questo scudo: ogni numero ha la sua fonte nel conto qui sotto.
+
+<!-- blocco: guardia-reale-scheda -->
+```statblocco
+nome: Guardia reale nanica (una delle 15)
+gs: 11
+tipo: Umanoide (nano), legale · Guerriero 11
+taglia: Media
+spazio: 1,5 m
+portata: 1,5 m
+ca: 22
+ca-dettaglio: contatto 12, impreparato 20 (+8 armatura completa, +2 scudo pesante, +1 DES, +1 schivare)
+pf: 101
+pf-dado: 11d10+36 (primo livello al massimo; Cos 16 con il +2 nanico; +3 da Robustezza)
+ts: Temp +12 (+14 contro veleni e incantesimi, nano), Rifl +4, Vol +6
+attributi: For 16 Des 13 Cos 16 Int 10 Sag 12 Car 8
+velocita: 6 m
+iniziativa: +5
+sensi: scurovisione 18 m
+attacchi:
+  - Mischia ascia da guerra nanica +16/+11/+6 (1d10+5, 19-20/×3; Arma Focalizzata +1, Arma Focalizzata Superiore +1, Arma Specializzata +2)
+  - Distanza balestra pesante +12 (1d10, 19-20/×2, incremento 36 m; un round per ricaricare)
+```
+**Iniziativa** +5 (DES +1, Iniziativa Migliorata +4) · **Sensi** scurovisione 18 m
+
+**Difesa** **CA 22** (armatura completa +8, scudo pesante +2, DES +1, Schivare +1; Schivare vale contro il drago designato, senza è CA 21), contatto 12, impreparato 20 · **pf 101** (98 con il primo dado al massimo, più 3 di Robustezza; 96,5 con la media dei dadi) · TS Tempra +12 (+14 contro veleni e incantesimi), Riflessi +4, Volontà +6
+
+**Attacco** Vel 6 m · **Mischia** ascia da guerra nanica +16/+11/+6 (1d10+5, critico 19-20/×3) · **Distanza** balestra pesante +12 (1d10, critico 19-20/×2, incremento 36 m; un round per ricaricare, a due mani: chi la imbraccia tiene lo scudo in spalla, CA 20, 19 senza Schivare, e riprenderlo è un'azione di movimento) · BAB +11, FOR +3, Arma Focalizzata +1, Arma Focalizzata Superiore +1, Arma Specializzata +2 ai danni. **Attacco Poderoso** è un'opzione del round, non entra nel tiro normale (vedi il conto).
+
+**Statistiche** For 16, Des 13, Cos 16 (14 più il +2 nanico), Int 10, Sag 12, Car 8 · BAB +11 · **Talenti** (10: 6 da guerriero, 4 generali). Da guerriero: Arma Focalizzata (L1), Attacco Poderoso (L2), Arma Specializzata (L4), Schivare (L6), Critico Migliorato (L8), Arma Focalizzata Superiore (L10). Generali: Tempra Possente (L1), Volontà di Ferro (L3), Robustezza (L6), Iniziativa Migliorata (L9). <!-- apparato -->`[INFERRED — la build dei talenti è la scelta del regolista: Critico Migliorato e Arma Focalizzata Superiore al posto di Riflessi in Combattimento e Combattere alla Cieca; base: massimo legale per Guerriero 11, SRD Talenti. Il tavolo vuole questa build?]`<!-- /apparato --> · **Equipaggiamento** armatura completa e scudo pesante senza potenziamenti (nessun +N: il cancello dei numeri) <!-- apparato -->`[INFERRED — equipaggiamento: nessuna fonte]`<!-- /apparato --> · **Linguaggi** Comune, Nanico <!-- apparato -->`[INFERRED — la distribuzione delle caratteristiche (Des 13) non ha fonte nel repo; Des 13 serve a Schivare e non cambia il modificatore, +1 come con 12]`<!-- /apparato -->
+
+**I conti** (SRD 3.5, d20srd.org):
+- CA 22: 10 + armatura completa 8 + scudo pesante 2 + DES +1 + Schivare +1. Schivare richiede Des 13 (SRD, Talenti): la Des di questa guardia è 13, modificatore +1. Contatto 12 (la schivare vale contro il contatto), impreparato 20 (si perdono DES e schivare).
+- pf 101: 11d10 con il primo dado al massimo (10), più 10 dadi medi (5,5 a dado, 55), più Cos +3 per livello (33): 98. Robustezza (SRD 3.5, Talenti): +3 pf fissi; il «+1 per dado vita oltre il 3°» è di Pathfinder e qui non vale. Media statistica senza il massimo al primo livello: 60,5 + 33 + 3 = 96,5.
+- Tempra +12: base buona 2 + ½ livello (5) = 7, Cos +3, Tempra Possente +2 (SRD: Tempra Possente, +2 sui TS di Tempra) = 12; +2 razziale nano contro veleni e incantesimi, quindi +14 (SRD, Nani).
+- Riflessi +4: base scarsa 1/3 di livello (3) più Des +1. Nessun talento lo tocca.
+- Volontà +6: base scarsa 3, Sag +1, Volontà di Ferro +2 (SRD).
+- Iniziativa +5: Des +1, Iniziativa Migliorata +4 (SRD).
+- Attacco +16/+11/+6: BAB +11/+6/+1, For +3, Arma Focalizzata +1, Arma Focalizzata Superiore +1 (SRD: si sommano, sono talenti diversi). Danno 1d10 +3 For +2 Arma Specializzata (SRD: l'ascia è a una mano, FOR ×1). Minaccia 19-20 con Critico Migliorato (SRD, requisito BAB +8), moltiplicatore ×3.
+- Attacco Poderoso (opzione): fino a −11 al colpire per +11 ai danni con una mano, il doppio con due mani (SRD, Attacco Poderoso).
+- Velocità 6 m: il nano non perde velocità con armatura media o pesante (SRD, Nani).
+<!-- /blocco -->
+
+**Il drago contro il re.** In passata il drago fa un attacco solo. Il morso
+(+34 contro CA 27, colpisce con 2) fa 2d8+11, in media 20. A terra e
+agganciato può fare l'attacco completo: morso, due artigli, due ali e coda,
+che contro CA 27 entrano quasi tutti, circa 86 danni. Il soffio è 16d4, in
+media 40, Riflessi CD 31: il re si salva solo con il 20 (5%). La protezione di
+Brynja assorbe 108 danni: due soffi medi (80) e 28 del terzo, che ne passa 12.<!-- apparato -->`[INFERRED — Il regolista conferma questi danni medi?; base: attacchi e soffio di A.1-bis contro la CA del re]`<!-- /apparato -->
+
+**G2-08 vale come regola di scena** `[CANONE — DM 2026-12-09, 18:33]`. Due colpi del drago mettono
+a terra il re, stabile, e uno solo se è già a 8 pf (Scena 10)
+`[CANONE — DM 2026-10-18, G2-08]`. Vale sopra i pf della scheda di A.5, che
+altrimenti non tornano: con 143 pf due morsi (circa 40) non lo fermano, e la
+protezione di Brynja assorbe i soffi. Il re e il gruppo feriscono Skullcrusher
+normalmente, con pf veri; solo le ferite inferte con Aegis Fang contano come
+ferite ancestrali.
+
+**La tattica, round per round.** Nella serata di prova il drago entra
+nella scena del re a **230 pf**: 337 meno i tre colpi di Artemis (21, 52 e
+34). I tre colpi di Tordek non contano più contro il drago: la scena del re
+parte da 230 pf. La soglia di fuga resta **112**, un
+terzo di 337, quindi al drago restano 118 pf da perdere prima della paura
+`[CANONE — DM 2026-12-05]`. Quando il re avanza lo sceglie il DM: la regola
+attuale e la card stanno nella Scena 11, «Ordine di scena col re». La tabella
+qui sotto conta i round da quando avanza.
+
+| Round | Il re | Brynja | La guardia | Il drago | Il congegno |
+|---|---|---|---|---|---|
+| Prima dell'alba | riceve *libertà di movimento* e la protezione dall'acido | li lancia | in fila ai lati; i balestrieri sul camminamento nord, senza tirare | — | i cavi stesi dagli ancoraggi, gli argani nelle fosse coperte |
+| Al corno | va da L17 a L13 e chiama il drago per nome | *benedizione*, *rimuovi paura*, *resistenza dell'orso*, *aiuto* | *benedizione* | arriva; dal round 2 le due wyvern, su chi vola | — |
+| 1 | prepara un attacco «quando i cavi lo portano a terra» | — | balestre; i sergenti con *resistere all'energia* | picchia sul re e soffia: la protezione assorbe (vale al posto del round 1 della Scena 11) | le baliste tirano: 3 rampini, 90% ciascuno |
+| 2 | se il drago è a terra, passo in L12 e attacco preparato, +27 contro CA 43, 25% | *cura ferite critiche* se il re è sotto 60 pf | attacca in fila | morso sul re, o su chi lo chiama | i tre argani tirano: 30% ciascuno |
+| 3 | se il drago è a terra, attacco completo | *cura ferite leggere di massa* sulla guardia | attacca | sale fino al tetto dei cavi, o è a terra (vedi la scala) | il drago prova a rompere un cavo: 5% |
+| 4 e dopo | sotto i 60 pf arretra dietro la guardia | cura, o niente | continua | a 112 pf, la prima paura (Scena 11, «Soglia») | — |
+
+La guardia fa da scudo al re, e il re non la mette mai sulla linea del
+soffio. La soglia, gli esiti e la Catena restano quelli della Scena 11. Chi resta
+vicino al pozzo T8 ricorda la cisterna sotto (Scena 11). Il
+salto dei PG e quello che possono fare in quota stanno nella Scena 11, «PG che
+volano o saltano»; la fonte è lo
+specchietto<!-- apparato --> `plans/esperimenti/tattica-re-r173-2026-12-05/SPECCHIETTO-ARTEFATTI-E-SALTO.md`<!-- /apparato -->.
+La mappa degli argani su M7-B è
+<!-- apparato -->`Immagini/mappa-argani-m7b.png`<!-- /apparato -->: è la copia del DM di M7-B,
+e ai giocatori si dà la copia senza le fosse.
+
+**Le card aperte di A.5.** Fino alla scelta del DM vale la colonna «Regola
+attuale». Ogni card ha la sua marca nel punto indicato.
+
+| n. | Domanda | Regola attuale | Dove |
+|---|---|---|---|
+| 1 | ~~Chi c'è prima di Thorek I?~~ **Chiusa** `[CANONE — DM 2026-12-05, 13:13 e 13:14]`: il re del 372 è l'antenato, non il re del 1372 | Thorek I è il capostipite | A.5, inizio |
+| 2 | I numeri del re vanno bene? **Verificata dal regolista**: BAB, TS, CA, attacchi, danni e pf ricontati a mano sull'SRD in cache (`verifica_scheda` non legge il formato a dossier) | la scheda di A.5 | A.5, dopo la scheda |
+| 3 | ~~Al momento del re il drago ha ancora l'*armatura magica*?~~ **Chiusa** `[CANONE — DM 2026-12-09, 17:33]`: nessuno l'ha dissolta | sì, CA 43 | A.5, «Contro Skullcrusher» |
+| 4 | Brynja ha questi numeri? **Verificata dal regolista** con una correzione: Riflessi +3 (Des 10, come dice la CA 13); slot di 0°-5° uguali alla tabella SRD con lo slot di dominio; i bonus di Saggezza 16 (mod. +3) danno un incantesimo in più al 1°, 2° e 3° livello, SRD *Cleric* e *Ability Modifiers and Bonus Spells*, e non sono in tabella; CD 29 di *Schiacciare* = 10 + ½ × 25 DV + Cos +7, senza Capacità Focalizzata (che vale solo per il soffio, CD 31), come nelle schede SRD dei draghi adulti, dove la CD dello schiacciare coincide con quella del soffio; CD 31 dell'impregnante = la CD del soffio | la scheda di A.5 | A.5, dopo la scheda di Brynja |
+| 5 | ~~Lo slot di 4° di dominio va su *immunità agli incantesimi*?~~ **Chiusa** `[CANONE — DM 2026-12-09, 17:44]`: sì; i due incantesimi li sceglie il master | sì | A.5, «Due incantesimi della bozza» |
+| 6 | ~~Il secondo slot di 5° va su *resistenza agli incantesimi*?~~ **Chiusa** `[CANONE — DM 2026-12-09, 17:44]` | sì | A.5, «Il 5° livello» |
+| 7 | ~~Argani, baliste e re stanno dove li mette la mappa?~~ **Chiusa** `[CANONE — DM 2026-12-05, 13:34 e 13:43]`: li piazza il DM sulla mappa reale | sì | A.5, «Il congegno» |
+| 8 | I numeri del congegno vanno bene? **Verificata dal regolista** con una correzione: il +4 è un tetto del DM, non SRD | la tabella del congegno | A.5, dopo la tabella |
+| 9 | Il regolista conferma i danni medi del drago contro il re? **Verificata dal regolista**: CD del soffio del Vecchio 31 (10 + ½ × 25 HD + Cos 25 = +7, più 2 di Capacità Focalizzata, già nel blocco) | quelli di «Il drago contro il re» | A.5, «Il drago contro il re» |
+| 10 | ~~Si tiene il tetto di +4 per argano?~~ **Chiusa** `[CANONE — DM 2026-12-09, 18:33]`: sì, detto al tavolo | sì | A.5, elenco del congegno |
+| 11 | ~~A terra con due argani vinti o con tre?~~ **Chiusa** `[CANONE — DM 2026-12-09, 18:08]`: 6,5 m per argano, a terra con tre | tetto = 19,5 − 6,5 × vittorie | A.5, elenco del congegno |
+| 12 | ~~Che scheda usano le guardie reali?~~ **Chiusa** `[CANONE — DM 2026-12-12, 07:39]`: Guerriero 11. Fonte trovata: il master archiviato del Portale, r.292, 15 guerrieri nani d'élite, Grr 10-12 (il DM, 13:05: «guarda il def 05»); scheda numerica costruita in A.5, numeri INFERRED dove la fonte tace (equipaggiamento, talenti) | Guerriero 11, scheda di A.5 | A.5, elenco del congegno |
+| 13 | ~~Si tiene «Drakh gorûn»?~~ **Chiusa** `[CANONE — DM 2026-12-05, 13:21 e 13:42]`: comando in nanico, segnale solo alla picchiata | sì | A.5, elenco del congegno |
+| 14 | ~~G2-08 vale sopra i pf della scheda, si contano i pf, o si abbassano?~~ **Chiusa** `[CANONE — DM 2026-12-09, 18:33]`: G2-08 vale come regola di scena | G2-08 vale | A.5, «G2-08, card aperta» |
+| 15 | Quando avanza il re? | **Chiusa**: al corno `[CANONE — DM 2026-12-09, 17:40]` | Scena 11, «Ordine di scena col re» |
+| 16 | ~~Artemis vede l'aura dell'*armatura magica*?~~ **Chiusa** `[CANONE — DM 2026-12-09, 17:31]`: da regola, solo se si concentra (tre round); finora non l'ha mai fatto | non la vede | A.5, «Che cosa vede Artemis» |
 
 ### A.6 · Le creature del campo (Scena 6)
 
@@ -5016,7 +5573,8 @@ La pattuglia si riassume in tre righe: Durin vede la Corona e cade in ginocchio
 > della Scena 11 in base a quanti scambi i PG hanno «vinto» (0-1 = fuggito, 2 = ferito
 > grave, 3 = ucciso). Uno scambio è vinto se metà del gruppo supera la prova.
 > Registra comunque le ferite per B4: N = scambi vinti. **[COMBATTIMENTO
-> COMPLETO]** = la regia round-per-round della Scena 11, su M7-B.
+> COMPLETO]** = la regia round-per-round della Scena 11, su M7-B. Il re
+> esce come esca, con gli argani: la tattica è in A.5.
 
 <!-- nuova-pagina -->
 
@@ -5029,11 +5587,11 @@ La pattuglia si riassume in tre righe: Durin vede la Corona e cade in ginocchio
 
 ### Le mappe
 
-![M7-B — Il cortile del duello](Mappe/rendered-stampa-pianta/ARC07-MAPPE-DEFINITIVO_map05_cortile-interno-36-m-27-m-24-col-18-righe-1-5-m.svg)
+![M7-B — Il cortile del duello](Mappe/rendered-stampa-pianta/ARC07-MAPPE-DEFINITIVO_map05_copia-del-dm-non-mostrare-ai-giocatori-cortile-i.svg)
 
 <!-- nuova-pagina -->
 
-![M7-B — Indicazioni e legenda](Mappe/rendered-stampa-pianta/ARC07-MAPPE-DEFINITIVO_map05_cortile-interno-36-m-27-m-24-col-18-righe-1-5-m_legenda.svg)
+![M7-B — Indicazioni e legenda](Mappe/rendered-stampa-pianta/ARC07-MAPPE-DEFINITIVO_map05_copia-del-dm-non-mostrare-ai-giocatori-cortile-i_legenda.svg)
 
 <!-- nuova-pagina -->
 
@@ -5083,15 +5641,15 @@ Lo schema ASCII di prima, da cui è stato disegnato lo schema (`scripts/render_s
    ⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️⛰️
         ╔════════════ 🔔 torre nord, +120 ═══════╗
         ║  fucina originale · la statua del re    ║  ← Zona 1: HAMMERFIST GIOVANE
-        ║  CORTILE INTERNO, +100 → M7-B (duello)  ║     mura bianche, sicura
-        ╚═══ porta e targa ════════ postierla ▫ 🗼╝  ← Zona 3: mura all'alba
-              ╲ rampa finale ┊          scale ▲▲▲ ┊⇣    🌲🌲🌲🌲 BOSCO A EST
-        ░░░░░░ SPIANATA DEGLI ARIETI, +80 ░░░░░░   ┊⇣    🌲 ✦ portale, ~500 m
-                ╲╱╲╱ strada a tornanti ╲╱╲╱        ┊⇣    🌲🌲🌲🌲 (Scene 1-2)
-   · · · · · · · · · piana dell'orda, quota 0 · · ┊ · · ·  ← le tende da 500 m
-   ⛺🔥⛺   ⛺⛺🔥    ⛺🔥⛺    🔥⛺⛺   ⛺🔥⛺   ┊
-   GP1▪   i clan degli orchi, a gruppi   ▪GP2 ┊  ← Zona 2: MARE DI TENDE
-   ⛺🔥⛺ ┏━━━━━━━━━━━┳━━━━━━━━━━━┓ ⛺🔥⛺ ◄┘  via dei PG: fianco est, poi da nord
+        ▫  CORTILE INTERNO, +100 → M7-B (duello)  ║     mura bianche, sicura
+        ╚═══ porta e targa ═══════════════════ 🗼╝  ← Zona 3: mura all'alba
+ ⇣┊           ╲ rampa finale           scale ▲▲▲        🌲🌲🌲🌲 BOSCO A EST
+ ⇣┊    ░░░░░░ SPIANATA DEGLI ARIETI, +80 ░░░░░░          🌲 ✦ portale, ~500 m
+ ⇣┊            ╲╱╲╱ strada a tornanti ╲╱╲╱               🌲🌲🌲🌲 (Scene 1-2)
+ · ┊ · · · · piana dell'orda, quota 0 · · · · · · ·  ← le tende da 500 m
+ ┊ ⛺🔥⛺   ⛺⛺🔥    ⛺🔥⛺    🔥⛺⛺   ⛺🔥⛺
+ ┊ GP1▪   i clan degli orchi, a gruppi   ▪GP2   ← Zona 2: MARE DI TENDE
+ └►⛺🔥 ┏━━━━━━━━━━━┳━━━━━━━━━━━┓ ⛺🔥⛺    via dei PG: fianco ovest, poi da nord-ovest
    🔥⛺⛺ ┃ ▪▪ ▪▪ ▪▪  ┃  ▪▪ ▪▪ ▪▪ ┃ ⛺⛺🔥      ⚔️ ZOG'TAR + 4 guardie (Sc. 8, M7-C)
    ⛺⛺🔥 ┣━━━━ ╔═══╩═══╗ ━━━━━┫ 🔥⛺⛺      ~1 km di cammino: cinque blocchi
    ⛺🔥⛺ ┃ ▪▪ ▪▪ ║COMANDO║ ▪▪ ▪▪ ┃ ⛺🔥⛺      👤 VATORE fra le tende (Sc. 9)
@@ -5112,13 +5670,13 @@ Lo schema ASCII di prima, da cui è stato disegnato lo schema (`scripts/render_s
      0 m                                               ╲__ piana · ⛺🔥⛺ · COMANDO
          ├── dal ciglio, giù per i tornanti: circa 500 m ──┤ le tende, fino a 1 km ──┤
  La via dei PG non è questa sezione: dalla postierla (+100) giù per il
- fianco est, 100 m di dislivello, lungo il lato est del campo fino alla
+ fianco ovest, 100 m di dislivello, lungo il lato ovest del campo fino alla
  tenda, a circa 1 km di cammino; all'alba si risale lo stesso fianco.
 ────────────────────────────────────────────────────────────────────────
 LEGENDA · ⛰️ montagna · 🏰╔╗ mura bianche, nuove · 🔔 campane · 🗼 torre est ·
 ▫ postierla · ░ la spianata, nuda · ╲ la rampa finale [CANONE — DM 2026-11-04,
 P16, le mura del 372] e i tornanti · ▲ scale d'assedio sul tratto est · ⇣ la discesa
-del fianco est · ⛺🔥 i clan degli orchi, tende a gruppi attorno al fuoco
+del fianco ovest · ⛺🔥 i clan degli orchi, tende a gruppi attorno al fuoco
 della banda (copertura) · ▪▪ le lance hobgoblin, quattro tende attorno al
 fuoco, ad anello attorno al capo · ━ le vie battute · ▪GP posti di guardia · ╔╗
 la tenda del comando, sola nel suo spiazzo · ┊◄ la via dei PG · 👤 Vatore ·
@@ -5139,7 +5697,7 @@ ragioni, nelle note di M7-A dell'Atlante<!-- apparato --> (`Mappe/ARC07-MAPPE-DE
 M7-R allarga M7-A alla valle intera: le montagne a nord con le miniere, la
 fortezza sul gradone, la spianata degli arieti e i tornanti, la piana col mare
 di tende e il campo del capo, il bosco a est dove posa il portale, le colline a
-sud dove dorme il drago, e la via degli eroi giù per il fianco est. Il riquadro
+sud dove dorme il drago, e la via degli eroi giù per il fianco ovest. Il riquadro
 tratteggiato è M7-A. È uno schema disegnato come M7-A, senza griglia e senza
 scala: dice dove sta ogni cosa, e le distanze sono scritte nella legenda. Non
 serve a muovere le pedine. Si stampa nell'appendice della regione del booklet
@@ -5168,54 +5726,104 @@ La griglia ASCII da cui è generata la pianta (si modifica la griglia, poi si ri
 
 ```
 ════════════════════════════════════════════════════════════════════════
- CORTILE INTERNO — 36 m × 27 m (24 col × 18 righe · 1,5 m) · cielo aperto
+ COPIA DEL DM, NON MOSTRARE AI GIOCATORI · CORTILE INTERNO — 36 m × 27 m (24 col × 18 righe · 1,5 m) · cielo aperto
  Nord in alto, la montagna. Skullcrusher entra da V1 (~45 m) e picchia. PG dalla riga 16.
 ════════════════════════════════════════════════════════════════════════
 COL →  A B C D E F G H I J K L M N O P Q R S T U V W X
 01    ☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️⚫☁️☁️   Skullcrusher in quota, circa 45 m (V1)
 02    ☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️   zona aerea: serve volo o gittata
-03    ☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️☁️
-04    🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🚪🚪🏰🏰🗼🔔🏰🏰🏰🏰   mura +4,5 m · O-P porta alla montagna · S torre nord, T campane
-05    🏰⬛🏮🏮⬛🟫🟫🟫🟫🟫🟫🗿🗿⬜⬜⬜🟫🟫🟫🟫🟫🟫🟫🏰   B-E fucina originale (C-D forgia) · L-M la statua del re
-06    🏰⬛🟫🟫🪨🪨🟫🟫🟫🟫⬜⬜⬜⬜🟫🟫🟫🪨🪨🟫🟫🟫🟫🏰   macerie: copertura +4 CA
-07    🏰🟫⚒🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰   C l'incudine del rito (Scena 12)
-08    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟦🟫🟫🟫🏰   T il pozzo: sotto c'è la cisterna
-09    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰   impronta del drago, 4,5 m
-10    🏰🏗🟫🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🟫🏗🏰   B e W le gru: dal camminamento la corda scende qui
-11    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫⚔⚔⚔🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰
-12    🏰🟫🟫🟫🪨🪨🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🪨🪨🟫🟫🟫🟫🏰   macerie: copertura +4 CA
-13    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰
-14    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰
-15    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🏰
-16    🏰🟫🟫🔵🟫🟫🔵🟫🟫🟫🟫⬜⬜🟫🟫🟫🔵🟫🟫🔵🟫🟫🟫🏰   i 4 PG
-17    🏰🟫🟫🟫🟫🟫🟫🟫🟫🟫🟫🔵⬜🟫🟫🟫🟫🟫🟫🟫🟫🟫⬜🏰   Re Thorek I, alle spalle dei PG
-18    🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🏰🚪🚪🏰🏰🏰🏰🏰🏰🏰🏰🏰🚪🗼   L-M porta principale (la targa) · W postierla · X torre est
+03    🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🚪🚪🔳🔳🔳🔳🔳🔳🔳🔳
+04    🔳🔳🔳🔳🔳🔳🔵🔵🔵🔵🔳🔳🔳🔳🚪🚪🔳🔳🗼🔔🔵🔵🔳🔳   camminamento +10,5 m (righe 03-04) · O-P porta alla montagna · S torre nord, T campane
+05    🔳⬛🏮🏮⬛🟫🟫🟫🟫🟫🟫🗿🗿⬜⬜⬜🟫🟫🟫🟫🟫🔳🔳🔳   B-E fucina originale (C-D forgia) · L-M la statua del re
+06    🔳⬛🟫🟫🪨🪨🟫🟫🟫🟫⬜⬜⬜⬜🟫🟫🟫🪨🪨🟫🟫🪜🔳🔳   macerie: copertura +4 CA
+07    🔳🔳🟫⚒🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳   D l'incudine del rito (Scena 12)
+08    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🟫🟦🟫🪜🔳🔳   T il pozzo: sotto c'è la cisterna
+09    🔳🔳🪜🔵🌉🔵🟫🟫🟫🟫🟫⬜⬜🔵🟫🟫🟫🟫🔵🌉🔵🪜🔳🔳   impronta del drago, 4,5 m
+10    🔳❔🪜🌉🌉🌉🟫🟫🟫🟫🟫⬜⬜🟫🟫🟫🟫🟫🌉🌉🌉🪜🔳🔳   D e U le gru, con le corde; C e V le scale
+11    🔳🔳🪜🔵🌉🔵🟫🟫🟫🔵🟫⬜⬜🟫🟫🟫🟫🟫🔵🌉🔵🪜🔳🔳
+12    🔳🔳🪜🏗🪨🪨🟫🟫🟫🟫🔵⬜🔵🟫🟫🟫🟫🪨🪨🟫🏗🪜🔳🔳   macerie: copertura +4 CA
+13    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫🟫🔵⬜🟫🟫🟫🟫🟫🟫🟫🟫🪜🔳🔳
+14    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫🔵⬜⬜🔵🌉🔵🟫🟫🟫🟫🟫🪜🔳🔳
+15    🔳🔳🪜🟫🟫🟫🟫🟫🟫🟫🟫⬜⬜🌉🌉🌉🟫🟫🟫🟫🟫🟫🔳🔳
+16    🔳🔳🔳🔵🟫🟫🔵🟫🟫🟫🟫⬜⬜🔵🌉🔵🔵🟫🟫🔵🔵🟫🔳🔳   i 4 PG
+17    🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🚪⬜🔳🔳🔳🔳🔳🔳🔳🔳⬜⬜🔳   Re Thorek I, alle spalle dei PG
+18    🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🚪🚪🔳🔳🔳🔳🔳🔳🔳🔳🔳🔳🗼   L-M porta principale (la targa) · postierla: porta segreta in B10 · X torre est
 ════════════════════════════════════════════════════════════════════════
-LEGENDA · ☁️ zona aerea (serve volo o gittata) · ⚫ Skullcrusher · ⚔ impronta
+LEGENDA · ☁️ zona aerea, righe 01-02 (serve volo o gittata) · ⚫ Skullcrusher · ⚔ impronta
 d'atterraggio del drago (Enorme) · 🟫 cortile · ⬜ il selciato dalla porta
-principale alla statua, alla porta della montagna e alla postierla ·
+principale alla statua e alla porta della montagna ·
 🪨 macerie (copertura +4) ·
-🏰 mura e camminamenti (+4,5 m, arcieri nani) · 🔵 PG e Re Thorek I ·
+🔳 pedana rialzata, il camminamento sul colmo (+10,5 m, largo 3 m, arcieri nani) · 🪜 le due scale
+dal cortile al camminamento (pianerottoli in C16 e V05, a +10,5 m;
+salita con 6 m: ovest 1 round, est 2; con 9 m: 1 round) · 🚪 porta principale (L-M18), postierla
+(porta segreta in B10) e porta della montagna (O-P04), tutte a livello del cortile · 🔵 PG e Re Thorek I ·
 ⬛🏮 la fucina originale e la sua forgia · ⚒ l'incudine del rito · 🗿 la statua
 del re · 🟦 il pozzo sulla cisterna · 🏗 gru con le corde · 🗼 torri · 🔔 campane.
+@nome 🔳 ; Camminamento sulle mura, +10,5 m
+@nome 🪜 ; Scale a +10,5 m (6 m: ovest 1 round, est 2 / 9 m: 1 round)
+@nome 🚪 ; A terra: porta principale e della montagna
 @north N
-@mark 1 ; V1 ; Skullcrusher (quota ~45 m)
-@mark 2 ; D16 ; Thorik
-@mark 3 ; G16 ; Tordek
-@mark 4 ; L17 ; Re Thorek I (8 pf se la Scena 10 è andata male)
-@mark 5 ; Q16 ; Artemis
-@mark 6 ; T16 ; Hella, con Durik accanto
+@deroga posa/nel-muro ; porta principale e porta della montagna attraversano il muro a terra, sotto il camminamento, che la griglia a un livello disegna sopra di loro
+@deroga freccia/bloccata ; i cavi arrivano sul punto dove il drago cade, le catene entrano nelle gru e il re va a mettersi sul suo posto
+@mark 1 ; V1 ; Skullcrusher (quota ~45 m) ; SK ; capo
+@mark 2 ; D16 ; Thorik ; TH
+@mark 3 ; G16 ; Tordek ; TK
+@mark 5 ; Q16 ; Artemis ; AR
+@mark 6 ; T16 ; Hella, con Durik accanto ; HE
 @mark 7 ; C5 ; La fucina originale, accesa da stanotte
 @mark 8 ; T8 ; Il pozzo sulla cisterna
 @mark 9 ; T4 ; Le campane della torre nord
-@mark 10 ; W18 ; La postierla
-@mark 11 ; U16 ; Durik, accanto a Hella
-@mark 12 ; W2 ; Wyvern 1, di scorta: entra dal round 2
-@mark 13 ; X2 ; Wyvern 2, di scorta: entra dal round 2
+@mark 10 ; B10 ; La porta segreta (postierla), dietro la scala ovest
+@mark 11 ; U16 ; Durik, accanto a Hella ; DU
+@mark 12 ; M1 ; Wyvern 1, di scorta: entra dal round 2 ; V1
+@mark 13 ; O1 ; Wyvern 2, di scorta: entra dal round 2 ; V2
+@zone A03-X04 ; Camminamento nord a 10,5 m, merlatura a nord
+@zone A17-X18 ; Camminamento sud a 10,5 m, merlatura a sud
+@zone A05-B16 ; Camminamento ovest a 10,5 m, merlatura a ovest
+@zone W05-X16 ; Camminamento est a 10,5 m, merlatura a est
 @tipo tattica esterno
 @luogo Hammerfist ≈372 DR, il cortile interno e la porta principale
 @quota 620 m ; s.l.m. [CANONE — DM 2026-11-04: piana a 520 m, come nel 1372 di ARC-08]
 @dislivello +100 m ; sulla piana dell'orda, a sud
+@stile simboli
+@fascia 1-18 ; 100 m ; cortile interno
+@taglia V1 ; Enorme
+@volo V1 ; ~45 m
+@taglia M1 ; Grande
+@volo M1
+@taglia O1 ; Grande
+@volo O1
+@sale C08-C15 ; S
+@archi C08-C15
+@zone C08-C15 ; Scala ovest su archi: sotto si passa alla porta segreta
+@sale V06-V14 ; N
+@mark 20 ; L13 ; Re Thorek I, l'esca: parte da L17 (8 pf se la Scena 10 è andata male) ; RT
+@mark 21 ; K14 ; Brynja, a un passo dal re ; BR
+@mark 22 ; K12 ; Posto d'attacco al drago a terra ; P1
+@mark 23 ; M12 ; Posto d'attacco al drago a terra ; P2
+@mark 24 ; J11 ; Posto d'attacco al drago a terra ; P3
+@mark 25 ; N09 ; Posto d'attacco al drago a terra ; P4
+@punta D10 ; K10 ; B1
+@punta U10 ; M10 ; B2
+@punta O15 ; L11 ; B3
+@impronta K09-M11 ; Il drago cade qui
+@partenza L17
+@ruolo D09-F11 ; ingegnere
+@ruolo S09-U11 ; ingegnere
+@ruolo N14-P16 ; ingegnere
+@ruolo G04-J04 ; balestriere
+@ruolo U04-V04 ; balestriere
+@composizione G04-J04 ; Balestrieri
+@composizione U04-V04 ; Balestrieri
+@nome 🌉 ; Fossa coperta di assi: sotto, l'argano con 4 nani; B1, B2, B3 sono le baliste degli argani 1, 2 e 3
+@nome 🔵 ; Nani agli argani (4 per argano), balestrieri sulle mura, alleati
+@path Cavo e arpione dell'argano 1 (verso K10) ; D10 K10 ; #8b1a1a
+@path Cavo dell'argano 2 (verso M10) ; U10 M10 ; #8b1a1a
+@path Cavo dell'argano 3 (verso L11) ; O15 L11 ; #8b1a1a
+@path Catena di ancoraggio 1 (alla gru) ; D10 D12 ; #222222
+@path Catena 2 (alla gru) ; U10 U12 ; #222222
+@path Catena 3 (all'anello nel selciato, M15) ; O15 M15 ; #222222
+@path Il re fa da esca: da L17 a L13 ; L17 L13 ; #b8860b
 ```
 <!-- /apparato -->
 
@@ -5223,9 +5831,17 @@ Le posizioni dei PG sono di riferimento: le sceglie il tavolo, e se non le
 sceglie sfalsale su due righe, perché una linea di 30 m lungo la riga 16 li
 prende tutti. Il re è alle loro spalle, a L17.
 
+Il re esce come esca (A.5) e va da L17 a L13; il drago atterra in K-M 9-11.
+Gli argani stanno in fosse coperte nel cortile, ciascuno con la sua balista:
+D-F 9-11 (B1 in D10, ancorato alla gru D12), S-U 9-11 (B2 in U10, ancorato
+alla gru U12), N-P 14-16 (B3 in O15, ancorato all'anello M15). Il pozzo T8
+resta sul lato est, sopra la cisterna. La griglia qui sopra li segna, e la
+stessa pianta disegnata è
+<!-- apparato -->`Immagini/mappa-argani-m7b.png`<!-- /apparato -->: è del DM.<!-- apparato -->`[CANONE — DM 2026-12-05: argani e baliste li piazza il DM]`<!-- /apparato -->
+
 Il cortile sta a +100 m sulla piana dell'orda. Dal camminamento sud si guarda
-giù: la spianata degli arieti 20 m più in basso, nuda, e oltre il ciglio la
-piana, 100 m sotto, con le tende fino all'orizzonte.
+giù: la spianata degli arieti 30,5 m più in basso, nuda, e oltre il ciglio la
+piana, circa 110 m sotto, con le tende fino all'orizzonte.
 
 ### Sotto la montagna: la Scena 5
 
@@ -5263,7 +5879,8 @@ La griglia e i tre blocchi di accompagnamento stanno in
 `Mappe/ARC07-MAPPE-M7C-TENDA-DEL-COMANDO.md`, compilati dal contratto JSON
 `Mappe/ARC07-MAPPE-M7C-TENDA-DEL-COMANDO.json` (modalità 3 della skill delle
 mappe: la griglia non si scrive a mano).
-<!-- /apparato --> La tenda misura 13,5 m × 7,5 m di pavimento, 16,5 m ×
+<!-- /apparato -->
+La tenda misura 13,5 m × 7,5 m di pavimento, 16,5 m ×
 10,5 m col telo: un padiglione di pelle nera a tre pali in fila sotto il colmo,
 alto 6 m al colmo e 3 m alle pareti. Sta sola in mezzo allo spiazzo del
 capo, terra battuta senza recinto, come il campo di un capo nomade: davanti
@@ -5273,8 +5890,8 @@ metri, ci sono le lance della Guardia della Mano attorno ai loro fuochi e, a
 ovest, i ripari dei clan degli orchi. Se il tavolo bombarda la tenda
 dall'alto, le regole sono nel supplemento «Il barile sulla tenda» (ARC-07).
 
-**Dove sta chi, se la griglia non è stampata.** I PG arrivano da nord, per la
-via, a M2–N3. La soglia è a nord, M9–N9, in piena luce del braciere a L10. I
+**Dove sta chi, se la griglia non è stampata.** I PG, che vengono da nord-ovest,
+entrano in griglia dalla via, a M2–N3. La soglia è a nord, M9–N9, in piena luce del braciere a L10. I
 tre pali sono a K12, N12 e Q12; quello centrale, N12, porta la runa della
 barriera di lame. Zog'tar siede sul seggio a O13–P14, con il braciere del
 seggio a K14; le quattro guardie gli stanno attorno, a M13, N13, Q14 e M14.

@@ -68,7 +68,7 @@ PAGINA_MM = 210.0
 MARGINE_INTERNO_MM, MARGINE_ESTERNO_MM = 20.0, 15.0
 COLONNE = 2
 GUTTER_MM = PAGINA_MM * 0.04      # default di Typst per `columns`
-CORPO_PT = 10.2
+CORPO_PT = 10.8   # ADR-0187: era 10,2 (ADR-0122)
 FONT_TESTO = ROOT / "scripts" / "fonts" / "EBGaramond[wght].ttf"
 #: Sotto i 45 il testo si spezza in singhiozzi; sopra i 75 l'occhio perde la riga
 #: di ritorno. In due colonne si sta volentieri nella parte bassa.

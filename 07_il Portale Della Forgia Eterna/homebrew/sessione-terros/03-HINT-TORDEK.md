@@ -1,4 +1,5 @@
 # ⚒️ Tordek — Incudine e Martello
+<!-- breve: Per Tordek -->
 
 > *Per il giocatore di Tordek. Leggi in privato. Qui non ci sono istruzioni:
 > sono cose che il TUO personaggio sente, ricorda o si porta dentro. Cosa

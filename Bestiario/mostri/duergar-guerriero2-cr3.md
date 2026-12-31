@@ -10,7 +10,7 @@ spazio: 1,5 m
 portata: 1,5 m
 sensi: scurovisione 36 m
 ca: 19
-ca-dettaglio: touch 10, flat-footed 19
+ca-dettaglio: touch 10, flat-footed 19 (+7 mezza armatura, +2 scudo pesante di acciaio)
 pf: 20
 pf-dado: 2d10+8
 ts: Temp +6, Rifl +1, Vol +0

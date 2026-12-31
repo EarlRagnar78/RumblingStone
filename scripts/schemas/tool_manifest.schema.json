@@ -156,6 +156,10 @@
               "type": "string"
             }
           },
+          "nome": {
+            "type": "boolean",
+            "description": "Il valore compone un percorso: solo un nome semplice, senza cartelle."
+          },
           "repeatable": {
             "type": "boolean"
           },
@@ -323,7 +327,28 @@
         },
         "system": {
           "type": "boolean",
-          "description": "Modifica il sistema fuori dal repo (pacchetti, sudo, container): il server MCP non lo lancia mai."
+          "description": "Modifica il sistema fuori dal repo (pacchetti, sudo, container, scarichi in ~/.cache) o avvia un server che non termina: il server MCP non lo lancia mai."
+        },
+        "mcp_vietati": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Gli argomenti che il server MCP rifiuta anche se il tool li ammette da riga di comando (S-7, ADR-0148): valori di sottocomando o posizionali, e flag (cominciano per «-», e non compaiono nello schema)."
+        },
+        "mcp_a_secco": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "I flag di prova di un tool che senza scrive: in sola lettura ne serve uno."
+        },
+        "mcp_scrittura": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "I sottocomandi e i flag che scrivono file in un tool di lettura: dal server partono solo con --allow-write."
         }
       }
     },

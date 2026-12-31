@@ -96,7 +96,7 @@ def confronta(rel: str, prima: "str | None", dopo: str) -> "dict[str, tuple[int,
 
 def coppie(rev: str) -> "list[tuple[str, str | None, str]]":
     """(file, testo prima, testo dopo) per i file di gioco cambiati da `rev`."""
-    base = _git("merge-base", rev, "HEAD").strip()
+    base = _git("merge-base", "--end-of-options", rev, "HEAD").strip()
     out = []
     for rel in vs.cambiati(rev):
         try:

@@ -20,6 +20,7 @@ COLONNE:  A B C D E F G H I J K L M N O P
 @luogo Dauth, bastioni sud
 @quota 544 m ; s.l.m., il camminamento sulle mura sud
 @dislivello +12 m ; sul piede esterno delle mura, alte 12 m come ad Ávila
+@curva +12 m ; B3
 @collega A01 ; fuori mappa ; la città sotto il bastione non ha una griglia: la carta si gioca sul camminamento e in cielo
 @collega P01 ; fuori mappa ; la città sotto il bastione non ha una griglia: la carta si gioca sul camminamento e in cielo
 @taglia I2 ; Grande

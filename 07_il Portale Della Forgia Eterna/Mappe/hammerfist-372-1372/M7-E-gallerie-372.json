@@ -327,7 +327,46 @@
    ]
   }
  ],
- "notes": [
+ "hazards": [
+  {
+   "type": "🏮",
+   "at": [
+    12,
+    8
+   ],
+   "label": "Lampada a olio, una ogni dieci passi",
+   "effect": "fa luce per 9 m di raggio, come ogni 🏮 della legenda"
+  },
+  {
+   "type": "🟫",
+   "at": [
+    25,
+    9
+   ],
+   "label": "Gallerie strette",
+   "effect": "larghe 1,5 m: si passa uno alla volta"
+  }
+ ],
+ "tattiche": [
+  "**Nessuno scontro previsto.** Qui i PG possono incontrare Mastro Costruttore Zeth (`ARC07-DEF-4`, Scena 5). Cercarlo costa una tacca.",
+  "**Chi si trova dove**: Zeth è solo, in K10, nella galleria maestra. Scrive rune col gesso e ne cancella metà col pollice. Il chierico incappucciato di cui parla non è più in fortezza: resta un odore di cera nera.",
+  "**Come reagisce**: continua a lavorare mentre parla. Se gliele chiedono vende rune da un colpo solo; prezzi ed effetti stanno nella Scena 5."
+ ],
+ "evoluzione": [
+  {
+   "stato": "B · L'affaccio",
+   "trigger": "i PG vanno in S13–V15 e guardano giù da T14",
+   "griglia": "niente",
+   "effetto": "vedono dall'alto la fucina grande (M7-F), coi fabbri al lavoro; è solo una vista, non una scena"
+  },
+  {
+   "stato": "C · Mille anni dopo",
+   "trigger": "è il Giorno 3 dell'assedio, nel 1372",
+   "griglia": "si usa la M7-E/1372",
+   "effetto": "le rune sono diventate glifi di interdizione, e le miniere sono ingombre"
+  }
+ ],
+ "note_dm": [
   "Canone 372: DEF-4 Scena 5 (gallerie strette, travi nuove, una lampada ogni dieci passi, segni a gesso, Zeth che lavora più in fondo).",
   "Le rune di Zeth qui sono colore: nel 372 non hanno effetto (D30).",
   "L'affaccio sulla fucina grande è D45: la fucina grande sta sotto, e la si vede scendendo da Zeth."

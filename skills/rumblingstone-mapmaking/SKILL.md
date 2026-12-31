@@ -212,7 +212,8 @@ python3 scripts/import_ultraclear.py ULTRACLEAR.md -o OUT.draft.json --json-repo
 python3 scripts/export_map_png.py rendered/<mappa>.svg   # hi-res PNG (print / hero input)
 python3 scripts/export_uvtt.py <file.md>           # .uvtt/.dd2vtt (Foundry/Roll20: muri+luci)
 python3 scripts/validate_maps.py                   # CI gate (run before commit)
-python3 scripts/collaudo_mappe.py <file.md>        # does it play? (ADR-0082)
+python3 scripts/verifica_mappe.py [<file.md>]      # THE standard check: does it pass? (ADR-0196)
+python3 scripts/collaudo_mappe.py <file.md>        # detail: does it play? (ADR-0082)
 python3 scripts/qualita_mappe.py <file.md>         # how good is it? score and findings (ADR-0098)
 python3 scripts/qualita_mappe.py --classifica      # the whole corpus, worst first
 python3 scripts/dm.py asset texture && python3 scripts/dm.py maps texture   # CC0 texture theme, all maps
@@ -236,9 +237,10 @@ Evoluzione; accanto `rendered/` (e, dove adottati, `rendered-texture/`,
 ## Prima di consegnare
 
 - SVG rigenerato e identico? `python3 scripts/validate_maps.py`
-- Si gioca? `python3 scripts/collaudo_mappe.py <file.md>`: zero classe E o
-  `@deroga`, poi il collaudatore a freddo (regola 9).
-- È buona? `python3 scripts/qualita_mappe.py <file.md>`
+- Passa? `python3 scripts/verifica_mappe.py <file.md>`: zero bloccanti (rilievi
+  E, `percorso/*`, errori di qualità), corretti o con `@deroga`. Exit 2: non ha
+  guardato. Cella e messaggio degli avvisi con `--json`, il voto con
+  `qualita_mappe.py`. Poi il collaudatore a freddo (regola 9).
 - Glifo o texture sostituiti? `python3 scripts/misura_resa.py --check` e la
   scelta del DM (regola 5).
 - La hero map sposta porte, stanze o accessi rispetto all'SVG? Si butta.
@@ -248,5 +250,6 @@ Evoluzione; accanto `rendered/` (e, dove adottati, `rendered-texture/`,
 I controlli che non chiedono un giudizio, da far girare prima di consegnare.
 Quello che qui non c'è resta giudizio di chi legge (registro delle norme).
 
+- `python3 scripts/verifica_mappe.py`: collaudo, qualità e sovrapposizione 372-1372 in un comando, bloccante in CI (ADR-0196).
 - `python3 scripts/validate_booklets.py`: pianta da stampa e legenda per ogni mappa (ADR-0106).
 - `python3 scripts/misura_standard_tavolo.py`: la mappa sta vicino alla scena dello scontro.

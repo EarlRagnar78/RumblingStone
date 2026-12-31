@@ -67,8 +67,8 @@ def git(args: list[str], cwd: str) -> str:
 
 def changed_files(base: str, head: str, cwd: str) -> list[tuple[str, str]]:
     """[(status, path)] tra merge-base(base, head) e head."""
-    merge_base = git(["merge-base", base, head], cwd)
-    out = git(["diff", "--name-status", f"{merge_base}..{head}"], cwd)
+    merge_base = git(["merge-base", "--end-of-options", base, head], cwd)
+    out = git(["diff", "--name-status", "--end-of-options", f"{merge_base}..{head}"], cwd)
     rows: list[tuple[str, str]] = []
     for line in out.splitlines():
         parts = line.split("\t")
@@ -81,9 +81,9 @@ def changed_files(base: str, head: str, cwd: str) -> list[tuple[str, str]]:
 
 def structural_authors(base: str, head: str, cwd: str) -> set[str]:
     """Email degli autori dei commit (merge esclusi) che toccano file strutturali."""
-    merge_base = git(["merge-base", base, head], cwd)
+    merge_base = git(["merge-base", "--end-of-options", base, head], cwd)
     out = git(["log", "--no-merges", "--format=%x00%ae", "--name-only",
-               f"{merge_base}..{head}"], cwd)
+               "--end-of-options", f"{merge_base}..{head}"], cwd)
     authors: set[str] = set()
     for block in out.split("\x00")[1:]:
         lines = [x for x in block.splitlines() if x.strip()]
@@ -111,7 +111,7 @@ def changelog_righe_storte(testo: str) -> list[tuple[int, int]]:
 
 def righe_aggiunte(base: str, head: str, cwd: str, path: str, prefisso: str) -> int:
     """Quante righe che cominciano con `prefisso` il range aggiunge a `path`."""
-    diff = git(["diff", "--unified=0", f"{base}...{head}", "--", path], cwd)
+    diff = git(["diff", "--unified=0", "--end-of-options", f"{base}...{head}", "--", path], cwd)
     return sum(1 for r in diff.splitlines()
                if r.startswith("+" + prefisso) and not r.startswith("+++"))
 

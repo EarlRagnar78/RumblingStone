@@ -125,6 +125,34 @@ def test_orog_avanzato_e_la_scheda_con_l_archetipo_pf1e():
         assert o.attacchi == poi
 
 
+# --- il nemico prescelto di Dara (DM 2026-12-25: orchi +4, giganti +2) -----
+def _tiri_dara(monkeypatch, **kw):
+    """I (bonus, danni fissi) delle frecce di Dara in un round."""
+    visti = []
+
+    def finto(bonus, ca, dadi, fisso, *a, **k):
+        visti.append((bonus, fisso))
+        return 0
+
+    monkeypatch.setattr(sim, "colpo", finto)
+    sim.R.seed(3)
+    sim.duello(_capo(1000, 0, -100), ["Dara"], round_max=1, **kw)
+    return visti
+
+
+def test_dara_contro_i_giganti_ha_due_a_colpire_e_ai_danni(monkeypatch):
+    # dalla torre, Tiro Rapido +19/+19/+14/+9 e 1d8+8 (ARC08-02 §3)
+    assert _tiri_dara(monkeypatch, giganti=True) == [(21, 10), (21, 10), (16, 10), (11, 10)]
+
+
+def test_dara_contro_gli_hobgoblin_non_ha_il_nemico_prescelto(monkeypatch):
+    assert _tiri_dara(monkeypatch, giganti=False) == [(19, 8), (19, 8), (14, 8), (9, 8)]
+
+
+def test_dara_lettura_srd_solo_ai_danni(monkeypatch):
+    assert _tiri_dara(monkeypatch, giganti=True, dara_srd=True) == [(19, 10), (19, 10), (14, 10), (9, 10)]
+
+
 # --- il punto eroe speso per muovere: un attacco solo ---------------------
 # Card del DM del 2026-11-26, «movimento col punto eroe e attacco completo»:
 # chi compra l'azione di movimento e si muove per arrivare sul nemico fa un
@@ -185,3 +213,23 @@ def test_grimjaw_del_simulatore_e_quello_del_bestiario():
     # +4 Cos: +2 pf per DV
     assert g.furia_pf == 2 * s["dv"]
     assert g.tiro == [(b, (1, 8), s["tdmg"], 20, 3, "") for b in s["tiro"]]
+
+
+# --- i pregen del simulatore sono quelli di ARC08-02 §3 ----------------
+_SCHEDE = (_RADICE / "08_La Battaglia Di Hammerfist/ARC08-02-SCHEDE-PERSONAGGI-REGOLAMENTO.md")
+
+
+def _scheda_pregen(nome):
+    """La sezione «### **NOME, ...**» di §3."""
+    testo = _SCHEDE.read_text(encoding="utf-8")
+    testo = testo[testo.index("## **3. SCHEDE DEI PNG GIOCABILI"):testo.index("## **4. GUIDA RAPIDA")]
+    return next(b for b in re.split(r"(?m)^### ", testo)[1:] if b.lstrip("*").startswith(nome.upper()))
+
+
+def test_pregen_del_simulatore_sono_quelli_delle_schede():
+    for nome, e in sim.EROI.items():
+        s = _scheda_pregen(nome)
+        pf = int(re.search(r"\| \*\*PF\*\* \| \*\*(\d+)\*\*", s).group(1))
+        ca = int(re.search(r"\| \*\*CA\*\* \| \*\*(\d+)\*\*", s).group(1))
+        vol = int(re.search(r"Vol \*\*\+(\d+)\*\*", s).group(1))
+        assert (e["pf"], e["ca"], e["vol"]) == (pf, ca, vol), nome

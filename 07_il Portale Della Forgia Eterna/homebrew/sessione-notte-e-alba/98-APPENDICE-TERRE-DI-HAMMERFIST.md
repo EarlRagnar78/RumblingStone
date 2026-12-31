@@ -65,8 +65,8 @@ Dalla torre nord, il punto più alto della fortezza, si vede tutta la notte che 
 
 
 - **La torre nord**, a +120 m sulla piana.
-- **La porta e il cortile**, a +100 m. Si sale dalla piana per la strada a tornanti, oppure dal fianco est della montagna, che è la via degli eroi nella notte.
-- **Le mura**, sul ciglio del gradone. Sul fronte sud stanno 24,5 m sopra la spianata, e le scale non ci arrivano. Sul tratto est il fianco della montagna arriva al piede delle mura, ed è lì che salgono le scale d'assedio `[CANONE — DM 2026-11-04, P16]`.
+- **La porta e il cortile**, a +100 m. Si sale dalla piana per la strada a tornanti, oppure dal fianco ovest della montagna, che è la via degli eroi nella notte.
+- **Le mura**, sul ciglio del gradone. Sul fronte sud la cima è 30,5 m sopra la spianata, e le scale non ci arrivano. Sul tratto est il fianco della montagna arriva al piede delle mura, ed è lì che salgono le scale d'assedio `[CANONE — DM 2026-11-04, P16]`.
 - **La spianata degli arieti**, a +80 m. Gli arieti si montano lì, e da lì una rampa che sale di venti metri, addossata al gradone, arriva fino alla porta.
 - **Il pendio sotto la spianata.** Dalla piana alla spianata sono ottanta metri di salita ripida, che la strada vince a tornanti larghi sei metri, due carri affiancati. Il pendio è lo stesso del 1372 `[CANONE — DM 2026-11-20, card]`.
 - **La piana**, a 520 m sul mare: il mare di tende, fra 500 m e 1 km dalle mura.
@@ -92,7 +92,7 @@ Dentro le mura, stanotte, non dorme davvero nessuno.
 
 **Le gallerie sotto la fucina (Scena 5, costa una tacca).** Sotto la fucina il caldo finisce di colpo. Zeth traccia rune col gesso sulle pareti e ne cancella metà col pollice; i suoi scavatori hanno l'unico piccone d'adamantio della fortezza. Più in basso, dove scendono i bambini e i vecchi, ci sono le miniere da cui la fortezza è nata.
 
-**I camminamenti (Scena 10).** A 4,5 m da terra, sul ciglio del gradone. Il tratto est è quello dove il fianco della montagna arriva al piede delle mura: lì salgono le scale, e lì monta la guardia il gruppo di Hrodgar.
+**I camminamenti (Scena 10).** A 10,5 m da terra, larghi quanto due nani affiancati, sul ciglio del gradone. Il tratto est è quello dove il fianco della montagna arriva al piede delle mura: lì salgono le scale, e lì monta la guardia il gruppo di Hrodgar.
 
 ## L'economia e il mercato, stanotte
 

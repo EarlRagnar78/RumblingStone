@@ -39,10 +39,24 @@ skill = []
 "creature.gradi" = { eredita = "dnd35", motivo = "stessi gradi" }
 "creature.liste_incantesimi" = { eredita = "dnd35", motivo = "stesse liste" }
 "creature.armi" = { eredita = "dnd35", motivo = "stesse armi" }
+"creature.invocazioni" = { eredita = "dnd35", motivo = "stesse invocazioni" }
+"creature.psionici" = { eredita = "dnd35", motivo = "stessi poteri psionici" }
 "creature.incantatori" = { eredita = "dnd35", motivo = "stesse tabelle" }
 "creature.prestigio" = { eredita = "dnd35", motivo = "stessi requisiti" }
 "creature.base" = { eredita = "dnd35", motivo = "stesse creature base" }
 "bonus.cumulo" = { eredita = "d20", motivo = "famiglia" }
+"creature.png_livelli" = { non_supportato = "sistema di prova: nessun dato né codice per questa capacità (R-297)" }
+"regole.abilita_usi" = { non_supportato = "sistema di prova: nessun dato né codice per questa capacità (R-297)" }
+"regole.ambienti" = { non_supportato = "sistema di prova: nessun dato né codice per questa capacità (R-297)" }
+"regole.archetipi" = { non_supportato = "sistema di prova: nessun dato né codice per questa capacità (R-297)" }
+"regole.condizioni" = { non_supportato = "sistema di prova: nessun dato né codice per questa capacità (R-297)" }
+"regole.domini" = { non_supportato = "sistema di prova: nessun dato né codice per questa capacità (R-297)" }
+"regole.epico" = { non_supportato = "sistema di prova: nessun dato né codice per questa capacità (R-297)" }
+"regole.mitico" = { non_supportato = "sistema di prova: nessun dato né codice per questa capacità (R-297)" }
+"regole.tabelle_gioco" = { non_supportato = "sistema di prova: nessun dato né codice per questa capacità (R-297)" }
+"regole.trappole" = { non_supportato = "sistema di prova: nessun dato né codice per questa capacità (R-297)" }
+"regole.tratti" = { non_supportato = "sistema di prova: nessun dato né codice per questa capacità (R-297)" }
+"regole.veleni_malattie" = { non_supportato = "sistema di prova: nessun dato né codice per questa capacità (R-297)" }
 
 [moduli]
 piu_forte = "incontri:piu_forte"

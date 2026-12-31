@@ -1,0 +1,909 @@
+# sistemi/pf1e/dati/incantesimi_mitici.toml — le versioni mitiche degli incantesimi
+#
+# GENERATO da plans/esperimenti/r292-mitico-epico/estrai_mitico_epico.py da PRD PF1e, Mythic Adventures,
+# mythic_spell_details (devonjones/PSRD-Data@76ea4784, Open Game Content, OGL 1.0a). Non si corregge a mano.
+# Solo il nome dell'incantesimo di base, i moltiplicatori di tier citati dal testo e gli usi di potere mitico
+# in piu'; nessuna descrizione (R-292, lotto 8).
+
+[[incantesimi_mitici]]
+nome = "Ablative Barrier"
+moltiplicatori_tier = [0.5, 1]
+
+[[incantesimi_mitici]]
+nome = "Animal Aspect"
+
+[[incantesimi_mitici]]
+nome = "Animate Dead"
+moltiplicatori_tier = [1]
+usi_di_potere_mitico_max = 2
+
+[[incantesimi_mitici]]
+nome = "Animate Objects"
+
+[[incantesimi_mitici]]
+nome = "Animate Plants"
+
+[[incantesimi_mitici]]
+nome = "Anticipate Peril"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Antimagic Field"
+moltiplicatori_tier = [0.5, 1]
+
+[[incantesimi_mitici]]
+nome = "Arboreal Hammer"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Arcane Cannon"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Ascension"
+
+[[incantesimi_mitici]]
+nome = "Baleful Polymorph"
+
+[[incantesimi_mitici]]
+nome = "Bane"
+
+[[incantesimi_mitici]]
+nome = "Barkskin"
+
+[[incantesimi_mitici]]
+nome = "Battlemind Link"
+
+[[incantesimi_mitici]]
+nome = "Battle Trance"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Beast Shape III"
+
+[[incantesimi_mitici]]
+nome = "Beast Shape II"
+
+[[incantesimi_mitici]]
+nome = "Beast Shape I"
+
+[[incantesimi_mitici]]
+nome = "Beast Shape IV"
+
+[[incantesimi_mitici]]
+nome = "Black Mark"
+
+[[incantesimi_mitici]]
+nome = "Black Tentacles"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Blade Barrier"
+
+[[incantesimi_mitici]]
+nome = "Blasphemy"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Bleed Glory"
+
+[[incantesimi_mitici]]
+nome = "Blessing Of Fervor"
+
+[[incantesimi_mitici]]
+nome = "Bless"
+
+[[incantesimi_mitici]]
+nome = "Blinding Ray"
+
+[[incantesimi_mitici]]
+nome = "Blindness/Deafness"
+
+[[incantesimi_mitici]]
+nome = "Blink"
+
+[[incantesimi_mitici]]
+nome = "Blistering Invective"
+
+[[incantesimi_mitici]]
+nome = "Blood Crow Strike"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Boiling Blood"
+
+[[incantesimi_mitici]]
+nome = "Break Enchantment"
+moltiplicatori_tier = [0.5, 1]
+
+[[incantesimi_mitici]]
+nome = "Break"
+
+[[incantesimi_mitici]]
+nome = "Breath Of Life"
+
+[[incantesimi_mitici]]
+nome = "Burning Gaze"
+
+[[incantesimi_mitici]]
+nome = "Burning Hands"
+
+[[incantesimi_mitici]]
+nome = "Burrow"
+
+[[incantesimi_mitici]]
+nome = "Call Animal"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Call Lightning"
+
+[[incantesimi_mitici]]
+nome = "Cape Of Wasps"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Chain Lightning"
+
+[[incantesimi_mitici]]
+nome = "Changestaff"
+
+[[incantesimi_mitici]]
+nome = "Chaos Hammer"
+
+[[incantesimi_mitici]]
+nome = "Chill Metal"
+
+[[incantesimi_mitici]]
+nome = "Chord Of Shards"
+
+[[incantesimi_mitici]]
+nome = "Circle Of Death"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Cloudkill"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Color Spray"
+moltiplicatori_tier = [0.5, 1]
+
+[[incantesimi_mitici]]
+nome = "Command"
+
+[[incantesimi_mitici]]
+nome = "Companion Mind Link"
+
+[[incantesimi_mitici]]
+nome = "Cone Of Cold"
+
+[[incantesimi_mitici]]
+nome = "Confusion"
+
+[[incantesimi_mitici]]
+nome = "Conjure Black Pudding"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Consecrate"
+
+[[incantesimi_mitici]]
+nome = "Contagion"
+
+[[incantesimi_mitici]]
+nome = "Contingency"
+moltiplicatori_tier = [0.5, 1]
+
+[[incantesimi_mitici]]
+nome = "Control Weather"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Cup Of Dust"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Cure Critical Wounds"
+
+[[incantesimi_mitici]]
+nome = "Cure Light Wounds"
+
+[[incantesimi_mitici]]
+nome = "Cure Moderate Wounds"
+
+[[incantesimi_mitici]]
+nome = "Cure Serious Wounds"
+
+[[incantesimi_mitici]]
+nome = "Damnation Stride"
+
+[[incantesimi_mitici]]
+nome = "Darkness"
+
+[[incantesimi_mitici]]
+nome = "Daybreak Arrow"
+
+[[incantesimi_mitici]]
+nome = "Daylight"
+
+[[incantesimi_mitici]]
+nome = "Death Knell"
+
+[[incantesimi_mitici]]
+nome = "Deathless"
+
+[[incantesimi_mitici]]
+nome = "Deep Slumber"
+
+[[incantesimi_mitici]]
+nome = "Defile Armor"
+
+[[incantesimi_mitici]]
+nome = "Desecrate"
+
+[[incantesimi_mitici]]
+nome = "Detect Scrying"
+
+[[incantesimi_mitici]]
+nome = "Devolution"
+
+[[incantesimi_mitici]]
+nome = "Dictum"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Dimensional Lock"
+
+[[incantesimi_mitici]]
+nome = "Dimension Door"
+
+[[incantesimi_mitici]]
+nome = "Discordant Blast"
+
+[[incantesimi_mitici]]
+nome = "Disfiguring Touch"
+
+[[incantesimi_mitici]]
+nome = "Disintegrate"
+
+[[incantesimi_mitici]]
+nome = "Dispel Magic"
+
+[[incantesimi_mitici]]
+nome = "Divine Favor"
+
+[[incantesimi_mitici]]
+nome = "Divine Pursuit"
+
+[[incantesimi_mitici]]
+nome = "Dominate Person"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Draconic Reservoir"
+
+[[incantesimi_mitici]]
+nome = "Dragon's Breath"
+
+[[incantesimi_mitici]]
+nome = "Dream"
+
+[[incantesimi_mitici]]
+nome = "Dust Of Twilight"
+
+[[incantesimi_mitici]]
+nome = "Ear-Piercing Scream"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Earthquake"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Elemental Body III"
+
+[[incantesimi_mitici]]
+nome = "Elemental Body II"
+
+[[incantesimi_mitici]]
+nome = "Elemental Body I"
+
+[[incantesimi_mitici]]
+nome = "Elemental Body IV"
+
+[[incantesimi_mitici]]
+nome = "Endure Elements"
+
+[[incantesimi_mitici]]
+nome = "Enemy Hammer"
+moltiplicatori_tier = [0.5, 1]
+
+[[incantesimi_mitici]]
+nome = "Enervation"
+
+[[incantesimi_mitici]]
+nome = "Enlarge Person"
+
+[[incantesimi_mitici]]
+nome = "Entangle"
+
+[[incantesimi_mitici]]
+nome = "Entropic Shield"
+
+[[incantesimi_mitici]]
+nome = "Expeditious Retreat"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Faerie Fire"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "False Life"
+
+[[incantesimi_mitici]]
+nome = "Feast Of Ashes"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Feather Fall"
+
+[[incantesimi_mitici]]
+nome = "Finger Of Death"
+
+[[incantesimi_mitici]]
+nome = "Fireball"
+
+[[incantesimi_mitici]]
+nome = "Fire Seeds"
+
+[[incantesimi_mitici]]
+nome = "Fire Shield"
+
+[[incantesimi_mitici]]
+nome = "Fire Snake"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Fire Storm"
+
+[[incantesimi_mitici]]
+nome = "Firestream"
+
+[[incantesimi_mitici]]
+nome = "Flame Blade"
+
+[[incantesimi_mitici]]
+nome = "Flames Of The Faithful"
+
+[[incantesimi_mitici]]
+nome = "Flame Strike"
+
+[[incantesimi_mitici]]
+nome = "Flesh To Stone"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Floating Disk"
+
+[[incantesimi_mitici]]
+nome = "Fly"
+
+[[incantesimi_mitici]]
+nome = "Fog Cloud"
+
+[[incantesimi_mitici]]
+nome = "Force Punch"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Foresight"
+
+[[incantesimi_mitici]]
+nome = "Form Of The Dragon III"
+
+[[incantesimi_mitici]]
+nome = "Form Of The Dragon II"
+
+[[incantesimi_mitici]]
+nome = "Form Of The Dragon I"
+
+[[incantesimi_mitici]]
+nome = "Gaseous Form"
+
+[[incantesimi_mitici]]
+nome = "Giant Vermin"
+
+[[incantesimi_mitici]]
+nome = "Globe Of Invulnerability"
+moltiplicatori_tier = [0.5, 1]
+
+[[incantesimi_mitici]]
+nome = "Glyph Of Warding"
+moltiplicatori_tier = [0.5, 1]
+
+[[incantesimi_mitici]]
+nome = "Goodberry"
+
+[[incantesimi_mitici]]
+nome = "Grease"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Guards And Wards"
+
+[[incantesimi_mitici]]
+nome = "Gust Of Wind"
+
+[[incantesimi_mitici]]
+nome = "Harm"
+
+[[incantesimi_mitici]]
+nome = "Haste"
+
+[[incantesimi_mitici]]
+nome = "Healing Thief"
+
+[[incantesimi_mitici]]
+nome = "Heal"
+
+[[incantesimi_mitici]]
+nome = "Heat Metal"
+
+[[incantesimi_mitici]]
+nome = "Heroism"
+
+[[incantesimi_mitici]]
+nome = "Hex Ward"
+
+[[incantesimi_mitici]]
+nome = "Hideous Laughter"
+
+[[incantesimi_mitici]]
+nome = "Hold Portal"
+
+[[incantesimi_mitici]]
+nome = "Holy Smite"
+
+[[incantesimi_mitici]]
+nome = "Holy Word"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Hydraulic Push"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Hydraulic Torrent"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Ice Storm"
+
+[[incantesimi_mitici]]
+nome = "Ill Omen"
+
+[[incantesimi_mitici]]
+nome = "Inflict Critical Wounds"
+
+[[incantesimi_mitici]]
+nome = "Inflict Light Wounds"
+
+[[incantesimi_mitici]]
+nome = "Inflict Moderate Wounds"
+
+[[incantesimi_mitici]]
+nome = "Inflict Serious Wounds"
+
+[[incantesimi_mitici]]
+nome = "Invisibility"
+
+[[incantesimi_mitici]]
+nome = "Irresistible Dance"
+
+[[incantesimi_mitici]]
+nome = "Jitterbugs"
+
+[[incantesimi_mitici]]
+nome = "Knock"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Know The Enemy"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Levitate"
+
+[[incantesimi_mitici]]
+nome = "Lightning Arc"
+
+[[incantesimi_mitici]]
+nome = "Lightning Bolt"
+
+[[incantesimi_mitici]]
+nome = "Limited Wish"
+usi_di_potere_mitico_max = 2
+
+[[incantesimi_mitici]]
+nome = "Mage Armor"
+
+[[incantesimi_mitici]]
+nome = "Mage's Disjunction"
+
+[[incantesimi_mitici]]
+nome = "Magic Fang, Greater"
+
+[[incantesimi_mitici]]
+nome = "Magic Fang"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Magic Missile"
+
+[[incantesimi_mitici]]
+nome = "Magic Vestment"
+
+[[incantesimi_mitici]]
+nome = "Magic Weapon, Greater"
+
+[[incantesimi_mitici]]
+nome = "Make Whole"
+
+[[incantesimi_mitici]]
+nome = "Maze"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Memory Lapse"
+
+[[incantesimi_mitici]]
+nome = "Meteor Swarm"
+
+[[incantesimi_mitici]]
+nome = "Mighty Fist Of The Earth"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Mirror Image"
+
+[[incantesimi_mitici]]
+nome = "Mislead"
+
+[[incantesimi_mitici]]
+nome = "Modify Memory"
+
+[[incantesimi_mitici]]
+nome = "Monstrous Physique III"
+
+[[incantesimi_mitici]]
+nome = "Monstrous Physique II"
+
+[[incantesimi_mitici]]
+nome = "Monstrous Physique I"
+
+[[incantesimi_mitici]]
+nome = "Monstrous Physique IV"
+
+[[incantesimi_mitici]]
+nome = "Move Earth"
+
+[[incantesimi_mitici]]
+nome = "Murderous Command"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Mythic Severance"
+
+[[incantesimi_mitici]]
+nome = "Named Bullet"
+
+[[incantesimi_mitici]]
+nome = "Nightmare"
+
+[[incantesimi_mitici]]
+nome = "Oath Of Peace"
+
+[[incantesimi_mitici]]
+nome = "Obscuring Mist"
+
+[[incantesimi_mitici]]
+nome = "Orb Of The Void"
+
+[[incantesimi_mitici]]
+nome = "Order's Wrath"
+
+[[incantesimi_mitici]]
+nome = "Pernicious Poison"
+
+[[incantesimi_mitici]]
+nome = "Phantasmal Killer"
+
+[[incantesimi_mitici]]
+nome = "Phantom Steed"
+
+[[incantesimi_mitici]]
+nome = "Pillar Of Life"
+
+[[incantesimi_mitici]]
+nome = "Plane Shift"
+
+[[incantesimi_mitici]]
+nome = "Polar Ray"
+
+[[incantesimi_mitici]]
+nome = "Power Word Blind"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Power Word Kill"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Power Word Stun"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Pox Pustules"
+
+[[incantesimi_mitici]]
+nome = "Prayer"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Prismatic Sphere"
+
+[[incantesimi_mitici]]
+nome = "Prismatic Spray"
+
+[[incantesimi_mitici]]
+nome = "Protection From Arrows"
+
+[[incantesimi_mitici]]
+nome = "Protection From Chaos"
+
+[[incantesimi_mitici]]
+nome = "Protection From Evil"
+
+[[incantesimi_mitici]]
+nome = "Protection From Good"
+
+[[incantesimi_mitici]]
+nome = "Protection From Law"
+
+[[incantesimi_mitici]]
+nome = "Ray Of Enfeeblement"
+
+[[incantesimi_mitici]]
+nome = "Reduce Person"
+
+[[incantesimi_mitici]]
+nome = "Regenerate"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Repel Wood"
+
+[[incantesimi_mitici]]
+nome = "Resist Energy"
+
+[[incantesimi_mitici]]
+nome = "Resonating Word"
+
+[[incantesimi_mitici]]
+nome = "Restore Mythic Power"
+usi_di_potere_mitico_max = 3
+
+[[incantesimi_mitici]]
+nome = "Reverse Gravity"
+
+[[incantesimi_mitici]]
+nome = "Ricochet Shot"
+
+[[incantesimi_mitici]]
+nome = "Sacred Bond"
+
+[[incantesimi_mitici]]
+nome = "Sanctify Armor"
+
+[[incantesimi_mitici]]
+nome = "Sanctuary"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Sands Of Time"
+
+[[incantesimi_mitici]]
+nome = "Saving Finale"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Scorching Ash Form"
+
+[[incantesimi_mitici]]
+nome = "Scorching Ray"
+
+[[incantesimi_mitici]]
+nome = "Scouring Winds"
+
+[[incantesimi_mitici]]
+nome = "Searing Light"
+
+[[incantesimi_mitici]]
+nome = "Sending"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Shadow Anchor"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Shadow Weapon"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Share Glory"
+
+[[incantesimi_mitici]]
+nome = "Shatter"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Shield Of Faith"
+moltiplicatori_tier = [0.5, 1]
+
+[[incantesimi_mitici]]
+nome = "Shield Other"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Shocking Grasp"
+
+[[incantesimi_mitici]]
+nome = "Shout"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Silence"
+
+[[incantesimi_mitici]]
+nome = "Silent Image"
+
+[[incantesimi_mitici]]
+nome = "Sleep"
+
+[[incantesimi_mitici]]
+nome = "Slow"
+
+[[incantesimi_mitici]]
+nome = "Solid Fog"
+
+[[incantesimi_mitici]]
+nome = "Spider Climb"
+
+[[incantesimi_mitici]]
+nome = "Spike Stones"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Spiritual Weapon"
+
+[[incantesimi_mitici]]
+nome = "Steal Power"
+
+[[incantesimi_mitici]]
+nome = "Stinking Cloud"
+
+[[incantesimi_mitici]]
+nome = "Stone Shape"
+
+[[incantesimi_mitici]]
+nome = "Stoneskin"
+
+[[incantesimi_mitici]]
+nome = "Storm Of Vengeance"
+
+[[incantesimi_mitici]]
+nome = "Strangling Hair"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Suggestion"
+
+[[incantesimi_mitici]]
+nome = "Summon Swarm"
+
+[[incantesimi_mitici]]
+nome = "Sunbeam"
+
+[[incantesimi_mitici]]
+nome = "Sun Metal"
+
+[[incantesimi_mitici]]
+nome = "Surmount Affliction"
+moltiplicatori_tier = [0.5, 1]
+
+[[incantesimi_mitici]]
+nome = "Telekinesis"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Terraform"
+
+[[incantesimi_mitici]]
+nome = "Theft Ward"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Time Stop"
+moltiplicatori_tier = [0.5, 1]
+
+[[incantesimi_mitici]]
+nome = "Touch Injection"
+moltiplicatori_tier = [0.5, 1]
+
+[[incantesimi_mitici]]
+nome = "Transformation"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "True Form"
+
+[[incantesimi_mitici]]
+nome = "True Strike"
+
+[[incantesimi_mitici]]
+nome = "Tsunami"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Unholy Blight"
+
+[[incantesimi_mitici]]
+nome = "Unshakable Chill"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Vampiric Touch"
+
+[[incantesimi_mitici]]
+nome = "Vomit Twin"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Walk Through Space"
+
+[[incantesimi_mitici]]
+nome = "Wall Of Fire"
+
+[[incantesimi_mitici]]
+nome = "Wall Of Force"
+
+[[incantesimi_mitici]]
+nome = "Wall Of Ice"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Wall Of Iron"
+
+[[incantesimi_mitici]]
+nome = "Wall Of Stone"
+
+[[incantesimi_mitici]]
+nome = "Wall Of Thorns"
+moltiplicatori_tier = [1]
+
+[[incantesimi_mitici]]
+nome = "Web"
+
+[[incantesimi_mitici]]
+nome = "Whirlwind"
+
+[[incantesimi_mitici]]
+nome = "Wish"
+usi_di_potere_mitico_max = 2
+
+[[incantesimi_mitici]]
+nome = "Word Of Chaos"
+moltiplicatori_tier = [1]

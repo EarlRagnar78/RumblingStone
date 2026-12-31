@@ -1,6 +1,6 @@
 # PIANO — Uno standard solo per i dati delle creature e per la stampa dei booklet
 
-> **Stato**: 🟡 in corso (2026-10-29). Audit A1-A3 fatti, misura registrata e in CI. D5 decisa (appendice), I3 fatto, I6 e I7 in parte; primo cieco di I6 votato (box nel riquadro, interlinea non decisa) · **Classe**: C per il codice, K per i master da convertire
+> **Stato**: 🟡 quasi chiuso (riconciliato il 2026-12-21 e riletto il 2026-12-24, nodo R-056). Fatti: A1-A3, I3, I6 (chiuso dal giudice dell'impaginazione, [ADR-0187](adr/ADR-0187-il-giudice-dell-impaginazione-ha-tre-strati.md)), VOL-1 a VOL-3, la misura in CI di 22 booklet. ADR-0133 accettata il 2026-12-22 (Jfs). D2, I1, I5 e A4 non perseguiti e V3 fuori piano (scelta del coordinatore, 2026-12-22, reversibile). I2 torna parziale (vedi la casella). Residui dichiarati in «Cosa resta il 2026-12-21»; le scelte di stampa in vigore sono in [RIFERIMENTO-STANDARD-DI-STAMPA](../docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md) · **Classe**: C per il codice, K per i master da convertire
 > **Nasce da**: la richiesta del DM del 2026-10-29, dopo la PR #295: *«uniformare tutti i master nel miglior template possibile […] e poi il miglior layout possibile per la stampa usando questo master di dati […] in una pipeline che azzera i glitch […] e sia misurabile e registri il miglioramento […] creando delle pipeline std e dei test concreti e reali e professionali che verifichino la correttezza, il miglioramento e l'aderenza agli standard professionali dell'editoria»*. Poi, sulla scheda di decisione: la #295 non si unisce, si rifà dentro questo standard (scelta B, «Fermarla»), e il layout si confronta con quello degli AP 3.5 e PF1e più apprezzati dalla community.
 > **Decisioni collegate**: [ADR-0105](adr/ADR-0105-ogni-creatura-esce-nello-stesso-riquadro.md) (il riquadro unico, proposta, nella #295); [ADR-0020](adr/ADR-0020-edizione-da-stampa-su-un-secondo-binario.md) (la catena Typst); [ADR-0070](adr/ADR-0070-l-apparato-di-lavoro-non-va-in-stampa-e-ogni-pagina-si-stampa-una-volta.md) (l'apparato non va in stampa).
 > **Misura riproducibile**: `python3 scripts/misura_stampa.py --tutti`, registro in [`docs/audit/stampa-booklet.json`](../docs/audit/stampa-booklet.json).
@@ -98,13 +98,88 @@ scheda che non ci sta: continuarla nella pagina dopo vorrebbe dire
 spezzarla a pagina girata, che il criterio WotC esclude. Le toglierebbe solo
 un ordine diverso dall'alfabetico.
 
+## Cosa resta il 2026-12-21
+
+Riconciliazione dopo cinque settimane di fermo apparente: il piano era fermo
+nel testo, non nel lavoro. Dal 13/11 sono entrati [ADR-0145](adr/ADR-0145-l-ordine-del-booklet-della-serata-si-misura.md)
+(ordine e ruoli come cancello, segnalibri annidati, convergenza di typst),
+ADR-0184 (carattere e fregio), ADR-0188 (tabelle come gli AP) e
+[ADR-0187](adr/ADR-0187-il-giudice-dell-impaginazione-ha-tre-strati.md)
+(giudice dell'impaginazione, corpo 10,8 pt, box «leggi» in tondo), che decide
+il voto cieco di I6.
+
+Fra il 22 e il 23/12 sono entrati anche il piè di pagina
+([ADR-0197](adr/ADR-0197-il-pie-di-pagina-ha-la-targa-il-filo-d-oro-e-una-tinta-per-capitolo.md), R-335),
+l'indice a titoli brevi con i rimandi alla pagina
+([ADR-0198](adr/ADR-0198-l-indice-porta-titoli-brevi-e-i-rimandi-stampano-la-pagina.md), R-336),
+i titoli tenuti col loro testo e stampati senza i segni del markdown (R-350,
+R-355) e i simboli dei booklet
+([ADR-0199](adr/ADR-0199-nei-booklet-da-stampa-pochi-simboli-e-il-rombo-solo-dove-serve.md), R-348).
+Che cosa difende ognuna, e che cosa nessuna macchina controlla, sta in
+[RIFERIMENTO-STANDARD-DI-STAMPA](../docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md).
+Queste regole valgono solo per la catena Typst.
+
+Misura del 2026-12-21, su main `b78e2818` (quella di oggi è sotto la tabella):
+
+| Misura | Esito |
+|---|---|
+| `misura_stampa.py --tutti --check` | verde, 22 booklet sotto i tetti; pagine ARC-07: volume d'arco 322, serata Notte e Alba 165 |
+| `misura_distanza_pagine.py --volume --tutti --check` (testing) | **rosso: 46 misure sotto le soglie, in 12 booklet su 22** |
+| Delle 46, per misura | S1 introduzioni di capitolo 14 · S2 chiavi del testo sulla mappa 9 · S3 descrizioni vicine alla mappa 10 · S4 appendice sulla regione 12 · S5 ritratto del PNG 1 |
+| Serata Notte e Alba, la stampa del tavolo | 2 sotto soglia: S1 10 capitoli su 17 con introduzione, S3 nome 5% |
+
+Rimisura del 2026-12-24, sul ramo dopo l'unione di main `457c78bb` (il ramo
+non tocca codice, quindi vale anche per main):
+
+| Misura | Esito |
+|---|---|
+| `misura_stampa.py --tutti --check` | verde, 22 booklet sotto i tetti; ARC-07: volume d'arco 320 pagine, serata Notte e Alba 163 |
+| `misura_distanza_pagine.py --volume --tutti --check` | **rosso: 47 misure sotto le soglie, in 12 booklet** |
+| Delle 47, per misura | S1 14 · S2 9 · S3 11 · S4 12 · S5 1 |
+| Serata Notte e Alba | 3 sotto soglia: S1 8 capitoli su 17 con introduzione, S3 per codice 14%, S3 per nome 14% |
+| Righe sotto 7 pt ancora ammesse dai tetti | Abbazia 102 (le prime, a pagina 5, sono etichette di una pianta: «NAVATA», «ABSIDE», 2,5-3,2 pt) · Palio 97 · Drappo DM 0 (era 29, dal 24/12) |
+
+Non si chiude con un ✅: 47 misure sotto soglia sono lavoro vero, e le
+introduzioni e le appendici sono prosa di gioco (`autore-prosa-gioco` con la
+skill di stile), non impaginazione. Il piano dichiara quindi cosa resta e dove
+va, invece di tenere caselle vecchie.
+
+| Voce | Stato | Dove va |
+|---|---|---|
+| ADR-0133, scheda a due colonne | **accettata il 2026-12-22**: Jfs sceglie «Tenere» dopo la stampa di prova | chiuso |
+| D2, I1, I5 (layout unico per tre renderer) | **non perseguiti** (coordinatore, 2026-12-22) | vedi «Non perseguiti» |
+| V3, stampa di prova su carta | **fuori piano** (coordinatore, 2026-12-22) | azione di Jfs |
+| A4, censimento dei tre renderer | **non perseguito**: serviva solo a D2, I1, I5 | vedi «Non perseguiti» |
+| I2, corpo minimo nelle mappe | ARC-07 a zero righe sotto 7 pt; restano Abbazia, Palio e Drappo DM | residuo: `misura_stampa.py MANIFEST --dettaglio` dice quali righe |
+| I4, schema delle creature | lo schema c'è (`statblock.schema.json`, ADR-0021) e l'esportatore genera la parte leggibile (`accosta_parte_leggibile`); la migrazione di tutto il Bestiario non è misurata | da misurare, non dichiarata fatta |
+| I7, schede PG nel tema comune | `scheda-pg.typ` importa il tema; margini e corpo propri | residuo minore, fuori dalla stampa a breve (Drappo non si stampa, Jfs 27/11) |
+| VOL-4, booklet centrato sulla serata | consegnato (Notte e Alba 163 pp.), 3 misure sotto soglia | prosa di gioco: nodo con `autore-prosa-gioco` |
+| VOL-5, promozione a stable | **non si può**: il passo del volume è rosso | dopo le 47 misure, 14 giorni e 10 corse |
+
+### Non perseguiti (scelta del coordinatore, non di Jfs, 2026-12-22)
+
+- **D2, I1, I5 e A4.** La stampa passa da un solo renderer, Typst
+  ([ADR-0020](adr/ADR-0020-edizione-da-stampa-su-un-secondo-binario.md)); HTML
+  e Homebrewery si generano dallo stesso markdown
+  ([ADR-0003](adr/ADR-0003-markdown-master-layout-generati.md)). Le misure con tetto
+  in CI coprono già il PDF, che è ciò che si stampa. Resta vero che HTML e
+  Homebrewery hanno uno stile proprio, e dal 23/12 non applicano le regole di
+  indice, piè, simboli e separatore: **si riapre** se uno dei due viene usato
+  al tavolo e diverge dal PDF in modo che pesa, o se si aggiunge un secondo
+  formato di stampa. Riaprire vuol dire rimettere le quattro caselle qui e
+  aprire un nodo nel piano master.
+- **V3.** La stampa di prova su carta è un'azione di Jfs fuori dal piano: il
+  piano non la aspetta. Se la stampa mostra un difetto, si apre un nodo.
+
+Jfs non ha scelto su questi punti: se cambia idea si riaprono.
+
 ## Decisioni proposte
 
 - **D1. Dati una volta sola.** La creatura diventa un dato con uno schema, come
   già le schede dei PG in `PG/schede/*.yaml`. Lo schema copre 3.5 e PF1e
   (BMC/DMC, Percezione), capacità, incantesimi, tattiche, fonte e marcatori di
   canone. Le righe leggibili si generano dal dato.
-- **D2. Un layout, tre uscite.** Il markdown diventa una rappresentazione
+- **D2. Un layout, tre uscite** _(non perseguita, 2026-12-22)_. Il markdown diventa una rappresentazione
   intermedia di elementi tipizzati. I tre renderer partono da quella. Colori,
   caratteri e misure stanno in un solo file di token letto da Typst e dal CSS.
 - **D3. Varianti di layout misurate.** La pipeline scarta le varianti con
@@ -171,14 +246,14 @@ un ordine diverso dall'alfabetico.
   un'illustrazione di almeno ¼ e il 40% con una di almeno 1/10, con il 17%
   di area illustrata. ARC-07 ha 10%, 17% e 5,7%. Dettaglio in
   `standard-stampa/CONFRONTO-PAIZO-AP-2026-10-29.md`.
-- [ ] **A4** Il censimento degli elementi di layout nei tre renderer e delle
+- ⏹ **A4** _(non perseguito, vedi sopra)_ Il censimento degli elementi di layout nei tre renderer e delle
   forme dei dati (Bestiario, master, PG, Drappo PF1e).
 
 ## Fase 2 — Implementazione, a PR piccole
 
-- [ ] **I1** File dei token di stile, letto da Typst e dal CSS. La misura deve
+- ⏹ **I1** _(non perseguito, vedi sopra)_ File dei token di stile, letto da Typst e dal CSS. La misura deve
   restare uguale.
-- [x] **I2** Le etichette delle mappe non scendono sotto il corpo minimo: la
+- [~] **I2** _(riaperto in parte il 2026-12-24: Abbazia, Palio e Drappo DM hanno ancora righe sotto 7 pt, vedi «Cosa resta»)_ Le etichette delle mappe non scendono sotto il corpo minimo: la
   scala della figura decide la dimensione delle etichette nel renderer.
   Fatto con la #298 e ADR-0106: ogni mappa del repo ha la pianta in stampa
   (`rendered-stampa-pianta/`, scritte a 7,4 pt, niente filtri) e i booklet
@@ -197,9 +272,9 @@ un ordine diverso dall'alfabetico.
   (`"schede": "qui"` nel manifest).
 - [ ] **I4** Schema della creatura e generatore delle righe leggibili.
   Migrazione a lotti: ARC-07 e il Bestiario, poi il resto.
-- [ ] **I5** Rappresentazione intermedia e renderer unici, un elemento alla
+- ⏹ **I5** _(non perseguito, vedi sopra)_ Rappresentazione intermedia e renderer unici, un elemento alla
   volta, con il confronto visivo delle pagine.
-- [~] **I6** Varianti di layout e scelta alla cieca del DM. Dal confronto
+- [x] **I6** _(chiuso il 2026-12-18 da ADR-0187: voto cieco del fascicolo 3, default corpo 10,8 pt e box «leggi» in tondo, scelto da Jfs su card; la scheda in colonna e le tabelle da ADR-0133 e ADR-0188)_ Varianti di layout e scelta alla cieca del DM. Dal confronto
   di A3: il corpo resta a 10 pt; si provano le schede a 9 pt e l'interlinea
   a 1,35-1,4; `pagine_con_immagine` resta registrata senza tetto, con
   obiettivo ≥ 0,3. Dal lato WotC: una variante «scheda in colonna», un
@@ -236,16 +311,16 @@ schede in appendice come *Red Hand of Doom***. [ADR-0122](adr/ADR-0122-il-volume
 - [x] **VOL-3** Card al DM: dove va ogni contenuto dei booklet di oggi nella
   struttura nuova, prima di togliere qualcosa (richiesta del 2026-11-10).
   Le quattro card hanno la risposta del DM dal 2026-11-10 (prima opzione).
-- [ ] **VOL-4** Una versione del booklet centrata sulla serata, che tiene il
+- [~] **VOL-4** _(consegnato come booklet di serata, ADR-0145 e le PR S1-S4 del 20/11; il 2026-12-24 Notte e Alba è a 3 misure sotto soglia)_ Una versione del booklet centrata sulla serata, che tiene il
   buono dell'attuale, misurata con S1-S5 e `misura_stampa` contro l'attuale.
-- [ ] **VOL-5** Promozione a stable dopo le scelte del DM, 14 giorni e 10 corse.
+- [ ] **VOL-5** _(bloccato: il passo del volume è rosso, 47 misure)_ Promozione a stable dopo le scelte del DM, 14 giorni e 10 corse.
 
 ## Fase 3 — Validazione
 
 - [ ] **V1** Ogni PR mostra le misure prima e dopo; nessuna sale (la CI lo fa
   rispettare dal 2026-10-29).
 - [ ] **V2** Confronto visivo pagina per pagina con la versione approvata.
-- [ ] **V3** Una stampa di prova di un fascicolo su carta, guardata dal DM.
+- ⏹ **V3** _(fuori piano: azione di Jfs)_ Una stampa di prova di un fascicolo su carta, guardata dal DM.
 
 ## Cosa manca e cosa si assume
 
@@ -254,3 +329,31 @@ schede in appendice come *Red Hand of Doom***. [ADR-0122](adr/ADR-0122-il-volume
 - Formati: si assume A4; A5 c'è già nel tema per i libretti.
 - Le pagine degli AP per A3: dal DM o dalle fonti legali che si raggiungono
   dall'ambiente.
+
+## Righe sotto 7 pt (nodo R-056, 2026-12-24)
+
+Il Drappo DM aveva 29 righe sotto 7 pt, tutte dalle griglie a spaziatura fissa
+del tema; ora sono 0. Le regole stanno in `rumblingstone-editoria` §2:
+
+- i blocchi FATTO, LETTURA, NOME e PORTE sono prosa con l'etichetta, in colonna
+  con rientro sospeso;
+- nessuna griglia scende sotto 7 pt (prima 5,5): oltre 61 celle (prima 78)
+  scavalca le due colonne e porta con sé il titolo;
+- dopo un riquadro largo il tema esegue `place.flush()`, così il testo che
+  segue non lo supera.
+
+`place.flush()` agisce solo dove c'è un riquadro largo, cioè Palio e Drappo DM:
+il Palio resta a 68 pagine, il Drappo DM passa da 85 a 86 con la p. 23 quasi
+vuota. Riquadri superati dal testo che li segue (main, senza la regola, con la
+regola): Palio 1, 1, 0; Drappo DM 0, 1, 0.
+
+Restano:
+
+- due riquadri sopra il testo che li precede (Drappo DM p. 82, «Rigenerare»;
+  Palio p. 12, «3. Struttura»);
+- le scritte sotto 7 pt nelle mappe di Abbazia e Palio, che dipendono dallo
+  standard delle mappe.
+
+Jfs ha approvato le pagine il 2026-12-24. Il tetto delle righe piccole del
+Drappo DM in `docs/audit/stampa-booklet.json` è 0.
+

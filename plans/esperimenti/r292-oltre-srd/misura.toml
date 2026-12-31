@@ -1,0 +1,45 @@
+# plans/esperimenti/r292-oltre-srd/misura.toml — il 3.5 oltre l'SRD misurato per manuale
+#
+# GENERATO da misura_35_oltre_srd.py su dnd.arkalseif.info/rulebooks (copia statica di D&D Tools).
+# `con_dati` = manuali con almeno una voce (talento o classe) nei dati del repo; `voci_nei_dati` = quante.
+# Il conto per nome non e' misurabile da qui (vedi il docstring dello script).
+
+["core-35--1"]
+edizione = "Core (3.5)"
+libri = 3
+con_dati = 2
+voci_nei_dati = 3
+voci_con_etichetta_di_edizione = 0
+senza_dati = ["Monster Manual v.3.5"]
+
+["supplementals-35--5"]
+edizione = "Supplementals (3.5)"
+libri = 49
+con_dati = 33
+voci_nei_dati = 1595
+voci_con_etichetta_di_edizione = 0
+senza_dati = ["Dungeon Master's Guide II", "Elder Evils", "Exemplars of Evil", "Fiendish Codex I: Hordes of the Abyss", "Fiendish Codex II: Tyrants of the Nine Hells", "Libris Mortis: The Book of Undead", "Magic Item Compendium", "Monster Manual II", "Monster Manual II (3.5 Update)", "Monster Manual III", "Monster Manual IV", "Monster Manual V", "Rules Compendium", "Spell Compendium", "Tome of Battle: The Book of Nine Swords", "Web 3.5"]
+
+["eberron-35--3"]
+edizione = "Eberron (3.5)"
+libri = 19
+con_dati = 3
+voci_nei_dati = 35
+voci_con_etichetta_di_edizione = 71
+senza_dati = ["City of Stormreach", "Dragonmarked", "Dragons of Eberron", "Explorer's Handbook", "Eyes of the Lich Queen", "Faiths of Eberron", "Five Nations", "Grasp of the Emerald Claw", "Player's Guide to Eberron", "Races of Eberron", "Secrets of Xen'drik", "Shadows of the Last War", "Sharn: City of Towers", "The Forge of War", "Voyage of the Golden Dragon", "Whispers of the Vampire's Blade"]
+
+["forgotten-realms-35--4"]
+edizione = "Forgotten Realms (3.5)"
+libri = 19
+con_dati = 8
+voci_nei_dati = 316
+voci_con_etichetta_di_edizione = 0
+senza_dati = ["Anauroch: The Empire of Shade", "Cormyr: The Tearing of the Weave", "Dragons of Faerûn", "Expedition to Undermountain", "Grand History of the Realms", "Mysteries of the Moonsea", "Power of Faerûn", "Serpent Kingdoms", "Shadowdale: The Scouring of the Land", "Sons of Gruumsh", "The Twilight Tomb"]
+
+["dragonlance--9"]
+edizione = "Dragonlance"
+libri = 1
+con_dati = 1
+voci_nei_dati = 5
+voci_con_etichetta_di_edizione = 69
+senza_dati = []

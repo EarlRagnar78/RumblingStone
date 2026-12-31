@@ -1,0 +1,691 @@
+# sistemi/dnd35/dati/ambienti.toml — ambienti e pericoli
+#
+# GENERATO da plans/esperimenti/r292-ambienti/estrai_ambienti.py da SRD 3.5, Wilderness, Weather, and Environment (olimot/srd-v3.5-md@c7f30a0c, Open Game Content, OGL 1.0a).
+# Non si corregge a mano. Solo nome e numeri; nessuna descrizione (R-292, lotto 6).
+# Le tabelle sono lette cella per cella dall'SRD. Ogni pericolo ha il suo valore confermato dal testo della sezione.
+
+[[tabelle]]
+nome = "Walls"
+colonne = ["Wall Type", "Typical Thickness", "Break DC", "Hardness", "Hit Points", "Climb DC"]
+righe = [
+  ["Masonry", "1 ft.", "35", "8", "90 hp", "15"],
+  ["Superior masonry", "1 ft.", "35", "8", "90 hp", "20"],
+  ["Reinforced masonry", "1 ft.", "45", "8", "180 hp", "15"],
+  ["Hewn stone", "3 ft.", "50", "8", "540 hp", "22"],
+  ["Unworked stone", "5 ft.", "65", "8", "900 hp", "20"],
+  ["Iron", "3 in.", "30", "10", "90 hp", "25"],
+  ["Paper", "Paper-thin", "1", "-", "1 hp", "30"],
+  ["Wood", "6 in.", "20", "5", "60 hp", "21"],
+  ["Magically treated", "-", "+20", "x2", "x2", "-"],
+]
+
+[[tabelle]]
+nome = "Doors"
+colonne = ["Door Type", "Typical Thickness", "Hardness", "Hit Points", "Break DC stuck", "Break DC locked"]
+righe = [
+  ["Simple wooden", "1 in.", "5", "10 hp", "13", "15"],
+  ["Good wooden", "1-1/2 in.", "5", "15 hp", "16", "18"],
+  ["Strong wooden", "2 in.", "5", "20 hp", "23", "25"],
+  ["Stone", "4 in.", "8", "60 hp", "28", "28"],
+  ["Iron", "2 in.", "10", "60 hp", "28", "28"],
+  ["Portcullis, wooden", "3 in", "5", "30 hp", "25", "25"],
+  ["Portcullis, iron", "2 in.", "10", "60 hp", "25", "25"],
+  ["Lock", "-", "15", "30 hp", "", ""],
+  ["Hinge", "-", "10", "30 hp", "", ""],
+]
+
+[[tabelle]]
+nome = "Getting Lost"
+colonne = ["Terrain", "Survival DC", "", "Survival DC"]
+righe = [
+  ["Moor or hill, map", "6", "Poor visibility", "12"],
+  ["Mountain, map", "8", "Mountain, no map", "12"],
+  ["Moor or hill, no map", "10", "Forest", "15"],
+]
+
+[[tabelle]]
+nome = "Forest Terrain Features"
+colonne = ["Category of Forest", "Sparse", "Medium", "Dense"]
+righe = [
+  ["Typical trees", "50%", "70%", "80%"],
+  ["Massive trees", "-", "10%", "20%"],
+  ["Light undergrowth", "50%", "70%", "50%"],
+  ["Heavy undergrowth", "-", "20%", "50%"],
+]
+
+[[tabelle]]
+nome = "Marsh Terrain Features"
+colonne = ["Marsh Category", "Moor", "Swamp"]
+righe = [
+  ["Shallow bog", "20%", "40%"],
+  ["Deep bog", "5%", "20%"],
+  ["Light undergrowth", "30%", "20%"],
+  ["Heavy undergrowth", "10%", "20%"],
+]
+
+[[tabelle]]
+nome = "Hills Terrain Features"
+colonne = ["Hills Category", "Gentle Hill", "Rugged Hill"]
+righe = [
+  ["Gradual slope", "75%", "40%"],
+  ["Steep slope", "20%", "50%"],
+  ["Cliff", "5%", "10%"],
+  ["Light undergrowth", "15%", "15%"],
+]
+
+[[tabelle]]
+nome = "Mountain Terrain Features"
+colonne = ["Mountain Category", "Alpine Meadow", "Rugged", "Forbidding"]
+righe = [
+  ["Gradual slope", "50%", "25%", "15%"],
+  ["Steep slope", "40%", "55%", "55%"],
+  ["Cliff", "10%", "15%", "20%"],
+  ["Chasm", "-", "5%", "10%"],
+  ["Light undergrowth", "20%", "10%", "-"],
+  ["Scree", "-", "20%", "30%"],
+  ["Dense rubble", "-", "20%", "30%"],
+]
+
+[[tabelle]]
+nome = "Desert Terrain Features"
+colonne = ["Desert Category", "Tundra", "Rocky", "Sandy"]
+righe = [
+  ["Light undergrowth", "15%", "5%", "5%"],
+  ["Ice sheet", "25%", "-", "-"],
+  ["Light rubble", "5%", "30%", "10%"],
+  ["Dense rubble", "-", "30%", "5%"],
+  ["Sand dunes", "-", "-", "50%"],
+]
+
+[[tabelle]]
+nome = "Plains Terrain Features"
+colonne = ["Plains Category", "Farm", "Grassland", "Battlefield"]
+righe = [
+  ["Light undergrowth", "40%", "20%", "10%"],
+  ["Heavy undergrowth", "-", "10%", "-"],
+  ["Light rubble", "-", "-", "10%"],
+  ["Trench", "5%", "-", "5%"],
+  ["Berm", "-", "-", "5%"],
+]
+
+[[tabelle]]
+nome = "Combat Adjustments Underwater"
+colonne = ["Condition", "Slashing or Bludgeoning", "Tail", "Movement", "Off Balance?"]
+righe = [
+  ["Freedom of movement", "normal/normal", "normal/normal", "normal", "No"],
+  ["Has a swim speed", "-2/half", "normal", "normal", "No"],
+  ["Successful Swim check", "-2/half", "-2/half", "quarter or half", "No"],
+  ["Firm footing", "-2/half", "-2/half", "half", "No"],
+  ["None of the above", "-2/half", "-2/half", "normal", "Yes"],
+]
+
+[[tabelle]]
+nome = "Siege Engines"
+colonne = ["Item", "Cost", "Damage", "Critical", "Range Increment", "Typical Crew"]
+righe = [
+  ["Catapult, heavy", "800 gp", "6d6", "-", "200 ft. (100 ft. minimum)", "4"],
+  ["Catapult, light", "550 gp", "4d6", "-", "150 ft. (100 ft. minimum)", "2"],
+  ["Ballista", "500 gp", "3d8", "19-20", "120 ft.", "1"],
+  ["Ram", "1,000 gp", "3d6", "-", "-", "10"],
+  ["Siege tower", "2,000 gp", "-", "-", "-", "20"],
+]
+
+[[tabelle]]
+nome = "Catapult Attack Modifiers"
+colonne = ["Condition", "Modifier"]
+righe = [
+  ["No line of sight to target square", "-6"],
+  ["Successive shots (crew can see where most recent misses landed)", "Cumulative +2 per previous miss (maximum +10)"],
+  ["Successive shots (crew can't see where most recent misses landed, but observer is providing feedback)", "Cumulative +1 per previous miss (maximum +5)"],
+]
+
+[[tabelle]]
+nome = "Buildings"
+colonne = ["Item", "Cost"]
+righe = [
+  ["Simple house", "1,000 gp"],
+  ["Grand house", "5,000 gp"],
+  ["Mansion", "100,000 gp"],
+  ["Tower", "50,000 gp"],
+  ["Keep", "150,000 gp"],
+  ["Castle", "500,000 gp"],
+  ["Huge castle", "1,000,000 gp"],
+  ["Moat with bridge", "50,000 gp"],
+]
+
+[[tabelle]]
+nome = "Random Weather"
+colonne = ["d%", "Weather", "Cold Climate", "Temperate Climate", "Desert"]
+righe = [
+  ["01-70", "Normal weather", "Cold, calm", "Normal for season", "Hot, calm"],
+  ["71-80", "Abnormal weather", "Heat wave (01-30) or cold snap (31-100)", "Heat wave (01-50) or cold snap (51-100)", "Hot, windy"],
+  ["81-90", "Inclement weather", "Precipitation (snow)", "Precipitation (normal for season)", "Hot, windy"],
+  ["91-99", "Storm", "Snowstorm", "Thunderstorm, snowstorm", "Duststorm"],
+  ["100", "Powerful storm", "Blizzard", "Windstorm, blizzard, hurricane, tornado", "Downpour"],
+]
+
+[[tabelle]]
+nome = "Wind Effects"
+colonne = ["Wind Force", "Wind Speed", "Ranged Attacks Normal/Siege Weapons", "Creature Size", "Wind Effect on Creatures", "Fort Save DC"]
+righe = [
+  ["Light", "0-10 mph", "-/-", "Any", "None", "-"],
+  ["Moderate", "11-20 mph", "-/-", "Any", "None", "-"],
+  ["Strong", "21-30 mph", "-2/-", "Tiny or smaller", "Knocked down", "10"],
+  ["", "", "", "Small or larger", "None", ""],
+  ["Severe", "31-50 mph", "-4/-", "Tiny", "Blown away", "15"],
+  ["", "", "", "Small", "Knocked down", ""],
+  ["", "", "", "Medium", "Checked", ""],
+  ["", "", "", "Large or larger", "None", ""],
+  ["Windstorm", "51-74 mph", "Impossible/-4", "Small or smaller", "Blown away", "18"],
+  ["", "", "", "Medium", "Knocked down", ""],
+  ["", "", "", "Large or Huge", "Checked", ""],
+  ["", "", "", "Gargantuan or Colossal", "None", ""],
+  ["Hurricane", "75-174 mph", "Impossible/-8", "Medium or smaller", "Blown away", "20"],
+  ["", "", "", "Large", "Knocked down", ""],
+  ["", "", "", "Huge", "Checked", ""],
+  ["", "", "", "Gargantuan or Colossal", "None", ""],
+  ["Tornado", "175-300 mph", "Impossible/impossible", "Large or smaller", "Blown away", "30"],
+  ["", "", "", "Huge", "Knocked down", ""],
+  ["", "", "", "Gargantuan or Colossal", "Checked", ""],
+]
+
+[[tabelle]]
+nome = "Damage from Falling Objects"
+colonne = ["Object Weight", "Falling Distance"]
+righe = [
+  ["200-101 lb.", "20 ft."],
+  ["100-51 lb.", "30 ft."],
+  ["50-31 lb.", "40 ft."],
+  ["30-11 lb.", "50 ft."],
+  ["10-6 lb.", "60 ft."],
+  ["5-1 lb.", "70 ft."],
+]
+
+[[pericoli]]
+nome = "Acid Effects"
+effetto = "esposizione"
+danno = "1d6"
+per = "round"
+tipo_danno = "acid"
+
+[[pericoli]]
+nome = "Acid Effects"
+effetto = "immersione totale"
+danno = "10d6"
+per = "round"
+tipo_danno = "acid"
+
+[[pericoli]]
+nome = "Acid Effects"
+effetto = "vapori"
+ts = "fortitude"
+cd = 13
+danno_cos = "1"
+
+[[pericoli]]
+nome = "Acid Effects"
+effetto = "vapori, secondo tiro dopo 1 minuto"
+ts = "fortitude"
+cd = 13
+danno_cos = "1d4"
+dopo_minuti = 1
+
+[[pericoli]]
+nome = "Cold Dangers"
+effetto = "freddo"
+sotto_f = 40
+ogni_minuti = 60
+ts = "fortitude"
+cd = 15
+cd_per_prova = 1
+danno = "1d6"
+tipo_danno = "nonlethal"
+
+[[pericoli]]
+nome = "Cold Dangers"
+effetto = "freddo severo"
+sotto_f = 0
+ogni_minuti = 10
+ts = "fortitude"
+cd = 15
+cd_per_prova = 1
+danno = "1d6"
+tipo_danno = "nonlethal"
+
+[[pericoli]]
+nome = "Cold Dangers"
+effetto = "freddo estremo"
+sotto_f = -20
+ogni_minuti = 1
+danno = "1d6"
+tipo_danno = "lethal"
+
+[[pericoli]]
+nome = "Cold Dangers"
+effetto = "freddo estremo, tiro salvezza"
+sotto_f = -20
+ts = "fortitude"
+cd = 15
+cd_per_prova = 1
+danno = "1d4"
+tipo_danno = "nonlethal"
+
+[[pericoli]]
+nome = "Ice Effects"
+effetto = "ghiaccio"
+costo_movimento = 2
+mod_cd_prove = 5
+
+[[pericoli]]
+nome = "Darkness"
+effetto = "cieco dal buio, movimento"
+costo_movimento = 2
+
+[[pericoli]]
+nome = "Darkness"
+effetto = "cieco dal buio, mancanza"
+manca_pct = 50
+
+[[pericoli]]
+nome = "Darkness"
+effetto = "cieco dal buio, difesa"
+mod_ca = -2
+
+[[pericoli]]
+nome = "Darkness"
+effetto = "cieco dal buio, prove"
+mod_prove = -4
+
+[[pericoli]]
+nome = "Darkness"
+effetto = "cieco dal buio, tastare"
+manca_pct = 50
+
+[[pericoli]]
+nome = "Falling"
+effetto = "caduta"
+danno = "1d6"
+per_piedi = 10
+danno_max = "20d6"
+
+[[pericoli]]
+nome = "Falling"
+effetto = "salto volontario o prova di Jump/Acrobatics"
+cd = 15
+primi_piedi_nessun_danno = 10
+successivi_piedi_non_letali = 10
+
+[[pericoli]]
+nome = "Falling"
+effetto = "superficie cedevole"
+primo_d6_non_letale = true
+
+[[pericoli]]
+nome = "Falling"
+effetto = "in acqua"
+acqua_min_piedi = 10
+nessun_danno_piedi = 20
+non_letali_piedi = 20
+danno_non_letale = "1d3"
+danno_oltre = "1d6"
+
+[[pericoli]]
+nome = "Falling"
+effetto = "tuffo"
+cd = 15
+acqua_min_piedi_ogni_30 = 10
+cd_per_50_piedi = 5
+
+[[pericoli]]
+nome = "Falling Objects"
+effetto = "oggetti che cadono"
+danno = "1d6"
+per_libbre = 200
+caduta_min_piedi = 10
+per_piedi = 10
+danno_max = "20d6"
+
+[[pericoli]]
+nome = "Falling Objects"
+effetto = "oggetti sotto 1 libbra"
+libbre_sotto_nessun_danno = 1
+
+[[pericoli]]
+nome = "Heat Dangers"
+effetto = "caldo"
+sopra_f = 90
+ogni_minuti = 60
+ts = "fortitude"
+cd = 15
+cd_per_prova = 1
+danno = "1d4"
+tipo_danno = "nonlethal"
+
+[[pericoli]]
+nome = "Heat Dangers"
+effetto = "caldo severo"
+sopra_f = 110
+ogni_minuti = 10
+ts = "fortitude"
+cd = 15
+cd_per_prova = 1
+danno = "1d4"
+tipo_danno = "nonlethal"
+
+[[pericoli]]
+nome = "Heat Dangers"
+effetto = "caldo, armatura o vestiti pesanti"
+mod_ts = -4
+
+[[pericoli]]
+nome = "Heat Dangers"
+effetto = "caldo estremo"
+sopra_f = 140
+ogni_minuti = 1
+danno = "1d6"
+tipo_danno = "lethal"
+
+[[pericoli]]
+nome = "Heat Dangers"
+effetto = "caldo estremo, tiro salvezza"
+sopra_f = 140
+ogni_minuti = 5
+ts = "fortitude"
+cd = 15
+cd_per_prova = 1
+danno = "1d4"
+tipo_danno = "nonlethal"
+
+[[pericoli]]
+nome = "Heat Dangers"
+effetto = "acqua bollente"
+danno = "1d6"
+danno_immersione = "10d6"
+per = "round"
+
+[[pericoli]]
+nome = "Catching on Fire"
+effetto = "prendere fuoco"
+ts = "reflex"
+cd = 15
+danno = "1d6"
+
+[[pericoli]]
+nome = "Catching on Fire"
+effetto = "spegnersi rotolando"
+ts = "reflex"
+cd = 15
+mod_ts = 4
+
+[[pericoli]]
+nome = "Lava Effects"
+effetto = "lava"
+danno = "2d6"
+danno_immersione = "20d6"
+per = "round"
+
+[[pericoli]]
+nome = "Lava Effects"
+effetto = "lava, dopo il contatto"
+dopo_round = "1d3"
+frazione_danno = 0.5
+
+[[pericoli]]
+nome = "Smoke Effects"
+effetto = "fumo"
+ts = "fortitude"
+cd = 15
+cd_per_prova = 1
+round_di_fila = 2
+danno = "1d6"
+tipo_danno = "nonlethal"
+manca_pct = 20
+
+[[pericoli]]
+nome = "Starvation and Thirst"
+effetto = "sete"
+senza_giorni = 1
+piu_ore_per_cos = 1
+ogni_minuti = 60
+prova = "costituzione"
+cd = 10
+cd_per_prova = 1
+danno = "1d6"
+tipo_danno = "nonlethal"
+
+[[pericoli]]
+nome = "Starvation and Thirst"
+effetto = "fame"
+senza_giorni = 3
+ogni_minuti = 1440
+prova = "costituzione"
+cd = 10
+cd_per_prova = 1
+danno = "1d6"
+tipo_danno = "nonlethal"
+
+[[pericoli]]
+nome = "Suffocation"
+effetto = "trattenere il respiro"
+round_per_cos = 2
+prova = "costituzione"
+cd = 10
+cd_per_prova = 1
+
+[[pericoli]]
+nome = "Suffocation"
+effetto = "soffocamento lento"
+ore_aria = 6
+camera_piedi = 10
+ogni_minuti = 15
+danno = "1d6"
+tipo_danno = "nonlethal"
+
+[[pericoli]]
+nome = "Drowning"
+effetto = "annegamento"
+round_per_cos = 2
+prova = "costituzione"
+cd = 10
+cd_per_prova = 1
+
+[[pericoli]]
+nome = "Water Dangers"
+effetto = "acqua calma"
+prova = "nuotare"
+cd = 10
+
+[[pericoli]]
+nome = "Water Dangers"
+effetto = "acqua veloce"
+prova = "nuotare o forza"
+cd = 15
+danno = "1d3"
+tipo_danno = "nonlethal"
+danno_rocce = "1d6"
+
+[[pericoli]]
+nome = "Water Dangers"
+effetto = "pressione in profondità"
+danno = "1d6"
+ogni_minuti = 1
+per_piedi = 100
+ts = "fortitude"
+cd = 15
+cd_per_prova = 1
+
+[[pericoli]]
+nome = "Water Dangers"
+effetto = "acqua gelida"
+danno = "1d6"
+tipo_danno = "nonlethal"
+ogni_minuti = 1
+
+[[pericoli]]
+nome = "Cave-Ins and Collapses"
+effetto = "crollo, zona di seppellimento"
+zona = "seppellimento"
+danno = "8d6"
+ts = "reflex"
+cd = 15
+ts_riduce = "meta"
+raggio_piedi = 15
+
+[[pericoli]]
+nome = "Cave-Ins and Collapses"
+effetto = "crollo, zona di scivolamento"
+zona = "scivolamento"
+danno = "3d6"
+ts = "reflex"
+cd = 15
+ts_riduce = "annulla"
+larghezza_piedi = 10
+
+[[pericoli]]
+nome = "Cave-Ins and Collapses"
+effetto = "sepolto"
+danno = "1d6"
+ogni_minuti = 1
+tipo_danno = "nonlethal"
+prova = "costituzione"
+cd = 15
+danno_incosciente = "1d6"
+
+[[pericoli]]
+nome = "Cave-Ins and Collapses"
+effetto = "liberarsi"
+prova = "forza"
+cd = 25
+
+[[pericoli]]
+nome = "Cave-Ins and Collapses"
+effetto = "soffitto instabile"
+cd = 20
+
+[[pericoli]]
+nome = "Avalanches"
+effetto = "valanga, zona di seppellimento"
+zona = "seppellimento"
+danno = "8d6"
+ts = "reflex"
+cd = 15
+ts_riduce = "meta"
+
+[[pericoli]]
+nome = "Avalanches"
+effetto = "valanga, zona di scivolamento"
+zona = "scivolamento"
+danno = "3d6"
+ts = "reflex"
+cd = 15
+ts_riduce = "annulla"
+
+[[pericoli]]
+nome = "Avalanches"
+effetto = "valanga, velocità"
+piedi_round_neve = 500
+piedi_round_roccia = 250
+
+[[pericoli]]
+nome = "Avalanches"
+effetto = "valanga, avvistamento e udito"
+avvistamento_piedi = "1d10x500"
+cd_avvistare = 20
+udito_piedi = "1d6x500"
+cd_udire = 15
+
+[[pericoli]]
+nome = "Avalanches"
+effetto = "valanga, ampiezza"
+larghezza_piedi = "1d6x100"
+
+[[pericoli]]
+nome = "Forest Fires"
+effetto = "incendio, avanzata"
+piedi_round = 120
+dura_minuti = "2d4x10"
+
+[[pericoli]]
+nome = "Forest Fires"
+effetto = "incendio, avvistamento"
+avvistamento_piedi = "2d6x100"
+
+[[pericoli]]
+nome = "Forest Fires"
+effetto = "incendio, calore"
+danno = "1d6"
+per = "round"
+ogni_round = 5
+ts = "fortitude"
+cd = 15
+cd_per_prova = 1
+danno_non_letale = "1d4"
+
+[[pericoli]]
+nome = "Sandstorms"
+effetto = "tempesta di sabbia"
+visibilita_piedi = "1d10x5"
+mod_prove = -4
+danno = "1d3"
+tipo_danno = "nonlethal"
+ogni_minuti = 60
+
+[[pericoli]]
+nome = "Floods"
+effetto = "piena"
+sale_piedi = "1d10+10"
+larghezza_pct = "1d4x50"
+categorie_nuoto_in_piu = 1
+velocita_pct = 50
+
+[[pericoli]]
+nome = "Aquatic Terrain"
+effetto = "corrente veloce"
+piedi_round_min = 10
+piedi_round_max = 40
+rapide_piedi_round_min = 60
+rapide_piedi_round_max = 90
+cd_nuoto_mosso = 15
+cd_nuoto_rapide = 20
+
+[[pericoli]]
+nome = "Aquatic Terrain"
+effetto = "travolti dalla corrente"
+da_piedi_round = 60
+cd = 20
+prove_per_uscire = 3
+
+[[pericoli]]
+nome = "Aquatic Terrain"
+effetto = "acqua ferma"
+cd_calma = 10
+cd_mossa = 15
+cd_tempesta = 20
+
+[[pericoli]]
+nome = "Slimes, Molds, and Fungi"
+effetto = "green slime"
+cr = 4
+danno_cos = "1d6"
+per = "round"
+danno_legno_metallo = "2d6"
+
+[[pericoli]]
+nome = "Slimes, Molds, and Fungi"
+effetto = "yellow mold"
+cr = 6
+raggio_piedi = 10
+ts = "fortitude"
+cd = 15
+danno_cos = "1d6"
+danno_cos_secondo = "2d6"
+dopo_minuti = 1
+
+[[pericoli]]
+nome = "Slimes, Molds, and Fungi"
+effetto = "brown mold"
+cr = 2
+raggio_piedi = 5
+danno = "3d6"
+tipo_danno = "nonlethal cold"
+raggio_freddo_piedi = 30

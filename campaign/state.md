@@ -60,7 +60,7 @@ Cruscotto sintetico. Aggiornato a fine sessione. Vedi sezioni successive per det
 | 09 P1C Rituale Hella | ⬜ | **preparato in anticipo** | Day 25-30 | 13 | — |
 | 09 P2 Lhesper (Saarvith + Regiarix) | ⬜ | **preparato in anticipo** | Day 25-32 | 13 | -1 drago se fatto |
 | 09 P2A Torre Invisibile (Zalkatar) | ⬜ | **preparato in anticipo** | Day 28-35 | 13 | -1 drago se fatto |
-| 09 P2B Torneo di Dauth (Tordek) | ⬜ | **preparato in anticipo** | Day 25-34 | 13 | +300 mercenari nani |
+| 09 P2B Torneo di Dauth (Tordek) | ⬜ | **preparato in anticipo** | Day 25-34 (Torneo Day 30-32) | 13 | +300 mercenari nani |
 | 09 P2C Salvatore Mercante | ⬜ | **preparato in anticipo** | Day 28-36 | 13 | Sal clock 0/6 |
 | 09 P3 Starsong Hill (Tiri-Kitor) | ⬜ | **preparato in anticipo** | Day 30-35 | 13-14 | +cavalleria civette |
 | 09 P3 Ghostlord | ⬜ | **preparato in anticipo** | Day 25-32 | 13-14 | 3 branch: ostile/neutralizzato/alleato |
@@ -152,14 +152,15 @@ Two independent clocks drive Arc 09:
 | 33–35 | Elsir Crossroads / Channath Crocevia | ⏳ Pending |
 | 35-37 | **Sonjak halt** — aberrazioni experiments + supply convoy wait | ⏳ Pending |
 | 40 | Notte dei Drow / advance scout phase (Fase 0 begins) | ⏳ Pending |
-| **42** | **Horde arrives at Rethmar and encamps** | 🎯 **Rethmar assault begins** |
+| **42** | **Horde arrives at Rethmar and encamps** | ⏳ Pending |
+| **43–45** | **Siege of Rethmar**: Day 43 Phase 1, Day 44 Phase 2 (with the Cistern front), Day 45 Phases 3-4 (ADR-0164) | 🎯 **Rethmar assault begins** |
 <!-- /gen:state:waypoints -->
 
 <!-- gen:state:march_clock -->
 <!-- GENERATO da scripts/render_state.py a partire da campaign/state.yaml — non modificare a mano (ADR-0050) -->
 
 **Current March Day:** **19**
-**Days remaining to Rethmar:** **23** (PG-quest window = Arc 09, Days 20-41)
+**Days remaining to Rethmar:** **23** (PG-quest window = Arc 09, Days 20-42)
 <!-- /gen:state:march_clock -->
 
 🔵 **Il Giorno 19 è il punto di sincronia previsto, non un giorno già
@@ -208,24 +209,24 @@ B1 (not yet written), not in this tracker.
 
 | Condition | Effect on Horde |
 |---|---|
-| Ghostlord **NOT neutralized** (default hostile) | +2,400 undead wave at Phase 2 |
+| Ghostlord **NOT neutralized** (default hostile) | +1,000 undead wave at Phase 2 |
 | Ghostlord **neutralized by PG** | Only +400 undead (pre-deployed detachment) |
 | Ghostlord **redento/alleato** (rare branch) | +600 "good" undead among DEFENDERS instead |
 | Xal'thor allies with Red Hand | +400 Illithid thralls |
 | Il Collezionista intervenes | +300 Rakshasa cultists |
 | PG destroy Skull Gorge bridge | (N/A — already crossed intact) |
-| PG sabotage Centaur/Loxo → revolt | −480 horde |
+| PG sabotage Centaur/Loxo → revolt | −150 horde (the centaurs leave the field; Jfs 3/12) + logistics −100 (CALCOLI §4) |
 | PG defeat Regiarix at Lhesper | −1 dragon, −2 Razorfiend |
 | PG defeat Ozyrrandion at Tower | −1 dragon |
 | PG kill Fauci di Palude at Hammerfist (D10 alternate branch, before he flees under 50 hp) | −1 dragon (removed from Rethmar pool entirely) |
 | Fauci di Palude flees under 50 hp (D10 **default** branch — Hammerfist Schede §1 Tattiche) | No change to horde total; he is simply absent from Rethmar unless a later narrative hook brings him back (piano ARC-08 C2/EVENT-DECK, not yet written) |
 
-**Worst-case horde at Rethmar:** ~12,700 | **Best-case (all PG
-sabotages):** ~7,200
+**Worst-case horde at Rethmar:** ~9,790 | **Best-case (all PG
+sabotages, Ghostlord redento):** ~7,590
 
 ### 2.4 Rethmar Defenders — PG-Dependent Balance
 
-**Baseline (no PG quests completed):** ~2,200 → ratio **4.5:1** → sconfitta
+**Baseline (no PG quests completed):** ~2,200 → ratio **4.0:1** → sconfitta
 quasi certa.
 
 <!-- gen:state:difensori -->
@@ -263,11 +264,11 @@ Difensori con la stessa metodologia dual-clock di §2 qui sopra).
 
 | Scenario PG | Horde | Difensori | Rapporto |
 |---|---|---|---|
-| Worst (Ghostlord ostile, Xal'thor allea, 0 quest) | 12,700 | 2,200 | **5.8:1** ☠ |
-| Baseline (0 quest) | 9,400 | 2,200 | **4.3:1** |
-| Medio (2–3 quest + sabotaggi parziali) | 8,000 | 2,620 | **3.1:1** |
-| Ottimale (tutte quest + Lhesper + Tower) | 6,800 | 3,770 | **1.80:1** |
-| Leggendario (ottimale + Ghostlord redento + Collezionista stop) | 6,400 | 4,370 | **1.46:1** |
+| Worst (Ghostlord ostile, Xal'thor allea, 0 quest) | 9,790 | 2,200 | **4.4:1** ☠ |
+| Baseline (0 quest) | 8,790 | 2,200 | **4.0:1** |
+| Medio (2–3 quest + sabotaggi parziali) | 8,140 | 3,100 | **2.6:1** |
+| Ottimale (tutte quest + Lhesper + Tower) | 7,990 | 3,220 | **2.5:1** |
+| Leggendario (ottimale + Ghostlord redento + Collezionista stop) | 7,590 | 3,820 | **2.0:1** |
 <!-- /gen:state:scenari -->
 
 **Riferimento Hammerfist:** 900/300 = **3:1** (battaglia vinta con

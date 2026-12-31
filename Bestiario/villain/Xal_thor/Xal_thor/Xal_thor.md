@@ -10,6 +10,7 @@ taglia: Media
 spazio: 1,5 m
 portata: 1,5 m
 ca: 24
+ca-dettaglio: contatto 16, colto alla sprovvista 22 (+4 armatura, +2 Des, +4 deflessione, +4 naturale)
 pf: 96
 ts: Temp +9, Rifl +10, Vol +16
 velocita: 9 m

@@ -29,6 +29,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U
 @north N
 @tipo tattica interni
 @luogo Tarsilia, stalle dell'Istrice
+@cartellino O3 ; finestra alta | +3 m
 @deroga m4/esposizione ; una stalla è una sala sola: le assi dei box coprono ma non nascondono, e il testo del Giorno 2 §6 vuole che dal fienile si veda tutto. La selleria e il carro del fieno spezzano la vista dove serve
 @mark 1 ; I8 ; Ombra (dorme in stalla) (druida 3)
 @mark 2 ; H12 ; Il cavallo della contrada (animale GS 1)

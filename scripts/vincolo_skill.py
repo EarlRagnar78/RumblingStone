@@ -296,7 +296,7 @@ def riepilogo(registro: Path = REGISTRO) -> "dict[str, int]":
 def cambiati(rev: str) -> "list[str]":
     """I file di prosa o misti cambiati da `rev` (per il rapporto CI sul testo cambiato)."""
     import subprocess
-    out = subprocess.run(["git", "diff", "--name-only", "--diff-filter=AM", f"{rev}...HEAD"],
+    out = subprocess.run(["git", "diff", "--name-only", "--diff-filter=AM", "--end-of-options", f"{rev}...HEAD"],
                          cwd=ROOT, capture_output=True, text=True, check=True).stdout
     return [f for f in out.splitlines() if classe(f) in ("prosa", "misto")]
 

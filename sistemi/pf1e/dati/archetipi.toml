@@ -1,0 +1,9380 @@
+# sistemi/pf1e/dati/archetipi.toml — generato da plans/esperimenti/r292-archetipi-tratti-domini/estrai_opzioni_classe.py
+# da PRD PF1e, devonjones/PSRD-Data@76ea4784 (Open Game Content, OGL 1.0a). Non si corregge a mano.
+# Solo nomi e numeri; nessuna descrizione (R-292, lotto 7).
+
+[[archetipi]]
+nome = "Beastmorph"
+classe = "alchemist"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Beastform Mutagen"
+livello = 3
+sostituisce = ["swift alchemy"]
+
+[[archetipi.capacita]]
+nome = "Improved Beastform Mutagen"
+livello = 6
+sostituisce = ["swift poisoning"]
+
+[[archetipi.capacita]]
+nome = "Greater Beastform Mutagen"
+livello = 10
+sostituisce = ["poison resistance", "poison immunity"]
+
+[[archetipi.capacita]]
+nome = "Grand Beastform Mutagen"
+livello = 14
+sostituisce = ["persistent mutagen"]
+
+[[archetipi]]
+nome = "Chirurgeon"
+classe = "alchemist"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Infused Curative"
+livello = 2
+sostituisce = ["poison use"]
+
+[[archetipi.capacita]]
+nome = "Anaesthetic"
+livello = 5
+sostituisce = ["poison resistance"]
+
+[[archetipi.capacita]]
+nome = "Power Over Death"
+livello = 10
+sostituisce = ["poison immunity"]
+
+[[archetipi]]
+nome = "Clone Master"
+classe = "alchemist"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Bomb"
+sostituisce = ["standard alchemist bomb class feature"]
+
+[[archetipi.capacita]]
+nome = "Lesser Simulacrum"
+livello = 7
+
+[[archetipi.capacita]]
+nome = "Rebirth"
+livello = 8
+sostituisce = ["poison resistance", "poison immunity"]
+
+[[archetipi.capacita]]
+nome = "Simulacrum"
+livello = 13
+
+[[archetipi.capacita]]
+nome = "Clone"
+livello = 16
+
+[[archetipi]]
+nome = "Inspired Chemist"
+classe = "alchemist"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Inspiring Cognatogen"
+livello = 1
+sostituisce = ["mutagen class ability"]
+
+[[archetipi.capacita]]
+nome = "Bonus Feats"
+
+[[archetipi.capacita]]
+nome = "Bonus Investigator Talents"
+
+[[archetipi.capacita]]
+nome = "Languages"
+
+[[archetipi]]
+nome = "Internal Alchemist"
+classe = "alchemist"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Breath Mastery"
+livello = 1
+sostituisce = ["Throw Anything"]
+
+[[archetipi.capacita]]
+nome = "Bonus Feats"
+
+[[archetipi.capacita]]
+nome = "Disease Resistance"
+livello = 3
+sostituisce = ["swift alchemy"]
+
+[[archetipi.capacita]]
+nome = "Uncanny Dodge"
+livello = 6
+sostituisce = ["swift poisoning"]
+
+[[archetipi]]
+nome = "Mindchemist"
+classe = "alchemist"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Cognatogen"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Perfect Recall"
+livello = 2
+sostituisce = ["poison use"]
+
+[[archetipi.capacita]]
+nome = "Bonus Feats"
+
+[[archetipi.capacita]]
+nome = "Languages"
+
+[[archetipi]]
+nome = "Preservationist"
+classe = "alchemist"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Bottled Ally I"
+livello = 2
+sostituisce = ["poison use"]
+
+[[archetipi.capacita]]
+nome = "Bottled Ally II"
+livello = 5
+sostituisce = ["poison resistance"]
+
+[[archetipi.capacita]]
+nome = "Bottled Ally III"
+livello = 8
+sostituisce = ["poison resistance"]
+
+[[archetipi.capacita]]
+nome = "Bottled Ally IV"
+livello = 10
+sostituisce = ["poison immunity"]
+
+[[archetipi.capacita]]
+nome = "Bottled Ally V"
+livello = 14
+sostituisce = ["persistent mutagen"]
+
+[[archetipi.capacita]]
+nome = "Bottled Ally VI"
+sostituisce = ["18th-level discovery"]
+
+[[archetipi]]
+nome = "Psychonaut"
+classe = "alchemist"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Bomb"
+sostituisce = ["standard alchemist bomb class feature"]
+
+[[archetipi.capacita]]
+nome = "Precognition"
+livello = 5
+sostituisce = ["poison resistance"]
+
+[[archetipi.capacita]]
+nome = "Psychic Senses"
+livello = 8
+sostituisce = ["poison resistance"]
+
+[[archetipi.capacita]]
+nome = "Remote Consciousness"
+livello = 10
+sostituisce = ["poison immunity"]
+
+[[archetipi.capacita]]
+nome = "Greater Precognition"
+livello = 15
+sostituisce = ["increase to bomb damage at this level"]
+
+[[archetipi.capacita]]
+nome = "Master Precognition"
+livello = 17
+sostituisce = ["increase to bomb damage at this level"]
+
+[[archetipi]]
+nome = "Ragechemist"
+classe = "alchemist"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Sturdy Rage"
+livello = 6
+sostituisce = ["swift poisoning"]
+
+[[archetipi.capacita]]
+nome = "Lumbering Rage"
+livello = 10
+sostituisce = ["poison immunity"]
+
+[[archetipi]]
+nome = "Reanimator"
+classe = "alchemist"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Bomb"
+sostituisce = ["standard alchemist bomb class feature"]
+
+[[archetipi.capacita]]
+nome = "Simple Reanimation"
+livello = 7
+sostituisce = ["increase to bomb damage at this level"]
+
+[[archetipi.capacita]]
+nome = "Create Undead"
+livello = 13
+sostituisce = ["increase to bomb damage at this level"]
+
+[[archetipi.capacita]]
+nome = "Create Greater Undead"
+livello = 15
+sostituisce = ["increase to bomb damage at this level"]
+
+[[archetipi]]
+nome = "Vivisectionist"
+classe = "alchemist"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Sneak Attack"
+livello = 1
+sostituisce = ["bomb"]
+
+[[archetipi.capacita]]
+nome = "Torturer's Eye"
+livello = 2
+
+[[archetipi.capacita]]
+nome = "Cruel Anatomist"
+livello = 3
+
+[[archetipi.capacita]]
+nome = "Torturous Transformation"
+livello = 7
+
+[[archetipi.capacita]]
+nome = "Bleeding Attack"
+
+[[archetipi.capacita]]
+nome = "Crippling Strike"
+livello = 10
+
+[[archetipi]]
+nome = "Blade Adept"
+classe = "arcanist"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Sword Bond"
+livello = 1
+sostituisce = ["arcanist exploits gained at 1st", "9th levels"]
+
+[[archetipi.capacita]]
+nome = "Sentient Sword"
+livello = 3
+sostituisce = ["arcanist exploit gained at 3rd level"]
+
+[[archetipi.capacita]]
+nome = "Adept Exploits"
+
+[[archetipi.capacita]]
+nome = "Eldritch Blade"
+
+[[archetipi.capacita]]
+nome = "Magus Arcana"
+
+[[archetipi.capacita]]
+nome = "Spell Strike"
+
+[[archetipi.capacita]]
+nome = "Student of the Blade"
+
+[[archetipi.capacita]]
+nome = "Weapon Specialization"
+
+[[archetipi]]
+nome = "Blood Arcanist"
+classe = "arcanist"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Bloodline"
+sostituisce = ["arcanist exploits gained at 1st", "3rd", "9th", "15th levels", "magical supremacy"]
+
+[[archetipi]]
+nome = "Brown-Fur Transmuter"
+classe = "arcanist"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Powerful Change"
+livello = 3
+sostituisce = ["arcanist exploit gained at 3rd level"]
+
+[[archetipi.capacita]]
+nome = "Share Transmutation"
+livello = 9
+sostituisce = ["arcanist exploit gained at 9th level"]
+
+[[archetipi.capacita]]
+nome = "Transmutation Supremacy"
+livello = 20
+sostituisce = ["magical supremacy"]
+
+[[archetipi]]
+nome = "Eldritch Font"
+classe = "arcanist"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Font of Power"
+
+[[archetipi.capacita]]
+nome = "Eldritch Surge"
+livello = 3
+sostituisce = ["arcanist exploit gained at 3rd level"]
+
+[[archetipi.capacita]]
+nome = "Improved Surge"
+livello = 7
+sostituisce = ["arcanist exploit gained at 7th level"]
+
+[[archetipi.capacita]]
+nome = "Greater Surge"
+livello = 13
+sostituisce = ["arcanist exploit gained at 13th level"]
+
+[[archetipi.capacita]]
+nome = "Bottomless Well"
+livello = 20
+sostituisce = ["magical supremacy"]
+
+[[archetipi]]
+nome = "Elemental Master"
+classe = "arcanist"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Elemental Focus"
+livello = 1
+sostituisce = ["arcanist exploit gained at 1st level"]
+
+[[archetipi.capacita]]
+nome = "Elemental Attack"
+livello = 3
+sostituisce = ["arcanist exploit gained at 3rd level"]
+
+[[archetipi.capacita]]
+nome = "Powerful Exploit"
+livello = 9
+sostituisce = ["arcanist exploit gained at 9th level"]
+
+[[archetipi.capacita]]
+nome = "Greater Elemental Attack"
+livello = 11
+sostituisce = ["arcanist exploit gained at 11th level"]
+
+[[archetipi.capacita]]
+nome = "Elemental Movement"
+livello = 15
+sostituisce = ["arcanist exploit gained at 15th level"]
+
+[[archetipi]]
+nome = "Occultist"
+classe = "arcanist"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Planar Spells"
+
+[[archetipi.capacita]]
+nome = "Conjurer's Focus"
+livello = 3
+sostituisce = ["arcanist exploit gained at 1st level"]
+
+[[archetipi.capacita]]
+nome = "Planar Contact"
+livello = 7
+sostituisce = ["arcanist exploit gained at 7th level"]
+
+[[archetipi.capacita]]
+nome = "Perfect Summoner"
+livello = 20
+sostituisce = ["magical supremacy"]
+
+[[archetipi]]
+nome = "School Savant"
+classe = "arcanist"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "School Focus"
+livello = 1
+sostituisce = ["arcanist exploits gained at 1st", "3rd", "7th levels"]
+
+[[archetipi]]
+nome = "Spell Specialist"
+classe = "arcanist"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Signature Spells"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Dismiss"
+
+[[archetipi.capacita]]
+nome = "Spell Bender"
+
+[[archetipi.capacita]]
+nome = "Spellwarp"
+sostituisce = ["arcanist exploits gained at 1st", "7th", "13th", "19th levels"]
+
+[[archetipi]]
+nome = "Unlettered Arcanist"
+classe = "arcanist"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Familiar"
+sostituisce = ["spellbooks"]
+
+[[archetipi.capacita]]
+nome = "Witch Spells"
+modifica = ["spells class feature"]
+
+[[archetipi]]
+nome = "White Mage"
+classe = "arcanist"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Spontaneous Healing"
+livello = 1
+sostituisce = ["arcanist exploits gained at 1st", "9th levels"]
+
+[[archetipi.capacita]]
+nome = "Greater Exploit"
+livello = 11
+
+[[archetipi.capacita]]
+nome = "Fast Healing"
+
+[[archetipi]]
+nome = "Armored Hulk"
+classe = "barbarian"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+
+[[archetipi.capacita]]
+nome = "Indomitable Stance"
+sostituisce = ["fast movement"]
+
+[[archetipi.capacita]]
+nome = "Armored Swiftness"
+livello = 2
+sostituisce = ["uncanny dodge"]
+
+[[archetipi.capacita]]
+nome = "Resilience of Steel"
+livello = 3
+sostituisce = ["trap sense"]
+
+[[archetipi.capacita]]
+nome = "Improved Armored Swiftness"
+livello = 5
+sostituisce = ["improved uncanny dodge"]
+
+[[archetipi]]
+nome = "Breaker"
+classe = "barbarian"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Destructive"
+sostituisce = ["fast movement"]
+
+[[archetipi.capacita]]
+nome = "Battle Scavenger"
+livello = 3
+sostituisce = ["trap sense"]
+
+[[archetipi]]
+nome = "Brutal Pugilist"
+classe = "barbarian"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Savage Grapple"
+livello = 2
+sostituisce = ["uncanny dodge"]
+
+[[archetipi.capacita]]
+nome = "Pit Fighter"
+livello = 3
+sostituisce = ["trap sense"]
+
+[[archetipi.capacita]]
+nome = "Improved Savage Grapple"
+livello = 5
+sostituisce = ["improved uncanny dodge"]
+
+[[archetipi]]
+nome = "Drunken Brute"
+classe = "barbarian"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Raging Drunk"
+sostituisce = ["fast movement"]
+
+[[archetipi]]
+nome = "Elemental Kin"
+classe = "barbarian"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Elemental Fury"
+livello = 3
+sostituisce = ["trap sense"]
+
+[[archetipi]]
+nome = "Hurler"
+classe = "barbarian"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Skilled Thrower"
+sostituisce = ["fast movement"]
+
+[[archetipi]]
+nome = "Invulnerable Rager"
+classe = "barbarian"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Invulnerability"
+livello = 2
+sostituisce = ["uncanny dodge", "improved uncanny dodge", "damage reduction"]
+
+[[archetipi.capacita]]
+nome = "Extreme Endurance"
+livello = 3
+sostituisce = ["trap sense"]
+
+[[archetipi]]
+nome = "Mounted Fury"
+classe = "barbarian"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Fast Rider"
+sostituisce = ["fast movement"]
+
+[[archetipi.capacita]]
+nome = "Bestial Mount"
+livello = 5
+sostituisce = ["uncanny dodge", "improved uncanny dodge"]
+
+[[archetipi]]
+nome = "Savage Barbarian"
+classe = "barbarian"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Naked Courage"
+livello = 3
+sostituisce = ["trap sense"]
+
+[[archetipi.capacita]]
+nome = "Natural Toughness"
+livello = 7
+sostituisce = ["damage reduction"]
+
+[[archetipi]]
+nome = "Savage Technologist"
+classe = "barbarian"
+libro = "tech"
+
+[[archetipi.capacita]]
+nome = "Class skills"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+
+[[archetipi.capacita]]
+nome = "Rage"
+modifica = ["rage"]
+
+[[archetipi.capacita]]
+nome = "Sword and Gun"
+livello = 2
+sostituisce = ["Uncanny Dodge"]
+
+[[archetipi.capacita]]
+nome = "Primal Magnetism"
+livello = 3
+
+[[archetipi.capacita]]
+nome = "Crack Shot"
+livello = 5
+sostituisce = ["Improved Uncanny Dodge"]
+
+[[archetipi]]
+nome = "Scarred Rager"
+classe = "barbarian"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Terrifying Visage"
+sostituisce = ["fast movement"]
+
+[[archetipi.capacita]]
+nome = "Tolerance"
+livello = 2
+sostituisce = ["uncanny dodge"]
+
+[[archetipi.capacita]]
+nome = "Scarification"
+livello = 3
+sostituisce = ["trap sense"]
+
+[[archetipi.capacita]]
+nome = "Improved Tolerance"
+livello = 5
+sostituisce = ["improved uncanny dodge"]
+
+[[archetipi]]
+nome = "Sea Reaver"
+classe = "barbarian"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+
+[[archetipi.capacita]]
+nome = "Marine Terror"
+sostituisce = ["fast movement"]
+
+[[archetipi.capacita]]
+nome = "Eyes of the Storm"
+livello = 2
+sostituisce = ["uncanny dodge"]
+
+[[archetipi.capacita]]
+nome = "Savage Sailor"
+livello = 3
+sostituisce = ["trap sense"]
+
+[[archetipi.capacita]]
+nome = "Sure-Footed"
+livello = 5
+sostituisce = ["improved uncanny dodge"]
+
+[[archetipi]]
+nome = "Superstitious"
+classe = "barbarian"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Sixth Sense"
+livello = 3
+sostituisce = ["trap sense"]
+
+[[archetipi.capacita]]
+nome = "Keen Senses"
+livello = 7
+sostituisce = ["damage reduction"]
+
+[[archetipi]]
+nome = "Titan Mauler"
+classe = "barbarian"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Big Game Hunter"
+sostituisce = ["fast movement"]
+
+[[archetipi.capacita]]
+nome = "Jotungrip"
+livello = 2
+sostituisce = ["uncanny dodge"]
+
+[[archetipi.capacita]]
+nome = "Massive Weapons"
+livello = 3
+sostituisce = ["trap sense"]
+
+[[archetipi.capacita]]
+nome = "Evade Reach"
+livello = 5
+sostituisce = ["improved uncanny dodge"]
+
+[[archetipi.capacita]]
+nome = "Titanic Rage"
+livello = 14
+sostituisce = ["indomitable will"]
+
+[[archetipi]]
+nome = "Totem Warrior"
+classe = "barbarian"
+libro = "apg"
+
+[[archetipi]]
+nome = "True Primitive"
+classe = "barbarian"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+
+[[archetipi.capacita]]
+nome = "Illiteracy"
+
+[[archetipi.capacita]]
+nome = "Favored Terrain"
+livello = 5
+sostituisce = ["fast movement"]
+
+[[archetipi.capacita]]
+nome = "Trophy Fetish"
+livello = 3
+sostituisce = ["trap sense"]
+
+[[archetipi]]
+nome = "Urban Barbarian"
+classe = "barbarian"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+
+[[archetipi.capacita]]
+nome = "Skills"
+
+[[archetipi.capacita]]
+nome = "Crowd Control"
+livello = 1
+sostituisce = ["fast movement"]
+
+[[archetipi.capacita]]
+nome = "Controlled Rage"
+
+[[archetipi]]
+nome = "Wild Rager"
+classe = "barbarian"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Uncontrolled Rage"
+
+[[archetipi.capacita]]
+nome = "Wild Fighting"
+livello = 2
+sostituisce = ["uncanny dodge"]
+
+[[archetipi.capacita]]
+nome = "Rage Conversion"
+livello = 5
+sostituisce = ["improved uncanny dodge"]
+
+[[archetipi]]
+nome = "Animal Speaker"
+classe = "bard"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Animal Friend"
+sostituisce = ["fascinate"]
+
+[[archetipi.capacita]]
+nome = "Nature's Speaker"
+sostituisce = ["well-versed"]
+
+[[archetipi.capacita]]
+nome = "Bardic Performance"
+
+[[archetipi.capacita]]
+nome = "Soothing Performance"
+livello = 3
+sostituisce = ["inspire competence"]
+
+[[archetipi.capacita]]
+nome = "Attract Rats"
+livello = 5
+sostituisce = ["lore master"]
+
+[[archetipi.capacita]]
+nome = "Summon Nature's Ally"
+livello = 1
+
+[[archetipi]]
+nome = "Arcane Duelist"
+classe = "bard"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Arcane Strike"
+livello = 1
+sostituisce = ["bardic knowledge"]
+
+[[archetipi.capacita]]
+nome = "Bardic Performance"
+
+[[archetipi.capacita]]
+nome = "Rallying Cry"
+livello = 1
+sostituisce = ["countersong"]
+
+[[archetipi.capacita]]
+nome = "Bladethirst"
+livello = 18
+sostituisce = ["suggestion"]
+
+[[archetipi.capacita]]
+nome = "Mass Bladethirst"
+sostituisce = ["mass suggestion"]
+
+[[archetipi.capacita]]
+nome = "Bonus Feats"
+livello = 2
+sostituisce = ["versatile performance", "well-versed"]
+
+[[archetipi.capacita]]
+nome = "Arcane Bond"
+livello = 5
+sostituisce = ["lore master"]
+
+[[archetipi.capacita]]
+nome = "Arcane Armor"
+livello = 10
+sostituisce = ["jack of all trades"]
+
+[[archetipi]]
+nome = "Archaeologist"
+classe = "bard"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Bardic Performance"
+
+[[archetipi.capacita]]
+nome = "Archaeologist's Luck"
+livello = 5
+
+[[archetipi.capacita]]
+nome = "Clever Explorer"
+livello = 2
+sostituisce = ["versatile performance ability"]
+
+[[archetipi.capacita]]
+nome = "Uncanny Dodge"
+livello = 2
+sostituisce = ["well-versed"]
+
+[[archetipi.capacita]]
+nome = "Trap Sense"
+livello = 3
+
+[[archetipi.capacita]]
+nome = "Rogue Talents"
+livello = 4
+
+[[archetipi.capacita]]
+nome = "Evasion"
+livello = 6
+
+[[archetipi.capacita]]
+nome = "Advanced Talent"
+livello = 12
+
+[[archetipi]]
+nome = "Archivist"
+classe = "bard"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Bardic Performance"
+
+[[archetipi.capacita]]
+nome = "Naturalist"
+livello = 5
+sostituisce = ["inspire courage"]
+
+[[archetipi.capacita]]
+nome = "Lamentable Belaborment"
+livello = 6
+sostituisce = ["suggestion"]
+
+[[archetipi.capacita]]
+nome = "Pedantic Lecture"
+livello = 18
+sostituisce = ["mass suggestion"]
+
+[[archetipi.capacita]]
+nome = "Lore Master"
+livello = 2
+sostituisce = ["versatile performance"]
+
+[[archetipi.capacita]]
+nome = "Magic Lore"
+livello = 2
+sostituisce = ["well-versed"]
+
+[[archetipi.capacita]]
+nome = "Jack of All Trades"
+livello = 5
+sostituisce = ["lore master"]
+
+[[archetipi.capacita]]
+nome = "Probable Path"
+livello = 10
+sostituisce = ["jack of all trades"]
+
+[[archetipi]]
+nome = "Celebrity"
+classe = "bard"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Famous"
+livello = 1
+sostituisce = ["inspire courage"]
+
+[[archetipi.capacita]]
+nome = "Bardic Performance"
+
+[[archetipi.capacita]]
+nome = "Gather Crowd"
+livello = 5
+sostituisce = ["lore master"]
+
+[[archetipi.capacita]]
+nome = "Shining Star"
+livello = 8
+sostituisce = ["dirge of doom"]
+
+[[archetipi]]
+nome = "Court Bard"
+classe = "bard"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Bardic Performance"
+
+[[archetipi.capacita]]
+nome = "Satire"
+livello = 5
+sostituisce = ["inspire courage"]
+
+[[archetipi.capacita]]
+nome = "Mockery"
+sostituisce = ["inspire competence"]
+
+[[archetipi.capacita]]
+nome = "Glorious Epic"
+sostituisce = ["dirge of doom"]
+
+[[archetipi.capacita]]
+nome = "Scandal"
+sostituisce = ["frightening tune"]
+
+[[archetipi.capacita]]
+nome = "Heraldic Expertise"
+livello = 5
+sostituisce = ["bardic knowledge"]
+
+[[archetipi.capacita]]
+nome = "Wide Audience"
+livello = 5
+sostituisce = ["lore master", "jack of all trades"]
+
+[[archetipi]]
+nome = "Daredevil"
+classe = "bard"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Agile"
+sostituisce = ["bardic knowledge"]
+
+[[archetipi.capacita]]
+nome = "Bardic Performance"
+
+[[archetipi.capacita]]
+nome = "Derring-do"
+livello = 5
+sostituisce = ["inspire courage"]
+
+[[archetipi.capacita]]
+nome = "Canny Foe"
+livello = 2
+sostituisce = ["versatile performance"]
+
+[[archetipi.capacita]]
+nome = "Dauntless"
+livello = 2
+sostituisce = ["well-versed"]
+
+[[archetipi.capacita]]
+nome = "Scoundrel's Fortune"
+livello = 5
+sostituisce = ["lore master"]
+
+[[archetipi]]
+nome = "Demagogue"
+classe = "bard"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Famous"
+livello = 1
+sostituisce = ["inspire courage"]
+
+[[archetipi.capacita]]
+nome = "Bardic Performance"
+
+[[archetipi.capacita]]
+nome = "Gather Crowd"
+livello = 5
+sostituisce = ["lore master"]
+
+[[archetipi.capacita]]
+nome = "Incite Violence"
+livello = 6
+sostituisce = ["suggestion"]
+
+[[archetipi.capacita]]
+nome = "Righteous Cause"
+livello = 18
+sostituisce = ["mass suggestion"]
+
+[[archetipi]]
+nome = "Dervish Dancer"
+classe = "bard"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+sostituisce = ["proficiency with the rapier", "whip"]
+
+[[archetipi.capacita]]
+nome = "Battle Dance"
+livello = 10
+
+[[archetipi.capacita]]
+nome = "Rain of Blows"
+livello = 6
+sostituisce = ["suggestion", "mass suggestion"]
+
+[[archetipi.capacita]]
+nome = "Razor's Kiss"
+livello = 8
+sostituisce = ["dirge of doom"]
+
+[[archetipi.capacita]]
+nome = "Leaf on the Wind"
+livello = 14
+sostituisce = ["frightening performance"]
+
+[[archetipi.capacita]]
+nome = "Fleet"
+livello = 19
+sostituisce = ["bardic knowledge", "lore master"]
+
+[[archetipi.capacita]]
+nome = "Versatile Dance"
+livello = 2
+sostituisce = ["versatile performance"]
+
+[[archetipi.capacita]]
+nome = "Dance of Fury"
+livello = 12
+sostituisce = ["soothing performance"]
+
+[[archetipi.capacita]]
+nome = "Battle Fury"
+livello = 20
+sostituisce = ["deadly performance"]
+
+[[archetipi]]
+nome = "Detective"
+classe = "bard"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Bardic Performance"
+
+[[archetipi.capacita]]
+nome = "Careful Teamwork"
+livello = 5
+sostituisce = ["inspire courage"]
+
+[[archetipi.capacita]]
+nome = "True Confession"
+livello = 9
+sostituisce = ["inspire greatness"]
+
+[[archetipi.capacita]]
+nome = "Show Yourselves"
+livello = 15
+sostituisce = ["inspire heroics"]
+
+[[archetipi.capacita]]
+nome = "Eye for Detail"
+sostituisce = ["bardic knowledge"]
+
+[[archetipi.capacita]]
+nome = "Arcane Insight"
+livello = 2
+sostituisce = ["well-versed"]
+
+[[archetipi.capacita]]
+nome = "Arcane Investigation"
+livello = 2
+sostituisce = ["versatile performance"]
+
+[[archetipi]]
+nome = "Dirge Bard"
+classe = "bard"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Bardic Performance"
+
+[[archetipi.capacita]]
+nome = "Dance of the Dead"
+livello = 10
+sostituisce = ["jack-of-all-trades"]
+
+[[archetipi.capacita]]
+nome = "Haunted Eyes"
+livello = 2
+sostituisce = ["well-versed"]
+
+[[archetipi.capacita]]
+nome = "Secrets of the Grave"
+livello = 2
+sostituisce = ["versatile performance"]
+
+[[archetipi.capacita]]
+nome = "Haunting Refrain"
+livello = 5
+sostituisce = ["lore master"]
+
+[[archetipi]]
+nome = "Flame Dancer"
+classe = "bard"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Fan the Flames"
+livello = 8
+sostituisce = ["dirge of doom"]
+
+[[archetipi]]
+nome = "Geisha"
+classe = "bard"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+sostituisce = ["normal bard armor", "weapon proficiencies"]
+
+[[archetipi.capacita]]
+nome = "Tea Ceremony"
+
+[[archetipi.capacita]]
+nome = "Geisha Knowledge"
+sostituisce = ["bardic knowledge"]
+
+[[archetipi.capacita]]
+nome = "Scribe Scroll"
+
+[[archetipi]]
+nome = "Magician"
+classe = "bard"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Bardic Performance"
+
+[[archetipi.capacita]]
+nome = "Dweomercraft"
+livello = 5
+sostituisce = ["inspire courage"]
+
+[[archetipi.capacita]]
+nome = "Spell Suppression"
+sostituisce = ["dirge of doom"]
+
+[[archetipi.capacita]]
+nome = "Metamagic Mastery"
+livello = 14
+sostituisce = ["frightening tune"]
+
+[[archetipi.capacita]]
+nome = "Magical Talent"
+sostituisce = ["bardic knowledge"]
+
+[[archetipi.capacita]]
+nome = "Improved Counterspell"
+sostituisce = ["countersong"]
+
+[[archetipi.capacita]]
+nome = "Extended Performance"
+livello = 2
+sostituisce = ["well-versed"]
+
+[[archetipi.capacita]]
+nome = "Expanded Repertoire"
+livello = 2
+sostituisce = ["versatile performance"]
+
+[[archetipi.capacita]]
+nome = "Arcane Bond"
+livello = 5
+sostituisce = ["lore master"]
+
+[[archetipi.capacita]]
+nome = "Wand Mastery"
+livello = 10
+sostituisce = ["jack of all trades"]
+
+[[archetipi]]
+nome = "Sandman"
+classe = "bard"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Bardic Performance"
+
+[[archetipi.capacita]]
+nome = "Stealspell"
+sostituisce = ["inspire courage"]
+
+[[archetipi.capacita]]
+nome = "Slumber Song"
+livello = 6
+sostituisce = ["suggestion"]
+
+[[archetipi.capacita]]
+nome = "Dramatic Subtext"
+livello = 9
+sostituisce = ["inspire greatness"]
+
+[[archetipi.capacita]]
+nome = "Greater Stealspell"
+livello = 15
+sostituisce = ["inspire heroics"]
+
+[[archetipi.capacita]]
+nome = "Mass Slumber Song"
+livello = 18
+sostituisce = ["mass suggestion"]
+
+[[archetipi.capacita]]
+nome = "Spell Catching"
+livello = 20
+sostituisce = ["deadly performance"]
+
+[[archetipi.capacita]]
+nome = "Master of Deception"
+sostituisce = ["bardic knowledge"]
+
+[[archetipi.capacita]]
+nome = "Sneakspell"
+livello = 2
+sostituisce = ["versatile performance"]
+
+[[archetipi.capacita]]
+nome = "Trap Sense"
+livello = 3
+sostituisce = ["inspire competence"]
+
+[[archetipi.capacita]]
+nome = "Sneak Attack"
+livello = 5
+sostituisce = ["lore master"]
+
+[[archetipi]]
+nome = "Savage Skald"
+classe = "bard"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Bardic Performance"
+
+[[archetipi.capacita]]
+nome = "Inspiring Blow"
+sostituisce = ["fascinate"]
+
+[[archetipi.capacita]]
+nome = "Incite Rage"
+livello = 6
+sostituisce = ["suggestion"]
+
+[[archetipi.capacita]]
+nome = "Song of the Fallen"
+livello = 10
+sostituisce = ["jack of all trades"]
+
+[[archetipi.capacita]]
+nome = "Berserkergang"
+livello = 12
+sostituisce = ["soothing performance"]
+
+[[archetipi.capacita]]
+nome = "Battle Song"
+livello = 18
+sostituisce = ["mass suggestion"]
+
+[[archetipi]]
+nome = "Sea Singer"
+classe = "bard"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Bardic Performance"
+
+[[archetipi.capacita]]
+nome = "Sea Shanty"
+sostituisce = ["countersong"]
+
+[[archetipi.capacita]]
+nome = "Still Water"
+livello = 3
+sostituisce = ["inspire competence"]
+
+[[archetipi.capacita]]
+nome = "Whistle the Wind"
+sostituisce = ["suggestion"]
+
+[[archetipi.capacita]]
+nome = "Call the Storm"
+livello = 18
+sostituisce = ["mass suggestion"]
+
+[[archetipi.capacita]]
+nome = "World Traveler"
+livello = 5
+sostituisce = ["bardic knowledge"]
+
+[[archetipi.capacita]]
+nome = "Familiar"
+livello = 2
+sostituisce = ["versatile performance"]
+
+[[archetipi.capacita]]
+nome = "Sea Legs"
+livello = 2
+sostituisce = ["well-versed"]
+
+[[archetipi]]
+nome = "Songhealer"
+classe = "bard"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Enhance Healing"
+sostituisce = ["versatile performance"]
+
+[[archetipi.capacita]]
+nome = "Bardic Performance"
+
+[[archetipi.capacita]]
+nome = "Healing Performance"
+sostituisce = ["frightening tune"]
+
+[[archetipi.capacita]]
+nome = "Funereal Ballad"
+sostituisce = ["deadly performance"]
+
+[[archetipi]]
+nome = "Sound Striker"
+classe = "bard"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Bardic Performance"
+
+[[archetipi.capacita]]
+nome = "Wordstrike"
+livello = 3
+sostituisce = ["inspire competence"]
+
+[[archetipi.capacita]]
+nome = "Weird Words"
+livello = 6
+sostituisce = ["suggestion"]
+
+[[archetipi]]
+nome = "Street Performer"
+classe = "bard"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Bardic Performance"
+
+[[archetipi.capacita]]
+nome = "Disappearing Act"
+livello = 5
+sostituisce = ["inspire courage"]
+
+[[archetipi.capacita]]
+nome = "Harmless Performer"
+livello = 3
+sostituisce = ["inspire competence"]
+
+[[archetipi.capacita]]
+nome = "Madcap Prank"
+livello = 9
+sostituisce = ["inspire greatness"]
+
+[[archetipi.capacita]]
+nome = "Slip through the Crowd"
+livello = 15
+sostituisce = ["inspire heroics"]
+
+[[archetipi.capacita]]
+nome = "Gladhanding"
+sostituisce = ["countersong"]
+
+[[archetipi.capacita]]
+nome = "Streetwise"
+sostituisce = ["bardic knowledge"]
+
+[[archetipi.capacita]]
+nome = "Quick Change"
+livello = 5
+sostituisce = ["lore master"]
+
+[[archetipi]]
+nome = "Voice of the Wild"
+classe = "bard"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Wild Knowledge"
+livello = 1
+sostituisce = ["bardic knowledge"]
+
+[[archetipi.capacita]]
+nome = "Nature Magic"
+livello = 1
+sostituisce = ["countersong", "all instances of versatile performance", "jack-of-all-trades"]
+
+[[archetipi.capacita]]
+nome = "Bardic Performance"
+
+[[archetipi.capacita]]
+nome = "Song of the Wild"
+livello = 3
+sostituisce = ["all increments of inspire competence", "dirge of doom", "inspire heroics"]
+
+[[archetipi]]
+nome = "Blood Conduit"
+classe = "bloodrager"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Contact Specialist"
+livello = 1
+sostituisce = ["fast movement", "alters bloodline feats"]
+modifica = ["bloodline feats"]
+
+[[archetipi.capacita]]
+nome = "Spell Conduit"
+livello = 5
+sostituisce = ["uncanny dodge", "improved uncanny dodge"]
+
+[[archetipi.capacita]]
+nome = "Reflexive Conduit"
+livello = 14
+sostituisce = ["indomitable will"]
+
+[[archetipi]]
+nome = "Bloodrider"
+classe = "bloodrager"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Fast Rider"
+sostituisce = ["fast movement"]
+
+[[archetipi.capacita]]
+nome = "Feral Mount"
+livello = 5
+sostituisce = ["uncanny dodge", "improved uncanny dodge"]
+
+[[archetipi.capacita]]
+nome = "Blood Bond"
+livello = 9
+sostituisce = ["bloodline feat gained at"]
+
+[[archetipi]]
+nome = "Crossblooded Rager"
+classe = "bloodrager"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Bonus Feats"
+
+[[archetipi.capacita]]
+nome = "Bonus Spells"
+livello = 10
+
+[[archetipi.capacita]]
+nome = "Bloodline Powers"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Drawbacks"
+
+[[archetipi]]
+nome = "Greenrager"
+classe = "bloodrager"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Unfettered Fury"
+livello = 3
+sostituisce = ["blood sanctuary"]
+
+[[archetipi.capacita]]
+nome = "Summoning Rager"
+livello = 6
+sostituisce = ["bloodline feat gained at 6th level"]
+
+[[archetipi.capacita]]
+nome = "Furious Summoning"
+livello = 9
+sostituisce = ["bloodline feat at 9th level"]
+
+[[archetipi]]
+nome = "Metamagic Rager"
+classe = "bloodrager"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Meta-Rage"
+livello = 5
+sostituisce = ["improved uncanny dodge"]
+
+[[archetipi]]
+nome = "Primalist"
+classe = "bloodrager"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Primal Choices"
+livello = 4
+modifica = ["bloodline class feature"]
+
+[[archetipi]]
+nome = "Rageshaper"
+classe = "bloodrager"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Bestial Aspect"
+livello = 4
+sostituisce = ["blood sanctuary"]
+
+[[archetipi.capacita]]
+nome = "Furious Transformation"
+livello = 5
+sostituisce = ["improved uncanny dodge"]
+
+[[archetipi]]
+nome = "Spelleater"
+classe = "bloodrager"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Blood of Life"
+livello = 2
+sostituisce = ["uncanny dodge", "damage reduction"]
+
+[[archetipi.capacita]]
+nome = "Spell Eating"
+livello = 5
+sostituisce = ["improved uncanny dodge"]
+
+[[archetipi]]
+nome = "Steelblood"
+classe = "bloodrager"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+sostituisce = ["bloodrager's armor proficiency"]
+
+[[archetipi.capacita]]
+nome = "Indomitable Stance"
+livello = 1
+sostituisce = ["fast movement"]
+
+[[archetipi.capacita]]
+nome = "Armored Swiftness"
+livello = 2
+sostituisce = ["uncanny dodge"]
+
+[[archetipi.capacita]]
+nome = "Armor Training"
+livello = 5
+sostituisce = ["improved uncanny dodge"]
+
+[[archetipi.capacita]]
+nome = "Blood Deflection"
+livello = 7
+sostituisce = ["damage reduction"]
+
+[[archetipi]]
+nome = "Untouchable Rager"
+classe = "bloodrager"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Raging Resistance"
+livello = 4
+sostituisce = ["spells", "blood casting", "eschew materials", "bloodline spells class features"]
+
+[[archetipi.capacita]]
+nome = "Resistance Control"
+livello = 14
+
+[[archetipi]]
+nome = "Exemplar"
+classe = "brawler"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Call to Arms"
+livello = 1
+sostituisce = ["unarmed strike"]
+
+[[archetipi.capacita]]
+nome = "Inspiring Prowess"
+livello = 3
+sostituisce = ["maneuver training", "AC bonus"]
+
+[[archetipi.capacita]]
+nome = "Field Instruction"
+livello = 5
+sostituisce = ["brawler's strike"]
+
+[[archetipi]]
+nome = "Mutagenic Mauler"
+classe = "brawler"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Mutagen"
+livello = 1
+sostituisce = ["martial flexibility"]
+
+[[archetipi.capacita]]
+nome = "Beastmorph"
+livello = 4
+sostituisce = ["AC bonus"]
+
+[[archetipi]]
+nome = "Shield Champion"
+classe = "brawler"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+sostituisce = ["brawler's weapon", "armor proficiencies"]
+
+[[archetipi.capacita]]
+nome = "Throw Shield"
+livello = 3
+sostituisce = ["maneuver training at 3rd", "7th", "11th levels"]
+
+[[archetipi.capacita]]
+nome = "Champion Defense"
+livello = 15
+sostituisce = ["maneuver training gained at 15th", "19th levels"]
+
+[[archetipi.capacita]]
+nome = "Returning Shield"
+livello = 5
+sostituisce = ["brawler's strike"]
+
+[[archetipi]]
+nome = "Snakebite Striker"
+classe = "brawler"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Class Skills"
+
+[[archetipi.capacita]]
+nome = "Sneak Attack"
+livello = 1
+sostituisce = ["martial flexibility"]
+
+[[archetipi.capacita]]
+nome = "Snake Feint"
+livello = 3
+sostituisce = ["maneuver training gained at 3rd", "7th levels"]
+
+[[archetipi.capacita]]
+nome = "Opportunist"
+livello = 11
+sostituisce = ["maneuver training gained at 11th", "19th levels"]
+
+[[archetipi]]
+nome = "Steel-Breaker"
+classe = "brawler"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Class Skills"
+
+[[archetipi.capacita]]
+nome = "Exploit Weakness"
+livello = 5
+sostituisce = ["brawler's strike"]
+
+[[archetipi.capacita]]
+nome = "Sunder Training"
+livello = 3
+modifica = ["maneuver training"]
+
+[[archetipi]]
+nome = "Strangler"
+classe = "brawler"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Class Skills"
+
+[[archetipi.capacita]]
+nome = "Strangle"
+livello = 1
+sostituisce = ["unarmed strike", "brawler's flurry"]
+
+[[archetipi.capacita]]
+nome = "Practiced Strangler"
+livello = 2
+sostituisce = ["AC bonus"]
+
+[[archetipi.capacita]]
+nome = "Sleeper Hold"
+livello = 4
+modifica = ["knockout"]
+
+[[archetipi.capacita]]
+nome = "Neckbreaker"
+livello = 16
+sostituisce = ["awesome blow", "improved awesome blow"]
+
+[[archetipi]]
+nome = "Wild Child"
+classe = "brawler"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Class Skills"
+
+[[archetipi.capacita]]
+nome = "Animal Companion"
+livello = 1
+sostituisce = ["bonus combat feats gained at 2nd", "5th", "11th", "14th levels"]
+
+[[archetipi.capacita]]
+nome = "Hunter's Tricks"
+livello = 5
+sostituisce = ["close weapon mastery"]
+
+[[archetipi.capacita]]
+nome = "Maneuver Training"
+modifica = ["maneuver training"]
+
+[[archetipi.capacita]]
+nome = "Wild Tricks"
+livello = 5
+sostituisce = ["bonus combat feats gained at 5th", "8th", "11th", "14th", "17th", "20th levels"]
+
+[[archetipi]]
+nome = "Beast Rider"
+classe = "cavalier"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Armor Proficiency"
+
+[[archetipi.capacita]]
+nome = "Exotic Mount"
+livello = 1
+sostituisce = ["standard cavalier's mount", "expert trainer abilities"]
+
+[[archetipi]]
+nome = "Daring Champion"
+classe = "cavalier"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+sostituisce = ["cavalier's weapon", "armor proficiencies"]
+
+[[archetipi.capacita]]
+nome = "Champion's Finesse"
+livello = 1
+sostituisce = ["mount"]
+
+[[archetipi.capacita]]
+nome = "Nimble"
+livello = 3
+sostituisce = ["cavalier's charge"]
+
+[[archetipi.capacita]]
+nome = "Panache and Deeds"
+livello = 4
+sostituisce = ["expert trainer"]
+
+[[archetipi.capacita]]
+nome = "Advanced Deeds"
+livello = 11
+sostituisce = ["mighty charge"]
+
+[[archetipi.capacita]]
+nome = "Champion's Weapon Mastery"
+livello = 20
+sostituisce = ["supreme charge"]
+
+[[archetipi]]
+nome = "Emissary"
+classe = "cavalier"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Armor Proficiency"
+
+[[archetipi.capacita]]
+nome = "Bonus Feats"
+
+[[archetipi.capacita]]
+nome = "In or Out of the Saddle"
+livello = 1
+sostituisce = ["tactician"]
+
+[[archetipi.capacita]]
+nome = "Battlefield Agility"
+livello = 5
+sostituisce = ["banner"]
+
+[[archetipi.capacita]]
+nome = "Mounted Acrobatics"
+livello = 9
+sostituisce = ["greater tactician"]
+
+[[archetipi.capacita]]
+nome = "Mounted Dervish"
+livello = 14
+sostituisce = ["greater banner"]
+
+[[archetipi.capacita]]
+nome = "Erratic Charge"
+livello = 17
+sostituisce = ["supreme charge"]
+
+[[archetipi]]
+nome = "Gendarme"
+classe = "cavalier"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Bonus Feats"
+livello = 1
+sostituisce = ["tactician", "greater tactician", "master tactician", "standard cavalier's selection of bonus feats"]
+
+[[archetipi.capacita]]
+nome = "Transfixing Charge"
+livello = 20
+sostituisce = ["supreme charge"]
+
+[[archetipi]]
+nome = "Honor Guard"
+classe = "cavalier"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Sworn Defense"
+livello = 1
+modifica = ["challenge ability"]
+
+[[archetipi.capacita]]
+nome = "Intercept"
+livello = 3
+sostituisce = ["cavalier's charge"]
+
+[[archetipi.capacita]]
+nome = "Warding Charge"
+livello = 11
+sostituisce = ["mighty charge"]
+
+[[archetipi.capacita]]
+nome = "Defensive Challenge"
+livello = 12
+sostituisce = ["demanding challenge"]
+
+[[archetipi]]
+nome = "Luring Cavalier"
+classe = "cavalier"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Far Challenge"
+livello = 1
+sostituisce = ["challenge ability"]
+
+[[archetipi.capacita]]
+nome = "Careful Aim"
+livello = 3
+sostituisce = ["cavalier's charge"]
+
+[[archetipi.capacita]]
+nome = "Infuriating Aim"
+livello = 11
+sostituisce = ["mighty charge"]
+
+[[archetipi.capacita]]
+nome = "Versatile Challenge"
+livello = 12
+
+[[archetipi.capacita]]
+nome = "Supreme Aim"
+livello = 20
+sostituisce = ["supreme charge"]
+
+[[archetipi]]
+nome = "Musketeer"
+classe = "cavalier"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+
+[[archetipi.capacita]]
+nome = "Gifted Firearm"
+livello = 1
+sostituisce = ["standard cavalier's mount ability"]
+
+[[archetipi.capacita]]
+nome = "Swift Powder"
+livello = 4
+sostituisce = ["expert trainer"]
+
+[[archetipi]]
+nome = "Standard Bearer"
+classe = "cavalier"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Banner"
+livello = 1
+sostituisce = ["standard cavalier's mount ability"]
+
+[[archetipi.capacita]]
+nome = "Mount"
+livello = 5
+sostituisce = ["standard cavalier's banner ability"]
+
+[[archetipi.capacita]]
+nome = "Banner of Solace"
+livello = 11
+sostituisce = ["mighty charge"]
+
+[[archetipi.capacita]]
+nome = "Awesome Pennon"
+livello = 20
+sostituisce = ["supreme charge"]
+
+[[archetipi]]
+nome = "Strategist"
+classe = "cavalier"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Tactician"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Drill Instructor"
+livello = 4
+sostituisce = ["expert trainer"]
+
+[[archetipi.capacita]]
+nome = "Tactical Advantage"
+livello = 14
+sostituisce = ["greater banner"]
+
+[[archetipi.capacita]]
+nome = "Strategic Supremacy"
+livello = 18
+sostituisce = ["cavalier's 18th-level bonus feat"]
+
+[[archetipi]]
+nome = "Cloistered Cleric"
+classe = "cleric"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+
+[[archetipi.capacita]]
+nome = "Class Skills"
+
+[[archetipi.capacita]]
+nome = "Skill Ranks per Level"
+
+[[archetipi.capacita]]
+nome = "Diminished Spellcasting"
+
+[[archetipi.capacita]]
+nome = "Breadth of Knowledge"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Well-Read"
+livello = 2
+
+[[archetipi.capacita]]
+nome = "Verbal Instruction"
+livello = 3
+
+[[archetipi.capacita]]
+nome = "Scribe Scroll"
+livello = 4
+
+[[archetipi]]
+nome = "Crusader"
+classe = "cleric"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Diminished Spellcasting"
+
+[[archetipi.capacita]]
+nome = "Bonus Feat"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Legion's Blessing"
+livello = 8
+
+[[archetipi]]
+nome = "Divine Strategist"
+classe = "cleric"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Domains"
+
+[[archetipi.capacita]]
+nome = "Master Tactician"
+livello = 20
+sostituisce = ["channel energy"]
+
+[[archetipi.capacita]]
+nome = "Caster Support"
+livello = 4
+
+[[archetipi.capacita]]
+nome = "Tactical Expertise"
+livello = 8
+
+[[archetipi]]
+nome = "Ecclesitheurge"
+classe = "cleric"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+sostituisce = ["cleric's weapon", "armor proficiencies"]
+
+[[archetipi.capacita]]
+nome = "Ecclesitheurge's Vow"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Domain Mastery"
+livello = 1
+modifica = ["normal domain ability"]
+
+[[archetipi.capacita]]
+nome = "Bonded Holy Symbol"
+livello = 3
+sostituisce = ["increase to channel energy gained at 3rd level"]
+
+[[archetipi]]
+nome = "Evangelist"
+classe = "cleric"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Single-Minded"
+
+[[archetipi.capacita]]
+nome = "Public Speaker"
+
+[[archetipi.capacita]]
+nome = "Sermonic Performance"
+livello = 1
+sostituisce = ["1st-", "9th-", "15th-level channel energy abilities"]
+
+[[archetipi.capacita]]
+nome = "Spontaneous Casting"
+
+[[archetipi]]
+nome = "Iron Priest"
+classe = "cleric"
+libro = "tech"
+
+[[archetipi.capacita]]
+nome = "Class Skills"
+
+[[archetipi.capacita]]
+nome = "Channel Energy"
+modifica = ["channel energy"]
+
+[[archetipi.capacita]]
+nome = "Spontaneous Casting"
+modifica = ["casting"]
+
+[[archetipi]]
+nome = "Merciful Healer"
+classe = "cleric"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Willing Healer"
+
+[[archetipi.capacita]]
+nome = "Channel Energy"
+
+[[archetipi.capacita]]
+nome = "Combat Medic"
+
+[[archetipi.capacita]]
+nome = "Merciful Healing"
+livello = 3
+
+[[archetipi.capacita]]
+nome = "True Healer"
+livello = 8
+
+[[archetipi]]
+nome = "Separatist"
+classe = "cleric"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+
+[[archetipi.capacita]]
+nome = "Forbidden Rites"
+sostituisce = ["standard cleric's domain ability"]
+
+[[archetipi]]
+nome = "Theologian"
+classe = "cleric"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Focused Domain"
+sostituisce = ["standard cleric domain ability"]
+
+[[archetipi.capacita]]
+nome = "Domain Secret"
+livello = 5
+
+[[archetipi]]
+nome = "Undead Lord"
+classe = "cleric"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Death Magic"
+sostituisce = ["standard cleric's domain ability"]
+
+[[archetipi.capacita]]
+nome = "Corpse Companion"
+
+[[archetipi.capacita]]
+nome = "Bonus Feats"
+livello = 10
+
+[[archetipi.capacita]]
+nome = "Unlife Healer"
+livello = 8
+
+[[archetipi]]
+nome = "Animal Shamans"
+classe = "druid"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Bear Shaman"
+
+[[archetipi.capacita]]
+nome = "Nature Bond"
+
+[[archetipi.capacita]]
+nome = "Wild Empathy"
+
+[[archetipi.capacita]]
+nome = "Totem Transformation"
+livello = 2
+
+[[archetipi.capacita]]
+nome = "Totemic Summons"
+livello = 5
+sostituisce = ["thousand faces"]
+
+[[archetipi.capacita]]
+nome = "Wild Shape"
+livello = 6
+
+[[archetipi.capacita]]
+nome = "Bonus Feat"
+livello = 9
+sostituisce = ["venom immunity"]
+
+[[archetipi.capacita]]
+nome = "Eagle Shaman"
+
+[[archetipi.capacita]]
+nome = "Nature Bond"
+
+[[archetipi.capacita]]
+nome = "Wild Empathy"
+
+[[archetipi.capacita]]
+nome = "Totem Transformation"
+livello = 2
+
+[[archetipi.capacita]]
+nome = "Totemic Summons"
+livello = 5
+
+[[archetipi.capacita]]
+nome = "Wild Shape"
+livello = 6
+
+[[archetipi.capacita]]
+nome = "Bonus Feat"
+livello = 9
+sostituisce = ["venom immunity"]
+
+[[archetipi.capacita]]
+nome = "Lion Shaman"
+
+[[archetipi.capacita]]
+nome = "Nature Bond"
+
+[[archetipi.capacita]]
+nome = "Wild Empathy"
+
+[[archetipi.capacita]]
+nome = "Totem Transformation"
+livello = 2
+
+[[archetipi.capacita]]
+nome = "Totemic Summons"
+livello = 5
+
+[[archetipi.capacita]]
+nome = "Wild Shape"
+livello = 6
+
+[[archetipi.capacita]]
+nome = "Bonus Feat"
+livello = 9
+sostituisce = ["venom immunity"]
+
+[[archetipi.capacita]]
+nome = "Serpent Shaman"
+
+[[archetipi.capacita]]
+nome = "Nature Bond"
+
+[[archetipi.capacita]]
+nome = "Wild Empathy"
+
+[[archetipi.capacita]]
+nome = "Totem Transformation"
+livello = 2
+
+[[archetipi.capacita]]
+nome = "Totemic Summons"
+livello = 5
+
+[[archetipi.capacita]]
+nome = "Wild Shape"
+livello = 6
+
+[[archetipi.capacita]]
+nome = "Bonus Feat"
+livello = 9
+sostituisce = ["venom immunity"]
+
+[[archetipi.capacita]]
+nome = "Wolf Shaman"
+
+[[archetipi.capacita]]
+nome = "Nature Bond"
+
+[[archetipi.capacita]]
+nome = "Wild Empathy"
+
+[[archetipi.capacita]]
+nome = "Totem Transformation"
+livello = 2
+
+[[archetipi.capacita]]
+nome = "Totemic Summons"
+livello = 5
+
+[[archetipi.capacita]]
+nome = "Wild Shape"
+livello = 6
+
+[[archetipi.capacita]]
+nome = "Bonus Feat"
+livello = 9
+sostituisce = ["venom immunity"]
+
+[[archetipi]]
+nome = "Ape Shaman"
+classe = "druid"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Nature Bond"
+
+[[archetipi.capacita]]
+nome = "Wild Empathy"
+
+[[archetipi.capacita]]
+nome = "Totem Transformation"
+livello = 2
+
+[[archetipi.capacita]]
+nome = "Totemic Summons"
+livello = 5
+sostituisce = ["thousand faces"]
+
+[[archetipi.capacita]]
+nome = "Wild Shape"
+livello = 6
+
+[[archetipi.capacita]]
+nome = "Bonus Feat"
+livello = 9
+sostituisce = ["venom immunity"]
+
+[[archetipi]]
+nome = "Aquatic Druid"
+classe = "druid"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Wild Empathy"
+
+[[archetipi.capacita]]
+nome = "Aquatic Adaptation"
+livello = 2
+sostituisce = ["woodland stride"]
+
+[[archetipi.capacita]]
+nome = "Natural Swimmer"
+livello = 3
+sostituisce = ["trackless step"]
+
+[[archetipi.capacita]]
+nome = "Resist Ocean's Fury"
+livello = 4
+sostituisce = ["resist nature's lure"]
+
+[[archetipi.capacita]]
+nome = "Wild Shape"
+livello = 6
+
+[[archetipi.capacita]]
+nome = "Seaborn"
+livello = 9
+sostituisce = ["venom immunity"]
+
+[[archetipi.capacita]]
+nome = "Deep Diver"
+livello = 13
+sostituisce = ["thousand faces"]
+
+[[archetipi]]
+nome = "Arctic Druid"
+classe = "druid"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Arctic Native"
+livello = 2
+sostituisce = ["woodland stride"]
+
+[[archetipi.capacita]]
+nome = "Icewalking"
+livello = 3
+sostituisce = ["trackless step"]
+
+[[archetipi.capacita]]
+nome = "Arctic Endurance"
+livello = 4
+sostituisce = ["resist nature's lure"]
+
+[[archetipi.capacita]]
+nome = "Wild Shape"
+livello = 6
+
+[[archetipi.capacita]]
+nome = "Snowcaster"
+livello = 9
+sostituisce = ["venom immunity"]
+
+[[archetipi.capacita]]
+nome = "Flurry Form"
+livello = 13
+sostituisce = ["thousand faces"]
+
+[[archetipi]]
+nome = "Bat Shaman"
+classe = "druid"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Nature Bond"
+
+[[archetipi.capacita]]
+nome = "Wild Empathy"
+
+[[archetipi.capacita]]
+nome = "Totem Transformation"
+livello = 2
+
+[[archetipi.capacita]]
+nome = "Totemic Summons"
+livello = 5
+
+[[archetipi.capacita]]
+nome = "Wild Shape"
+livello = 6
+
+[[archetipi.capacita]]
+nome = "Bonus Feat"
+livello = 9
+sostituisce = ["venom immunity"]
+
+[[archetipi]]
+nome = "Blight Druid"
+classe = "druid"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Nature Bond"
+
+[[archetipi.capacita]]
+nome = "Vermin Empathy"
+sostituisce = ["wild empathy"]
+
+[[archetipi.capacita]]
+nome = "Miasma"
+livello = 5
+sostituisce = ["trackless step", "resist nature's lure"]
+
+[[archetipi.capacita]]
+nome = "Blightblooded"
+livello = 9
+sostituisce = ["venom immunity"]
+
+[[archetipi.capacita]]
+nome = "Plaguebearer"
+livello = 13
+sostituisce = ["thousand faces"]
+
+[[archetipi]]
+nome = "Boar Shaman"
+classe = "druid"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Nature Bond"
+
+[[archetipi.capacita]]
+nome = "Wild Empathy"
+
+[[archetipi.capacita]]
+nome = "Totem Transformation"
+livello = 2
+
+[[archetipi.capacita]]
+nome = "Totemic Summons"
+livello = 5
+
+[[archetipi.capacita]]
+nome = "Wild Shape"
+livello = 6
+
+[[archetipi.capacita]]
+nome = "Bonus Feat"
+livello = 9
+sostituisce = ["venom immunity"]
+
+[[archetipi]]
+nome = "Cave Druid"
+classe = "druid"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Cavesense"
+sostituisce = ["nature sense ability"]
+
+[[archetipi.capacita]]
+nome = "Nature Bond"
+
+[[archetipi.capacita]]
+nome = "Wild Empathy"
+
+[[archetipi.capacita]]
+nome = "Tunnelrunner"
+livello = 2
+sostituisce = ["woodland stride"]
+
+[[archetipi.capacita]]
+nome = "Lightfoot"
+livello = 3
+sostituisce = ["trackless step"]
+
+[[archetipi.capacita]]
+nome = "Resist Subterranean Corruption"
+livello = 4
+sostituisce = ["resist nature's lure"]
+
+[[archetipi.capacita]]
+nome = "Wild Shape"
+livello = 6
+
+[[archetipi]]
+nome = "Desert Druid"
+classe = "druid"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Desert Native"
+livello = 2
+sostituisce = ["woodland stride"]
+
+[[archetipi.capacita]]
+nome = "Sandwalker"
+livello = 3
+sostituisce = ["trackless step"]
+
+[[archetipi.capacita]]
+nome = "Desert Endurance"
+livello = 4
+sostituisce = ["resist nature's lure"]
+
+[[archetipi.capacita]]
+nome = "Wild Shape"
+livello = 6
+
+[[archetipi.capacita]]
+nome = "Shaded Vision"
+livello = 9
+sostituisce = ["venom immunity"]
+
+[[archetipi.capacita]]
+nome = "Dunemeld"
+livello = 13
+sostituisce = ["thousand faces"]
+
+[[archetipi]]
+nome = "Dragon Shaman"
+classe = "druid"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Nature Bond"
+
+[[archetipi.capacita]]
+nome = "Wild Empathy"
+
+[[archetipi.capacita]]
+nome = "Totem Transformation"
+livello = 2
+
+[[archetipi.capacita]]
+nome = "Totemic Summons"
+livello = 5
+sostituisce = ["thousand faces"]
+
+[[archetipi.capacita]]
+nome = "Wild Shape"
+livello = 6
+
+[[archetipi.capacita]]
+nome = "Dragon Bite"
+livello = 8
+sostituisce = ["additional use of wild shape at 8th level"]
+
+[[archetipi.capacita]]
+nome = "Bonus Feat"
+livello = 9
+sostituisce = ["venom immunity"]
+
+[[archetipi]]
+nome = "Feral Shifter"
+classe = "druid"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Animal Focus"
+livello = 1
+sostituisce = ["nature bond"]
+
+[[archetipi.capacita]]
+nome = "Second Animal Focus"
+livello = 9
+sostituisce = ["venom immunity", "thousand faces", "timeless body"]
+
+[[archetipi]]
+nome = "Jungle Druid"
+classe = "druid"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Jungle Guardian"
+livello = 2
+sostituisce = ["woodland stride"]
+
+[[archetipi.capacita]]
+nome = "Woodland Stride"
+livello = 3
+sostituisce = ["trackless step"]
+
+[[archetipi.capacita]]
+nome = "Torrid Endurance"
+livello = 4
+sostituisce = ["resist nature's lure"]
+
+[[archetipi.capacita]]
+nome = "Wild Shape"
+livello = 6
+
+[[archetipi.capacita]]
+nome = "Verdant Sentinel"
+livello = 13
+sostituisce = ["thousand faces"]
+
+[[archetipi]]
+nome = "Menhir Savant"
+classe = "druid"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Spirit Sense"
+livello = 1
+sostituisce = ["nature sense", "wild empathy"]
+
+[[archetipi.capacita]]
+nome = "Place Magic"
+livello = 2
+sostituisce = ["woodland stride", "trackless step"]
+
+[[archetipi.capacita]]
+nome = "Walk the Lines"
+livello = 9
+
+[[archetipi.capacita]]
+nome = "Empty Body"
+livello = 13
+sostituisce = ["thousand faces"]
+
+[[archetipi]]
+nome = "Mooncaller"
+classe = "druid"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Night Sight"
+livello = 2
+sostituisce = ["woodland stride"]
+
+[[archetipi.capacita]]
+nome = "Resist Call of the Wild"
+livello = 4
+sostituisce = ["resist nature's lure"]
+
+[[archetipi.capacita]]
+nome = "Purity of Body"
+livello = 9
+sostituisce = ["venom immunity"]
+
+[[archetipi.capacita]]
+nome = "Wolfsbane"
+livello = 13
+sostituisce = ["thousand faces"]
+
+[[archetipi]]
+nome = "Mountain Druid"
+classe = "druid"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Mountaineer"
+livello = 2
+sostituisce = ["woodland stride"]
+
+[[archetipi.capacita]]
+nome = "Sure-Footed"
+livello = 3
+sostituisce = ["trackless step"]
+
+[[archetipi.capacita]]
+nome = "Spire Walker"
+livello = 4
+sostituisce = ["resist nature's lure"]
+
+[[archetipi.capacita]]
+nome = "Wild Shape"
+livello = 6
+
+[[archetipi.capacita]]
+nome = "Mountain Stance"
+livello = 9
+sostituisce = ["venom immunity"]
+
+[[archetipi.capacita]]
+nome = "Mountain Stone"
+livello = 13
+sostituisce = ["thousand faces"]
+
+[[archetipi]]
+nome = "Nature Fang"
+classe = "druid"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Studied Target"
+livello = 1
+sostituisce = ["nature sense", "wild empathy", "woodland stride"]
+
+[[archetipi.capacita]]
+nome = "Slayer Talent"
+livello = 4
+sostituisce = ["wild shape"]
+
+[[archetipi.capacita]]
+nome = "Sneak Attack"
+livello = 4
+sostituisce = ["resist nature's lure"]
+
+[[archetipi.capacita]]
+nome = "Swift Studied Target"
+livello = 9
+sostituisce = ["venom immunity"]
+
+[[archetipi]]
+nome = "Pack Lord"
+classe = "druid"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Pack Bond"
+sostituisce = ["nature bond"]
+
+[[archetipi.capacita]]
+nome = "Improved Empathic Link"
+sostituisce = ["6th-level additional use of wild shape"]
+
+[[archetipi]]
+nome = "Plains Druid"
+classe = "druid"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Plains Traveler"
+livello = 2
+sostituisce = ["woodland stride"]
+
+[[archetipi.capacita]]
+nome = "Run Like the Wind"
+livello = 3
+sostituisce = ["trackless step"]
+
+[[archetipi.capacita]]
+nome = "Savanna Ambush"
+livello = 4
+sostituisce = ["resist nature's lure"]
+
+[[archetipi.capacita]]
+nome = "Wild Shape"
+livello = 6
+
+[[archetipi.capacita]]
+nome = "Canny Charger"
+livello = 9
+sostituisce = ["venom immunity"]
+
+[[archetipi.capacita]]
+nome = "Evasion"
+livello = 13
+sostituisce = ["thousand faces"]
+
+[[archetipi]]
+nome = "Reincarnated Druid"
+classe = "druid"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Mysterious Stranger"
+livello = 2
+sostituisce = ["woodland stride"]
+
+[[archetipi.capacita]]
+nome = "Resist Death's Touch"
+livello = 4
+sostituisce = ["resist nature's lure"]
+
+[[archetipi.capacita]]
+nome = "Many Lives"
+livello = 5
+
+[[archetipi.capacita]]
+nome = "Wild Shape"
+livello = 6
+
+[[archetipi.capacita]]
+nome = "Cheat Death"
+livello = 9
+sostituisce = ["venom immunity"]
+
+[[archetipi.capacita]]
+nome = "Tongue of the Sun and Moon"
+livello = 15
+sostituisce = ["timeless body"]
+
+[[archetipi]]
+nome = "Saurian Shaman"
+classe = "druid"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Nature Bond"
+
+[[archetipi.capacita]]
+nome = "Wild Empathy"
+
+[[archetipi.capacita]]
+nome = "Totem Transformation"
+livello = 2
+
+[[archetipi.capacita]]
+nome = "Totemic Summons"
+livello = 5
+
+[[archetipi.capacita]]
+nome = "Wild Shape"
+livello = 6
+
+[[archetipi.capacita]]
+nome = "Bonus Feat"
+livello = 9
+sostituisce = ["venom immunity"]
+
+[[archetipi]]
+nome = "Shark Shaman"
+classe = "druid"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Nature Bond"
+
+[[archetipi.capacita]]
+nome = "Wild Empathy"
+
+[[archetipi.capacita]]
+nome = "Totem Transformation"
+livello = 2
+
+[[archetipi.capacita]]
+nome = "Totemic Summons"
+livello = 5
+
+[[archetipi.capacita]]
+nome = "Wild Shape"
+livello = 6
+
+[[archetipi.capacita]]
+nome = "Bonus Feat"
+livello = 9
+sostituisce = ["venom immunity"]
+
+[[archetipi]]
+nome = "Storm Druid"
+classe = "druid"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Spontaneous Domain Casting"
+sostituisce = ["spontaneous casting"]
+
+[[archetipi.capacita]]
+nome = "Nature Bond"
+
+[[archetipi.capacita]]
+nome = "Windwalker"
+livello = 2
+sostituisce = ["woodland stride"]
+
+[[archetipi.capacita]]
+nome = "Stormvoice"
+livello = 3
+sostituisce = ["trackless step"]
+
+[[archetipi.capacita]]
+nome = "Eyes of the Storm"
+livello = 4
+sostituisce = ["resist nature's lure"]
+
+[[archetipi.capacita]]
+nome = "Windlord"
+livello = 9
+sostituisce = ["venom immunity"]
+
+[[archetipi.capacita]]
+nome = "Storm Lord"
+livello = 13
+sostituisce = ["thousand faces"]
+
+[[archetipi]]
+nome = "Swamp Druid"
+classe = "druid"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Marshwight"
+livello = 2
+sostituisce = ["woodland stride"]
+
+[[archetipi.capacita]]
+nome = "Swamp Strider"
+livello = 3
+sostituisce = ["trackless step"]
+
+[[archetipi.capacita]]
+nome = "Pond Scum"
+livello = 4
+sostituisce = ["resist nature's lure"]
+
+[[archetipi.capacita]]
+nome = "Wild Shape"
+livello = 6
+
+[[archetipi.capacita]]
+nome = "Slippery"
+livello = 13
+sostituisce = ["thousand faces"]
+
+[[archetipi]]
+nome = "Urban Druid"
+classe = "druid"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Spontaneous Casting"
+sostituisce = ["ability to spontaneously cast summon nature's ally spells"]
+
+[[archetipi.capacita]]
+nome = "Nature Bond"
+
+[[archetipi.capacita]]
+nome = "Lorekeeper"
+livello = 2
+sostituisce = ["druid's woodland stride", "trackless step abilities"]
+
+[[archetipi.capacita]]
+nome = "Resist Temptation"
+livello = 4
+sostituisce = ["resist nature's lure ability"]
+
+[[archetipi.capacita]]
+nome = "A Thousand Faces"
+livello = 6
+
+[[archetipi.capacita]]
+nome = "Wild Shape"
+livello = 8
+
+[[archetipi.capacita]]
+nome = "Mental Strength"
+livello = 9
+sostituisce = ["venom immunity"]
+
+[[archetipi]]
+nome = "Wild Whisperer"
+classe = "druid"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Inspiration"
+livello = 2
+sostituisce = ["woodland stride", "trackless step", "resist nature's lure"]
+
+[[archetipi.capacita]]
+nome = "Wild Shape"
+livello = 4
+sostituisce = ["increase to wild shape given at 6th level"]
+modifica = ["wild shape"]
+
+[[archetipi.capacita]]
+nome = "Investigator Talent"
+livello = 8
+sostituisce = ["increase to wild shape given at 8th level"]
+
+[[archetipi]]
+nome = "World Walker"
+classe = "druid"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Favored Terrain"
+livello = 3
+sostituisce = ["trackless step", "reduce nature's lore"]
+
+[[archetipi.capacita]]
+nome = "Path of Trees"
+livello = 9
+sostituisce = ["both venom immunity", "timeless body"]
+
+[[archetipi]]
+nome = "Archer"
+classe = "fighter"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Hawkeye"
+livello = 2
+sostituisce = ["bravery"]
+
+[[archetipi.capacita]]
+nome = "Trick Shot"
+livello = 3
+sostituisce = ["armor training 1"]
+
+[[archetipi.capacita]]
+nome = "Expert Archer"
+livello = 5
+sostituisce = ["weapon training 1"]
+
+[[archetipi.capacita]]
+nome = "Safe Shot"
+livello = 9
+sostituisce = ["weapon training 2"]
+
+[[archetipi.capacita]]
+nome = "Evasive Archer"
+livello = 13
+sostituisce = ["weapon training 3"]
+
+[[archetipi.capacita]]
+nome = "Volley"
+livello = 17
+sostituisce = ["weapon training 4"]
+
+[[archetipi.capacita]]
+nome = "Ranged Defense"
+livello = 19
+sostituisce = ["armor mastery"]
+
+[[archetipi.capacita]]
+nome = "Weapon Mastery"
+
+[[archetipi]]
+nome = "Armor Master"
+classe = "fighter"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Deflective Shield"
+livello = 2
+sostituisce = ["bravery"]
+
+[[archetipi.capacita]]
+nome = "Armored Defense"
+livello = 5
+sostituisce = ["weapon training 1", "armor mastery"]
+
+[[archetipi.capacita]]
+nome = "Fortification"
+livello = 9
+sostituisce = ["weapon training 2"]
+
+[[archetipi.capacita]]
+nome = "Indestructible"
+livello = 20
+sostituisce = ["weapon mastery"]
+
+[[archetipi]]
+nome = "Brawler"
+classe = "fighter"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Close Control"
+livello = 2
+sostituisce = ["armor training 1"]
+
+[[archetipi.capacita]]
+nome = "Close Combatant"
+livello = 3
+sostituisce = ["weapon training 1"]
+
+[[archetipi.capacita]]
+nome = "Menacing Stance"
+livello = 7
+sostituisce = ["armor training 2", "armor mastery"]
+
+[[archetipi.capacita]]
+nome = "No Escape"
+livello = 9
+sostituisce = ["weapon training 3"]
+
+[[archetipi.capacita]]
+nome = "Stand Still"
+livello = 13
+
+[[archetipi.capacita]]
+nome = "Weapon Mastery"
+
+[[archetipi]]
+nome = "Cad"
+classe = "fighter"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+
+[[archetipi.capacita]]
+nome = "Skills"
+
+[[archetipi.capacita]]
+nome = "Dirty Maneuvers"
+livello = 2
+sostituisce = ["bravery"]
+
+[[archetipi.capacita]]
+nome = "Catch Off-Guard"
+livello = 3
+sostituisce = ["armor training 1"]
+
+[[archetipi.capacita]]
+nome = "Payback"
+livello = 5
+sostituisce = ["weapon training 1"]
+
+[[archetipi.capacita]]
+nome = "Deadly Surprise"
+livello = 7
+sostituisce = ["armor training 2"]
+
+[[archetipi.capacita]]
+nome = "Razor-Sharp Chair Leg"
+livello = 9
+sostituisce = ["weapon training 2"]
+
+[[archetipi.capacita]]
+nome = "Craven Combatant"
+livello = 11
+sostituisce = ["armor training 3"]
+
+[[archetipi.capacita]]
+nome = "Sweeping Prank"
+livello = 13
+sostituisce = ["weapon training 3"]
+
+[[archetipi.capacita]]
+nome = "Treacherous Blow"
+livello = 15
+sostituisce = ["armor training 4"]
+
+[[archetipi.capacita]]
+nome = "Ultimate Payback"
+livello = 20
+sostituisce = ["weapon mastery"]
+
+[[archetipi]]
+nome = "Crossbowman"
+classe = "fighter"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Deadshot"
+livello = 3
+sostituisce = ["armor training 1"]
+
+[[archetipi.capacita]]
+nome = "Crossbow Expert"
+livello = 5
+sostituisce = ["weapon training 1"]
+
+[[archetipi.capacita]]
+nome = "Improved Deadshot"
+livello = 7
+sostituisce = ["armor training 2"]
+
+[[archetipi.capacita]]
+nome = "Quick Sniper"
+livello = 9
+sostituisce = ["weapon training 2"]
+
+[[archetipi.capacita]]
+nome = "Greater Deadshot"
+livello = 11
+sostituisce = ["armor training 3"]
+
+[[archetipi.capacita]]
+nome = "Safe Shot"
+livello = 13
+sostituisce = ["weapon training 3"]
+
+[[archetipi.capacita]]
+nome = "Pinpoint Targeting"
+livello = 15
+sostituisce = ["armor training 4"]
+
+[[archetipi.capacita]]
+nome = "Meteor Shot"
+livello = 17
+sostituisce = ["weapon training 4"]
+
+[[archetipi.capacita]]
+nome = "Penetrating Shot"
+livello = 19
+sostituisce = ["armor mastery"]
+
+[[archetipi.capacita]]
+nome = "Weapon Mastery"
+
+[[archetipi]]
+nome = "Cyber-Soldier"
+classe = "fighter"
+libro = "tech"
+
+[[archetipi.capacita]]
+nome = "Cybernetic Combat"
+livello = 5
+sostituisce = ["weapon training 1"]
+
+[[archetipi.capacita]]
+nome = "Improved Implantation"
+livello = 7
+sostituisce = ["armor training 2"]
+
+[[archetipi.capacita]]
+nome = "Resilience"
+livello = 19
+sostituisce = ["armor mastery"]
+
+[[archetipi]]
+nome = "Dragoon"
+classe = "fighter"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+
+[[archetipi.capacita]]
+nome = "Skilled Rider"
+livello = 1
+sostituisce = ["1st-level fighter bonus combat feat"]
+
+[[archetipi.capacita]]
+nome = "Spear Training"
+livello = 5
+
+[[archetipi.capacita]]
+nome = "Spinning Lance"
+livello = 7
+sostituisce = ["armor training 2"]
+
+[[archetipi.capacita]]
+nome = "Banner"
+livello = 9
+sostituisce = ["weapon training 2"]
+
+[[archetipi.capacita]]
+nome = "Piercing Lance"
+livello = 11
+sostituisce = ["armor training 3"]
+
+[[archetipi.capacita]]
+nome = "Leaping Lance"
+livello = 15
+sostituisce = ["armor training 4"]
+
+[[archetipi.capacita]]
+nome = "Weapon Mastery"
+
+[[archetipi]]
+nome = "Free Hand Fighter"
+classe = "fighter"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Deceptive Strike"
+livello = 2
+sostituisce = ["bravery"]
+
+[[archetipi.capacita]]
+nome = "Elusive"
+livello = 3
+sostituisce = ["armor training 1"]
+
+[[archetipi.capacita]]
+nome = "Singleton"
+livello = 5
+sostituisce = ["weapon training 1"]
+
+[[archetipi.capacita]]
+nome = "Timely Tip"
+livello = 9
+sostituisce = ["weapon training 2"]
+
+[[archetipi.capacita]]
+nome = "Interference"
+livello = 13
+sostituisce = ["weapon training 3"]
+
+[[archetipi.capacita]]
+nome = "Reversal"
+livello = 19
+sostituisce = ["armor mastery"]
+
+[[archetipi]]
+nome = "Gladiator"
+classe = "fighter"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Skills"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Bonus Feats"
+
+[[archetipi.capacita]]
+nome = "Fame"
+livello = 2
+sostituisce = ["bravery"]
+
+[[archetipi]]
+nome = "Martial Master"
+classe = "fighter"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Martial Flexibility"
+livello = 5
+sostituisce = ["weapon training", "weapon mastery"]
+
+[[archetipi]]
+nome = "Mobile Fighter"
+classe = "fighter"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Agility"
+livello = 2
+sostituisce = ["bravery"]
+
+[[archetipi.capacita]]
+nome = "Leaping Attack"
+livello = 5
+sostituisce = ["weapon training 1"]
+
+[[archetipi.capacita]]
+nome = "Rapid Attack"
+livello = 11
+sostituisce = ["armor training 3"]
+
+[[archetipi.capacita]]
+nome = "Fleet Footed"
+livello = 15
+sostituisce = ["armor training 4"]
+
+[[archetipi.capacita]]
+nome = "Whirlwind Blitz"
+livello = 20
+sostituisce = ["weapon mastery"]
+
+[[archetipi]]
+nome = "Mutation Warrior"
+classe = "fighter"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Mutagen"
+livello = 1
+sostituisce = ["armor training 1"]
+
+[[archetipi.capacita]]
+nome = "Mutagen Discovery"
+livello = 7
+sostituisce = ["armor training 2", "armor mastery"]
+
+[[archetipi]]
+nome = "Phalanx Soldier"
+classe = "fighter"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Stand Firm"
+livello = 2
+sostituisce = ["bravery"]
+
+[[archetipi.capacita]]
+nome = "Phalanx Fighting"
+livello = 3
+sostituisce = ["armor training 1"]
+
+[[archetipi.capacita]]
+nome = "Ready Pike"
+livello = 5
+sostituisce = ["weapon training 1"]
+
+[[archetipi.capacita]]
+nome = "Deft Shield"
+livello = 7
+sostituisce = ["armor training 2"]
+
+[[archetipi.capacita]]
+nome = "Shield Ally"
+livello = 9
+sostituisce = ["weapon training 2"]
+
+[[archetipi.capacita]]
+nome = "Irresistible Advance"
+livello = 15
+sostituisce = ["armor training 4"]
+
+[[archetipi.capacita]]
+nome = "Shielded Fortress"
+livello = 20
+sostituisce = ["weapon mastery"]
+
+[[archetipi]]
+nome = "Polearm Master"
+classe = "fighter"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Pole Fighting"
+livello = 2
+sostituisce = ["bravery"]
+
+[[archetipi.capacita]]
+nome = "Steadfast Pike"
+livello = 3
+sostituisce = ["armor training 1"]
+
+[[archetipi.capacita]]
+nome = "Polearm Training"
+livello = 5
+sostituisce = ["weapon training 1"]
+
+[[archetipi.capacita]]
+nome = "Flexible Flanker"
+livello = 9
+sostituisce = ["weapon training 2"]
+
+[[archetipi.capacita]]
+nome = "Sweeping Fend"
+livello = 13
+sostituisce = ["weapon training 3"]
+
+[[archetipi.capacita]]
+nome = "Step Aside"
+livello = 17
+sostituisce = ["weapon training 4"]
+
+[[archetipi.capacita]]
+nome = "Polearm Parry"
+livello = 19
+sostituisce = ["armor mastery"]
+
+[[archetipi.capacita]]
+nome = "Weapon Mastery"
+
+[[archetipi]]
+nome = "Roughrider"
+classe = "fighter"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Steadfast Mount"
+livello = 2
+sostituisce = ["bravery"]
+
+[[archetipi.capacita]]
+nome = "Armored Charger"
+livello = 3
+sostituisce = ["armor training 1"]
+
+[[archetipi.capacita]]
+nome = "Mounted Mettle"
+livello = 5
+sostituisce = ["weapon training 1"]
+
+[[archetipi.capacita]]
+nome = "Leap from the Saddle"
+livello = 7
+sostituisce = ["armor training 2"]
+
+[[archetipi.capacita]]
+nome = "Relentless Steed"
+livello = 11
+sostituisce = ["armor training 3"]
+
+[[archetipi.capacita]]
+nome = "Ride Them Down"
+livello = 15
+sostituisce = ["armor training 4"]
+
+[[archetipi.capacita]]
+nome = "Unavoidable Onslaught"
+livello = 15
+sostituisce = ["armor training 4"]
+
+[[archetipi.capacita]]
+nome = "Indomitable Steed"
+livello = 19
+sostituisce = ["armor mastery"]
+
+[[archetipi]]
+nome = "Savage Warrior"
+classe = "fighter"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Spark of Life"
+livello = 2
+sostituisce = ["bravery"]
+
+[[archetipi.capacita]]
+nome = "Natural Savagery"
+livello = 5
+sostituisce = ["weapon training 1"]
+
+[[archetipi.capacita]]
+nome = "Savage Charge"
+livello = 9
+sostituisce = ["weapon training 2"]
+
+[[archetipi.capacita]]
+nome = "Careful Claw"
+livello = 13
+sostituisce = ["weapon training 3"]
+
+[[archetipi.capacita]]
+nome = "Greater Savage Charge"
+livello = 17
+sostituisce = ["weapon training 4"]
+
+[[archetipi.capacita]]
+nome = "Natural Weapon Mastery"
+livello = 20
+sostituisce = ["weapon mastery"]
+
+[[archetipi]]
+nome = "Shielded Fighter"
+classe = "fighter"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Active Defense"
+livello = 3
+sostituisce = ["armor training 1"]
+
+[[archetipi.capacita]]
+nome = "Shield Fighter"
+livello = 5
+sostituisce = ["weapon training 1"]
+
+[[archetipi.capacita]]
+nome = "Shield Buffet"
+livello = 9
+sostituisce = ["weapon training 2"]
+
+[[archetipi.capacita]]
+nome = "Shield Guard"
+livello = 17
+sostituisce = ["weapon training 4"]
+
+[[archetipi.capacita]]
+nome = "Shield Mastery"
+livello = 19
+sostituisce = ["armor mastery"]
+
+[[archetipi.capacita]]
+nome = "Shield Ward"
+livello = 20
+sostituisce = ["weapon mastery"]
+
+[[archetipi]]
+nome = "Tactician"
+classe = "fighter"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+
+[[archetipi.capacita]]
+nome = "Strategic Training"
+livello = 1
+sostituisce = ["bonus fighter combat feat gained at 1st level"]
+
+[[archetipi.capacita]]
+nome = "Bonus Feats"
+
+[[archetipi.capacita]]
+nome = "Tactical Awareness"
+livello = 2
+sostituisce = ["bravery"]
+
+[[archetipi.capacita]]
+nome = "Tactician"
+livello = 5
+sostituisce = ["weapon training 1"]
+
+[[archetipi.capacita]]
+nome = "Cooperative Combatant"
+livello = 11
+sostituisce = ["armor training 3"]
+
+[[archetipi.capacita]]
+nome = "Battle Insight"
+livello = 15
+sostituisce = ["armor training 4"]
+
+[[archetipi]]
+nome = "Thunderstriker"
+classe = "fighter"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Strapped Shield"
+livello = 3
+sostituisce = ["armor training 1"]
+
+[[archetipi.capacita]]
+nome = "Hardbuckler"
+livello = 7
+sostituisce = ["armor training 2"]
+
+[[archetipi.capacita]]
+nome = "Knockback Smash"
+livello = 11
+sostituisce = ["armor training 3"]
+
+[[archetipi.capacita]]
+nome = "Hammer and Anvil"
+livello = 13
+sostituisce = ["weapon training 3"]
+
+[[archetipi.capacita]]
+nome = "Buckler Defense"
+livello = 15
+sostituisce = ["armor training 4"]
+
+[[archetipi.capacita]]
+nome = "Balanced Bashing"
+livello = 17
+sostituisce = ["weapon training 4"]
+
+[[archetipi.capacita]]
+nome = "Improved Buckler Defense"
+livello = 19
+sostituisce = ["armor mastery"]
+
+[[archetipi]]
+nome = "Tower Shield Specialist"
+classe = "fighter"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Burst Barrier"
+livello = 2
+sostituisce = ["bravery"]
+
+[[archetipi.capacita]]
+nome = "Tower Shield Training"
+livello = 3
+
+[[archetipi.capacita]]
+nome = "Tower Shield Specialist"
+livello = 5
+sostituisce = ["weapon training 1"]
+
+[[archetipi.capacita]]
+nome = "Tower Shield Defense"
+livello = 9
+sostituisce = ["weapon training 2"]
+
+[[archetipi.capacita]]
+nome = "Immediate Repositioning"
+livello = 13
+sostituisce = ["weapon training 3"]
+
+[[archetipi.capacita]]
+nome = "Tower Shield Evasion"
+livello = 16
+sostituisce = ["both weapon training 4", "weapon mastery"]
+
+[[archetipi]]
+nome = "Two-Handed Fighter"
+classe = "fighter"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Shattering Strike"
+livello = 2
+sostituisce = ["bravery"]
+
+[[archetipi.capacita]]
+nome = "Overhand Chop"
+livello = 3
+sostituisce = ["armor training 1"]
+
+[[archetipi.capacita]]
+nome = "Weapon Training"
+
+[[archetipi.capacita]]
+nome = "Backswing"
+livello = 7
+sostituisce = ["armor training 2"]
+
+[[archetipi.capacita]]
+nome = "Piledriver"
+livello = 11
+sostituisce = ["armor training 3"]
+
+[[archetipi.capacita]]
+nome = "Greater Power Attack"
+livello = 15
+sostituisce = ["armor training 4"]
+
+[[archetipi.capacita]]
+nome = "Devastating Blow"
+livello = 19
+sostituisce = ["armor mastery"]
+
+[[archetipi]]
+nome = "Two-Weapon Warrior"
+classe = "fighter"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Defensive Flurry"
+livello = 3
+sostituisce = ["armor training 1"]
+
+[[archetipi.capacita]]
+nome = "Twin Blades"
+livello = 5
+sostituisce = ["weapon training 1"]
+
+[[archetipi.capacita]]
+nome = "Doublestrike"
+livello = 9
+sostituisce = ["weapon training 2"]
+
+[[archetipi.capacita]]
+nome = "Improved Balance"
+livello = 11
+sostituisce = ["armor training 3"]
+
+[[archetipi.capacita]]
+nome = "Equal Opportunity"
+livello = 13
+sostituisce = ["weapon training 3"]
+
+[[archetipi.capacita]]
+nome = "Perfect Balance"
+livello = 15
+sostituisce = ["armor training 4"]
+
+[[archetipi.capacita]]
+nome = "Deft Doublestrike"
+livello = 17
+sostituisce = ["weapon training 4"]
+
+[[archetipi.capacita]]
+nome = "Deadly Defense"
+livello = 19
+sostituisce = ["armor mastery"]
+
+[[archetipi]]
+nome = "Unarmed Fighter"
+classe = "fighter"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+
+[[archetipi.capacita]]
+nome = "Unarmed Style"
+livello = 1
+sostituisce = ["bonus feat at 1st level"]
+
+[[archetipi.capacita]]
+nome = "Harsh Training"
+livello = 2
+sostituisce = ["bravery"]
+
+[[archetipi.capacita]]
+nome = "Tough Guy"
+livello = 3
+sostituisce = ["armor training 1"]
+
+[[archetipi.capacita]]
+nome = "Weapon Training"
+livello = 5
+sostituisce = ["weapon training 1"]
+
+[[archetipi.capacita]]
+nome = "Clever Wrestler"
+livello = 7
+sostituisce = ["armor training 2"]
+
+[[archetipi.capacita]]
+nome = "Trick Throw"
+livello = 9
+sostituisce = ["weapon training 2"]
+
+[[archetipi.capacita]]
+nome = "Takedown"
+livello = 11
+sostituisce = ["armor training 3"]
+
+[[archetipi.capacita]]
+nome = "Eye Gouge"
+livello = 13
+sostituisce = ["weapon training 3"]
+
+[[archetipi.capacita]]
+nome = "Sucker Punch"
+livello = 17
+sostituisce = ["armor training 4"]
+
+[[archetipi.capacita]]
+nome = "Sheer Toughness"
+livello = 19
+sostituisce = ["armor mastery"]
+
+[[archetipi.capacita]]
+nome = "Weapon Mastery"
+
+[[archetipi]]
+nome = "Unbreakable"
+classe = "fighter"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+
+[[archetipi.capacita]]
+nome = "Tough as Nails"
+sostituisce = ["fighter's 1st-level bonus feat"]
+
+[[archetipi.capacita]]
+nome = "Unflinching"
+livello = 2
+sostituisce = ["bravery"]
+
+[[archetipi.capacita]]
+nome = "Heroic Recovery"
+livello = 5
+sostituisce = ["weapon training 1"]
+
+[[archetipi.capacita]]
+nome = "Heroic Defiance"
+livello = 9
+sostituisce = ["weapon training 2"]
+
+[[archetipi.capacita]]
+nome = "Quick Recovery"
+livello = 11
+sostituisce = ["armor training 3"]
+
+[[archetipi.capacita]]
+nome = "Stalwart"
+livello = 13
+sostituisce = ["weapon training 3"]
+
+[[archetipi.capacita]]
+nome = "Unlimited Endurance"
+livello = 15
+sostituisce = ["armor training 4"]
+
+[[archetipi.capacita]]
+nome = "Miraculous Recovery"
+livello = 17
+sostituisce = ["weapon training 4"]
+
+[[archetipi.capacita]]
+nome = "Unbreakable Mind"
+livello = 20
+sostituisce = ["weapon mastery"]
+
+[[archetipi]]
+nome = "Weapon Master"
+classe = "fighter"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Weapon Guard"
+livello = 2
+sostituisce = ["bravery"]
+
+[[archetipi.capacita]]
+nome = "Weapon Training"
+livello = 3
+sostituisce = ["armor training 1"]
+
+[[archetipi.capacita]]
+nome = "Reliable Strike"
+livello = 5
+sostituisce = ["weapon training 1"]
+
+[[archetipi.capacita]]
+nome = "Mirror Move"
+livello = 9
+sostituisce = ["weapon training 2"]
+
+[[archetipi.capacita]]
+nome = "Deadly Critical"
+livello = 13
+sostituisce = ["weapon training 3"]
+
+[[archetipi.capacita]]
+nome = "Critical Specialist"
+livello = 17
+sostituisce = ["weapon training 4"]
+
+[[archetipi.capacita]]
+nome = "Unstoppable Strike"
+livello = 19
+sostituisce = ["armor mastery"]
+
+[[archetipi]]
+nome = "Bolt Ace"
+classe = "gunslinger"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Grit"
+modifica = ["grit class feature"]
+
+[[archetipi.capacita]]
+nome = "Deeds"
+
+[[archetipi.capacita]]
+nome = "Sharp Shoot"
+livello = 1
+sostituisce = ["deadeye"]
+
+[[archetipi.capacita]]
+nome = "Vigilant Loading"
+livello = 1
+sostituisce = ["quick clear"]
+
+[[archetipi.capacita]]
+nome = "Shooter's Resolve"
+livello = 3
+sostituisce = ["utility shot"]
+
+[[archetipi.capacita]]
+nome = "Distracting Shot"
+livello = 7
+sostituisce = ["startling shot"]
+
+[[archetipi.capacita]]
+nome = "Vigilant Shooter"
+livello = 11
+sostituisce = ["expert loading"]
+
+[[archetipi.capacita]]
+nome = "Inexplicable Reload"
+livello = 11
+sostituisce = ["lightning reload"]
+
+[[archetipi.capacita]]
+nome = "Pinning Shot"
+livello = 15
+sostituisce = ["menacing shot"]
+
+[[archetipi.capacita]]
+nome = "Crossbow Training"
+livello = 5
+sostituisce = ["gun training"]
+
+[[archetipi]]
+nome = "Gun Tank"
+classe = "gunslinger"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Armor Proficiency"
+
+[[archetipi.capacita]]
+nome = "Deeds"
+
+[[archetipi.capacita]]
+nome = "Gun Tank's Resolve"
+livello = 1
+sostituisce = ["gunslinger's dodge deed"]
+
+[[archetipi.capacita]]
+nome = "Gun Tank's Resilience"
+livello = 15
+sostituisce = ["evasive deed"]
+
+[[archetipi.capacita]]
+nome = "Bullet Deflection"
+livello = 2
+sostituisce = ["nimble"]
+
+[[archetipi.capacita]]
+nome = "Armor Training"
+livello = 4
+sostituisce = ["bonus feats the gunslinger gains at 4th level", "every four levels thereafter"]
+
+[[archetipi]]
+nome = "Musket Master"
+classe = "gunslinger"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Weapon Proficiency"
+
+[[archetipi.capacita]]
+nome = "Gunsmith"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Deeds"
+
+[[archetipi.capacita]]
+nome = "Steady Aim"
+livello = 1
+sostituisce = ["gunslinger's dodge deed"]
+
+[[archetipi.capacita]]
+nome = "Fast Musket"
+livello = 3
+sostituisce = ["utility shot deed"]
+
+[[archetipi.capacita]]
+nome = "Rapid Reloader"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Musket Training"
+livello = 5
+sostituisce = ["firearm training 1"]
+
+[[archetipi]]
+nome = "Mysterious Stranger"
+classe = "gunslinger"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Grit"
+
+[[archetipi.capacita]]
+nome = "Deeds"
+
+[[archetipi.capacita]]
+nome = "Focused Aim"
+livello = 1
+sostituisce = ["quick clear deed"]
+
+[[archetipi.capacita]]
+nome = "Clipping Shot"
+livello = 11
+sostituisce = ["bleeding wound deed"]
+
+[[archetipi.capacita]]
+nome = "Lucky"
+livello = 2
+sostituisce = ["nimble"]
+
+[[archetipi.capacita]]
+nome = "Stranger's Fortune"
+livello = 5
+sostituisce = ["gun training 1"]
+
+[[archetipi]]
+nome = "Pistolero"
+classe = "gunslinger"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Weapon Proficiency"
+
+[[archetipi.capacita]]
+nome = "Gunsmith"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Deeds"
+
+[[archetipi.capacita]]
+nome = "Up Close and Deadly"
+livello = 1
+sostituisce = ["deadeye deed"]
+
+[[archetipi.capacita]]
+nome = "Deadeye"
+livello = 7
+sostituisce = ["startling shot deed"]
+
+[[archetipi.capacita]]
+nome = "Twin Shot Knockdown"
+livello = 11
+sostituisce = ["bleeding wound deed"]
+
+[[archetipi.capacita]]
+nome = "Pistol Training"
+livello = 5
+sostituisce = ["gun training 1 to 4"]
+
+[[archetipi]]
+nome = "Techslinger"
+classe = "gunslinger"
+libro = "tech"
+
+[[archetipi.capacita]]
+nome = "Deeds"
+
+[[archetipi.capacita]]
+nome = "Covet Charge"
+livello = 1
+sostituisce = ["deadeye"]
+
+[[archetipi.capacita]]
+nome = "Reliable"
+livello = 1
+sostituisce = ["quick clear"]
+
+[[archetipi.capacita]]
+nome = "Charge Recycling"
+livello = 11
+sostituisce = ["expert loading"]
+
+[[archetipi.capacita]]
+nome = "Heavy Weaponry Deeds"
+livello = 11
+
+[[archetipi.capacita]]
+nome = "Bonus Feats"
+
+[[archetipi.capacita]]
+nome = "Technic Training"
+livello = 5
+sostituisce = ["gun training"]
+
+[[archetipi]]
+nome = "Divine Hunter"
+classe = "hunter"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Alignment"
+
+[[archetipi.capacita]]
+nome = "Class Skills"
+
+[[archetipi.capacita]]
+nome = "Domain"
+livello = 3
+sostituisce = ["teamwork feats"]
+
+[[archetipi.capacita]]
+nome = "Otherworldly Companion"
+livello = 3
+sostituisce = ["hunter tactics"]
+
+[[archetipi]]
+nome = "Feral Hunter"
+classe = "hunter"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Solitary"
+
+[[archetipi.capacita]]
+nome = "Feral Focus"
+livello = 1
+sostituisce = ["animal focus", "hunter tactics", "speak with master class abilities"]
+
+[[archetipi.capacita]]
+nome = "Precise Summoned Animal"
+modifica = ["precise companion"]
+
+[[archetipi.capacita]]
+nome = "Wild Shape"
+livello = 4
+sostituisce = ["bonus tricks", "improved empathic link", "greater empathic link", "master of the wild", "raise animal companion class abilities"]
+
+[[archetipi.capacita]]
+nome = "Summon Pack"
+livello = 6
+sostituisce = ["teamwork feats gained at 6th", "9th", "12th", "15th", "18th levels"]
+
+[[archetipi]]
+nome = "Packmaster"
+classe = "hunter"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Pack Bond"
+sostituisce = ["animal companion"]
+
+[[archetipi.capacita]]
+nome = "Pack Focus"
+sostituisce = ["animal focus"]
+
+[[archetipi.capacita]]
+nome = "Teamwork Feat"
+livello = 3
+modifica = ["teamwork feats"]
+
+[[archetipi.capacita]]
+nome = "Second Pack Focus"
+livello = 8
+sostituisce = ["second animal focus"]
+
+[[archetipi.capacita]]
+nome = "Master of the Pack"
+livello = 20
+sostituisce = ["master hunter"]
+
+[[archetipi]]
+nome = "Primal Companion Hunter"
+classe = "hunter"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Primal Transformation"
+sostituisce = ["animal focus"]
+
+[[archetipi.capacita]]
+nome = "Primal Surge"
+livello = 8
+sostituisce = ["second animal focus"]
+
+[[archetipi.capacita]]
+nome = "Primal Master"
+livello = 20
+sostituisce = ["master hunter"]
+
+[[archetipi]]
+nome = "Verminous Hunter"
+classe = "hunter"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Vermin Companion"
+livello = 1
+modifica = ["animal companion"]
+
+[[archetipi.capacita]]
+nome = "Vermin Empathy"
+modifica = ["wild empathy"]
+
+[[archetipi.capacita]]
+nome = "Vermin Focus"
+
+[[archetipi.capacita]]
+nome = "Ant"
+livello = 8
+
+[[archetipi.capacita]]
+nome = "Beetle"
+livello = 8
+
+[[archetipi.capacita]]
+nome = "Centipede"
+livello = 8
+
+[[archetipi.capacita]]
+nome = "Cockroach"
+livello = 8
+
+[[archetipi.capacita]]
+nome = "Crab"
+livello = 8
+
+[[archetipi.capacita]]
+nome = "Flea"
+livello = 8
+
+[[archetipi.capacita]]
+nome = "Fly"
+livello = 8
+
+[[archetipi.capacita]]
+nome = "Leech"
+livello = 8
+
+[[archetipi.capacita]]
+nome = "Mantis"
+livello = 8
+
+[[archetipi.capacita]]
+nome = "Moth"
+livello = 8
+
+[[archetipi.capacita]]
+nome = "Phasmid"
+livello = 8
+
+[[archetipi.capacita]]
+nome = "Scorpion"
+livello = 8
+
+[[archetipi.capacita]]
+nome = "Spider"
+livello = 8
+
+[[archetipi.capacita]]
+nome = "Wasp"
+livello = 8
+
+[[archetipi.capacita]]
+nome = "Worm"
+livello = 8
+sostituisce = ["animal focus"]
+
+[[archetipi.capacita]]
+nome = "Swarm Stride"
+livello = 5
+sostituisce = ["woodland stride"]
+
+[[archetipi]]
+nome = "Exorcist"
+classe = "inquisitor"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Verdict of Exorcism"
+livello = 8
+sostituisce = ["second judgment"]
+
+[[archetipi.capacita]]
+nome = "Verdict of Exile"
+livello = 16
+sostituisce = ["third judgment"]
+
+[[archetipi.capacita]]
+nome = "Closed Mind"
+livello = 17
+sostituisce = ["slayer"]
+
+[[archetipi.capacita]]
+nome = "Verdict of Anathema"
+livello = 20
+sostituisce = ["true judgement"]
+
+[[archetipi]]
+nome = "Heretic"
+classe = "inquisitor"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Judgment"
+
+[[archetipi.capacita]]
+nome = "Escape"
+
+[[archetipi.capacita]]
+nome = "Lore of Escape"
+livello = 1
+sostituisce = ["monster lore"]
+
+[[archetipi.capacita]]
+nome = "Hide Tracks"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Ex-Inquisitors"
+
+[[archetipi]]
+nome = "Iconoclast"
+classe = "inquisitor"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Shake Effects"
+livello = 1
+sostituisce = ["monster lore"]
+
+[[archetipi.capacita]]
+nome = "Detect Magic"
+livello = 2
+sostituisce = ["detect alignment"]
+
+[[archetipi.capacita]]
+nome = "Dispelling Attack"
+livello = 5
+sostituisce = ["discern lies"]
+
+[[archetipi.capacita]]
+nome = "Negating Critical"
+livello = 14
+sostituisce = ["exploit weakness"]
+
+[[archetipi.capacita]]
+nome = "Destroy Artifact"
+livello = 20
+sostituisce = ["true judgment"]
+
+[[archetipi]]
+nome = "Infiltrator"
+classe = "inquisitor"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Misdirection"
+livello = 1
+sostituisce = ["stern gaze"]
+
+[[archetipi.capacita]]
+nome = "Guileful Lore"
+livello = 1
+sostituisce = ["monster lore"]
+
+[[archetipi.capacita]]
+nome = "Forbidden Lore"
+sostituisce = ["track"]
+
+[[archetipi.capacita]]
+nome = "Necessary Lies"
+sostituisce = ["discern lies"]
+
+[[archetipi]]
+nome = "Preacher"
+classe = "inquisitor"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Determination"
+livello = 3
+
+[[archetipi.capacita]]
+nome = "Aggression"
+
+[[archetipi.capacita]]
+nome = "Defense"
+
+[[archetipi.capacita]]
+nome = "Warning"
+sostituisce = ["solo tactics"]
+
+[[archetipi]]
+nome = "Sacred Huntsmaster"
+classe = "inquisitor"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Animal Companion"
+livello = 1
+sostituisce = ["judgment 1/day"]
+
+[[archetipi.capacita]]
+nome = "Hunter Tactics"
+livello = 3
+
+[[archetipi.capacita]]
+nome = "Animal Focus"
+livello = 4
+sostituisce = ["later iterations of the judgment ability"]
+
+[[archetipi.capacita]]
+nome = "Improved Empathic Link"
+livello = 8
+sostituisce = ["second judgment"]
+
+[[archetipi.capacita]]
+nome = "Raise Animal Companion"
+livello = 16
+sostituisce = ["third judgment"]
+
+[[archetipi.capacita]]
+nome = "Second Animal Focus"
+livello = 17
+sostituisce = ["slayer"]
+
+[[archetipi.capacita]]
+nome = "Greater Empathic Link"
+livello = 20
+sostituisce = ["true judgment"]
+
+[[archetipi]]
+nome = "Sanctified Slayer"
+classe = "inquisitor"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Studied Target"
+livello = 1
+sostituisce = ["judgment 1/day"]
+
+[[archetipi.capacita]]
+nome = "Sneak Attack"
+livello = 4
+sostituisce = ["later iterations of the judgment ability"]
+
+[[archetipi.capacita]]
+nome = "Talented Slayer"
+sostituisce = ["second judgment", "third judgment", "slayer", "true judgment"]
+
+[[archetipi]]
+nome = "Sin Eater"
+classe = "inquisitor"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Eat Sin"
+livello = 1
+sostituisce = ["inquisitor's domain"]
+
+[[archetipi.capacita]]
+nome = "Speak with Dead"
+livello = 6
+sostituisce = ["bonus teamwork feat gained at 6th level"]
+
+[[archetipi.capacita]]
+nome = "Burden of Sin"
+livello = 14
+sostituisce = ["exploit weakness"]
+
+[[archetipi]]
+nome = "Spellbreaker"
+classe = "inquisitor"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Strong-Willed"
+livello = 1
+sostituisce = ["monster lore"]
+
+[[archetipi.capacita]]
+nome = "Defense against Magic"
+livello = 3
+sostituisce = ["all bonus teamwork feats"]
+
+[[archetipi.capacita]]
+nome = "Foil Casting"
+livello = 3
+sostituisce = ["solo tactics"]
+
+[[archetipi.capacita]]
+nome = "Impervious"
+livello = 20
+sostituisce = ["final judgment"]
+
+[[archetipi]]
+nome = "Witch Hunter"
+classe = "inquisitor"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Spell Sage"
+livello = 1
+sostituisce = ["monster lore"]
+
+[[archetipi.capacita]]
+nome = "Knowledgeable Defense"
+livello = 2
+sostituisce = ["detect alignment", "discern lies", "true judgment"]
+
+[[archetipi.capacita]]
+nome = "Spell Scent"
+livello = 6
+sostituisce = ["track"]
+
+[[archetipi.capacita]]
+nome = "Witch's Bane Judgment"
+livello = 14
+
+[[archetipi.capacita]]
+nome = "Witch's Bane"
+sostituisce = ["exploit weakness"]
+
+[[archetipi]]
+nome = "Infiltrator"
+classe = "investigator"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Master of Disguise"
+livello = 1
+sostituisce = ["trapfinding"]
+
+[[archetipi.capacita]]
+nome = "Voice Mimicry"
+livello = 2
+
+[[archetipi.capacita]]
+nome = "Mimic Mastery"
+livello = 2
+sostituisce = ["poison resistance"]
+
+[[archetipi]]
+nome = "Mastermind"
+classe = "investigator"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Mastermind's Inspiration"
+modifica = ["inspiration"]
+
+[[archetipi.capacita]]
+nome = "A Quiet Word"
+livello = 1
+sostituisce = ["trapfinding", "trap sense"]
+
+[[archetipi.capacita]]
+nome = "Mastermind Defense"
+livello = 4
+sostituisce = ["swift alchemy"]
+
+[[archetipi.capacita]]
+nome = "Impregnable Mind"
+livello = 9
+sostituisce = ["investigator talent gained at 9th level"]
+
+[[archetipi]]
+nome = "Sleuth"
+classe = "investigator"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Sleuth's Luck"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Rolling a Natural 20 on a Knowledge or Sense Motive Check"
+
+[[archetipi.capacita]]
+nome = "Rolling a 6 or Higher on an Inspiration Roll"
+
+[[archetipi.capacita]]
+nome = "Deeds"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Daring"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Opportunistic Evasion"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Sleuth's Initiative"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Make It Count"
+
+[[archetipi.capacita]]
+nome = "Run Like Hell"
+livello = 4
+
+[[archetipi.capacita]]
+nome = "Second Chance"
+livello = 4
+
+[[archetipi]]
+nome = "Spiritualist"
+classe = "investigator"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Commune with Spirits"
+livello = 1
+sostituisce = ["alchemy"]
+
+[[archetipi.capacita]]
+nome = "Spirit Sense"
+livello = 2
+sostituisce = ["poison lore"]
+
+[[archetipi.capacita]]
+nome = "Strong Life"
+livello = 5
+sostituisce = ["poison resistance"]
+
+[[archetipi.capacita]]
+nome = "Sixth Sense"
+livello = 3
+sostituisce = ["trap sense"]
+
+[[archetipi.capacita]]
+nome = "Whispering Spirits"
+livello = 4
+sostituisce = ["swift alchemy"]
+
+[[archetipi.capacita]]
+nome = "Touched by the Beyond"
+livello = 11
+sostituisce = ["poison immunity"]
+
+[[archetipi]]
+nome = "Steel Hound"
+classe = "investigator"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+livello = 1
+sostituisce = ["investigator's weapon", "armor proficiencies"]
+
+[[archetipi.capacita]]
+nome = "Packing Heat"
+livello = 2
+sostituisce = ["poison use"]
+
+[[archetipi.capacita]]
+nome = "Investigator Talents"
+
+[[archetipi.capacita]]
+nome = "Shot in the Dark"
+livello = 4
+
+[[archetipi.capacita]]
+nome = "Blind Shot"
+sostituisce = ["swift alchemy"]
+
+[[archetipi.capacita]]
+nome = "Talented Shot"
+livello = 11
+
+[[archetipi]]
+nome = "Bladebound"
+classe = "magus"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Black Blades"
+
+[[archetipi.capacita]]
+nome = "Black Blade"
+livello = 3
+sostituisce = ["magus arcana gained at 3rd level"]
+
+[[archetipi.capacita]]
+nome = "Black Blade Basics"
+
+[[archetipi.capacita]]
+nome = "Intelligence"
+livello = 3
+
+[[archetipi.capacita]]
+nome = "Wisdom and Charisma"
+
+[[archetipi.capacita]]
+nome = "Ego"
+
+[[archetipi.capacita]]
+nome = "Languages and Skills"
+
+[[archetipi.capacita]]
+nome = "Senses"
+
+[[archetipi.capacita]]
+nome = "Black Blade Arcane Pool"
+
+[[archetipi.capacita]]
+nome = "Black Blade Ability Descriptions"
+
+[[archetipi.capacita]]
+nome = "Alertness"
+
+[[archetipi.capacita]]
+nome = "Black Blade Strike"
+
+[[archetipi.capacita]]
+nome = "Telepathy"
+
+[[archetipi.capacita]]
+nome = "Unbreakable"
+
+[[archetipi.capacita]]
+nome = "Energy Attunement"
+livello = 5
+
+[[archetipi.capacita]]
+nome = "Teleport Blade"
+
+[[archetipi.capacita]]
+nome = "Transfer Arcana"
+livello = 13
+
+[[archetipi.capacita]]
+nome = "Spell Defense"
+
+[[archetipi.capacita]]
+nome = "Life Drinker"
+livello = 19
+
+[[archetipi]]
+nome = "Eldritch Scion"
+classe = "magus"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Spells"
+livello = 5
+sostituisce = ["magus's spells class feature"]
+
+[[archetipi.capacita]]
+nome = "Bloodline"
+livello = 1
+sostituisce = ["spell recall"]
+
+[[archetipi.capacita]]
+nome = "Eldritch Pool"
+livello = 4
+sostituisce = ["arcane pool", "abilities that modify arcane pool also modify eldritch pool"]
+
+[[archetipi.capacita]]
+nome = "Spell Combat"
+livello = 8
+modifica = ["spell combat"]
+
+[[archetipi.capacita]]
+nome = "Bonus Spells"
+livello = 7
+sostituisce = ["knowledge pool"]
+
+[[archetipi.capacita]]
+nome = "Improved Spell Combat"
+livello = 14
+modifica = ["improved spell combat"]
+
+[[archetipi.capacita]]
+nome = "Greater Spell Combat"
+livello = 18
+modifica = ["greater spell combat"]
+
+[[archetipi]]
+nome = "Hexcrafter"
+classe = "magus"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Hex Magus"
+livello = 4
+sostituisce = ["spell recall"]
+
+[[archetipi.capacita]]
+nome = "Hex Arcana"
+livello = 12
+
+[[archetipi.capacita]]
+nome = "Accursed Strike"
+
+[[archetipi.capacita]]
+nome = "Spells"
+
+[[archetipi]]
+nome = "Kensai"
+classe = "magus"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+
+[[archetipi.capacita]]
+nome = "Diminished Spellcasting"
+
+[[archetipi.capacita]]
+nome = "Canny Defense"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Weapon Focus"
+livello = 1
+sostituisce = ["spell recall"]
+
+[[archetipi.capacita]]
+nome = "Fighter Training"
+livello = 7
+sostituisce = ["knowledge pool"]
+
+[[archetipi.capacita]]
+nome = "Iaijutsu"
+livello = 7
+sostituisce = ["medium armor ability"]
+
+[[archetipi.capacita]]
+nome = "Critical Perfection"
+livello = 9
+sostituisce = ["magus arcana normally gained at 9th level"]
+
+[[archetipi.capacita]]
+nome = "Superior Reflexes"
+livello = 11
+sostituisce = ["improved spell recall"]
+
+[[archetipi.capacita]]
+nome = "Iaijutsu Focus"
+livello = 13
+sostituisce = ["heavy armor"]
+
+[[archetipi.capacita]]
+nome = "Iaijutsu Master"
+livello = 19
+sostituisce = ["greater spell access"]
+
+[[archetipi.capacita]]
+nome = "Weapon Mastery"
+livello = 20
+sostituisce = ["true magus"]
+
+[[archetipi]]
+nome = "Myrmidarch"
+classe = "magus"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Diminished Spellcasting"
+
+[[archetipi.capacita]]
+nome = "Ranged Spellstrike"
+livello = 4
+sostituisce = ["spell recall", "improved spell recall"]
+
+[[archetipi.capacita]]
+nome = "Weapon Training"
+livello = 6
+sostituisce = ["magus arcana normally gained at 6th", "12th", "18th levels"]
+
+[[archetipi.capacita]]
+nome = "Fighter Training"
+livello = 7
+sostituisce = ["both knowledge pool", "fighter training the magus gains at 10th level"]
+
+[[archetipi.capacita]]
+nome = "Armor Training"
+livello = 8
+sostituisce = ["improved spell combat", "greater spell combat"]
+
+[[archetipi.capacita]]
+nome = "Armor Mastery"
+livello = 20
+sostituisce = ["true magus"]
+
+[[archetipi]]
+nome = "Skirnir"
+classe = "magus"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Diminished Spellcasting"
+
+[[archetipi.capacita]]
+nome = "Arcane Bond"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Arcane Pool"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Sorcerous Shield"
+livello = 1
+sostituisce = ["spell combat"]
+
+[[archetipi.capacita]]
+nome = "Spellstrike"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Shield Pool"
+livello = 4
+sostituisce = ["spell recall"]
+
+[[archetipi.capacita]]
+nome = "Spellshield"
+livello = 7
+sostituisce = ["knowledge pool"]
+
+[[archetipi.capacita]]
+nome = "Shielded Spell Combat"
+livello = 8
+sostituisce = ["improved spell combat", "greater spell combat", "greater spell access"]
+
+[[archetipi.capacita]]
+nome = "Greater Spellshield"
+livello = 16
+sostituisce = ["counterstrike"]
+
+[[archetipi]]
+nome = "Soul Forger"
+classe = "magus"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Diminished Spellcasting"
+
+[[archetipi.capacita]]
+nome = "Arcane Bond"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Spell Combat"
+
+[[archetipi.capacita]]
+nome = "Spellstrike"
+
+[[archetipi.capacita]]
+nome = "Master Smith"
+livello = 7
+sostituisce = ["knowledge pool"]
+
+[[archetipi.capacita]]
+nome = "Fortify Bond"
+livello = 4
+sostituisce = ["spell recall"]
+
+[[archetipi.capacita]]
+nome = "Reforge"
+livello = 11
+sostituisce = ["improved spell recall"]
+
+[[archetipi.capacita]]
+nome = "Destructive Counterstrike"
+livello = 16
+sostituisce = ["counterstrike"]
+
+[[archetipi.capacita]]
+nome = "Instantaneous Reconstruction"
+livello = 19
+sostituisce = ["greater spell access"]
+
+[[archetipi]]
+nome = "Spellblade"
+classe = "magus"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Force Athame"
+livello = 2
+sostituisce = ["spellstrike class feature"]
+
+[[archetipi.capacita]]
+nome = "Spellblade Arcana"
+
+[[archetipi.capacita]]
+nome = "Pool-Sourced Athame"
+
+[[archetipi.capacita]]
+nome = "Spellblade Parry"
+
+[[archetipi.capacita]]
+nome = "Throw Athame"
+
+[[archetipi]]
+nome = "Staff Magus"
+classe = "magus"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+sostituisce = ["normal magus weapon", "armor proficiency feature"]
+
+[[archetipi.capacita]]
+nome = "Quarterstaff Master"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Quarterstaff Defense"
+livello = 7
+sostituisce = ["medium armor", "heavy armor class abilities"]
+
+[[archetipi.capacita]]
+nome = "Staff Weapon"
+livello = 10
+sostituisce = ["fighter training"]
+
+[[archetipi]]
+nome = "Drunken Master"
+classe = "monk"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Drunken Ki"
+livello = 3
+sostituisce = ["still mind"]
+
+[[archetipi.capacita]]
+nome = "Drunken Strength"
+livello = 5
+sostituisce = ["purity of body"]
+
+[[archetipi.capacita]]
+nome = "Drunken Courage"
+livello = 11
+sostituisce = ["diamond body"]
+
+[[archetipi.capacita]]
+nome = "Drunken Resilience"
+livello = 13
+sostituisce = ["diamond soul"]
+
+[[archetipi.capacita]]
+nome = "Firewater Breath"
+livello = 19
+sostituisce = ["empty body"]
+
+[[archetipi]]
+nome = "Flowing Monk"
+classe = "monk"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Bonus Feat"
+livello = 6
+sostituisce = ["normal monk bonus feats with the following: Agile Maneuvers", "Combat Reflexes", "Deflect Arrows", "Dodge", "Improved Reposition", "Improved Trip", "Nimble Moves", "Weapon Finesse"]
+
+[[archetipi.capacita]]
+nome = "Redirection"
+livello = 1
+sostituisce = ["stunning fist"]
+
+[[archetipi.capacita]]
+nome = "Unbalancing Counter"
+livello = 2
+sostituisce = ["bonus feat gained at 2nd level"]
+
+[[archetipi.capacita]]
+nome = "Flowing Dodge"
+livello = 3
+sostituisce = ["fast movement"]
+
+[[archetipi.capacita]]
+nome = "Elusive Target"
+livello = 5
+sostituisce = ["purity of body", "diamond body"]
+
+[[archetipi.capacita]]
+nome = "Volley Spell"
+livello = 15
+sostituisce = ["quivering palm"]
+
+[[archetipi]]
+nome = "Hungry Ghost Monk"
+classe = "monk"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Punishing Kick"
+livello = 1
+sostituisce = ["Stunning Fist"]
+
+[[archetipi.capacita]]
+nome = "Steal Ki"
+livello = 5
+sostituisce = ["purity of body"]
+
+[[archetipi.capacita]]
+nome = "Life Funnel"
+livello = 7
+sostituisce = ["wholeness of body"]
+
+[[archetipi.capacita]]
+nome = "Life from a Stone"
+livello = 11
+sostituisce = ["diamond body"]
+
+[[archetipi.capacita]]
+nome = "Sipping Demon"
+sostituisce = ["diamond soul"]
+
+[[archetipi]]
+nome = "Kata Master"
+classe = "monk"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Panache"
+livello = 1
+sostituisce = ["stunning fist"]
+
+[[archetipi.capacita]]
+nome = "Menacing Swordplay"
+livello = 3
+sostituisce = ["still mind"]
+
+[[archetipi.capacita]]
+nome = "Ki Pool"
+livello = 4
+modifica = ["ki pool"]
+
+[[archetipi.capacita]]
+nome = "Targeted Strike"
+livello = 7
+sostituisce = ["wholeness of body"]
+
+[[archetipi.capacita]]
+nome = "Dizzying Defense"
+livello = 15
+sostituisce = ["quivering palm"]
+
+[[archetipi]]
+nome = "Ki Mystic"
+classe = "monk"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Ki Mystic"
+livello = 3
+sostituisce = ["still mind"]
+
+[[archetipi.capacita]]
+nome = "Mystic Insight"
+livello = 5
+sostituisce = ["purity of body"]
+
+[[archetipi.capacita]]
+nome = "Mystic Visions"
+livello = 11
+sostituisce = ["diamond body"]
+
+[[archetipi.capacita]]
+nome = "Mystic Prescience"
+livello = 13
+sostituisce = ["diamond soul"]
+
+[[archetipi.capacita]]
+nome = "Mystic Persistence"
+livello = 19
+sostituisce = ["empty body"]
+
+[[archetipi]]
+nome = "Maneuver Master"
+classe = "monk"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Bonus Feat"
+livello = 6
+
+[[archetipi.capacita]]
+nome = "Flurry of Maneuvers"
+livello = 1
+sostituisce = ["melee attack", "requires a standard action", "flurry of blows"]
+
+[[archetipi.capacita]]
+nome = "Maneuver Defense"
+livello = 3
+sostituisce = ["still mind"]
+
+[[archetipi.capacita]]
+nome = "Reliable Maneuver"
+livello = 4
+sostituisce = ["slow fall"]
+
+[[archetipi.capacita]]
+nome = "Meditative Maneuver"
+livello = 5
+sostituisce = ["purity of body"]
+
+[[archetipi.capacita]]
+nome = "Sweeping Maneuver"
+livello = 11
+sostituisce = ["diamond body"]
+
+[[archetipi.capacita]]
+nome = "Whirlwind Maneuver"
+livello = 15
+sostituisce = ["quivering palm"]
+
+[[archetipi]]
+nome = "Martial Artist"
+classe = "monk"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Alignment"
+
+[[archetipi.capacita]]
+nome = "Pain Points"
+livello = 3
+sostituisce = ["still mind"]
+
+[[archetipi.capacita]]
+nome = "Martial Arts Master"
+livello = 4
+sostituisce = ["slow fall"]
+
+[[archetipi.capacita]]
+nome = "Exploit Weakness"
+livello = 4
+sostituisce = ["ki pool"]
+
+[[archetipi.capacita]]
+nome = "Extreme Endurance"
+livello = 5
+sostituisce = ["purity of body", "diamond body", "perfect self"]
+
+[[archetipi.capacita]]
+nome = "Physical Resistance"
+livello = 7
+sostituisce = ["wholeness of body", "timeless body", "tongue of sun", "moon"]
+
+[[archetipi.capacita]]
+nome = "Bonus Feat"
+livello = 12
+sostituisce = ["abundant step"]
+
+[[archetipi.capacita]]
+nome = "Defensive Roll"
+livello = 13
+sostituisce = ["diamond soul"]
+
+[[archetipi.capacita]]
+nome = "Quivering Palm"
+
+[[archetipi.capacita]]
+nome = "Greater Defensive Roll"
+livello = 19
+sostituisce = ["empty body"]
+
+[[archetipi]]
+nome = "Master of Many Styles"
+classe = "monk"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Bonus Feat"
+livello = 1
+sostituisce = ["monk's standard bonus feats"]
+
+[[archetipi.capacita]]
+nome = "Fuse Style"
+livello = 1
+sostituisce = ["flurry of blows"]
+
+[[archetipi.capacita]]
+nome = "Perfect Style"
+livello = 20
+sostituisce = ["perfect self"]
+
+[[archetipi]]
+nome = "Monk of the Empty Hand"
+classe = "monk"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+sostituisce = ["normal monk weapon proficiencies"]
+
+[[archetipi.capacita]]
+nome = "Flurry of Blows"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Bonus Feat"
+livello = 6
+
+[[archetipi.capacita]]
+nome = "Versatile Improvisation"
+livello = 3
+sostituisce = ["still mind"]
+
+[[archetipi.capacita]]
+nome = "Ki Pool"
+livello = 4
+
+[[archetipi.capacita]]
+nome = "Ki Weapons"
+livello = 5
+sostituisce = ["purity of body", "diamond body"]
+
+[[archetipi]]
+nome = "Monk of the Four Winds"
+classe = "monk"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Elemental Fist"
+livello = 1
+sostituisce = ["Stunning Fist"]
+
+[[archetipi.capacita]]
+nome = "Slow Time"
+livello = 12
+sostituisce = ["abundant step"]
+
+[[archetipi.capacita]]
+nome = "Aspect Master"
+livello = 17
+sostituisce = ["timeless body"]
+
+[[archetipi.capacita]]
+nome = "Aspect of the Carp"
+
+[[archetipi.capacita]]
+nome = "Aspect of the Ki-Rin"
+
+[[archetipi.capacita]]
+nome = "Aspect of the Monkey"
+
+[[archetipi.capacita]]
+nome = "Aspect of the Oni"
+
+[[archetipi.capacita]]
+nome = "Aspect of the Owl"
+
+[[archetipi.capacita]]
+nome = "Aspect of the Tiger"
+
+[[archetipi.capacita]]
+nome = "Immortality"
+livello = 20
+sostituisce = ["perfect self"]
+
+[[archetipi]]
+nome = "Monk of the Healing Hand"
+classe = "monk"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Ancient Healing Hand"
+livello = 7
+sostituisce = ["wholeness of body"]
+
+[[archetipi.capacita]]
+nome = "Ki Sacrifice"
+livello = 11
+sostituisce = ["both diamond body", "quivering palm"]
+
+[[archetipi.capacita]]
+nome = "True Sacrifice"
+livello = 20
+sostituisce = ["perfect self"]
+
+[[archetipi]]
+nome = "Monk of the Lotus"
+classe = "monk"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Touch of Serenity"
+livello = 1
+sostituisce = ["Stunning Fist"]
+
+[[archetipi.capacita]]
+nome = "Touch of Surrender"
+livello = 12
+sostituisce = ["abundant step"]
+
+[[archetipi.capacita]]
+nome = "Touch of Peace"
+livello = 15
+sostituisce = ["quivering palm"]
+
+[[archetipi.capacita]]
+nome = "Learned Master"
+livello = 17
+sostituisce = ["tongue of the sun", "moon"]
+
+[[archetipi]]
+nome = "Monk of the Sacred Mountain"
+classe = "monk"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Iron Monk"
+livello = 2
+sostituisce = ["evasion"]
+
+[[archetipi.capacita]]
+nome = "Bastion Stance"
+livello = 4
+sostituisce = ["slow fall"]
+
+[[archetipi.capacita]]
+nome = "Iron Limb Defense"
+livello = 5
+sostituisce = ["high jump"]
+
+[[archetipi.capacita]]
+nome = "Adamantine Monk"
+livello = 9
+sostituisce = ["improved evasion"]
+
+[[archetipi.capacita]]
+nome = "Vow of Silence"
+livello = 17
+sostituisce = ["tongue of the sun", "moon"]
+
+[[archetipi]]
+nome = "Sensei"
+classe = "monk"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Skills"
+
+[[archetipi.capacita]]
+nome = "Advice"
+livello = 1
+sostituisce = ["flurry of blows", "fast movement", "improved evasion"]
+
+[[archetipi.capacita]]
+nome = "Insightful Strike"
+livello = 2
+sostituisce = ["evasion", "bonus feat gained at 2nd level"]
+
+[[archetipi.capacita]]
+nome = "Mystic Wisdom"
+livello = 6
+sostituisce = ["bonus feats at 6th", "12th", "18th level"]
+
+[[archetipi]]
+nome = "Sohei"
+classe = "monk"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Skills"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+
+[[archetipi.capacita]]
+nome = "Bonus Feats"
+
+[[archetipi.capacita]]
+nome = "Devoted Guardian"
+livello = 1
+sostituisce = ["stunning fist"]
+
+[[archetipi.capacita]]
+nome = "Unarmed Strike"
+livello = 4
+
+[[archetipi.capacita]]
+nome = "Monastic Mount"
+livello = 4
+sostituisce = ["fast movement", "increased unarmed damage"]
+
+[[archetipi.capacita]]
+nome = "Ki Weapon"
+livello = 4
+sostituisce = ["slow fall", "abundant step"]
+
+[[archetipi.capacita]]
+nome = "Weapon Training"
+livello = 6
+sostituisce = ["purity of body", "diamond body", "quivering palm", "timeless body", "tongue of sun", "moon"]
+
+[[archetipi]]
+nome = "Tetori"
+classe = "monk"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Bonus Feat"
+
+[[archetipi.capacita]]
+nome = "Graceful Grappler"
+livello = 4
+sostituisce = ["flurry of blows"]
+
+[[archetipi.capacita]]
+nome = "Counter-Grapple"
+livello = 4
+sostituisce = ["slow fall"]
+
+[[archetipi.capacita]]
+nome = "Break Free"
+livello = 5
+sostituisce = ["high jump"]
+
+[[archetipi.capacita]]
+nome = "Inescapable Grasp"
+livello = 9
+sostituisce = ["abundant step", "improved evasion", "timeless body", "tongue of sun", "moon"]
+
+[[archetipi.capacita]]
+nome = "Form Lock"
+livello = 13
+sostituisce = ["diamond soul"]
+
+[[archetipi.capacita]]
+nome = "Iron Body"
+livello = 19
+sostituisce = ["empty body"]
+
+[[archetipi]]
+nome = "Weapon Adept"
+classe = "monk"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Perfect Strike"
+livello = 1
+sostituisce = ["Stunning Fist"]
+
+[[archetipi.capacita]]
+nome = "Way of the Weapon Master"
+livello = 2
+sostituisce = ["evasion"]
+
+[[archetipi.capacita]]
+nome = "Evasion"
+livello = 9
+sostituisce = ["improved evasion"]
+
+[[archetipi.capacita]]
+nome = "Uncanny Initiative"
+livello = 17
+sostituisce = ["timeless body"]
+
+[[archetipi.capacita]]
+nome = "Pure Power"
+livello = 20
+sostituisce = ["perfect self"]
+
+[[archetipi]]
+nome = "Wildcat"
+classe = "monk"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Ready for Anything"
+livello = 3
+sostituisce = ["still mind"]
+
+[[archetipi.capacita]]
+nome = "Brawler Maneuver Training"
+livello = 4
+sostituisce = ["ki pool", "high jump"]
+
+[[archetipi.capacita]]
+nome = "Improvised Weapon Mastery"
+livello = 4
+sostituisce = ["all instances of slow fall"]
+
+[[archetipi.capacita]]
+nome = "Bonus Feat"
+livello = 6
+
+[[archetipi.capacita]]
+nome = "Knockout"
+livello = 9
+sostituisce = ["improved evasion", "abundant step"]
+
+[[archetipi.capacita]]
+nome = "Turn the Tables"
+livello = 13
+sostituisce = ["diamond soul"]
+
+[[archetipi.capacita]]
+nome = "Dirty Blow"
+livello = 19
+sostituisce = ["empty body"]
+
+[[archetipi]]
+nome = "Zen Archer"
+classe = "monk"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+
+[[archetipi.capacita]]
+nome = "Flurry of Blows"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Bonus Feats"
+livello = 6
+
+[[archetipi.capacita]]
+nome = "Perfect Strike"
+livello = 1
+sostituisce = ["Stunning Fist"]
+
+[[archetipi.capacita]]
+nome = "Way of the Bow"
+livello = 2
+sostituisce = ["evasion"]
+
+[[archetipi.capacita]]
+nome = "Zen Archery"
+livello = 3
+sostituisce = ["maneuver training"]
+
+[[archetipi.capacita]]
+nome = "Point Blank Master"
+livello = 3
+sostituisce = ["still mind"]
+
+[[archetipi.capacita]]
+nome = "Ki Pool"
+livello = 4
+
+[[archetipi.capacita]]
+nome = "Ki Arrows"
+livello = 5
+sostituisce = ["purity of body"]
+
+[[archetipi.capacita]]
+nome = "Reflexive Shot"
+livello = 9
+sostituisce = ["improved evasion"]
+
+[[archetipi.capacita]]
+nome = "Trick Shot"
+livello = 11
+sostituisce = ["diamond body"]
+
+[[archetipi.capacita]]
+nome = "Ki Focus Bow"
+livello = 17
+sostituisce = ["tongue of the sun", "moon"]
+
+[[archetipi]]
+nome = "Dual-Cursed Oracle"
+classe = "oracle"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Recommended Mysteries"
+
+[[archetipi.capacita]]
+nome = "Oracle's Curse"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Class Skills"
+
+[[archetipi.capacita]]
+nome = "Bonus Spells"
+
+[[archetipi.capacita]]
+nome = "Revelations"
+livello = 5
+
+[[archetipi.capacita]]
+nome = "Misfortune"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Fortune"
+livello = 5
+
+[[archetipi]]
+nome = "Enlightened Philosopher"
+classe = "oracle"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Alignment"
+
+[[archetipi.capacita]]
+nome = "Recommended Mysteries"
+
+[[archetipi.capacita]]
+nome = "Class Skills"
+
+[[archetipi.capacita]]
+nome = "Bonus Spells"
+
+[[archetipi.capacita]]
+nome = "Revelations"
+livello = 7
+
+[[archetipi.capacita]]
+nome = "Mental Acuity"
+
+[[archetipi.capacita]]
+nome = "Final Revelation"
+sostituisce = ["final revelation of the oracle's mystery"]
+
+[[archetipi]]
+nome = "Planar Oracle"
+classe = "oracle"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Recommended Mysteries"
+
+[[archetipi.capacita]]
+nome = "Bonus Spells"
+
+[[archetipi.capacita]]
+nome = "Revelations"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Planar Resistance"
+livello = 3
+
+[[archetipi.capacita]]
+nome = "Final Revelation"
+livello = 20
+sostituisce = ["final revelation of the oracle's mystery"]
+
+[[archetipi]]
+nome = "Possessed Oracle"
+classe = "oracle"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Recommended Mysteries"
+
+[[archetipi.capacita]]
+nome = "Oracle's Curse"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Bonus Spells"
+
+[[archetipi.capacita]]
+nome = "Revelations"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Two Minds"
+livello = 7
+
+[[archetipi]]
+nome = "Psychic Searcher"
+classe = "oracle"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Bonus Spells"
+
+[[archetipi.capacita]]
+nome = "Inspiration"
+livello = 2
+sostituisce = ["mystery spell gained at 2nd level"]
+
+[[archetipi.capacita]]
+nome = "Psychic Talent"
+livello = 3
+sostituisce = ["revelation gained at 3rd level"]
+
+[[archetipi.capacita]]
+nome = "Recommended Mysteries"
+
+[[archetipi]]
+nome = "Seer"
+classe = "oracle"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Recommended Mysteries"
+
+[[archetipi.capacita]]
+nome = "Bonus Spells"
+
+[[archetipi.capacita]]
+nome = "Revelations"
+
+[[archetipi.capacita]]
+nome = "Natural Divination"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Gift of Prophecy"
+livello = 3
+
+[[archetipi]]
+nome = "Spirit Guide"
+classe = "oracle"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Class Skills"
+sostituisce = ["bonus class skills gained from the oracle's mystery"]
+
+[[archetipi.capacita]]
+nome = "Bonded Spirit"
+livello = 3
+sostituisce = ["revelations gained at 3rd", "7th", "15th levels"]
+
+[[archetipi.capacita]]
+nome = "Recommended Mysteries"
+
+[[archetipi]]
+nome = "Stargazer"
+classe = "oracle"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Recommended Mysteries"
+
+[[archetipi.capacita]]
+nome = "Class Skills"
+
+[[archetipi.capacita]]
+nome = "Bonus Spells"
+
+[[archetipi.capacita]]
+nome = "Revelations"
+
+[[archetipi.capacita]]
+nome = "Guiding Star"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Star Chart"
+livello = 7
+
+[[archetipi]]
+nome = "Warsighted"
+classe = "oracle"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Martial Flexibility"
+livello = 1
+sostituisce = ["revelations gained at 1st", "7th", "11th", "15th levels"]
+
+[[archetipi.capacita]]
+nome = "Recommended Mysteries"
+
+[[archetipi]]
+nome = "Class Features"
+classe = "paladin"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+
+[[archetipi.capacita]]
+nome = "Aura of Evil"
+
+[[archetipi.capacita]]
+nome = "Detect Good"
+
+[[archetipi.capacita]]
+nome = "Smite Good"
+livello = 4
+
+[[archetipi.capacita]]
+nome = "Unholy Resilience"
+livello = 2
+
+[[archetipi.capacita]]
+nome = "Touch of Corruption"
+livello = 2
+
+[[archetipi.capacita]]
+nome = "Aura of Cowardice"
+livello = 3
+
+[[archetipi.capacita]]
+nome = "Plague Bringer"
+livello = 3
+
+[[archetipi.capacita]]
+nome = "Cruelty"
+livello = 3
+
+[[archetipi.capacita]]
+nome = "• Fatigued"
+
+[[archetipi.capacita]]
+nome = "• Shaken"
+
+[[archetipi.capacita]]
+nome = "• Sickened"
+livello = 6
+
+[[archetipi.capacita]]
+nome = "• Dazed"
+
+[[archetipi.capacita]]
+nome = "• Diseased"
+
+[[archetipi.capacita]]
+nome = "• Staggered"
+livello = 9
+
+[[archetipi.capacita]]
+nome = "• Cursed"
+
+[[archetipi.capacita]]
+nome = "• Exhausted"
+
+[[archetipi.capacita]]
+nome = "• Frightened"
+
+[[archetipi.capacita]]
+nome = "• Nauseated"
+
+[[archetipi.capacita]]
+nome = "• Poisoned"
+livello = 12
+
+[[archetipi.capacita]]
+nome = "• Blinded"
+
+[[archetipi.capacita]]
+nome = "• Deafened"
+
+[[archetipi.capacita]]
+nome = "• Paralyzed"
+
+[[archetipi.capacita]]
+nome = "• Stunned"
+
+[[archetipi.capacita]]
+nome = "Channel Negative Energy"
+
+[[archetipi.capacita]]
+nome = "Fiendish Boon"
+livello = 5
+
+[[archetipi.capacita]]
+nome = "Aura of Despair"
+livello = 8
+
+[[archetipi.capacita]]
+nome = "Aura of Vengeance"
+livello = 11
+
+[[archetipi.capacita]]
+nome = "Aura of Sin"
+livello = 14
+
+[[archetipi.capacita]]
+nome = "Aura of Depravity"
+livello = 17
+
+[[archetipi.capacita]]
+nome = "Unholy Champion"
+livello = 20
+
+[[archetipi.capacita]]
+nome = "Code of Conduct"
+
+[[archetipi.capacita]]
+nome = "Associates"
+
+[[archetipi]]
+nome = "Class Skills"
+classe = "paladin"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Skill Ranks per Level"
+
+[[archetipi.capacita]]
+nome = "Fall From Grace"
+
+[[archetipi]]
+nome = "Divine Defender"
+classe = "paladin"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Shared Defense"
+livello = 3
+sostituisce = ["mercy"]
+
+[[archetipi.capacita]]
+nome = "Divine Bond"
+livello = 5
+
+[[archetipi]]
+nome = "Divine Hunter"
+classe = "paladin"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Precise Shot"
+livello = 1
+sostituisce = ["Heavy Armor Proficiency"]
+
+[[archetipi.capacita]]
+nome = "Shared Precision"
+livello = 3
+sostituisce = ["aura of courage"]
+
+[[archetipi.capacita]]
+nome = "Divine Bond"
+livello = 5
+sostituisce = ["standard paladin's divine bond"]
+
+[[archetipi.capacita]]
+nome = "Distant Mercy"
+livello = 6
+sostituisce = ["paladin's 6th-level mercy"]
+
+[[archetipi.capacita]]
+nome = "Aura of Care"
+livello = 8
+sostituisce = ["aura of resolve"]
+
+[[archetipi.capacita]]
+nome = "Hunter's Blessing"
+livello = 11
+sostituisce = ["aura of justice"]
+
+[[archetipi.capacita]]
+nome = "Righteous Hunter"
+livello = 14
+sostituisce = ["aura of faith"]
+
+[[archetipi]]
+nome = "Empyreal Knight"
+classe = "paladin"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Voices of the Spheres"
+livello = 2
+sostituisce = ["divine grace"]
+
+[[archetipi.capacita]]
+nome = "Celestial Heart"
+livello = 3
+
+[[archetipi.capacita]]
+nome = "Celestial Ally"
+livello = 4
+sostituisce = ["lay on hands", "channel positive energy"]
+
+[[archetipi.capacita]]
+nome = "Divine Bond"
+livello = 5
+
+[[archetipi.capacita]]
+nome = "Empyreal Champion"
+livello = 20
+sostituisce = ["holy champion"]
+
+[[archetipi]]
+nome = "Ex-Antipaladins"
+classe = "paladin"
+libro = "apg"
+
+[[archetipi]]
+nome = "Holy Guide"
+classe = "paladin"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Class Skills"
+
+[[archetipi.capacita]]
+nome = "Favored Terrain"
+livello = 3
+sostituisce = ["mercy gained at 3rd level"]
+
+[[archetipi.capacita]]
+nome = "Teamwork Feat"
+livello = 5
+sostituisce = ["mercy gained at 5th level"]
+
+[[archetipi]]
+nome = "Holy Gun"
+classe = "paladin"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+
+[[archetipi.capacita]]
+nome = "Have Gun"
+livello = 1
+sostituisce = ["detect evil"]
+
+[[archetipi.capacita]]
+nome = "Divine Deed"
+livello = 2
+
+[[archetipi.capacita]]
+nome = "Smiting Shot"
+sostituisce = ["smite evil"]
+
+[[archetipi.capacita]]
+nome = "Divine Bond"
+livello = 5
+sostituisce = ["standard paladin's divine bond"]
+
+[[archetipi.capacita]]
+nome = "Holy Grit"
+livello = 11
+
+[[archetipi.capacita]]
+nome = "Holy Slinger"
+
+[[archetipi]]
+nome = "Holy Tactician"
+classe = "paladin"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Weal's Champion"
+livello = 20
+sostituisce = ["smite evil"]
+
+[[archetipi.capacita]]
+nome = "Tactical Acumen"
+livello = 3
+sostituisce = ["divine health", "divine bond"]
+
+[[archetipi.capacita]]
+nome = "Battlefield Presence"
+livello = 3
+sostituisce = ["aura of courage"]
+
+[[archetipi.capacita]]
+nome = "Guide the Battle"
+livello = 8
+sostituisce = ["aura of resolve"]
+
+[[archetipi.capacita]]
+nome = "Weal's Wrath"
+livello = 11
+sostituisce = ["aura of justice"]
+
+[[archetipi.capacita]]
+nome = "Masterful Presence"
+livello = 20
+sostituisce = ["holy champion"]
+
+[[archetipi]]
+nome = "Hospitaler"
+classe = "paladin"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Smite Evil"
+livello = 7
+
+[[archetipi.capacita]]
+nome = "Channel Positive Energy"
+sostituisce = ["standard paladin's channel positive energy ability"]
+
+[[archetipi.capacita]]
+nome = "Aura of Healing"
+livello = 11
+sostituisce = ["aura of justice"]
+
+[[archetipi]]
+nome = "Knight of the Sepulcher"
+classe = "paladin"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Touch of the Crypt"
+livello = 5
+sostituisce = ["fiendish boon ability"]
+
+[[archetipi.capacita]]
+nome = "Fortitude of the Crypt"
+livello = 8
+sostituisce = ["aura of despair ability"]
+
+[[archetipi.capacita]]
+nome = "Cloak of the Crypt"
+livello = 10
+sostituisce = ["smite good use gained at 10th level"]
+
+[[archetipi.capacita]]
+nome = "Will of the Crypt"
+livello = 11
+sostituisce = ["aura of vengeance ability"]
+
+[[archetipi.capacita]]
+nome = "Weapons of Sin"
+livello = 14
+sostituisce = ["aura of sin"]
+
+[[archetipi.capacita]]
+nome = "Crypt Lord"
+livello = 15
+sostituisce = ["cruelty"]
+
+[[archetipi.capacita]]
+nome = "Soul of the Crypt"
+livello = 17
+sostituisce = ["aura of depravity"]
+
+[[archetipi.capacita]]
+nome = "Undying Champion"
+livello = 20
+sostituisce = ["unholy champion"]
+
+[[archetipi]]
+nome = "Oathbound Paladin"
+classe = "paladin"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Deity"
+
+[[archetipi.capacita]]
+nome = "Code of Conduct"
+
+[[archetipi.capacita]]
+nome = "Oath Spells"
+
+[[archetipi.capacita]]
+nome = "Oaths"
+
+[[archetipi.capacita]]
+nome = "Oath against Corruption"
+
+[[archetipi.capacita]]
+nome = "Aura of Purity"
+livello = 3
+sostituisce = ["aura of courage"]
+
+[[archetipi.capacita]]
+nome = "Cleansing Flame"
+livello = 11
+sostituisce = ["aura of justice"]
+
+[[archetipi.capacita]]
+nome = "Cast into the Void"
+livello = 20
+sostituisce = ["holy champion"]
+
+[[archetipi.capacita]]
+nome = "Code of Conduct"
+
+[[archetipi.capacita]]
+nome = "Oath Spells"
+
+[[archetipi.capacita]]
+nome = "Oath against Fiends"
+
+[[archetipi.capacita]]
+nome = "Anchoring Aura"
+livello = 8
+sostituisce = ["aura of resolve"]
+
+[[archetipi.capacita]]
+nome = "Holy Vessel"
+livello = 9
+sostituisce = ["mercy gained at 9th level"]
+
+[[archetipi.capacita]]
+nome = "Code of Conduct"
+
+[[archetipi.capacita]]
+nome = "Oath Spells"
+
+[[archetipi.capacita]]
+nome = "Oath against Savagery"
+
+[[archetipi.capacita]]
+nome = "Holy Reach"
+livello = 2
+sostituisce = ["divine grace"]
+
+[[archetipi.capacita]]
+nome = "Hordebreaker"
+livello = 11
+sostituisce = ["aura of justice"]
+
+[[archetipi.capacita]]
+nome = "Code of Conduct"
+
+[[archetipi.capacita]]
+nome = "Oath Spells"
+
+[[archetipi.capacita]]
+nome = "Oath against Undeath"
+
+[[archetipi.capacita]]
+nome = "Detect Undead"
+sostituisce = ["detect evil"]
+
+[[archetipi.capacita]]
+nome = "Ghost Touch Aura"
+livello = 3
+sostituisce = ["paladin's 3rd-level", "9th-level mercies"]
+
+[[archetipi.capacita]]
+nome = "Aura of Life"
+livello = 8
+sostituisce = ["aura of resolve"]
+
+[[archetipi.capacita]]
+nome = "Superior Channeler"
+livello = 11
+sostituisce = ["aura of justice"]
+
+[[archetipi.capacita]]
+nome = "Code of Conduct"
+
+[[archetipi.capacita]]
+nome = "Oath Spells"
+
+[[archetipi.capacita]]
+nome = "Oath against the Wyrm"
+
+[[archetipi.capacita]]
+nome = "Breath Evasion"
+livello = 4
+sostituisce = ["channel positive energy"]
+
+[[archetipi.capacita]]
+nome = "Divine Bond"
+sostituisce = ["standard divine bond ability"]
+
+[[archetipi.capacita]]
+nome = "Dragon-Slaying Strike"
+livello = 20
+sostituisce = ["holy champion"]
+
+[[archetipi.capacita]]
+nome = "Code of Conduct"
+
+[[archetipi.capacita]]
+nome = "Oath Spells"
+
+[[archetipi.capacita]]
+nome = "Oath of Charity"
+
+[[archetipi.capacita]]
+nome = "Charitable Hands"
+livello = 2
+sostituisce = ["lay on hands"]
+
+[[archetipi.capacita]]
+nome = "Charitable Mercy"
+livello = 5
+sostituisce = ["divine bond"]
+
+[[archetipi.capacita]]
+nome = "Code of Conduct"
+
+[[archetipi.capacita]]
+nome = "Oath Spells"
+
+[[archetipi.capacita]]
+nome = "Oath of Chastity"
+
+[[archetipi.capacita]]
+nome = "Pure of Mind"
+livello = 2
+sostituisce = ["divine grace"]
+
+[[archetipi.capacita]]
+nome = "Pure of Body"
+livello = 8
+sostituisce = ["aura of resolve"]
+
+[[archetipi.capacita]]
+nome = "Code of Conduct"
+
+[[archetipi.capacita]]
+nome = "Oath Spells"
+
+[[archetipi.capacita]]
+nome = "Oath of Loyalty"
+
+[[archetipi.capacita]]
+nome = "Loyal Oath"
+livello = 1
+sostituisce = ["smite evil"]
+
+[[archetipi.capacita]]
+nome = "Loyal Guardian"
+livello = 8
+
+[[archetipi.capacita]]
+nome = "Code of Conduct"
+
+[[archetipi.capacita]]
+nome = "Oath Spells"
+
+[[archetipi.capacita]]
+nome = "Oath of Vengeance"
+
+[[archetipi.capacita]]
+nome = "Channel Wrath"
+sostituisce = ["channel positive energy"]
+
+[[archetipi.capacita]]
+nome = "Powerful Justice"
+livello = 11
+sostituisce = ["aura of justice"]
+
+[[archetipi.capacita]]
+nome = "Code of Conduct"
+
+[[archetipi.capacita]]
+nome = "Oath Spells"
+
+[[archetipi]]
+nome = "Sacred Servant"
+classe = "paladin"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Smite Evil"
+livello = 7
+sostituisce = ["smite evil"]
+
+[[archetipi.capacita]]
+nome = "Spells"
+livello = 4
+
+[[archetipi.capacita]]
+nome = "Divine Bond"
+livello = 5
+
+[[archetipi.capacita]]
+nome = "Call Celestial Ally"
+livello = 8
+sostituisce = ["aura of resolve"]
+
+[[archetipi]]
+nome = "Sacred Shield"
+classe = "paladin"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Bastion of Good"
+livello = 1
+sostituisce = ["smite evil"]
+
+[[archetipi.capacita]]
+nome = "Holy Shield"
+livello = 4
+sostituisce = ["channel positive energy"]
+
+[[archetipi.capacita]]
+nome = "Divine Bond"
+livello = 5
+
+[[archetipi.capacita]]
+nome = "Improved Bastion"
+livello = 11
+sostituisce = ["paladin's aura of justice"]
+
+[[archetipi.capacita]]
+nome = "Perfect Bastion"
+livello = 20
+sostituisce = ["sacred shield's holy champion ability"]
+
+[[archetipi]]
+nome = "Shining Knight"
+classe = "paladin"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Skilled Rider"
+livello = 3
+sostituisce = ["divine health"]
+
+[[archetipi.capacita]]
+nome = "Divine Bond"
+livello = 5
+
+[[archetipi.capacita]]
+nome = "Knight's Charge"
+livello = 11
+sostituisce = ["aura of justice"]
+
+[[archetipi]]
+nome = "Temple Champion"
+classe = "paladin"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Spells"
+
+[[archetipi.capacita]]
+nome = "Domain Granted Power"
+livello = 4
+
+[[archetipi.capacita]]
+nome = "Blessing"
+livello = 5
+sostituisce = ["divine bond", "aura of justice"]
+
+[[archetipi]]
+nome = "Undead Scourge"
+classe = "paladin"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Smite Evil"
+
+[[archetipi.capacita]]
+nome = "Aura of Life"
+livello = 8
+sostituisce = ["aura of resolve"]
+
+[[archetipi.capacita]]
+nome = "Undead Annihilation"
+livello = 11
+sostituisce = ["aura of justice"]
+
+[[archetipi]]
+nome = "Warrior of the Holy Light"
+classe = "paladin"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Power of Faith"
+livello = 4
+sostituisce = ["paladin's spells class feature"]
+
+[[archetipi.capacita]]
+nome = "Shining Light"
+livello = 14
+sostituisce = ["aura of faith"]
+
+[[archetipi]]
+nome = "Battle Scout"
+classe = "ranger"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Hunter's Bond"
+livello = 4
+
+[[archetipi.capacita]]
+nome = "Advantageous Terrain"
+livello = 5
+
+[[archetipi.capacita]]
+nome = "1st Round"
+
+[[archetipi.capacita]]
+nome = "2nd Round"
+
+[[archetipi.capacita]]
+nome = "3rd Round"
+sostituisce = ["ranger's second favored enemy"]
+
+[[archetipi.capacita]]
+nome = "Infiltration"
+livello = 10
+sostituisce = ["ranger's third favorite enemy"]
+
+[[archetipi.capacita]]
+nome = "Superior Tactics"
+livello = 15
+sostituisce = ["ranger's fourth favored enemy"]
+
+[[archetipi.capacita]]
+nome = "Perfect Advantage"
+livello = 20
+sostituisce = ["master hunter"]
+
+[[archetipi]]
+nome = "Beast Master"
+classe = "ranger"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Class Skills"
+
+[[archetipi.capacita]]
+nome = "Animal Companion"
+sostituisce = ["hunter's bond"]
+
+[[archetipi.capacita]]
+nome = "Improved Empathic Link"
+sostituisce = ["6th-level combat style feat"]
+
+[[archetipi.capacita]]
+nome = "Strong Bond"
+livello = 12
+sostituisce = ["camouflage"]
+
+[[archetipi]]
+nome = "Deep Walker"
+classe = "ranger"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Deep Knowledge"
+livello = 3
+sostituisce = ["favored terrain"]
+
+[[archetipi.capacita]]
+nome = "Rock Hopper"
+livello = 7
+sostituisce = ["woodland stride"]
+
+[[archetipi.capacita]]
+nome = "Deep Walker Camouflage"
+livello = 12
+sostituisce = ["camouflage"]
+
+[[archetipi.capacita]]
+nome = "One with the Stone"
+livello = 17
+sostituisce = ["hide in plain sight"]
+
+[[archetipi]]
+nome = "Divine Tracker"
+classe = "ranger"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Alignment"
+
+[[archetipi.capacita]]
+nome = "Favored Weapon"
+livello = 1
+sostituisce = ["wild empathy"]
+
+[[archetipi.capacita]]
+nome = "Blessings"
+livello = 4
+sostituisce = ["hunter's bond"]
+
+[[archetipi]]
+nome = "Falconer"
+classe = "ranger"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Feathered Companion"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Roam (DC 15)"
+
+[[archetipi.capacita]]
+nome = "Distract (DC 20; bird only)"
+sostituisce = ["wild empathy"]
+
+[[archetipi.capacita]]
+nome = "Hunter's Bond"
+livello = 4
+
+[[archetipi.capacita]]
+nome = "Swoop for the Kill"
+livello = 6
+
+[[archetipi.capacita]]
+nome = "Swooping Charge (DC 20; bird)"
+livello = 6
+sostituisce = ["combat style feat the ranger gains at 6th level"]
+
+[[archetipi]]
+nome = "Guide"
+classe = "ranger"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Ranger's Focus"
+livello = 1
+sostituisce = ["favored enemy"]
+
+[[archetipi.capacita]]
+nome = "Terrain Bond"
+livello = 4
+sostituisce = ["hunter's bond"]
+
+[[archetipi.capacita]]
+nome = "Ranger's Luck"
+livello = 9
+sostituisce = ["evasion"]
+
+[[archetipi.capacita]]
+nome = "Inspired Moment"
+livello = 11
+sostituisce = ["quarry", "improved quarry"]
+
+[[archetipi.capacita]]
+nome = "Improved Ranger's Luck"
+livello = 16
+sostituisce = ["improved evasion"]
+
+[[archetipi]]
+nome = "Hooded Champion"
+classe = "ranger"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Panache"
+livello = 1
+sostituisce = ["favored enemy at 1st level"]
+
+[[archetipi.capacita]]
+nome = "Deeds"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Dead Aim"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Hooded Champion's Initiative"
+livello = 3
+
+[[archetipi.capacita]]
+nome = "Combat Style"
+livello = 2
+sostituisce = ["wild empathy", "endurance", "evasion", "improved evasion"]
+
+[[archetipi]]
+nome = "Horse Lord"
+classe = "ranger"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Combat Style Feat"
+livello = 2
+
+[[archetipi.capacita]]
+nome = "Mounted Bond"
+livello = 4
+sostituisce = ["hunter's bond"]
+
+[[archetipi.capacita]]
+nome = "Strong Bond"
+livello = 12
+sostituisce = ["camouflage"]
+
+[[archetipi.capacita]]
+nome = "Spiritual Bond"
+livello = 17
+sostituisce = ["hide in plain sight"]
+
+[[archetipi]]
+nome = "Infiltrator"
+classe = "ranger"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Adaptation"
+livello = 3
+sostituisce = ["favored terrain"]
+
+[[archetipi.capacita]]
+nome = "Aberration"
+
+[[archetipi.capacita]]
+nome = "Animal"
+
+[[archetipi.capacita]]
+nome = "Construct"
+
+[[archetipi.capacita]]
+nome = "Dragon"
+
+[[archetipi.capacita]]
+nome = "Fey"
+
+[[archetipi.capacita]]
+nome = "Humanoid (aquatic)"
+
+[[archetipi.capacita]]
+nome = "Humanoid (dwarf)"
+
+[[archetipi.capacita]]
+nome = "Humanoid (elf)"
+
+[[archetipi.capacita]]
+nome = "Humanoid (giant)"
+
+[[archetipi.capacita]]
+nome = "Humanoid (gnoll)"
+
+[[archetipi.capacita]]
+nome = "Humanoid (gnome)"
+
+[[archetipi.capacita]]
+nome = "Humanoid (goblinoid)"
+
+[[archetipi.capacita]]
+nome = "Humanoid (halfling)"
+
+[[archetipi.capacita]]
+nome = "Humanoid (human)"
+
+[[archetipi.capacita]]
+nome = "Humanoid (orc)"
+
+[[archetipi.capacita]]
+nome = "Humanoid (reptilian)"
+
+[[archetipi.capacita]]
+nome = "Magical Beast"
+
+[[archetipi.capacita]]
+nome = "Monstrous Humanoid"
+
+[[archetipi.capacita]]
+nome = "Ooze"
+
+[[archetipi.capacita]]
+nome = "Outsider"
+
+[[archetipi.capacita]]
+nome = "Plant"
+
+[[archetipi.capacita]]
+nome = "Undead"
+
+[[archetipi.capacita]]
+nome = "Vermin"
+
+[[archetipi]]
+nome = "Shapeshifter"
+classe = "ranger"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Combat Style Feat"
+livello = 2
+
+[[archetipi.capacita]]
+nome = "Shifter's Blessing"
+livello = 3
+
+[[archetipi.capacita]]
+nome = "Form of the Bear"
+
+[[archetipi.capacita]]
+nome = "Form of the Cat"
+
+[[archetipi.capacita]]
+nome = "Form of the Dragon"
+
+[[archetipi.capacita]]
+nome = "Form of the Eagle"
+
+[[archetipi.capacita]]
+nome = "Form of the Jackal"
+
+[[archetipi.capacita]]
+nome = "Form of the Otter"
+livello = 8
+sostituisce = ["favored terrain"]
+
+[[archetipi.capacita]]
+nome = "Dual Form Shifter"
+livello = 12
+sostituisce = ["camouflage"]
+
+[[archetipi.capacita]]
+nome = "Master Shifter"
+livello = 20
+sostituisce = ["master hunter"]
+
+[[archetipi.capacita]]
+nome = "Form of the Bear"
+
+[[archetipi.capacita]]
+nome = "Form of the Cat"
+
+[[archetipi.capacita]]
+nome = "Form of the Dragon"
+
+[[archetipi.capacita]]
+nome = "Form of the Eagle"
+
+[[archetipi.capacita]]
+nome = "Form of the Jackal"
+
+[[archetipi.capacita]]
+nome = "Form of the Otter"
+
+[[archetipi]]
+nome = "Skirmisher"
+classe = "ranger"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Hunter's Tricks"
+livello = 5
+sostituisce = ["ranger's spells class feature"]
+
+[[archetipi.capacita]]
+nome = "Aiding Attack"
+
+[[archetipi.capacita]]
+nome = "Bolster Companion"
+
+[[archetipi.capacita]]
+nome = "Catfall"
+
+[[archetipi.capacita]]
+nome = "Chameleon Step"
+
+[[archetipi.capacita]]
+nome = "Cunning Pantomime"
+
+[[archetipi.capacita]]
+nome = "Defensive Bow Stance"
+
+[[archetipi.capacita]]
+nome = "Deft Stand"
+
+[[archetipi.capacita]]
+nome = "Distracting Attack"
+
+[[archetipi.capacita]]
+nome = "Hateful Attack"
+
+[[archetipi.capacita]]
+nome = "Heel"
+
+[[archetipi.capacita]]
+nome = "Hobbling Attack"
+
+[[archetipi.capacita]]
+nome = "Quick Climb"
+
+[[archetipi.capacita]]
+nome = "Quick Healing"
+
+[[archetipi.capacita]]
+nome = "Quick Swim"
+
+[[archetipi.capacita]]
+nome = "Ranger's Counsel"
+
+[[archetipi.capacita]]
+nome = "Rattling Strike"
+
+[[archetipi.capacita]]
+nome = "Second Chance Strike"
+
+[[archetipi.capacita]]
+nome = "Sic 'Em"
+
+[[archetipi.capacita]]
+nome = "Skill Sage"
+
+[[archetipi.capacita]]
+nome = "Stag's Leap"
+
+[[archetipi.capacita]]
+nome = "Surprise Shift"
+
+[[archetipi.capacita]]
+nome = "Tangling Attack"
+
+[[archetipi.capacita]]
+nome = "Trick Shot"
+
+[[archetipi.capacita]]
+nome = "Uncanny Senses"
+
+[[archetipi.capacita]]
+nome = "Upending Strike"
+
+[[archetipi.capacita]]
+nome = "Vengeance Strike"
+
+[[archetipi]]
+nome = "Spirit Ranger"
+classe = "ranger"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Spirit Bond"
+livello = 4
+sostituisce = ["hunter's bond"]
+
+[[archetipi.capacita]]
+nome = "Wisdom of the Spirits"
+livello = 12
+sostituisce = ["camouflage"]
+
+[[archetipi]]
+nome = "Trapper"
+classe = "ranger"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Class Skills"
+
+[[archetipi.capacita]]
+nome = "Trapfinding"
+
+[[archetipi.capacita]]
+nome = "Trap"
+livello = 5
+sostituisce = ["ranger's spells class feature"]
+
+[[archetipi.capacita]]
+nome = "Launch Trap"
+livello = 10
+
+[[archetipi]]
+nome = "Trophy Hunter"
+classe = "ranger"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Improved Tracking"
+livello = 1
+sostituisce = ["wild empathy"]
+
+[[archetipi.capacita]]
+nome = "Firearm Style"
+livello = 2
+sostituisce = ["all combat style feats"]
+
+[[archetipi.capacita]]
+nome = "Hunter's Aim"
+livello = 4
+sostituisce = ["hunter's bond"]
+
+[[archetipi]]
+nome = "Urban Ranger"
+classe = "ranger"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Urban Ranger"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Favored Community"
+livello = 3
+sostituisce = ["favored terrain"]
+
+[[archetipi.capacita]]
+nome = "Trapfinding"
+livello = 3
+sostituisce = ["endurance"]
+
+[[archetipi.capacita]]
+nome = "Push Through"
+livello = 7
+sostituisce = ["woodland stride"]
+
+[[archetipi.capacita]]
+nome = "Blend In"
+sostituisce = ["camouflage"]
+
+[[archetipi.capacita]]
+nome = "Invisibility Trick"
+livello = 17
+sostituisce = ["hide in plain sight"]
+
+[[archetipi]]
+nome = "Warden"
+classe = "ranger"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Master of Terrain"
+livello = 1
+sostituisce = ["ranger's first favored enemy ability"]
+
+[[archetipi.capacita]]
+nome = "Live in Comfort"
+livello = 2
+sostituisce = ["all combat style feats"]
+
+[[archetipi.capacita]]
+nome = "Terrain Bond"
+livello = 4
+sostituisce = ["hunter's bond"]
+
+[[archetipi.capacita]]
+nome = "Able Explorer"
+livello = 5
+sostituisce = ["ranger's second", "third", "fourth favored enemies"]
+
+[[archetipi.capacita]]
+nome = "Wilderness Whispers"
+livello = 20
+sostituisce = ["ranger's fifth favorite enemy"]
+
+[[archetipi]]
+nome = "Wild Hunter"
+classe = "ranger"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Animal Focus"
+livello = 1
+sostituisce = ["all instances of the favored enemy class ability"]
+
+[[archetipi.capacita]]
+nome = "Shared Focus"
+livello = 7
+sostituisce = ["woodland stride", "swift tracker"]
+
+[[archetipi]]
+nome = "Wild stalker"
+classe = "ranger"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Strong Senses"
+livello = 1
+sostituisce = ["ranger's first favored enemy ability"]
+
+[[archetipi.capacita]]
+nome = "Uncanny Dodge"
+livello = 2
+sostituisce = ["ranger's 2nd-level combat style feat"]
+
+[[archetipi.capacita]]
+nome = "Rage of the Wild"
+livello = 4
+sostituisce = ["hunter's bond"]
+
+[[archetipi.capacita]]
+nome = "Rage Powers"
+livello = 5
+sostituisce = ["ranger's second", "third", "fourth", "fifth favored enemy abilities"]
+
+[[archetipi.capacita]]
+nome = "Wild Talents"
+livello = 6
+sostituisce = ["ranger's 6th-", "10th-", "14th-", "18th-level combat style feat abilities"]
+
+[[archetipi]]
+nome = "Acrobat"
+classe = "rogue"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Expert Acrobat"
+livello = 1
+sostituisce = ["trapfinding"]
+
+[[archetipi.capacita]]
+nome = "Second Chance"
+livello = 3
+sostituisce = ["trap sense"]
+
+[[archetipi]]
+nome = "Bandit"
+classe = "rogue"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Ambush"
+livello = 4
+sostituisce = ["uncanny dodge"]
+
+[[archetipi.capacita]]
+nome = "Fearsome Strike"
+livello = 8
+sostituisce = ["uncanny dodge"]
+
+[[archetipi]]
+nome = "Burglar"
+classe = "rogue"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Careful Disarm"
+livello = 4
+sostituisce = ["uncanny dodge"]
+
+[[archetipi.capacita]]
+nome = "Distraction"
+livello = 8
+sostituisce = ["improved uncanny dodge"]
+
+[[archetipi]]
+nome = "Chameleon"
+classe = "rogue"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Misdirection"
+livello = 1
+sostituisce = ["trapfinding"]
+
+[[archetipi.capacita]]
+nome = "Effortless Sneak"
+livello = 3
+sostituisce = ["trap sense"]
+
+[[archetipi]]
+nome = "Charlatan"
+classe = "rogue"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Natural Born Liar"
+livello = 1
+sostituisce = ["trapfinding"]
+
+[[archetipi.capacita]]
+nome = "Grand Hoax"
+livello = 3
+
+[[archetipi]]
+nome = "Counterfeit Mage"
+classe = "rogue"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Magical Expertise"
+livello = 1
+sostituisce = ["trapfinding"]
+
+[[archetipi.capacita]]
+nome = "Signature Wand"
+livello = 4
+sostituisce = ["rogue talent gained at 4th level"]
+
+[[archetipi.capacita]]
+nome = "Wand Adept"
+livello = 6
+
+[[archetipi]]
+nome = "Cutpurse"
+classe = "rogue"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Measure the Mark"
+sostituisce = ["trapfinding"]
+
+[[archetipi.capacita]]
+nome = "Stab and Grab"
+livello = 3
+sostituisce = ["trap sense"]
+
+[[archetipi]]
+nome = "Driver"
+classe = "rogue"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Hard Drive"
+
+[[archetipi.capacita]]
+nome = "Driver's Fortitude"
+livello = 3
+sostituisce = ["trap sense"]
+
+[[archetipi]]
+nome = "Investigator"
+classe = "rogue"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Follow Up"
+sostituisce = ["trapfinding"]
+
+[[archetipi]]
+nome = "Knife master"
+classe = "rogue"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Hidden Blade"
+sostituisce = ["trapfinding"]
+
+[[archetipi.capacita]]
+nome = "Sneak Stab"
+
+[[archetipi.capacita]]
+nome = "Blade Sense"
+livello = 3
+sostituisce = ["trap sense"]
+
+[[archetipi]]
+nome = "Pirate"
+classe = "rogue"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Sea Legs"
+livello = 1
+sostituisce = ["trapfinding"]
+
+[[archetipi.capacita]]
+nome = "Swinging Reposition"
+livello = 2
+sostituisce = ["2nd-level rogue talent"]
+
+[[archetipi.capacita]]
+nome = "Unflinching"
+livello = 3
+sostituisce = ["trap sense", "trapfinding"]
+
+[[archetipi]]
+nome = "Poisoner"
+classe = "rogue"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Poison Use"
+livello = 1
+sostituisce = ["trapfinding"]
+
+[[archetipi.capacita]]
+nome = "Master Poisoner"
+livello = 3
+sostituisce = ["trap sense"]
+
+[[archetipi]]
+nome = "Rake"
+classe = "rogue"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Bravado's Blade"
+sostituisce = ["trapfinding"]
+
+[[archetipi.capacita]]
+nome = "Rake's Smile"
+livello = 3
+sostituisce = ["trap sense"]
+
+[[archetipi]]
+nome = "Roof Runner"
+classe = "rogue"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Roof Running"
+livello = 1
+sostituisce = ["trapfinding"]
+
+[[archetipi.capacita]]
+nome = "Tumbling Descent"
+livello = 2
+sostituisce = ["trap sense"]
+
+[[archetipi.capacita]]
+nome = "Advanced Talents"
+
+[[archetipi]]
+nome = "Sanctified Rogue"
+classe = "rogue"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Divine Purpose"
+livello = 4
+sostituisce = ["uncanny dodge"]
+
+[[archetipi.capacita]]
+nome = "Divine Epiphany"
+livello = 8
+sostituisce = ["improved uncanny dodge"]
+
+[[archetipi]]
+nome = "Scout"
+classe = "rogue"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Scout's Charge"
+livello = 4
+sostituisce = ["uncanny dodge"]
+
+[[archetipi.capacita]]
+nome = "Skirmisher"
+livello = 8
+sostituisce = ["improved uncanny dodge"]
+
+[[archetipi]]
+nome = "Sniper"
+classe = "rogue"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Accuracy"
+livello = 1
+sostituisce = ["trapfinding"]
+
+[[archetipi.capacita]]
+nome = "Deadly Range"
+livello = 3
+sostituisce = ["trap sense"]
+
+[[archetipi]]
+nome = "Spy"
+classe = "rogue"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Skilled Liar"
+sostituisce = ["trapfinding"]
+
+[[archetipi.capacita]]
+nome = "Poison Use"
+sostituisce = ["trap sense"]
+
+[[archetipi]]
+nome = "Survivalist"
+classe = "rogue"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Hardy"
+livello = 1
+sostituisce = ["trapfinding"]
+
+[[archetipi.capacita]]
+nome = "Endure Elements"
+livello = 3
+sostituisce = ["trap sense"]
+
+[[archetipi]]
+nome = "Swashbuckler"
+classe = "rogue"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Martial Training"
+livello = 1
+sostituisce = ["trapfinding"]
+
+[[archetipi.capacita]]
+nome = "Daring"
+livello = 3
+sostituisce = ["trap sense"]
+
+[[archetipi]]
+nome = "Technic Scavenger"
+classe = "rogue"
+libro = "tech"
+
+[[archetipi.capacita]]
+nome = "Technic Training"
+sostituisce = ["trapfinding"]
+
+[[archetipi.capacita]]
+nome = "Lucky Glitch"
+livello = 4
+sostituisce = ["uncanny dodge"]
+
+[[archetipi.capacita]]
+nome = "Robot Slayer"
+livello = 8
+sostituisce = ["improved uncanny dodge"]
+
+[[archetipi]]
+nome = "Thug"
+classe = "rogue"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Frightening"
+sostituisce = ["trapfinding"]
+
+[[archetipi.capacita]]
+nome = "Brutal Beating"
+livello = 3
+sostituisce = ["trap sense"]
+
+[[archetipi]]
+nome = "Trapsmith"
+classe = "rogue"
+libro = "apg"
+
+[[archetipi.capacita]]
+nome = "Careful Disarm"
+livello = 4
+sostituisce = ["uncanny dodge"]
+
+[[archetipi.capacita]]
+nome = "Trap Master"
+livello = 8
+sostituisce = ["improved uncanny dodge"]
+
+[[archetipi]]
+nome = "Underground Chemist"
+classe = "rogue"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Chemical Weapons"
+livello = 2
+sostituisce = ["evasion"]
+
+[[archetipi.capacita]]
+nome = "Precise Splash Weapons"
+livello = 4
+sostituisce = ["rogue talent gained at 4th level"]
+
+[[archetipi.capacita]]
+nome = "Discovery"
+livello = 10
+modifica = ["advanced talents"]
+
+[[archetipi]]
+nome = "Animist"
+classe = "shaman"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Animist Spirit Magic"
+sostituisce = ["spirit magic spells gained from the shaman's spirit"]
+
+[[archetipi.capacita]]
+nome = "Wrangle Condition"
+livello = 2
+
+[[archetipi.capacita]]
+nome = "Minor Conditions"
+
+[[archetipi.capacita]]
+nome = "Major Conditions"
+
+[[archetipi.capacita]]
+nome = "Severe Conditions"
+
+[[archetipi.capacita]]
+nome = "Dire Conditions"
+livello = 5
+sostituisce = ["hex gained at 2nd level"]
+
+[[archetipi.capacita]]
+nome = "Exorcism"
+livello = 8
+sostituisce = ["hex gained at 8th level"]
+
+[[archetipi.capacita]]
+nome = "Dominate Spirit"
+livello = 10
+sostituisce = ["hex gained at 10th level"]
+
+[[archetipi.capacita]]
+nome = "Contact with the Spirit World"
+livello = 12
+sostituisce = ["hex gained at 12th level"]
+
+[[archetipi.capacita]]
+nome = "Etherealness"
+livello = 18
+sostituisce = ["hex gained at 18th level"]
+
+[[archetipi.capacita]]
+nome = "Spirit Shaman"
+livello = 20
+sostituisce = ["manifestation"]
+
+[[archetipi]]
+nome = "Possessed Shaman"
+classe = "shaman"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Shared Skill"
+livello = 1
+sostituisce = ["spirit magic"]
+
+[[archetipi.capacita]]
+nome = "Crowded Vessel"
+livello = 2
+sostituisce = ["hex gained at 2nd level"]
+
+[[archetipi.capacita]]
+nome = "Wandering Skills"
+livello = 6
+sostituisce = ["wandering hex gained at 6th level"]
+
+[[archetipi]]
+nome = "Speaker for the Past"
+classe = "shaman"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Mysteries of the Past"
+sostituisce = ["shaman's familiar"]
+
+[[archetipi.capacita]]
+nome = "Revelations of the Past"
+sostituisce = ["wandering spirit", "wandering hex"]
+
+[[archetipi]]
+nome = "Spirit Warden"
+classe = "shaman"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Unnatural Mien"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Restless Magic"
+sostituisce = ["spirit magic spells gained from the shaman's spirit"]
+
+[[archetipi.capacita]]
+nome = "Rebuke Spirits"
+livello = 2
+sostituisce = ["hex gained at 2nd level"]
+
+[[archetipi.capacita]]
+nome = "Laugh at Death"
+livello = 10
+sostituisce = ["hex gained at 10th level"]
+
+[[archetipi]]
+nome = "Unsworn Shaman"
+classe = "shaman"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Minor Spirit"
+livello = 1
+sostituisce = ["spirit", "hex"]
+
+[[archetipi.capacita]]
+nome = "Spirit Animal"
+livello = 2
+modifica = ["spirit animal"]
+
+[[archetipi.capacita]]
+nome = "Wandering Spirit"
+livello = 2
+sostituisce = ["wandering hex"]
+modifica = ["wandering spirit", "replaces wandering hex"]
+
+[[archetipi.capacita]]
+nome = "Spirit Magic"
+livello = 2
+modifica = ["spirit magic"]
+
+[[archetipi]]
+nome = "Visionary"
+classe = "shaman"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Bonus Feat"
+livello = 4
+
+[[archetipi.capacita]]
+nome = "Discern Magical Expertise"
+livello = 4
+sostituisce = ["wandering spirit gained at 4th level"]
+
+[[archetipi.capacita]]
+nome = "Vision Spirit Magic"
+livello = 4
+
+[[archetipi.capacita]]
+nome = "Improved Divination"
+livello = 6
+sostituisce = ["wandering hex gained at 6th level"]
+
+[[archetipi.capacita]]
+nome = "Wandering Spirit"
+livello = 12
+sostituisce = ["greater version of wandering spirit gained at 12th level", "true version of wandering spirit gained at 20th level"]
+
+[[archetipi]]
+nome = "Witch Doctor"
+classe = "shaman"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Alignment"
+
+[[archetipi.capacita]]
+nome = "Channel Energy"
+livello = 4
+sostituisce = ["hexes gained at 4th", "12th levels"]
+
+[[archetipi.capacita]]
+nome = "Counter Curse"
+livello = 8
+sostituisce = ["hex gained at 8th level"]
+
+[[archetipi.capacita]]
+nome = "Countering Hex"
+livello = 10
+sostituisce = ["hex gained at 10th level"]
+
+[[archetipi]]
+nome = "Fated Champion"
+classe = "skald"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Watcher of the Weave"
+livello = 2
+sostituisce = ["well-versed"]
+
+[[archetipi.capacita]]
+nome = "Far Seer"
+livello = 5
+modifica = ["spell kenning class feature"]
+
+[[archetipi.capacita]]
+nome = "Shield of Foresight"
+livello = 10
+sostituisce = ["dirge of doom raging song"]
+
+[[archetipi.capacita]]
+nome = "Not This Day"
+livello = 20
+sostituisce = ["master skald"]
+
+[[archetipi]]
+nome = "Herald of the Horn"
+classe = "skald"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Arcane Bond"
+livello = 1
+sostituisce = ["Scribe Scroll"]
+
+[[archetipi.capacita]]
+nome = "Rousing Retort"
+livello = 5
+sostituisce = ["first daily use of spell kenning gained at 5th level"]
+
+[[archetipi.capacita]]
+nome = "Horn Call"
+livello = 7
+sostituisce = ["lore master"]
+
+[[archetipi.capacita]]
+nome = "Crumbling Blast"
+livello = 11
+sostituisce = ["second", "third daily uses of spell kenning gained at 11th", "17th levels"]
+
+[[archetipi]]
+nome = "Spell Warrior"
+classe = "skald"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Improved Counterspell"
+livello = 1
+sostituisce = ["Scribe Scroll"]
+
+[[archetipi.capacita]]
+nome = "Weapon Song"
+
+[[archetipi.capacita]]
+nome = "Enhance Weapons"
+livello = 1
+sostituisce = ["inspired rage raging song"]
+
+[[archetipi.capacita]]
+nome = "Greater Counterspell"
+livello = 5
+sostituisce = ["spell kenning"]
+
+[[archetipi.capacita]]
+nome = "Song of Arcane Manipulation"
+livello = 10
+sostituisce = ["dirge of doom raging song"]
+
+[[archetipi.capacita]]
+nome = "Spell Tamper"
+livello = 20
+sostituisce = ["master skald"]
+
+[[archetipi]]
+nome = "Totemic Skald"
+classe = "skald"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Totem"
+livello = 3
+
+[[archetipi.capacita]]
+nome = "Song of the Beast"
+livello = 3
+sostituisce = ["rage power gained at 3rd level"]
+
+[[archetipi.capacita]]
+nome = "Totem Empathy"
+livello = 4
+sostituisce = ["uncanny dodge", "improved uncanny dodge"]
+
+[[archetipi.capacita]]
+nome = "Wild Shape"
+livello = 5
+sostituisce = ["spell kenning"]
+
+[[archetipi]]
+nome = "Bounty Hunter"
+classe = "slayer"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+sostituisce = ["slayer's weapon", "armor proficiencies"]
+
+[[archetipi.capacita]]
+nome = "Dirty Trick"
+livello = 2
+sostituisce = ["slayer talent gained at 2nd level"]
+
+[[archetipi.capacita]]
+nome = "Submission Hold"
+livello = 6
+sostituisce = ["slayer talent gained at 6th level"]
+
+[[archetipi.capacita]]
+nome = "Incapacitate"
+livello = 10
+sostituisce = ["advanced slayer talent gained at 10th level"]
+
+[[archetipi]]
+nome = "Cleaner"
+classe = "slayer"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Deceitful"
+livello = 1
+sostituisce = ["track"]
+
+[[archetipi.capacita]]
+nome = "Without a Trace"
+livello = 4
+sostituisce = ["slayer talent gained at 4th level"]
+
+[[archetipi.capacita]]
+nome = "Mislead"
+livello = 7
+sostituisce = ["stalker"]
+
+[[archetipi]]
+nome = "Cutthroat"
+classe = "slayer"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Class Skills"
+
+[[archetipi.capacita]]
+nome = "Street Stalker"
+livello = 1
+sostituisce = ["track"]
+
+[[archetipi.capacita]]
+nome = "Opportune Target"
+livello = 2
+sostituisce = ["slayer talent gained at 2nd level"]
+
+[[archetipi.capacita]]
+nome = "Stab and Grab"
+livello = 6
+sostituisce = ["slayer talent gained at 6th level"]
+
+[[archetipi]]
+nome = "Deliverer"
+classe = "slayer"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+modifica = ["slayer's weapon", "armor proficiency"]
+
+[[archetipi.capacita]]
+nome = "Determined Zeal"
+livello = 2
+sostituisce = ["slayer talent gained at 2nd level"]
+
+[[archetipi.capacita]]
+nome = "True Believer"
+livello = 6
+sostituisce = ["slayer talent gained at 6th level"]
+
+[[archetipi.capacita]]
+nome = "Divine Anathema"
+livello = 10
+sostituisce = ["advanced slayer talent gained at 10th level"]
+
+[[archetipi.capacita]]
+nome = "Ex-Deliverers"
+
+[[archetipi]]
+nome = "Grave Warden"
+classe = "slayer"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Holy Water Sprinkler"
+livello = 2
+sostituisce = ["slayer talent gained at 2nd level"]
+
+[[archetipi.capacita]]
+nome = "Death Ward"
+livello = 7
+sostituisce = ["stalker"]
+
+[[archetipi.capacita]]
+nome = "Dustbringer"
+livello = 10
+sostituisce = ["advanced slayer talent gained at 10th level"]
+
+[[archetipi]]
+nome = "Sniper"
+classe = "slayer"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Accuracy"
+livello = 1
+sostituisce = ["track"]
+
+[[archetipi.capacita]]
+nome = "Deadly Range"
+livello = 2
+sostituisce = ["slayer talent gained at 2nd level"]
+
+[[archetipi]]
+nome = "Stygian Slayer"
+classe = "slayer"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+sostituisce = ["slayer's weapon", "armor proficiency"]
+
+[[archetipi.capacita]]
+nome = "Invisibility"
+livello = 4
+sostituisce = ["slayer talent gained at 4th level"]
+
+[[archetipi.capacita]]
+nome = "Spell Use"
+livello = 7
+sostituisce = ["stalker"]
+
+[[archetipi.capacita]]
+nome = "Shadowy Mist Form"
+livello = 10
+sostituisce = ["advanced slayer talent gained at 10th level"]
+
+[[archetipi]]
+nome = "Vanguard"
+classe = "slayer"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Lookout"
+livello = 1
+sostituisce = ["track"]
+
+[[archetipi.capacita]]
+nome = "Tactician"
+livello = 2
+sostituisce = ["slayer talent gained at 2nd level"]
+
+[[archetipi.capacita]]
+nome = "Vanguard's Bond"
+livello = 4
+sostituisce = ["slayer talent gained at 4th level"]
+
+[[archetipi.capacita]]
+nome = "Ever Ready"
+livello = 7
+sostituisce = ["stalker"]
+
+[[archetipi]]
+nome = "Crossblooded"
+classe = "sorcerer"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Class Skill"
+
+[[archetipi.capacita]]
+nome = "Bonus Spells"
+
+[[archetipi.capacita]]
+nome = "Example"
+livello = 5
+
+[[archetipi.capacita]]
+nome = "Bonus Feat"
+
+[[archetipi.capacita]]
+nome = "Bloodline Arcana"
+
+[[archetipi.capacita]]
+nome = "Bloodline Powers"
+
+[[archetipi.capacita]]
+nome = "Drawbacks"
+
+[[archetipi]]
+nome = "Eldritch Scrapper"
+classe = "sorcerer"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Martial Flexibility"
+livello = 1
+sostituisce = ["sorcerer's bloodline powers gained 1st", "9th", "15th levels"]
+
+[[archetipi.capacita]]
+nome = "Bloodline Weapons"
+livello = 3
+
+[[archetipi]]
+nome = "Mongrel Mage"
+classe = "sorcerer"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Mongrel Reservoir"
+livello = 1
+modifica = ["bloodline class feature", "bloodline powers", "bloodline spells"]
+
+[[archetipi.capacita]]
+nome = "Bloodline Spells"
+livello = 7
+sostituisce = ["bloodline feats gained at 7th", "13th", "19th level"]
+
+[[archetipi]]
+nome = "Wildblooded"
+classe = "sorcerer"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Anarchic"
+
+[[archetipi.capacita]]
+nome = "Associated Bloodline"
+
+[[archetipi.capacita]]
+nome = "Bloodline Arcana"
+
+[[archetipi.capacita]]
+nome = "Bloodline Powers"
+
+[[archetipi.capacita]]
+nome = "Wild Feedback"
+livello = 3
+sostituisce = ["protean resistances"]
+
+[[archetipi.capacita]]
+nome = "Aerial"
+
+[[archetipi.capacita]]
+nome = "Associated Bloodline"
+
+[[archetipi.capacita]]
+nome = "Bloodline Arcana"
+
+[[archetipi.capacita]]
+nome = "Bloodline Powers"
+
+[[archetipi.capacita]]
+nome = "Windcaller"
+livello = 9
+sostituisce = ["thunderbolt"]
+
+[[archetipi.capacita]]
+nome = "Bedrock"
+
+[[archetipi.capacita]]
+nome = "Associated Bloodline"
+
+[[archetipi.capacita]]
+nome = "Bloodline Arcana"
+
+[[archetipi.capacita]]
+nome = "Bloodline Powers"
+
+[[archetipi.capacita]]
+nome = "Iron Hide"
+livello = 9
+sostituisce = ["crystal shard"]
+
+[[archetipi.capacita]]
+nome = "Brutal"
+
+[[archetipi.capacita]]
+nome = "Associated Bloodline"
+
+[[archetipi.capacita]]
+nome = "Bloodline Arcana"
+
+[[archetipi.capacita]]
+nome = "Bloodline Powers"
+
+[[archetipi.capacita]]
+nome = "Wings of the Abyss"
+livello = 9
+sostituisce = ["strength of the abyss"]
+
+[[archetipi.capacita]]
+nome = "Empyreal"
+
+[[archetipi.capacita]]
+nome = "Associated Bloodline"
+
+[[archetipi.capacita]]
+nome = "Bloodline Arcana"
+
+[[archetipi.capacita]]
+nome = "Bloodline Powers"
+
+[[archetipi.capacita]]
+nome = "Sacred Cistern"
+livello = 9
+sostituisce = ["wings of heaven"]
+
+[[archetipi.capacita]]
+nome = "Envenomed"
+
+[[archetipi.capacita]]
+nome = "Associated Bloodline"
+
+[[archetipi.capacita]]
+nome = "Bloodline Arcana"
+
+[[archetipi.capacita]]
+nome = "Bloodline Powers"
+
+[[archetipi.capacita]]
+nome = "Envenom"
+livello = 3
+sostituisce = ["serpentfriend"]
+
+[[archetipi.capacita]]
+nome = "Groveborn"
+
+[[archetipi.capacita]]
+nome = "Associated Bloodline"
+
+[[archetipi.capacita]]
+nome = "Bloodline Arcana"
+
+[[archetipi.capacita]]
+nome = "Bloodline Powers"
+
+[[archetipi.capacita]]
+nome = "Lush Summoning"
+livello = 3
+sostituisce = ["photosynthesis"]
+
+[[archetipi.capacita]]
+nome = "Karmic"
+
+[[archetipi.capacita]]
+nome = "Associated Bloodline"
+
+[[archetipi.capacita]]
+nome = "Bloodline Arcana"
+
+[[archetipi.capacita]]
+nome = "Bloodline Powers"
+
+[[archetipi.capacita]]
+nome = "Fate's Retribution"
+livello = 1
+sostituisce = ["touch of destiny"]
+
+[[archetipi.capacita]]
+nome = "Linnorm"
+
+[[archetipi.capacita]]
+nome = "Associated Bloodline"
+
+[[archetipi.capacita]]
+nome = "Bloodline Arcana"
+
+[[archetipi.capacita]]
+nome = "Bloodline Powers"
+
+[[archetipi.capacita]]
+nome = "Elemental Spit"
+livello = 1
+sostituisce = ["claws"]
+
+[[archetipi.capacita]]
+nome = "Pit-Touched"
+
+[[archetipi.capacita]]
+nome = "Associated Bloodline"
+
+[[archetipi.capacita]]
+nome = "Bloodline Arcana"
+
+[[archetipi.capacita]]
+nome = "Bloodline Powers"
+
+[[archetipi.capacita]]
+nome = "Tough as Hell"
+livello = 9
+sostituisce = ["hellfire"]
+
+[[archetipi.capacita]]
+nome = "Primal"
+
+[[archetipi.capacita]]
+nome = "Associated Bloodline"
+
+[[archetipi.capacita]]
+nome = "Bloodline Arcana"
+
+[[archetipi.capacita]]
+nome = "Bloodline Powers"
+
+[[archetipi.capacita]]
+nome = "Elementalist Summoning"
+livello = 9
+sostituisce = ["elemental blast"]
+
+[[archetipi.capacita]]
+nome = "Rime-Blooded"
+
+[[archetipi.capacita]]
+nome = "Associated Bloodline"
+
+[[archetipi.capacita]]
+nome = "Bloodline Arcana"
+
+[[archetipi.capacita]]
+nome = "Bloodline Powers"
+
+[[archetipi.capacita]]
+nome = "Freezing Bolt"
+livello = 9
+sostituisce = ["snow shroud"]
+
+[[archetipi.capacita]]
+nome = "Sage"
+
+[[archetipi.capacita]]
+nome = "Associated Bloodline"
+
+[[archetipi.capacita]]
+nome = "Bloodline Arcana"
+
+[[archetipi.capacita]]
+nome = "Bloodline Powers"
+
+[[archetipi.capacita]]
+nome = "Arcane Bolt"
+livello = 1
+sostituisce = ["arcane bond"]
+
+[[archetipi.capacita]]
+nome = "Sanguine"
+
+[[archetipi.capacita]]
+nome = "Associated Bloodline"
+
+[[archetipi.capacita]]
+nome = "Bloodline Arcana"
+
+[[archetipi.capacita]]
+nome = "Bloodline Powers"
+
+[[archetipi.capacita]]
+nome = "The Blood Is the Life"
+livello = 1
+sostituisce = ["grave touch"]
+
+[[archetipi.capacita]]
+nome = "Seaborn"
+
+[[archetipi.capacita]]
+nome = "Associated Bloodline"
+
+[[archetipi.capacita]]
+nome = "Bloodline Arcana"
+
+[[archetipi.capacita]]
+nome = "Bloodline Powers"
+
+[[archetipi.capacita]]
+nome = "Water Blast"
+sostituisce = ["dehydrating touch"]
+
+[[archetipi.capacita]]
+nome = "Sylvan"
+
+[[archetipi.capacita]]
+nome = "Associated Bloodline"
+
+[[archetipi.capacita]]
+nome = "Bloodline Arcana"
+
+[[archetipi.capacita]]
+nome = "Bloodline Powers"
+
+[[archetipi.capacita]]
+nome = "Animal Companion"
+sostituisce = ["laughing touch"]
+
+[[archetipi.capacita]]
+nome = "Fey Wings"
+livello = 15
+sostituisce = ["fey magic"]
+
+[[archetipi.capacita]]
+nome = "Umbral"
+
+[[archetipi.capacita]]
+nome = "Associated Bloodline"
+
+[[archetipi.capacita]]
+nome = "Bloodline Arcana"
+
+[[archetipi.capacita]]
+nome = "Bloodline Powers"
+
+[[archetipi.capacita]]
+nome = "Cloak of Shadows"
+livello = 1
+sostituisce = ["shadowstrike"]
+
+[[archetipi.capacita]]
+nome = "Visionary"
+
+[[archetipi.capacita]]
+nome = "Associated Bloodline"
+
+[[archetipi.capacita]]
+nome = "Bloodline Arcana"
+
+[[archetipi.capacita]]
+nome = "Bloodline Powers"
+
+[[archetipi.capacita]]
+nome = "Visions"
+livello = 9
+sostituisce = ["dreamshaper"]
+
+[[archetipi.capacita]]
+nome = "Void-Touched"
+
+[[archetipi.capacita]]
+nome = "Associated Bloodline"
+
+[[archetipi.capacita]]
+nome = "Bloodline Arcana"
+
+[[archetipi.capacita]]
+nome = "Bloodline Powers"
+
+[[archetipi.capacita]]
+nome = "Black Motes"
+
+[[archetipi.capacita]]
+nome = "Voidfield"
+livello = 9
+sostituisce = ["aurora borealis"]
+
+[[archetipi.capacita]]
+nome = "Warped"
+
+[[archetipi.capacita]]
+nome = "Associated Bloodline"
+
+[[archetipi.capacita]]
+nome = "Bloodline Arcana"
+
+[[archetipi.capacita]]
+nome = "Bloodline Powers"
+
+[[archetipi.capacita]]
+nome = "Warp Touch"
+livello = 1
+sostituisce = ["acidic ray"]
+
+[[archetipi]]
+nome = "Broodmaster"
+classe = "summoner"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Hordes of Summoned Monsters"
+
+[[archetipi.capacita]]
+nome = "Eidolon Brood"
+livello = 2
+
+[[archetipi.capacita]]
+nome = "Example"
+sostituisce = ["summoner's normal eidolon ability"]
+
+[[archetipi.capacita]]
+nome = "Brood Link"
+livello = 2
+sostituisce = ["life link"]
+
+[[archetipi.capacita]]
+nome = "Bond Senses"
+
+[[archetipi.capacita]]
+nome = "Shield Ally"
+
+[[archetipi.capacita]]
+nome = "Maker's Call"
+
+[[archetipi.capacita]]
+nome = "Transposition"
+
+[[archetipi.capacita]]
+nome = "Larger Brood"
+livello = 8
+
+[[archetipi.capacita]]
+nome = "Greater Shield Ally"
+
+[[archetipi.capacita]]
+nome = "Brood Bond"
+livello = 14
+sostituisce = ["life bond"]
+
+[[archetipi.capacita]]
+nome = "Merge Forms"
+sostituisce = ["merge forms"]
+
+[[archetipi]]
+nome = "Evolutionist"
+classe = "summoner"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Mutate Eidolon"
+livello = 6
+sostituisce = ["maker's call"]
+
+[[archetipi.capacita]]
+nome = "Evolve Base Form"
+livello = 8
+sostituisce = ["transposition"]
+
+[[archetipi.capacita]]
+nome = "Transmogrify"
+livello = 12
+sostituisce = ["greater shield ally"]
+
+[[archetipi]]
+nome = "Master Summoner"
+classe = "summoner"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Lesser Eidolon"
+sostituisce = ["summoner's normal eidolon ability"]
+
+[[archetipi.capacita]]
+nome = "Summoning Mastery"
+livello = 1
+sostituisce = ["summoner's normal summon monster I ability", "shield ally"]
+
+[[archetipi.capacita]]
+nome = "Augment Summoning"
+livello = 2
+sostituisce = ["bond senses"]
+
+[[archetipi]]
+nome = "Naturalist"
+classe = "summoner"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Nature's Call"
+livello = 1
+sostituisce = ["summon monster I"]
+
+[[archetipi.capacita]]
+nome = "Animal Focus"
+livello = 4
+sostituisce = ["shield ally", "greater shield ally"]
+
+[[archetipi.capacita]]
+nome = "Second Animal Focus"
+livello = 10
+sostituisce = ["aspect summoner class ability"]
+
+[[archetipi.capacita]]
+nome = "Shared Focus"
+livello = 14
+sostituisce = ["life bond"]
+
+[[archetipi.capacita]]
+nome = "Third Animal Focus"
+livello = 18
+sostituisce = ["greater aspect"]
+
+[[archetipi]]
+nome = "Spirit Summoner"
+classe = "summoner"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Spirit"
+livello = 9
+sostituisce = ["summon monster"]
+
+[[archetipi.capacita]]
+nome = "Eidolon"
+livello = 1
+modifica = ["eidolon class feature"]
+
+[[archetipi.capacita]]
+nome = "Hex"
+livello = 6
+sostituisce = ["aspect", "maker's call", "merge forms", "transposition"]
+
+[[archetipi]]
+nome = "Synthesist"
+classe = "summoner"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Fused Eidolon"
+sostituisce = ["class's eidolon ability", "bond senses", "life bond"]
+
+[[archetipi.capacita]]
+nome = "Fused Link"
+livello = 1
+sostituisce = ["life link"]
+
+[[archetipi.capacita]]
+nome = "Shielded Meld"
+livello = 4
+sostituisce = ["shield ally"]
+
+[[archetipi.capacita]]
+nome = "Maker's Jump"
+livello = 6
+sostituisce = ["maker's call", "transposition"]
+
+[[archetipi.capacita]]
+nome = "Greater Shielded Meld"
+livello = 12
+sostituisce = ["greater shield ally"]
+
+[[archetipi.capacita]]
+nome = "Split Forms"
+livello = 16
+sostituisce = ["merge forms"]
+
+[[archetipi]]
+nome = "Daring Infiltrator"
+classe = "swashbuckler"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Class Skills"
+modifica = ["swashbuckler's class skill list"]
+
+[[archetipi.capacita]]
+nome = "Bonus Feats"
+modifica = ["bonus feat class ability"]
+
+[[archetipi.capacita]]
+nome = "Quick-Tongued"
+livello = 2
+sostituisce = ["charmed life"]
+
+[[archetipi.capacita]]
+nome = "Deeds"
+sostituisce = ["existing deed"]
+
+[[archetipi.capacita]]
+nome = "Clandestine Expertise"
+livello = 3
+sostituisce = ["swashbuckler initiative"]
+
+[[archetipi.capacita]]
+nome = "Silence Is Golden"
+livello = 3
+sostituisce = ["menacing swordplay"]
+
+[[archetipi.capacita]]
+nome = "Authoritative Bluff"
+livello = 11
+sostituisce = ["bleeding wound"]
+
+[[archetipi]]
+nome = "Flying Blade"
+classe = "swashbuckler"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Panache"
+modifica = ["panache"]
+
+[[archetipi.capacita]]
+nome = "Deeds"
+sostituisce = ["existing deed"]
+
+[[archetipi.capacita]]
+nome = "Subtle Throw"
+livello = 1
+sostituisce = ["dodging panache"]
+
+[[archetipi.capacita]]
+nome = "Disrupting Counter"
+livello = 3
+sostituisce = ["kip-up"]
+
+[[archetipi.capacita]]
+nome = "Precise Throw"
+livello = 3
+sostituisce = ["menacing swordplay"]
+
+[[archetipi.capacita]]
+nome = "Targeted Throw"
+livello = 7
+sostituisce = ["targeted strike"]
+
+[[archetipi.capacita]]
+nome = "Bleeding Wound"
+livello = 11
+modifica = ["bleeding wound"]
+
+[[archetipi.capacita]]
+nome = "Perfect Throw"
+livello = 15
+sostituisce = ["perfect thrust"]
+
+[[archetipi.capacita]]
+nome = "Flying Blade Training"
+livello = 5
+sostituisce = ["swashbuckler weapon training"]
+
+[[archetipi.capacita]]
+nome = "Flying Blade Mastery"
+livello = 20
+sostituisce = ["swashbuckler weapon mastery"]
+
+[[archetipi]]
+nome = "Inspired Blade"
+classe = "swashbuckler"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Inspired Panache"
+modifica = ["panache class feature"]
+
+[[archetipi.capacita]]
+nome = "Inspired Finesse"
+livello = 1
+sostituisce = ["swashbuckler finesse"]
+
+[[archetipi.capacita]]
+nome = "Deeds"
+sostituisce = ["existing deed"]
+
+[[archetipi.capacita]]
+nome = "Inspired Strike"
+livello = 11
+sostituisce = ["bleeding wound"]
+
+[[archetipi.capacita]]
+nome = "Rapier Training"
+livello = 5
+sostituisce = ["swashbuckler weapon training"]
+
+[[archetipi.capacita]]
+nome = "Rapier Weapon Mastery"
+livello = 20
+sostituisce = ["swashbuckler weapon mastery"]
+
+[[archetipi]]
+nome = "Mouser"
+classe = "swashbuckler"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Deeds"
+sostituisce = ["existing deed"]
+
+[[archetipi.capacita]]
+nome = "Underfoot Assault"
+livello = 1
+sostituisce = ["opportune parry", "riposte"]
+
+[[archetipi.capacita]]
+nome = "Quick Steal"
+livello = 3
+sostituisce = ["menacing swordplay"]
+
+[[archetipi.capacita]]
+nome = "Hamstring"
+livello = 7
+sostituisce = ["targeted strike"]
+
+[[archetipi.capacita]]
+nome = "Cat's Charge (Ex"
+livello = 11
+sostituisce = ["bleeding wound"]
+
+[[archetipi]]
+nome = "Musketeer"
+classe = "swashbuckler"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Weapon Proficiency"
+sostituisce = ["swashbuckler's weapon proficiencies"]
+
+[[archetipi.capacita]]
+nome = "Musketeer Instruction"
+livello = 1
+sostituisce = ["swashbuckler finesse"]
+
+[[archetipi.capacita]]
+nome = "Deed"
+sostituisce = ["existing deed"]
+
+[[archetipi.capacita]]
+nome = "Quick Clear"
+livello = 1
+sostituisce = ["dodging panache"]
+
+[[archetipi]]
+nome = "Mysterious Avenger"
+classe = "swashbuckler"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Alignment"
+
+[[archetipi.capacita]]
+nome = "Class Skills"
+modifica = ["swashbuckler's class skills"]
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+modifica = ["swashbuckler's weapon", "armor proficiency"]
+
+[[archetipi.capacita]]
+nome = "Avenger Finesse"
+livello = 2
+modifica = ["swashbuckler finesse"]
+
+[[archetipi.capacita]]
+nome = "Secret Identity"
+livello = 3
+sostituisce = ["nimble"]
+
+[[archetipi.capacita]]
+nome = "Greater Charmed Life"
+livello = 4
+sostituisce = ["bonus feat gained at 4th level"]
+
+[[archetipi.capacita]]
+nome = "Avenger's Target"
+livello = 5
+sostituisce = ["swashbuckler weapon training"]
+
+[[archetipi]]
+nome = "Picaroon"
+classe = "swashbuckler"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Weapon Proficiency"
+sostituisce = ["swashbuckler's weapon proficiency"]
+
+[[archetipi.capacita]]
+nome = "Panache"
+modifica = ["panache"]
+
+[[archetipi.capacita]]
+nome = "Deeds"
+sostituisce = ["existing deed"]
+
+[[archetipi.capacita]]
+nome = "Melee Shooter"
+livello = 1
+sostituisce = ["opportune parry", "riposte"]
+
+[[archetipi.capacita]]
+nome = "Quick Clear"
+livello = 3
+sostituisce = ["kip-up"]
+
+[[archetipi.capacita]]
+nome = "Gun Feint"
+livello = 7
+sostituisce = ["superior feint"]
+
+[[archetipi.capacita]]
+nome = "Lightning Reload"
+livello = 11
+sostituisce = ["bleeding wound"]
+
+[[archetipi.capacita]]
+nome = "Two-Weapon Finesse"
+livello = 2
+sostituisce = ["swashbuckler finesse"]
+
+[[archetipi]]
+nome = "Champion of the Faith"
+classe = "warpriest"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Chosen Alignment"
+livello = 1
+
+[[archetipi.capacita]]
+nome = "Sacred Weapon"
+livello = 1
+modifica = ["sacred weapon"]
+
+[[archetipi.capacita]]
+nome = "Detect Alignment"
+livello = 3
+sostituisce = ["bonus feat gained at 3rd level"]
+
+[[archetipi.capacita]]
+nome = "Smite"
+livello = 4
+sostituisce = ["channel energy"]
+
+[[archetipi]]
+nome = "Cult Leader"
+classe = "warpriest"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Class Skills"
+
+[[archetipi.capacita]]
+nome = "Skill Ranks per Level"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+sostituisce = ["warpriest's weapon", "armor proficiencies"]
+
+[[archetipi.capacita]]
+nome = "Well-Hidden"
+sostituisce = ["focus weapon"]
+
+[[archetipi.capacita]]
+nome = "Sneak Attack"
+livello = 3
+sostituisce = ["bonus feats gained at 3rd", "9th", "15th levels"]
+
+[[archetipi.capacita]]
+nome = "Enthrall"
+livello = 4
+sostituisce = ["channel energy"]
+
+[[archetipi.capacita]]
+nome = "Hide in Plain Sight"
+livello = 12
+sostituisce = ["bonus feat gained at 12th level"]
+
+[[archetipi]]
+nome = "Disenchanter"
+classe = "warpriest"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Bonus Feats"
+livello = 6
+modifica = ["bonus feats"]
+
+[[archetipi.capacita]]
+nome = "Mystic Interference"
+livello = 4
+sostituisce = ["channel energy"]
+
+[[archetipi.capacita]]
+nome = "Banish Enchantment"
+livello = 6
+sostituisce = ["bonus feat gained at 6th level"]
+
+[[archetipi]]
+nome = "Divine Commander"
+classe = "warpriest"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Mount"
+sostituisce = ["blessings"]
+
+[[archetipi.capacita]]
+nome = "Battle Tactician"
+livello = 3
+sostituisce = ["bonus feat gained at 3rd level"]
+
+[[archetipi.capacita]]
+nome = "Blessed Mount"
+livello = 6
+sostituisce = ["bonus feat gained at 6th level"]
+
+[[archetipi.capacita]]
+nome = "Greater Battle Tactician"
+livello = 12
+sostituisce = ["bonus feat gained at 12th level"]
+
+[[archetipi.capacita]]
+nome = "Bless Army"
+livello = 15
+sostituisce = ["bonus feat gained at 15th level"]
+
+[[archetipi]]
+nome = "Forgepriest"
+classe = "warpriest"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Blessings"
+modifica = ["blessings class feature"]
+
+[[archetipi.capacita]]
+nome = "Smith's Spells"
+
+[[archetipi.capacita]]
+nome = "Forge Mastery"
+
+[[archetipi.capacita]]
+nome = "Bonus Feats"
+modifica = ["bonus feats"]
+
+[[archetipi.capacita]]
+nome = "Craft Magic Arms and Armor"
+livello = 3
+sostituisce = ["bonus feat gained at 3rd level"]
+
+[[archetipi.capacita]]
+nome = "Creator's Bond"
+livello = 4
+sostituisce = ["channel energy"]
+
+[[archetipi.capacita]]
+nome = "Heat of the Forge"
+livello = 6
+sostituisce = ["bonus feat gained at 6th level"]
+
+[[archetipi]]
+nome = "Sacred Fist"
+classe = "warpriest"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Class Skills"
+
+[[archetipi.capacita]]
+nome = "Weapon and Armor Proficiency"
+sostituisce = ["warpriest's weapon", "armor proficiency"]
+
+[[archetipi.capacita]]
+nome = "AC Bonus"
+livello = 4
+
+[[archetipi.capacita]]
+nome = "Flurry of Blows"
+livello = 1
+sostituisce = ["sacred weapon"]
+
+[[archetipi.capacita]]
+nome = "Unarmed Strike"
+livello = 1
+sostituisce = ["focus weapon"]
+
+[[archetipi.capacita]]
+nome = "Blessed Fortitude"
+livello = 3
+sostituisce = ["bonus feat gained at 3rd level"]
+
+[[archetipi.capacita]]
+nome = "Bonus Style Feat"
+livello = 6
+sostituisce = ["bonus feats gained at 6th", "12th", "18th levels"]
+
+[[archetipi.capacita]]
+nome = "Ki Pool"
+livello = 7
+sostituisce = ["sacred armor"]
+
+[[archetipi.capacita]]
+nome = "Miraculous Fortitude"
+livello = 9
+sostituisce = ["bonus feat gained at 9th level"]
+
+[[archetipi]]
+nome = "Beast-Bonded"
+classe = "witch"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Transfer Feats"
+
+[[archetipi.capacita]]
+nome = "Enhanced Familiar"
+livello = 4
+sostituisce = ["witch's 4th-level hex"]
+
+[[archetipi.capacita]]
+nome = "Familiar Form"
+livello = 8
+sostituisce = ["witch's 8th-level hex"]
+
+[[archetipi.capacita]]
+nome = "Twin Soul"
+sostituisce = ["witch's major hex at 10th-level"]
+
+[[archetipi.capacita]]
+nome = "Major Hexes"
+
+[[archetipi.capacita]]
+nome = "Grand Hexes"
+
+[[archetipi]]
+nome = "Gravewalker"
+classe = "witch"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Spells"
+sostituisce = ["6th- animate dead", "12th- create undead", "14th- control undead", "16th- create greater undead"]
+
+[[archetipi.capacita]]
+nome = "Spell Poppet"
+sostituisce = ["familiar"]
+
+[[archetipi.capacita]]
+nome = "Deliver Touch Spells"
+livello = 3
+
+[[archetipi.capacita]]
+nome = "Aura of Desecration"
+livello = 3
+sostituisce = ["witch's 1st-level hex"]
+
+[[archetipi.capacita]]
+nome = "Bonethrall"
+livello = 4
+sostituisce = ["witch's hex gained at 4th level"]
+
+[[archetipi.capacita]]
+nome = "Possess Undead"
+livello = 8
+sostituisce = ["witch's hex gained at 8th level"]
+
+[[archetipi]]
+nome = "Hedge Witch"
+classe = "witch"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Patron"
+
+[[archetipi.capacita]]
+nome = "Spontaneous Healing"
+livello = 4
+sostituisce = ["witch's hex gained at 4th level"]
+
+[[archetipi.capacita]]
+nome = "Empathic Healing"
+livello = 8
+sostituisce = ["witch's hex gained at 8th level"]
+
+[[archetipi.capacita]]
+nome = "Grand Hexes"
+
+[[archetipi]]
+nome = "Sea Witch"
+classe = "witch"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Patron"
+
+[[archetipi.capacita]]
+nome = "Spells"
+sostituisce = ["4th- gust of wind", "6th- water breathing", "8th- control water", "10th- cloudkill", "12th- control wind", "14th- control weather", "16th- vortex", "18th- tsunami"]
+
+[[archetipi.capacita]]
+nome = "Know Direction"
+
+[[archetipi.capacita]]
+nome = "Sea Creature Empathy"
+sostituisce = ["witch's 1st-level hex"]
+
+[[archetipi.capacita]]
+nome = "Grand Hexes"
+
+[[archetipi]]
+nome = "Arcane Bomber"
+classe = "wizard"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Bomb"
+livello = 1
+sostituisce = ["arcane bond"]
+
+[[archetipi.capacita]]
+nome = "Spellblast Bombs"
+livello = 1
+sostituisce = ["cantrips", "but the arcana bomber gains the detect magic", "read magic cantrips", "places them in his spellbook"]
+
+[[archetipi.capacita]]
+nome = "School of the Bomb"
+livello = 1
+sostituisce = ["arcane school"]
+
+[[archetipi]]
+nome = "Exploiter Wizard"
+classe = "wizard"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Arcane Reservoir"
+livello = 1
+sostituisce = ["arcane bond"]
+
+[[archetipi.capacita]]
+nome = "Exploiter Exploit"
+livello = 1
+sostituisce = ["arcane school"]
+
+[[archetipi]]
+nome = "Scrollmaster"
+classe = "wizard"
+libro = "um"
+
+[[archetipi.capacita]]
+nome = "Scroll Blade"
+livello = 3
+sostituisce = ["wizard's arcane bond"]
+
+[[archetipi.capacita]]
+nome = "Scroll Shield"
+livello = 5
+
+[[archetipi.capacita]]
+nome = "Improved Scroll Casting"
+livello = 10
+sostituisce = ["10th-level wizard bonus feat"]
+
+[[archetipi]]
+nome = "Siege Mage"
+classe = "wizard"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Siege Engineer"
+livello = 1
+sostituisce = ["scribe scroll"]
+
+[[archetipi.capacita]]
+nome = "Siege Engine Bond"
+livello = 1
+sostituisce = ["arcane bond"]
+
+[[archetipi.capacita]]
+nome = "Empower Siege Engine"
+sostituisce = ["cantrips", "but the siege mage gains the detect magic", "read magic cantrips", "places them in his spellbook"]
+
+[[archetipi.capacita]]
+nome = "Siege School"
+livello = 1
+sostituisce = ["arcane school"]
+
+[[archetipi]]
+nome = "Spell Sage"
+classe = "wizard"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Focused Spells"
+livello = 1
+sostituisce = ["arcane bond"]
+
+[[archetipi.capacita]]
+nome = "Spell Study"
+livello = 2
+sostituisce = ["arcane school"]
+
+[[archetipi]]
+nome = "Spellslinger"
+classe = "wizard"
+libro = "uc"
+
+[[archetipi.capacita]]
+nome = "Arcane Gun"
+livello = 1
+sostituisce = ["arcane bond"]
+
+[[archetipi.capacita]]
+nome = "Gunsmith"
+sostituisce = ["scribe scroll"]
+
+[[archetipi.capacita]]
+nome = "Mage Bullets"
+sostituisce = ["cantrips", "but the spellslinger gains the detect magic", "read magic cantrips", "places them in his spellbook"]
+
+[[archetipi.capacita]]
+nome = "School of the Gun"
+livello = 1
+sostituisce = ["arcane school"]
+
+[[archetipi]]
+nome = "Spirit Whisperer"
+classe = "wizard"
+libro = "acg"
+
+[[archetipi.capacita]]
+nome = "Arcane Bond"
+sostituisce = ["spellbooks class feature"]
+modifica = ["arcane bond", "replaces the spellbooks class feature"]
+
+[[archetipi.capacita]]
+nome = "Spirit Link"
+livello = 1
+sostituisce = ["arcane school", "bonus feat gained at 20th level"]
+
+[[archetipi.capacita]]
+nome = "Spirit Hex"
+livello = 5
+sostituisce = ["bonus feat gained at that level"]
+modifica = ["bonus feats"]

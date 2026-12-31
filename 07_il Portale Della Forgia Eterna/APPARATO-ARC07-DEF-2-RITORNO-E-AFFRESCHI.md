@@ -19,10 +19,9 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | Scena | Prova | CD |
 |---|---|---:|
 | SCENA 2 | Osservare | 20 |
-| SCENA 2 | Dettagli nascosti (Osservare | 20 |
 | SCENA 2 | Thorik osserva 1 min, TS Volontà | 17 |
 | SCENA 2 | Sapienza Magica | 18 |
-| SCENA 2 | Scosso a Fauci 1d4 round (Volontà | 22 |
+| SCENA 2 | Volontà | 22 |
 | SCENA 3 | tutti e 3 TS Volontà | 18 |
 
 ## L'indice dei read-aloud, in ordine di gioco

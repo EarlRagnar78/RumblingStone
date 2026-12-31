@@ -4,6 +4,7 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -14,6 +15,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import instradamento_agenti as ia  # noqa: E402
+import scala_modelli as sm  # noqa: E402
 import vincolo_skill as vs  # noqa: E402
 
 AGENTI = {p.stem for p in (ia.ROOT / ".claude" / "agents").glob("*.md")}
@@ -312,9 +314,12 @@ class _BaseCancello(unittest.TestCase):
 
     def setUp(self) -> None:
         self.tmp = Path(tempfile.mkdtemp())
-        p = mock.patch.object(ia, "REGISTRO", self.tmp / "reg.jsonl")
-        p.start()
-        self.addCleanup(p.stop)
+        for p in (mock.patch.object(ia, "REGISTRO", self.tmp / "reg.jsonl"),
+                  # le tracce delle chiamate (R-381): mai quelle vere del container
+                  mock.patch.dict(os.environ, {"SCALA_MODELLI_REGISTRO": str(self.tmp / "scala.jsonl")}),
+                  mock.patch.object(sm, "REGISTRO_LOCALE", self.tmp / "scala-locale.jsonl")):
+            p.start()
+            self.addCleanup(p.stop)
 
     def tearDown(self) -> None:
         shutil.rmtree(self.tmp)
@@ -388,12 +393,11 @@ class TestCancello(_BaseCancello):
         self._istruzioni("aggiungi un sottocomando a dm.py")  # solo riconosciuto
         self.assertEqual(self._push([])[0], 0)
 
-    def test_la_deroga_scritta_fa_passare_e_resta_nel_registro(self) -> None:
+    def test_la_deroga_senza_legame_nella_trascrizione_non_vale(self) -> None:
         self._istruzioni()
         deroga = _bash('python3 scripts/instradamento_agenti.py --deroga '
                        '"solo una risposta, nessun file cambiato"')
-        self.assertEqual(self._push([deroga])[0], 0)
-        self.assertEqual(ia.riepilogo(ia.REGISTRO)["push in deroga"], 1)
+        self.assertEqual(self._push([deroga])[0], 2)
 
     def test_senza_la_riga_nodo_il_push_si_blocca_col_rientro(self) -> None:
         # R-100: il thread ha la catena ma nessuno ha scritto «Nodo:».
@@ -403,7 +407,10 @@ class TestCancello(_BaseCancello):
         self.assertEqual(codice, 2)
         self.assertIn("Nodo: R-nnn", err)
         self.assertIn("piano_ripresa.py --rientro", err)
-        self.assertIn("--deroga", err)
+        self.assertIn("Nodo: nessuno", err)
+        for pezzo in ("«Nodo: R-nnn» su una riga da sola, senza testo dopo",
+                      "al coordinatore, che la rimanda in un messaggio nuovo"):
+            self.assertIn(pezzo, err)
 
     def test_con_la_riga_nodo_il_push_passa(self) -> None:
         self._istruzioni()
@@ -424,11 +431,13 @@ class TestCancello(_BaseCancello):
             with self.subTest(riga=riga):
                 self.assertEqual(self._push([_avvio(riga + "\n")], nodo=False)[0], 2)
 
-    def test_la_deroga_vale_anche_senza_nodo(self) -> None:
+    def test_la_deroga_non_salta_il_nodo(self) -> None:
         self._istruzioni()
         deroga = _bash('python3 scripts/instradamento_agenti.py --deroga '
                        '"solo una risposta, nessun file cambiato"')
-        self.assertEqual(self._push([deroga], nodo=False)[0], 0)
+        codice, err = self._push([deroga], nodo=False)
+        self.assertEqual(codice, 2)
+        self.assertIn("Nodo: R-nnn", err)
 
     def test_senza_catena_scritta_anche_il_nodo_non_blocca(self) -> None:
         self._istruzioni("aggiungi un sottocomando a dm.py")
@@ -590,6 +599,436 @@ class TestCatenaDallaTrascrizione(_BaseCancello):
         righe = [_avvio("Catena: sviluppatore\n"), _uso_agente("cartografo"),
                  _uso_agente("autore-documenti")]
         self.assertEqual(self._push(righe)[0], 0)
+
+
+class TestTrascrizioneAssente(_BaseCancello):
+    """R-187: dopo un riavvio la trascrizione non c'è; la storia si ritrova nel registro."""
+
+    def _push_senza_trascrizione(self, sessione: str = "s1") -> "tuple[int, str]":
+        ev = {"tool_name": "Bash", "tool_input": {"command": "git push -u origin ramo"},
+              "session_id": sessione, "transcript_path": str(self.tmp / "non-c-e.jsonl")}
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            codice = ia.hook_cancello(json.dumps(ev))
+        return codice, err.getvalue()
+
+    def test_la_storia_letta_entra_nel_registro(self) -> None:
+        self._istruzioni()
+        righe = [_uso_agente(a) for a in ("integratore-dm", "regolista", "autore-documenti")]
+        self.assertEqual(self._push(righe)[0], 0)
+        self.assertEqual(ia._storia_dal_registro("s1"),
+                         {"integratore-dm", "regolista", "autore-documenti"})
+
+    def test_catena_rifatta_e_trascrizione_persa_il_push_passa(self) -> None:
+        self._istruzioni()
+        righe = [_uso_agente(a) for a in ("integratore-dm", "regolista", "autore-documenti")]
+        self.assertEqual(self._push(righe)[0], 0)
+        (self.tmp / "t.jsonl").unlink()
+        self.assertEqual(self._push_senza_trascrizione()[0], 0)
+
+    def test_la_deroga_vecchia_senza_legame_non_vale(self) -> None:
+        self._istruzioni("Nodo: R-384\n" + ISTRUZIONI)
+        ia._registra({"evento": "deroga", "sessione": "s1",
+                      "motivo": "trascrizione persa dopo un riavvio"})
+        self.assertEqual(self._push_senza_trascrizione()[0], 2)
+
+    def test_la_deroga_di_un_evento_storia_non_vale(self) -> None:
+        self._istruzioni("Nodo: R-384\n" + ISTRUZIONI)
+        ia._registra({"evento": "storia", "sessione": "s1", "nodo": True, "agenti": [],
+                      "deroghe": ["trascrizione persa dopo un riavvio"]})
+        self.assertEqual(self._push_senza_trascrizione()[0], 2)
+
+    def test_trascrizione_persa_un_blocco_non_apre_il_secondo_tentativo(self) -> None:
+        for _ in range(2):
+            self.assertEqual(self._push_senza_trascrizione("mai-vista")[0], 2)
+
+    def test_senza_trascrizione_ne_registro_il_cancello_blocca(self) -> None:
+        self._istruzioni()
+        codice, err = self._push_senza_trascrizione()
+        self.assertEqual(codice, 2)  # nel registro non c'è né la storia né il «Nodo:»
+        self.assertIn("Nodo", err)
+
+    def test_trascrizione_persa_e_registro_vuoto_blocca_anche_senza_catena(self) -> None:
+        # il primo messaggio del thread non passa dall'hook del prompt: nessuna catena nel registro
+        ia._registra({"evento": "nodo", "sessione": "mai-vista", "nodo": "R-187"})
+        codice, err = self._push_senza_trascrizione("mai-vista")
+        self.assertEqual(codice, 2)
+        self.assertIn("--deroga", err)
+
+    def test_il_nodo_si_ritrova_dal_registro(self) -> None:
+        self._istruzioni()
+        righe = [_uso_agente(a) for a in ("integratore-dm", "regolista", "autore-documenti")]
+        self.assertEqual(self._push(righe)[0], 0)
+        self.assertTrue(ia._nodo_dal_registro("s1"))
+        (self.tmp / "t.jsonl").unlink()
+        self.assertEqual(self._push_senza_trascrizione()[0], 0)
+
+    def test_senza_nodo_nel_registro_il_cancello_chiede_il_nodo(self) -> None:
+        self._istruzioni()
+        righe = [_uso_agente(a) for a in ("integratore-dm", "regolista", "autore-documenti")]
+        self.assertEqual(self._push(righe, nodo=False)[0], 2)
+        (self.tmp / "t.jsonl").unlink()
+        self.assertEqual(self._push_senza_trascrizione()[0], 2)
+
+    def test_la_storia_non_si_riscrive_a_ogni_push(self) -> None:
+        self._istruzioni()
+        righe = [_uso_agente(a) for a in ("integratore-dm", "regolista", "autore-documenti")]
+        for _ in range(3):
+            self._push(righe)
+        eventi = [json.loads(x)["evento"] for x in ia.REGISTRO.read_text().splitlines()]
+        self.assertEqual(eventi.count("storia"), 1)
+
+    def test_trascrizione_parziale_si_unisce_al_registro(self) -> None:
+        self._istruzioni()
+        ia._registra({"evento": "storia", "sessione": "s1", "nodo": True,
+                      "agenti": ["integratore-dm", "regolista"], "deroghe": []})
+        self.assertEqual(self._push([_uso_agente("autore-documenti")])[0], 0)
+
+    def test_la_storia_di_un_altra_sessione_non_vale(self) -> None:
+        self._istruzioni()
+        ia._registra({"evento": "storia", "sessione": "altra",
+                      "agenti": ["integratore-dm", "regolista", "autore-documenti"],
+                      "deroghe": []})
+        self.assertEqual(self._push_senza_trascrizione()[0], 2)
+
+    def test_la_riga_deroga_porta_la_sessione(self) -> None:
+        with mock.patch.dict(os.environ, {"CLAUDE_CODE_SESSION_ID": "s9"}):
+            self.assertEqual(ia.main(["--deroga", "motivo lungo abbastanza"]), 1)
+        self.assertFalse(ia.REGISTRO.exists())  # senza --nodo non si registra niente
+
+
+class TestTrascrizioneSenzaChiamate(_BaseCancello):
+    """R-381: il cancello non riceve una trascrizione (sessione servita da `claude mcp
+    serve`): resta la traccia che l'hook di `scala_modelli.py` scrive al momento della
+    chiamata. Con una trascrizione leggibile le tracce non valgono."""
+
+    CATENA = ("integratore-dm", "regolista", "autore-documenti")
+
+    def _istruzioni(self, testo: str = "Nodo: R-381\n" + ISTRUZIONI) -> str:
+        return super()._istruzioni(testo)
+
+    def _chiama(self, *agenti: str, sessione: str = "s1") -> None:
+        for nome in agenti:  # l'hook vero, come lo lancia Claude Code prima di Agent
+            ev = json.dumps({"tool_name": "Agent", "session_id": sessione,
+                             "tool_input": {"subagent_type": nome, "prompt": "x"}})
+            with mock.patch.object(sys, "stdin", io.StringIO(ev)):
+                self.assertEqual(sm.main(["--hook"]), 0)
+
+    def _spingi(self, trascrizione: str = "") -> "tuple[int, str]":
+        """Un push senza trascrizione leggibile: percorso vuoto, o inesistente."""
+        ev = {"tool_name": "Bash", "tool_input": {"command": "git push -u origin ramo"},
+              "session_id": "s1", "transcript_path": trascrizione}
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            codice = ia.hook_cancello(json.dumps(ev))
+        return codice, err.getvalue()
+
+    def _blocco_di(self, err: str) -> str:
+        return err.split("manca la chiamata Agent di")[1].split(". Chiamali")[0]
+
+    def test_senza_percorso_di_trascrizione_la_catena_chiamata_passa(self) -> None:
+        self._istruzioni()
+        self._chiama(*self.CATENA)
+        self.assertEqual(self._spingi()[0], 0)
+
+    def test_trascrizione_leggibile_senza_agent_le_tracce_non_valgono(self) -> None:
+        self._istruzioni()
+        self._chiama(*self.CATENA)
+        codice, err = self._push([])  # leggibile, con «Nodo:», nessuna chiamata Agent
+        self.assertEqual(codice, 2)
+        for nome in self.CATENA:
+            self.assertIn(nome, self._blocco_di(err))
+
+    def test_trascrizione_leggibile_di_sola_pr_link_le_tracce_non_valgono(self) -> None:
+        self._istruzioni()
+        self._chiama(*self.CATENA)
+        t = self.tmp / "stub.jsonl"
+        t.write_text(json.dumps({"type": "pr-link", "sessionId": "s1", "prNumber": 1}) + "\n",
+                     encoding="utf-8")
+        self.assertEqual(self._spingi(str(t))[0], 2)
+
+    def test_trascrizione_leggibile_parziale_non_si_completa_con_le_tracce(self) -> None:
+        self._istruzioni()
+        self._chiama(*self.CATENA)
+        codice, err = self._push([_uso_agente("integratore-dm"), _uso_agente("autore-documenti")])
+        self.assertEqual(codice, 2)
+        self.assertEqual(self._blocco_di(err).strip(), "regolista")
+
+    def test_trascrizione_senza_chiamate_e_nessuna_traccia_blocca(self) -> None:
+        self._istruzioni()
+        codice, err = self._spingi()
+        self.assertEqual(codice, 2)
+        for nome in self.CATENA:
+            self.assertIn(nome, self._blocco_di(err))
+
+    def test_trascrizione_senza_chiamate_e_catena_incompleta_blocca(self) -> None:
+        self._istruzioni()
+        self._chiama("integratore-dm", "autore-documenti")
+        codice, err = self._spingi()
+        self.assertEqual(codice, 2)
+        self.assertEqual(self._blocco_di(err).strip(), "regolista")
+
+    def test_trascrizione_senza_chiamate_e_tracce_di_un_altra_sessione_blocca(self) -> None:
+        self._istruzioni()
+        self._chiama(*self.CATENA, sessione="altra")
+        self.assertEqual(self._spingi()[0], 2)
+
+    def test_trascrizione_senza_chiamate_e_tracce_senza_sessione_blocca(self) -> None:
+        self._istruzioni()
+        self._chiama(*self.CATENA, sessione=None)
+        self.assertEqual(self._spingi()[0], 2)
+
+    def test_trascrizione_senza_chiamate_e_registro_delle_tracce_rotto_blocca(self) -> None:
+        self._istruzioni()
+        (self.tmp / "scala.jsonl").write_text('{"sessione": "s1", "agente"\nnon json\n[1]\n'
+                                             '{"sessione": "s1", "agente": null}\n',
+                                             encoding="utf-8")
+        self.assertEqual(self._spingi()[0], 2)
+
+    def test_trascrizione_senza_chiamate_un_registro_che_l_hook_non_scrive_non_vale(self) -> None:
+        self._istruzioni()
+        (self.tmp / "scala-locale.jsonl").write_text("".join(
+            json.dumps({"ora": "2999-01-01T00:00:00+00:00", "sessione": "s1", "agente": a}) + "\n"
+            for a in self.CATENA), encoding="utf-8")
+        self.assertEqual(self._spingi()[0], 2)
+
+    def test_trascrizione_senza_chiamate_le_tracce_prima_della_catena_non_valgono(self) -> None:
+        # in una sessione lunga le chiamate di un lavoro finito non coprono la catena nuova
+        (self.tmp / "scala.jsonl").write_text("".join(
+            json.dumps({"ora": "2020-01-01T00:00:00+00:00", "sessione": "s1", "agente": a}) + "\n"
+            for a in self.CATENA), encoding="utf-8")
+        self._istruzioni()
+        self.assertEqual(self._spingi()[0], 2)
+        self._chiama(*self.CATENA)
+        self.assertEqual(self._spingi()[0], 0)
+
+    def test_percorso_vuoto_senza_nodo_nel_registro_blocca(self) -> None:
+        self._istruzioni(ISTRUZIONI)
+        self._chiama(*self.CATENA)
+        codice, err = self._spingi()
+        self.assertEqual(codice, 2)
+        self.assertIn("Nodo: R-nnn", err)
+
+    def test_trascrizione_persa_le_tracce_non_valgono_da_nodo(self) -> None:
+        self._istruzioni(ISTRUZIONI)
+        self._chiama(*self.CATENA)
+        ev = {"tool_name": "Bash", "tool_input": {"command": "git push"}, "session_id": "s1",
+              "transcript_path": str(self.tmp / "non-c-e.jsonl")}
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            self.assertEqual(ia.hook_cancello(json.dumps(ev)), 2)
+        self.assertIn("Nodo", err.getvalue())
+
+
+_PR_GIA_CHIUSA = getattr(ia, "_pr_gia_chiusa", None)
+
+
+class TestDerogaLegata(_BaseCancello):
+    """R-384: la deroga vale per un nodo, un ramo e una PR, poi scade."""
+
+    ISTR = "Nodo: R-384\nCatena: piattaforma, sviluppatore\n"
+    MOTIVO = "la catena non serve: solo una riga di testo"
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.repo = self.tmp / "lavoro"
+        self._git("init", "-q", "--bare", "-b", "main", str(self.tmp / "origin.git"), cwd=self.tmp)
+        self._git("clone", "-q", str(self.tmp / "origin.git"), str(self.repo), cwd=self.tmp)
+        self._git("config", "user.email", "t@t")
+        self._git("config", "user.name", "t")
+        self._git("config", "commit.gpgsign", "false")
+        self._git("checkout", "-q", "-b", "main")
+        self._commit("base")
+        self._git("push", "-q", "origin", "main")
+        self._git("checkout", "-q", "-b", "r384")
+        self._commit("lavoro")
+        self.chiusa = mock.Mock(return_value=False)  # nessuna PR del ramo unita o chiusa
+        for p in (mock.patch.object(ia, "_pr_gia_chiusa", self.chiusa, create=True),
+                  mock.patch.dict(os.environ, {"CLAUDE_CODE_SESSION_ID": "s1"})):
+            p.start()
+            self.addCleanup(p.stop)
+        self._istruzioni(self.ISTR)
+
+    def _git(self, *a: str, cwd: "Path | None" = None) -> str:
+        return subprocess.run(["git", *a], cwd=cwd or self.repo, check=True,
+                              capture_output=True, text=True).stdout.strip()
+
+    def _commit(self, nome: str) -> None:
+        (self.repo / nome).write_text(nome)
+        self._git("add", "-A")
+        self._git("commit", "-q", "-m", nome)
+
+    def _deroga(self, *extra: str, nodo: "str | None" = "R-384") -> int:
+        qui = os.getcwd()
+        os.chdir(self.repo)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                return ia.main(["--deroga", self.MOTIVO,
+                                *(["--nodo", nodo] if nodo else []), *extra])
+        except SystemExit as e:
+            return int(e.code or 0)
+        finally:
+            os.chdir(qui)
+
+    def _fai(self, comando: str = "git push -u origin r384", strumento: str = "Bash",
+             inp: "dict | None" = None, trascrizione: str = "") -> int:
+        ev = {"tool_name": strumento, "tool_input": inp or {"command": comando},
+              "session_id": "s1", "cwd": str(self.repo), "transcript_path": trascrizione}
+        with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
+            return ia.hook_cancello(json.dumps(ev))
+
+    API = ("gh api -X POST repos/{owner}/{repo}/pulls -f title=x -f head=r384 -f base=main "
+           "-f body='Cosa fa\n\nNodo: R-384'")
+    GH = "gh pr create --title x --body 'Cosa fa\n\nNodo: R-384'"
+
+    def _mcp(self, **extra) -> int:
+        inp = {"head": "r384", "base": "main", "title": "x", "body": "Nodo: R-384", **extra}
+        return self._fai(strumento="mcp__github__create_pull_request", inp=inp)
+
+    def test_prima_pr_passa_seconda_bloccata(self) -> None:
+        for prima in (self.API, self.GH, None):
+            with self.subTest(prima=prima):
+                ia.REGISTRO.unlink()
+                self._istruzioni(self.ISTR)
+                self.assertEqual(self._fai(), 2)  # senza deroga
+                self.assertEqual(self._deroga(), 0)
+                self.assertEqual(self._fai(), 0)  # il push prima della PR
+                self.assertEqual(self._mcp() if prima is None else self._fai(prima), 0)
+                for seconda in (self.API, self.GH):
+                    self.assertEqual(self._fai(seconda), 2)
+                self.assertEqual(self._mcp(), 2)
+                self._commit(f"correzione{len(list(self.repo.iterdir()))}")
+                self.assertEqual(self._fai(), 0)  # correzione sulla stessa PR
+                self.assertEqual(self._fai("git push"), 0)
+
+    def test_pr_chiusa_letta_da_github(self) -> None:
+        self.chiusa_vera = _PR_GIA_CHIUSA
+        lista = [{"closed_at": "2026-01-02T00:00:00Z"}]
+        for risposta, dal, atteso in ((lista, "2026-01-01T00:00:00Z", True),
+                                      (lista, "2026-01-03T00:00:00Z", False),
+                                      (ia.gh.GhError("giù"), "2026-01-01T00:00:00Z", None)):
+            with mock.patch.object(ia.gh, "api", side_effect=[risposta]):
+                self.assertIs(self.chiusa_vera(str(self.repo), "r384", dal), atteso)
+
+    def test_due_pr_in_un_comando_bloccate(self) -> None:
+        self._deroga()
+        self.assertEqual(self._fai(f"{self.API} && {self.API}"), 2)
+
+    def test_la_pr_con_catena_completa_consuma_la_deroga(self) -> None:
+        self._deroga()
+        for nome in ("piattaforma", "sviluppatore", "autore-documenti"):
+            ia._registra({"evento": "storia", "sessione": "s1", "agenti": [nome]})
+        self.assertEqual(self._fai(self.API), 0)
+        self._istruzioni("Nodo: R-384\nCatena: cartografo\n")
+        self.assertEqual(self._fai(self.API), 2)
+
+    def test_dopo_la_pr_unita_i_push_si_fermano(self) -> None:
+        self._deroga()
+        self.assertEqual(self._fai(self.API), 0)
+        for esito in (True, None):  # chiusa, oppure GitHub non risponde
+            self.chiusa.return_value = esito
+            self.assertEqual(self._fai(), 2)
+
+    def test_altro_ramo(self) -> None:
+        self._deroga()
+        self._git("branch", "altro")
+        for comando in ("git push origin altro", "git push origin r384:altro",
+                        "git checkout altro && git push", "git push --all",
+                        "git push origin r384 altro", self.API.replace("head=r384", "head=altro")):
+            with self.subTest(comando=comando):
+                self.assertEqual(self._fai(comando), 2)
+        self._git("checkout", "-q", "altro")
+        self.assertEqual(self._fai("git push -u origin altro"), 2)
+
+    def test_ramo_riusato_dopo_merge(self) -> None:
+        self._deroga()
+        self._git("push", "-q", "origin", "r384:main")  # unito in main
+        self._git("fetch", "-q", "origin")
+        self._commit("nuovo")
+        self.assertEqual(self._fai(), 2)
+        self.assertEqual(self._fai(self.API), 2)
+
+    def test_ramo_riportato_su_main_dopo_squash(self) -> None:
+        self._deroga()
+        self._git("reset", "-q", "--hard", "origin/main")
+        self._commit("nuovo")
+        self.assertEqual(self._fai(), 2)
+
+    def test_altro_nodo(self) -> None:
+        self._deroga()
+        self.assertEqual(self._fai(self.API.replace("R-384", "R-999")), 2)
+        self.assertEqual(self._mcp(body="senza riga del nodo"), 2)
+        self._istruzioni("Nodo: R-999\nCatena: piattaforma, sviluppatore\n")
+        self.assertEqual(self._fai(), 2)
+
+    def test_amend(self) -> None:
+        self._deroga()
+        self.assertEqual(self._fai("git commit --amend --no-edit && git push"), 2)
+        self._git("commit", "-q", "--amend", "-m", "riscritto")
+        self.assertEqual(self._fai(), 2)
+
+    def test_scade_dopo_24_ore(self) -> None:
+        self._deroga()
+        righe = [json.loads(x) for x in ia.REGISTRO.read_text().splitlines()]
+        for r in righe:
+            if r["evento"] == "deroga":
+                r["ts"] = "2020-01-01T00:00:00Z"
+        ia.REGISTRO.write_text("".join(json.dumps(r) + "\n" for r in righe))
+        self.assertEqual(self._fai(), 2)
+
+    def test_vale_solo_l_ultima(self) -> None:
+        self._deroga()
+        self._git("checkout", "-q", "-b", "altro")
+        self._deroga()
+        self._git("checkout", "-q", "r384")
+        self.assertEqual(self._fai(), 2)
+
+    def test_senza_nodo_o_sessione_non_registra(self) -> None:
+        for nodo in (None, "nuovo", "R-x"):
+            self.assertNotEqual(self._deroga(nodo=nodo), 0)
+        with mock.patch.dict(os.environ, {"CLAUDE_CODE_SESSION_ID": ""}):
+            self.assertNotEqual(self._deroga(), 0)
+        self.assertNotIn('"deroga"', ia.REGISTRO.read_text())
+
+    def test_senza_origin_main_non_vale(self) -> None:
+        self._deroga()
+        self._git("update-ref", "-d", "refs/remotes/origin/main")
+        self.assertEqual(self._fai(), 2)
+        self.assertNotEqual(self._deroga(), 0)
+
+    def test_il_canone_resta_bloccato(self) -> None:
+        self._deroga()
+        self.assertEqual(self._fai("git push -f origin campaign-group-rumblingstone"), 2)
+
+    def test_il_nodo_resta_da_controllare(self) -> None:
+        ia.REGISTRO.unlink()
+        self._istruzioni("Catena: piattaforma\n")
+        self._deroga()
+        self.assertEqual(self._fai(), 2)
+
+    def test_trascrizione_leggibile_la_deroga_deve_comparire(self) -> None:
+        self._deroga()
+        comando = (f'python3 "$CLAUDE_PROJECT_DIR/scripts/instradamento_agenti.py" --deroga '
+                   f'"{self.MOTIVO}" --nodo R-384')
+        nodo = {"type": "user", "message": {"role": "user", "content": "Nodo: R-384\n"}}
+        t = self.tmp / "t.jsonl"
+        for righe, atteso in (([nodo], 2), ([nodo, {**_bash(comando), "isSidechain": True}], 2),
+                              ([nodo, _bash(comando.replace("R-384", "R-1"))], 2),
+                              ([nodo, _bash(comando)], 0)):
+            t.write_text("".join(json.dumps(r) + "\n" for r in righe))
+            self.assertEqual(self._fai(trascrizione=str(t)), atteso, righe)
+
+    def test_gh_api_che_crea_una_pr_si_controlla(self) -> None:
+        for comando in (self.API, "gh api repos/o/r/pulls -f head=r384",
+                        "gh api --method=POST /repos/o/r/pulls --input x.json",
+                        "cd . && GH_TOKEN=x gh pr create --fill",
+                        "gh api -XPOST \\\n repos/o/r/pulls -f head=r384"):
+            with self.subTest(comando=comando):
+                self.assertEqual(self._fai(comando), 2)
+        for comando in ("gh api repos/o/r/pulls", "gh api repos/o/r/pulls/3/comments -f body=x",
+                        "gh api -X GET repos/o/r/pulls -f state=open"):
+            with self.subTest(comando=comando):
+                self.assertEqual(self._fai(comando), 0)
 
 
 class TestCancelloCanone(unittest.TestCase):
@@ -835,14 +1274,14 @@ class TestValutazione(unittest.TestCase):
         self.assertNotIn("tetto a mano", "\n".join(msg))
 
     def test_oro_del_repo_numeri_di_oggi(self) -> None:
-        # etichette confermate dal DM il 2026-11-27 e il 2026-12-05 (W49: prima 17, 4, 4 e 58/315, poi 21 e 329/1950)
+        # etichette confermate dal DM il 2026-11-27, il 2026-12-05 e il 2026-12-14 (W49: prima 17, 4, 4 e 58/315, poi 21 e 329/1950; W51: 22, 4, 4 e 358/2145 poi 28, 5, 5 e 1205/8568; W50 e caso 1 della W51 il 2026-12-20: 33, 7, 7 e 1363/8619)
         v = ia.valuta(ia.ORO, campioni=0)
         t = v["test"]
-        self.assertEqual((t["n"], t["giusti"], t["giusti_indulgenti"]), (22, 4, 4))
-        self.assertEqual(t["macro_f1"], {"frazione": "358/2145", "valore": 0.1669})
-        self.assertEqual(t["baseline"]["giusti"], 3)
-        # nel dev piattaforma e sviluppatore pareggiano 3 a 3: vince la prima di np.unique
-        self.assertEqual(v["baseline"]["classe"], "piattaforma")
+        self.assertEqual((t["n"], t["giusti"], t["giusti_indulgenti"]), (33, 7, 7))
+        self.assertEqual(t["macro_f1"], {"frazione": "1363/8619", "valore": 0.1581})
+        self.assertEqual(t["baseline"]["giusti"], 11)
+        # dopo la W50 il dev ha più casi di sviluppatore che di piattaforma: la classe maggioritaria non è più un pareggio
+        self.assertEqual(v["baseline"]["classe"], "sviluppatore")
         self.assertNotIn("macro_f1_bootstrap95", t)
 
     def test_il_json_non_porta_il_bootstrap(self) -> None:
@@ -895,5 +1334,20 @@ print("MODULI", sorted(m for m in ("sklearn", "scipy", "numpy") if m in sys.modu
         self.assertEqual(riga, ["MODULI []"], r.stdout + r.stderr)
 
 
+class TestDalDiff(unittest.TestCase):
+    """D4 (ADR-0175): il diff chiede agenti che la sessione non ha chiamato; è un avviso."""
+
+    def test_agenti_mancanti_dal_diff(self) -> None:
+        with mock.patch.object(ia, "percorsi_del_diff", return_value=["Bestiario/villain/x.md"]):
+            mancano = ia.dal_diff(None, ["regolista"])
+        self.assertNotIn("regolista", mancano)
+        self.assertIn("autore-documenti", mancano)
+
+    def test_diff_vuoto_non_chiede_nulla(self) -> None:
+        with mock.patch.object(ia, "percorsi_del_diff", return_value=[]):
+            self.assertEqual(ia.dal_diff(None, []), [])
+
+
 if __name__ == "__main__":
     unittest.main()
+

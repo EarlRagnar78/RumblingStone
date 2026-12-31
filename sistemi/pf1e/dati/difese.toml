@@ -1,0 +1,64 @@
+# sistemi/pf1e/dati/difese.toml — resistenza agli incantesimi, riduzione del danno e immunità PF1e (R-231)
+#
+# GENERATO da plans/esperimenti/regole-pf1e-aonprd-2026-12-09/estrai_difese_pf1e.py
+# dal PRD PF1e (PSRD-Data@76ea4784, OGL; stesso testo di aonprd.com). Non si corregge a mano.
+# Stessa forma di sistemi/dnd35/dati/difese.toml. La resistenza di razza e le immunità del tipo dei
+# mostri non entrano: il PRD le dà una per una nelle schede, non come regola di razza.
+# Delle immunità dei tipi entrano solo quelle che una parola della scheda esprime: restano fuori l'immunità
+# a ciò che chiede un tiro salvezza sulla Tempra (costrutti, non morti), ai danni alle caratteristiche fisiche
+# e a fatica ed esaurimento (non morti), a sguardi e illusioni (melme). «Sonno» del drago è «magic sleep
+# effects» nel PRD.
+
+[difese.ri.razze]
+# PRD, Advanced Race Guide, «<Razza> Racial Traits», «Spell Resistance»: N + livelli di classe
+"drow" = 6
+"svirfneblin" = 11
+
+[difese.ri.nomi]
+# come una scheda chiama la razza (espressioni regolari; non vengono dal PRD)
+"drow" = ["drow"]
+"svirfneblin" = ["svirfneblin", "gnom[oi] delle profondità", "deep gnomes?"]
+
+[difese.ri.classi]
+# monaco, «Diamond Soul»: livello di monaco + `piu`, dal livello `dal`
+monk = { dal = 13, piu = 10 }
+
+[difese.rd.classi]
+# barbaro, «Damage Reduction»: N/— per livello (dal 1° al 20°)
+barbarian = { per_livello = [0, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5] }
+
+[difese.immunita]
+# i tipi «mindless» che perdono l'immunità all'influenza mentale se hanno Intelligenza: nel PRD melme e
+# parassiti («Mindless:»), non i costrutti (immunità senza condizione, book-b1.db «Construct» Traits)
+senza_mente = ["ooze", "vermin"]
+
+[difese.immunita.tipi]
+# PRD, Bestiary, «Traits» dei tipi: le righe «Immunity to …»
+"construct" = ["influenza mentale", "veleno", "sonno", "paralisi", "stordimento", "malattia", "effetti di morte", "necromanzia", "sanguinamento"]
+"dragon" = ["sonno", "paralisi"]
+"ooze" = ["influenza mentale", "veleno", "sonno", "paralisi", "stordimento", "metamorfosi"]
+"plant" = ["influenza mentale", "veleno", "sonno", "paralisi", "stordimento", "metamorfosi"]
+"undead" = ["influenza mentale", "veleno", "sonno", "paralisi", "stordimento", "malattia", "effetti di morte", "sanguinamento"]
+"vermin" = ["influenza mentale"]
+
+[difese.immunita.nomi]
+# come una scheda chiama il tipo in italiano, per la formula «tratti dei …» (non viene dal PRD)
+"construct" = "costrutt[oi]"
+"dragon" = "dragh?[oi]"
+"ooze" = "melm[ae]"
+"plant" = "vegetal[ei]"
+"undead" = "non[ -]mort[oi]"
+"vermin" = "parassit[ai]"
+
+[difese.immunita.parole]
+# come una scheda scrive ogni immunità (espressioni regolari; non vengono dal PRD)
+"effetti di morte" = 'morte|death'
+"influenza mentale" = 'mental|mind-affecting|\bmente\b'
+"malattia" = 'malatti|disease'
+"metamorfosi" = 'metamorf|polimorf|polymorph'
+"necromanzia" = 'necromanzi|necromanc'
+"paralisi" = 'paralisi|paraly'
+"sanguinamento" = 'sanguin|bleed'
+"sonno" = 'sonno|sleep'
+"stordimento" = 'stordi|stun'
+"veleno" = 'velen|poison'

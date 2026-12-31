@@ -2,9 +2,11 @@
 
 **Faction**: cerchio-druid | **Role**: caster-divine-boss | **Environment**: forest,mountain | **CR**: 17
 
+> [INFERRED — Di che razza è l'arci-druido?; base: la fonte non la scrive, «umano» nel `tipo:` è un segnaposto che non cambia il grado di sfida (nessuna eccezione di razza)]
+
 ```statblocco
 gs: 17
-tipo: Medium humanoid, Druido 17, 17d8+34
+tipo: Medium humanoid (human), Druido 17
 taglia: Media
 spazio: 1,5 m
 portata: 1,5 m
@@ -45,7 +47,7 @@ Medium humanoid, **Druido 17**. La razza la scheda non la dice.
 - *Durante il combattimento*: resta nel cerchio. Usa i round fuori dal rituale solo per tre cose, come dice il modulo: *controllare i venti* contro le ondate di volanti, l'acqua e il vento sui fuochi di drago, *muro di spine* o *muro di pietra* sulla strada dell'Orda. Contro un nemico già nel cerchio un *evoca alleato naturale* rapido gli mette davanti una bestia; contro un volante, *muro di vento*. Non prende mai forma selvatica durante il rituale: le servono le mani e la voce.
 - *Morale*: sotto 40 pf esce dal cerchio, prende forma d'elementale dell'aria e si mette in salvo fuori portata; torna se il Circolo resta sotto i sei membri. Davanti all'Avatar non arretra finché il rituale ha bisogno di lei.
 
-**Statistiche** For 10, Des 12, Cos 14, Int 12, Sag 24, Car 16 · BAB +12; Lotta +12 · **Talenti** Incantesimi Naturali, Incantare in Combattimento, Forma Selvatica Extra `[Private source — Complete Divine]`, Incantesimi Estesi, Incantesimo Rapido, Abilità Focalizzata (Concentrazione) — sei, la scheda non li elencava · **Abilità** Concentrazione +25, Conoscenze (natura) +23, Sopravvivenza +27, Guarire +27 · **Linguaggi** Comune, Druidico, Silvano · **Equipaggiamento** periapto della saggezza +4, armatura di pelle +3, anello di protezione +2 (tengono la Sag «22+» e la CA del modulo)
+**Statistiche** For 10, Des 12, Cos 14, Int 12, Sag 24, Car 16 · BAB +12; Lotta +12 · **Talenti** Incantesimi Naturali, Incantare in Combattimento, Forma Selvatica Extra `[Private source — Complete Divine]`, Incantesimi Estesi, Incantesimo Rapido, Abilità Focalizzata (Concentrazione) — sei, la scheda non li elencava · **Abilità** Concentrazione +25, Conoscenze (natura) +23, Sopravvivenza +27, Guarire +27 · **Linguaggi** Comune, Druidico, Silvano · **Equipaggiamento** periapto della saggezza +4, armatura di pelle +3, anello di protezione +2 (tengono la Sag «22+» e la CA del modulo), stivali della falcata e del balzo (5.500 mo: tengono 9 m sotto l'armatura di pelle, media)
 
 **Capacità speciali**
 - **Forma selvatica**: 7 volte al giorno, animali da Minuscolo a Enorme e piante; elementale 2 volte al giorno, da Piccolo a Grande. Forma Selvatica Extra `[Private source — Complete Divine, p. 81]` dà due usi in più e un uso da elementale in più: 5 + 2 e 1 + 1 (verificato su dnd.arkalseif.info il 2026-11-19).
@@ -69,3 +71,5 @@ Boost log: adozione della versione d'arco (Druido 17) con conti rifatti — GS 1
 > era: Druido 14, pf 77 (14d8), CA 19 (+1 Des, +8 armatura), TS Temp +10, Rifl +5, Vol +13, For 8 Des 13 Cos 12 Int 14 Sag 18 Car 10, bastone ferrato +9 (1d6-1), slot 6/5/5/4/4/3/3/2, CD massima 21 (la sintesi diceva 22), «elementale Enorme 2/giorno», da blocco generato (ADR-0034).
 > era: nel modulo d'arco CA 22 («armatura naturale +1, corteccia, pelle di pietra»), Temp +11, Vol +15, «Sag 22+».
 > <!-- /storico -->
+
+Boost log: build legale al numero della scheda (R-218, lotto F): la velocità 9 m con l'armatura di pelle (media, 30 → 20 piedi) non torna senza oggetti; gli stivali della falcata e del balzo (SRD, +10 piedi alla velocità base, 40 → 30 con l'armatura) la rendono legale, a 5.500 mo, senza toccare CA, GS né altri numeri.

@@ -109,6 +109,9 @@ già di migliori, e sanno di bocca vera.
 > «a ferro e fuoco» · «né carne né pesce» · «chi va piano va sano»
 > ⚠️ Vietati quelli moderni o urbani: rompono l'ambientazione.
 
+**Niente modi di dire inventati**: esistono in italiano, o si capiscono al
+primo ascolto. ❌ «posate i piedi e non il carico»
+
 ---
 
 ## 3. I tempi verbali: la scelta che fa il tono
@@ -231,11 +234,13 @@ ricorda (P1, D14). Il trattino lungo dopo «lui» è caduto con loro.
 - [ ] C'è **un periodo lungo** seguito da **una frase corta** che chiude?
 - [ ] Ho tolto le parole goffe **senza togliere la chiusa** enfatica?
       (`read-aloud-adulti.md` §2-ter, regola 3: il taglio ha perso 4 volte su 4)
+- [ ] I modi di dire **esistono**, o si capiscono al primo ascolto (§2)?
 - [ ] I titoli sono in **minuscolo italiano**, non in Title Case?
 - [ ] Se ritraduco in inglese parola per parola, **perdo qualcosa**? (se no,
       riscrivi)
 - [ ] Zero: *realizzare* · *eventualmente* · *assumere* · *supportare* ·
       *confidente* · *attualmente* · *opportunità* (→ *occasione*)
+- [ ] Prima della stampa, **passata a due lettori** (piano di ripresa, R-363)?
 
 ---
 

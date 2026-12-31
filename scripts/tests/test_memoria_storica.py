@@ -240,6 +240,16 @@ class TestTettoDiUscita(unittest.TestCase):
         self.f25 = _file_finto(self.dir, 25)
         self.base = ["--file", str(self.f25), "--senza-git"]
 
+    def test_la_chiusura_nomina_il_file_letto(self):
+        """Le voci del gruppo hanno numeri propri: citare il file di main le confonderebbe (R-383)."""
+        _, out, _ = _lancia(*self.base, "--limite", "1", "--elenco")
+        self.assertNotIn("(plans/MEMORIA-STORICA.md)", out)
+        una = ms.leggi(self.f25.read_text(encoding="utf-8"))[0]
+        _, out, _ = _lancia(*self.base, "--id", una.id)
+        self.assertIn(f"({self.f25})", out)
+        _, out, _ = _lancia("--senza-git", "--id", "MS-0001")
+        self.assertIn("(plans/MEMORIA-STORICA.md)", out)
+
     def test_il_testo_mostra_le_dieci_piu_recenti_in_ordine_crescente(self):
         c, out, _ = _lancia(*self.base)
         self.assertEqual(c, 0)
@@ -252,7 +262,7 @@ class TestTettoDiUscita(unittest.TestCase):
     def test_limite_zero_le_mostra_tutte_senza_riga_di_taglio(self):
         c, out, _ = _lancia(*self.base, "--limite", "0")
         self.assertEqual(len(re.findall(r"^### MS-", out, re.M)), 25)
-        self.assertIn("— 25 voci (plans/MEMORIA-STORICA.md)", out)
+        self.assertIn(f"— 25 voci ({self.f25})", out)
         self.assertNotIn("mostrate", out)
 
     def test_pagina_due(self):
@@ -314,7 +324,7 @@ class TestTettoDiUscita(unittest.TestCase):
     def test_un_filtro_sotto_il_tetto_non_taglia(self):
         c, out, _ = _lancia(*self.base, "rara")
         self.assertEqual(len(re.findall(r"^### MS-", out, re.M)), 1)
-        self.assertIn("— 1 voce (plans/MEMORIA-STORICA.md)", out)
+        self.assertIn(f"— 1 voce ({self.f25})", out)
         self.assertNotIn("mostrate", out)
         c, out, _ = _lancia(*self.base, "rara", "--elenco")
         self.assertNotIn("mostrate", out)
@@ -372,7 +382,7 @@ class TestTettoDiUscita(unittest.TestCase):
     def test_limite_uguale_al_totale_non_taglia(self):
         c, out, _ = _lancia(*self.base, "--limite", "25")
         self.assertEqual(len(re.findall(r"^### MS-", out, re.M)), 25)
-        self.assertIn("— 25 voci (plans/MEMORIA-STORICA.md)", out)
+        self.assertIn(f"— 25 voci ({self.f25})", out)
         self.assertNotIn("ostrate", out)
 
     def test_json_pagina_oltre_la_fine_e_array_vuoto(self):

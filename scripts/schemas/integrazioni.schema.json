@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/gsamuele78/RumblingStone/scripts/schemas/integrazioni.schema.json",
+  "title": "integrazioni.toml di dm.py (R-236, ADR-0193)",
+  "description": "L'elenco dei plugin di dm.py e il loro interruttore. Un plugin che non è qui non si carica. Sottoinsieme di JSON Schema 2020-12 come plugin.schema.json.",
+  "type": "object",
+  "required": ["plugin"],
+  "additionalProperties": false,
+  "properties": {
+    "plugin": {
+      "type": "object",
+      "description": "Una tabella [plugin.NOME] per plugin; NOME è il «nome» del suo plugin.toml. «nucleo» è riservato al motore.",
+      "propertyNames": {"pattern": "^(?!nucleo$)[a-z][a-z0-9_]{1,31}$"},
+      "additionalProperties": {
+        "type": "object",
+        "required": ["attivo", "cartella"],
+        "additionalProperties": false,
+        "properties": {
+          "attivo": {"type": "boolean", "description": "true: il plugin si carica e i suoi comandi entrano nel registro."},
+          "cartella": {
+            "type": "string",
+            "pattern": "^(plugins|plugin-esempio)(/[A-Za-z0-9_-]+)?$",
+            "description": "La cartella del plugin, relativa alla radice del repo: sotto plugins/ o plugin-esempio/."
+          }
+        }
+      }
+    }
+  }
+}

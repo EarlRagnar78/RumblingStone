@@ -36,9 +36,15 @@ def vivi(g, esclusi=()):
 # Sul camminamento SI STRINGE (SRD): −4 al colpire e −4 alla CA.
 # Colpo Terrificante: azione standard, +25 in Ira, 3d6+20; Riflessi con CD pari
 # al danno, o vola via di 3 m e cade prono. Sulla breccia vuol dire giù dal
-# camminamento, nel cortile, 4,5 m: 1d6 (SRD). STIMA: chi cade torna in linea
-# dopo 2 round (si rialza, risale la scala).
+# camminamento, nel cortile, 10,5 m: 3d6 (SRD, 1d6 ogni 3 m). Le mura sono alte
+# 10,5 m e il camminamento è largo 3 m [CANONE — DM 2026-12-22]; prima erano 4,5 m
+# e 1d6. STIMA: chi cade torna in linea dopo 4 round (si rialza e risale 10,5 m di
+# scala; 5 round dalla rampa sud); con le mura da 4,5 m erano 2.
+# Si stringe anche sui 3 m: le macerie della breccia stringono il passo
+# [CANONE — DM 2026-12-22].
 STRETTO = 4
+CADUTA_CORTILE = (3, 6)
+RIENTRO = 4
 
 
 def zogtar(pf_alba: int, stretto: bool = True) -> Creatura:
@@ -74,8 +80,8 @@ def _colpo_terrificante(c, st, t, bonus):
     n = d(3, 6) + 20 + st.flag.get("occhio_danni", {}).get(t.nome, 0)
     t.subisci(n)
     if not t.giu() and not ts(t.rifl + t.pen(), n):
-        t.subisci(d(1, 6))              # giù nel cortile, 4,5 m
-        t.fuori = 2
+        t.subisci(d(*CADUTA_CORTILE))   # giù nel cortile, 10,5 m
+        t.fuori = RIENTRO
 
 
 def _attacco_pieno(c, st, t, pa: int):

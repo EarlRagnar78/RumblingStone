@@ -119,7 +119,9 @@ Varis è già il fornitore del *Mantello dei Tiri Salvezza*. Ha già 3 transazio
 
 **Capacità di classe (Ladro 4):** attacco furtivo +2d6, eludere, scoprire trappole, percepire trappole +1, schivare prodigioso.
 
-**Talenti:** Persuasivo, Riflessi Fulminei, Negoziatore, Volontà di Ferro La scheda non ne elencava nessuno, e un umano di 8° livello ne ha quattro: Persuasivo spiega il +2 a Raggirare, Riflessi Fulminei i Riflessi +9 che la scheda già scriveva, e gli altri due vengono dal personaggio (un mediatore che non si lascia leggere).
+**Talenti:** Persuasivo, Riflessi Fulminei, Negoziatore, Volontà di Ferro.
+
+> Nota sui talenti: la scheda non ne elencava nessuno, e un umano di 8° livello ne ha quattro. Persuasivo spiega il +2 a Raggirare, Riflessi Fulminei i Riflessi +9 che la scheda già scriveva, e gli altri due vengono dal personaggio (un mediatore che non si lascia leggere).
 
 ### ABILITÀ PRINCIPALI
 

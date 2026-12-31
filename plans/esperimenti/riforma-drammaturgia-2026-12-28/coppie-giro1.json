@@ -1,0 +1,42 @@
+[
+ {
+  "id": 1,
+  "riga": 383,
+  "nome": "Moradin parla ai suoi",
+  "pilastro": "LotR",
+  "tipo": "battuta",
+  "dopo": "«Figli. Il Fuoco vi odiava col calore. La Terra vi opprimerà col peso, come una montagna da portare sulle spalle. Ma ci ho pensato io: la vostra Pelle di Pietra diventerà Forza di Pietra, e reggerete. Al centro cercate il Tempio di Mithral. Lo Smeraldo è lì, sull'Altare della Forza, e il guardiano è più duro di quello del Fuoco. Incontrerete i Cristalli Viventi. Malvagi non sono, ma vi giudicheranno. Se siete degni, vi aiutano. Se no, ve li trovate contro.»"
+ },
+ {
+  "id": 2,
+  "riga": 377,
+  "nome": "La Sala, al risveglio",
+  "pilastro": "LotR",
+  "tipo": "box",
+  "dopo": "Il primo sonno vero da giorni. La Sala è rimasta uguale fin nei riflessi, come resta al suo posto un'incudine quando intorno frana il mondo. Davanti all'Altare le Benedizioni sono brace sotto la cenere: per riaccendersi aspettano una preghiera, e nient'altro. Poi la preghiera tace, e parla Moradin. La voce passa per le ossa."
+ },
+ {
+  "id": 3,
+  "riga": 527,
+  "nome": "Le piattaforme, l'orizzonte",
+  "pilastro": "LotR",
+  "tipo": "box",
+  "dopo": "Aegis Fang tira il braccio da una parte sola. Da quella parte, a portata di mano, ci sono piattaforme di cristallo unite da ponti di pietra che galleggiano. Dietro comincia una foresta di cristalli alti come torri, e la luce ce l'hanno dentro. Più in là scorre un oceano di roccia grigia, liquido e lento, senza un rumore. E lontanissimo, sopra quell'oceano, un cubo d'argento perfetto ruota piano su sé stesso: il Tempio di Mithral."
+ },
+ {
+  "id": 4,
+  "riga": 1378,
+  "nome": "Il contratto di Artemis",
+  "pilastro": "Andor",
+  "tipo": "box",
+  "dopo": "La pergamena si accartoccia, e resta cenere tiepida. La gemma, sotto il guanto, pesa e scalda come prima. Dentro la pietra, però, adesso si legge: righe fitte, in ordine, la mano di chi tiene un libro mastro. In fondo alla pagina c'è una bilancia, e al giogo è avvolto un filo d'argento. Per tutta l'ora hai aspettato una voce. Il filo ha un altro capo, e lì non c'è ancora nessuno."
+ },
+ {
+  "id": 5,
+  "riga": 2816,
+  "nome": "Il ritorno alla Sala",
+  "pilastro": "LotR",
+  "tipo": "box",
+  "dopo": "Dall'altra parte del portale c'è la Sala, e la sua luce dorata è quella di sempre. Il resto è cambiato. L'affresco di Est si è chiuso come si chiude una porta, e quello del Tempo brucia nitido. A Nord-Ovest, nella nebbia della parete, la quarta figura adesso ha un contorno. E la Corona, sulla fronte di Thorik, pesa di una gemma in più."
+ }
+]

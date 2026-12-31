@@ -30,9 +30,9 @@ lettura narrativa, le immagini e i prompt, questo file è la fonte.
 
 | # | Mappa | Generazioni 00_ (a/b/c) | Lotto-N | Tattico dedicato (griglia ultra-clear) | Master |
 |---|---|---|---|---|---|
-| 1 | 1A-1 Il Sentiero Nascosto | a✅ b✅ c✅ (DEPRECATED) | Lotto-1 ✅ (DEPRECATED) | `Hammerfist-L1-REVISED-Ultra-Clear.md` → MAPPA 1A-1 REVISED | **questo file** (narrativo) + L1-REVISED (griglia) |
-| 2 | 1A-2 Il Torrione di Vedetta | a✅ b✅ c✅ (DEPRECATED) | Lotto-1 ✅ (DEPRECATED) | `Hammerfist-L1-REVISED-Ultra-Clear.md` (griglia) | **questo file** (narrativo) + L1-REVISED (griglia) |
-| 3 | 1A-3 Campo della Mano Rossa | — | Lotto-1 ✅ (DEPRECATED) | `Hammerfist-L1-REVISED-Ultra-Clear.md` → MAPPA 1A-3 REVISED (strategica, 60×60, 3 m/q) | **questo file** (narrativo) + L1-REVISED (griglia) |
+| 1 | 1A-1 Il Sentiero Nascosto | a✅ b✅ c✅ (DEPRECATED) | Lotto-1 ✅ (DEPRECATED) | `SENTIERO-SPECCHIO-QUATTRO-FOGLI.md` (quattro fogli) | **questo file** (narrativo) + L1-REVISED (rimando ai fogli) |
+| 2 | 1A-2 Il Torrione di Vedetta | a✅ b✅ c✅ (DEPRECATED) | Lotto-1 ✅ (DEPRECATED) | `Hammerfist-L1-REVISED-Ultra-Clear.md` (griglia) | **questo file** (narrativo) + L1-REVISED (rimando ai fogli) |
+| 3 | 1A-3 La colonna in marcia | — | Lotto-1 ✅ (DEPRECATED) | `Hammerfist-L1-REVISED-Ultra-Clear.md` → MAPPA 1A-3 REVISED (strategica, 94×112, 3 m/q) | **questo file** (narrativo) + L1-REVISED (rimando ai fogli) |
 | 4 | MAPPA 1 Disposizione Generale G1 | a✅ b✅ c✅ (DEPRECATED) | — | `Hammerfist-L2-REVISED-Ultra-Clear.md` → MAPPA 1 REVISED (regia, 3 m/q) | **questo file** (narrativo) + L2-REVISED (griglia) |
 | 5 | MAPPA 2A/2B/2C Fortezza (top-down/frontale/laterale) | a/b/c avevano un'unica "MAPPA 2 Unificata" (DEPRECATED) — qui riorganizzata in 3 viste | Lotto-2 ✅ (2A/2B/2C, DEPRECATED) | `Hammerfist-L2-REVISED-Ultra-Clear.md` (griglia 2A; 2B = VISTA 4, 2C = VISTA 3) | **questo file** (narrativo) + L2-REVISED (griglia 2A + viste) |
 | 6 | MAPPA 2 Schieramento Difensivo Truppe | — | — | `Hammerfist-L2-REVISED-Ultra-Clear.md` → MAPPA 2 REVISED (tabella su coordinate 2A) | **questo file** (narrativo) + L2-REVISED (coordinate) |
@@ -52,7 +52,7 @@ lettura narrativa, le immagini e i prompt, questo file è la fonte.
 `Mappe/_ARCHIVIO/Hammerfist-Lotto-1-Ricognizione.md`, `Mappe/_ARCHIVIO/Hammerfist-Lotto-2-Assedio.md`, `Mappe/_ARCHIVIO/Hammerfist-Lotto-3-FINALE.md`.
 
 **File NON deprecati** (master tattici, lotto MAPPE-UC 2026-07-23 — copertura griglia COMPLETA):
-`Mappe/Hammerfist-L1-REVISED-Ultra-Clear.md` (Sessione 1: 1A-1, 1A-2, 1A-3),
+`Mappe/Hammerfist-L1-REVISED-Ultra-Clear.md` (Sessione 1: 1A-2, 1A-3; 1A-1 rimandata a `SENTIERO-SPECCHIO-QUATTRO-FOGLI.md`),
 `Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md` (Sessione 2: 2A+2B+2C, MAPPA 1/2A-1, 2, 3, 4, 2B-Corretta),
 `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` (Sessioni 3-4: 3X/H3-1, 3Y, 3Z, 5, 4X, 4-finale) —
 **ogni mappa dell'arco ha ora una griglia ultra-clear canonica in questi tre file**;
@@ -69,9 +69,9 @@ questo file resta il master narrativo (descrizioni, immagini, prompt).
 > `Hammerfist-L3-REVISED-Ultra-Clear.md`.
 
 ### 🔍 SESSIONE 1: L'OMBRA SULLA MONTAGNA - Ricognizione (3 mappe)
-1. Mappa 1A-1 - Il Sentiero Nascosto (griglia: L1-REVISED → MAPPA 1A-1 REVISED)
+1. Mappa 1A-1 - La salita in quattro fogli (griglia: SENTIERO-SPECCHIO-QUATTRO-FOGLI)
 2. Mappa 1A-2 - Il Torrione di Vedetta (griglia: L1-REVISED)
-3. Mappa 1A-3 - Campo della Mano Rossa (griglia strategica: L1-REVISED → MAPPA 1A-3 REVISED)
+3. Mappa 1A-3 - La colonna in marcia (griglia strategica: L1-REVISED → MAPPA 1A-3 REVISED)
 
 ### ⚔️ SESSIONE 2: TRE GIORNI DI SANGUE E FERRO - Assedio (7 mappe)
 4. Mappa 1 - Disposizione Generale Battaglia Giorno 1 (griglia di regia: L2-REVISED → MAPPA 1 REVISED)
@@ -97,44 +97,28 @@ questo file resta il master narrativo (descrizioni, immagini, prompt).
 
 ## 🔍 SESSIONE 1: L'OMBRA SULLA MONTAGNA
 
-### MAPPA 1A-1: IL SENTIERO NASCOSTO
-**Griglia ultra-clear:** `Hammerfist-L1-REVISED-Ultra-Clear.md` → MAPPA 1A-1 REVISED (20×100, 1,5 m)
-**Immagine:** [148] `hammerfist-1a1.png` — **reale (C3)**: `immagini/13.webp` (mappa tattica), `immagini/sentieroNascosto.webp` + `immagini/00_PM.webp` (arte)
+### MAPPA 1A-1: LA SALITA IN QUATTRO FOGLI
+**Fonte unica:** `SENTIERO-SPECCHIO-QUATTRO-FOGLI.md` (griglie) e `sentiero-specchio/SENT-F1..F4.json` (contratti, `compile_map_json.py`)
+**Immagini:** [148] `salita-stampa/foglio1…4-giocatori.png` e `salita-stampa/foglio1…4-dm.png`
+**Sezione griglia in L1:** `Hammerfist-L1-REVISED-Ultra-Clear.md` → MAPPA 1A-1 (rimando al master)
 
-**Tipo:** Infiltrazione tattica  
-**Scala:** 1 quadrato = 1,5 metri (la griglia della L1)  
-**Quota:** il fondo del canyon a ~550 m s.l.m., +30 m sulla piana `[CANONE — DM 2026-11-04, P16, quota sul mare]`  
-**Livello Sfida:** CD 5-12 (variabile approccio)
+**Tipo:** Infiltrazione (salita)  
+**Scala:** 1 quadrato = 1,5 metri; quattro fogli da 20 × 25 quadretti (30 m × 37,5 m)  
+**Quota:** cengia di 3 m di larghezza, a tornanti, lunga circa 187,5 m; da 0 a +60 m sulla piana (520 → 580 m s.l.m.), +15 m per foglio `[CANONE — DM 2026-11-04, P16, quota sul mare]`  
+**Livello Sfida:** pattuglia di 3 goblin cavalcatori su 3 worg (goblin GS 5, worg 6 DV; EL 9)
 
 **Descrizione Scenario:**
-Il gruppo di ricognizione nanico (Borin, Dara, Harbek, Nala) deve attraversare un canyon roccioso stretto al crepuscolo. Il sentiero nascosto si snoda tra massi aguzzi offrendo copertura parziale, ma interseca il percorso di una pattuglia orchesca: 3 Orchi in sella a Worg (lupi giganti mostruosi).
+La salita è una cengia larga 3 m: a est la parete, a ovest il vuoto fino alla piana. I pregen partono in fondo al foglio 1 e salgono fino al Torrione, in cima al foglio 4. La pattuglia parte dalla cima del foglio 4 e scende. Il dettaglio di ogni foglio sta nel master DEF-1.
 
 **Elementi Tattici Chiave:**
-- **Terreno:** Rocce impraticabili (zone grigie), sentiero normale (zone chiare)
-- **Copertura:** Rocce elevate offrono copertura parziale (+4 AC)
-- **Pattuglia:** 3 Orchi su Worg, patrol pattern regolare ogni 5 minuti
-- **Obiettivo:** Superare senza allertare (prove Nascondersi CD 18, Muoversi Silenziosamente CD 20)
+- **Terreno:** cengia di 3 m, parete a est, vuoto a ovest; pendenze a gradini di quadretto
+- **Fogli:** 1 (0 → +15 m), 2 (+15 → +30 m, massi), 3 (+30 → +45 m, ponte di 3 × 6 m), 4 (+45 → +60 m, raffica)
+- **Ripari:** in ogni foglio nicchia (N), fenditura (F), spiazzo (S) e appiglio (A); lo spiazzo dà +4 a Nascondersi contro il worg, +6 se invisibili
+- **Pattuglia:** 3 goblin su worg; la spinta del worg è una forza contrapposta, +3 (in carica +5)
 
-**Layout Mappa:**
-```
-NORD (Verso Torrione) ↑
-═══════════════════════════════
-║ GOLE ROCCIOSE (Impraticabili)
-║     Sentiero . . . . . .
-║         Copertura Rocciosa ⛰
-║ . . . . . . . . . . . . . .
-║    PATTUGLIA WORG 🐺🐺🐺
-║         (3 Orchi)
-║ . . . . . . . . . . . . . .
-║  B D T N (Punto Partenza PG)
-═══════════════════════════════
-SUD ↓
-```
+**Layout Mappa:** vedi i quattro fogli in `SENTIERO-SPECCHIO-QUATTRO-FOGLI.md`, uno dopo l'altro.
 
-**Conseguenze:**
-- **Successo Stealth:** Bonus +2 Iniziativa battaglia finale, intelligence completa
-- **Combattimento:** -1 morale truppe naniche (scoperta precoce)
-- **Fallimento Totale:** Orda nemici allerta, controffensive preparate
+**Conseguenze:** rimando al master `ARC08-DEF-1-OMBRA-SULLA-MONTAGNA.md`, Scena 4.
 
 ---
 
@@ -144,14 +128,14 @@ SUD ↓
 
 **Tipo:** Osservazione tattica  
 **Scala:** 1 quadrato = 1,5 metri (la griglia della L1)  
-**Quota:** la base del torrione a ~580 m s.l.m., +60 m sulla piana del campo `[CANONE — DM 2026-11-04, P16, quota sul mare]`  
+**Quota:** la base del torrione a ~580 m s.l.m., +60 m sulla piana dove passa la colonna `[CANONE — DM 2026-11-04, P16, quota sul mare]`  
 **Altezza:** Torrione 18m, Dirupo 40m caduta
 
 **Descrizione Scenario:**
-Antica torre di guardia in pietra (rovina) si erge sul bordo di un dirupo scosceso. Dara Occhiolesto deve salire in cima per ottenere linea di vista pulita sul campo nemico 400m distante. Sotto, nello spiazzo, 10 soldati Hobgoblin (1 Sergente + 9 Guerrieri) sono accampati attorno a fuoco, ignari presenza PG.
+Antica torre di guardia in pietra (rovina) si erge sul bordo di un dirupo scosceso. Dara Occhiolesto deve salire in cima per ottenere linea di vista pulita sulla colonna nemica, 400 m più in là. Sotto, nello spiazzo, 10 soldati Hobgoblin (1 Sergente + 9 Guerrieri) sono accampati attorno a fuoco, ignari presenza PG.
 
 **Elementi Tattici Chiave:**
-- **Torrione:** 18m altezza, scale interne precarie (Scalare CD 12), copertura quasi totale 95%
+- **Torrione:** 18m altezza, rotondo, 6 m di diametro; fuori Scalare CD 12 (4 round, fino a +12), dentro Equilibrio CD 10 (2 round, fino a +18); in cima copertura quasi totale 95%, solo da sud-ovest
 - **Dirupo:** 40m caduta verticale (20d6 danni se fallimento)
 - **Hobgoblin:** Distratti (guardano NORD), Osservare +5, Ascoltare +3
 - **Posizioni PG:**
@@ -163,7 +147,7 @@ Antica torre di guardia in pietra (rovina) si erge sul bordo di un dirupo scosce
 **Layout Mappa:**
 ```
 ═══════════════════════════════
-  VISTA SUL CAMPO NEMICO 400m ↑
+  VISTA SULLA COLONNA 400m ↑
 ═══════════════════════════════
       DIRUPO SCOSCESO -40m
 ═══════════════════════════════
@@ -182,10 +166,10 @@ Antica torre di guardia in pietra (rovina) si erge sul bordo di un dirupo scosce
 ```
 
 **Prove Chiave:**
-- **Dara Osservare CD 20:** Conta forze nemiche accurate (900 unità)
-- **Dara Sopravvivenza CD 22:** Identifica rotte approccio nemiche
+- **Dara Osservare CD 25 / 30 / 35**, col cannocchiale, una prova per zona: vedi la MAPPA 1A-3
+- **Rotte d'approccio nemiche:** si vedono dalla cima, senza prova
 - **Nala Nascondersi CD 22:** Infiltra camp hobgoblin, origliare ordini
-- **Harbek Conoscenze Religione CD 18:** Riconosce simboli draconici chierici
+- **Harbek Conoscenze (religione) CD 23:** Riconosce simboli draconici chierici
 
 **Ricompense Successo:**
 - Intelligence completa: +2 Iniziativa massa nani
@@ -194,33 +178,40 @@ Antica torre di guardia in pietra (rovina) si erge sul bordo di un dirupo scosce
 
 ---
 
-### MAPPA 1A-3: CAMPO DELLA MANO ROSSA
-**Griglia ultra-clear:** `Hammerfist-L1-REVISED-Ultra-Clear.md` → MAPPA 1A-3 REVISED (strategica, 60×60, 3 m/q)
-**Immagine:** [150] `hammerfist-1a3.png` — **reale (C3)**: `immagini/03.webp` (orda schierata)
+### MAPPA 1A-3: LA COLONNA IN MARCIA
+**Griglia ultra-clear:** `Hammerfist-L1-REVISED-Ultra-Clear.md` → MAPPA 1A-3 REVISED (strategica, 94×112, 3 m/q); di notte la 1A-3 REVISED B, la colonna ferma  
+**Immagine:** [150] `hammerfist-1a3.png`
 
 **Tipo:** Vista strategica narrativa  
-**Scala:** strategica, 3 m/quadretto; il campo è sulla piana (520 m s.l.m. `[CANONE — DM 2026-11-04, P16, quota sul mare]`), a qualche miglio dalle mura e a 400 m dal Torrione; nell'assedio l'orda si riaccampa a 500 m-1 km dalle mura  
+**Scala:** strategica, 3 m/quadretto; la strada è sulla piana (520 m s.l.m. `[CANONE — DM 2026-11-04, P16, quota sul mare]`), a 400 m dal Torrione; nell'assedio l'orda bivacca a 500 m-1 km dalle mura  
   ⚠️ **Vista strategica — NON è una griglia di combattimento.**
 **Visione:** Cannocchiale Dara dal Torrione
 
 **Descrizione Scenario:**
-Rappresentazione visiva di ciò che Dara vede con cannocchiale masterwork. Non è mappa combattimento, ma illustrazione strategica vastità e organizzazione esercito nemico 900 unità.
+Quello che Dara vede col cannocchiale: 900 creature in una colonna di circa 300 m, che marcia da destra a sinistra verso Hammerfist. Nessuna tenda, nessuno steccato; di sera restano i fuochi.
 
-**Composizione Esercito Visibile** (per quartiere, come nella griglia della L1; le coordinate sono lì):
+**La colonna, dalla testa alla coda** (le coordinate sono nella griglia della L1):
 
-- **Quartiere hobgoblin:** sei centurie di 12 tende da 3 × 3 m in file, con corsie da 3 m e vie da 6 m. 300 Fanteria Hobgoblin standard, 200 veterani, 30 sergenti.
-- **Piazza del comando:** al centro, dentro uno steccato con quattro varchi. La tenda nera di Grimjaw (18 × 12 m col telo) sta sola nella piazza sgombra, con 4 Orog Guardie Nere e due tende di guardia.
-- **Chierici e adepti:** 15 Doom Hand Warpriests, 10 Shamani Draconici e 20 War Adepts, fra i blocchi e nelle tende dei capi.
-- **Clan degli orchi:** 150 Fanteria Orchesca, dieci fuochi ai fianchi della piazza, un clan per fuoco.
-- **Recinto dei worg:** 25 + 25 Worg Riders, contro il fianco ovest.
-- **Parco d'assedio:** in coda, verso la palude. Gorthak Trifronte, 4 catapulte, carri e botti, 8 Giganti delle Colline e 2 Ettin seduti dietro i carri.
-- **La palude:** Fauci di Palude sommerso, il cavaliere hobgoblin sulla riva.
+| # | Reparto | Quante |
+|---|---|---|
+| 1 | Avanscoperta: worg e cavalieri goblin | 20 |
+| 2 | Fanteria orchesca, clan per clan (cinquanta di guardia lungo il sentiero del Torrione, a quattro posti, finché la colonna non si accampa) | 150 |
+| 3 | Fanteria hobgoblin, tre blocchi di cento | 300 |
+| 4 | Comando e riserva: Grimjaw, Gorthak, guardia nera, veterani di riserva | 66 |
+| 5 | Veterani e sergenti, due blocchi | 233 |
+| 6 | War Adepts 20, Warpriests 15, shamani 10 | 45 |
+| 7 | Giganti delle Colline 8, Ettin 2 | 10 |
+| 8 | Parco d'assedio e genio: 4 catapulte, 9 carri, serventi, guastatori, 2 ogre, 2 troll | 45 |
+| 9 | Worg sui fianchi, sei pattuglie da 5 | 30 |
+| 10 | Fauci di Palude col cavaliere, in volo sul fianco ovest, sopra i cinquanta orchi | 1 |
 
-**Intelligence Ottenibile:**
-- **Osservare CD 15:** Conta approssimativa (800-1000 unità)
-- **Osservare CD 20:** Conta precisa (900 unità), identifica giganti
-- **Osservare CD 25:** Identifica tutti comandanti, dragone, maghi
-- **Osservare CD 30:** Layout tattico completo, punti deboli
+**Intelligence Ottenibile** (Dara, Osservare, cinque sguardi dalla cima, uno per zona, senza ripetere):
+- **Senza prova:** la colonna in marcia, e il drago in volo sopra gli orchi del ripiano
+- **Sotto 25:** la massa, senza numeri: «sembrano migliaia»
+- **CD 25:** al centro il conto, novecento forse qualcuno di più, e i blocchi di cento; in coda gli otto giganti e il carro con la ruota storta; in testa i worg e gli orchi; sul ripiano gli orchi che guardano lo straccio
+- **CD 30:** al centro i comandi (Grimjaw e Gorthak); in coda le catapulte e i chierici di Tiamat
+- **CD 35:** in cielo la mandibola del drago, la sella e il cavaliere
+- Il cannocchiale è ×10 e la distanza è già dentro le CD; senza cannocchiale si vede solo la massa, senza prova
 
 ---
 
@@ -236,7 +227,7 @@ Rappresentazione visiva di ciò che Dara vede con cannocchiale masterwork. Non �
 **Funzione:** DM overview posizioni iniziali tutte forze
 
 **Descrizione Scenario:**
-Alba Giorno 1 assedio. Esercito Mano Rossa dispiegato formazioni militari perfette davanti mura Hammerfist. L'orda è salita all'alba dagli accampamenti della piana (520 m s.l.m., 500 m-1 km dalle mura) e si schiera sul pendio, che scende di 80 m in 300 m; l'unica via a passo pieno è la strada a tornanti larga 6 m. Vista dall'alto mostra progressione distanze: Drago 300m quota aerea, Artiglieria 200m, Fanteria 100-60m, Fossato 0m.
+Alba Giorno 1 assedio. Esercito Mano Rossa dispiegato formazioni militari perfette davanti mura Hammerfist. L'orda è salita all'alba dai bivacchi della piana (520 m s.l.m., 500 m-1 km dalle mura) e si schiera sul pendio, che scende di 80 m in 300 m; l'unica via a passo pieno è la strada a tornanti larga 6 m. Vista dall'alto mostra progressione distanze: Drago 300m quota aerea, Artiglieria 200m, Fanteria 100-60m, Fossato 0m.
 
 **Formazioni Distanza (Dal Fossato):**
 
@@ -247,7 +238,7 @@ Alba Giorno 1 assedio. Esercito Mano Rossa dispiegato formazioni militari perfet
 - 20 War Adepts sparsi (Palle Fuoco, Raggi)
 
 **200m - BOMBARDAMENTO PESANTE:**
-- 8 Giganti (il masso ha incremento 36 m e arriva al massimo a 180 m: da qui non tirano. Salgono la strada fino al gomito a ~100 m dalle mura e tirano da lì, 3d8)
+- 8 Giganti (il masso ha incremento 36 m e arriva al massimo a 180 m: da qui non tirano. Salgono la strada fino al gomito a ~100 m dalle mura e tirano quando arrivano a 180 m, 2d6+8)
 - 2 Ettin (Supporto)
 
 **170m - COMANDO CENTRALE:**
@@ -299,7 +290,7 @@ Vista dall'alto completa fortezza nanica Hammerfist. Mostra layout strategico da
 
 **NORD - CUORE MONTAGNA:**
 - Montagna solida impenetrabile
-- Bastione Nord B1-B2 (terrazza a +120 m, 20 m sopra il cortile interno; B2 è la torre nord della fortezza del 372)
+- Bastione Nord B1-B2 (terrazza a +120 m, 20 m sopra il cortile interno; B2 è una costruzione del 1372: la torre nord della fortezza del 372 è inglobata nel muro nord)
 - Scala interna alla cittadella, dietro il portale dell'atrio
 
 **CENTRO - CORTILE INTERNO:**
@@ -313,7 +304,7 @@ Vista dall'alto completa fortezza nanica Hammerfist. Mostra layout strategico da
 - Area mobilitazione truppe
 - 5 Unità Nani d'Elite (Prima linea)
 - Riserva: 3 unità (2 di balestrieri, 1 di veterani), il DM la manda dove si apre la breccia
-- Rampe accesso Bastioni Sud
+- Scale di accesso ai Bastioni Sud
 - Due scale di 30 m salgono la scarpa fino al pianerottolo della Porta Interna
 
 **SUD - DIFESE ESTERNE:**
@@ -345,7 +336,7 @@ Vista dall'alto completa fortezza nanica Hammerfist. Mostra layout strategico da
 
 **Simbologia Mappa:**
 - **S:** Scale chiocciola interne torri
-- **R:** Rampe pietra accesso bastioni
+- **R:** Scale di accesso ai bastioni
 - **⛰:** Montagna impenetrabile
 - **▓:** Strutture fortificate (mura, torri)
 - **░:** Cortili aperti
@@ -410,7 +401,7 @@ Vista from below rende fortezza appear **INESPUGNABILE**. Attaccanti devono:
 
 **Modificatori Tattici Vista:**
 - Attaccanti base mura: -2 att vs difensori (guardano alto)
-- Difensori merlature: +7 AC vs attacchi dal basso (+4 copertura 3/4, +2 elevazione, +1 manovrabilità)
+- Difensori merlature: +7 AC vs attacchi dal basso (+4 copertura, +2 elevazione, +1 manovrabilità)
 - Baliste torrioni: +4 att vs bersagli pendio (elevazione superiore)
 
 ---
@@ -430,7 +421,7 @@ Vista laterale sezionata (Sud-Nord) mostra tutti livelli verticali fortezza dall
 **Sezione Sud → Nord (Livelli Altezza):** le quote sono riferite alla piana; la tabella delle quote è in testa alla L2 (MISURE, «la fortezza a gradoni»).
 
 **ESTERNO SUD (Attaccanti):**
-- 0 m (520 m s.l.m. `[CANONE — DM 2026-11-04, P16, quota sul mare]`): la piana, gli accampamenti a 500 m-1 km
+- 0 m (520 m s.l.m. `[CANONE — DM 2026-11-04, P16, quota sul mare]`): la piana, i bivacchi a 500 m-1 km
 - Da 0 a +80 m: il pendio, ~300 m in pianta (~27%), e la strada a tornanti al 15%
 - Fossato: 3 m sotto il piede del muro
 
@@ -520,8 +511,8 @@ Mappa schematica mostra DOVE ogni unità nanica posizionata all'inizio Giorno 1.
 
 **INGEGNERI (40):**
 - 4 Unit Ingegneri Guerra
-- Funzione: Riparano strutture (1d4 PF/round), Baliste, Trappole improvvisate
-- Posizione: Sparsi Cortile Interno (Ready emergenze)
+- Funzione: Riparano il cancello (+20 pf per notte), Baliste, Trappole improvvisate
+- Posizione: alle 10 baliste (4 serventi l'una); chi si stacca ripara
 
 **Modifiche Durante Battaglia:**
 DM aggiorna posizioni quando:
@@ -548,19 +539,19 @@ Mappa mostra tre fasi distinte attacco coordinato Mano Rossa Giorno 1. Frecce in
 
 **Attaccanti Coinvolti:**
 - **Giganti (partono a ~210 m):** Lanciano massi vs mura/torri
-  - Gittata: incremento 36 m, al massimo 180 m (SRD). Salgono la strada fino al gomito a ~100 m dalle mura e tirano da lì, a −4; sulla strada sono bersagli per le baliste
-  - Danni: 3d8 per masso
+  - Gittata: incremento 36 m, al massimo 180 m (SRD). Salgono la strada fino al gomito a ~100 m dalle mura e tirano solo da 180 m, mai prima del round 3 (dal gomito a −4); sulla strada sono bersagli per le baliste
+  - Danni: 2d6+8 per masso
   - Target prioritari: Torri (distruggere baliste), Cancello (creare breccia)
   - Frequenza: 1 masso/2 round per gigante (8 giganti = 4 massi/round)
 
-- **War Adepts (250m):** Lanciano incantesimi ad area
-  - *Palla di Fuoco* (20d6, raggio 6m) vs concentrazioni difensori
-  - *Raggio Rovente* (10d6 linea) vs baliste
+- **War Adepts (250 m):** fuori gittata finché non avanzano
+  - *Palla di Fuoco* (6d6, raggio 6 m) vs concentrazioni difensori, da 190 m
+  - *Raggio Rovente* (4d6, un raggio) vs baliste, solo a 12 m
   - Target prioritari: Bastioni (uccidere difensori), Baliste
   - Frequenza: 20 adepti, staggered (costante copertura magica)
 
 **Movimento Fanteria:**
-- Avanzano da 200m → 80m (30m/round, 4 round)
+- Avanzano dal fondo del pendio fino a 80 m (30 m/round)
 - Mantengono formazioni compatte
 - Scudi alzati vs frecce naniche (AC +2)
 
@@ -597,13 +588,13 @@ Mappa mostra tre fasi distinte attacco coordinato Mano Rossa Giorno 1. Frecce in
 - Se trovano apertura: Infiltrano cortile (disaster scenario)
 
 **Fauci di Palude:** Inizia sorvoli (Preparazione picchiata Giorno 2)
-- Quota: 45m (Fuori gittata baliste 120m)
+- Quota: 45m (le baliste tirano a −2)
 - Vola sopra bastioni, torri (Intimidazione, Presenza Terrificante CD 25)
-- Soffio occasionale: 1 volta ogni 1d4 round, linea 24m acido, 14d4 danni
+- Soffio occasionale: 1 volta ogni 1d4 round, linea 30m acido, 16d4 danni
   - Target priorità: Concentrazioni difensori, baliste crew
 
 **Risultato Fase 2:**
-- Cancello: -60 PF totali (80 rimanenti, critico!)
+- Cancello: -80 PF totali (120 rimanenti)
 - Breccia possibile: 20% chance creata mura Est
 - Difensori: 30-40 nani KO (ondate combattimento)
 - Orchi: 50+ KO (frecce/baliste massacro)
@@ -614,10 +605,10 @@ Mappa mostra tre fasi distinte attacco coordinato Mano Rossa Giorno 1. Frecce in
 **FASE 3: PRESSIONE CONTINUA (Round 11-15)**
 
 **Notte 1 → Giorno 2:**
-- Nemici si ritirano agli accampamenti della piana, a 500 m-1 km (fuori tiro d'arco lungo, ~330 m); sul pendio restano pattuglie e giganti
+- Nemici si ritirano ai bivacchi della piana, a 500 m-1 km (fuori tiro d'arco lungo, ~330 m); sul pendio restano pattuglie e giganti
 - Mantengono pressione: Adepti lanciano durante notte
 - Giganti working overnight: Creano rampa macerie verso breccia
-- Nani: Riparano CRITICAL (Cancello priority, Ingegneri 1d4 PF/round)
+- Nani: Riparano CRITICAL (Cancello priority, Ingegneri, +20 pf per notte)
 
 **Giorno 2 Escalation:**
 - Grimjaw personalmente guida assalto breccia
@@ -657,7 +648,7 @@ Tre schizzi side-by-side mostrano progressivo collasso difese Hammerfist durante
 
 **Stato Strutture:**
 - **Mura Est:** Crepe visibili (-30 PF), polvere cade
-- **Cancello Principale:** Porte scheggiate (-40 PF), ferro deformato
+- **Cancello Principale:** Porte scheggiate (-80 PF, a 120), ferro deformato
 - **Torre Est:** Danni minori (-20 PF), merlature crollate parziali
 - **Ponte Levatoio:** Scricchiolii (-25 PF), catene danneggiate
 
@@ -746,9 +737,9 @@ Momento ICONICO campagna: Fauci di Palude dragon dive attack vs Re Thorek. Al co
 
 **Elementi Visibili:**
 
-**FAUCI DI PALUDE (Drago Nero Adulto):**
+**FAUCI DI PALUDE (Drago Nero Vecchio, Enorme):**
 - Wingspan: 20m spread (blocking sky)
-- Body: 18m lunghezza (colossal)
+- Corpo: Enorme, spazio 4,5 × 4,5 m (3 × 3 quadretti)
 - Scaglie: Nero-viola ossidiana (umide, riflettenti)
 - Occhi: Giallo-acido brillanti (hatred focused)
 - Fauci: Spalancate, denti 30cm dripping acid verde
@@ -765,7 +756,7 @@ Momento ICONICO campagna: Fauci di Palude dragon dive attack vs Re Thorek. Al co
   - Martello Ancestrale alzato (Defiant gesture futile)
   - Armatura Completa +4 reflecting light
   - Espressione: Determinazione facing death
-- 10 Guardie Reali: Circondano re (Loyal unto death)
+- 12 Guardie Reali: Circondano re (Loyal unto death)
   - Scudi alzati (Won't help vs acid)
 - **Borin Giuraferro:** Lato sinistro (Se PG present)
 - **Harbek Runaforte:** Lato destro (Ready *Cure* desperate)
@@ -783,7 +774,7 @@ Momento ICONICO campagna: Fauci di Palude dragon dive attack vs Re Thorek. Al co
 
 **Meccaniche Soffio Cono:**
 - **Area:** Cono 18m (Copre TUTTA walkway bastioni centrali)
-- **Danni:** 14d4 acido (Media 35 danni)
+- **Danni:** 16d4 acido (Media 40 danni)
 - **TS:** Riflessi CD 29 dimezza (VERY hard)
 - **Targets:** Re Thorek + 10 Guardie + Borin + Harbek (13 totali)
 - **Risultato Probabile:** 
@@ -796,7 +787,7 @@ Momento ICONICO campagna: Fauci di Palude dragon dive attack vs Re Thorek. Al co
 - **Dara (Torre Ovest):** Crossbow Heavy +1 attack (Extreme range -6, +19 final = +13)
   - Se hit: 1d10+3 danni (Insignificant vs drago PF 337 MA morale boost)
 - **Nala (Nascosta):** Ready action *Suggestione* quando drago vicino (Demoralize attempt)
-- **Baliste Torri:** Crew reload (Next round ready)
+- **Baliste Torri:** ricarica (1 round con 4 serventi, 2 con 2, `ARC08-02`)
 - **Madre Dana:** Cast *Mass Cure Serious Wounds* (8d8+25 healing distributed, salvage survivors)
 
 **Climax Momento:**
@@ -811,7 +802,7 @@ Questo è **TURNING POINT** Giorno 2. Soffio drago devastates leadership nanico,
 **Immagine:** [157] `hammerfist-3x.png` — **reale (C3)**: `immagini/08.webp` (mappa evacuazione)
 
 **Tipo:** Escape tactical  
-**Scala:** 1 quadrato = 2 metri  
+**Scala:** 1 quadretto = 1,5 m  
   ⚠️ **[A4: deviazione dalla convenzione repo 1,5m/quadretto]** griglia ASCII originale disegnata a questa scala; non ridisegnata per evitare di alterare posizioni/distanze già usate nel testo (soffio, portate, velocità). DM: non mischiare quadretti di mappe a scale diverse nella stessa sessione.
 **Timing:** Immediatamente post-soffio drago
 
@@ -847,18 +838,18 @@ Cortile Interno ridotto inferno fumante. Pozze acido verde corrosivo steam ovunq
   - Nala: Scouting tunnel (Stealth checking traps)
 
 **SUD - ORCHI INSEGUITORI:**
-- Entrance: 200+ Orchi + Hobgoblin streaming through breccia
+- Entrance: 200+ Orchi + Hobgoblin streaming through the Porta Interna
   - Distance: 50m iniziale (2 round before reach cortile)
   - Velocity: 30m/round (Aggressive pursuit)
-- **Warchief Orchesco:** Leading charge
-  - Challenge bellow: "Nani codardi fuggire!" (Intimidate CD 18)
+- La Scena 7 non nomina capi nella ritirata: l'orda entra a ondate di orchi (ARC08-DEF-2, Scena 7).
+<!-- storico -->Versione superata: **Warchief Orchesco:** Leading charge, challenge bellow "Nani codardi fuggire!" (Intimidate CD 18).<!-- /storico -->
 
 **Objective:** Evacuate ALL 90 nani attraverso ingresso segreto PRIMA orchi reach.
 
 **Challenge Setup:**
 - **Capacity:** 5 nani/round attraversano apertura
 - **Time Required:** 90 nani ÷ 5/round = 18 round minimum
-- **Enemy Arrival:** 2 round iniziale + pursuit = Contact Round 8-10
+- **Enemy Arrival:** la porta cade al round 4: contatto dal round 4
 - **Solution:** PG devono DELAY pursuers (Combattimento retroguardia, trappole improvvisate, *Wall* spells)
 
 **Tattiche PG:**
@@ -880,7 +871,7 @@ Cortile Interno ridotto inferno fumante. Pozze acido verde corrosivo steam ovunq
 **NALA (Bardo):**
 - *Glitterdust* pursuing orchi (Blind frontline, CD 16)
 - Bardic Music: Inspire Courage (Morale boost fleeing nani)
-- Hidden *Suggestion* warchief orchesco: "Lascia fuggire, vinci già" (CD 15)
+<!-- storico -->- Hidden *Suggestion* warchief orchesco: "Lascia fuggire, vinci già" (CD 15)<!-- /storico -->
 
 **Outcome Sessione 3 Start:**
 - **Success:** All 90 evacuate, ingresso collapses (Borin trigger mechanism)
@@ -992,7 +983,6 @@ Multi-threat simultaneous:
 - Se miss: React post-attack (Damage already done)
 
 **DARA:**
-- Ranger Favored Enemy (Goblinoids): +4 vs Hobgoblin/Bugbear
 - Position: Elevated stalagmite (Scalare CD 10, +2 di circostanza per il terreno rialzato)
 - Precise Shot: Target Bugbear mixed melee
 
@@ -1136,7 +1126,7 @@ Vista laterale (side profile) mostra vantaggio tattico geografico nani: Hammerfi
 - **Fortezza Base:** +80 m sulla piana (600 m s.l.m. `[CANONE — DM 2026-11-04, P16, quota sul mare]`)
 - **Cancello Principale:** Exit controllato nani (Ripreso Sessione 3 controffensiva)
 - **Pendenza:** ~27% sul pendio, 15% sulla strada a tornanti (120 m in pianta = ~30 m di quota, dalle mura alla linea hobgoblin a ~570 m)
-- **Vantaggio:** Gravity assist carica (Velocity +50%, Impact damage +2)
+- **Vantaggio:** Gravity assist carica (Velocity +50%; +2 al tiro per colpire, nessun bonus ai danni: SRD)
 
 **CENTRO - CAMPO BATTAGLIA:**
 - **Distanza:** 120 metri horizontal
@@ -1171,9 +1161,9 @@ Vista laterale (side profile) mostra vantaggio tattico geografico nani: Hammerfi
 - **Signal Charge:** Thorik Aegis-Fang raise high → Blaze divine light
 
 **Vantaggio Carica Downhill:**
-- **Velocity:** +50% movement (90 nani reach 100m in 2 round instead 3)
-- **Impact:** +2 damage all charge attacks (Momentum)
-- **Morale:** +2 aggiuntivo (bonus di circostanza psicologico da carica in discesa)
+- **Velocità:** fino a 45 m a round in sella (di corsa), 27 m a piedi; urto al round 6 in sella, all'8 a piedi (guida § Incontro 4C, «Scheda del fronte»)
+- **Impact:** carica +2 al tiro per colpire e nessun bonus ai danni (SRD), altura +1
+- **Morale:** nessun bonus in più per la discesa; i bonus morali non si sommano, vale il più alto (SRD)
 - **Enemy Penalty:** -2 AC caught off-guard (Retreat mentality)
 
 **Countdown Charge:**
@@ -1188,7 +1178,7 @@ This map shows MOMENT BEFORE. Next map (4 Unified) shows DURING charge + aerial 
 **Tipo:** Epic cinematic dual-front  
 **Scala:** Strategic overview  
   ⚠️ **Vista strategica — NON è una griglia di combattimento.**
-**Timing:** Climax Sessione 4, Round 1-23 (la linea del tempo è quella della guida, § Incontro 4A `[CANONE — DM 2026-10-19, D9]`: cuneo ai round 1-5, urto al 6, logoramento 11-17, picchiata e presa di Thorik 18-20, duello 21-23)
+**Timing:** Climax Sessione 4, Round 1-23 (la linea del tempo è quella della guida, § Incontro 4A: cuneo ai round 1-5; urto al 6 in sella `[CANONE — DM 2026-12-30, card «arieti»: urto al round 6]`, all'8 a piedi; ali al 7 e al 10; Thorik contro Gorthak 6-10, a piedi 8-12, e logoramento 11-17, a piedi 13-17 `[CANONE — DM 2026-12-30, sì di Jfs: a piedi Thorik e Gorthak si affrontano ai round 8-12]`; picchiata e presa di Thorik 18-20, duello 21-23 `[CANONE — DM 2026-10-19, D9]`)
 
 **Descrizione Scenario:**
 Vista cinematografica captures TWO simultaneous battles integrated:
@@ -1254,7 +1244,7 @@ Rappresenta absolute APEX campagna - every element converges single moment glory
 
 **ARTEMIS BLACKROCK (Solo Aereo PG):**
 - **Altitude:** 30m (Below melee swarm)
-- **Tattiche:** Deflagrazione occulta (6d6, 18 m) [Private source — Complete Arcane]
+- **Tattiche:** Deflagrazione occulta (5d6, 18 m) [Private source — Complete Arcane]
   - Target: Fauci wings (Maneuverability penalty)
   - Ali Ombra: Superior maneuverability (Turn instant)
 
@@ -1263,7 +1253,7 @@ Rappresenta absolute APEX campagna - every element converges single moment glory
 **Round 18-20: LA PICCHIATA SU THORIK** `[CANONE — DM 2026-10-19, D9]`
 - Fauci scende per scelta, solo per Thorik (scheda, `ARC08-02` §1; Odio della stirpe +4); sotto i 112 pf fugge `[CANONE — DM 2026-11-15]`. Picchiata in volo con Attacco in Volo e **presa di Thorik** `[CANONE — DM 2026-10-19]`: morso e presa al round 18, salita con lui in bocca al 19, soffio sui compagni e caduta al 20 (scheda, «La presa di Thorik», una volta)
 - Orion sulla schiena, solo nei round in cui vince la lotta contrapposta; un fulmine di *chiamare fulmini* (3d10) su un'ala
-- Artemis Deflagrazione occulta (6d6) ala sinistra
+- Artemis Deflagrazione occulta (5d6) ala sinistra
 - **Result:** Thorik cade nella zona ⚡ (AB30-AG32 della MAPPA 4 REVISED), alle spalle della punta, a circa 30 m dalla linea; Fauci ci atterra al round 21 per finirlo; i PG convergono in 2 round
 - **Se i PG volano** con le pozioni: Fauci combatte in aria e non fugge (Fluttuare, soffio in linea, *Ghermire* solo su Thorik; guida § Incontro 4A, «ROUND 18-23»)
 
@@ -1308,9 +1298,9 @@ Banner Hammerfist re-raised mura. Nani cheer. PG heroes celebrated. Campagna con
 ## 📊 RIEPILOGO COMPLETO MAPPE
 
 ### Sessione 1: Ricognizione (3 mappe)
-- 1A-1: Sentiero Nascosto [148]
+- 1A-1: La salita in quattro fogli [148]
 - 1A-2: Torrione Vedetta [149]
-- 1A-3: Campo Mano Rossa [150]
+- 1A-3: La colonna in marcia [150]
 
 ### Sessione 2: Assedio (7 mappe)
 - Map 1: Disposizione Generale [151]

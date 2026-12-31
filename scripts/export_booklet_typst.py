@@ -50,15 +50,18 @@ import re
 import subprocess
 import sys
 import unicodedata
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dmcore import chi_si_incontra  # noqa: E402
 from dmcore.testo import (  # noqa: E402
-    capitoli_del_volume, con_apertura, con_chiusura, fondi_contratto_e_scheda, leggi_per_la_stampa, piega_ascii, sigle_d_appendice, slug, togli_storico, traduci_rimandi,
+    TITOLO_SCELTE, appendice_scelte, capitoli_del_volume, raccogli_scelte, con_apertura, con_chiusura, fondi_contratto_e_scheda, leggi_per_la_stampa, piega_ascii, sigle_d_appendice, slug, togli_storico, traduci_rimandi,
 )
 from dmcore.schede import Scheda, SchedaError, leggi_schede  # noqa: E402
 from dmcore import carte_tavolo  # noqa: E402
+from dmcore import indice_stampa  # noqa: E402
+from dmcore import legenda  # noqa: E402
 from dmcore.statblock import (  # noqa: E402
     StatblockError, accosta_parte_leggibile, etichetta_gs, caratteristiche, ingombro, leggi as leggi_statblocco,
     sezioni_leggibili, senza_caratteristiche,
@@ -443,7 +446,7 @@ def _celle(riga: str) -> list[str]:
     return [c.strip() for c in riga.strip().strip("|").split("|")]
 
 
-_BLOCCO = re.compile(r"^(#{1,4}\s|\s*>|---+\s*$|\s*[-*]\s+|\s*\d+\.\s+|\s*\||```|!\[|§§HB-|<!--)")
+_BLOCCO = re.compile(r"^(#{1,6}\s|\s*>|---+\s*$|\s*[-*]\s+|\s*\d+\.\s+|\s*\||```|!\[|§§HB-|<!--)")
 
 
 _IMG = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)")
@@ -451,9 +454,13 @@ _IMG = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)")
 # Due direttive d'impaginazione, scritte come commenti perché la catena HTML le
 # ignori: `<!-- pagina: una-colonna -->` … `<!-- /pagina -->` mette quello che
 # sta in mezzo su pagine A4 a una colonna (appendici, statistiche, mappe), e
-# `<!-- nuova-pagina -->` va a capo pagina. Ogni altro commento si butta.
+# `<!-- nuova-pagina -->` va a capo pagina, `<!-- foglio-nuovo -->` va alla
+# prossima pagina dispari (stampa fronte e retro). Ogni altro commento si butta.
 _COMMENTO = re.compile(r"<!--.*?-->", re.S)
-_DIRETTIVA = re.compile(r"<!--\s*(pagina:\s*una-colonna|/pagina|nuova-pagina|tabella:\s*(?:larga|colonna))\s*-->")
+#: il salto di pagina scritto in HTML: in stampa è un salto, non testo
+_SALTO_HTML = re.compile(
+    r'^<div style="page-break-(?:before|after):\s*always;?"></div>[ \t]*$', re.M)
+_DIRETTIVA = re.compile(r"<!--\s*(pagina:\s*una-colonna|/pagina|nuova-pagina|foglio-nuovo|indice-mappe|colonne:\s*[0-9. ]+|tabella:\s*(?:larga|colonna|numeri|intera))\s*-->")
 
 # Una griglia a spaziatura fissa (mappa ASCII, schema, statblocco preformattato)
 # che va a capo non è più una mappa: è una fila di simboli. Nel volume della
@@ -484,14 +491,52 @@ def _orizzontale(f: Path) -> bool:
 
 
 # Ciò che, risalendo dalla mappa al suo titolo, non è più testo della sezione.
-_NON_TESTO = ("#page", "#griglia", "#figura", "#tabella", "#statblocco", "#pagebreak", "  [")
+_NON_TESTO = ("#page", "#griglia", "#etichette", "#figura", "#tabella", "#statblocco", "#pagebreak", "  [")
+
+
+# R-056: un blocco FATTO/LETTURA/NOME/PORTE è prosa con l'etichetta in testa, non
+# una griglia. Si stampa come elenco con rientro sospeso (`#etichette`): stesse
+# parole, a capo sotto l'etichetta, e resta in colonna a 7 pt.
+_ETICHETTA = re.compile(r"^(FATTO|LETTURA|NOME|PORTE)\s{2,}(\S.*)$")
+
+
+# il seguito di una voce sta sotto il testo, non è un elenco né una riga a colonne
+_SEGUITO = re.compile(r"^ {7,}(?![-*•·] )(?:(?!\S {3,}\S).)+$")
+
+
+def e_etichette(blocco: list[str]) -> bool:
+    righe = [r for r in blocco if r.strip()]
+    return bool(righe) and bool(_ETICHETTA.match(righe[0])) and all(
+        _ETICHETTA.match(r) or _SEGUITO.match(r) for r in righe)
+
+
+def etichette_typ(blocco: list[str]) -> str:
+    gruppi: list[list[list[str]]] = [[]]
+    for r in blocco:
+        if not r.strip():
+            if gruppi[-1]:
+                gruppi.append([])
+            continue
+        m = _ETICHETTA.match(r)
+        if m:
+            gruppi[-1].append([m.group(1), m.group(2).strip()])
+        elif gruppi[-1]:
+            gruppi[-1][-1][1] += " " + r.strip()
+    uscita = []
+    for g in gruppi:
+        if g:
+            voci = ", ".join("(" + json.dumps(l, ensure_ascii=False) + ", "
+                             + json.dumps(t, ensure_ascii=False) + ")" for l, t in g)
+            uscita.append("#etichette(" + voci + ")")
+    return "\n#v(4pt)\n".join(uscita)
 
 
 # Uno schema o un comando più largo della colonna non è una mappa: scende di
-# corpo fino a 5,5 pt dentro la colonna, e sotto quel corpo (78 celle) scavalca
+# corpo fino a 7 pt dentro la colonna, e sotto quel corpo (61 celle) scavalca
 # le due colonne come una tabella larga. Una pagina A4 per una riga di `bash`
 # lascerebbe mezza colonna vuota.
-CELLE_COLONNA_MINIMO = 78
+# R-056: a 7 pt la colonna tiene 48 * 9 / 7 = 61 celle.
+CELLE_COLONNA_MINIMO = int(CELLE_COLONNA * 9 / 7)
 RIGHE_FLOTTANTE = 40
 # Una tabella da quattro colonne in su scavalca le due colonne come float, e un
 # float non si spezza. Misurato sui volumi del repo il 2026-09-25: le tabelle da
@@ -559,12 +604,15 @@ def _spoglia_homebrewery(righe: list[str]) -> list[str]:
     return fuori
 
 
-def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> str:
+def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False,
+              citate: frozenset[str] = frozenset()) -> str:
     """Il sottoinsieme di markdown che i master usano davvero → sorgente Typst.
 
     `base` accende le immagini (senza, restano testo: è il caso delle schede,
     dove il ritratto arriva per un'altra strada). `capolettera` mette il
-    versale d'apertura sul primo paragrafo vero del capitolo.
+    versale d'apertura sul primo paragrafo vero del capitolo. `citate` sono
+    le sigle nominate nel volume intero: un riquadro, che si converte da sé,
+    le deve conoscere.
     """
     md = accosta_parte_leggibile(md)      # la scheda è un riquadro solo (ADR-0105)
     # Un'immagine in mezzo a una riga di testo diventa una riga sua: il resto
@@ -578,12 +626,17 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
     # «[CANONE — DM 2026-07-31]») resta nel sorgente e non va in stampa. Prima
     # dei commenti: i marcatori sono commenti, e il testo fra i due non lo è.
     md = togli_storico(md)
+    citate = citate | sigle_citate(md)
+    md = alleggerisci(md, citate)         # le regole dei simboli (R-348)
     # I commenti HTML non sono testo: la catena HTML li toglie, questa li
     # stampava letterali («<!-- … -->» in mezzo alla pagina). Restano solo le
     # direttive d'impaginazione, che diventano pagine a una colonna.
     md = _COMMENTO.sub(lambda m: m.group(0) if _DIRETTIVA.fullmatch(m.group(0)) else "", md)
+    md = _SALTO_HTML.sub("<!-- nuova-pagina -->", md)
     righe = _spoglia_homebrewery(md.split("\n"))
     primo_paragrafo = None
+    paragrafi: set[int] = set()           # dove stanno in `out` i paragrafi veri
+    attacchi: list[tuple[int, str]] = []  # le righe che introducono un elenco
     ultimo_titolo = ""
     out: list[str] = []
     aperte = 0
@@ -592,6 +645,10 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
     # livello o superiore, cioè quando finisce la sezione della mappa.
     auto: int | None = None
     forza_tabella: str | None = None
+    pesi_tabella: list[str] = []
+    grandi = False                 # `<!-- tabella: numeri -->`
+    intera = False                 # `<!-- tabella: intera -->`
+    presenta = ""                  # la riga che presenta la tabella che viene
     i = 0
 
     def _su_a4(cosa: str = "una griglia o una mappa più larga della colonna") -> None:
@@ -601,7 +658,7 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
         mezzo ci sia solo testo: un titolo lasciato in fondo alla colonna, con
         la sua mappa sulla pagina dopo, è il difetto che si nota per primo.
         """
-        nonlocal aperte, auto
+        nonlocal aperte, auto, attacchi, paragrafi, primo_paragrafo
         k, livello = len(out), 4
         j = len(out) - 1
         while j >= 0 and len(out) - j <= 8:
@@ -613,6 +670,11 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
             j -= 1
         # Il fregio prima del titolo resta nella colonna: chiude la sezione di prima.
         out.insert(k, "#page(columns: 1)[")
+        # ciò che si era segnato per posizione scala con l'inserimento
+        attacchi = [(n + (n >= k), o) for n, o in attacchi]
+        paragrafi = {n + (n >= k) for n in paragrafi}
+        if primo_paragrafo is not None and primo_paragrafo >= k:
+            primo_paragrafo += 1
         aperte += 1
         auto = livello
         print(f"  · {cosa} va su una pagina A4: "
@@ -623,13 +685,25 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
 
         d = _DIRETTIVA.fullmatch(ln.strip())
         if d:
-            if d.group(1).startswith("tabella"):
+            if d.group(1).endswith("numeri"):
+                grandi = True
+            elif d.group(1).endswith("intera"):
+                intera = True
+            elif d.group(1).startswith("tabella"):
                 # vale per la prima tabella che segue: `larga` la fa scavalcare
                 # le due colonne, `colonna` la tiene dentro anche se la misura
                 # direbbe il contrario
                 forza_tabella = "true" if d.group(1).endswith("larga") else "false"
+            elif d.group(1).startswith("colonne"):
+                # larghezze relative per la prima tabella che segue
+                pesi_tabella = [x + "fr" for x in d.group(1).split(":", 1)[1].split()]
+            elif d.group(1) == "indice-mappe":
+                out.append("#indice-mappe()")
             elif d.group(1) == "nuova-pagina":
                 out.append("#pagebreak(weak: true)")
+            elif d.group(1) == "foglio-nuovo":
+                # fronte e retro: quel che segue comincia un foglio di carta suo
+                out.append('#pagebreak(weak: true, to: "odd")')
             elif d.group(1) == "/pagina":
                 if aperte:
                     out.append("]")
@@ -660,6 +734,9 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
                 sezioni, i = sezioni_leggibili(righe, i)
                 out.append(statblocco_typ("\n".join(blocco), ultimo_titolo, sezioni))
                 continue
+            if e_etichette(blocco):
+                out.append(etichette_typ(blocco))
+                continue
             celle = max((larghezza_visiva(r) for r in blocco), default=0)
             larga = False
             if not aperte and celle > CELLE_COLONNA:
@@ -673,8 +750,18 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
                       f"(«{ultimo_titolo or 'senza titolo'}»): accorcia le annotazioni a "
                       f"{CELLE_PAGINA} celle", file=sys.stderr)
             testo = "\n".join(blocco).replace("`", "\u0060")
+            # R-056: una griglia che scavalca le colonne porta con sé il suo titolo
+            # (la riga di testa appena prima), altrimenti il float lo lascerebbe solo
+            titolo = ""
+            if larga:
+                k = len(out) - 1
+                while k >= 0 and not out[k].strip():
+                    k -= 1
+                if k >= 0 and out[k].startswith("=") and not out[k].startswith("#"):
+                    titolo = out.pop(k)
             out.append("#griglia(" + json.dumps(testo, ensure_ascii=False)
-                       + (", larga: true" if larga else "") + ")")
+                       + (", larga: true" if larga else "")
+                       + (", titolo: [\n" + titolo + "\n]" if titolo else "") + ")")
             continue
 
         if ln.strip().startswith("|") and i + 1 < len(righe) and re.match(
@@ -693,7 +780,29 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
             if ultimo_titolo:
                 forza += " sezione: " + json.dumps(_testo_semplice(ultimo_titolo), ensure_ascii=False) + ","
             forza_tabella = None
-            out.append(f"#tabella({n}, pagina: true," if aperte else f"#tabella({n},{forza}")
+            # una tabella intera si porta sempre il titolo: stanno nello stesso
+            # blocco che non si spezza, e il titolo non resta orfano
+            titoli = ([] if aperte and not intera
+                      else _titoli_della_tabella(out, righe, i, sempre=intera))
+            testa_typ = f"#tabella({n}, pagina: true," if aperte else f"#tabella({n},{forza}"
+            if pesi_tabella and len(pesi_tabella) != n:
+                print(f"  ⚠ colonne: {len(pesi_tabella)} pesi per una tabella di {n} colonne, ignorati",
+                      file=sys.stderr)
+            if len(pesi_tabella) == n:
+                testa_typ += f" pesi: ({', '.join(pesi_tabella)}),"
+            pesi_tabella = []
+            if grandi:
+                testa_typ += " grandi: true,"
+                grandi = False
+            if intera:
+                testa_typ += " intera: true,"
+                intera = False
+            if titoli:
+                # il titolo va con la tabella, che può salire in cima alla pagina
+                out += [testa_typ + presenta + " titolo: [", *titoli, "],"]
+            else:
+                out.append(testa_typ + presenta)
+            presenta = ""
             out += [f"  [*{inline(h)}*]," if h.strip() else "  []," for h in testa]
             for r in corpo:
                 out += [f"  [{inline(c)}]," for c in (r + [""] * n)[:n]]
@@ -707,10 +816,35 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
             blocco, aloud = [], False
             while i < len(righe) and righe[i].lstrip().startswith(">"):
                 t = righe[i].lstrip().lstrip(">").strip()
-                if t.startswith("*") and not t.startswith("**"):
+                if t.startswith("*") and not t.startswith(("**", "* ")):
                     aloud = True
                 blocco.append(t)
                 i += 1
+            titolo = re.compile(r"#{1,6}\s+(.*)")
+            # Come in CommonMark: un numero diverso da 1 apre un elenco solo a
+            # inizio capoverso, altrimenti è una frase andata a capo («…il giorno / 24.»).
+            elenco = any(
+                re.match(r"(?:[-*]|1\.)\s", t)
+                or (re.match(r"\d+\.\s", t) and (n == 0 or not blocco[n - 1]))
+                for n, t in enumerate(blocco)
+            )
+            if elenco or any(t.startswith("|") or titolo.match(t) for t in blocco):
+                # Tabelle, titoli ed elenchi citati si leggono come tali: uniti
+                # in un solo paragrafo uscivano con le barre (R-345), coi «###»
+                # o coi trattini a vista (R-355). La tabella sta nel riquadro,
+                # quindi non può scavalcare le colonne.
+                dentro = []
+                for n_riga, t in enumerate(blocco):
+                    if t.startswith("|") and (n_riga == 0 or not blocco[n_riga - 1].startswith("|")):
+                        dentro.append("<!-- tabella: colonna -->")
+                    # un titolo dentro un riquadro resta nel riquadro, in neretto:
+                    # come titolo vero finirebbe in indice e segnalibri (R-355)
+                    m_tit = titolo.match(t)
+                    dentro += ["", f"**{m_tit.group(1).replace('**', '')}**", ""] if m_tit else [t]
+                out.append("#leggi[" if aloud else "#nota[")
+                out.append(md_to_typ("\n".join(dentro), base, citate=citate))
+                out.append("]")
+                continue
             testo = " ".join(x for x in blocco if x)
             out.append(("#leggi[" if aloud else "#nota[") + inline(testo) + "]")
             continue
@@ -739,7 +873,7 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
             i += 1
             continue
 
-        if re.match(r"^#{1,4}\s", ln):
+        if re.match(r"^#{1,6}\s", ln):
             lvl = len(ln) - len(ln.lstrip("#"))
             if auto is not None and lvl <= auto:
                 out.append("]")
@@ -748,12 +882,13 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
             ultimo_titolo = re.sub(r"\s*\[[^\]]*\]\s*$", "", ln[lvl:].strip())
             out.append("=" * lvl + " " + inline(ln[lvl:].strip()))
         elif re.match(r"^---+\s*$", ln):
-            out.append("#fregio()")
+            out.append(segno_di_stacco(righe, i))
         elif re.match(r"^\s*[-*]\s+", ln) or re.match(r"^\s*\d+\.\s+", ln):
             # Anche la voce di elenco assorbe le righe di continuazione: nei
             # master vanno spesso a capo, e trattarle come paragrafi a sé
             # staccava la coda della frase dal suo punto elenco.
             segno = "-" if re.match(r"^\s*[-*]\s+", ln) else "+"
+            prima_riga = i
             voce = [re.sub(r"^\s*(?:[-*]|\d+\.)\s+", "", ln)]
             while i + 1 < len(righe) and righe[i + 1].strip() and not _BLOCCO.match(righe[i + 1]):
                 i += 1
@@ -766,7 +901,17 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
                 numero = re.match(r"^\s*(\d+)\.", ln).group(1)
                 if int(numero) > 1 and not re.match(r"^(?:\+|\d+\.) ", prima):
                     segno = numero + "."
-            out.append(f"{segno} " + inline(" ".join(voce)))
+            if introduce_sotto_elenco(righe, prima_riga, i):
+                # La voce si stampa come elenco a sé, in un blocco che resta col
+                # primo punto del sotto-elenco: il numero va scritto.
+                if segno != "-":
+                    segno = re.match(r"^\s*(\d+)\.", ln).group(1) + "."
+                sopra = bool(prima_riga and righe[prima_riga - 1].strip())
+                sotto = bool(righe[i + 1].strip())
+                out.append(f"#voce-che-apre(sopra: {str(sopra).lower()}, sotto: {str(sotto).lower()})"
+                           f"[{segno} " + inline(" ".join(voce)) + "]")
+            else:
+                out.append(f"{segno} " + inline(" ".join(voce)))
         elif ln.strip() == "":
             out.append("")
         else:
@@ -779,7 +924,25 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
                 para.append(righe[i])
             if primo_paragrafo is None:
                 primo_paragrafo = len(out)
-            out.append(inline(" ".join(x.strip() for x in para)))
+            testo = " ".join(x.strip() for x in para)
+            prima = next((n for n in range(len(out) - 1, -1, -1) if out[n].strip()), None)
+            dopo_paragrafo = prima in paragrafi      # allora la prima riga rientra
+            if introduce_tabella(testo, righe, i):
+                # la riga va con la tabella: anche quella che scavalca le colonne
+                presenta = f" presenta: [{inline(testo)}],"
+                if dopo_paragrafo:
+                    presenta += " rientro: true,"
+                i += 1
+                continue
+            if introduce_elenco(testo, righe, i):
+                opzioni = []
+                if i + 1 < len(righe) and righe[i + 1].strip():
+                    opzioni.append("stretto: true")
+                if dopo_paragrafo:
+                    opzioni.append("rientro: true")
+                attacchi.append((len(out), f"({', '.join(opzioni)})" if opzioni else ""))
+            paragrafi.add(len(out))
+            out.append(inline(testo))
         i += 1
 
     # Il versale d'apertura va sul primo paragrafo VERO del capitolo, e solo se
@@ -791,6 +954,9 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False) -> s
                 "#capolettera(" + json.dumps(testo[0], ensure_ascii=False)
                 + ", [" + testo[1:] + "])"
             )
+    for n, opzioni in attacchi:
+        if not out[n].startswith("#capolettera("):
+            out[n] = f"#attacco{opzioni}[{out[n]}]"
     # Una pagina a una colonna lasciata aperta chiude col capitolo: Typst
     # altrimenti muore con «unclosed delimiter» in fondo al volume.
     out.extend("]" * aperte)
@@ -1044,6 +1210,246 @@ def carte(cap: dict, base: Path, f: Path) -> str:
 
 # ── assemblaggio ─────────────────────────────────────────────────────────────
 
+# ── i simboli (R-348) ────────────────────────────────────────────────────────
+# Nessun simbolo nei titoli. Nel testo restano i disegnati (rombo, pergamena,
+# cerchio, triangolo, quadrato), i simboli delle mappe e i glifi di testo;
+# spunte e sigle si tolgono quando precedono testo, le decorative sempre; una
+# cella di soli simboli resta com'è, perché lì il simbolo è il dato. L'elenco
+# sta in `typst/simboli.json`, che leggono anche il tema e il controllo.
+
+SIMBOLI = json.loads((ROOT / "scripts" / "typst" / "simboli.json").read_text(encoding="utf-8"))
+ICONA = re.compile("[\u2139\u2300-\u23ff\u2600-\u27bf\u2b00-\u2bff\U0001F000-\U0001FAFF]\uFE0F?")
+_ICONA_E_SPAZI = re.compile(f"(?P<i>{ICONA.pattern}) *")
+TESTO = frozenset(SIMBOLI["testo"])
+SPUNTE = frozenset(SIMBOLI["spunte"])
+SIGLE = frozenset(SIMBOLI["sigle"])
+
+
+def simboli_di_mappa() -> frozenset[str]:
+    """La legenda (fonte unica, ADR-0048) più i pochi segni che i master usano in mappa."""
+    return frozenset(k[0] for k in legenda.simboli()) | frozenset(SIMBOLI["mappa"])
+
+
+def _nel_testo() -> frozenset[str]:
+    """Le icone che restano dove stanno: disegnate (salvo spunte e sigle) e di mappa."""
+    disegnate = frozenset(c for c, _, _ in SIMBOLI["disegnati"])
+    return (disegnate | simboli_di_mappa() | TESTO) - SPUNTE - SIGLE
+
+
+def senza_icone(titolo: str) -> str:
+    """Un titolo senza simboli: restano le parole e i glifi di testo (→, ①)."""
+    pulito = _ICONA_E_SPAZI.sub(lambda m: m.group(0) if m.group("i")[0] in TESTO else "", titolo)
+    return titolo if pulito == titolo else pulito.rstrip()
+
+
+_CITATA_PER_NOME = {h: re.compile(rf"\b{h[:-1]}[ae]\s+({h[0]}\d{{1,2}})(?!\w)", re.I)
+                    for h in SIMBOLI["sigle_di_colonna"]}
+
+
+def sigle_citate(md: str) -> frozenset[str]:
+    """Le sigle che il testo nomina («i momenti marcati 🌙», «la sinergia S3»):
+    toglierle romperebbe il rimando."""
+    icone = frozenset(m.group(1) for m in re.finditer(r"\b(?:marcat|segnat)[oiae]\s+(\S)\uFE0F?", md)
+                      if m.group(1) in SIGLE)
+    return icone.union(m.group(1).upper() for r in _CITATA_PER_NOME.values() for m in r.finditer(md))
+
+
+def togli_sigle_di_colonna(righe: list[str], citate: frozenset[str]) -> None:
+    """Sotto «Sinergia», «**S1 — Paradox Blessing**» perde «S1 — »: ripete
+    l'intestazione e il nome basta (scelta del DM del 2026-12-23, ADR-0199).
+
+    Vale per le colonne di `sigle_di_colonna` in `typst/simboli.json`. La sigla
+    resta se il capitolo la richiama fuori dalla sua cella, o se un altro
+    capitolo la nomina con la parola intera («la sinergia S1»).
+    """
+    celle: list[tuple[int, int, re.Match]] = []
+    colonne: dict[int, str] = {}
+    for n, r in enumerate(righe):
+        if not r.lstrip().startswith("|"):
+            colonne = {}
+            continue
+        parti = _PALO.split(r)
+        if n + 1 < len(righe) and _SEPARATORE.match(righe[n + 1]):
+            colonne = {k: h.strip(" *_")[0] for k, h in enumerate(parti)
+                       if h.strip(" *_") in SIMBOLI["sigle_di_colonna"]}
+            continue
+        for k, iniziale in colonne.items():
+            m = re.match(rf"(\s*\**)({iniziale}\d{{1,2}}) — ", parti[k]) if k < len(parti) else None
+            if m:
+                celle.append((n, k, m))
+    if not celle:
+        return
+    testo = "\n".join(righe)
+    definite = Counter(m.group(2) for _, _, m in celle)
+    for n, k, m in celle:
+        sigla = m.group(2)
+        if sigla in citate or len(re.findall(rf"(?<![\w.]){sigla}(?!\w)", testo)) > definite[sigla]:
+            continue
+        parti = _PALO.split(righe[n])
+        parti[k] = m.group(1) + parti[k][m.end():]
+        righe[n] = "|".join(parti)
+
+
+# dopo l'icona viene una parola o un numero, anche dietro segni che li aprono
+# (neretto, virgolette, «+», e in Typst `#strong[`); «/» e «=» non aprono niente
+_SEGUE_TESTO = re.compile(r"""(?:\s|\#[\w-]+(?:\([^)]*\))?\[|[*_(\[«“"'`\\+\-−–—~≈])*[^\W_]""")
+# due simboli uniti solo da una congiunzione o da una barra: «🛡️ o ⚒️», «✅ / ❌»
+_UNITI = r"\s*(?:\b(?:o|od|oppure|e|ed|né)\b|/)\s*"
+_UNITO_DOPO = re.compile(_UNITI + ICONA.pattern)
+_UNITO_PRIMA = re.compile(ICONA.pattern + _UNITI + "$")
+_COORDINATA = re.compile(r"\s*\*{0,2}[A-Z]\d{2}\b")
+
+
+def decora(prima: str, dopo: str) -> bool:
+    """La spunta o la sigla fra `prima` e `dopo` accompagna delle parole.
+
+    Se no è il dato e resta: davanti non ha una parola, sta da sola nel suo
+    neretto, oppure è in coppia con un altro simbolo («chi ha 🛡️ o ⚒️»).
+    """
+    if _UNITO_DOPO.match(dopo) or _UNITO_PRIMA.search(prima):
+        return False
+    prima, dopo = ICONA.sub("", prima), ICONA.sub("", dopo)
+    enfasi = re.search(r"(?:\*+|_+)$", prima)
+    if enfasi and dopo.startswith(enfasi[0]) and prima.count(enfasi[0]) % 2:
+        return False
+    return bool(_SEGUE_TESTO.match(dopo))
+
+
+def pulisci_cella(cella: str, citate: frozenset[str] = frozenset()) -> str:
+    if not ICONA.search(cella) or not re.sub(r"[*_\s]", "", ICONA.sub("", cella)):
+        return cella
+    restano, mappa = _nel_testo(), simboli_di_mappa()
+    fuori, fin = "", 0
+    for m in ICONA.finditer(cella):
+        c, dopo = m.group(0)[0], cella[m.end():]
+        if c in restano:
+            continue
+        if c in SPUNTE | SIGLE:
+            # «**1** ✅»: non precede niente, è il dato
+            if c in citate or not decora(cella[:m.start()], dopo):
+                continue
+            if c in mappa and _COORDINATA.match(dopo):
+                continue
+        fuori += cella[fin:m.start()]
+        fin = m.end()
+        resto = cella[fin:].lstrip(" ")
+        if not resto or resto[0] in ".,;:!?)»]" or (resto.startswith("**") and fuori.count("**") % 2):
+            fuori = fuori.rstrip(" ") if fuori.strip() else fuori
+        elif not fuori or fuori[-1] in " (*«[":
+            fin = len(cella) - len(resto)
+    return fuori + cella[fin:]
+
+
+_VOCE_ELENCO = re.compile(r"\s*(?:[-*]|1\.)\s")
+
+
+def introduce_elenco(testo: str, righe: list[str], i: int) -> bool:
+    """La riga finisce con «:» (anche in neretto o corsivo) e sotto comincia un elenco."""
+    if not re.sub(r"[*_\s]+$", "", testo).endswith(":"):
+        return False
+    dopo = next((r for r in righe[i + 1:] if r.strip()), "")
+    return bool(_VOCE_ELENCO.match(dopo))
+
+
+_SEPARATORE = re.compile(r"\s*\|[\s:|-]+\|\s*$")
+# oltre questa misura (due righe di colonna) è un capoverso, non la riga che presenta
+RIGA_CHE_PRESENTA = 120
+
+
+def introduce_tabella(testo: str, righe: list[str], i: int) -> bool:
+    """Una riga breve che finisce con «.» o «:» (anche in neretto) e sotto comincia una tabella."""
+    piano = re.sub(r"[*_`]+", "", testo).strip()
+    if len(piano) > RIGA_CHE_PRESENTA or not piano.endswith((".", ":")):
+        return False
+    j = i + 1
+    while j < len(righe) and (not righe[j].strip() or re.match(r"\s*<!--\s*tabella:[^>]*-->\s*$", righe[j])):
+        j += 1
+    return (j + 1 < len(righe) and righe[j].lstrip().startswith("|")
+            and bool(_SEPARATORE.match(righe[j + 1])))
+
+
+_PUNTO = re.compile(r"(\s*)(?:[-*]|\d+\.)\s")
+
+
+def introduce_sotto_elenco(righe: list[str], prima: int, ultima: int) -> bool:
+    """La voce (righe `prima`..`ultima`) è seguita da un punto più rientrato."""
+    dopo = next((r for r in righe[ultima + 1:] if r.strip()), "")
+    m = _PUNTO.match(dopo)
+    return bool(m) and len(m.group(1)) > len(_PUNTO.match(righe[prima]).group(1))
+
+
+_RIGA_TITOLO = re.compile(r"\s*(>\s*)*#{1,6}\s")
+_PALO = re.compile(r"(?<!\\)\|")
+
+
+def _titoli_della_tabella(out: list[str], righe: list[str], dopo: int,
+                          sempre: bool = False) -> list[str]:
+    """Toglie da `out`, e restituisce, i titoli di una tabella che chiude il capitolo.
+
+    Vale se fra titolo e tabella non c'è altro e dalla riga `dopo` in poi non
+    viene niente. Con un'altra sezione dopo, un float rimandato alla pagina
+    seguente se la lascerebbe passare davanti (33 casi nei booklet, R-348).
+    Il livello 1 apre un capitolo e non si sposta. Con `sempre` (tabella
+    `intera`) il titolo che la precede va con lei anche se il capitolo continua.
+    """
+    for r in [] if sempre else righe[dopo:]:
+        t = r.strip()
+        if t and not re.match(r"---+$", t) and not (t.startswith("<!--") and t.endswith("-->")):
+            return []
+    k = len(out)
+    while k and (not out[k - 1].strip() or re.match(r"={2,6} ", out[k - 1])):
+        k -= 1
+    titoli = [r for r in out[k:] if r.strip()]
+    if titoli:
+        del out[k:]
+    return titoli
+
+
+def alleggerisci(md: str, citate: frozenset[str] = frozenset()) -> str:
+    """Il markdown con le regole dei simboli applicate; i blocchi di codice restano intatti."""
+    citate = citate | sigle_citate(md)
+    righe = md.split("\n")
+    recinto = False
+    for n, r in enumerate(righe):
+        if r.lstrip().startswith("```"):
+            recinto = not recinto
+        elif recinto or not ICONA.search(r):
+            continue
+        elif _RIGA_TITOLO.match(r):
+            righe[n] = senza_icone(r)
+        else:
+            for simbolo, parole in SIMBOLI["esito_in_parole"].items():
+                r = re.sub(rf"\b(esito) {simbolo}\uFE0F?", rf"\1 {parole}", r)
+            if r.lstrip().startswith("|"):
+                righe[n] = "|".join(pulisci_cella(c, citate) for c in _PALO.split(r))
+            else:
+                righe[n] = pulisci_cella(r, citate)
+    togli_sigle_di_colonna(righe, citate)
+    return "\n".join(righe)
+
+
+def togli_foglio_in_coda(testo: str) -> str:
+    """In fondo al volume `foglio-nuovo` non ha un «dopo»: lasciato lì aggiunge
+    una pagina bianca con la sola testatina."""
+    return re.sub(r'(\n#pagebreak\(weak: true, to: "odd"\)\s*?)+(?=(\n\s*#appendice-creature\(\))?\s*\Z)',
+                  "", testo.rstrip()) + "\n"
+
+
+def segno_di_stacco(righe: list[str], i: int) -> str:
+    """Il rombo solo se dopo lo stacco viene del testo: un titolo separa già,
+    e alla fine del capitolo non c'è niente da separare."""
+    for r in righe[i + 1:]:
+        t = r.strip()
+        if "nuova-pagina" in t:
+            break
+        if not t or (t.startswith("<!--") and t.endswith("-->")):
+            continue
+        if _RIGA_TITOLO.match(r) or re.match(r"---+$", t):
+            break
+        return "#fregio()"
+    return "#stacco()"
+
+
 def capitoli(man: dict, base: Path, tutti: bool) -> list[tuple[dict, str, Path]]:
     fuori = []
     for c in man.get("chapters", []):
@@ -1259,6 +1665,18 @@ def marca_indice(typ: str) -> str:
     return "\n".join(fuori)
 
 
+def citate_nel_volume(base: Path, elenco: list, nel_volume) -> frozenset[str]:
+    """Le sigle che un capitolo qualunque del volume nomina."""
+    testi = []
+    for cap, _, f in elenco:
+        if cap.get("layout") in ("schede", "carte"):
+            continue
+        testi.append(togli_storico(leggi_per_la_stampa(f, nel_volume, cap.get("sezioni"))))
+        testi += [togli_storico((base / cap[k]).read_text(encoding="utf-8"))
+                  for k in ("apertura", "chiusura") if cap.get(k)]
+    return frozenset().union(*map(sigle_citate, testi))
+
+
 def sorgente(man: dict, base: Path, tutti: bool, carta: str = "avorio",
              formato: str = "a4") -> str:
     elenco = capitoli(man, base, tutti)
@@ -1299,56 +1717,63 @@ def sorgente(man: dict, base: Path, tutti: bool, carta: str = "avorio",
             m_ = re.match(r"^\s*([IVXLC]+)\s*·", titolo)
             for c in chi_si_incontra.mappe_stampate(leggi_per_la_stampa(f, nel_volume, cap.get("sezioni"))):
                 volume["native"].setdefault(c, f"capitolo {m_.group(1)}" if m_ else f"capitolo «{titolo}»")
-    for cap, titolo, f in elenco:
-        if cap.get("layout") == "schede":
-            parti.append(schede(cap, base, f))
-            parti.append("")
-            continue
-        if cap.get("layout") == "carte":
-            parti.append(carte(cap, base, f))
-            parti.append("")
-            continue
-        fr = fregio_per(titolo, f, base, man.get("fregio"))
-        parti.append(f"#capitolo-aperto({json.dumps(titolo, ensure_ascii=False)}, "
-                     f"{'none' if not fr else json.dumps(fr, ensure_ascii=False)})")
-        if f.name not in etichettati:
-            etichettati.add(f.name)
-            parti.append(f"#metadata(\"capitolo\") <{RIMANDI[f.name]}>")
-        md = leggi_per_la_stampa(f, nel_volume, cap.get("sezioni"))
-        # la regia e la cassetta nominano tutti, ma lì non si incontra nessuno
-        if indice is not None and not chi_si_incontra.CONSULTAZIONE.search(titolo):
+    citate = citate_nel_volume(base, elenco, nel_volume)
+    with raccogli_scelte() as scelte:
+        for cap, titolo, f in elenco:
+            if cap.get("layout") == "schede":
+                parti.append(schede(cap, base, f))
+                parti.append("")
+                continue
+            if cap.get("layout") == "carte":
+                parti.append(carte(cap, base, f))
+                parti.append("")
+                continue
+            fr = fregio_per(titolo, f, base, man.get("fregio"))
+            parti.append(f"#capitolo-aperto({json.dumps(titolo, ensure_ascii=False)}, "
+                         f"{'none' if not fr else json.dumps(fr, ensure_ascii=False)})")
+            if f.name not in etichettati:
+                etichettati.add(f.name)
+                parti.append(f"#metadata(\"capitolo\") <{RIMANDI[f.name]}>")
+            md = leggi_per_la_stampa(f, nel_volume, cap.get("sezioni"))
+            # la regia e la cassetta nominano tutti, ma lì non si incontra nessuno
+            if indice is not None and not chi_si_incontra.CONSULTAZIONE.search(titolo):
+                if volume is not None:
+                    m_ = re.match(r"^\s*([IVXLC]+)\s*·", titolo)
+                    volume["capitolo"] = f"capitolo {m_.group(1)}" if m_ else f"capitolo «{titolo}»"
+                md, fatto = chi_si_incontra.arricchisci(md, f, indice, pg, volume=volume)
+                # quel che arriva da un altro master parla ancora di «DEF-4»
+                md = traduci_rimandi(md, f, nel_volume)
+                for riga in fatto:
+                    print(f"  · {titolo[:40]}: {riga}", file=sys.stderr)
+            # `"apertura"` (ADR-0122, S1): l'introduzione del capitolo, scritta a
+            # parte perché il master letto per `sezioni` non ne ha una. Dopo il
+            # riquadro «Chi si incontra», così gli sta davanti
+            if cap.get("apertura"):
+                md = con_apertura(md, (base / cap["apertura"]).read_text(encoding="utf-8"))
+            # `"chiusura"`: i PX del capitolo e chi sale, in fondo (§2-quater, punto 5)
+            if cap.get("chiusura"):
+                md = con_chiusura(md, (base / cap["chiusura"]).read_text(encoding="utf-8"))
+            if cap.get("sezioni"):
+                md = fondi_contratto_e_scheda(md)
             if volume is not None:
-                m_ = re.match(r"^\s*([IVXLC]+)\s*·", titolo)
-                volume["capitolo"] = f"capitolo {m_.group(1)}" if m_ else f"capitolo «{titolo}»"
-            md, fatto = chi_si_incontra.arricchisci(md, f, indice, pg, volume=volume)
-            # quel che arriva da un altro master parla ancora di «DEF-4»
-            md = traduci_rimandi(md, f, nel_volume)
-            for riga in fatto:
-                print(f"  · {titolo[:40]}: {riga}", file=sys.stderr)
-        # `"apertura"` (ADR-0122, S1): l'introduzione del capitolo, scritta a
-        # parte perché il master letto per `sezioni` non ne ha una. Dopo il
-        # riquadro «Chi si incontra», così gli sta davanti
-        if cap.get("apertura"):
-            md = con_apertura(md, (base / cap["apertura"]).read_text(encoding="utf-8"))
-        # `"chiusura"`: i PX del capitolo e chi sale, in fondo (§2-quater, punto 5)
-        if cap.get("chiusura"):
-            md = con_chiusura(md, (base / cap["chiusura"]).read_text(encoding="utf-8"))
-        if cap.get("sezioni"):
-            md = fondi_contratto_e_scheda(md)
-        if volume is not None:
-            md = sigle_d_appendice(md)
-        corpo = md_to_typ(md, f.parent,
-                          capolettera=bool(cap.get("capolettera", predefinito)))
-        corpo = re.sub(r"\A\s*=\s[^\n]*\n", "", corpo)   # il titolo lo dà il manifest
-        if man.get("pagine_nei_rimandi"):
-            corpo = numera_rimandi(corpo, romani=bool(cap.get("rimandi_romani")))
-        parti.append(corpo)
-        parti.append("")
+                md = sigle_d_appendice(md)
+            corpo = md_to_typ(md, f.parent, citate=citate,
+                              capolettera=bool(cap.get("capolettera", predefinito)))
+            corpo = re.sub(r"\A\s*=\s[^\n]*\n", "", corpo)   # il titolo lo dà il manifest
+            if man.get("pagine_nei_rimandi"):
+                corpo = numera_rimandi(corpo, romani=bool(cap.get("rimandi_romani")))
+            parti.append(corpo)
+            parti.append("")
     if appendice:
         parti.append("#appendice-creature()")
     if volume is not None and volume["mappe"] and indice is not None:
         parti.append(appendice_mappe(volume["mappe"], indice, base))
-    testo = "\n".join(parti)
+    # R-362: solo nel volume intero del DM, in fondo
+    aperte = appendice_scelte(man, scelte) if tutti else ""
+    if aperte:
+        parti.append(f'#capitolo-aperto("{TITOLO_SCELTE}", none)')
+        parti.append(md_to_typ(aperte, base))
+    testo = togli_foglio_in_coda("\n".join(parti))
     # L'indice analitico e' opt-in dal manifest: non tutti i volumi lo vogliono
     # (un teaser di due pagine con un indice analitico e' una presa in giro).
     if man.get("indice_analitico"):
@@ -1364,7 +1789,10 @@ def sorgente(man: dict, base: Path, tutti: bool, carta: str = "avorio",
             print("  · indice analitico chiesto ma nessun nome del glossario "
                   "compare in questo volume: la pagina non si aggiunge",
                   file=sys.stderr)
-    return testo
+    # R-336: indice di una pagina e «§» convertiti in numeri di pagina
+    esito = indice_stampa.applica(testo, man, base, elenco, ROOT)
+    print(f"  · {indice_stampa.riassunto(esito)}", file=sys.stderr)
+    return esito.typ
 
 
 def appendice_mappe(mappe: dict, indice, base: Path) -> str:
@@ -1480,7 +1908,7 @@ def titoli_annidati(src: str) -> str:
 
 
 def compila(motore: str, typ: Path, pdf: Path,
-            esito_completo: list | None = None) -> tuple[subprocess.CompletedProcess, bool]:
+            esito_completo: list | None = None, ingressi: dict[str, str] | None = None) -> tuple[subprocess.CompletedProcess, bool]:
     """Un `typst compile` (ADR-0116), col ripiego sui tag PDF dichiarato dal chiamante.
 
     Typst 0.15.1 ha un bug interno nella costruzione dell'albero dei tag PDF
@@ -1494,7 +1922,7 @@ def compila(motore: str, typ: Path, pdf: Path,
     # come misura_stampa e varianti_stampa: emoji e simboli non cadono più su
     # un font della macchina che compila (ADR-0130).
     e = typst_motore.compila(typ, pdf, root=ROOT, font=FONTS, pacchetti=PACCHETTI,
-                             solo_font_del_repo=True, pdfua=True, pdfa=PDFA)
+                             solo_font_del_repo=True, pdfua=True, pdfa=PDFA, ingressi=ingressi)
     if esito_completo is not None:
         esito_completo.append(e)
     return subprocess.CompletedProcess([motore, "compile", str(typ)], 0 if e.ok else 1, "", e.errore), e.senza_tag
@@ -1552,6 +1980,16 @@ def main() -> int:
                     help="«a5» compone il libretto a una colonna (9.6 pt): si impone poi "
                          "due pagine per foglio A4 con «dm volume --imposto», e il corpo "
                          "resta leggibile invece di scendere al 71%%")
+    ap.add_argument("--sigillo", choices=("sigillo", "scudo", "runa", "antica", "drago", "alloro", "alato", "stendardo", "nastro", "ulivo", "cartiglio"), default=None,
+                    help="la forma che contiene il numero di pagina col fregio «piede» (default del "
+                         "tema: la targa antica; autori e licenze in typst/stemmi/CREDITI.md)")
+    ap.add_argument("--fregio", choices=("destra", "entrambe", "piede", "lunga", "nessuno"), default=None,
+                    help="il fregio del margine esterno: «piede» (default del tema) linguetta a destra, "
+                         "booklet e capitolo in basso, numero nella targa; «lunga» la linguetta su "
+                         "entrambe le facciate (ADR-0189); «destra» e «entrambe» la linguetta a tre righe (solo "
+                         "sulle destre, o anche a sinistra); «nessuno» il libro di prima")
+    ap.add_argument("--bandella", choices=("piatta", "filo", "coda", "cartiglio"), default=None,
+                    help="la forma della bandella in basso col fregio «piede» (default del tema: filo, con le cuspidi e il filo d'oro)")
     ap.add_argument("--per-scheda", action="store_true",
                     help="in più, un PDF per ogni scheda in schede/ (da mandare a un giocatore solo)")
     args = ap.parse_args()
@@ -1573,6 +2011,7 @@ def main() -> int:
     # La regola di degradazione pulita sta in `binari.py` (ADR-0027): se manca,
     # dice come installarlo ed esce con 2 — prima di aprire qualunque file.
     binario = typst_motore.esigi()
+    ingressi = {k: v for k, v in (("fregio", args.fregio), ("sigillo", args.sigillo), ("bandella", args.bandella)) if v} or None
 
     typ = base / f"{mp.stem.replace('.manifest', '')}.typ"
     pdf = base / f"{mp.stem.replace('.manifest', '')}-STAMPA.pdf"
@@ -1589,7 +2028,7 @@ def main() -> int:
     typ.write_text(src, encoding="utf-8")
 
     completo: list = []
-    esito, degradato = compila(binario, typ, pdf, completo)
+    esito, degradato = compila(binario, typ, pdf, completo, ingressi)
 
     if not args.keep_typ:
         typ.unlink(missing_ok=True)

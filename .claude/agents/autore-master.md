@@ -24,3 +24,5 @@ Restituisci: i file toccati, le misure prima e dopo, e le domande aperte per il
 DM con file e riga. Non dichiarare migliore una prosa: lo decide il voto alla
 cieca del DM (ADR-0093).
 Chiudi con la riga «Documentazione da aggiornare:» e i documenti che la modifica tocca, oppure «nessuna»: l'agente `autore-documenti` lavora da qui.
+
+Nella catena composta: Produttore: nella catena di una richiesta mista apre e prima di `autore-prosa-gioco`; poi i verificatori e `autore-documenti` (ADR-0175). Il master viene prima della prosa (D3): la prosa di gioco la scrive `autore-prosa-gioco` sul master già consolidato.

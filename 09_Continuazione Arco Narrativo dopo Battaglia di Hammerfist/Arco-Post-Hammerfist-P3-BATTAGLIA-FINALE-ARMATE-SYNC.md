@@ -1,6 +1,6 @@
 # Battaglia Finale di Rethmar — Sincronizzazione Armate (v2)
 
-**Scopo**: allineare i numeri dell'Orda della Mano Rossa che raggiungono Rethmar al **Day 42** del March Clock ufficiale RHoD (adattato Channath Vale / Dalelands, 1372 DR; Day 40 = Notte dei Drow/Fase 0, Day 41 = orda in vista, Day 42 = arrivo + Fasi 1-4) con la struttura di battaglia in `Arco-Post-Hammerfist-P3-BATTAGLIA-FINALE-RETHMAR-STRUTTURA.md`, i calcoli di `00_Red Hand Of Doom/Armate-CALCOLI-ESERCITI-DINAMICI.md` v2 e il cronoprogramma di `00_Red Hand Of Doom/Armate-SINCRONIZZAZIONE-CAMPAGNA.md` v2.
+**Scopo**: allineare i numeri dell'Orda della Mano Rossa che raggiungono Rethmar al **Day 42** del March Clock ufficiale RHoD (adattato Channath Vale / Dalelands, 1372 DR; Day 40 = Notte dei Drow/Fase 0, Day 41 = orda in vista, Day 42 = arrivo, Day 43-45 = Fasi 1-4) con la struttura di battaglia in `Arco-Post-Hammerfist-P3-BATTAGLIA-FINALE-RETHMAR-STRUTTURA.md`, i calcoli di `00_Red Hand Of Doom/Armate-CALCOLI-ESERCITI-DINAMICI.md` v2 e il cronoprogramma di `00_Red Hand Of Doom/Armate-SINCRONIZZAZIONE-CAMPAGNA.md` v2.
 
 > **Regola dual-clock**: *March Clock* (Day 1→42, AP adattato, deterministico) governa **quando** arriva l'Orda; *Ritual Clock* Azarr Kul (`/18`) governa **se** l'Avatar di Tiamat si manifesta. I due procedono **indipendenti** salvo interventi PG esplicitamente registrati.
 
@@ -148,7 +148,7 @@ Compie **~60%** dell'Orda presente. Distribuzione tipica (scenario C):
 | 28 | Checkpoint logistico | **Kormul** (Dwarfroad) | -200 attrito | Rethmar chiude porte |
 | 32 | Avanguardia a 2 giorni | Dawn Way, 40mi da Rethmar | -400 imboscate Lions of Rethmar | Ultimo convoglio civile |
 | 35 | Witchcross cade | **Witchcross** (east Shaarcah) | -150 (difensori elfici se Tiri-Kitor alleati) | — |
-| 36 | Accampamento assedio | Pianura N-O di Rethmar | -150 malattie | — |
+| 35-37 | Sosta di Sonjak | Rovine di Witchcross | -150 malattie | — |
 | 40 | Avanguardia drow | **Rethmar** (cripte) | — | Fase 0 Notte dei Drow (se innescata) |
 | 42 | Arrivo a Rethmar, accampamento | **Rethmar** (Dawn Way) | Totale in §3 | Orda in vista |
 | **43** | **Fase 1 Assedio (Giorno d'assedio 1)** | **Rethmar** | — | Battaglia finale |
@@ -157,14 +157,14 @@ Compie **~60%** dell'Orda presente. Distribuzione tipica (scenario C):
 
 ## 6. Interazione con gli Hook Arc-09
 
-Ogni hook completato **prima del Day 40** modula i numeri di §3. Riferimento: `Arco-Post-Hammerfist-HOOKS-INTEGRATION-MASTER.md`.
+Ogni hook completato **entro il Day 42** modula i numeri di §3. Riferimento: `Arco-Post-Hammerfist-HOOKS-INTEGRATION-MASTER.md`.
 
 | Hook | Deadline March Clock | Effetto numerico |
 |---|---|---|
 | P1A/P1B/P1C — Quest Hella (Cerchio Sacro + druidi-orsi) | Day ~30 | +150 druidi-orsi mutaforma alla difesa Fase 1-2 |
 | P2 — Lhesper (Saarvith + Regiarix) | Day ~28 | -1 drago Orda (Regiarix), -40 razorfiend minori |
 | P2A — Torre Invisibile (Zalkatar) | Day ~32 | -Torre come minaccia parallela; +Artemis focus su Avatar |
-| P2B — Torneo Tordek (Hammerfist) | Day ~34 | +300 mercenari nani fanteria pesante |
+| P2B — Torneo Tordek (Dauth) | Day 32 | +300 mercenari nani fanteria pesante |
 | HOOKS-Thorik (sigillo Maewen + lettera Thorik) | Day ~35 | +150 Lance di Re Thorek, flusso separato dai 300 mercenari (D10; max combinato **450**) |
 | P2C — Salvatore Mercante | Day ~36 | +conversione 1 Wyrmlord **OR** -1 carovana logistica (-300 attrito su Orda) |
 | P3 — Starsong Hill (Tiri-Kitor) | Day ~35 | +100 ranger elfici + 20 gufi giganti (D9), cavalleria che neutralizza superiorità aerea Githyanki |

@@ -37,6 +37,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 
 @north N
 @tipo tattica esterno
+@deroga percorso/solo-nel-pericolo ; i piromanti 🟡 stanno dentro l'anello di fuoco che hanno acceso: raggiungerli attraverso le fiamme e' la scena della quest
 @taglia I14 ; Enorme
 @mark 1 ; F11 ; Hella + Compagnia (EL 13)
 @mark 2 ; F12 ; PG

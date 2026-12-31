@@ -67,6 +67,10 @@ tornare indietro; chi ascolta no. Da qui i vincoli che la pagina non ha:
    il colpo. La smentita arriva entro la frase dopo, con *«invece»*, *«non lo
    è»*, *«si rivela»* o un trattino seguito da *«è»*; più lontano, è di nuovo
    un'esitazione (D17 di PIANO-AGENT-SKILLS-ESTERNE, 2026-10-03).
+8. **Da qui arriva?** Ogni cosa descritta si vede, si sente o si odora dal
+   punto in cui stanno i PG: guarda nel master distanze, ostacoli, luce e aria.
+   Un suono gira l'angolo, la vista no. Ciò che non arriva va nel box dove lo
+   incontrano. **Suoni e odori solo se la scena li ha**: per obbligo stancano.
 
 **Prova pratica, dieci secondi**: leggi il box **ad alta voce**. Se ti manca il
 fiato, se devi rileggere una riga, se inciampi su un nome — il testo è
@@ -315,6 +319,7 @@ concreto sporco, e poi una riga che si alza. L'effetto è tutto nello scarto.
 - [ ] Sta **sotto le 12 righe** (2-4 se è un round)?
 - [ ] Se è un box di luogo: spazio e luce, poi cosa lo occupa, per ultima la
       cosa strana; **nessuna creatura** dentro, e si ferma prima dell'azione?
+- [ ] Da dove stanno i PG ogni cosa **si vede, si sente o si odora** (§1.8)?
 - [ ] C'è **al massimo un nome proprio nuovo**?
 - [ ] Nessuna subordinata di terzo livello, nessuna parentesi?
 - [ ] Nessun *«vedete»*, *«entrate»*, *«ti accorgi»*, che decidono al posto del giocatore?

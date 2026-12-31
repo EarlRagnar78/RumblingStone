@@ -832,7 +832,7 @@ def confronta_cmd(rif: str, files: "list[Path]") -> int:
     male_tot = 0
     for f in files:
         rel = f.resolve().relative_to(RADICE).as_posix() if f.resolve().is_relative_to(RADICE) else str(f)
-        r = subprocess.run(["git", "show", f"{rif}:{rel}"], cwd=RADICE,
+        r = subprocess.run(["git", "show", "--end-of-options", f"{rif}:{rel}"], cwd=RADICE,
                            capture_output=True, text=True)
         dopo = f.read_text(encoding="utf-8")
         if r.returncode != 0:

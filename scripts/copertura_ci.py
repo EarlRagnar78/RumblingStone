@@ -8,7 +8,7 @@ con una prova per livello e segnala quelli senza prova:
   A  un workflow lo lancia (riga con il suo percorso, diversa da ``--help``);
   B  i test lo esercitano: la copertura misurata con coverage (anche nei
      sottoprocessi) è almeno la soglia, in ``plans/copertura-ci-misura.json``;
-  T  uno ``.sh`` che il test ``scripts/tests/test_sh_con_finti.py`` lancia davvero,
+  T  uno ``.sh`` che la prova bats ``scripts/tests/bats/sh_con_finti.bats`` lancia davvero,
      con ``distrobox``, ``docker``, ``sudo``, ``curl`` e simili sostituiti da finti
      (elenco in ``plans/copertura-ci-sh-provati.json``); in più shellcheck su tutti;
   E  esente, con la ragione misurata in ``plans/copertura-ci-esenzioni.json``;
@@ -45,6 +45,7 @@ RADICE = Path(__file__).resolve().parent.parent
 ESENZIONI = RADICE / "plans" / "copertura-ci-esenzioni.json"
 MISURA = RADICE / "plans" / "copertura-ci-misura.json"
 SH_PROVATI = RADICE / "plans" / "copertura-ci-sh-provati.json"
+PROVA_SH = RADICE / "scripts" / "tests" / "bats" / "sh_con_finti.bats"
 SOGLIA_DEFAULT = 40.0
 
 
@@ -127,16 +128,21 @@ def esente(percorso: str, esenzioni: dict) -> str | None:
     return None
 
 
-def delegato(percorso: str, esenzioni: dict, esito: dict, righe: list[str]) -> str | None:
+def delegato(percorso: str, esenzioni: dict, esito: dict, righe: list[str],
+             visti: frozenset[str] = frozenset()) -> str | None:
     """Uno script lanciato da un altro che un workflow esegue davvero (livello A).
 
     ``delegati`` in plans/copertura-ci-esenzioni.json: {glob: script chiamante}.
     Vale solo se il chiamante è già A e ne cita il nome nel sorgente: il rimando
-    non si inventa, si legge.
+    non si inventa, si legge. Un chiamante a sua volta delegato e non ancora
+    classificato si risolve seguendo la catena.
     """
     for glob, chiamante in esenzioni.get("delegati", {}).items():
         if fnmatch.fnmatch(percorso, glob):
-            if esito.get(chiamante, {}).get("livello") != "A":
+            if chiamante in esito:
+                if esito[chiamante].get("livello") != "A":
+                    continue
+            elif chiamante in visti or not delegato(chiamante, esenzioni, esito, righe, visti | {percorso}):
                 continue
             testo = (RADICE / chiamante).read_text(encoding="utf-8")
             nome = Path(percorso).name
@@ -159,7 +165,11 @@ def classifica() -> dict:
     delegati = list(esenzioni.get("delegati", {}))
     for genere, lista in inv.items():
         # i file delegati dopo gli altri: il chiamante deve essere già classificato
-        for f in sorted(lista, key=lambda x: any(fnmatch.fnmatch(x, g) for g in delegati) and x.endswith("comune.py")):
+        def ordine(x: str) -> tuple[bool, bool]:
+            d = any(fnmatch.fnmatch(x, g) for g in delegati)
+            return d, d and x.endswith("comune.py")
+
+        for f in sorted(lista, key=ordine):
             reali, solo_help = menzioni(f, righe)
             if reali:
                 livello, nota = "A", f"{reali} passo/i di workflow"
@@ -167,8 +177,8 @@ def classifica() -> dict:
                 livello, nota = "B", f"coperto {pct[f]:.0f}% dai test"
             elif (via := delegato(f, esenzioni, esito, righe)):
                 livello, nota = "A", f"lanciato da {via}, che un workflow esegue"
-            elif f in provati:
-                livello, nota = "T", "lanciato da test_sh_con_finti.py con i comandi di sistema finti"
+            elif f in provati and PROVA_SH.exists():
+                livello, nota = "T", "lanciato da sh_con_finti.bats con i comandi di sistema finti"
             elif (r := esente(f, esenzioni)):
                 livello, nota = "E", r
             elif genere == "sh":

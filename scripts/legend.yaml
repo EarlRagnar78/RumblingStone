@@ -102,7 +102,7 @@ symbols:
       nameable: false
   "🟩":
     label: "Pianura / area aperta"
-    render: {mode: fill, pat: t_grass, fill: "#b3c489", altezza_m: 0.0, texture: erba}
+    render: {cartellino: true, mode: fill, pat: t_grass, fill: "#b3c489", altezza_m: 0.0, texture: erba}
     function:
       blocks_movement: false
       blocks_sight: false
@@ -154,7 +154,7 @@ symbols:
       hazard: {kind: magic, severity: lethal}
   "🟦":
     label: "Acqua profonda"
-    render: {mode: fill, pat: t_deep, fill: "#4c7ba3", altezza_m: -1.5, texture: acqua}
+    render: {cartellino: true, mode: fill, pat: t_deep, fill: "#4c7ba3", altezza_m: -1.5, texture: acqua}
     function:
       blocks_movement: false
       blocks_sight: false
@@ -172,7 +172,7 @@ symbols:
   # (ADR-0042).
   "🌫":
     label: "Vuoto / aria (niente pavimento, gravita' alterata: vale la nota della mappa)"
-    render: {mode: fill, pat: t_void, fill: "#c9d2ce"}
+    render: {cartellino: true, mode: fill, pat: t_void, fill: "#c9d2ce"}
     function:
       blocks_movement: false
       blocks_sight: false
@@ -217,10 +217,10 @@ symbols:
   # riverifica — ma ADR-0042 la dichiara per esteso.
   "🔳":
     label: "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
-    render: {mode: fill, pat: t_dais, fill: "#b9a884"}
+    render: {cartellino: true, mode: fill, pat: t_dais, fill: "#b9a884"}
   "⬜":
     label: "Pavimento lavorato"
-    render: {mode: fill, pat: t_floor, fill: "#d8cdb4", altezza_m: 0.0, texture: pavimento}
+    render: {cartellino: true, mode: fill, pat: t_floor, fill: "#d8cdb4", altezza_m: 0.0, texture: pavimento}
     function:
       blocks_movement: false
       blocks_sight: false
@@ -254,7 +254,7 @@ symbols:
   # di terreno per il passo, non ⛰.
   "⛰":
     label: "Montagne / creste rocciose"
-    render: {mode: fill, pat: t_mountain, fill: "#8d8271", heavy: true, altezza_m: 7.5, texture: roccia}
+    render: {cartellino: true, mode: fill, pat: t_mountain, fill: "#8d8271", heavy: true, altezza_m: 7.5, texture: roccia}
     function:
       blocks_movement: true
       blocks_sight: true
@@ -326,19 +326,19 @@ symbols:
     render: {mode: unit, fill: "#1d6fd8"}
   "🔴":
     label: "Nemico standard"
-    render: {mode: unit, fill: "#d62828"}
+    render: {mode: unit, fill: "#d62828", fazione: nemica}
   "⚫":
     label: "Boss / comandante"
-    render: {mode: unit, fill: "#212529"}
+    render: {mode: unit, fill: "#212529", fazione: nemica}
   "🟡":
     label: "Incantatore nemico"
-    render: {mode: unit, fill: "#f4b400"}
+    render: {mode: unit, fill: "#f4b400", fazione: nemica}
   "🟢":
     label: "Creatura evocata / bestia"
     render: {mode: unit, fill: "#2b9348"}
   "🟣":
     label: "Creatura speciale"
-    render: {mode: unit, fill: "#9d4edd"}
+    render: {mode: unit, fill: "#9d4edd", fazione: nemica}
   "🌳":
     label: "Treant / creatura vegetale"
     render: {mode: icon, prop: pr_tree, fill: "#b7e4c7", altezza_m: 6.0, texture: fogliame, tessera_cc0: false}
@@ -383,7 +383,7 @@ symbols:
       posa: nel_muro
   "🗼":
     label: "Torre / struttura alta"
-    render: {mode: icon, prop: pr_tower, fill: "#dee2e6", altezza_m: 9.0, tessera_cc0: false}
+    render: {mode: icon, prop: pr_tower, fill: "#dee2e6", altezza_m: 9.0, tessera_cc0: false, breve: "torre"}
     function:
       blocks_movement: true
       blocks_sight: true
@@ -573,7 +573,7 @@ symbols:
       nameable: true
   "🌉":
     label: "Ponte / passerella"
-    render: {mode: icon, prop: pr_bridge, fill: "#e6ccb2", altezza_m: 0.75, tessera_cc0: false}
+    render: {cartellino: true, mode: icon, prop: pr_bridge, fill: "#e6ccb2", altezza_m: 0.75, tessera_cc0: false}
     function:
       blocks_movement: false
       blocks_sight: false
@@ -583,7 +583,7 @@ symbols:
       nameable: true
   "🎯":
     label: "Obiettivo tattico"
-    render: {mode: icon, prop: pr_target, fill: "#fff3b0", piatto: true, tessera_cc0: false}
+    render: {mode: icon, prop: pr_target, fill: "#fff3b0", piatto: true, tessera_cc0: false, breve: "obiettivo"}
     function:
       blocks_movement: false
       blocks_sight: false
@@ -645,8 +645,8 @@ symbols:
       nameable: true
       posa: sul_pavimento
   "🪜":
-    label: "Scale / rampa"
-    render: {mode: icon, prop: pr_stairs, fill: "#dee2e6", tessera_cc0: false}
+    label: "Scale / rampa (la freccia indica la salita)"
+    render: {mode: icon, prop: pr_stairs, fill: "#dee2e6", tessera_cc0: false, breve: "scala"}
     function:
       blocks_movement: false
       blocks_sight: false
@@ -898,7 +898,7 @@ symbols:
       nameable: false
   "💧":
     label: "Acqua bassa o pozza"
-    render: {mode: fill, pat: t_shallow, fill: "#9cc6d6", altezza_m: -0.75}
+    render: {cartellino: true, mode: fill, pat: t_shallow, fill: "#9cc6d6", altezza_m: -0.75}
     function:
       blocks_movement: false
       blocks_sight: false
@@ -1005,7 +1005,7 @@ symbols:
       posa: sul_pavimento
   "🏗":
     label: "Gru o argano"
-    render: {mode: icon, prop: pr_crane, fill: "#e6ccb2", altezza_m: 3.0, tessera_cc0: false}
+    render: {mode: icon, prop: pr_crane, fill: "#e6ccb2", altezza_m: 3.0, tessera_cc0: false, breve: "gru"}
     function:
       blocks_movement: true
       blocks_sight: false
@@ -1043,3 +1043,17 @@ symbols:
       obscurement: none
       nameable: true
       posa: sul_pavimento
+
+  # In coda: un simbolo nuovo in mezzo sposta le celle del banco di misura_resa.
+  "🧫":
+    label: "Pozza d'acido"
+    render: {mode: icon, prop: pr_acido, fill: "#a7c957", tessera_cc0: false, breve: "acido"}
+    altezza_m: 0.0
+    function:
+      blocks_movement: false
+      blocks_sight: false
+      cover: none
+      obscurement: none
+      move_cost: 1
+      nameable: false
+      hazard: {kind: acid, severity: major}

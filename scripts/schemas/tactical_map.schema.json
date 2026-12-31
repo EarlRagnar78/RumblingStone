@@ -92,6 +92,16 @@
       "minLength": 3,
       "description": "Quanto quel punto sta sopra (+) o sotto (-) il terreno intorno che conta per la scena (es. «+4 m ; sul canale»). Il compilatore scrive `@dislivello` (ADR-0098)."
     },
+    "cartellini": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[A-Z]+[0-9]+ *; *.+" },
+      "description": "Un cartellino di quota per livello, sul punto detto: «AA5 ; cortile interno | +100 m» (la barra va a capo). Il compilatore scrive `@cartellino`."
+    },
+    "curve": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 3},
+      "description": "Le quote da disegnare sulla mappa, una per voce: «+40 m ; B5». Il compilatore scrive `@curva`."
+    },
     "deroghe": {
       "type": "array",
       "description": "Le soglie del collaudo o dello standard di qualita' che questa mappa non rispetta di proposito, con la ragione: il compilatore scrive `@deroga <codice> ; <motivo>`. Un motivo sotto i 15 caratteri vale come assente.",
@@ -116,7 +126,24 @@
     },
     "north": {
       "type": "string",
-      "description": "Orientamento cartografico: verso in alto della mappa. Valori N/NE/E/SE/S/SW/W/NW oppure gradi (0-359). Ruota la bussola nell'SVG. Default: N (nord in alto)."
+      "description": "Orientamento cartografico: dove punta il nord, in senso orario dall'alto del disegno (E = nord a destra). Valori N/NE/E/SE/S/SW/W/NW oppure gradi (0-359). Ruota la bussola nell'SVG. Default: N (nord in alto)."
+    },
+    "sale": {
+      "type": "array",
+      "description": "Il verso di una scala, senza scriverlo sulla mappa: il compilatore scrive `@sale <cella o intervallo> ; N|S|E|O [; quota_da ; quota_a]`.",
+      "items": {
+        "type": "object",
+        "required": ["verso"],
+        "oneOf": [{"required": ["at"]}, {"required": ["rect"]}],
+        "additionalProperties": false,
+        "properties": {
+          "at": {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2},
+          "rect": {"type": "array", "items": {"type": "integer"}, "minItems": 4, "maxItems": 4},
+          "verso": {"type": "string", "enum": ["N", "S", "E", "O"], "description": "Da che parte si sale."},
+          "quota_da": {"type": "string", "pattern": "^[+\\-−][0-9]+(,[0-9]+)?( ?m)?$"},
+          "quota_a": {"type": "string", "pattern": "^[+\\-−][0-9]+(,[0-9]+)?( ?m)?$"}
+        }
+      }
     },
     "movements": {
       "type": "array",
@@ -405,7 +432,21 @@
           "note": {
             "type": "string"
           },
-          "scheda": {
+          "capo": {
+          "type": "boolean",
+          "description": "Capo nemico (drago o generale): segnalino grande e scuro, sigla e riga nelle indicazioni (R-346)."
+        },
+        "taglia": {
+          "type": "string",
+          "enum": ["Grande", "Enorme", "Mastodontica", "Colossale"],
+          "description": "Taglia 3.5 se non è Media: ingombro 2x2, 3x3, 4x4, 6x6 con 'at' all'angolo nord-ovest."
+        },
+        "sigla": {
+          "type": "string",
+          "pattern": "^[A-Za-zÀ-ÿ]{2}$",
+          "description": "Sigla di due lettere scritta dentro il segnalino dell'unità nominata (R-346). Se coincide con un'altra della mappa il renderer usa un ripiego."
+        },
+        "scheda": {
             "type": "string",
             "minLength": 4,
             "description": "La scheda di questa unità: il file col recinto statblocco, dalla radice del repo, e dopo «#» il nome della scheda se il file ne ha più d'una (es. «Bestiario/mostri/hobgoblin-sergente-cr5.md», «…/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md#Guardia di Zog'tar (4)»). Da qui misura_mappe_schede.py controlla che la taglia sulla pianta sia quella della scheda e che nello scontro esca la variante giusta."
@@ -491,6 +532,15 @@
       "description": "Paragrafi per il DM dopo la tabella EVOLUZIONE, resi come citazioni.",
       "items": {
         "type": "string"
+      }
+    },
+    "nomi_in_legenda": {
+      "type": "object",
+      "description": "Nome che un simbolo della legenda universale prende nella legenda di questa sola mappa (direttiva «@nome 🔳 ; …» nella griglia). Il disegno non cambia. Chiave: l'emoji; valore: il nome, senza «;», «·» né a capo.",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[^;·\\r\\n]+$"
       }
     },
     "simboli_locali": {

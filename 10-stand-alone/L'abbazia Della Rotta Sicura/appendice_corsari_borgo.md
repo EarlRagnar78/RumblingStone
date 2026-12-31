@@ -148,11 +148,11 @@ ca: 20
 pf: 58
 ts: Temp +8, Rifl +8, Vol +3
 attacchi:
-  - Sciabola +1 +13/+8 (1d6+6, 18-20) e pugnale +11 (1d4+2)
+  - Sciabola +1 +13/+8 (1d6+6, 18-20) e pugnale +11 (1d4+2, 19-20)
 ```
 **Difesa** **CA 20** · **pf 58** · TS Tempra +8, Riflessi +8, **Volontà +3**
 
-**Attacco** **Mischia** sciabola +1 +13/+8 (1d6+6, 18-20) e pugnale +11 (1d4+2)
+**Attacco** **Mischia** sciabola +1 +13/+8 (1d6+6, 18-20) e pugnale +11 (1d4+2, 19-20)
 
 **Tattiche** Combatte solo se accerchiato o tradito. Preferisce ritirarsi sulla lancia: ha già perso una nave, non ne perde un'altra per una rissa in una grotta. **Volontà +3 è il suo punto debole** in ogni senso.
 
@@ -176,11 +176,11 @@ pf: 31
 ts: —
 attacchi:
   - Stocco +7 (1d6+1, 18-20)
-  - Balestra a mano +8 (1d4)
+  - Balestra a mano +8 (1d4, 19-20)
 ```
 **Difesa** **CA 18** · **pf 31**
 
-**Attacco** **Mischia** stocco +7 (1d6+1, 18-20) · **Distanza** balestra a mano +8 (1d4) · attacco furtivo +3d6
+**Attacco** **Mischia** stocco +7 (1d6+1, 18-20) · **Distanza** balestra a mano +8 (1d4, 19-20) · attacco furtivo +3d6
 
 **Tattiche** **Come ingaggiarla:** è l'unica della ciurma che parla per prima. Se i PG sbarcano in G26 senza attaccare, è lei che avanza. **Diplomazia CD 15**, o CD 10 se qualcuno le dice che il carico comprende bambini: lei lo sospetta già e sta aspettando che glielo dica qualcun altro.
 

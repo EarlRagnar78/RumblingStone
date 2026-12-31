@@ -11,6 +11,7 @@
   "tipo": "tattica",
   "ambiente": "caverna",
   "luogo": "Qasr al-Milah, sotto la vasca della Grande Cisterna: la vecchia sorgente salata",
+  "dislivello": "−12 m ; sotto il fondo della cisterna, al Santuario di Sale",
   "regions": [
     {
       "terrain": "🟤",
@@ -300,5 +301,11 @@
   "note_dm": [
     "**La grotta misura 48 × 42 m** con le pareti, circa 42 × 37,5 m di pavimento. È la sorgente salata che gli antichi costruttori trovarono scavando la cisterna e murarono con Karkator dentro: Tariq l'ha riaperta.",
     "**La volta della grotta** è a −1 m: sopra c'è un metro di roccia e poi il fondo delle navate della cisterna. Sotto la vasca della cisterna scende a −7 m, e attorno al sifone tocca l'acqua: si arriva nuotando sotto quel lembo di roccia."
+  ],
+  "deroghe": [
+    {
+      "codice": "percorso/solo-a-nuoto",
+      "motivo": "il Cuore di Selenite e Karkator stanno nella vasca salmastra (Nuotare CD 10): si raggiungono a nuoto per costruzione"
+    }
   ]
 }

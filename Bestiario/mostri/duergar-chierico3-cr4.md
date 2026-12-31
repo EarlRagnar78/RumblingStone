@@ -10,7 +10,7 @@ spazio: 1,5 m
 portata: 1,5 m
 sensi: scurovisione 36 m
 ca: 20
-ca-dettaglio: touch 10, flat-footed 20 (piastre complete)
+ca-dettaglio: touch 9, flat-footed 20 (+8 piastre complete, +2 scudo pesante di acciaio, +1 amuleto dell'armatura naturale, −1 Des)
 pf: 24
 pf-dado: 3d8+9
 ts: Temp +6, Rifl +0, Vol +4
@@ -27,7 +27,7 @@ voci:
 
 > [GENERATO] `attributi` trascritti dalla fonte citata in `Bestiario/pregen-pcgen/` da `scripts/genera_attributi.py`. ⚠ la CA di contatto suggerisce Des 10, la fonte dice 8: si tiene la fonte, la differenza può essere deviazione o schivata, da verificare.
 
-Medium humanoid (dwarf, duergar), Cleric 3 (Abbathor; domini Inganno/Male), LE. **hp 24**; **AC 20**, touch 10, flat-footed 20 (piastre complete). Init -1; Vel 6 m. TS Temp +6, Rifl +0, Vol +4. BAB +2; Lotta +4.
+Medium humanoid (dwarf, duergar), Cleric 3 (Abbathor; domini Inganno/Male), LE. **hp 24**; **AC 20**, touch 9, flat-footed 20 (piastre complete). Init -1; Vel 6 m. TS Temp +6, Rifl +0, Vol +4. BAB +2; Lotta +4.
 **Mischia** flagello perfetto +6 (1d8+2). Incantesimi da Cleric 3 (CD 11+liv; spontanee inflict): tipici *bane, cause fear, hold person, silence, comprehend languages*. SLA duergar. Scurovisione 36 m, immune paralisi/veleno, +2 vs incantesimi. For 15, Cos 16, Sag 13. Talenti: Incantare in Combattimento, Arma Focalizzata (flagello).
 Notes: sacerdote minore del culto di Abbathor al ponte.
 

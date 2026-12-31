@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -41,6 +42,30 @@ class TestITesti(unittest.TestCase):
     def test_il_taglio_non_lascia_codice_aperto(self):
         s = me._corto("x " * 40 + "`codice lungo che non finisce`", 90)
         self.assertEqual(s.count("`") % 2, 0)
+
+
+class TestLeVociDelGruppo(unittest.TestCase):
+    """Il ramo di gruppo tiene le sue voci in un file suo: la pagina dice come cercarle (R-383)."""
+
+    def test_senza_il_file_nessuna_riga(self):
+        self.assertIsNone(me.riga_del_gruppo(Path("/non/esiste/MEMORIA-STORICA-GRUPPO.md")))
+
+    def test_un_file_senza_voci_non_da_una_riga(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "MEMORIA-STORICA-GRUPPO.md"
+            f.write_text("# Memoria storica del gruppo\n", encoding="utf-8")
+            self.assertIsNone(me.riga_del_gruppo(f))
+
+    def test_col_file_conta_le_voci_e_da_il_comando(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "MEMORIA-STORICA-GRUPPO.md"
+            f.write_text("# Memoria storica del gruppo\n\n"
+                         + "\n".join(f"### MS-000{n} · 2026-12-0{n} · Voce {n}\n- **Data:** 2026-12-0{n}\n"
+                                     f"- **PR:** —\n- **ADR:** —\n- **Temi:** prova\n- **Origine:** prova\n"
+                                     f"- **Testo:** Testo {n}.\n" for n in (1, 2)), encoding="utf-8")
+            riga = me.riga_del_gruppo(f)
+        self.assertIn("2 voci, l'ultima MS-0002 del 2026-12-02", riga)
+        self.assertIn("memoria_storica.py --file plans/MEMORIA-STORICA-GRUPPO.md", riga)
 
 
 class TestSulRepoVero(unittest.TestCase):

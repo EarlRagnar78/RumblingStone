@@ -54,6 +54,9 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dmcore.testo import nome_semplice  # noqa: E402
+
 RADICE = Path(__file__).resolve().parent.parent
 CASI = RADICE / "plans" / "scrittura" / "casi.json"
 CORSE = RADICE / "plans" / "scrittura" / "corse"
@@ -408,7 +411,7 @@ def main(argv=None) -> int:
     c = sub.add_parser("corsa")
     c.add_argument("--url", default=os.environ.get("BANCO_URL"))
     c.add_argument("--modello", default=os.environ.get("BANCO_MODELLO"))
-    c.add_argument("--etichetta", default="locale")
+    c.add_argument("--etichetta", default="locale", type=nome_semplice)
     c.add_argument("--ripetizione", type=int, default=1)
     c.add_argument("--contesto", choices=("pieno", "ridotto", "nessuno"), default="pieno")
     c.add_argument("--insieme", choices=("tutti", "taratura", "verifica"), default="tutti")
@@ -422,8 +425,8 @@ def main(argv=None) -> int:
     c.add_argument("--timeout", type=int, default=900)
     c.add_argument("--dry-run", action="store_true")
     p = sub.add_parser("coppie")
-    p.add_argument("--a", required=True, help="corsa di riferimento, es. B-con-1")
-    p.add_argument("--b", required=True, help="corsa sfidante, es. L-qwen27-1")
+    p.add_argument("--a", required=True, type=nome_semplice, help="corsa di riferimento, es. B-con-1")
+    p.add_argument("--b", required=True, type=nome_semplice, help="corsa sfidante, es. L-qwen27-1")
     p.add_argument("--seme", type=int, default=7)
     p.add_argument("-o", required=True)
     e = sub.add_parser("esito")

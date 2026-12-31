@@ -83,7 +83,7 @@ I SEI LAVORI, in ordine di priorità
       ritratto-vanna.png ritratto-nocca.png ritratto-ombra.png
       ritratto-tesio.png ritratto-berenice.png ritratto-melchio.png   (832x1216)
       tavola-la-ruota.png tavola-la-cena.png tavola-le-stalle.png     (1536x864)
-      il-drappo.png                                                   (832x1216)
+      il-drappo.png                                  (master v28 864x1536, vedi PROVENIENZA)
     I prompt esistono già in ALLEGATI/immagini/PROMPT-RITRATTI-E-TAVOLE.md.
     Il tuo compito: (a) verificarli contro la bibbia visiva e RENDERLI COERENTI fra
     loro — stessa palette, stessa luce, stesso trattamento — aggiungendo un blocco di

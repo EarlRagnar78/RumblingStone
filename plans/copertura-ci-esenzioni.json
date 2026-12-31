@@ -2,9 +2,20 @@
  "come": "File che nessun workflow esegue e che i test non coprono al 40%, con la ragione. La ragione si controlla leggendo il file (docstring o comando), non si presume. Un file nuovo non c'è: entra in un passo di CI o qui, con la sua ragione.",
  "delegati": {
   "scripts/piante/comune.py": "scripts/piante/rethmar.py",
-  "scripts/piante/*.py": "scripts/genera_pianta_citta.py"
+  "scripts/piante/*.py": "scripts/genera_pianta_citta.py",
+  "scripts/posa_etichette.py": "scripts/render_map_svg.py",
+  "scripts/rosa_venti.py": "scripts/render_map_svg.py",
+  "scripts/legenda_pagine.py": "scripts/render_map_classico_pianta.py",
+  "scripts/render_map_classico.py": "scripts/render_map_svg.py",
+  "scripts/render_map_classico_pianta.py": "scripts/render_map_classico.py"
  },
  "esenzioni": [
+  {
+   "file": [
+    "plans/esperimenti/promozioni-2026-12-23/scarica_log.sh"
+   ],
+   "ragione": "Scarica con gh circa 250 MB di log delle corse su main: vuole rete e token, ed è il comando di rifacimento di una misura datata, non parte della piattaforma."
+  },
   {
    "file": [
     "scripts/blender/*.py"
@@ -16,6 +27,12 @@
     "scripts/misura_resa_appresa.py"
    ],
    "ragione": "Vuole torch e piq e scarica circa 700 MB di pesi da GitHub al primo uso (docstring): gira sulla macchina del DM, non in CI. Misura di secondo parere che non blocca niente."
+  },
+  {
+   "file": [
+    "scripts/colloca_ml.py"
+   ],
+   "ragione": "Il modo completo di `piano_ripresa.py --colloca` (R-139, ADR-0180, canale unstable): vuole scikit-learn, bm25s, MAPIE, sentence-transformers, torch e due modelli (circa 940 MB) già nella cache locale di Hugging Face, che il runner non ha (requirements-completo.txt, non requirements.txt). Dalla docstring: senza il necessario `disponibile()` lo dice e `--colloca` ripiega sul modo base, che la CI prova (classi `Colloca*` di test_piano_ripresa.py, con `--colloca-modo base`). I test del completo girano sulla macchina di chi sviluppa e si saltano altrove. Esce da qui quando il canale sale a testing e la CI ha le librerie."
   },
   {
    "file": [
@@ -53,6 +70,19 @@
     "converters/pdf-to-md-engine/setup_ai.sh"
    ],
    "ragione": "Installano venv, torch e pesi sulla macchina dell'utente: con i comandi finti non escono in 25 s (misurato, aspettano l'installazione). shellcheck li controlla; il job convertitori li sostituisce con `uv pip install`."
+  },
+  {
+   "file": [
+    "scripts/riscontro_libro.py"
+   ],
+   "ragione": "Legge il PDF di Red Hand of Doom, copia personale di Jfs con filigrana, che non è nel repo né nel runner (ADR-0182): senza il file esce 0 e dice che non c'è. Il confronto, il registro libro_rhod.toml e la chiusura della velocità in verifica_scheda sono provati su dati finti da scripts/tests/test_riscontro_libro.py; la lettura vera del PDF gira solo sulla macchina di Jfs."
+  },
+  {
+   "file": [
+    "scripts/mappa_dipinta.py",
+    "scripts/mappa_dipinta_passi.py"
+   ],
+   "ragione": "Pipeline delle mappe dipinte (R-288, ADR-0186). I test di `scripts/tests/test_mappa_dipinta.py` (38) importano i due file e provano piano, parametri e regola delle 4 ore senza OpenCV; i passi sulla CPU (colore, muri, contrasto, strati, misure) importano `cv2` solo dentro la funzione e girano nei test soltanto se `opencv-python-headless` c'è (canale testing, ADR-0099, `requirements-dev.txt`). Il lancio su Kaggle (`--lancia`) spinge un kernel con un token e non è eseguibile da CI. Esenzione dichiarata e non misurata: si toglie quando il job di test installa OpenCV e la copertura dei due file si misura sopra il 40%."
   }
  ],
  "promozione": {

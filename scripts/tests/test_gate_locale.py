@@ -3,7 +3,10 @@
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
+from unittest import mock
 
 SCRIPTS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SCRIPTS))
@@ -51,7 +54,9 @@ class TestPassi(unittest.TestCase):
     def test_la_condizione_sulla_pr_vale_anche_qui_col_ramo_base(self):
         p = self.passi["La disciplina dei piani"]
         self.assertIsNone(p["salta"])
-        self.assertIn('--base "origin/mio-ramo"', p["run"])
+        # il ramo arriva da variabile: il testo che bash esegue non lo contiene mai
+        self.assertIn('--base "origin/${GITHUB_BASE_REF}"', p["run"])
+        self.assertEqual(p["env"], {"GITHUB_BASE_REF": "mio-ramo"})
 
     def test_altre_condizioni_e_altre_espressioni_si_saltano(self):
         self.assertIn("condizione", self.passi["Solo sui push"]["salta"])
@@ -61,7 +66,21 @@ class TestPassi(unittest.TestCase):
         elenco = [{"nome": "Install strumentoinesistente (versione fissata)", "salta": "installa"},
                   {"nome": "Install dependencies", "salta": "installa"},
                   {"nome": "Install bash", "salta": "installa"}]
-        self.assertEqual(G.mancanti(elenco), {"strumentoinesistente"})
+        self.assertEqual(G.mancanti(elenco) - set(G.DEL_RUNNER), {"strumentoinesistente"})
+
+    def test_uno_strumento_del_runner_assente_non_blocca_il_push(self):
+        # shellcheck è già sul runner di GitHub: in ci.yml non ha un passo «Install»
+        ci = Path(tempfile.mkdtemp()) / "ci.yml"
+        ci.write_text("jobs:\n  validate:\n    steps:\n      - name: shellcheck\n"
+                      "        run: echo 'xargs shellcheck - No such file' && shellcheck-finto\n",
+                      encoding="utf-8")
+        passi = G.passi(ci)
+        for presente, uscita in ((None, 0), ("/usr/bin/shellcheck", 1)):
+            with self.subTest(presente=presente), \
+                    mock.patch.object(G, "passi", return_value=[dict(p) for p in passi]), \
+                    mock.patch("shutil.which", return_value=presente), \
+                    redirect_stdout(StringIO()):
+                self.assertEqual(G.main([]), uscita)
 
     def test_la_ci_vera_si_legge(self):
         nomi = [p["nome"] for p in G.passi()]

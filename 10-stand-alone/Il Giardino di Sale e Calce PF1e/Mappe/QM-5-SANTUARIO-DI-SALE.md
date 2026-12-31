@@ -42,6 +42,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF
 @north N
 @tipo tattica caverna
 @luogo Qasr al-Milah, sotto la vasca della Grande Cisterna: la vecchia sorgente salata
+@dislivello −12 m ; sotto il fondo della cisterna, al Santuario di Sale
+@deroga percorso/solo-a-nuoto ; il Cuore di Selenite e Karkator stanno nella vasca salmastra (Nuotare CD 10): si raggiungono a nuoto per costruzione
 @collega Q04 ; QM-3-QUOTA-MEDIA-E-FONDO.md U15
 @collega AC07 ; QM-4-TORRE-DELLE-VOLTE.md H07
 @collega AC23 ; QM-6-GALLERIA-DEL-WADI.md B08

@@ -1,519 +1,3000 @@
 {
- "schema_version": "1.0",
- "title": "MAPPA H3-1 REVISED: Cortile sfondato, ultima difesa ed evacuazione",
- "units_in": "meters",
- "scale_m_per_square": 1.5,
- "map_size": [
-  108.0,
-  54.0
- ],
- "base_terrain": "🟩",
- "north": "N",
- "tipo": "tattica",
- "ambiente": "esterno",
- "regions": [
-  {
-   "terrain": "⛰",
-   "rect": [
-    0.0,
-    0.0,
+  "schema_version": "1.0",
+  "title": "MAPPA H3-1 REVISED: Cortile sfondato, ultima difesa ed evacuazione",
+  "units_in": "meters",
+  "scale_m_per_square": 1.5,
+  "map_size": [
     108.0,
-    4.5
-   ]
-  },
-  {
-   "terrain": "⬜",
-   "rect": [
-    9.0,
-    4.5,
-    90.0,
-    30.0
-   ]
-  },
-  {
-   "terrain": "🟫",
-   "rect": [
-    9.0,
-    37.5,
-    90.0,
-    16.5
-   ]
-  }
- ],
- "structures": [
-  {
-   "type": "🏰",
-   "rect": [
-    3.0,
-    4.5,
-    6.0,
-    49.5
-   ]
-  },
-  {
-   "type": "🏰",
-   "rect": [
-    99.0,
-    4.5,
-    6.0,
-    49.5
-   ]
-  },
-  {
-   "type": "🧱",
-   "rect": [
-    3.0,
-    4.5,
-    1.5,
-    49.5
-   ]
-  },
-  {
-   "type": "🧱",
-   "rect": [
-    103.5,
-    4.5,
-    1.5,
-    49.5
-   ]
-  },
-  {
-   "type": "🔳",
-   "rect": [
-    0.0,
-    4.5,
-    9.0,
-    12.0
-   ],
-   "label": "Bastione Nord B1, terrazza a +120 m (20 m sopra il cortile)"
-  },
-  {
-   "type": "🧱",
-   "rect": [
-    0.0,
-    15.0,
-    9.0,
-    1.5
-   ]
-  },
-  {
-   "type": "🔳",
-   "rect": [
-    99.0,
-    4.5,
-    9.0,
-    12.0
-   ],
-   "label": "Bastione Nord B2, terrazza a +120 m: la torre nord del 372"
-  },
-  {
-   "type": "🧱",
-   "rect": [
-    99.0,
-    15.0,
-    9.0,
-    1.5
-   ]
-  },
-  {
-   "type": "🏰",
-   "rect": [
-    9.0,
-    34.5,
-    90.0,
-    3.0
-   ]
-  },
-  {
-   "type": "🪵",
-   "rect": [
-    51.0,
-    34.5,
-    6.0,
-    3.0
-   ],
-   "label": "PORTA INTERNA SFONDATA: le macerie dei battenti, l'orda entra da qui"
-  },
-  {
-   "type": "🪨",
-   "rect": [
-    3.0,
-    18.0,
-    6.0,
-    9.0
-   ],
-   "label": "BRECCIA OVEST nella cinta (macerie, terreno difficile)"
-  },
-  {
-   "type": "🪨",
-   "rect": [
-    99.0,
-    18.0,
-    6.0,
-    9.0
-   ],
-   "label": "BRECCIA EST nella cinta (macerie, terreno difficile)"
-  },
-  {
-   "type": "🗿",
-   "rect": [
-    42.0,
-    6.0,
-    3.0,
-    3.0
-   ],
-   "label": "Statua del Re Antenato (4 m; base spingibile For CD 20 / Storia CD 15: rivela il tunnel)"
-  },
-  {
-   "type": "❔",
-   "at": [
-    42.0,
-    3.0
-   ]
-  },
-  {
-   "type": "🔒",
-   "rect": [
-    51.0,
-    3.0,
-    6.0,
-    1.5
-   ],
-   "label": "Porta dell'atrio, sbarrata: gli orchi la sfondano dopo la ritirata"
-  },
-  {
-   "type": "💀",
-   "at": [
-    24.0,
-    13.5
-   ]
-  },
-  {
-   "type": "💀",
-   "at": [
-    66.0,
-    18.0
-   ]
-  },
-  {
-   "type": "💀",
-   "at": [
-    36.0,
-    27.0
-   ]
-  },
-  {
-   "type": "💀",
-   "at": [
-    78.0,
-    24.0
-   ]
-  },
-  {
-   "type": "🪜",
-   "rect": [
-    21.0,
-    37.5,
-    30.0,
-    3.0
-   ],
-   "label": "Scala ovest della scarpa: 30 m di rampa, sale di 20 m dal cortile esterno (+80) al pianerottolo (+100)"
-  },
-  {
-   "type": "🪜",
-   "rect": [
-    57.0,
-    37.5,
-    30.0,
-    3.0
-   ],
-   "label": "Scala est della scarpa, gemella della ovest"
-  },
-  {
-   "type": "🔳",
-   "rect": [
-    51.0,
-    37.5,
-    6.0,
-    3.0
-   ],
-   "label": "Pianerottolo davanti alla Porta Interna, +100 m"
-  },
-  {
-   "type": "🏰",
-   "rect": [
-    22.5,
-    40.5,
-    63.0,
-    1.5
-   ],
-   "label": "Scarpa di 20 m fra cortile esterno (+80) e cortile interno (+100)"
-  }
- ],
- "hazards": [
-  {
-   "type": "🔥",
-   "rect": [
-    45.0,
-    30.0,
-    6.0,
-    3.0
-   ],
-   "label": "Incendi ai lati della Porta Interna",
-   "effect": "1d6 fuoco/round; fumo: occultamento 20% entro 3 m"
-  },
-  {
-   "type": "🔥",
-   "rect": [
-    57.0,
-    30.0,
-    6.0,
-    3.0
-   ]
-  }
- ],
- "units": [
-  {
-   "faction": "Nani",
-   "name": "Nucleo (portatori, feriti, leader) (misti)",
-   "token": "🔵",
-   "area": {
-    "rect": [
-     39.0,
-     12.0,
-     18.0,
-     4.5
-    ]
-   },
-   "quantity": 36
-  },
-  {
-   "faction": "Nani",
-   "name": "Anello difensivo — arco OVEST (guerrieri)",
-   "token": "🔵",
-   "area": {
-    "rect": [
-     33.0,
-     9.0,
-     3.0,
-     12.0
-    ]
-   },
-   "quantity": 15
-  },
-  {
-   "faction": "Nani",
-   "name": "Anello difensivo — arco EST (guerrieri)",
-   "token": "🔵",
-   "area": {
-    "rect": [
-     60.0,
-     9.0,
-     3.0,
-     12.0
-    ]
-   },
-   "quantity": 15
-  },
-  {
-   "faction": "Nani",
-   "name": "Anello difensivo — arco SUD (verso la Porta Interna) (guerrieri)",
-   "token": "🔵",
-   "area": {
-    "rect": [
-     36.0,
-     21.0,
-     18.0,
-     3.0
-    ]
-   },
-   "quantity": 24
-  },
-  {
-   "faction": "Nani",
-   "name": "Re Thorek XIII (barella) (8 PF, morente)",
-   "token": "🔵",
-   "at": [
-    46.5,
-    13.5
-   ]
-  },
-  {
-   "faction": "Nani",
-   "name": "Harbek Runaforte (Clr)",
-   "token": "🔵",
-   "at": [
-    48.0,
-    13.5
-   ]
-  },
-  {
-   "faction": "Nani",
-   "name": "Borin Giuraferro (Ftr)",
-   "token": "🔵",
-   "at": [
-    45.0,
-    6.0
-   ]
-  },
-  {
-   "faction": "Nani",
-   "name": "Dara Occhiolesto (Rgr)",
-   "token": "🔵",
-   "at": [
-    43.5,
-    6.0
-   ]
-  },
-  {
-   "faction": "Nani",
-   "name": "Nala Cantapietre (Brd)",
-   "token": "🔵",
-   "at": [
-    40.5,
-    4.5
-   ]
-  },
-  {
-   "faction": "Mano Rossa",
-   "name": "Orda salita dalle scale della scarpa (SUD) (GS 1/2)",
-   "token": "🔴",
-   "area": {
-    "rect": [
-     45.0,
-     43.5,
-     18.0,
-     6.0
-    ]
-   },
-   "quantity": 120
-  },
-  {
-   "faction": "Mano Rossa",
-   "name": "Fiancheggiatori dalla breccia EST (GS 1/2)",
-   "token": "🔴",
-   "area": {
-    "rect": [
-     105.0,
-     18.0,
-     3.0,
-     9.0
-    ]
-   },
-   "quantity": 40
-  },
-  {
-   "faction": "Mano Rossa",
-   "name": "Fiancheggiatori dalla breccia OVEST (GS 1/2)",
-   "token": "🔴",
-   "area": {
-    "rect": [
-     0.0,
-     18.0,
-     3.0,
-     9.0
-    ]
-   },
-   "quantity": 40
-  }
- ],
- "movements": [
-  {
-   "name": "Assalto orchi su per la scala ovest e dentro la PORTA INTERNA sfondata",
-   "path": [
-    [
-     45.0,
-     46.5
-    ],
-    [
-     22.5,
-     42.0
-    ],
-    [
-     22.5,
-     39.0
-    ],
-    [
-     52.5,
-     39.0
-    ],
-    [
-     52.5,
-     36.0
-    ],
-    [
-     48.0,
-     24.0
-    ]
-   ],
-   "color": "#d62828"
-  },
-  {
-   "name": "Assalto orchi dalla BRECCIA EST",
-   "path": [
-    [
-     106.5,
-     22.5
-    ],
-    [
-     99.0,
-     22.5
-    ],
-    [
-     63.0,
-     18.0
-    ]
-   ],
-   "color": "#d62828"
-  },
-  {
-   "name": "Assalto orchi dalla BRECCIA OVEST",
-   "path": [
-    [
-     0.0,
-     22.5
-    ],
-    [
-     7.5,
-     22.5
-    ],
-    [
-     33.0,
-     18.0
-    ]
-   ],
-   "color": "#d62828"
-  },
-  {
-   "name": "Evacuazione nani → tunnel dietro la statua (NORD)",
-   "path": [
-    [
-     46.5,
-     13.5
-    ],
-    [
-     45.0,
-     4.5
-    ],
-    [
-     42.0,
-     3.0
-    ]
-   ],
-   "color": "#2c8c3c"
-  }
- ],
- "luogo": "Hammerfist, cortile interno",
- "quota": "620 m ; s.l.m., il cortile interno",
- "dislivello": "+20 m ; sul cortile esterno, oltre la scarpa",
- "deroghe": [
-  {
-   "codice": "oggetti/fuoco-enorme",
-   "motivo": "sono incendi delle baracche ai lati della Porta Interna, non fuochi da campo: 6 × 3 m ciascuno"
-  },
-  {
-   "codice": "oggetti/porta-enorme",
-   "motivo": "la porta dell'atrio è il portone della cittadella, 6 m come nella tabella MISURE in testa alla L2"
-  }
- ]
+    60.0
+  ],
+  "base_terrain": "⬜",
+  "north": "N",
+  "tipo": "tattica",
+  "ambiente": "esterno",
+  "regions": [
+    {
+      "terrain": "⛰",
+      "rect": [
+        0.0,
+        0.0,
+        108.0,
+        4.5
+      ],
+      "label": "Montagne / creste rocciose"
+    },
+    {
+      "terrain": "⛰",
+      "rect": [
+        0.0,
+        16.5,
+        3.0,
+        10.5
+      ],
+      "label": "Montagne / creste rocciose"
+    },
+    {
+      "terrain": "⛰",
+      "rect": [
+        105.0,
+        16.5,
+        3.0,
+        10.5
+      ],
+      "label": "Montagne / creste rocciose"
+    },
+    {
+      "terrain": "⬛",
+      "rect": [
+        12.0,
+        6.0,
+        21.0,
+        4.5
+      ],
+      "label": "Edificio / corpo di fabbrica (muratura piena: blocca vista e movimento)"
+    },
+    {
+      "terrain": "⬛",
+      "rect": [
+        37.5,
+        6.0,
+        1.5,
+        3.0
+      ],
+      "label": "Edificio / corpo di fabbrica (muratura piena: blocca vista e movimento)"
+    },
+    {
+      "terrain": "⬛",
+      "rect": [
+        42.0,
+        6.0,
+        1.5,
+        1.5
+      ],
+      "label": "Edificio / corpo di fabbrica (muratura piena: blocca vista e movimento)"
+    },
+    {
+      "terrain": "⬛",
+      "rect": [
+        75.0,
+        6.0,
+        21.0,
+        4.5
+      ],
+      "label": "Edificio / corpo di fabbrica (muratura piena: blocca vista e movimento)"
+    },
+    {
+      "terrain": "⬛",
+      "rect": [
+        12.0,
+        10.5,
+        10.5,
+        1.5
+      ],
+      "label": "Edificio / corpo di fabbrica (muratura piena: blocca vista e movimento)"
+    },
+    {
+      "terrain": "⬛",
+      "rect": [
+        25.5,
+        10.5,
+        7.5,
+        1.5
+      ],
+      "label": "Edificio / corpo di fabbrica (muratura piena: blocca vista e movimento)"
+    },
+    {
+      "terrain": "⬛",
+      "rect": [
+        75.0,
+        10.5,
+        9.0,
+        1.5
+      ],
+      "label": "Edificio / corpo di fabbrica (muratura piena: blocca vista e movimento)"
+    },
+    {
+      "terrain": "⬛",
+      "rect": [
+        87.0,
+        10.5,
+        9.0,
+        1.5
+      ],
+      "label": "Edificio / corpo di fabbrica (muratura piena: blocca vista e movimento)"
+    },
+    {
+      "terrain": "⬛",
+      "rect": [
+        12.0,
+        16.5,
+        7.5,
+        6.0
+      ],
+      "label": "Edificio / corpo di fabbrica (muratura piena: blocca vista e movimento)"
+    },
+    {
+      "terrain": "⬛",
+      "rect": [
+        12.0,
+        22.5,
+        6.0,
+        9.0
+      ],
+      "label": "Edificio / corpo di fabbrica (muratura piena: blocca vista e movimento)"
+    },
+    {
+      "terrain": "⬛",
+      "rect": [
+        18.0,
+        25.5,
+        1.5,
+        6.0
+      ],
+      "label": "Edificio / corpo di fabbrica (muratura piena: blocca vista e movimento)"
+    },
+    {
+      "terrain": "🎪",
+      "rect": [
+        78.0,
+        18.0,
+        18.0,
+        4.5
+      ],
+      "label": "Telo di tenda (parete o tenda intera vista dall'alto: blocca la vista, si taglia)"
+    },
+    {
+      "terrain": "🎪",
+      "rect": [
+        78.0,
+        25.5,
+        18.0,
+        4.5
+      ],
+      "label": "Telo di tenda (parete o tenda intera vista dall'alto: blocca la vista, si taglia)"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        36.0,
+        4.5,
+        16.5,
+        1.5
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        54.0,
+        4.5,
+        1.5,
+        1.5
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        61.5,
+        4.5,
+        1.5,
+        1.5
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        66.0,
+        4.5,
+        6.0,
+        1.5
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        0.0,
+        15.0,
+        6.0,
+        1.5
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        7.5,
+        15.0,
+        1.5,
+        1.5
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        99.0,
+        15.0,
+        1.5,
+        1.5
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        102.0,
+        15.0,
+        6.0,
+        1.5
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        3.0,
+        16.5,
+        1.5,
+        43.5
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        103.5,
+        16.5,
+        1.5,
+        43.5
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        4.5,
+        37.5,
+        1.5,
+        1.5
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        7.5,
+        37.5,
+        1.5,
+        1.5
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        99.0,
+        37.5,
+        1.5,
+        1.5
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        102.0,
+        37.5,
+        1.5,
+        1.5
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        4.5,
+        40.5,
+        1.5,
+        1.5
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        7.5,
+        40.5,
+        1.5,
+        1.5
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        22.5,
+        40.5,
+        63.0,
+        1.5
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        99.0,
+        40.5,
+        1.5,
+        1.5
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        102.0,
+        40.5,
+        1.5,
+        1.5
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        0.0,
+        4.5,
+        9.0,
+        9.0
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        99.0,
+        4.5,
+        9.0,
+        9.0
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        0.0,
+        13.5,
+        1.5,
+        1.5
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        3.0,
+        13.5,
+        3.0,
+        1.5
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        7.5,
+        13.5,
+        1.5,
+        1.5
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        99.0,
+        13.5,
+        1.5,
+        1.5
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        102.0,
+        13.5,
+        3.0,
+        1.5
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        106.5,
+        13.5,
+        1.5,
+        1.5
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        4.5,
+        16.5,
+        4.5,
+        18.0
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        99.0,
+        16.5,
+        4.5,
+        18.0
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        6.0,
+        34.5,
+        1.5,
+        3.0
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        9.0,
+        34.5,
+        42.0,
+        1.5
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        57.0,
+        34.5,
+        42.0,
+        1.5
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        100.5,
+        34.5,
+        1.5,
+        3.0
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        4.5,
+        36.0,
+        1.5,
+        1.5
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        7.5,
+        36.0,
+        15.0,
+        1.5
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        24.0,
+        36.0,
+        1.5,
+        1.5
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        27.0,
+        36.0,
+        1.5,
+        1.5
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        30.0,
+        36.0,
+        1.5,
+        1.5
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        33.0,
+        36.0,
+        18.0,
+        1.5
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        57.0,
+        36.0,
+        18.0,
+        1.5
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        76.5,
+        36.0,
+        1.5,
+        1.5
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        79.5,
+        36.0,
+        1.5,
+        1.5
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        82.5,
+        36.0,
+        1.5,
+        1.5
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        85.5,
+        36.0,
+        15.0,
+        1.5
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        102.0,
+        36.0,
+        1.5,
+        1.5
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        51.0,
+        37.5,
+        6.0,
+        3.0
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        4.5,
+        48.0,
+        4.5,
+        12.0
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        99.0,
+        48.0,
+        4.5,
+        12.0
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🟦",
+      "rect": [
+        64.5,
+        10.5,
+        1.5,
+        1.5
+      ],
+      "label": "Acqua profonda"
+    },
+    {
+      "terrain": "🟩",
+      "rect": [
+        105.0,
+        42.0,
+        3.0,
+        18.0
+      ],
+      "label": "Pianura / area aperta"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        9.0,
+        37.5,
+        12.0,
+        4.5
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        87.0,
+        37.5,
+        12.0,
+        4.5
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        21.0,
+        40.5,
+        1.5,
+        1.5
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        85.5,
+        40.5,
+        1.5,
+        1.5
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        9.0,
+        42.0,
+        1.5,
+        1.5
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        27.0,
+        42.0,
+        54.0,
+        3.0
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        97.5,
+        42.0,
+        1.5,
+        1.5
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        10.5,
+        45.0,
+        10.5,
+        15.0
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        36.0,
+        45.0,
+        37.5,
+        15.0
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        88.5,
+        45.0,
+        9.0,
+        15.0
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        21.0,
+        51.0,
+        15.0,
+        9.0
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        73.5,
+        51.0,
+        15.0,
+        9.0
+      ],
+      "label": "Terra battuta / sentiero"
+    }
+  ],
+  "structures": [
+    {
+      "type": "⚒",
+      "at": [
+        39.0,
+        9.0
+      ]
+    },
+    {
+      "type": "❔",
+      "at": [
+        52.5,
+        4.5
+      ]
+    },
+    {
+      "type": "🌉",
+      "at": [
+        6.0,
+        42.0
+      ]
+    },
+    {
+      "type": "🌉",
+      "at": [
+        100.5,
+        42.0
+      ]
+    },
+    {
+      "type": "🎯",
+      "at": [
+        1.5,
+        13.5
+      ]
+    },
+    {
+      "type": "🎯",
+      "at": [
+        105.0,
+        13.5
+      ]
+    },
+    {
+      "type": "🏗",
+      "at": [
+        37.5,
+        13.5
+      ]
+    },
+    {
+      "type": "🏗",
+      "at": [
+        69.0,
+        13.5
+      ]
+    },
+    {
+      "type": "🏮",
+      "rect": [
+        39.0,
+        6.0,
+        3.0,
+        1.5
+      ]
+    },
+    {
+      "type": "🔒",
+      "rect": [
+        55.5,
+        4.5,
+        6.0,
+        1.5
+      ]
+    },
+    {
+      "type": "🔔",
+      "at": [
+        64.5,
+        4.5
+      ]
+    },
+    {
+      "type": "🗼",
+      "at": [
+        63.0,
+        4.5
+      ]
+    },
+    {
+      "type": "🗿",
+      "rect": [
+        52.5,
+        6.0,
+        1.5,
+        3.0
+      ]
+    },
+    {
+      "type": "🗿",
+      "at": [
+        54.0,
+        7.5
+      ]
+    },
+    {
+      "type": "🚪",
+      "at": [
+        6.0,
+        15.0
+      ]
+    },
+    {
+      "type": "🚪",
+      "at": [
+        6.0,
+        37.5
+      ]
+    },
+    {
+      "type": "🚪",
+      "at": [
+        6.0,
+        40.5
+      ]
+    },
+    {
+      "type": "🚪",
+      "rect": [
+        18.0,
+        22.5,
+        1.5,
+        3.0
+      ]
+    },
+    {
+      "type": "🚪",
+      "rect": [
+        22.5,
+        10.5,
+        3.0,
+        1.5
+      ]
+    },
+    {
+      "type": "🚪",
+      "rect": [
+        51.0,
+        34.5,
+        6.0,
+        3.0
+      ]
+    },
+    {
+      "type": "🚪",
+      "rect": [
+        84.0,
+        10.5,
+        3.0,
+        1.5
+      ]
+    },
+    {
+      "type": "🚪",
+      "at": [
+        100.5,
+        15.0
+      ]
+    },
+    {
+      "type": "🚪",
+      "at": [
+        100.5,
+        37.5
+      ]
+    },
+    {
+      "type": "🚪",
+      "at": [
+        100.5,
+        40.5
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        6.0,
+        13.5
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        6.0,
+        39.0
+      ]
+    },
+    {
+      "type": "🪜",
+      "rect": [
+        34.5,
+        37.5,
+        16.5,
+        3.0
+      ]
+    },
+    {
+      "type": "🪜",
+      "rect": [
+        37.5,
+        33.0,
+        13.5,
+        1.5
+      ]
+    },
+    {
+      "type": "🪜",
+      "rect": [
+        57.0,
+        33.0,
+        13.5,
+        1.5
+      ]
+    },
+    {
+      "type": "🪜",
+      "rect": [
+        57.0,
+        37.5,
+        16.5,
+        3.0
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        100.5,
+        13.5
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        100.5,
+        39.0
+      ]
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        0.0,
+        27.0,
+        3.0,
+        33.0
+      ]
+    },
+    {
+      "type": "🪨",
+      "at": [
+        36.0,
+        9.0
+      ]
+    },
+    {
+      "type": "🪨",
+      "at": [
+        36.0,
+        18.0
+      ]
+    },
+    {
+      "type": "🪨",
+      "at": [
+        36.0,
+        28.5
+      ]
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        42.0,
+        7.5,
+        3.0,
+        1.5
+      ]
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        42.0,
+        16.5,
+        3.0,
+        1.5
+      ]
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        61.5,
+        7.5,
+        3.0,
+        1.5
+      ]
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        61.5,
+        16.5,
+        3.0,
+        1.5
+      ]
+    },
+    {
+      "type": "🪨",
+      "at": [
+        70.5,
+        9.0
+      ]
+    },
+    {
+      "type": "🪨",
+      "at": [
+        70.5,
+        18.0
+      ]
+    },
+    {
+      "type": "🪨",
+      "at": [
+        70.5,
+        28.5
+      ]
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        105.0,
+        27.0,
+        3.0,
+        15.0
+      ]
+    },
+    {
+      "type": "⬜",
+      "rect": [
+        49.5,
+        6.0,
+        3.0,
+        1.5
+      ]
+    },
+    {
+      "type": "🗿",
+      "at": [
+        54.0,
+        6.0
+      ]
+    },
+    {
+      "type": "⬜",
+      "rect": [
+        45.0,
+        12.0,
+        18.0,
+        1.5
+      ]
+    },
+    {
+      "type": "⬜",
+      "at": [
+        39.0,
+        13.5
+      ]
+    },
+    {
+      "type": "⬜",
+      "rect": [
+        45.0,
+        13.5,
+        18.0,
+        1.5
+      ]
+    },
+    {
+      "type": "⬜",
+      "rect": [
+        39.0,
+        15.0,
+        3.0,
+        1.5
+      ]
+    },
+    {
+      "type": "⬜",
+      "rect": [
+        45.0,
+        15.0,
+        18.0,
+        1.5
+      ]
+    },
+    {
+      "type": "⬜",
+      "rect": [
+        66.0,
+        15.0,
+        3.0,
+        1.5
+      ]
+    },
+    {
+      "type": "⬜",
+      "rect": [
+        39.0,
+        16.5,
+        3.0,
+        1.5
+      ]
+    },
+    {
+      "type": "⬜",
+      "rect": [
+        51.0,
+        16.5,
+        3.0,
+        1.5
+      ]
+    },
+    {
+      "type": "⬜",
+      "rect": [
+        66.0,
+        16.5,
+        3.0,
+        1.5
+      ]
+    },
+    {
+      "type": "⬜",
+      "rect": [
+        39.0,
+        18.0,
+        3.0,
+        1.5
+      ]
+    },
+    {
+      "type": "⬜",
+      "rect": [
+        66.0,
+        18.0,
+        3.0,
+        1.5
+      ]
+    },
+    {
+      "type": "⬜",
+      "rect": [
+        39.0,
+        19.5,
+        3.0,
+        1.5
+      ]
+    },
+    {
+      "type": "⬜",
+      "rect": [
+        66.0,
+        19.5,
+        3.0,
+        1.5
+      ]
+    },
+    {
+      "type": "⬜",
+      "rect": [
+        43.5,
+        21.0,
+        15.0,
+        1.5
+      ]
+    },
+    {
+      "type": "⬜",
+      "at": [
+        66.0,
+        21.0
+      ]
+    },
+    {
+      "type": "⬜",
+      "rect": [
+        43.5,
+        22.5,
+        15.0,
+        1.5
+      ]
+    },
+    {
+      "type": "🔳",
+      "at": [
+        4.5,
+        34.5
+      ]
+    },
+    {
+      "type": "🔳",
+      "at": [
+        7.5,
+        34.5
+      ]
+    },
+    {
+      "type": "🔳",
+      "at": [
+        99.0,
+        34.5
+      ]
+    },
+    {
+      "type": "🔳",
+      "at": [
+        102.0,
+        34.5
+      ]
+    },
+    {
+      "type": "🔳",
+      "at": [
+        22.5,
+        36.0
+      ]
+    },
+    {
+      "type": "🔳",
+      "at": [
+        25.5,
+        36.0
+      ]
+    },
+    {
+      "type": "🔳",
+      "at": [
+        28.5,
+        36.0
+      ]
+    },
+    {
+      "type": "🔳",
+      "at": [
+        31.5,
+        36.0
+      ]
+    },
+    {
+      "type": "🔳",
+      "at": [
+        75.0,
+        36.0
+      ]
+    },
+    {
+      "type": "🔳",
+      "at": [
+        78.0,
+        36.0
+      ]
+    },
+    {
+      "type": "🔳",
+      "at": [
+        81.0,
+        36.0
+      ]
+    },
+    {
+      "type": "🔳",
+      "at": [
+        84.0,
+        36.0
+      ]
+    },
+    {
+      "type": "🪜",
+      "rect": [
+        21.0,
+        37.5,
+        13.5,
+        1.5
+      ]
+    },
+    {
+      "type": "🪜",
+      "rect": [
+        73.5,
+        37.5,
+        13.5,
+        1.5
+      ]
+    },
+    {
+      "type": "🏰",
+      "at": [
+        4.5,
+        39.0
+      ]
+    },
+    {
+      "type": "🏰",
+      "at": [
+        7.5,
+        39.0
+      ]
+    },
+    {
+      "type": "🪜",
+      "rect": [
+        21.0,
+        39.0,
+        13.5,
+        1.5
+      ]
+    },
+    {
+      "type": "🪜",
+      "rect": [
+        73.5,
+        39.0,
+        13.5,
+        1.5
+      ]
+    },
+    {
+      "type": "🏰",
+      "at": [
+        99.0,
+        39.0
+      ]
+    },
+    {
+      "type": "🏰",
+      "at": [
+        102.0,
+        39.0
+      ]
+    },
+    {
+      "type": "🟫",
+      "rect": [
+        10.5,
+        42.0,
+        16.5,
+        1.5
+      ]
+    },
+    {
+      "type": "🟫",
+      "rect": [
+        81.0,
+        42.0,
+        16.5,
+        1.5
+      ]
+    },
+    {
+      "type": "🔳",
+      "rect": [
+        4.5,
+        43.5,
+        4.5,
+        1.5
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        9.0,
+        43.5
+      ]
+    },
+    {
+      "type": "🟫",
+      "rect": [
+        10.5,
+        43.5,
+        16.5,
+        1.5
+      ]
+    },
+    {
+      "type": "🟫",
+      "rect": [
+        81.0,
+        43.5,
+        16.5,
+        1.5
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        97.5,
+        43.5
+      ]
+    },
+    {
+      "type": "🔳",
+      "rect": [
+        99.0,
+        43.5,
+        4.5,
+        1.5
+      ]
+    },
+    {
+      "type": "🔳",
+      "rect": [
+        4.5,
+        45.0,
+        4.5,
+        1.5
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        9.0,
+        45.0
+      ]
+    },
+    {
+      "type": "🟫",
+      "rect": [
+        21.0,
+        45.0,
+        15.0,
+        1.5
+      ]
+    },
+    {
+      "type": "🟫",
+      "rect": [
+        73.5,
+        45.0,
+        15.0,
+        1.5
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        97.5,
+        45.0
+      ]
+    },
+    {
+      "type": "🔳",
+      "rect": [
+        99.0,
+        45.0,
+        4.5,
+        1.5
+      ]
+    },
+    {
+      "type": "🔳",
+      "rect": [
+        4.5,
+        46.5,
+        4.5,
+        1.5
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        9.0,
+        46.5
+      ]
+    },
+    {
+      "type": "🟫",
+      "rect": [
+        21.0,
+        46.5,
+        15.0,
+        1.5
+      ]
+    },
+    {
+      "type": "🟫",
+      "rect": [
+        73.5,
+        46.5,
+        15.0,
+        1.5
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        97.5,
+        46.5
+      ]
+    },
+    {
+      "type": "🔳",
+      "rect": [
+        99.0,
+        46.5,
+        4.5,
+        1.5
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        9.0,
+        48.0
+      ]
+    },
+    {
+      "type": "🟫",
+      "rect": [
+        21.0,
+        48.0,
+        15.0,
+        1.5
+      ]
+    },
+    {
+      "type": "🟫",
+      "rect": [
+        73.5,
+        48.0,
+        15.0,
+        1.5
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        97.5,
+        48.0
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        9.0,
+        49.5
+      ]
+    },
+    {
+      "type": "🟫",
+      "rect": [
+        21.0,
+        49.5,
+        15.0,
+        1.5
+      ]
+    },
+    {
+      "type": "🟫",
+      "rect": [
+        73.5,
+        49.5,
+        15.0,
+        1.5
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        97.5,
+        49.5
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        9.0,
+        51.0
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        97.5,
+        51.0
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        9.0,
+        52.5
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        97.5,
+        52.5
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        9.0,
+        54.0
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        97.5,
+        54.0
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        9.0,
+        55.5
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        97.5,
+        55.5
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        9.0,
+        57.0
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        97.5,
+        57.0
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        9.0,
+        58.5
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        97.5,
+        58.5
+      ]
+    },
+    {
+      "type": "🚪",
+      "rect": [
+        51.0,
+        34.5,
+        6.0,
+        3.0
+      ],
+      "label": "PORTA INTERNA (90 pf): chiusa fino al round 4, poi cade e fa da varco 6 m"
+    },
+    {
+      "type": "🪜",
+      "rect": [
+        37.5,
+        33.0,
+        13.5,
+        1.5
+      ],
+      "label": "Scala interna ovest: rampa di 13,5 m lungo il muro, dal cortile interno sale al camminamento del muro del 372 (+110,5 m)"
+    },
+    {
+      "type": "🪜",
+      "rect": [
+        57.0,
+        33.0,
+        13.5,
+        1.5
+      ],
+      "label": "Scala interna est: rampa di 13,5 m lungo il muro, dal cortile interno sale al camminamento del muro del 372 (+110,5 m)"
+    },
+    {
+      "type": "🔳",
+      "rect": [
+        51.0,
+        37.5,
+        6.0,
+        3.0
+      ],
+      "label": "Pianerottolo davanti alla Porta Interna, +100 m"
+    },
+    {
+      "type": "🏰",
+      "rect": [
+        22.5,
+        40.5,
+        63.0,
+        1.5
+      ],
+      "label": "Scarpa di 20 m fra cortile esterno (+80) e cortile interno (+100)"
+    },
+    {
+      "type": "🏗",
+      "at": [
+        37.5,
+        13.5
+      ],
+      "label": "Resti della gru del 372: basamento e anelli di ferro"
+    },
+    {
+      "type": "🏗",
+      "at": [
+        69.0,
+        13.5
+      ],
+      "label": "Resti della gru del 372: basamento e anelli di ferro"
+    },
+    {
+      "type": "🏮",
+      "rect": [
+        39.0,
+        6.0,
+        3.0,
+        1.5
+      ],
+      "label": "Fucina originale del 372, spenta, al suo posto"
+    },
+    {
+      "type": "🔒",
+      "rect": [
+        55.5,
+        4.5,
+        6.0,
+        1.5
+      ],
+      "label": "Porta dell'atrio, sbarrata: gli orchi la sfondano dopo la ritirata"
+    },
+    {
+      "type": "🚪",
+      "rect": [
+        22.5,
+        10.5,
+        3.0,
+        1.5
+      ],
+      "label": "Caserma ovest: quartieri e armeria (porta sul cortile)"
+    },
+    {
+      "type": "🚪",
+      "rect": [
+        84.0,
+        10.5,
+        3.0,
+        1.5
+      ],
+      "label": "Caserma est: magazzino e quartieri (porta sul cortile)"
+    },
+    {
+      "type": "🚪",
+      "rect": [
+        18.0,
+        22.5,
+        1.5,
+        3.0
+      ],
+      "label": "Sala lunga ovest: cappella (porta sul cortile)"
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        36.0,
+        9.0,
+        1.5,
+        1.5
+      ],
+      "label": "Traccia del muro del 372, abbattuto (macerie)"
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        70.5,
+        9.0,
+        1.5,
+        1.5
+      ],
+      "label": "Traccia del muro del 372, abbattuto (macerie)"
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        36.0,
+        18.0,
+        1.5,
+        1.5
+      ],
+      "label": "Traccia del muro del 372, abbattuto (macerie)"
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        70.5,
+        18.0,
+        1.5,
+        1.5
+      ],
+      "label": "Traccia del muro del 372, abbattuto (macerie)"
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        36.0,
+        28.5,
+        1.5,
+        1.5
+      ],
+      "label": "Traccia del muro del 372, abbattuto (macerie)"
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        70.5,
+        28.5,
+        1.5,
+        1.5
+      ],
+      "label": "Traccia del muro del 372, abbattuto (macerie)"
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        0.0,
+        42.0,
+        3.0,
+        12.0
+      ],
+      "label": "Ghiaione ripido sotto il fianco ovest (dal piano a +80 m)"
+    },
+    {
+      "type": "🎯",
+      "at": [
+        1.5,
+        13.5
+      ],
+      "label": "Balista del Bastione Nord B1 (come nella 2A)"
+    },
+    {
+      "type": "🎯",
+      "at": [
+        105.0,
+        13.5
+      ],
+      "label": "Balista del Bastione Nord B2 (come nella 2A)"
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        0.0,
+        27.0,
+        3.0,
+        15.0
+      ],
+      "label": "Cengia ovest: roccia del fianco, come nella 2A (cengia ovest)"
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        105.0,
+        27.0,
+        3.0,
+        15.0
+      ],
+      "label": "Cengia est: roccia del fianco, come nella 2A (cengia est)"
+    },
+    {
+      "type": "🔥",
+      "rect": [
+        40.5,
+        30.0,
+        6.0,
+        3.0
+      ],
+      "label": "Incendi ai lati della Porta Interna"
+    },
+    {
+      "type": "🕳",
+      "at": [
+        6.0,
+        42.0
+      ]
+    },
+    {
+      "type": "🕳",
+      "at": [
+        100.5,
+        42.0
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "type": "🧫",
+      "at": [
+        24.0,
+        13.5
+      ]
+    },
+    {
+      "type": "🧫",
+      "at": [
+        36.0,
+        27.0
+      ]
+    },
+    {
+      "type": "🧫",
+      "at": [
+        57.0,
+        19.5
+      ]
+    },
+    {
+      "type": "🧫",
+      "at": [
+        78.0,
+        24.0
+      ]
+    },
+    {
+      "type": "🔥",
+      "rect": [
+        40.5,
+        30.0,
+        6.0,
+        3.0
+      ]
+    },
+    {
+      "type": "🔥",
+      "rect": [
+        60.0,
+        30.0,
+        6.0,
+        3.0
+      ]
+    },
+    {
+      "type": "🕳",
+      "at": [
+        4.5,
+        42.0
+      ]
+    },
+    {
+      "type": "🕳",
+      "at": [
+        7.5,
+        42.0
+      ]
+    },
+    {
+      "type": "🕳",
+      "at": [
+        99.0,
+        42.0
+      ]
+    },
+    {
+      "type": "🕳",
+      "at": [
+        102.0,
+        42.0
+      ]
+    }
+  ],
+  "units": [
+    {
+      "token": "🔴",
+      "area": {
+        "rect": [
+          10.5,
+          42.0,
+          16.5,
+          3.0
+        ]
+      },
+      "quantity": 22,
+      "name": "Coda ovest ai piedi della scala, 22 orchi (GS 1/2)",
+      "faction": "Mano Rossa"
+    },
+    {
+      "token": "🔴",
+      "area": {
+        "rect": [
+          4.5,
+          43.5,
+          6.0,
+          4.5
+        ]
+      },
+      "quantity": 12,
+      "name": "Assalto ovest, 12 orchi",
+      "faction": "Mano Rossa"
+    },
+    {
+      "token": "🔴",
+      "area": {
+        "rect": [
+          21.0,
+          45.0,
+          15.0,
+          6.0
+        ]
+      },
+      "quantity": 40,
+      "name": "Coda ovest, ~40 orchi, dietro la testa",
+      "faction": "Mano Rossa"
+    },
+    {
+      "token": "🔴",
+      "area": {
+        "rect": [
+          9.0,
+          48.0,
+          1.5,
+          12.0
+        ]
+      },
+      "quantity": 8,
+      "name": "Rampa ovest, 8 orchi",
+      "faction": "Mano Rossa"
+    },
+    {
+      "token": "🔴",
+      "area": {
+        "rect": [
+          21.0,
+          37.5,
+          13.5,
+          3.0
+        ]
+      },
+      "quantity": 18,
+      "name": "Testa colonna OVEST, 12 q dal pianerottolo",
+      "faction": "Mano Rossa"
+    },
+    {
+      "token": "🔴",
+      "area": {
+        "rect": [
+          73.5,
+          37.5,
+          13.5,
+          3.0
+        ]
+      },
+      "quantity": 18,
+      "name": "Testa colonna EST, 12 q dal pianerottolo",
+      "faction": "Mano Rossa"
+    },
+    {
+      "token": "🔴",
+      "area": {
+        "rect": [
+          81.0,
+          42.0,
+          16.5,
+          3.0
+        ]
+      },
+      "quantity": 22,
+      "name": "Coda est ai piedi della scala, 22 orchi (GS 1/2)",
+      "faction": "Mano Rossa"
+    },
+    {
+      "token": "🔴",
+      "area": {
+        "rect": [
+          97.5,
+          43.5,
+          6.0,
+          4.5
+        ]
+      },
+      "quantity": 12,
+      "name": "Assalto est, 12 orchi",
+      "faction": "Mano Rossa"
+    },
+    {
+      "token": "🔴",
+      "area": {
+        "rect": [
+          73.5,
+          45.0,
+          15.0,
+          6.0
+        ]
+      },
+      "quantity": 40,
+      "name": "Coda est, ~40 orchi, dietro la testa",
+      "faction": "Mano Rossa"
+    },
+    {
+      "token": "🔴",
+      "area": {
+        "rect": [
+          97.5,
+          48.0,
+          1.5,
+          12.0
+        ]
+      },
+      "quantity": 8,
+      "name": "Rampa est, 8 orchi",
+      "faction": "Mano Rossa"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        4.5,
+        34.5
+      ],
+      "name": "Soldati sul camminamento ovest (2), davanti alla torretta",
+      "faction": "Nani"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        4.5,
+        39.0
+      ],
+      "name": "Balestrieri nella torretta ovest",
+      "faction": "Nani"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        7.5,
+        34.5
+      ],
+      "name": "Soldati sul camminamento ovest (2), davanti alla torretta",
+      "faction": "Nani"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        7.5,
+        39.0
+      ],
+      "name": "Balestrieri nella torretta ovest",
+      "faction": "Nani"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        22.5,
+        36.0
+      ],
+      "name": "Balestrieri sul muro, ovest",
+      "faction": "Nani"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        25.5,
+        36.0
+      ],
+      "name": "Balestrieri sul muro, ovest",
+      "faction": "Nani"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        28.5,
+        36.0
+      ],
+      "name": "Balestrieri sul muro, ovest",
+      "faction": "Nani"
+    },
+    {
+      "token": "🔵",
+      "name": "Balestrieri sul muro, ovest",
+      "faction": "Nani",
+      "at": [
+        31.5,
+        36.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "area": {
+        "rect": [
+          39.0,
+          13.5,
+          1.5,
+          7.5
+        ]
+      },
+      "quantity": 5,
+      "name": "Anello difensivo — arco OVEST (guerrieri)",
+      "faction": "Nani"
+    },
+    {
+      "token": "🔵",
+      "area": {
+        "rect": [
+          40.5,
+          15.0,
+          1.5,
+          6.0
+        ]
+      },
+      "quantity": 4,
+      "name": "Anello difensivo — arco OVEST (guerrieri)",
+      "faction": "Nani"
+    },
+    {
+      "token": "🔵",
+      "area": {
+        "rect": [
+          43.5,
+          21.0,
+          15.0,
+          3.0
+        ]
+      },
+      "quantity": 20,
+      "name": "Anello difensivo — arco SUD (verso la Porta Interna) (guerrieri)",
+      "faction": "Nani"
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        45.0,
+        12.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        46.5,
+        12.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        48.0,
+        12.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        49.5,
+        12.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        51.0,
+        12.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        52.5,
+        12.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        54.0,
+        12.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        55.5,
+        12.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        57.0,
+        12.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        58.5,
+        12.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        60.0,
+        12.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        61.5,
+        12.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        45.0,
+        13.5
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        46.5,
+        13.5
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        48.0,
+        13.5
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        49.5,
+        13.5
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        51.0,
+        13.5
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Harbek Runaforte (Clr)",
+      "faction": "Nani",
+      "at": [
+        54.0,
+        13.5
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        55.5,
+        13.5
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        57.0,
+        13.5
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        58.5,
+        13.5
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        60.0,
+        13.5
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        61.5,
+        13.5
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        45.0,
+        15.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        46.5,
+        15.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        48.0,
+        15.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        49.5,
+        15.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        51.0,
+        15.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        52.5,
+        15.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        54.0,
+        15.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        55.5,
+        15.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        57.0,
+        15.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        58.5,
+        15.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        60.0,
+        15.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani",
+      "at": [
+        61.5,
+        15.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Re Thorek XIII (barella) (8 PF, ferito)",
+      "faction": "Nani",
+      "at": [
+        52.5,
+        13.5
+      ]
+    },
+    {
+      "token": "🔵",
+      "area": {
+        "rect": [
+          51.0,
+          16.5,
+          3.0,
+          1.5
+        ]
+      },
+      "quantity": 2,
+      "name": "Nucleo (portatori, feriti, leader) (misti)",
+      "faction": "Nani"
+    },
+    {
+      "token": "🔵",
+      "name": "Nala Cantapietre (Brd)",
+      "faction": "Nani",
+      "at": [
+        49.5,
+        6.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "name": "Borin Giuraferro (Ftr)",
+      "faction": "Nani",
+      "at": [
+        51.0,
+        6.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "at": [
+        54.0,
+        6.0
+      ],
+      "name": "Dara Occhiolesto (Rgr)",
+      "faction": "Nani"
+    },
+    {
+      "token": "🔵",
+      "area": {
+        "rect": [
+          66.0,
+          15.0,
+          3.0,
+          6.0
+        ]
+      },
+      "quantity": 8,
+      "name": "Anello difensivo — arco EST (guerrieri)",
+      "faction": "Nani"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        66.0,
+        21.0
+      ],
+      "name": "Anello difensivo — arco EST (guerrieri)",
+      "faction": "Nani"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        75.0,
+        36.0
+      ],
+      "name": "Balestrieri sul muro, est",
+      "faction": "Nani"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        78.0,
+        36.0
+      ],
+      "name": "Balestrieri sul muro, est",
+      "faction": "Nani"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        81.0,
+        36.0
+      ],
+      "name": "Balestrieri sul muro, est",
+      "faction": "Nani"
+    },
+    {
+      "token": "🔵",
+      "name": "Balestrieri sul muro, est",
+      "faction": "Nani",
+      "at": [
+        84.0,
+        36.0
+      ]
+    },
+    {
+      "token": "🔵",
+      "at": [
+        99.0,
+        34.5
+      ],
+      "name": "Soldati sul camminamento est (2), davanti alla torretta",
+      "faction": "Nani"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        99.0,
+        39.0
+      ],
+      "name": "Balestrieri nella torretta est (2): dietro le porte sbarrate",
+      "faction": "Nani"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        102.0,
+        34.5
+      ],
+      "name": "Soldati sul camminamento est (2), davanti alla torretta",
+      "faction": "Nani"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        102.0,
+        39.0
+      ],
+      "name": "Balestrieri nella torretta est (2): dietro le porte sbarrate",
+      "faction": "Nani"
+    }
+  ],
+  "movements": [
+    {
+      "name": "Assalto alla torretta ovest",
+      "path": [
+        [
+          10.5,
+          58.5
+        ],
+        [
+          10.5,
+          48.0
+        ]
+      ],
+      "color": "#d62828"
+    },
+    {
+      "name": "Assalto alla torretta est",
+      "path": [
+        [
+          96.0,
+          58.5
+        ],
+        [
+          96.0,
+          48.0
+        ]
+      ],
+      "color": "#d62828"
+    },
+    {
+      "name": "Assalto orchi su per la scala OVEST, dalla testa sulla rampa fino al pianerottolo e alla PORTA INTERNA",
+      "path": [
+        [
+          33.0,
+          39.0
+        ],
+        [
+          51.0,
+          39.0
+        ],
+        [
+          54.0,
+          36.0
+        ],
+        [
+          54.0,
+          25.5
+        ]
+      ],
+      "color": "#d62828"
+    },
+    {
+      "name": "Assalto orchi su per la scala EST, dalla testa sulla rampa fino al pianerottolo e alla PORTA INTERNA",
+      "path": [
+        [
+          73.5,
+          39.0
+        ],
+        [
+          57.0,
+          39.0
+        ],
+        [
+          54.0,
+          36.0
+        ],
+        [
+          54.0,
+          25.5
+        ]
+      ],
+      "color": "#d62828"
+    },
+    {
+      "name": "Evacuazione nani → tunnel dietro la statua (NORD)",
+      "path": [
+        [
+          52.5,
+          13.5
+        ],
+        [
+          52.5,
+          9.0
+        ],
+        [
+          52.5,
+          6.0
+        ],
+        [
+          52.5,
+          4.5
+        ]
+      ],
+      "color": "#2c8c3c"
+    },
+    {
+      "name": "Round 4: gli orchi dalla porta sfondata nel cortile",
+      "path": [
+        [
+          55.5,
+          33.0
+        ],
+        [
+          55.5,
+          27.0
+        ],
+        [
+          57.0,
+          24.0
+        ]
+      ],
+      "color": "#d62828"
+    },
+    {
+      "name": "Round 14: orchi dalla torretta ovest sul camminamento, fino alle scale interne e giù",
+      "path": [
+        [
+          6.0,
+          37.5
+        ],
+        [
+          6.0,
+          34.5
+        ],
+        [
+          49.5,
+          34.5
+        ],
+        [
+          49.5,
+          33.0
+        ],
+        [
+          37.5,
+          33.0
+        ],
+        [
+          37.5,
+          27.0
+        ]
+      ],
+      "color": "#7b2cbf"
+    },
+    {
+      "name": "Round 14: orchi dalla torretta est sul camminamento, fino alle scale interne e giù",
+      "path": [
+        [
+          100.5,
+          37.5
+        ],
+        [
+          100.5,
+          34.5
+        ],
+        [
+          57.0,
+          34.5
+        ],
+        [
+          57.0,
+          33.0
+        ],
+        [
+          69.0,
+          33.0
+        ],
+        [
+          69.0,
+          27.0
+        ]
+      ],
+      "color": "#7b2cbf"
+    },
+    {
+      "name": "La statua scorre a ovest: si prova dal colpo al Re",
+      "path": [
+        [
+          52.5,
+          7.5
+        ],
+        [
+          49.5,
+          7.5
+        ]
+      ],
+      "color": "#6b4c36"
+    }
+  ],
+  "luogo": "Hammerfist, cortile interno",
+  "quota": "620 m ; s.l.m., il cortile interno",
+  "dislivello": "+20 m ; sul cortile esterno, oltre la scarpa",
+  "cartellini": ["T13 ; cortile interno | +100 m (620 m s.l.m.)", "AJ34 ; cortile esterno | +80 m (600 m s.l.m.)"],
+  "deroghe": [
+    {
+      "codice": "oggetti/fuoco-enorme",
+      "motivo": "sono incendi delle baracche ai lati della Porta Interna, non fuochi da campo: 6 × 3 m ciascuno"
+    },
+    {
+      "codice": "oggetti/porta-enorme",
+      "motivo": "la porta dell'atrio è il portone della cittadella, 6 m come nella tabella MISURE in testa alla L2"
+    }
+  ]
 }

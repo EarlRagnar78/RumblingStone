@@ -1,0 +1,13 @@
+{
+  "mappa": "08_La Battaglia Di Hammerfist/Mappe/fortezza-json/HF-3Z-incrocio-silenzioso.json",
+  "fase": "schieramento_iniziale",
+  "round": 0,
+  "ingressi": [[16, 32], [0, 16]],
+  "token": [
+    {"id": "thorik", "nome": "Thorik", "fazione": "PG", "cella": [16, 26],
+     "iniziativa": {"risultato": 14, "modificatore": 1}},
+    {"id": "tordek", "nome": "Tordek", "fazione": "PG", "cella": [17, 26]},
+    {"id": "nemico-1", "nome": "Esploratore della Mano Rossa", "fazione": "Mano Rossa", "cella": [16, 4],
+     "condizioni": ["impreparato"]}
+  ]
+}

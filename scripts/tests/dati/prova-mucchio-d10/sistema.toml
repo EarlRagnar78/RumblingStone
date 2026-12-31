@@ -41,6 +41,8 @@ skill = []
 "creature.gradi" = { non_supportato = "niente gradi d20: le abilità sono mucchi di dadi" }
 "creature.liste_incantesimi" = { non_supportato = "niente liste di classe: la magia non va per livelli d20" }
 "creature.armi" = { non_supportato = "niente dado dell'arma per taglia né critico d20" }
+"creature.invocazioni" = { non_supportato = "niente invocazioni né blast d20" }
+"creature.psionici" = { non_supportato = "niente punti potere d20" }
 "creature.incantatori" = { non_supportato = "niente incantesimi al giorno per livello di classe" }
 "creature.prestigio" = { non_supportato = "niente classi, quindi niente classi di prestigio" }
 "creature.base" = { non_supportato = "niente dadi vita né armatura naturale: non c'è una creatura base da riscontrare" }
@@ -48,6 +50,18 @@ skill = []
 "statblocco.campi" = { non_supportato = "la scheda ha attributi, abilità e salute, non i campi d20" }
 "statblocco.taglie" = { non_supportato = "nessuna griglia a quadretti: il sistema non ha taglie con spazio e portata" }
 "stampa.etichette" = { non_supportato = "il riquadro della creatura stampato è d20" }
+"creature.png_livelli" = { non_supportato = "sistema di prova fuori dalla famiglia d20: nessuna regola consultabile (R-297)" }
+"regole.abilita_usi" = { non_supportato = "sistema di prova fuori dalla famiglia d20: nessuna regola consultabile (R-297)" }
+"regole.ambienti" = { non_supportato = "sistema di prova fuori dalla famiglia d20: nessuna regola consultabile (R-297)" }
+"regole.archetipi" = { non_supportato = "sistema di prova fuori dalla famiglia d20: nessuna regola consultabile (R-297)" }
+"regole.condizioni" = { non_supportato = "sistema di prova fuori dalla famiglia d20: nessuna regola consultabile (R-297)" }
+"regole.domini" = { non_supportato = "sistema di prova fuori dalla famiglia d20: nessuna regola consultabile (R-297)" }
+"regole.epico" = { non_supportato = "sistema di prova fuori dalla famiglia d20: nessuna regola consultabile (R-297)" }
+"regole.mitico" = { non_supportato = "sistema di prova fuori dalla famiglia d20: nessuna regola consultabile (R-297)" }
+"regole.tabelle_gioco" = { non_supportato = "sistema di prova fuori dalla famiglia d20: nessuna regola consultabile (R-297)" }
+"regole.trappole" = { non_supportato = "sistema di prova fuori dalla famiglia d20: nessuna regola consultabile (R-297)" }
+"regole.tratti" = { non_supportato = "sistema di prova fuori dalla famiglia d20: nessuna regola consultabile (R-297)" }
+"regole.veleni_malattie" = { non_supportato = "sistema di prova fuori dalla famiglia d20: nessuna regola consultabile (R-297)" }
 
 [moduli]
 minaccia = "incontri:minaccia"

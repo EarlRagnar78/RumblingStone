@@ -695,4 +695,5 @@
 <text x="816.7" y="1000" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Ragnatele (terreno difficile)</text>
 <rect x="792.7" y="1008" width="16" height="13" fill="#8a7a62" stroke="#2e2316" stroke-width="0.8"/>
 <text x="816.7" y="1019" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Pilastro / mithral</text>
+<g class="cartiglio-quota"><rect x="78" y="114" width="323.13" height="30.91" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="239.57" y="134.91" font-size="18.18" font-weight="bold" text-anchor="middle" fill="#241c10">+15 m sul fondo della cisterna</text></g>
 </svg>

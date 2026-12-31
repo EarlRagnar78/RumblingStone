@@ -10,10 +10,10 @@ Regola opzionale di PF1e (Advanced Player's Guide, «Hero Points»): https://www
 | Harbek | +8 al primo tiro per colpire sul comandante | 95% | +0 | 5% | +0 | 1% | +0 | 0% | +0 |
 | Harbek | un'azione standard in piu' | 94% | -1 | 5% | +0 | 3% | +2 | 0% | +0 |
 | Harbek | un'azione di movimento in piu' | 95% | +0 | 5% | +0 | 1% | +0 | 0% | +0 |
-| Nala | oggi, senza punto | 92% |  | 0% |  | 0% |  | 7% |  |
-| Nala | +8 al primo tiro per colpire sul comandante | 94% | +2 | 1% | +1 | 0% | +0 | 6% | -1 |
-| Nala | un'azione standard in piu' | 95% | +3 | 1% | +1 | 2% | +2 | 5% | -2 |
-| Nala | un'azione di movimento in piu' | 92% | +0 | 0% | +0 | 0% | +0 | 7% | +0 |
+| Nala | oggi, senza punto | 95% |  | 1% |  | 0% |  | 4% |  |
+| Nala | +8 al primo tiro per colpire sul comandante | 95% | +0 | 1% | +0 | 0% | +0 | 4% | +0 |
+| Nala | un'azione standard in piu' | 97% | +2 | 1% | +0 | 1% | +1 | 2% | -2 |
+| Nala | un'azione di movimento in piu' | 95% | +0 | 1% | +0 | 0% | +0 | 4% | +0 |
 | Borin | oggi, senza punto | 57% |  | 43% |  | 50% |  | 0% |  |
 | Borin | +8 al primo tiro per colpire sul comandante | 57% | +0 | 43% | +0 | 50% | +0 | 0% | +0 |
 | Borin | un'azione standard in piu' | 41% | -16 | 59% | +16 | 84% | +34 | 0% | +0 |
@@ -31,14 +31,14 @@ Regola opzionale di PF1e (Advanced Player's Guide, «Hero Points»): https://www
 | Harbek | +8 al primo tiro per colpire sul comandante | 69% | +6 | 1% | +0 | 0% | +0 | 31% | -6 |
 | Harbek | un'azione standard in piu' | 71% | +8 | 1% | +0 | 1% | +1 | 28% | -9 |
 | Harbek | un'azione di movimento in piu' | 63% | +0 | 1% | +0 | 0% | +0 | 37% | +0 |
-| Nala | oggi, senza punto | 19% |  | 0% |  | 0% |  | 82% |  |
-| Nala | +8 al primo tiro per colpire sul comandante | 24% | +5 | 0% | +0 | 0% | +0 | 78% | -4 |
-| Nala | un'azione standard in piu' | 32% | +13 | 0% | +0 | 0% | +0 | 69% | -13 |
-| Nala | un'azione di movimento in piu' | 19% | +0 | 0% | +0 | 0% | +0 | 82% | +0 |
-| Borin | oggi, senza punto | 42% |  | 58% |  | 6% |  | 0% |  |
-| Borin | +8 al primo tiro per colpire sul comandante | 42% | +0 | 58% | +0 | 6% | +0 | 0% | +0 |
-| Borin | un'azione standard in piu' | 86% | +44 | 14% | -44 | 30% | +24 | 0% | +0 |
-| Borin | un'azione di movimento in piu' | 42% | +0 | 58% | +0 | 6% | +0 | 0% | +0 |
+| Nala | oggi, senza punto | 25% |  | 0% |  | 0% |  | 77% |  |
+| Nala | +8 al primo tiro per colpire sul comandante | 29% | +4 | 0% | +0 | 0% | +0 | 72% | -5 |
+| Nala | un'azione standard in piu' | 39% | +14 | 0% | +0 | 0% | +0 | 63% | -14 |
+| Nala | un'azione di movimento in piu' | 25% | +0 | 0% | +0 | 0% | +0 | 77% | +0 |
+| Borin | oggi, senza punto | 43% |  | 57% |  | 6% |  | 0% |  |
+| Borin | +8 al primo tiro per colpire sul comandante | 43% | +0 | 57% | +0 | 6% | +0 | 0% | +0 |
+| Borin | un'azione standard in piu' | 85% | +42 | 15% | -42 | 30% | +24 | 0% | +0 |
+| Borin | un'azione di movimento in piu' | 43% | +0 | 57% | +0 | 6% | +0 | 0% | +0 |
 | Yrsa | oggi, senza punto | 86% |  | 14% |  | 39% |  | 0% |  |
 | Yrsa | +8 al primo tiro per colpire sul comandante | 93% | +7 | 7% | -7 | 42% | +3 | 0% | +0 |
 | Yrsa | un'azione standard in piu' | 25% | -61 | 75% | +61 | 83% | +44 | 0% | +0 |
@@ -48,32 +48,32 @@ Regola opzionale di PF1e (Advanced Player's Guide, «Hero Points»): https://www
 
 | eroi | politica | il comandante fugge | diff. | a 0 pf o meno | diff. | al primo round | diff. | un eroe a terra | diff. |
 |---|---|---|---|---|---|---|---|---|---|
-| Borin + Yrsa | oggi, senza punto | 56% |  | 43% |  | 0% |  | 70% |  |
-| Borin + Yrsa | +8 al primo tiro per colpire sul comandante | 55% | -1 | 44% | +1 | 0% | +0 | 67% | -3 |
-| Borin + Yrsa | un'azione standard in piu' | 49% | -7 | 51% | +8 | 0% | +0 | 58% | -12 |
-| Borin + Yrsa | un'azione di movimento in piu' | 56% | +0 | 43% | +0 | 0% | +0 | 70% | +0 |
-| Yrsa + Borin | oggi, senza punto | 43% |  | 56% |  | 1% |  | 19% |  |
-| Yrsa + Borin | +8 al primo tiro per colpire sul comandante | 44% | +1 | 55% | -1 | 2% | +1 | 17% | -2 |
-| Yrsa + Borin | un'azione standard in piu' | 33% | -10 | 66% | +10 | 4% | +3 | 11% | -8 |
-| Yrsa + Borin | un'azione di movimento in piu' | 43% | +0 | 56% | +0 | 1% | +0 | 19% | +0 |
+| Borin + Yrsa | oggi, senza punto | 51% |  | 48% |  | 0% |  | 60% |  |
+| Borin + Yrsa | +8 al primo tiro per colpire sul comandante | 51% | +0 | 48% | +0 | 0% | +0 | 57% | -3 |
+| Borin + Yrsa | un'azione standard in piu' | 45% | -6 | 54% | +6 | 0% | +0 | 46% | -14 |
+| Borin + Yrsa | un'azione di movimento in piu' | 51% | +0 | 48% | +0 | 0% | +0 | 60% | +0 |
+| Yrsa + Borin | oggi, senza punto | 44% |  | 55% |  | 2% |  | 19% |  |
+| Yrsa + Borin | +8 al primo tiro per colpire sul comandante | 46% | +2 | 54% | -1 | 2% | +0 | 18% | -1 |
+| Yrsa + Borin | un'azione standard in piu' | 34% | -10 | 66% | +11 | 3% | +1 | 12% | -7 |
+| Yrsa + Borin | un'azione di movimento in piu' | 44% | +0 | 55% | +0 | 2% | +0 | 19% | +0 |
 
 ## Grimjaw e quattro orog, oggi: la guardia si aggira
 
 | eroi | politica | il comandante fugge | diff. | a 0 pf o meno | diff. | al primo round | diff. | un eroe a terra | diff. |
 |---|---|---|---|---|---|---|---|---|---|
-| Borin + Yrsa | oggi, senza punto | 70% |  | 22% |  | 15% |  | 28% |  |
-| Borin + Yrsa | +8 al primo tiro per colpire sul comandante | 81% | +11 | 18% | -4 | 25% | +10 | 12% | -16 |
-| Borin + Yrsa | un'azione standard in piu' | 64% | -6 | 33% | +11 | 42% | +27 | 13% | -15 |
-| Borin + Yrsa | un'azione di movimento in piu' | 70% | +0 | 22% | +0 | 15% | +0 | 28% | +0 |
+| Borin + Yrsa | oggi, senza punto | 72% |  | 21% |  | 16% |  | 24% |  |
+| Borin + Yrsa | +8 al primo tiro per colpire sul comandante | 81% | +9 | 18% | -3 | 26% | +10 | 10% | -14 |
+| Borin + Yrsa | un'azione standard in piu' | 64% | -8 | 34% | +13 | 43% | +27 | 10% | -14 |
+| Borin + Yrsa | un'azione di movimento in piu' | 72% | +0 | 21% | +0 | 16% | +0 | 24% | +0 |
 
 ## Grimjaw e quattro orog, variante: la rampa chiusa, se ne abbatte uno
 
 | eroi | politica | il comandante fugge | diff. | a 0 pf o meno | diff. | al primo round | diff. | un eroe a terra | diff. |
 |---|---|---|---|---|---|---|---|---|---|
-| Borin + Yrsa | oggi, senza punto | 54% |  | 19% |  | 0% |  | 73% |  |
-| Borin + Yrsa | +8 al primo tiro per colpire sul comandante | 61% | +7 | 20% | +1 | 0% | +0 | 64% | -9 |
-| Borin + Yrsa | un'azione standard in piu' | 65% | +11 | 18% | -1 | 2% | +2 | 57% | -16 |
-| Borin + Yrsa | un'azione di movimento in piu' | 54% | +0 | 19% | +0 | 0% | +0 | 73% | +0 |
+| Borin + Yrsa | oggi, senza punto | 55% |  | 21% |  | 0% |  | 68% |  |
+| Borin + Yrsa | +8 al primo tiro per colpire sul comandante | 64% | +9 | 22% | +1 | 0% | +0 | 58% | -10 |
+| Borin + Yrsa | un'azione standard in piu' | 65% | +10 | 20% | -1 | 2% | +2 | 52% | -16 |
+| Borin + Yrsa | un'azione di movimento in piu' | 55% | +0 | 21% | +0 | 0% | +0 | 68% | +0 |
 
 ## Come leggere queste cifre
 

@@ -1,12 +1,12 @@
 # AI Enhancement Dependencies
 # Core AI/ML libraries
-transformers>=5.24.1
+transformers>=5.27.0
 torch>=2.0.0
 torchvision>=0.15.0
 
 # Text processing and NLP
 language-tool-python>=3.4.0
-spacy>=3.8.18
+spacy>=3.8.21
 nltk>=3.10.4
 
 # Vision and image processing
@@ -14,7 +14,7 @@ opencv-python>=4.8.0
 Pillow>=10.0.0
 
 # Local LLM integration
-ollama>=0.6.3
+ollama>=0.6.5
 
 # Optional advanced models
 # layoutlmv3-transformers  # Uncomment if needed
@@ -24,4 +24,4 @@ ollama>=0.6.3
 # Utility libraries
 numpy>=1.24.0
 scipy>=1.11.0
-scikit-learn>=1.9.1
+scikit-learn>=1.10.0

@@ -1,0 +1,143 @@
+# python3 duello_capitano.py
+vinti %, giri medi, almeno un eroe a terra %; un piano per eroe
+
+Yrsa   (senza canale, pedana e carico: 62)
+  avanti              65  4.0   0
+  pedana              71  4.0   0
+  carico               9  4.0   0
+
+Harbek   (senza canale, pedana e carico: 75)
+  avanti              75  3.8   0
+  pedana              33  4.0   0
+  carico              82  3.4   0
+
+Dara   (senza canale, pedana e carico: 75)
+  avanti              71  4.0   0
+  pedana              12  4.0  40
+  carico              71  4.0   0
+
+Nala   (senza canale, pedana e carico: 64)
+  avanti              64  2.7  20
+  pedana              64  3.0  30
+  carico              64  2.7   0
+
+Yrsa+Harbek   (senza canale, pedana e carico: 100)
+  avanti / avanti    100  2.5   0
+  avanti / pedana    100  3.1   0
+  avanti / carico    100  2.6   0
+  pedana / avanti    100  2.6   0
+  pedana / pedana    100  3.1   0
+  pedana / carico    100  2.6   0
+  carico / avanti    100  2.9   0
+  carico / pedana     33  4.0   0
+  carico / carico    100  2.9   0
+
+Yrsa+Dara   (senza canale, pedana e carico: 100)
+  avanti / avanti    100  2.9   0
+  avanti / pedana    100  3.1   0
+  avanti / carico    100  2.9   0
+  pedana / avanti    100  2.9   0
+  pedana / pedana    100  3.5   0
+  pedana / carico    100  2.9   0
+  carico / avanti    100  3.2   0
+  carico / pedana     12  4.0  40
+  carico / carico    100  3.1   0
+
+Yrsa+Nala   (senza canale, pedana e carico: 89)
+  avanti / avanti     88  2.7   0
+  avanti / pedana     87  3.0   0
+  avanti / carico     67  3.6   0
+  pedana / avanti     93  2.7   0
+  pedana / pedana     90  3.2   0
+  pedana / carico     90  2.7   0
+  carico / avanti     70  2.7  12
+  carico / pedana     64  3.0  30
+  carico / carico     73  2.7   0
+
+Harbek+Dara   (senza canale, pedana e carico: 100)
+  avanti / avanti    100  2.3   0
+  avanti / pedana    100  2.6   0
+  avanti / carico    100  2.3   0
+  pedana / avanti    100  3.1   0
+  pedana / pedana     98  3.5   0
+  pedana / carico    100  3.1   0
+  carico / avanti    100  2.3   0
+  carico / pedana     97  2.6   2
+  carico / carico    100  2.3   0
+
+Harbek+Nala   (senza canale, pedana e carico: 90)
+  avanti / avanti     90  2.7   5
+  avanti / pedana     87  3.0   7
+  avanti / carico     99  2.6   0
+  pedana / avanti     80  2.7   0
+  pedana / pedana     76  3.2   0
+  pedana / carico     76  2.7   0
+  carico / avanti     76  2.6  12
+  carico / pedana     64  3.0  30
+  carico / carico     96  2.5   0
+
+Dara+Nala   (senza canale, pedana e carico: 95)
+  avanti / avanti     92  2.7  10
+  avanti / pedana     89  3.0  17
+  avanti / carico    100  2.6   0
+  pedana / avanti     78  2.7   0
+  pedana / pedana     71  3.0  16
+  pedana / carico     68  2.7  14
+  carico / avanti     93  2.7   6
+  carico / pedana     89  3.0  17
+  carico / carico     93  2.7   0
+
+tre giri, piano avanti: Yrsa 0 Harbek 24 Dara 4 Nala 64
+
+cinque giri, piano avanti: Yrsa 98 Harbek 89 Dara 94 Nala 64
+
+con la Sfida di Yrsa, piano avanti: Yrsa 100 Harbek 75 Dara 71 Nala 64
+
+fugge a meta' pf, come nel libretto, piano avanti: Yrsa 100 Harbek 100 Dara 100 Nala 64
+# python3 battaglia_media.py
+scelte buone: 
+  100% {'vinte': 88, 'meta': 12, 'perse': 0, 'duello': 69, 'reparto_perso': 4, 'soldati': 15.9} 
+  70% {'vinte': 78, 'meta': 21, 'perse': 1, 'duello': 69, 'reparto_perso': 9, 'soldati': 15.9} 
+  60% {'vinte': 74, 'meta': 25, 'perse': 1, 'duello': 68, 'reparto_perso': 11, 'soldati': 16.0} 
+  50% {'vinte': 70, 'meta': 28, 'perse': 2, 'duello': 67, 'reparto_perso': 12, 'soldati': 16.0} 
+  0% {'vinte': 37, 'meta': 56, 'perse': 7, 'duello': 48, 'reparto_perso': 15, 'soldati': 16.6}
+tacca sotto 2, come nel libretto 
+  100% {'vinte': 100, 'meta': 0, 'perse': 0, 'duello': 69, 'reparto_perso': 4, 'soldati': 16.0} 
+  60% {'vinte': 99, 'meta': 1, 'perse': 0, 'duello': 67, 'reparto_perso': 10, 'soldati': 16.0} 
+  0% {'vinte': 97, 'meta': 3, 'perse': 0, 'duello': 49, 'reparto_perso': 16, 'soldati': 16.2}
+tacca sotto 3 
+  100% {'vinte': 99, 'meta': 1, 'perse': 0, 'duello': 68, 'reparto_perso': 4, 'soldati': 16.0} 
+  60% {'vinte': 96, 'meta': 4, 'perse': 0, 'duello': 67, 'reparto_perso': 11, 'soldati': 16.0} 
+  0% {'vinte': 84, 'meta': 16, 'perse': 0, 'duello': 49, 'reparto_perso': 15, 'soldati': 16.3}
+morale di partenza 1 
+  100% {'vinte': 82, 'meta': 18, 'perse': 1, 'duello': 70, 'reparto_perso': 7, 'soldati': 14.9} 
+  60% {'vinte': 67, 'meta': 31, 'perse': 2, 'duello': 68, 'reparto_perso': 17, 'soldati': 14.8} 
+  0% {'vinte': 30, 'meta': 60, 'perse': 10, 'duello': 48, 'reparto_perso': 23, 'soldati': 15.3}
+morale di partenza 0 
+  100% {'vinte': 71, 'meta': 27, 'perse': 1, 'duello': 69, 'reparto_perso': 12, 'soldati': 13.7} 
+  60% {'vinte': 56, 'meta': 40, 'perse': 4, 'duello': 68, 'reparto_perso': 27, 'soldati': 13.4} 
+  0% {'vinte': 23, 'meta': 65, 'perse': 13, 'duello': 49, 'reparto_perso': 34, 'soldati': 13.9}
+senza Muro di Pietra 
+  100% {'vinte': 76, 'meta': 24, 'perse': 0, 'duello': 70, 'reparto_perso': 3, 'soldati': 16.2} 
+  60% {'vinte': 60, 'meta': 38, 'perse': 2, 'duello': 68, 'reparto_perso': 9, 'soldati': 16.2} 
+  0% {'vinte': 29, 'meta': 62, 'perse': 9, 'duello': 47, 'reparto_perso': 15, 'soldati': 16.7}
+senza Ispirare Competenza (vanno in due) 
+  100% {'vinte': 83, 'meta': 17, 'perse': 0, 'duello': 68, 'reparto_perso': 5, 'soldati': 15.9} 
+  60% {'vinte': 72, 'meta': 26, 'perse': 1, 'duello': 68, 'reparto_perso': 12, 'soldati': 15.9} 
+  0% {'vinte': 37, 'meta': 56, 'perse': 7, 'duello': 48, 'reparto_perso': 16, 'soldati': 16.5}
+il capitano non e' mai sfidato 
+  100% {'vinte': 88, 'meta': 11, 'perse': 1, 'duello': 0, 'reparto_perso': 6, 'soldati': 15.4} 
+  60% {'vinte': 70, 'meta': 27, 'perse': 3, 'duello': 0, 'reparto_perso': 13, 'soldati': 15.5} 
+  0% {'vinte': 30, 'meta': 60, 'perse': 9, 'duello': 0, 'reparto_perso': 17, 'soldati': 16.3}
+nessun gesto 
+  100% {'vinte': 0, 'meta': 8, 'perse': 92, 'duello': 55, 'reparto_perso': 2, 'soldati': 17.2} 
+  60% {'vinte': 0, 'meta': 4, 'perse': 96, 'duello': 39, 'reparto_perso': 5, 'soldati': 17.5} 
+  0% {'vinte': 0, 'meta': 1, 'perse': 99, 'duello': 15, 'reparto_perso': 7, 'soldati': 18.0}
+cinque round 
+  100% {'vinte': 99, 'meta': 1, 'perse': 0, 'duello': 70, 'reparto_perso': 1, 'soldati': 17.6} 
+  60% {'vinte': 91, 'meta': 8, 'perse': 0, 'duello': 63, 'reparto_perso': 4, 'soldati': 17.6} 
+  0% {'vinte': 59, 'meta': 38, 'perse': 2, 'duello': 38, 'reparto_perso': 7, 'soldati': 18.0}
+sette round 
+  100% {'vinte': 68, 'meta': 31, 'perse': 1, 'duello': 69, 'reparto_perso': 11, 'soldati': 14.3} 
+  60% {'vinte': 51, 'meta': 45, 'perse': 4, 'duello': 68, 'reparto_perso': 19, 'soldati': 14.5} 
+  0% {'vinte': 19, 'meta': 67, 'perse': 14, 'duello': 48, 'reparto_perso': 26, 'soldati': 15.2}

@@ -83,6 +83,7 @@ from dmcore import lettura_creatura as L  # noqa: E402
 from dmcore import progressione as P  # noqa: E402
 from dmcore import sistemi as S  # noqa: E402
 from dmcore import statblock as SB  # noqa: E402
+from dmcore.testo import senza_storia  # noqa: E402
 from dmcore.lettura_creatura import (  # noqa: E402
     TS_CAMPO, Scheda, dadi_di_pf, leggi, non_morto_pf1e, talenti,
 )
@@ -357,14 +358,14 @@ def giudica(s: Scheda, severo: bool = False) -> dict:
                 break
     come_la_fonte = []
     if fuori and s.provenienza == "trascritte":
-        fonte = L.numeri_della_fonte(s.testo)
+        fonte = L.numeri_della_fonte(s.grezzo)
         come_la_fonte = [k for k, v in fuori.items() if fonte.get(k) == v[0]]
     decisione = decisioni_aperte().get(s.file.name) if fuori else None
     percorso = s.file.relative_to(ROOT) if s.file.is_relative_to(ROOT) else s.file
     return {"file": str(percorso), "provenienza": s.provenienza,
             "verificabile": bool(esito), "esito": esito, "scarti": fuori,
             "template": spiegazione, "come_la_fonte": come_la_fonte,
-            "decisione": decisione, "template_dichiarati": template_dichiarati(s.testo)}
+            "decisione": decisione, "template_dichiarati": template_dichiarati(s.grezzo)}
 
 
 #: F4 di ADR-0112: le schede di un sistema che non legge le tabelle 3.5 di
@@ -907,7 +908,7 @@ def _recinti_del_master(testo: str):
     La prosa finisce al titolo dopo o al recinto dopo: e' la parte che il DM
     legge, e le CD stanno li', non nel recinto.
     """
-    righe = testo.split("\n")
+    righe = senza_storia(testo).split("\n")     # R-359, stesse righe
     titolo, i = "", 0
     while i < len(righe):
         t = TITOLO.match(righe[i])

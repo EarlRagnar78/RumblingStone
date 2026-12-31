@@ -269,6 +269,15 @@ class TestCartelle(_ConCartella):
         assert codice == 1
         assert "nuova-parte/" in out and "README.md" in out
 
+    def test_cartella_citata_nella_pagina_degli_archi_passa(self) -> None:
+        """R-082: la tabella degli archi sta in docs/reference/LA-CAMPAGNA.md, rimandata dal README."""
+        r, base = self.repo
+        _scrivi(r, "nuova-parte/leggimi.md", "x\n")
+        _scrivi(r, "docs/reference/LA-CAMPAGNA.md", "| `nuova-parte/` | cosa c'è |\n")
+        _commit(r, "cartella nuova, citata nella pagina degli archi")
+        codice, out = _esegui("--rispetto-a", base, "--radice", str(r))
+        assert codice == 0, out
+
     def test_cartella_nuova_citata_passa(self) -> None:
         r, base = self.repo
         _scrivi(r, "nuova-parte/leggimi.md", "x\n")
@@ -413,9 +422,10 @@ class TestCartelle(_ConCartella):
         assert _esegui("--debito", "--check", "--radice", str(r))[0] == 1
 
     def test_il_repo_vero_ha_il_readme_con_le_stand_alone(self) -> None:
-        """Il README del repo cita ogni cartella di primo livello e ogni modulo."""
+        """Il README (e la pagina che rimanda per gli archi) cita ogni cartella di primo livello e ogni modulo."""
         radice = Path(__file__).resolve().parents[2]
-        testo = (radice / "README.md").read_text(encoding="utf-8")
+        testo = "\n".join((radice / p).read_text(encoding="utf-8")
+                          for p in (da.INDICE_CARTELLE, *da.INDICE_CARTELLE_EXTRA))
         cartelle, moduli = da.cartelle_di_oggi(radice)
         mancanti = [c for c in [*cartelle, *moduli] if not da.citata_cartella(
             c, testo, tuple(cartelle if c in cartelle else moduli))]

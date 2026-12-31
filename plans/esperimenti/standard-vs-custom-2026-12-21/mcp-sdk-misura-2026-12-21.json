@@ -1,0 +1,96 @@
+{
+  "parita": {
+    "stderr_mano": "",
+    "stderr_sdk": "",
+    "tool_mano": 178,
+    "tool_sdk": 178,
+    "nomi_uguali": true,
+    "schemi_uguali": 178,
+    "chiamate": [
+      {
+        "tool": "tools_manifest",
+        "uguale": true,
+        "mano": false,
+        "sdk": false
+      },
+      {
+        "tool": "sistemi",
+        "uguale": true,
+        "mano": false,
+        "sdk": false
+      },
+      {
+        "tool": "validate_skills",
+        "uguale": true,
+        "mano": false,
+        "sdk": false
+      },
+      {
+        "tool": "indice_prompt",
+        "uguale": true,
+        "mano": false,
+        "sdk": false
+      },
+      {
+        "tool": "regola_consulta",
+        "uguale": true,
+        "mano": false,
+        "sdk": false
+      },
+      {
+        "tool": "nome_che_non_esiste",
+        "uguale": true,
+        "mano": {
+          "errore": true
+        },
+        "sdk": {
+          "errore": true
+        }
+      },
+      {
+        "tool": "state_apply",
+        "uguale": true,
+        "mano": {
+          "errore": true
+        },
+        "sdk": {
+          "errore": true
+        }
+      }
+    ],
+    "parita": 1.0
+  },
+  "avvio": {
+    "mano": 0.038,
+    "sdk": 0.535,
+    "rapporto": 14.08
+  },
+  "bundle": {
+    "piattaforma": "questa",
+    "ruote": 28,
+    "peso_mb": 10.1,
+    "compilate": 4,
+    "nomi_compilate": [
+      "cffi",
+      "cryptography",
+      "pydantic_core",
+      "rpds_py"
+    ],
+    "scarico_s": 3.2
+  },
+  "verdetto": {
+    "controlli": {
+      "parita": true,
+      "avvio_assoluto": true,
+      "ruote_compilate": true,
+      "peso": true
+    },
+    "passa": true,
+    "soglie": {
+      "parita_min": 1.0,
+      "avvio_assoluto_max_s": 1.5,
+      "ruote_compilate_max": 4,
+      "peso_max_mb": 15.0
+    }
+  }
+}

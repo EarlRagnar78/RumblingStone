@@ -22,6 +22,8 @@ voci:
   - Altro equipaggiamento: giaco di maglia in mithral +1, anello di protezione +1, mantello della resistenza +2, spada corta +1, balestra a mano perfetta con 10 quadrelli
 ```
 
+> Requisito speciale (Assassino): ha ucciso qualcuno con l'unico scopo di entrare tra gli assassini (requisito speciale dell'Assassino, SRD 3.5) `[INFERRED — Chi uccise la drow per entrare?; base: l'SRD chiede un omicidio per ogni assassino, la scheda non lo racconta]`
+
 > Correzione 3.5 da `scripts/conformita_statblocchi.py`: Riflessi +12 → **+13**: Ladro 4 (+4) + Assassino 5 (+4) + Des 20 (+5). La Des 20 è confermata dall'attacco con Arma Accurata (+12). La Forza l'ha decisa il DM (D3, qui sotto).
 
 > [CANONE — DM 2026-09-23, D3] correzione 3.5 da `scripts/conformita_statblocchi.py`: **D3, deciso dal DM il 2026-09-23: For 12.** Lotta +6 → **+7** (BAB +6, For +1) e spada corta +1 1d6+1 → **1d6+2** (For +1, potenziamento +1). L'attacco resta +12: usa la Destrezza con Arma Accurata.
@@ -36,6 +38,8 @@ Medium humanoid (elf), NE. **DV 9d6**. **hp 34**. **CA 20** (+4 Des, +5 giaco di
 **Qualità speciali** Scurovisione 36 m, cecità alla luce solare, uso dei veleni (mai auto-avvelenamento), schivare prodigioso, individuazione delle trappole.
 **Capacità magiche** (1/giorno, CL 9): *luci danzanti*, *oscurità*, *fuoco fatuo*.
 **Talenti** Iniziativa Migliorata, Tiro Ravvicinato, Tiro Preciso, Arma Accurata (spada corta).
+
+**Abilità** Nascondersi +16, Muoversi Silenziosamente +16, Camuffare +6, Ascoltare +10, Osservare +10, Cercare +13, Acrobazia +12, Disattivare Congegni +9, Scassinare +12, Utilizzare Oggetti Magici +6, Raggirare +6 (88 gradi su 116: Ladro 5, Assassino 4; Int 16). La razza dà +2 ad Ascoltare, Cercare e Osservare; il giaco di maglia in mithral non ha penalità. Requisiti dell'Assassino (SRD): Camuffare 4, Nascondersi 8, Muoversi Silenziosamente 8 gradi, con un massimo di 8 al 5° livello.
 **Veleni** veleno drow (Tempra CD 13, incosciente), 3 dosi di *sangue nero di Lolth* (**Tempra CD 17, 1d6 Cos / 1d6 Cos** — veleno di ragno gigante concentrato; veleno della casa, non SRD, preparato dalle sacerdotesse di Lolth: non ha prezzo, non entra nel valore del corredo né nel bottino `[CANONE — DM 2026-11-26, card «Come dichiaro il sangue nero di Lolth»]`).
 
 **Incantesimi da Assassino (CL 4; CD 10 + livello + 3; 3/1 della classe più i bonus di Int 16)**

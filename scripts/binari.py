@@ -175,6 +175,20 @@ OPZIONALI = (
          "presentazione e non canone. Le tessere degli oggetti si fanno una "
          "volta e si committano: senza Blender il tema texture le legge lo "
          "stesso, e dove mancano restano i glifi."),
+    _opz("docker", "l'editor Homebrewery in container (`dm.py hype docker` e `docker-stop`, "
+                   "ADR-0004), con Docker Compose",
+         "  Linux          https://docs.docker.com/engine/install/\n"
+         "  Windows/macOS  https://docs.docker.com/desktop/",
+         "resta la via nativa (`dm.py hype setup` e `start`, con Node e MongoDB); "
+         "recap, handout e booklet non lo usano."),
+    _opz("node", "l'editor Homebrewery in installazione nativa (`dm.py hype setup` e `start`), "
+                 "Node 16 o superiore",
+         "  https://nodejs.org/en/",
+         "resta la via Docker (`dm.py hype docker`); senza nessuna delle due il "
+         "`.hb.md` si incolla nel sito di Homebrewery."),
+    _opz("npm", "installare e avviare l'editor Homebrewery nativo (`dm.py hype setup` e `start`)",
+         "  arriva con Node: https://nodejs.org/en/",
+         "come per `node`: la via Docker non lo chiede."),
     _opz("distrobox", "il container di ComfyUI con la GPU dell'host "
                       "(`scripts/comfyui-local/`, `ambiente.py installa --con comfyui`)",
          "  Debian/Ubuntu  sudo apt install distrobox podman\n"
@@ -270,6 +284,25 @@ LIBRERIE = (
         ripiego="nessuno: `misura_resa.py` esce con 2 e la CI lo installa. Le mappe "
                 "si disegnano e si renderizzano senza.",
     ),
+    # R-304: canale unstable (ADR-0099), fissata in requirements-dev.txt.
+    Libreria(
+        nome="mutmut", modulo="mutmut",
+        a_cosa_serve="il conto dei mutanti su `formule.py` e sui parser YAML e del "
+                     "manifest (`mutmut-giro.sh`)",
+        installa="  pip install -r requirements-dev.txt",
+        obbligatoria=False,
+        ripiego="nessuno: è una misura a mano, fuori CI; il repo gira uguale.",
+    ),
+    # R-288 (ADR-0186): fissata in requirements-dev.txt (canale testing, ADR-0099).
+    Libreria(
+        nome="opencv-python-headless", modulo="cv2",
+        a_cosa_serve="i passi sulla CPU delle mappe dipinte (`mappa_dipinta.py`): "
+                     "colore, CLAHE, Canny, unione dei muri",
+        installa="  pip install -r requirements-dev.txt",
+        obbligatoria=False,
+        ripiego="`dm.py mappa-dipinta piano` e `pittura` funzionano; `prepara`, `cpu` e "
+                "`misure` escono con 3 e dicono cosa installare.",
+    ),
     # ADR-0154: le metriche dell'instradamento (F1, kappa, baseline) sono di
     # scikit-learn, fissata in requirements-dev.txt (canale testing, ADR-0099).
     Libreria(
@@ -281,6 +314,49 @@ LIBRERIE = (
         obbligatoria=False,
         ripiego="nessuno: `instradamento_agenti.py --eval` e `raccogli_casi_agenti.py` "
                 "non misurano senza; l'hook dei prompt gira lo stesso.",
+    ),
+    # R-302 (ADR-0192): il manifest dei tool si valida contro lo schema con jsonschema,
+    # in requirements.txt e quindi nel bundle offline, con le sue quattro dipendenze.
+    Libreria(
+        nome="jsonschema", modulo="jsonschema",
+        a_cosa_serve="la validazione contro gli schemi di `scripts/tools.manifest.json` "
+                     "(`tools_manifest.py --check`) e del frontmatter delle skill "
+                     "(`validate_skills.py`, solo avviso finché la libreria è in testing)",
+        installa="  pip install -r requirements.txt",
+        obbligatoria=False,
+        ripiego="`tools_manifest.py --check` esce con 2 senza; `validate_skills.py` avvisa e "
+                "salta il confronto con lo schema. La CI la installa da requirements.txt.",
+    ),
+    # R-305 (ADR-0192): il server MCP con l'SDK ufficiale, accanto a quello a mano,
+    # canale testing (ADR-0099), fissata in requirements-mcp-sdk.txt.
+    Libreria(
+        nome="mcp", modulo="mcp",
+        a_cosa_serve="il server MCP con l'SDK ufficiale (`mcp_server_sdk.py`) e la sua misura "
+                     "contro quello a mano (`misura_mcp_sdk.py`)",
+        installa="  pip install -r requirements-mcp-sdk.txt",
+        obbligatoria=False,
+        ripiego="il server a mano `mcp_server.py`, stable e senza dipendenze: "
+                "`mcp_server_sdk.py` esce con 2 senza l'SDK.",
+    ),
+    # R-139 (ADR-0180): il modo completo di `piano_ripresa.py --colloca`, canale
+    # unstable (ADR-0099), versioni fissate in requirements-completo.txt.
+    Libreria(
+        nome="bm25s", modulo="bm25s",
+        a_cosa_serve="il voto BM25 del modo completo di `piano_ripresa.py --colloca` "
+                     "(`colloca_ml.py`, dove sta nel piano una richiesta nuova)",
+        installa="  pip install -r requirements-completo.txt",
+        obbligatoria=False,
+        ripiego="`--colloca` ripiega sul modo base (BM25 e Complement Naive Bayes in "
+                "stdlib) e lo dichiara nell'uscita.",
+    ),
+    Libreria(
+        nome="mapie", modulo="mapie",
+        a_cosa_serve="l'insieme conformale delle ondate possibili nella misura del "
+                     "modo completo di `piano_ripresa.py --colloca-misura`",
+        installa="  pip install -r requirements-completo.txt",
+        obbligatoria=False,
+        ripiego="`--colloca` ripiega sul modo base, che ha il suo conformale in "
+                "stdlib (stessi insiemi).",
     ),
     Libreria(
         nome="torch", modulo="torch",
@@ -364,7 +440,7 @@ LIBRERIE = (
         nome="sentence-transformers", modulo="sentence_transformers",
         a_cosa_serve="le ripetizioni fra box frase per frase "
                      "(`misura_ripetizioni_frasi.py`, modello MiniLM multilingue)",
-        installa="  pip install sentence-transformers   (porta torch; solo in locale)",
+        installa="  pip install -r requirements-completo.txt   (porta torch; solo in locale)",
         obbligatoria=False,
         ripiego="`misura_ripetizioni_frasi.py` esce con 2 e dice come installarla. "
                 "Nessun cancello della CI ne dipende.",
@@ -402,11 +478,13 @@ CATENE = {
     "mappe PNG": ("chromium",),
     "collaudo mappe": ("tcod", "scipy"),
     "misura della resa": ("scikit-image", "chromium"),
+    "mappe dipinte (passi CPU)": ("opencv-python-headless", "scikit-image"),
     "recap in PDF": ("pandoc", "xelatex"),
-    "skill per gli agenti": ("pyyaml",),
+    "skill per gli agenti": ("pyyaml", "jsonschema"),
     "prosa misurata (misura, ciclo, mqm, cieco)": (),
     "coerenza fra scene e archi": ("pyyaml",),
     "sintassi della prosa": ("spacy",),
+    "collocazione completa delle richieste (S10)": ("scikit-learn", "bm25s", "mapie", "sentence-transformers", "torch"),
     "secondo lettore LanguageTool": ("java", "mvn"),
 }
 
@@ -503,12 +581,16 @@ CANALI = {
     "typst": ("stable", None, "edizione da stampa, fissata (ADR-0116)"),
     "pdfimpose": ("stable", "2026-12-06", "libretto imposto, ==2.10.0, passo bloccante di validate dal 2026-11-19 (ADR-0116)"),
     "pytest": ("stable", None, "corridore dei test"),
+    "mutmut": ("unstable", None, "mutanti su formule e parser (R-304), a mano, ==3.10.0, nessun passo CI"),
     "pre-commit": ("unstable", None, "§2: «non si adotta» (A4: hook senza dipendenze); e' ancora in requirements-dev"),
     "pip-audit": ("testing", "2026-09-24", "non bloccante, non e' mai salito"),
     "pymupdf": ("stable", None, "misura dei PDF stampati"),
     "tcod": ("stable", None, "collaudo delle mappe"),
     "numpy": ("stable", None, "collaudo delle mappe"),
     "scipy": ("stable", None, "collaudo delle mappe"),
+    "opencv-python-headless": ("testing", "2026-12-21", "passi CPU delle mappe dipinte (R-288, ADR-0186), ==5.1.0.95"),
+    "jsonschema": ("testing", "2026-12-21", "validazione contro schema del manifest dei tool (R-302, ADR-0192) e del frontmatter delle skill (R-307); porta rpds-py compilata"),
+    "mcp": ("testing", "2026-12-21", "SDK ufficiale del server MCP accanto a quello a mano (R-305, ADR-0192), non bloccante"),
     "scikit-learn": ("testing", "2026-11-27", "metriche dei classificatori (ADR-0154)"),
     "shapely": ("stable", "2026-12-03", "piante delle citta' (ADR-0102, #550)"),
     "fonttools": ("stable", None, "font delle mappe"),
@@ -520,6 +602,9 @@ CANALI = {
     "piq": ("testing", None, "requirements-completo.txt, fuori CI (ADR-0084)"),
     "spacy": ("unstable", None, "misura_sintassi, PR #264 e #270"),
     "it-core-news-md": ("unstable", None, "modello di spaCy"),
+    "bm25s": ("unstable", None, "modo completo di --colloca, R-139 (ADR-0180), ==0.3.17"),
+    "mapie": ("unstable", None, "modo completo di --colloca, R-139 (ADR-0180), ==1.6.0"),
+    "sentence-transformers": ("unstable", None, "embedding del modo completo di --colloca, R-139 (ADR-0180), ==6.3.0"),
 }
 
 CANALI_VALIDI = ("unstable", "testing", "stable")

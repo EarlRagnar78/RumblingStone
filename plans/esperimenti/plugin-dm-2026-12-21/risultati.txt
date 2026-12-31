@@ -1,0 +1,38 @@
+{
+ "N": 10,
+ "importlib": {
+  "ms": 2.4,
+  "caricati": 10
+ },
+ "pluggy+importlib": {
+  "ms": 1.3,
+  "caricati": 10
+ },
+ "entry_point": {
+  "ms": 37.5,
+  "caricati": 10
+ },
+ "entry_point_senza_installazione": 0,
+ "ostile_os_system_caricato": true,
+ "ostile_nome_doppio": 1,
+ "ostile_fuori_cartella_rifiutato": true
+}
+{
+ "N": 50,
+ "importlib": {
+  "ms": 7.6,
+  "caricati": 50
+ },
+ "pluggy+importlib": {
+  "ms": 5.1,
+  "caricati": 50
+ },
+ "entry_point": {
+  "ms": 27.2,
+  "caricati": 50
+ },
+ "entry_point_senza_installazione": 0,
+ "ostile_os_system_caricato": true,
+ "ostile_nome_doppio": 1,
+ "ostile_fuori_cartella_rifiutato": true
+}

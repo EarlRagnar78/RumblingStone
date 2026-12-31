@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/gsamuele78/rumblingstone/scripts/schemas/stato_scena.schema.json",
+  "title": "RumblingStone Stato di Scena",
+  "description": "Un momento di una scena (schieramento iniziale, ondata, fine serata): dove sono i token su una mappa. Le celle sono [colonna, riga] intere, 0-based, con origine in alto a sinistra: la convenzione di `at` nel contratto tattico (tactical_map.schema.json) e di `lights` in export_uvtt.py. In unità UVTT il centro della cella [c, r] è (c + 0.5, r + 0.5). La geometria (cella dentro la mappa, fuori dai muri, raggiungibile) la controlla scripts/stato_scena.py, non questo schema.",
+  "type": "object",
+  "required": ["mappa", "fase", "ingressi", "token"],
+  "additionalProperties": false,
+  "properties": {
+    "mappa": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Percorso del contratto JSON della mappa, relativo alla radice del repo."
+    },
+    "fase": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Nome del momento, per esempio «schieramento_iniziale», «ondata_2», «fine_serata»."
+    },
+    "round": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "ingressi": {
+      "type": "array",
+      "description": "Celle da cui si parte per controllare che ogni token sia raggiungibile.",
+      "items": { "$ref": "#/definitions/cella" },
+      "minItems": 1
+    },
+    "token": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "nome", "fazione", "cella"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "nome": { "type": "string", "minLength": 1 },
+          "fazione": { "type": "string", "minLength": 1 },
+          "cella": { "$ref": "#/definitions/cella" },
+          "quota_m": {
+            "type": "number",
+            "minimum": -20000,
+            "maximum": 20000,
+            "description": "Quota del token in metri, confrontata con la `quota` della mappa se questa è un numero in metri."
+          },
+          "iniziativa": {
+            "type": "object",
+            "required": ["risultato", "modificatore"],
+            "additionalProperties": false,
+            "properties": {
+              "risultato": { "type": "integer" },
+              "modificatore": { "type": "integer", "description": "Modificatore totale." }
+            }
+          },
+          "condizioni": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "cella": {
+      "type": "array",
+      "description": "[colonna, riga]",
+      "items": { "type": "integer", "minimum": 0 },
+      "minItems": 2,
+      "maxItems": 2
+    }
+  }
+}

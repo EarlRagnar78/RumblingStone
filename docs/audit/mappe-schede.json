@@ -1,8 +1,8 @@
 {
-  "_cos_e": "Le pedine delle mappe contro le schede (scripts/misura_mappe_schede.py). In prova: --check avvisa se «collegate» scende o le altre salgono, senza fermare.",
+  "_cos_e": "Le pedine delle mappe contro le schede (scripts/misura_mappe_schede.py). In prova: --check esce 1 se «collegate» scende o le altre salgono.",
   "totale": {
     "collegate": 41,
-    "nominate": 110,
+    "nominate": 183,
     "rotte": 0,
     "taglie_discordi": 0,
     "senza_scala": 0
@@ -57,6 +57,13 @@
       "taglie_discordi": 0,
       "senza_scala": 0
     },
+    "07_il Portale Della Forgia Eterna/Mappe/contratti-json/ARC07-M7B-GIOCATORI.json": {
+      "collegate": 0,
+      "nominate": 0,
+      "rotte": 0,
+      "taglie_discordi": 0,
+      "senza_scala": 0
+    },
     "07_il Portale Della Forgia Eterna/Mappe/contratti-json/ARC07-PF-1-STANZA-DELLA-CORONA-BELKRAM.json": {
       "collegate": 0,
       "nominate": 0,
@@ -86,6 +93,13 @@
       "senza_scala": 0
     },
     "07_il Portale Della Forgia Eterna/Mappe/contratti-json/ARC07-T-5-ANTICAMERA-DELLA-MAGNETITE.json": {
+      "collegate": 0,
+      "nominate": 0,
+      "rotte": 0,
+      "taglie_discordi": 0,
+      "senza_scala": 0
+    },
+    "07_il Portale Della Forgia Eterna/Mappe/hammerfist-372-1372/M7-B-cortile-372.json": {
       "collegate": 0,
       "nominate": 0,
       "rotte": 0,
@@ -122,12 +136,19 @@
     },
     "07_il Portale Della Forgia Eterna/Mappe/hammerfist-372-1372/M7-F-fucina-grande-1372.json": {
       "collegate": 0,
-      "nominate": 1,
+      "nominate": 2,
       "rotte": 0,
       "taglie_discordi": 0,
       "senza_scala": 0
     },
     "07_il Portale Della Forgia Eterna/Mappe/hammerfist-372-1372/M7-F-fucina-grande-372.json": {
+      "collegate": 0,
+      "nominate": 0,
+      "rotte": 0,
+      "taglie_discordi": 0,
+      "senza_scala": 0
+    },
+    "08_La Battaglia Di Hammerfist/Mappe/_ARCHIVIO/HF-1A1-sentiero-nascosto.json": {
       "collegate": 0,
       "nominate": 0,
       "rotte": 0,
@@ -141,37 +162,37 @@
       "taglie_discordi": 0,
       "senza_scala": 0
     },
-    "08_La Battaglia Di Hammerfist/Mappe/fortezza-json/HF-1A1-sentiero-nascosto.json": {
-      "collegate": 0,
-      "nominate": 0,
-      "rotte": 0,
-      "taglie_discordi": 0,
-      "senza_scala": 0
-    },
     "08_La Battaglia Di Hammerfist/Mappe/fortezza-json/HF-1A2-torrione-di-vedetta.json": {
       "collegate": 0,
-      "nominate": 0,
+      "nominate": 3,
       "rotte": 0,
       "taglie_discordi": 0,
       "senza_scala": 0
     },
     "08_La Battaglia Di Hammerfist/Mappe/fortezza-json/HF-1A3-campo-mano-rossa.json": {
       "collegate": 0,
-      "nominate": 10,
+      "nominate": 30,
+      "rotte": 0,
+      "taglie_discordi": 0,
+      "senza_scala": 0
+    },
+    "08_La Battaglia Di Hammerfist/Mappe/fortezza-json/HF-1A3B-bivacco.json": {
+      "collegate": 0,
+      "nominate": 31,
       "rotte": 0,
       "taglie_discordi": 0,
       "senza_scala": 0
     },
     "08_La Battaglia Di Hammerfist/Mappe/fortezza-json/HF-1D-pendio-sotto-le-mura.json": {
       "collegate": 0,
-      "nominate": 0,
+      "nominate": 5,
       "rotte": 0,
       "taglie_discordi": 0,
       "senza_scala": 0
     },
     "08_La Battaglia Di Hammerfist/Mappe/fortezza-json/HF-2A-fortezza.json": {
       "collegate": 0,
-      "nominate": 0,
+      "nominate": 3,
       "rotte": 0,
       "taglie_discordi": 0,
       "senza_scala": 0
@@ -212,6 +233,34 @@
       "senza_scala": 0
     },
     "08_La Battaglia Di Hammerfist/Mappe/fortezza-json/HF-H3-1-cortile-sfondato.json": {
+      "collegate": 0,
+      "nominate": 10,
+      "rotte": 0,
+      "taglie_discordi": 0,
+      "senza_scala": 0
+    },
+    "08_La Battaglia Di Hammerfist/Mappe/sentiero-specchio/SENT-F1.json": {
+      "collegate": 0,
+      "nominate": 0,
+      "rotte": 0,
+      "taglie_discordi": 0,
+      "senza_scala": 0
+    },
+    "08_La Battaglia Di Hammerfist/Mappe/sentiero-specchio/SENT-F2.json": {
+      "collegate": 0,
+      "nominate": 0,
+      "rotte": 0,
+      "taglie_discordi": 0,
+      "senza_scala": 0
+    },
+    "08_La Battaglia Di Hammerfist/Mappe/sentiero-specchio/SENT-F3.json": {
+      "collegate": 0,
+      "nominate": 0,
+      "rotte": 0,
+      "taglie_discordi": 0,
+      "senza_scala": 0
+    },
+    "08_La Battaglia Di Hammerfist/Mappe/sentiero-specchio/SENT-F4.json": {
       "collegate": 0,
       "nominate": 3,
       "rotte": 0,

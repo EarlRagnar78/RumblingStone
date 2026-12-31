@@ -25,6 +25,8 @@ voci:
 fonte: ricostruzione del repo su SRD 3.5, 2026-10-19
 ```
 
+> Requisito speciale (Assassino): ha ucciso qualcuno con l'unico scopo di entrare tra gli assassini (requisito speciale dell'Assassino, SRD 3.5) `[INFERRED — Chi uccise il bugbear per entrare?; base: l'SRD chiede un omicidio per ogni assassino, la scheda non lo racconta]`
+
 **Iniziativa** +7 · **Sensi** scurovisione 18 m, fiuto; Ascoltare +13, Osservare +13
 
 **Difesa** CA 20, contatto 13, colto alla sprovvista 20 · pf 58 (3d8+7d6+20) · TS Temp +4, Rifl +13, Vol +2 (+1 contro i veleni) · eludere, percepire trappole +1, schivare prodigioso migliorato

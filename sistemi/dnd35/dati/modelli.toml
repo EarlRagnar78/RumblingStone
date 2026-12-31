@@ -1,0 +1,203 @@
+# sistemi/dnd35/dati/modelli.toml — i modelli (templates) dell'SRD 3.5 come numeri (R-292, lotto 2)
+#
+# Fonte: SRD 3.5, Monster Manual, voci dei modelli (monsters-b-c.md Celestial Creature, monsters-e-f.md
+# Fiendish Creature, monsters-g.md Ghost, monsters-h-i.md Half-Celestial / Half-Dragon / Half-Fiend,
+# monsters-k-l.md Lich / Lycanthrope, monsters-s.md Skeleton, monsters-t-z.md Vampire / Zombie;
+# olimot/srd-v3.5-md@c7f30a0c, Open Game Content, OGL 1.0a). Solo nomi e numeri: nessuna descrizione.
+# Il corrispondente PF1e è sistemi/pf1e/dati/modelli.toml (solo i sette modelli semplici); qui sono i
+# modelli ereditati/acquisiti del 3.5, che nel PRD non hanno una voce uguale.
+#
+# Campi di un modello:
+#   tipo               il tipo di creatura dopo il modello (assente = invariato)
+#   dado_vita          "d12" = tutti i dadi vita diventano d12; "+1 passo" = un passo di dado (max d12)
+#   dv_moltiplicatore  zombie: i DV rimasti si raddoppiano
+#   naturale           bonus all'armatura naturale (somma) o "minimo"
+#   naturale_per_taglia  tabella taglia -> bonus (skeleton, zombie)
+#   naturale_sostituisce true = il valore della tabella prende il posto dell'armatura naturale di base (skeleton: «changes to»); assente = si somma (zombie: «increases by»)
+#   caratteristiche    variazioni dei punteggi; "senza" = la caratteristica non esiste; "fisso" = valore fisso
+#   gs                 variazione al GS: numero, o tabella per DV, o tabella per taglia dei DV
+#   gs_per_dv          lista [dv_max, variazione]: la prima riga con DV <= dv_max
+#   gs_fisso_per_dv    lista [dv_max, GS]: il GS dipende solo dai DV (scheletro, zombi)
+#   ml                 variazione al modificatore di livello (null = nessuno, es. scheletro)
+#   rd, resistenze, ri, immunita, resistenza_scacciare   le difese in più
+#   allineamento       vincolo di allineamento
+#   danno_per_taglia   dado di danno dell'attacco naturale che il modello aggiunge
+# Le formule scritte come stringa usano DV, Car e taglia come nell'SRD.
+
+[modelli.celestial]
+nome = "Celestial Creature"
+tipo_base_ammessi = ["aberration", "animal", "dragon", "fey", "giant", "humanoid", "magical beast", "monstrous humanoid", "plant", "vermin"]
+tipo = "magical beast solo se animale o verme; altrimenti invariato"
+gs_per_dv = [[3, 0], [7, 1], [999, 2]]
+ml = 2
+scurovisione = 60
+resistenze_per_dv = [[3, {acido = 5, freddo = 5, elettricita = 5}], [7, {acido = 5, freddo = 5, elettricita = 5}], [11, {acido = 10, freddo = 10, elettricita = 10}], [999, {acido = 10, freddo = 10, elettricita = 10}]]
+rd_per_dv = [[3, ""], [7, "5/magic"], [11, "5/magic"], [999, "10/magic"]]
+ri = "DV + 5 (massimo 25)"
+punire = { contro = "evil", danni = "DV (massimo +20)", al_giorno = 1 }
+allineamento = "buono o neutrale in ingresso; sempre buono"
+fonte = "SRD 3.5, Celestial Creature"
+
+[modelli.fiendish]
+nome = "Fiendish Creature"
+tipo_base_ammessi = ["aberration", "animal", "dragon", "fey", "giant", "humanoid", "magical beast", "monstrous humanoid", "ooze", "plant", "vermin"]
+tipo = "magical beast solo se animale o verme; altrimenti invariato"
+gs_per_dv = [[3, 0], [7, 1], [999, 2]]
+ml = 2
+scurovisione = 60
+resistenze_per_dv = [[3, {freddo = 5, fuoco = 5}], [7, {freddo = 5, fuoco = 5}], [11, {freddo = 10, fuoco = 10}], [999, {freddo = 10, fuoco = 10}]]
+rd_per_dv = [[3, ""], [7, "5/magic"], [11, "5/magic"], [999, "10/magic"]]
+ri = "DV + 5 (massimo 25)"
+punire = { contro = "good", danni = "DV (massimo +20)", al_giorno = 1 }
+allineamento = "non buono in ingresso; sempre malvagio"
+fonte = "SRD 3.5, Fiendish Creature"
+
+[modelli.half_celestial]
+nome = "Half-Celestial"
+tipo = "outsider"
+naturale = 1
+caratteristiche = { For = 4, Des = 2, Cos = 4, Int = 2, Sag = 4, Car = 4 }
+gs_per_dv = [[5, 1], [10, 2], [999, 3]]
+ml = 4
+volo = "il doppio della velocità a terra (manovrabilità buona), se la base non ha già un volo"
+scurovisione = 60
+immunita = ["disease"]
+resistenze = {acido = 10, freddo = 10, elettricita = 10}
+rd_per_dv = [[11, "5/magic"], [999, "10/magic"]]
+ri = "DV + 10 (massimo 35)"
+tiri_salvezza = { Tempra_contro_veleno = 4 }
+punire = { contro = "evil", danni = "DV (massimo +20)", al_giorno = 1 }
+allineamento = "sempre buono"
+fonte = "SRD 3.5, Half-Celestial"
+
+[modelli.half_fiend]
+nome = "Half-Fiend"
+tipo = "outsider"
+naturale = 1
+caratteristiche = { For = 4, Des = 4, Cos = 2, Int = 4, Car = 2 }
+gs_per_dv = [[4, 1], [10, 2], [999, 3]]
+ml = 4
+volo = "la velocità a terra (manovrabilità media), se la base non ha di meglio"
+scurovisione = 60
+immunita = ["poison"]
+resistenze = {acido = 10, freddo = 10, elettricita = 10, fuoco = 10}
+rd_per_dv = [[11, "5/magic"], [999, "10/magic"]]
+ri = "DV + 10 (massimo 35)"
+punire = { contro = "good", danni = "DV (massimo +20)", al_giorno = 1 }
+danno_per_taglia = { morso = {Fine = "1", Diminutive = "1d2", Tiny = "1d3", Small = "1d4", Medium = "1d6", Large = "1d8", Huge = "2d6", Gargantuan = "3d6", Colossal = "4d6"}, artiglio = {Diminutive = "1", Tiny = "1d2", Small = "1d3", Medium = "1d4", Large = "1d6", Huge = "1d8", Gargantuan = "2d6", Colossal = "3d6"} }
+allineamento = "sempre malvagio"
+fonte = "SRD 3.5, Half-Fiend (le due tabelle del danno hanno gli stessi valori del Half-Dragon)"
+
+[modelli.half_dragon]
+nome = "Half-Dragon"
+tipo = "dragon"
+dado_vita = "+1 passo, massimo d12 (solo dadi razziali)"
+naturale = 4
+caratteristiche = { For = 8, Cos = 2, Int = 2, Car = 2 }
+gs = 2
+gs_minimo = 3
+ml = 3
+volo = "dalla taglia Large: il doppio della velocità a terra (massimo 120 piedi), manovrabilità media"
+scurovisione = 60
+visione_crepuscolare = true
+immunita = ["sleep", "paralysis"]
+soffio = { danni = "6d8", cd = "10 + metà DV razziali + mod. Cos", al_giorno = 1 }
+danno_per_taglia = { morso = {Fine = "1", Diminutive = "1d2", Tiny = "1d3", Small = "1d4", Medium = "1d6", Large = "1d8", Huge = "2d6", Gargantuan = "3d6", Colossal = "4d6"}, artiglio = {Diminutive = "1", Tiny = "1d2", Small = "1d3", Medium = "1d4", Large = "1d6", Huge = "1d8", Gargantuan = "2d6", Colossal = "3d6"} }
+varieta = { black = {soffio = "linea 60 piedi di acido", immunita = "acid"}, blue = {soffio = "linea 60 piedi di elettricità", immunita = "electricity"}, green = {soffio = "cono 30 piedi di gas corrosivo (acido)", immunita = "acid"}, red = {soffio = "cono 30 piedi di fuoco", immunita = "fire"}, white = {soffio = "cono 30 piedi di freddo", immunita = "cold"}, brass = {soffio = "linea 60 piedi di fuoco", immunita = "fire"}, bronze = {soffio = "linea 60 piedi di elettricità", immunita = "electricity"}, copper = {soffio = "linea 60 piedi di acido", immunita = "acid"}, gold = {soffio = "cono 30 piedi di fuoco", immunita = "fire"}, silver = {soffio = "cono 30 piedi di freddo", immunita = "cold"} }
+fonte = "SRD 3.5, Half-Dragon"
+
+[modelli.ghost]
+nome = "Ghost"
+tipo = "undead"
+sottotipi_aggiunti = ["incorporeal"]
+dado_vita = "d12"
+caratteristiche = { Cos = "senza", Car = 4 }
+gs = 2
+ml = 5
+volo = "30 piedi, manovrabilità perfetta, se la base non ha di meglio"
+scacciare = { resistenza = 4 }
+abilita = { Hide = 8, Listen = 8, Search = 8, Spot = 8 }
+cd_attacchi_speciali = "10 + metà DV + mod. Car"
+fonte = "SRD 3.5, Ghost"
+
+[modelli.lich]
+nome = "Lich"
+tipo = "undead"
+dado_vita = "d12"
+naturale = 5
+naturale_modo = "minimo"
+caratteristiche = { Int = 2, Sag = 2, Car = 2, Cos = "senza" }
+gs = 2
+ml = 4
+tocco = { danni = "1d8+5", salvezza = "Volontà dimezza", cd = "10 + metà DV + mod. Car" }
+rd = "15/bludgeoning and magic"
+immunita = ["cold", "electricity", "polymorph", "mind-affecting"]
+scacciare = { resistenza = 4 }
+abilita = { Hide = 8, Listen = 8, "Move Silently" = 8, Search = 8, "Sense Motive" = 8, Spot = 8 }
+aura_paura = { raggio = 60, dv_massimi = 4 }
+allineamento = "qualunque malvagio"
+fonte = "SRD 3.5, Lich"
+
+[modelli.lycanthrope]
+nome = "Lycanthrope"
+naturale = 2
+caratteristiche = { Sag = 2 }
+gs_per_dv_animale = [[2, 2], [5, 3], [10, 4], [20, 5], [999, 6]]
+ml_afflitto = 2
+ml_naturale = 3
+ml_nota = "più i dadi vita razziali dell'animale base"
+fonte = "SRD 3.5, Lycanthrope (le variazioni di caratteristica per forma animale sono nelle tabelle di ciascun tipo, non qui)"
+
+[modelli.skeleton]
+nome = "Skeleton"
+tipo = "undead"
+dadi_di_classe = "persi (minimo 1 DV)"
+dado_vita = "d12"
+naturale_per_taglia = { Tiny_o_meno = 0, Small = 1, Medium = 2, Large = 2, Huge = 3, Gargantuan = 6, Colossal = 10 }
+naturale_sostituisce = true
+caratteristiche = { Des = 2, Cos = "senza", Int = "senza", Sag = 10, Car = 1 }
+danno_artiglio = { Diminutive_o_Fine = "1", Tiny = "1d2", Small = "1d3", Medium = "1d4", Large = "1d6", Huge = "1d8", Gargantuan = "2d6", Colossal = "2d8" }
+gs_fisso_per_dv = [[0.5, "1/6"], [1, "1/3"], [3, "1"], [5, "2"], [7, "3"], [9, "4"], [11, "5"], [14, "6"], [17, "7"], [20, "8"]]
+ml = "—"
+immunita = ["cold"]
+rd = "5/bludgeoning"
+talenti = ["Improved Initiative"]
+tiri_salvezza_base = "Tempra +1/3 DV, Riflessi +1/3 DV, Volontà +1/2 DV +2"
+allineamento = "sempre neutrale malvagio"
+fonte = "SRD 3.5, Skeleton"
+
+[modelli.vampire]
+nome = "Vampire"
+tipo = "undead (humanoid o monstrous humanoid aumentato)"
+dado_vita = "d12"
+naturale = 6
+caratteristiche = { For = 6, Des = 4, Int = 2, Sag = 2, Car = 4, Cos = "senza" }
+gs = 2
+ml = 8
+danno_schianto = { Fine = "1", Diminutive = "1d2", Tiny = "1d3", Small = "1d4", Medium = "1d6", Large = "1d8", Huge = "2d6", Gargantuan = "2d8", Colossal = "4d6" }
+rd = "10/silver and magic"
+resistenze = {freddo = 10, elettricita = 10}
+guarigione_rapida = 5
+risucchio_di_energia = { livelli_negativi = 2 }
+scacciare = { resistenza = 4 }
+abilita = { Bluff = 8, Hide = 8, Listen = 8, "Move Silently" = 8, Search = 8, "Sense Motive" = 8, Spot = 8 }
+talenti = ["Alertness", "Combat Reflexes", "Dodge", "Improved Initiative", "Lightning Reflexes"]
+allineamento = "sempre malvagio"
+fonte = "SRD 3.5, Vampire"
+
+[modelli.zombie]
+nome = "Zombie"
+tipo = "undead"
+dadi_di_classe = "persi (minimo 1 DV)"
+dv_moltiplicatore = 2
+dado_vita = "d12"
+naturale_per_taglia = { Tiny_o_meno = 0, Small = 1, Medium = 2, Large = 3, Huge = 4, Gargantuan = 7, Colossal = 11 }
+caratteristiche = { For = 2, Des = -2, Cos = "senza", Int = "senza", Sag = 10, Car = 1 }
+danno_schianto = { Fine = "1", Diminutive = "1d2", Tiny = "1d3", Small = "1d4", Medium = "1d6", Large = "1d8", Huge = "2d6", Gargantuan = "2d8", Colossal = "4d6" }
+gs_fisso_per_dv = [[0.5, "1/8"], [1, "1/4"], [2, "1/2"], [4, "1"], [6, "2"], [10, "3"], [14, "4"], [16, "5"], [20, "6"]]
+ml = "—"
+talenti = ["Toughness"]
+tiri_salvezza_base = "Tempra +1/3 DV, Riflessi +1/3 DV, Volontà +1/2 DV +2"
+bab = "metà dei DV"
+allineamento = "sempre neutrale malvagio"
+fonte = "SRD 3.5, Zombie"

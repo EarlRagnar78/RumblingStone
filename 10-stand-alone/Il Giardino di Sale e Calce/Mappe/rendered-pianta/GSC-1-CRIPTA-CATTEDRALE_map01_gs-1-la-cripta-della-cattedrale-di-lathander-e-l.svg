@@ -213,4 +213,5 @@
 <text x="434" y="806" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Sabbia / area segnalata</text>
 <rect x="410" y="814" width="16" height="13" fill="#8a7a62" stroke="#2e2316" stroke-width="0.8"/>
 <text x="434" y="825" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Pilastro / mithral</text>
+<g class="cartiglio-quota"><path d="M246 292L116 292" stroke="#241c10" stroke-width="2.5"/><circle cx="116" cy="292" r="7" fill="#241c10"/><rect x="246" y="268" width="222.75" height="44.25" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="357.38" y="285.25" font-size="15" font-weight="bold" text-anchor="middle" fill="#241c10">navata della Cattedrale</text><text x="357.38" y="304" font-size="15" font-weight="bold" text-anchor="middle" fill="#241c10">+6 m</text></g>
 </svg>

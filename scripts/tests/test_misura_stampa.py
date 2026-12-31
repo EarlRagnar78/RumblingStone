@@ -23,6 +23,43 @@ except ImportError:  # pragma: no cover
     pymupdf = None
 
 
+class TestCostiVedoveOrfane(unittest.TestCase):
+    """La guardia statica: typst impedisce vedove e orfane solo con un costo diverso da 0%."""
+
+    def test_testo_pulito(self):
+        self.assertEqual(ms.costi_vedove_orfane("#set text(size: 10pt)\n"), [])
+
+    def test_widow_a_zero(self):
+        r = ms.costi_vedove_orfane("#set text(costs: (widow: 0%))\n")
+        self.assertEqual(len(r), 1)
+        self.assertIn("widow", r[0])
+
+    def test_orphan_a_zero_su_piu_righe(self):
+        t = "#let t = text.with(\n  costs: (\n    hyphenation: 50%,\n    orphan: 0.0 %,\n  ),\n)\n"
+        r = ms.costi_vedove_orfane(t)
+        self.assertEqual(len(r), 1)
+        self.assertTrue(r[0].startswith("4:"))
+
+    def test_valore_non_zero_passa(self):
+        self.assertEqual(ms.costi_vedove_orfane("#set text(costs: (widow: 50%, orphan: 100%))"), [])
+
+    def test_zero_di_altro_costo_passa(self):
+        self.assertEqual(ms.costi_vedove_orfane("#set text(costs: (hyphenation: 0%))"), [])
+
+    def test_commento_non_conta(self):
+        t = "#set text(costs: (\n  // widow: 0% spegnerebbe la regola\n  widow: 80%, /* orphan: 0% */\n))\n"
+        self.assertEqual(ms.costi_vedove_orfane(t), [])
+
+    def test_zero_dopo_un_commento_resta(self):
+        t = "#set text(costs: (\n  // nota\n  orphan: 0%,\n))\n"
+        r = ms.costi_vedove_orfane(t)
+        self.assertEqual(len(r), 1)
+        self.assertTrue(r[0].startswith("3:"))
+
+    def test_le_sorgenti_del_repo_passano(self):
+        self.assertEqual(ms.costi_nelle_sorgenti(), [])
+
+
 class TestSegnaposti(unittest.TestCase):
 
     def test_coppie_e_riquadro_spezzato(self):
@@ -108,6 +145,27 @@ class TestPdf(unittest.TestCase):
         pdf2 = self.cartella / "rimandi-giusti.pdf"
         doc.save(pdf2)
         self.assertEqual(ms.rimandi_sbagliati(pymupdf.open(pdf2)), [])
+
+    def test_nome_in_un_blocco_suo(self):
+        """Giardino di Sale e Calce, 2026-12-18: col corpo 10,8 il nome lungo
+        «Mastro Tariq, ingegnere delle acque» va a capo da solo, PyMuPDF 2.3 lo
+        mette in un blocco suo e il blocco del rimando comincia da «scheda a
+        pagina 43». Il nome si prende dal blocco di prima."""
+        doc = pymupdf.open()
+        for _ in range(2):
+            doc.new_page(width=595.28, height=841.89)
+        doc[0].insert_text((60, 100), "Mastro Tariq, ingegnere delle acque", fontsize=10)
+        doc[0].insert_text((60, 160), "scheda a pagina 2", fontsize=10)
+        doc[0].insert_text((60, 300), "Ragno delle Catene", fontsize=10)
+        doc[0].insert_text((60, 360), "GS 10", fontsize=10)
+        doc[0].insert_text((60, 372), "scheda a pagina 2", fontsize=10)
+        doc[1].insert_text((60, 100), "Mastro Tariq, ingegnere delle acque", fontsize=10)
+        doc[1].insert_text((60, 200), "Ragno delle Catene", fontsize=10)
+        pdf = self.cartella / "nome-a-capo.pdf"
+        doc.save(pdf)
+        blocchi = [b for b in pymupdf.open(pdf)[0].get_text("dict")["blocks"] if b.get("lines")]
+        self.assertGreaterEqual(len(blocchi), 3)   # il caso: nome e rimando in blocchi diversi
+        self.assertEqual(ms.rimandi_sbagliati(pymupdf.open(pdf)), [])
 
     def test_immagine_che_esce_dal_foglio(self):
         """Il ritratto di Vatore nella serata di ARC-07 (2026-11-19): messo sotto

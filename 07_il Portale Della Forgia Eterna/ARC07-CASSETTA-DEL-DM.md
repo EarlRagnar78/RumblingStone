@@ -1,4 +1,5 @@
 # ARC-07 — La cassetta del DM
+<!-- breve: La cassetta del DM -->
 
 > **A cosa serve.** L'arco ha cinque master e quasi tredicimila righe. Sono
 > scritti bene e sono profondi, ma **al tavolo non si consultano**: nessuno cerca
@@ -34,6 +35,7 @@ chiedere il permesso a nessuno. I master restano la fonte di verità<!-- storico
 ---
 
 ## §1 · Il foglio del cast
+<!-- breve: Il foglio del cast -->
 
 Una riga a testa. **Il tic vocale è la colonna che conta**: è ciò che rende un
 PNG riconoscibile senza fare accenti, ed è la cosa che al tavolo si dimentica per
@@ -74,6 +76,7 @@ Non rifarla qui — **due versioni di una stessa voce sono peggio di nessuna**.
 ---
 
 ## §2 · Come si pronunciano
+<!-- breve: Come si pronunciano i nomi -->
 
 Un nome su cui il DM esita è un nome che sparisce dal gioco: si sente una volta,
 non torna, e il PNG resta senza etichetta.
@@ -99,6 +102,7 @@ non torna, e il PNG resta senza etichetta.
 ---
 
 ## §3 · Indice dei read-aloud — 260 blocchi
+<!-- breve: Indice dei read-aloud -->
 
 > **Perché esiste.** Un read-aloud si prova **prima, ad alta voce**: è l'unico
 > modo perché suoni come una scena invece che come un paragrafo. Con 260 blocchi
@@ -109,6 +113,7 @@ non torna, e il PNG resta senza etichetta.
 giocherai e leggile a voce. Tre. Non trenta.
 
 ### Il Piano della Terra & Terros — **130 blocchi**
+<!-- rimandi: master 1 -->
 
 | N. | Dove |
 |---|---|
@@ -124,6 +129,7 @@ giocherai e leggile a voce. Tre. Non trenta.
 | ≤2 | §1 highlight · §2 ingresso · §3 gravità · §4 viaggio · le 4 zone · eventi · §5 Xorn · §10 · §11-bis · §12 |
 
 ### Il Ritorno e gli Affreschi — **39 blocchi**
+<!-- rimandi: master 2 -->
 
 | N. | Dove |
 |---|---|
@@ -134,6 +140,7 @@ giocherai e leggile a voce. Tre. Non trenta.
 | 1 | gli otto affreschi (A1-A8), zone A e B, §3 Cronaca, §5 Visione Condivisa, §6 Stanza della Corona, mappa S-2 |
 
 ### La Resurrezione di Hella — **30 blocchi**
+<!-- rimandi: master 3 -->
 
 | N. | Dove |
 |---|---|
@@ -144,6 +151,7 @@ giocherai e leggile a voce. Tre. Non trenta.
 | ≤2 | §2 l'altare · §5 i tre doni · §8 il racconto delle prove · tesoro |
 
 ### Il Viaggio a Mille Anni fa — **43 blocchi**
+<!-- rimandi: master 4 -->
 
 | N. | Dove |
 |---|---|
@@ -153,6 +161,7 @@ giocherai e leggile a voce. Tre. Non trenta.
 | ≤2 | §0 quickstart · le 3 zone · le altre scene · supporto PF1e |
 
 ### Il Ritorno a Hammerfist — **18 blocchi**
+<!-- rimandi: master 5 -->
 
 | N. | Dove |
 |---|---|
@@ -185,6 +194,7 @@ giocherai e leggile a voce. Tre. Non trenta.
 ---
 
 ## §4 · I suoni dell'arco
+<!-- breve: I suoni dell’arco -->
 
 **Descrizioni, mai titoli di brani**: ognuno usa quello che ha, e il file non
 invecchia con le piattaforme.
@@ -213,6 +223,7 @@ invecchia con le piattaforme.
 ---
 
 ## §5 · Il momento da fotografare
+<!-- breve: Il momento da fotografare -->
 
 Uno per master: il picco che il DM sa in anticipo, e che non manda di fretta.
 
@@ -230,6 +241,7 @@ serata è in ritardo, **si taglia altro** — non questo.
 ---
 
 ## §6 · Accessibilità
+<!-- breve: Accessibilità -->
 
 - **Daltonismo**: nelle mappe dell'arco il colore non porta mai da solo
   un'informazione — le zone hanno anche un simbolo e un numero. Se descrivi a

@@ -29,6 +29,7 @@ from dmcore import tabelle as T
 from dmcore import progressione as _P
 from dmcore.progressione import TS, Gruppo, ts_base
 from dmcore.progressione import classe as _classe
+from dmcore.testo import senza_storia
 
 __all__ = [
     "ORDINE", "TAGLIA", "BLOCCO", "CLASSE_NEL_TIPO", "taglia_di", "PF_DADO",
@@ -135,6 +136,7 @@ def dadi_vita(testo: str) -> "tuple[list, int | None, str] | None":
     None se nessuno dei due c'e': ricostruirli dalle classi e' un altro
     passo, e chi lo fa lo deve dichiarare.
     """
+    testo = senza_storia(testo)
     m = FORMULA_DV.search(testo)
     if m:
         dadi = [(int(a), int(b)) for a, b in PEZZO_DADO.findall(m.group(1))]
@@ -158,6 +160,7 @@ def robustezza(testo: str, dv: int) -> int:
     🐛 Contarle come lo stesso talento dava al duergar guerriero un bonus di 9
     invece di 8, e da quel 9 diviso per 2 DV usciva Cos 18 dove la fonte dice 16.
     """
+    testo = senza_storia(testo)
     migliorata = ROBUSTEZZA_MIGLIORATA.search(testo)
     semplice = ROBUSTEZZA.search(ROBUSTEZZA_MIGLIORATA.sub("", testo))
     return (3 if semplice else 0) + (dv if migliorata else 0)
@@ -172,6 +175,7 @@ def pf_dado_sospetto(testo: str, gs: "float | None" = None) -> "str | None":
     ricavava Cos 24. Tre controlli, dal piu' certo al piu' indiziario; lo usa
     anche `validate_bestiario --rules`, perche' una norma ha un rilevatore.
     """
+    testo = senza_storia(testo)
     md = PF_DADO.search(testo)
     if not md:
         return None
@@ -314,7 +318,7 @@ def dalla_scheda(testo: str) -> "tuple[dict, str] | None":
     due (una variante, un'ira) sono una scelta.
     """
     from dmcore.testo import togli_storico  # i numeri di prima non contano
-    fuori = BLOCCO.sub("", togli_storico(testo))
+    fuori = BLOCCO.sub("", togli_storico(senza_storia(testo)))
     fuori = "\n".join(r for r in fuori.splitlines() if not r.startswith(("> [INFERRED", "> [GENERATO")))
     trovate = {tuple(_punteggio(v) for v in m) for m in SESTINA.findall(fuori)}
     if len(trovate) != 1:
@@ -368,13 +372,13 @@ INIZIATIVA_MIGLIORATA = re.compile(
 
 
 def senza_note(testo: str) -> str:
-    """Il testo senza le righe di marca, le errata e le note di fonte.
+    """Il testo senza storia, righe di marca, errata e note di fonte.
 
     🐛 Una marca che scrive «BAB +1 → **+0**» veniva letta come il BAB, e le
     errata del retriever («la prosa diceva BAB +10») pure. I numeri di una
     scheda si leggono solo dove la scheda li dichiara.
     """
-    return "\n".join(r for r in testo.splitlines()
+    return "\n".join(r for r in senza_storia(testo).splitlines()
                      if not r.lstrip().startswith(("- ⚠", "fonte:", ">")))
 
 
@@ -451,7 +455,8 @@ class Scheda:
     bab: "int | None" = None
     lotta: "int | None" = None
     mischia: str = ""
-    testo: str = ""
+    testo: str = ""      # senza storia, con le righe del file (R-359)
+    grezzo: str = ""     # il file com'è: fonti citate e template dichiarati
 
 
 def provenienza(testo: str) -> str:
@@ -486,6 +491,7 @@ def dv_totali(testo: str) -> "int | None":
     sono i DV **razziali**, e il totale (7) sta nella prosa. Leggere il `tipo`
     per primo dava BAB +6 a una creatura che ne ha +7.
     """
+    testo = senza_storia(testo)
     m = DV_ACCANTO_AI_PF.search(testo)
     if m:
         return int(m.group(1))
@@ -586,6 +592,7 @@ def leggi_testo(t: str, p: Path) -> "Scheda | None":
     """Come `leggi`, su un testo gia' letto: un recinto di un master con la sua prosa."""
     if "[POINTER" in t or "[RIMANDO]" in t:
         return None
+    grezzo, t = t, senza_storia(t)
     m = BLOCCO.search(t)
     a = ATTRIBUTI.search(t)
     gs = re.search(r"^gs:\s*([\d.,]+)", t, re.M)
@@ -597,7 +604,8 @@ def leggi_testo(t: str, p: Path) -> "Scheda | None":
         tipo = re.search(r"\*\*Size/Type\*\*:?\s*([^|\n]+)", t)
     tipo = tipo.group(1).strip() if tipo else ""
     s = Scheda(file=p, gs=float(gs.group(1).replace(",", ".")), tipo=tipo,
-               attributi=_attributi(a.group(1)), provenienza=provenienza(t), testo=t)
+               attributi=_attributi(a.group(1)), provenienza=provenienza(t), testo=t,
+               grezzo=grezzo)
     s.gruppi, s.composizione_nota = composizione(t, tipo)
     mp = re.search(r"^pf:\s*(\d+)", t, re.M)
     s.pf = int(mp.group(1)) if mp else None

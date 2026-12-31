@@ -56,7 +56,8 @@ teneva una lista sua e le due divergevano.
 | **pandoc + xelatex** | `dm.py recap --pdf` (il recap in PDF «sobrio») | opzionale |
 | **cwebp** | convertire i master delle immagini in WebP | opzionale |
 | **Docker / Podman** | editor Homebrewery, container PDF, ComfyUI | opzionale |
-| **shellcheck** | lint degli script shell (in CI è non bloccante) | opzionale |
+| **Node 16+ con npm** | editor Homebrewery nativo (`dm.py hype setup` e `start`, con MongoDB) | opzionale: c'è la via Docker |
+| **shellcheck** | lint degli script shell (in CI ferma il merge; in locale, se manca, `gate_locale.py` avvisa) | opzionale |
 
 > Nota: `doctor` segnala gli assenti opzionali come **`○`** (pallino, non
 > errore). È normale: hanno tutti un ripiego dichiarato e non impediscono nulla

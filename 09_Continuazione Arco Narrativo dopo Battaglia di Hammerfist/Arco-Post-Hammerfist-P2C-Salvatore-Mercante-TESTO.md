@@ -41,6 +41,24 @@ Se il gruppo si divide e raggiunge Rethmar in momenti diversi, Sal può essere g
 
 ## SCENA PRINCIPALE — LA DEGUSTAZIONE
 
+> **Ricorda (≈372, Vatore diventerà Sal).** *Per il DM, non si legge ad alta
+> voce: ripassalo al primo incontro con Sal, prima che i PG si siedano.* Cerca
+> nel registro di fine serata che cosa fecero a Vatore (`ARC07-DEF-4`, Scena 9,
+> «Le risposte del party»).
+>
+> - **Lo ferirono:** Sal sanguina nello stesso punto, all'improvviso, davanti a
+>   chi lo osserva, e la maschera vacilla. Se collegano i punti, i PG lo
+>   riconoscono.
+> - **Lo derubarono:** gli manca un asso. Togligli un oggetto o un piano, per
+>   esempio l'Olio di Manutenzione, che parte scarico (`ARC07-DEF-4` lo chiama
+>   «Olio di Sabotaggio»).
+> - **Gli parlarono, e la prova riuscì:** esita un istante. I PG hanno +2 a
+>   Percepire Intenzioni e Diplomazia contro di lui, la prima volta.
+> - **Provarono a ucciderlo:** porta una cicatrice antica e un odio personale. È
+>   più cattivo, ma più fragile.
+> - **Lo ignorarono, o non lo videro mai:** Sal è intatto. Nessun vantaggio per
+>   i PG, nessun sospetto reciproco.
+
 Sal dispone sedie pieghevoli di velluto, versa il vino dalla brocca d'oro invisibile con gesti teatrali, e inizia a illustrare i suoi prodotti. Tutta la scena è costruita su livelli di informazione nascosti.
 
 ### Strato 1 — Il Mercante (Quello che i PG vedono)

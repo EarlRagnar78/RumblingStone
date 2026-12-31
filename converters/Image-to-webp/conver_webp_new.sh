@@ -294,7 +294,10 @@ init_environment() {
 
 check_webp_support() {
     print_info "Checking WebP support..."
-    if identify -list format 2>/dev/null | grep -qi "webp"; then
+    # Uscita in una variabile: con pipefail, grep -q chiude il tubo e un SIGPIPE
+    # su identify farebbe sembrare assente il supporto.
+    local formati
+    if formati="$(identify -list format 2>/dev/null)" && grep -qi "webp" <<<"$formati"; then
         print_success "WebP support detected"
     else
         print_error "WebP format not supported by ImageMagick"

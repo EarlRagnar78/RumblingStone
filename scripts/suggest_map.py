@@ -18,60 +18,22 @@ from __future__ import annotations
 import sys, argparse
 from pathlib import Path
 
+import yaml
+
 TEMPLATES_DIR = Path(__file__).resolve().parent / "map_templates"
 
-def parse_yaml_doc(text: str) -> dict:
-    """Minimal YAML parser for our template schema. Supports:
-       - scalar keys:  key: value
-       - nested dict:  legend:\n  X: "..."
-       - block scalar: grid: |\n  ...
-       - list entries under notes:  - "..."
-    """
-    out: dict = {}
-    lines = text.splitlines()
-    i = 0
-    while i < len(lines):
-        line = lines[i]
-        if not line.strip() or line.lstrip().startswith("#"):
-            i += 1; continue
-        if ":" not in line or line.startswith((" ", "\t", "-")):
-            i += 1; continue
-        key, _, rest = line.partition(":")
-        key = key.strip(); rest = rest.strip()
-        if rest == "|":
-            # block scalar
-            block = []
-            i += 1
-            while i < len(lines) and (lines[i].startswith("  ") or not lines[i].strip()):
-                block.append(lines[i][2:] if lines[i].startswith("  ") else lines[i])
-                i += 1
-            out[key] = "\n".join(block).rstrip()
-            continue
-        if rest == "":
-            # nested block
-            sub = {}
-            sub_list = []
-            i += 1
-            while i < len(lines) and (lines[i].startswith("  ") or not lines[i].strip()):
-                sl = lines[i]
-                if not sl.strip(): i += 1; continue
-                s = sl.strip()
-                if s.startswith("- "):
-                    sub_list.append(_unquote(s[2:].strip()))
-                elif ":" in s:
-                    k2, _, v2 = s.partition(":")
-                    sub[k2.strip()] = _unquote(v2.strip())
-                i += 1
-            out[key] = sub_list if sub_list else sub
-            continue
-        out[key] = _unquote(rest)
-        i += 1
-    return out
+def leggi_template(text: str) -> dict:
+    """Un template di mappa: YAML letto da PyYAML (R-301, ADR-0192).
 
-def _unquote(v: str):
-    if len(v) >= 2 and v[0] == v[-1] and v[0] in ('"', "'"):
-        return v[1:-1]
-    return v
+    Il blocco `grid: |` conserva l'a-capo finale dello standard: qui si toglie, perché
+    `render` lo mette tra due recinti. Prima un parser a mano leggeva male le chiavi
+    quotate di `legend` (`"#"` restava con le virgolette)."""
+    out = yaml.safe_load(text) or {}
+    if not isinstance(out, dict):
+        raise ValueError("il template non è un dizionario YAML")
+    if isinstance(out.get("grid"), str):
+        out["grid"] = out["grid"].rstrip()
+    return out
 
 def load_templates() -> list[dict]:
     if not TEMPLATES_DIR.exists():
@@ -79,7 +41,7 @@ def load_templates() -> list[dict]:
     out = []
     for p in sorted(TEMPLATES_DIR.glob("*.yaml")):
         try:
-            d = parse_yaml_doc(p.read_text(encoding="utf-8"))
+            d = leggi_template(p.read_text(encoding="utf-8"))
             d["_file"] = p.name
             d["_id"] = p.stem
             out.append(d)

@@ -258,7 +258,7 @@ Come Debian e Ubuntu tengono il conto, e cosa si prende da loro:
 - Job su Debian 13 (container), Ubuntu 24.04 e distrobox Debian 13 su runner Ubuntu: `ambiente setup --profilo completo --non-interattivo` due volte, `verifica --json` allegato come artefatto, `rimuovi`, `git status --porcelain` vuoto.
 - pdfcpu e Chrome for Testing si installano e si provano in CI: il libretto imposto e un PDF di booklet escono davvero.
 - La CI registra le versioni che ha usato nel JSON, ed è quello il riferimento che `verifica` confronta in locale.
-- shellcheck **bloccante**: si correggono i 4 avvisi di oggi, si tolgono `continue-on-error` e `|| true`, e si allarga a tutti gli `.sh` tracciati (oggi guarda solo `scripts/*.sh`).
+- shellcheck **bloccante**: si correggono i 4 avvisi di oggi, si tolgono `continue-on-error` e `|| true`, e si allarga a tutti gli `.sh` tracciati (oggi guarda solo `scripts/*.sh`). ✅ Fatto il 2026-12-23 fuori da A6, che resta aperto per il resto (R-128, ok di Jfs su card).
 
 ### A7 · La guida e le matrici ⬜
 `[engine: Sonnet 5 · effort: medio · qualità: validate_docs verde; le due matrici si rigenerano identiche (--check in CI)]`

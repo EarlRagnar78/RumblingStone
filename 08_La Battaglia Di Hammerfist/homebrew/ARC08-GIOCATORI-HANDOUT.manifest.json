@@ -1,0 +1,28 @@
+{
+  "brand": "RUMBLING STONE · ARC-08",
+  "banner": "HANDOUT GIOCATORI",
+  "footer": "La Battaglia di Hammerfist",
+  "title": "Handout giocatori · Battaglia di Hammerfist",
+  "subtitle": "La runa dei Custodi e il canto della cantillazione",
+  "meta": "Da consegnare quando lo dice la regia del DM",
+  "front_matter": false,
+  "colophon": {
+    "edizione": "Handout giocatori",
+    "versione": "v0.1-prova",
+    "data": "2026-12-24",
+    "autori": "Il DM di RumblingStone, con l'agente di scrittura del repo",
+    "basato_su": "D&D 3.5 SRD (OGL 1.0a); adattamento privato di Red Hand of Doom (Wizards of the Coast, 2006)",
+    "licenza": "materiale del tavolo, da consegnare quando lo dice la regia"
+  },
+  "chapters": [
+    {
+      "title": "✉ Handout 5 · La Runa di Pietra",
+      "file": "../ARC08-15-HANDOUTS-GIOCATORE.md",
+      "tag": "player",
+      "sezioni": [
+        "HANDOUT 5 —"
+      ]
+    }
+  ],
+  "fregio": "../../docs/assets/fregi/fregio-arco-08-hammerfist.svg"
+}

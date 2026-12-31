@@ -19,8 +19,31 @@ repo (ADR-0140):
   dei messaggi a Claude nella trascrizione (anche quello di avvio, che la
   trascrizione marca ``isMeta``): solo testo scritto, mai il risultato di uno
   strumento. Via
-  d'uscita esplicita e registrata: ``--deroga "motivo"`` lanciato dal thread,
-  che resta nella trascrizione.
+  d'uscita esplicita e registrata: ``--deroga "motivo" --nodo R-nnn`` (vedi sotto).
+  Gli agenti chiamati si leggono dalla trascrizione; a ogni lettura
+  entrano nel registro come evento ``storia`` della sessione. Se dopo un riavvio la
+  trascrizione non c'è più, il cancello li ritrova lì filtrando per ``session_id``
+  (R-187). Se mancano trascrizione e registro blocca, come prima. Limite: il
+  registro è locale al container.
+  Solo se la trascrizione manca (``transcript_path`` vuoto, assente o
+  illeggibile: sessione servita da ``claude mcp serve``) si contano anche le
+  chiamate che l'hook PreToolUse su Agent (``scala_modelli.py``) ha scritto nel
+  suo registro per la stessa sessione, dopo l'ultima «Catena:» registrata
+  (R-381). Con una trascrizione leggibile quelle tracce non valgono. Il «Nodo:»
+  in quel caso si legge dal registro, dove ``--prompt`` lo scrive.
+
+La deroga (R-384) vale per un nodo, un ramo e una PR. Registra id, sessione, ramo,
+nodo, sha di HEAD e ora; conta solo l'ultima della sessione. Fa passare il solo
+controllo della catena: canone e «Nodo:» restano. Vale se il ramo è lo stesso, lo
+sha è antenato del ramo e non di ``origin/main``, ha meno di 24 ore, il «Nodo:»
+del thread è il suo e, con la trascrizione leggibile, il comando compare in un
+Bash della trascrizione principale. La prima creazione di PR (``gh pr create``,
+MCP, ``gh api`` in POST su ``…/pulls``, con «Nodo:» uguale nel corpo) la consuma;
+poi passano i soli push di correzione, finché una PR del ramo non risulta chiusa o
+unita (se GitHub non risponde, blocca). Il consumo si segna al tentativo: se la
+creazione fallisce serve una deroga nuova. Limiti: con la trascrizione illeggibile
+vale il solo registro, che è locale e scrivibile; una PR creata per altre vie
+(``curl``, uno script, un alias) non si vede.
 
 Il blocco vale solo per una catena **scritta**: un riconoscimento per parole
 che sbaglia non ferma mai il lavoro.
@@ -43,7 +66,7 @@ e non obbliga; il blocco vero resta quello di ``vincolo_skill.py`` sulla prosa.
 
     python3 scripts/instradamento_agenti.py --prova "riscrivi il box della forgia"
     python3 scripts/instradamento_agenti.py --riepilogo
-    python3 scripts/instradamento_agenti.py --deroga "nessun file cambiato, solo una risposta"
+    python3 scripts/instradamento_agenti.py --deroga "nessun file cambiato, solo una risposta" --nodo R-nnn
     python3 scripts/instradamento_agenti.py --eval [--json]   # la misura sul set d'oro
     python3 scripts/instradamento_agenti.py --check           # il cricchetto sul test
 
@@ -64,17 +87,22 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import os
 import re
 import shlex
 import subprocess
 import sys
 import time
+import uuid
 from fractions import Fraction
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import eval_metriche as em  # noqa: E402
 import instradamento_skill as isk  # noqa: E402
+import catena_agenti as ca  # noqa: E402
+import scala_modelli as sm  # noqa: E402
+from dmcore import gh  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRO = ROOT / ".claude" / ".uso-agenti.jsonl"
@@ -267,12 +295,21 @@ def scegli(testo: str) -> "list[str]":
     return [primo] + altri[:1]
 
 
-def contesto(agenti: "list[str]") -> str:
+def contesto(agenti: "list[str]", testo: str = "") -> str:
     righe = ["Instradamento degli agenti (ADR-0146): il lavoro di questo messaggio "
              "sembra di questo tipo. Usa lo strumento Agent con questi `subagent_type`, "
              "nell'ordine; un agente non ne lancia altri, la catena la guidi tu."]
     for a in agenti:
         righe.append(f"- catena: {' → '.join(CATENE[a])}")
+    composta = ca.componi(ca.segnali(testo)) if testo else []
+    conf = ca.confidenza(testo) if testo else "alta"
+    if len(composta) > 2 or (composta and conf != "alta"):
+        # richiesta mista: la catena a strati (ADR-0175), suggerimento; con confidenza non
+        # alta lo dice, perché gli errori misurati sono omissioni (R-186): chiedi se manca lavoro.
+        righe.append(f"- richiesta mista, catena composta: {' → '.join(composta)}")
+        if conf != "alta":
+            righe.append(f"- confidenza {conf}: la catena composta può essere corta; "
+                         "controlla se il messaggio chiede altro lavoro e, nel dubbio, chiedi.")
     righe.append("Ogni resoconto chiude con «Documentazione da aggiornare:»; passala ad "
                  "`autore-documenti` insieme al diff. Se il riconoscimento sbaglia, "
                  "ignoralo e scrivi nel resoconto perché.")
@@ -312,14 +349,15 @@ def _con_sincronia(testo: str, agenti: "list[str]", contesto_: str) -> str:
     return contesto_ + "\n\nSincronia del giocato (`sincronia_giocato.py --avviso`):\n" + esito
 
 
-def _registra(riga: dict) -> None:
+def _registra(riga: dict) -> bool:
     riga = {"ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **riga}
     try:
         REGISTRO.parent.mkdir(parents=True, exist_ok=True)
         with REGISTRO.open("a", encoding="utf-8") as f:
             f.write(json.dumps(riga, ensure_ascii=False) + "\n")
     except OSError:
-        pass
+        return False
+    return True
 
 
 def _ultimo_suggerito(sessione: "str | None") -> "list[str]":
@@ -343,7 +381,11 @@ _CATENA = re.compile(r"^[\s>*_-]*catena\b[^:\n]*:(.+)$", re.I | re.M)
 _PUSH = re.compile(r"(?:^|[;&|\n])\s*(?:timeout\s+\S+\s+)?"
                    r"(?:git(?:\s+-\S+(?:\s+(?!push\b)[^\s-]\S*)?)*"
                    r"\s+push\b|gh\s+pr\s+(?:create|ready)\b)")
-_DEROGA = re.compile(r"instradamento_agenti\.py\s+--deroga\s+[\"']([^\"']{15,})[\"']")
+_NODO_ID = re.compile(r"R-\d+")
+ORE_DEROGA = 24
+# Eventi che dicono che il registro conosce la sessione. Non le deroghe né gli esiti dei
+# push: un blocco o una deroga non devono aprire il tentativo dopo (R-384).
+_TRACCE = ("catena", "storia", "suggerito")
 PR_MCP = ("mcp__github__create_pull_request",)
 
 
@@ -451,20 +493,21 @@ def catena_dalla_trascrizione(trascrizione: "str | None") -> "list[str]":
     return ultima
 
 
-def nodo_dalla_trascrizione(trascrizione: "str | None") -> bool:
-    """Un messaggio scritto a Claude ha la riga «Nodo: R-nnn» (o «Nodo: nuovo»)?
+def _nodi_nel_testo(testo: str) -> "list[str]":
+    """I «Nodo:» scritti nel testo, col rilevatore della CI (``piano_ripresa.RE_NODO``)."""
+    import piano_ripresa
+    return [x.strip() for x in piano_ripresa.RE_NODO.findall(testo)]
 
-    Il rilevatore è ``piano_ripresa.RE_NODO``, lo stesso della CI (*una norma,
-    un rilevatore*, R-100). Come per la catena, conta solo il testo scritto a
-    Claude, mai un ``tool_result`` né un sottoagente. Se la trascrizione o il
-    modulo non si leggono si dice di sì: un hook rotto non ferma il lavoro."""
-    if not trascrizione:
-        return True
+
+def _ultimo_nodo(trascrizione: str) -> "str | None":
+    """L'ultimo «Nodo:» scritto a Claude nella trascrizione; "" se non ce n'è.
+    None se la trascrizione o il modulo non si leggono."""
     try:
-        import piano_ripresa
+        import piano_ripresa  # noqa: F401 — senza il rilevatore non si sa
         righe = Path(trascrizione).read_text(encoding="utf-8", errors="replace").splitlines()
     except (OSError, ImportError):
-        return True
+        return None
+    ultimo = ""
     for r in righe:
         if "Nodo:" not in r or not _riga_a_claude(r):
             continue
@@ -472,37 +515,154 @@ def nodo_dalla_trascrizione(trascrizione: "str | None") -> bool:
             d = json.loads(r)
         except ValueError:
             continue
-        if isinstance(d, dict) and piano_ripresa.RE_NODO.search(_testo_del_prompt(d)):
-            return True
-    return False
+        if isinstance(d, dict):
+            ultimo = (_nodi_nel_testo(_testo_del_prompt(d)) or [ultimo])[-1]
+    return ultimo
 
 
-def storia_sessione(trascrizione: "str | None") -> "tuple[set[str], list[str]]":
-    """Tutti gli agenti chiamati nella sessione e le deroghe scritte, con il motivo."""
-    agenti: "set[str]" = set()
-    deroghe: "list[str]" = []
+def nodo_dalla_trascrizione(trascrizione: "str | None") -> bool:
+    """Un messaggio scritto a Claude ha la riga «Nodo: R-nnn» (o «Nodo: nuovo»)?
+
+    Come per la catena, conta solo il testo scritto a Claude, mai un ``tool_result``
+    né un sottoagente. Se la trascrizione o il modulo non si leggono si dice di sì:
+    un hook rotto non ferma il lavoro. Il cancello però, senza trascrizione, chiede
+    al registro (R-384)."""
     if not trascrizione:
-        return agenti, deroghe
+        return True
+    return _ultimo_nodo(trascrizione) != ""
+
+
+def _leggibile(trascrizione: "str | None") -> bool:
+    if not trascrizione:
+        return False
+    try:
+        Path(trascrizione).read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return False
+    return True
+
+
+def _storia_dal_trascritto(trascrizione: "str | None") -> "set[str] | None":
+    """Gli agenti chiamati nella trascrizione; None se non si legge."""
+    if not trascrizione:
+        return None
     try:
         righe = Path(trascrizione).read_text(encoding="utf-8", errors="replace").splitlines()
     except OSError:
-        return agenti, deroghe
+        return None
+    agenti: "set[str]" = set()
     for r in righe:
-        if '"subagent_type"' not in r and "--deroga" not in r:
+        if '"subagent_type"' not in r:
             continue
         try:
             d = json.loads(r)
         except ValueError:
             continue
         for b in (d.get("message") or {}).get("content") or []:
-            if not (isinstance(b, dict) and b.get("type") == "tool_use"):
-                continue
-            inp = b.get("input") or {}
-            if inp.get("subagent_type"):
-                agenti.add(str(inp["subagent_type"]))
-            if b.get("name") == "Bash":
-                deroghe += _DEROGA.findall(str(inp.get("command", "")))
-    return agenti, deroghe
+            if isinstance(b, dict) and b.get("type") == "tool_use":
+                t = (b.get("input") or {}).get("subagent_type")
+                if t:
+                    agenti.add(str(t))
+    return agenti
+
+
+def _eventi_della_sessione(sessione: "str | None") -> "list[dict]":
+    if not sessione:
+        return []
+    try:
+        righe = REGISTRO.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return []
+    eventi = []
+    for r in righe:
+        try:
+            d = json.loads(r)
+        except ValueError:
+            continue
+        if isinstance(d, dict) and d.get("sessione") == sessione:
+            eventi.append(d)
+    return eventi
+
+
+def _storia_dal_registro(sessione: "str | None") -> "set[str]":
+    """Gli agenti di una sessione dal registro, per quando la trascrizione non c'è o è
+    parziale (dopo un riavvio). Se manca anche il registro, insieme vuoto: il cancello
+    fallisce chiuso. Le deroghe scritte negli eventi «storia» non valgono più (R-384)."""
+    return {str(a) for d in _eventi_della_sessione(sessione) if d.get("evento") == "storia"
+            for a in d.get("agenti") or []}
+
+
+def _nodo_dal_registro(sessione: "str | None") -> bool:
+    return any((d.get("evento") == "storia" and d.get("nodo")) or d.get("evento") == "nodo"
+               for d in _eventi_della_sessione(sessione))
+
+
+def _ultimo_nodo_registrato(sessione: "str | None") -> str:
+    for d in reversed(_eventi_della_sessione(sessione)):
+        chiave = {"nodo": "nodo", "storia": "nodo_id"}.get(d.get("evento"))
+        if chiave and d.get(chiave):
+            return str(d[chiave])
+    return ""
+
+
+def _trascrizione_persa(ev: dict) -> bool:
+    """Il cancello ha ricevuto un percorso di trascrizione che non si legge più."""
+    t = ev.get("transcript_path")
+    if not t:
+        return False
+    try:
+        Path(t).read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return True
+    return False
+
+
+def _chiamate_tracciate(sessione: "str | None") -> "set[str]":
+    """Gli agenti che l'hook PreToolUse su Agent (``scala_modelli.py``) ha scritto per questa
+    sessione nel suo registro (``registro_predefinito``), per quando la trascrizione non c'è
+    (R-381). Vale solo la riga con lo stesso ``session_id`` e, se il registro del cancello ha
+    una «Catena:» della sessione, scritta dopo l'ultima: in una sessione lunga le chiamate di
+    un lavoro finito non coprono la catena nuova. La riga si scrive prima che la chiamata
+    parta: dice che l'agente è stato chiesto, non che è partito o che ha finito. Se l'hook
+    ripiega sul registro locale perché il condiviso non si scrive, qui non si vede e il
+    cancello blocca."""
+    if not sessione:
+        return set()
+    catene = [str(d.get("ts")) for d in _eventi_della_sessione(sessione)
+              if d.get("evento") == "catena"]
+    da = sm._quando(catene[-1]) if catene else None
+
+    def dopo(riga: dict) -> bool:
+        quando = sm._quando(riga.get("ora"))
+        return da is None or (quando is not None and quando >= da)
+
+    return {d["agente"] for d in sm._jsonl(sm.registro_predefinito())
+            if d.get("sessione") == sessione and isinstance(d.get("agente"), str) and dopo(d)}
+
+
+def storia_sessione(trascrizione: "str | None",
+                    sessione: "str | None" = None) -> "set[str]":
+    """Tutti gli agenti chiamati nella sessione.
+
+    La trascrizione è la fonte; ogni volta che si legge, la storia (e se c'è la riga
+    «Nodo:») entra nel registro come evento «storia». Se la trascrizione sparisce o è
+    solo la parte dopo un riavvio, la storia si unisce a quella del registro per
+    sessione (R-187). Solo quando la trascrizione non si legge affatto si aggiungono le
+    tracce scritte al momento della chiamata (R-381): una trascrizione leggibile che non
+    riporta un agente non si corregge con le tracce. Senza nessuna fonte: insieme vuoto,
+    il cancello blocca."""
+    agenti = _storia_dal_trascritto(trascrizione)
+    prima = _storia_dal_registro(sessione)
+    if agenti is None:
+        return prima | _chiamate_tracciate(sessione)
+    nodo = _ultimo_nodo(trascrizione)
+    nodo_id = nodo if nodo and _NODO_ID.fullmatch(nodo) else ""
+    nuovo = (agenti - prima) or (nodo and not _nodo_dal_registro(sessione)) or (
+        nodo_id and nodo_id != _ultimo_nodo_registrato(sessione))
+    if sessione and nuovo:
+        _registra({"evento": "storia", "sessione": sessione, "nodo": bool(nodo),
+                   "nodo_id": nodo_id, "agenti": sorted(agenti)})
+    return agenti | prima
 
 
 _SEPARATORI = {";", "&&", "||", "|", "&", "(", ")"}
@@ -699,13 +859,10 @@ def cancello_github(strumento: str, inp: dict) -> "str | None":
 def _rami_della_pr(numero: int, owner: str, repo: str) -> "tuple[str, str] | None":
     """(base, head) di una PR letti con `gh api`, o None se non si leggono."""
     try:
-        r = subprocess.run(["gh", "api", f"repos/{owner}/{repo}/pulls/{int(numero)}", "--jq",
-                            '.base.ref + " " + .head.ref'], capture_output=True, text=True,
-                           timeout=5)  # sotto i 10 s dell'hook
-    except (OSError, subprocess.SubprocessError, ValueError):
+        pr = gh.api(f"repos/{owner}/{repo}/pulls/{int(numero)}", timeout=5)  # sotto i 10 s dell'hook
+        return (pr["base"]["ref"], pr["head"]["ref"])
+    except (gh.GhError, OSError, ValueError, KeyError, TypeError):
         return None
-    parti = r.stdout.split()
-    return (parti[0], parti[1]) if r.returncode == 0 and len(parti) == 2 else None
 
 
 def cancello_pr(strumento: str, inp: dict) -> "str | None":
@@ -730,14 +887,416 @@ def cancello_pr(strumento: str, inp: dict) -> "str | None":
     return None
 
 
+def _git(cartella: str, *args: str) -> "tuple[int, str]":
+    try:
+        r = subprocess.run(["git", "-C", cartella, *args], capture_output=True, text=True,
+                           timeout=3)
+    except (OSError, subprocess.SubprocessError):
+        return -1, ""
+    return r.returncode, r.stdout.strip()
+
+
+def _slug(cartella: str) -> str:
+    """«proprietario/repo» dall'URL di origin, minuscolo; "" se non si legge."""
+    codice, url = _git(cartella, "remote", "get-url", "origin")
+    parti = [x for x in re.split(r"[/:]", re.sub(r"(\.git)?/?$", "", url)) if x]
+    return "/".join(parti[-2:]).lower() if codice == 0 and len(parti) >= 2 else ""
+
+
+def _comandi(comando: str) -> "list[list[str]]":
+    """Come ``_segmenti``, ma sull'intero comando: le continuazioni «\\» si uniscono e un
+    valore tra virgolette su più righe (il corpo di una PR) resta intero. Il corpo degli
+    heredoc non è un comando e si toglie."""
+    comando = comando.replace("\\\n", " ")
+    comando = re.sub(r"<<-?[ \t]*(['\"]?)(\w+)\1([^\n]*)\n.*?^[ \t]*\2[ \t]*$", r"\3",
+                     comando, flags=re.S | re.M)
+    try:
+        lx = shlex.shlex(comando, posix=True, punctuation_chars=";()<>|&`\n")
+        lx.whitespace = " \t\r"
+        lx.whitespace_split = True
+        lx.commenters = ""
+        parole = list(lx)
+    except ValueError:
+        return _segmenti(comando)
+    out: "list[list[str]]" = [[]]
+    for p in parole:
+        if p and set(p) <= set(";()|&`\n"):
+            out.append([])
+        else:
+            out[-1].append(p)
+    return [x for x in out if x]
+
+
+def _opzione(args: "list[str]", *nomi: str) -> "list[str]":
+    """I valori di un'opzione, scritta «-o v», «--opt v», «--opt=v» o «-ov»."""
+    valori = []
+    for i, a in enumerate(args):
+        for n in nomi:
+            if a == n:
+                valori.append(args[i + 1] if i + 1 < len(args) else "")
+            elif n.startswith("--") and a.startswith(n + "="):
+                valori.append(a[len(n) + 1:])
+            elif not n.startswith("--") and a.startswith(n) and len(a) > len(n):
+                valori.append(a[len(n):].lstrip("="))
+    return valori
+
+
+_CAMPI_API = ("-f", "-F", "--field", "--raw-field")
+_API_CON_VALORE = {*_CAMPI_API, "-X", "--method", "-H", "--header", "-q", "--jq", "-t",
+                   "--template", "--input", "--hostname", "--cache", "-p", "--preview"}
+_ENDPOINT_PULLS = re.compile(r"(?:^|/)pulls/?(?:\?.*)?$")
+
+
+def _corpo(gh_args: "list[str]", cwd: str) -> "str | None":
+    """Il corpo che ``gh …`` manderebbe, o None se non si legge: mai un'eccezione, che
+    nell'hook vorrebbe dire passare."""
+    try:
+        import piano_ripresa
+        return piano_ripresa.corpo_del_comando(shlex.join(["gh", *gh_args]), Path(cwd))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _creazione_pr(tok: "list[str]", cwd: str) -> "dict | None":
+    """La PR che il comando semplice ``gh …`` crea: head, corpo, repo. None se non ne crea."""
+    args = tok[1:]
+    repo = ""
+    while len(args) > 1 and args[0] in ("-R", "--repo"):
+        repo, args = args[1], args[2:]
+    if args[:2] == ["pr", "create"] or args[:2] == ["pr", "new"]:
+        head = _opzione(args[2:], "--head", "-H")
+        return {"head": head[-1].split(":")[-1] if head else None,
+                "corpo": _corpo(args, cwd),
+                "repo": (_opzione(args[2:], "--repo", "-R") or [repo])[-1],
+                "argomenti": args[2:]}
+    if args[:1] != ["api"]:
+        return None
+    resto, posizionali, i = args[1:], [], 0
+    while i < len(resto):
+        if resto[i] in _API_CON_VALORE:
+            i += 2
+            continue
+        if not resto[i].startswith("-"):
+            posizionali.append(resto[i])
+        i += 1
+    if "graphql" in posizionali and any("createPullRequest" in a for a in resto):
+        return {"head": "", "corpo": None, "repo": "", "argomenti": resto}
+    url = next((x for x in posizionali if _ENDPOINT_PULLS.search(x)), None)
+    metodo = _opzione(resto, "-X", "--method")
+    campi = _opzione(resto, *_CAMPI_API)
+    scrive = (metodo[-1].upper() not in ("GET", "HEAD") if metodo
+              else bool(campi or _opzione(resto, "--input")))
+    if url is None or not scrive:
+        return None
+    head = [c[5:] for c in campi if c.startswith("head=")]
+    dove = re.search(r"repos/([^/]+/[^/]+)/pulls", url)
+    return {"head": head[-1].split(":")[-1] if head else "",
+            "corpo": _corpo(args, cwd),
+            "repo": dove.group(1) if dove and "{" not in dove.group(1) else "",
+            "argomenti": resto}
+
+
+_PAROLE_SHELL = {"then", "do", "else", "elif", "if", "while", "until", "{", "!", "$", "xargs", "eval"}
+_MUOVE_IL_RAMO = {"checkout", "switch", "reset", "rebase", "update-ref", "symbolic-ref", "branch",
+                  "filter-branch", "replace"}
+
+
+def _bersagli(comando: str, cwd: str, _prof: int = 0) -> dict:
+    """Che cosa toccano push e PR di un comando: i push (cartella, ramo), le PR create e
+    l'eventuale motivo per cui una deroga non può coprirlo."""
+    out: dict = {"push": [], "pr": [], "no": ""}
+    for tok in _comandi(comando):
+        while tok and (re.fullmatch(r"[A-Za-z_]\w*=.*", tok[0]) or tok[0] in _PREFISSI_COMANDO
+                       or tok[0] in _PAROLE_SHELL
+                       or re.fullmatch(r"-\S*|\d+(?:\.\d+)?[smhd]?", tok[0])):
+            tok = tok[1:]
+        if not tok:
+            continue
+        nome = os.path.basename(tok[0])
+        if nome == "cd" and len(tok) > 1:
+            cwd = str(Path(cwd) / tok[1])
+        elif nome in ("pushd", "popd"):
+            out["no"] = "il comando cambia cartella con pushd o popd"
+        elif nome in ("sh", "bash", "zsh", "dash") and "-c" in tok and _prof < 3:
+            i = tok.index("-c")
+            if i + 1 < len(tok):
+                dentro = _bersagli(tok[i + 1], cwd, _prof + 1)
+                out["push"] += dentro["push"]
+                out["pr"] += dentro["pr"]
+                out["no"] = out["no"] or dentro["no"]
+        elif nome == "gh":
+            if tok[1:3] == ["pr", "ready"]:
+                if any(not a.startswith("-") for a in tok[3:]):
+                    out["no"] = "`gh pr ready` indica un'altra PR"
+                out["push"].append((cwd, _ramo_corrente(cwd)))
+                continue
+            nuova = _creazione_pr(tok, cwd)
+            if nuova:
+                nuova["cartella"] = cwd
+                out["pr"].append(nuova)
+        elif nome == "git":
+            dove, i = cwd, 1
+            while i < len(tok) and tok[i].startswith("-"):
+                if tok[i].startswith(("--git-dir", "--work-tree")):
+                    out["no"] = "il comando usa --git-dir o --work-tree"
+                if tok[i] in _GLOBALI_CON_VALORE and i + 1 < len(tok):
+                    if tok[i] == "-C":
+                        dove = str(Path(dove) / tok[i + 1])
+                    i += 2
+                else:
+                    i += 1
+            if i >= len(tok):
+                continue
+            sotto, args = tok[i], tok[i + 1:]
+            if sotto in _MUOVE_IL_RAMO or (sotto == "commit" and "--amend" in args):
+                out["no"] = f"nello stesso comando `git {sotto}` sposta o riscrive il ramo"
+            if sotto != "push":
+                continue
+            opzioni, posizionali, j = [], [], 0
+            while j < len(args):
+                if args[j] in _PUSH_CON_VALORE:
+                    j += 2
+                    continue
+                (opzioni if args[j].startswith("-") else posizionali).append(args[j])
+                j += 1
+            if any(a in ("--all", "--branches", "--mirror", "--tags", "--follow-tags", "-d",
+                         "--delete", "--prune") for a in opzioni):
+                out["no"] = "il push tocca più del ramo corrente"
+            corrente = _ramo_corrente(dove)
+            for r in posizionali[1:] or ["HEAD"]:
+                src, sep, dst = r.lstrip("+").partition(":")
+                src, dst = (corrente if x in ("HEAD", "@") else _ramo_di(x)
+                            for x in (src, dst if sep else src))
+                if src != dst:
+                    out["no"] = "il push manda un ramo su un altro"
+                out["push"].append((dove, dst))
+    return out
+
+
+def _crea_pr(strumento: str, comando: str, cwd: str) -> bool:
+    if strumento in PR_MCP:
+        return True
+    if strumento != "Bash" or "gh" not in comando:
+        return False
+    try:
+        return bool(_bersagli(comando, cwd)["pr"])
+    except Exception:  # noqa: BLE001 — un comando che non si legge si tratta da PR: si controlla
+        return True
+
+
+def _ultima_deroga(sessione: "str | None") -> "dict | None":
+    return next((d for d in reversed(_eventi_della_sessione(sessione))
+                 if d.get("evento") == "deroga"), None)
+
+
+def _consumata(dep: dict) -> bool:
+    return any(d.get("evento") == "deroga usata" and d.get("id") == dep.get("id")
+               for d in _eventi_della_sessione(dep.get("sessione")))
+
+
+def _consuma(sessione: "str | None") -> bool:
+    """Segna usata l'ultima deroga della sessione: la PR che parte è la sua. Vero se non
+    c'è niente da segnare o se la riga è scritta."""
+    dep = _ultima_deroga(sessione)
+    if not dep or not dep.get("id") or _consumata(dep):
+        return True
+    return _registra({"evento": "deroga usata", "sessione": sessione, "id": dep["id"]})
+
+
+def _pr_gia_chiusa(cartella: str, ramo: str, dal: str) -> "bool | None":
+    """Una PR del ramo è stata chiusa o unita dopo ``dal``? None se GitHub non risponde."""
+    slug = _slug(cartella)
+    if not slug:
+        return None
+    try:
+        lista = gh.api(f"repos/{slug}/pulls?state=closed&head={slug.split('/')[0]}:{ramo}"
+                       "&per_page=30", timeout=4)
+        return any(sm._quando(x["closed_at"]) >= sm._quando(dal) for x in lista)
+    except (gh.GhError, OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def _nel_bash_principale(trascrizione: str, dep: dict) -> bool:
+    """Il comando della deroga (motivo e nodo) è in un Bash della trascrizione principale."""
+    try:
+        righe = Path(trascrizione).read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError:
+        return False
+    for r in righe:
+        if "--deroga" not in r:
+            continue
+        try:
+            d = json.loads(r)
+        except ValueError:
+            continue
+        if d.get("isSidechain"):
+            continue
+        for b in (d.get("message") or {}).get("content") or []:
+            if not (isinstance(b, dict) and b.get("type") == "tool_use" and b.get("name") == "Bash"):
+                continue
+            for tok in _comandi(str((b.get("input") or {}).get("command", ""))):
+                if (any(t.endswith("instradamento_agenti.py") for t in tok)
+                        and [m.strip() for m in _opzione(tok, "--deroga")] == [dep.get("motivo")]
+                        and _opzione(tok, "--nodo") == [dep.get("nodo")]):
+                    return True
+    return False
+
+
+def _ramo_coperto(dep: dict, ramo: str, cartella: "str | None") -> str:
+    """"" se il ramo è quello della deroga e il suo lavoro non è già in main."""
+    base = str(dep.get("cartella") or "")
+    if ramo != dep.get("ramo"):
+        return f"la deroga è del ramo `{dep.get('ramo')}`, non di `{ramo or '?'}`"
+    if cartella is not None:
+        comune = ("rev-parse", "--path-format=absolute", "--git-common-dir")
+        qui = _git(cartella, *comune)
+        if qui[0] != 0 or qui != _git(base, *comune):
+            return "il comando lavora in un altro repository"
+    sha = str(dep.get("sha") or "-")
+    if _git(base, "merge-base", "--is-ancestor", sha, f"refs/heads/{ramo}")[0] != 0:
+        return "il commit della deroga non è più nel ramo (amend, rebase o ramo rifatto)"
+    codice = _git(base, "merge-base", "--is-ancestor", sha, "refs/remotes/origin/main")[0]
+    if codice != 1:
+        return ("il commit della deroga è già in origin/main" if codice == 0
+                else "origin/main non si legge")
+    return ""
+
+
+def deroga_non_valida(ev: dict) -> str:
+    """"" se l'ultima deroga della sessione copre questo push o questa PR, o il perché no."""
+    sessione = ev.get("session_id")
+    dep = _ultima_deroga(sessione)
+    if not dep:
+        return "in questa sessione non c'è una deroga registrata"
+    if not all(dep.get(k) for k in ("id", "sessione", "ramo", "nodo", "sha", "cartella", "motivo")):
+        return "l'ultima deroga non è legata a nodo, ramo e commit (forma vecchia)"
+    quando = sm._quando(dep.get("ts"))
+    eta = time.time() - quando.timestamp() if quando else -1
+    if not -60 <= eta < ORE_DEROGA * 3600:
+        return f"la deroga ha più di {ORE_DEROGA} ore o un'ora illeggibile"
+    trascrizione = ev.get("transcript_path")
+    if _leggibile(trascrizione):
+        if not _nel_bash_principale(trascrizione, dep):
+            return "la deroga non compare in un comando Bash della trascrizione principale"
+        nodo = _ultimo_nodo(trascrizione)
+    else:
+        nodo = _ultimo_nodo_registrato(sessione)
+    if nodo != dep["nodo"]:
+        return (f"la deroga è del nodo {dep['nodo']}, il thread è su «{nodo or 'nessun nodo'}»: "
+                f"serve la riga «Nodo: {dep['nodo']}» da sola, senza testo dopo. {_CHIEDI_NODO}")
+
+    strumento = ev.get("tool_name", "")
+    inp = ev.get("tool_input") or {}
+    cwd = str(ev.get("cwd") or ".")
+    if strumento in PR_MCP:
+        repo = "/".join(str(inp[k]) for k in ("owner", "repo") if inp.get(k))
+        b = {"push": [], "no": "", "pr": [{"head": str(inp.get("head") or "").split(":")[-1],
+                                           "corpo": inp.get("body"), "repo": repo,
+                                           "cartella": None}]}
+    else:
+        b = _bersagli(str(inp.get("command", "")), cwd)
+    if b["no"]:
+        return b["no"]
+    if not b["push"] and not b["pr"]:
+        return "non si capisce quale ramo tocca il comando"
+    if len(b["pr"]) > 1:
+        return "una deroga vale per una sola PR"
+    for dove, ramo in b["push"]:
+        perche = _ramo_coperto(dep, ramo, dove)
+        if perche:
+            return perche
+    for nuova in b["pr"]:
+        if _consumata(dep):
+            return "la deroga ha già la sua PR: per un'altra serve una deroga nuova"
+        head = nuova["head"]
+        if head is None:  # `gh pr create` senza --head: il ramo corrente
+            head = _ramo_corrente(nuova["cartella"])
+        perche = _ramo_coperto(dep, head, nuova["cartella"])
+        if perche:
+            return perche
+        repo = str(nuova["repo"] or "").lower()
+        if repo and repo != _slug(dep["cartella"]):
+            return f"la PR va in un altro repository ({repo})"
+        nodi = set(_nodi_nel_testo(str(nuova["corpo"] or "")))
+        if nodi != {dep["nodo"]}:
+            return (f"il corpo della PR deve avere la riga «Nodo: {dep['nodo']}» e nessun altro "
+                    "nodo, scritta in modo leggibile (--body, -f body=…, --body-file)")
+    if not b["pr"] and _consumata(dep):
+        chiusa = _pr_gia_chiusa(dep["cartella"], dep["ramo"], dep["ts"])
+        if chiusa is not False:
+            return ("la PR del ramo è già chiusa o unita" if chiusa
+                    else "non si legge da GitHub se la PR del ramo è già unita")
+    return ""
+
+
+def registra_deroga(motivo: str, nodo: "str | None") -> int:
+    """``--deroga "motivo" --nodo R-nnn``: scrive la deroga legata a nodo, ramo e commit."""
+    def no(perche: str) -> int:
+        print(f"deroga non registrata: {perche}", file=sys.stderr)
+        return 1
+
+    motivo = motivo.strip()
+    if len(motivo) < 15:
+        return no("una deroga vuole un motivo di almeno 15 caratteri")
+    if not nodo or not _NODO_ID.fullmatch(nodo):
+        return no("serve --nodo R-nnn")
+    sessione = os.environ.get("CLAUDE_CODE_SESSION_ID")
+    if not sessione:
+        return no("manca CLAUDE_CODE_SESSION_ID, l'id di sessione")
+    cwd = os.getcwd()
+    cartella = _git(cwd, "rev-parse", "--show-toplevel")
+    ramo = _ramo_corrente(cwd)
+    sha = _git(cwd, "rev-parse", "--verify", "HEAD")
+    if cartella[0] != 0 or not ramo or sha[0] != 0:
+        return no("lancia il comando dalla cartella del ramo, con HEAD su un ramo")
+    if _git(cwd, "merge-base", "--is-ancestor", sha[1], "refs/remotes/origin/main")[0] != 1:
+        return no("HEAD è già in origin/main, o origin/main manca: serve un commit del ramo")
+    if not _registra({"evento": "deroga", "id": uuid.uuid4().hex[:8], "sessione": sessione,
+                      "ramo": ramo, "nodo": nodo, "sha": sha[1], "cartella": cartella[1],
+                      "motivo": motivo}):
+        return no("il registro non si scrive")
+    print(f"deroga registrata per {nodo}, ramo {ramo}, una PR, {ORE_DEROGA} ore: {motivo}. "
+          "Scrivila nel resoconto.")
+    return 0
+
+
+_COME_DEROGARE = ("`python3 \"$CLAUDE_PROJECT_DIR/scripts/instradamento_agenti.py\" --deroga "
+                  "\"motivo di almeno 15 caratteri\" --nodo R-nnn` dalla cartella del ramo: vale per "
+                  "quel nodo, quel ramo e una PR, resta nel registro e va scritta nel resoconto")
+
+
+_CHIEDI_NODO = (
+    "Chiedila al coordinatore, che la rimanda in un messaggio nuovo: il primo messaggio del "
+    "thread non passa dall'hook del prompt.")
+
 _SENZA_NODO = (
     "Push e PR fermati (R-100, ADR-0161 regola 9): nelle istruzioni del thread manca la riga "
-    "«Nodo: R-nnn» (o «Nodo: nuovo»), quindi il lavoro non ha un nodo nel piano. Chiedi al "
-    "coordinatore la riga e metti lo stesso «Nodo:» nel corpo della PR. Per vedere dove il "
-    "lavoro ha deviato e come riportarlo nel piano: `python3 scripts/piano_ripresa.py "
-    "--rientro`. Se il thread non fa parte del piano, `python3 scripts/instradamento_agenti.py "
-    "--deroga \"motivo di almeno 15 caratteri\"`: resta nella trascrizione e va scritta nel "
-    "resoconto.")
+    "«Nodo:», quindi il lavoro non ha un nodo nel piano. Serve «Nodo: R-nnn» su una riga da "
+    "sola, senza testo dopo (valgono anche «Nodo: nuovo», da sola, e «Nodo: nessuno (motivo)» "
+    "se il thread non fa parte del piano). " + _CHIEDI_NODO + " Metti lo stesso «Nodo:» nel "
+    "corpo della PR. Per vedere dove il lavoro ha deviato e come riportarlo nel piano: "
+    "`python3 scripts/piano_ripresa.py --rientro`. Con la trascrizione illeggibile la riga si "
+    "legge solo dal registro. Una deroga non salta questo controllo.")
+
+
+def percorsi_del_diff(cwd: "str | None" = None) -> "list[str]":
+    """I file che il ramo cambia rispetto a origin/main (vuoto se git non risponde)."""
+    for rif in ("origin/main...HEAD",):
+        try:
+            r = subprocess.run(["git", "diff", "--name-only", rif], cwd=cwd or ROOT,
+                               capture_output=True, text=True, timeout=4)
+        except (OSError, subprocess.SubprocessError):
+            return []
+        if r.returncode == 0:
+            return [x for x in r.stdout.splitlines() if x]
+    return []
+
+
+def dal_diff(cwd: "str | None", chiamati: "list[str]") -> "list[str]":
+    """D4 (ADR-0175): gli agenti che il diff chiede e la sessione non ha chiamato. È un
+    avviso, non un blocco (D5): i segnali sono parole e prefissi."""
+    composta = ca.componi(ca.segnali("", percorsi_del_diff(cwd)))
+    return [a for a in composta if a not in chiamati]
 
 
 def decidi_cancello(ev: dict) -> dict:
@@ -754,32 +1313,62 @@ def decidi_cancello(ev: dict) -> dict:
         motivo = cancello_pr(strumento, ev.get("tool_input") or {})
     if motivo:
         return {"esito": "blocca", "motivo": motivo}
-    if ev.get("agent_id") or not (strumento in PR_MCP or
-                                  (strumento == "Bash" and _PUSH.search(comando))):
+    sessione = ev.get("session_id")
+    cwd = str(ev.get("cwd") or ".")
+    crea = _crea_pr(strumento, comando, cwd)
+    if ev.get("agent_id"):
+        if crea:  # una PR di un sottoagente è comunque la PR della deroga
+            _consuma(sessione)
         return {"esito": "fuori"}
+    if not (crea or (strumento == "Bash" and _PUSH.search(comando))):
+        return {"esito": "fuori"}
+
+    def passa(d: dict) -> dict:
+        if crea and not _consuma(sessione) and d["esito"] == "deroga":
+            return {"esito": "blocca", "motivo": "Push e PR fermati (ADR-0146): il registro non "
+                    "si scrive, quindi la deroga non si può segnare come usata."}
+        return d
+
+    trascrizione = ev.get("transcript_path")
     # Il registro c'è solo se l'hook del prompt è scattato; sul primo messaggio
     # del thread non scatta, e la catena si legge dalla trascrizione.
-    catena = (_ultima_catena(ev.get("session_id"))
-              or catena_dalla_trascrizione(ev.get("transcript_path")))
-    if not catena:
-        return {"esito": "passa", "motivo": "nessuna catena scritta nelle istruzioni"}
+    catena = _ultima_catena(sessione) or catena_dalla_trascrizione(trascrizione)
+    # Trascrizione persa e nessuna traccia nel registro: non si sa che catena chiedeva
+    # il thread, e un cancello che passa da solo non è un cancello (R-187).
+    ignota = (not catena and _trascrizione_persa(ev)
+              and not any(d.get("evento") in _TRACCE for d in _eventi_della_sessione(sessione)))
+    if not catena and not ignota:
+        return passa({"esito": "passa", "motivo": "nessuna catena scritta nelle istruzioni",
+                      "dal_diff": dal_diff(ev.get("cwd"), storia_sessione(trascrizione, sessione))})
     richiesti = catena + ([] if "autore-documenti" in catena else ["autore-documenti"])
-    chiamati, deroghe = storia_sessione(ev.get("transcript_path"))
-    if not deroghe and not nodo_dalla_trascrizione(ev.get("transcript_path")):
+    chiamati = storia_sessione(trascrizione, sessione)
+    # Senza trascrizione leggibile il «Nodo:» viene dal registro: mai un passaggio libero.
+    nodo = (nodo_dalla_trascrizione(trascrizione) if _leggibile(trascrizione)
+            else _nodo_dal_registro(sessione))
+    if not nodo:
         return {"esito": "blocca", "catena": catena, "motivo": _SENZA_NODO}
     mancanti = [a for a in richiesti if a not in chiamati]
-    if not mancanti:
-        return {"esito": "passa", "catena": catena}
-    if deroghe:
-        return {"esito": "deroga", "catena": catena, "mancanti": mancanti, "motivo": deroghe[-1]}
+    if not mancanti and not ignota:
+        return passa({"esito": "passa", "catena": catena,
+                      "dal_diff": [a for a in dal_diff(ev.get("cwd"), chiamati) if a not in catena]})
+    try:
+        perche = deroga_non_valida(ev)
+    except Exception as e:  # noqa: BLE001 — qui un guasto blocca: non apre il cancello
+        perche = f"la deroga non si è potuta controllare ({type(e).__name__})"
+    if not perche:
+        return passa({"esito": "deroga", "catena": catena, "mancanti": mancanti,
+                      "motivo": _ultima_deroga(sessione)["motivo"]})
+    if ignota:
+        return {"esito": "blocca", "motivo": (
+            "Push e PR fermati (ADR-0146): la trascrizione della sessione non si legge più "
+            "(riavvio) e il registro non ha traccia di questa sessione, quindi non si sa quale "
+            f"catena chiedeva il thread. Deroga: {perche}. La via è {_COME_DEROGARE}.")}
     return {"esito": "blocca", "catena": catena, "mancanti": mancanti, "motivo": (
         "Push e PR fermati (ADR-0146): le istruzioni del thread scrivono la catena "
         f"{' → '.join(catena)}, e in questa sessione manca la chiamata Agent di "
         f"{', '.join(mancanti)}. Chiamali con lo strumento Agent (`subagent_type`) e passa "
-        "ad `autore-documenti` il diff e le righe «Documentazione da aggiornare:». Se la "
-        "catena qui non serve davvero, lancia `python3 scripts/instradamento_agenti.py "
-        "--deroga \"motivo di almeno 15 caratteri\"`: resta nella trascrizione e nel "
-        "registro, e va scritta nel resoconto.")}
+        "ad `autore-documenti` il diff e le righe «Documentazione da aggiornare:». Deroga: "
+        f"{perche}. Se la catena qui non serve davvero, lancia {_COME_DEROGARE}.")}
 
 
 def hook_cancello(dati: str) -> int:
@@ -791,10 +1380,15 @@ def hook_cancello(dati: str) -> int:
     if d["esito"] == "fuori":
         return 0
     _registra({"evento": f"push {d['esito']}", "sessione": ev.get("session_id"),
-               **{k: d[k] for k in ("catena", "mancanti", "motivo") if k in d}})
+               **{k: d[k] for k in ("catena", "mancanti", "motivo", "dal_diff") if k in d}})
     if d["esito"] == "blocca":
         print(d["motivo"], file=sys.stderr)
         return 2
+    if d.get("dal_diff"):  # avviso (D5): il diff chiede agenti che la catena non ha
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse",
+              "additionalContext": "Dal diff (ADR-0175) la catena composta chiede anche: "
+              + ", ".join(d["dal_diff"]) + ". È un suggerimento, non un blocco."}},
+              ensure_ascii=False))
     return 0
 
 
@@ -832,6 +1426,12 @@ def hook_prompt(dati: str) -> int:
         if ev.get("agent_id"):
             return 0
         testo = str(ev.get("prompt", ""))
+        try:
+            nodi = _nodi_nel_testo(testo)
+        except ImportError:
+            nodi = []
+        if nodi:  # serve al cancello quando la trascrizione non si legge (R-384)
+            _registra({"evento": "nodo", "sessione": ev.get("session_id"), "nodo": nodi[-1]})
         catena = catena_scritta(testo)
         if catena:
             _registra({"evento": "catena", "sessione": ev.get("session_id"), "agenti": catena})
@@ -840,7 +1440,7 @@ def hook_prompt(dati: str) -> int:
                     f"Catena scritta nelle istruzioni (ADR-0146): {' → '.join(catena)}, poi "
                     "`autore-documenti`. Chiamali con lo strumento Agent, nell'ordine. Un push "
                     "o una PR senza queste chiamate si ferma; la via d'uscita è "
-                    "`instradamento_agenti.py --deroga \"motivo\"`."))}}, ensure_ascii=False))
+                    "`instradamento_agenti.py --deroga \"motivo\" --nodo R-nnn`."))}}, ensure_ascii=False))
             return 0
         agenti = scegli(testo)
         if not agenti:
@@ -851,7 +1451,7 @@ def hook_prompt(dati: str) -> int:
         _registra({"evento": "suggerito", "sessione": ev.get("session_id"), "agenti": agenti})
         print(json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit",
                                                  "additionalContext": _con_sincronia(
-                                                     testo, agenti, contesto(agenti))}},
+                                                     testo, agenti, contesto(agenti, testo))}},
                          ensure_ascii=False))
     except Exception:  # un hook rotto non ferma mai il lavoro
         return 0
@@ -1015,12 +1615,13 @@ def main(argv: "list[str] | None" = None) -> int:
     g.add_argument("--cancello", action="store_true",
                    help="hook PreToolUse su push e PR (stdin); esce 2 per bloccare")
     g.add_argument("--deroga", metavar="MOTIVO",
-                   help="via d'uscita dal cancello, con il motivo (resta nella trascrizione)")
+                   help="via d'uscita dal cancello della catena: con --nodo, per un ramo e una PR, 24 ore")
     g.add_argument("--riepilogo", action="store_true", help="suggerimenti e quanti seguiti")
     g.add_argument("--eval", action="store_true",
                    help="misura il primo agente suggerito contro il set d'oro, per split")
     g.add_argument("--check", action="store_true",
                    help="cricchetto sul test: esce 1 se scende sotto il tetto del set d'oro")
+    ap.add_argument("--nodo", metavar="R-nnn", help="con --deroga: il nodo per cui vale")
     ap.add_argument("--json", action="store_true", help="con --eval: l'uscita in JSON")
     ap.add_argument("--oro", type=Path, default=ORO, help="il set d'oro (default: plans/instradamento/agenti-oro.json)")
     a = ap.parse_args(argv)
@@ -1041,17 +1642,12 @@ def main(argv: "list[str] | None" = None) -> int:
     if a.cancello:
         return hook_cancello(sys.stdin.read())
     if a.deroga is not None:
-        if len(a.deroga.strip()) < 15:
-            print("una deroga vuole un motivo di almeno 15 caratteri", file=sys.stderr)
-            return 1
-        _registra({"evento": "deroga", "motivo": a.deroga.strip()})
-        print(f"deroga registrata: {a.deroga.strip()}. Scrivila nel resoconto.")
-        return 0
+        return registra_deroga(a.deroga, a.nodo)
     if a.riepilogo:
         print(json.dumps(riepilogo(), ensure_ascii=False))
         return 0
     agenti = scegli(a.prova)
-    print(contesto(agenti) if agenti else "nessun agente riconosciuto")
+    print(contesto(agenti, a.prova) if agenti else "nessun agente riconosciuto")
     return 0
 
 

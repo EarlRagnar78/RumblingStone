@@ -13,9 +13,16 @@ IPTC Photo Metadata: è il campo che leggono Google, Meta e i lettori C2PA. La
 copia **non si ricomprime**: si aggiunge un segmento al file JPEG e i pixel
 restano identici.
 
-Non indovina: una copia prende l'etichetta solo se il master ha il manifesto
-firmato. Dove l'origine è scritta a mano in PROVENIENZA.txt, o non si sa, la
-copia resta senza e il rapporto lo dice.
+Non indovina. Il termine viene dal manifesto C2PA firmato del master. Se il
+manifesto non ne dà uno (o non c'è), vale solo il marcatore esplicito scritto
+nella riga di quel file in PROVENIENZA.txt, accanto al master (ADR-0019 §1-bis:
+l'IA si dichiara):
+
+    il-drappo.png · … · sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia · …
+
+Si accettano `trainedAlgorithmicMedia` e `compositeWithTrainedAlgorithmicMedia`,
+uno solo per riga. La prosa della riga non conta. Senza termine la copia resta
+senza etichetta e il rapporto lo dice.
 
     python3 scripts/provenienza_immagini.py                 # rapporto su tutte le web/
     python3 scripts/provenienza_immagini.py CARTELLA --scrivi
@@ -49,6 +56,7 @@ _TERMINE = re.compile(rb"digitalsourcetype/([A-Za-z]+)", re.I)
 _NEL_XMP = re.compile(r'Iptc4xmpExt:DigitalSourceType="' + re.escape(BASE) + r'([A-Za-z]+)"')
 _C2PA = (b"c2pa", b"jumb")
 _ESA = re.compile(r"[0-9a-fA-F]+")
+_MARCATORE = re.compile(r"sorgente digitale IPTC:\s*([A-Za-z]+)")
 
 
 class Voce(NamedTuple):
@@ -75,7 +83,7 @@ def _blocchi(master: Path) -> list[bytes]:
         try:
             from PIL import Image, PngImagePlugin
             PngImagePlugin.MAX_TEXT_CHUNK = 64 * 1024 * 1024
-            with Image.open(master) as im:
+            with Image.open(master, formats=("PNG", "JPEG", "WEBP")) as im:
                 testi = [v for v in im.info.values() if isinstance(v, str) and len(v) > 64]
         except Exception:  # noqa: BLE001 — un master illeggibile non ha etichetta
             testi = []
@@ -90,8 +98,23 @@ def _blocchi(master: Path) -> list[bytes]:
     return fuori
 
 
+def termine_in_provenienza(master: Path) -> str:
+    """Il marcatore nella riga di quel file in PROVENIENZA.txt, "" se non è univoco."""
+    registro = master.parent / "PROVENIENZA.txt"
+    if not registro.is_file():
+        return ""
+    termini = {t for riga in registro.read_text(encoding="utf-8").splitlines()
+               if riga.startswith(f"{master.name} · ")
+               for t in _MARCATORE.findall(riga)}
+    termine = termini.pop() if len(termini) == 1 else ""
+    return termine if termine in (GENERATA, COMPOSTA) else ""
+
+
 def sorgente_del_master(master: Path) -> tuple[bool, str]:
-    """(ha il manifesto C2PA, termine IPTC da dichiarare) letti dal master."""
+    """(ha il manifesto C2PA, termine IPTC da dichiarare).
+
+    Il termine è quello del manifesto; se non ne dà, quello di PROVENIENZA.txt.
+    """
     firmata, termini = False, set()
     for b in _blocchi(master):
         if any(m in b for m in _C2PA):
@@ -105,7 +128,7 @@ def sorgente_del_master(master: Path) -> tuple[bool, str]:
                         termini.add(noto)
                         break
     if not firmata or GENERATA not in termini and COMPOSTA not in termini:
-        return firmata, ""
+        return firmata, termine_in_provenienza(master)
     return True, COMPOSTA if COMPOSTA in termini or "composite" in termini else GENERATA
 
 
@@ -239,8 +262,9 @@ def main(argv: list[str] | None = None) -> int:
         for v in storte:
             print(f"  ✗ {v.copia}: attesa «{v.attesa or 'nessuna'}», scritta «{v.scritta or 'nessuna'}»")
         print(f"{'✓' if not storte else '✗'} provenienza_immagini: {len(voci)} copie, "
-              f"{len(firmate)} con master firmato C2PA, {len(a_posto)} con l'etichetta IPTC; "
-              f"{len(voci) - len(firmate)} senza origine firmata (restano senza)")
+              f"{len(firmate)} con un termine da dichiarare (manifesto o PROVENIENZA.txt), "
+              f"{len(a_posto)} con l'etichetta IPTC; "
+              f"{len(voci) - len(firmate)} senza termine (restano senza)")
     return 1 if args.check and storte else 0
 
 

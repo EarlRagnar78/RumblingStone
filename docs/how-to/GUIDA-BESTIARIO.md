@@ -279,8 +279,8 @@ scrivere un mostro nuovo**: potenzialo. Il repo ha una skill dedicata,
 
 Chiedi pure a un agente: *«potenzia razorfiend CR 9 per un party APL 13»*,
 la skill si attiva da sola e applica i benchmark di GS. L'esemplare in repo
-è `Bestiario/mostri/razorfiend-blackspawn-alfa-cr13.md` (Huge 16 DV,
-ottenuto avanzando il razorfiend CR 9).
+è `Bestiario/mostri/razorfiend-blackspawn-alfa-cr13.md` (Enorme 19 DV,
+Greenspawn del libro avanzato con il modello mezzo-drago).
 
 Il file nuovo, se lo crei, segue comunque [RIFERIMENTO-BESTIARIO](../reference/RIFERIMENTO-BESTIARIO.md) §2-§3, e il vecchio **resta**:
 la truppa d'ondata e l'élite convivono.

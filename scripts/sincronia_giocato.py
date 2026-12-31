@@ -42,7 +42,11 @@ Cinque regole, ogni rilievo con codice, livello, ramo e il comando che lo risolv
   almeno tante volte quante in main; e ogni riga che main ha tolto (una
   correzione) non deve restare nel risultato, salvo che il ramo l'abbia
   aggiunta da sé. Limite: le righe si contano per file, non per blocco: una
-  riga ripetuta che il ramo ha in più copie può coprirne una persa.
+  riga ripetuta che il ramo ha in più copie può coprirne una persa. Una sola
+  riga è esclusa, nel solo dossier del DM: «Generato il AAAA-MM-GG · … ·
+  fonte: campaign/state.md · …», che cambia a ogni rigenerazione (il giorno
+  del mondo e la data in gioco che contiene vengono da `state.md`, che S7
+  controlla).
 
 Esito: 1 se c'è almeno un 🔴; altrimenti 2 se qualcosa non è misurabile;
 altrimenti 0. `--avviso` (per l'hook) stampa poche righe solo se c'è del
@@ -72,6 +76,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dmcore.partita import PARTITA  # noqa: E402
+import dm_dossier  # noqa: E402  (il percorso del dossier: un posto solo)
 import inventory_inferred as inv  # noqa: E402  (i criteri dei [INFERRED]: una norma, un rilevatore)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -91,6 +96,11 @@ _INTESTAZIONE = re.compile(r"^\s*#{1,6}\s")
 # (una patch di thread scrive «da mostrare al DM, 2026-11-21»). Il codice è facoltativo.
 _DECISIONE_DM = re.compile(r"\[CANONE — DM (\d{4}-\d{2}-\d{2})(?:, [^\]\n]+)?\]")
 FILE_S4 = ("campaign/sessions", "campaign/state.yaml")
+# La riga di dm_dossier.HEADER che porta la data di generazione: S7 la ignora, e solo lì.
+DOSSIER = dm_dossier.OUT.relative_to(dm_dossier.REPO).as_posix()
+RIGA_GENERATO_DOSSIER = re.compile(
+    r"^Generato il \d{4}-\d{2}-\d{2} · .+ · fonte: campaign/state\.md"
+    r" · Red Hand of Doom, Faerûn 1372 DR$")
 _SESSIONE = re.compile(r"campaign/sessions/(\d{4}-\d{2}-\d{2})_session-\d+\.md$")
 _DIFF = re.compile(r"^diff --git a/(.+?) b/(.+)$", re.M)
 _OGGETTO = re.compile(r"^Subject: (?:\[PATCH[^\]]*\] ?)?(.*(?:\n[ \t].*)*)", re.M)
@@ -242,7 +252,7 @@ def _out(repo: Path, *args: str) -> str:
 
 
 def _esiste(repo: Path, ref: str) -> bool:
-    return _git(repo, "rev-parse", "--verify", "--quiet", ref + "^{commit}",
+    return _git(repo, "rev-parse", "--verify", "--quiet", "--end-of-options", ref + "^{commit}",
                 check=False).returncode == 0
 
 
@@ -544,11 +554,15 @@ def dopo_merge(repo: Path, risultato: str = "HEAD", prima: str = "ORIG_HEAD",
     for rel in sorted(set(piu) | set(meno)):
         ris, di_main = conta(risultato, rel), conta(main, rel)
         di_base, del_ramo = conta(base, rel), conta(prima, rel)
-        perse = sorted({x.strip() for x in piu.get(rel, []) if ris[x.strip()] < di_main[x.strip()]})
+        aggiunte = {x.strip() for x in piu.get(rel, [])}
+        tolte = {x.strip() for x in meno.get(rel, [])}
+        if rel == DOSSIER:
+            aggiunte = {x for x in aggiunte if not RIGA_GENERATO_DOSSIER.match(x)}
+            tolte = {x for x in tolte if not RIGA_GENERATO_DOSSIER.match(x)}
+        perse = sorted(x for x in aggiunte if ris[x] < di_main[x])
         # una correzione di main (la riga vecchia tolta) che il merge ha tenuto accanto alla nuova
-        rimaste = sorted({x.strip() for x in meno.get(rel, [])
-                          if ris[x.strip()] > di_main[x.strip()]
-                          and del_ramo[x.strip()] <= di_base[x.strip()]})
+        rimaste = sorted(x for x in tolte
+                         if ris[x] > di_main[x] and del_ramo[x] <= di_base[x])
         if rimaste:
             rilievi.append(_rilievo("S7", ROSSO, risultato, f"{len(rimaste)} righe che main ha "
                                     f"corretto restano nel merge in {rel}", "togli la versione "
@@ -709,6 +723,12 @@ def main(argv: "list[str] | None" = None) -> int:
     ap.add_argument("--prima", default="ORIG_HEAD", help="con --dopo-merge: il ramo prima del merge")
     ap.add_argument("--main", help="con --dopo-merge: il main fuso (default <remoto>/main)")
     a = ap.parse_args(argv)
+    # «git fetch <remoto>» accetta anche un URL o un «ext::comando»: solo un nome già configurato
+    remoti = _git(a.repo, "remote", check=False).stdout.split()
+    if a.remoto != ap.get_default("remoto") and a.remoto not in remoti:
+        print(f"sincronia_giocato: remoto sconosciuto «{a.remoto}» (noti: {', '.join(remoti) or 'nessuno'})",
+              file=sys.stderr)
+        return 2
     try:
         errore = aggiorna(a.repo, a.registro, a.remoto) if a.aggiorna else None
         if a.dopo_merge:

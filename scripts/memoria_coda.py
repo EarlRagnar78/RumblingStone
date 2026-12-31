@@ -18,6 +18,13 @@ superare dall'inizio il limite trovato». Questo script è quel cancello:
     python3 scripts/memoria_coda.py DIR --piega [--data AAAA-MM-GG]
         porta nel repo le voci della coda non ancora presenti, numerandole
         dopo l'ultima, e controlla il file intero prima di scriverlo
+    python3 scripts/memoria_coda.py DIR --check --complete-dal [AAAA-MM-GG]
+        con --check, --thread e --threads: i difetti delle voci datate prima
+        del giorno (predefinito COMPLETE_DAL) si contano come «vecchie da
+        completare» e non fanno uscire 1; mai con --piega
+    python3 scripts/memoria_coda.py --hook-scrittura
+        PostToolUse: se la chiamata nomina la cartella della coda, controlla
+        tutti i file da COMPLETE_DAL ed esce 2 con l'elenco dei difetti
 
 Il file di un thread si chiama come il titolo, in minuscolo, senza accenti e
 con i trattini: «Fissare lo standard del volume» → `fissare-lo-standard-del-volume.md`
@@ -30,12 +37,15 @@ Cosa NON vede: la CI del repo non vede la coda né i thread, quindi questo
 script lo lancia chi risolve un thread e la routine del lunedì. Non sa se una
 card è stata chiusa dentro un thread ancora aperto, né se la voce dice tutto.
 
+La cartella dell'hook è MEMORIA_CODA_DIR, o quella predefinita.
+
 Solo stdlib, nessuna rete. Scrive solo con `--piega`.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 import unicodedata
@@ -50,6 +60,10 @@ TESTA_CODA = re.compile(r"^### MS-\?{4} · (\S+) · (.+?)\s*$")
 TESTA_QUALSIASI = re.compile(r"^### MS-")
 DAL = "2026-11-18"      # il giorno in cui la regola è entrata nelle istruzioni del progetto
 IGNORATI = {"LEGGIMI.md", "README.md"}
+COMPLETE_DAL = "2027-01-04"     # da questo giorno ogni voce nuova è completa (R-151)
+CODA = Path("/mnt/project-files/memoria-storica-coda")
+MARCA_CODA = "memoria-storica-coda"     # l'hook guarda solo le chiamate che la nominano
+RIGHE_HOOK = 10
 
 
 def nome_file(titolo: str) -> str:
@@ -81,6 +95,7 @@ def leggi_coda(testo: str) -> "tuple[list[dict], list[str]]":
             corrente["campi"][c.group(1).strip()] = c.group(2).strip()
     for v in voci:
         dove = f"riga {v['riga']} «{v['titolo'][:40]}»"
+        gia = len(errori)
         try:
             date.fromisoformat(v["data"])
         except ValueError:
@@ -99,6 +114,7 @@ def leggi_coda(testo: str) -> "tuple[list[dict], list[str]]":
             errori.append(f"{dove}: ADR senza numeri ADR-NNNN (o «—»)")
         if "Coda" in v["campi"]:
             errori.append(f"{dove}: il campo «Coda» lo scrive la piega, non il thread")
+        v["difetti"] = errori[gia:]
     return voci, errori
 
 
@@ -118,6 +134,69 @@ def controlla_coda(cartella: Path) -> "tuple[dict[str, list[dict]], list[str]]":
         if not voci and not e:
             errori.append(f"{f.name}: nessuna voce «### MS-???? · data · titolo»")
     return per_file, errori
+
+
+def vecchia(v: dict, dal: date) -> bool:
+    """La voce è di prima di `dal`: data di testa leggibile e precedente, e nessun campo Data da `dal` in poi."""
+    try:
+        if date.fromisoformat(v["data"]) >= dal:
+            return False
+    except ValueError:
+        return False
+    try:
+        return date.fromisoformat(v["campi"].get("Data", "")) < dal
+    except ValueError:
+        return True
+
+
+def separa(voci: "list[dict]", errori: "list[str]", dal: date) -> "tuple[list[str], int]":
+    """I difetti che contano da `dal` e quante voci vecchie restano da completare.
+
+    Ogni voce porta `file` (col .md) e `difetti`; `errori` è quello di controlla_coda.
+    Teste malformate, nomi di file e file senza voci non sono difetti di una voce: restano.
+    """
+    scusati, n = set(), 0
+    for v in voci:
+        if v["difetti"] and vecchia(v, dal):
+            n += 1
+            scusati.update(f"{v['file']}: {d}" for d in v["difetti"])
+    return [e for e in errori if e not in scusati], n
+
+
+def con_file(per_file: "dict[str, list[dict]]") -> "list[dict]":
+    return [{**v, "file": nome + ".md"} for nome, voci in per_file.items() for v in voci]
+
+
+def hook_scrittura(grezzo: str, cartella: "Path | None") -> int:
+    """PostToolUse: esce 2 se i file di coda nominati (tutti, se nomina solo la cartella) hanno voci nuove storte."""
+    try:
+        if MARCA_CODA not in grezzo:    # su ogni Bash: si esce prima di leggere qualunque file
+            return 0
+        inp = json.loads(grezzo).get("tool_input") or {}
+        testo = f"{inp.get('file_path') or ''}\n{inp.get('command') or ''}"
+        if MARCA_CODA not in testo:
+            return 0
+        cartella = cartella or Path(os.environ.get("MEMORIA_CODA_DIR") or CODA)
+        if not cartella.is_dir():
+            return 0
+        per_file, errori = controlla_coda(cartella)
+        errori, _ = separa(con_file(per_file), errori, date.fromisoformat(COMPLETE_DAL))
+        # chi nomina un file risponde di quello; chi nomina solo la cartella li vede tutti
+        toccati = tuple(f"{f.name}: " for f in file_di_coda(cartella) if f.name in testo)
+        if toccati:
+            errori = [e for e in errori if e.startswith(toccati)]
+        if not errori:
+            return 0
+        righe = [f"Coda della memoria storica ({cartella}): {len(errori)} difetti da correggere "
+                 f"(voci dal {COMPLETE_DAL}, teste, date e nomi di file, ADR-0138)."]
+        righe += [f"✗ {e}" for e in errori[:RIGHE_HOOK]]
+        if len(errori) > RIGHE_HOOK:
+            righe.append(f"e altri {len(errori) - RIGHE_HOOK}")
+        righe.append("Correggi solo la voce del tuo thread; le altre segnalale al coordinatore.")
+        print("\n".join(righe), file=sys.stderr)
+        return 2
+    except Exception:  # noqa: BLE001 — un hook rotto non ferma il lavoro
+        return 0
 
 
 def gia_nel_repo(storica: str) -> "tuple[set[tuple[str, str, str]], set[str]]":
@@ -176,11 +255,22 @@ def main(argv=None) -> int:
     ap.add_argument("--dal", default=DAL, help=f"Con --threads: solo i thread risolti da questo giorno (default {DAL}).")
     ap.add_argument("--piega", action="store_true",
                     help="Porta in plans/MEMORIA-STORICA.md le voci della coda non ancora presenti, numerate.")
+    ap.add_argument("--complete-dal", nargs="?", const=COMPLETE_DAL, metavar="AAAA-MM-GG",
+                    help=f"Con --check, --thread, --threads: le voci incomplete datate prima del giorno "
+                         f"(predefinito {COMPLETE_DAL}) si contano e non fanno uscire 1. Va dopo la cartella.")
+    ap.add_argument("--hook-scrittura", action="store_true",
+                    help="PostToolUse (stdin JSON): esce 2 se la chiamata nomina la coda e una voce nuova è storta.")
     ap.add_argument("--nome", metavar="TITOLO", help="Stampa il nome del file di coda per un titolo ed esce.")
     ap.add_argument("--json", action="store_true", help="Uscita machine-readable.")
     ap.add_argument("--file", type=Path, default=ms.FILE, help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
 
+    if a.hook_scrittura:
+        try:
+            grezzo = sys.stdin.read()
+        except (OSError, ValueError):
+            return 0
+        return hook_scrittura(grezzo, a.cartella)
     if a.nome:
         print(nome_file(a.nome) + ".md")
         return 0
@@ -189,6 +279,16 @@ def main(argv=None) -> int:
     except ValueError:
         print(f"data non valida: {a.dal} (serve AAAA-MM-GG)", file=sys.stderr)
         return 2
+    complete_dal = None
+    if a.complete_dal is not None:
+        if a.piega:
+            print("--complete-dal non vale con --piega: la piega vuole tutta la coda in forma", file=sys.stderr)
+            return 2
+        try:
+            complete_dal = date.fromisoformat(a.complete_dal)
+        except ValueError:
+            print(f"data non valida: {a.complete_dal} (serve AAAA-MM-GG)", file=sys.stderr)
+            return 2
     if a.cartella is None or not a.cartella.is_dir():
         print(f"manca la cartella della coda: {a.cartella}", file=sys.stderr)
         return 2
@@ -197,6 +297,9 @@ def main(argv=None) -> int:
         return 2
     storica = a.file.read_text(encoding="utf-8")
     per_file, errori = controlla_coda(a.cartella)
+    vecchie = 0
+    if complete_dal:
+        errori, vecchie = separa(con_file(per_file), errori, complete_dal)
     _, nomi_repo = gia_nel_repo(storica)
 
     titoli = list(a.thread)
@@ -221,9 +324,11 @@ def main(argv=None) -> int:
 
     voci_tot = sum(len(v) for v in per_file.values())
     if a.json:
-        print(json.dumps({"file": len(per_file), "voci": voci_tot, "errori": errori,
-                          "thread_controllati": titoli, "thread_senza_voce": mancano,
-                          "piegate": piegate}, ensure_ascii=False, indent=1))
+        esito = {"file": len(per_file), "voci": voci_tot, "errori": errori,
+                 "thread_controllati": titoli, "thread_senza_voce": mancano, "piegate": piegate}
+        if complete_dal:
+            esito["vecchie"] = vecchie
+        print(json.dumps(esito, ensure_ascii=False, indent=1))
     else:
         for e in errori:
             print(f"✗ {e}")
@@ -231,8 +336,11 @@ def main(argv=None) -> int:
             print(f"✗ thread senza voce: «{t}» (atteso {a.cartella / (nome_file(t) + '.md')})")
         if a.piega and not errori:
             print(f"✓ piegate {len(piegate)} voci: {', '.join(piegate) or 'nessuna nuova'}")
+        if vecchie:
+            print(f"· {vecchie} voci vecchie da completare (datate prima del {complete_dal}): non contano per l'esito")
         if not errori and not mancano:
-            print(f"✓ coda della memoria storica: {len(per_file)} file, {voci_tot} voci in forma"
+            conto = f"{voci_tot} voci, {voci_tot - vecchie} in forma" if vecchie else f"{voci_tot} voci in forma"
+            print(f"✓ coda della memoria storica: {len(per_file)} file, {conto}"
                   + (f", {len(titoli)} thread controllati" if titoli else ""))
     return 1 if errori or mancano else 0
 

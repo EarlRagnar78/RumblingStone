@@ -36,6 +36,7 @@ LEGENDA · 🧲 parete di magnetite: incolla chi porta metallo · 🤖 la Sentin
 ════════════════════════════════════════════════════════════════════════
 @north N
 @tipo tattica caverna
+@deroga posa/nel-muro ; la porta sigillata sta fra due pareti di magnetite 🧲, che la legenda locale dichiara muro: il collaudo conosce solo la legenda universale
 @mark 1 ; F2 ; Thorik, incollato alla parete nord dall'armatura: immobilizzato
 @mark 2 ; G2 ; Artemis, prono accanto a Thorik (gravità 10×)
 @mark 3 ; F6 ; La Sentinella, al centro: RD 15/adamantio e contundente, solo i Bracieri passano; 3 crepe e il guscio si infrange (Geode di Smeraldo)
@@ -70,7 +71,7 @@ COL →   A  B  C  D  E  F  G  H  I  J
 LEGENDA · ✨ il cerchio del rito, a 3 m dal centro dell'Altare · ⭐ l'Altare con il Cuore di Moradin, 2 × 2 m
 ════════════════════════════════════════════════════════════════════════
 @north N
-@tipo rituale
+@tipo schema
 @mark 1 ; E5 ; L'Altare: il Cuore di Moradin posato sul cuore di Hella, il corpo supino, i 3 semi sulla mano sinistra, sulla mano destra e sulla fronte
 @mark 2 ; E3 ; Thorik a nord (Corona e Aegis Fang): Conoscenze (religioni) CD 15
 @mark 3 ; H5 ; Tordek a est (ki): Concentrazione CD 20

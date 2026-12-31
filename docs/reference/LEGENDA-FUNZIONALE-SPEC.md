@@ -233,7 +233,7 @@ Valori **neutri**. `mov` = `blocks_movement`, `vista` = `blocks_sight`,
 |---|---|---|---|---|---|---|---|
 | 🚪 | Porta / ingresso | **sì** ³ | **sì** ³ | total ³ | 1 | **sì** | ³ **stato dinamico**: chiusa = muro, aperta = passaggio. `door: {state: closed\|open\|locked\|secret}` |
 | 🌉 | Ponte / passerella | no | no | none | 1 | **sì** | `elevation_m` dalla zona |
-| 🪜 | Scale / rampa | no | no | none | **2** | **sì** | collega due bande di quota |
+| 🪜 | Scale / rampa (la freccia indica la salita) | no | no | none | **2** | **sì** | collega due bande di quota |
 | ⬇ | Discesa / pendenza | no | no | none | **2** | no | `climb: easy` |
 | 🏮 | Braciere / fonte di luce | **sì** | no | **half** | — | **sì** | `light: {radius_m: 6, color: ffd9a0}` |
 | 🕯 | Candele / rituale | no | no | none | 1 | **sì** | `light: {radius_m: 1.5}` |

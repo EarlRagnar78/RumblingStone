@@ -1,5 +1,5 @@
 {
- "_cos_e": "Gli .sh che il test scripts/tests/test_sh_con_finti.py lancia davvero, in una copia del repo, con HOME in una cartella vuota e distrobox, podman, docker, nvidia-smi, sudo, apt, curl e simili sostituiti da finti che falliscono. Prova che lo script parte, risolve i suoi `source` e i suoi percorsi e arriva al suo messaggio d'errore senza variabili non definite né comandi inesistenti; non prova ciò che fa con una GPU o un contenitore veri. Un .sh in elenco conta come livello T per scripts/copertura_ci.py.",
+ "_cos_e": "Gli .sh che la prova bats scripts/tests/bats/sh_con_finti.bats lancia davvero, in una copia del repo, con HOME in una cartella vuota e distrobox, podman, docker, nvidia-smi, sudo, apt, curl e simili sostituiti da finti che falliscono. Prova che lo script parte, risolve i suoi `source` e i suoi percorsi e arriva al suo messaggio d'errore senza variabili non definite né comandi inesistenti; non prova ciò che fa con una GPU o un contenitore veri. Un .sh in elenco conta come livello T per scripts/copertura_ci.py.",
  "timeout_s": 25,
  "vietati": [
   "unbound variable",
@@ -8,6 +8,26 @@
   "bad substitution",
   "Permission denied"
  ],
+ "senza_finti": [
+  ".claude/hooks/session-start.sh",
+  "converters/Html_to_markdown/setup.sh",
+  "converters/Image-to-webp/conver_webp_new.sh",
+  "converters/Image-to-webp/setup.sh",
+  "converters/pdf-to-md-engine/test_enhanced_engine.sh",
+  "converters/pdf-to-md-engine/tools/md2pdf.sh",
+  "scripts/claude-progetto.sh",
+  "scripts/comfyui-local/comune.sh",
+  "scripts/install-git-hooks.sh",
+  "scripts/llm-locale/comune.sh",
+  "scripts/new-campaign-group.sh",
+  "scripts/prove-4050/comune.sh",
+  "scripts/prove-4050/kit.sh",
+  "scripts/prove-4050/lettore-coerenza.sh",
+  "scripts/prove-4050/ospite.sh",
+  "scripts/prove-4050/riporta.sh",
+  "skills/rumblingstone-debugging/references/find-polluter.sh"
+ ],
+ "_senza_finti": "Misurato il 2026-12-05: 0 righe nel registro dei finti. Sono librerie da `source` o script che si fermano sul primo controllo dell'ambiente: per loro la prova dice solo che partono senza una variabile non definita. Cricchetto: se uno di questi comincia a chiamare un finto, la prova chiede di toglierlo da qui.",
  "script": {
   ".claude/hooks/session-start.sh": {
    "args": []

@@ -263,7 +263,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Solo queste sezioni del master, nell'ordine dato: ogni voce è l'inizio del testo di un titolo markdown; «testa:X» prende solo il testo fino al primo sottotitolo. Lo stesso master può dare più capitoli. Per il booklet della serata (ADR-0122). Catene: stampa e Homebrewery."
+            "description": "Solo queste sezioni del master, nell'ordine dato: ogni voce è l'inizio del testo di un titolo markdown; «testa:X» prende solo il testo fino al primo sottotitolo; «inserisci:percorso» mette nel punto della lista il file indicato, relativo alla cartella del master (una mappa accanto alla scena, ARC-08); «X@2» prende la seconda occorrenza di un titolo ripetuto; «senza-immagini:X» stampa la sezione senza le figure, e nel file inserito il commento indice-mappe diventa l’indice delle figure; «titolo-nudo:SIGLA» stampa la sezione senza la sigla nel titolo. Lo stesso master può dare più capitoli. Per il booklet della serata (ADR-0122). Catene: stampa e Homebrewery."
           },
           "ruolo": {
             "type": "string",

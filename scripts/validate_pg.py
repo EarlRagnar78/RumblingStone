@@ -64,6 +64,7 @@ SCHEDE = ROOT / "PG" / "schede"
 SCHEMA = ROOT / "scripts" / "schemas" / "pg_scheda.schema.json"
 IGNORATI = ROOT / "scripts" / "data" / "pg_modificatori_ignorati.yaml"
 STATO = ROOT / "campaign" / "state.yaml"
+PREGEN = ROOT / "10-stand-alone" / "Il-Drappo-di-Tarsilia" / "PREGEN-SEI-SCHEDE-PF1E.md"
 
 # Chiavi che hanno già un posto in state.yaml: una scheda che le porta è una
 # seconda copia, e il gate la rifiuta con il nome del posto giusto.
@@ -333,6 +334,20 @@ def verifica_fonti_primarie(tutte: dict[str, dict], pgs: list[str]) -> list[str]
     return problemi
 
 
+def pregenerate() -> dict:
+    """Le sei pregenerate PF1e letto dal lettore di `verifica_scheda` (R-324): quante schede, e le sue voci.
+
+    Sola lettura e informativa: non cambia l'esito del gate, che resta sui quattro PG del 3.5 in `PG/schede`."""
+    import contextlib
+    import io
+    import verifica_scheda as V
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        V.main([str(PREGEN), "--json"])
+    d = json.loads(buf.getvalue())
+    return {"schede": d["schede"], "violazioni": d["violazioni"], "non_verificabili": len(d["non_verificabili"])}
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--json", action="store_true", help="Report in JSON (opt-in).")
@@ -391,7 +406,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.json:
         print(json.dumps({"schede": len(tutte), "problemi": problemi, "derive": derive,
-                          "caselle_inferred": inferred}, ensure_ascii=False, indent=2))
+                          "caselle_inferred": inferred, "pregenerate": pregenerate()},
+                         ensure_ascii=False, indent=2))
         return 1 if (problemi or derive) else 0
 
     if problemi or derive:
@@ -406,6 +422,9 @@ def main(argv: list[str] | None = None) -> int:
 
     print(f"✓ validate_pg: {len(tutte)} schede coerenti, nessuna deriva "
           f"({inferred} caselle ancora [INFERRED])")
+    pg = pregenerate()
+    print(f"  · pregenerate PF1e: {pg['schede']} schede lette, {len(pg['violazioni'])} violazioni da dichiarare, "
+          f"{pg['non_verificabili']} voci non verificabili (informativo: l'esito resta sui PG)")
     if args.verbose:
         for nome, dati in tutte.items():
             mods = dati.get("modificatori_permanenti") or []

@@ -55,6 +55,7 @@ CHIUSURA = "```"
 from functools import cache as _cache  # noqa: E402
 
 from . import sistemi as _S  # noqa: E402
+from .testo import senza_storia  # noqa: E402
 
 _NOMI_CAMPI = {"OBBLIGATORI": "obbligatori", "AMMESSI": "ammessi", "LISTE": "liste"}
 
@@ -426,6 +427,7 @@ def estrai(testo: str) -> tuple[Statblocco, list[str]]:
     scheda non migrata.
     """
     sb = Statblocco()
+    testo = senza_storia(testo)      # R-359: «Boost log», «Benchmark», storico
     # Il GS e il tipo possono stare in testa al documento, fuori dalla sezione
     # delle statistiche; i numeri della creatura, no. Vedi finestra_statistiche().
     intero, testo = testo, finestra_statistiche(testo)

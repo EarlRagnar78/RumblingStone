@@ -304,8 +304,9 @@ def mappa_lontana(md: str) -> bool:
     return False
 
 
-#: Le note di lavoro che il generatore lascia in stampa di proposito, perché
-#: avvisano il DM: un numero senza fonte (`[INFERRED]`), un riscontro da fare.
+#: Le note di lavoro che non devono arrivare in stampa. Le `[INFERRED…]` le
+#: toglie l'esportatore (R-362, `dmcore/testo.py`); il riscontro scritto a
+#: parole no, e qui si conta.
 #: Al tavolo sono un buco: il DM le ha lette ad alta voce il 2026-11-03 (la
 #: lettura alla cieca della prova ADR-0107). Il bersaglio è zero, e il
 #: cricchetto sta in `test_misura_standard_tavolo.py`.

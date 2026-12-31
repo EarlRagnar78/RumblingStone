@@ -38,3 +38,8 @@ Quello che si paga: tre file restano fuori dall'albero e ricordarsi del registro
 - **Lasciare l'albero piatto.** Costo zero, ma i problemi misurati (nessun collegamento, indice sbagliato) restano, e i nuovi prompt di video e musica non hanno dove stare.
 - **Spostare anche i file che gli script leggono.** Un indice completo senza registro, ma bisognava cambiare `comfyui_batch.py`, `extract_scene_prompts.py` e i test, per un guadagno che il registro dà già.
 - **Un database o un file JSON centrale al posto del front matter.** Il dato starebbe lontano dal prompt e divergerebbe al primo spostamento; il front matter viaggia col file.
+
+## Aggiornamento 2026-12-23 · Promozione a stable
+
+Ok di Jfs su card (ADR-0099, addendum dello stesso giorno). `indice_prompt.py --check` è nel canale stable: un indice non aggiornato ferma
+il merge.

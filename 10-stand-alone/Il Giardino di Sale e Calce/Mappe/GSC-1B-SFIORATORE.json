@@ -11,6 +11,7 @@
   "tipo": "tattica",
   "ambiente": "caverna",
   "luogo": "Rethmar, riva sud del Cannath, a valle del Ponte (n. 7 della pianta)",
+  "dislivello": "+13 m ; riva del Cannath in magra",
   "regions": [
     {
       "terrain": "🌊",

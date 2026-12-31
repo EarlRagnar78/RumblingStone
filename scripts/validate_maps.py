@@ -140,7 +140,12 @@ def check_tema_stampa(repo_root: Path, rendered_dirs: list[Path] | None = None) 
             if not md.exists():
                 continue
             for nome in render_master(md):
-                for n in (nome, nome.removesuffix(".svg") + "_legenda.svg"):
+                base = nome.removesuffix(".svg")
+                griglia = next(g for i, g in enumerate(R.extract_maps(md.read_text(encoding="utf-8")), 1)
+                               if f"{md.stem}_map{i:02d}_{R.nome_mappa(g['title'])}.svg" == nome)
+                fogli = [f"{base}_legenda{k if k > 1 else ''}.svg"
+                         for k in range(1, len(R.pagine_legenda(griglia, md.name)) + 1)]
+                for n in (nome, *fogli):
                     if not (sdir / n).is_file():
                         errors.append(f"SVG della pianta in stampa mancante (ADR-0106): {sdir / n} — "
                                       f"render_map_svg.py --tema pianta --stampa")
@@ -155,10 +160,11 @@ def check_tema_stampa(repo_root: Path, rendered_dirs: list[Path] | None = None) 
         if not md.is_file():
             errors.append(f"SVG del modo stampa senza master: {svg.relative_to(repo_root)}")
             continue
-        legenda = svg.name.endswith("_legenda.svg")
-        nome = svg.name.removesuffix("_legenda.svg") + ".svg" if legenda else svg.name
+        legenda = re.search(r"_legenda(\d*)\.svg$", svg.name)    # _legenda, _legenda2, … (R-346)
+        nome = svg.name[:legenda.start()] + ".svg" if legenda else svg.name
+        parte = f"legenda{legenda[1]}" if legenda else "mappa"
         maps = R.extract_maps(md.read_text(encoding="utf-8"))
-        atteso = next((R.render_svg(g, md.name, tema, "legenda" if legenda else "mappa", True)
+        atteso = next((R.render_svg(g, md.name, tema, parte, True)
                        for i, g in enumerate(maps, 1)
                        if f"{md.stem}_map{i:02d}_{R.nome_mappa(g['title'])}.svg" == nome), None)
         if atteso is None:

@@ -1,0 +1,80 @@
+{
+  "brand": "RUMBLING STONE · ARC-08",
+  "banner": "SCHEDE GIOCATORI",
+  "footer": "La Battaglia di Hammerfist",
+  "title": "Le schede dei sei eroi di Hammerfist",
+  "subtitle": "Una scheda per eroe, con la sua carta dei poteri",
+  "meta": "Da stampare e consegnare una scheda a testa",
+  "front_matter": false,
+  "colophon": {
+    "edizione": "Schede pregenerate",
+    "versione": "v0.1-prova",
+    "data": "2026-12-24",
+    "autori": "Il DM di RumblingStone, con l'agente di scrittura del repo",
+    "basato_su": "D&D 3.5 SRD (OGL 1.0a); adattamento privato di Red Hand of Doom (Wizards of the Coast, 2006)",
+    "licenza": "materiale del tavolo, una scheda per giocatore"
+  },
+  "chapters": [
+    {
+      "title": "Scheda · Borin",
+      "file": "../ARC08-15-HANDOUTS-GIOCATORE.md",
+      "tag": "player",
+      "sezioni": [
+        "titolo-nudo:HANDOUT 1 —",
+        "Carta di Borin",
+        "Battaglia campale · Borin"
+      ]
+    },
+    {
+      "title": "Scheda · Dara",
+      "file": "../ARC08-15-HANDOUTS-GIOCATORE.md",
+      "tag": "player",
+      "sezioni": [
+        "titolo-nudo:HANDOUT 2 —",
+        "Carta di Dara",
+        "Battaglia campale · Dara"
+      ]
+    },
+    {
+      "title": "Scheda · Harbek",
+      "file": "../ARC08-15-HANDOUTS-GIOCATORE.md",
+      "tag": "player",
+      "sezioni": [
+        "titolo-nudo:HANDOUT 3 —",
+        "Carta di Harbek",
+        "Battaglia campale · Harbek"
+      ]
+    },
+    {
+      "title": "Scheda · Nala",
+      "file": "../ARC08-15-HANDOUTS-GIOCATORE.md",
+      "tag": "player",
+      "sezioni": [
+        "titolo-nudo:HANDOUT 4 —",
+        "Carta di Nala",
+        "Battaglia campale · Nala"
+      ]
+    },
+    {
+      "title": "Scheda · Ragnhild",
+      "file": "../ARC08-15-HANDOUTS-GIOCATORE.md",
+      "tag": "player",
+      "sezioni": [
+        "titolo-nudo:HANDOUT 4a —",
+        "Carta di Ragnhild",
+        "Battaglia campale · Ragnhild"
+      ]
+    },
+    {
+      "title": "Scheda · Yrsa",
+      "file": "../ARC08-15-HANDOUTS-GIOCATORE.md",
+      "tag": "player",
+      "sezioni": [
+        "titolo-nudo:HANDOUT 4b —",
+        "Carta di Yrsa",
+        "Battaglia campale · Yrsa"
+      ]
+    }
+  ],
+  "fregio": "../../docs/assets/fregi/fregio-arco-08-hammerfist.svg"
+}

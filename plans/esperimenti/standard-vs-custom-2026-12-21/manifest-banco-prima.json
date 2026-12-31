@@ -1,0 +1,10 @@
+{
+  "base_pulita": true,
+  "difetti": 22,
+  "presi": 19,
+  "persi": [
+    "campo sconosciuto (additionalProperties)",
+    "exit_codes con chiave non numerica",
+    "args non è una lista [crash: AttributeError]"
+  ]
+}

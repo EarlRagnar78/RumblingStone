@@ -89,7 +89,7 @@
 | ⚔ | Zona di scontro | — |
 | ⚰ | Sarcofago / bara | — |
 | 🛢 | Barile | — |
-| 🪜 | Scale / rampa | — |
+| 🪜 | Scale / rampa (la freccia indica la salita) | — |
 | 🦴 | Ossa / resti | — |
 | 🍄 | Funghi giganti | — |
 | 🕯 | Candele / rituale | — |
@@ -117,6 +117,7 @@
 | 🏗 | Gru o argano | — |
 | 🔺 | Stalagmite (copertura parziale) | — |
 | 🔷 | Cristallo gigante (copertura totale) | **sì** |
+| 🧫 | Pozza d'acido | — |
 
 `⬛ 🏰 🟪 ⛰ 🎪` sono "solidi": ombra portata, contorno a inchiostro marcato,
 occlusione ambientale sul terreno adiacente, griglia chiara sopra.

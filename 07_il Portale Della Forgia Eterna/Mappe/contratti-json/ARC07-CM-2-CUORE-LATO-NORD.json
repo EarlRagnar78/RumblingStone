@@ -9,6 +9,7 @@
   ],
   "base_terrain": "🟤",
   "north": "N",
+  "cartellini": ["O26 ; altare di Moradin | +3 m"],
   "regions": [
     {
       "terrain": "⛰",

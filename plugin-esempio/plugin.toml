@@ -1,0 +1,49 @@
+# plugin.toml — il contratto di un plugin di dm.py (R-312, ADR-0193).
+# Questo è l'esempio commentato: copia la cartella, cambia i valori e prova con
+#   python3 scripts/dm.py plugin --check la-tua-cartella
+# Lo schema è scripts/schemas/plugin.schema.json (`dm.py plugin --schema`).
+# Ogni difetto esce con file e riga. Una chiave che non c'è nello schema è un errore.
+# Per accenderlo: python3 scripts/dm.py integrazioni abilita esempio (integrazioni.toml, R-236).
+
+# Identificatore: minuscole, cifre e trattino basso, da 2 a 32 caratteri. È anche
+# il nome della tabella [plugin.<nome>] di integrazioni.toml (R-236).
+nome = "esempio"
+
+# Versione semantica. Sale a ogni cambio del contratto dei comandi.
+versione = "0.1.0"
+
+# Una riga che dice a che cosa serve.
+descrizione = "Plugin di esempio: saluta e conta, senza rete e senza scrivere."
+
+# unstable, testing o stable (ADR-0099). Un plugin nuovo parte da unstable.
+canale = "unstable"
+
+# Il file Python della cartella con gli hook pluggy: dm_registra, dm_verifica,
+# dm_su_sessione_chiusa. Un hook che manca non è un errore.
+modulo = "plugin.py"
+
+# Le capacità che offre, per nome. Facoltativo.
+capacita = ["esempio.saluto"]
+
+# I tool di scripts/tools.manifest.json che appartengono a questo plugin (R-317): spento il plugin,
+# escono dal registro, dal server MCP e dall'API. Vuoto se il plugin ha solo i suoi comandi.
+# Un plugin ha almeno un comando in [comandi.NOME] o un tool qui. Esempio: ["comfyui_batch"]
+strumenti = []
+
+# Ciò che serve fuori dal repo: un pacchetto Python, un binario o un servizio.
+# Facoltativo. `obbligatoria = false` vuol dire che il plugin parte lo stesso.
+[[dipendenze_esterne]]
+nome = "ComfyUI"
+tipo = "servizio"
+obbligatoria = false
+nota = "Solo per un plugin vero che genera immagini; qui non serve."
+
+# Un comando per tabella: [comandi.<nome>]. Il nome è minuscolo con trattino basso.
+[comandi.saluta]
+riassunto = "Restituisce un saluto con il nome dato."
+# true solo se scrive file. L'esecutore lo rifiuterà in sola lettura (S-5, R-314).
+scrive = false
+# Lo schema JSON degli argomenti: type = "object" e le proprietà.
+ingresso = { type = "object", properties = { nome = { type = "string" } }, required = ["nome"] }
+# Lo schema JSON del risultato dentro la busta.
+uscita = { type = "object", properties = { saluto = { type = "string" } } }

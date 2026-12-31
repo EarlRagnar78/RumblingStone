@@ -86,7 +86,9 @@ invece di occorrenze, intestazioni contate) e la forma della marca INFERRED.
    - S7, con `--dopo-merge`, ogni riga che main ha aggiunto ai file di partita
      deve esserci nel risultato del merge, e ogni riga che main ha tolto (una
      correzione, come Tempestas da GS 14 a GS 15) non deve restarci, salvo che
-     il ramo l'abbia aggiunta da sé.
+     il ramo l'abbia aggiunta da sé. Dal 2026-12-26 (R-383) S7 ignora, nel
+     solo `campaign/DM-DOSSIER.hb.md`, la riga «Generato il AAAA-MM-GG · …
+     · fonte: campaign/state.md», che cambia a ogni rigenerazione.
 
    Esce 1 con almeno un rosso, 2 se qualcosa non si misura, 0 altrimenti.
 3. **L'avviso arriva da solo.** Quando il prompt parla del giocato o del ramo

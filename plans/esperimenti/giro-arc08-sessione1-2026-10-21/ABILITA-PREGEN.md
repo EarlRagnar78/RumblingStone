@@ -58,7 +58,7 @@ d'armatura e senza gradi; è −1.
 Il conto dà +17 a Osservare e Ascoltare; lo statblocco di `ARC08-01` dice
 +18, e il triage chiede di tenere i valori scritti. Il punto in più si legge
 come un bonus dell'Esploratrice dei Picchi `[INFERRED — da confermare sulla
-classe]`. Il nemico prescelto aggiunge +6 contro gli orchi a Osservare,
+classe]`. Il nemico prescelto aggiunge +4 contro gli orchi a Osservare,
 Ascoltare, Percepire Intenzioni, Raggirare e Sopravvivenza (sulle tracce).
 Il triage dava Conoscenze (natura) +16 e Sopravvivenza +17: mancavano le
 sinergie dell'SRD.
@@ -77,11 +77,13 @@ Nala, che nella ricognizione ascolta gli ordini.
 | Abilità | Gradi | Car. | Altro | Totale |
 |---|---|---|---|---|
 | Concentrazione | 15 | Cos +5 | | **+20** |
-| Conoscenze (religione) | 15 | Int +1 | | **+16** |
+| Conoscenze (religione) | 7 | Int +1 | | **+8** |
 | Sapienza Magica | 15 | Int +1 | | **+16** |
 | Ascoltare, Osservare, Percepire Intenzioni, Sopravvivenza, Guarire | 0 | Sag +6 | | +6 |
-| Diplomazia, Intimidire | 0 | Car +3 | | +3 |
-| Artigianato (pietra) | 0 | Int +1 | razziale nanico +2 | +3 |
+| Diplomazia, Intimidire | 0 | Car +2 | | +2 |
+| Artigianato (pietra) | 8 | Int +1 | razziale nanico +2 | +11 |
+| Scalare | 0 | For +3 | armatura −6 | −3 |
+| Equilibrio | 0 | Des +1 | armatura −6 | −5 |
 | Nascondersi, Muoversi Silenziosamente | 0 | Des +1 | armatura −6 | −5 |
 
 Lo statblocco dà Ascoltare e Osservare **+5**; con Sag 22 e nessun grado il
@@ -89,6 +91,8 @@ conto è +6, e sulla scheda va +6. Da allineare in `ARC08-01` quando si
 tocca lo statblocco (voce T22 del triage, che non è di questo giro).
 Lingue: Comune, Nanico, Terran (una lingua bonus per Int 12; il dominio
 della Terra).
+
+Allineato il 25/12 alle card del DM del 19/11: otto gradi passano da Conoscenze (religione) ad Artigianato (pietra) e Car scende a 15 (`ARC08-01`, scheda di Harbek). I quattro gradi di Falsificare di Nala non stanno nei 128 punti contati qui: da dove si tolgano è da chiedere al DM.
 
 ## Nala Cantapietre · Bardo 8 / Spia Maestra 4
 
@@ -119,6 +123,9 @@ della Terra).
 | Conoscenze (locali) | 5 | Int +2 | | +7 |
 | Acrobazia | 5 | Des +4 | | +9 |
 | Intimidire | 0 | Car +4 | Persuasivo +2, sinergia di Raggirare +2 | +8 |
+| Falsificare | 4 (requisito Spymaster) | Int +2 | | +6 |
+| Scalare | 0 | For +2 | | +2 |
+| Equilibrio | 0 | Des +4 | | +4 |
 | Sapere bardico | | Int +2 | livello di bardo +8 | +10 |
 
 Gradi spesi: 128. Osservare non è un'abilità di classe del bardo: i 15 gradi

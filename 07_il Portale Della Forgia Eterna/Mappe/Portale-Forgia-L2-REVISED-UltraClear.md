@@ -113,6 +113,7 @@ LEGENDA · 🏰 roccia viva del vulcano · 🟤 cengia di basalto · 🟥 fiume 
 @north N
 @tipo tattica caverna
 @luogo Piano del Fuoco, Corridoio del Fuoco
+@cartellino K3 ; fiume di lava | −3 m
 @deroga m2/vuoto ; il fiume di lava largo 10,5 m corre per tutto il tubo: è il vuoto che si attraversa sui ponti, ed è la scena
 @deroga m4/esposizione ; la lava illumina tutto il tubo (luce intensa a 15 m, fioca a 30): ci si vede da un capo all'altro, ed è voluto
 @deroga struttura/senza-anelli ; gli anelli ci sono e sono la scena: cengia ovest, ponte, cengia est, ponte. Lo strumento non li vede perché la lava, letale, resta una cella in cui si può entrare
@@ -422,6 +423,7 @@ LEGENDA · 🟥 a ovest (B-D 19-21) e a est (AD-AF 19-21): le due pozze di lava 
 @north N
 @tipo tattica interni
 @luogo Piano del Fuoco, Forgia Adamantina
+@cartellino P17 ; altare levitante | +5 m
 @taglia O16 ; Enorme
 @deroga m1/copertura ; il perimetro è un anello di 5 m fra la roccia e la lava: i ripari sono i quattro forni di fusione e le quattro incudini, il resto è la forgia
 @deroga m2/vuoto ; la piscina di lava di 20 m al centro è il cuore della forgia: attraversarla sulle passerelle allo scoperto è la sfida della scena

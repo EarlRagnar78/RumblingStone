@@ -1,0 +1,3 @@
+set.json
+__pycache__/
+*.gguf

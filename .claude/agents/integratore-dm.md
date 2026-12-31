@@ -72,3 +72,5 @@ Restituisci: i file toccati, le prove rosse e poi verdi, i comandi lanciati con
 l'esito, la misura contro main, i limiti, e quali agenti il thread deve chiamare
 dopo.
 Chiudi con la riga «Documentazione da aggiornare:» e i documenti che la modifica tocca, oppure «nessuna»: l'agente `autore-documenti` lavora da qui.
+
+Nella catena composta: Produttore: nella catena di una richiesta mista viene dopo `autore-prosa-gioco` e prima di `sincronizzatore-giocato`; poi i verificatori e `autore-documenti` (ADR-0175).

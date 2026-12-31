@@ -78,7 +78,19 @@ rel = os.path.relpath(repo, out.parent.parent)
 perm = cfg.get("permissions", {})
 perm["deny"] = [r.replace("Read(/", f"Read(/{rel}/", 1) if r.startswith("Read(/") else r
                 for r in perm.get("deny", [])]
-out.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+# Un rilancio (anche all'avvio di sessione, con RS_SALTA_SKILL=1) non perde le copie annidate già spente
+# da una build precedente, e un file già uguale non si riscrive.
+if out.is_file():
+    try:
+        prima = json.loads(out.read_text(encoding="utf-8")).get("skillOverrides", {})
+    except ValueError:
+        prima = {}
+    for chiave, valore in prima.items():
+        if chiave.startswith(f"{repo.name}:"):
+            cfg.setdefault("skillOverrides", {}).setdefault(chiave, valore)
+testo = json.dumps(cfg, indent=2, ensure_ascii=False) + "\n"
+if not out.is_file() or out.read_text(encoding="utf-8") != testo:
+    out.write_text(testo, encoding="utf-8")
 EOF
   scritti+=("settings.json")
 else
@@ -125,7 +137,17 @@ perm = cfg.get("permissions", {})
 perm["deny"] = [r.replace("Read(/", f"Read(/{repo}/", 1)
                 if r.startswith("Read(/") and not r.startswith("Read(//") else r
                 for r in perm.get("deny", [])]
-out.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+if out.is_file():
+    try:
+        prima = json.loads(out.read_text(encoding="utf-8")).get("skillOverrides", {})
+    except ValueError:
+        prima = {}
+    for chiave, valore in prima.items():
+        if chiave.startswith(f"{repo.name}:"):
+            cfg.setdefault("skillOverrides", {}).setdefault(chiave, valore)
+testo = json.dumps(cfg, indent=2, ensure_ascii=False) + "\n"
+if not out.is_file() or out.read_text(encoding="utf-8") != testo:
+    out.write_text(testo, encoding="utf-8")
 EOF
   printf 'settings.json\n' > "${MARCA_UTENTE}"
   # shellcheck disable=SC2088  # etichetta per il messaggio, non un percorso
@@ -172,7 +194,9 @@ cfg = json.loads(out.read_text(encoding="utf-8"))
 sostituzioni = cfg.setdefault("skillOverrides", {})
 for cartella in sorted((repo / "skills").glob("*/SKILL.md")):
     sostituzioni.setdefault(f"{repo.name}:{cartella.parent.name}", "off")
-out.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+testo = json.dumps(cfg, indent=2, ensure_ascii=False) + "\n"
+if out.read_text(encoding="utf-8") != testo:
+    out.write_text(testo, encoding="utf-8")
 EOF
     done
   else

@@ -77,6 +77,10 @@ PESI = {
     # errori di questo strumento
     "scala/dichiarata": 12,
     "direttive/fuori-griglia": 12,
+    "direttive/senza-pedina": 5,
+    # legenda (R-377)
+    "legenda/senza-voce": 5,
+    "legenda/voce-orfana": 3,
     # coerenza
     "scala/tattica-non-a-1-5": 3,
     "scala/titolo": 4,
@@ -109,7 +113,11 @@ PESI = {
     "contesto/quote-discordi": 3,
 }
 CLASSE = {c: "A" for c in PESI}
+# R-377: quelli che possono stare nell'elenco dei noti (docs/audit/legenda-mappe-noti.json)
+CODICI_LEGENDA = ("legenda/senza-voce", "legenda/voce-orfana",
+                  "direttive/fuori-griglia", "direttive/senza-pedina")
 CLASSE.update({"scala/dichiarata": "E", "direttive/fuori-griglia": "E",
+               **dict.fromkeys(CODICI_LEGENDA, "E"),
                "contesto/quota-illeggibile": "E"})
 # `@quota 320 m ; s.l.m.`, `@dislivello +120 m ; sulla piana`: numero, unita', riferimento
 MISURA_QUOTA = re.compile(r"^\s*([+\-−]?\d+(?:[.,]\d+)?)\s*(m|metri|ft|piedi)?\b\s*(.*)$", re.I)
@@ -164,6 +172,35 @@ def _distinti(ingressi: list[set], perc: set) -> int:
     return len({radice(i) for i in range(n)})
 
 
+NOTI = Path(__file__).resolve().parents[1] / "docs" / "audit" / "legenda-mappe-noti.json"
+# una coordinata scritta in un testo; CD, DV e GS sono sigle delle regole
+_NEL_TESTO = re.compile(r"(?<![\w+\-])(?!CD|DV|GS)([A-C]?[A-Z])(\d{1,2})(?![\w\-])")
+_CELLE = ("paths", "marks", "zones", "sale", "ruoli", "forze", "senza_conto", "composizioni",
+          "livelli", "salti", "archi", "continua", "torrette", "vuoti", "ponticelli", "porte",
+          "soffio", "tende", "dirupi", "crepe", "acidi", "taglie", "volo")
+
+
+def _noti() -> set:
+    """(impronta della mappa, codice) dei rilievi di legenda già in elenco."""
+    if not NOTI.exists():
+        return set()
+    return {(m["impronta"], c) for m in json.loads(NOTI.read_text(encoding="utf-8"))["mappe"]
+            for c in m["codici"]}
+
+
+def _coppie(x):
+    """Ogni (colonna, riga stampata) dentro ciò che il renderer ha letto."""
+    if isinstance(x, tuple) and len(x) == 2 and all(type(v) is int for v in x):
+        yield x
+    elif isinstance(x, dict):
+        for k, v in x.items():
+            yield from _coppie(k)
+            yield from _coppie(v)
+    elif isinstance(x, (list, tuple)):
+        for v in x:
+            yield from _coppie(v)
+
+
 def banda(voto: int) -> str:
     return next(nome for soglia, nome in BANDE if voto >= soglia)
 
@@ -190,8 +227,11 @@ class Qualita:
             return
         motivo = self.d["deroghe"].get(codice)
         derogato = motivo is not None and len(motivo) >= C.MOTIVO_MINIMO
+        classe = CLASSE[codice]
+        if codice in CODICI_LEGENDA and (self.impronta_legenda(), codice) in _noti():
+            classe = "A"            # in elenco: blocca di nuovo appena la mappa cambia
         self.rilievi.append({
-            "codice": codice, "classe": CLASSE[codice],
+            "codice": codice, "classe": classe,
             "cella": C.a1(*cella, self.G.righe) if cella else None,
             "messaggio": messaggio, "deroga": motivo if derogato else None})
 
@@ -214,6 +254,7 @@ class Qualita:
         self._coerenza(np, ndimage, scala)
         self._mura(np)
         self._direttive()
+        self._legenda()
         self._contesto()
         self._lettura(perc)
         if perc:
@@ -343,9 +384,55 @@ class Qualita:
                         f"il {frazione:.0%} delle mura e' spesso un quadretto (1,5 m): una cortina di castello "
                         "e' 2-4 quadretti, con il camminamento in cima")
 
+    def _legenda(self):
+        """R-377. Si guarda ciò che il renderer legge: la sua legenda nasce dai
+        simboli della griglia, quindi manca una voce quando il simbolo non ha un
+        nome, e ne avanza una quando la LEGENDA scritta nomina ciò che non c'è."""
+        nomi = C.R.parse_annotations(self.g.get("annotations", []))["nomi"]
+        locale = {k.replace("\ufe0f", ""): v for k, v in self.g["local_legend"].items()}
+        usati = {c.replace("\ufe0f", "") for r in self.g["rows"].values() for c in r if c}
+        senza = sorted(e for e in usati
+                       if C.R._etichetta(e, locale, nomi).startswith("(simbolo locale"))
+        for riga in self.g.get("annotations", []):
+            tipo, _, resto = riga.strip().partition(" ")
+            ruolo = resto.partition(";")[2].strip().lower()
+            if tipo.lower() == "@ruolo" and ruolo not in C.R._VOCI_RUOLO:
+                senza.append(f"ruolo «{ruolo}»")     # il renderer lo scarta senza dirlo
+        if senza:
+            self.rileva("legenda/senza-voce", None,
+                        f"{' '.join(senza)}: sulla mappa e senza voce in legenda")
+        orfane = sorted(set(locale) - usati)
+        if orfane:
+            self.rileva("legenda/voce-orfana", None,
+                        "la LEGENDA del master ha una voce per "
+                        + ", ".join(f"{k} ({locale[k][:30]})" for k in orfane)
+                        + ", che sulla griglia non c'è")
+
+    def _direttive_lette(self):
+        """R-377: fuori griglia nelle altre direttive e nei testi, e i ruoli dati
+        a chi non c'è."""
+        ann = C.R.parse_annotations(self.g.get("annotations", []))
+        righe = self.g["rows"]
+        dentro = lambda c, r: r in righe and 0 <= c < len(righe[r])
+        fuori = {q for k in _CELLE for q in _coppie(ann.get(k)) if not dentro(*q)}
+        testi = [z["text"] for z in ann["marks"] + ann["zones"]]
+        fuori |= {q for t in testi for m in _NEL_TESTO.finditer(t)
+                  if (q := C.R.coord_to_cell(m[0])) and not dentro(*q)}
+        senza = []
+        for z in ann["ruoli"]:
+            (c0, c1), (r0, r1) = (sorted(v) for v in zip(z["a"], z["b"]))
+            if not any(dentro(c, r) and (C.R.SYMBOLS.get(righe[r][c]) or {}).get("mode") == "unit"
+                       for c in range(c0, c1 + 1) for r in range(r0, r1 + 1)):
+                senza.append(f"«{z['ruolo']}» in {C.R.col_label(z['a'][0])}{z['a'][1]}")
+        if senza:
+            self.rileva("direttive/senza-pedina", None,
+                        f"@ruolo dove non c'è una pedina: {', '.join(senza)}")
+        return sorted(f"{C.R.col_label(c)}{r}" for c, r in fuori)
+
     def _direttive(self):
         """Ogni coordinata scritta in una direttiva sta dentro la griglia."""
         G = self.G
+        gia: set = set()
 
         def fuori(tok: str) -> bool:
             tok = tok.strip()
@@ -368,9 +455,14 @@ class Qualita:
                 celle = [parti[0]]
             sbagliate = [t for t in celle if fuori(t)]
             if sbagliate:
+                gia.update(x.strip().upper() for x in sbagliate)
                 self.rileva("direttive/fuori-griglia", None,
                             f"«{s[:70]}»: {', '.join(sbagliate)} fuori dalla griglia "
                             f"({C.R.col_label(G.W - 1)}{G.righe[-1]:02d} e' l'ultima cella)")
+        altre = [c for c in self._direttive_lette() if c not in gia]
+        if altre:
+            self.rileva("direttive/fuori-griglia", None,
+                        f"{', '.join(altre)}: coordinate fuori dalla griglia in una direttiva o nel suo testo")
 
     def _contesto(self):
         """`@quota`, `@dislivello` e `@luogo`: la mappa dice dove sta nel mondo."""
@@ -682,6 +774,11 @@ class Qualita:
         righe = "\n".join("".join(r) for r in self.G.celle) + "\n" + "\n".join(self.g.get("annotations", []))
         return hashlib.sha1(righe.encode("utf-8")).hexdigest()[:12]
 
+    def impronta_legenda(self) -> str:
+        """Griglia, direttive e LEGENDA scritta: cambia una, l'elenco non vale più."""
+        dato = self.impronta() + json.dumps(self.g["local_legend"], sort_keys=True, ensure_ascii=False)
+        return hashlib.sha1(dato.encode("utf-8")).hexdigest()[:12]
+
     def profonde(self) -> dict:
         """Le metriche di configurazione senza soglia (qualita_mappe_profonde.py).
         Si calcolano a parte e non entrano mai nel voto ne' nei rilievi. Solo
@@ -694,7 +791,73 @@ class Qualita:
         if chiave not in _PROFONDE:
             import qualita_mappe_profonde as P
             _PROFONDE[chiave] = P.misura(self.c, F, MODO, FUORI)
+            _PROFONDE[chiave].update(self._vie_e_controllo())
         return _PROFONDE[chiave]
+
+    def _percorso(self, origini, perc, vieta=frozenset()):
+        """Dijkstra come _distanze, ma con le celle vietate e i predecessori."""
+        dist = {o: 0.0 for o in origini}
+        prec: dict = {}
+        coda = [(0.0, o) for o in origini]
+        heapq.heapify(coda)
+        while coda:
+            d, (x, y) = heapq.heappop(coda)
+            if d > dist.get((x, y), math.inf):
+                continue
+            for q in self.c.vicini(x, y, perc):
+                if q in vieta:
+                    continue
+                passo = 1.5 if q[0] != x and q[1] != y else 1.0
+                nd = d + passo * max(1, F.get(self.G.at(*q), {}).get("move_cost") or 1)
+                if nd < dist.get(q, math.inf):
+                    dist[q] = nd
+                    prec[q] = (x, y)
+                    heapq.heappush(coda, (nd, q))
+        return dist, prec
+
+    def _vie_e_controllo(self) -> dict:
+        """Due metriche di level design senza soglia, solo nel JSON (lotto C1).
+        `ridondanza_vie`: costo della seconda via dai PG al nemico piu' vicino,
+        senza un corridoio di 2 celle attorno alla prima, diviso il costo della
+        prima (Jaquays, «more than one route»); null se non esiste una seconda
+        via, assente se la prima sta tutta entro 3 celle dagli estremi (niente
+        da vietare). `controllo_pg`: quota delle celle raggiunte da una delle
+        due parti che sono piu' vicine ai PG che ai nemici, a pari distanza
+        di nessuno (Liapis, Yannakakis e Togelius 2013, «area control»).
+        Senza PG o senza nemici raggiungibili: assenti."""
+        perc = self.c.percorribili()
+        pg = [(x, y) for x, y, c in self.G.tutte() if c == PG]
+        nemici = [(x, y) for x, y, c in self.G.tutte() if c in NEMICI]
+        if not (pg and nemici and perc):
+            return {}
+        d1, prec = self._percorso(pg, perc)
+        vivi = [n for n in nemici if n in d1]
+        if not vivi:
+            return {}
+        t = min(vivi, key=d1.get)
+        via, p = [t], t
+        while p in prec:
+            p = prec[p]
+            via.append(p)
+        estremi = (via[0], via[-1])
+        def lontana(c):
+            return all(max(abs(c[0] - e[0]), abs(c[1] - e[1])) > 3 for e in estremi)
+
+        # il corridoio si allarga di 2 passi sul grafo: oltre un muro non arriva
+        vieta = {c for c in via if lontana(c)}
+        fronte = vieta
+        for _ in range(2):
+            fronte = {q for c in fronte for q in self.c.vicini(*c, perc)
+                      if q not in vieta and lontana(q)}
+            vieta |= fronte
+        dn, _ = self._percorso(nemici, perc)
+        raggiunte = d1.keys() | dn.keys()
+        vicine = sum(1 for c in raggiunte if d1.get(c, math.inf) < dn.get(c, math.inf))
+        esito = {"controllo_pg": round(vicine / len(raggiunte), 2)}
+        if vieta:
+            d2, _ = self._percorso(pg, perc, frozenset(vieta))
+            esito["ridondanza_vie"] = round(d2[t] / d1[t], 2) if t in d2 else None
+        return esito
 
     def come_dato(self, profonde: bool = False) -> dict:
         base = self.c.come_dato()
@@ -777,6 +940,8 @@ def main(argv=None) -> int:
     ap.add_argument("--profonde", action="store_true",
                     help="aggiunge al JSON le metriche profonde (space syntax, simmetria, pattern 2x2): "
                          "senza soglia, fuori dal voto; vuole --json")
+    ap.add_argument("--aggiorna-noti", action="store_true",
+                    help="riscrive l'elenco delle mappe che oggi falliscono il controllo della legenda (R-377)")
     args = ap.parse_args(argv)
     if args.profonde and not args.json:
         ap.error("--profonde scrive solo nel JSON: aggiungi --json OUT")
@@ -788,6 +953,8 @@ def main(argv=None) -> int:
               "pip install -r requirements-dev.txt", file=sys.stderr)
         return 2
     file = C.bersagli(args.files)
+    if args.aggiorna_noti:
+        file = [f for f in file if "plans" not in Path(f).resolve().relative_to(NOTI.parents[2]).parts]
     mancanti = [f for f in file if not f.exists()]
     if mancanti:
         print(f"✗ file non trovato: {mancanti[0]}", file=sys.stderr)
@@ -800,6 +967,23 @@ def main(argv=None) -> int:
         except (UnicodeDecodeError, OSError):
             continue
     confronta_luoghi(esiti)
+
+    if args.aggiorna_noti:
+        if args.files:
+            ap.error("--aggiorna-noti riscrive l'elenco di tutto il corpus: non dargli dei file")
+        radice = NOTI.parents[2]
+        elenco = []
+        for q in esiti:
+            codici = sorted({r["codice"] for r in q.rilievi if r["codice"] in CODICI_LEGENDA and not r["deroga"]})
+            if codici:
+                d = q.c.come_dato()
+                elenco.append({"file": str(Path(d["file"]).resolve().relative_to(radice)), "mappa": q.c.indice,
+                               "titolo": q.G.g["title"][:60], "impronta": q.impronta_legenda(), "codici": codici,
+                               "perche": [r["messaggio"] for r in q.rilievi if r["codice"] in codici]})
+        NOTI.write_text(json.dumps({"schema": "legenda_noti/1", "mappe": elenco},
+                                   ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"qualita_mappe: {len(elenco)} mappe in elenco in {NOTI.relative_to(radice)}")
+        return 0
 
     errori = sum(1 for q in esiti for r in q.rilievi if r["classe"] == "E" and not r["deroga"])
     avvisi = sum(1 for q in esiti for r in q.rilievi if r["classe"] == "A" and not r["deroga"])

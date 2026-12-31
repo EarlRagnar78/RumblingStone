@@ -82,7 +82,7 @@ non coperto da S1/S2.
 | **Day 41 (orda in vista)** | pre-assedio | 2 | 3, 4, 5, 6 (crisi civile + sabotaggio interno) | orda in vista, riposi brevi |
 | **Day 42 (arrivo e accampamento)** | pre-assedio | 2 | (nessuna: preparativi, voci dal campo) | L'orda arriva e si accampa; **1 riposo lungo** scandito a fine giornata |
 | **Day 43 (Giorno d'assedio 1)** | Fase 1 | 3 | 7, 9, 10, 11, 13, 14 (apertura) | Campane serrate, **solo riposi brevi** |
-| **Day 44 (Giorno d'assedio 2)** | Fase 2 | 3-4 | 8, 10, 11, 12, 13, 14 (seguito) | Riti e sabotaggi; economia calante |
+| **Day 44 (Giorno d'assedio 2)** | Fase 2 | 3-4 | 8, 10, 11, 12, 13, 14 (seguito) | Riti e sabotaggi; fronte parallelo della Cisterna (vedi Carta 12); economia calante |
 | **Day 45 (Giorno d'assedio 3)** | Fasi 3-4 | 4 | 8, 13 (finale) | Finale, carte sempre più gravi |
 
 **Regola risorse (onestà del climax)**: tieni il conteggio di slot/pf onesto. La
@@ -239,7 +239,7 @@ Per ogni carta **non giocata**, tira **1d20 + Fronte corrente** vs **CD 18**:
 - **Trigger**: l'esito della quest Ghostlord (Ghostlord-TESTO, D7) decide **da che parte** arrivano i non-morti.
 - **Read-aloud**: *Un ululato che non appartiene a nessuna gola viva. Dalla nebbia emergono leoni di luce spettrale — e per un istante, chi ha combattuto a Hammerfist riconosce quegli occhi. Sono anime. La domanda è: contro chi corrono, stanotte?*
 - **Mappa**: fianco della città/cimitero **18×12** (1,5 m/q); lapidi (copertura), nebbia (occultamento), terreno consacrato/sconsacrato (rilevante per non-morti).
-- **Nemici / alleati (EL 15 se ostile)**: **Ramo ostile** (Ghostlord nemico): 4-6 `ghost-lion-spettrale-cr8` + non-morti minori → +2.400 ondata (state.md §2.3), i PG devono contenerla. **Ramo neutrale**: 1-2 leoni isolati (colore). **Ramo alleato/redento**: i leoni colpiscono la **retroguardia Red Hand** → i PG possono dirigerli (Diplomazia/Natura) contro un'altra minaccia.
+- **Nemici / alleati (EL 15 se ostile)**: **Ramo ostile** (Ghostlord nemico): 4-6 `ghost-lion-spettrale-cr8` + non-morti minori → +1.000 ondata (state.md §2.3), i PG devono contenerla. **Ramo neutrale**: 1-2 leoni isolati (colore). **Ramo alleato/redento**: i leoni colpiscono la **retroguardia Red Hand** → i PG possono dirigerli (Diplomazia/Natura) contro un'altra minaccia.
 - **Posta**: contenere l'ondata (ostile) o **sfruttare** l'alleanza (redento → +600 pro-difensori, riduce un'altra carta).
 - **Esiti (ramo ostile)**: **Vittoria** (ondata contenuta) → +1 Fronte. **Parziale** → +0, un settore logorato. **Sconfitta** → −2 Fronte, non-morti in città.
 - **Esiti (ramo alleato)**: **Vittoria** (leoni ben diretti) → +2 Fronte, −1 carta nemica successiva. 
@@ -266,6 +266,7 @@ Per ogni carta **non giocata**, tira **1d20 + Fronte corrente** vs **CD 18**:
 - **Posta / scelta esplicita**: interrompere il rituale (Avatar depotenziato in Fase 3) **vs** tenere le mura — **non entrambe senza alleati** (FASE2 §8.3). **Coda Fase 4**: la vittoria qui alimenta l'attivazione delle **Statue-Golem** (MYTHAL-FOCUS §5) e chiude la filiera delle **statue vive Sal→Varis** (Consiglio_Rethmar: Halveth/Sorvane).
 - **Esiti**: **Vittoria** (rito rotto 0-4 round) → +3 Fronte, Fase 3 a CR 15-16. **Parziale** (5-8 round) → +1 Fronte, Avatar ridotto. **Sconfitta** (9-10 round) → −2 Fronte, Avatar pieno + Azarr Kul buffato.
 - **Se ignorata**: il rito riesce → Avatar a piena potenza in Fase 3 (−2 Fronte).
+- **Fronte parallelo (ADR-0164)**: nello stesso giorno si gioca anche la **Cisterna**, il modulo [Il Giardino di Sale e Calce](../10-stand-alone/Il%20Giardino%20di%20Sale%20e%20Calce/giardino_sale_calce.md). Chi scende sotto il Mercato del Ponte non è agli altari né sulle mura: il gruppo sceglie dove andare prima, o si divide.
 
 ---
 
@@ -312,6 +313,6 @@ Per ogni carta **non giocata**, tira **1d20 + Fronte corrente** vs **CD 18**:
 - **Statue-Golem & scena eroica**: `...MYTHAL-FOCUS-PG-SCENA-EROICA.md`
 - **Esiti/VP e ricompense**: `...ESITI-CONSEGUENZE.md` §2, §11-§12
 - **Numeri/composizione orda**: `...ARMATE-SYNC.md` §3-§4 · `campaign/state.md` §2-§3
-- **Statblock riusati**: `Bestiario/` (ondata-giganti, tyrgarun-blue-old, wyrmlord-karruk, ghost-lion-spettrale, githyanki-knight-elite, tiamat-warpriest-elite, teschio-nero-commander, gnoll-hyenodon-rider, drow-*, capitana-lorana, emissario-red-hand, thayan-*)
+- **Statblock riusati**: `Bestiario/` (ondata-giganti, tyrgarun-blue-very-old-cr19, wyrmlord-karruk, ghost-lion-spettrale, githyanki-knight-elite, tiamat-warpriest-elite, teschio-nero-commander, gnoll-hyenodon-rider, drow-*, capitana-lorana, emissario-red-hand, thayan-*)
 - **Consiglio & morale**: `Bestiario/png/Consiglio_Rethmar/Consiglio_Rethmar.md` (§Halveth, §Morale Cittadino C2)
 - **PNG chiave**: `Bestiario/villain/Salvatore/`, `Bestiario/villain/Sethrax_il_Velato/`, `Bestiario/villain/Xal_thor/` (Zalkatar wildcard), `Bestiario/villain/Ghostlord/`, `Bestiario/png/Lorana/`

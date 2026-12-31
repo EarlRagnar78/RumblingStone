@@ -55,6 +55,7 @@ ESPORTATORE = ROOT / "scripts" / "export_booklet_typst.py"
 
 sys.path.insert(0, str(ROOT / "scripts"))
 import typst_motore  # noqa: E402  (ADR-0116)
+from dmcore.testo import difetti_blocchi  # noqa: E402
 
 # Chi consuma cosa. La fonte di verità è lo schema (campo `description`), qui
 # c'è la lettura operativa: se una chiave non compare in nessuna delle due, è
@@ -122,18 +123,32 @@ def _mappa_di_stampa(src: str, nome: str, master: Path) -> list[str]:
     """Una mappa generata entra nel booklet solo come pianta in stampa, con la
     sua legenda nello stesso master (ADR-0106): la pergamena e gli altri temi
     nella gabbia A4 scendono sotto i 7 pt e i filtri diventano raster."""
-    if not MAPPA.search(src) or src.endswith("_legenda.svg"):
+    if not MAPPA.search(src) or re.search(r"_legenda\d*\.svg$", src):
         return []
     if Path(src).parent.name != "rendered-stampa-pianta":
         return [f"mappa «{src}» in {nome}: nel booklet va la pianta in stampa "
                 f"(rendered-stampa-pianta/, render_map_svg.py --tema pianta --stampa)"]
-    legenda = src.removesuffix(".svg") + "_legenda.svg"
-    if legenda not in master.read_text(encoding="utf-8"):
-        return [f"mappa «{src}» in {nome} senza la sua legenda ({Path(legenda).name})"]
-    return []
+    base = src.removesuffix(".svg")
+    # tutti i fogli della legenda che stanno sul disco (R-346: più d'uno se non entra in pagina)
+    fogli = [f"{base}_legenda.svg"]
+    while (master.parent / f"{base}_legenda{len(fogli) + 1}.svg").is_file():
+        fogli.append(f"{base}_legenda{len(fogli) + 1}.svg")
+    testo = master.read_text(encoding="utf-8")
+    return [f"mappa «{src}» in {nome} senza la sua legenda ({Path(f).name})" for f in fogli if f not in testo]
 
 
 APPARATO = re.compile(r"<!-- apparato -->.*?<!-- /apparato -->", re.S)
+
+
+def _copia_del_dm(mp: Path, man: dict, cap: dict, src: str) -> list[str]:
+    """Una mappa con «copia-dm» nel nome porta i segreti della scena: non entra
+    in un manifest dei giocatori né in un capitolo da consegnare."""
+    if not re.search(r"copia-(del-)?dm", Path(src).name, re.I):
+        return []
+    per_giocatori = "GIOCATOR" in mp.name.upper() or "GIOCATOR" in str(man.get("banner", "")).upper()
+    if per_giocatori or cap.get("tag") == "player":
+        return [f"mappa «{src}» in {cap['file']}: è la copia del DM e questo è materiale dei giocatori"]
+    return []
 
 
 def _griglie_stampate(master: Path, nome: str) -> list[str]:
@@ -168,6 +183,22 @@ def _schemi_ascii_stampati(master: Path, nome: str) -> list[str]:
             errori.append(f"schema ASCII «{prima[:50]}» stampato in {nome}: fanne uno schema "
                           f"(scripts/render_schemi.py) o una tabella, e il disegno fra "
                           f"<!-- apparato --> e <!-- /apparato -->")
+    return errori
+
+
+def _blocchi_chiusi(man: dict, base: Path, rel) -> list[str]:
+    """Ogni sorgente del volume ha i blocchi `storico`/`consegna`/`apparato`
+    chiusi senza ambiguità, e i suoi titoli arrivano in stampa (R-352)."""
+    nomi = [man.get("intro_md")]
+    for cap in man.get("chapters", []):
+        if isinstance(cap, dict):
+            nomi += [cap.get(k) for k in ("file", "apertura", "chiusura")]
+    errori = []
+    for nome in dict.fromkeys(n for n in nomi if n):
+        f = (base / nome).resolve()
+        if f.is_file():
+            errori += [f"{rel}: {nome}:{n}: {d}"
+                       for n, d in difetti_blocchi(f.read_text(encoding="utf-8"))]
     return errori
 
 
@@ -226,9 +257,11 @@ def controlla_manifest(mp: Path, schema: dict) -> tuple[list[str], list[str]]:
                 errori.append(f"{rel}: immagine mancante «{src}» "
                               f"(citata in {cap['file']}, alt «{alt}»)")
             errori.extend(f"{rel}: {e}" for e in _mappa_di_stampa(src, cap["file"], f))
+            errori.extend(f"{rel}: {e}" for e in _copia_del_dm(mp, man, cap, src))
         errori.extend(f"{rel}: {e}" for e in _griglie_stampate(f, cap["file"]))
         errori.extend(f"{rel}: {e}" for e in _schemi_ascii_stampati(f, cap["file"]))
 
+    errori += _blocchi_chiusi(man, base, rel)
     errori += _hb_allineato(mp, rel)
 
     inattive_stampa = sorted(set(man) & SOLO_HTML)

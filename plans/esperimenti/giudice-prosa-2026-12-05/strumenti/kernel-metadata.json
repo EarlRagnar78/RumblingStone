@@ -1,0 +1,3 @@
+{"id": "gianfrancosamuele/rs-r168-giudice", "title": "rs-r168-giudice", "code_file": "rs-r168-giudice.py",
+ "language": "python", "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": true,
+ "dataset_sources": [], "competition_sources": [], "kernel_sources": []}

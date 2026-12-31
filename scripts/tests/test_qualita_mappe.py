@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 SCRIPTS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SCRIPTS))
@@ -322,6 +323,47 @@ class TestQualita(unittest.TestCase):
         concordi = Q.misura(a, {}) + Q.misura(c, {})
         Q.confronta_luoghi(concordi)
         self.assertFalse(any(q.rilievi for q in concordi))
+
+
+class TestLegenda(unittest.TestCase):
+    """R-377: ogni cosa disegnata ha la sua voce, e ogni voce qualcosa sulla mappa."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+
+    def _codici(self, direttive=(), legenda="", righe=STANZA):
+        return _codici(_master(self.tmp, "l.md", righe, [*NORD, *direttive], legenda))
+
+    def test_un_simbolo_senza_voce(self):
+        strana = [STANZA[0], "🏰🦩⬜⬜⬜🏰", *STANZA[2:]]
+        self.assertIn("legenda/senza-voce", self._codici(righe=strana))
+        self.assertNotIn("legenda/senza-voce", self._codici(righe=strana, legenda="🦩 fenicottero"))
+
+    def test_una_voce_senza_simbolo(self):
+        self.assertIn("legenda/voce-orfana", self._codici(legenda="🔮 Artemis"))
+        self.assertNotIn("legenda/voce-orfana", self._codici(legenda="🔵 le guardie"))
+
+    def test_un_riferimento_fuori_griglia(self):
+        for riga in ("@sale A2-Z9 ; N", "@volo Z9 ; 9 m", "@mark 1 ; B2 ; i lupi arrivano da Z9"):
+            self.assertIn("direttive/fuori-griglia", self._codici([riga]), riga)
+        self.assertNotIn("direttive/fuori-griglia",
+                         self._codici(["@mark 1 ; B2 ; prova con CD15, poi C3"]))
+
+    def test_un_ruolo_senza_pedina(self):
+        self.assertIn("direttive/senza-pedina", self._codici(["@ruolo B2-B2 ; balestriere"]))
+        self.assertNotIn("direttive/senza-pedina", self._codici(["@ruolo C3-C3 ; balestriere"]))
+
+    def test_un_ruolo_che_la_legenda_non_conosce(self):
+        self.assertIn("legenda/senza-voce", self._codici(["@ruolo C3-C3 ; giullare"]))
+
+    def test_il_noto_avvisa_finche_la_mappa_non_cambia(self):
+        p = _master(self.tmp, "n.md", STANZA, NORD, "🔮 Artemis")
+        q = _misura(p)
+        noti = {(q.impronta_legenda(), "legenda/voce-orfana")}
+        with mock.patch.object(Q, "_noti", lambda: noti):
+            self.assertEqual([r["classe"] for r in _misura(p).rilievi if r["codice"] == "legenda/voce-orfana"], ["A"])
+            _master(self.tmp, "n.md", STANZA, [*NORD, "@mark 1 ; B2 ; altro"], "🔮 Artemis")
+            self.assertEqual([r["classe"] for r in _misura(p).rilievi if r["codice"] == "legenda/voce-orfana"], ["E"])
 
 
 if __name__ == "__main__":

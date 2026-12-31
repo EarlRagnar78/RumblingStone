@@ -1,4 +1,5 @@
 # Dove Siamo — La Soglia del Guardiano
+<!-- breve: La Soglia del Guardiano -->
 
 > *Il Tempio di Mithral non ha eco. Ogni passo dei tre Custodi muore nel
 > metallo sacro come una parola detta dentro una campana ferma. Alle loro

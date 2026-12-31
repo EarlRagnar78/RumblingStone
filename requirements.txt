@@ -25,7 +25,7 @@
 # Pavimento 6.0.2 dal 2026-10-10 (Python 3.13, ADR-0081): la 6.0 non ha wheel
 # per 3.13 e il build dal sorgente fallisce con il Cython di oggi. 6.0.3 dal
 # 2026-10-11, con gli aggiornamenti di Dependabot della #228.
-pyyaml>=6.0.3
+pyyaml>=6.0.4
 
 # ── opzionali, con degradazione dichiarata ───────────────────────────────
 # build_image_derivatives.py (stampa come installarla ed esce 1) e
@@ -45,7 +45,7 @@ tiktoken>=0.14.0
 # 2026-11-11). Senza, il validatore ripiega su una regola stdlib e lo dice:
 # stesso richiamo sul banco di semina (3.944 su 3.944), 184 righe classificate
 # in altro modo.
-markdown-it-py>=4.2.0
+markdown-it-py>=4.3.0
 
 # export_booklet_typst.py, misura_stampa.py, varianti_stampa.py e i validatori
 # con --stampa, tutti attraverso typst_motore.py (ADR-0116, quarta eccezione di
@@ -67,3 +67,11 @@ typst==0.15.2
 # come codice: l'AGPL non tocca i volumi. Senza, il volume resta stampabile
 # pagina per pagina. Versione fissata come typst: cambia solo con la misura.
 pdfimpose==2.10.0
+
+# ── il manifest dei tool (R-302, ADR-0192) ───────────────────────────────
+# tools_manifest.py valida scripts/tools.manifest.json contro lo schema con
+# jsonschema (Draft 7), e validate_skills.py il frontmatter delle skill contro lo
+# schema pubblicato (Draft 2020-12, R-307), al posto di validatori a mano. Porta attrs,
+# jsonschema-specifications, referencing e rpds-py (compilata, una per piattaforma):
+# il bundle offline le scarica tutte, perché parte da questo file. Canale testing.
+jsonschema>=4.26.0

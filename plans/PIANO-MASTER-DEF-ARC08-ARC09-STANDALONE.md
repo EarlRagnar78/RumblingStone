@@ -585,6 +585,24 @@ Per ogni master, prima di chiudere il lotto:
 | ~~D21~~ | zone | ✅ **Decisa il 2026-10-21, carta per carta, tutte come le consigliate.** Le zone di Hammerfist dal 372 al 1372 ([`ZONE-HAMMERFIST-372-1372.md`](esperimenti/a3-arc08/ZONE-HAMMERFIST-372-1372.md)): la «Porta Ovest» di DEF-5 è la Torre Ovest con il bastione G1, e le sei torri che Fauci abbatte sono le sei postazioni (2 torri e 4 bastioni); il tunnel della statua scende al Cuore (D48), si corregge L3; la porta dal cortile alla montagna c'è, è l'atrio della cittadella e cade il Giorno 3; la bocca del tunnel sta dietro la statua; il cortile è quello di L2 (la porta della targa del 372 è la Porta Interna); la statua del Re Antenato è il nonno di Re Thorek I; una delle dieci statue del Cuore è Re Thorek I; tutte le proposte `[INFERRED]` del rapporto adottate. Più le scale delle mappe dal thread delle mappe di ARC-07, da rifare |
 | ~~D22~~ | giro S1 | ✅ **Decisa il 2026-10-21: giorni 1 e 2.** Una trappola dell'avanguardia annulla una tacca del Giorno 1 o del Giorno 2 (DEVELOPER R7: breccia chiusa 67/75/84/89% con 0/2/4/6 trappole) |
 
+| ~~D23~~ | giro S1 | ✅ **Decisa il 2026-12-15, card «fronte sotterraneo».** Le gallerie di Zeth del 372 DR, dal Cuore della Montagna alle torri, senza un luogo nuovo; il conto è il Morale della rocca; la mina si incontra la notte e pesa al Giorno 3. Applicata in `ARC08-DEF-2`, Scena 5 e §0-bis (nodo R-286). Le posizioni sono state precisate il giorno dopo (D25, D26) |
+| ~~D24~~ | giro S1 | ✅ **Decisa il 2026-12-15, card «il +1 al morale per il drago ferito».** Il +1 vale solo con almeno 1 danno effettivo al drago, superando la RD 10/magia o, se l'incantesimo la consente, la RI 21. Applicata in `ARC08-DEF-2`, Scena 2 e tabella del morale |
+| ~~D25~~ | giro S1 | ✅ **Decisa il 2026-12-16, scelte di Jfs sul fronte sotterraneo.** I guastatori entrano da una frattura sotto lo sfiato di drenaggio murato sul fianco nord-ovest, e il Cuore non è un ingresso; la rete è mista (tratti di Zeth del 372 e rami nanici nuovi dopo il 372); il Morale della rocca è l'unico contatore; la mina scatta nella notte del Giorno 2. Applicata in `ARC08-DEF-2`, Scena 5 |
+| ~~D26~~ | giro S1 | ✅ **Decisa il 2026-12-16, card «posizione della camera di mina», scelta A (la consigliata).** La camera sta subito sotto le fondamenta della torre, con una scala murata che scende diritta dalla cantina; i tratti di Zeth stanno più in basso. Chiude l'`[INFERRED]` di `ARC08-DEF-2`, Scena 5. Le mappe delle gallerie (HF-6) non sono in questa PR: le rifà R-268 |
+| ~~D27~~ | giro S1 | ✅ **Decisa il 2026-12-16, card «quanti nani al Cuore», scelta A (la consigliata).** I nani al Cuore sono la somma dei PFU del Registro (D17), con 90 solo come massimo. Chiude l'`[INFERRED]` in `ARC08-DEF-2` (Scena 7 e domanda 10) e in `ARC08-10` §1, §5.3, §6 e §7 |
+
+<!-- eco: MASTER-DEF 2026-12-15 -->
+- **Decise**: D23, il fronte sotterraneo dalle gallerie di Zeth, con il Morale della rocca come conto. D24, il +1 al morale per il drago ferito solo con danno effettivo.
+- **Aperte**: il punto della frattura sul fianco nord-ovest; le mappe delle gallerie (R-268).
+- **Cambiate**: niente rispetto alle card; il giorno dopo la mina si fissa nella notte del Giorno 2 (D25).
+- **Dedotto da me**: nulla; i due testi delle card sono applicati come scritti.
+
+<!-- eco: MASTER-DEF 2026-12-16 -->
+- **Decise**: D25, frattura sotto lo sfiato murato, rete mista, Morale della rocca come unico contatore, mina nella notte del Giorno 2. D26, camera di mina subito sotto le fondamenta con la scala dalla cantina. D27, nani al Cuore dal Registro, 90 come massimo.
+- **Aperte**: il tratto del fianco nord-ovest dove sta la frattura; coordinate e quote delle griglie da rifare con R-268; il lettore a freddo sul testo definitivo e il voto cieco di Jfs sul box (il master resta alfa).
+- **Cambiate**: la camera di mina non sta più nel livello G3 sotto il G2 delle griglie vecchie, ma subito sotto le fondamenta, sopra il G1; i nani al Cuore non sono più «90 meno i caduti».
+- **Dedotto da me**: che «tratti di Zeth più in basso» valga anche per il G1 e il G2 (marca `[INFERRED]` ancora aperta nella Scena 5).
+
 ## Come si riparte in una chat nuova
 
 1. `python3 scripts/fase1.py "08_La Battaglia Di Hammerfist/ARC08-00-INDICE.md"`

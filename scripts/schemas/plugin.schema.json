@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/gsamuele78/RumblingStone/scripts/schemas/plugin.schema.json",
+  "title": "plugin.toml di dm.py (R-312, ADR-0193)",
+  "description": "Il contratto di un plugin di dm.py: una cartella con questo file, un modulo con gli hook e un verificatore. Sottoinsieme di JSON Schema 2020-12: type, required, properties, additionalProperties, enum, pattern, items, minLength, minProperties, propertyNames.",
+  "type": "object",
+  "required": ["nome", "versione", "descrizione", "canale", "modulo"],
+  "additionalProperties": false,
+  "properties": {
+    "nome": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,31}$",
+      "description": "Identificatore del plugin: minuscole, cifre e trattino basso; è anche il nome della tabella in integrazioni.toml."
+    },
+    "versione": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Versione semantica MAJOR.MINOR.PATCH."
+    },
+    "descrizione": {
+      "type": "string",
+      "minLength": 8,
+      "description": "Una riga che dice a che cosa serve."
+    },
+    "canale": {
+      "type": "string",
+      "enum": ["unstable", "testing", "stable"],
+      "description": "Il canale di ADR-0099: un plugin nuovo parte da unstable."
+    },
+    "modulo": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_]+\\.py$",
+      "description": "Il file Python della cartella con gli hook pluggy (dm_registra, dm_verifica, dm_su_sessione_chiusa)."
+    },
+    "capacita": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^[a-z][a-z0-9_.]*$"},
+      "description": "Le capacità che il plugin offre, per nome."
+    },
+    "strumenti": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+      "description": "I tool del manifest (scripts/tools.manifest.json) che appartengono a questo plugin (R-317). Spento il plugin, escono dal registro, dal server MCP e dall'API. Almeno uno fra «strumenti» e «comandi»."
+    },
+    "dipendenze_esterne": {
+      "type": "array",
+      "description": "Ciò che il plugin richiede fuori dal repo: pacchetti, binari o servizi.",
+      "items": {
+        "type": "object",
+        "required": ["nome", "tipo"],
+        "additionalProperties": false,
+        "properties": {
+          "nome": {"type": "string", "minLength": 1},
+          "tipo": {"type": "string", "enum": ["pacchetto", "binario", "servizio"]},
+          "obbligatoria": {"type": "boolean"},
+          "nota": {"type": "string"}
+        }
+      }
+    },
+    "comandi": {
+      "type": "object",
+      "description": "Facoltativo se il plugin ha «strumenti». Un comando per tabella: [comandi.<nome>]. Il nome è minuscolo con trattino basso.",
+      "minProperties": 1,
+      "propertyNames": {"pattern": "^[a-z][a-z0-9_]{1,31}$"},
+      "additionalProperties": {
+        "type": "object",
+        "required": ["riassunto", "scrive", "ingresso", "uscita"],
+        "additionalProperties": false,
+        "properties": {
+          "riassunto": {"type": "string", "minLength": 8},
+          "scrive": {"type": "boolean", "description": "true se il comando scrive file: l'esecutore lo rifiuterà in sola lettura (S-5, R-314)."},
+          "ingresso": {
+            "type": "object",
+            "required": ["type"],
+            "properties": {"type": {"type": "string", "enum": ["object"]}},
+            "description": "Lo schema JSON degli argomenti, con type = object."
+          },
+          "uscita": {
+            "type": "object",
+            "required": ["type"],
+            "properties": {"type": {"type": "string", "enum": ["object", "array", "string"]}},
+            "description": "Lo schema JSON del risultato dentro la busta."
+          }
+        }
+      }
+    }
+  }
+}

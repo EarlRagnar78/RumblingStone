@@ -522,7 +522,8 @@ def esegui_hook_push(grezzo: str) -> int:
 def elusi_aperti(top: Path, base: str) -> tuple[list[str], list[dict]]:
     """Gli «eluso» aggiunti dai commit di BASE..HEAD (anche se poi cancellati) senza sanatoria in HEAD,
     e le sanatorie che li chiudono."""
-    r = _git(["log", f"{base}..HEAD", "--diff-filter=A", "--name-only", "--format=", "--", str(ELUSI)], top)
+    r = _git(["log", "--diff-filter=A", "--name-only", "--format=", "--end-of-options", f"{base}..HEAD",
+              "--", str(ELUSI)], top)
     if r.returncode != 0:
         raise RuntimeError(f"git log {base}..HEAD: {r.stderr.strip()[:200]}")
     ids = sorted({Path(x).name[:-5] for x in r.stdout.split() if x.endswith(".json") and not x.endswith(".sanato.json")})

@@ -16,10 +16,10 @@ import re
 
 from dmcore import sistemi as S
 
-__all__ = ["tabella", "creatura", "dichiarata", "drago", "attacco_naturale"]
+__all__ = ["tabella", "creatura", "dichiarata", "drago", "attacco_naturale", "passo_di_taglia"]
 
 #: dopo queste parole la fonte nomina la creatura: «SRD», «MM», «MM p.33», «Monster Manual»
-_PRIMA = r"(?:\bsrd(?:\s+3\.5)?|\bmm(?:\s+i)?|\bmonster manual(?:\s+i)?)(?:\s+p\.?\s*\d+)?\s*[:,]?\s*(?:\(\s*)?(?:base\s+)?[*_]{0,2}"
+_PRIMA = r"(?:\bsrd(?:\s+3\.5)?|\bmm(?:\s+i)?|\bmonster manual\s+i{2,3}(?=\s*,)|\bmonster manual(?:\s+i)?)(?:\s+p\.?\s*\d+)?\s*[:,]?\s*(?:\(\s*)?(?:base\s+)?[*_]{0,2}"
 _ARCHETIPO = re.compile(
     r"template|archetipo|skeleton|scheletr|zombi|fiendish|immond|celestial|half-|mezzo-|mezz[oa] |ghost|"
     r"spettral|vampir|lich|lycanthrop|licantrop|were\w+|mannar|advanced|avanzat|innest|graft|pseudonatural", re.I)
@@ -41,12 +41,16 @@ _ATTACCHI = (
     (r"\bcoda\b|\btail\b", ("tail slap", "tail")),
 )
 
+_MEZZO_DRAGO = re.compile(r"half[- ]?dragon|mezz[oa][- ]?drag", re.I)
+
 
 @functools.cache
 def tabella(sistema: str = "dnd35") -> dict:
     """Le creature base del `sistema` (capacità `creature.base`); vuota se il sistema non l'ha."""
     try:
-        return S.dati(sistema, "creature.base").get("creature_base", {})
+        dati = S.dati(sistema, "creature.base")
+        # le creature di dndtools (una fonte sola) dopo quelle dell'SRD del repo, che vincono
+        return {**dati.get("creature_base_dndtools", {}), **dati.get("creature_base", {})}
     except S.ErroreSistemi:
         return {}
 
@@ -140,6 +144,8 @@ def drago(testo: str, taglia: "str | None", sistema: str = "dnd35") -> "tuple[st
         return None
     if not taglia or taglia not in per_taglia or not _DRAGO_VERO.search(testo or ""):
         return None
+    if _MEZZO_DRAGO.search(testo or ""):
+        return None  # il colore di un mezzo-drago è il suo soffio, non una tabella di drago vero (R-228)
     voce = {"taglia": taglia, "tipo": "dragon", "attacchi": per_taglia[taglia]}
     quale = eta_del_drago(testo, sistema)
     if quale and quale[2]["taglia"] == taglia:
@@ -155,3 +161,35 @@ def attacco_naturale(nome: str, base: dict) -> "dict | None":
         if re.search(schema, nome, re.I):
             return next((dict(attacchi[k], nome=k) for k in chiavi if k in attacchi), None)
     return None
+
+
+#: le taglie dell'SRD dalla più grande di Media in su, nell'ordine di *Improving Monsters*
+_TAGLIE_SU = ("Medium", "Large", "Huge", "Gargantuan", "Colossal")
+
+
+_TAGLIE_TUTTE = ("Fine", "Diminutive", "Tiny", "Small", "Medium", "Large", "Huge", "Gargantuan", "Colossal")
+
+
+def passi_tra(da: str, a: str) -> "int | None":
+    """Quanti passi di taglia separano `da` da `a` (positivo se `a` è più grande), su tutta la scala
+    dell'SRD da Fine a Colossal. Serve al dado degli attacchi naturali, che segue la taglia in
+    entrambe le direzioni (SRD, *Improving Monsters*). None se una delle due taglie non si legge."""
+    if da not in _TAGLIE_TUTTE or a not in _TAGLIE_TUTTE:
+        return None
+    return _TAGLIE_TUTTE.index(a) - _TAGLIE_TUTTE.index(da)
+
+
+def passo_di_taglia(da: str, a: str, sistema: str = "dnd35") -> "dict | None":
+    """Il passo di taglia di una creatura avanzata (SRD, *Improving Monsters*, «Size Increases»).
+
+    Vale solo per **un** passo in su da Media in poi, che è dove la tabella dà l'armatura naturale:
+    `{"naturale": +2}` per Media → Grande, +3 per Grande → Enorme, e così via (la differenza fra le
+    armature naturali tipiche della taglia, `creature.costruzione`). Per ogni altro caso None: il
+    giudizio resta al DM."""
+    if da not in _TAGLIE_SU or a not in _TAGLIE_SU or _TAGLIE_SU.index(a) != _TAGLIE_SU.index(da) + 1:
+        return None
+    try:
+        taglie = S.dati(sistema, "creature.costruzione")["taglie"]
+        return {"naturale": taglie[a.lower()]["armatura_naturale"] - taglie[da.lower()]["armatura_naturale"], "passi": 1}
+    except (S.ErroreSistemi, KeyError):
+        return None

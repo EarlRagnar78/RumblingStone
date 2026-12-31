@@ -1,5 +1,7 @@
 # ComfyUI locale in container su Bazzite (hero map · Modalità 2 cinematografica)
 
+> **Nota del 18/12 (R-288):** il PC di Jfs è Debian, non Bazzite: per lui vale la Via B (Docker/Podman con `nvidia-container-toolkit`). Le istruzioni Bazzite restano per chi lo usa. La prova della hero map del 18/12 è girata su Kaggle, non qui (`skills/rumblingstone-mapmaking/references/hero-map-comfyui.md`).
+
 > **Cosa ottieni**: un'istanza locale di **ComfyUI** (open source, GPU NVIDIA)
 > su `http://127.0.0.1:8188`, **isolata in un container** così l'OS immutabile
 > di **Bazzite** (Fedora Atomic / `rpm-ostree`) **non viene toccato**: niente

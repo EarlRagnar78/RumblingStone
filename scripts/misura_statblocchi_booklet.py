@@ -75,6 +75,9 @@ _ATTACCO = re.compile(r"[+-]\d+(?:/[+-]\d+)*\s*\(\s*\d+d\d+")
 _COMMENTO = re.compile(r"^(?:\*\*I conti\b|\*\*Perché GS\b|\*\*Benchmark\b|⚠|Boost log\b)")
 
 
+_TESTATA_POTERI = re.compile(r"^\|\s*(?:Potere|Incantesimo)\b")
+
+
 def e_scheda(testo: str) -> bool:
     """CA e pf, più i tiri salvezza o un attacco coi dadi: i numeri di una creatura."""
     return bool(_CA.search(testo) and _PF.search(testo)
@@ -110,7 +113,11 @@ def censisci(md: str) -> list[tuple[str, str]]:
             _, i = sezioni_leggibili(righe, i)
             continue
         if s.startswith("|"):
-            if e_scheda(s):
+            testata = i
+            while testata and righe[testata - 1].strip().startswith("|"):
+                testata -= 1
+            # «| Potere | …» elenca che cosa fa una scheda che c'è già altrove
+            if e_scheda(s) and not _TESTATA_POTERI.match(righe[testata].strip()):
                 fuori.append(("tabella", s))
             i += 1
             continue

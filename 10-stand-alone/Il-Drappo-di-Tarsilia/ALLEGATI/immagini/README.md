@@ -94,9 +94,13 @@ ne conta **diciotto**, e la ragione sta nella skill di direzione artistica §8:
 | 6 | ritratti dei PG | 832 × 1216 |
 | 5 | ritratti PNG: Vesca, Attu, Roncetti, Sfregio, Nonna Grasa | 832 × 1216 |
 | 3 | tavole d'ambiente: la Ruota, la Cena, le stalle | 1536 × 864 |
-| 1 | il Drappo, come oggetto | 832 × 1216 |
+| 1 | il Drappo, come oggetto (master v28, pipeline ibrida R-050) | 864 × 1536 (più basso dell'originale Gemini 1536 × 2752) |
 | 1 | copertina | 832 × 1216 |
 | 2 | spot: la bilancia dell'Oca, la pagina del registro | 800 × 800 |
+
+Il Drappo nel booklet: la copia web è 788×1400 (prima 781×1400) e alla misura di
+stampa fa circa 238 dpi effettivi, contro i 236 di prima. La soglia di
+`misura_stampa.py` è 300 dpi, e l'immagine stava sotto anche prima.
 
 Le **due tavole del §8** (Tarsilia dall'alto, la Ruota il giorno prima) sono
 marcate `serie=extra`: stanno nel file perché fissano il *patto d'inquadratura*

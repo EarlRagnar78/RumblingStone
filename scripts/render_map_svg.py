@@ -69,6 +69,8 @@ import functools
 import base64
 import json
 import heapq
+import bisect
+import itertools
 import math
 import operator
 import os
@@ -3970,6 +3972,7 @@ def _righe_quota(grid: dict) -> list:
             continue
         if tipo == "dislivello" and valore[0].isdigit():
             valore = "+" + valore
+        rif = re.sub(r"\[[^\]]*\]?", "", rif)     # le marche di provenienza non si stampano
         pezzi = [p.strip() for p in re.split(r"[,:;\[(]", rif) if p.strip()]
         if tipo == "quota":      # il soggetto: «s.l.m., il cortile interno» → «cortile interno, 620 m s.l.m.»
             soggetto = next((p for p in pezzi if p != "s.l.m."), "")
@@ -3990,6 +3993,37 @@ def _cartellini_punto(grid: dict) -> list:
         if m and (cella := coord_to_cell(m[1])):
             out.append((cella, [r.strip() for r in m[2].split("|") if r.strip()]))
     return out
+
+
+def _coperture(xs: list, ys: list, w: float, h: float, ox: float, oy: float, piene: list, ingombri: list) -> dict:
+    """Per ogni posto (x, y) di un cartiglio w×h: (caselle non vuote sotto, riquadri toccati).
+    Somme cumulate: il conto posto per posto superava i dieci minuti di validate_maps."""
+    nr, nc = len(piene), len(piene[0])
+    somma = [[0] * (nc + 1)]
+    for riga in piene:
+        somma.append([sopra + sx for sopra, sx in zip(somma[-1], itertools.accumulate(riga, initial=0))])
+    # ogni riquadro tocca un intervallo di colonne e uno di righe: si segna ai quattro angoli e si cumula
+    fini_x, fini_y = [x + w for x in xs], [y + h for y in ys]
+    segni = [[0] * (len(ys) + 1) for _ in range(len(xs) + 1)]
+    for b in ingombri:
+        i0, i1 = bisect.bisect_right(fini_x, b[0]), bisect.bisect_left(xs, b[2])
+        j0, j1 = bisect.bisect_right(fini_y, b[1]), bisect.bisect_left(ys, b[3])
+        if i0 < i1 and j0 < j1:
+            segni[i0][j0] += 1
+            segni[i1][j0] -= 1
+            segni[i0][j1] -= 1
+            segni[i1][j1] += 1
+    esito, colonna = {}, [0] * len(ys)
+    for i, x in enumerate(xs):
+        colonna = [prima + qui for prima, qui in zip(colonna, itertools.accumulate(segni[i][:len(ys)]))]
+        c0 = int((x - ox) // CELL)
+        c1 = max(c0, min(nc, int((x + w - 0.01 - ox) // CELL) + 1))
+        for j, y in enumerate(ys):
+            r0 = int((y - oy) // CELL)
+            r1 = max(r0, min(nr, int((y + h - 0.01 - oy) // CELL) + 1))
+            sotto = somma[r1][c1] - somma[r0][c1] - somma[r1][c0] + somma[r0][c0] if c0 < nc and r0 < nr else 0
+            esito[x, y] = (sotto, colonna[j])
+    return esito
 
 
 def _posa_cartiglio_quota(svg: str, grid: dict, stampa: bool = False) -> str:
@@ -4017,24 +4051,17 @@ def _posa_cartiglio_quota(svg: str, grid: dict, stampa: bool = False) -> str:
         h = corpo * 1.25 * len(righe) + corpo * 0.45
         destra, fondo = ox + n_cols * CELL - w - 4, oy + len(row_nums) * CELL - h - 4
 
-        def coperte(x0, y0):
-            """(caselle non vuote sotto il cartiglio, riquadri toccati)."""
-            libero = _SUOLO_LIBERO | ({"🟫", "⬜", "🟤"} if meta else set())   # sul punto detto vale ogni suolo nudo, anche di grotta
-            piene = sum(rows[row_nums[r]][c] not in libero
-                        for r in range(int((y0 - oy) // CELL), min(len(row_nums), int((y0 + h - 0.01 - oy) // CELL) + 1))
-                        for c in range(int((x0 - ox) // CELL), min(n_cols, int((x0 + w - 0.01 - ox) // CELL) + 1)))
-            tocchi = sum(x0 < b[2] and b[0] < x0 + w and y0 < b[3] and b[1] < y0 + h for b in ingombri)
-            return piene, tocchi
-
         passo = CELL / 2
-        posti = [(ox + 4 + i * passo, oy + 4 + j * passo)
-                 for i in range(max(1, int((destra - ox - 4) / passo) + 1))
-                 for j in range(max(1, int((fondo - oy - 4) / passo) + 1))]
+        xs = [ox + 4 + i * passo for i in range(max(1, int((destra - ox - 4) / passo) + 1))]
+        ys = [oy + 4 + j * passo for j in range(max(1, int((fondo - oy - 4) / passo) + 1))]
+        libero = _SUOLO_LIBERO | ({"🟫", "⬜", "🟤"} if meta else set())   # sul punto detto vale ogni suolo nudo, anche di grotta
+        coperte = _coperture(xs, ys, w, h, ox, oy, [[rows[r][c] not in libero for c in range(n_cols)] for r in row_nums], ingombri)
+        posti = [(x, y) for x in xs for y in ys]
         if meta:
             mete = ((meta[0] - w / 2, meta[1] - h / 2),)
         else:
             mete = ((destra, oy + 4), (ox + 4, oy + 4), (destra, fondo), (ox + 4, fondo))
-        x0, y0 = min(posti, key=lambda p: (*coperte(*p)[::-1], min(math.dist(p, a) for a in mete), p))
+        x0, y0 = min(posti, key=lambda p: (*coperte[p][::-1], min(math.dist(p, a) for a in mete), p))
         ingombri.append((x0, y0, x0 + w, y0 + h))
         filo = ""
         if meta:       # il filo dice a che punto si riferisce, se il cartellino è finito lontano

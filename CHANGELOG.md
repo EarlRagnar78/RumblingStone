@@ -19,6 +19,7 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 
 ### Corretto
 
+- Mappe: il render con i cartigli delle quote è di nuovo rapido (`validate_maps.py` da 408 s a 97 s), e sul cartiglio del cortile di Hammerfist nel 372 (M7-B), anche nella copia dei giocatori, al posto della marca «[CANONE — DM …]» ora c'è il luogo.
 - ARC-07, piano della Terra: la battuta di Moradin prima della partenza non anticipa più il Tempio, il guardiano e i Cristalli Viventi, e il box dell'orizzonte descrive solo ciò che si vede dalle piattaforme (oceano e Tempio compaiono alla Scena 6). Booklet della serata e volume dell'arco sono aggiornati nei sorgenti `.hb.md`.
 - ARC-08, battaglia campale: nella tabella del bianco di DEF-1 i nove numeri erano più bassi di 1 rispetto all'orda terrificante. Il libretto e la parte del DM dicono meglio che cosa decide il conto di fine assedio, quanti reparti guida il capitano di chi ha perso l'eroe e i bonus di Dara, compreso il +1 a colpire entro 9 metri.
 - ARC-08: il Nemico Prescelto di Dara Occhiolesto è quello del ranger 8°

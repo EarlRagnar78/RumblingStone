@@ -185,6 +185,35 @@ def _affollata(tema="pergamena", stampa=False, angolo="B2"):
 RESE = (("pergamena", False), ("pergamena", True), ("pianta", False), ("pianta", True))
 
 
+class MarcaFuoriDalCartiglioTest(unittest.TestCase):
+    def test_la_marca_di_provenienza_non_si_stampa(self):
+        note = ["@quota 620 m ; s.l.m. [CANONE — DM 2026-11-04: piana a 520 m]"]
+        self.assertEqual(R._righe_quota({"annotations": note}), ["620 m s.l.m."])
+
+
+class CoperturaDelCartiglioTest(unittest.TestCase):
+    def test_le_somme_cumulate_contano_come_il_conto_posto_per_posto(self):
+        import random
+        rnd, C = random.Random(7), R.CELL
+        for _ in range(200):
+            nr, nc = rnd.randint(1, 9), rnd.randint(1, 9)
+            piene = [[rnd.random() < 0.5 for _ in range(nc)] for _ in range(nr)]
+            box = []
+            for _ in range(rnd.randint(0, 30)):
+                x, y = rnd.uniform(-C, nc * C), rnd.uniform(-C, nr * C)
+                box.append((x, y, x + rnd.uniform(0, 3 * C), y + rnd.uniform(0, 3 * C)))
+            w, h = rnd.uniform(5, 5 * C), rnd.uniform(5, 3 * C)
+            xs = [4 + i * C / 2 for i in range(rnd.randint(1, 2 * nc))]
+            ys = [4 + j * C / 2 for j in range(rnd.randint(1, 2 * nr))]
+            attesi = {(x0, y0): (
+                sum(piene[r][c]
+                    for r in range(int(y0 // C), min(nr, int((y0 + h - 0.01) // C) + 1))
+                    for c in range(int(x0 // C), min(nc, int((x0 + w - 0.01) // C) + 1))),
+                sum(x0 < b[2] and b[0] < x0 + w and y0 < b[3] and b[1] < y0 + h for b in box))
+                for x0 in xs for y0 in ys}
+            self.assertEqual(R._coperture(xs, ys, w, h, 0, 0, piene, box), attesi)
+
+
 class CartiglioAlSicuroTest(unittest.TestCase):
     def test_non_copre_pedine_edifici_tettoie_e_scale(self):
         for tema, stampa in RESE:

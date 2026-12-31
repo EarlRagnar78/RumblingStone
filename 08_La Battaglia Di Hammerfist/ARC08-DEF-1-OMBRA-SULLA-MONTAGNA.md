@@ -1014,7 +1014,7 @@ Base dei numeri: hobgoblin regolare e sergente, velocità 6 m (A.3, A.4). SRD, *
 <!-- /apparato -->
 
 > **Read-aloud (Mercer lead) — il torrione, i due che corrono (quando partono i due scout).** *Il sergente
-> conta i suoi con gli occhi, e grida due parole in goblin. Due hobgoblin voltano
+> conta i suoi con l'occhio buono, e grida due parole in goblin. Due hobgoblin voltano
 > le spalle e corrono verso i tornanti, con gli scudi che sbattono sulla cotta di
 > maglia. Che fate?*
 

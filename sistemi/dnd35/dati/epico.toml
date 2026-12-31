@@ -1,0 +1,1189 @@
+# sistemi/dnd35/dati/epico.toml — il livello epico del 3.5
+#
+# GENERATO da plans/esperimenti/r292-mitico-epico/estrai_mitico_epico.py da SRD 3.5, Epic Spells e Epic Class
+# Progressions (olimot/srd-v3.5-md@c7f30a0c, Open Game Content, OGL 1.0a). Non si corregge a mano.
+# Solo nome e numeri: CD di Spellcraft, costo di sviluppo, semi, fattori, dadi vita e tabelle (R-292, lotto 8).
+
+[[incantesimi]]
+nome = "Animus Blast"
+scuola = "Evocation"
+descrittori = ["Cold"]
+cd_spellcraft = 50
+tiro_salvezza = "Reflex half"
+ri = true
+sviluppo_mo = 450000
+sviluppo_giorni = 9
+sviluppo_xp = 18000
+semi = [{ nome = "energy", cd = 19 }, { nome = "animate dead", cd = 23 }]
+fattori_cd = [-12, 20]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Animus Blizzard"
+scuola = "Evocation"
+descrittori = ["Cold"]
+cd_spellcraft = 78
+tiro_salvezza = "Reflex half"
+ri = true
+sviluppo_mo = 702000
+sviluppo_giorni = 15
+sviluppo_xp = 28080
+semi = [{ nome = "energy", cd = 19 }, { nome = "animate dead", cd = 23 }]
+fattori_cd = [40, -4]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Contingent Resurrection"
+scuola = "Conjuration"
+sottoscuola = "Healing"
+cd_spellcraft = 52
+tiro_salvezza = "None (see text)"
+ri = true
+sviluppo_mo = 468000
+sviluppo_giorni = 10
+sviluppo_xp = 18720
+semi = [{ nome = "life", cd = 27 }]
+fattori_cd = [25]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Create Living Vault"
+scuola = "Conjuration"
+sottoscuola = "Creation"
+cd_spellcraft = 58
+tiro_salvezza = "None"
+ri = false
+sviluppo_mo = 540000
+sviluppo_giorni = 11
+sviluppo_xp = 21600
+semi = [{ nome = "animate", cd = 25 }, { nome = "large chunk of stone, fortify", cd = 27 }]
+fattori_cd = [20, 184, 105, 28, 15, -20, -200, -9]
+moltiplicatori_cd = [5]
+rituale = true
+
+[[incantesimi]]
+nome = "Crown of Vermin"
+scuola = "Conjuration"
+sottoscuola = "Summoning"
+cd_spellcraft = 56
+tiro_salvezza = "None (see text)"
+ri = false
+sviluppo_mo = 504000
+sviluppo_giorni = 11
+sviluppo_xp = 20160
+semi = [{ nome = "summon", cd = 14 }, { nome = "fortify", cd = 17 }]
+fattori_cd = [8, 15, 2, 2, -2]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Damnation"
+scuola = "Enchantment"
+sottoscuola = "Compulsion"
+descrittori = ["Teleportation", "Mind-Affecting"]
+cd_spellcraft = 97
+tiro_salvezza = "Will negates (see text)"
+ri = true
+sviluppo_mo = 873000
+sviluppo_giorni = 18
+sviluppo_xp = 34920
+semi = [{ nome = "foresee", cd = 17 }, { nome = "transport", cd = 27 }, { nome = "compel", cd = 19 }]
+fattori_cd = [4, 4, 20, 30, -24]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Demise Unseen"
+scuola = "Necromancy"
+sottoscuola = "Death, Evil"
+scuole_in_piu = ["Illusion (Figment)"]
+cd_spellcraft = 80
+tiro_salvezza = "Fort negates"
+ri = true
+sviluppo_mo = 738000
+sviluppo_giorni = 15
+sviluppo_xp = 29520
+semi = [{ nome = "slay", cd = 25 }, { nome = "animate dead", cd = 23 }, { nome = "delude", cd = 14 }]
+fattori_cd = [-10, 8, 20]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Dire Winter"
+scuola = "Evocation"
+descrittori = ["Cold"]
+cd_spellcraft = 319
+tiro_salvezza = "None"
+ri = false
+sviluppo_mo = 2871000
+sviluppo_giorni = 58
+sviluppo_xp = 114840
+semi = [{ nome = "energy", cd = 19 }]
+fattori_cd = [400, -100]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Dragon Knight"
+scuola = "Conjuration"
+sottoscuola = "Summoning"
+descrittori = ["Fire"]
+cd_spellcraft = 38
+tiro_salvezza = "None (see text)"
+ri = false
+sviluppo_mo = 342000
+sviluppo_giorni = 7
+sviluppo_xp = 13680
+semi = [{ nome = "summon", cd = 14 }]
+fattori_cd = [10, 24, 20, -30]
+moltiplicatori_cd = []
+rituale = true
+
+[[incantesimi]]
+nome = "Dragon Strike"
+scuola = "Conjuration"
+sottoscuola = "Summoning"
+descrittori = ["Fire"]
+cd_spellcraft = 50
+tiro_salvezza = "None (see text)"
+ri = false
+sviluppo_mo = 450000
+sviluppo_giorni = 9
+sviluppo_xp = 18000
+semi = [{ nome = "summon", cd = 14 }]
+fattori_cd = [10, 24, 20, -187, -240]
+moltiplicatori_cd = [10]
+rituale = true
+
+[[incantesimi]]
+nome = "Dreamscape"
+scuola = "Conjuration"
+descrittori = ["Teleportation"]
+cd_spellcraft = 29
+tiro_salvezza = "Yes (harmless) (see text) S"
+ri = true
+sviluppo_mo = 261000
+sviluppo_giorni = 6
+sviluppo_xp = 10400
+semi = [{ nome = "transport", cd = 27 }]
+fattori_cd = [2]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Eclipse"
+scuola = "Conjuration"
+sottoscuola = "Creation"
+descrittori = ["Transportation"]
+cd_spellcraft = 42
+tiro_salvezza = "None"
+ri = false
+sviluppo_mo = 378000
+sviluppo_giorni = 8
+sviluppo_xp = 151200
+semi = [{ nome = "conjure", cd = 21 }, { nome = "transport", cd = 27 }]
+fattori_cd = [40, 2, 10, -18, -40]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Eidolon"
+scuola = "Conjuration"
+sottoscuola = "Creation"
+descrittori = ["Transportation"]
+cd_spellcraft = 79
+tiro_salvezza = "None"
+ri = false
+sviluppo_mo = 711000
+sviluppo_giorni = 15
+sviluppo_xp = 28440
+semi = [{ nome = "conjure", cd = 21 }, { nome = "transform", cd = 21 }, { nome = "transport", cd = 27 }]
+fattori_cd = [10, 25, -25]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Enslave"
+scuola = "Enchantment"
+sottoscuola = "Compulsion"
+descrittori = ["Mind-Affecting"]
+cd_spellcraft = 80
+tiro_salvezza = "Will negates"
+ri = true
+sviluppo_mo = 720000
+sviluppo_giorni = 15
+sviluppo_xp = 28800
+semi = [{ nome = "compel", cd = 19 }]
+fattori_cd = [11, 20, -2, -68, -100]
+moltiplicatori_cd = [5]
+rituale = true
+
+[[incantesimi]]
+nome = "Epic Counterspell"
+scuola = "Abjuration"
+cd_spellcraft = 69
+tiro_salvezza = "None"
+ri = false
+sviluppo_mo = 621000
+sviluppo_giorni = 13
+sviluppo_xp = 24840
+semi = [{ nome = "dispel", cd = 19 }]
+fattori_cd = [30, 20]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Epic Mage Armor"
+scuola = "Conjuration"
+sottoscuola = "Creation"
+descrittori = ["Force"]
+cd_spellcraft = 46
+tiro_salvezza = "Will negates (harmless)"
+ri = true
+sviluppo_mo = 414000
+sviluppo_giorni = 9
+sviluppo_xp = 16560
+semi = [{ nome = "armor", cd = 14 }]
+fattori_cd = [32]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Epic Repulsion"
+scuola = "Abjuration"
+cd_spellcraft = 52
+tiro_salvezza = "None"
+ri = true
+sviluppo_mo = 468000
+sviluppo_giorni = 10
+sviluppo_xp = 18720
+semi = [{ nome = "ward", cd = 14 }]
+fattori_cd = [-18]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Epic Spell Reflection"
+scuola = "Abjuration"
+cd_spellcraft = 68
+tiro_salvezza = "None"
+ri = true
+sviluppo_mo = 630000
+sviluppo_giorni = 13
+sviluppo_xp = 25200
+semi = [{ nome = "reflect", cd = 27 }]
+fattori_cd = [160, 2, -20, -82, -20, -90, -665]
+moltiplicatori_cd = [5]
+rituale = false
+
+[[incantesimi]]
+nome = "Eternal Freedom"
+scuola = "Abjuration"
+cd_spellcraft = 150
+tiro_salvezza = "Will negates"
+ri = true
+sviluppo_mo = 1350000
+sviluppo_giorni = 27
+sviluppo_xp = 54000
+semi = [{ nome = "ward", cd = 14 }]
+fattori_cd = [0, 8, 4, 16, 6, 6, 0, 4, 6, 16, 4, -170, -100]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Greater Spell Resistance"
+scuola = "Transmutation"
+cd_spellcraft = 45
+tiro_salvezza = "Will negates (harmless)"
+ri = true
+sviluppo_mo = 405000
+sviluppo_giorni = 9
+sviluppo_xp = 16200
+semi = [{ nome = "fortify", cd = 27 }]
+fattori_cd = [40, -22]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Greater Ruin"
+scuola = "Transmutation"
+cd_spellcraft = 59
+tiro_salvezza = "Fortitude half"
+ri = true
+sviluppo_mo = 531000
+sviluppo_giorni = 11
+sviluppo_xp = 21240
+semi = [{ nome = "destroy", cd = 29 }]
+fattori_cd = [30, 20, -20]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Hellball"
+scuola = "Evocation"
+descrittori = ["Acid", "Fire", "Electricity", "Sonic"]
+cd_spellcraft = 90
+tiro_salvezza = "Reflex half"
+ri = true
+sviluppo_mo = 810000
+sviluppo_giorni = 17
+sviluppo_xp = 32400
+semi = [{ nome = "energy", cd = 76 }]
+fattori_cd = [6, 20, -10, -2]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Kinetic Control"
+scuola = "Abjuration"
+cd_spellcraft = 100
+sviluppo_mo = 927000
+sviluppo_giorni = 19
+sviluppo_xp = 37080
+semi = [{ nome = "ward", cd = 14 }, { nome = "reflect", cd = 27 }]
+fattori_cd = [4, 30, 25]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Let Go of Me"
+scuola = "Transmutation"
+cd_spellcraft = 43
+tiro_salvezza = "Fortitude half"
+ri = true
+sviluppo_mo = 387000
+sviluppo_giorni = 8
+sviluppo_xp = 15480
+semi = [{ nome = "destroy", cd = 29 }]
+fattori_cd = [28, 4, -8, -10]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Living Lightning"
+scuola = "Evocation"
+descrittori = ["Electricity"]
+cd_spellcraft = 140
+tiro_salvezza = "Reflex half"
+ri = true
+sviluppo_mo = 1260000
+sviluppo_giorni = 26
+sviluppo_xp = 50400
+semi = [{ nome = "life", cd = 27 }, { nome = "energy", cd = 19 }]
+fattori_cd = [20, 4]
+moltiplicatori_cd = [2]
+rituale = false
+
+[[incantesimi]]
+nome = "Lord of Nightmares"
+scuola = "Conjuration"
+sottoscuola = "Summoning"
+cd_spellcraft = 50
+tiro_salvezza = "None"
+ri = false
+sviluppo_mo = 450000
+sviluppo_giorni = 9
+sviluppo_xp = 18000
+semi = [{ nome = "summon", cd = 14 }]
+fattori_cd = [58, -20, 20, -12, -10]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Mass Frog"
+scuola = "Transmutation"
+cd_spellcraft = 55
+tiro_salvezza = "Fortitude negates"
+ri = true
+sviluppo_mo = 495000
+sviluppo_giorni = 10
+sviluppo_xp = 19800
+semi = [{ nome = "transform", cd = 21 }]
+fattori_cd = [10, 4, 20]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Momento Mori"
+scuola = "Necromancy"
+descrittori = ["Death"]
+cd_spellcraft = 86
+tiro_salvezza = "Fortitude partial (see text)"
+ri = true
+sviluppo_mo = 774000
+sviluppo_giorni = 16
+sviluppo_xp = 30960
+semi = [{ nome = "slay", cd = 25 }]
+fattori_cd = [8, 28, 4, 20]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Mummy Dust"
+scuola = "Necromancy"
+descrittori = ["Evil"]
+cd_spellcraft = 35
+tiro_salvezza = "None"
+ri = false
+sviluppo_mo = 315000
+sviluppo_giorni = 7
+sviluppo_xp = 12600
+semi = [{ nome = "animate dead", cd = 23 }]
+fattori_cd = [20, -4, -4]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Nailed to the Sky"
+scuola = "Conjuration"
+descrittori = ["Teleportation"]
+cd_spellcraft = 62
+tiro_salvezza = "Will negates"
+ri = true
+sviluppo_mo = 558000
+sviluppo_giorni = 12
+sviluppo_xp = 22320
+semi = [{ nome = "foresee", cd = 17 }, { nome = "transport", cd = 27 }]
+fattori_cd = [4, 4, 20, -10]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Origin of Species: Achaierai"
+scuola = "Conjuration"
+sottoscuola = "Creation, Healing"
+cd_spellcraft = 38
+tiro_salvezza = "None"
+ri = false
+sviluppo_mo = 360000
+sviluppo_giorni = 8
+sviluppo_xp = 14400
+semi = [{ nome = "conjure", cd = 21 }, { nome = "life", cd = 27 }, { nome = "fortify", cd = 17 }]
+fattori_cd = [20, 12, 6, 33, 15, -50, -20, -200, -100, -187, -150, -10]
+moltiplicatori_cd = [5]
+rituale = false
+
+[[incantesimi]]
+nome = "Peripety"
+scuola = "Abjuration"
+cd_spellcraft = 27
+sviluppo_mo = 243000
+sviluppo_giorni = 5
+sviluppo_xp = 9720
+semi = [{ nome = "reflect", cd = 27 }]
+fattori_cd = []
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Pestilence"
+scuola = "Conjuration"
+scuole_in_piu = ["Necromancy"]
+cd_spellcraft = 104
+tiro_salvezza = "Fortitude negates"
+ri = true
+sviluppo_mo = 936000
+sviluppo_giorni = 19
+sviluppo_xp = 37440
+semi = [{ nome = "afflict", cd = 19 }]
+fattori_cd = [10, 10, 200, 21, -18, -38, -100]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Rain of Fire"
+scuola = "Evocation"
+descrittori = ["Fire"]
+cd_spellcraft = 50
+tiro_salvezza = "Reflex negates (see text)"
+ri = true
+sviluppo_mo = 450000
+sviluppo_giorni = 9
+sviluppo_xp = 18000
+semi = [{ nome = "energy", cd = 19 }, { nome = "energy", cd = 19 }]
+fattori_cd = [12]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Raise Island"
+scuola = "Conjuration"
+sottoscuola = "Creation"
+cd_spellcraft = 38
+tiro_salvezza = "None"
+ri = false
+sviluppo_mo = 360000
+sviluppo_giorni = 8
+sviluppo_xp = 14400
+semi = [{ nome = "conjure", cd = 21 }]
+fattori_cd = [2, 40, 133, -20, -130, -361, -11, -400, -20]
+moltiplicatori_cd = [5]
+rituale = false
+
+[[incantesimi]]
+nome = "Ruin"
+scuola = "Transmutation"
+cd_spellcraft = 27
+tiro_salvezza = "Fortitude half"
+ri = true
+sviluppo_mo = 243000
+sviluppo_giorni = 5
+sviluppo_xp = 9720
+semi = [{ nome = "destroy", cd = 29 }]
+fattori_cd = [18, -20]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Safe Time"
+scuola = "Conjuration"
+descrittori = ["Teleportation"]
+cd_spellcraft = 64
+tiro_salvezza = "None"
+ri = false
+sviluppo_mo = 576000
+sviluppo_giorni = 12
+sviluppo_xp = 23040
+semi = [{ nome = "transport", cd = 27 }]
+fattori_cd = [8, 4, 25]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Soul Dominion"
+scuola = "Divination"
+scuole_in_piu = ["Enchantment (Compulsion)"]
+descrittori = ["Mind-Affecting"]
+cd_spellcraft = 72
+tiro_salvezza = "Will negates (see text)"
+ri = false
+sviluppo_mo = 648000
+sviluppo_giorni = 13
+sviluppo_xp = 25920
+semi = [{ nome = "contact", cd = 23 }, { nome = "reveal", cd = 19 }, { nome = "compel", cd = 19 }]
+fattori_cd = [8, 10, 11, -18]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Soul Scry"
+scuola = "Divination"
+cd_spellcraft = 55
+tiro_salvezza = "Will negates"
+ri = false
+sviluppo_mo = 495000
+sviluppo_giorni = 10
+sviluppo_xp = 19800
+semi = [{ nome = "contact", cd = 23 }, { nome = "reveal", cd = 19 }, { nome = "conceal", cd = 17 }]
+fattori_cd = [8, 6, -18]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Spell Worm"
+scuola = "Enchantment"
+sottoscuola = "Compulsion"
+descrittori = ["Mind-Affecting"]
+cd_spellcraft = 45
+tiro_salvezza = "Will negates"
+ri = true
+sviluppo_mo = 405000
+sviluppo_giorni = 9
+sviluppo_xp = 16200
+semi = [{ nome = "compel", cd = 19 }]
+fattori_cd = [6, 20]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Summon Behemoth"
+scuola = "Conjuration"
+sottoscuola = "Summoning"
+cd_spellcraft = 72
+tiro_salvezza = "None"
+ri = false
+sviluppo_mo = 648000
+sviluppo_giorni = 13
+sviluppo_xp = 25920
+semi = [{ nome = "summon", cd = 14 }]
+fattori_cd = [38, 20]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Superb Dispelling"
+scuola = "Abjuration"
+cd_spellcraft = 59
+tiro_salvezza = "None"
+ri = false
+sviluppo_mo = 531000
+sviluppo_giorni = 11
+sviluppo_xp = 21240
+semi = [{ nome = "dispel", cd = 19 }]
+fattori_cd = [30, 20, -10]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Time Duplicate"
+scuola = "Conjuration"
+descrittori = ["Teleportation"]
+cd_spellcraft = 71
+tiro_salvezza = "None (harmless)"
+ri = false
+sviluppo_mo = 639000
+sviluppo_giorni = 13
+sviluppo_xp = 25560
+semi = [{ nome = "transport", cd = 27 }]
+fattori_cd = [8, 8, 28]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Vengeful Gaze of God"
+scuola = "Transmutation"
+cd_spellcraft = 419
+tiro_salvezza = "Fortitude half"
+ri = true
+sviluppo_mo = 3771000
+sviluppo_giorni = 76
+sviluppo_xp = 150840
+semi = [{ nome = "destroy", cd = 29 }]
+fattori_cd = [570, 20, -200]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Verdigris"
+scuola = "Conjuration"
+sottoscuola = "Creation"
+cd_spellcraft = 58
+tiro_salvezza = "Reflex half"
+ri = false
+sviluppo_mo = 522000
+sviluppo_giorni = 11
+sviluppo_xp = 20880
+semi = [{ nome = "conjure", cd = 21 }]
+fattori_cd = [2, 16, 19]
+moltiplicatori_cd = []
+rituale = false
+
+[[incantesimi]]
+nome = "Verdigris Tsunami"
+scuola = "Conjuration"
+sottoscuola = "Creation"
+cd_spellcraft = 170
+tiro_salvezza = "Reflex half"
+ri = false
+sviluppo_mo = 1530000
+sviluppo_giorni = 31
+sviluppo_xp = 61200
+semi = [{ nome = "conjure", cd = 21 }]
+fattori_cd = [2, 196, 8, 19, 60, -18, -121, -21]
+moltiplicatori_cd = [5]
+rituale = false
+
+[[semi]]
+nome = "Afflict"
+scuola = "Enchantment"
+sottoscuola = "Compulsion"
+descrittori = ["Fear", "Mind-Affecting"]
+cd_spellcraft = 14
+tiro_salvezza = "Will negates"
+ri = true
+
+[[semi]]
+nome = "Animate"
+scuola = "Transmutation"
+cd_spellcraft = 25
+tiro_salvezza = "None"
+ri = false
+
+[[semi]]
+nome = "Animate Dead"
+scuola = "Necromancy"
+descrittori = ["Evil"]
+cd_spellcraft = 23
+tiro_salvezza = "None"
+ri = false
+
+[[semi]]
+nome = "Armor"
+scuola = "Conjuration"
+sottoscuola = "Creation"
+descrittori = ["Force"]
+cd_spellcraft = 14
+tiro_salvezza = "Will negates (harmless)"
+ri = true
+
+[[semi]]
+nome = "Banish"
+scuola = "Abjuration"
+cd_spellcraft = 27
+tiro_salvezza = "Will negates"
+ri = true
+
+[[semi]]
+nome = "Compel"
+scuola = "Enchantment"
+sottoscuola = "Compulsion"
+descrittori = ["Mind-Affecting"]
+cd_spellcraft = 19
+tiro_salvezza = "Will negates"
+ri = true
+
+[[semi]]
+nome = "Conceal"
+scuola = "Illusion"
+sottoscuola = "Glamer"
+cd_spellcraft = 17
+tiro_salvezza = "None or Will negates (harmless, object)"
+ri = false
+
+[[semi]]
+nome = "Conjure"
+scuola = "Conjuration"
+sottoscuola = "Creation"
+cd_spellcraft = 21
+tiro_salvezza = "None"
+ri = false
+
+[[semi]]
+nome = "Contact"
+scuola = "Divination"
+cd_spellcraft = 23
+tiro_salvezza = "None"
+ri = false
+
+[[semi]]
+nome = "Delude"
+scuola = "Illusion"
+sottoscuola = "Figment"
+cd_spellcraft = 14
+tiro_salvezza = "Will disbelief (if interacted with)"
+ri = false
+
+[[semi]]
+nome = "Destroy"
+scuola = "Transmutation"
+cd_spellcraft = 29
+tiro_salvezza = "Fortitude half"
+ri = true
+
+[[semi]]
+nome = "Dispel"
+scuola = "Abjuration"
+cd_spellcraft = 19
+tiro_salvezza = "None"
+ri = false
+
+[[semi]]
+nome = "Energy"
+scuola = "Evocation"
+descrittori = ["Acid", "Fire", "Electricity", "Cold", "or Sonic"]
+cd_spellcraft = 19
+tiro_salvezza = "Reflex half"
+ri = true
+
+[[semi]]
+nome = "Foresee"
+scuola = "Divination"
+cd_spellcraft = 17
+
+[[semi]]
+nome = "Fortify"
+scuola = "Transmutation"
+cd_spellcraft = 17
+tiro_salvezza = "Will negates (harmless)"
+ri = true
+
+[[semi]]
+nome = "Heal"
+scuola = "Conjuration"
+sottoscuola = "Healing"
+cd_spellcraft = 25
+tiro_salvezza = "Yes (harmless; see text)"
+ri = true
+
+[[semi]]
+nome = "Life"
+scuola = "Conjuration"
+sottoscuola = "Healing"
+cd_spellcraft = 27
+tiro_salvezza = "None (see text)"
+ri = true
+
+[[semi]]
+nome = "Reflect"
+scuola = "Abjuration"
+cd_spellcraft = 27
+
+[[semi]]
+nome = "Reveal"
+scuola = "Divination"
+cd_spellcraft = 19
+tiro_salvezza = "None"
+ri = false
+
+[[semi]]
+nome = "Slay"
+scuola = "Necromancy"
+descrittori = ["Death"]
+cd_spellcraft = 25
+tiro_salvezza = "Fortitude partial or half (see text)"
+ri = true
+
+[[semi]]
+nome = "Summon"
+scuola = "Conjuration"
+sottoscuola = "Summoning"
+cd_spellcraft = 14
+tiro_salvezza = "Will negates (see text)"
+ri = true
+
+[[semi]]
+nome = "Transform"
+scuola = "Transmutation"
+cd_spellcraft = 21
+tiro_salvezza = "Fortitude negates (see text)"
+ri = true
+
+[[semi]]
+nome = "Transport"
+scuola = "Conjuration"
+descrittori = ["Teleportation"]
+cd_spellcraft = 27
+tiro_salvezza = "None or Will negates (see text)"
+ri = false
+
+[[semi]]
+nome = "Ward"
+scuola = "Abjuration"
+cd_spellcraft = 14
+tiro_salvezza = "None"
+ri = true
+
+[[classi]]
+nome = "Epic Barbarian"
+dado_vita = 12
+punti_abilita = 4
+talento_bonus_ogni = 4
+talento_bonus_oltre = 20
+talento_bonus_primo = 24
+talenti_bonus = ["Armor Skin", "Chaotic Rage", "Damage Reduction", "Devastating Critical", "Dire Charge", "Epic Endurance", "Epic Prowess", "Epic Speed", "Epic Toughness", "Epic Weapon Focus", "Fast Healing", "Incite Rage", "Legendary Climber", "Legendary Leaper", "Legendary Rider", "Legendary Tracker", "Legendary Wrestler", "Mighty Rage", "Overwhelming Critical", "Ruinous Rage", "Terrifying Rage", "Thundering Rage"]
+colonne = ["Barbarian Level", "Special"]
+righe = [
+  ["21st", "Trap sense +7"],
+  ["22nd", "Damage reduction 6/-"],
+  ["23rd", "-"],
+  ["24th", "Rage 7/day, Trap sense +8, bonus feat"],
+  ["25th", "Damage reduction 7/-"],
+  ["26th", "-"],
+  ["27th", "Trap sense +9"],
+  ["28th", "Damage reduction 8/-, Rage 8/day, bonus feat"],
+  ["29th", "-"],
+  ["30th", "Trap sense +10"],
+]
+
+[[classi]]
+nome = "Epic Bard"
+dado_vita = 6
+punti_abilita = 6
+talento_bonus_ogni = 3
+talento_bonus_oltre = 20
+talento_bonus_primo = 23
+talenti_bonus = ["Augmented Alchemy", "Deafening Song", "Epic Inspiration", "Epic Leadership", "Epic Reputation", "Epic Skill Focus", "Group Inspiration", "Hindering Song", "Improved Combat Casting", "Improved Metamagic", "Improved Spell Capacity", "Inspire Excellence", "Lasting Inspiration", "Master Staff", "Master Wand", "Music of the Gods", "Permanent Emanation", "Polyglot", "Ranged Inspiration", "Rapid Inspiration", "Reactive Countersong", "Spell Knowledge", "Spell Stowaway", "Spell Opportunity", "Tenacious Magic"]
+colonne = ["Bard Level", "Special"]
+righe = [
+  ["21st", "-"],
+  ["22nd", "-"],
+  ["23rd", "Bonus feat"],
+  ["24th", "-"],
+  ["25th", "-"],
+  ["26th", "Inspire Courage +5, Bonus feat"],
+  ["27th", "-"],
+  ["28th", "-"],
+  ["29th", "Bonus feat"],
+  ["30th", "-"],
+]
+
+[[classi]]
+nome = "Epic Cleric"
+dado_vita = 8
+punti_abilita = 2
+talento_bonus_ogni = 3
+talento_bonus_oltre = 20
+talento_bonus_primo = 23
+talenti_bonus = ["Armor Skin", "Automatic Quicken Spell", "Automatic Silent Spell", "Automatic Still Spell", "Bonus Domain", "Enhance Spell", "Epic Spell Focus", "Epic Spell Penetration", "Epic Spellcasting", "Ignore Material Components", "Improved Alignment-Based Casting", "Improved Combat Casting", "Improved Heighten Spell", "Improved Metamagic", "Improved Spell Capacity", "Intensify Spell", "Multispell", "Negative Energy Burst", "Permanent Emanation", "Planar Turning", "Positive Energy Aura", "Spectral Strike", "Spell Stowaway", "Spell Opportunity", "Spontaneous Domain Access", "Spontaneous Spell", "Tenacious Magic", "Undead Mastery", "Zone of Animation"]
+colonne = ["Cleric Level", "Special"]
+righe = [
+  ["21st", "-"],
+  ["22nd", "-"],
+  ["23rd", "Bonus feat"],
+  ["24th", "-"],
+  ["25th", "-"],
+  ["26th", "Bonus feat"],
+  ["27th", "-"],
+  ["28th", "-"],
+  ["29th", "Bonus feat"],
+  ["30th", "-"],
+]
+
+[[classi]]
+nome = "Epic Druid"
+dado_vita = 8
+punti_abilita = 4
+talento_bonus_ogni = 4
+talento_bonus_oltre = 20
+talento_bonus_primo = 24
+talenti_bonus = ["Automatic Quicken Spell", "Automatic Silent Spell", "Automatic Still Spell", "Colossal Wild Shape", "Diminutive Wild Shape", "Dragon Wild Shape", "Energy Resistance", "Enhance Spell", "Epic Spell Focus", "Epic Spell Penetration", "Epic Spellcasting", "Fast Healing", "Fine Wild Shape", "Gargantuan Wild Shape", "Ignore Material Components", "Improved Combat Casting", "Improved Elemental Wild Shape", "Improved Heighten Spell", "Improved Metamagic", "Improved Spell Capacity", "Intensify Spell", "Magical Beast Companion", "Magical Beast Wild Shape", "Multi-spell", "Perfect Health", "Permanent Emanation", "Plant Wild Shape", "Spell Stowaway", "Spell Opportunity", "Spontaneous Spell", "Tenacious Magic", "Vermin Wild Shape"]
+colonne = ["Druid Level", "Special"]
+righe = [
+  ["21st", "-"],
+  ["22nd", "Wild shape 7/day"],
+  ["23rd", "-"],
+  ["24th", "Bonus feat"],
+  ["25th", "-"],
+  ["26th", "Wild shape 8/day"],
+  ["27th", "-"],
+  ["28th", "Bonus feat"],
+  ["29th", "-"],
+  ["30th", "Wild shape 9/day"],
+]
+
+[[classi]]
+nome = "Epic Fighter"
+dado_vita = 10
+punti_abilita = 2
+talento_bonus_ogni = 2
+talento_bonus_oltre = 20
+talento_bonus_primo = 22
+talenti_bonus = ["Armor Skin", "Combat Archery", "Damage Reduction", "Devastating Critical", "Dire Charge", "Distant Shot", "Energy Resistance", "Epic Endurance", "Epic Leadership", "Epic Prowess", "Epic Toughness", "Epic Weapon Focus", "Epic Weapon Specialization", "Exceptional Deflection", "Improved Combat Reflexes", "Improved Manyshot", "Improved Stunning Fist", "Improved Whirlwind Attack", "Infinite Deflection", "Instant Reload", "Legendary Commander", "Legendary Rider", "Legendary Wrestler", "Overwhelming Critical", "Penetrate Damage Reduction", "Perfect Two-Weapon Fighting", "Reflect Arrows", "Spellcasting Harrier", "Storm of Throws", "Superior Initiative", "Swarm of Arrows", "Two-Weapon Rend", "Uncanny Accuracy"]
+colonne = ["Fighter Level", "Special"]
+righe = [
+  ["21st", "-"],
+  ["22nd", "Bonus feat"],
+  ["23rd", "-"],
+  ["24th", "Bonus feat"],
+  ["25th", "-"],
+  ["26th", "Bonus feat"],
+  ["27th", "-"],
+  ["28th", "Bonus feat"],
+  ["29th", "-"],
+  ["30th", "Bonus feat"],
+]
+
+[[classi]]
+nome = "Epic Monk"
+dado_vita = 8
+punti_abilita = 4
+talento_bonus_ogni = 5
+talento_bonus_oltre = 20
+talento_bonus_primo = 25
+talenti_bonus = ["Armor Skin", "Blinding Speed", "Damage Reduction", "Energy Resistance", "Epic Prowess", "Epic Speed", "Epic Toughness", "Exceptional Deflection", "Fast Healing", "Improved Combat Reflexes", "Improved Ki Strike", "Improved Spell Resistance", "Improved Stunning Fist", "Infinite Deflection", "Keen Strike", "Legendary Climber", "Legendary Wrestler", "Reflect Arrows", "Righteous Strike", "Self-Concealment", "Shattering Strike", "Vorpal Strike"]
+colonne = ["Monk Level", "AC Bonus", "Unarmored Speed Bonus", "Special"]
+righe = [
+  ["21st", "+4", "+70 ft.", ""],
+  ["22nd", "+4", "+70 ft.", ""],
+  ["23rd", "+4", "+70 ft.", ""],
+  ["24th", "+4", "+80 ft.", ""],
+  ["25th", "+5", "+80 ft.", "Bonus feat"],
+  ["26th", "+5", "+80 ft.", ""],
+  ["27th", "+5", "+90 ft.", ""],
+  ["28th", "+5", "+90 ft.", ""],
+  ["29th", "+5", "+90 ft.", ""],
+  ["30th", "+6", "+100ft.", "Bonus feat"],
+]
+
+[[classi]]
+nome = "Epic Paladin"
+dado_vita = 10
+punti_abilita = 2
+talento_bonus_ogni = 3
+talento_bonus_oltre = 20
+talento_bonus_primo = 23
+talenti_bonus = ["Armor Skin", "Devastating Critical", "Epic Leadership", "Epic Prowess", "Epic Reputation", "Epic Toughness", "Epic Weapon Focus", "Great Smiting", "Holy Strike", "Improved Aura of Courage", "Improved Combat Casting", "Improved Spell Capacity", "Legendary Commander", "Legendary Rider", "Overwhelming Critical", "Perfect Health", "Permanent Emanation", "Planar Turning", "Positive Energy Aura", "Spectral Strike", "Spontaneous Spell", "Widen Aura of Courage"]
+colonne = ["Paladin Level", "Special"]
+righe = [
+  ["21st", "Remove disease 6/week"],
+  ["22nd", "-"],
+  ["23rd", "Bonus feat"],
+  ["24th", "Remove disease 7/week"],
+  ["25th", "Smite evil 6/day"],
+  ["26th", "Bonus feat"],
+  ["27th", "Remove disease 8/week"],
+  ["28th", "-"],
+  ["29th", "Bonus feat"],
+  ["30th", "Remove disease 9/week"],
+]
+
+[[classi]]
+nome = "Epic Ranger"
+dado_vita = 8
+punti_abilita = 6
+talento_bonus_ogni = 3
+talento_bonus_oltre = 20
+talento_bonus_primo = 23
+talenti_bonus = ["Bane of Enemies", "Blinding Speed", "Combat Archery", "Death of Enemies", "Distant Shot", "Epic Endurance", "Epic Prowess", "Epic Speed", "Epic Toughness", "Epic Weapon Focus", "Fast Healing", "Improved Combat Casting", "Improved Favored Enemy", "Improved Manyshot", "Improved Spell Capacity", "Legendary Climber", "Legendary Rider", "Legendary Tracker", "Perfect Health", "Perfect Two-Weapon Fighting", "Permanent Emanation", "Spontaneous Spell", "Storm of Throws", "Swarm of Arrows", "Two-Weapon Rend", "Uncanny Accuracy"]
+colonne = ["Ranger Level", "Special"]
+righe = [
+  ["21st", "-"],
+  ["22nd", "-"],
+  ["23rd", "Bonus feat"],
+  ["24th", "-"],
+  ["25th", "6th favored enemy"],
+  ["26th", "Bonus feat"],
+  ["27th", "-"],
+  ["28th", "-"],
+  ["29th", "Bonus feat"],
+  ["30th", "7th favored enemy"],
+]
+
+[[classi]]
+nome = "Epic Rogue"
+dado_vita = 6
+punti_abilita = 8
+talento_bonus_ogni = 4
+talento_bonus_oltre = 20
+talento_bonus_primo = 24
+talenti_bonus = ["Blinding Speed", "Combat Archery", "Dexterous Fortitude", "Dexterous Will", "Epic Dodge", "Epic Reputation", "Epic Skill Focus", "Epic Speed", "Improved Combat Reflexes", "Improved Sneak Attack", "Legendary Climber", "Lingering Damage", "Self-Concealment", "Sneak Attack of Opportunity", "Spellcasting Harrier", "Superior Initiative", "Trap Sense", "Uncanny Accuracy"]
+colonne = ["Rogue Level", "Special"]
+righe = [
+  ["21st", "Sneak attack +11d6 , trap sense +7"],
+  ["22nd", "-"],
+  ["23rd", "Sneak attack +12d6"],
+  ["24th", "Trap sense +8, bonus feat"],
+  ["25th", "Sneak attack +13d6"],
+  ["26th", "-"],
+  ["27th", "Sneak attack +14d6, trap sense +9"],
+  ["28th", "Bonus feat"],
+  ["29th", "Sneak attack +15d6"],
+  ["30th", "Trap sense +10"],
+]
+
+[[classi]]
+nome = "Epic Sorcerer"
+dado_vita = 4
+punti_abilita = 2
+talento_bonus_ogni = 3
+talento_bonus_oltre = 20
+talento_bonus_primo = 23
+talenti_bonus = ["Augmented Alchemy", "Automatic Quicken Spell", "Automatic Silent Spell", "Automatic Still Spell", "Energy Resistance", "Enhance Spell", "Epic Spell Focus", "Epic Spell Penetration", "Epic Spellcasting", "Familiar Spell", "Ignore Material Components", "Improved Combat Casting", "Improved Heighten Spell", "Improved Metamagic", "Improved Spell Capacity", "Intensify Spell", "Master Staff", "Master Wand", "Multispell", "Permanent Emanation", "Spell Knowledge", "Spell Stowaway", "Spell Opportunity"]
+colonne = ["Sorcerer Level", "Special"]
+righe = [
+  ["21st", "-"],
+  ["22nd", "-"],
+  ["23rd", "Bonus feat"],
+  ["24th", "-"],
+  ["25th", "-"],
+  ["26th", "Bonus feat"],
+  ["27th", "-"],
+  ["28th", "-"],
+  ["29th", "Bonus feat"],
+  ["30th", "-"],
+]
+
+[[classi]]
+nome = "Epic Wizard"
+dado_vita = 4
+punti_abilita = 2
+talento_bonus_ogni = 3
+talento_bonus_oltre = 20
+talento_bonus_primo = 23
+talenti_bonus = ["Augmented Alchemy", "Automatic Quicken Spell", "Automatic Silent Spell", "Automatic Still Spell", "Combat Casting", "Craft Epic Magic Arms and Armor", "Craft Epic Rod", "Craft Epic Staff", "Craft Epic Wondrous Item", "Efficient Item Creation", "Enhance Spell", "Epic Spell Focus", "Epic Spell Penetration", "Epic Spellcasting", "Familiar Spell", "Forge Epic Ring", "Ignore Material Components", "Improved Combat Casting", "Improved Heighten Spell", "Improved Metamagic", "Improved Spell Capacity", "Intensify Spell", "Multispell", "Permanent Emanation", "Scribe Epic Scroll", "Spell Focus", "Spell Knowledge", "Spell Mastery", "Spell Penetration", "Spell Stowaway", "Spell Opportunity", "Spontaneous Spell", "Tenacious Magic"]
+colonne = ["Wizard Level", "Special"]
+righe = [
+  ["21st", "-"],
+  ["22nd", "-"],
+  ["23rd", "Bonus feat"],
+  ["24th", "-"],
+  ["25th", "-"],
+  ["26th", "Bonus feat"],
+  ["27th", "-"],
+  ["28th", "-"],
+  ["29th", "Bonus feat"],
+  ["30th", "-"],
+]
+
+[[classi]]
+nome = "Epic Psion"
+dado_vita = 4
+punti_abilita = 2
+talento_bonus_ogni = 3
+talento_bonus_oltre = 20
+talento_bonus_primo = 23
+colonne = ["Psion Level", "Special"]
+righe = [
+  ["21st", "-"],
+  ["22nd", "-"],
+  ["23rd", "Bonus feat"],
+  ["24th", "-"],
+  ["25th", "-"],
+  ["26th", "Bonus feat"],
+  ["27th", "-"],
+  ["28th", "-"],
+  ["29th", "Bonus feat"],
+  ["30th", "-"],
+]
+
+[[classi]]
+nome = "Epic Psychic Warrior"
+dado_vita = 8
+punti_abilita = 2
+talento_bonus_ogni = 3
+talento_bonus_primo = 21
+colonne = ["Psychic Warrior Level", "Special"]
+righe = [
+  ["21st", "Bonus feat"],
+  ["22nd", "-"],
+  ["23rd", "-"],
+  ["24th", "Bonus feat"],
+  ["25th", "-"],
+  ["26th", "-"],
+  ["27th", "Bonus feat"],
+  ["28th", "-"],
+  ["29th", "-"],
+  ["30th", "Bonus feat"],
+]
+
+[[classi]]
+nome = "Epic Soulknife"
+dado_vita = 10
+punti_abilita = 4
+talento_bonus_ogni = 3
+talento_bonus_oltre = 20
+talento_bonus_primo = 23
+colonne = ["Soulknife Level", "Special"]
+righe = [
+  ["21st", "-"],
+  ["22nd", "Mind blade enhancement +5"],
+  ["23rd", "Bonus feat"],
+  ["24th", "-"],
+  ["25th", "+6 mind blade"],
+  ["26th", "Mind blade enhancement +5, bonus feat"],
+  ["27th", "-"],
+  ["28th", "-"],
+  ["29th", "Bonus feat"],
+  ["30th", "+7 mind blade"],
+]
+
+[[classi]]
+nome = "Epic Wilder"
+dado_vita = 6
+punti_abilita = 4
+colonne = ["Wilder Level", "Special"]
+righe = [
+  ["21st", "Volatile mind (5 power points)"],
+  ["22nd", "-"],
+  ["23rd", "Wild surge +7"],
+  ["24th", "-"],
+  ["25th", "Volatile mind (6 power points)"],
+  ["26th", "-"],
+  ["27th", "Wild surge +8"],
+  ["28th", "Surging euphoria +4"],
+  ["29th", "Volatile mind (7 power points)"],
+  ["30th", "-"],
+]

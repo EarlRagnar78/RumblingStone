@@ -19,6 +19,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import dm_dossier  # noqa: E402
 import sincronia_giocato as sg  # noqa: E402
 
 ORA = "2026-03-01T00:00:00Z"
@@ -55,6 +56,16 @@ def _patch(repo: Path, dest: Path, nome: str, eta_ore: float) -> Path:
     t = T_ORA - int(eta_ore * 3600)
     os.utime(f, (t, t))
     return f
+
+
+DOSSIER = dm_dossier.OUT.relative_to(dm_dossier.REPO).as_posix()
+
+
+def _dossier(data: str, *righe: str) -> str:
+    """Un dossier ridotto: la riga di generazione viene dal template vero di dm_dossier."""
+    generato = next(r for r in dm_dossier.HEADER.splitlines() if "%REAL%" in r)
+    generato = generato.replace("%REAL%", data).replace("%WORLD%", "19 Flamerule (Giorno 19 della Marcia)")
+    return "\n".join([generato, *righe]) + "\n"
 
 
 class Mondo:
@@ -419,6 +430,73 @@ class TestSincronia(unittest.TestCase):
             self.assertEqual(e["esito"], 1, e["rilievi"])
             rimaste = [r for r in e["rilievi"] if "corretto" in r["messaggio"]]
             self.assertEqual([r["dati"]["righe"] for r in rimaste], [["png_tempestas: GS 14"]])
+
+    # S7 e la riga «Generato il …» del dossier del DM (R-383)
+
+    def _dopo_merge_con(self, base: dict, di_main: dict, nel_merge: dict) -> dict:
+        """`base` è su main e sul ramo, poi main passa a `di_main` e il merge tiene `nel_merge`."""
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        c = Path(t.name) / "c"
+        _git(Path(t.name), "clone", "-q", "-b", "main", str(self.m.origin), str(c))
+        _git(c, "config", "user.email", "t@t")
+        _git(c, "config", "user.name", "t")
+
+        def scrivi(file_: dict, msg: str, quando: int) -> None:
+            for rel, testo in file_.items():
+                _scrivi(c, rel, testo)
+            _commit(c, msg, quando)
+
+        scrivi(base, "base", T_ORA - 3 * GIORNO)
+        _git(c, "checkout", "-q", "campaign-group-x")
+        _git(c, "merge", "-q", "-s", "ours", "--no-commit", "main")
+        scrivi(base, "porta la base", T_ORA - 2 * GIORNO)
+        _git(c, "checkout", "-q", "main")
+        scrivi(di_main, "main avanti", T_ORA - GIORNO)
+        _git(c, "checkout", "-q", "campaign-group-x")
+        _git(c, "merge", "-q", "-s", "ours", "--no-commit", "main")
+        scrivi(nel_merge, "merge", T_ORA)
+        return sg.dopo_merge(c, prima="HEAD^1", main="main")
+
+    def test_dopo_merge_la_sola_data_di_generazione_del_dossier_non_conta(self) -> None:
+        vecchio = {DOSSIER: _dossier("2026-01-01", "GS 14")}
+        e = self._dopo_merge_con(vecchio, {DOSSIER: _dossier("2026-01-02", "GS 14")}, vecchio)
+        self.assertEqual(e["esito"], 0, e["rilievi"])
+
+    def test_dopo_merge_nel_dossier_una_riga_vera_persa_resta_rossa(self) -> None:
+        vecchio = {DOSSIER: _dossier("2026-01-01", "GS 14")}
+        e = self._dopo_merge_con(vecchio, {DOSSIER: _dossier("2026-01-02", "GS 14", "PF 120")},
+                                 vecchio)
+        self.assertEqual(e["esito"], 1, e["rilievi"])
+        self.assertEqual([r["dati"]["righe"] for r in e["rilievi"]], [["PF 120"]])
+
+    def test_dopo_merge_nel_dossier_una_riga_corretta_che_resta_e_rossa(self) -> None:
+        e = self._dopo_merge_con({DOSSIER: _dossier("2026-01-01", "GS 14")},
+                                 {DOSSIER: _dossier("2026-01-02", "GS 15")},
+                                 {DOSSIER: _dossier("2026-01-02", "GS 14", "GS 15")})
+        self.assertEqual(e["esito"], 1, e["rilievi"])
+        self.assertEqual([r["dati"]["righe"] for r in e["rilievi"]], [["GS 14"]])
+
+    def test_dopo_merge_generato_il_fuori_dal_dossier_o_dalla_forma_resta_controllata(self) -> None:
+        riga = _dossier("2026-01-02").strip()
+        casi = {
+            "la stessa riga in un altro file di partita": ("campaign/state.md", riga),
+            "nel dossier, ma senza la forma del template": (DOSSIER, "Generato il 2026-01-02 a mano"),
+            "nel dossier, con un fatto in coda": (
+                DOSSIER, "Generato il 2026-01-02 · G · fonte: campaign/state.md · "
+                         "Red Hand of Doom, Faerûn 1372 DR PF 120"),
+        }
+        for nome, (rel, persa) in casi.items():
+            with self.subTest(nome):
+                vecchio = {rel: "intestazione\n"}
+                e = self._dopo_merge_con(vecchio, {rel: f"intestazione\n{persa}\n"}, vecchio)
+                self.assertEqual(e["esito"], 1, e["rilievi"])
+                self.assertEqual([r["dati"]["righe"] for r in e["rilievi"]], [[persa]])
+
+    def test_la_regex_di_s7_riconosce_il_template_del_dossier(self) -> None:
+        riga = _dossier("2026-01-02").strip()
+        self.assertNotIn("%", riga)
+        self.assertRegex(riga, sg.RIGA_GENERATO_DOSSIER)
 
     def test_conta_campi_occorrenze_e_intestazioni(self) -> None:
         casi = {

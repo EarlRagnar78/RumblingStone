@@ -3,6 +3,10 @@
 > Esito delle card del 15/11: il DM ha scelto «separa e finisce» e Balvar e il
 > sacerdote al campo all'alba. Il testo è nella Scena 10 di ARC07-DEF-4 e nel §8 del
 > BARILE. Il motore `simula_scontri.py` è in `../tattiche-draghi-2026-11-15/` (#450).
+>
+> Aggiornato il 22/12/2026: il DM ha portato le mura a 10,5 m e il camminamento a
+> 3 m, e su card ha scelto «Sì, le macerie stringono il passo». Fra parentesi
+> quadre i numeri del 15/11, con le mura a 4,5 m.
 
 Scena: ARC07-DEF-4 Scena 10, «Come combatte sulla breccia» (r.3220), con 0-1
 successi sulle mura. Script: `profili_villain.py` (profili sul motore comune
@@ -12,7 +16,12 @@ in `ESITI-ZOGTAR.md`, 20.000 prove per riga, seme 1372.
 ## Dati e stime
 - **Zog'tar**: Appendice A.2 senza numeri nuovi. In Ira 283 + 45 pf, CA 24,
   ascia +29/+24/+19 (3d6+20), RD 3/—, Presenza Minacciosa CD 21, Occhio di
-  Ossidiana, Colpo Terrificante. Sul camminamento si stringe: −4/−4 (SRD).
+  Ossidiana, Colpo Terrificante. Sulla breccia si stringe: −4/−4 (SRD), perché le
+  macerie stringono il passo; sul resto del camminamento, largo 3 m, no.
+- **Chi cade dal camminamento**: 3d6 [1d6] e 4 round fuori dalla linea [2].
+  STIMA: un'azione di movimento per rialzarsi, poi la scala di 10,5 m a
+  velocità 6; dalla rampa sarebbero 5. Il modello applica la caduta anche nelle
+  righe «senza stringersi»: a terra, dove non si cade, quelle righe non valgono.
 - **Dopo il barile**: 249 pf (mediana di BARILE §7) + 15 di riposo naturale
   (SRD, 1 pf per livello in una notte) = 264. Il sacerdote non ha cure
   preparate (scheda A.2), quindi non lo cura.
@@ -28,15 +37,16 @@ in `ESITI-ZOGTAR.md`, 20.000 prove per riga, seme 1372.
    con Artemis e Hella che lo colpiscono dall'alto e due nani davanti, perde più
    di 100 pf a round. È un preludio, non un boss: va detto al DM.
 2. **La tattica del canone è la più gentile.** Il Colpo Terrificante su chi gli
-   sta davanti uccide un PG nell'11% delle prove e lascia ai PG l'81% dei pf per
+   sta davanti uccide un PG nel 9% delle prove [11%] e lascia ai PG l'80% dei pf [81%] per
    il drago. È voluto (boost log del 07/10: «un colpo che separi il gruppo»).
 3. **Separare e finire** (Occhio su Tordek, Colpo che butta Thorik giù nel
    cortile, poi attacco completo −5/+10 su Tordek rimasto solo): 28% di prove
-   con un PG morto, 76% dei pf rimasti. È quello che fa un generale con INT 16
+   con un PG morto [28%], 75% dei pf rimasti [76%]. Con i 283 pf delle due
+   pozioni le morti sono il 36% [35%]. È quello che fa un generale con INT 16
    che al primo round ha visto Thorik non piegarsi alla sua Presenza.
-4. **Lo stringersi vale più della tattica.** Se Zog'tar combatte fuori dal
-   camminamento (per esempio nella breccia ceduta, a terra), le morti salgono
-   dal 11% al 33% con la stessa tattica, e al 69-73% con l'attacco pieno.
+4. **Lo stringersi vale più della tattica.** Se Zog'tar combatte fuori dalle
+   macerie, sul camminamento libero, le morti salgono dal 9% al 23% con la
+   stessa tattica [dall'11% al 33%], e al 69-73% con l'attacco pieno [69-73%].
 
 ## Cosa sa all'alba, dalla notte del barile (dal canone, nessuna scelta nuova)
 | Fatto della notte | Fonte | Che cosa cambia sulla breccia |

@@ -22,7 +22,7 @@ Arco-Post-Hammerfist-P1A-Timeline-Quest-Hellas-COMPLETA.md
 | 22     | Voci di movimento verso Rethmar e Dauth                        | Valle Elsir                | Gancio per Torre Artemis e Torneo Dauth. |
 | 23–25  | Quest Hella (Cerchio, Rituale, Campi Drow)                    | Witchwood                  | Questa parte dell’arco. |
 | 26–31  | Missioni secondarie RHoD, Torre Invisibile, Torneo Dauth      | Vari                       | Collegamento con Parte 2A e 2B. |
-| 32     | Inizio assedio di Rethmar                                      | Rethmar                    | Convergenza finale. |
+| 42     | L'orda arriva; assedio Day 43-45                               | Rethmar                    | Convergenza finale. |
 
 ---
 
@@ -49,7 +49,7 @@ Il completamento influenza:
 
 ### Setup tattico
 
-- EL target: 13 per gruppo di 3–4 PG di livello 11–12.[file:20]  
+- EL target: 13 per gruppo di 3–4 PG di livello 13.[file:20]  
 - Mappa: 40 × 40 quadretti (circa 60 m di diametro).[file:20]  
 - Terreno: bosco folto, sottobosco fitto (difficile), molte coperture di tronchi e rocce.[file:20]
 

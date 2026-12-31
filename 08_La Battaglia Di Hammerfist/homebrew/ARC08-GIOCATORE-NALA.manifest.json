@@ -1,0 +1,30 @@
+{
+  "brand": "RUMBLING STONE · ARC-08",
+  "banner": "SCHEDE GIOCATORI",
+  "footer": "La Battaglia di Hammerfist",
+  "title": "La tua scheda · Nala",
+  "subtitle": "La scheda del tuo eroe e la sua carta dei poteri",
+  "meta": "Da consegnare al giocatore prima della serata",
+  "front_matter": false,
+  "colophon": {
+    "edizione": "Scheda di Nala",
+    "versione": "v0.1-prova",
+    "data": "2026-12-24",
+    "autori": "Il DM di RumblingStone, con l'agente di scrittura del repo",
+    "basato_su": "D&D 3.5 SRD (OGL 1.0a); adattamento privato di Red Hand of Doom (Wizards of the Coast, 2006)",
+    "licenza": "materiale del tavolo, una scheda per giocatore"
+  },
+  "chapters": [
+    {
+      "title": "Scheda · Nala",
+      "file": "../ARC08-15-HANDOUTS-GIOCATORE.md",
+      "tag": "player",
+      "sezioni": [
+        "titolo-nudo:HANDOUT 4 —",
+        "Carta di Nala",
+        "Battaglia campale · Nala"
+      ]
+    }
+  ],
+  "fregio": "../../docs/assets/fregi/fregio-arco-08-hammerfist.svg"
+}

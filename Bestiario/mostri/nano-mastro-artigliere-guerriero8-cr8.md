@@ -28,7 +28,7 @@ voci:
 
 Umanoide Medio (nano), Guerriero 8, LB. **pf 68** (8d10+24); **CA 17**, contatto 13, colto alla sprovvista 14. Iniz +3; Vel 6 m. TS Temp +9, Rifl +5, Vol +2. BAB +8; Lotta +9.
 **Distanza** balista pesante perfetta +10 (3d8+2/19-20), incremento di gittata 36 m. **Mischia** ascia da battaglia perfetta +10/+5 (1d8+1/x3). Tratti dei nani (scurovisione 18 m, +2 ai TS contro veleni e incantesimi, +1 a colpire orchi e goblinoidi, +4 alla CA contro i giganti). For 13, Des 17, Cos 16, Int 12, Sag 10, Car 6.
-Notes: uno per ognuna delle sei baliste pesanti di Hammerfist; gli Ingegneri da Guerra caricano, lui punta.
+Notes: uno per ognuna delle dieci baliste pesanti di Hammerfist; gli Ingegneri da Guerra caricano, lui punta.
 
 > `[CANONE — regola, ADR-0118]` **Il conto della balista.** SRD 3.5, *Siege Engines*: la balista è una balestra pesante Enorme, e una creatura Media che la punta ha −4 al tiro per colpire. BAB +8, Des +3, i due talenti di focalizzazione sulla balista +2, balista perfetta +1, −4 = **+10**. Danno 3d8, +2 con il talento di specializzazione. Caratteristiche dalla serie d'élite (15, 14, 13, 12, 10, 8) con i tratti dei nani e i due aumenti di 4° e 8° livello in Destrezza.
 >

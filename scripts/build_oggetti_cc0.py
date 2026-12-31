@@ -388,7 +388,7 @@ def rendi(fonti: dict[str, dict], blender: list[str], Image) -> dict[str, dict]:
 
 
 def tessera_webp(Image, png: bytes) -> bytes:
-    im = Image.open(io.BytesIO(png)).convert("RGBA").resize((LATO, LATO), Image.LANCZOS)
+    im = Image.open(io.BytesIO(png), formats=("PNG", "JPEG", "WEBP")).convert("RGBA").resize((LATO, LATO), Image.LANCZOS)
     out = io.BytesIO()
     im.save(out, "WEBP", quality=QUALITA, method=6)
     return out.getvalue()
@@ -505,7 +505,7 @@ def da_immagini(cartella: Path, variante: str, uscita: Path, Image) -> int:
         if not png.exists():
             print(f"○ {ident}: immagine non generata")
             continue
-        im = np.asarray(Image.open(png).convert("RGB"), dtype=np.float64)
+        im = np.asarray(Image.open(png, formats=("PNG", "JPEG", "WEBP")).convert("RGB"), dtype=np.float64)
         angoli = np.concatenate([im[:8, :8].reshape(-1, 3), im[:8, -8:].reshape(-1, 3),
                                  im[-8:, :8].reshape(-1, 3), im[-8:, -8:].reshape(-1, 3)]).mean(axis=0)
         figura = np.sqrt(((im - angoli) ** 2).sum(axis=2)) > 30
@@ -710,7 +710,7 @@ def misura_stile(cartella: Path | None = None) -> dict[str, dict]:
     indice = json.loads((cartella / "indice.json").read_text(encoding="utf-8"))
     out = {}
     for k, voce in indice.get("tessere", {}).items():
-        im = Image.open(cartella / f"{k}.webp").convert("RGBA")
+        im = Image.open(cartella / f"{k}.webp", formats=("PNG", "JPEG", "WEBP")).convert("RGBA")
         w, h = im.size
         px = im.load()
         lum, sat, grad = [], [], []

@@ -31,7 +31,8 @@ case "$(realpath "$DEST")/" in
   *) VOLUME=(--volume "$(realpath "$DEST"):$(realpath "$DEST"):rw") ;;
 esac
 
-if distrobox list --no-color 2>/dev/null | grep -qE "\|\s*$BOX\s*\|"; then
+# In variabile, non in un tubo: con pipefail grep -q può dare SIGPIPE a distrobox.
+if elenco="$(distrobox list --no-color 2>/dev/null)" && grep -qE "\|\s*$BOX\s*\|" <<<"$elenco"; then
   if ! distrobox enter "$BOX" -- test -d "$(realpath "$DEST")" 2>/dev/null; then
     echo "==> il box '$BOX' esiste ma non vede $DEST: lo ricreo col volume"
     distrobox rm "$BOX" --force

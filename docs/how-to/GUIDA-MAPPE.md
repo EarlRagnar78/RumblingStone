@@ -144,6 +144,57 @@ python3 scripts/dm.py maps render "<arco>/NUOVA-MAPPA.md"
 Conversione automatica: stanze/corridoi → ⬜, muri esterni → 🏰, porte → 🚪,
 colonne → 🟪, acqua → 🟦, note numerate → ⭐ (elencate sotto la griglia).
 
+### 2.7 Accendere i segni che dicono chi è chi
+
+Una mappa tattica nasce senza i segni di [ADR-0201](../../plans/adr/ADR-0201-i-simboli-delle-mappe-dicono-chi-quanto-grande-e-da-che-parte.md).
+Si accendono mappa per mappa; prima di farlo su un master, il DM vede il prima
+e il dopo.
+
+1. Aggiungi nel blocco della griglia la riga `@stile simboli`.
+2. Scrivi `@north` se il nord non è in alto: con `@north E` il nord è a destra.
+   Il renderer disegna nel margine la rosa dei venti e le scritte «NORD» e
+   «SUD», senza coprire le caselle.
+3. Aggiungi le direttive che servono (taglie, scale, porte, volo): l'elenco è in
+   [RIFERIMENTO-MAPPE §5.8](../reference/RIFERIMENTO-MAPPE.md#58-le-direttive-dello-stile-simboli).
+4. Rigenera e controlla: `render_map_svg.py <master.md>`, poi `validate_maps.py`
+   e `collaudo_mappe.py <master.md>`.
+
+Se la mappa è lunga, dividila in tavole. Scrivi una riga `@tavola` per tavola,
+con il nome, le righe della griglia e un titolo breve:
+
+```text
+@stile simboli
+@north E
+@tavola Nord ; 1-102 ; campo avanzato
+```
+
+```bash
+python3 scripts/render_map_svg.py "<arco>/<MASTER>.md" --tavole
+```
+
+Escono in `<cartella del master>/tavole/` (o dove dice `-o`) una SVG per tavola
+e `…_legenda.svg`. Ogni tavola ha coordinate, scala, rosa dei venti, NORD e SUD.
+`validate_maps.py` non controlla questi file: rigenerali a mano quando cambia la
+griglia. Il taglio delle tavole in fogli A4 non è fra le opzioni del renderer.
+
+In stampa (tema pianta) una legenda che non entra in una pagina va su più fogli,
+`…_legenda.svg`, `…_legenda2.svg` e così via, e nessuna scritta scende sotto i
+7 pt. Committali tutti: `validate_maps.py` e `validate_booklets.py` li chiedono.
+
+### 2.8 Scrivere le quote sulla mappa
+
+`@quota` e `@dislivello` bastano per una mappa a un livello solo: il disegno li
+mostra in un angolo. Se la mappa ha più altezze, metti una riga `@cartellino`
+per ciascuna, sulla casella a cui si riferisce (nel JSON, il campo
+`cartellini`):
+
+```text
+@cartellino P13 ; altare di Moradin | +3 m
+```
+
+Vale anche senza `@stile simboli`. Le regole stanno nello
+[standard di qualità delle mappe](../../skills/rumblingstone-mapmaking/references/standard-qualita-mappe.md).
+
 ---
 
 ## 3. Modalità 3 — strutture ed eserciti (contratto JSON)
@@ -325,6 +376,9 @@ mano, la CI diventa rossa. Rimedio: `dm.py maps render <master>` + commit.
 - [ ] Ci sono tutti e quattro i blocchi (Griglia, Ambiente, Tattiche, Evoluzione)
 - [ ] `python3 scripts/dm.py maps render <master>` eseguito **dopo** l'ultima modifica
 - [ ] `python3 scripts/dm.py maps validate` verde
+- [ ] Se ha `@stile simboli`: il DM ha visto il prima e il dopo, e nord, taglie
+      e scale sono dichiarati
+- [ ] Se la legenda da stampa sta su più fogli: committati tutti
 - [ ] Committati **master + SVG**; PNG/UVTT **non** committati
 - [ ] Se è una mappa nuova d'arco: citata dal master del modulo
 

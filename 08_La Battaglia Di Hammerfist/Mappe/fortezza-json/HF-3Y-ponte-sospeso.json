@@ -100,22 +100,6 @@
    "label": "Roccia, copertura per Harbek"
   },
   {
-   "type": "🕳",
-   "at": [
-    15,
-    13
-   ],
-   "label": "Buco nell'arcata"
-  },
-  {
-   "type": "🕳",
-   "at": [
-    18,
-    13
-   ],
-   "label": "Buco nell'arcata"
-  },
-  {
    "type": "⛰",
    "rect": [
     5,
@@ -195,7 +179,7 @@
   },
   {
    "faction": "Nani",
-   "name": "Colonna superstiti in marcia (85 nani, un quadretto ogni quattro)",
+   "name": "Colonna superstiti in marcia (85 nani, un quadretto ogni cinque)",
    "token": "🔵",
    "area": {
     "rect": [
@@ -237,7 +221,7 @@
   },
   {
    "faction": "Nani",
-   "name": "Re Thorek XIII sulla barella (8 PF, morente)",
+   "name": "Re Thorek XIII sulla barella (8 PF, ferito)",
    "token": "🔵",
    "at": [
     15,

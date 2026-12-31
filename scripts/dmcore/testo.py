@@ -29,13 +29,17 @@ Solo stdlib.
 
 from __future__ import annotations
 
+import argparse
+
 import os
 from pathlib import Path, PurePosixPath
 
+import contextlib
 import re
+import sys
 import unicodedata
 
-__all__ = ["slug", "piega_ascii"]
+__all__ = ["slug", "piega_ascii", "senza_storia", "RIGA_DI_STORIA"]
 
 _NON_ALNUM = re.compile(r"[^a-z0-9]+")
 
@@ -178,10 +182,25 @@ def riscala_link(testo: str, da_cartella, a_cartella) -> str:
 # file un master è stato fuso, il suo stato di consolidamento, «MASTER
 # DEFINITIVO», i promemoria di sistema («MAI 5e», «CD non DC»), i nomi di file.
 # Servono a chi lavora sul repo; la versione a ritroso la tiene git.
-_STORICO_RIGHE = re.compile(
-    r"^[ \t>]*<!--\s*(storico|consegna|apparato)\s*-->[ \t]*\n.*?^[ \t>]*<!--\s*/\1\s*-->[ \t]*(?:\n|\Z)",
-    re.S | re.M)
-_STORICO_IN_LINEA = re.compile(r"<!--\s*(storico|apparato)\s*-->.*?<!--\s*/\1\s*-->", re.S)
+# I titoli brevi dell'indice (`dmcore.indice_stampa`, R-336) non sono testo: se
+# ne va la riga intera, così l'uscita HTML e Homebrewery resta com'era.
+_DIRETTIVE_INDICE = re.compile(r"^[ \t]*<!--\s*(?:breve|livello|rimandi|detto):.*?-->[ \t]*(?:\n|\Z)", re.M)
+# La regola a righe non scavalca mai una chiusura dello stesso nome (R-352):
+# prima, se la chiusura aveva del testo accanto, il taglio arrivava alla chiusura
+# isolata successiva. Le forme ambigue le ferma `difetti_blocchi`.
+def _a_righe(nomi: str) -> "re.Pattern":
+    return re.compile(
+        r"^[ \t>]*<!--\s*(" + nomi + r")\s*-->[ \t]*\n"
+        r"(?:(?!<!--\s*/\1\s*-->).)*?^[ \t>]*<!--\s*/\1\s*-->[ \t]*(?:\n|\Z)",
+        re.S | re.M)
+
+
+def _in_linea(nomi: str) -> "re.Pattern":
+    return re.compile(r"<!--\s*(" + nomi + r")\s*-->.*?<!--\s*/\1\s*-->", re.S)
+
+
+_STORICO_RIGHE = _a_righe("storico|consegna|apparato")
+_STORICO_IN_LINEA = _in_linea("storico|consegna|apparato")
 # Una riga di tabella non si può chiudere fra due marcatori senza spezzare la
 # tabella su GitHub: si segna con `<!-- storico: riga -->` dentro una cella, e
 # in stampa se ne va la riga intera.
@@ -246,12 +265,121 @@ _PARENTESI_FILE = re.compile(
 _CITAZIONE_FONTI = re.compile(r"[ \t]*\*\(Font[ei]:[^()]*?(?:\([^()]*\)[^()]*?)*\)\*")
 
 
+# Una marca dentro un codice in linea è citata, non è una marca (R-352): prima
+# di tagliare o contare si nasconde il suo «<» con un segnaposto lungo uguale,
+# così le posizioni e le righe restano quelle del sorgente.
+# Il codice in linea può andare a capo, ma non attraversa una riga vuota, un
+# recinto o una riga che comincia con un commento: lì il paragrafo è finito.
+_CODICE_IN_LINEA = re.compile(r"(?<!`)(`+)(?!`)(?:[^\n]|\n(?![ \t>]*(?:\n|<!--|```)))*?(?<!`)\1(?!`)")
+_MARCA_CITABILE = re.compile(r"<(?=!--\s*/?(?:storico|consegna|apparato)\b)")
+
+
+def _nascondi_citate(md: str) -> str:
+    return _CODICE_IN_LINEA.sub(lambda m: _MARCA_CITABILE.sub("\0", m.group()), md)
+
+
+def _mostra_citate(md: str) -> str:
+    return md.replace("\0!--", "<!--")
+
+
 def togli_blocchi_storici(md: str) -> str:
-    """Solo la prima metà: i blocchi e le righe segnati a mano, non le attribuzioni."""
+    """Solo la prima metà: i blocchi e le righe segnati a mano, non le attribuzioni.
+
+    >>> togli_blocchi_storici("Si scrive `<!-- storico -->`. <!-- storico -->v1<!-- /storico -->")
+    'Si scrive `<!-- storico -->`. '
+    """
+    md = _nascondi_citate(md)
     md = _METADATI_BESTIARIO.sub("", md)
+    md = _DIRETTIVE_INDICE.sub("", md)
     md = _STORICO_RIGA.sub("", md)
     md = _STORICO_RIGHE.sub("", md)
-    return _STORICO_IN_LINEA.sub("", md)
+    return _mostra_citate(_STORICO_IN_LINEA.sub("", md))
+
+
+# ── La storia di una scheda: chi legge i numeri la salta (R-359) ──────────────
+#: Una riga che racconta numeri di prima o di confronto. Vale in testa alla riga,
+#: anche in citazione, elenco (puntato o numerato), tabella, grassetto o dopo
+#: un'emoji; la prosa che ne parla («vedi il `Boost log:`») resta.
+RIGA_DI_STORIA = re.compile(
+    r"^[ \t>]*(?:\|[ \t]*|(?:[-*+]|\d{1,2}\.)[ \t]+)?(?:[^\w\s|`#«\"(*-]{1,3}[ \t]*)?"
+    r"\**(?:boost log|benchmark|changelog)\b", re.I)
+#: «era …:» come voce d'elenco…
+_ERA_IN_ELENCO = re.compile(r"^[ \t>]*(?:[-*+]|\d{1,2}\.)[ \t]+\**era\b[^:\n]{0,40}:")
+#: …o in testa a un blocco, e allora solo «era:» ed «era (…):»: «era +7) … d10:»
+#: a capo di un paragrafo è prosa in uso.
+_ERA_IN_TESTA = re.compile(
+    r"^[ \t>]*\**(?:era(?:[ \t]*\([^)\n]{0,60}\))?:|Era[ \t]*(?:\([^)\n]{0,60}\))?:)")
+#: un titolo che apre una sezione di sola storia
+_SEZIONE_DI_STORIA = re.compile(r"^(#{1,6})[ \t]+(?:[^\w\n]{1,4}[ \t]*)?\**(?:boost log|benchmark)\b", re.I)
+_CITAZIONE = re.compile(r"^(?:[ \t]*>[ \t]?)*")
+_VOCE = re.compile(r"(?:[-*+]|\d{1,2}\.)[ \t]")
+_NUOVO_BLOCCO = re.compile(r"#|\||```|<!--")
+
+
+def _righe_vive(righe: "list[str]") -> "list[str]":
+    """Le righe, con quelle di storia vuote."""
+    fuori: "list[str]" = []
+    sezione = 0            # livello del titolo di una sezione di storia
+    storia = None          # (citata, rientro, è un «Boost log») del paragrafo di storia aperto
+    prima = ""             # la riga precedente senza il segno di citazione
+    for riga in righe:
+        segno = _CITAZIONE.match(riga).group()
+        corpo, citata = riga[len(segno):], ">" in segno
+        rientro = len(corpo) - len(corpo.lstrip(" \t"))
+        nudo = corpo.strip()
+        if sezione:
+            titolo = re.match(r"(#{1,6})[ \t]", riga)
+            if titolo and len(titolo.group(1)) <= sezione:
+                sezione = 0
+        if m := _SEZIONE_DI_STORIA.match(riga):
+            sezione = sezione or len(m.group(1))
+        inizio_blocco = not prima or prima.startswith(("#", "<!--")) or storia is not None
+        era = bool(_ERA_IN_ELENCO.match(riga) or (inizio_blocco and _ERA_IN_TESTA.match(riga)))
+        if sezione:
+            storia, togli = None, True
+        elif era or RIGA_DI_STORIA.match(riga):
+            storia, togli = (citata, rientro, not era and "boost log" in riga.lower()), True
+            if nudo.startswith("|"):
+                storia = None        # una riga di tabella finisce dov'è
+        elif storia is not None and nudo and citata == storia[0] and not _NUOVO_BLOCCO.match(nudo) \
+                and not (_VOCE.match(nudo) and rientro <= storia[1]):
+            aperta = not prima.rstrip("*`»)_ ").endswith((".", "!", "?"))
+            togli = (rientro > storia[1]
+                     or (aperta and bool(re.match(r"(?![\w -]{1,30}:)[a-zà-ù(]", nudo)))
+                     # una citazione «Boost log» è un paragrafo intero
+                     or (citata and storia[2] and not nudo.startswith("**")))
+            if not togli:
+                storia = None
+        else:
+            storia, togli = None, False
+        fuori.append("" if togli else riga)
+        prima = nudo
+    return fuori
+
+
+_SOLO_STORICO = (_a_righe("storico"), _in_linea("storico"),
+                 re.compile(r"<!--\s*(storico):(?!\s*riga\b).*?-->", re.S))
+
+
+def senza_storia(md: str) -> str:
+    """Il testo senza la storia, **con le stesse righe**: i numeri di riga restano.
+
+    Serve a chi legge numeri (R-359). Toglie i blocchi e le righe `storico`, i
+    paragrafi «Boost log», «Benchmark», «changelog», «era:» e le sezioni con quei
+    titoli, lasciando righe vuote. Non tocca le
+    attribuzioni né il resto: quello è `togli_storico`, per la stampa.
+
+    >>> senza_storia("CA 20.\\nBoost log: CA 21 → 20.\\n<!-- storico -->\\nCA 30\\n<!-- /storico -->\\nfine")
+    'CA 20.\\n\\n\\n\\n\\nfine'
+    """
+    def vuote(m: "re.Match[str]") -> str:
+        return "\n" * m.group().count("\n")
+
+    md = _nascondi_citate(md)
+    md = _STORICO_RIGA.sub(vuote, md)
+    for schema in _SOLO_STORICO:
+        md = schema.sub(vuote, md)
+    return "\n".join(_righe_vive(_mostra_citate(md).split("\n")))
 
 
 def togli_storico(md: str) -> str:
@@ -623,6 +751,7 @@ def _bilancia_marche(md: str) -> str:
     >>> _bilancia_marche("<!-- /apparato -->\\nResta.\\n<!-- apparato -->via<!-- /apparato -->")
     'Resta.\\n<!-- apparato -->via<!-- /apparato -->'
     """
+    md = _nascondi_citate(md)
     for nome in _MARCHE_DI_BLOCCO:
         tok = re.compile(r"<!--\s*(/?)" + nome + r"\s*-->\n?")
         aperte: list = []
@@ -634,7 +763,7 @@ def _bilancia_marche(md: str) -> str:
                 aperte.append(m)
         for m in sorted(via + aperte, key=lambda m: m.start(), reverse=True):
             md = md[:m.start()] + md[m.end():]
-    return md
+    return _mostra_citate(md)
 
 
 _PAGINA_APRE = re.compile(r"^\s*<!--\s*pagina:[^>]*-->\s*$")
@@ -678,7 +807,11 @@ def _con_la_pagina(righe: "list[str]", inizio: int, fine: int) -> str:
     return "".join(tenute).rstrip("\n") + "\n"
 
 
-def estrai_sezioni(md: str, voci: "list[str]") -> str:
+#: una figura sola sulla riga, o il salto di pagina che la separa dalla seguente
+_FIGURA_SOLA = re.compile(r"^(?:!\[[^\n]*\]\([^\n]*\)|<!--\s*nuova-pagina\s*-->)[ \t]*\n", re.M)
+
+
+def estrai_sezioni(md: str, voci: "list[str]", radice: "Path | None" = None) -> str:
     """Solo le sezioni del master che il volume chiede, nell'ordine chiesto.
 
     Ogni voce è l'inizio del testo di un titolo markdown (senza i `#`, senza
@@ -687,6 +820,13 @@ def estrai_sezioni(md: str, voci: "list[str]") -> str:
     titoli. Una voce che non trova il suo titolo, o ne trova due, ferma la
     stampa: un capitolo con un pezzo mancante non deve uscire in silenzio.
     `testa:§2` prende solo il testo del titolo fino al primo sottotitolo.
+    `Titolo@2` prende la seconda occorrenza di un titolo che torna uguale.
+    `inserisci:percorso` mette nel punto della lista il file indicato, relativo a
+    `radice` (la cartella del master): una mappa accanto alla scena in cui si gioca
+    (ARC-08, stampa). Un file mancante ferma la stampa.
+    `senza-immagini:Titolo` stampa la sezione senza le sue figure (le mappe
+    già accanto alla scena) e senza i salti pagina che le separavano.
+    `titolo-nudo:HANDOUT 2 —` stampa la sezione senza quella sigla nel titolo.
 
     >>> md = "# M\\n## §1 — A\\nuno\\n### Dett\\nd\\n## §2 — B\\n```\\n# non è un titolo\\n```\\n## §3 — C\\ntre\\n"
     >>> print(estrai_sezioni(md, ["§3", "§1"]), end="")
@@ -728,11 +868,30 @@ def estrai_sezioni(md: str, voci: "list[str]") -> str:
             titoli.append((i, len(m.group(1)), _normale(m.group(2))))
     pezzi = []
     for voce in voci:
+        if voce.startswith("inserisci:"):
+            if radice is None:
+                raise ValueError(f"inserisci senza cartella di riferimento: {voce!r}")
+            pezzi.append((radice / voce[len("inserisci:"):]).read_text(encoding="utf-8").rstrip("\n") + "\n")
+            continue
+        muta = voce.startswith("senza-immagini:")
+        if muta:
+            voce = voce[len("senza-immagini:"):]
+        nuda = voce.startswith("titolo-nudo:")
+        if nuda:
+            voce = voce[len("titolo-nudo:"):]
         solo_testa = voce.startswith("testa:")
-        v = _normale(voce[len("testa:"):] if solo_testa else voce)
+        testo_voce, occ = voce, None
+        m_occ = re.match(r"^(.*)@(\d+)$", voce)
+        if m_occ:                      # «Titolo@2»: la seconda occorrenza uguale
+            testo_voce, occ = m_occ.group(1), int(m_occ.group(2))
+        v = _normale(testo_voce[len("testa:"):] if solo_testa else testo_voce)
         trovati = [k for k, t in enumerate(titoli) if t[2].startswith(v)]
         if not trovati:
             raise ValueError(f"sezione non trovata: {voce!r}")
+        if occ is not None:
+            if not 1 <= occ <= len(trovati):
+                raise ValueError(f"occorrenza fuori range: {voce!r} ({len(trovati)} titoli)")
+            trovati = [trovati[occ - 1]]
         if len(trovati) > 1:
             raise ValueError(f"sezione ambigua: {voce!r} ({len(trovati)} titoli)")
         k = trovati[0]
@@ -743,6 +902,10 @@ def estrai_sezioni(md: str, voci: "list[str]") -> str:
         aperti = _blocchi_aperti("".join(righe[:inizio]))
         if aperti:
             pezzo = "".join(f"<!-- {n} -->\n" for n in aperti) + pezzo
+        if muta:
+            pezzo = _FIGURA_SOLA.sub("", pezzo)
+        if nuda:                       # la sigla serve a chi scrive, non a chi legge
+            pezzo = re.sub(r"(?m)^(#{1,6} )" + re.escape(testo_voce.removeprefix("testa:")) + r"[ \t]*", r"\1", pezzo, count=1)
         pezzi.append(_bilancia_marche(pezzo))
     return "\n".join(pezzi)
 
@@ -764,6 +927,7 @@ def con_apertura(md: str, apertura: str) -> str:
     >>> con_apertura("## §5", "> **Read-aloud (Salvatore lead) — ai giocatori.** *Il fumo.*")
     '> **Read-aloud — ai giocatori.** *Il fumo.*\\n\\n## §5'
     """
+    controlla_blocchi(apertura, "apertura")
     apertura = togli_etichette_pilastri(apertura.strip())
     m = re.match(r"\s*# [^\n]*\n", md)
     if m:
@@ -779,7 +943,102 @@ def con_chiusura(md: str, chiusura: str) -> str:
     >>> con_chiusura("## §5\\ntesto\\n\\n", " ## I PX\\nTabella. ")
     '## §5\\ntesto\\n\\n## I PX\\nTabella.\\n'
     """
+    controlla_blocchi(chiusura, "chiusura")
     return md.rstrip("\n") + "\n\n" + chiusura.strip() + "\n"
+
+
+# ── Un blocco chiuso male ferma la stampa (R-352) ────────────────────────────
+
+_MARCA_DI_BLOCCO = re.compile(r"<!--\s*(/?)(storico|consegna|apparato)\s*-->")
+
+
+class BloccoNonChiuso(ValueError):
+    """Un blocco `storico`/`consegna`/`apparato` che la stampa non sa tagliare."""
+
+
+def _da_sola(md: str, m: "re.Match") -> bool:
+    inizio = md.rfind("\n", 0, m.start()) + 1
+    fine = md.find("\n", m.end())
+    return (not md[inizio:m.start()].strip(" \t>")
+            and not md[m.end():len(md) if fine < 0 else fine].strip())
+
+
+def difetti_blocchi(md: str) -> "list[tuple[int, str]]":
+    """(riga, difetto) di ogni blocco non chiuso o ambiguo, e di ogni titolo
+    fuori dai blocchi che `togli_storico` non porta in stampa.
+
+    Le forme buone sono due: le marche ciascuna su una riga sua, oppure
+    nessuna delle due. I blocchi si annidano ma non si incrociano. Una marca
+    citata in un codice in linea non conta.
+
+    >>> difetti_blocchi("<!-- apparato -->\\nx\\n<!-- /apparato --> testo\\n")[0][0]
+    3
+    """
+    def riga(pos: int) -> int:
+        return md.count("\n", 0, pos) + 1
+
+    difetti: "list[tuple[int, str]]" = []
+    aperti: "dict[str, re.Match]" = {}
+    tolti: "list[tuple[int, int]]" = []
+    for m in _MARCA_DI_BLOCCO.finditer(_nascondi_citate(md)):
+        chiude, nome = m.group(1), m.group(2)
+        if not chiude:
+            if nome in aperti:
+                difetti.append((riga(m.start()), f"«{nome}» riaperto prima di chiudere quello "
+                                                 f"di riga {riga(aperti[nome].start())}"))
+            else:
+                aperti[nome] = m
+            continue
+        if nome not in aperti:
+            difetti.append((riga(m.start()), f"«/{nome}» senza apertura"))
+            continue
+        ultimo = next(reversed(aperti))          # il dizionario fa da pila
+        apre = aperti.pop(nome)
+        if ultimo != nome:
+            difetti.append((riga(m.start()), f"«{nome}» e «{ultimo}» si incrociano: si chiude prima "
+                                             f"il blocco aperto per ultimo"))
+        tolti.append((apre.start(), m.end()))
+        if _da_sola(md, apre) != _da_sola(md, m):
+            difetti.append((riga(m.start()),
+                            f"«{nome}» aperto a riga {riga(apre.start())} e chiuso in modo ambiguo: "
+                            f"le due marche vanno sole sulla riga, o nessuna delle due"))
+    difetti += [(riga(m.start()), f"«{nome}» aperto e mai chiuso") for nome, m in aperti.items()]
+    if difetti:
+        return sorted(difetti)
+
+    # La controprova sul risultato: ogni titolo fuori dai blocchi arriva.
+    def titolo(r: str) -> "str | None":
+        t = _TITOLO_MD.match(r.lstrip(" \t>"))
+        # senza la punteggiatura in coda: una marca sulla riga dopo lascia il suo punto al titolo
+        return _normale(re.sub(r"<!--.*?-->", "", t.group(2), flags=re.S)).rstrip(" .,;:") if t else None
+
+    arrivati: "dict[str, int]" = {}
+    for r in togli_storico(md).split("\n"):
+        if (t := titolo(r)) is not None:
+            arrivati[t] = arrivati.get(t, 0) + 1
+    pos, recinto = 0, False
+    for n, r in enumerate(md.split("\n"), 1):
+        dentro = any(a <= pos < b for a, b in tolti)
+        pos += len(r) + 1
+        if _RECINTO.match(r):
+            recinto = not recinto
+        if recinto or dentro or titolo(r) is None or "storico: riga" in r:
+            continue
+        atteso = titolo(togli_storico(r))
+        if atteso is None:
+            continue
+        if arrivati.get(atteso, 0):
+            arrivati[atteso] -= 1
+        else:
+            difetti.append((n, f"il titolo «{atteso[:60]}» non arriva in stampa"))
+    return difetti
+
+
+def controlla_blocchi(md: str, nome: str) -> None:
+    """Ferma la build con file e riga se `difetti_blocchi` trova qualcosa."""
+    difetti = difetti_blocchi(md)
+    if difetti:
+        raise BloccoNonChiuso("\n".join(f"{nome}:{n}: {d}" for n, d in difetti))
 
 
 def leggi_per_la_stampa(f: "Path", capitoli: "dict[Path, str]",
@@ -790,14 +1049,16 @@ def leggi_per_la_stampa(f: "Path", capitoli: "dict[Path, str]",
     del master, per il booklet di serata (ADR-0122).
     """
     md = f.read_text(encoding="utf-8")
+    controlla_blocchi(md, str(f))
     if sezioni:
-        md = estrai_sezioni(md, sezioni)
+        md = estrai_sezioni(md, sezioni, radice=f.parent)
         md = _SENZA_SCHEDA.sub("", md)
         # non in testa al capitolo, che comincia già a pagina nuova
         md = _SCENA_CON_SCHEDA.sub(
             lambda m: m.group(1) if not md[:m.start()].strip() else "<!-- nuova-pagina -->\n\n" + m.group(1), md)
     else:
         md = togli_schede_da_tavolo(_SEGNO_SENZA_SCHEDA.sub("", md))
+    md = togli_note_di_lavoro(md, f.name)
     return togli_etichette_pilastri(traduci_rimandi(guida_capitoli(md, capitoli), f, capitoli))
 
 
@@ -811,6 +1072,100 @@ _VOCE_PILASTRO = re.compile(rf"^(?:{_PILASTRO}\s+(?:lead|support)(?:\s+qui)?|pil
 _PARENTESI = re.compile(r"[ \t]?(?P<e>)\((?P<d>[^()\n]*)\)")
 #: la stessa parentesi in corsivo o in grassetto: si toglie con i suoi asterischi
 _PARENTESI_ENFASI = re.compile(r"[ \t]?(?P<e>[*_]{1,2})\((?P<d>[^()\n]*)\)(?P=e)")
+
+
+# Le note di lavoro `[INFERRED …]` (R-362): nel sorgente segnano ciò che non è
+# canone, al tavolo sono un buco. La stampa le toglie e dice quante e da dove,
+# così la scelta aperta non si perde. Un livello di parentesi quadre annidate
+# («base: [SRD: Grapple]»); la marca non attraversa una riga vuota.
+_NOTA_APERTA = re.compile(
+    r"[ \t]*\(?`?\[INFERRED\b(?:[^\[\]\n]|\[[^\[\]\n]*\]|\n(?![ \t>]*\n)){0,600}\]`?\)?")
+#: segno che marca il posto di una nota tolta, per pulire solo quelle righe
+_TOLTA = "\x00"
+#: la riga rimasta con il solo segno d'elenco o di citazione. Il numero d'elenco
+#: ha al più due cifre: «1372.» a capo è un anno, non un elenco
+_RIGA_SVUOTATA = re.compile(
+    r"^[ \t]*(?:(?:[-*+]|\d{1,2}\.|>)[ \t]*)?\x00[ \t\x00]*[.,;:]?[ \t]*\n", re.M)
+_NOTE_DETTE: "set[tuple[str, int]]" = set()
+#: titolo del capitolo che chiude il volume del DM
+TITOLO_SCELTE = "Scelte ancora da confermare"
+#: dove finiscono le note tolte mentre si compone un volume (`raccogli_scelte`)
+_RACCOLTA: "list[tuple[str, str]] | None" = None
+
+
+@contextlib.contextmanager
+def raccogli_scelte():
+    """Raccoglie (domanda, scena) delle note tolte dentro il blocco."""
+    global _RACCOLTA
+    prima, _RACCOLTA = _RACCOLTA, []
+    try:
+        yield _RACCOLTA
+    finally:
+        _RACCOLTA = prima
+
+
+def _scelta(m: "re.Match[str]") -> "tuple[str, str]":
+    """La domanda di una nota, senza la base, e il titolo sotto cui sta."""
+    corpo = m.group(0).split("INFERRED", 1)[1].rsplit("]", 1)[0]
+    corpo = re.split(r";\s*base\b", corpo)[0]
+    domanda = " ".join(corpo.replace("`", "").replace("**", "").split()).strip(" —:-")
+    domanda = re.sub(r"^card aperta:\s*", "", domanda)
+    if not domanda:  # marca senza testo: resta la frase che segnava
+        inizio = m.string.rfind("\n", 0, m.start()) + 1
+        domanda = "da confermare: " + m.string[inizio:m.start()].strip(" |>-*")[-90:]
+    titoli = re.findall(r"^#{1,6}[ \t]+(.+?)[ \t]*$", m.string[:m.start()], re.M)
+    scena = titoli[-1] if titoli else ""
+    scena = re.sub(r"<!--.*?-->|[*_`§]|[^\w\s«»'’.,:;()—–-]", "", scena)
+    # la parentesi in coda a un titolo è apparato di regia
+    scena = re.sub(r"\s*\([^()]*(?:\([^()]*\))?[^()]*\)\s*$", "", " ".join(scena.split()))
+    return domanda[:1].upper() + domanda[1:], scena
+
+
+def appendice_scelte(man: dict, scelte: "list[tuple[str, str]]") -> str:
+    """L'elenco «Scelte ancora da confermare» del solo volume del DM.
+
+    Un volume è del DM se ha almeno un capitolo `tag: dm`; in quelli dei
+    giocatori l'elenco non esiste.
+    """
+    if not scelte or not any(c.get("tag") == "dm" for c in man.get("chapters", [])):
+        return ""
+    righe: "dict[str, list[str]]" = {}
+    for domanda, scena in scelte:
+        scene = righe.setdefault(domanda, [])
+        if scena and scena not in scene:
+            scene.append(scena)
+    voci = [f"- {d}" + (f" (vedi {', '.join(f'«{x}»' for x in s)})" if s else "")
+            for d, s in righe.items()]
+    return ("Sono scelte che il DM non ha ancora confermato: nel testo del volume "
+            "stanno scritte come le altre.\n\n" + "\n".join(voci) + "\n")
+
+
+
+
+def togli_note_di_lavoro(md: str, da: str) -> str:
+    """Il testo senza le note `[INFERRED …]`; su stderr quante e da quale file.
+
+    La marca nuda fra apici inversi resta: è una frase che parla della marca.
+    """
+    n = 0
+
+    def togli(m: "re.Match[str]") -> str:
+        nonlocal n
+        if m.group(0).strip(" \t()") == "`[INFERRED]`":
+            return m.group(0)
+        n += 1
+        if _RACCOLTA is not None:
+            _RACCOLTA.append(_scelta(m))
+        return _TOLTA
+
+    md = _NOTA_APERTA.sub(togli, md)
+    if not n:
+        return md
+    md = _RIGA_SVUOTATA.sub("", md).replace(_TOLTA, "")
+    if (da, n) not in _NOTE_DETTE:
+        _NOTE_DETTE.add((da, n))
+        print(f"  ⚠ {n} note di lavoro [INFERRED] escluse dalla stampa: {da}", file=sys.stderr)
+    return md
 
 
 def togli_etichette_pilastri(md: str) -> str:
@@ -1058,3 +1413,10 @@ def sigle_d_appendice(md: str) -> str:
         return md
     md = _SIGLA_APPENDICE_A.sub("appendice delle creature, in fondo", md)
     return _SIGLA_APPENDICE_D.sub("appendice delle mappe, in fondo", md)
+
+
+def nome_semplice(v: str) -> str:
+    """`type=` di argparse per un valore che finisce in un nome di file: con «/» o «..» ne uscirebbe."""
+    if v in ("", ".", "..") or "/" in v or "\\" in v or "\0" in v:
+        raise argparse.ArgumentTypeError(f"«{v}»: serve un nome semplice, senza cartelle")
+    return v

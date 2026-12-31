@@ -27,11 +27,16 @@ Sottocomandi (fase del Playbook tra parentesi):
     handout   (prep) handout giocatori in markdown Homebrewery V3
     bestiario (prep) i cinque script delle creature: estrai, deriva, attributi,
                      creatura, conformita
+    regole    (prep) il lavoro sulle regole: verifica (verifica_scheda), estrai-classi,
+                     estrai-liste (gli estrattori di plans/esperimenti/, ADR-0099)
     prosa     (prep) la catena della prosa in ordine (ADR-0101): misura, ciclo,
                      mqm, sintassi, coerenza, domande, migliora, cieco, banco, voto
     sistemi   (tutte) i sistemi di gioco (ADR-0111): quali sono attivi, il sistema
                      di un file (--di), la matrice strumenti × sistemi, il
                      cancello (--check); i flag passano a scripts/sistemi.py
+    mappa-dipinta (prep) la pipeline ibrida delle mappe dipinte (ADR-0186): piano,
+                     prepara, pittura (stampa il comando Kaggle; spinge solo con
+                     --lancia e a regola delle 4 ore rispettata), cpu, misure
     skills    (manutenzione) build/sync pipeline skill multi-agente
     doctor    (tutte) diagnosi ambiente e freschezza del catalogo
 
@@ -42,6 +47,7 @@ Esempi:
     python3 scripts/dm.py recap --hype
     python3 scripts/dm.py handout --tipo lettera --da bozza.md
     python3 scripts/dm.py bestiario creatura --gs 7 --ruolo bruto
+    python3 scripts/dm.py regole verifica Bestiario --check
     python3 scripts/dm.py prosa coerenza fatti "07_il Portale Della Forgia Eterna"
     python3 scripts/dm.py sistemi --di "10-stand-alone/Il-Drappo-di-Tarsilia/README.md"
     python3 scripts/dm.py doctor
@@ -54,6 +60,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -182,6 +189,16 @@ PROSA = {
 }
 
 
+#: `dm.py regole <azione>` → lo strumento del lavoro sulle regole (GUIDA-AGGIUNGERE-REGOLE).
+#: I due estrattori restano in `plans/esperimenti/` (ADR-0099, nessuna promozione):
+#: i percorsi sono assoluti, `run()` li usa così come sono.
+REGOLE = {
+    "verifica": "verifica_scheda.py",
+    "estrai-classi": str(REPO / "plans/esperimenti/classi-manuali-35-2026-11-12/estrai_classi.py"),
+    "estrai-liste": str(REPO / "plans/esperimenti/incantesimi-35-2026-11-12/estrai_liste_dndtools.py"),
+}
+
+
 def cmd_asset(args: argparse.Namespace, extra: list[str]) -> int:
     if args.action == "texture":
         return run("build_texture_cc0.py", *extra)
@@ -196,7 +213,21 @@ def cmd_ambiente(args: argparse.Namespace, extra: list[str]) -> int:
     return run("ambiente.py", args.action, *extra)
 
 
+#: `dm.py mappa-dipinta <azione>` → `mappa_dipinta.py <azione>` (ADR-0186, R-288).
+MAPPA_DIPINTA = {
+    "piano": "i passi in ordine, i parametri e ciò che il comando non fa",
+    "prepara": "pianta → ritaglio e Canny, e confronto col Canny dei kernel",
+    "pittura": "il comando Kaggle; spinge solo con --lancia e a regola delle 4 ore rispettata",
+    "cpu": "colore, muri, contrasto, strati sulla CPU",
+    "misure": "contro gli AP, gate sugli oggetti, muri e pavimento",
+}
+
+
 def cmd_bestiario(args: argparse.Namespace, extra: list[str]) -> int:
+    if not args.action and "--json" in extra:
+        # R-235: le azioni come dato, per chi non vuole leggere l'elenco a righe
+        print(json.dumps({"versione": 1, "azioni": BESTIARIO}, ensure_ascii=False, indent=1))
+        return 0
     if not args.action:
         print("[dm] uso: dm.py bestiario <azione> [flag dello script]")
         for azione, script in BESTIARIO.items():
@@ -214,6 +245,58 @@ def cmd_prosa(args: argparse.Namespace, extra: list[str]) -> int:
         print("[dm] i flag passano allo script: `dm.py prosa <azione> --help`")
         return 2
     return run(PROSA[args.action], *extra)
+
+
+def cmd_mappa_dipinta(args: argparse.Namespace, extra: list[str]) -> int:
+    if not args.action:
+        print("[dm] uso: dm.py mappa-dipinta <azione> [flag dello script]")
+        for azione, cosa in MAPPA_DIPINTA.items():
+            print(f"      {azione:9} {cosa}")
+        print("[dm] i flag passano allo script: `dm.py mappa-dipinta <azione> --help`")
+        return 2
+    return run("mappa_dipinta.py", args.action, *extra)
+
+
+def cmd_regole(args: argparse.Namespace, extra: list[str]) -> int:
+    if not args.action:
+        print("[dm] uso: dm.py regole <azione> [flag dello script]")
+        for azione, script in REGOLE.items():
+            print(f"      {azione:14} → {Path(script).name}")
+        print("[dm] i flag passano allo script: `dm.py regole verifica --help`")
+        return 2
+    if args.action != "verifica" and {"-h", "--help"} & set(extra):
+        # gli estrattori leggono il primo argomento come percorso: con `--help`
+        # riscriverebbero il file di dati del plugin. Non si lanciano.
+        print(f"[dm] {args.action}: lo script non ha --help e scrive i dati; "
+              "uso: <cartella delle pagine> [--pcgen <clone>] [--check] (vedi GUIDA-AGGIUNGERE-REGOLE)")
+        return 2
+    return run(REGOLE[args.action], *extra)
+
+
+def cmd_regola(args: argparse.Namespace, extra: list[str]) -> int:
+    """R-297: consulta in sola lettura le regole nei dati dei plugin di sistema.
+
+    Passa dall'esecutore unico di R-235 (allowlist, schema, busta): qui si traducono
+    solo gli argomenti e si riportano uscita e codice dello strumento `regola_consulta`.
+    """
+    from dmcore import esecutore
+    if args.chiave is not None and not args.chiave.strip():
+        print("[dm] regola: la chiave e' vuota (senza chiave si elencano le voci)", file=sys.stderr)
+        return 2
+    argomenti: dict = {k: v for k, v in (("capacita", args.capacita), ("chiave", args.chiave),
+                                         ("sistema", args.sistema)) if v}
+    if args.json:
+        argomenti["json"] = True
+    if extra:
+        print(f"[dm] regola: argomenti non previsti: {' '.join(extra)}", file=sys.stderr)
+        return 2
+    busta = esecutore.chiama(esecutore.carica(), "regola_consulta", argomenti)
+    if busta["errore"]:
+        print(f"[dm] regola: {busta['messaggio']}", file=sys.stderr)
+        return 2
+    sys.stdout.write(busta["stdout"])
+    sys.stderr.write(busta["stderr"])
+    return busta["codice"]
 
 
 def cmd_sistemi(args: argparse.Namespace, extra: list[str]) -> int:
@@ -262,8 +345,16 @@ def cmd_handout(args: argparse.Namespace, extra: list[str]) -> int:
 
 def cmd_hype(args: argparse.Namespace, extra: list[str]) -> int:
     # Homebrewery self-hosted (K-B4/K-B5, K-D5): wrapper sui comandi ufficiali
-    script = {"setup": "setup.sh", "start": "start.sh",
-              "docker": "setup-docker.sh", "docker-stop": "stop-docker.sh"}[args.action]
+    # Gli script sono tool del plugin «homebrewery» (R-236): spento il plugin, non parte niente.
+    tool, script = {"setup": ("homebrewery_setup", "setup.sh"), "start": ("homebrewery_start", "start.sh"),
+                    "docker": ("homebrewery_docker", "setup-docker.sh"),
+                    "docker-stop": ("homebrewery_docker_stop", "stop-docker.sh")}[args.action]
+    from dmcore import integrazioni as ig
+    plugin, acceso = ig.appartenenza().get(tool, ("", True))
+    if not acceso:
+        print(f"[dm] ✗ hype {args.action}: il plugin «{plugin}» è spento ({ig.FILE}). Per riaccenderlo: "
+              f"python3 scripts/dm.py integrazioni abilita {plugin}", file=sys.stderr)
+        return 2
     return run(f"homebrew-local/{script}", *extra)
 
 
@@ -603,6 +694,39 @@ def cmd_skills(args: argparse.Namespace, extra: list[str]) -> int:
 
 
 def cmd_doctor(args: argparse.Namespace, extra: list[str]) -> int:
+    """`doctor` a righe per chi legge; con `--json` (R-235) un solo oggetto JSON su stdout.
+
+    I controlli sono le righe che il doctor gia' stampa (`✓` ok, `⚠` avviso, `○`
+    nota): con `--json` si raccolgono invece di scriversi, e il codice di uscita
+    resta quello di sempre.
+    """
+    from dmcore import doctor_plugin as dp
+    if args.plugin:
+        rapporto = dp.raccogli(solo=args.plugin)
+        if args.json:
+            print(json.dumps(rapporto, ensure_ascii=False, indent=1))
+        else:
+            print("\n".join(dp.testo(rapporto)))
+        return 0 if rapporto["ok"] else 1
+    if not args.json:
+        return _doctor_testo(args, extra, dp.raccogli())
+    import contextlib
+    import io
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        rc = _doctor_testo(args, extra)
+    stati = {"✓": "ok", "⚠": "avviso", "○": "nota"}
+    controlli = [{"stato": stati[r.strip()[0]], "testo": r.strip()[1:].strip()}
+                 for r in buf.getvalue().splitlines() if r.strip()[:1] in stati]
+    rapporto = dp.raccogli()
+    rc = rc or (0 if rapporto["ok"] else 1)
+    print(json.dumps({"versione": 1, "ok": rc == 0,
+                      "avvisi": sum(c["stato"] == "avviso" for c in controlli),
+                      "controlli": controlli, "plugin": rapporto["plugin"]}, ensure_ascii=False, indent=1))
+    return rc
+
+
+def _doctor_testo(args: argparse.Namespace, extra: list[str], plugin: dict | None = None) -> int:
     problems = 0
 
     def ok(label: str) -> None:
@@ -768,6 +892,13 @@ def cmd_doctor(args: argparse.Namespace, extra: list[str]) -> int:
     except Exception as exc:  # doctor non deve mai crashare
         warn(f"check asset di terzi fallito: {exc}")
 
+    if plugin is not None and plugin["plugin"]:
+        from dmcore import doctor_plugin as dp
+        print("  (il doctor esegue il codice dei plugin accesi)")
+        print("\n".join(dp.testo(plugin)))
+    if plugin is not None and not plugin["ok"]:
+        print(f"[dm] doctor: {plugin['errori']} errori di plugin")
+        return 1
     if problems:
         print(f"[dm] doctor: {problems} avvisi")
         return 0 if args.ci else 1
@@ -786,13 +917,17 @@ def _versione() -> str:
     return m.group(1) if m else "?"
 
 
-def main(argv: list[str] | None = None) -> int:
+def costruisci_parser() -> argparse.ArgumentParser:
+    """Il parser di `dm.py`: lo legge anche il registro dei comandi (R-311)."""
     ap = argparse.ArgumentParser(
         prog="dm.py",
         description="CLI unica del DM RumblingStone — orchestra gli script di scripts/ "
                     "per fase del Playbook (prep / post / recap / handout).",
     )
     ap.add_argument("--version", action="version", version=f"%(prog)s {_versione()}")
+    ap.add_argument("--sola-lettura", action="store_true",
+                    help="rifiuta ogni sottocomando che scrive o che non dichiara se scrive "
+                         "(R-314, dmcore/permessi.py); vale anche se messo dopo il sottocomando")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p = sub.add_parser("prep", help="Playbook §2: proposte incontro+mappa+loot")
@@ -821,10 +956,29 @@ def main(argv: list[str] | None = None) -> int:
                             "conformita (i flag passano allo script)")
     p.add_argument("action", nargs="?", choices=list(BESTIARIO))
 
+    p = sub.add_parser("mappa-dipinta", add_help=False,
+                       help="la pipeline ibrida delle mappe dipinte (ADR-0186): piano / prepara / "
+                            "pittura / cpu / misure (i flag passano allo script)")
+    p.add_argument("action", nargs="?", choices=list(MAPPA_DIPINTA))
+
+    p = sub.add_parser("regole", add_help=False,
+                       help="il lavoro sulle regole: verifica / estrai-classi / estrai-liste "
+                            "(i flag passano allo script)")
+    p.add_argument("action", nargs="?", choices=list(REGOLE))
+
     p = sub.add_parser("prosa", add_help=False,
                        help="la catena della prosa (ADR-0101): misura / ciclo / mqm / sintassi / "
                             "coerenza / domande / migliora / cieco / banco / voto")
     p.add_argument("action", nargs="?", choices=list(PROSA))
+
+    p = sub.add_parser("regola",
+                       help="consulta le regole nei dati dei sistemi, in sola lettura (R-297): "
+                            "regola <capacità> [chiave] [--sistema S] [--json]; senza argomenti l'elenco")
+    p.add_argument("capacita", nargs="?", help="condizioni, trappole, veleni-malattie, ambienti, archetipi, "
+                                              "tratti, domini, epico, mitico, tabelle-gioco, abilita-usi, png-livelli")
+    p.add_argument("chiave", nargs="?", help="il nome, senza maiuscole; parziale se univoco")
+    p.add_argument("--sistema", help="dnd35, pf1e, dnd5e o pf2e (predefinito: quello di sistemi.toml)")
+    p.add_argument("--json", action="store_true", help="uscita JSON")
 
     sub.add_parser("sistemi", add_help=False,
                    help="i sistemi di gioco (ADR-0111): attivi, il sistema di un file "
@@ -901,7 +1055,16 @@ def main(argv: list[str] | None = None) -> int:
 
     p = sub.add_parser("session",
                        help="ciclo sessione su branch-per-gruppo (ADR-0007): "
-                            "end / next / status / branch")
+                            "end / next / status / branch",
+                       formatter_class=argparse.RawDescriptionHelpFormatter,
+                       epilog="azioni:\n"
+                              "  end     chiude la serata: wizard guidato, log canonico in campaign/sessions/\n"
+                              "  next    prepara la serata dopo: brief solo-DM (finestre quest, clock, hook aperti)\n"
+                              "          e teaser per i giocatori, senza spoiler (--hype: anche Homebrewery)\n"
+                              "  recap   recap di gruppo o, con --pg, personale di un PG\n"
+                              "  status  stato del ramo e delle guardie\n"
+                              "  branch  crea il ramo di gruppo (--group NOME la prima volta)\n"
+                              "La checklist di una serata: campaign/DM-CAMPAIGN-PLAYBOOK.md, sezione 2.")
     p.add_argument("action", choices=["end", "next", "recap", "status", "branch"])
     p.add_argument("--session", help="(end) file di sessione sotto campaign/sessions/; "
                                      "se assente parte il wizard guidato")
@@ -927,15 +1090,243 @@ def main(argv: list[str] | None = None) -> int:
 
     p = sub.add_parser("doctor", help="diagnosi ambiente")
     p.add_argument("--ci", action="store_true", help="in CI: gli avvisi non falliscono")
+    p.add_argument("--json", action="store_true",
+                   help="un solo oggetto JSON su stdout (versione, ok, avvisi, controlli, plugin)")
+    p.add_argument("--plugin", metavar="NOME",
+                   help="solo i controlli di questo plugin (R-313): esce 1 se trova un errore. Il doctor esegue il codice dei plugin accesi")
 
-    args, extra = ap.parse_known_args(argv)
+    p = sub.add_parser("registro", help="il registro unico dei comandi (R-311, ADR-0193)")
+    p.add_argument("--json", action="store_true", help="un solo oggetto JSON su stdout")
+    p.add_argument("--check", action="store_true",
+                   help="esce 1 se il registro non coincide col manifest e col parser")
+    p.add_argument("--check-interfacce", action="store_true",
+                   help="esce 1 se registro, catalogo MCP, openapi.json e sottocomandi non coincidono (R-315)")
+    p.add_argument("--emit-openapi", action="store_true",
+                   help="scrive docs/tools/openapi.json dal registro (R-315); non parte con --sola-lettura")
+
+    p = sub.add_parser("api", help="l'API REST locale del motore: 127.0.0.1, token, sola lettura per difetto (R-237)")
+    p.add_argument("--porta", type=int, default=8765, help="porta su 127.0.0.1 (0: la sceglie il sistema)")
+    p.add_argument("--allow-write", action="store_true",
+                   help="lascia partire anche i tool che scrivono canone (come il server MCP); non con --sola-lettura")
+    p.add_argument("--timeout", type=int, default=120, help="secondi massimi per un tool (S-6)")
+    p.add_argument("--verbose", action="store_true", help="una riga per richiesta su stderr")
+    p.add_argument("--check", action="store_true",
+                   help="esce 1 se il contratto OpenAPI non coincide col registro o con le rotte del server")
+
+    p = sub.add_parser("integrazioni",
+                       help="i plugin di dm.py: elenco, accensione e controllo di integrazioni.toml (R-236, ADR-0193)")
+    p.add_argument("azione", nargs="?", choices=["elenca", "abilita", "disabilita"], default="elenca",
+                   help="elenca (predefinito), abilita NOME o disabilita NOME (riscrivono integrazioni.toml)")
+    p.add_argument("nome", nargs="?", help="il plugin, per abilita e disabilita")
+    p.add_argument("--check", action="store_true",
+                   help="esce 1 se integrazioni.toml o un plugin elencato non rispetta il contratto")
+    p.add_argument("--check-commenti", action="store_true",
+                   help="esce 1 se una chiave di integrazioni.toml non ha un commento con un esempio (R-318)")
+    p.add_argument("--json", action="store_true", help="un solo oggetto JSON su stdout")
+
+    p = sub.add_parser("plugin", help="il contratto di plugin.toml: lo schema e il validatore (R-312, ADR-0193)")
+    g = p.add_mutually_exclusive_group(required=True)
+    g.add_argument("--schema", action="store_true", help="stampa lo schema JSON di plugin.toml")
+    g.add_argument("--check", metavar="CARTELLA",
+                   help="valida CARTELLA/plugin.toml: ogni difetto con file e riga; esce 1 se ce ne sono")
+    p.add_argument("--json", action="store_true", help="con --check: un solo oggetto JSON su stdout")
+    return ap
+
+
+def cmd_registro(args, extra) -> int:
+    """Il registro unico: elenco, `--json`, `--check` (R-311)."""
+    from dmcore import registro as reg
+    ap = costruisci_parser()
+    if args.emit_openapi and (args.check or args.check_interfacce or args.json):
+        print("[dm] registro: --emit-openapi non si combina con --check, --check-interfacce o --json",
+              file=sys.stderr)
+        return 2
+    if args.emit_openapi and getattr(args, "sola_lettura", False):
+        print("[dm] «registro --emit-openapi» scrive docs/tools/openapi.json: in sola lettura non parte.",
+              file=sys.stderr)
+        return 2
+    from dmcore import integrazioni
+    try:
+        r = reg.costruisci(ap, voci_plugin=integrazioni.voci_di_plugin())
+    except (integrazioni.ErroreCaricamento, reg.VoceNonValida) as e:
+        print(f"[dm] registro: i plugin accesi non entrano: {e}", file=sys.stderr)
+        return 1
+    if args.check and args.check_interfacce:
+        # due controlli chiesti insieme partono entrambi: nessuno resta «non eseguito» in silenzio
+        from dmcore import interfacce
+        errori = reg.verifica(r, ap)["errori"] + interfacce.controlla(r, ap)
+        for riga in errori:
+            print(f"  ✗ {riga}")
+        if not errori:
+            print("✓ registro e interfacce coincidono")
+        return 1 if errori else 0
+    if args.emit_openapi or args.check_interfacce:
+        from dmcore import interfacce
+        if args.emit_openapi:
+            interfacce.OPENAPI_FILE.write_text(interfacce.openapi_testo(r), encoding="utf-8")
+            print(f"✓ scritto {interfacce.OPENAPI_FILE.relative_to(REPO)} "
+                  f"({len(interfacce.openapi(r)['paths'])} rotte)")
+            return 0
+        errori = interfacce.controlla(r, ap)
+        if args.json:
+            print(json.dumps({"versione": 1, "ok": not errori, "errori": errori,
+                              "mcp": len(interfacce.catalogo_mcp(r)),
+                              "rotte": len(interfacce.openapi(r)["paths"]),
+                              "rotte_tool": sum(p.startswith("/v1/tool/") for p in interfacce.openapi(r)["paths"]),
+                              "sottocomandi": sum(v["tipo"] == "comando" for v in r.voci())},
+                             ensure_ascii=False, indent=2))
+        else:
+            for riga in errori:
+                print(f"  ✗ {riga}")
+            if not errori:
+                print(f"✓ interfacce: {len(interfacce.catalogo_mcp(r))} tool MCP, "
+                      f"{len(interfacce.openapi(r)['paths'])} rotte REST e "
+                      f"{sum(v['tipo'] == 'comando' for v in r.voci())} sottocomandi coincidono col registro")
+        return 1 if errori else 0
+    esito = reg.verifica(r, ap) if args.check else None
+    if args.json:
+        dati = reg.come_dati(r)
+        if esito is not None:
+            dati = {"versione": reg.VERSIONE_REGISTRO, "ok": not esito["errori"],
+                    "n_voci": len(r), **esito}
+        print(json.dumps(dati, ensure_ascii=False, indent=2))
+    else:
+        tool = sum(1 for v in r.voci() if v["tipo"] == "tool")
+        print(f"registro: {len(r)} voci ({tool} tool del manifest, {len(r) - tool} comandi di dm.py)")
+        for riga in (esito["errori"] if esito else []):
+            print(f"  ✗ {riga}")
+        for riga in (esito["avvisi"] if esito else []):
+            print(f"  ⚠ {riga}")
+        if esito is not None and not esito["errori"]:
+            print("  ✓ il registro coincide col manifest e col parser")
+    return 1 if esito is not None and esito["errori"] else 0
+
+
+def cmd_api(args, extra) -> int:
+    """`dm.py api`: il server REST locale, o `--check` del contratto (R-237)."""
+    import api_rotte
+    from dmcore import integrazioni, interfacce
+    from dmcore import registro as reg
+    if args.check:
+        ap = costruisci_parser()
+        r = reg.costruisci(ap, voci_plugin=integrazioni.voci_di_plugin())
+        errori = interfacce.controlla(r, ap) + api_rotte.controlla_rotte()
+        for riga in errori:
+            print(f"  ✗ {riga}")
+        if not errori:
+            print(f"✓ api: il contratto ({len(interfacce.openapi(r)['paths'])} rotte) coincide col registro "
+                  f"e con le rotte di {Path(api_rotte.__file__).name}")
+        return 1 if errori else 0
+    if args.allow_write and getattr(args, "sola_lettura", False):
+        print("[dm] «api --allow-write» abilita i tool che scrivono: con --sola-lettura non parte.", file=sys.stderr)
+        return 2
+    return api_rotte.serve(args.porta, args.allow_write, os.environ.get("DM_API_TOKEN"), args.timeout, args.verbose)
+
+
+def cmd_plugin(args, extra) -> int:
+    """Lo schema di `plugin.toml` e il suo validatore (R-312)."""
+    from dmcore import plugin_manifest as pm
+    if args.schema:
+        print(json.dumps(pm.schema(), ensure_ascii=False, indent=2))
+        return 0
+    difetti = pm.controlla(args.check)
+    if args.json:
+        print(json.dumps({"versione": 1, "cartella": args.check, "ok": not difetti,
+                          "difetti": difetti}, ensure_ascii=False, indent=2))
+    elif difetti:
+        for x in difetti:
+            print(f"{x['file']}:{x['riga']}: {x['messaggio']}")
+    else:
+        print(f"✓ {args.check}: plugin.toml rispetta il contratto")
+    return 1 if difetti else 0
+
+
+def cmd_integrazioni(args, extra) -> int:
+    """`dm.py integrazioni`: elenca, abilita, disabilita, `--check` (R-236)."""
+    from dmcore import integrazioni as ig
+    try:
+        return _integrazioni(args, ig)
+    except ig.ErroreCaricamento as e:
+        print(f"[dm] {e}", file=sys.stderr)
+        return 1
+
+
+def _integrazioni(args, ig) -> int:
+    if args.check_commenti:
+        difetti = ig.controlla_commenti()
+        if args.json:
+            print(json.dumps({"versione": 1, "ok": not difetti, "difetti": difetti}, ensure_ascii=False, indent=2))
+        elif difetti:
+            for x in difetti:
+                print(f"{x['file']}:{x['riga']}: {x['messaggio']}")
+        else:
+            print(f"✓ {ig.FILE}: ogni chiave ({', '.join(ig.chiavi_dello_schema())}) ha un commento con un esempio")
+        return 1 if difetti else 0
+    if args.check:
+        difetti = ig.controlla()
+        if args.json:
+            print(json.dumps({"versione": 1, "ok": not difetti, "difetti": difetti}, ensure_ascii=False, indent=2))
+        elif difetti:
+            for x in difetti:
+                print(f"{x['file']}:{x['riga']}: {x['messaggio']}")
+        else:
+            print(f"✓ {ig.FILE}: {len(ig.leggi())} plugin elencati, tutti rispettano il contratto")
+        return 1 if difetti else 0
+    if args.azione in ("abilita", "disabilita"):
+        if getattr(args, "sola_lettura", False):
+            print(f"[dm] «integrazioni {args.azione}» riscrive {ig.FILE}: in sola lettura non parte.",
+                  file=sys.stderr)
+            return 2
+        if not args.nome:
+            print(f"[dm] integrazioni {args.azione}: serve il nome del plugin", file=sys.stderr)
+            return 2
+        accende = args.azione == "abilita"
+        avvisi = []
+        if not accende:                     # il plugin è ancora acceso: può chiudere ciò che ha aperto (R-317)
+            avvisi.append(ig.al_cambio_di_stato(ig.ROOT, args.nome, "dm_su_spegnimento"))
+        print(ig.imposta(ig.ROOT, args.nome, accende))
+        if accende:                         # ora è acceso: può ripartire da zero
+            avvisi.append(ig.al_cambio_di_stato(ig.ROOT, args.nome, "dm_su_accensione"))
+        for a in filter(None, avvisi):
+            print(f"[dm] avviso: {a}", file=sys.stderr)
+        return 0
+    if args.nome:
+        print("[dm] integrazioni elenca: il nome si usa solo con abilita e disabilita", file=sys.stderr)
+        return 2
+    elenco = ig.leggi()
+    if args.json:
+        print(json.dumps({"versione": 1, "plugin": elenco}, ensure_ascii=False, indent=2))
+    else:
+        for n, v in sorted(elenco.items()):
+            print(f"{'●' if v['attivo'] else '○'} {n:<14} {v['cartella']}")
+        if not elenco:
+            print(f"nessun plugin in {ig.FILE}")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    args, extra = costruisci_parser().parse_known_args(argv)
+    def _sola(x: str) -> bool:
+        return x.startswith("--so") and "--sola-lettura".startswith(x.split("=")[0])
+
+    if any(_sola(x) for x in extra):
+        # messo dopo il sottocomando il flag non è del parser radice: vale lo stesso
+        # (un guard che si spegne sbagliando posizione non è un guard)
+        args.sola_lettura = True
+        extra = [x for x in extra if not _sola(x)]
+    if args.sola_lettura:
+        from dmcore import permessi
+        rifiuto = permessi.rifiuto_di_sottocomando(args.cmd)
+        if rifiuto:
+            print(f"[dm] {rifiuto}", file=sys.stderr)
+            return 2
     return {
         "prep": cmd_prep, "maps": cmd_maps, "post": cmd_post, "recap": cmd_recap,
         "handout": cmd_handout, "hype": cmd_hype, "dossier": cmd_dossier,
-        "booklet": cmd_booklet, "prompts": cmd_prompts, "bestiario": cmd_bestiario, "prosa": cmd_prosa, "ambiente": cmd_ambiente,
-        "sistemi": cmd_sistemi,
+        "booklet": cmd_booklet, "prompts": cmd_prompts, "bestiario": cmd_bestiario, "prosa": cmd_prosa, "regole": cmd_regole, "regola": cmd_regola, "ambiente": cmd_ambiente,
+        "sistemi": cmd_sistemi, "mappa-dipinta": cmd_mappa_dipinta,
         "session": cmd_session, "asset": cmd_asset, "volume": cmd_volume, "corredo": cmd_corredo, "skills": cmd_skills, "doctor": cmd_doctor,
-        "gruppo": cmd_gruppo,
+        "gruppo": cmd_gruppo, "registro": cmd_registro, "api": cmd_api, "plugin": cmd_plugin, "integrazioni": cmd_integrazioni,
     }[args.cmd](args, extra)
 
 

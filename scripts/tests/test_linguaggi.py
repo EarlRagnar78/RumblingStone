@@ -46,9 +46,6 @@ class TestDati(unittest.TestCase):
         for voci in list(d["razze"].values()) + list(d["classi"].values()):
             self.assertLessEqual(set(voci), set(d["nomi"]))
 
-    def test_pf1e_non_ha_la_tabella(self):
-        self.assertNotIn("linguaggi", S.dati("pf1e", "creature.costruzione"))
-
 
 class TestLinguaggi(unittest.TestCase):
     def test_nano_in_regola(self):

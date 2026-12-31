@@ -39,7 +39,7 @@ MOVIMENTO E POSIZIONE:
 # **SESSIONE 1: L'OMBRA SULLA MONTAGNA**
 
 ## **INCONTRO 1A: LA RICOGNIZIONE INIZIALE**
-*Livello di Sfida: 12 (3.600 PE)*
+*Livello di Sfida: EL circa 11, pattuglia e scout insieme (`ARC08-DEF-1`, Appendice A; 3.600 PE, da ricalcolare: erano sul 12)*
 
 ### **OBIETTIVO:**
 I PNG devono raccogliere intelligence sull'esercito nemico che si avvicina, identificare le minacce principali e tornare con informazioni vitali.
@@ -83,10 +83,11 @@ VALLE DELL'AVVISTAMENTO (120m x 80m)
 - **Harbek (T):** Posizione centrale, può lanciare buff/debuff
 - **Nala (N):** Nascoste tra le rocce, pronta per infiltrazione
 
-**NEMICI:**
-- **Pattuglia Avanzata:** 5 Orchi (CR 1) + 1 Sergente Orco (CR 3)
-- **Scouts Hobgoblin:** 3 Hobgoblin (CR 1) con cavalcature worg
-- **Campo Principale:** Visibile ma troppo lontano per scontro diretto
+**NEMICI:** quelli di `ARC08-DEF-1`, Scena 4; numeri completi nella sua Appendice A.
+- **Pattuglia:** 3 goblin cavalcatori di worg e 3 worg (EL 9).
+- **Scout:** 9 hobgoblin regolari, 6 con tre pregen (`Bestiario/mostri/hobgoblin-regular-warrior3-cr2.md`, GS 2), e il sergente (`Bestiario/mostri/hobgoblin-bladebearer-ftr6-cr6.md`, GS 6); EL circa 9.
+- **Con Borin o Yrsa fra gli eroi:** il sergente è quello Avanzato, con due veterani di scorta (Appendice A.4-bis).
+- **Colonna principale:** visibile ma troppo lontana per scontro diretto.
 
 ### **OBIETTIVI TATTICI PER PNG:**
 
@@ -108,7 +109,7 @@ VALLE DELL'AVVISTAMENTO (120m x 80m)
 **NALA CANTAPIETRE:**
 - **Azione Primaria:** Infiltrarsi per ascoltare piani nemici (Nascondersi CD 22)
 - **Azione Secondaria:** Creare diversivi con Ghost Sound se necessario
-- **Test Chiave:** Linguaggi CD 15 per comprendere dialetto orchesco
+- **Test Chiave:** Linguaggi CD 15 per capire il goblin che parlano
 
 ### **EVENTI DINAMICI:**
 
@@ -218,7 +219,7 @@ BASTIONI DI HAMMERFEST (150m x 100m)
 - **Attività 2:** Preparare Vie di Fuga (Cercare CD 16)
   - *Successo:* 3 tunnel di emergenza disponibili se necessaria ritirata
   - *Fallimento:* 1 tunnel crollato, opzioni ridotte
-- **Test di Sfida:** Infiltrarsi nel campo nemico per sabotaggio preliminare
+- **Test di Sfida:** Infiltrarsi nella colonna ferma di notte, per sabotaggio preliminare
 
 ### **EVENTI COLLABORATIVI:**
 I PNG possono scegliere di lavorare insieme per bonus aggiuntivi:
@@ -286,7 +287,7 @@ MURA ESTERNE - VISTA DALL'ALTO (200m x 150m)
 #### **FASE 1: IL BOMBARDAMENTO (Round 1-3)**
 
 **NEMICI ATTIVI:**
-- **6 Giganti delle Colline:** Lancio sassi (gittata 36m, 2d8+12 danni)
+- **6 Giganti delle Colline:** Lancio sassi (gittata 36m, 2d6+8 danni)
 - **4 Catapulte Orchesche:** Proiettili incendiari (3d6 fuoco, area 6m)
 - **Gorthak il Trifronte:** Coordinamento + lancio massi giganti
 
@@ -314,7 +315,7 @@ MURA ESTERNE - VISTA DALL'ALTO (200m x 150m)
 - **Posizione:** Nascosta, si muove tra le sezioni
 - **Round 1:** Ghost Sound per simulare rinforzi in arrivo (Volontà CD 16 negare)
 - **Round 2:** Inspire Courage (+2 morale a 20 alleati)
-- **Round 3:** Silent Image di draghi alleati (Volontà CD 17 negare)
+- **Round 3:** Silent Image di draghi alleati (Volontà CD 15 negare)
 
 #### **FASE 2: L'ASSALTO DIRETTO (Round 4-8)**
 
@@ -368,17 +369,16 @@ I Troll stanno scalando i muri laterali:
 - **Round 4:** Individuare (Osservare CD 18) + primo tiro
 - **Round 5-6:** Focus fire su Troll #1 (Rigenerazione 5, deve subire fuoco/acido)
 - **Round 7-8:** Eliminare Troll #2 prima che raggiunga i balestrieri  
-- **Frecce Speciali:** Può usare frecce incendiarie per bloccare rigenerazione
 
 **HARBEK - Miracoli sul Campo**
-- **Round 4:** Divine Power su Borin (+6 For per duello)
-- **Round 5:** Flame Strike su concentrazione orchi (8d6, Riflessi CD 19)
-- **Round 6:** Mass Cure Moderate Wounds sui difensori feriti
+- **Round 4:** Potere Divino su se stesso (solo personale)
+- **Round 5:** Flame Strike su concentrazione orchi (12d6, Riflessi CD 21)
+- **Round 6:** Cura Ferite Moderate sui difensori feriti, uno per uno
 - **Round 7-8:** Controllo Pietra per riparare brecce o creare ostacoli
 
 **NALA - Sabotaggio Mobile**
 - **Round 4:** Invisibilità + movimento verso scale nemiche
-- **Round 5:** Sneak Attack su comandante orco (+3d6 danni)
+- **Round 5:** Attacco Furtivo su comandante orco (+1d6 danni)
 - **Round 6:** Shatter su scale nemiche (5d6 danni sonori, Tempra CD 16)
 - **Round 7-8:** Ritorno per supportare area più in difficoltà
 
@@ -482,7 +482,7 @@ BASTIONI CENTRALI - ATTACCO AEREO (60m x 39m)
 > *"Un'ombra colossale passa sopra i bastioni. Fauci di Palude si libra a sessanta metri d'altezza, le sue ali che bloccano il sole mattutino. Il cavaliere hobgoblin sul suo dorso alza un corno da guerra e suona tre note acute. È il segnale per l'attacco finale."*
 
 **PROVE DI INIZIATIVA SPECIALI:**
-- **Dara:** +4 bonus (training anti-drago)
+- **Dara:** iniziativa +4 (Des), nessun bonus speciale
 - **Altri PNG:** Iniziativa normale
 - **Fauci di Palude:** +6 (Vantaggio dell'altitudine)
 
@@ -525,13 +525,10 @@ SOFFIO DRACONICO - AREA EFFETTO (Round 3)
 **OPZIONI DIFENSIVE DEI PNG:**
 
 **BORIN GIURAFERRO - "Il Sacrificio del Comandante"**
-- **Opzione A:** Interporsi tra drago e Re Thorek
-  - Subisce il soffio al posto del Re (TS Riflessi CD 29, 14d4 acido)
-  - Re Thorek subisce solo danni dimezzati da splash
-  - Borin ottiene +4 TS per atto eroico
+- **Opzione A:** esclusa dal canone del 4/11: Borin non si interpone sul soffio.
 
 - **Opzione B:** Spingere via Re Thorek  
-  - Prova di Forza CD 20 per spostare il Re fuori area
+  - Forza contrapposta: Borin contro il Re (spinta SRD), non una CD fissa
   - Entrambi subiscono il soffio ma con +2 TS
   - Possibile caduta e danni da impatto (1d6)
 
@@ -561,20 +558,17 @@ SOFFIO DRACONICO - AREA EFFETTO (Round 3)
 
 **NALA CANTAPIETRE - "L'Inganno Disperato"**
 - **Posizione:** Tunnel di fuga (non nell'area)
-- **Round 1:** Silent Image di un altro drago che attacca dai fianchi
-  - Fauci di Palude deve TS Volontà CD 17 o essere distratto (-2 att)
-- **Round 2:** Shatter sulla sella del cavaliere hobgoblin
-  - Danni alla cavalcatura: 5d6 sonori, possibile caduta del cavaliere
-- **Round 3:** Inspire Courage (+2 morale) su tutti i sopravvissuti
+- **Round 1:** Ispirare Coraggio: +2 ai TS contro la paura per chi la sente
+- **Round 2:** *Immagine Silenziosa*: un secondo drago sul fianco. Numeri ed effetto in `ARC08-DEF-2`, Scena 6, «Nala» (*Frantumare* sulla sella non serve: la sella non è fragile)
 
 #### **FASE 3: L'IMPATTO E LE CONSEGUENZE (Round 4-6)**
 
 **ROUND 4 - IL SOFFIO DEVASTANTE:**
 **Risoluzione dell'Attacco:**
 - **Area:** Cono 60ft centrato su Re Thorek
-- **Danni:** 14d4 acido (media 35 danni)
+- **Danni:** 16d4 acido (media 40 danni)
 - **Tiro Salvezza:** Riflessi CD 29 per dimezzare
-- **Bersagli nell'Area:** Re Thorek + Borin + 15 Guardie Reali
+- **Bersagli nell'Area:** Re Thorek + Borin + 12 Guardie Reali
 
 **EFFETTI SPECIALI:**
 - **Armature:** Subiscono 1d4 danni permanenti alla CA
@@ -624,7 +618,8 @@ EVACUAZIONE VERSO TUNNELS (Round 5-6)
 **INSEGUITORI NEMICI:**
 - **150 Orchi Berserker:** Velocità 12m, raggiungono tunnel in 3 round
 - **80 Hobgoblin:** Organizzano blocchi stradali nei tunnel
-- **Grimjaw + Élite:** Se ancora vivo, guida caccia sistematica
+<!-- storico -->- **Grimjaw + Élite:** Se ancora vivo, guida caccia sistematica<!-- /storico -->
+- La Scena 7 non mette capi nell'inseguimento; Grimjaw torna nella 3A (round 12, se non è abbattuto) e al finale (ARC08-DEF-2, §0-bis e §9).
 
 ---
 
@@ -819,12 +814,14 @@ TERZA ONDATA - INFILTRAZIONE (Round 7-8)
 ---
 
 ## **INCONTRO 3B: I RUMBLING STONES ENTRANO IN AZIONE**
-*PE: Appendice C della guida, 2.600 al gruppo (650 a testa). È una rotta, e i PE sono quelli di una rotta: nessun EL dichiarato `[CANONE — DM 2026-10-19, D19]`*
+*PE: Appendice C della guida, 1.980 al gruppo (495 a testa), ricalcolati per il 14° dai PE tarati sul 13°, a GS costante: ×14/13×2^(−1/2) ≈ 0,7615 (DMG tabella 2-6, che a pari GS dà 300 × livello e dimezza ogni due livelli di scarto) `[Private source — DMG 3.5 p. 38]`. È una rotta, e i PE sono quelli di una rotta: nessun EL dichiarato `[CANONE — DM 2026-10-19, D19]` `[CANONE — DM 2026-12-06, risposta sulla card PX di Hammerfist: al −1000 i PG sono al 13°, a Hammerfist nel presente al 14°, il livello passa durante il salto del Rubino]`*
+
+> **Controllo EL (solo verifica, non dichiarato):** GS più alto 15 (Grimjaw), con le guardie orog GS 7. Tetto APL 14: 18. Sotto il tetto.
 
 > **Scalare lo scontro** `[CANONE — DM 2026-10-19, D19]` *(i PE restano quelli dell'Appendice C; la riga dice solo chi c'è)*
 > - **Con 3 PG**: Grimjaw entra con cinque guardie invece di dieci; le altre cinque restano nel tunnel a coprire i bugbear in fuga, e il corno del round 11 è l'unico segnale.
 > - **Con 5 PG**: Grimjaw entra con tutte e dieci le guardie, e il sergente hobgoblin della seconda ondata, se è vivo, raduna i suoi quindici in ritirata e li riporta dentro al round 12.
-> - **Stasera**: il gruppo è di 4 PG di 13° (`campaign/state.md` del ramo di gruppo). Non vale nessuna delle due righe: si gioca com'è scritto.
+> - **Stasera**: il gruppo è di 4 PG di 14° (`campaign/state.md` del ramo di gruppo; il 14° si prende al salto del Rubino, `ARC08-11` §3.2-bis). Non vale nessuna delle due righe: si gioca com'è scritto.
 
 ### **OBIETTIVO:**
 I giocatori prendono controllo dei loro veri PG (Rumbling Stones) e ribaltano immediatamente la situazione, trasformando una sconfitta certa in contrattacco vittorioso.
@@ -869,22 +866,22 @@ DOPO L'APPARIZIONE - NUOVE FORZE (Round 11-15)
 
 **AZIONI INIZIALI RUMBLING STONES** *(proposte: decide il giocatore, e valgono i numeri della sua scheda)*:
 
-**THORIK (guerriero 13, Corona di Adamantio, Aegis Fang):**
+**THORIK (guerriero 14, Corona di Adamantio, Aegis Fang)** `[CANONE — DM 2026-12-05, card classi al 14°/15°]` `[INFERRED — talenti del 14° e 15° non registrati in PG/schede/thorik.yaml; base: talento bonus del guerriero ai livelli pari, SRD. Domanda al DM: quale talento, con la versione più forte coerente col build (Aegis Fang, ascia da guerra nanica 1d10)]`:
 - **Aura della Forgia Eterna** (Corona, Rituale 4): 1/settimana, +4 di morale ai nani entro 30 m. Se l'ha già spesa nella battaglia antica, dove la prima volta dura fino all'alba, questa settimana non c'è: conta il tempo di Thorik, per cui sono passati pochi giorni, non i mille anni del mondo `[CANONE — DM 2026-11-04, P16]`. La «Presenza Regale +6 a 18 m» della prima stesura non è un potere della Corona.
 - **Aegis Fang** (+2 Ritornante *Dragondoom*, 1d10): un bersaglio per attacco. Lanciata vale come arma da lancio improvvisata (−4, incremento 3 m, gittata massima 15 m: SRD) e torna in mano.
 - **Movimento:** si mette davanti a Re Thorek.
 
-**HELLA (ranger 1 / druida 12, Ibrido Treant):**
+**HELLA (ranger 1 / druida 13, Ibrido Treant)** `[CANONE — DM 2026-12-05, card classi al 14°/15°]`:
 - **Evocare alleato naturale V:** 1d4+1 lupi crudeli (dalla lista di 3°: SRD), oppure un solo alleato della lista di 5°.
-- **Pelle coriacea:** +5 all'armatura naturale (LI 12: SRD).
+- **Pelle coriacea:** +5 all'armatura naturale (LI 13: SRD; il tetto di *Pelle coriacea* è +5 dal 12°).
 - **Movimento:** controllo del campo. *Intralciare* qui non prende: nella caverna non ci sono piante (SRD).
 
-**TORDEK (guerriero 4 / monaco 9):**
-- **Raffica di colpi** sul bugbear più vicino; **Pugno stordente** con TS su Tempra, CD 16 + mod. di Sag della sua scheda (SRD).
+**TORDEK (guerriero 4 / monaco 10)** `[CANONE — DM 2026-12-05, card classi al 14°/15°]`:
+- **Raffica di colpi** sul bugbear più vicino; **Pugno stordente** con TS su Tempra, CD 17 + mod. di Sag della sua scheda (SRD: 10 + ½ del livello del personaggio, 14 → +7; con Sag 18, CD 21).
 - **Movimento:** attraversa il campo con Acrobazia.
 
-**ARTEMIS (warlock 13, Anello dell'Illuminazione Caotica):**
-- **Deflagrazione occulta 6d6** (dal dono del 2026-09-25, `campaign/state.md` §1) `[Private source — Complete Arcane]`.
+**ARTEMIS (warlock 14, Anello dell'Illuminazione Caotica)** `[CANONE — DM 2026-12-05, card classi al 14°/15°]`:
+- **Deflagrazione occulta 6d6**: la tabella del warlock dà 7d6 al 14° (6d6 dall'11° al 13°), meno 1d6 per il Dono del 2026-09-25 (`campaign/state.md` §1; scelta di Jfs del 2026-12-09, MS-0365: 5d6 al 13° dopo il Dono); 7d6 se il Dono non è stato versato `[Private source — Complete Arcane]`.
 - **Oscurità:** dentro la *luce del giorno* permanente dell'Apparizione si annulla dove le due aree si toccano (SRD *Daylight*). Artemis è umano: se la scheda non ha *Vista del Diavolo*, nel buio che crea non vede.
 - **Movimento:** vola con le Ali d'Ombra (18 m).
 
@@ -972,19 +969,28 @@ RESA DEI CONTI FINALE (Round 12-15)
 ## *Quando i Cieli si Aprono*
 
 ## **INCONTRO 4A: LA BATTAGLIA AEREA SUPREMA**
-*PE: Appendice C della guida, 4.600 al gruppo per la Sessione 4 (1.150 a testa). Nessun EL dichiarato: i PE sono quelli dell'appendice `[CANONE — DM 2026-10-19, D19]`*
+*PE: Appendice C della guida, 3.504 al gruppo per la Sessione 4 (876 a testa), ricalcolati per il 14° come nel 3B `[CANONE — DM 2026-12-06, risposta sulla card PX di Hammerfist: al −1000 i PG sono al 13°, a Hammerfist nel presente al 14°, il livello passa durante il salto del Rubino]`. Nessun EL dichiarato: i PE sono quelli dell'appendice `[CANONE — DM 2026-10-19, D19]`*
+
+> **Controllo EL (solo verifica, non dichiarato):** Fauci GS 16, cavaliere GS 11, Gorthak GS 12. Tetto APL 14: 18. Fauci sta sotto il tetto da solo (+2 sull'APL).
 
 > **Scalare lo scontro** `[CANONE — DM 2026-10-19, D19]` *(i PE restano quelli dell'Appendice C; la riga dice solo chi c'è)*
 > - **Con 3 PG**: il cavaliere non è in sella. È a terra, con Gorthak, a tenere insieme la prima linea; Fauci scende ai round 18-20 da solo, e il duello resta quello dei round 21-23.
 > - **Con 5 PG**: il cavaliere resta in sella per tutto il duello, e i due ettin del Registro stanno accanto a Gorthak invece che nelle retrovie.
-> - **Stasera**: il gruppo è di 4 PG di 13° (`campaign/state.md` del ramo di gruppo). Non vale nessuna delle due righe: si gioca com'è scritto.
+> - **Stasera**: il gruppo è di 4 PG di 14° (`campaign/state.md` del ramo di gruppo; il 14° si prende al salto del Rubino, `ARC08-11` §3.2-bis). Non vale nessuna delle due righe: si gioca com'è scritto.
 
 > **La linea del tempo della Sessione 4** `[CANONE — DM 2026-10-19, D9]` *(vale per questa guida, per la «Guida agli Scontri», per la MAPPA 4 di `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` e per l'Atlante)*
-> - **Round 1-3**: sui bastioni il discorso del Re (round 1) e il cuneo si forma; in aria l'apertura dei gufi (round 1-2), Orion salta al round 3, il cavaliere può cadere ai round 3-4.
-> - **Round 4-5**: il cuneo scende il pendio; la Cantata di Tempestas e i fulmini di Orion.
-> - **Round 6**: l'urto sulla linea ⚔ della riga 37. Strafing dei gufi ai round 6-8; fino al round 10 la convergenza, e Thorik ingaggia Gorthak.
-> - **Round 11-17**: logoramento, in aria e a terra. Fauci non fugge.
+> - **Round 1-3**: sui bastioni il discorso del Re (round 1) e il cuneo si forma; le due ali a piedi partono già al round 1, mentre gli altri si schierano; in aria l'apertura dei gufi (round 1-2), Orion salta al round 3, il cavaliere può cadere ai round 3-4.
+> - **Round 4-5**: gli arieti scendono il pendio e tagliano i tornanti sul prato: circa 80 m in linea retta contro circa 160 m per la strada. La fanteria tiene la strada; la Cantata di Tempestas e i fulmini di Orion.
+> - **Round 6**: l'urto degli arieti sulla linea ⚔ della riga 37. **Round 7**: arrivano le ali a piedi. Strafing dei gufi ai round 6-8 (a piedi, i 3 che coprono l'assalto passano ai round 8-10); ai round 6-10 (a piedi 8-12) la convergenza, e Thorik ingaggia Gorthak.
+> - **Round 11-17** (a piedi 13-17): logoramento, in aria e a terra. Fauci non fugge.
 > - **Round 18-20**: la picchiata di Fauci su Thorik, e la presa. **Round 21-23**: il duello. A fine round 23, la vittoria.
+> - **Senza arieti**: il cuneo parte al round 2, dopo il discorso, scende per la strada e urta al **round 8**, al 9 se perde il passo ai gomiti; le ali partono al round 4, in coda al cuneo, e arrivano al **round 10**, all'11 se il cuneo ha tardato. La linea hobgoblin non si muove. Picchiata e duello restano ai round 18-23.
+> - Fonti: `[CANONE — DM 2026-12-30, card «arieti»: tagliano i tornanti; card «linea hobgoblin»: resta dov'è]` `[INFERRED — Vanno bene questi tempi: in sella ali dal round 1 al 7; senza arieti cuneo all'8 (9 se perde il passo ai gomiti), cuneo dal round 2, ali dal round 4 al 10 (11)?; base: scelta del coordinatore; 27 m a round a piedi, cioè corsa ×3 di un nano in armatura pesante più il 50% della discesa]` `[CANONE — DM 2026-12-30, sì di Jfs: a piedi Thorik e Gorthak si affrontano ai round 8-12]` `[INFERRED — A piedi, i 3 gufi che coprono l'assalto passano ai round 8-10, e gli altri 8 restano ai 6-8?; base: scelta del coordinatore del 2026-12-30: prima del round 8 non c'è un assalto da coprire, e gli altri preparano l'urto]`
+> - I numeri della carica, e che cosa fare se il fronte cede: `ARC08-01-GUIDA-DM.md`, Incontro 4C, «Scheda del fronte».
+
+<!-- storico -->
+*Dal 2026-10-19 al 2026-12-30 l'urto era al round 6 per tutto il cuneo, a piedi, e le ali arrivavano con lui.*
+<!-- /storico -->
 
 ### **OBIETTIVO:**
 I Rumbling Stones guidano l'assalto finale fuori dalle caverne, coordinando con gli alleati aerei (gufi giganti + druido orso + bardo tempeste) per sconfiggere definitivamente l'esercito della Mano Rossa.
@@ -1136,9 +1142,11 @@ SE IL CAVALIERE CADE (dal round 3)
 
 - **Tordek:** Deviare Frecce non devia una caduta; può aspettarlo dove atterra e lottarci
 - **Hella:** *caduta morbida* non è nella lista del druido (SRD: Brd 1, Mag/Str 1); per prenderlo vivo serve una pergamena o una forma selvatica che voli e lo afferri
-- **Artemis:** lasciarlo cadere. Da 45 m sono 15d6 (media 52): coi suoi 95 pf il cavaliere arriva a terra vivo e ferito
+- **Artemis:** lasciarlo cadere. Da 45 m sono 15d6 (media 52): coi suoi 104 pf il cavaliere arriva a terra vivo e ferito
 
 #### **ROUND 5: FAUCI RESTA IN ARIA** `[CANONE — DM 2026-10-19, D9]`
+
+> Sequenza superata dal 2026-12-23: la picchiata di Scena 6 è in `ARC08-DEF-2`.
 
 Fauci non fugge: logora in quota fino al round 17, e scende ai round 18-20 (sotto, «ROUND 18-23: LA PICCHIATA E IL DUELLO»). Il box qui sotto si legge solo se, nel duello, Fauci scende sotto i 112 pf e i PG non lo bloccano.
 
@@ -1187,20 +1195,21 @@ STRAFING RUNS - ATTACCHI DALL'ALTO (Round 6-8)
 - **Unità Rotte:** 200+ orchi tentano fuga disorganizzata
 - **Resistenza:** Solo élite hobgoblin mantengono formazione
 
-### **FASE 3: LA CARICA NANICA FINALE (Round 4-10)**
+### **FASE 3: LA CARICA NANICA FINALE (Round 4-10, a piedi 4-12)**
 
 #### **"BARUK KHAZAD! KHAZAD AI-MENU!"**
 
 **FORMAZIONE DELLA CARICA EPICA:**
 ```
-CARICA NANICA DEVASTANTE (Round 4-10)
+CARICA NANICA DEVASTANTE (Round 4-10, a piedi 4-12)
            VISTA DALL'ALTO
 
          🏰 HAMMERFIST 🏰
               ⬇️⬇️⬇️
 
          FORMAZIONE A CUNEO
-    [GUERRIERO-👑] RE THOREK [👑]
+   [RE THOREK 👑] RETROGUARDIA
+          [GUERRIERO-👑]
       /                    \
    [MONACO]                [DRUIDO]
     /                        \
@@ -1223,7 +1232,7 @@ CARICA NANICA DEVASTANTE (Round 4-10)
 #### **BONUS CUMULATIVI DELLA CARICA:**
 
 **BONUS DELLA CARICA** *(regole SRD e regolamento di massa, `ARC08-02` §4)*:
-- **Morale: vale solo il più alto** (SRD: due bonus dello stesso tipo non si sommano). Candidati: *Aura della Forgia Eterna* di Thorik +4, se questa settimana non è già spesa; il discorso di Re Thorek +4; il canto delle Cantitrici; la melodia di Tempestas +2. Nel regolamento di massa il morale di un'unità va da −5 a +5.
+- **Morale, per il singolo nano: vale solo il più alto** (SRD: due bonus dello stesso tipo non si sommano). Candidati: *Aura della Forgia Eterna* di Thorik +4, se questa settimana non è già spesa; il discorso di Re Thorek +4; il canto delle Cantitrici; la melodia di Tempestas +2. Per un'unità, nel regolamento di massa, i modificatori invece si sommano, da −5 a +5.
 - **Benedizione di Moradin:** +4 sacro, solo se un incantesimo la dà davvero (`ARC08-02` §4, «Incantesimi di supporto»): senza l'incantesimo il +4 non c'è (SRD, i bonus vengono da una fonte).
 - **Carica:** +2 al tiro per colpire (SRD); nessun bonus ai danni.
 - **Terreno in discesa:** +1 al tiro per colpire dall'altura (SRD).
@@ -1231,17 +1240,17 @@ CARICA NANICA DEVASTANTE (Round 4-10)
 **TOTALE:** +7 al primo attacco con morale, carica e altura; +11 con la benedizione sacra.
 - **Comandare un'unità:** un PG adiacente, prova di Carisma CD 15, +2 all'AU per il prossimo attacco (`ARC08-02` §4).
 
-#### **ROUND 6: L'IMPATTO DEVASTANTE**
+#### **ROUND 6 (A PIEDI, ROUND 8): L'IMPATTO DEVASTANTE**
 
 **DESCRIZIONE CINEMATICA:**
 > *"La carica nanica colpisce le linee nemiche come una valanga di ferro e vendetta. Il suono è assordante: cento asce che trovano simultaneamente i loro bersagli, scudi che spezzano ossa, grida di terrore che si mescolano ai canti di guerra nanici. Gli hobgoblin, già demoralizzati dai fulmini e dalle frecce, non hanno nemmeno il tempo di alzare le lance prima di essere travolti dalla furia nanica."*
 
 **MECCANICHE:**
-- **Le tre unità di testa** (Nani d'élite, AU +9, `ARC08-02` §6): **AU +17** al primo urto (+21 con la benedizione sacra), danno 1d8+4 dalla loro scheda. Il conto: AU +9, più il morale dell'unità, che in `ARC08-02` §4 è un valore da −5 a +5 (Iniziale +2, Guardia del Re +2 entro 9 m da Re Thorek, discorso +4: si sommano sulla scala, ma il tetto è +5), più carica +2 e altura +1. Il cuneo si risolve con AU contro DU, non colpo per colpo
+- **Le due unità di testa** (Nani d'élite, AU +9, `ARC08-02` §6): **AU +17** al primo urto (+21 con la benedizione sacra), danno 1d8+4 dalla loro scheda. Il conto: AU +9, più il morale dell'unità, che in `ARC08-02` §4 è un valore da −5 a +5 (Iniziale +2, discorso +4: si sommano sulla scala, ma il tetto è +5; la Guardia del Re, +2 entro 9 m da Re Thorek, all'urto non conta, perché il Re è in retroguardia), più carica +2 e altura +1. Il cuneo si risolve con AU contro DU, non colpo per colpo
 - **Impatto Psicologico:** Nemici devono TS Volontà CD 20 o Panicked
-- **Breakthrough:** Linee nemiche si spezzano istantaneamente
+- **Breakthrough:** un reparto nemico si spezza quando perde i suoi PFU (guida, § 4C, «Scheda del fronte»)
 
-#### **ROUND 11-17: LA RESA DEI CONTI A TERRA**
+#### **ROUND 11-17 (A PIEDI, 13-17): LA RESA DEI CONTI A TERRA**
 
 **ULTIMI SCONTRI ÉLITE:**
 
@@ -1292,14 +1301,14 @@ Fauci resta in aria e logora fino al round 17, e scende quando lo decide lui.
 
 **Se i PG volano** (lo zaino ha 5 pozioni di *volare*: 18 m, 12 m in armatura media o pesante, manovrabilità buona, 5 minuti a LI 5, SRD) — **Fauci combatte in aria, non fugge**:
 - **Fluttuare** (SRD): resta sospeso e fa l'attacco completo senza le ali, morso +34 (2d8+10), 2 artigli +31 (2d6+5), coda +31 (2d6+15); contro Thorik +4 al colpire e ai danni. Oppure soffia.
-- **Il soffio in linea** (30 m, 14d4, Riflessi CD 29) sui PG in volo che si allineano.
+- **Il soffio in linea** (30 m, 16d4, Riflessi CD 29) sui PG in volo che si allineano.
 - **Ghermire** (SRD) solo su Thorik: è la presa della scheda, e gli altri PG in volo non li prende. Se Thorik vola, prima gli toglie il volo con *dissolvi magie* (LI 7°: d20+7 contro CD 16 per una pozione di LI 5°, SRD), poi lo prende; se il volo regge, alla fine non lo lascia ma lo scaglia (azione standard: 1d6×3 m, 1d6 ogni 3 m, SRD). Chi tiene in bocca non ha il TS contro il soffio.
 - **Attacco in Volo** per staccarsi dal più lento: vola a 45 m, un PG in armatura pesante a 12 m.
 - **Il cavaliere** carica in sella e copre il fianco del drago.
 - **Thorik** non subisce la Presenza terrificante: il *Mind Blank* della Corona la blocca (scheda di Fauci).
 - **Sotto i 112 pf tenta la fuga** `[CANONE — DM 2026-11-15]` (`ARC08-10` §4), e i PG in volo possono inseguirlo.
 
-**Il duello (round 21-23):** Fauci atterra accanto a Thorik caduto, per finirlo, e a terra fa l'attacco completo intero, sei attacchi con le ali. Sotto i 50 pf, il default è che rompa il contatto e decolli verso sud; è **ucciso** solo se i PG lo bloccano oltre quel punto. Si decide al tavolo, e i due rami sono in `ARC08-10` §4. In tutti e due l'orda vede il drago fuori gioco, ed è la rotta.
+**Il duello (round 21-23):** Fauci atterra accanto a Thorik caduto, per finirlo, e a terra fa l'attacco completo intero, sei attacchi con le ali. Sotto i 150 pf beve una pozione di *cura ferite gravi* (scheda) `[CANONE — DM 2026-11-21, card]`. Sotto i 112 pf, il default è che rompa il contatto e decolli verso sud; è **ucciso** solo se i PG lo bloccano oltre quel punto. Si decide al tavolo, e i due rami sono in `ARC08-10` §4. In tutti e due l'orda vede il drago fuori gioco, ed è la rotta.
 
 **Che cosa sa il cavaliere, e se lo divinano:** `ARC08-10-ESITI-E-CONTINGENZE.md` §4.2.
 
@@ -1439,23 +1448,27 @@ CERIMONIA DELLE ASCE - TRAMONTO
 - **Bonus per il finale** (da quantificare in B1): posizioni difensive tenute, Re Thorek stabilizzato
 
 ### **SESSIONE 3b — Rumbling Stones (da qui i PG reali giocano, D6/E6):**
-- **TOTALE:** 2.600 XP (650 per PG) (proposta dosata: il DM la
-  ritocca al tavolo contro la XP reale del gruppo a inizio Arco 08)
+- **TOTALE:** 1.980 XP (495 per PG), ricalcolati per il 14° dai PE tarati sul 13°, a GS costante: ×14/13×2^(−1/2) ≈ 0,7615 (DMG tabella 2-6, che a pari GS dà 300 × livello e dimezza ogni due livelli di scarto) `[Private source — DMG 3.5 p. 38]` (proposta dosata: il DM la
+  ritocca al tavolo contro la XP reale del gruppo)
 
 ### **SESSIONE 4 (Rumbling Stones — Battaglia Finale + Bonus Narrativo):**
-- **TOTALE:** 4.600 XP (1.150 per PG) (stessa riserva)
+- **TOTALE:** 3.504 XP (876 per PG), ricalcolati per il 14° come la 3b (stessa riserva)
 
-### **GRAN TOTALE PX REALE (solo Rumbling Stones):** 7.200 XP (1.800 per PG)
-*Dal 2026-12-01 il gruppo arriva al 14° (salto del Rubino, `ARC08-11` §3.2-bis), e i PX dell'arco non fanno scattare il 15°. Prima:*
-*Party APL 13 in ingresso (ARC-07 D8) → resta saldamente 13° a fine
+### **GRAN TOTALE PX REALE (solo Rumbling Stones):** 5.484 XP (1.371 per PG), al 14° `[CANONE — DM 2026-12-06, risposta sulla card PX di Hammerfist: al −1000 i PG sono al 13°, a Hammerfist nel presente al 14°, il livello passa durante il salto del Rubino]`
+<!-- storico: 7.200 XP (1.800 per PG), tarati sull'ingresso al 13° -->
+*Dal 2026-12-01 il gruppo arriva al 14° (salto del Rubino, `ARC08-11` §3.2-bis). Thorik, Tordek e Artemis arrivano a 104.999 PX: con i PX di questo arco passano la soglia del 15° (105.000) e lo prendono al primo riposo dopo la battaglia `[CANONE — DM 2026-12-01, card «prendono il 15°?»]`. Hella, entrata al 14° con poco più di 91.000 PX, resta al 14°.*
+
+<!-- storico -->
+Prima: *Party APL 13 in ingresso (ARC-07 D8) → resta saldamente 13° a fine
 arco (D9: "Hammerfist consolida il 13°"). Il grosso dell'esperienza
 matura nelle quest personali di ARC-09, non qui. **Nessun passaggio
 13°→15°: il totale non deve far scattare il 14°.***
+<!-- /storico -->
 
 > **EL e PE** `[CANONE — DM 2026-10-19, D19]`: il 3B e la 4A non hanno
 > più un EL dichiarato (erano 17 e 20). Valgono i PE di questa appendice
-> e dell'Appendice C della guida: 2.600 al gruppo per il 3B, 4.600 per la
-> Sessione 4. Le righe di scala per 3 e 5 PG stanno in testa ai due
+> e dell'Appendice C della guida: 1.980 al gruppo per il 3B, 3.504 per la
+> Sessione 4, al 14° `[CANONE — DM 2026-12-06, risposta sulla card PX di Hammerfist: al −1000 i PG sono al 13°, a Hammerfist nel presente al 14°, il livello passa durante il salto del Rubino]`. Le righe di scala per 3 e 5 PG stanno in testa ai due
 > incontri.
 
 ---

@@ -1,12 +1,12 @@
 {
  "conformita_statblocchi": {
-  "byte": 409,
-  "sha256": "2aeef7559ebf62a322d9fdb7baa408d87012322a58cdd2ef595f25f5ffc48446",
+  "byte": 212,
+  "sha256": "0dd4c79926e378cccf31a5ae5cdd3ca7870e692bd11623c877265d4dce4b0eb4",
   "uscita": 0
  },
  "derive_statblocks": {
-  "byte": 1057,
-  "sha256": "9524d1abe1676a2e1afa7ba44d2b81caee0be0dee235371c97481b6497b7b172",
+  "byte": 571,
+  "sha256": "67c98472c8d6d7ccb3cf302e0560b808b6d0b23e171670a200024c5c61cd22f6",
   "uscita": 0
  },
  "domande_developer": {
@@ -25,8 +25,8 @@
   "uscita": 0
  },
  "suggest_encounter": {
-  "byte": 1833,
-  "sha256": "940f05f7f4b4b13d2d51737aa66227ddcfa0b218488ad9f15b19f9201509138e",
+  "byte": 2315,
+  "sha256": "71722e27a2a6dee8b0fcf5774dcdcf3c24e5b3c8df6e6f63e296b92168a8c273",
   "uscita": 0
  },
  "suggest_loot_el13": {
@@ -46,12 +46,12 @@
  },
  "validate_bestiario": {
   "byte": 78,
-  "sha256": "5887bd315c58872fb25d9d6de2e171eadfb21003c4c06c513f1ef0d563467295",
+  "sha256": "6cac3b134e0e8eec84fa0c648981de2c856fab49aa1d318363ace7aa1c80c8ae",
   "uscita": 0
  },
  "validate_modules": {
-  "byte": 810,
-  "sha256": "2c86243532ed6fdb08e318f05624ebfd71aaae49c830b0c43ed8f17b9498f46b",
+  "byte": 520,
+  "sha256": "480d2ce1c505af1be94836f59671c22c5cf5d77c188a30a3b3c4b7e1dea4978d",
   "uscita": 0
  },
  "validate_standalone": {

@@ -43,8 +43,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD
 
 | Elemento | Dove (coord.) | Effetto meccanico 3.5 |
 |---|---|---|
-| Luce | … | [luce/oscurità, scurovisione a X m] |
-| Terreno | … | [difficile ×2, copertura +4 CA, occultamento 20%…] |
+| 🏮 Forge accese | F4 | fanno luce per 9 m di raggio, come ogni 🏮 della legenda |
+| 🟪 Pilastri | H8 | copertura totale per chi ci sta dietro; sono otto, in H, L, S e W, righe 08 e 15 |
 
 ### ⚔️ TATTICHE (come si comportano i nemici — round per round)
 
@@ -54,18 +54,20 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD
 |---|---|---|---|---|---|
 | Hammerfist | Fabbri al lavoro per l'alba | 🔵 | 24 | — | F5–Y5 |
 
-- **Disposizione iniziale**: [chi è dove e perché — vedi tabella Forze]
-- **Round 1-2**: [reazione al contatto]
-- **Round 3+**: [piano B, focus-fire, uso del terreno]
-- **Morale**: [soglia di ripiegamento/resa]
+- **Nessuno scontro previsto, e nessuna scena.** Nel 372 la fucina grande si vede dall'affaccio delle gallerie (M7-E, T14).
+- **Chi si trova dove**: ventiquattro fabbri lavorano per l'alba davanti alle forge del lato nord (F05–Y05). Le forge accese sono dodici, sei per lato.
+- **Se i PG scendono lo stesso** dalla scala di O02: la Scena 5 non dà ai fabbri né nomi né merci `[INFERRED — Cosa succede se i PG scendono dai fabbri?; base: la nota qui sotto, «non è una scena giocata»; la proposta è che non smettano di lavorare e rimandino a Gunnvor]`.
 
 ### 🔄 EVOLUZIONE (come cambia la mappa — stati, non copione)
 
 | Stato | Trigger | Cosa cambia sulla griglia | Effetto meccanico |
 |---|---|---|---|
 | A (iniziale) | — | com'è disegnata | — |
-| B | [trigger] | D45 (2026-10-08): la terza fucina, la più ampia, sotto le gallerie di Zeth. «In ogni regno nanico, più si scende e più le stanze sono ampie» (il DM, D28). | [effetto] |
-| B | [trigger] | Misure, pilastri e numero di forge sono quelli di questa griglia, approvati con D48. Nel 372 non è una scena giocata: la si vede dall'affaccio delle gallerie. | [effetto] |
+| B · Mille anni dopo | è il Giorno 3 dell'assedio, nel 1372 | si usa la M7-F/1372: le forge sono fredde, e ci sono i muretti | la sala è sulla via della ritirata verso il Cuore della Montagna |
+
+> D45 (2026-10-08): la terza fucina, la più ampia, sotto le gallerie di Zeth. «In ogni regno nanico, più si scende e più le stanze sono ampie» (il DM, D28).
+
+> Misure, pilastri e numero di forge sono quelli di questa griglia, approvati con D48. Nel 372 non è una scena giocata: la si vede dall'affaccio delle gallerie.
 
 > Gli stati sono **esiti aperti** (D13): il trigger è dei dadi e delle scelte dei PG, mai del copione.
 

@@ -58,6 +58,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dmcore.testo import nome_semplice  # noqa: E402
+
 try:
     import yaml
 except ImportError:  # pragma: no cover
@@ -599,7 +602,7 @@ def cmd_registra(args: argparse.Namespace) -> int:
 
 def agenti_cambiati(root: Path, base: str) -> "list[str]":
     import subprocess
-    r = subprocess.run(["git", "diff", "--name-only", f"{base}...HEAD"], cwd=root,
+    r = subprocess.run(["git", "diff", "--name-only", "--end-of-options", f"{base}...HEAD"], cwd=root,
                        capture_output=True, text=True)
     if r.returncode != 0:
         print(f"git diff {base}...HEAD non riesce: {r.stderr.strip()}", file=sys.stderr)
@@ -657,20 +660,21 @@ def main(argv: "list[str] | None" = None) -> int:
     c.add_argument("--agenti", action="store_true", help="i casi degli agenti invece di quelli delle skill")
     p = sub.add_parser("prepara", help="il piano alla cieca di una A/B")
     p.add_argument("--uscita", required=True)
-    p.add_argument("--skill", action="append")
+    p.add_argument("--skill", action="append", type=nome_semplice)
     p.add_argument("--seme", type=int, default=7)
     e = sub.add_parser("esito", help="tabella vecchia/nuova dai giudizi")
     e.add_argument("--piano", required=True)
-    e.add_argument("--giudizi", default="giudizi.json")
+    e.add_argument("--giudizi", default="giudizi.json", type=nome_semplice,
+                   help="nome del file dentro --piano")
     v = sub.add_parser("valuta", help="giudici deterministici su un'esecuzione registrata")
     v.add_argument("caso")
     v.add_argument("esecuzione")
     x = sub.add_parser("esempi", help="i giudici promuovono la buona e bocciano la cattiva")
-    x.add_argument("--agente")
+    x.add_argument("--agente", type=nome_semplice)
     i = sub.add_parser("impronta", help="impronta di agente, skill e casi")
-    i.add_argument("--agente")
+    i.add_argument("--agente", type=nome_semplice)
     g = sub.add_parser("esegui", help="lancia l'agente sui suoi casi (costa token)")
-    g.add_argument("--agente", required=True)
+    g.add_argument("--agente", type=nome_semplice, required=True)
     g.add_argument("--uscita", required=True)
     g.add_argument("--modello")
     g.add_argument("--effort", choices=EFFORT, help="livello di effort di `claude -p`; scrive effort.txt nel caso")
@@ -678,7 +682,7 @@ def main(argv: "list[str] | None" = None) -> int:
     g.add_argument("--cartella-lavoro", required=True,
                    help="un git worktree usa e getta dove l'agente lavora: fra un caso e l'altro si ripulisce")
     r = sub.add_parser("registra", help="scrive l'esito in ESITI.jsonl")
-    r.add_argument("--agente", required=True)
+    r.add_argument("--agente", type=nome_semplice, required=True)
     r.add_argument("--esecuzioni", required=True)
     r.add_argument("--data", required=True)
     r.add_argument("--modello", default="")
@@ -686,7 +690,7 @@ def main(argv: "list[str] | None" = None) -> int:
     r.add_argument("--nota", default="")
     k = sub.add_parser("cricchetto", help="agenti cambiati senza un esito valido")
     k.add_argument("--base", default="origin/main")
-    k.add_argument("--agente", action="append")
+    k.add_argument("--agente", type=nome_semplice, action="append")
     k.add_argument("--rigoroso", action="store_true")
     args = ap.parse_args(argv)
     return {"controlla": cmd_controlla, "prepara": cmd_prepara, "esito": cmd_esito,

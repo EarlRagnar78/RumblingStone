@@ -1192,7 +1192,8 @@ _SCUOLE_IT = {"abjuration": "abiurazione", "conjuration": "evocazione", "divinat
 def _scuole_per_nome() -> "dict[str, str]":
     """Nome normalizzato (inglese o italiano) → scuola, dalle tabelle [scuole] dell'SRD 3.5 e del PRD."""
     import lessico_regole as LR
-    scuole = S.dati("dnd35", "creature.liste_incantesimi").get("scuole", {})
+    liste = S.dati("dnd35", "creature.liste_incantesimi")
+    scuole = {**liste.get("scuole", {}), **liste.get("scuole_dndtools", {})}   # R-214: gli incantesimi che PCGen non ha
     out = {LR.norma(k): v for k, v in scuole.items()}
     # gli incantesimi dell'APG che il generatore scrive «nome (PF1e: nome PRD)»
     out.update({LR.norma(k): v for k, v in S.dati("pf1e", "creature.incantesimi").get("scuole", {}).items()})

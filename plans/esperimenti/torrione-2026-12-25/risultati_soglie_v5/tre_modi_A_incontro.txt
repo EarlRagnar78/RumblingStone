@@ -1,0 +1,6 @@
+bene | pattuglia viva | silenzio 59.4 | partenza pulita dopo corno 40.5 | almeno un morto 0.0 | morti per partita 0.000 | pf persi per partita (4 PG) 26.5 | PG a terra per partita 0.00 | allarme alla fine 40.6
+bene | pattuglia uccisa | silenzio 99.5 | partenza pulita dopo corno 0.5 | almeno un morto 0.0 | morti per partita 0.000 | pf persi per partita (4 PG) 20.5 | PG a terra per partita 0.00 | allarme alla fine 0.5
+uniti | pattuglia viva | silenzio 59.8 | partenza pulita dopo corno 23.8 | almeno un morto 16.4 | morti per partita 0.168 | pf persi per partita (4 PG) 82.7 | PG a terra per partita 0.23 | allarme alla fine 40.2
+uniti | pattuglia uccisa | silenzio 99.5 | partenza pulita dopo corno 0.5 | almeno un morto 0.0 | morti per partita 0.000 | pf persi per partita (4 PG) 20.6 | PG a terra per partita 0.00 | allarme alla fine 0.5
+male | pattuglia viva | silenzio 41.5 | partenza pulita dopo corno 35.4 | almeno un morto 6.2 | morti per partita 0.079 | pf persi per partita (4 PG) 106.2 | PG a terra per partita 0.15 | allarme alla fine 58.5
+male | pattuglia uccisa | silenzio 64.4 | partenza pulita dopo corno 13.1 | almeno un morto 0.2 | morti per partita 0.002 | pf persi per partita (4 PG) 53.0 | PG a terra per partita 0.00 | allarme alla fine 35.6

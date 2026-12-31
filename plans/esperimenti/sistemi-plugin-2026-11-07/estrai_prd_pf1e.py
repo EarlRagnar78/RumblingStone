@@ -208,6 +208,11 @@ def _ordinale(s: str) -> "int | None":
     return int(m.group(1)) if m else None
 
 
+def _chiave_nome(nome: str) -> str:
+    """Il nome senza maiuscole né punteggiatura: «Blindness/Deafness» e «Blindness-Deafness» sono lo stesso."""
+    return re.sub(r"[^a-z0-9]", "", nome.lower())
+
+
 def _lessico(*categorie: str) -> "dict[str, str]":
     """{inglese: italiano} dal lessico PF1e del repo (prima voce vince)."""
     import csv
@@ -705,7 +710,7 @@ def liste_incantesimi(base: Path) -> str:
     with open(ROOT / "scripts" / "lessico_it_pf1.tsv", encoding="utf-8") as fh:
         for r in csv.reader(fh, delimiter="\t"):
             if len(r) >= 3 and r[2] == "incantesimo":
-                it.setdefault(r[1].lower(), r[0])
+                it.setdefault(_chiave_nome(r[1]), r[0])
     out = ["# sistemi/pf1e/dati/liste_incantesimi.toml — le liste di classe degli incantesimi PF1e",
            "# (generato da estrai_prd_pf1e.py, non si scrive a mano).",
            f'fonte = "PRD PF1e, devonjones/PSRD-Data@{COMMIT[:8]}: tabella spell_lists di '
@@ -732,10 +737,11 @@ def liste_incantesimi(base: Path) -> str:
     out += ["", "# il libro del PRD di ogni incantesimo: chi costruisce può fermarsi al Core Rulebook (cr)", "[libro]"]
     out += [f"{_toml_testo(n)} = \"{libro_di[n]}\"" for n in usati]
     out += ["", "# nome italiano dal lessico PF1e (scripts/lessico_it_pf1.tsv, righe «incantesimo»), solo dove c'è;",
-            "# il confronto ignora le maiuscole, perché il PRD scrive «Breath Of Life» e il lessico «Breath of Life»",
+            "# il confronto ignora maiuscole e punteggiatura: il PRD scrive «Breath Of Life» e il lessico «Breath of Life»,",
+            "# il PRD «Blindness/Deafness» e il lessico «Blindness-Deafness» (R-249)",
             "[nomi_it]"]
-    out += [f"{_toml_testo(n)} = {_toml_testo(it[n.lower()])}" for n in usati if n.lower() in it]
-    senza = [n for n in usati if n.lower() not in it]
+    out += [f"{_toml_testo(n)} = {_toml_testo(it[_chiave_nome(n)])}" for n in usati if _chiave_nome(n) in it]
+    senza = [n for n in usati if _chiave_nome(n) not in it]
     out += ["", f"# senza nome italiano nel lessico: {len(senza)} su {len(usati)}"]
     # la scuola di ogni incantesimo (spell_details.school del suo libro): serve a
     # Incantesimi focalizzati nel generatore (ADR-0126, 2026-11-18)

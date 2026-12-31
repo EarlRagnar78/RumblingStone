@@ -1,0 +1,5 @@
+{
+  "readme_righe": 228,
+  "misurato": "2026-12-10, dopo il taglio in due passi di R-082: README di 228 righe, 4 badge (304 righe su main f1ca5601, 329 e 12 badge il 2026-12-09; audit docs/audit/AUDIT-README-STANDARD.md).",
+  "nota": "Cricchetto di misura_documentazione.py --check (R-081): il tetto di righe del README si abbassa a mano quando il README scende (R-082), mai si alza."
+}

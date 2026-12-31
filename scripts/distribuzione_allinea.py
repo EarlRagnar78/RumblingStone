@@ -28,6 +28,9 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dmcore import gh  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import distribuzione_dry_run as dry  # noqa: E402
 
 DEST = dry.DEST
@@ -88,8 +91,10 @@ def ammesse(cartella: str = ".") -> set[str]:
 
 
 def controllo_dati_personali(tag: str, cartella: str = ".") -> list[str]:
+    """Il cancello degli indirizzi. `tag` può essere anche `HEAD`: la CI lo lancia sull'albero committato prima del tag (R-138)."""
+    rif = tag if tag == "HEAD" else f"refs/tags/{tag}"
     r = subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit
-        ["git", "grep", "-I", "-h", "-o", "-E", EMAIL, f"refs/tags/{tag}", "--", ".", *ESCLUSI],
+        ["git", "grep", "-I", "-h", "-o", "-E", EMAIL, rif, "--", ".", *ESCLUSI],
         cwd=cartella, capture_output=True, text=True, timeout=300)
     if r.returncode not in (0, 1):
         return [f"controllo dati personali non riuscito: {r.stderr.strip()[:150]}"]
@@ -116,13 +121,7 @@ def corpo_pr(tag: str, nostri: int, loro: int, file_diversi: list[str], totale: 
 
 
 def _gh(args: list[str], token: str, corpo: dict | None = None):
-    r = subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit
-        ["gh", "api", *args, *(["--input", "-"] if corpo is not None else [])], capture_output=True, text=True, timeout=90,
-        input=json.dumps(corpo) if corpo is not None else None,
-        env={**os.environ, "GH_TOKEN": token})
-    if r.returncode:
-        raise RuntimeError(f"gh api {args[0] if args[0][0] != '-' else args[1]}: {r.stderr.strip()[:200]}")
-    return json.loads(r.stdout) if r.stdout.strip() else {}
+    return gh.api_args(args, corpo=corpo, token=token, timeout=90)
 
 
 def vincolo_sola_destinazione(dest: str) -> None:

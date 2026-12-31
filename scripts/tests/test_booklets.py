@@ -26,7 +26,7 @@ from build_booklet_html import colophon_html  # noqa: E402
 from export_booklet_typst import (  # noqa: E402
     CELLE_COLONNA, VOCI_COLOPHON, crediti_typ, dimensioni, e_griglia_mappa, e_mappa, inline,
     intestazione,
-    larghezza_visiva, md_to_typ,
+    larghezza_visiva, md_to_typ, togli_foglio_in_coda,
 )
 from build_booklet_html import VOCI_COLOPHON as VOCI_HTML  # noqa: E402
 from validate_booklets import carica_schema, controlla_manifest, manifest_del_repo  # noqa: E402
@@ -163,6 +163,19 @@ class TestDirettiveDiPagina(unittest.TestCase):
         typ = md_to_typ("Una riga.\n<!-- nuova-pagina -->\nUn'altra.")
         self.assertIn("#pagebreak(weak: true)", typ.split("\n"))
 
+    def test_foglio_nuovo_apre_su_pagina_dispari(self):
+        # stampando fronte e retro, il blocco dopo non condivide il foglio
+        typ = md_to_typ("Una riga.\n<!-- foglio-nuovo -->\nUn'altra.")
+        self.assertIn('#pagebreak(weak: true, to: "odd")', typ.split("\n"))
+
+    def test_foglio_nuovo_in_fondo_al_volume_non_aggiunge_una_pagina_bianca(self):
+        testo = 'a\n#pagebreak(weak: true, to: "odd")\nb\n#pagebreak(weak: true, to: "odd")\n\n'
+        self.assertEqual('a\n#pagebreak(weak: true, to: "odd")\nb\n', togli_foglio_in_coda(testo))
+        coda = 'b\n#pagebreak(weak: true, to: "odd")\n\n\n#appendice-creature()'
+        uscita = togli_foglio_in_coda(coda)
+        self.assertNotIn('to: "odd"', uscita)
+        self.assertIn('#appendice-creature()', uscita)
+
 
 class TestMappeCheNonEntranoInColonna(unittest.TestCase):
     """Una mappa o sta in colonna o va su una pagina A4 (richiesta DM 2026-09-25).
@@ -229,7 +242,7 @@ class TestMappeCheNonEntranoInColonna(unittest.TestCase):
         cmd = "```bash\npython3 scripts/export_booklet_typst.py STANDALONE/homebrew/X.json\n```"
         typ = md_to_typ("### Cosa stampare\n\n" + cmd)
         self.assertNotIn("#page(", typ)
-        self.assertNotIn("larga: true", typ)
+        self.assertIn("larga: true", typ)  # R-056: a 7 pt non entra in colonna
 
     def test_uno_schema_larghissimo_scavalca_le_colonne(self):
         schema = "```\n" + "─" * 90 + "\n```"
@@ -344,6 +357,20 @@ class TestTabelleLarghe(unittest.TestCase):
         stretta = md_to_typ("<!-- tabella: colonna -->\n" + self.TAB)
         self.assertIn("larga: false", stretta)
 
+    def test_il_marcatore_intera_vale_per_la_sola_tabella_che_segue(self):
+        typ = md_to_typ("<!-- tabella: intera -->\n" + self.TAB + "\n\n" + self.TAB)
+        self.assertEqual(typ.count("intera: true"), 1, "vale solo per la prima tabella")
+        self.assertNotIn("larga: ", typ, "`intera` non decide la larghezza")
+
+    def test_la_tabella_intera_si_porta_il_titolo(self):
+        typ = md_to_typ("#### Classe Armatura\n\n<!-- tabella: intera -->\n<!-- colonne: 3 1 -->\n"
+                        "| Voce | Bonus |\n|---|---|\n| Base | 10 |\n\nContatto e sprovvista.")
+        chiamata = typ.split("#tabella(2,", 1)[1]
+        self.assertIn("titolo: [", chiamata.split("\n", 1)[0])
+        self.assertIn("Classe Armatura", chiamata.split("\n),", 1)[0])
+        self.assertEqual(typ.count("Classe Armatura]") + typ.count("==== Classe Armatura"), 1,
+                         "il titolo si sposta, non si copia")
+
     def test_la_tabella_porta_la_sua_sezione(self):
         typ = md_to_typ("### Le prove di **gruppo**\n\n" + self.TAB)
         self.assertIn('sezione: "Le prove di gruppo"', typ)
@@ -357,6 +384,29 @@ class TestTabelleLargheCompilate(unittest.TestCase):
     segnaposto è la sua altezza."""
 
     CELLA = "una frase lunga che in una colonna da otto centimetri va a capo in ogni cella"
+
+    def test_la_tabella_intera_non_si_spezza_fra_due_pagine(self):
+        """Parte in fondo alla pagina: senza `intera` le righe si dividono."""
+        def pagine(opzione: str) -> list:
+            segno = "[#context [#metadata(here().page()) <{}>]x]"
+            celle = [segno.format("prima")] + ["[riga]"] * 8 + [segno.format("ultima")]
+            with tempfile.TemporaryDirectory(dir=REPO) as d:
+                typ = Path(d) / "t.typ"
+                typ.write_text(
+                    '#import "/scripts/typst/tema-rumblingstone.typ": *\n'
+                    '#set page(paper: "a5")\n#v(14cm)\n'
+                    f"#tabella(1,{opzione} {', '.join(celle)})\n", encoding="utf-8")
+                return [typst_motore.valuta(
+                    typ, f"query(<{n}>).{quale}().value", root=REPO,
+                    font=REPO / "scripts" / "fonts",
+                    pacchetti=REPO / "scripts" / "typst" / "packages")
+                    # la testata si ripete: di «prima» conta la prima copia
+                    for n, quale in (("prima", "first"), ("ultima", "last"))]
+
+        prima, ultima = pagine("")
+        self.assertNotEqual(str(prima), str(ultima), "la prova non mette in crisi la tabella")
+        prima, ultima = pagine(" intera: true,")
+        self.assertEqual(str(prima), str(ultima))
 
     def _float(self, corpo: str, colonne: int = 2) -> int:
         """1 se la tabella è uscita dalla colonna, 0 se ci è rimasta."""
@@ -373,16 +423,33 @@ class TestTabelleLargheCompilate(unittest.TestCase):
                 pacchetti=REPO / "scripts" / "typst" / "packages")
             return 1 if float(salto) < 0.5 else 0
 
-    def _tab(self, testo: str, **kw) -> str:
+    def _tab(self, testo: str, colonne: int = 3, righe: int = 1, **kw) -> str:
         extra = "".join(f"{k}: {v}, " for k, v in kw.items())
-        celle = ", ".join(f"[{testo}]" for _ in range(9))
-        return f"#tabella(3, {extra}[*A*], [*B*], [*C*], {celle})\n"
+        intestazione = ", ".join(f"[*{c}*]" for c in "ABC"[:colonne])
+        celle = ", ".join(f"[{testo}]" for _ in range(3 * colonne * righe))
+        return f"#tabella({colonne}, {extra}{intestazione}, {celle})\n"
 
-    def test_quella_che_va_a_capo_scavalca(self):
-        self.assertEqual(self._float(self._tab(self.CELLA)), 1)
+    def test_quella_alta_in_colonna_scavalca(self):
+        # scelta di Jfs, 2026-12-18 («Come gli AP, con guardia 12 cm»): in colonna
+        # è più alta di 12 cm (22 cm), e a tutta pagina ci sta come float (10 cm)
+        self.assertEqual(self._float(self._tab(self.CELLA, righe=2)), 1)
 
-    def test_quella_corta_resta_in_colonna(self):
+    def test_quella_corta_a_due_colonne_resta_in_colonna(self):
+        self.assertEqual(self._float(self._tab("x", colonne=2)), 0)
+
+    def test_tre_colonne_corte_restano_in_colonna(self):
+        # scelta di Jfs, 2026-12-18: da tre colonne non scavalca più se è bassa
         self.assertEqual(self._float(self._tab("x")), 0)
+
+    def test_tre_colonne_che_vanno_a_capo_ma_basse_restano_in_colonna(self):
+        self.assertEqual(self._float(self._tab(self.CELLA)), 0)
+
+    def test_il_tema_non_ha_piu_le_regole_di_rapporto_e_di_tre_colonne(self):
+        # ADR-0185 superata in parte: tolte la soglia 1,8 e la regola da tre colonne
+        tema = (REPO / "scripts" / "typst" / "tema-rumblingstone.typ").read_text(encoding="utf-8")
+        self.assertNotIn("TABELLA-SOGLIA", tema)
+        self.assertNotIn("TABELLA-COLONNE-LARGHE", tema)
+        self.assertIn("stretta > TABELLA-INTERA-IN-COLONNA", tema)
 
     def test_su_una_pagina_a_una_colonna_non_scavalca(self):
         self.assertEqual(self._float(self._tab(self.CELLA), colonne=1), 0)
@@ -391,6 +458,34 @@ class TestTabelleLargheCompilate(unittest.TestCase):
     def test_il_marcatore_vince_sulla_misura(self):
         self.assertEqual(self._float(self._tab(self.CELLA, larga="false")), 0)
         self.assertEqual(self._float(self._tab("x", larga="true")), 1)
+
+    def _ultima_riga(self, colonne_tabella: int, **kw) -> dict:
+        """Dove finisce l'ultima cella di una tabella più alta della pagina utile:
+        y in cm e pagina. Un float non si spezza, e prima di R-169 la coda usciva
+        dal margine in fondo (cap. VI di ARC07, 8 pt sotto il corpo)."""
+        extra = "".join(f"{k}: {v}, " for k, v in kw.items())
+        righe = 70
+        celle = ", ".join(f"[riga {i}]" for i in range(colonne_tabella * righe - 1))
+        intest = ", ".join(f"[*C{i}*]" for i in range(colonne_tabella))
+        ultima = "[#context [#metadata((y: here().position().y.cm(), p: here().page())) <ultima>]fine]"
+        with tempfile.TemporaryDirectory(dir=REPO) as d:
+            typ = Path(d) / "t.typ"
+            typ.write_text(
+                '#import "/scripts/typst/tema-rumblingstone.typ": *\n'
+                '#set page(paper: "a4", columns: 2, margin: (top: 2cm, bottom: 2.1cm, x: 1.75cm))\n'
+                f"Testo prima.\n\n#tabella({colonne_tabella}, {extra}{intest}, {celle}, {ultima})\n\nTesto dopo.\n",
+                encoding="utf-8")
+            return typst_motore.valuta(
+                typ, "query(<ultima>).first().value", root=REPO,
+                font=REPO / "scripts" / "fonts",
+                pacchetti=REPO / "scripts" / "typst" / "packages")
+
+    def test_la_tabella_piu_alta_della_pagina_non_esce_dal_margine(self):
+        """Larga per misura (4 colonne) o forzata: se non sta in una pagina va
+        su pagine a una colonna e scorre, e l'ultima riga resta nella gabbia."""
+        for m in (self._ultima_riga(4), self._ultima_riga(3, larga="true")):
+            self.assertGreater(m["p"], 1, "la tabella deve scorrere su più pagine")
+            self.assertLess(m["y"], 29.7 - 2.1, m)
 
 
 @unittest.skipIf(not typst_motore.disponibile(), "typst non installato")
@@ -615,6 +710,102 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class TestEtichetteAMargineSette(unittest.TestCase):
+    """R-056, seconda prova: i blocchi FATTO/LETTURA/NOME/PORTE sono prosa, non
+    una griglia. Restano in colonna a 7 pt, a capo con rientro sospeso sotto
+    l'etichetta, e il titolo sta con loro (nessun blocco sale sopra il suo titolo)."""
+
+    BLOCCO = (
+        "FATTO    Regina, la mula di ventidue anni, batte lo zoccolo contro l'asse e\n"
+        "         non smette.\n"
+        "LETTURA  Non ha fame e non ha paura del buio.\n"
+        "NOME     È passato TRE volte.\n"
+        "PORTE    Addestrare Animali CD 12 · COS (dormirci accanto una notte)\n"
+    )
+
+    def test_un_blocco_di_etichette_non_e_una_griglia(self):
+        typ = md_to_typ("### A4 · Regina\n\n```\n" + self.BLOCCO + "```\n")
+        self.assertIn("#etichette(", typ)
+        self.assertNotIn("#griglia(", typ)
+        self.assertNotIn("larga: true", typ)
+
+    def test_il_testo_resta_quello_del_master(self):
+        typ = md_to_typ("### A4 · Regina\n\n```\n" + self.BLOCCO + "```\n")
+        for parola in ("Regina, la mula", "batte lo zoccolo", "non smette.", "TRE volte", "COS (dormirci"):
+            self.assertIn(parola, typ)
+
+    def test_il_titolo_precede_il_blocco(self):
+        righe = md_to_typ("### A4 · Regina\n\n```\n" + self.BLOCCO + "```\n").split("\n")
+        titolo = next(i for i, r in enumerate(righe) if "A4" in r and r.startswith("="))
+        blocco = next(i for i, r in enumerate(righe) if r.startswith("#etichette("))
+        self.assertLess(titolo, blocco)
+
+    def test_una_mappa_resta_griglia(self):
+        mappa = "```\n" + "+----+----+\n|    |    |\n+----+----+\n" * 3 + "```\n"
+        typ = md_to_typ("### Sala\n\n" + mappa)
+        self.assertIn("#griglia(", typ)
+        self.assertNotIn("#etichette(", typ)
+
+    def test_il_tema_ha_la_funzione_etichette(self):
+        tema = (REPO / "scripts" / "typst" / "tema-rumblingstone.typ").read_text(encoding="utf-8")
+        self.assertIn("#let etichette(", tema)
+
+
+@unittest.skipIf(not typst_motore.disponibile(), "typst non installato")
+class TestGrigliaLargaNonSuperata(unittest.TestCase):
+    """R-056: un riquadro largo in attesa si colloca prima del testo che lo segue
+    (`place.flush()`), altrimenti nel PDF le sezioni successive lo scavalcano."""
+
+    def test_il_testo_seguente_non_scavalca_il_riquadro(self):
+        with tempfile.TemporaryDirectory(dir=REPO) as d:
+            typ = Path(d) / "t.typ"
+            riquadro = "\\n".join(f"riga {i:02d} del riquadro largo" for i in range(30))
+            typ.write_text(
+                '#import "/scripts/typst/tema-rumblingstone.typ": *\n'
+                '#set page(paper: "a4", columns: 2)\n'
+                '#for i in range(40) [#par[prima]]\n'
+                f'#griglia("{riquadro}", larga: true)\n'
+                '#context [#metadata(here().page()) <dopo>]\nDOPO\n', encoding="utf-8")
+            opzioni = dict(root=REPO, font=REPO / "scripts" / "fonts",
+                           pacchetti=REPO / "scripts" / "typst" / "packages")
+            dopo = typst_motore.valuta(typ, "query(<dopo>).first().value", **opzioni)
+        # con 40 paragrafi davanti il riquadro va a pagina 2: il testo seguente con lui
+        self.assertEqual(int(dopo), 2)
+
+
+class TestSeguitoDelleEtichette(unittest.TestCase):
+    def test_un_sotto_elenco_o_una_riga_a_colonne_resta_griglia(self):
+        for coda in ("  - due\n", "         a      b      c\n"):
+            typ = md_to_typ("### X\n\n```\nFATTO    uno CD 12\n" + coda + "```\n")
+            self.assertNotIn("#etichette(", typ, coda)
+
+
+@unittest.skipIf(not typst_motore.disponibile(), "typst non installato")
+class TestPavimentoDellaGriglia(unittest.TestCase):
+    """R-056: 7 pt è il pavimento; si scende solo se a 7 pt andrebbe a capo."""
+
+    def _altezza(self, celle: int) -> float:
+        with tempfile.TemporaryDirectory(dir=REPO) as d:
+            typ = Path(d) / "t.typ"
+            typ.write_text(
+                '#import "/scripts/typst/tema-rumblingstone.typ": *\n'
+                '#set page(paper: "a4")\n'
+                '#let segno(n) = context [#metadata(here().position().y.pt()) #label(n)]\n'
+                f'#segno("a")\n#griglia("{"m" * celle}\\n{"m" * celle}")\n#segno("b")\n',
+                encoding="utf-8")
+            return float(typst_motore.valuta(
+                typ, "query(<b>).first().value - query(<a>).first().value",
+                root=REPO, font=REPO / "scripts" / "fonts",
+                pacchetti=REPO / "scripts" / "typst" / "packages"))
+
+    def test_fra_61_celle_e_la_pagina_si_stampa_a_7_punti(self):
+        self.assertGreater(self._altezza(100), self._altezza(200))
+
+    def test_una_griglia_troppo_larga_non_va_a_capo(self):
+        # due righe restano due: l'altezza è quella delle righe piccole
+        self.assertLess(self._altezza(160), self._altezza(100))
+
+
 class TestSchemaAsciiStampato(unittest.TestCase):
     def test_schema_a_riquadri_fuori_dall_apparato_viene_fermato(self):
         import validate_booklets as V
@@ -626,3 +817,127 @@ class TestSchemaAsciiStampato(unittest.TestCase):
             self.assertEqual(len(V._schemi_ascii_stampati(m, "m.md")), 1)
             m.write_text("# x\n\n<!-- apparato -->\n" + disegno + "<!-- /apparato -->\n", encoding="utf-8")
             self.assertEqual(V._schemi_ascii_stampati(m, "m.md"), [])
+
+
+class TestCopiaDelDM(unittest.TestCase):
+    """La mappa col congegno nascosto non finisce fra le pagine dei giocatori."""
+
+    def _errori(self, nome: str, tag: str, immagine: str) -> list:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            (base / immagine).write_text("<svg/>", encoding="utf-8")
+            (base / "cap.md").write_text(f"![mappa]({immagine})\n", encoding="utf-8")
+            man = base / nome
+            man.write_text(json.dumps({"title": "prova", "chapters": [{"title": "c", "file": "cap.md", "tag": tag}]}),
+                           encoding="utf-8")
+            errori, _ = controlla_manifest(man, carica_schema())
+            return [e for e in errori if "copia del DM" in e]
+
+    def test_nel_volume_dei_giocatori_e_un_errore(self):
+        self.assertTrue(self._errori("X-GIOCATORI.manifest.json", "dm", "m7b-copia-DM.svg"))
+        self.assertTrue(self._errori("X-GIOCATORI.manifest.json", "dm", "map05_copia-del-dm-non-mostrare.svg"))
+
+    def test_in_un_capitolo_da_consegnare_e_un_errore(self):
+        self.assertTrue(self._errori("X-BOOKLET.manifest.json", "player", "m7b-copia-DM.svg"))
+
+    def test_nel_volume_del_dm_passa(self):
+        self.assertFalse(self._errori("X-BOOKLET.manifest.json", "dm", "m7b-copia-DM.svg"))
+
+    def test_la_copia_dei_giocatori_passa(self):
+        self.assertFalse(self._errori("X-GIOCATORI.manifest.json", "player", "m7b-giocatori.svg"))
+
+
+@unittest.skipIf(not typst_motore.disponibile(), "typst non installato")
+class TestVariantiDelTema(unittest.TestCase):
+    """Le chiavi di VARIANTE (R-169, fascicolo cieco): senza --input il libro è
+    quello di sempre, con l'input la scelta arriva davvero alla pagina."""
+
+    def _misura(self, ingressi: dict[str, str] | None = None) -> dict:
+        with tempfile.TemporaryDirectory(dir=REPO) as d:
+            typ = Path(d) / "v.typ"
+            typ.write_text(
+                '#import "/scripts/typst/tema-rumblingstone.typ": *\n'
+                '#show: libro.with(titolo: "Prova")\n'
+                'Testo prima.\n\n== Titolo\n'
+                '#context [#metadata((x: here().position().x.cm(), y: here().position().y.cm(),'
+                ' corpo: text.size.pt(), giustifica: par.justify,'
+                ' rientro: par.first-line-indent.amount.to-absolute().pt())) <m>]\n'
+                'Un paragrafo qualunque.\n', encoding="utf-8")
+            return typst_motore.valuta(
+                typ, "query(<m>).first().value", root=REPO,
+                font=REPO / "scripts" / "fonts",
+                pacchetti=REPO / "scripts" / "typst" / "packages", ingressi=ingressi)
+
+    def test_senza_input_resta_il_libro_di_sempre(self):
+        m = self._misura()
+        self.assertAlmostEqual(m["corpo"], 10.8, places=1)
+        self.assertTrue(m["giustifica"])
+        self.assertGreater(m["rientro"], 0)
+
+    def test_margini_ampi_spostano_la_gabbia(self):
+        base, ampi = self._misura(), self._misura({"margini": "ampi"})
+        self.assertGreater(ampi["x"], base["x"] + 0.2)
+
+    def test_corpo_bandiera_e_rientro_arrivano_al_paragrafo(self):
+        m = self._misura({"corpo": "9.6pt", "bandiera": "si", "rientro": "no"})
+        self.assertAlmostEqual(m["corpo"], 9.6, places=1)
+        self.assertFalse(m["giustifica"])
+        self.assertEqual(m["rientro"], 0)
+
+    def test_titoli_ariosi_scendono(self):
+        base, ariosi = self._misura(), self._misura({"titoli": "ariosi"})
+        self.assertGreater(ariosi["y"], base["y"])
+
+    def test_leggi_tondo_toglie_il_corsivo_e_tiene_il_riquadro(self):
+        """Strato di leggibilità (R-169): il box letto ad alta voce in tondo."""
+        def stile(ingressi):
+            with tempfile.TemporaryDirectory(dir=REPO) as d:
+                typ = Path(d) / "l.typ"
+                typ.write_text(
+                    '#import "/scripts/typst/tema-rumblingstone.typ": *\n'
+                    '#show: libro.with(titolo: "Prova")\n'
+                    '#leggi[#context [#metadata((stile: repr(text.style), corpo: text.size.pt())) <s>]Brano.]\n',
+                    encoding="utf-8")
+                return typst_motore.valuta(
+                    typ, "query(<s>).first().value", root=REPO,
+                    font=REPO / "scripts" / "fonts",
+                    pacchetti=REPO / "scripts" / "typst" / "packages", ingressi=ingressi)
+        # dal 18/12 il tondo è il default (voto cieco di Jfs); il corsivo resta
+        # sotto «riquadro», che il fascicolo 3 usa per rifare il libro di allora
+        self.assertEqual(stile({"leggi": "riquadro"})["stile"], '"italic"')
+        tondo = stile(None)
+        self.assertEqual(tondo["stile"], '"normal"')
+        self.assertAlmostEqual(tondo["corpo"], 10.0, places=1)
+
+    def test_il_gruppo_leggibilita_ha_la_base_e_valori_validi(self):
+        sys.path.insert(0, str(REPO / "scripts"))
+        import varianti_stampa as VS
+        self.assertIn("leggibilita", VS.GRUPPI)
+        self.assertIn("base", VS.LEGGIBILITA)
+        self.assertEqual(VS.GRUPPI["plausibili"], VS.VARIANTI)
+
+
+    def test_le_partenze_cadono_su_pagina_dispari_nei_due_modi(self):
+        """Fascicolo allo stesso inizio (Jfs, 16/12): la riga scelta apre una
+        pagina dispari, con il libro di sempre e con la variante."""
+        sys.path.insert(0, str(REPO / "scripts"))
+        import varianti_stampa as VS
+        paragrafo = "Parola " * 60
+        corpo = "\n\n".join(f"Paragrafo {i}. {paragrafo}" for i in range(40))
+        sorgente = ('#import "/scripts/typst/tema-rumblingstone.typ": *\n'
+                    '#show: libro.with(titolo: "Prova")\n\n#nota[\nDentro.\n\nAncora.\n]\n\n'
+                    + corpo + "\n")
+        righe = sorgente.split("\n")
+        self.assertEqual([i for i in VS.partenze(sorgente, "testo", 50, 1)
+                          if righe[i] in ("Dentro.", "Ancora.")], [])
+        scelta = righe.index(next(r for r in righe if r.startswith("Paragrafo 23.")))
+        pagine = []
+        for ingressi in (None, {"interlinea": "0.42em"}):
+            with tempfile.TemporaryDirectory(dir=REPO) as d:
+                typ = Path(d) / "v.typ"
+                typ.write_text(VS.con_partenze(sorgente, {scelta: "p001"}), encoding="utf-8")
+                pagine.append(typst_motore.valuta(
+                    typ, f"query(<{VS.MARCA_COPPIA}>).first().location().page()", root=REPO,
+                    font=REPO / "scripts" / "fonts",
+                    pacchetti=REPO / "scripts" / "typst" / "packages", ingressi=ingressi))
+        self.assertTrue(all(p % 2 == 1 for p in pagine), pagine)

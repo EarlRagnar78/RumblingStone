@@ -14,6 +14,10 @@ import json
 import os
 import subprocess
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dmcore import gh  # noqa: E402
 
 DEST = "EarlRagnar78/Rumblingstone"
 
@@ -66,10 +70,7 @@ def divergenza(dest_url: str, cartella: str = ".", env: dict | None = None) -> d
 
 
 def _gh(path: str, token: str):
-    r = subprocess.run(["gh", "api", path], capture_output=True, text=True, env={**os.environ, "GH_TOKEN": token}, timeout=60)  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit
-    if r.returncode:
-        raise RuntimeError(f"gh api {path}: {r.stderr.strip()[:200]}")
-    return json.loads(r.stdout)
+    return gh.api(path, token=token)
 
 
 def main(argv: list[str] | None = None) -> int:

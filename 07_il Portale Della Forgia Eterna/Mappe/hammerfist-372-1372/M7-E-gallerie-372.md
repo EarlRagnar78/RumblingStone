@@ -46,8 +46,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 
 | Elemento | Dove (coord.) | Effetto meccanico 3.5 |
 |---|---|---|
-| Luce | … | [luce/oscurità, scurovisione a X m] |
-| Terreno | … | [difficile ×2, copertura +4 CA, occultamento 20%…] |
+| 🏮 Lampada a olio, una ogni dieci passi | M9 | fa luce per 9 m di raggio, come ogni 🏮 della legenda |
+| 🟫 Gallerie strette | Z10 | larghe 1,5 m: si passa uno alla volta |
 
 ### ⚔️ TATTICHE (come si comportano i nemici — round per round)
 
@@ -57,19 +57,23 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 |---|---|---|---|---|---|
 | Neutrale | Mastro Costruttore Zeth, col gesso e il martelletto | 🟣 | 1 | — | K10 |
 
-- **Disposizione iniziale**: [chi è dove e perché — vedi tabella Forze]
-- **Round 1-2**: [reazione al contatto]
-- **Round 3+**: [piano B, focus-fire, uso del terreno]
-- **Morale**: [soglia di ripiegamento/resa]
+- **Nessuno scontro previsto.** Qui i PG possono incontrare Mastro Costruttore Zeth (`ARC07-DEF-4`, Scena 5). Cercarlo costa una tacca.
+- **Chi si trova dove**: Zeth è solo, in K10, nella galleria maestra. Scrive rune col gesso e ne cancella metà col pollice. Il chierico incappucciato di cui parla non è più in fortezza: resta un odore di cera nera.
+- **Come reagisce**: continua a lavorare mentre parla. Se gliele chiedono vende rune da un colpo solo; prezzi ed effetti stanno nella Scena 5.
 
 ### 🔄 EVOLUZIONE (come cambia la mappa — stati, non copione)
 
 | Stato | Trigger | Cosa cambia sulla griglia | Effetto meccanico |
 |---|---|---|---|
 | A (iniziale) | — | com'è disegnata | — |
-| B | [trigger] | Canone 372: DEF-4 Scena 5 (gallerie strette, travi nuove, una lampada ogni dieci passi, segni a gesso, Zeth che lavora più in fondo). | [effetto] |
-| B | [trigger] | Le rune di Zeth qui sono colore: nel 372 non hanno effetto (D30). | [effetto] |
-| B | [trigger] | L'affaccio sulla fucina grande è D45: la fucina grande sta sotto, e la si vede scendendo da Zeth. | [effetto] |
+| B · L'affaccio | i PG vanno in S13–V15 e guardano giù da T14 | niente | vedono dall'alto la fucina grande (M7-F), coi fabbri al lavoro; è solo una vista, non una scena |
+| C · Mille anni dopo | è il Giorno 3 dell'assedio, nel 1372 | si usa la M7-E/1372 | le rune sono diventate glifi di interdizione, e le miniere sono ingombre |
+
+> Canone 372: DEF-4 Scena 5 (gallerie strette, travi nuove, una lampada ogni dieci passi, segni a gesso, Zeth che lavora più in fondo).
+
+> Le rune di Zeth qui sono colore: nel 372 non hanno effetto (D30).
+
+> L'affaccio sulla fucina grande è D45: la fucina grande sta sotto, e la si vede scendendo da Zeth.
 
 > Gli stati sono **esiti aperti** (D13): il trigger è dei dadi e delle scelte dei PG, mai del copione.
 

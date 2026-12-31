@@ -194,5 +194,12 @@ class RegoleDiTipoECampiDalPlugin(unittest.TestCase):
                 self.assertNotEqual(c.modo, "codice", f"{id_} {nome}")
 
 
+class MezzoDragoNonEDragoVero(unittest.TestCase):
+    def test_il_colore_di_un_mezzo_drago_e_il_suo_soffio(self):
+        """Il colore di un mezzo-drago non apre la tabella di un drago vero (R-228)."""
+        from dmcore import creature_base as CB
+        self.assertIsNone(CB.drago("Razorfiend mezzo-drago verde, Large dragon (half-dragon)", "Large"))
+
+
 if __name__ == "__main__":
     unittest.main()

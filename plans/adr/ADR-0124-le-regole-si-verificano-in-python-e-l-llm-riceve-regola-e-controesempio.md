@@ -149,3 +149,9 @@ su fatti già strutturati (per esempio §4 «chi sa cosa» di `state.yaml` con u
 colonna Tempo), oppure le regole Python di un dominio superano le 300 righe e un
 banco di mutanti mostra che la versione dichiarativa trova difetti che il
 Python perde.
+
+## Aggiornamento 2026-12-23 · Promozione a stable
+
+Ok di Jfs su card (ADR-0099, addendum dello stesso giorno). Il job `verificatori-regole` è nel canale stable: perde `continue-on-error` e
+diventa rosso su una violazione. Il ruleset di `main` non lo richiede, quindi
+non ferma il merge finché Jfs non lo aggiunge dal web.

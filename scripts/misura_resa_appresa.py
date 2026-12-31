@@ -105,7 +105,7 @@ def main(argv=None) -> int:
         return 1
 
     def tensore(p: Path):
-        im = Image.open(p).convert("RGB").resize((224, 224), Image.BICUBIC)
+        im = Image.open(p, formats=("PNG", "JPEG", "WEBP")).convert("RGB").resize((224, 224), Image.BICUBIC)
         # np.asarray e non getdata(), deprecato da Pillow 12 (via in Pillow 14)
         t = torch.from_numpy(np.asarray(im, dtype=np.float32) / 255.0)
         return t.permute(2, 0, 1).unsqueeze(0)

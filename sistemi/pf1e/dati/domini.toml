@@ -1,0 +1,2051 @@
+# sistemi/pf1e/dati/domini.toml — generato da plans/esperimenti/r292-archetipi-tratti-domini/estrai_opzioni_classe.py
+# da PRD PF1e, devonjones/PSRD-Data@76ea4784 (Open Game Content, OGL 1.0a). Non si corregge a mano.
+# Solo nomi e numeri; nessuna descrizione (R-292, lotto 7).
+
+[[domini]]
+nome = "Air"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Lightning Arc"
+
+[[domini.poteri]]
+nome = "Electricity Resistance"
+livello = 6
+
+[domini.incantesimi]
+1 = "obscuring mist"
+2 = "wind wall"
+3 = "gaseous form"
+4 = "air walk"
+5 = "control winds"
+6 = "chain lightning"
+7 = "elemental body IV"
+8 = "whirlwind"
+9 = "elemental swarm"
+
+[[domini]]
+nome = "Animal"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Speak with Animals"
+
+[[domini.poteri]]
+nome = "Animal Companion"
+livello = 4
+
+[domini.incantesimi]
+1 = "calm animals"
+2 = "hold animal"
+3 = "dominate animal"
+4 = "summon nature's ally IV"
+5 = "beast shape III"
+6 = "antilife shell"
+7 = "animal shapes"
+8 = "summon nature's ally VIII"
+9 = "shapechange"
+
+[[domini]]
+nome = "Artifice"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Artificer's Touch"
+
+[[domini.poteri]]
+nome = "Dancing Weapons"
+livello = 8
+
+[domini.incantesimi]
+1 = "animate rope"
+2 = "wood shape"
+3 = "stone shape"
+4 = "minor creation"
+5 = "fabricate"
+6 = "major creation"
+7 = "wall of iron"
+8 = "statue"
+9 = "prismatic sphere"
+
+[[domini]]
+nome = "Chaos"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Touch of Chaos"
+
+[[domini.poteri]]
+nome = "Chaos Blade"
+livello = 8
+
+[domini.incantesimi]
+1 = "protection from law"
+2 = "align weapon"
+3 = "magic circle against law"
+4 = "chaos hammer"
+5 = "dispel law"
+6 = "animate objects"
+7 = "word of chaos"
+8 = "cloak of chaos"
+9 = "summon monster IX"
+
+[[domini]]
+nome = "Charm"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Dazing Touch"
+
+[[domini.poteri]]
+nome = "Charming Smile"
+livello = 8
+
+[domini.incantesimi]
+1 = "charm person"
+2 = "calm emotions"
+3 = "suggestion"
+4 = "heroism"
+5 = "charm monster"
+6 = "geas/quest"
+7 = "insanity"
+8 = "demand"
+9 = "dominate monster"
+
+[[domini]]
+nome = "Community"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Calming Touch"
+
+[[domini.poteri]]
+nome = "Unity"
+livello = 8
+
+[domini.incantesimi]
+1 = "bless"
+2 = "shield other"
+3 = "prayer"
+4 = "imbue with spell ability"
+5 = "telepathic bond"
+6 = "heroes' feast"
+7 = "refuge"
+8 = "mass cure critical wounds"
+9 = "miracle"
+
+[[domini]]
+nome = "Darkness"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Touch of Darkness"
+
+[[domini.poteri]]
+nome = "Eyes of Darkness"
+livello = 8
+
+[domini.incantesimi]
+1 = "obscuring mist"
+2 = "blindness/deafness"
+3 = "deeper darkness"
+4 = "shadow conjuration"
+5 = "summon monster V"
+6 = "shadow walk"
+7 = "power word blind"
+8 = "greater shadow evocation"
+9 = "shades"
+
+[[domini]]
+nome = "Death"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Bleeding Touch"
+
+[[domini.poteri]]
+nome = "Death's Embrace"
+livello = 8
+
+[domini.incantesimi]
+1 = "cause fear"
+2 = "death knell"
+3 = "animate dead"
+4 = "death ward"
+5 = "slay living"
+6 = "create undead"
+7 = "destruction"
+8 = "create greater undead"
+9 = "wail of the banshee"
+
+[[domini]]
+nome = "Destruction"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Destructive Smite"
+
+[[domini.poteri]]
+nome = "Destructive Aura"
+livello = 8
+
+[domini.incantesimi]
+1 = "true strike"
+2 = "shatter"
+3 = "rage"
+4 = "inflict critical wounds"
+5 = "shout"
+6 = "harm"
+7 = "disintegrate"
+8 = "earthquake"
+9 = "implosion"
+
+[[domini]]
+nome = "Earth"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Acid Dart"
+
+[[domini.poteri]]
+nome = "Acid Resistance"
+livello = 6
+
+[domini.incantesimi]
+1 = "magic stone"
+2 = "soften earth and stone"
+3 = "stone shape"
+4 = "spike stones"
+5 = "wall of stone"
+6 = "stoneskin"
+7 = "elemental body IV"
+8 = "earthquake"
+9 = "elemental swarm"
+
+[[domini]]
+nome = "Evil"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Touch of Evil"
+
+[[domini.poteri]]
+nome = "Scythe of Evil"
+livello = 8
+
+[domini.incantesimi]
+1 = "protection from good"
+2 = "align weapon"
+3 = "magic circle against good"
+4 = "unholy blight"
+5 = "dispel good"
+6 = "create undead"
+7 = "blasphemy"
+8 = "unholy aura"
+9 = "summon monster IX"
+
+[[domini]]
+nome = "Fire"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Fire Bolt"
+
+[[domini.poteri]]
+nome = "Fire Resistance"
+livello = 6
+
+[domini.incantesimi]
+1 = "burning hands"
+2 = "produce flame"
+3 = "fireball"
+4 = "wall of fire"
+5 = "fire shield"
+6 = "fire seeds"
+7 = "elemental body IV"
+8 = "incendiary cloud"
+9 = "elemental swarm"
+
+[[domini]]
+nome = "Glory"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Touch of Glory"
+
+[[domini.poteri]]
+nome = "Divine Presence"
+livello = 8
+
+[domini.incantesimi]
+1 = "shield of faith"
+2 = "bless weapon"
+3 = "searing light"
+4 = "holy smite"
+5 = "righteous might"
+6 = "undeath to death"
+7 = "holy sword"
+8 = "holy aura"
+9 = "gate"
+
+[[domini]]
+nome = "Good"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Touch of Good"
+
+[[domini.poteri]]
+nome = "Holy Lance"
+livello = 8
+
+[domini.incantesimi]
+1 = "protection from evil"
+2 = "align weapon"
+3 = "magic circle against evil"
+4 = "holy smite"
+5 = "dispel evil"
+6 = "blade barrier"
+7 = "holy word"
+8 = "holy aura"
+9 = "summon monster IX"
+
+[[domini]]
+nome = "Healing"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Rebuke Death"
+
+[[domini.poteri]]
+nome = "Healer's Blessing"
+livello = 6
+
+[domini.incantesimi]
+1 = "cure light wounds"
+2 = "cure moderate wounds"
+3 = "cure serious wounds"
+4 = "cure critical wounds"
+5 = "breath of life"
+6 = "heal"
+7 = "regenerate"
+8 = "mass cure critical wounds"
+9 = "mass heal"
+
+[[domini]]
+nome = "Knowledge"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Lore Keeper"
+
+[[domini.poteri]]
+nome = "Remote Viewing"
+livello = 6
+
+[domini.incantesimi]
+1 = "comprehend languages"
+2 = "detect thoughts"
+3 = "speak with dead"
+4 = "divination"
+5 = "true seeing"
+6 = "find the path"
+7 = "legend lore"
+8 = "discern location"
+9 = "foresight"
+
+[[domini]]
+nome = "Law"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Touch of Law"
+
+[[domini.poteri]]
+nome = "Staff of Order"
+livello = 8
+
+[domini.incantesimi]
+1 = "protection from chaos"
+2 = "align weapon"
+3 = "magic circle against chaos"
+4 = "order's wrath"
+5 = "dispel chaos"
+6 = "hold monster"
+7 = "dictum"
+8 = "shield of law"
+9 = "summon monster IX"
+
+[[domini]]
+nome = "Liberation"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Liberation"
+
+[[domini.poteri]]
+nome = "Freedom's Call"
+livello = 8
+
+[domini.incantesimi]
+1 = "remove fear"
+2 = "remove paralysis"
+3 = "remove curse"
+4 = "freedom of movement"
+5 = "break enchantment"
+6 = "greater dispel magic"
+7 = "refuge"
+8 = "mind blank"
+9 = "freedom"
+
+[[domini]]
+nome = "Luck"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Bit of Luck"
+
+[[domini.poteri]]
+nome = "Good Fortune"
+livello = 6
+
+[domini.incantesimi]
+1 = "true strike"
+2 = "aid"
+3 = "protection from energy"
+4 = "freedom of movement"
+5 = "break enchantment"
+6 = "mislead"
+7 = "spell turning"
+8 = "moment of prescience"
+9 = "miracle"
+
+[[domini]]
+nome = "Madness"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Vision of Madness"
+
+[[domini.poteri]]
+nome = "Aura of Madness"
+livello = 8
+
+[domini.incantesimi]
+1 = "lesser confusion"
+2 = "touch of idiocy"
+3 = "rage"
+4 = "confusion"
+5 = "nightmare"
+6 = "phantasmal killer"
+7 = "insanity"
+8 = "scintillating pattern"
+9 = "weird"
+
+[[domini]]
+nome = "Magic"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Hand of the Acolyte"
+
+[[domini.poteri]]
+nome = "Dispelling Touch"
+livello = 8
+
+[domini.incantesimi]
+1 = "identify"
+2 = "magic mouth"
+3 = "dispel magic"
+4 = "imbue with spell ability"
+5 = "spell resistance"
+6 = "antimagic field"
+7 = "spell turning"
+8 = "protection from spells"
+9 = "mage's disjunction"
+
+[[domini]]
+nome = "Nobility"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Inspiring Word"
+
+[[domini.poteri]]
+nome = "Leadership"
+livello = 8
+
+[domini.incantesimi]
+1 = "divine favor"
+2 = "enthrall"
+3 = "magic vestment"
+4 = "discern lies"
+5 = "greater command"
+6 = "geas/quest"
+7 = "repulsion"
+8 = "demand"
+9 = "storm of vengeance"
+
+[[domini]]
+nome = "Plant"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Wooden Fist"
+
+[[domini.poteri]]
+nome = "Bramble Armor"
+livello = 6
+
+[domini.incantesimi]
+1 = "entangle"
+2 = "barkskin"
+3 = "plant growth"
+4 = "command plants"
+5 = "wall of thorns"
+6 = "repel wood"
+7 = "animate plants"
+8 = "control plants"
+9 = "shambler"
+
+[[domini]]
+nome = "Protection"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Resistant Touch"
+
+[[domini.poteri]]
+nome = "Aura of Protection"
+livello = 8
+
+[domini.incantesimi]
+1 = "sanctuary"
+2 = "shield other"
+3 = "protection from energy"
+4 = "spell immunity"
+5 = "spell resistance"
+6 = "antimagic field"
+7 = "repulsion"
+8 = "mind blank"
+9 = "prismatic sphere"
+
+[[domini]]
+nome = "Repose"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Gentle Rest"
+
+[[domini.poteri]]
+nome = "Ward Against Death"
+livello = 8
+
+[domini.incantesimi]
+1 = "deathwatch"
+2 = "gentle repose"
+3 = "speak with dead"
+4 = "death ward"
+5 = "slay living"
+6 = "undeath to death"
+7 = "destruction"
+8 = "waves of exhaustion"
+9 = "wail of the banshee"
+
+[[domini]]
+nome = "Rune"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Blast Rune"
+
+[[domini.poteri]]
+nome = "Spell Rune"
+livello = 8
+
+[domini.incantesimi]
+1 = "erase"
+2 = "secret page"
+3 = "glyph of warding"
+4 = "explosive runes"
+5 = "lesser planar binding"
+6 = "greater glyph of warding"
+7 = "instant summons"
+8 = "symbol of death"
+9 = "teleportation circle"
+
+[[domini]]
+nome = "Strength"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Strength Surge"
+
+[[domini.poteri]]
+nome = "Might of the Gods"
+livello = 8
+
+[domini.incantesimi]
+1 = "enlarge person"
+2 = "bull's strength"
+3 = "magic vestment"
+4 = "spell immunity"
+5 = "righteous might"
+6 = "stoneskin"
+7 = "grasping hand"
+8 = "clenched fist"
+9 = "crushing hand"
+
+[[domini]]
+nome = "Sun"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Sun's Blessing"
+
+[[domini.poteri]]
+nome = "Nimbus of Light"
+livello = 8
+
+[domini.incantesimi]
+1 = "endure elements"
+2 = "heat metal"
+3 = "searing light"
+4 = "fire shield"
+5 = "flame strike"
+6 = "fire seeds"
+7 = "sunbeam"
+8 = "sunburst"
+9 = "prismatic sphere"
+
+[[domini]]
+nome = "Travel"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Agile Feet"
+
+[[domini.poteri]]
+nome = "Dimensional Hop"
+livello = 8
+
+[domini.incantesimi]
+1 = "longstrider"
+2 = "locate object"
+3 = "fly"
+4 = "dimension door"
+5 = "teleport"
+6 = "find the path"
+7 = "greater teleport"
+8 = "phase door"
+9 = "astral projection"
+
+[[domini]]
+nome = "Trickery"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Copycat"
+
+[[domini.poteri]]
+nome = "Master's Illusion"
+livello = 8
+
+[domini.incantesimi]
+1 = "disguise self"
+2 = "invisibility"
+3 = "nondetection"
+4 = "confusion"
+5 = "false vision"
+6 = "mislead"
+7 = "screen"
+8 = "mass invisibility"
+9 = "time stop"
+
+[[domini]]
+nome = "War"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Battle Rage"
+
+[[domini.poteri]]
+nome = "Weapon Master"
+livello = 8
+
+[domini.incantesimi]
+1 = "magic weapon"
+2 = "spiritual weapon"
+3 = "magic vestment"
+4 = "divine power"
+5 = "flame strike"
+6 = "blade barrier"
+7 = "power word blind"
+8 = "power word stun"
+9 = "power word kill"
+
+[[domini]]
+nome = "Water"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Icicle"
+
+[[domini.poteri]]
+nome = "Cold Resistance"
+livello = 6
+
+[domini.incantesimi]
+1 = "obscuring mist"
+2 = "fog cloud"
+3 = "water breathing"
+4 = "control water"
+5 = "ice storm"
+6 = "cone of cold"
+7 = "elemental body IV"
+8 = "horrid wilting"
+9 = "elemental swarm"
+
+[[domini]]
+nome = "Weather"
+tipo = "dominio"
+libro = "cr"
+
+[[domini.poteri]]
+nome = "Storm Burst"
+
+[[domini.poteri]]
+nome = "Lightning Lord"
+livello = 8
+
+[domini.incantesimi]
+1 = "obscuring mist"
+2 = "fog cloud"
+3 = "call lightning"
+4 = "sleet storm"
+5 = "ice storm"
+6 = "control winds"
+7 = "control weather"
+8 = "whirlwind"
+9 = "storm of vengeance"
+
+[[domini]]
+nome = "Aquatic"
+tipo = "dominio del druido"
+libro = "um"
+
+[[domini.poteri]]
+nome = "Sealord"
+
+[[domini.poteri]]
+nome = "Seastrike"
+livello = 6
+
+[domini.incantesimi]
+1 = "hydraulic push"
+2 = "slipstream"
+3 = "water breathing"
+4 = "freedom of movement"
+5 = "black tentacles"
+6 = "freezing sphere"
+7 = "animal shapes"
+8 = "seamantle"
+9 = "tsunami"
+
+[[domini]]
+nome = "Arctic"
+tipo = "dominio del druido"
+libro = "um"
+
+[[domini.poteri]]
+nome = "Call Cold"
+
+[[domini.poteri]]
+nome = "Banish Flame"
+livello = 6
+
+[domini.incantesimi]
+1 = "frostbite"
+2 = "aspect of the bear"
+3 = "sleet storm"
+4 = "wall of ice"
+5 = "aspect of the wolf"
+6 = "freezing sphere"
+7 = "wind walk"
+8 = "polar ray"
+9 = "polar midnight"
+
+[[domini]]
+nome = "Cave"
+tipo = "dominio del druido"
+libro = "um"
+
+[[domini.poteri]]
+nome = "Cavesight"
+
+[[domini.poteri]]
+nome = "Tremorsense"
+livello = 6
+
+[domini.incantesimi]
+1 = "detect aberration"
+2 = "stone call"
+3 = "deeper darkness"
+4 = "echolocation"
+5 = "wall of stone"
+6 = "conjure black pudding"
+7 = "statue"
+8 = "earthquake"
+9 = "imprisonment"
+
+[[domini]]
+nome = "Desert"
+tipo = "dominio del druido"
+libro = "um"
+
+[[domini.poteri]]
+nome = "Heat Shimmer"
+
+[[domini.poteri]]
+nome = "Servant of the Sands"
+livello = 8
+
+[domini.incantesimi]
+1 = "cloak of shade"
+2 = "shifting sand"
+3 = "cup of dust"
+4 = "hallucinatory terrain"
+5 = "transmute rock to mud"
+6 = "sirocco"
+7 = "sunbeam"
+8 = "sunburst"
+9 = "horrid wilting"
+
+[[domini]]
+nome = "Eagle"
+tipo = "dominio del druido"
+libro = "um"
+
+[[domini.poteri]]
+nome = "Hawkeye"
+
+[[domini.poteri]]
+nome = "Aerial evasion"
+livello = 6
+
+[domini.incantesimi]
+1 = "aspect of the falcon"
+2 = "eagle's splendor"
+3 = "fly"
+4 = "river of wind"
+5 = "overland flight"
+6 = "eagle aerie"
+7 = "animal shapes"
+8 = "sunburst"
+9 = "winds of vengeance"
+
+[[domini]]
+nome = "Frog"
+tipo = "dominio del druido"
+libro = "um"
+
+[[domini.poteri]]
+nome = "Sticky Strike"
+
+[[domini.poteri]]
+nome = "Webfoot"
+livello = 6
+
+[domini.incantesimi]
+1 = "jump"
+2 = "delay poison"
+3 = "lily pad stride"
+4 = "shout"
+5 = "blessing of the salamander"
+6 = "confusion"
+7 = "animal shapes"
+8 = "greater shout"
+9 = "summon froghemoth"
+
+[[domini]]
+nome = "Jungle"
+tipo = "dominio del druido"
+libro = "um"
+
+[[domini.poteri]]
+nome = "Brachiation"
+
+[[domini.poteri]]
+nome = "Trap Sense"
+livello = 3
+
+[domini.incantesimi]
+1 = "glide"
+2 = "tar ball"
+3 = "venomous bolt"
+4 = "arboreal hammer"
+5 = "blessing of the salamander"
+6 = "swarm skin"
+7 = "creeping doom"
+8 = "wall of lava"
+9 = "shambler"
+
+[[domini]]
+nome = "Monkey"
+tipo = "dominio del druido"
+libro = "um"
+
+[[domini.poteri]]
+nome = "Monkey Athletics"
+
+[[domini.poteri]]
+nome = "Ranged Legerdemain"
+livello = 6
+
+[domini.incantesimi]
+1 = "beguiling gift"
+2 = "spider climb"
+3 = "cacophonous call"
+4 = "freedom of movement"
+5 = "summon nature's ally V"
+6 = "confusion"
+7 = "animal shapes"
+8 = "clenched fist"
+9 = "foresight"
+
+[[domini]]
+nome = "Mountain"
+tipo = "dominio del druido"
+libro = "um"
+
+[[domini.poteri]]
+nome = "Foothold"
+
+[[domini.poteri]]
+nome = "Thin Air"
+livello = 8
+
+[domini.incantesimi]
+1 = "fist of stone"
+2 = "stone call"
+3 = "cloak of winds"
+4 = "stoneskin"
+5 = "geyser"
+6 = "suffocate"
+7 = "flesh to stone"
+8 = "reverse gravity"
+9 = "clashing rocks"
+
+[[domini]]
+nome = "Plains"
+tipo = "dominio del druido"
+libro = "um"
+
+[[domini.poteri]]
+nome = "Migrating Herd"
+
+[[domini.poteri]]
+nome = "Pounce"
+livello = 6
+
+[domini.incantesimi]
+1 = "mount"
+2 = "chameleon stride"
+3 = "haste"
+4 = "aspect of the stag"
+5 = "control winds"
+6 = "find the path"
+7 = "whirlwind"
+8 = "animal shapes"
+9 = "worldwave"
+
+[[domini]]
+nome = "Serpent"
+tipo = "dominio del druido"
+libro = "um"
+
+[[domini.poteri]]
+nome = "Slither"
+
+[[domini.poteri]]
+nome = "Venom Immunity"
+livello = 6
+
+[domini.incantesimi]
+1 = "charm animal"
+2 = "animal trance"
+3 = "poison"
+4 = "strong jaw"
+5 = "snakestaff"
+6 = "charm monster"
+7 = "animal shapes"
+8 = "scintillating pattern"
+9 = "crushing hand"
+
+[[domini]]
+nome = "Swamp"
+tipo = "dominio del druido"
+libro = "um"
+
+[[domini.poteri]]
+nome = "Natural Healing"
+
+[[domini.poteri]]
+nome = "Reed Hunter"
+livello = 6
+
+[domini.incantesimi]
+1 = "hydraulic push"
+2 = "burst of nettles"
+3 = "lily pad stride"
+4 = "cape of wasps"
+5 = "insect plague"
+6 = "mass fester"
+7 = "animate plants"
+8 = "blood mist"
+9 = "shambler"
+
+[[domini]]
+nome = "Wolf"
+tipo = "dominio del druido"
+libro = "um"
+
+[[domini.poteri]]
+nome = "Pack Tactics"
+livello = 8
+
+[domini.incantesimi]
+1 = "hunter's howl"
+2 = "bloodhound"
+3 = "aspect of the wolf"
+4 = "strong jaw"
+5 = "tireless pursuers"
+6 = "find the path"
+7 = "animal shapes"
+8 = "phantasmal revenge"
+9 = "freedom"
+
+[[domini]]
+nome = "Agathion"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Good"
+sostituisce_potere = "holy lance"
+
+[[domini.poteri]]
+nome = "Protective Aura"
+livello = 8
+
+[domini.incantesimi]
+1 = "shield of faith"
+3 = "tongues"
+6 = "planar ally"
+
+[[domini]]
+nome = "Ancestors"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Repose"
+sostituisce_potere = "ward against death"
+
+[[domini.poteri]]
+nome = "Speak With Dead"
+livello = 8
+
+[domini.incantesimi]
+4 = "rest eternal *"
+6 = "geas/quest"
+
+[[domini]]
+nome = "Arcane"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Magic"
+sostituisce_potere = "hand of the acolyte"
+
+[[domini.poteri]]
+nome = "Arcane Beacon"
+
+[domini.incantesimi]
+1 = "level- magic aura"
+4 = "arcane eye"
+6 = "analyze dweomer"
+
+[[domini]]
+nome = "Archon"
+tipo = "sottodominio"
+libro = "apg"
+sostituisce_potere = "holy lance"
+
+[[domini.poteri]]
+nome = "Aura of Menace"
+livello = 8
+
+[domini.incantesimi]
+1 = "divine favor"
+3 = "prayer"
+6 = "planar ally"
+
+[[domini]]
+nome = "Ash"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Fire"
+sostituisce_potere = "fire resistance"
+
+[[domini.poteri]]
+nome = "Wall of Ashes"
+livello = 8
+
+[domini.incantesimi]
+7 = "disintegrate"
+9 = "fiery body *"
+
+[[domini]]
+nome = "Azata"
+tipo = "sottodominio"
+libro = "apg"
+sostituisce_potere = "touch of chaos"
+
+[[domini.poteri]]
+nome = "Elysium's Call"
+
+[domini.incantesimi]
+1 = "expeditious retreat"
+3 = "fly"
+6 = "planar ally"
+
+[[domini]]
+nome = "Blood"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "War"
+sostituisce_potere = "weapon master"
+
+[[domini.poteri]]
+nome = "Wounding Blade"
+livello = 8
+
+[domini.incantesimi]
+3 = "vampiric touch"
+5 = "wall of thorns"
+7 = "inflict serious wounds"
+
+[[domini]]
+nome = "Catastrophe"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Destruction"
+sostituisce_potere = "destructive aura"
+
+[[domini.poteri]]
+nome = "Deadly Weather"
+livello = 8
+
+[domini.incantesimi]
+2 = "gust of wind"
+3 = "call lightning"
+7 = "control weather"
+
+[[domini]]
+nome = "Caves"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Earth"
+sostituisce_potere = "acid resistance"
+
+[[domini.poteri]]
+nome = "Tunnel Runner"
+livello = 8
+
+[domini.incantesimi]
+2 = "create pit*"
+3 = "spiked pit *"
+6 = "hungry pit*"
+
+[[domini]]
+nome = "Cloud"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Air"
+sostituisce_potere = "electricity resistance"
+
+[[domini.poteri]]
+nome = "Thundercloud"
+livello = 8
+
+[domini.incantesimi]
+4 = "solid fog"
+9 = "storm of vengeance"
+
+[[domini]]
+nome = "Construct"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Artifice"
+sostituisce_potere = "dancing weapon"
+
+[[domini.poteri]]
+nome = "Animate Servant"
+livello = 8
+
+[domini.incantesimi]
+7 = "limited wish"
+8 = "polymorph any object"
+
+[[domini]]
+nome = "Curse"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Luck"
+sostituisce_potere = "bit of luck"
+
+[[domini.poteri]]
+nome = "Malign Eye"
+
+[domini.incantesimi]
+1 = "level- bane"
+3 = "bestow curse"
+6 = "eyebite"
+
+[[domini]]
+nome = "Daemon"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Evil"
+sostituisce_potere = "scythe of evil"
+
+[[domini.poteri]]
+nome = "Whispering Evil"
+livello = 8
+
+[domini.incantesimi]
+1 = "cause fear"
+3 = "vampiric touch"
+6 = "planar binding"
+
+[[domini]]
+nome = "Day"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Sun"
+sostituisce_potere = "nimbus of light"
+
+[[domini.poteri]]
+nome = "Day's Resurgence"
+livello = 8
+
+[domini.incantesimi]
+2 = "level- continual flame"
+3 = "daylight"
+
+[[domini]]
+nome = "Decay"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Plant"
+sostituisce_potere = "bramble armor"
+
+[[domini.poteri]]
+nome = "Aura of Decay"
+livello = 8
+
+[domini.incantesimi]
+3 = "contagion"
+4 = "poison"
+6 = "harm"
+
+[[domini]]
+nome = "Deception"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Trickery"
+sostituisce_potere = "copycat"
+
+[[domini.poteri]]
+nome = "Sudden Shift"
+
+[domini.incantesimi]
+2 = "mirror image"
+7 = "project image"
+
+[[domini]]
+nome = "Defense"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Protection"
+sostituisce_potere = "resistant touch"
+
+[[domini.poteri]]
+nome = "Deflection Aura"
+
+[domini.incantesimi]
+1 = "shield"
+2 = "barkskin"
+7 = "deflection *"
+
+[[domini]]
+nome = "Demon"
+tipo = "sottodominio"
+libro = "apg"
+sostituisce_potere = "touch of chaos"
+
+[[domini.poteri]]
+nome = "Fury of the Abyss"
+
+[domini.incantesimi]
+1 = "doom"
+3 = "rage"
+6 = "planar binding"
+
+[[domini]]
+nome = "Devil"
+tipo = "sottodominio"
+libro = "apg"
+sostituisce_potere = "touch of evil"
+
+[[domini.poteri]]
+nome = "Hell's Corruption"
+
+[domini.incantesimi]
+1 = "command"
+3 = "suggestion"
+6 = "planar binding"
+
+[[domini]]
+nome = "Divine"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Magic"
+sostituisce_potere = "hand of the acolyte"
+
+[[domini.poteri]]
+nome = "Divine Vessel"
+
+[domini.incantesimi]
+2 = "level- bless water"
+5 = "cleanse*"
+7 = "resurrection"
+9 = "miracle"
+
+[[domini]]
+nome = "Exploration"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Travel"
+sostituisce_potere = "agile feet"
+
+[[domini.poteri]]
+nome = "Door Sight"
+
+[domini.incantesimi]
+1 = "expeditious retreat"
+4 = "locate creature"
+9 = "world wave*"
+
+[[domini]]
+nome = "Family"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Community"
+sostituisce_potere = "calming touch"
+
+[[domini.poteri]]
+nome = "Binding Ties"
+
+[domini.incantesimi]
+2 = "calm emotions"
+3 = "create food and water"
+
+[[domini]]
+nome = "Fate"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Luck"
+sostituisce_potere = "good fortune"
+
+[[domini.poteri]]
+nome = "Tugging Strands"
+livello = 8
+
+[domini.incantesimi]
+2 = "augury"
+3 = "borrow fortune *"
+
+[[domini]]
+nome = "Feather"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Animal. Add Fly to your list of class skills. In addition, whenever you cast a spell that grants you a fly speed, your maneuverability increases by one step (up to perfect)"
+sostituisce_potere = "speak with animals"
+
+[[domini.poteri]]
+nome = "Eyes of the Hawk"
+
+[domini.incantesimi]
+2 = "feather fall"
+3 = "fly"
+6 = "fly*"
+
+[[domini]]
+nome = "Ferocity"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Strength"
+sostituisce_potere = "strength surge"
+
+[[domini.poteri]]
+nome = "Ferocious Strike"
+
+[domini.incantesimi]
+3 = "rage"
+6 = "bull's strength"
+
+[[domini]]
+nome = "Freedom"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Liberation"
+sostituisce_potere = "liberation"
+
+[[domini.poteri]]
+nome = "Liberty's Blessing"
+
+[domini.incantesimi]
+1 = "sanctuary"
+5 = "plane shift"
+
+[[domini]]
+nome = "Fur"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Animal"
+sostituisce_potere = "speak with animals"
+
+[[domini.poteri]]
+nome = "Predator's Grace"
+
+[domini.incantesimi]
+1 = "magic fang"
+3 = "beast shape I"
+
+[[domini]]
+nome = "Growth"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Plant"
+sostituisce_potere = "wooden fist"
+
+[[domini.poteri]]
+nome = "Enlarge"
+
+[domini.incantesimi]
+1 = "enlarge person"
+5 = "righteous might"
+
+[[domini]]
+nome = "Heroism"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Glory"
+sostituisce_potere = "divine presence"
+
+[[domini.poteri]]
+nome = "Aura of Heroism"
+livello = 8
+
+[domini.incantesimi]
+3 = "heroism"
+6 = "heroism"
+
+[[domini]]
+nome = "Home"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Community"
+sostituisce_potere = "unity"
+
+[[domini.poteri]]
+nome = "Guarded Hearth"
+livello = 8
+
+[domini.incantesimi]
+1 = "alarm"
+3 = "glyph of warding"
+7 = "guards and wards"
+
+[[domini]]
+nome = "Honor"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Glory"
+sostituisce_potere = "touch of glory"
+
+[[domini.poteri]]
+nome = "Honor Bound"
+
+[domini.incantesimi]
+2 = "zone of truth"
+6 = "geas/quest"
+
+[[domini]]
+nome = "Ice"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Water"
+sostituisce_potere = "cold resistance"
+
+[[domini.poteri]]
+nome = "Body of Ice"
+livello = 8
+
+[domini.incantesimi]
+7 = "freezing sphere"
+9 = "polar ray"
+
+[[domini]]
+nome = "Inevitable"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Law"
+sostituisce_potere = "touch of law"
+
+[[domini.poteri]]
+nome = "Command"
+
+[domini.incantesimi]
+3 = "command undead"
+5 = "command"
+6 = "planar binding"
+
+[[domini]]
+nome = "Insanity"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Madness"
+sostituisce_potere = "visions of madness"
+
+[[domini.poteri]]
+nome = "Insane Focus"
+
+[domini.incantesimi]
+4 = "moonstruck *"
+6 = "phantasmal web *"
+
+[[domini]]
+nome = "Language"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Rune"
+sostituisce_potere = "spell rune"
+
+[[domini.poteri]]
+nome = "Rune Shift"
+livello = 6
+
+[domini.incantesimi]
+1 = "comprehend languages"
+2 = "share language *"
+3 = "tongues"
+5 = "telepathic bond"
+
+[[domini]]
+nome = "Leadership"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Nobility"
+sostituisce_potere = "inspiring word"
+
+[[domini.poteri]]
+nome = "Inspiring Command"
+
+[domini.incantesimi]
+1 = "level- bless"
+3 = "prayer"
+6 = "brilliant inspiration *"
+
+[[domini]]
+nome = "Light"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Sun"
+sostituisce_potere = "sun's blessing"
+
+[[domini.poteri]]
+nome = "Blinding Flash"
+
+[domini.incantesimi]
+1 = "faerie fire"
+3 = "daylight"
+
+[[domini]]
+nome = "Loss"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Darkness"
+sostituisce_potere = "eyes of darkness"
+
+[[domini.poteri]]
+nome = "Aura of Forgetfulness"
+livello = 8
+
+[domini.incantesimi]
+5 = "enervation"
+6 = "modify memory"
+9 = "energy drain"
+
+[[domini]]
+nome = "Love"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Charm"
+sostituisce_potere = "dazing touch"
+
+[[domini.poteri]]
+nome = "Adoration"
+
+[domini.incantesimi]
+2 = "enthrall"
+8 = "euphoric tranquility *"
+
+[[domini]]
+nome = "Lust"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Charm"
+sostituisce_potere = "charming smile"
+
+[[domini.poteri]]
+nome = "Anything to Please"
+livello = 8
+
+[domini.incantesimi]
+2 = "touch of idiocy"
+4 = "confusion"
+
+[[domini]]
+nome = "Martyr"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Nobility"
+sostituisce_potere = "leadership"
+
+[[domini.poteri]]
+nome = "Sacrificial Bond"
+livello = 8
+
+[domini.incantesimi]
+2 = "shield other"
+6 = "sacrificial oath*"
+
+[[domini]]
+nome = "Memory"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Knowledge"
+sostituisce_potere = "lore keeper"
+
+[[domini.poteri]]
+nome = "Recall"
+
+[domini.incantesimi]
+2 = "memory lapse*"
+6 = "modify memory"
+8 = "moment of prescience"
+
+[[domini]]
+nome = "Metal"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Earth"
+sostituisce_potere = "acid dart"
+
+[[domini.poteri]]
+nome = "Metal Fist"
+
+[domini.incantesimi]
+2 = "heat metal"
+6 = "wall of iron"
+8 = "iron body"
+
+[[domini]]
+nome = "Murder"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Death"
+sostituisce_potere = "death's embrace"
+
+[[domini.poteri]]
+nome = "Killing Blow"
+livello = 8
+
+[domini.incantesimi]
+3 = "keen edge"
+5 = "suffocation *"
+9 = "suffocation*"
+
+[[domini]]
+nome = "Night"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Darkness"
+sostituisce_potere = "touch of darkness"
+
+[[domini.poteri]]
+nome = "Night Hunter"
+
+[domini.incantesimi]
+1 = "sleep"
+6 = "nightmare"
+
+[[domini]]
+nome = "Nightmare"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Madness"
+sostituisce_potere = "vision of madness"
+
+[[domini.poteri]]
+nome = "Fearful Touch"
+
+[domini.incantesimi]
+4 = "phantasmal killer"
+6 = "cloak of dreams*"
+9 = "weird"
+
+[[domini]]
+nome = "Oceans"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Water"
+sostituisce_potere = "icicle"
+
+[[domini.poteri]]
+nome = "Surge"
+
+[domini.incantesimi]
+2 = "slipstream*"
+3 = "water walk"
+9 = "tsunami*"
+
+[[domini]]
+nome = "Protean"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Chaos"
+sostituisce_potere = "chaos blade"
+
+[[domini.poteri]]
+nome = "Aura of Chaos"
+livello = 8
+
+[domini.incantesimi]
+1 = "confusion"
+3 = "displacement"
+6 = "planar binding"
+
+[[domini]]
+nome = "Purity"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Protection"
+sostituisce_potere = "aura of protection"
+
+[[domini.poteri]]
+nome = "Purifying Touch"
+livello = 8
+
+[domini.incantesimi]
+1 = "protection from chaos/evil/good/law"
+3 = "remove blindness/deafness"
+5 = "atonement"
+
+[[domini]]
+nome = "Rage"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Destruction"
+sostituisce_potere = "destructive aura"
+
+[[domini.poteri]]
+nome = "Rage"
+livello = 8
+
+[domini.incantesimi]
+2 = "bull's strength"
+6 = "moonstruck*"
+
+[[domini]]
+nome = "Resolve"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Strength"
+sostituisce_potere = "might of the gods"
+
+[[domini.poteri]]
+nome = "Bestow Resolve"
+livello = 8
+
+[domini.incantesimi]
+1 = "bless"
+6 = "heroes' feast"
+
+[[domini]]
+nome = "Restoration"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Healing"
+sostituisce_potere = "rebuke death"
+
+[[domini.poteri]]
+nome = "Restorative Touch"
+
+[domini.incantesimi]
+2 = "remove disease"
+4 = "neutralize poison"
+5 = "break enchantment"
+
+[[domini]]
+nome = "Resurrection"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Healing"
+sostituisce_potere = "healer's blessing"
+
+[[domini.poteri]]
+nome = "Gift of Life"
+livello = 8
+
+[domini.incantesimi]
+5 = "raise dead"
+7 = "resurrection"
+9 = "true resurrection"
+
+[[domini]]
+nome = "Revolution"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Liberation"
+sostituisce_potere = "freedom's call"
+
+[[domini.poteri]]
+nome = "Powerful Persuader"
+livello = 8
+
+[domini.incantesimi]
+2 = "enthrall"
+6 = "symbol of persuasion"
+
+[[domini]]
+nome = "Seasons"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Weather"
+sostituisce_potere = "storm burst"
+
+[[domini.poteri]]
+nome = "Untouched by the Seasons"
+
+[domini.incantesimi]
+1 = "goodberry"
+4 = "blight"
+8 = "sunburst"
+
+[[domini]]
+nome = "Smoke"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Fire"
+sostituisce_potere = "fire bolt"
+
+[[domini.poteri]]
+nome = "Cloud of Smoke"
+
+[domini.incantesimi]
+2 = "pyrotechnics"
+3 = "stinking cloud"
+
+[[domini]]
+nome = "Souls"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Repose"
+sostituisce_potere = "gentle rest"
+
+[[domini.poteri]]
+nome = "Touch the Spirit World"
+
+[domini.incantesimi]
+3 = "animate dead"
+6 = "antilife shell"
+9 = "trap the soul"
+
+[[domini]]
+nome = "Storms"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Weather"
+sostituisce_potere = "lightning lord"
+
+[[domini.poteri]]
+nome = "Gale Aura"
+livello = 6
+
+[domini.incantesimi]
+5 = "call lightning storm"
+6 = "sirocco*"
+
+[[domini]]
+nome = "Tactics"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "War"
+sostituisce_potere = "battle rage"
+
+[[domini.poteri]]
+nome = "Seize the Initiative"
+
+[domini.incantesimi]
+2 = "aid"
+5 = "command"
+8 = "planar ally"
+
+[[domini]]
+nome = "Thievery"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Trickery"
+sostituisce_potere = "master's illusions"
+
+[[domini.poteri]]
+nome = "Thief of the Gods"
+livello = 8
+
+[domini.incantesimi]
+3 = "locate object"
+7 = "ethereal jaunt"
+
+[[domini]]
+nome = "Thought"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Knowledge"
+sostituisce_potere = "remote viewing"
+
+[[domini.poteri]]
+nome = "Read Minds"
+livello = 8
+
+[domini.incantesimi]
+3 = "seek thoughts*"
+5 = "telepathic bond"
+8 = "mind blank"
+
+[[domini]]
+nome = "Toil"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Artifice"
+sostituisce_potere = "dancing weapon"
+
+[[domini.poteri]]
+nome = "Aura of Repetition"
+livello = 8
+
+[domini.incantesimi]
+1 = "command"
+5 = "waves of fatigue"
+7 = "waves of exhaustion"
+
+[[domini]]
+nome = "Trade"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Travel"
+sostituisce_potere = "agile feet"
+
+[[domini.poteri]]
+nome = "Silver-Tongued Haggler"
+
+[domini.incantesimi]
+1 = "floating disk"
+5 = "overland flight"
+9 = "gate"
+
+[[domini]]
+nome = "Undead"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Death"
+sostituisce_potere = "bleeding touch"
+
+[[domini.poteri]]
+nome = "Death's Kiss"
+
+[domini.incantesimi]
+2 = "ghoul touch"
+4 = "enervation"
+9 = "energy drain"
+
+[[domini]]
+nome = "Wards"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Rune"
+sostituisce_potere = "spell rune"
+
+[[domini.poteri]]
+nome = "Warding Rune"
+livello = 6
+
+[domini.incantesimi]
+1 = "level- arcane lock"
+4 = "dimensional anchor"
+6 = "guards and wards"
+
+[[domini]]
+nome = "Wind"
+tipo = "sottodominio"
+libro = "apg"
+dominio_associato = "Air"
+sostituisce_potere = "lightning arc"
+
+[[domini.poteri]]
+nome = "Wind Blast"
+
+[domini.incantesimi]
+1 = "whispering wind"
+6 = "wind walk"
+9 = "winds of vengeance*"

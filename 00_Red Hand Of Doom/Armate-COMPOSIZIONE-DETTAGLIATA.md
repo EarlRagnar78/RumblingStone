@@ -133,7 +133,7 @@
 | **Regiarix** | Black Young Adult | 10 | `09_.../Arco-Post-Hammerfist-P2-LHESPER-ENCOUNTER-SAARVITH-REGIARIX-STATBLOCCHI.md` | A rischio (P2 Lhesper) |
 | **Ozyrrandion** | Green Adult (AP), 22 DV | 14 | `Bestiario/villain/ozyrrandion-drago-verde-cr14.md` (base storica: `Bestiario/pregen-pcgen/png_La_mano_rossa_del_destino/Ozyrrandion drago Verde cr8.pcg` + `green dragon.htm`) | A rischio (P2A Torre) |
 | **Tyrgarun** | **Blue Very Old (terrore dei cieli, D11 v2)** | **19** | [CANONE — DM 2026-05-05] `Bestiario/villain/Tyrgarun/tyrgarun-blue-very-old-cr19.md` | Vivo; hazard aereo Fasi 1-3, inchiodato dal Mythal in Fase 4 (CR eff. ~16-17) — NON cavalcatura di Azarr Kul |
-| **Fauci di Palude** | Black Adult avanzato | 15 | `08_…/00_Schede_dei_Personaggi_Unità_…md` §1 | Ramo condizionale D10, non deciso (default: fugge <50 PF, assente da Rethmar; alternativa: ucciso ad Hammerfist) |
+| **Fauci di Palude** | Black Vecchio | 16 | `08_…/00_Schede_dei_Personaggi_Unità_…md` §1 | Ramo condizionale D10, non deciso (default: fugge sotto i 112 PF, un terzo dei 337 [CANONE — DM 2026-12-01], assente da Rethmar; alternativa: ucciso ad Hammerfist) |
 | Draon-hamann (cr8) | Red Young (escort) | 8 | `Bestiario/pregen-pcgen/png_La_mano_rossa_del_destino/Draon-hamann-cr8.pcg` | Gith mount |
 | Green dragon (generic) | — | 8 | `Bestiario/pregen-pcgen/png_La_mano_rossa_del_destino/green dragon.htm` | Swap pool |
 
@@ -149,7 +149,7 @@ Varianti colore Tiamat. Base template + delta per colore.
 | Razorfiend Black (alt statblock) | 8 | `Bestiario/pregen-pcgen/png_La_mano_rossa_del_destino/Incontro-RedHandof-doom/` | — |
 | Razorfiend Red | 9 | [CANONE — DM 2026-05-05] `Bestiario/mostri/razorfiend-red-cr9.md` | Wyrmlord Karruk |
 | Razorfiend Blue | 9 | [CANONE — DM 2026-05-05] `Bestiario/mostri/razorfiend-blue-cr9.md` | Ozyrrandion/Tower |
-| Razorfiend White | 8 | [CANONE — DM 2026-05-05] `Bestiario/mostri/razorfiend-white-cr8.md` | Azarr Kul guard |
+| Razorfiend White | 9 | [CANONE — Jfs 2026-12-10] `Bestiario/mostri/razorfiend-white-cr9.md` | Azarr Kul guard |
 | Razorfiend Green | 9 | [CANONE — DM 2026-05-05] `Bestiario/mostri/razorfiend-green-cr9.md` | Azarr Kul support |
 
 ---
@@ -211,11 +211,12 @@ Statblocchi già presenti per drow in P3 Fase 0:
 
 ## 10. Loxo & Centauri Corrotti
 
-Contingente Shaar, ~480 unità. Revolt trigger se PG diplomazia.
+Contingente Shaar, ~480 unità: arrivano a Rethmar interi (ADR-0164). La
+rivolta resta possibile al Day 38-39, se i PG trattano con loro.
 
 | Unità | CR | File | Note |
 |---|---|---|---|
-| Loxo Warrior 3 | 4 | [CANONE — DM 2026-05-05] `Bestiario/mostri/loxo-warrior3-cr4.md` | MM II Loxo + Warrior 3 |
+| Loxo Warrior 4 | 4 | [CANONE — DM 2026-05-05] `Bestiario/mostri/loxo-warrior3-cr4.md` | MM II Loxo + Warrior 4 |
 | Loxo Shaman 6 | 7 | [CANONE — DM 2026-05-05] `Bestiario/mostri/loxo-shaman6-cr7.md` | Druid variant |
 | Centaur Ranger 4 (corrotto) | 5 | [CANONE — DM 2026-05-05] `Bestiario/mostri/centaur-ranger4-corrupted-cr5.md` | MM Centaur + Ranger 4 |
 | Centaur Chieftain (Fighter 6) | 7 | [CANONE — DM 2026-05-05] `Bestiario/mostri/centaur-chieftain-cr7.md` | Leader band |

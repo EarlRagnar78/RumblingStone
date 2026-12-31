@@ -51,7 +51,7 @@ lo fa il momento, prima del posto.
 | il vale in guerra, coi profughi | **×2** | ovunque nel vale. È il numero del kit: alloggio buono, pasto buono e stalla fanno 3 mo dell'SRD, e il kit ne chiede 5-8 |
 | la fiera del Torneo | **×3** | Dauth, Giorni 28-32 |
 | l'assedio dopo l'invasione | **×2**, e metà delle stanze chiuse | Dauth, dal Giorno 33 |
-| il Palio | **×4** vicino al Campo, **×2** nei quartieri lontani | Channathgate, Giorni 27-36 |
+| il Palio | **×4** vicino al Campo, **×2** nei quartieri lontani | Channathgate, Giorni 34-38 |
 
 I prezzi delle tabelle qui sotto hanno **già** il moltiplicatore dentro: il DM
 legge il numero e basta.

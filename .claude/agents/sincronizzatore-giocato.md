@@ -92,3 +92,5 @@ Restituisci: la misura prima e dopo (con lo SHA), le patch portate e quelle
 lasciate con il motivo, i conflitti di merge e come li hai risolti, le domande
 per il DM (i campi aperti), lo SHA spinto.
 Chiudi con la riga «Documentazione da aggiornare:» e i documenti che la modifica tocca, oppure «nessuna»: l'agente `autore-documenti` lavora da qui.
+
+Nella catena composta: Produttore: nella catena di una richiesta mista viene dopo `integratore-dm` e prima di `piattaforma`; poi i verificatori e `autore-documenti` (ADR-0175).

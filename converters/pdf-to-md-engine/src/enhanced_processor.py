@@ -845,7 +845,7 @@ def process_pdf_enhanced(pdf_path: Path):
                 
                 elif ocr_engine.engine_type == "tesseract":
                     from PIL import Image
-                    img = Image.open(image_path)
+                    img = Image.open(image_path, formats=("PNG", "JPEG", "WEBP", "GIF"))
                     text = pytesseract.image_to_string(img, config='--psm 6')
                     confidence = 0.8 if len(text.strip()) > 10 else 0.5
                     return text.strip(), confidence

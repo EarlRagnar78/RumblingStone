@@ -28,9 +28,9 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 2 | niente con Saltare o Acrobazia | 15 |
 | SCENA 2 | 1/giorno, comando | 15 |
 | SCENA 2 | nessun danno con Saltare o Acrobazia | 15 |
-| SCENA 2 | di 6 m di raggio (Riflessi | 15 |
+| SCENA 2 | Riflessi | 15 |
 | SCENA 3 | −8 di penalità d'armatura lo Scalare | 15 |
-| SCENA 3 | legge Artemis con Usare Oggetti Magici | 27 |
+| SCENA 3 | −8 di penalità d'armatura lo Scalare, alternativa | 27 |
 
 ## L'indice dei read-aloud, in ordine di gioco
 

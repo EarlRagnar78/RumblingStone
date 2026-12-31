@@ -112,4 +112,5 @@
 <text x="268" y="188.3" font-size="11.3" text-anchor="middle" fill="#2e2316" font-weight="normal" font-style="normal">6</text>
 <text x="296" y="188.3" font-size="11.3" text-anchor="middle" fill="#2e2316" font-weight="normal" font-style="normal">7,5</text>
 <text x="310" y="177" font-size="11.3" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="italic">metri</text>
+<g class="cartellino-quota" data-quota="+12 m"><rect x="171.47" y="107" width="53.06" height="22" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="198" y="123" font-size="15" font-weight="bold" text-anchor="middle" fill="#241c10">+12 m</text></g>
 </svg>

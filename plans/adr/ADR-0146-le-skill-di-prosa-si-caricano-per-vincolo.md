@@ -138,6 +138,8 @@ disturbato 2.944 volte; uno su prosa e box disturba circa 200 volte.
    blocco su un suo errore fermerebbe lavoro legittimo. Lo Stop non blocca:
    un turno che finisce senza push è spesso solo una risposta, e un blocco lì
    costringerebbe a girare a vuoto.
+   *(Nota del 2026-12-26: la forma e la durata della deroga sono cambiate con
+   R-384, in fondo a questo ADR.)*
 
 ## Le conseguenze
 
@@ -180,7 +182,8 @@ disturbato 2.944 volte; uno su prosa e box disturba circa 200 volte.
   [ADR-0154](ADR-0154-l-instradamento-degli-agenti-si-misura-su-messaggi-veri.md).)*
 - **Il cancello del push controlla le chiamate, non il loro esito.** Un
   agente chiamato e ignorato conta come chiamato; un `custode-canone` che
-  trova un 🔴 non ferma il push. Una deroga vale per tutta la sessione. Il
+  trova un 🔴 non ferma il push. Una deroga vale per tutta la sessione
+  *(superato il 2026-12-26 da R-384, in fondo)*. Il
   cancello non vede un push fatto da un sottoagente né uno fuori da Claude
   Code. Sui 144 comandi Bash di questo thread il riconoscimento del push ha
   preso gli 8 push veri e 1 heredoc che citava un push dentro una prova.
@@ -243,6 +246,69 @@ Quello che resta scoperto:
 - del cambio della piattaforma si conosce l'effetto, non la causa;
 - la prova è una sessione headless nello stesso container, non ancora un
   thread vero.
+
+## Aggiornamento del 9/12 (R-187): trascrizione assente
+
+Dopo un riavvio della sessione `transcript_path` può non esistere più. Il cancello
+del push leggeva la storia (agenti chiamati, deroghe) solo da lì, e senza il file
+bloccava sempre, anche con la catena rifatta e la deroga registrata. Ora, quando
+legge la trascrizione, scrive nel registro `.claude/.uso-agenti.jsonl` l'evento
+`storia` per sessione; se il file manca, la storia si ricostruisce dal registro
+filtrando per `session_id`, e `--deroga` registra la sessione
+(`CLAUDE_CODE_SESSION_ID`). Se mancano entrambi il cancello blocca, come prima.
+Limite: il registro è locale al container.
+
+## Aggiornamento del 2026-12-26 (R-381): trascrizione che non si legge
+
+In una sessione servita da `claude mcp serve` non c'è su disco una sua
+trascrizione. L'input dell'hook non è visibile: che `transcript_path` arrivi vuoto
+o inesistente è una deduzione. Il cancello dava mancanti anche gli agenti
+chiamati. Ora, solo quando la trascrizione non si legge, conta le chiamate che
+l'hook di `scala_modelli.py` scrive nel registro (`registro_predefinito`), per la
+stessa sessione e dopo l'ultima «Catena:» registrata; se nel registro non c'è
+nessuna «Catena:» della sessione, vale tutta la sessione. Con una trascrizione
+leggibile nulla cambia: una prima versione univa sempre le due fonti, ed è stata
+scartata perché allargava il cancello.
+
+Limiti:
+
+- contano anche le chiamate negate o mai partite, perché la riga si scrive prima
+  della chiamata e il registro non ha un esito;
+- il registro condiviso è scrivibile da altri thread;
+- le riprese di un agente con `SendMessage` non lasciano traccia.
+
+Le deroghe valide per tutta la sessione e il controllo «Nodo:» con la
+trascrizione assente, difetti già su main che R-381 non toccava, li cambia la
+nota R-384 qui sotto.
+
+## Aggiornamento del 2026-12-26 (R-384): la deroga vale per un nodo, un ramo e una PR
+
+Si registra con `--deroga "motivo" --nodo R-nnn`, dalla cartella del ramo e con
+HEAD su un commit che non è in `origin/main`. Registra id, sessione, ramo, nodo,
+commit, cartella, motivo e ora; conta solo l'ultima della sessione. Fa saltare il
+solo controllo della catena: canone e «Nodo:» restano.
+
+Vale finché il ramo è quello, il commit registrato è suo antenato e non è in
+`origin/main`, non sono passate 24 ore, il «Nodo:» del thread è lo stesso e, con
+la trascrizione leggibile, il comando compare in un Bash della trascrizione
+principale. La prima creazione di PR (`gh pr create`, strumento MCP, `gh api` in
+POST su `…/pulls`) la consuma, se il corpo porta quel «Nodo:» e nessun altro. Il
+consumo si segna al tentativo, anche quando la catena è completa o la PR la apre
+un sottoagente. Dopo passano i soli push di correzione, finché una PR del ramo non
+risulta chiusa o unita; se GitHub non risponde, il push si ferma. Le deroghe
+della forma vecchia e quelle negli eventi «storia» non valgono più.
+
+Limiti:
+
+- con la trascrizione illeggibile vale il solo registro, che è locale e scrivibile;
+- una PR creata con `curl`, da uno script o con un alias non si vede;
+- i sottoagenti saltano il controllo della catena, come prima;
+- finché la PR non esiste, i push sul ramo della deroga non si contano: per 24
+  ore ne passa un numero qualunque;
+- un thread con «Nodo: nuovo» o «Nodo: nessuno» non può usare la deroga;
+- senza trascrizione e senza «Nodo:» nel registro si blocca, più stretto di prima,
+  e il primo messaggio del thread non passa dall'hook del prompt che lo scrive: la
+  riga va rimandata in un messaggio successivo.
 
 ## Come si torna indietro
 

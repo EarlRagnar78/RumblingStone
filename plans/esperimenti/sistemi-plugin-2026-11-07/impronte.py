@@ -4,7 +4,8 @@
 Il banco d'invarianza di ADR-0111: spostare una tabella dal codice al plugin
 `dnd35` non deve cambiare un byte di quello che gli strumenti stampano su un
 modulo 3.5. Si lancia prima di un lotto (`--scrivi`) e dopo (`--confronta`);
-una riga diversa è una regressione finché il DM non dice il contrario.
+una riga diversa è una regressione finché il DM non dice il contrario. La CI lancia
+`--confronta` a ogni PR (R-358).
 
     python3 plans/esperimenti/sistemi-plugin-2026-11-07/impronte.py --scrivi
     python3 plans/esperimenti/sistemi-plugin-2026-11-07/impronte.py --confronta
@@ -45,6 +46,31 @@ COMANDI = {
 OROLOGIO = [re.compile(rb"^_Last update: .*$", re.M)]
 
 
+#: Si stampa quando una riga è rossa: è il messaggio che legge chi apre il log della CI.
+CHE_FARE = """
+Che cosa fare (la fotografia non si rigenera alla cieca):
+ 1. Vedi il diff dell'uscita: lancia il comando qui sopra in questo ramo e in un
+    worktree del commit della fotografia, e confronta le due uscite
+    (commit: git log -1 --format=%h -- plans/esperimenti/sistemi-plugin-2026-11-07/IMPRONTE.json).
+ 2. Prova che la differenza viene dai dati e non dal codice, con la prova incrociata
+    di MS-0185 e MS-0594 (plans/MEMORIA-STORICA.md): dati di quel commit con scripts/
+    e sistemi/ di oggi devono ridare le impronte vecchie; dati di oggi con scripts/
+    e sistemi/ di allora, le nuove. I YAML e i TSV di scripts/ contano come dati.
+    Se la differenza viene dal codice è una regressione: si corregge il codice.
+ 3. Solo allora: python3 plans/esperimenti/sistemi-plugin-2026-11-07/impronte.py --scrivi
+    e il commit di IMPRONTE.json dice quale scelta ha cambiato l'uscita."""
+
+
+def spiega(nome: str, prima: "dict | None", ora: dict) -> str:
+    """Una riga rossa: dimensioni, uscita e hash prima e dopo, e il comando che la produce."""
+    if prima is None:
+        conto = f"non è nella fotografia; ora {ora['byte']} byte, uscita {ora['uscita']}"
+    else:
+        conto = (f"{prima['byte']} → {ora['byte']} byte, uscita {prima['uscita']} → {ora['uscita']}, "
+                 f"sha {prima['sha256'][:12]} → {ora['sha256'][:12]}")
+    return f"   {conto}\n   comando: python3 {' '.join(COMANDI[nome])}"
+
+
 def impronta(argv: "list[str]") -> dict:
     r = subprocess.run([sys.executable, *argv], cwd=ROOT, capture_output=True, timeout=600)
     uscita = r.stdout
@@ -70,6 +96,10 @@ def main(argv=None) -> int:
     diversi = [k for k in COMANDI if prima.get(k) != ora[k]]
     for k in COMANDI:
         print(("🔴 " if k in diversi else "✅ ") + k)
+        if k in diversi:
+            print(spiega(k, prima.get(k), ora[k]))
+    if diversi:
+        print(CHE_FARE)
     return 1 if diversi else 0
 
 

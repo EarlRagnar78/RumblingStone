@@ -1,0 +1,40 @@
+{
+  "brand": "RUMBLING STONE · ARC-08",
+  "banner": "EROI DEL DM",
+  "footer": "La Battaglia di Hammerfist",
+  "title": "I due eroi del DM",
+  "subtitle": "Borin e Ragnhild: schede e carte dei poteri",
+  "meta": "Li muove il DM",
+  "front_matter": false,
+  "colophon": {
+    "edizione": "Eroi del DM",
+    "versione": "v0.1-prova",
+    "data": "2026-12-24",
+    "autori": "Il DM di RumblingStone, con l'agente di scrittura del repo",
+    "basato_su": "D&D 3.5 SRD (OGL 1.0a); adattamento privato di Red Hand of Doom (Wizards of the Coast, 2006)",
+    "licenza": "materiale del tavolo, per il DM"
+  },
+  "chapters": [
+    {
+      "title": "Scheda · Borin",
+      "file": "../ARC08-15-HANDOUTS-GIOCATORE.md",
+      "tag": "player",
+      "sezioni": [
+        "titolo-nudo:HANDOUT 1 —",
+        "Carta di Borin",
+        "Battaglia campale · Borin"
+      ]
+    },
+    {
+      "title": "Scheda · Ragnhild",
+      "file": "../ARC08-15-HANDOUTS-GIOCATORE.md",
+      "tag": "player",
+      "sezioni": [
+        "titolo-nudo:HANDOUT 4a —",
+        "Carta di Ragnhild",
+        "Battaglia campale · Ragnhild"
+      ]
+    }
+  ],
+  "fregio": "../../docs/assets/fregi/fregio-arco-08-hammerfist.svg"
+}

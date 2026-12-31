@@ -1,0 +1,101 @@
+# sistemi/pf1e/dati/regole_prosa.toml — generato da plans/esperimenti/r292-regole-prosa/estrai_regole_prosa_pf1e.py
+# dal Core Rulebook PF1e, PRD devonjones/PSRD-Data@76ea4784 (Open Game License, la stessa fonte di condizioni e abilità). Non si corregge a mano.
+# Solo nomi e numeri: tipo d'azione, attacco di opportunità e modificatori citati dal testo (R-292, lotto 20 per PF1e).
+# Differenze dal 3.5: le sei manovre di combattimento usano CMB e CMD, non prove contrapposte; Feint è una prova di Bluff
+# con CD calcolata. Throw Splash Weapon, Mounted Combat e Two-Weapon Fighting stanno nel Core sotto Special Attacks.
+# `modificatori` sono solo i numeri generali dell'attacco: quelli che valgono per un caso (creatura oltre la prima,
+# gambe, mani, presa, bersaglio stordito o assistito, BAB richiesto, cavalcatura) sono esclusi, non etichettati.
+# `testo_cita_aoo` è la presenza della frase affermativa nel testo, non un giudizio sulla regola.
+# `durate` sono i tipi scelti tra quelli del PRD (Discharge e Dismissible compresi); `bersagli` sono i figli di Aiming a Spell.
+
+[[attacchi_speciali]]
+nome = "Aid Another"
+azione = "standard"
+testo_cita_aoo = false
+modificatori = ["+2", "+2"]
+
+[[attacchi_speciali]]
+nome = "Bull Rush"
+azione = "standard"
+testo_cita_aoo = true
+modificatori = []
+
+[[attacchi_speciali]]
+nome = "Charge"
+azione = "full-round"
+testo_cita_aoo = false
+modificatori = ["+2", "-2"]
+
+[[attacchi_speciali]]
+nome = "Disarm"
+azione = ""
+testo_cita_aoo = true
+modificatori = []
+
+[[attacchi_speciali]]
+nome = "Feint"
+azione = "standard"
+testo_cita_aoo = false
+modificatori = []
+
+[[attacchi_speciali]]
+nome = "Grapple"
+azione = "standard"
+testo_cita_aoo = true
+modificatori = []
+
+[[attacchi_speciali]]
+nome = "Overrun"
+azione = "standard"
+testo_cita_aoo = true
+modificatori = []
+
+[[attacchi_speciali]]
+nome = "Sunder"
+azione = ""
+testo_cita_aoo = true
+modificatori = []
+
+[[attacchi_speciali]]
+nome = "Trip"
+azione = ""
+testo_cita_aoo = true
+modificatori = []
+
+[[attacchi_speciali]]
+nome = "Throw Splash Weapon"
+azione = ""
+testo_cita_aoo = false
+modificatori = []
+
+[[attacchi_speciali]]
+nome = "Mounted Combat"
+azione = ""
+testo_cita_aoo = false
+modificatori = []
+
+[[attacchi_speciali]]
+nome = "Two-Weapon Fighting"
+azione = ""
+testo_cita_aoo = false
+modificatori = ["-6", "-10"]
+
+[portate.close]
+base_piedi = 25
+piedi_per_incremento = 5
+livelli_per_incremento = 2
+
+[portate.medium]
+base_piedi = 100
+piedi_per_incremento = 10
+livelli_per_incremento = 1
+
+[portate.long]
+base_piedi = 400
+piedi_per_incremento = 40
+livelli_per_incremento = 1
+
+[magia]
+durate = ["Instantaneous", "Permanent", "Concentration", "Discharge", "Dismissible"]
+bersagli = ["Target or Targets", "Effect", "Area", "Line of Effect"]
+tempi_di_lancio = ["standard", "swift", "round", "minute"]

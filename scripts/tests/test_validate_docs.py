@@ -8,15 +8,79 @@ quelli che ne difendono la credibilità.
 """
 from __future__ import annotations
 
+import json
+import os
+import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import validate_docs as vd  # noqa: E402
+
+
+def _documento_finto(prova: unittest.TestCase, testo: str,
+                     nome: str = "finto.md") -> str:
+    """Un documento finto fuori dal repo; torna il percorso assoluto.
+
+    Scritto nel repo lo vedrebbero i controlli che le altre prove lanciano in
+    parallelo, che diventerebbero rossi a caso (R-375).
+    """
+    cartella = tempfile.TemporaryDirectory()
+    prova.addCleanup(cartella.cleanup)
+    doc = Path(cartella.name) / nome
+    doc.write_text(testo, encoding="utf-8")
+    return str(doc)
+
+
+class _RepoFinto(unittest.TestCase):
+    """Un repo git minimo in una cartella temporanea, con una copia del cancello.
+
+    `validate_docs.ROOT` punta qui sia nel processo (patch) sia nel
+    sottoprocesso (la copia calcola ROOT dal proprio percorso).
+    """
+
+    def setUp(self):
+        # con GIT_DIR esportato (hook, `git rebase -x`) git guarderebbe il repo vero
+        ambiente = mock.patch.dict(os.environ)
+        ambiente.start()
+        self.addCleanup(ambiente.stop)
+        for nome in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE"):
+            os.environ.pop(nome, None)
+        cartella = tempfile.TemporaryDirectory()
+        self.addCleanup(cartella.cleanup)
+        self.r = Path(cartella.name).resolve()
+        (self.r / "scripts").mkdir()
+        shutil.copy(ROOT / "scripts" / "validate_docs.py", self.r / "scripts")
+        self.adr = self.r / vd.CARTELLA_ADR
+        self.adr.mkdir(parents=True)
+        # Il minimo perche' `--sorgenti` sia verde prima di ogni ADR finto.
+        for rel, testo in (
+                ("README.md", "0 ADR, 1 diagrammi, 1 skill\n"),
+                (vd.ARCHITETTURA, "```mermaid\nflowchart LR\n```\n"),
+                ("skills/una/SKILL.md", "# s\n")):
+            f = self.r / rel
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(testo, encoding="utf-8")
+        subprocess.run(["git", "-C", str(self.r), "init", "-q"], check=True)
+        finto = mock.patch.object(vd, "ROOT", self.r)
+        finto.start()
+        self.addCleanup(finto.stop)
+
+    def scrivi(self, nome: str, testo: str = "# prova\n") -> Path:
+        f = self.adr / nome
+        f.write_text(testo, encoding="utf-8")
+        return f
+
+    def cancello(self, *opzioni: str) -> "subprocess.CompletedProcess[str]":
+        return subprocess.run(
+            [sys.executable, str(self.r / "scripts" / "validate_docs.py"), *opzioni],
+            cwd=self.r, capture_output=True, text=True)
 
 
 class TestTreeParsing(unittest.TestCase):
@@ -83,14 +147,9 @@ class TestGateReale(unittest.TestCase):
 
     def test_trova_un_percorso_inventato(self):
         """Caso negativo: un documento che asserisce una cartella inesistente fallisce."""
-        doc = ROOT / "scripts" / "tests" / "fixtures" / "_tmp_validate_docs.md"
-        doc.parent.mkdir(parents=True, exist_ok=True)
-        doc.write_text("```\ncampaign/\n└── npcs/\n```\n", encoding="utf-8")
-        try:
-            problems = vd.check_doc(str(doc.relative_to(ROOT)), vd._toplevel_dirs())
-            self.assertTrue(any(p["path"] == "campaign/npcs" for p in problems))
-        finally:
-            doc.unlink()
+        doc = _documento_finto(self, "```\ncampaign/\n└── npcs/\n```\n")
+        problems = vd.check_doc(doc, vd._toplevel_dirs())
+        self.assertTrue(any(p["path"] == "campaign/npcs" for p in problems))
 
 
 class TestLinkDentroBacktick(unittest.TestCase):
@@ -177,27 +236,18 @@ class TestLinkDentroCommentiHtml(unittest.TestCase):
 
 class TestPercorsiAssoluti(unittest.TestCase):
     def _scrivi(self, testo: str) -> str:
-        doc = ROOT / "scripts" / "tests" / "fixtures" / "_tmp_assoluti.md"
-        doc.parent.mkdir(parents=True, exist_ok=True)
-        doc.write_text(testo, encoding="utf-8")
-        return str(doc.relative_to(ROOT))
+        return _documento_finto(self, testo)
 
     def test_boccia_un_checkout_personale(self):
         # Il fixture contiene il difetto per costruzione: la direttiva vale anche
         # per questo file.  validate-docs: ignore
         rel = self._scrivi("cd /home/tizio/Scrivania/RumblingStone/campaign\n")  # validate-docs: ignore
-        try:
-            self.assertEqual(len(vd.percorsi_assoluti(rel)), 1)
-        finally:
-            (ROOT / rel).unlink()
+        self.assertEqual(len(vd.percorsi_assoluti(rel)), 1)
 
     def test_la_direttiva_lo_lascia_passare(self):
         """Chi *descrive* il difetto invece di commetterlo deve poterlo scrivere."""
         rel = self._scrivi("cd /home/tizio/RumblingStone <!-- validate-docs: ignore -->\n")
-        try:
-            self.assertEqual(vd.percorsi_assoluti(rel), [])
-        finally:
-            (ROOT / rel).unlink()
+        self.assertEqual(vd.percorsi_assoluti(rel), [])
 
     def test_le_home_di_servizio_non_sono_un_difetto(self):
         """Il primo giro ne segnalo' undici in `converters/`, tutte corrette.
@@ -211,10 +261,7 @@ class TestPercorsiAssoluti(unittest.TestCase):
             'export PATH="/home/linuxbrew/.linuxbrew/bin:$PATH"\n'
             'ENV PATH="/home/converter/.local/bin:${PATH}"\n'
         )
-        try:
-            self.assertEqual(vd.percorsi_assoluti(rel), [])
-        finally:
-            (ROOT / rel).unlink()
+        self.assertEqual(vd.percorsi_assoluti(rel), [])
 
 
 class TestPercorsiInline(unittest.TestCase):
@@ -225,17 +272,9 @@ class TestPercorsiInline(unittest.TestCase):
     verdi. Il primo test e' quel caso, preso com'era.
     """
 
-    REL = "scripts/tests/fixtures/_tmp_inline.md"
-
-    def _esito(self, testo: str, rel: "str | None" = None) -> list[dict]:
-        rel = rel or self.REL
-        doc = ROOT / rel
-        doc.parent.mkdir(parents=True, exist_ok=True)
-        doc.write_text(testo, encoding="utf-8")
-        try:
-            return vd.percorsi_inline(rel, vd._toplevel_dirs(), vd._uscite_a_runtime())
-        finally:
-            doc.unlink()
+    def _esito(self, testo: str) -> list[dict]:
+        doc = _documento_finto(self, testo)
+        return vd.percorsi_inline(doc, vd._toplevel_dirs(), vd._uscite_a_runtime())
 
     def test_il_rimando_rimasto_dopo_lo_split_e_rosso(self):
         esito = self._esito("vedi `campaign/lore/campaign-history.md` §2\n")
@@ -282,16 +321,10 @@ class TestPercorsiInline(unittest.TestCase):
 
     def test_main_sorgenti_lo_esegue(self):
         """Il controllo non basta scriverlo: `--sorgenti` deve chiamarlo."""
-        from unittest import mock
-        doc = ROOT / self.REL
-        doc.parent.mkdir(parents=True, exist_ok=True)
-        doc.write_text("vedi `campaign/lore/campaign-history.md`\n", encoding="utf-8")
-        try:
-            with mock.patch.object(vd, "sorgenti", lambda *est: [self.REL]), \
-                    mock.patch("sys.stderr"), mock.patch("sys.stdout"):
-                self.assertEqual(vd.main(["--sorgenti"]), 1)
-        finally:
-            doc.unlink()
+        doc = _documento_finto(self, "vedi `campaign/lore/campaign-history.md`\n")
+        with mock.patch.object(vd, "sorgenti", lambda *est: [doc]), \
+                mock.patch("sys.stderr"), mock.patch("sys.stdout"):
+            self.assertEqual(vd.main(["--sorgenti"]), 1)
 
     def test_il_repo_e_verde(self):
         esito = subprocess.run([sys.executable, "scripts/validate_docs.py", "--sorgenti"],
@@ -370,28 +403,6 @@ class TestIFileNuoviNonSonoInvisibili(unittest.TestCase):
     locale **non poteva** vederlo.
     """
 
-    def test_un_file_nuovo_entra_nell_enumerazione(self):
-        nuovo = ROOT / "plans" / "adr" / "ZZZ-prova-file-nuovo.md"
-        nuovo.write_text("[x](ADR-9999-che-non-esiste.md)\n", encoding="utf-8")
-        try:
-            self.assertIn("plans/adr/ZZZ-prova-file-nuovo.md", vd.sorgenti(),
-                          "un file nuovo non tracciato deve essere gia' guardato")
-        finally:
-            nuovo.unlink()
-
-    def test_e_il_gate_lo_boccia(self):
-        """L'altra meta': vederlo non basta, deve anche diventare rosso."""
-        nuovo = ROOT / "plans" / "adr" / "ZZZ-prova-file-nuovo.md"
-        nuovo.write_text("[x](ADR-9999-che-non-esiste.md)\n", encoding="utf-8")
-        try:
-            esito = subprocess.run(
-                [sys.executable, "scripts/validate_docs.py", "--sorgenti"],
-                cwd=ROOT, capture_output=True, text=True)
-            self.assertEqual(esito.returncode, 1)
-            self.assertIn("ZZZ-prova-file-nuovo", esito.stdout + esito.stderr)
-        finally:
-            nuovo.unlink()
-
     def test_i_file_ignorati_restano_fuori(self):
         """`--exclude-standard` e' la meta' che impedisce al gate di esplodere.
 
@@ -403,6 +414,24 @@ class TestIFileNuoviNonSonoInvisibili(unittest.TestCase):
         self.assertIn("--exclude-standard", sorgente)
         for f in vd.sorgenti():
             self.assertFalse(f.startswith("build/"), f)
+
+
+class TestIlGateVedeUnFileNuovo(_RepoFinto):
+    ROTTO = "[x](ADR-9999-che-non-esiste.md)\n"
+
+    def test_un_file_nuovo_entra_nell_enumerazione(self):
+        self.scrivi("ZZZ-prova-file-nuovo.md", self.ROTTO)
+        self.assertIn("plans/adr/ZZZ-prova-file-nuovo.md", vd.sorgenti(),
+                      "un file nuovo non tracciato deve essere gia' guardato")
+
+    def test_e_il_gate_lo_boccia(self):
+        """L'altra meta': vederlo non basta, deve anche diventare rosso."""
+        prima = self.cancello("--sorgenti")
+        self.assertEqual(prima.returncode, 0, prima.stderr[-2000:])
+        self.scrivi("ZZZ-prova-file-nuovo.md", self.ROTTO)
+        esito = self.cancello("--sorgenti")
+        self.assertEqual(esito.returncode, 1)
+        self.assertIn("ZZZ-prova-file-nuovo", esito.stdout + esito.stderr)
 
 
 class TestIlNumeroDiUnAdrEUnico(unittest.TestCase):
@@ -427,21 +456,6 @@ class TestIlNumeroDiUnAdrEUnico(unittest.TestCase):
     def test_sul_repo_vero_nessun_numero_e_doppio(self):
         self.assertEqual(vd.adr_duplicati(), [])
 
-    def test_il_gate_morde(self):
-        """Ricreata la collisione vera, non una inventata."""
-        gemello = ROOT / "plans" / "adr" / "ADR-0051-ZZZ-prova-collisione.md"
-        gemello.write_text("# prova\n", encoding="utf-8")
-        try:
-            duplicati = vd.adr_duplicati()
-            self.assertTrue(duplicati, "due file con ADR-0051 devono dare rosso")
-            self.assertEqual({p["path"] for p in duplicati}, {"ADR-0051"})
-            esito = subprocess.run(
-                [sys.executable, "scripts/validate_docs.py", "--sorgenti"],
-                cwd=ROOT, capture_output=True, text=True)
-            self.assertEqual(esito.returncode, 1)
-        finally:
-            gemello.unlink()
-
     def test_il_prossimo_numero_e_quello_giusto(self):
         """La meta' che rende la regola seguibile invece che solo esigibile."""
         usati = [int(n) for n in vd.numeri_adr()]
@@ -460,48 +474,53 @@ class TestIlNumeroDiUnAdrEUnico(unittest.TestCase):
             self.assertNotEqual(vd.prossimo_adr(), f"ADR-{v['numero']}")
         self.assertEqual(vd.adr_prenotati_in_conflitto(), [])
 
-    def test_un_numero_prenotato_usato_da_altri_da_rosso(self):
-        prenotati = vd.prenotazioni_adr()
-        if not prenotati:
-            self.skipTest("nessuna prenotazione nel repo")
-        v = prenotati[0]
-        intruso = ROOT / "plans" / "adr" / f"ADR-{v['numero']}-ZZZ-altra-decisione.md"
-        intruso.write_text("# prova\n", encoding="utf-8")
-        try:
-            fuori = vd.adr_prenotati_in_conflitto()
-            self.assertEqual([p["path"] for p in fuori], [f"ADR-{v['numero']}"])
-            self.assertIn("prenotato", fuori[0]["reason"])
-            esito = subprocess.run(
-                [sys.executable, "scripts/validate_docs.py", "--sorgenti"],
-                cwd=ROOT, capture_output=True, text=True)
-            self.assertEqual(esito.returncode, 1)
-        finally:
-            intruso.unlink()
 
-    def test_una_prenotazione_arrivata_va_tolta(self):
-        prenotati = vd.prenotazioni_adr()
-        if not prenotati:
-            self.skipTest("nessuna prenotazione nel repo")
-        v = prenotati[0]
-        arrivato = ROOT / "plans" / "adr" / f"ADR-{v['numero']}-{v['slug']}.md"
-        arrivato.write_text("# prova\n", encoding="utf-8")
-        try:
-            fuori = vd.adr_prenotati_in_conflitto()
-            self.assertIn("toglierla", fuori[0]["reason"])
-        finally:
-            arrivato.unlink()
+class TestLeCollisioniDiNumeroFannoRosso(_RepoFinto):
+    """I casi che scrivono ADR finti, nel repo temporaneo."""
+
+    VOCE = {"numero": "0135", "slug": "la-decisione-prenotata",
+            "chi": "un ramo", "dal": "2026-12-01"}
+
+    def prenota(self) -> None:
+        (self.r / vd.PRENOTAZIONI_ADR).write_text(
+            json.dumps({"prenotati": [self.VOCE]}), encoding="utf-8")
+
+    def collisione(self) -> None:
+        self.scrivi("ADR-0051-la-prima.md")
+        self.scrivi("ADR-0051-la-seconda.md")
+
+    def test_il_gate_morde(self):
+        """Ricreata la collisione vera, non una inventata."""
+        self.scrivi("ADR-0051-la-prima.md")
+        self.assertEqual(vd.adr_duplicati(), [])
+        self.scrivi("ADR-0051-la-seconda.md")
+        duplicati = vd.adr_duplicati()
+        self.assertEqual({p["path"] for p in duplicati}, {"ADR-0051"})
+        esito = self.cancello("--sorgenti")
+        self.assertEqual(esito.returncode, 1)
+        self.assertIn("[duplicato]  ADR-0051", esito.stderr)
 
     def test_il_comando_segnala_le_collisioni_gia_presenti(self):
-        gemello = ROOT / "plans" / "adr" / "ADR-0051-ZZZ-prova-collisione.md"
-        gemello.write_text("# prova\n", encoding="utf-8")
-        try:
-            esito = subprocess.run(
-                [sys.executable, "scripts/validate_docs.py", "--prossimo-adr"],
-                cwd=ROOT, capture_output=True, text=True)
-            self.assertEqual(esito.returncode, 1)
-            self.assertIn("ADR-0051", esito.stderr)
-        finally:
-            gemello.unlink()
+        self.collisione()
+        esito = self.cancello("--prossimo-adr")
+        self.assertEqual(esito.returncode, 1)
+        self.assertIn("ADR-0051", esito.stderr)
+
+    def test_un_numero_prenotato_usato_da_altri_da_rosso(self):
+        self.prenota()
+        self.scrivi("ADR-0135-altra-decisione.md")
+        fuori = vd.adr_prenotati_in_conflitto()
+        self.assertEqual([p["path"] for p in fuori], ["ADR-0135"])
+        self.assertIn("prenotato", fuori[0]["reason"])
+        esito = self.cancello("--sorgenti")
+        self.assertEqual(esito.returncode, 1)
+        self.assertIn("[prenotazione]  ADR-0135", esito.stderr)
+
+    def test_una_prenotazione_arrivata_va_tolta(self):
+        self.prenota()
+        self.scrivi("ADR-0135-la-decisione-prenotata.md")
+        fuori = vd.adr_prenotati_in_conflitto()
+        self.assertIn("toglierla", fuori[0]["reason"])
 
 
 class TestNumeroAdrNelReadme(unittest.TestCase):
@@ -737,3 +756,30 @@ class TestFattiNelReadmeFalsiPositivi(unittest.TestCase):
             for p in fuori:
                 self.assertIn("assente", p["reason"])
                 self.assertNotIn("ne ha 0", p["reason"])
+
+
+class TestJsonCompatto(unittest.TestCase):
+    """R-117, terzo lotto: `--sorgenti --json` elencava 1.708 percorsi
+    controllati, 125.579 byte che finivano nel contesto del thread."""
+
+    def corri(self, *extra):
+        return subprocess.run(
+            [sys.executable, "scripts/validate_docs.py", "--sorgenti", "--json", *extra],
+            cwd=ROOT, capture_output=True, text=True)
+
+    def test_sorgenti_json_conta_i_documenti_senza_elencarli(self):
+        esito = self.corri()
+        dati = json.loads(esito.stdout)
+        self.assertNotIn("docs", dati)
+        self.assertGreater(dati["docs_totali"], 1000)
+        self.assertIn("problems", dati)
+        self.assertLess(len(esito.stdout), 20_000)
+
+    def test_verbose_rimette_l_elenco(self):
+        dati = json.loads(self.corri("--verbose").stdout)
+        self.assertEqual(len(dati["docs"]), dati["docs_totali"])
+
+    def test_il_codice_d_uscita_non_cambia(self):
+        senza = subprocess.run([sys.executable, "scripts/validate_docs.py", "--sorgenti"],
+                               cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(self.corri().returncode, senza.returncode)

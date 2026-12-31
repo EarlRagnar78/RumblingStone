@@ -54,7 +54,7 @@ case "$SISTEMA:$MODO" in
     if [ "$DRIVER" = 1 ]; then
       # Debian 13: il driver è in «non-free» (e il firmware in «non-free-firmware»), da abilitare in
       # /etc/apt/sources.list.d/debian.sources se manca: lo script non tocca le sorgenti.
-      if [ "$MOSTRA" = 1 ] || apt-cache policy nvidia-driver 2>/dev/null | grep -q 'Candidate: [0-9]'; then
+      if [ "$MOSTRA" = 1 ] || { policy="$(apt-cache policy nvidia-driver 2>/dev/null)" && grep -q 'Candidate: [0-9]' <<<"$policy"; }; then
         esegui sudo apt-get install -y linux-headers-amd64 nvidia-driver firmware-misc-nonfree nvidia-smi
         echo "    driver installato: riavvia la macchina, poi rilancia installa.sh"
       else

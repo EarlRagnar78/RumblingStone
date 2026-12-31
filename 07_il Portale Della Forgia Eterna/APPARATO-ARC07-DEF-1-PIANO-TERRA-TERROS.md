@@ -24,38 +24,41 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 
 | Scena | Prova | CD |
 |---|---|---:|
-| SCENA 2 | pietra galleggiante larghi 2-3 m (Equilibrio | 10 |
+| SCENA 2 | di pietra larghi 2-3 m, Equilibrio | 10 |
+| SCENA 2 | Equilibrio | 10 |
 | SCENA 2 | con la Benedizione | 15 |
 | SCENA 2 | Nuotare | 20 |
-| SCENA 2 | riva = detriti instabili (Equilibrio | 12 |
+| SCENA 2 | Equilibrio | 12 |
 | SCENA 2 | 1d4 stalattiti, Riflessi | 18 |
 | SCENA 2 | Tempra | 16 |
-| SCENA 2 | gni zona (Sopravvivenza/Equilibrio | 12 |
+| SCENA 2 | Sopravvivenza/Equilibrio | 12 |
 | SCENA 2 | 3d10 perforanti, raggio 3 m, Riflessi | 18 |
 | SCENA 2 | risalita Scalare | 20 |
+| SCENA 3 | fenditure profonde 18 m, risalita Scalare | 20 |
 | SCENA 3 | Conoscenze (Ingegneria/Dungeoneering) | 18 |
-| SCENA 3 | per l'angolo di rottura (oltre la | 10 |
+| SCENA 3 | ltre la | 10 |
 | SCENA 3 | i nani possono tirare invece Cercare | 18 |
 | SCENA 3 | poi colpo mirato (FOR o attacco) | 20 |
-| SCENA 3 | pilastro crolla sugli Xorn (10d6, Riflessi | 22 |
-| SCENA 3 | Azione di comando (Intimidire o Diplomazia | 18 |
+| SCENA 3 | 10d6, Riflessi | 22 |
+| SCENA 3 | Intimidire o Diplomazia | 18 |
 | SCENA 3 | Diplomazia | 18 |
 | SCENA 3 | qui chiedono una prova di Destrezza | 20 |
 | SCENA 4 | Osservare | 18 |
+| SCENA 5 | (senza etichetta) | 20 |
 | SCENA 5 | Sapienza Magica | 20 |
 | SCENA 5 | Suggestion), tiro salvezza sulla Volontà (Will) | 16 |
 | SCENA 5 | Sapienza Magica (Spellcraft) | 20 |
 | SCENA 5 | Magic) con prova di livello dell'incantatore | 20 |
 | SCENA 5 | + livello dell'incantatore, massimo +20) contro | 20 |
 | SCENA 5 | Usare Oggetti Magici | 21 |
-| SCENA 5 | estirparlo | 20 |
+| SCENA 5 | Usare Oggetti Magici, alternativa | 20 |
 | SCENA 6 | Conoscenze (Arcane) | 18 |
 | SCENA 6 | Osservare | 20 |
 | SCENA 6 | Se un tiro va storto, FOR | 20 |
 | SCENA 6 | affonda in 3 round, Nuotare | 20 |
 | SCENA 6 | intero e una prova di FOR | 15 |
 | SCENA 6 | come Thorik, con la stessa Scalare | 15 |
-| SCENA 6 | balza tra i detriti fluttuanti (Saltare | 25 |
+| SCENA 6 | Saltare | 25 |
 | SCENA 6 | Intrattenere (Canto) | 18 |
 | SCENA 6 | Con Conoscenze (religioni) | 15 |
 | SCENA 6 | Riflessi | 15 |
@@ -71,14 +74,14 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 7 | Tempra | 18 |
 | SCENA 7 | 2d6 fuoco agli adiacenti, Riflessi | 18 |
 | SCENA 7 | critico confermato, frantumare a LI 13 | 16 |
+| SCENA 8 | contro una superficie Riflessi | 22 |
+| SCENA 8 | Riflessi | 15 |
 | SCENA 8 | Intrattenere Canto | 18 |
 | SCENA 8 | azione standard, Intrattenere (Canto) | 18 |
-| SCENA 8 | dalle superfici (azione di movimento, Equilibrio | 10 |
+| SCENA 8 | azione di movimento, Equilibrio | 10 |
 | SCENA 8 | FOR) | 25 |
-| SCENA 8 | si perde l'azione di movimento (Riflessi | 15 |
-| SCENA 8 | blocca 1 round, senza stordirlo (Tempra | 15 |
+| SCENA 8 | Tempra | 15 |
 | SCENA 8 | Riflessi | 22 |
-| SCENA 8 | e perde l'azione di movimento (Riflessi | 15 |
 | SCENA 8 | Thorik resta con Riflessi | 22 |
 | SCENA 8 | scelta, 8d6 (contundente e perforante), Riflessi | 22 |
 | SCENA 8 | prende danni, gli altri tirano Riflessi | 22 |
@@ -94,7 +97,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 9 | TS Tempra o FOR | 26 |
 | SCENA 9 | Attacco (mischia) | 25 |
 | SCENA 9 | Concentrazione/Saggezza | 25 |
-| SCENA 9 | quel round | 26 |
+| SCENA 9 | Concentrazione/Saggezza, alternativa | 26 |
 | SCENA 9 | Utilizzare Oggetti Magici (Anello) | 25 |
 | SCENA 9 | ppure Eldritch Blast (contatto a distanza) | 25 |
 | SCENA 9 | ppure Eldritch Blast (contatto a distanza), alternativa | 10 |
@@ -107,7 +110,7 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 1 | l'affresco A5 e la Corona | Salvatore lead, LotR support | 9 |
 | SCENA 1 | «Il Fuoco ha purificato lo Spirito. | — | 5 |
 | SCENA 1 | l'attraversamento | Salvatore lead | 6 |
-| SCENA 2 | le piattaforme, l'orizzonte | LotR lead | 7 |
+| SCENA 2 | le piattaforme, l'orizzonte | LotR lead | 8 |
 | SCENA 2 | le piattaforme | Salvatore lead | 7 |
 | SCENA 3 | la foresta | LotR lead, Salvatore support | 8 |
 | SCENA 3 | il pilastro corroso | Salvatore lead, Mercer support | 5 |

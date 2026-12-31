@@ -1,0 +1,59 @@
+# integrazioni.toml — quali plugin di dm.py sono accesi (R-236, ADR-0193).
+#
+# Un plugin che non è elencato qui non si carica mai, nemmeno se la sua cartella
+# esiste. Ogni tabella [plugin.NOME] ha due chiavi, tutte e due obbligatorie:
+#
+#   attivo   = true o false. true: il plugin si carica e i suoi comandi entrano nel
+#              registro. false: resta elencato, ma niente codice parte.
+#              Esempio: attivo = true
+#   cartella = dove sta il plugin, relativa alla radice del repo. Solo sotto
+#              plugins/ o plugin-esempio/: un percorso fuori da lì è un errore.
+#              Esempio: cartella = "plugins/immagini"
+#
+# NOME è il «nome» del plugin.toml della cartella. Una chiave che non c'è nello
+# schema (scripts/schemas/integrazioni.schema.json), un tipo sbagliato o una
+# cartella che non c'è escono con file e riga.
+#
+# Si accende e si spegne a mano, o con
+#   python3 scripts/dm.py integrazioni abilita esempio
+#   python3 scripts/dm.py integrazioni disabilita esempio
+# e si controlla con
+#   python3 scripts/dm.py integrazioni --check
+#
+# Esempio: il plugin di prova del repo, spento. Per provarlo metti attivo = true.
+[plugin.esempio]
+attivo = false
+cartella = "plugin-esempio"
+
+# Il plugin «immagini»: i tool che generano immagini con ComfyUI o con una GPU in prestito (R-317). Acceso nel repo:
+# le uscite dei suoi tool sono identiche a prima. Spento, quei tool escono da registro, MCP e API.
+# Esempio: attivo = true
+[plugin.immagini]
+attivo = true
+cartella = "plugins/immagini"
+
+# Il plugin «github»: i tool che parlano con GitHub, con la CLI gh o con la REST (R-317, lotto 2).
+# Acceso nel repo: le uscite dei suoi tool sono identiche a prima.
+# Esempio: attivo = true
+[plugin.github]
+attivo = true
+cartella = "plugins/github"
+
+# Il plugin «asset_cc0»: i tool che scaricano texture ed emoji CC0 per le mappe (R-317, lotto 3).
+# Esempio: attivo = true
+[plugin.asset_cc0]
+attivo = true
+cartella = "plugins/asset_cc0"
+
+# Il plugin «prosa_locale»: i tool che avviano o interrogano un server locale di prosa (R-317, lotto 3).
+# Esempio: attivo = true
+[plugin.prosa_locale]
+attivo = true
+cartella = "plugins/prosa_locale"
+
+# Il plugin «homebrewery»: l'editor Homebrewery self-hosted, dietro `dm.py hype` (R-236). Spento, `dm.py hype`
+# si ferma e dice come riaccenderlo; recap e handout in markdown restano.
+# Esempio: attivo = true
+[plugin.homebrewery]
+attivo = true
+cartella = "plugins/homebrewery"

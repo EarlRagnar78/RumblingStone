@@ -807,4 +807,5 @@
 <text x="606" y="1714.4" font-size="29.4" text-anchor="middle" fill="#2e2316" font-weight="normal" font-style="normal">30</text>
 <text x="746" y="1714.4" font-size="29.4" text-anchor="middle" fill="#2e2316" font-weight="normal" font-style="normal">37,5</text>
 <text x="760" y="1685" font-size="29.4" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="italic">metri</text>
+<g class="cartiglio-quota"><path d="M984 1015L984 927" stroke="#241c10" stroke-width="2.5"/><circle cx="984" cy="927" r="7" fill="#241c10"/><rect x="750" y="1015" width="329.71" height="87.08" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="914.85" y="1048.95" font-size="29.52" font-weight="bold" text-anchor="middle" fill="#241c10">altare di Moradin</text><text x="914.85" y="1085.85" font-size="29.52" font-weight="bold" text-anchor="middle" fill="#241c10">+3 m</text></g>
 </svg>

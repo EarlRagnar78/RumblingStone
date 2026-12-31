@@ -74,3 +74,18 @@ class TestGeneratedArtifactsDeterministic(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestImportPigro(unittest.TestCase):
+    """Il server MCP importa `mcp_key` da tools_manifest e non ha dipendenze: senza
+    jsonschema il modulo si importa lo stesso, e solo `validate` esce con 2."""
+
+    def test_senza_jsonschema_il_modulo_si_importa_e_validate_esce_con_2(self):
+        import subprocess
+        import sys
+        codice = (
+            "import sys; sys.modules['jsonschema'] = None; sys.path.insert(0, 'scripts');"
+            "import tools_manifest as t; assert callable(t.mcp_key);"
+            "\ntry:\n t.validate({'tools': []}, {})\nexcept SystemExit as e:\n sys.exit(e.code)\nsys.exit(9)")
+        r = subprocess.run([sys.executable, "-c", codice], cwd=REPO, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 2, r.stderr)

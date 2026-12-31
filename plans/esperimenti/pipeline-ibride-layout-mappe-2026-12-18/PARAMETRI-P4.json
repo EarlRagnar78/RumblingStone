@@ -1,0 +1,489 @@
+{
+ "_cos_e": "Tutto ciò che serve per rifare la pittura della Stanza della Corona (R-288, P4, ADR-0186). I pesi non stanno nel repo: si prendono da Kaggle Models e si verificano con questi sha256 (originali Hugging Face, campo lfs.sha256).",
+ "mappa": {
+  "master": "07_il Portale Della Forgia Eterna/Mappe/ARC07-MAPPE-DEFINITIVO.md",
+  "numero": 4,
+  "caselle": [
+   10,
+   13
+  ],
+  "metri_per_casella": 1.5,
+  "nord": "in basso (@north S)",
+  "render": "render_map_svg.py --map 4 --tema pianta, poi export_map_png.py --scale 2",
+  "ritaglio_scacchiera_px": [
+   476,
+   160,
+   1044,
+   895
+  ]
+ },
+ "pesi": {
+  "sdxl_base": {
+   "kaggle": "stabilityai/stable-diffusion-xl/pytorch/base-1-0/1",
+   "licenza": "CreativeML OpenRAIL++-M",
+   "sha256": {
+    "unet/diffusion_pytorch_model.fp16.safetensors": "83e012a805b84c7ca28e5646747c90a243c65c8ba4f070e2d7ddc9d74661e139",
+    "text_encoder_2/model.fp16.safetensors": "ec310df2af79c318e24d20511b601a591ca8cd4f1fce1d8dff822a356bcdb1f4"
+   }
+  },
+  "controlnet_canny_sdxl": {
+   "kaggle": "divyanshusingh2007/controlnet-canny-sdxl-1-0/other/weights/1 (mirror di terzi)",
+   "originale": "diffusers/controlnet-canny-sdxl-1.0 su Hugging Face",
+   "licenza": "openrail++ (originale); il mirror dice «Other»",
+   "sha256": {
+    "diffusion_pytorch_model.fp16.safetensors": "b2e7d3921058a442cc80430d1ec8847f42599c705e2451c95e77cf4dcf8d6c25",
+    "diffusion_pytorch_model.safetensors": "ea99040544a999f814fd854575a3aee069a005d026864c8d321b82576706a221"
+   }
+  }
+ },
+ "librerie": {
+  "diffusers": "0.35.2",
+  "transformers": "4.57.6",
+  "torch": "2.11.0+cu130 (quello del kernel Kaggle)",
+  "scheduler": "UniPCMultistepScheduler",
+  "gpu": "T4"
+ },
+ "percorso_pesi_su_kaggle": "/kaggle/input/models/<autore>/<slug>/<framework>/<variazione>/<versione> (non /kaggle/input/<slug>: causa del primo fallimento del 18/12)",
+ "ingresso": {
+  "canny": "Canny 100/200 su luminanza sfocata 3x3 della pianta ritagliata; rosa dei venti azzerata",
+  "v2": "768x992 (prepara_p4.py)",
+  "v3": "1024x1328 (canny-1024 dallo stesso ritaglio)"
+ },
+ "v2_768": {
+  "kernel": "rs-r288-p4 versione 2 (avviata 14:21 UTC)",
+  "passi": 30,
+  "cfg": 7.0,
+  "controlnet_scale": [
+   0.8,
+   1.0
+  ],
+  "semi": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "risoluzione": [
+   768,
+   992
+  ],
+  "tempo_per_immagine_s": "31-41",
+  "scelta_di_jfs": "controlnet_scale 1.0, seme 0 (corona-s1.0-seme0.png)",
+  "prompt": "top-down orthographic hand-painted fantasy battle map of a vaulted stone throne hall seen directly from above, flagstone floor, rows of stone columns, statues along the walls, a golden crown on a dais, dark solid rock walls in the two upper corners, wooden doors at the entrance, warm torch light, painterly texture, muted palette, crisp ink outlines, professional TTRPG cartography",
+  "negativo": "photo, 3d render, perspective, isometric, text, letters, watermark, labels, characters, people, miniatures, blurry, low quality"
+ },
+ "v3_1024": {
+  "kernel": "rs-r288-p4 versione 3 (dettaglio; da 18:22 UTC)",
+  "passi": 40,
+  "cfg": 7.5,
+  "controlnet_scale": [
+   0.6,
+   0.8,
+   1.0
+  ],
+  "semi": [
+   0,
+   1,
+   2
+  ],
+  "risoluzione": [
+   1024,
+   1328
+  ],
+  "vae_tiling": true,
+  "nota": "cambia insieme risoluzione, passi, CFG e prompt: se migliora non si sa quale abbia contato",
+  "prompt_e_negativo": "in kaggle/v3-1024/rs-r288-p4.py",
+  "esito": "lanciata 18:22 UTC, completata prima delle 18:53; 9 immagini, 74,6-77,7 s ciascuna; sha256 ok; non più vicina agli AP della v2 (RICERCA §14)"
+ },
+ "strati_dal_master": {
+  "script": "strati_da_mappa.py DIPINTA.png MASTER.md USCITA.png [marcata|ap]",
+  "griglia_marcata": "doppio tratto: 5 px scuro (15,8,4, alfa 235) e 2 px chiaro (255,244,205, alfa 215)",
+  "griglia_ap": "3 px, (25,20,15), opacità 0,13: dalle misure su RHoD p. 75 e 111 (0,18-0,22 mm, 4 % della casella, opacità 0,06-0,11)",
+  "altri_strati": "contorno dei muri dalle celle di roccia, coordinate A-J e 01-13, chiavi d'area (scritte a mano dalla legenda del master), scala con barra da 4,5 m, bussola",
+  "predefinita": "marcata chiara (scelta di Jfs 18/12 17:53; confermata il 19/12 00:07 dopo aver visto anche la ciano sulla B: «preferisco la griglia bianca»); ciano e ap restano come opzioni",
+  "griglia_ciano": "nucleo (70,225,235) 3 px, contorno (10,14,18) 6 px, tutto scalato con larghezza/768; prova sulla B il 19/12 su scelta di Jfs",
+  "nota_misura": "il contrasto WCAG stimato di misura_mappa_ap.py sottostima le griglie a doppio tratto: per le nostre si misura sui pixel delle posizioni note (RICERCA §16)"
+ },
+ "gate": {
+  "misura_p4.py": "IoU dei muri per cella e richiamo dei bordi: FALLITO (0,17-0,29; 0,02-0,14). Il prossimo gate misura la posizione degli oggetti (ADR-0186)",
+  "posizione_oggetti_19_12": {
+   "script": "gate_oggetti.py [--controllo] CONTRATTO.json IMMAGINE...",
+   "soglie_scritte_prima": "AUC >= 0,80 e richiamo >= 0,60",
+   "esito": "17/17 immagini passano (AUC 0,92-0,998, richiamo 0,76-0,94); controllo negativo con gli stessi oggetti spostati di 3 colonne e 4 righe: AUC 0,44-0,49, bocciato in 5/5",
+   "limite": "misura che nella casella c'è qualcosa di saliente, non che sia l'oggetto giusto; le forme dei glifi del Canny di partenza aiutano"
+  }
+ },
+ "misure_contro_gli_ap": {
+  "script": [
+   "misura_mappa_ap.py",
+   "misura_griglia_ap.py"
+  ],
+  "riferimenti": "RHoD (PDF intero) pp. 75, 106, 111; Burnt Offerings pp. 44, 52; ritagli a vista a 200 dpi, mai nel repo"
+ },
+ "pdf_e_immagini": "le pagine degli AP e le immagini dipinte restano in /mnt/project-files/pipeline-ibride-2026-12-18/p4/, mai nel repo (gate di rumblingstone-edizione)",
+ "post_elaborazione_cpu": {
+  "nome": "CLAHE + nitidezza",
+  "parametri": "CLAHE su L di Lab, clipLimit 2.5, griglia 8x8; poi unsharp: addWeighted(im, 1.6, GaussianBlur(sigma 2.0), -0.6)",
+  "stato": "dichiarata post-elaborazione, non pittura; alza contrasto e bordi (anche il rumore)"
+ },
+ "scelta_strati_v3": "seme 0 di ogni scala, criterio dichiarato prima di misurare",
+ "voto_cieco_18_12": {
+  "scelta_di_jfs": "B = v3 s0.6 seme 0 con CLAHE + nitidezza (kaggle/v3-1024 + post_contrasto_locale.py)",
+  "ordine_mescolato": "seme 18",
+  "strati": "strati_da_mappa.py stile marcata, tratti scalati con K = larghezza/768",
+  "misure": "RICERCA §15"
+ },
+ "chiavi_d_area": {
+  "script": "chiavi_da_json.py; strati_da_mappa.py ... --json CONTRATTO.json",
+  "nota": "9 chiavi dal JSON (gruppi di simboli, testo da simboli_locali o legenda universale) al posto delle 5 scritte a mano"
+ },
+ "gate_uscita": {
+  "documento": "GATE-USCITA-LICENZE.md",
+  "esito": "le immagini dipinte non escono; due caselle aperte (prompt con «Paizo adventure path style», mirror del ControlNet)"
+ },
+ "v4_1024": {
+  "lanciata": "2026-12-19T16:28Z, completa prima delle 18:01Z",
+  "cartella": "kaggle/v4-1024",
+  "cambia": "prompt senza «Paizo adventure path style»; ControlNet originale diffusers/controlnet-canny-sdxl-1.0 (revisione eb115a19, licenza openrail++) da dataset privato gianfrancosamuele/rs-r288-controlnet-canny-sdxl, fp16 sha256 b2e7d3921058a442cc80430d1ec8847f42599c705e2451c95e77cf4dcf8d6c25 (lfs.oid dell'originale)",
+  "sha_kernel": {
+   "controlnet": true,
+   "unet": true,
+   "text_encoder_2": true
+  },
+  "esito": "9 immagini pixel per pixel identiche alla v3 (differenza massima 0)",
+  "perche": "il prompt ha 109 token CLIP e il limite è 77: da «dark solid rock walls» in poi, compreso «Paizo adventure path style», non è mai stato letto; i pesi del mirror e dell'originale hanno lo stesso sha256",
+  "misure_standard_invariate": [
+   0.357,
+   0.515,
+   0.233,
+   93,
+   0.2691,
+   0.152
+  ]
+ },
+ "v5_1024": {
+  "lanciata": "2026-12-19T20:32Z, completa prima delle 21:18Z",
+  "cartella": "kaggle/v5-1024",
+  "cambia": "solo il prompt: 77 token CLIP (la v3 e la v4 ne avevano 109, letti 77); stessi pesi della v4, semi 0-2, scale 0,6/0,8/1,0",
+  "sha_kernel": {
+   "controlnet": true,
+   "unet": true,
+   "text_encoder_2": true
+  },
+  "misure_seme0_scala0.6_filtro_forte_strati": {
+   "v3_standard": [
+    0.357,
+    0.515,
+    0.233,
+    93,
+    0.2691,
+    0.152
+   ],
+   "v5": [
+    0.402,
+    0.515,
+    0.248,
+    91,
+    0.2534,
+    0.205
+   ],
+   "distanza": {
+    "v3": 1.37,
+    "v5": 1.06
+   }
+  },
+  "gate_oggetti": "5/5 passano (AUC 0,95-0,99, richiamo 0,82-0,91)",
+  "voto_cieco": "in attesa di Jfs; chiave in /mnt/project-files/pipeline-ibride-2026-12-18/p4/uscite-v5/CHIAVE-NON-MOSTRARE.json",
+  "stato": "lo standard resta la v3 finché Jfs non sceglie"
+ },
+ "standard_mappe_dipinte_precedente_v3": {
+  "scelto_da": "Jfs, 19/12 06:58 UTC: «usa tutto quello che è servito per fare la parte sx e mettiamola come standard»",
+  "pittura": "v3_1024, ControlNet 0,6, seme 0 (la B del voto cieco del 18/12)",
+  "post_elaborazione": "post_contrasto_locale.py SRC DST forte (CLAHE clip 2,5 8x8 su L di Lab, unsharp 1,6/-0,6 sigma 2)",
+  "strati": "strati_da_mappa.py DIPINTA MASTER USCITA marcata (griglia bianca marcata, contorno muri, coordinate, 5 chiavi, scala, bussola); i muri restano quelli dipinti",
+  "misure_contro_5_ap": {
+   "saturazione": 0.357,
+   "valore": 0.515,
+   "rms": 0.232,
+   "colori_90": 93,
+   "bordi": 0.269,
+   "otsu": 0.152,
+   "distanza_somma_scarti_normalizzati": 1.36,
+   "metriche_dentro_su_6": 2
+  },
+  "scarto_dichiarato": "bordi 0,269 contro 0,08-0,15 e RMS 0,232 contro 0,17-0,22: grana del filtro; Otsu 0,152 contro 0,21-0,25. Le immagini nostre restano un po' più brillanti degli AP, per scelta di Jfs",
+  "provati_e_non_adottati": {
+   "filtro_morbido": {
+    "parametri": "bilaterale (7,25,5) poi CLAHE clip 1,5, niente unsharp (post_contrasto_locale.py morbido)",
+    "misure": [
+     0.352,
+     0.493,
+     0.183,
+     68,
+     0.181,
+     0.136
+    ],
+    "distanza": 0.59
+   },
+   "attenuazione_grana": {
+    "parametri": "filtro forte poi bilaterale (9, 90, 7) tre volte",
+    "pittura_sola": [
+     0.34,
+     0.524,
+     0.185,
+     77,
+     0.15,
+     0.152
+    ],
+    "con_strati_e_muri": [
+     0.346,
+     0.511,
+     0.212,
+     78,
+     0.183,
+     0.159
+    ],
+    "distanza": 0.51,
+    "nota": "si perde nitidezza, Jfs preferisce a vista la forte"
+   },
+   "muri_in_texture": {
+    "parametri": "strati_da_mappa.py ... marcata muri[:ALFA], tessera CC0 castle_brick_07 (scripts/texture-cc0) sulle 14 celle muro del JSON",
+    "delta_muro_pavimento_con_maschera_JSON": {
+     "luminosita": [
+      0.083,
+      0.132
+     ],
+     "bordi": [
+      0.005,
+      0.028
+     ],
+     "grana": [
+      0.023,
+      0.067
+     ]
+    },
+    "nota": "opzione: il mattone a piena opacità copre i muri dipinti, che a vista sono migliori"
+   }
+  }
+ },
+ "standard_mappe_dipinte": {
+  "scelto_da": "Jfs, 21/12 06:26 UTC, sul confronto a pannelli: «mi piace il pannello a destra» (la v5 con i colori della v3 e gli angoli in alto della v3). Sostituisce lo standard del 19/12 (v3), che resta in standard_mappe_dipinte_precedente_v3",
+  "pittura": "v5_1024 (prompt da 77 token, kaggle/v5-1024, ControlNet 0,6, seme 0) e v3_1024 (kaggle/v3-1024, stesso seme e scala) per colore e angoli",
+  "passi": [
+   "trasferisci_colore.py DETTAGLIO=v5 COLORE=v3 loc6.png locale 6 (luminosità v5, canali a e b della v3 sfocati di 6 px)",
+   "composita_muri.py loc6.png v3.png CONTRATTO.json comp.png (celle muro del JSON dalla v3)",
+   "post_contrasto_locale.py comp.png comp-f.png forte",
+   "strati_da_mappa.py comp-f.png MASTER.md USCITA.png marcata --json CONTRATTO.json"
+  ],
+  "misure_contro_5_ap": {
+   "saturazione": 0.353,
+   "valore": 0.532,
+   "rms": 0.25,
+   "colori_90": 90,
+   "bordi": 0.2567,
+   "otsu": 0.204,
+   "distanza_somma_scarti_normalizzati": 1.11,
+   "metriche_dentro_su_6": 3
+  },
+  "scarto_dichiarato": "RMS 0,250 oltre 0,22 e bordi 0,257 oltre 0,15 (grana del filtro); Otsu 0,204 sotto 0,21 di poco. Tre post-elaborazioni sulla CPU (colore, unione dei muri, filtro forte): nessuna è pittura del modello. Una sola mappa, un solo seme.",
+  "limite": "il trasferimento di colore e l'unione dei muri vanno rifatti per ogni mappa; il confine dei muri viene dal JSON, quindi vale solo dove le due pitture hanno la stessa pianta",
+  "eseguibile": {
+   "_cos_e": "Parametri letti da scripts/mappa_dipinta.py (dm.py mappa-dipinta). Ogni numero viene dagli script di questa cartella; se lo cambi cambia la pipeline, e va scritto il perché.",
+   "pittura": {
+    "kernel_dettaglio": {
+     "cartella": "kaggle/v5-1024",
+     "nome": "v5"
+    },
+    "kernel_colore": {
+     "cartella": "kaggle/v4-1024",
+     "nome": "v4",
+     "_nota": "la v4 dà immagini identiche pixel per pixel a quelle della v3 usate per lo standard (RICERCA §19), con prompt senza il nome dell'editore e ControlNet originale diffusers; la v3 resta in kaggle/v3-1024 come prova"
+    },
+    "scala": 0.6,
+    "seme": 0,
+    "file_uscita": "corona-b-s{scala}-seme{seme}.png",
+    "cartella_uscita_kernel": "/kaggle/working/p4",
+    "intervallo_ore_fra_richieste": 4,
+    "regola": "una richiesta Kaggle ogni 4 ore per tutto il progetto (ADR-0186); il registro è quello di kaggle_attesa.py"
+   },
+   "ingresso": {
+    "ritaglio_scacchiera_px": [
+     476,
+     160,
+     1044,
+     895
+    ],
+    "dimensione_px": [
+     1024,
+     1328
+    ],
+    "dimensione_base_rosa_px": [
+     768,
+     992
+    ],
+    "rosa_dei_venti_a_768": [
+     28,
+     142,
+     636,
+     760
+    ],
+    "canny": [
+     100,
+     200
+    ],
+    "sfocatura_gaussiana": 3
+   },
+   "colore": {
+    "modo": "locale",
+    "sigma_px": 6.0
+   },
+   "muri": {
+    "terreno": "🏰"
+   },
+   "contrasto": {
+    "modo": "forte",
+    "forte": {
+     "clahe_clip": 2.5,
+     "clahe_griglia": [
+      8,
+      8
+     ],
+     "unsharp": {
+      "peso": 1.6,
+      "peso_sfocata": -0.6,
+      "sigma": 2.0
+     }
+    },
+    "morbido": {
+     "bilaterale": [
+      7,
+      25,
+      5
+     ],
+     "clahe_clip": 1.5,
+     "clahe_griglia": [
+      8,
+      8
+     ]
+    }
+   },
+   "strati": {
+    "stile": "marcata",
+    "stili": {
+     "marcata": {
+      "scuro": [
+       15,
+       8,
+       4,
+       235,
+       5
+      ],
+      "chiaro": [
+       255,
+       244,
+       205,
+       215,
+       2
+      ]
+     },
+     "ciano": {
+      "scuro": [
+       10,
+       14,
+       18,
+       235,
+       6
+      ],
+      "chiaro": [
+       70,
+       225,
+       235,
+       235,
+       3
+      ]
+     },
+     "ap": {
+      "scuro": [
+       25,
+       20,
+       15,
+       34,
+       3
+      ],
+      "chiaro": null
+     }
+    },
+    "_formato_stili": "[R, G, B, alfa, larghezza_px_a_768]: le larghezze si scalano con larghezza_immagine/768",
+    "contorno_muri": [
+     10,
+     5,
+     2,
+     255,
+     9
+    ],
+    "margine_px": 54,
+    "carattere": "/usr/share/fonts/truetype/dejavu/DejaVuSans"
+   },
+   "misure": {
+    "ap_finestra_interna": 0.84,
+    "ap_larghezza_px": 768,
+    "riferimento_ap": {
+     "RHoD-75": {
+      "saturazione": 0.141,
+      "valore": 0.768,
+      "rms": 0.199,
+      "colori_90": 56,
+      "bordi": 0.0911,
+      "otsu": 0.252
+     },
+     "RHoD-106": {
+      "saturazione": 0.096,
+      "valore": 0.646,
+      "rms": 0.217,
+      "colori_90": 74,
+      "bordi": 0.1457,
+      "otsu": 0.214
+     },
+     "RHoD-111": {
+      "saturazione": 0.111,
+      "valore": 0.665,
+      "rms": 0.21,
+      "colori_90": 92,
+      "bordi": 0.1007,
+      "otsu": 0.236
+     },
+     "BO-44": {
+      "saturazione": 0.282,
+      "valore": 0.534,
+      "rms": 0.166,
+      "colori_90": 66,
+      "bordi": 0.0755,
+      "otsu": 0.207
+     },
+     "BO-52": {
+      "saturazione": 0.483,
+      "valore": 0.493,
+      "rms": 0.189,
+      "colori_90": 87,
+      "bordi": 0.0762,
+      "otsu": 0.247
+     }
+    },
+    "_riferimento_ap": "numeri misurati con misura_mappa_ap.py su cinque ritagli a 200 dpi (RHoD pp. 75, 106, 111; Burnt Offerings pp. 44, 52). Le pagine non stanno nel repo; qui solo i numeri",
+    "gate_oggetti": {
+     "soglia_auc": 0.8,
+     "soglia_richiamo": 0.6,
+     "controllo_spostamento_celle": [
+      3,
+      4
+     ],
+     "lato_cella_px": 96,
+     "margine_cella_px": 14
+    },
+    "muri_pavimento": {
+     "margine_relativo": 0.15
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,54 @@
+<svg style="shape-rendering:geometricPrecision;text-rendering:geometricPrecision;image-rendering:optimizeQuality" xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd" xml:space="preserve" height="100mm" width="100mm" version="1.1" clip-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 10000 10000">
+ <defs>
+  <style type="text/css">
+   <![CDATA[
+    .fil0 {fill:currentColor}
+    .fil2 {fill:#b8924a}
+    .fil4 {fill:currentColor}
+    .fil5 {fill:currentColor}
+    .fil3 {fill:currentColor}
+    .fil6 {fill:currentColor}
+    .fil1 {fill:currentColor}
+   ]]>
+  </style>
+  <linearGradient id="id0" y2="8035.4" gradientUnits="userSpaceOnUse" x2="7637.2" y1="8035.4" x1="2409.1">
+   <stop stop-color="#9C9C9C" offset="0"/>
+   <stop stop-color="#EBEBEB" offset=".54902"/>
+   <stop stop-color="#9C9C9C" offset="1"/>
+  </linearGradient>
+  <linearGradient id="id1" y2="8257.9" xlink:href="#id0" gradientUnits="userSpaceOnUse" x2="2767.7" y1="8257.9" x1="1199.8">
+  </linearGradient>
+  <linearGradient id="id2" y2="4737.8" xlink:href="#id0" gradientUnits="userSpaceOnUse" x2="7842.6" y1="4737.8" x1="2274">
+  </linearGradient>
+  <linearGradient id="id3" y2="8227" xlink:href="#id0" gradientUnits="userSpaceOnUse" x2="7399.1" y1="8227" x1="8633.3">
+  </linearGradient>
+  <radialGradient id="id4" cy="41.006%" cx="47.999%" r="47%">
+   <stop stop-color="#9C9C9C" offset="0"/>
+   <stop stop-color="#EBEBEB" offset=".45098"/>
+   <stop stop-color="#9C9C9C" offset="1"/>
+  </radialGradient>
+ </defs>
+ <g id="Camada_x0020_1">
+  <path class="fil0" d="m2409 7978l11-774c493-204 1002-89 1524 244 726 484 1467 487 2222 10 466-351 931-401 1397-243l74 763c-181-164-416-319-702-227-989 317-1548 1261-3330 206-497-241-924-304-1196 21z"/>
+  <path class="fil0" d="m7952 4449v-2567h-5912v2440c142 2320 1658 3273 3120 3197 1488-77 2919-1219 2792-3070z"/>
+  <g id="_690533744">
+   <polygon points="2834 1717 2834 1477 2509 1392 2509 1180 7491 1180 7491 1378 7195 1449 7209 1703" class="fil1"/>
+   <rect y="1350" x="3172" height="339" class="fil2" width="508"/>
+   <rect y="1350" x="4344" height="339" class="fil2" width="508"/>
+   <rect y="1350" x="5515" height="339" class="fil2" width="508"/>
+   <rect y="1350" x="6602" height="339" class="fil2" width="508"/>
+  </g>
+  <path class="fil3" d="m7896 4454v-2518h-5800v2393c140 2276 1627 3210 3061 3136 1459-76 2863-1196 2739-3011z"/>
+  <path class="fil4" d="m2409 8007l11-774c493-204 1002-89 1524 244 726 484 1467 488 2222 11 466-352 931-401 1397-244l74 763c-181-164-416-319-702-227-989 317-1548 1262-3330 206-497-241-924-304-1196 21z"/>
+  <path class="fil5" d="m2478 7975c-320-90-709-139-1169-116l-159 190 285 605c285-310 750-56 1088-9 250 35 295-124 267-415l-312-255z"/>
+  <path class="fil0" d="m2420 8039c-38 169 483 144 563 357 36-190 33-432-45-606-293 17-465 90-518 249z"/>
+  <path class="fil0" d="m1312 7862c-150 28-298 174 6 262-55-70-25-191-6-262z"/>
+  <path class="fil0" d="m1437 8119c-110 85-208-35-279-57l69 499c22 104 55 315 183 245 233-126 53-517 27-687z"/>
+  <path class="fil0" d="m2663 8652c344 25 403-320 131-400 39 110-51 315-131 400z"/>
+  <path class="fil6" d="m7517 8018c319-91 698-172 1174-202l159 191-285 604c-285-309-750-55-1088-8-250 35-295-124-267-416l307-169z"/>
+  <path class="fil0" d="m8688 7820c150 27 298 174-6 262 55-70 25-192 6-262z"/>
+  <path class="fil0" d="m8563 8076c110 86 208-34 279-57l-69 499c-22 105-55 315-183 246-233-127-53-517-27-688z"/>
+  <path class="fil0" d="m7337 8610c-344 24-403-321-131-401-39 111 51 316 131 401z"/>
+  <path class="fil0" d="m7628 8067c19 172-480 57-583 260-57-183-1-401 96-566 289 50 452 142 487 306z"/>
+ </g>
+</svg>

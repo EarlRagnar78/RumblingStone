@@ -1,0 +1,634 @@
+# sistemi/pf1e/dati/trappole.toml — le trappole del PRD PF1e
+#
+# GENERATO da plans/esperimenti/r292-trappole/estrai_trappole.py da PRD PF1e, tutti i libri (devonjones/PSRD-Data@76ea4784)
+# (Open Game Content, OGL 1.0a). Non si corregge a mano. Solo nome, CR, tipo, innesco, ripristino e
+# numeri; nessuna descrizione né dado di danno (R-292, lotto 3).
+
+[[trappole]]
+nome = "Arrow Trap"
+cr = "1"
+tipo = "mechanical"
+libro = "cr"
+innesco = "touch"
+ripristino = "none"
+cerca_cd = 20
+disattiva_cd = 20
+attacco = 15
+
+[[trappole]]
+nome = "Bear Trap"
+cr = "1"
+tipo = "mechanical"
+libro = "apg"
+innesco = "location"
+ripristino = "manual"
+cerca_cd = 15
+disattiva_cd = 20
+attacco = 10
+
+[[trappole]]
+nome = "Dragonfire Trap"
+cr = "1"
+tipo = "mechanical"
+libro = "mc"
+innesco = "location"
+ripristino = "none"
+cerca_cd = 25
+disattiva_cd = 15
+
+[[trappole]]
+nome = "Ensnaring Dirt Trap"
+cr = "1"
+tipo = "mechanical"
+libro = "mc"
+innesco = "location"
+ripristino = "manual"
+cerca_cd = 20
+disattiva_cd = 20
+
+[[trappole]]
+nome = "Ettercap Noose"
+cr = "1"
+tipo = "mechanical"
+libro = "b1"
+innesco = "location"
+ripristino = "repair"
+cerca_cd = 20
+disattiva_cd = 20
+attacco = 15
+
+[[trappole]]
+nome = "Pit Trap"
+cr = "1"
+tipo = "mechanical"
+libro = "cr"
+innesco = "location"
+ripristino = "manual"
+cerca_cd = 20
+disattiva_cd = 20
+cd_ts = 20
+ts = "reflex"
+
+[[trappole]]
+nome = "Poisoned Dart Trap"
+cr = "1"
+tipo = "mechanical"
+libro = "cr"
+innesco = "touch"
+ripristino = "none"
+cerca_cd = 20
+disattiva_cd = 20
+attacco = 10
+
+[[trappole]]
+nome = "Swinging Axe Trap"
+cr = "1"
+tipo = "mechanical"
+libro = "cr"
+innesco = "location"
+ripristino = "manual"
+cerca_cd = 20
+disattiva_cd = 20
+attacco = 10
+
+[[trappole]]
+nome = "Acid drop Trap"
+cr = "2"
+tipo = "mechanical"
+libro = "mc"
+innesco = "location"
+ripristino = "none"
+cerca_cd = 25
+disattiva_cd = 20
+
+[[trappole]]
+nome = "Burning Hands Trap"
+cr = "2"
+tipo = "magic"
+libro = "cr"
+innesco = "proximity (alarm)"
+ripristino = "none"
+cerca_cd = 26
+disattiva_cd = 26
+cd_ts = 11
+ts = "reflex"
+
+[[trappole]]
+nome = "Dragon Dung Pit Trap"
+cr = "2"
+tipo = "mechanical"
+libro = "mc"
+innesco = "location"
+ripristino = "manual"
+cerca_cd = 20
+disattiva_cd = 20
+attacco = 10
+
+[[trappole]]
+nome = "Ettercap Spear Trap"
+cr = "2"
+tipo = "mechanical"
+libro = "b1"
+innesco = "location"
+ripristino = "repair"
+cerca_cd = 20
+disattiva_cd = 20
+attacco = 15
+
+[[trappole]]
+nome = "Javelin Trap"
+cr = "2"
+tipo = "mechanical"
+libro = "cr"
+innesco = "location"
+ripristino = "none"
+cerca_cd = 20
+disattiva_cd = 20
+attacco = 15
+
+[[trappole]]
+nome = "Spiked Pit Trap"
+cr = "2"
+tipo = "mechanical"
+libro = "cr"
+innesco = "location"
+ripristino = "manual"
+cerca_cd = 20
+disattiva_cd = 20
+attacco = 10
+cd_ts = 20
+ts = "reflex"
+
+[[trappole]]
+nome = "Acid Arrow Trap"
+cr = "3"
+tipo = "magic"
+libro = "cr"
+innesco = "proximity (alarm)"
+ripristino = "none"
+cerca_cd = 27
+disattiva_cd = 27
+attacco = 2
+
+[[trappole]]
+nome = "Camouflaged Pit Trap"
+cr = "3"
+tipo = "mechanical"
+libro = "cr"
+innesco = "location"
+ripristino = "manual"
+cerca_cd = 25
+disattiva_cd = 20
+cd_ts = 20
+ts = "reflex"
+
+[[trappole]]
+nome = "Ettercap Deadfall"
+cr = "3"
+tipo = "mechanical"
+libro = "b1"
+innesco = "location"
+ripristino = "repair"
+cerca_cd = 20
+disattiva_cd = 20
+attacco = 10
+
+[[trappole]]
+nome = "Falling Log Trap"
+cr = "3"
+tipo = "mechanical"
+libro = "mc"
+innesco = "location"
+ripristino = "repair"
+cerca_cd = 25
+disattiva_cd = 20
+attacco = 10
+
+[[trappole]]
+nome = "Snake Spear Trap"
+cr = "3"
+tipo = "mechanical"
+libro = "mc"
+innesco = "location"
+ripristino = "repair"
+cerca_cd = 20
+disattiva_cd = 20
+attacco = 15
+
+[[trappole]]
+nome = "Electricity Arc Trap"
+cr = "4"
+tipo = "mechanical"
+libro = "cr"
+innesco = "touch"
+ripristino = "none"
+cerca_cd = 25
+disattiva_cd = 20
+cd_ts = 20
+ts = "reflex"
+
+[[trappole]]
+nome = "Rotting Badger Under a Falling Rock Trap"
+cr = "4"
+tipo = "mechanical"
+libro = "mc"
+innesco = "location"
+ripristino = "repair"
+cerca_cd = 25
+disattiva_cd = 25
+attacco = 10
+
+[[trappole]]
+nome = "Wall Scythe Trap"
+cr = "4"
+tipo = "mechanical"
+libro = "cr"
+innesco = "location"
+ripristino = "automatic reset"
+cerca_cd = 20
+disattiva_cd = 20
+attacco = 20
+
+[[trappole]]
+nome = "Falling Block Trap"
+cr = "5"
+tipo = "mechanical"
+libro = "cr"
+innesco = "location"
+ripristino = "manual"
+cerca_cd = 20
+disattiva_cd = 20
+attacco = 15
+
+[[trappole]]
+nome = "Fireball Trap"
+cr = "5"
+tipo = "magic"
+libro = "cr"
+innesco = "proximity (alarm)"
+ripristino = "none"
+cerca_cd = 28
+disattiva_cd = 28
+cd_ts = 14
+ts = "reflex"
+
+[[trappole]]
+nome = "Proximity Mine"
+cr = "5"
+tipo = "mechanical and technological"
+libro = "tech"
+innesco = "genetic, proximity"
+ripristino = "none"
+cerca_cd = 28
+disattiva_cd = 20
+
+[[trappole]]
+nome = "Flame Strike Trap"
+cr = "6"
+tipo = "magic"
+libro = "cr"
+innesco = "proximity (alarm)"
+ripristino = "none"
+cerca_cd = 30
+disattiva_cd = 30
+cd_ts = 17
+ts = "reflex"
+
+[[trappole]]
+nome = "Wyvern Arrow Trap"
+cr = "6"
+tipo = "mechanical"
+libro = "cr"
+innesco = "location"
+ripristino = "none"
+cerca_cd = 20
+disattiva_cd = 20
+attacco = 15
+
+[[trappole]]
+nome = "Frost Fangs Trap"
+cr = "7"
+tipo = "mechanical"
+libro = "cr"
+innesco = "location"
+ripristino = "none"
+cerca_cd = 25
+disattiva_cd = 20
+cd_ts = 20
+ts = "reflex"
+
+[[trappole]]
+nome = "Summon Monster VI Trap"
+cr = "7"
+tipo = "magic"
+libro = "cr"
+innesco = "proximity (alarm)"
+ripristino = "none"
+cerca_cd = 31
+disattiva_cd = 31
+
+[[trappole]]
+nome = "Camouflaged Spiked Pit Trap"
+cr = "8"
+tipo = "mechanical"
+libro = "cr"
+innesco = "location"
+ripristino = "manual"
+cerca_cd = 25
+disattiva_cd = 20
+attacco = 15
+cd_ts = 20
+ts = "reflex"
+
+[[trappole]]
+nome = "Insanity Mist Trap"
+cr = "8"
+tipo = "mechanical"
+libro = "cr"
+innesco = "location"
+ripristino = "repair"
+cerca_cd = 25
+disattiva_cd = 20
+
+[[trappole]]
+nome = "Hail of Arrows Trap"
+cr = "9"
+tipo = "mechanical"
+libro = "cr"
+innesco = "visual (arcane eye)"
+ripristino = "repair"
+cerca_cd = 25
+disattiva_cd = 25
+attacco = 20
+
+[[trappole]]
+nome = "Shocking Floor Trap"
+cr = "9"
+tipo = "magic"
+libro = "cr"
+innesco = "proximity (alarm)"
+ripristino = "none"
+cerca_cd = 26
+disattiva_cd = 26
+attacco = 9
+
+[[trappole]]
+nome = "Chamber of Blades Trap"
+cr = "10"
+tipo = "mechanical"
+libro = "cr"
+innesco = "location"
+ripristino = "repair"
+cerca_cd = 25
+disattiva_cd = 20
+attacco = 20
+
+[[trappole]]
+nome = "Energy Drain Trap"
+cr = "10"
+tipo = "magic"
+libro = "cr"
+innesco = "visual (true seeing)"
+ripristino = "none"
+cerca_cd = 34
+disattiva_cd = 34
+attacco = 10
+cd_ts = 23
+ts = "fortitude"
+
+[[trappole]]
+nome = "Cone of Cold Trap"
+cr = "11"
+tipo = "magic"
+libro = "cr"
+innesco = "proximity (alarm)"
+ripristino = "none"
+cerca_cd = 30
+disattiva_cd = 30
+cd_ts = 17
+ts = "reflex"
+
+[[trappole]]
+nome = "Electrified Door"
+cr = "11"
+tipo = "mechanical and technological"
+libro = "tech"
+innesco = "touch (see text)"
+ripristino = "automatic (1 minute; see text)"
+cerca_cd = 32
+disattiva_cd = 29
+
+[[trappole]]
+nome = "Poisoned Pit Trap"
+cr = "12"
+tipo = "mechanical"
+libro = "cr"
+innesco = "location"
+ripristino = "manual"
+cerca_cd = 25
+disattiva_cd = 20
+attacco = 15
+cd_ts = 25
+ts = "reflex"
+
+[[trappole]]
+nome = "Maximized Fireball Trap"
+cr = "13"
+tipo = "magic"
+libro = "cr"
+innesco = "proximity (alarm)"
+ripristino = "none"
+cerca_cd = 31
+disattiva_cd = 31
+cd_ts = 14
+ts = "reflex"
+
+[[trappole]]
+nome = "Harm Trap"
+cr = "14"
+tipo = "magic"
+libro = "cr"
+innesco = "touch"
+ripristino = "none"
+cerca_cd = 31
+disattiva_cd = 31
+cd_ts = 19
+ts = "will"
+
+[[trappole]]
+nome = "Crushing Stone Trap"
+cr = "15"
+tipo = "mechanical"
+libro = "cr"
+innesco = "location"
+ripristino = "manual"
+cerca_cd = 30
+disattiva_cd = 20
+attacco = 15
+
+[[trappole]]
+nome = "Empowered Disintegrate Trap"
+cr = "16"
+tipo = "magic"
+libro = "cr"
+innesco = "sight (true seeing)"
+ripristino = "none"
+cerca_cd = 33
+disattiva_cd = 33
+
+[[trappole]]
+nome = "Lightning Bolt Gallery Trap"
+cr = "17"
+tipo = "magic"
+libro = "cr"
+innesco = "proximity (alarm)"
+ripristino = "none"
+cerca_cd = 29
+disattiva_cd = 29
+cd_ts = 16
+ts = "reflex"
+
+[[trappole]]
+nome = "Deadly Spear Trap"
+cr = "18"
+tipo = "mechanical"
+libro = "cr"
+innesco = "sight (true seeing)"
+ripristino = "manual"
+cerca_cd = 30
+disattiva_cd = 30
+attacco = 20
+
+[[trappole]]
+nome = "Meteor Swarm Trap"
+cr = "19"
+tipo = "magic"
+libro = "cr"
+innesco = "sight (true seeing)"
+ripristino = "none"
+cerca_cd = 34
+disattiva_cd = 34
+cd_ts = 23
+ts = "reflex"
+
+[[trappole]]
+nome = "Destruction Trap"
+cr = "20"
+tipo = "magic"
+libro = "cr"
+innesco = "proximity (alarm)"
+ripristino = "none"
+cerca_cd = 34
+disattiva_cd = 34
+cd_ts = 23
+ts = "fortitude"
+
+[[trappole]]
+nome = "Tripwire Trap"
+cr = "1/3"
+tipo = "mechanical"
+libro = "ue"
+innesco = "location"
+ripristino = "automatic"
+cerca_cd = 15
+disattiva_cd = 10
+
+[[trappole]]
+nome = "Alarm Trap* (Ex or Su)"
+cr = "None"
+tipo = "mechanical or magical"
+libro = "um"
+innesco = "location"
+ripristino = "none"
+cerca_cd = 10
+disattiva_cd = 10
+
+[[trappole]]
+nome = "Burning Trap* (Ex or Su)"
+cr = "None"
+tipo = "mechanical or magical"
+libro = "um"
+innesco = "location"
+ripristino = "none"
+cerca_cd = 10
+disattiva_cd = 10
+
+[[trappole]]
+nome = "Exploding Trap* (Ex or Su)"
+cr = "None"
+tipo = "mechanical or magical"
+libro = "um"
+innesco = "location"
+ripristino = "none"
+cerca_cd = 10
+disattiva_cd = 10
+
+[[trappole]]
+nome = "Fire Trap (Ex or Su)"
+cr = "None"
+tipo = "mechanical or magical"
+libro = "um"
+innesco = "location"
+ripristino = "none"
+cerca_cd = 10
+disattiva_cd = 10
+
+[[trappole]]
+nome = "Freezing Trap (Su)"
+cr = "None"
+tipo = "magical"
+libro = "um"
+innesco = "location"
+ripristino = "none"
+cerca_cd = 10
+disattiva_cd = 10
+
+[[trappole]]
+nome = "Marking Trap* (Ex or Su)"
+cr = "None"
+tipo = "mechanical or magical"
+libro = "um"
+innesco = "location"
+ripristino = "none"
+cerca_cd = 10
+disattiva_cd = 10
+
+[[trappole]]
+nome = "Poison Trap (Ex or Su)"
+cr = "None"
+tipo = "mechanical or magical"
+libro = "um"
+innesco = "location"
+ripristino = "none"
+cerca_cd = 10
+disattiva_cd = 10
+
+[[trappole]]
+nome = "Sleet Trap (Su)"
+cr = "None"
+tipo = "magical"
+libro = "um"
+innesco = "location"
+ripristino = "none"
+cerca_cd = 10
+disattiva_cd = 10
+
+[[trappole]]
+nome = "Snare Trap (Ex or Su)"
+cr = "None"
+tipo = "mechanical or magical"
+libro = "um"
+innesco = "location"
+ripristino = "none"
+cerca_cd = 10
+disattiva_cd = 10
+
+[[trappole]]
+nome = "Swarm Trap (Ex or Su)"
+cr = "None"
+tipo = "mechanical or magical"
+libro = "um"
+innesco = "location"
+ripristino = "none"
+cerca_cd = 10
+disattiva_cd = 10

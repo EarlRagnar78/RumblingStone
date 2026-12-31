@@ -178,11 +178,63 @@ class TestScheda(unittest.TestCase):
         import verifica_scheda as V
         self.assertEqual(V.prestigio(next((RADICE / "Bestiario").rglob("krusk-sfondacancelli-cr14.md"))), ([], []))
 
-    def test_i_requisiti_speciali_restano_fra_i_non_verificabili(self):
+    def test_i_requisiti_speciali_senza_la_riga_restano_non_verificabili(self):
         import verifica_scheda as V
-        v, nv = V.prestigio(next((RADICE / "Bestiario").rglob("rurik-gorunn-cr10.md")))
+        p = next((RADICE / "Bestiario").rglob("rurik-gorunn-cr10.md"))
+        testo = "".join(r for r in p.read_text(encoding="utf-8").splitlines(True)
+                        if "Requisito speciale" not in r)
+        with tempfile.TemporaryDirectory() as d:
+            q = Path(d) / p.name
+            q.write_text(testo, encoding="utf-8")
+            v, nv = V.prestigio(q)
         self.assertEqual(v, [])
         self.assertEqual([x["regola"] for x in nv], ["prestigio.speciali"])
+
+    def test_la_scheda_che_dichiara_i_requisiti_speciali_li_chiude(self):
+        import verifica_scheda as V
+        v, nv = V.prestigio(next((RADICE / "Bestiario").rglob("rurik-gorunn-cr10.md")))
+        self.assertEqual((v, nv), ([], []))
+
+    def test_dichiararne_meno_del_dovuto_resta_un_dubbio(self):
+        import verifica_scheda as V
+        p = next((RADICE / "Bestiario").rglob("rurik-gorunn-cr10.md"))
+        testo = p.read_text(encoding="utf-8")
+        riga = next(r for r in testo.splitlines() if "Requisito speciale" in r)
+        corta = "> Requisito speciale (Hammer of Moradin): è membro dei Martelli di Moradin"
+        with tempfile.TemporaryDirectory() as d:
+            q = Path(d) / p.name
+            q.write_text(testo.replace(riga, corta), encoding="utf-8")
+            _, nv = V.prestigio(q)
+        self.assertEqual([x["regola"] for x in nv], ["prestigio.speciali"])
+        self.assertIn("1 su 3", nv[0]["testo"])
+
+    def test_il_deep_diviner_non_ha_requisiti_speciali(self):
+        self.assertEqual(PR.classe("deep diviner")["non_verificati"], 0)
+
+
+class TestGradiDeiPrestigi(unittest.TestCase):
+    """R-244: ogni scheda con un prestigio a gradi scrive la riga delle abilità, e la penalità
+    di armatura non nasconde i gradi che il bonus regge."""
+
+    @staticmethod
+    def _verifica(*nomi: str) -> dict:
+        import json
+        import subprocess
+        percorsi = [str(next((RADICE / "Bestiario").rglob(n))) for n in nomi]
+        r = subprocess.run([sys.executable, str(RADICE / "scripts" / "verifica_scheda.py"), *percorsi, "--json"],
+                           capture_output=True, text=True, check=False)
+        return json.loads(r.stdout)
+
+    def test_le_cinque_schede_non_hanno_gradi_non_verificabili(self):
+        d = self._verifica("zin-thara-vel-ryn-cr12.md", "drow-assassina-lolth-cr10.md", "drow-trickster-arcano-cr11.md",
+                           "abbathor-blackguard-cr10.md", "underdark-dovil-runecaster-cr7.md")
+        self.assertEqual(d["violazioni"], [])
+        self.assertNotIn("prestigio.gradi", {i["regola"] for i in d["non_verificabili"]})
+
+    def test_zin_thara_e_ladra_1_maga_9_danzatrice_2(self):
+        p = next((RADICE / "Bestiario").rglob("zin-thara-vel-ryn-cr12.md"))
+        self.assertIn("Rogue 1 / Wizard 9 / Shadowdancer 2", p.read_text(encoding="utf-8"))
+        self.assertEqual(self._verifica("zin-thara-vel-ryn-cr12.md")["violazioni"], [])
 
 
 class TestCancello(unittest.TestCase):

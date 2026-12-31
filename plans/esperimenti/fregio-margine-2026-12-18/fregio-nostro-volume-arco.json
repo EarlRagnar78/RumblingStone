@@ -1,0 +1,19 @@
+{
+  "file": "new-volume.pdf",
+  "tipo": "nostro",
+  "pagine": 303,
+  "pagine_destre_con_fregio": 151,
+  "pagine_sinistre_con_fregio": 0,
+  "etichette_nel_fregio": 296,
+  "larghezza_pagina": 0.0319,
+  "altezza_pagina": 0.36,
+  "distanza_bordo_mm": 5.0,
+  "distanza_dal_testo_pt": 4.8,
+  "colori_distinti": 5,
+  "posizione_costante": true,
+  "pagine_con_qualcosa_sotto_il_fregio": 0,
+  "contrasto_etichetta": 6.6,
+  "pagine_base": 303,
+  "pagine_con_testo_orizzontale_diverso": 0,
+  "testo_orizzontale_uguale": true
+}

@@ -530,7 +530,7 @@ La Cintura della Devastazione riceve upgrade temporaneo (dura fino completamento
 
 Artemis riceve benedizione (dura fino completamento Piano Fuoco):
 - **Resistenza Fuoco 10** (come Thorik)
-- **Bonus Eldritch Blast:** +1d6 danni fuoco EXTRA su ogni *Eldritch Blast* (cumulativo con danni base 7d6 = 8d6 totale)
+- **Bonus Eldritch Blast:** +1d6 danni fuoco EXTRA su ogni *Eldritch Blast* (cumulativo con danni base 6d6 = 7d6 totale)
 - **Capacità Speciale (1/giorno, Piano Fuoco):** *Firestorm Invocation*
   - Azione standard, raggio 9m burst
   - Tutti nemici nell'area: 8d6 fuoco (TS Riflessi CD 19 dimezza)

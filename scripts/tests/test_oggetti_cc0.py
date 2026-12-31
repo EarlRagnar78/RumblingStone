@@ -19,6 +19,7 @@ from pathlib import Path
 SCRIPTS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SCRIPTS))
 import build_oggetti_cc0 as B  # noqa: E402
+import render_map_classico as classico  # noqa: E402
 import render_map_svg as R  # noqa: E402
 
 try:
@@ -73,7 +74,7 @@ class TestOggetti(unittest.TestCase):
         B.CACHE = self.tmp / "cache"
         B.USCITA = self.tmp / "oggetti-cc0"
         B.INDICE = B.USCITA / "indice.json"
-        R.OGGETTI_CC0 = B.USCITA
+        R.OGGETTI_CC0 = classico.OGGETTI_CC0 = B.USCITA      # le mappe senza «@stile simboli» usano la copia
         for pid in B.PILOTA:
             _cache_finta(B.CACHE, pid)
         finto = self.tmp / "blender_finto.py"
@@ -95,6 +96,7 @@ class TestOggetti(unittest.TestCase):
 
     def tearDown(self):
         B.CACHE, B.USCITA, B.INDICE, R.OGGETTI_CC0 = self.vecchi
+        classico.OGGETTI_CC0 = R.OGGETTI_CC0
         B.comando_blender = self.vecchio_comando
         B.SCHEDA_RESA = self.vecchia_scheda
 
@@ -328,12 +330,12 @@ class TestSenzaTessere(unittest.TestCase):
     def test_senza_tessere_il_tema_texture_tiene_i_glifi(self):
         vecchio = R.OGGETTI_CC0
         try:
-            R.OGGETTI_CC0 = Path(tempfile.mkdtemp())
+            R.OGGETTI_CC0 = classico.OGGETTI_CC0 = Path(tempfile.mkdtemp())
             svg = R.render_svg(_griglia(), "p.md", "texture")
             self.assertNotIn("oc_", svg)
             self.assertIn('id="pr_statue"', svg)
         finally:
-            R.OGGETTI_CC0 = vecchio
+            R.OGGETTI_CC0 = classico.OGGETTI_CC0 = vecchio
 
     def test_le_tessere_non_sono_ignorate_da_git(self):
         r = subprocess.run(["git", "check-ignore", "-q", "scripts/oggetti-cc0/prova.webp"],

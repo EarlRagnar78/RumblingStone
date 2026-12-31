@@ -1,0 +1,306 @@
+# plans/esperimenti/r292-oltre-srd-nomi/misura.toml: il 3.5 oltre l'SRD contato per nome
+#
+# GENERATO da conta_per_nome.py su dnd.arkalseif.info (copia statica di D&D Tools).
+# `voci` = voci della lista del sito per quell'edizione o manuale; `nel_repo` = quante hanno il nome nei dati.
+# Solo conti e titoli di manuali; nessun nome di regola.
+
+["talenti.adventures-35--11"]
+voci = 8
+nel_repo = 8
+
+["talenti.core-35--1"]
+voci = 136
+nel_repo = 136
+
+["talenti.dragonlance--9"]
+voci = 13
+nel_repo = 12
+
+["talenti.eberron-35--3"]
+voci = 356
+nel_repo = 121
+
+["talenti.forgotten-realms-35--4"]
+voci = 292
+nel_repo = 234
+
+["talenti.supplementals-35--5"]
+voci = 1982
+nel_repo = 1700
+
+["incantesimi.core-35--1"]
+voci = 606
+nel_repo = 606
+
+["incantesimi.dragonlance--9"]
+voci = 26
+nel_repo = 26
+
+["incantesimi.eberron-35--3"]
+voci = 200
+nel_repo = 52
+
+["incantesimi.forgotten-realms-35--4"]
+voci = 354
+nel_repo = 228
+
+["incantesimi.supplementals-35--5"]
+voci = 2919
+nel_repo = 2869
+
+["classi.adventures-35--11"]
+voci = 12
+nel_repo = 0
+
+["classi.core-35--1"]
+voci = 43
+nel_repo = 32
+
+["classi.dragonlance--9"]
+voci = 17
+nel_repo = 16
+
+["classi.eberron-35--3"]
+voci = 75
+nel_repo = 23
+
+["classi.forgotten-realms-35--4"]
+voci = 127
+nel_repo = 58
+
+["classi.supplementals-35--5"]
+voci = 486
+nel_repo = 381
+
+["mostri.core-35--1"]
+voci = 18
+nel_repo = 17
+
+["mostri.eberron-35--3"]
+voci = 9
+nel_repo = 0
+
+["mostri.supplementals-35--5"]
+voci = 20
+nel_repo = 0
+
+[talenti_per_manuale]
+"adventures-35--11|Expedition to Castle Ravenloft" = [3, 3]
+"adventures-35--11|Expedition to the Demonweb Pits" = [3, 3]
+"adventures-35--11|Red Hand of Doom" = [2, 2]
+"core-35--1|Dungeon Master's Guide v.3.5" = [14, 14]
+"core-35--1|Monster Manual v.3.5" = [13, 13]
+"core-35--1|Player's Handbook v.3.5" = [109, 109]
+"dragonlance--9|Dragonlance Campaign Setting" = [13, 12]
+"eberron-35--3|Dragonmarked" = [59, 1]
+"eberron-35--3|Dragons of Eberron" = [3, 0]
+"eberron-35--3|Eberron Campaign Setting" = [80, 72]
+"eberron-35--3|Eyes of the Lich Queen" = [2, 0]
+"eberron-35--3|Faiths of Eberron" = [19, 2]
+"eberron-35--3|Magic of Eberron" = [30, 30]
+"eberron-35--3|Player's Guide to Eberron" = [55, 1]
+"eberron-35--3|Races of Eberron" = [64, 11]
+"eberron-35--3|Secrets of Sarlona" = [29, 4]
+"eberron-35--3|Secrets of Xen'drik" = [10, 0]
+"eberron-35--3|Sharn: City of Towers" = [5, 0]
+"forgotten-realms-35--4|Champions of Ruin" = [45, 45]
+"forgotten-realms-35--4|Champions of Valor" = [30, 28]
+"forgotten-realms-35--4|City of Splendors: Waterdeep" = [6, 5]
+"forgotten-realms-35--4|Dragons of Faerûn" = [5, 0]
+"forgotten-realms-35--4|Lost Empires of Faerûn" = [16, 0]
+"forgotten-realms-35--4|Player's Guide to Faerûn" = [91, 82]
+"forgotten-realms-35--4|Power of Faerûn" = [5, 0]
+"forgotten-realms-35--4|Serpent Kingdoms" = [28, 13]
+"forgotten-realms-35--4|Shadowdale: The Scouring of the Land" = [4, 4]
+"forgotten-realms-35--4|Shining South" = [18, 16]
+"forgotten-realms-35--4|Unapproachable East" = [18, 18]
+"forgotten-realms-35--4|Underdark" = [26, 23]
+"supplementals-35--5|Book of Exalted Deeds" = [53, 53]
+"supplementals-35--5|CityScape" = [14, 14]
+"supplementals-35--5|Complete Adventurer" = [66, 63]
+"supplementals-35--5|Complete Arcane" = [75, 75]
+"supplementals-35--5|Complete Champion" = [42, 42]
+"supplementals-35--5|Complete Divine" = [56, 52]
+"supplementals-35--5|Complete Mage" = [65, 65]
+"supplementals-35--5|Complete Psionic" = [96, 93]
+"supplementals-35--5|Complete Scoundrel" = [98, 55]
+"supplementals-35--5|Complete Warrior" = [95, 94]
+"supplementals-35--5|Draconomicon" = [67, 67]
+"supplementals-35--5|Dragon Compendium" = [74, 5]
+"supplementals-35--5|Dragon Magic" = [36, 36]
+"supplementals-35--5|Drow of the Underdark" = [57, 55]
+"supplementals-35--5|Dungeon Master's Guide II" = [6, 6]
+"supplementals-35--5|Dungeonscape" = [10, 10]
+"supplementals-35--5|Elder Evils" = [25, 10]
+"supplementals-35--5|Exemplars of Evil" = [17, 1]
+"supplementals-35--5|Expanded Psionics Handbook" = [87, 87]
+"supplementals-35--5|Fiendish Codex I: Hordes of the Abyss" = [23, 23]
+"supplementals-35--5|Fiendish Codex II: Tyrants of the Nine Hells" = [27, 27]
+"supplementals-35--5|Frostburn" = [32, 32]
+"supplementals-35--5|Heroes of Battle" = [18, 16]
+"supplementals-35--5|Heroes of Horror" = [31, 31]
+"supplementals-35--5|Libris Mortis: The Book of Undead" = [59, 58]
+"supplementals-35--5|Lords of Madness" = [41, 37]
+"supplementals-35--5|Magic Item Compendium" = [2, 2]
+"supplementals-35--5|Magic of Incarnum" = [62, 42]
+"supplementals-35--5|Miniatures Handbook" = [32, 16]
+"supplementals-35--5|Monster Manual II" = [9, 9]
+"supplementals-35--5|Monster Manual III" = [19, 18]
+"supplementals-35--5|Monster Manual IV" = [13, 11]
+"supplementals-35--5|Monster Manual V" = [18, 14]
+"supplementals-35--5|Planar Handbook" = [32, 20]
+"supplementals-35--5|Player's Handbook II" = [106, 104]
+"supplementals-35--5|Races of Destiny" = [35, 35]
+"supplementals-35--5|Races of Stone" = [71, 68]
+"supplementals-35--5|Races of the Dragon" = [35, 35]
+"supplementals-35--5|Races of the Wild" = [31, 31]
+"supplementals-35--5|Sandstorm" = [24, 24]
+"supplementals-35--5|Stormwrack" = [24, 24]
+"supplementals-35--5|Tome of Battle: The Book of Nine Swords" = [38, 38]
+"supplementals-35--5|Tome of Magic" = [56, 54]
+"supplementals-35--5|Unearthed Arcana" = [95, 38]
+"supplementals-35--5|Weapons of Legacy" = [10, 10]
+
+[incantesimi_per_manuale]
+"core-35--1|Dungeon Master's Guide v.3.5" = [1, 1]
+"core-35--1|Player's Handbook v.3.5" = [605, 605]
+"dragonlance--9|Dragonlance Campaign Setting" = [26, 26]
+"eberron-35--3|Dragonmarked" = [23, 1]
+"eberron-35--3|Dragons of Eberron" = [1, 0]
+"eberron-35--3|Eberron Campaign Setting" = [52, 48]
+"eberron-35--3|Faiths of Eberron" = [8, 1]
+"eberron-35--3|Magic of Eberron" = [44, 0]
+"eberron-35--3|Races of Eberron" = [38, 2]
+"eberron-35--3|Secrets of Sarlona" = [11, 0]
+"eberron-35--3|Shadows of the Last War" = [1, 0]
+"eberron-35--3|Sharn: City of Towers" = [3, 0]
+"eberron-35--3|The Forge of War" = [19, 0]
+"forgotten-realms-35--4|Anauroch: The Empire of Shade" = [3, 0]
+"forgotten-realms-35--4|Champions of Ruin" = [36, 29]
+"forgotten-realms-35--4|Champions of Valor" = [33, 16]
+"forgotten-realms-35--4|City of Splendors: Waterdeep" = [23, 21]
+"forgotten-realms-35--4|Dragons of Faerûn" = [25, 1]
+"forgotten-realms-35--4|Expedition to Undermountain" = [5, 4]
+"forgotten-realms-35--4|Lost Empires of Faerûn" = [23, 23]
+"forgotten-realms-35--4|Player's Guide to Faerûn" = [89, 60]
+"forgotten-realms-35--4|Power of Faerûn" = [1, 0]
+"forgotten-realms-35--4|Serpent Kingdoms" = [14, 4]
+"forgotten-realms-35--4|Shining South" = [33, 4]
+"forgotten-realms-35--4|The Twilight Tomb" = [1, 1]
+"forgotten-realms-35--4|Unapproachable East" = [23, 21]
+"forgotten-realms-35--4|Underdark" = [45, 44]
+"supplementals-35--5|Book of Exalted Deeds" = [121, 121]
+"supplementals-35--5|CityScape" = [8, 8]
+"supplementals-35--5|Complete Adventurer" = [70, 69]
+"supplementals-35--5|Complete Arcane" = [149, 147]
+"supplementals-35--5|Complete Champion" = [52, 52]
+"supplementals-35--5|Complete Divine" = [128, 128]
+"supplementals-35--5|Complete Mage" = [132, 124]
+"supplementals-35--5|Complete Scoundrel" = [28, 28]
+"supplementals-35--5|Complete Warrior" = [8, 8]
+"supplementals-35--5|Draconomicon" = [59, 59]
+"supplementals-35--5|Dragon Compendium" = [12, 6]
+"supplementals-35--5|Dragon Magic" = [42, 42]
+"supplementals-35--5|Drow of the Underdark" = [14, 14]
+"supplementals-35--5|Exemplars of Evil" = [11, 1]
+"supplementals-35--5|Expanded Psionics Handbook" = [71, 71]
+"supplementals-35--5|Fiendish Codex I: Hordes of the Abyss" = [21, 10]
+"supplementals-35--5|Fiendish Codex II: Tyrants of the Nine Hells" = [23, 19]
+"supplementals-35--5|Frostburn" = [101, 101]
+"supplementals-35--5|Heroes of Battle" = [23, 23]
+"supplementals-35--5|Heroes of Horror" = [30, 30]
+"supplementals-35--5|Libris Mortis: The Book of Undead" = [57, 57]
+"supplementals-35--5|Lords of Madness" = [22, 22]
+"supplementals-35--5|Magic of Incarnum" = [37, 37]
+"supplementals-35--5|Miniatures Handbook" = [67, 67]
+"supplementals-35--5|Monster Manual II" = [1, 1]
+"supplementals-35--5|Monster Manual IV" = [1, 1]
+"supplementals-35--5|Monster Manual V" = [1, 1]
+"supplementals-35--5|Planar Handbook" = [75, 75]
+"supplementals-35--5|Player's Handbook II" = [125, 124]
+"supplementals-35--5|Races of Destiny" = [28, 28]
+"supplementals-35--5|Races of Stone" = [7, 7]
+"supplementals-35--5|Races of the Dragon" = [35, 35]
+"supplementals-35--5|Races of the Wild" = [9, 9]
+"supplementals-35--5|Sandstorm" = [68, 68]
+"supplementals-35--5|Spell Compendium" = [1001, 997]
+"supplementals-35--5|Stormwrack" = [45, 45]
+"supplementals-35--5|Tome of Battle: The Book of Nine Swords" = [207, 206]
+"supplementals-35--5|Tome of Magic" = [23, 23]
+"supplementals-35--5|Unearthed Arcana" = [2, 0]
+"supplementals-35--5|Weapons of Legacy" = [5, 5]
+
+[classi_per_manuale]
+"adventures-35--11|Expedition to Castle Ravenloft" = [5, 0]
+"adventures-35--11|Expedition to the Demonweb Pits" = [3, 0]
+"adventures-35--11|The Shattered Gates of Slaughtergarde" = [4, 0]
+"core-35--1|Dungeon Master's Guide v.3.5" = [32, 21]
+"core-35--1|Player's Handbook v.3.5" = [11, 11]
+"dragonlance--9|Dragonlance Campaign Setting" = [17, 16]
+"eberron-35--3|Dragonmarked" = [12, 0]
+"eberron-35--3|Eberron Campaign Setting" = [21, 20]
+"eberron-35--3|Explorer's Handbook" = [3, 0]
+"eberron-35--3|Faiths of Eberron" = [5, 0]
+"eberron-35--3|Five Nations" = [5, 0]
+"eberron-35--3|Magic of Eberron" = [9, 3]
+"eberron-35--3|Player's Guide to Eberron" = [3, 0]
+"eberron-35--3|Races of Eberron" = [8, 0]
+"eberron-35--3|Secrets of Sarlona" = [2, 0]
+"eberron-35--3|Secrets of Xen'drik" = [3, 0]
+"eberron-35--3|Sharn: City of Towers" = [4, 0]
+"forgotten-realms-35--4|Champions of Ruin" = [6, 3]
+"forgotten-realms-35--4|Champions of Valor" = [28, 3]
+"forgotten-realms-35--4|City of Splendors: Waterdeep" = [4, 4]
+"forgotten-realms-35--4|Dragons of Faerûn" = [1, 0]
+"forgotten-realms-35--4|Lost Empires of Faerûn" = [5, 4]
+"forgotten-realms-35--4|Player's Guide to Faerûn" = [40, 20]
+"forgotten-realms-35--4|Power of Faerûn" = [2, 0]
+"forgotten-realms-35--4|Serpent Kingdoms" = [6, 0]
+"forgotten-realms-35--4|Shining South" = [11, 0]
+"forgotten-realms-35--4|Unapproachable East" = [12, 12]
+"forgotten-realms-35--4|Underdark" = [12, 12]
+"supplementals-35--5|Book of Exalted Deeds" = [22, 21]
+"supplementals-35--5|CityScape" = [3, 3]
+"supplementals-35--5|Complete Adventurer" = [29, 29]
+"supplementals-35--5|Complete Arcane" = [22, 22]
+"supplementals-35--5|Complete Champion" = [11, 11]
+"supplementals-35--5|Complete Divine" = [31, 31]
+"supplementals-35--5|Complete Mage" = [11, 11]
+"supplementals-35--5|Complete Psionic" = [17, 11]
+"supplementals-35--5|Complete Scoundrel" = [13, 13]
+"supplementals-35--5|Complete Warrior" = [41, 39]
+"supplementals-35--5|Draconomicon" = [18, 18]
+"supplementals-35--5|Dragon Compendium" = [17, 17]
+"supplementals-35--5|Dragon Magic" = [8, 8]
+"supplementals-35--5|Drow of the Underdark" = [7, 7]
+"supplementals-35--5|Dungeonscape" = [4, 4]
+"supplementals-35--5|Expanded Psionics Handbook" = [13, 11]
+"supplementals-35--5|Fiendish Codex II: Tyrants of the Nine Hells" = [4, 4]
+"supplementals-35--5|Frostburn" = [10, 2]
+"supplementals-35--5|Heroes of Battle" = [4, 1]
+"supplementals-35--5|Heroes of Horror" = [8, 8]
+"supplementals-35--5|Libris Mortis: The Book of Undead" = [11, 11]
+"supplementals-35--5|Lords of Madness" = [8, 4]
+"supplementals-35--5|Magic of Incarnum" = [13, 10]
+"supplementals-35--5|Miniatures Handbook" = [11, 11]
+"supplementals-35--5|Planar Handbook" = [9, 0]
+"supplementals-35--5|Player's Handbook II" = [5, 4]
+"supplementals-35--5|Races of Destiny" = [7, 0]
+"supplementals-35--5|Races of Stone" = [15, 0]
+"supplementals-35--5|Races of the Dragon" = [5, 5]
+"supplementals-35--5|Races of the Wild" = [8, 8]
+"supplementals-35--5|Sandstorm" = [12, 12]
+"supplementals-35--5|Stormwrack" = [7, 2]
+"supplementals-35--5|Tome of Battle: The Book of Nine Swords" = [11, 11]
+"supplementals-35--5|Tome of Magic" = [18, 13]
+"supplementals-35--5|Unearthed Arcana" = [50, 17]
+"supplementals-35--5|Weapons of Legacy" = [1, 1]
+"supplementals-35--5|Web 3.5" = [2, 1]
+
+[mostri_per_manuale]
+"core-35--1|Monster Manual v.3.5" = [18, 17]
+"eberron-35--3|Eberron Campaign Setting" = [6, 0]
+"eberron-35--3|Magic of Eberron" = [3, 0]
+"supplementals-35--5|Book of Exalted Deeds" = [15, 0]
+"supplementals-35--5|Libris Mortis: The Book of Undead" = [2, 0]
+"supplementals-35--5|Player's Handbook II" = [3, 0]

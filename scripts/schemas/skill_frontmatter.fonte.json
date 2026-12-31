@@ -1,0 +1,17 @@
+{
+  "_cos_e": "Da dove viene skill_frontmatter.schema.json. `validate_skills.py --controlla-fonte` avvisa se a monte cambia; la CI non scarica niente.",
+  "repo": "agentskills/agentskills",
+  "pr": 169,
+  "stato_pr_alla_copia": "aperta, non unita",
+  "commit": "ab149fa9ee68a801ede8b14ea43f31b8fec64020",
+  "data_commit": "2026-03-18",
+  "copiato_il": "2026-12-22",
+  "licenza": "Apache-2.0 (LICENSE del repo di origine)",
+  "sha256_schema": "8f3d7da6389111dd35c161f285f237be0477a9b77479e86c1424f4421bbe28d0",
+  "sha256_specifica": "b9079c0c10b7930e8c6a20ff2bc10cda2a3343c55185120e3f1116a1a529b220",
+  "url": {
+    "pr": "https://raw.githubusercontent.com/agentskills/agentskills/refs/pull/169/head/schema/skill.schema.json",
+    "main": "https://raw.githubusercontent.com/agentskills/agentskills/main/schema/skill.schema.json",
+    "spec": "https://raw.githubusercontent.com/agentskills/agentskills/main/docs/specification.mdx"
+  }
+}

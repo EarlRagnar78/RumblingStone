@@ -1,8 +1,8 @@
 """
 config — configurazione del gruppo di campagna (`campaign/group.yaml`).
 
-Formato volutamente minimale (subset YAML "chiave: valore", commenti con
-`#`), così restiamo stdlib-only come il resto del toolkit. Esempio:
+YAML semplice "chiave: valore", letto da PyYAML (R-301, ADR-0192: prima un
+parser a mano). Esempio:
 
     # Gruppo attivo di questa working copy (piano AUTOMAZIONE §3)
     group: rumblingstone-dm-gianfranco
@@ -15,6 +15,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import yaml
+
 GROUP_FILE = Path("campaign") / "group.yaml"
 BRANCH_PREFIX = "campaign-group-"
 
@@ -23,16 +25,16 @@ class ConfigError(RuntimeError):
     pass
 
 
-def _parse_kv(text: str) -> dict[str, str]:
-    data: dict[str, str] = {}
-    for raw in text.splitlines():
-        line = raw.split("#", 1)[0].strip()
-        if not line:
-            continue
-        if ":" not in line:
-            raise ConfigError(f"riga non valida in group.yaml: {raw!r}")
-        key, val = line.split(":", 1)
-        data[key.strip()] = val.strip().strip("'\"")
+def _leggi(path: Path) -> dict:
+    """`group.yaml` letto da PyYAML (R-301): un dizionario, o ConfigError."""
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except yaml.YAMLError as e:
+        raise ConfigError(f"{path}: YAML non valido: {e}") from e
+    if data is None:
+        return {}
+    if not isinstance(data, dict):
+        raise ConfigError(f"{path}: ci si aspetta chiavi e valori, non {type(data).__name__}")
     return data
 
 
@@ -41,9 +43,8 @@ def load_group(repo: Path) -> "str | None":
     path = repo / GROUP_FILE
     if not path.exists():
         return None
-    data = _parse_kv(path.read_text(encoding="utf-8"))
-    group = data.get("group", "")
-    if not group:
+    group = _leggi(path).get("group") or ""
+    if not isinstance(group, str) or not group:
         raise ConfigError(f"{path}: chiave 'group' mancante o vuota")
     return group
 
@@ -55,7 +56,7 @@ def write_group(repo: Path, group: str) -> Path:
         "# Gruppo di campagna attivo in questa working copy.\n"
         "# Il canone vive sul branch campaign-group-<group> (ADR-0007;\n"
         "# vedi campaign/DM-CAMPAIGN-PLAYBOOK.md §7).\n"
-        f"group: {group}\n",
+        + yaml.safe_dump({"group": group}, default_flow_style=False),
         encoding="utf-8",
     )
     return path

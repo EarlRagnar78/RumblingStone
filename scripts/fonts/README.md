@@ -48,7 +48,7 @@ PY
 ```
 
 Il sottoinsieme è **latino esteso** (l'italiano ha le accentate) più la
-punteggiatura tipografica e i pochi simboli che i temi usano davvero (`§ ⬦ ❦ ·
+punteggiatura tipografica e i pochi simboli che i temi usano davvero (`§ ⬦ ·
 † ‡ …`). Emoji e simboli fuori elenco, nella catena HTML, restano al font di sistema.
 Nell'edizione da stampa no: le emoji vengono da `NotoColorEmoji.ttf` e i simboli
 dai font che typst porta con sé, perché `export_booklet_typst` compila con i soli

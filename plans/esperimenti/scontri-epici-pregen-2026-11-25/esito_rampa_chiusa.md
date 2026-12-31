@@ -4,26 +4,26 @@
 
 | eroi | il comandante fugge | a 0 pf o meno | al primo round | round medi alla fuga | round medi a 0 pf | un eroe a terra | l'eroe piu' ferito, pf medi rimasti |
 |---|---|---|---|---|---|---|---|
-| Borin | 0% | 0% | 0% | 2.7 | – | 100% | 0% |
+| Borin | 0% | 0% | 0% | 3.5 | – | 100% | 0% |
 | Yrsa | 16% | 5% | 0% | 4.5 | 4.4 | 82% | 6% |
-| Borin + Yrsa | 54% | 19% | 0% | 3.5 | 3.3 | 73% | 10% |
-| Borin + Yrsa + Harbek | 61% | 24% | 0% | 3.4 | 3.2 | 79% | 7% |
-| Borin + Yrsa + Ragnhild | 66% | 34% | 61% | 1.5 | 1.2 | 0% | 97% |
+| Borin + Yrsa | 55% | 21% | 0% | 3.5 | 3.3 | 68% | 11% |
+| Borin + Yrsa + Harbek | 62% | 26% | 0% | 3.5 | 3.2 | 77% | 8% |
+| Borin + Yrsa + Ragnhild | 66% | 34% | 62% | 1.5 | 1.2 | 0% | 97% |
 | Harbek + Nala | 0% | 0% | 0% | – | – | 100% | 0% |
-| Harbek + Nala + Ragnhild | 100% | 0% | 25% | 2.4 | 2.0 | 18% | 72% |
+| Harbek + Nala + Ragnhild | 100% | 0% | 27% | 2.4 | 2.0 | 17% | 72% |
 | Ragnhild | 92% | 0% | 19% | 2.6 | – | 8% | 73% |
 
 ## Grimjaw e quattro orog, la rampa chiusa: la chiudono i due orog davanti
 
 | eroi | il comandante fugge | a 0 pf o meno | al primo round | round medi alla fuga | round medi a 0 pf | un eroe a terra | l'eroe piu' ferito, pf medi rimasti |
 |---|---|---|---|---|---|---|---|
-| Borin | 0% | 0% | 0% | 4.3 | – | 100% | 0% |
+| Borin | 0% | 0% | 0% | 4.2 | – | 100% | 0% |
 | Yrsa | 16% | 5% | 0% | 4.5 | 4.4 | 81% | 6% |
-| Borin + Yrsa | 53% | 19% | 0% | 3.5 | 3.2 | 73% | 10% |
-| Borin + Yrsa + Harbek | 61% | 24% | 0% | 3.4 | 3.2 | 79% | 7% |
-| Borin + Yrsa + Ragnhild | 65% | 35% | 61% | 1.5 | 1.3 | 0% | 98% |
+| Borin + Yrsa | 56% | 20% | 0% | 3.5 | 3.3 | 68% | 12% |
+| Borin + Yrsa + Harbek | 63% | 25% | 0% | 3.4 | 3.2 | 75% | 9% |
+| Borin + Yrsa + Ragnhild | 66% | 34% | 62% | 1.5 | 1.3 | 0% | 98% |
 | Harbek + Nala | 0% | 0% | 0% | – | – | 100% | 0% |
-| Harbek + Nala + Ragnhild | 100% | 0% | 26% | 2.5 | – | 19% | 71% |
+| Harbek + Nala + Ragnhild | 100% | 0% | 27% | 2.4 | – | 17% | 73% |
 | Ragnhild | 92% | 0% | 19% | 2.5 | – | 8% | 74% |
 
 ## Come leggere queste cifre

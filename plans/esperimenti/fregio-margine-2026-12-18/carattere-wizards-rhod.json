@@ -1,0 +1,19 @@
+{
+  "file": "WotC-RedHandDoom.pdf",
+  "pagine_misurate": 14,
+  "righe_misurate": 701,
+  "font": "CelestiaAntiqua-Medium",
+  "corpo_pt": 9.8,
+  "x_height_em": 0.404,
+  "x_height_pt": 3.96,
+  "x_height_mm": 1.4,
+  "angolo_gradi_a_40cm": 0.2,
+  "passo_pt": 10.75,
+  "interlinea": 1.097,
+  "larghezza_colonna_pt": 236.1,
+  "car_per_riga": 61,
+  "inchiostro_per_carattere": 0.054,
+  "contrasto_wcag": 16.4,
+  "car_per_pagina": 5561,
+  "car_per_cm2": 9.6
+}

@@ -43,6 +43,7 @@
 </g>
 <path d="M74 80v252M102 80v252M130 80v252M158 80v252M214 80v252M242 80v252M270 80v252M298 80v252M354 80v252M382 80v252M46 108h336M46 136h336M46 164h336M46 192h336M46 248h336M46 276h336M46 304h336M46 332h336" stroke="#2e2313" stroke-width="0.6" opacity="0.3" fill="none"/>
 <path d="M46 80v252M186 80v252M326 80v252M46 80h336M46 220h336" stroke="#2e2313" stroke-width="1.4" opacity="0.48" fill="none"/>
+
 <g clip-path="url(#clipheavy)"><path d="M74 80v252M102 80v252M130 80v252M158 80v252M214 80v252M242 80v252M270 80v252M298 80v252M354 80v252M382 80v252M46 108h336M46 136h336M46 164h336M46 192h336M46 248h336M46 276h336M46 304h336M46 332h336" stroke="#efe4c9" stroke-width="0.6" opacity="0.16" fill="none"/><path d="M46 80v252M186 80v252M326 80v252M46 80h336M46 220h336" stroke="#efe4c9" stroke-width="1.4" opacity="0.26" fill="none"/></g>
 <circle cx="200" cy="178" r="12.88" fill="#efe4c9" opacity="0.75" filter="url(#softblur)"/>
 <ellipse cx="201.0" cy="181.0" rx="9" ry="4.5" fill="#241c10" opacity="0.2"/>
@@ -143,4 +144,5 @@
 <use href="#pr_stairs_up" x="46" y="648" width="18" height="18"/>
 <text x="73" y="661" font-size="11" fill="#3b2e1e">🔼 — Scala che sale</text>
 <!-- fonte: DAUTH-A-breccia-porta-sud.md · SVG generato da scripts/render_map_svg.py (stile pergamena) · non modificare a mano -->
+<g class="cartellino-quota" data-quota="+40 m"><rect x="59.5" y="195" width="56.99" height="22" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="88" y="211" font-size="15" font-weight="bold" text-anchor="middle" fill="#241c10">+40 m</text></g>
 </svg>

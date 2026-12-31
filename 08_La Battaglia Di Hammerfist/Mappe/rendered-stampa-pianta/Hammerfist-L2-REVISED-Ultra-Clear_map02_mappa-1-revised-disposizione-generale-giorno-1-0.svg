@@ -20456,4 +20456,6 @@
 <text x="1141.5" y="3355.4" font-size="42.4" text-anchor="middle" fill="#2e2316" font-weight="normal" font-style="normal">60</text>
 <text x="1281.5" y="3355.4" font-size="42.4" text-anchor="middle" fill="#2e2316" font-weight="normal" font-style="normal">75</text>
 <text x="1295.5" y="3313" font-size="42.4" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="italic">metri</text>
+<g class="cartiglio-quota"><path d="M753.5 482L735.5 324" stroke="#241c10" stroke-width="2.5"/><circle cx="735.5" cy="324" r="7" fill="#241c10"/><rect x="753.5" y="482" width="462.19" height="125.8" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="984.59" y="531.04" font-size="42.64" font-weight="bold" text-anchor="middle" fill="#241c10">cancello e mura</text><text x="984.59" y="584.35" font-size="42.64" font-weight="bold" text-anchor="middle" fill="#241c10">+80 m (600 m s.l.m.)</text></g>
+<g class="cartiglio-quota"><rect x="585.5" y="3086" width="289.13" height="125.8" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="730.07" y="3135.04" font-size="42.64" font-weight="bold" text-anchor="middle" fill="#241c10">piana</text><text x="730.07" y="3188.35" font-size="42.64" font-weight="bold" text-anchor="middle" fill="#241c10">520 m s.l.m.</text></g>
 </svg>

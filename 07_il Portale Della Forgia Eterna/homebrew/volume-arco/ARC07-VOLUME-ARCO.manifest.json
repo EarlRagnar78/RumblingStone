@@ -181,15 +181,15 @@
       "ruolo": "avvio"
     },
     {
-      "titolo": "^§0(-bis)? — Q",
+      "titolo": "^QUICK(START|-REFERENCE) DM",
       "ruolo": "avvio"
     },
     {
-      "titolo": "^§0-ter",
+      "titolo": "^QUANDO UN GIOCATORE",
       "ruolo": "preparazione"
     },
     {
-      "titolo": "^§1 — HIGHLIGHT",
+      "titolo": "^HIGHLIGHT",
       "ruolo": "preparazione"
     },
     {
@@ -210,7 +210,7 @@
       "ruolo": "gioco"
     },
     {
-      "titolo": "ECHO LEDGER|^§11 — ECHI|CONSEGUENZE NEGLI AFFRESCHI",
+      "titolo": "ECHO LEDGER|^ECHI E CONSEGUENZE|CONSEGUENZE NEGLI AFFRESCHI",
       "ruolo": "fuori-serata"
     },
     {
@@ -218,7 +218,7 @@
       "ruolo": "fuori-serata"
     },
     {
-      "titolo": "^§12 — RITORNO|^§11 — PONTE|^§12 — PONTE|^§9 — PONTE",
+      "titolo": "^RITORNO ALLA SALA|^PONTE",
       "ruolo": "fuori-serata"
     },
     {

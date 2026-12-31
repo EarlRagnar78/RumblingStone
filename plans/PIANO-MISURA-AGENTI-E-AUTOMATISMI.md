@@ -314,8 +314,8 @@ vuole uno, con un test rosso prima e l'ADR-0155 aggiornato nella stessa PR.
 ### Date fisse
 
 - Fino al 2/12 alle 07:00 UTC: le prove con `claude -p` erano ferme per il limite d'uso. La data era un'assunzione del thread sulle catene, non una conferma del coordinatore, ed è passata: al 3/12 alle 07:16 UTC nessuna fonte del repo dice che le prove siano tornate. Verificato il 3/12 alle 08:35 UTC: una prova breve (`claude -p`, una riga) risponde, senza limite d'uso. Le prove sono tornate.
-- Non prima del 2026-12-04: `verifica_rimandi.py` da testing a stable (ADR-0148).
-- Non prima di 14 giorni e 10 run su main dal merge di E1: il runner a stable.
+- ✅ 2026-12-23: `verifica_rimandi.py` da testing a stable (ADR-0148), ok di Jfs su card.
+- ✅ 2026-12-23: il runner di E1 a stable (ADR-0155), ok di Jfs su card. La voce `instradamento_agenti` resta in testing e il runner blocca anche su di lei: scelta aperta.
 
 ### Lavoro di altri thread, qui solo come rimando
 

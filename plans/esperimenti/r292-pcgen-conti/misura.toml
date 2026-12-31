@@ -1,0 +1,417 @@
+# plans/esperimenti/r292-pcgen-conti/misura.toml — conti per manuale, solo numeri (R-292)
+# Generato da misura_pcgen_per_manuale.py; PCGen: BahamutDragon/pcgen@d353e9b, sola lettura.
+# `pcgen_*` = nomi distinti nei file .lst del manuale; `repo_*` = voci del repo con quel `libro`.
+
+["book of exalted deeds"]
+pcgen_talenti = 83
+repo_talenti = 53
+pcgen_classi = 23
+repo_classi = 22
+
+["book of vile darkness"]
+pcgen_talenti = 25
+repo_talenti = 19
+pcgen_classi = 25
+repo_classi = 17
+
+["campaign"]
+pcgen_talenti = 88
+repo_talenti = 0
+pcgen_classi = 23
+repo_classi = 17
+
+["champions of ruin"]
+pcgen_talenti = 45
+repo_talenti = 45
+pcgen_classi = 8
+repo_classi = 3
+
+["champions of valor"]
+pcgen_talenti = 72
+repo_talenti = 72
+pcgen_classi = 3
+repo_classi = 3
+
+["city of splendors waterdeep"]
+pcgen_talenti = 7
+repo_talenti = 6
+pcgen_classi = 4
+repo_classi = 4
+
+["cityscape"]
+pcgen_talenti = 32
+repo_talenti = 31
+pcgen_classi = 3
+repo_classi = 3
+
+["complete adventurer"]
+pcgen_talenti = 65
+repo_talenti = 51
+pcgen_classi = 29
+repo_classi = 28
+
+["complete arcane"]
+pcgen_talenti = 69
+repo_talenti = 59
+pcgen_classi = 26
+repo_classi = 23
+
+["complete champion"]
+pcgen_talenti = 42
+repo_talenti = 1
+pcgen_classi = 11
+repo_classi = 11
+
+["complete divine"]
+pcgen_talenti = 46
+repo_talenti = 43
+pcgen_classi = 27
+repo_classi = 23
+
+["complete mage"]
+pcgen_talenti = 79
+repo_talenti = 81
+pcgen_classi = 13
+repo_classi = 11
+
+["complete psionic"]
+pcgen_talenti = 109
+repo_talenti = 118
+pcgen_classi = 15
+repo_classi = 12
+
+["complete scoundrel"]
+pcgen_talenti = 59
+repo_talenti = 60
+pcgen_classi = 13
+repo_classi = 14
+
+["complete warrior"]
+pcgen_talenti = 93
+repo_talenti = 83
+pcgen_classi = 42
+repo_classi = 47
+
+["draconomicon"]
+pcgen_talenti = 56
+repo_talenti = 54
+pcgen_classi = 33
+repo_classi = 18
+
+["dragon magic"]
+pcgen_talenti = 0
+repo_talenti = 35
+pcgen_classi = 1
+repo_classi = 8
+
+["dragonlance"]
+pcgen_talenti = 56
+repo_talenti = 69
+pcgen_classi = 0
+repo_classi = 0
+
+["drow of the underdark"]
+pcgen_talenti = 57
+repo_talenti = 58
+pcgen_classi = 7
+repo_classi = 6
+
+["dungeon masters guide"]
+pcgen_talenti = 4
+repo_talenti = 2
+pcgen_classi = 21
+repo_classi = 0
+
+["dungeon masters guide 2"]
+pcgen_talenti = 14
+repo_talenti = 6
+pcgen_classi = 0
+repo_classi = 0
+
+["dungeonscape"]
+pcgen_talenti = 44
+repo_talenti = 10
+pcgen_classi = 4
+repo_classi = 4
+
+["epic level handbook"]
+pcgen_talenti = 159
+repo_talenti = 7
+pcgen_classi = 18
+repo_classi = 0
+
+["expanded psionics handbook"]
+pcgen_talenti = 87
+repo_talenti = 4
+pcgen_classi = 21
+repo_classi = 12
+
+["faiths and pantheons"]
+pcgen_talenti = 0
+repo_talenti = 0
+pcgen_classi = 1
+repo_classi = 1
+
+["fey feature"]
+pcgen_talenti = 7
+repo_talenti = 7
+pcgen_classi = 3
+repo_classi = 1
+
+["fiend folio"]
+pcgen_talenti = 0
+repo_talenti = 0
+pcgen_classi = 3
+repo_classi = 1
+
+["fiendish codex ii"]
+pcgen_talenti = 27
+repo_talenti = 28
+pcgen_classi = 4
+repo_classi = 4
+
+["frcs"]
+pcgen_talenti = 0
+repo_talenti = 0
+pcgen_classi = 2
+repo_classi = 1
+
+["frostburn"]
+pcgen_talenti = 4
+repo_talenti = 29
+pcgen_classi = 2
+repo_classi = 2
+
+["ghostwalk"]
+pcgen_talenti = 62
+repo_talenti = 58
+pcgen_classi = 6
+repo_classi = 6
+
+["heroes of battle"]
+pcgen_talenti = 18
+repo_talenti = 17
+pcgen_classi = 1
+repo_classi = 1
+
+["heroes of horror"]
+pcgen_talenti = 31
+repo_talenti = 29
+pcgen_classi = 8
+repo_classi = 8
+
+["libris mortis"]
+pcgen_talenti = 63
+repo_talenti = 60
+pcgen_classi = 11
+repo_classi = 10
+
+["lords of madness"]
+pcgen_talenti = 40
+repo_talenti = 38
+pcgen_classi = 9
+repo_classi = 5
+
+["lost empires of faerun"]
+pcgen_talenti = 21
+repo_talenti = 1
+pcgen_classi = 5
+repo_classi = 4
+
+["magic of eberron"]
+pcgen_talenti = 0
+repo_talenti = 30
+pcgen_classi = 3
+repo_classi = 3
+
+["magic of faerun"]
+pcgen_talenti = 5
+repo_talenti = 5
+pcgen_classi = 10
+repo_classi = 10
+
+["magic of incarnum"]
+pcgen_talenti = 46
+repo_talenti = 48
+pcgen_classi = 15
+repo_classi = 9
+
+["miniatures handbook"]
+pcgen_talenti = 0
+repo_talenti = 0
+pcgen_classi = 3
+repo_classi = 9
+
+["monster manual"]
+pcgen_talenti = 13
+repo_talenti = 0
+pcgen_classi = 26
+repo_classi = 0
+
+["monster manual 2"]
+pcgen_talenti = 1
+repo_talenti = 1
+pcgen_classi = 21
+repo_classi = 0
+
+["monster manual 3"]
+pcgen_talenti = 6
+repo_talenti = 0
+pcgen_classi = 0
+repo_classi = 0
+
+["monsters of faerun"]
+pcgen_talenti = 0
+repo_talenti = 0
+pcgen_classi = 8
+repo_classi = 0
+
+["oriental adventures"]
+pcgen_talenti = 0
+repo_talenti = 0
+pcgen_classi = 7
+repo_classi = 2
+
+["players guide to faerun"]
+pcgen_talenti = 78
+repo_talenti = 74
+pcgen_classi = 26
+repo_classi = 20
+
+["players handbook"]
+pcgen_talenti = 109
+repo_talenti = 1
+pcgen_classi = 14
+repo_classi = 0
+
+["players handbook 2"]
+pcgen_talenti = 101
+repo_talenti = 109
+pcgen_classi = 4
+repo_classi = 4
+
+["races of destiny"]
+pcgen_talenti = 35
+repo_talenti = 32
+pcgen_classi = 0
+repo_classi = 0
+
+["races of faerun"]
+pcgen_talenti = 89
+repo_talenti = 88
+pcgen_classi = 8
+repo_classi = 7
+
+["races of stone"]
+pcgen_talenti = 69
+repo_talenti = 61
+pcgen_classi = 4
+repo_classi = 0
+
+["races of the dragon"]
+pcgen_talenti = 36
+repo_talenti = 26
+pcgen_classi = 5
+repo_classi = 5
+
+["races of the wild"]
+pcgen_talenti = 31
+repo_talenti = 27
+pcgen_classi = 9
+repo_classi = 8
+
+["sandstorm"]
+pcgen_talenti = 2
+repo_talenti = 24
+pcgen_classi = 0
+repo_classi = 6
+
+["savage species"]
+pcgen_talenti = 69
+repo_talenti = 58
+pcgen_classi = 5
+repo_classi = 3
+
+["secrets of sarlona"]
+pcgen_talenti = 1
+repo_talenti = 1
+pcgen_classi = 0
+repo_classi = 0
+
+["shining south"]
+pcgen_talenti = 18
+repo_talenti = 16
+pcgen_classi = 0
+repo_classi = 0
+
+["stormwrack"]
+pcgen_talenti = 24
+repo_talenti = 19
+pcgen_classi = 2
+repo_classi = 2
+
+["swiftblade"]
+pcgen_talenti = 0
+repo_talenti = 0
+pcgen_classi = 1
+repo_classi = 1
+
+["the minds eye"]
+pcgen_talenti = 3
+repo_talenti = 3
+pcgen_classi = 3
+repo_classi = 2
+
+["tome of battle"]
+pcgen_talenti = 127
+repo_talenti = 66
+pcgen_classi = 11
+repo_classi = 11
+
+["tome of magic"]
+pcgen_talenti = 36
+repo_talenti = 57
+pcgen_classi = 13
+repo_classi = 13
+
+["towers of high sorcery"]
+pcgen_talenti = 0
+repo_talenti = 0
+pcgen_classi = 1
+repo_classi = 0
+
+["unapproachable east"]
+pcgen_talenti = 30
+repo_talenti = 28
+pcgen_classi = 14
+repo_classi = 12
+
+["underdark"]
+pcgen_talenti = 24
+repo_talenti = 15
+pcgen_classi = 12
+repo_classi = 13
+
+["unearthed arcana"]
+pcgen_talenti = 38
+repo_talenti = 37
+pcgen_classi = 42
+repo_classi = 25
+
+["universal rules"]
+pcgen_talenti = 13
+repo_talenti = 0
+pcgen_classi = 27
+repo_classi = 0
+
+["weapons of legacy"]
+pcgen_talenti = 18
+repo_talenti = 21
+pcgen_classi = 1
+repo_classi = 1
+
+["web enhancement"]
+pcgen_talenti = 0
+repo_talenti = 0
+pcgen_classi = 4
+repo_classi = 4

@@ -1,0 +1,5 @@
+body{font:16px/1.5 system-ui,sans-serif;max-width:60rem;margin:1.5rem auto;padding:0 1rem;color:#222}
+header a{margin-right:1rem}label{display:block;margin:.8rem 0}.nome{font-weight:600;display:block}
+input[type=text],input[type=number],select,textarea{width:100%;max-width:40rem;padding:.3rem}
+small{display:block;color:#555}pre{background:#f4f1ea;padding:.8rem;overflow:auto;white-space:pre-wrap}
+.errore{color:#8a1c1c}.ok{color:#1d5c2b}li{margin:.2rem 0}

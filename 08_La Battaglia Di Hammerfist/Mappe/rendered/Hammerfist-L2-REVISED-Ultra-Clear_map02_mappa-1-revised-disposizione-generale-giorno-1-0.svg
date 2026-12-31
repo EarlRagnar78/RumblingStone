@@ -1679,7 +1679,7 @@
 <rect x="410" y="80" width="952" height="56" rx="4" fill="none" stroke="#2c2313" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.75"/>
 <text x="414" y="93" font-size="10.5" font-weight="bold" fill="#2c2313">Fronte sud della fortezza, 102 m: mura 12 m, torri 20 m, bastioni G1-G2 ai lati del cancello (griglia di precisione: MAPPA 2A REVISED)</text>
 <rect x="46" y="2880" width="1680" height="224" rx="4" fill="none" stroke="#2c2313" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.75"/>
-<text x="50" y="2893" font-size="10.5" font-weight="bold" fill="#2c2313">La piana a 520 m s.l.m.: gli accampamenti dell'orda stanno 500 m-1 km a sud delle mura, fuori mappa</text>
+<text x="50" y="2893" font-size="10.5" font-weight="bold" fill="#2c2313">La piana a 520 m s.l.m.: i bivacchi dell'orda stanno 500 m-1 km a sud delle mura, fuori mappa</text>
 <path d="M872 2082L872 962" fill="none" stroke="#ffffff" stroke-width="3.6" opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M872 2082L872 962" fill="none" stroke="#e0a100" stroke-width="2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="872" cy="2082" r="3.4" fill="#e0a100" stroke="#ffffff" stroke-width="1"/>
@@ -1756,7 +1756,7 @@
 <text x="68" y="3235" font-size="11" fill="#3b2e1e">AE45 — Hobgoblin Veterani + Sergenti (GS 1-2)</text>
 <circle cx="54" cy="3246" r="7" fill="#1a140a" stroke="#fff" stroke-width="1"/>
 <text x="54" y="3249.4" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">6</text>
-<text x="68" y="3250" font-size="11" fill="#3b2e1e">AD55 — Gorthak il Trifronte + ariete gigante (Boss)</text>
+<text x="68" y="3250" font-size="11" fill="#3b2e1e">AD55 — Gorthak il Trifronte, con l'ariete portato da due troll (Boss)</text>
 <circle cx="54" cy="3261" r="7" fill="#1a140a" stroke="#fff" stroke-width="1"/>
 <text x="54" y="3264.4" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">7</text>
 <text x="68" y="3265" font-size="11" fill="#3b2e1e">W56 — Doom Hand Warpriests (Chierici)</text>
@@ -1777,10 +1777,10 @@
 <text x="68" y="3340" font-size="11" fill="#3b2e1e">AE88 — War Adepts (Incantatori)</text>
 <circle cx="54" cy="3351" r="7" fill="#1a140a" stroke="#fff" stroke-width="1"/>
 <text x="54" y="3354.4" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">13</text>
-<text x="68" y="3355" font-size="11" fill="#3b2e1e">AD98 — Fauci di Palude + Cavaliere (Drago Nero Adulto Avanzato)</text>
+<text x="68" y="3355" font-size="11" fill="#3b2e1e">AD98 — Fauci di Palude + Cavaliere (Drago Nero Vecchio)</text>
 <line x1="46" y1="3366" x2="62" y2="3366" stroke="#e0a100" stroke-width="2" stroke-dasharray="6 3"/>
 <path d="M64 3366L59.67 3368.5L59.67 3363.5Z" fill="#e0a100"/>
-<text x="70" y="3370" font-size="11" fill="#3b2e1e">FASE 1 (round 1-5): fanteria avanza 200→80 m: AD72 → AD32</text>
+<text x="70" y="3370" font-size="11" fill="#3b2e1e">FASE 1 (round 1-5): la via della fanteria, dal fondo del pendio a 80 m: AD72 → AD32</text>
 <line x1="46" y1="3381" x2="62" y2="3381" stroke="#d62828" stroke-width="2" stroke-dasharray="6 3"/>
 <path d="M64 3381L59.67 3383.5L59.67 3378.5Z" fill="#d62828"/>
 <text x="70" y="3385" font-size="11" fill="#3b2e1e">FASE 2 (round 6-10): carica finale 80→0 m: AD32 → AD6</text>
@@ -1792,14 +1792,14 @@
 <text x="70" y="3415" font-size="11" fill="#3b2e1e">FASE 2: aggiramento Worg Riders (destra): BB25 → BE13 → AX5</text>
 <line x1="46" y1="3426" x2="62" y2="3426" stroke="#1d6fd8" stroke-width="2" stroke-dasharray="6 3"/>
 <path d="M64 3426L59.67 3428.5L59.67 3423.5Z" fill="#1d6fd8"/>
-<text x="70" y="3430" font-size="11" fill="#3b2e1e">Sorvoli di Fauci di Palude (quota 45 m): K98 → AD61 → P9 → AS9 → AD61</text>
+<text x="70" y="3430" font-size="11" fill="#3b2e1e">Sorvoli di Fauci di Palude (quota 45 m, 35 alla Torre Ovest): K98 → AD61 → P9 → AS9 → AD61</text>
 <line x1="46" y1="3441" x2="62" y2="3441" stroke="#8c2fb8" stroke-width="2" stroke-dasharray="6 3"/>
 <path d="M64 3441L59.67 3443.5L59.67 3438.5Z" fill="#8c2fb8"/>
 <text x="70" y="3445" font-size="11" fill="#3b2e1e">Giganti su per la strada fino al gomito M35 (100 m dalle mura): W72 → M73 → AW54 → M35</text>
 <rect x="46" y="3449" width="15" height="12" rx="2" fill="none" stroke="#2c2313" stroke-width="1.4" stroke-dasharray="4 3"/>
 <text x="68" y="3460" font-size="11" fill="#3b2e1e">N1–AU2 — Fronte sud della fortezza, 102 m: mura 12 m, torri 20 m, bastioni G1-G2 ai lati del cancello (griglia di precisione: MAPPA 2A REVISED)</text>
 <rect x="46" y="3464" width="15" height="12" rx="2" fill="none" stroke="#2c2313" stroke-width="1.4" stroke-dasharray="4 3"/>
-<text x="68" y="3475" font-size="11" fill="#3b2e1e">A101–BH108 — La piana a 520 m s.l.m.: gli accampamenti dell'orda stanno 500 m-1 km a sud delle mura, fuori mappa</text>
+<text x="68" y="3475" font-size="11" fill="#3b2e1e">A101–BH108 — La piana a 520 m s.l.m.: i bivacchi dell'orda stanno 500 m-1 km a sud delle mura, fuori mappa</text>
 <text x="46" y="3509" font-size="12" font-weight="bold" fill="#3b2e1e" letter-spacing="2">LEGENDA</text>
 <path d="M120 3505H1726" stroke="#7a6a50" stroke-width="0.7" opacity="0.7"/>
 <rect x="46.0" y="3515" width="19" height="15" fill="url(#t_deep)" stroke="#7a6a50" stroke-width="0.7"/>
@@ -1837,4 +1837,6 @@
 <use href="#pr_tower" x="886.0" y="3668" width="18" height="18"/>
 <text x="913.0" y="3681" font-size="11" fill="#3b2e1e">🗼 — Torre / struttura alta</text>
 <!-- fonte: Hammerfist-L2-REVISED-Ultra-Clear.md · SVG generato da scripts/render_map_svg.py (stile pergamena) · non modificare a mano -->
+<g class="cartiglio-quota"><rect x="50" y="140" width="288.07" height="78.41" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="194.04" y="170.57" font-size="26.58" font-weight="bold" text-anchor="middle" fill="#241c10">cancello e mura</text><text x="194.04" y="203.79" font-size="26.58" font-weight="bold" text-anchor="middle" fill="#241c10">+80 m (600 m s.l.m.)</text></g>
+<g class="cartiglio-quota"><rect x="106" y="2940" width="180.21" height="78.41" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="196.11" y="2970.57" font-size="26.58" font-weight="bold" text-anchor="middle" fill="#241c10">piana</text><text x="196.11" y="3003.79" font-size="26.58" font-weight="bold" text-anchor="middle" fill="#241c10">520 m s.l.m.</text></g>
 </svg>

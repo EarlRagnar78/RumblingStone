@@ -110,11 +110,11 @@ def _ref_esiste(ref: str) -> bool:
 
 def mai_arrivati(base: str, refs: "list[str]") -> "dict[str, list[str]]":
     """{percorso: [ref, ...]} dei file che `base` non ha mai avuto."""
-    percorsi_base = set(_git("log", base, "--name-only", "--format=").splitlines())
-    oggetti_base = {r.split(" ", 1)[0] for r in _git("rev-list", "--objects", base).splitlines()}
+    percorsi_base = set(_git("log", "--name-only", "--format=", "--end-of-options", base).splitlines())
+    oggetti_base = {r.split(" ", 1)[0] for r in _git("rev-list", "--objects", "--end-of-options", base).splitlines()}
     trovati: "dict[str, set[str]]" = defaultdict(set)
     for ref in refs:
-        for riga in _git("ls-tree", "-r", ref).splitlines():
+        for riga in _git("ls-tree", "-r", "--end-of-options", ref).splitlines():
             meta, percorso = riga.split("\t", 1)
             blob = meta.split()[2]
             if percorso in percorsi_base or blob in oggetti_base:
@@ -159,7 +159,7 @@ def indice_righe(base: str) -> tuple[set, dict, dict]:
 def righe_mai_arrivate(ref: str, base: str, indice) -> dict:
     """Le righe che `ref` aggiunge dal punto d'incontro con `base`, classificate."""
     tutte, per_file, per_nome = indice
-    punto = _git("merge-base", base, ref).strip()
+    punto = _git("merge-base", "--end-of-options", base, ref).strip()
     cur, tot, identiche, quasi, mancanti = None, 0, 0, 0, []
     for riga in _git("diff", "--no-renames", "-U0", punto, ref).splitlines():
         if riga.startswith("+++ "):
@@ -295,7 +295,7 @@ def main(argv: "list[str] | None" = None) -> int:
     if args.fetch:
         fetch()
     try:
-        _git("rev-parse", "--verify", "--quiet", args.base)
+        _git("rev-parse", "--verify", "--quiet", "--end-of-options", args.base)
     except RuntimeError:
         print(f"○ contenuti_nei_rami: il clone non ha {args.base} "
               "(checkout della CI? usare --fetch). Niente da misurare.")

@@ -2415,5 +2415,9 @@
   ],
   "notes": [
     "Contratto ricavato il 2026-11-09 dalla griglia di `08_La Battaglia Di Hammerfist/Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md` (mappa 2) con `import_ultraclear.py`. Griglia e contratto restano identici: lo controlla `scripts/tests/test_contratti_mappe.py`. Chi cambia la mappa cambia questo file e rigenera la griglia con `compile_map_json.py`."
-  ]
+  ],
+  "luogo": "Hammerfist, porta principale",
+  "quota": "600 m ; s.l.m., la soglia del cancello",
+  "dislivello": "+80 m ; sulla piana, che comincia alla riga 101",
+  "cartellini": ["F4 ; cancello e mura | +80 m (600 m s.l.m.)", "F104 ; piana | 520 m s.l.m."]
 }

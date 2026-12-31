@@ -12,6 +12,8 @@ party diviso). Il file viene committato subito (ADR-0007 vincolo 4).
 Uso:
     python3 scripts/session_wizard.py                 # interattivo
     python3 scripts/session_wizard.py --answers r.json  # non-interattivo (test/CI)
+    python3 scripts/session_wizard.py --risposte-json '{"xp_total": 800}'
+    python3 scripts/session_wizard.py --domande       # le domande in JSON, non scrive
     python3 scripts/dm.py session end                 # wizard + apply, orchestrato
 
 Risposte non-interattive: JSON con le chiavi di DEFAULT_ANSWERS (vedi
@@ -70,6 +72,96 @@ DEFAULT_ANSWERS: dict = {
     "splits": [],          # [{"pgs": "Tordek", "place": "...", "body": [righe]}]
 }
 
+#: Le domande per chi compila fuori dal terminale: (chiave, titolo, tipo).
+#: «testo_lungo» è una lista di righe, «json» una struttura.
+DOMANDE: "list[tuple[str, str, str]]" = [
+    ("date", "Data reale (YYYY-MM-DD)", "stringa"),
+    ("number", "Numero sessione", "intero"),
+    ("title", "Titolo della sessione", "stringa"),
+    ("players", "Giocatori presenti", "stringa"),
+    ("location", "Luogo in-mondo", "stringa"),
+    ("in_world", "Giorni in-mondo (es. 'from Day 19 to Day 20')", "stringa"),
+    ("xp_budget", "Budget XP", "stringa"),
+    ("summary", "Riassunto (2-4 paragrafi)", "testo_lungo"),
+    ("decisions", "Decisioni chiave", "testo_lungo"),
+    ("xp_lines", "XP: dettaglio incontri", "testo_lungo"),
+    ("xp_total", "XP totali a testa", "intero"),
+    ("loot", "Loot distribuito", "testo_lungo"),
+    ("march_clock", "March Clock (es. 'Day 19 → Day 20 (+1)')", "stringa"),
+    ("ritual_clock", "Ritual Clock Azarr Kul (es. '9/18 → 10/18')", "stringa"),
+    ("villain_clocks", "Villain clocks toccati (es. 'Sonjak 3→4, Ghaurush 0→1')", "stringa"),
+    ("png_status", "Cambi di stato dei PNG (es. 'Regiarix morto')", "stringa"),
+    ("hooks", "Hook per la prossima sessione", "testo_lungo"),
+    ("dm_notes", "Note private del DM (mai esportate)", "testo_lungo"),
+    ("splits", 'Party diviso: [{"pgs": …, "place": …, "body": [righe]}]', "json"),
+]
+
+
+# ------------------------------------------------------------------ controlli
+
+
+class RispostaNonValida(ValueError):
+    """Una risposta o un'opzione che il wizard non accetta (uscita 2)."""
+
+
+def data_iso(valore) -> str:
+    """`date` finisce nel nome del file: solo una data ISO vera."""
+    try:
+        return date.fromisoformat(valore).isoformat()
+    except (TypeError, ValueError):
+        raise RispostaNonValida("«date» vuole una data YYYY-MM-DD") from None
+
+
+def nome_file(nome: str) -> str:
+    """`--out` è un nome sotto campaign/sessions/, mai un percorso."""
+    if not re.fullmatch(r"[^./\\\x00][^/\\\x00]*\.md", nome) or len(nome.encode()) > 200:
+        raise RispostaNonValida("«--out» vuole un nome di file semplice che finisce in .md")
+    return nome
+
+
+def _righe(v) -> bool:
+    return isinstance(v, list) and all(isinstance(x, str) for x in v)
+
+
+def _blocco_split(v) -> bool:
+    return (isinstance(v, dict) and all(isinstance(v.get(k, ""), str) for k in ("pgs", "place"))
+            and (isinstance(v.get("body", []), str) or _righe(v.get("body", []))))
+
+
+def controlla_risposte(risposte) -> dict:
+    """Le risposte con i tipi di DEFAULT_ANSWERS; un `null` vale «non risposto»."""
+    if not isinstance(risposte, dict):
+        raise RispostaNonValida("le risposte vogliono un oggetto JSON")
+    a = {k: v for k, v in risposte.items() if v is not None}
+    for chiave, v in a.items():
+        if chiave not in DEFAULT_ANSWERS:
+            continue
+        difetto = DEFAULT_ANSWERS[chiave]
+        if chiave == "date":
+            a[chiave] = data_iso(v)
+        elif chiave in ("number", "xp_total"):
+            if type(v) is not int:  # bool è un int: non vale
+                raise RispostaNonValida(f"«{chiave}» vuole un intero")
+        elif chiave == "splits":
+            if not (isinstance(v, list) and all(map(_blocco_split, v))):
+                raise RispostaNonValida("«splits» vuole una lista di oggetti {pgs, place, body}")
+        elif isinstance(difetto, list):
+            if not _righe(v):
+                raise RispostaNonValida(f"«{chiave}» vuole una lista di stringhe")
+        elif not isinstance(v, str):
+            raise RispostaNonValida(f"«{chiave}» vuole una stringa")
+    return a
+
+
+def leggi_risposte(testo: str, fonte: str) -> dict:
+    try:
+        dati = json.loads(testo)
+    except (ValueError, RecursionError):
+        raise RispostaNonValida(f"{fonte} vuole un oggetto JSON") from None
+    if not isinstance(dati, dict):
+        raise RispostaNonValida(f"{fonte} vuole un oggetto JSON")
+    return controlla_risposte(dati)
+
 
 # ------------------------------------------------------------------ input
 
@@ -78,6 +170,15 @@ def _ask(prompt: str, default: str = "") -> str:
     suffix = f" [{default}]" if default else ""
     val = input(f"{prompt}{suffix}: ").strip()
     return val or default
+
+
+def _ask_valido(prompt: str, default: str, converti):
+    """Richiede finché la risposta passa: un refuso non butta via l'intervista."""
+    while True:
+        try:
+            return converti(_ask(prompt, default))
+        except ValueError:
+            print("  ✗ non valido, riprova")
 
 
 def _ask_multiline(prompt: str) -> list[str]:
@@ -106,8 +207,8 @@ def interactive_answers(sessions_dir: Path) -> dict:
     last_n, last_players = last_session_info(sessions_dir)
     a = dict(DEFAULT_ANSWERS)
     print("[wizard] Fine sessione — rispondi; invio = accetta il default.\n")
-    a["date"] = _ask("Data reale (YYYY-MM-DD)", date.today().isoformat())
-    a["number"] = int(_ask("Numero sessione", str(last_n + 1)))
+    a["date"] = _ask_valido("Data reale (YYYY-MM-DD)", date.today().isoformat(), data_iso)
+    a["number"] = _ask_valido("Numero sessione", str(last_n + 1), int)
     a["title"] = _ask("Titolo della sessione", a["title"])
     a["players"] = _ask("Giocatori presenti", last_players)
     a["location"] = _ask("Luogo in-mondo")
@@ -297,8 +398,13 @@ def render(a: dict, delta: "dict | None" = None) -> str:
 def main(argv: "list[str] | None" = None) -> int:
     ap = argparse.ArgumentParser(
         description="Wizard guidato di fine sessione → session log canonico.")
-    ap.add_argument("--answers", type=Path,
-                    help="JSON di risposte (non-interattivo, per test/CI)")
+    ap.add_argument("--domande", action="store_true",
+                    help="stampa in JSON le domande di fine sessione e non scrive")
+    fonte = ap.add_mutually_exclusive_group()
+    fonte.add_argument("--answers", type=Path,
+                       help="JSON di risposte (non-interattivo, per test/CI)")
+    fonte.add_argument("--risposte-json", metavar="TESTO",
+                       help="le stesse risposte come JSON inline")
     ap.add_argument("--out", help="nome file esplicito sotto campaign/sessions/")
     ap.add_argument("--no-commit", action="store_true", help="non committare il file")
     ap.add_argument("--no-guard", action="store_true",
@@ -307,6 +413,27 @@ def main(argv: "list[str] | None" = None) -> int:
     args = ap.parse_args(argv)
     repo = args.repo_root.resolve()
     sessions_dir = repo / SESSIONS_REL
+
+    if args.domande:
+        print(json.dumps([{"chiave": k, "titolo": t, "tipo": tipo}
+                          for k, t, tipo in DOMANDE], ensure_ascii=False))
+        return 0
+
+    risposte = None
+    try:
+        if args.out is not None:
+            nome_file(args.out)
+        if args.risposte_json is not None:
+            risposte = leggi_risposte(args.risposte_json, "--risposte-json")
+        elif args.answers:
+            try:
+                testo = args.answers.read_text(encoding="utf-8")
+            except (OSError, UnicodeError) as exc:
+                raise RispostaNonValida(f"--answers non si legge: {exc}") from None
+            risposte = leggi_risposte(testo, "--answers")
+    except RispostaNonValida as exc:
+        print(f"[wizard] ✗ {exc}", file=sys.stderr)
+        return 2
 
     if not args.no_guard:
         group = cfg.load_group(repo)
@@ -317,13 +444,15 @@ def main(argv: "list[str] | None" = None) -> int:
             print(f"[wizard] ✗ {exc}", file=sys.stderr)
             return 1
 
-    if args.answers:
+    if risposte is not None:
         a = dict(DEFAULT_ANSWERS)
-        a.update(json.loads(args.answers.read_text(encoding="utf-8")))
+        a.update(risposte)
+        ultimo, giocatori = last_session_info(sessions_dir)
         if a["date"] is None:
             a["date"] = date.today().isoformat()
         if a["number"] is None:
-            a["number"] = last_session_info(sessions_dir)[0] + 1
+            a["number"] = ultimo + 1
+        a["players"] = a["players"] or giocatori
     else:
         try:
             a = interactive_answers(sessions_dir)

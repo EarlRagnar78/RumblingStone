@@ -124,6 +124,10 @@ class ClassiDeiManuali(unittest.TestCase):
         from dmcore import progressione as P
         assert P.classe("warlock") == (6, ("vol",), 0.75)
         assert P.classe("berserker furioso") == P.classe("frenzied berserker")
+        # il Ninja (Complete Adventurer) sta solo nella pagina fuori sitemap di dndtools (R-212)
+        assert P.classe("ninja") == (6, ("rifl",), 0.75)
+        # il Lord of Tides (Sandstorm): l'indice di dndtools ha il collegamento rotto (R-213)
+        assert P.classe("lord of tides") == (8, ("temp", "vol"), 0.75)
         # una classe dell'SRD non viene mai sostituita da un manuale
         assert P.classe("fighter") == (10, ("temp",), 1.0)
 
@@ -263,6 +267,149 @@ class Incantesimi(unittest.TestCase):
         self.assertIn("Fireball", d35["liste"]["wizard"]["3"])
         self.assertIn("Flame Strike", d35["domini"]["sun"]["5"])
         self.assertIn("Fireball", pf["liste"]["wizard"]["3"])
+
+
+class ClasseDiPrestigioEOggetto(unittest.TestCase):
+    """R-319: BAB e TS di una classe di prestigio e potenziamento dell'oggetto, se la scheda li dichiara con la fonte."""
+
+    TEMPESTAS = ROOT / "Bestiario" / "png" / "Tempestas" / "Tempestas.md"
+    MAEWEN = ROOT / "Bestiario" / "png" / "Maewen" / "Maewen.md"
+
+    def _numeri(self, testo: str, nome: str):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp) / nome
+            d.mkdir()
+            p = d / f"{nome}.md"
+            p.write_text(testo, encoding="utf-8")
+            viol, nv = V.numeri(p)
+        return viol, {x["regola"] for x in nv}
+
+    def test_ts_del_cantore_dichiarati_con_la_fonte_tornano(self):
+        _, nv = self._numeri(self.TEMPESTAS.read_text(encoding="utf-8"), "Tempestas")
+        self.assertFalse({"numero.Temp", "numero.Rifl", "numero.Vol"} & nv)
+
+    def test_ts_senza_fonte_restano_non_verificabili(self):
+        testo = self.TEMPESTAS.read_text(encoding="utf-8")
+        testo = re.sub(r"`\[Private source — Frostburn, p\. 70, verificato[^`]*`", "", testo)
+        _, nv = self._numeri(testo, "Tempestas")
+        self.assertTrue({"numero.Temp", "numero.Rifl", "numero.Vol"} <= nv)
+
+    def test_ts_che_non_sommano_non_diventano_verdi(self):
+        testo = self.TEMPESTAS.read_text(encoding="utf-8").replace("Rifl +3, Vol +3 `[Private", "Rifl +2, Vol +3 `[Private")
+        _, nv = self._numeri(testo, "Tempestas")
+        self.assertIn("numero.Rifl", nv)
+        self.assertNotIn("numero.Vol", nv)
+
+    def test_bab_dichiarato_dalla_classe_di_prestigio(self):
+        testo = self.TEMPESTAS.read_text(encoding="utf-8")
+        self.assertIn("Cantore delle tempeste 3 BAB di classe +1, Temp +1", testo)
+        _, nv = self._numeri(testo, "Tempestas")
+        self.assertNotIn("numero.BAB", nv)
+        senza = testo.replace("BAB di classe +1, ", "")
+        _, nv = self._numeri(senza, "Tempestas")
+        self.assertIn("numero.BAB", nv)        # senza il BAB dichiarato lo scarto resta
+        sbagliato = testo.replace("BAB di classe +1, ", "BAB di classe +2, ")
+        _, nv = self._numeri(sbagliato, "Tempestas")
+        self.assertIn("numero.BAB", nv)
+
+    def test_una_classe_che_non_e_nel_tipo_non_conta(self):
+        testo = self.TEMPESTAS.read_text(encoding="utf-8").replace("Cantore delle tempeste 3 BAB di classe +1, Temp +1", "Mietitore di nubi 3 BAB di classe +1, Temp +1")
+        _, nv = self._numeri(testo, "Tempestas")
+        self.assertIn("numero.Temp", nv)
+
+    def test_amuleto_dei_pugni_nel_colpo_senz_armi(self):
+        _, nv = self._numeri(self.MAEWEN.read_text(encoding="utf-8"), "Maewen")
+        self.assertNotIn("numero.attacco", nv)
+
+    def test_senza_amuleto_l_attacco_resta_non_verificabile(self):
+        testo = self.MAEWEN.read_text(encoding="utf-8").replace("amuleto dei pugni potenti +1", "amuleto di legno").replace(
+            "amuleto dei pugni possenti +1", "amuleto di legno")
+        _, nv = self._numeri(testo, "Maewen")
+        self.assertIn("numero.attacco", nv)
+
+    def test_amuleto_non_spiega_un_attacco_con_un_arma(self):
+        testo = self.MAEWEN.read_text(encoding="utf-8").replace(
+            "Mischia colpo senz'armi +8/+3", "Mischia bastone da viaggio +8/+3", 1)
+        _, nv = self._numeri(testo, "Maewen")
+        self.assertIn("numero.attacco", nv)
+
+
+
+PREGEN = ROOT / "10-stand-alone" / "Il-Drappo-di-Tarsilia" / "PREGEN-SEI-SCHEDE-PF1E.md"
+PG_SCHEDE = ROOT / "PG" / "schede"
+
+
+class PregenPF1e(unittest.TestCase):
+    """Le sei pregenerate PF1e (R-324): sei schede, non una; un numero sbagliato si vede (ADR-0126)."""
+
+    def _esegui(self, *argv):
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            rc = V.main([*argv, "--json"])
+        return rc, json.loads(buf.getvalue())
+
+    def test_pregen_pf1e_sei_schede(self):
+        rc, d = self._esegui(str(PREGEN))
+        self.assertEqual(d["schede"], 6)
+        # la violazione sull'iniziativa di Tesio (+2 col talento Iniziativa Migliorata) è corretta: +6
+        self.assertEqual(d["violazioni"], [])
+
+    def test_pregen_pf1e_sbagliata_bocciata(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / PREGEN.name
+            testo = PREGEN.read_text(encoding="utf-8")
+            # la CA della prima scheda (Vanna Corsari) è 10+5+2+1 = 18: la si gonfia a 19
+            self.assertIn("**CA** 18, contatto 11", testo)
+            p.write_text(testo.replace("**CA** 18, contatto 11", "**CA** 19, contatto 11", 1), encoding="utf-8")
+            rc, d = self._esegui(str(p), "--check")
+        self.assertEqual(rc, 1)
+        v = [x for x in d["violazioni"] if x["regola"] == "numero.CA"]
+        self.assertEqual([(x["ha"], x["atteso"]) for x in v], [(19, 18)], d["violazioni"])
+        self.assertIn("VANNA", str(v[0].get("scheda", "")).upper())
+
+    def _variante(self, prima, dopo):
+        testo = PREGEN.read_text(encoding="utf-8")
+        self.assertIn(prima, testo)
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / PREGEN.name
+            p.write_text(testo.replace(prima, dopo, 1), encoding="utf-8")
+            return self._esegui(str(p))[1]
+
+    def test_meno_unicode_non_salta_la_scheda(self):
+        d = self._variante("**Des** 13 (+1)", "**Des** 9 (\u22121)")
+        self.assertIn(("numero.contatto", 9), [(x["regola"], x["atteso"]) for x in d["violazioni"]], d["violazioni"])
+
+    def test_riga_illeggibile_si_dichiara(self):
+        for prima, dopo, regola in (("**CA** 18, contatto 11", "**CA** 18, contatto: 11", "numero.CA"),
+                                    ("**Des** 13 (+1)", "**Des** tredici", "numero.CA"),
+                                    ("**Iniziativa** +", "**Iniziativa** circa +", "numero.iniziativa")):
+            d = self._variante(prima, dopo)
+            self.assertIn(regola, [x["regola"] for x in d["non_verificabili"] if x["verifica"] == "difese"
+                                   and x["scheda"].startswith("1")], dopo)
+
+    def test_taglia_la_ca_di_nocca_si_verifica(self):
+        d = self._variante("**CA** 18, contatto 15", "**CA** 19, contatto 15")
+        v = [(x["ha"], x["atteso"]) for x in d["violazioni"] if x["regola"] == "numero.CA"]
+        self.assertEqual(v, [(19, 18)], d["violazioni"])
+
+    def test_fuori_dalle_pregenerate_si_conta_e_si_taglia_come_prima(self):
+        # un master senza recinti con più «Talenti» resta una scheda, e la copia generata non ricontata
+        arco = ROOT / "08_La Battaglia Di Hammerfist" / "ARC08-01-GUIDA-DM.md"
+        self.assertEqual(self._esegui(str(arco))[1]["schede"], 1)
+        hb = PREGEN.parent / "homebrew" / "DRAPPO-FASCICOLO-SCHEDE.hb.md"
+        d = self._esegui(str(hb))[1]
+        self.assertEqual((d["schede"], d["violazioni"]), (1, []))
+
+    def test_il_titolo_nei_master_resta_quello_piu_vicino(self):
+        for recinto in (["```statblocco", "Talenti: Allerta", "```"], ["Talenti: Allerta"]):
+            righe = ["## Capitolo", "### Grimjaw", *recinto, "## Altro", "### Gorthak", *recinto[:-1],
+                     recinto[-1] if len(recinto) > 1 else "Talenti: Robustezza"]
+            self.assertEqual([b["titolo"] for b in V._blocchi_dei_fatti(righe, "dnd35")], ["Grimjaw", "Gorthak"])
+
+    def test_pg_schede_una_per_pg(self):
+        rc, d = self._esegui(str(PG_SCHEDE))
+        self.assertEqual(d["schede"], 4)
+        self.assertEqual(d["violazioni"], [])
 
 
 if __name__ == "__main__":

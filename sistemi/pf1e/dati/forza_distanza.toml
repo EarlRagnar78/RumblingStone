@@ -1,0 +1,27 @@
+# sistemi/pf1e/dati/forza_distanza.toml — la Forza nel danno delle armi a distanza dei libri PF1e (R-250)
+#
+# A MANO, con la fonte su ogni gruppo. La tabella delle armi del PRD non dice quali armi a distanza sono da lancio,
+# quindi qui si elencano solo quelle di cui il testo del PRD dice una cosa precisa. Solo nomi e numeri, nessun testo copiato.
+#
+# lancio: la Forza vale per intero nel danno, come per le armi da lancio.
+#   Core Rulebook e Ultimate Equipment, «Thrown Weapons» / «Melee and Ranged Weapons»: «The wielder applies his
+#   Strength modifier to damage dealt by thrown weapons (except for splash weapons)».
+#   Atlatl (Ultimate Combat), kestros (Ultimate Combat) e halfling sling staff (Ultimate Equipment): ognuno dice che
+#   la Forza vale «just as it does for thrown weapons». Boomerang, chakram, pilum e hunga munga sono armi da lancio
+#   nel testo della loro voce. INFERRED: amentum (il testo dice solo che si lancia il giavellotto con l'amentum) e
+#   throwing shield (il testo dice «designed for throwing», e della Forza non dice niente): la Forza per intero è la
+#   regola delle armi da lancio, non una frase della loro voce.
+# nessuna: la Forza non vale nel danno.
+#   Ultimate Equipment, «Melee and Ranged Weapons»: «A character cannot apply his Strength modifier on damage rolls
+#   with a projectile weapon unless it's a sling or a specially built composite shortbow or composite longbow».
+#   Le balestre sono armi a proiettile nel testo. INFERRED, per deduzione e non per citazione: le armi da fuoco delle
+#   tabelle `tabelle_da_fuoco`. Ultimate Combat le dice «ranged projectile weapons» che «work differently», e nessuna
+#   delle loro regole nomina la Forza né scrive un danno «+Str»: vale la regola generale dei proiettili.
+# Restano fuori, e il bonus di Forza non si giudica: le armi della Technology Guide, rope dart, tube arrow shooter,
+# autograpnel (Forza efficace 22 nel testo) e ogni altra arma a distanza senza una frase del PRD.
+
+[forza_distanza]
+lancio = ["amentum", "atlatl", "boomerang", "chakram", "halfling sling staff", "hunga munga", "kestros", "pilum", "throwing shield"]
+nessuna = ["double crossbow", "hand crossbow", "heavy crossbow", "light crossbow", "repeating hand crossbow",
+           "repeating heavy crossbow", "repeating light crossbow", "underwater heavy crossbow", "underwater light crossbow"]
+tabelle_da_fuoco = ["Firearms", "Early Firearms", "Advanced Firearms"]

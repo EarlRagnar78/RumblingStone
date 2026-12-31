@@ -56,3 +56,5 @@ Restituisci: i componenti toccati con il canale prima e dopo, le misure con il
 comando che le rifà, le date da scrivere nella roadmap, i limiti, e la riga
 «Documentazione da aggiornare:» con i documenti che la modifica tocca, oppure
 «nessuna».
+
+Nella catena composta: Produttore: nella catena di una richiesta mista viene dopo `sincronizzatore-giocato` e prima di `cartografo`; poi i verificatori e `autore-documenti` (ADR-0175).

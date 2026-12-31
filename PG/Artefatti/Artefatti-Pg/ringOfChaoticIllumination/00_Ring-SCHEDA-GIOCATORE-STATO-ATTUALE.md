@@ -43,7 +43,7 @@ Forgia. Sussurra segreti del divino e dell'arcano a chi lo porta.*
 | **Luce di Lathander** (Mag) | rapida · 1/giorno | *Luce del Giorno* (CL 15) raggio 18 m per 10 min; alleati nel raggio **+2 morale al colpo** per 3 round; nemici sensibili alla luce (draghi neri, creature di palude) **−2 al colpo e ai danni** |
 | **Ombra di Mask** (Mag) | rapida · 1/giorno | *Invisibilità Superiore* (CL 15) su di te **e** un alleato consenziente toccato, **5 round**; non richiede concentrazione |
 | **Dono dell'Unità** (Sop) | rapida · 1/giorno | un alleato entro **9 m** ottiene subito **un'azione standard extra** (non cambia la sua iniziativa) |
-| **Invocazione Tempesta di Fuoco** (Mag) | standard · 1/giorno | **8d6 fuoco** in raggio 9 m (gittata media); **Riflessi CD 19** dimezza; **gli alleati sono immuni** a questo scoppio |
+| **Invocazione Tempesta di Fuoco** (Mag) | standard · 1/giorno | **8d6 fuoco** in raggio 9 m (gittata media); **Riflessi CD 20** (la più alta fra 19 e 10 + metà del livello da warlock + Car; oggi 20) dimezza; **gli alleati sono immuni** a questo scoppio |
 
 **Ciò che dorme nell'Anello**: se Artemis venisse trasformato contro la sua
 volontà, l'Anello reagisce **da solo**. Non sai cosa farà finché non accade —
@@ -61,12 +61,12 @@ Blast***. Non è un potere dell'Anello: è un pezzo di quel che **è**.
 
 | | Effetto |
 |---|---|
-| **Se dona** | 🔴 **L'*Eldritch Blast* scende da 7d6 a 6d6, per sempre.** È il potere che Artemis usa **a ogni turno**: ~11% del colpo, per il resto della campagna. 🌱 Hella riceve **Il Rovo Eldritch** — **a volontà**, azione standard, contatto a distanza 18 m, **2d6** (metà rovi, metà fuoco) |
+| **Se dona** | 🔴 **L'*Eldritch Blast* scende da 6d6 a 5d6, per sempre.** È il potere che Artemis usa **a ogni turno**: ~17% del colpo, per il resto della campagna. 🌱 Hella riceve **Il Rovo Eldritch** — **a volontà**, azione standard, contatto a distanza 18 m, **2d6** (metà rovi, metà fuoco) |
 | 🟢 **Reazione dell'Anello al dono** | **non commenta** — e per un oggetto nato dal *caos ordinato* della Forgia il silenzio è assenso. 🟢 Poi, la prima volta che Hella usa il Rovo davanti ad Artemis, **l'Anello si illumina di riflesso**: riconosce la propria fiamma |
 | 🔴 **Reazione al rifiuto** | **si spegne 24 ore**, tutto compreso: Ali d'Ombra, Passo d'Ombra, i quattro 1/giorno, la Doppia Fiamma. Non è Moradin — è l'Anello, **nato dalla Colonna di Mithral della Forgia**, che ha visto il portatore dire di no **alla Forgia**. Dopo, tutto come prima. ⚠️ E il DM segna in privato che **«ciò che dorme nell'Anello» ha visto** |
-| 🌱 **La restituzione** | **una volta sola, per sempre** (Collana, potere #6): Hella può **rendergli il settimo dado per una scena intera**. Poi mai più |
+| 🌱 **La restituzione** | **una volta sola, per sempre** (Collana, potere #6): Hella può **rendergli il sesto dado per una scena intera**. Poi mai più |
 
-⚠️ **Se Artemis non dona, l'*Eldritch Blast* resta a 7d6** e questa sezione non si applica.
+⚠️ **Se Artemis non dona, l'*Eldritch Blast* resta a 6d6** e questa sezione non si applica.
 🔎 **Nota di sistema**: le invocazioni di un warlock sono **a volontà**, non a slot — un warlock paga sull'Anello o sul proprio Blast, mai su una tabella di incantesimi.
 
 ---

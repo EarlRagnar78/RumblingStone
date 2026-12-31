@@ -1,0 +1,1039 @@
+# sistemi/pf2e/dati/veleni_malattie.toml: malattie e maledizioni (i veleni sono oggetti) (R-320, lotto 3)
+#
+# GENERATO da plans/esperimenti/r320-pf2e-pericoli/estrai_pericoli_pf2e.py dall'indice di Archives of
+# Nethys (Community Use Policy di Paizo, OGL 1.0a). Non si corregge a mano. Solo nomi e numeri.
+# `legacy`: stesso nome in un manuale più recente (deduzione per data di uscita). `*_avventura_per_fonte`:
+# Product Identity di Paizo: solo il conto per titolo di prodotto, nessun nome di pericolo, malattia o maledizione.
+
+[[malattie]]
+nome = "Addiction"
+fonte = "Gamemastery Guide"
+rarita = "common"
+
+[[malattie]]
+nome = "Addictive Exhaustion"
+fonte = "Monsters of Myth"
+rarita = "unique"
+livello = 15
+tratti = ["Disease", "Unique"]
+
+[[malattie]]
+nome = "Blightburn Sickness"
+fonte = "Treasure Vault (Remastered)"
+rarita = "uncommon"
+livello = 15
+cd = 32
+ts = "fortitude"
+tratti = ["Disease", "Uncommon"]
+
+[[malattie]]
+nome = "Blinding Sickness"
+fonte = "GM Core"
+rarita = "common"
+livello = 7
+cd = 23
+ts = "fortitude"
+tratti = ["Disease"]
+
+[[malattie]]
+nome = "Bog Rot"
+fonte = "GM Core"
+rarita = "common"
+livello = 0
+cd = 13
+ts = "fortitude"
+tratti = ["Disease"]
+
+[[malattie]]
+nome = "Bonechill"
+fonte = "GM Core"
+rarita = "common"
+livello = 5
+cd = 20
+ts = "fortitude"
+tratti = ["Disease", "Primal"]
+
+[[malattie]]
+nome = "Brain Worms"
+fonte = "GM Core"
+rarita = "common"
+livello = 11
+cd = 28
+ts = "fortitude"
+tratti = ["Disease", "Virulent"]
+
+[[malattie]]
+nome = "Bubonic Plague"
+fonte = "GM Core"
+rarita = "common"
+livello = 3
+cd = 17
+ts = "fortitude"
+tratti = ["Disease"]
+
+[[malattie]]
+nome = "Choking Death"
+fonte = "GM Core"
+rarita = "common"
+livello = 6
+cd = 22
+ts = "fortitude"
+tratti = ["Disease"]
+
+[[malattie]]
+nome = "Cocytan Filth"
+fonte = "Bestiary 2"
+rarita = "common"
+livello = 3
+cd = 18
+ts = "fortitude"
+
+[[malattie]]
+nome = "Crimson Ooze"
+fonte = "GM Core"
+rarita = "common"
+livello = 15
+cd = 34
+ts = "fortitude"
+tratti = ["Disease", "Virulent"]
+
+[[malattie]]
+nome = "Daemonic Famine"
+fonte = "Bestiary 2"
+rarita = "common"
+livello = 11
+cd = 29
+ts = "fortitude"
+
+[[malattie]]
+nome = "Fleshgout"
+fonte = "Bestiary 2"
+rarita = "common"
+livello = 10
+cd = 28
+ts = "fortitude"
+
+[[malattie]]
+nome = "Fly Pox"
+fonte = "Bestiary 2"
+rarita = "common"
+livello = 1
+cd = 16
+ts = "fortitude"
+
+[[malattie]]
+nome = "Malaria"
+fonte = "GM Core"
+rarita = "common"
+livello = 2
+cd = 16
+ts = "fortitude"
+tratti = ["Disease"]
+
+[[malattie]]
+nome = "Nightmare Fever"
+fonte = "GM Core"
+rarita = "common"
+livello = 8
+cd = 25
+ts = "will"
+tratti = ["Disease", "Occult"]
+
+[[malattie]]
+nome = "Scarlet Fever"
+fonte = "GM Core"
+rarita = "common"
+livello = 1
+cd = 13
+ts = "fortitude"
+tratti = ["Disease"]
+
+[[malattie]]
+nome = "Scarlet Leprosy"
+fonte = "GM Core"
+rarita = "common"
+livello = 4
+cd = 19
+ts = "fortitude"
+tratti = ["Disease", "Virulent"]
+
+[[malattie]]
+nome = "Sewer Haze"
+fonte = "GM Core"
+rarita = "common"
+livello = 7
+cd = 23
+ts = "fortitude"
+tratti = ["Disease", "Virulent"]
+
+[[malattie]]
+nome = "Tetanus"
+fonte = "GM Core"
+rarita = "common"
+livello = 1
+cd = 14
+ts = "fortitude"
+tratti = ["Disease"]
+
+[[malattie]]
+nome = "Tuberculosis"
+fonte = "GM Core"
+rarita = "common"
+livello = 1
+cd = 15
+ts = "fortitude"
+tratti = ["Disease"]
+
+[[malattie]]
+nome = "Void Death"
+fonte = "Bestiary 2"
+rarita = "common"
+livello = 1
+cd = 17
+ts = "fortitude"
+
+[[malattie_legacy]]
+nome = "Blinding Sickness"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 7
+cd = 23
+ts = "fortitude"
+tratti = ["Disease"]
+
+[[malattie_legacy]]
+nome = "Bog Rot"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 0
+cd = 13
+ts = "fortitude"
+tratti = ["Disease"]
+
+[[malattie_legacy]]
+nome = "Bonechill"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 5
+cd = 20
+ts = "fortitude"
+tratti = ["Disease", "Necromancy", "Primal"]
+
+[[malattie_legacy]]
+nome = "Brain Worms"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 11
+cd = 28
+ts = "fortitude"
+tratti = ["Disease", "Virulent"]
+
+[[malattie_legacy]]
+nome = "Bubonic Plague"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 3
+cd = 17
+ts = "fortitude"
+tratti = ["Disease"]
+
+[[malattie_legacy]]
+nome = "Choking Death"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 6
+cd = 22
+ts = "fortitude"
+tratti = ["Disease"]
+
+[[malattie_legacy]]
+nome = "Crimson Ooze"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 15
+cd = 34
+ts = "fortitude"
+tratti = ["Disease", "Virulent"]
+
+[[malattie_legacy]]
+nome = "Malaria"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 2
+cd = 16
+ts = "fortitude"
+tratti = ["Disease"]
+
+[[malattie_legacy]]
+nome = "Nightmare Fever"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 8
+cd = 25
+ts = "will"
+tratti = ["Disease", "Necromancy", "Occult"]
+
+[[malattie_legacy]]
+nome = "Scarlet Fever"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 1
+cd = 13
+ts = "fortitude"
+tratti = ["Disease"]
+
+[[malattie_legacy]]
+nome = "Scarlet Leprosy"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 4
+cd = 19
+ts = "fortitude"
+tratti = ["Disease", "Virulent"]
+
+[[malattie_legacy]]
+nome = "Sewer Haze"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 7
+cd = 23
+ts = "fortitude"
+tratti = ["Disease", "Virulent"]
+
+[[malattie_legacy]]
+nome = "Tetanus"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 1
+cd = 14
+ts = "fortitude"
+tratti = ["Disease"]
+
+[[malattie_legacy]]
+nome = "Tuberculosis"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 1
+cd = 15
+ts = "fortitude"
+tratti = ["Disease"]
+
+[malattie_avventura_per_fonte]
+"Pathfinder #155: Lord of the Black Sands" = 1
+"Pathfinder #163: Ruins of Gauntlight" = 1
+"Pathfinder #164: Hands of the Devil" = 2
+"Pathfinder #170: Spoken on the Song Wind" = 1
+"Pathfinder #203 Shepherd of Decay" = 2
+"Pathfinder #225: Vaultlines" = 1
+"Rusthenge" = 1
+
+[[maledizioni]]
+nome = "Arrow Attracting"
+fonte = "Gamemastery Guide"
+rarita = "rare"
+livello = 8
+tratti = ["Abjuration", "Cursed", "Magical", "Rare"]
+
+[[maledizioni]]
+nome = "Arsonous"
+fonte = "GM Core"
+rarita = "rare"
+livello = 7
+tratti = ["Cursed", "Fire", "Magical", "Rare"]
+
+[[maledizioni]]
+nome = "Backbiting"
+fonte = "Gamemastery Guide"
+rarita = "rare"
+livello = 4
+tratti = ["Cursed", "Evocation", "Magical", "Rare"]
+
+[[maledizioni]]
+nome = "Bloodbiter"
+fonte = "GM Core"
+rarita = "rare"
+livello = 6
+tratti = ["Cursed", "Magical", "Rare"]
+
+[[maledizioni]]
+nome = "Boastful Prince's Scourge"
+fonte = "Dark Archive (Remastered)"
+rarita = "rare"
+livello = 7
+cd = 23
+ts = "will"
+tratti = ["Curse", "Magical", "Polymorph", "Rare"]
+
+[[maledizioni]]
+nome = "Boatman's Toll"
+fonte = "Impossible Lands"
+rarita = "common"
+livello = 20
+cd = 43
+ts = "will"
+tratti = ["Curse", "Death", "Magical", "Necromancy"]
+
+[[maledizioni]]
+nome = "Came Back Wrong"
+fonte = "Feybound"
+rarita = "common"
+livello = 10
+cd = 27
+ts = "will"
+tratti = ["Curse", "Magical"]
+
+[[maledizioni]]
+nome = "Consummate Liar"
+fonte = "Impossible Lands"
+rarita = "common"
+livello = 14
+cd = 31
+ts = "will"
+tratti = ["Curse", "Enchantment", "Magical", "Mental"]
+
+[[maledizioni]]
+nome = "Coward's Roots"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 5
+cd = 20
+ts = "will"
+tratti = ["Curse", "Enchantment", "Fear", "Magical", "Mental"]
+
+[[maledizioni]]
+nome = "Cowards's Roots"
+fonte = "GM Core"
+rarita = "common"
+livello = 5
+cd = 20
+ts = "will"
+tratti = ["Curse", "Emotion", "Fear", "Magical", "Mental"]
+
+[[maledizioni]]
+nome = "Curse of Biting Swarms"
+fonte = "Impossible Lands"
+rarita = "common"
+livello = 5
+cd = 20
+ts = "fort"
+tratti = ["Curse", "Magical", "Transmutation"]
+
+[[maledizioni]]
+nome = "Curse of Nightmares"
+fonte = "GM Core"
+rarita = "common"
+livello = 2
+cd = 16
+ts = "will"
+tratti = ["Curse", "Magical", "Mental"]
+
+[[maledizioni]]
+nome = "Curse of Petulant Whispers"
+fonte = "Impossible Lands"
+rarita = "common"
+livello = 2
+cd = 16
+ts = "will"
+tratti = ["Auditory", "Curse", "Illusion", "Magical"]
+
+[[maledizioni]]
+nome = "Curse of Slumber"
+fonte = "GM Core"
+rarita = "common"
+livello = 11
+cd = 28
+ts = "fortitude"
+tratti = ["Curse", "Incapacitation", "Magical", "Sleep"]
+
+[[maledizioni]]
+nome = "Curse of the Abandoned"
+fonte = "Feybound"
+rarita = "common"
+livello = 12
+cd = 30
+ts = "will"
+tratti = ["Curse", "Magical"]
+
+[[maledizioni]]
+nome = "Curse of the Interloper"
+fonte = "Feybound"
+rarita = "common"
+tratti = ["Curse", "Magical"]
+
+[[maledizioni]]
+nome = "Curse of the Ravenous"
+fonte = "GM Core"
+rarita = "common"
+livello = 5
+cd = 20
+ts = "fortitude"
+tratti = ["Curse", "Magical"]
+
+[[maledizioni]]
+nome = "Curse of the Rotting Heart"
+fonte = "Impossible Lands"
+rarita = "common"
+livello = 9
+cd = 25
+ts = "will"
+tratti = ["Curse", "Magical", "Necromancy"]
+
+[[maledizioni]]
+nome = "Degenerating"
+fonte = "GM Core"
+rarita = "rare"
+livello = 5
+tratti = ["Acid", "Cursed", "Magical", "Rare"]
+
+[[maledizioni]]
+nome = "Dependent"
+fonte = "Gamemastery Guide"
+rarita = "rare"
+livello = 9
+tratti = ["Cursed", "Magical", "Rare", "Transmutation"]
+
+[[maledizioni]]
+nome = "Dreary"
+fonte = "Gamemastery Guide"
+rarita = "rare"
+livello = 3
+tratti = ["Conjuration", "Cursed", "Magical", "Rare"]
+
+[[maledizioni]]
+nome = "Enforced Hospitality"
+fonte = "Dark Archive (Remastered)"
+rarita = "rare"
+livello = 13
+cd = 31
+ts = "will"
+tratti = ["Curse", "Magical", "Mental", "Rare"]
+
+[[maledizioni]]
+nome = "Erratic Transposing"
+fonte = "Gamemastery Guide"
+rarita = "rare"
+livello = 11
+tratti = ["Conjuration", "Cursed", "Magical", "Rare"]
+
+[[maledizioni]]
+nome = "Forbidding Knowledge"
+fonte = "Dark Archive (Remastered)"
+rarita = "rare"
+livello = 11
+cd = 28
+ts = "will"
+tratti = ["Curse", "Magical", "Rare"]
+
+[[maledizioni]]
+nome = "Frozen Heart Curse"
+fonte = "Feybound"
+rarita = "common"
+livello = 4
+cd = 19
+ts = "fortitude"
+tratti = ["Cold", "Curse", "Magical"]
+
+[[maledizioni]]
+nome = "Grandstanding"
+fonte = "GM Core"
+rarita = "rare"
+livello = 11
+tratti = ["Cursed", "Magical", "Rare"]
+
+[[maledizioni]]
+nome = "Grave Curse"
+fonte = "GM Core"
+rarita = "common"
+tratti = ["Curse", "Magical"]
+
+[[maledizioni]]
+nome = "Immutable Fate"
+fonte = "Feybound"
+rarita = "common"
+livello = 6
+cd = 22
+ts = "will"
+tratti = ["Curse", "Magical"]
+
+[[maledizioni]]
+nome = "Lord's Arrogance"
+fonte = "Impossible Lands"
+rarita = "common"
+livello = 7
+cd = 23
+ts = "will"
+tratti = ["Curse", "Enchantment", "Magical", "Mental"]
+
+[[maledizioni]]
+nome = "Mourner's Curse"
+fonte = "Feybound"
+rarita = "common"
+livello = 5
+cd = 20
+ts = "will"
+tratti = ["Curse", "Emotion", "Magical"]
+
+[[maledizioni]]
+nome = "Oath of the Flesh"
+fonte = "GM Core"
+rarita = "common"
+livello = 7
+cd = 23
+ts = "fortitude"
+tratti = ["Curse", "Magical"]
+
+[[maledizioni]]
+nome = "Oathbreaker Curse"
+fonte = "Feybound"
+rarita = "common"
+livello = 9
+cd = 26
+ts = "will"
+tratti = ["Curse", "Magical"]
+
+[[maledizioni]]
+nome = "Overdramatic"
+fonte = "Gamemastery Guide"
+rarita = "rare"
+livello = 5
+tratti = ["Cursed", "Evocation", "Magical", "Rare"]
+
+[[maledizioni]]
+nome = "Pledged Revival"
+fonte = "Feybound"
+rarita = "common"
+livello = 8
+cd = 24
+ts = "will"
+tratti = ["Curse", "Magical"]
+
+[[maledizioni]]
+nome = "Rage of the Excommunicant"
+fonte = "Dark Archive (Remastered)"
+rarita = "rare"
+livello = 10
+cd = 27
+ts = "will"
+tratti = ["Curse", "Magical", "Mental", "Rare"]
+
+[[maledizioni]]
+nome = "Raucous"
+fonte = "GM Core"
+rarita = "rare"
+livello = 3
+tratti = ["Cursed", "Magical", "Rare"]
+
+[[maledizioni]]
+nome = "Ravenous"
+fonte = "GM Core"
+rarita = "rare"
+livello = 1
+tratti = ["Cursed", "Magical", "Rare"]
+
+[[maledizioni]]
+nome = "Reviled of Nature"
+fonte = "GM Core"
+rarita = "common"
+livello = 18
+cd = 38
+ts = "will"
+tratti = ["Curse", "Emotion", "Magical", "Mental"]
+
+[[maledizioni]]
+nome = "Reviling Earth"
+fonte = "GM Core"
+rarita = "common"
+livello = 12
+cd = 30
+ts = "fortitude"
+tratti = ["Curse", "Death", "Magical"]
+
+[[maledizioni]]
+nome = "Sellsword's Folly"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 9
+cd = 26
+ts = "will"
+tratti = ["Curse", "Emotion", "Enchantment", "Magical", "Mental"]
+
+[[maledizioni]]
+nome = "Sellswords's Folly"
+fonte = "GM Core"
+rarita = "common"
+livello = 9
+cd = 26
+ts = "will"
+tratti = ["Curse", "Emotion", "Magical", "Mental"]
+
+[[maledizioni]]
+nome = "Sinful Tongue"
+fonte = "Dark Archive (Remastered)"
+rarita = "rare"
+livello = 7
+cd = 23
+ts = "will"
+tratti = ["Curse", "Magical", "Mental", "Rare"]
+
+[[maledizioni]]
+nome = "Slayer's Haunt"
+fonte = "GM Core"
+rarita = "common"
+livello = 4
+cd = 19
+ts = "will"
+tratti = ["Curse", "Illusion", "Magical", "Visual"]
+
+[[maledizioni]]
+nome = "Spirit Anchor"
+fonte = "GM Core"
+rarita = "common"
+livello = 13
+cd = 31
+ts = "fortitude"
+tratti = ["Curse", "Magical"]
+
+[[maledizioni]]
+nome = "Staining"
+fonte = "GM Core"
+rarita = "rare"
+livello = 1
+tratti = ["Cursed", "Magical", "Rare"]
+
+[[maledizioni]]
+nome = "Swarming Words"
+fonte = "Dark Archive (Remastered)"
+rarita = "rare"
+livello = 9
+cd = 26
+ts = "fortitude"
+tratti = ["Curse", "Magical", "Rare"]
+
+[[maledizioni]]
+nome = "Sword of Anathema"
+fonte = "GM Core"
+rarita = "common"
+livello = 20
+cd = 40
+ts = "will"
+tratti = ["Curse", "Divine"]
+
+[[maledizioni]]
+nome = "Theft of Thought"
+fonte = "GM Core"
+rarita = "common"
+livello = 3
+cd = 18
+ts = "will"
+tratti = ["Curse", "Magical", "Mental"]
+
+[[maledizioni]]
+nome = "Thief's Burden"
+fonte = "Dark Archive (Remastered)"
+rarita = "rare"
+livello = 1
+cd = 15
+ts = "fortitude"
+tratti = ["Curse", "Magical", "Rare"]
+
+[[maledizioni]]
+nome = "Thief's Retribution"
+fonte = "GM Core"
+rarita = "common"
+livello = 19
+cd = 39
+ts = "fortitude"
+tratti = ["Curse", "Magical"]
+
+[[maledizioni]]
+nome = "Unending Thirst"
+fonte = "GM Core"
+rarita = "common"
+livello = 15
+cd = 32
+ts = "fortitude"
+tratti = ["Curse", "Magical"]
+
+[[maledizioni]]
+nome = "Unraveling Skin"
+fonte = "Dark Archive (Remastered)"
+rarita = "rare"
+livello = 5
+cd = 20
+ts = "fortitude"
+tratti = ["Curse", "Magical", "Rare"]
+
+[[maledizioni]]
+nome = "Withering"
+fonte = "Gamemastery Guide"
+rarita = "rare"
+livello = 13
+tratti = ["Cursed", "Magical", "Necromancy", "Rare"]
+
+[[maledizioni]]
+nome = "Wizard's Ward"
+fonte = "GM Core"
+rarita = "common"
+livello = 6
+cd = 22
+ts = "will"
+tratti = ["Curse", "Magical"]
+
+[[maledizioni_legacy]]
+nome = "Arsonous"
+fonte = "Gamemastery Guide"
+rarita = "rare"
+livello = 7
+tratti = ["Cursed", "Evocation", "Fire", "Magical", "Rare"]
+
+[[maledizioni_legacy]]
+nome = "Bloodbiter"
+fonte = "Gamemastery Guide"
+rarita = "rare"
+livello = 6
+tratti = ["Cursed", "Magical", "Necromancy", "Rare"]
+
+[[maledizioni_legacy]]
+nome = "Boastful Prince's Scourge"
+fonte = "Dark Archive"
+rarita = "rare"
+livello = 7
+cd = 23
+ts = "will"
+tratti = ["Curse", "Magical", "Polymorph", "Rare", "Transmutation"]
+
+[[maledizioni_legacy]]
+nome = "Curse of Nightmares"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 2
+cd = 16
+ts = "will"
+tratti = ["Curse", "Illusion", "Magical", "Mental"]
+
+[[maledizioni_legacy]]
+nome = "Curse of Slumber"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 11
+cd = 28
+ts = "fortitude"
+tratti = ["Curse", "Incapacitation", "Magical", "Necromancy", "Sleep"]
+
+[[maledizioni_legacy]]
+nome = "Curse of the Ravenous"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 5
+cd = 20
+ts = "fortitude"
+tratti = ["Curse", "Magical", "Transmutation"]
+
+[[maledizioni_legacy]]
+nome = "Degenerating"
+fonte = "Gamemastery Guide"
+rarita = "rare"
+livello = 5
+tratti = ["Acid", "Cursed", "Magical", "Necromancy", "Rare"]
+
+[[maledizioni_legacy]]
+nome = "Enforced Hospitality"
+fonte = "Dark Archive"
+rarita = "rare"
+livello = 13
+cd = 31
+ts = "will"
+tratti = ["Curse", "Enchantment", "Magical", "Mental", "Rare"]
+
+[[maledizioni_legacy]]
+nome = "Forbidding Knowledge"
+fonte = "Dark Archive"
+rarita = "rare"
+livello = 11
+cd = 28
+ts = "will"
+tratti = ["Abjuration", "Curse", "Magical", "Rare"]
+
+[[maledizioni_legacy]]
+nome = "Grandstanding"
+fonte = "Gamemastery Guide"
+rarita = "rare"
+livello = 11
+tratti = ["Cursed", "Enchantment", "Magical", "Rare"]
+
+[[maledizioni_legacy]]
+nome = "Grave Curse"
+fonte = "Gamemastery Guide"
+rarita = "common"
+tratti = ["Curse", "Magical", "Necromancy"]
+
+[[maledizioni_legacy]]
+nome = "Oath of the Flesh"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 7
+cd = 23
+ts = "fortitude"
+tratti = ["Abjuration", "Curse", "Magical"]
+
+[[maledizioni_legacy]]
+nome = "Rage of the Excommunicant"
+fonte = "Dark Archive"
+rarita = "rare"
+livello = 10
+cd = 27
+ts = "will"
+tratti = ["Curse", "Enchantment", "Magical", "Mental", "Rare"]
+
+[[maledizioni_legacy]]
+nome = "Raucous"
+fonte = "Gamemastery Guide"
+rarita = "rare"
+livello = 3
+tratti = ["Cursed", "Magical", "Rare", "Transmutation"]
+
+[[maledizioni_legacy]]
+nome = "Ravenous"
+fonte = "Gamemastery Guide"
+rarita = "rare"
+livello = 1
+tratti = ["Cursed", "Evocation", "Magical", "Rare"]
+
+[[maledizioni_legacy]]
+nome = "Reviled of Nature"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 18
+cd = 38
+ts = "will"
+tratti = ["Curse", "Emotion", "Enchantment", "Magical", "Mental"]
+
+[[maledizioni_legacy]]
+nome = "Reviling Earth"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 12
+cd = 30
+ts = "fortitude"
+tratti = ["Curse", "Death", "Magical", "Necromancy"]
+
+[[maledizioni_legacy]]
+nome = "Sinful Tongue"
+fonte = "Dark Archive"
+rarita = "rare"
+livello = 7
+cd = 23
+ts = "will"
+tratti = ["Curse", "Enchantment", "Magical", "Mental", "Rare"]
+
+[[maledizioni_legacy]]
+nome = "Slayer's Haunt"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 4
+cd = 19
+ts = "will"
+tratti = ["Curse", "Illusion", "Magical", "Visual"]
+
+[[maledizioni_legacy]]
+nome = "Spirit Anchor"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 13
+cd = 31
+ts = "fortitude"
+tratti = ["Curse", "Magical", "Necromancy", "Negative", "Void"]
+
+[[maledizioni_legacy]]
+nome = "Staining"
+fonte = "Gamemastery Guide"
+rarita = "rare"
+livello = 1
+tratti = ["Cursed", "Magical", "Rare", "Transmutation"]
+
+[[maledizioni_legacy]]
+nome = "Swarming Words"
+fonte = "Dark Archive"
+rarita = "rare"
+livello = 9
+cd = 26
+ts = "fortitude"
+tratti = ["Conjuration", "Curse", "Magical", "Rare"]
+
+[[maledizioni_legacy]]
+nome = "Sword of Anathema"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 20
+cd = 40
+ts = "will"
+tratti = ["Curse", "Divine", "Evocation"]
+
+[[maledizioni_legacy]]
+nome = "Theft of Thought"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 3
+cd = 18
+ts = "will"
+tratti = ["Curse", "Enchantment", "Magical", "Mental"]
+
+[[maledizioni_legacy]]
+nome = "Thief's Burden"
+fonte = "Dark Archive"
+rarita = "rare"
+livello = 1
+cd = 15
+ts = "fortitude"
+tratti = ["Curse", "Magical", "Rare", "Transmutation"]
+
+[[maledizioni_legacy]]
+nome = "Thief's Retribution"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 19
+cd = 39
+ts = "fortitude"
+tratti = ["Conjuration", "Curse", "Magical"]
+
+[[maledizioni_legacy]]
+nome = "Unending Thirst"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 15
+cd = 32
+ts = "fortitude"
+tratti = ["Curse", "Magical", "Transmutation"]
+
+[[maledizioni_legacy]]
+nome = "Unraveling Skin"
+fonte = "Dark Archive"
+rarita = "rare"
+livello = 5
+cd = 20
+ts = "fortitude"
+tratti = ["Curse", "Magical", "Necromancy", "Rare"]
+
+[[maledizioni_legacy]]
+nome = "Wizard's Ward"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 6
+cd = 22
+ts = "will"
+tratti = ["Abjuration", "Curse", "Magical"]
+
+[maledizioni_avventura_per_fonte]
+"Crown of the Kobold King" = 1
+"Gatewalkers (Hardcover)" = 3
+"Kingmaker Adventure Path" = 1
+"Kingmaker Companion Guide" = 1
+"Pathfinder #170: Spoken on the Song Wind" = 1
+"Pathfinder #187: The Seventh Arch" = 1
+"Pathfinder #188: They Watched the Stars" = 1
+"Pathfinder #189: Dreamers of the Nameless Spires" = 1
+"Pathfinder #194: Cult of the Cave Worm" = 1
+"Pathfinder #197: Let the Leaves Fall" = 1
+"Pathfinder #199: To Bloom Below the Web" = 1
+"Pathfinder #217: Death Sails a Wine-Dark Sea" = 2
+"Season of Ghosts (Hardcover)" = 2

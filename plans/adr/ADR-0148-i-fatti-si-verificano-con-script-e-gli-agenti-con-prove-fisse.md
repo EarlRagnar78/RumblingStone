@@ -127,3 +127,8 @@ tutti `type: llm`: ogni esito dipende da un modello che giudica.
   scrivere fuori dal worktree con un percorso assoluto. I casi di oggi
   permettono Read, Glob, Grep e Bash.
 - La qualità della prosa resta al voto alla cieca di Jfs (ADR-0093).
+
+## Aggiornamento 2026-12-23 · Promozione a stable
+
+Ok di Jfs su card (ADR-0099, addendum dello stesso giorno). `verifica_rimandi.py` è nel canale stable: un rimando rotto ferma il merge. Il
+cricchetto degli agenti resta in testing.

@@ -1,0 +1,2 @@
+ferocia 3 | bene | N=12000 | senza brecce G1-2 70.8 ±0.8 | breccia G3 54.3 ±0.9 | un obiettivo fallito 0.3 ±0.1
+ferocia 3 | caso | N=12000 | senza brecce G1-2 13.7 ±0.6 | breccia G3 96.3 ±0.3 | un obiettivo fallito 63.8 ±0.9

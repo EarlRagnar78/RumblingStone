@@ -1,0 +1,52 @@
+# 3 semi (1372, 2024, 7), 4000 battaglie per seme, errore 95%
+riferimento (nessuna urgenza), bene: nov media 10.1, 11+ 9.4% | senza brecce G1-2 87.5% | pesa G1/G2/G3 11.1 / 32.6 / 25.9 | fallito 0.0% | vivi 7.23 | urg/battaglia 0.00, scoperte 0.00, tutto coperto -%, inviati 0.0
+
+== schema A | urgenze bene | gioco bene
+  : nov media 11.8, 11+ 92.5% | senza brecce G1-2 81.7% | pesa G1/G2/G3 13.9 / 40.3 / 58.6 | fallito 0.0% | vivi 6.93 | urg/battaglia 9.00, scoperte 3.08, tutto coperto 0.0%, inviati 8.9
+  gesto max per eroe: Borin 70%, Dara 51%, Harbek 27%, Nala 59%
+  decisivo g1/g2/g3: Borin 73/94/42 | Dara 100/98/81 | Harbek 39/58/36 | Nala 79/28/18
+  lasciata (% battaglie): Cantitrici 100, Grimjaw 100, Pattuglia worg 8, Rampa dei giganti 100
+  caso: senza 22.9, fallito 41.6; niente: senza 9.8, vivi 2.25
+
+== schema A | urgenze caso | gioco bene
+  : nov media 12.0, 11+ 95.0% | senza brecce G1-2 65.3% | pesa G1/G2/G3 25.0 / 58.1 / 85.5 | fallito 7.0% | vivi 5.77 | urg/battaglia 9.00, scoperte 5.29, tutto coperto 0.0%, inviati 7.4
+  gesto max per eroe: Borin 52%, Dara 49%, Harbek 27%, Nala 61%
+  decisivo g1/g2/g3: Borin 94/96/67 | Dara 99/98/86 | Harbek 59/58/49 | Nala 46/32/37
+  lasciata (% battaglie): Ariete al Cancello 50, Cantitrici 50, Gorthak 74, Grimjaw 100, Mina sotto le torri 53, Pattuglia worg 50, Rampa dei giganti 51, Scale Torre Est 50, Sortita al Cancello 50
+
+== schema A | urgenze sempre-urgenze | gioco bene
+  : nov media 11.6, 11+ 88.6% | senza brecce G1-2 78.8% | pesa G1/G2/G3 13.9 / 45.4 / 73.6 | fallito 0.1% | vivi 6.66 | urg/battaglia 9.00, scoperte 1.44, tutto coperto 0.0%, inviati 14.6
+  gesto max per eroe: Borin 70%, Dara 50%, Harbek 29%, Nala 53%
+  decisivo g1/g2/g3: Borin 73/93/64 | Dara 100/96/92 | Harbek 39/46/44 | Nala 79/23/62
+  lasciata (% battaglie): Grimjaw 100, Mina sotto le torri 28, Pattuglia worg 8, Scale Torre Est 8
+
+== schema A | urgenze sempre-settore | gioco bene
+  : nov media 12.2, 11+ 97.2% | senza brecce G1-2 58.2% | pesa G1/G2/G3 31.2 / 64.7 / 91.2 | fallito 7.1% | vivi 5.43 | urg/battaglia 9.00, scoperte 9.00, tutto coperto 0.0%, inviati 0.0
+  gesto max per eroe: Borin 43%, Dara 51%, Harbek 27%, Nala 64%
+  decisivo g1/g2/g3: Borin 100/98/59 | Dara 100/99/91 | Harbek 48/68/38 | Nala 31/38/19
+  lasciata (% battaglie): Ariete al Cancello 100, Cantitrici 100, Gorthak 100, Grimjaw 100, Mina sotto le torri 100, Pattuglia worg 100, Rampa dei giganti 100, Scale Torre Est 100, Sortita al Cancello 100
+
+== schema B | urgenze bene | gioco bene
+  : nov media 11.4, 11+ 85.0% | senza brecce G1-2 85.0% | pesa G1/G2/G3 12.3 / 36.0 / 28.3 | fallito 0.0% | vivi 7.15 | urg/battaglia 5.00, scoperte 0.00, tutto coperto 100.0%, inviati 5.0
+  gesto max per eroe: Borin 69%, Dara 49%, Harbek 32%, Nala 66%
+  decisivo g1/g2/g3: Borin 100/94/32 | Dara 100/98/82 | Harbek 42/47/24 | Nala 26/28/16
+  lasciata (% battaglie): 
+  caso: senza 28.4, fallito 62.3; niente: senza 7.0, vivi 1.26
+
+== schema B | urgenze caso | gioco bene
+  : nov media 11.4, 11+ 85.4% | senza brecce G1-2 78.8% | pesa G1/G2/G3 18.0 / 40.6 / 40.7 | fallito 0.0% | vivi 6.85 | urg/battaglia 5.00, scoperte 2.50, tutto coperto 3.1666666666666665%, inviati 2.5
+  gesto max per eroe: Borin 71%, Dara 51%, Harbek 27%, Nala 68%
+  decisivo g1/g2/g3: Borin 100/94/35 | Dara 100/99/86 | Harbek 43/48/25 | Nala 27/32/17
+  lasciata (% battaglie): Aggiramento Torre Est 50, Mina sotto le torri 49, Pattuglia worg 51, Scale Torre Est 50, Scale sulle Mura 50
+
+== schema B | urgenze sempre-urgenze | gioco bene
+  : nov media 11.4, 11+ 85.0% | senza brecce G1-2 85.0% | pesa G1/G2/G3 12.3 / 36.0 / 28.3 | fallito 0.0% | vivi 7.15 | urg/battaglia 5.00, scoperte 0.00, tutto coperto 100.0%, inviati 5.0
+  gesto max per eroe: Borin 69%, Dara 49%, Harbek 32%, Nala 66%
+  decisivo g1/g2/g3: Borin 100/94/32 | Dara 100/98/82 | Harbek 42/47/24 | Nala 26/28/16
+  lasciata (% battaglie): 
+
+== schema B | urgenze sempre-settore | gioco bene
+  : nov media 11.4, 11+ 85.5% | senza brecce G1-2 73.5% | pesa G1/G2/G3 23.6 / 46.2 / 54.1 | fallito 0.1% | vivi 6.54 | urg/battaglia 5.00, scoperte 5.00, tutto coperto 0.0%, inviati 0.0
+  gesto max per eroe: Borin 72%, Dara 53%, Harbek 26%, Nala 67%
+  decisivo g1/g2/g3: Borin 100/94/34 | Dara 100/99/90 | Harbek 47/51/30 | Nala 28/34/18
+  lasciata (% battaglie): Aggiramento Torre Est 100, Mina sotto le torri 100, Pattuglia worg 100, Scale Torre Est 100, Scale sulle Mura 100

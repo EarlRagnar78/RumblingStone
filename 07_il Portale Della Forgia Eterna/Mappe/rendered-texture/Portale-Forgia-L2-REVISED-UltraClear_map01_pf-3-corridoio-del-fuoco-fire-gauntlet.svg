@@ -585,4 +585,5 @@
 <use href="#pr_rocks" x="46" y="1970" width="18" height="18"/>
 <text x="73" y="1983" font-size="11" fill="#3b2e1e">🪨 — Rocce/macerie (copertura +4 CA, terreno difficile)</text>
 <!-- fonte: Portale-Forgia-L2-REVISED-UltraClear.md · SVG generato da scripts/render_map_svg.py (stile pergamena) · non modificare a mano -->
+<g class="cartiglio-quota"><path d="M241.39 280L340 150" stroke="#241c10" stroke-width="2.5"/><circle cx="340" cy="150" r="7" fill="#241c10"/><rect x="120" y="280" width="121.39" height="44.25" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="180.7" y="297.25" font-size="15" font-weight="bold" text-anchor="middle" fill="#241c10">fiume di lava</text><text x="180.7" y="316" font-size="15" font-weight="bold" text-anchor="middle" fill="#241c10">−3 m</text></g>
 </svg>

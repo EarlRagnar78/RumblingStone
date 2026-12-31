@@ -1,7 +1,7 @@
 # sistemi/pf1e/dati/gs.toml — il grado di sfida (ADR-0126, lotto 5, seconda parte). Scritto a mano, con la fonte di ogni voce.
 
 [gs]  # grado di sfida di chi è fatto di livelli di classe (ADR-0126, lotto 5, seconda parte)
-# PF1e (PRD, Core Rulebook, «Creating NPCs», passo 7): classe da PG = livello −1,
+# PF1e (PRD, Core Rulebook, «Gamemastering», «Adding NPCs»): classe da PG = livello −1,
 # classe da PNG = livello −2; sotto 1 si scende per gradini.
 classi_png = ["warrior", "adept", "expert", "aristocrat", "commoner"]
 pg = -1

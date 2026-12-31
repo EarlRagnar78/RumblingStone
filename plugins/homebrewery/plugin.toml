@@ -1,0 +1,27 @@
+# plugin.toml — il plugin «homebrewery» di dm.py (R-236, secondo pilota; criterio nell'addendum di
+# ADR-0193): l'editor Homebrewery self-hosted (ADR-0004), cioè gli script di scripts/homebrew-local/
+# che scaricano il software, lo avviano e fermano i container. Spento
+# (`dm.py integrazioni disabilita homebrewery`) i suoi tool escono dal registro, dal server MCP e
+# dall'API, e `dm.py hype` si ferma dicendo come riaccenderlo. La pubblicazione in markdown
+# (scripts/hype_homebrew.py: recap e handout) non usa né rete né eseguibili e resta nel nucleo.
+nome = "homebrewery"
+versione = "0.1.0"
+descrizione = "L'editor Homebrewery self-hosted: installazione, avvio e container (dm.py hype)."
+canale = "unstable"
+modulo = "plugin.py"
+capacita = ["homebrewery.editor"]
+
+# I tool del manifest che appartengono a questo plugin. Gli id sono quelli di scripts/tools.manifest.json.
+strumenti = ["homebrewery_setup", "homebrewery_start", "homebrewery_docker", "homebrewery_docker_stop"]
+
+[[dipendenze_esterne]]
+nome = "docker"
+tipo = "binario"
+obbligatoria = false
+nota = "Serve a homebrewery_docker e homebrewery_docker_stop (con Docker Compose)."
+
+[[dipendenze_esterne]]
+nome = "node"
+tipo = "binario"
+obbligatoria = false
+nota = "Via nativa (homebrewery_setup e homebrewery_start): Node 16 o superiore e MongoDB."

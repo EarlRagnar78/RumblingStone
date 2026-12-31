@@ -1,6 +1,8 @@
 # B8 — La cisterna di Rethmar e l'assedio
 
 > Lotto B8 di [PIANO-STANDALONE-GIARDINO-SALE-CALCE](../../PIANO-STANDALONE-GIARDINO-SALE-CALCE.md), progetto, 2026-11-01. Richiesta del DM: *«collegandolo a rethmar per 3.5 in modo da dare una scelta ampia a i pg con conseguenze anche ai difensori dell'assedio e o vantaggi agli attaccanti»*.
+>
+> **Nota (ADR-0164):** la cisterna si gioca durante l'assedio, al Giorno 44, in parallelo ai ritualisti della Fase 2. Le righe che cambiano (scadenza «Giorno 40», scelte 5, 8, 9, 10, 11, 13, 14, 15, 16) sono nel riquadro DM in testa a `10-stand-alone/Il Giardino di Sale e Calce/giardino_sale_calce.md`; questa tabella resta la fonte delle altre righe.
 > Si aggancia a quello che il repo ha già, senza aprire contatori nuovi: il **Fronte** (STRUTTURA §9.1 di ARC-09 P3), il **Morale Cittadino** (`Bestiario/png/Consiglio_Rethmar/` §C2, che ha già la riga «cisterne avvelenate non risolte −1»), i **contingenti** e gli **scenari** di `difensori_rethmar` in `campaign/state.yaml`, i clock di **Sonjak** (4/8) e di **Sal** (0/6), e i valori di supporto di Fase 1 («Drow sabotaggio 0/1/2»). È la regola usata per Mira Serani: *ogni intel alimenta i clock esistenti, non ne apre uno nuovo*.
 
 ## La verità (versione 3.5)

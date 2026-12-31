@@ -1,0 +1,464 @@
+{
+ "schema_version": "1.0",
+ "title": "M7-B — Il cortile interno, copia dei giocatori",
+ "scale_m_per_square": 1.5,
+ "units_in": "squares",
+ "map_size": [
+  24,
+  18
+ ],
+ "base_terrain": "🟫",
+ "north": "N",
+ "regions": [
+  {
+   "terrain": "⬛",
+   "rect": [
+    1,
+    4,
+    1,
+    2
+   ],
+   "label": "Edificio / corpo di fabbrica (muratura piena: blocca vista e movimento)"
+  },
+  {
+   "terrain": "⬛",
+   "rect": [
+    4,
+    4,
+    1,
+    1
+   ],
+   "label": "Edificio / corpo di fabbrica (muratura piena: blocca vista e movimento)"
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    13,
+    4,
+    3,
+    1
+   ],
+   "label": "Pavimento lavorato"
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    10,
+    5,
+    4,
+    1
+   ],
+   "label": "Pavimento lavorato"
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    11,
+    6,
+    2,
+    10
+   ],
+   "label": "Pavimento lavorato"
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    12,
+    16,
+    1,
+    1
+   ],
+   "label": "Pavimento lavorato"
+  },
+  {
+   "terrain": "⬜",
+   "rect": [
+    21,
+    16,
+    2,
+    1
+   ],
+   "label": "Pavimento lavorato"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    0,
+    2,
+    14,
+    2
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    16,
+    2,
+    8,
+    1
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    16,
+    3,
+    2,
+    1
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    20,
+    3,
+    4,
+    1
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    0,
+    4,
+    1,
+    14
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    21,
+    4,
+    3,
+    1
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    22,
+    5,
+    2,
+    11
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    1,
+    6,
+    1,
+    12
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    2,
+    15,
+    1,
+    3
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    3,
+    16,
+    8,
+    2
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    13,
+    16,
+    8,
+    2
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    23,
+    16,
+    1,
+    1
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🔳",
+   "rect": [
+    21,
+    17,
+    2,
+    1
+   ],
+   "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+  },
+  {
+   "terrain": "🟦",
+   "rect": [
+    19,
+    7,
+    1,
+    1
+   ],
+   "label": "Acqua profonda"
+  }
+ ],
+ "structures": [
+  {
+   "type": "☁️",
+   "rect": [
+    0,
+    0,
+    21,
+    2
+   ]
+  },
+  {
+   "type": "☁️",
+   "rect": [
+    22,
+    0,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "☁️",
+   "at": [
+    21,
+    1
+   ]
+  },
+  {
+   "type": "⚒",
+   "at": [
+    3,
+    6
+   ]
+  },
+  {
+   "type": "🏗",
+   "at": [
+    3,
+    11
+   ]
+  },
+  {
+   "type": "🏗",
+   "at": [
+    20,
+    11
+   ]
+  },
+  {
+   "type": "🏮",
+   "rect": [
+    2,
+    4,
+    2,
+    1
+   ]
+  },
+  {
+   "type": "🔔",
+   "at": [
+    19,
+    3
+   ]
+  },
+  {
+   "type": "🗼",
+   "at": [
+    18,
+    3
+   ]
+  },
+  {
+   "type": "🗼",
+   "at": [
+    23,
+    17
+   ]
+  },
+  {
+   "type": "🗿",
+   "rect": [
+    11,
+    4,
+    2,
+    1
+   ]
+  },
+  {
+   "type": "🚪",
+   "rect": [
+    11,
+    17,
+    2,
+    1
+   ]
+  },
+  {
+   "type": "🚪",
+   "rect": [
+    14,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    2,
+    7,
+    1,
+    8
+   ]
+  },
+  {
+   "type": "🪜",
+   "rect": [
+    21,
+    5,
+    1,
+    9
+   ]
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    4,
+    5,
+    2,
+    1
+   ]
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    4,
+    11,
+    2,
+    1
+   ]
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    17,
+    5,
+    2,
+    1
+   ]
+  },
+  {
+   "type": "🪨",
+   "rect": [
+    17,
+    11,
+    2,
+    1
+   ]
+  }
+ ],
+ "units": [
+  {
+   "token": "⚫",
+   "at": [
+    21,
+    0
+   ],
+   "name": "Boss / comandante"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    3,
+    15
+   ],
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    6,
+    15
+   ],
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    11,
+    16
+   ],
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "at": [
+    16,
+    15
+   ],
+   "name": "PG / alleati"
+  },
+  {
+   "token": "🔵",
+   "area": {
+    "rect": [
+     19,
+     15,
+     2,
+     1
+    ]
+   },
+   "quantity": 2,
+   "name": "PG / alleati"
+  }
+ ],
+ "nomi_in_legenda": {
+  "🔳": "Camminamento sulle mura, +10,5 m",
+  "🪜": "Scale a +10,5 m (6 m: ovest 1 round, est 2 / 9 m: 1 round)",
+  "🚪": "A terra: porta principale e della montagna",
+  "🔵": "-",
+  "🔔": "Campane",
+  "🏗": "Gru con le corde",
+  "🟦": "Il pozzo sulla cisterna"
+ },
+ "notes": [
+  "Bozza generata da import_ultraclear da «CORTILE INTERNO — 36 m × 27 m (24 col × 18 righe · 1,5 m) · cielo aperto» (fonte: griglia emoji (figura))."
+ ],
+ "simboli_locali": {
+  "☁️": "zona aerea: serve volo o gittata"
+ },
+ "tipo": "tattica",
+ "ambiente": "esterno",
+ "luogo": "Hammerfist ≈372 DR, il cortile interno e la porta principale",
+ "quota": "620 m s.l.m.",
+ "dislivello": "+100 m; sulla piana dell'orda, a sud",
+ "deroghe": [
+  {
+   "codice": "posa/nel-muro",
+   "motivo": "porta principale e porta della montagna attraversano il muro a terra, sotto il camminamento, che la griglia a un livello disegna sopra di loro"
+  }
+ ]
+}

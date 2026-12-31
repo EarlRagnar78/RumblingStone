@@ -1,4 +1,5 @@
 # Regia della Sessione — Lo Scontro con Terros l'Antico
+<!-- breve: Regia della sessione -->
 
 > **Cos'è questa pagina.** Il piano della serata, in ordine di gioco, con i
 > puntatori esatti al master, il capitolo II di questo booklet. **Zero numeri nuovi**: ogni CD, pf e PX vive nel
@@ -6,6 +7,7 @@
 > master: è tutta la sessione in una pagina.
 
 ## 0. Fotografia della vigilia (canone)
+<!-- breve: La vigilia -->
 
 | Fatto | Stato | Fonte |
 |---|---|---|
@@ -35,6 +37,7 @@ topazio. Tutti gli effetti si attivano **alla resurrezione (#3)**: stasera
 esistono solo come echi.
 
 ## 1. Ordine di gioco della serata
+<!-- breve: Ordine di gioco -->
 
 1. **Alla vigilia (il giorno prima): file del gruppo + hint.** Ai giocatori
    si invia il **file unico del gruppo «L'Ultima Porta»**
@@ -118,6 +121,7 @@ esistono solo come echi.
    countdown aggiornato (§12).
 
 ## 2. Cosa stampare stasera
+<!-- breve: Cosa stampare -->
 
 - **Quick-Reference §0-bis** (una pagina: tutte le CD, soglie pf, il giro
   di Terros, supporto PF1e zero-G).
@@ -133,6 +137,7 @@ esistono solo come echi.
   a mia scelta, a mio tempo. — V.»* (§13.4).
 
 ## 3. Guard-rail di canone per stasera
+<!-- breve: Guard-rail di canone -->
 
 - **Hella dà solo echi**: mai dialogo lucido, mai consiglio tattico (§1,
   §6 correzione). Il frammento onirico a Tordek («stabilità… germogli…
@@ -146,6 +151,7 @@ esistono solo come echi.
   Contingenze).
 
 ## 4. Canone nuovo di stasera (decisioni DM 2026-07-31)
+<!-- breve: Canone nuovo di stasera -->
 
 Cinque cose sono cambiate rispetto alla stampa precedente. Se hai il master
 vecchio in mano, **butta quelle pagine**.

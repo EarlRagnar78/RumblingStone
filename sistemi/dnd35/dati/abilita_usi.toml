@@ -1,0 +1,743 @@
+# sistemi/dnd35/dati/abilita_usi.toml — abilita' e CD dei loro usi
+#
+# GENERATO da plans/esperimenti/r292-abilita-usi/estrai_abilita_usi.py da SRD 3.5, Skills I e Skills II (olimot/srd-v3.5-md@c7f30a0c, Open Game Content, OGL 1.0a).
+# Non si corregge a mano. Solo nome e numeri; nessuna descrizione (R-292, lotto 10).
+# `abilita`: caratteristica chiave, solo addestrate, penalita' di armatura. `tabelle`: CD e modificatori per uso.
+
+[[abilita]]
+nome = "Appraise"
+caratteristica = "Int"
+solo_addestrate = false
+penalita_armatura = false
+
+[[abilita]]
+nome = "Balance"
+caratteristica = "Dex"
+solo_addestrate = false
+penalita_armatura = true
+
+[[abilita]]
+nome = "Bluff"
+caratteristica = "Cha"
+solo_addestrate = false
+penalita_armatura = false
+
+[[abilita]]
+nome = "Climb"
+caratteristica = "Str"
+solo_addestrate = false
+penalita_armatura = true
+
+[[abilita]]
+nome = "Concentration"
+caratteristica = "Con"
+solo_addestrate = false
+penalita_armatura = false
+
+[[abilita]]
+nome = "Craft"
+caratteristica = "Int"
+solo_addestrate = false
+penalita_armatura = false
+
+[[abilita]]
+nome = "Decipher Script"
+caratteristica = "Int"
+solo_addestrate = true
+penalita_armatura = false
+
+[[abilita]]
+nome = "Diplomacy"
+caratteristica = "Cha"
+solo_addestrate = false
+penalita_armatura = false
+
+[[abilita]]
+nome = "Disable Device"
+caratteristica = "Int"
+solo_addestrate = true
+penalita_armatura = false
+
+[[abilita]]
+nome = "Disguise"
+caratteristica = "Cha"
+solo_addestrate = false
+penalita_armatura = false
+
+[[abilita]]
+nome = "Escape Artist"
+caratteristica = "Dex"
+solo_addestrate = false
+penalita_armatura = true
+
+[[abilita]]
+nome = "Forgery"
+caratteristica = "Int"
+solo_addestrate = false
+penalita_armatura = false
+
+[[abilita]]
+nome = "Gather Information"
+caratteristica = "Cha"
+solo_addestrate = false
+penalita_armatura = false
+
+[[abilita]]
+nome = "Handle Animal"
+caratteristica = "Cha"
+solo_addestrate = true
+penalita_armatura = false
+
+[[abilita]]
+nome = "Heal"
+caratteristica = "Wis"
+solo_addestrate = false
+penalita_armatura = false
+
+[[abilita]]
+nome = "Hide"
+caratteristica = "Dex"
+solo_addestrate = false
+penalita_armatura = true
+
+[[abilita]]
+nome = "Intimidate"
+caratteristica = "Cha"
+solo_addestrate = false
+penalita_armatura = false
+
+[[abilita]]
+nome = "Jump"
+caratteristica = "Str"
+solo_addestrate = false
+penalita_armatura = true
+
+[[abilita]]
+nome = "Knowledge"
+caratteristica = "Int"
+solo_addestrate = true
+penalita_armatura = false
+
+[[abilita]]
+nome = "Listen"
+caratteristica = "Wis"
+solo_addestrate = false
+penalita_armatura = false
+
+[[abilita]]
+nome = "Move Silently"
+caratteristica = "Dex"
+solo_addestrate = false
+penalita_armatura = true
+
+[[abilita]]
+nome = "Open Lock"
+caratteristica = "Dex"
+solo_addestrate = true
+penalita_armatura = false
+
+[[abilita]]
+nome = "Perform"
+caratteristica = "Cha"
+solo_addestrate = false
+penalita_armatura = false
+
+[[abilita]]
+nome = "Profession"
+caratteristica = "Wis"
+solo_addestrate = true
+penalita_armatura = false
+
+[[abilita]]
+nome = "Ride"
+caratteristica = "Dex"
+solo_addestrate = false
+penalita_armatura = false
+
+[[abilita]]
+nome = "Search"
+caratteristica = "Int"
+solo_addestrate = false
+penalita_armatura = false
+
+[[abilita]]
+nome = "Sense Motive"
+caratteristica = "Wis"
+solo_addestrate = false
+penalita_armatura = false
+
+[[abilita]]
+nome = "Sleight of Hand"
+caratteristica = "Dex"
+solo_addestrate = true
+penalita_armatura = true
+
+[[abilita]]
+nome = "Speak Language"
+caratteristica = "None"
+solo_addestrate = true
+penalita_armatura = false
+
+[[abilita]]
+nome = "Spellcraft"
+caratteristica = "Int"
+solo_addestrate = true
+penalita_armatura = false
+
+[[abilita]]
+nome = "Spot"
+caratteristica = "Wis"
+solo_addestrate = false
+penalita_armatura = false
+
+[[abilita]]
+nome = "Survival"
+caratteristica = "Wis"
+solo_addestrate = false
+penalita_armatura = false
+
+[[abilita]]
+nome = "Swim"
+caratteristica = "Str"
+solo_addestrate = false
+penalita_armatura = true
+
+[[abilita]]
+nome = "Tumble"
+caratteristica = "Dex"
+solo_addestrate = true
+penalita_armatura = true
+
+[[abilita]]
+nome = "Use Magic Device"
+caratteristica = "Cha"
+solo_addestrate = true
+penalita_armatura = false
+
+[[abilita]]
+nome = "Use Rope"
+caratteristica = "Dex"
+solo_addestrate = false
+penalita_armatura = false
+
+[[tabelle]]
+abilita = ""
+nome = "Difficulty Class Examples"
+colonne = ["Difficulty (DC)", "Example (Skill Used)"]
+righe = [
+  ["Very easy (0)", "Notice something large in plain sight (Spot)"],
+  ["Easy (5)", "Climb a knotted rope (Climb)"],
+  ["Average (10)", "Hear an approaching guard (Listen)"],
+  ["Tough (15)", "Rig a wagon wheel to fall off (Disable Device)"],
+  ["Challenging (20)", "Swim in stormy water (Swim)"],
+  ["Formidable (25)", "Open an average lock (Open Lock)"],
+  ["Heroic (30)", "Leap across a 30-foot chasm (Jump)"],
+  ["Nearly impossible (40)", "Track a squad of orcs across hard ground after 24 hours of rainfall (Survival)"],
+]
+
+[[tabelle]]
+abilita = ""
+nome = "Example Opposed Checks"
+colonne = ["Task", "Skill (Key Ability)", "Opposing Skill (Key Ability)"]
+righe = [
+  ["Con someone", "Bluff (Cha)", "Sense Motive (Wis)"],
+  ["Pretend to be someone else", "Disguise (Cha)", "Spot (Wis)"],
+  ["Create a false map", "Forgery (Int)", "Forgery (Int)"],
+  ["Hide from someone", "Hide (Dex)", "Spot (Wis)"],
+  ["Make a bully back down", "Intimidate (Cha)", "Special"],
+  ["Sneak up on someone", "Move Silently (Dex)", "Listen (Wis)"],
+  ["Steal a coin pouch", "Sleight of Hand (Dex)", "Spot (Wis)"],
+  ["Tie a prisoner securely", "Use Rope (Dex)", "Escape Artist (Dex)"],
+]
+
+[[tabelle]]
+abilita = "Balance"
+nome = "Balance"
+colonne = ["Narrow Surface", "Balance DC", "Difficult Surface", "Balance DC"]
+righe = [
+  ["7-12 inches wide", "10", "Uneven flagstone", "10"],
+  ["2-6 inches wide", "15", "Hewn stone floor", "10"],
+  ["Less than 2 inches wide", "20", "Sloped or angled floor", "10"],
+]
+
+[[tabelle]]
+abilita = "Balance"
+nome = "Balance (2)"
+colonne = ["Surface", "DC Modifier"]
+righe = [
+  ["Lightly obstructed", "+2"],
+  ["Severely obstructed", "+5"],
+  ["Lightly slippery", "+2"],
+  ["Severely slippery", "+5"],
+  ["Sloped or angled", "+2"],
+]
+
+[[tabelle]]
+abilita = ""
+nome = "Bluff Examples"
+colonne = ["Example Circumstances", "Sense Motive Modifier"]
+righe = [
+  ["The target wants to believe you.", "-5"],
+  ["The bluff is believable and doesn't affect the target much.", "+0"],
+  ["The bluff is a little hard to believe or puts the target at some risk.", "+5"],
+  ["The bluff is hard to believe or puts the target at significant risk.", "+10"],
+  ["The bluff is way out there, almost too incredible to consider.", "+20"],
+]
+
+[[tabelle]]
+abilita = "Climb"
+nome = "Climb"
+colonne = ["Climb DC", "Example Surface or Activity"]
+righe = [
+  ["0", "A slope too steep to walk up, or a knotted rope with a wall to brace against."],
+  ["5", "A rope with a wall to brace against, or a knotted rope, or a rope affected by the rope trick spell."],
+  ["10", "A surface with ledges to hold on to and stand on, such as a very rough wall or a ship's rigging."],
+  ["15", "Any surface with adequate handholds and footholds (natural or artificial), such as a very rough natural rock surface or a tree, or an unknotted rope, or pulling yourself up when dangling by your hands."],
+  ["20", "An uneven surface with some narrow handholds and footholds, such as a typical wall in a dungeon or ruins."],
+  ["25", "A rough surface, such as a natural rock wall or a brick wall."],
+  ["25", "An overhang or ceiling with handholds but no footholds."],
+  ["-", "A perfectly smooth, flat, vertical surface cannot be climbed."],
+]
+
+[[tabelle]]
+abilita = "Climb"
+nome = "Climb (2)"
+colonne = ["Climb DC Modifier", "Example Surface or Activity"]
+righe = [
+  ["-10", "Climbing a chimney (artificial or natural) or other location where you can brace against two opposite walls (reduces DC by 10)."],
+  ["-5", "Climbing a corner where you can brace against perpendicular walls (reduces DC by 5)."],
+  ["+5", "Surface is slippery (increases DC by 5)."],
+]
+
+[[tabelle]]
+abilita = "Concentration"
+nome = "Concentration"
+colonne = ["Concentration DC", "Distraction"]
+righe = [
+  ["10 + damage dealt", "Damaged during the action."],
+  ["10 + half of continuous", "Taking continuous damage during the damage last dealt action."],
+  ["Distracting spell's save DC", "Distracted by nondamaging spell."],
+  ["10", "Vigorous motion (on a moving mount, taking a bouncy wagon ride, in a small boat in rough water, belowdecks in a stormtossed ship)."],
+  ["15", "Violent motion (on a galloping horse, taking a very rough wagon ride, in a small boat in rapids, on the deck of a storm-tossed ship)."],
+  ["20", "Extraordinarily violent motion (earthquake)."],
+  ["15", "Entangled."],
+  ["20", "Grappling or pinned. (You can cast only spells without somatic components for which you have any required material component in hand.)"],
+  ["5", "Weather is a high wind carrying blinding rain or sleet."],
+  ["10", "Weather is wind-driven hail, dust, or debris."],
+  ["Distracting spell's save DC", "Weather caused by a spell, such as storm of vengeance."],
+]
+
+[[tabelle]]
+abilita = "Craft"
+nome = "Craft"
+colonne = ["Item", "Craft Skill", "Craft DC"]
+righe = [
+  ["Acid", "Alchemy", "15"],
+  ["Alchemist's fire, smokestick, or tindertwig", "Alchemy", "20"],
+  ["Antitoxin, sunrod, tanglefoot bag, or thunderstone", "Alchemy", "25"],
+  ["Armor or shield", "Armorsmithing", "10 + AC bonus"],
+  ["Longbow or shortbow", "Bowmaking", "12"],
+  ["Composite longbow or composite shortbow", "Bowmaking", "15"],
+  ["Composite longbow or composite shortbow with high strength rating", "Bowmaking", "15 + (2 x rating)"],
+  ["Crossbow", "Weaponsmithing", "15"],
+  ["Simple melee or thrown weapon", "Weaponsmithing", "12"],
+  ["Martial melee or thrown weapon", "Weaponsmithing", "15"],
+  ["Exotic melee or thrown weapon", "Weaponsmithing", "18"],
+  ["Mechanical trap", "Trapmaking", "Varies"],
+  ["Very simple item (wooden spoon)", "Varies", "5"],
+  ["Typical item (iron pot)", "Varies", "10"],
+  ["High-quality item (bell)", "Varies", "15"],
+  ["Complex or superior item (lock)", "Varies", "20"],
+]
+
+[[tabelle]]
+abilita = ""
+nome = "Influencing Npc Attitudes"
+colonne = ["Initial Attitude", "Hostile", "Unfriendly", "Indifferent", "Friendly", "Helpful"]
+righe = [
+  ["Hostile", "Less than 20", "20", "25", "35", "50"],
+  ["Unfriendly", "Less than 5", "5", "15", "25", "40"],
+  ["Indifferent", "-", "Less than 1", "1", "15", "30"],
+  ["Friendly", "-", "-", "Less than 1", "1", "20"],
+  ["Helpful", "-", "-", "-", "Less than 1", "1"],
+]
+
+[[tabelle]]
+abilita = ""
+nome = "Influencing Npc Attitudes (2)"
+colonne = ["Attitude", "Means", "Possible Actions"]
+righe = [
+  ["Hostile", "Will take risks to hurt you", "Attack, interfere, berate, flee"],
+  ["Unfriendly", "Wishes you ill", "Mislead, gossip, avoid, watch suspiciously, insult"],
+  ["Indifferent", "Doesn't much care", "Socially expected interaction"],
+  ["Friendly", "Wishes you well", "Chat, advise, offer limited help, advocate"],
+  ["Helpful", "Will take risks to help you", "Protect, back up, heal, aid"],
+]
+
+[[tabelle]]
+abilita = "Disable Device"
+nome = "Disable Device"
+colonne = ["Device", "Time", "Disable Device DC", "Example"]
+righe = [
+  ["Simple", "1 round", "10", "Jam a lock"],
+  ["Tricky", "1d4 rounds", "15", "Sabotage a wagon wheel"],
+  ["Difficult", "2d4 rounds", "20", "Disarm a trap, reset a trap"],
+  ["Wicked", "2d4 rounds", "25", "Disarm a complex trap, cleverly sabotage a clockwork device"],
+]
+
+[[tabelle]]
+abilita = "Disguise"
+nome = "Disguise"
+colonne = ["Disguise", "Disguise Check Modifier"]
+righe = [
+  ["Minor details only", "+5"],
+  ["Disguised as different gender", "-2"],
+  ["Disguised as different race", "-2"],
+  ["Disguised as different age category", "-2"],
+]
+
+[[tabelle]]
+abilita = "Disguise"
+nome = "Disguise (2)"
+colonne = ["Familiarity", "Viewer's Spot Check Bonus"]
+righe = [
+  ["Recognizes on sight", "+4"],
+  ["Friends or associates", "+6"],
+  ["Close friends", "+8"],
+  ["Intimate", "+10"],
+]
+
+[[tabelle]]
+abilita = "Escape Artist"
+nome = "Escape Artist"
+colonne = ["Restraint", "Escape Artist DC"]
+righe = [
+  ["Ropes Binder's", "Use Rope check at +10"],
+  ["Net, animate rope spell, command plants spell, control plants spell, or entangle spell", "20"],
+  ["Snare spell", "23"],
+  ["Manacles", "30"],
+  ["Tight space", "30"],
+  ["Masterwork manacles", "35"],
+  ["Grappler", "Grappler's grapple check result"],
+]
+
+[[tabelle]]
+abilita = "Forgery"
+nome = "Forgery"
+colonne = ["Condition", "Reader's Forgery Check Modifier"]
+righe = [
+  ["Type of document unknown to reader", "-2"],
+  ["Type of document somewhat known to reader", "+0"],
+  ["Type of document well known to reader", "+2"],
+  ["Handwriting not known to reader", "-2"],
+  ["Handwriting somewhat known to reader", "+0"],
+  ["Handwriting intimately known to reader", "+2"],
+  ["Reader only casually reviews the document", "-2"],
+]
+
+[[tabelle]]
+abilita = "Handle Animal"
+nome = "Handle Animal"
+colonne = ["Task", "Handle Animal DC"]
+righe = [
+  ["Handle an animal", "10"],
+  ["\"Push\" an animal", "25"],
+  ["Teach an animal a trick", "15 or 20"],
+  ["Train an animal for a general purpose", "15 or 20"],
+  ["Rear a wild animal", "15 + HD of animal"],
+]
+
+[[tabelle]]
+abilita = "Handle Animal"
+nome = "Handle Animal (2)"
+colonne = ["General Purpose", "DC", "General Purpose", "DC"]
+righe = [
+  ["Combat riding", "20", "Hunting", "20"],
+  ["Fighting", "20", "Performance", "15"],
+  ["Guarding", "20", "Riding", "15"],
+  ["Heavy labor", "15", "", ""],
+]
+
+[[tabelle]]
+abilita = "Heal"
+nome = "Heal"
+colonne = ["Task Heal", "DC"]
+righe = [
+  ["First aid", "15"],
+  ["Long-term care", "15"],
+  ["Treat wound from caltrop, spike growth, or spike stones", "15"],
+  ["Treat poison", "Poison's save DC"],
+  ["Treat disease", "Disease's save DC"],
+]
+
+[[tabelle]]
+abilita = "Jump"
+nome = "Jump"
+colonne = ["Long Jump Distance", "Jump DC"]
+righe = [
+  ["5 feet", "5"],
+  ["10 feet", "10"],
+  ["15 feet", "15"],
+  ["20 feet", "20"],
+  ["25 feet", "25"],
+  ["30 feet", "30"],
+]
+
+[[tabelle]]
+abilita = "Jump"
+nome = "Jump (2)"
+colonne = ["High Jump Distance", "Jump DC"]
+righe = [
+  ["1 foot", "4"],
+  ["2 feet", "8"],
+  ["3 feet", "12"],
+  ["4 feet", "16"],
+  ["5 feet", "20"],
+  ["6 feet", "24"],
+  ["7 feet", "28"],
+  ["8 feet", "32"],
+]
+
+[[tabelle]]
+abilita = "Jump"
+nome = "Jump (3)"
+colonne = ["Creature Size", "Vertical Reach"]
+righe = [
+  ["Colossal", "128 ft."],
+  ["Gargantuan", "64 ft."],
+  ["Huge", "32 ft."],
+  ["Large", "16 ft."],
+  ["Medium", "8 ft."],
+  ["Small", "4 ft."],
+  ["Tiny", "2 ft."],
+  ["Diminutive", "1 ft."],
+  ["Fine", "1/2 ft."],
+]
+
+[[tabelle]]
+abilita = "Listen"
+nome = "Listen"
+colonne = ["Listen DC", "Sound"]
+righe = [
+  ["-10", "A battle"],
+  ["0", "People talking"],
+  ["5", "A person in medium armor walking at a slow pace (10 ft./round) trying not to make any noise."],
+  ["10", "An unarmored person walking at a slow pace (15 ft./round) trying not to make any noise"],
+  ["15", "A 1st-level rogue using Move Silently to sneak past the listener"],
+  ["15", "People whispering"],
+  ["19", "A cat stalking"],
+  ["30", "An owl gliding in for a kill"],
+]
+
+[[tabelle]]
+abilita = "Listen"
+nome = "Listen (2)"
+colonne = ["Listen DC Modifier", "Condition"]
+righe = [
+  ["+5", "Through a door"],
+  ["+15", "Through a stone wall"],
+  ["+1", "Per 10 feet of distance"],
+  ["+5", "Listener distracted"],
+]
+
+[[tabelle]]
+abilita = "Move Silently"
+nome = "Move Silently"
+colonne = ["Surface", "Check Modifier"]
+righe = [
+  ["Noisy (scree, shallow or deep bog, undergrowth, dense rubble)", "-2"],
+  ["Very noisy (dense undergrowth, deep snow)", "-5"],
+]
+
+[[tabelle]]
+abilita = "Open Lock"
+nome = "Open Lock"
+colonne = ["Lock", "DC", "Lock", "DC"]
+righe = [
+  ["Very simple lock", "20", "Good lock", "30"],
+  ["Average lock", "25", "Amazing lock", "40"],
+]
+
+[[tabelle]]
+abilita = "Perform"
+nome = "Perform"
+colonne = ["Perform DC", "Performance"]
+righe = [
+  ["10", "Routine performance. Trying to earn money by playing in public is essentially begging. You can earn 1d10 cp/day."],
+  ["15", "Enjoyable performance. In a prosperous city, you can earn 1d10 sp/day."],
+  ["20", "Great performance. In a prosperous city, you can earn 3d10 sp/day. In time, you may be invited to join a professional troupe and may develop a regional reputation."],
+  ["25", "Memorable performance. In a prosperous city, you can earn 1d6 gp/day. In time, you may come to the attention of noble patrons and develop a national reputation."],
+  ["30", "Extraordinary performance. In a prosperous city, you can earn 3d6 gp/day. In time, you may draw attention from distant potential patrons, or even from extraplanar beings."],
+]
+
+[[tabelle]]
+abilita = "Ride"
+nome = "Ride"
+colonne = ["Task", "Ride DC", "Task", "Ride DC"]
+righe = [
+  ["Guide with knees", "5", "Leap", "15"],
+  ["Stay in saddle", "5", "Spur mount", "15"],
+  ["Fight with warhorse", "10", "Control mount in battle", "20"],
+  ["Cover", "15", "Fast mount or dismount", "20"],
+  ["Soft fall", "15", "", ""],
+]
+
+[[tabelle]]
+abilita = "Search"
+nome = "Search"
+colonne = ["Task", "Search DC"]
+righe = [
+  ["Ransack a chest full of junk to find a certain item", "10"],
+  ["Notice a typical secret door or a simple trap", "20"],
+  ["Find a difficult nonmagical trap (rogue only)", "21 or higher"],
+  ["Find a magic trap (rogue only)", "25 + level of spell used to create trap"],
+  ["Notice a well-hidden secret door", "30"],
+  ["Find a footprint", "Varies"],
+]
+
+[[tabelle]]
+abilita = "Sense Motive"
+nome = "Sense Motive"
+colonne = ["Task", "Sense Motive DC"]
+righe = [
+  ["Hunch", "20"],
+  ["Sense enchantment", "25 or 15"],
+  ["Discern secret message", "Varies"],
+]
+
+[[tabelle]]
+abilita = "Sleight of Hand"
+nome = "Sleight of Hand"
+colonne = ["Sleight of Hand DC", "Task"]
+righe = [
+  ["10", "Palm a coin-sized object, make a coin disappear"],
+  ["20", "Lift a small object from a person"],
+]
+
+[[tabelle]]
+abilita = ""
+nome = "Common Languages and Their Alphabets"
+colonne = ["Language", "Typical Speakers", "Alphabet"]
+righe = [
+  ["Abyssal", "Demons, chaotic evil outsiders", "Infernal"],
+  ["Aquan", "Water-based creatures", "Elven"],
+  ["Auran", "Air-based creatures", "Draconic"],
+  ["Celestial", "Good outsiders", "Celestial"],
+  ["Common", "Humans, halflings, half-elves, half-orcs", "Common"],
+  ["Draconic", "Kobolds, troglodytes, lizardfolk, dragons", "Draconic"],
+  ["Druidic", "Druids (only)", "Druidic"],
+  ["Dwarven", "Dwarves", "Dwarven"],
+  ["Elven", "Elves", "Elven"],
+  ["Giant", "Ogres, giants", "Dwarven"],
+  ["Gnome", "Gnomes", "Dwarven"],
+  ["Goblin", "Goblins, hobgoblins, bugbears", "Dwarven"],
+  ["Gnoll", "Gnolls", "Common"],
+  ["Halfling", "Halflings", "Common"],
+  ["Ignan", "Fire-based creatures", "Draconic"],
+  ["Infernal", "Devils, lawful evil outsiders", "Infernal"],
+  ["Orc", "Orcs", "Dwarven"],
+  ["Sylvan", "Dryads, brownies, leprechauns", "Elven"],
+  ["Terran", "Xorns and other earth-based creatures", "Dwarven"],
+  ["Undercommon", "Drow", "Elven"],
+]
+
+[[tabelle]]
+abilita = "Spellcraft"
+nome = "Spellcraft"
+colonne = ["Spellcraft DC", "Task"]
+righe = [
+  ["13", "When using read magic, identify a glyph of warding. No action required."],
+  ["15 + spell level", "Identify a spell being cast. (You must see or hear the spell's verbal or somatic components.) No action required. No retry."],
+  ["15 + spell level", "Learn a spell from a spellbook or scroll (wizard only). No retry for that spell until you gain at least 1 rank in Spellcraft (even if you find another source to try to learn the spell from). Requires 8 hours."],
+  ["15 + spell level", "Prepare a spell from a borrowed spellbook (wizard only). One try per day. No extra time required."],
+  ["15 + spell level", "When casting detect magic, determine the school of magic involved in the aura of a single item or creature you can see. (If the aura is not a spell effect, the DC is 15 + one-half caster level.) No action required."],
+  ["19", "When using read magic, identify a symbol. No action required."],
+  ["20 + spell level", "Identify a spell that's already in place and in effect. You must be able to see or detect the effects of the spell. No action required. No retry."],
+  ["20 + spell level", "Identify materials created or shaped by magic, such as noting that an iron wall is the result of a wall of iron spell. No action required. No retry."],
+  ["20 + spell level", "Decipher a written spell (such as a scroll) without using read magic. One try per day. Requires a full-round action."],
+  ["25 + spell level", "After rolling a saving throw against a spell targeted on you, determine what that spell was. No action required. No retry."],
+  ["25", "Identify a potion. Requires 1 minute. No retry."],
+  ["20", "Draw a diagram to allow dimensional anchor to be cast on a magic circle spell. Requires 10 minutes. No retry. This check is made secretly so you do not know the result."],
+  ["30 or higher", "Understand a strange or unique magical effect, such as the effects of a magic stream. Time required varies. No retry."],
+]
+
+[[tabelle]]
+abilita = "Spot"
+nome = "Spot"
+colonne = ["Condition", "Penalty"]
+righe = [
+  ["Per 10 feet of distance", "-1"],
+  ["Spotter distracted", "-5"],
+]
+
+[[tabelle]]
+abilita = "Survival"
+nome = "Survival"
+colonne = ["Survival DC", "Task"]
+righe = [
+  ["10", "Get along in the wild. Move up to one-half your overland speed while hunting and foraging (no food or water supplies needed). You can provide food and water for one other person for every 2 points by which your check result exceeds 10."],
+  ["15", "Gain a +2 bonus on all Fortitude saves against severe weather while moving up to one-half your overland speed, or gain a +4 bonus if you remain stationary. You may grant the same bonus to one other character for every 1 point by which your Survival check result exceeds 15."],
+  ["15", "Keep from getting lost or avoid natural hazards, such as quicksand."],
+  ["15", "Predict the weather up to 24 hours in advance. For every 5 points by which your Survival check result exceeds 15, you can predict the weather for one additional day in advance."],
+  ["Varies", "Follow tracks (see the Track feat)."],
+]
+
+[[tabelle]]
+abilita = "Swim"
+nome = "Swim"
+colonne = ["Water", "Swim DC"]
+righe = [
+  ["Calm water", "10"],
+  ["Rough water", "15"],
+  ["Stormy water", "20"],
+]
+
+[[tabelle]]
+abilita = "Tumble"
+nome = "Tumble"
+colonne = ["Tumble DC", "Task"]
+righe = [
+  ["15", "Treat a fall as if it were 10 feet shorter than it really is when determining damage."],
+  ["15", "Tumble at one-half speed as part of normal movement, provoking no attacks of opportunity while doing so. Failure means you provoke attacks of opportunity normally. Check separately for each opponent you move past, in the order in which you pass them (player's choice of order in case of a tie). Each additional enemy after the first adds +2 to the Tumble DC."],
+  ["25", "Tumble at one-half speed through an area occupied by an enemy (over, under, or around the opponent) as part of normal movement, provoking no attacks of opportunity while doing so. Failure means you stop before entering the enemy-occupied area and provoke an attack of opportunity from that enemy. Check separately for each opponent. Each additional enemy after the first adds +2 to the Tumble DC."],
+]
+
+[[tabelle]]
+abilita = "Tumble"
+nome = "Tumble (2)"
+colonne = ["Surface Is . . .", "DC Modifier"]
+righe = [
+  ["Lightly obstructed (scree, light rubble, shallow bog, undergrowth)", "+2"],
+  ["Severely obstructed (natural cavern floor, dense rubble, dense undergrowth)", "+5"],
+  ["Lightly slippery (wet floor)", "+2"],
+  ["Severely slippery (ice sheet)", "+5"],
+  ["Sloped or angled", "+2"],
+]
+
+[[tabelle]]
+abilita = "Use Magic Device"
+nome = "Use Magic Device"
+colonne = ["Task", "Use Magic Device DC"]
+righe = [
+  ["Activate blindly", "25"],
+  ["Decipher a written spell", "25 + spell level"],
+  ["Use a scroll", "20 + caster level"],
+  ["Use a wand", "20"],
+  ["Emulate a class feature", "20"],
+  ["Emulate an ability score", "See text"],
+  ["Emulate a race", "25"],
+  ["Emulate an alignment", "30"],
+]
+
+[[tabelle]]
+abilita = "Use Rope"
+nome = "Use Rope"
+colonne = ["Use Rope DC", "Task"]
+righe = [
+  ["10", "Tie a firm knot"],
+  ["10", "Secure a grappling hook"],
+  ["15", "Tie a special knot, such as one that slips, slides slowly, or loosens with a tug"],
+  ["15", "Tie a rope around yourself one-handed"],
+  ["15", "Splice two ropes together"],
+  ["Varies", "Bind a character"],
+]

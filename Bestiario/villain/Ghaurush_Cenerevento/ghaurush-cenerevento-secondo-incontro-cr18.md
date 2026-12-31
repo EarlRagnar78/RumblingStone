@@ -4,7 +4,7 @@
 
 ```statblocco
 gs: 18
-tipo: Large giant (ogre magi), LE
+tipo: Large giant (ogre magi), Sorcerer 10, LE
 taglia: Grande
 spazio: 3 m
 portata: 3 m

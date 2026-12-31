@@ -92,7 +92,7 @@ def main() -> int:
                      if f.is_file() and f.suffix.lower() in (".png", ".webp"))
     for master in masters:
         lato = lato_per(master.stem, args.max)
-        with Image.open(master) as im:
+        with Image.open(master, formats=("PNG", "JPEG", "WEBP")) as im:
             im = im.convert("RGB")
             if max(im.size) > lato:
                 scala = lato / max(im.size)

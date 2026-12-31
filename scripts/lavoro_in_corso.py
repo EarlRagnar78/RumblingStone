@@ -61,10 +61,11 @@ import os
 import re
 import subprocess
 import sys
-import urllib.error
-import urllib.request
 from datetime import date, datetime, timezone
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dmcore import gh as _gh  # noqa: E402
 
 RADICE = Path(__file__).resolve().parent.parent
 REGISTRO = RADICE / "plans" / "lavoro-in-corso.json"
@@ -315,22 +316,11 @@ def owner_repo_da_url(url: str) -> "tuple[str, str] | None":
 def pr_dalla_rete(owner: str, repo: str, timeout: float = 20) -> "tuple[list | None, str | None]":
     """(PR aperte, None) oppure (None, errore). Il repo è pubblico: il token è facoltativo."""
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-    tutte: list = []
-    for pagina in range(1, 11):
-        url = (f"https://api.github.com/repos/{owner}/{repo}/pulls"
-               f"?state=open&per_page=100&page={pagina}")
-        req = urllib.request.Request(url, headers={
-            "Accept": "application/vnd.github+json", "User-Agent": "lavoro-in-corso"})
-        if token:
-            req.add_header("Authorization", f"Bearer {token}")
-        try:
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                blocco = json.loads(r.read().decode("utf-8"))
-        except (urllib.error.URLError, OSError, ValueError) as exc:
-            return None, f"{type(exc).__name__}: {exc}"
-        tutte.extend(blocco)
-        if len(blocco) < 100:
-            break
+    try:
+        tutte = _gh.api(f"repos/{owner}/{repo}/pulls?state=open&per_page=100",
+                        paginate=True, token=token, timeout=int(timeout) * 5)
+    except _gh.GhError as exc:
+        return None, f"GhError: {exc}"
     return tutte, None
 
 

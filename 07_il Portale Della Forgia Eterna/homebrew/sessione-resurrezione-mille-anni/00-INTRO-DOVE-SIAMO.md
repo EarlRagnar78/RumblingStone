@@ -43,7 +43,7 @@ li decide la Sala:
   la presenza verde sotto la trave era Hella (eco **E-07f**).
 - **Tordek**: nessun malus. Ha nello zaino il **Seme-Mercato di Varis**, non
   toccato, e non sa cosa sia (eco **E-07a**, **E-07b**).
-- **Artemis**: Anello riforgiato, *Eldritch Blast* **7d6**. Nessun Marchio.
+- **Artemis**: Anello riforgiato, *Eldritch Blast* **6d6**. Nessun Marchio.
 - **Hella**: morta, il corpo sull'Altare, tre semi innestati. Lo spirito ha
   già compiuto il viaggio nell'Incudine del Mondo: verità piena, ferita
   tenuta aperta, **Via della Radice**. I compagni non lo sanno.

@@ -1,0 +1,25 @@
+# plugin.toml — il primo plugin vero di dm.py (R-317, ADR-0193): i tool che parlano con un
+# servizio di immagini o con una GPU in prestito. Spegnerlo (`dm.py integrazioni disabilita immagini`)
+# li toglie dal registro, dal server MCP e dall'API; nel repo resta acceso e le uscite sono
+# identiche a prima (`python3 scripts/tests/cattura_uscite_tool.py`).
+nome = "immagini"
+versione = "0.1.0"
+descrizione = "Generazione di immagini: ComfyUI e i motori GPU in prestito."
+canale = "unstable"
+modulo = "plugin.py"
+capacita = ["immagini.comfyui", "immagini.gpu"]
+
+# I tool del manifest che appartengono a questo plugin. Gli id sono quelli di scripts/tools.manifest.json.
+strumenti = ["comfyui_batch", "gpu_orchestra", "kaggle_attesa", "mappa_dipinta"]
+
+[[dipendenze_esterne]]
+nome = "ComfyUI"
+tipo = "servizio"
+obbligatoria = false
+nota = "Serve a comfyui_batch; senza, il tool risponde con il suo errore e il resto di dm.py funziona."
+
+[[dipendenze_esterne]]
+nome = "Kaggle"
+tipo = "servizio"
+obbligatoria = false
+nota = "Serve a gpu_orchestra e kaggle_attesa per la GPU in prestito; senza, i due tool rispondono con il loro errore."

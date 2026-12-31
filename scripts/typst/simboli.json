@@ -1,0 +1,25 @@
+{
+  "_cos_e": "I simboli dei booklet da stampa (R-348): l'elenco consentito sta qui. Lo leggono il tema (tema-rumblingstone.typ), l'esportatore (export_booklet_typst.py) e il controllo (misura_stampa.py). Nessun simbolo nei titoli; nel testo restano i disegnati, i simboli delle mappe (scripts/legend.yaml più «mappa») e i glifi di testo.",
+  "disegnati": [
+    ["⚠", "simbolo-avviso.svg", "Avviso"],
+    ["✉", "simbolo-handout.svg", "Handout"],
+    ["🟢", "simbolo-esito-buono.svg", "Esito favorevole"],
+    ["🟡", "simbolo-esito-dubbio.svg", "Esito incerto"],
+    ["🔴", "simbolo-esito-grave.svg", "Esito grave"],
+    ["✅", "simbolo-si.svg", "Sì"],
+    ["❌", "simbolo-no.svg", "No"],
+    ["🛡", "simbolo-thorik.svg", "Thorik"],
+    ["⚒", "simbolo-tordek.svg", "Tordek"],
+    ["🔮", "simbolo-artemis.svg", "Artemis"],
+    ["🌙", "simbolo-hella.svg", "Hella"],
+    ["🐾", "simbolo-creatura.svg", "Pathfinder"],
+    ["⏳", "simbolo-tempo.svg", "Tempo"]
+  ],
+  "spunte": "✅❌",
+  "sigle": "🛡⚒🔮🌙🐾⏳",
+  "sigle_di_colonna": ["Sinergia"],
+  "mappa": "🌱✝❓",
+  "testo": "✓✗✦★☐⬦",
+  "caratteri_di_mappa": ["Inconsolata", "NewCMMath"],
+  "esito_in_parole": {"✅": "di riuscita", "❌": "di fallimento"}
+}

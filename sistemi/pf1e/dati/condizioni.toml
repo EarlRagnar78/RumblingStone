@@ -1,0 +1,156 @@
+# sistemi/pf1e/dati/condizioni.toml — le condizioni del PRD PF1e come numeri (R-292, lotto 1)
+#
+# Fonte: PRD Pathfinder 1e, Core Rulebook «Conditions» (devonjones/PSRD-Data@76ea4784, book-cr.db,
+# Open Game Content, OGL 1.0a). Solo nome e numeri che cambiano un tiro: nessuna descrizione.
+# Le chiavi sono quelle di sistemi/dnd35/dati/condizioni.toml (un numero assente vale 0), più:
+#   ca_extra          modificatore alla CA in più oltre alla perdita del bonus di Des (pinned)
+#   danni_per_turno   danno a inizio turno (bleed: dipende dall'effetto, quindi solo il flag `ferita`)
+#   prove_percezione_contrasto   modificatore alle prove di Percezione contrapposte (blinded, deafened)
+#   rotto             condizione degli oggetti (broken)
+# Dove il PRD e l'SRD 3.5 discordano la voce dice il numero del PRD: blinded non dimezza la velocità,
+# exhausted non fa correre, grappled/pinned sono condizioni a sé, dazzled tocca solo le prove di vista.
+
+[condizioni."bleed"]
+ferita = true
+fonte = "Conditions"
+[condizioni."blinded"]
+ca = -2
+perde_des_ca = true
+prove_fisiche = -4
+prove_percezione_contrasto = -4
+fonte = "Conditions"
+[condizioni."broken"]
+rotto = true
+fonte = "Conditions"
+[condizioni."confused"]
+fonte = "Conditions"
+[condizioni."cowering"]
+ca = -2
+perde_des_ca = true
+azioni = "nessuna"
+fonte = "Conditions"
+[condizioni."dazed"]
+azioni = "nessuna"
+fonte = "Conditions"
+[condizioni."dazzled"]
+attacco = -1
+prove_vista = -1
+fonte = "Conditions"
+[condizioni."dead"]
+fonte = "Conditions"
+[condizioni."deafened"]
+iniziativa = -4
+fallimento_incantesimi_verbali = 20
+prove_percezione_contrasto = -4
+fonte = "Conditions"
+[condizioni."disabled"]
+velocita = "meta"
+azioni = "una"
+fonte = "Conditions"
+[condizioni."dying"]
+azioni = "nessuna"
+privo_di_sensi = true
+fonte = "Conditions"
+[condizioni."energy drained"]
+attacco = -1
+ts = -1
+prove = -1
+fonte = "Conditions"
+[condizioni."entangled"]
+attacco = -2
+des = -4
+velocita = "meta"
+non_corre = true
+fonte = "Conditions"
+[condizioni."exhausted"]
+for = -6
+des = -6
+velocita = "meta"
+non_corre = true
+fonte = "Conditions"
+[condizioni."fascinated"]
+prove_reazione = -4
+azioni = "nessuna"
+fonte = "Conditions"
+[condizioni."fatigued"]
+for = -2
+des = -2
+non_corre = true
+fonte = "Conditions"
+[condizioni."flat-footed"]
+perde_des_ca = true
+fonte = "Conditions"
+[condizioni."frightened"]
+attacco = -2
+ts = -2
+prove = -2
+fonte = "Conditions"
+[condizioni."grappled"]
+attacco = -2
+des = -4
+velocita = "zero"
+fonte = "Conditions"
+[condizioni."helpless"]
+indifeso = true
+des_effettiva = 0
+mischia_contro = 4
+fonte = "Conditions"
+[condizioni."incorporeal"]
+fonte = "Conditions"
+[condizioni."invisible"]
+attacco = 2
+fonte = "Conditions"
+[condizioni."nauseated"]
+azioni = "una"
+fonte = "Conditions"
+[condizioni."panicked"]
+ts = -2
+prove = -2
+azioni = "nessuna"
+fonte = "Conditions"
+[condizioni."paralyzed"]
+indifeso = true
+for_effettiva = 0
+des_effettiva = 0
+azioni = "nessuna"
+fonte = "Conditions"
+[condizioni."petrified"]
+indifeso = true
+privo_di_sensi = true
+fonte = "Conditions"
+[condizioni."pinned"]
+perde_des_ca = true
+ca_extra = -4
+velocita = "zero"
+fonte = "Conditions"
+[condizioni."prone"]
+attacco_mischia = -4
+ca_mischia = -4
+ca_distanza = 4
+fonte = "Conditions"
+[condizioni."shaken"]
+attacco = -2
+ts = -2
+prove = -2
+fonte = "Conditions"
+[condizioni."sickened"]
+attacco = -2
+ts = -2
+prove = -2
+danni = -2
+fonte = "Conditions"
+[condizioni."stable"]
+privo_di_sensi = true
+fonte = "Conditions"
+[condizioni."staggered"]
+azioni = "una"
+fonte = "Conditions"
+[condizioni."stunned"]
+ca = -2
+perde_des_ca = true
+azioni = "nessuna"
+fonte = "Conditions"
+[condizioni."unconscious"]
+indifeso = true
+privo_di_sensi = true
+fonte = "Conditions"

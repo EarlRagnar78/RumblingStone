@@ -1,0 +1,2632 @@
+{
+  "schema_version": "1.0",
+  "title": "MAPPA 4-B: Danni a fine Giorno 2",
+  "scale_m_per_square": 1.5,
+  "units_in": "squares",
+  "map_size": [
+    120,
+    80
+  ],
+  "base_terrain": "⛰",
+  "north": "N",
+  "regions": [
+    {
+      "terrain": "⬛",
+      "rect": [
+        32,
+        21,
+        14,
+        3
+      ],
+      "label": "Edificio / corpo di fabbrica (muratura piena: blocca vista e movimento)"
+    },
+    {
+      "terrain": "⬛",
+      "rect": [
+        49,
+        21,
+        1,
+        2
+      ],
+      "label": "Edificio / corpo di fabbrica (muratura piena: blocca vista e movimento)"
+    },
+    {
+      "terrain": "⬛",
+      "rect": [
+        52,
+        21,
+        1,
+        1
+      ],
+      "label": "Edificio / corpo di fabbrica (muratura piena: blocca vista e movimento)"
+    },
+    {
+      "terrain": "⬛",
+      "rect": [
+        74,
+        21,
+        14,
+        3
+      ],
+      "label": "Edificio / corpo di fabbrica (muratura piena: blocca vista e movimento)"
+    },
+    {
+      "terrain": "⬛",
+      "rect": [
+        32,
+        24,
+        7,
+        1
+      ],
+      "label": "Edificio / corpo di fabbrica (muratura piena: blocca vista e movimento)"
+    },
+    {
+      "terrain": "⬛",
+      "rect": [
+        41,
+        24,
+        5,
+        1
+      ],
+      "label": "Edificio / corpo di fabbrica (muratura piena: blocca vista e movimento)"
+    },
+    {
+      "terrain": "⬛",
+      "rect": [
+        74,
+        24,
+        6,
+        1
+      ],
+      "label": "Edificio / corpo di fabbrica (muratura piena: blocca vista e movimento)"
+    },
+    {
+      "terrain": "⬛",
+      "rect": [
+        82,
+        24,
+        6,
+        1
+      ],
+      "label": "Edificio / corpo di fabbrica (muratura piena: blocca vista e movimento)"
+    },
+    {
+      "terrain": "⬛",
+      "rect": [
+        32,
+        28,
+        5,
+        4
+      ],
+      "label": "Edificio / corpo di fabbrica (muratura piena: blocca vista e movimento)"
+    },
+    {
+      "terrain": "⬛",
+      "rect": [
+        32,
+        32,
+        4,
+        6
+      ],
+      "label": "Edificio / corpo di fabbrica (muratura piena: blocca vista e movimento)"
+    },
+    {
+      "terrain": "⬛",
+      "rect": [
+        36,
+        34,
+        1,
+        4
+      ],
+      "label": "Edificio / corpo di fabbrica (muratura piena: blocca vista e movimento)"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        30,
+        20,
+        18,
+        1
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        72,
+        20,
+        18,
+        1
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        30,
+        21,
+        2,
+        19
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        46,
+        21,
+        3,
+        2
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        53,
+        21,
+        6,
+        1
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        61,
+        21,
+        13,
+        1
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        88,
+        21,
+        2,
+        19
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        50,
+        22,
+        2,
+        1
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        54,
+        22,
+        5,
+        9
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        61,
+        22,
+        4,
+        10
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        67,
+        22,
+        7,
+        1
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        46,
+        23,
+        2,
+        17
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        49,
+        23,
+        1,
+        3
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        51,
+        23,
+        3,
+        5
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        59,
+        23,
+        2,
+        8
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        65,
+        23,
+        6,
+        1
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        72,
+        23,
+        2,
+        17
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        48,
+        24,
+        1,
+        5
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        50,
+        24,
+        1,
+        15
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        65,
+        24,
+        2,
+        4
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        68,
+        24,
+        4,
+        2
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        32,
+        25,
+        14,
+        3
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        67,
+        25,
+        1,
+        7
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        74,
+        25,
+        14,
+        4
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        68,
+        26,
+        2,
+        6
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        71,
+        26,
+        1,
+        3
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        49,
+        27,
+        1,
+        12
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        70,
+        27,
+        1,
+        12
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        37,
+        28,
+        9,
+        12
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        51,
+        28,
+        1,
+        11
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        52,
+        29,
+        2,
+        10
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        65,
+        29,
+        2,
+        3
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        74,
+        29,
+        2,
+        11
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        48,
+        30,
+        1,
+        6
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        71,
+        30,
+        1,
+        6
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        54,
+        31,
+        1,
+        8
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        60,
+        31,
+        1,
+        1
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        55,
+        32,
+        5,
+        1
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        76,
+        32,
+        12,
+        2
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        55,
+        33,
+        4,
+        2
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        59,
+        34,
+        11,
+        1
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        55,
+        35,
+        3,
+        4
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        59,
+        35,
+        1,
+        5
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        61,
+        35,
+        9,
+        4
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        58,
+        36,
+        1,
+        4
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        60,
+        36,
+        1,
+        4
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        48,
+        37,
+        1,
+        3
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        71,
+        37,
+        1,
+        3
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        76,
+        37,
+        12,
+        3
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        32,
+        38,
+        5,
+        2
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        61,
+        39,
+        1,
+        1
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        92,
+        71,
+        1,
+        1
+      ],
+      "label": "Pavimento lavorato"
+    },
+    {
+      "terrain": "🎪",
+      "rect": [
+        76,
+        29,
+        12,
+        3
+      ],
+      "label": "Telo di tenda (parete o tenda intera vista dall'alto: blocca la vista, si taglia)"
+    },
+    {
+      "terrain": "🎪",
+      "rect": [
+        76,
+        34,
+        12,
+        3
+      ],
+      "label": "Telo di tenda (parete o tenda intera vista dall'alto: blocca la vista, si taglia)"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        48,
+        20,
+        11,
+        1
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        60,
+        20,
+        1,
+        1
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        65,
+        20,
+        1,
+        1
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        68,
+        20,
+        4,
+        1
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        22,
+        27,
+        6,
+        1
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        29,
+        27,
+        1,
+        1
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        90,
+        27,
+        1,
+        1
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        92,
+        27,
+        6,
+        1
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        26,
+        28,
+        1,
+        39
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        93,
+        28,
+        1,
+        30
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        27,
+        42,
+        1,
+        3
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        29,
+        42,
+        1,
+        3
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        90,
+        42,
+        1,
+        3
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        92,
+        42,
+        1,
+        3
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        39,
+        44,
+        42,
+        1
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        93,
+        63,
+        1,
+        4
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        32,
+        72,
+        16,
+        1
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🏰",
+      "rect": [
+        72,
+        72,
+        16,
+        1
+      ],
+      "label": "Muro / roccia solida"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        29,
+        20,
+        1,
+        7
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        90,
+        20,
+        1,
+        7
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        23,
+        25,
+        1,
+        1
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        25,
+        25,
+        1,
+        1
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        28,
+        25,
+        1,
+        1
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        91,
+        25,
+        1,
+        1
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        94,
+        25,
+        1,
+        1
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        96,
+        25,
+        1,
+        1
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        24,
+        26,
+        1,
+        1
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        26,
+        26,
+        2,
+        1
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        92,
+        26,
+        2,
+        1
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        95,
+        26,
+        1,
+        1
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        27,
+        28,
+        3,
+        14
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        90,
+        28,
+        3,
+        14
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        30,
+        40,
+        28,
+        2
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        62,
+        40,
+        28,
+        2
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        58,
+        42,
+        4,
+        2
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        27,
+        46,
+        3,
+        21
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        90,
+        46,
+        3,
+        12
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        90,
+        63,
+        3,
+        4
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        48,
+        65,
+        2,
+        1
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        51,
+        65,
+        6,
+        1
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        63,
+        65,
+        9,
+        1
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        48,
+        66,
+        1,
+        4
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        62,
+        66,
+        1,
+        6
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        31,
+        69,
+        17,
+        2
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        72,
+        69,
+        17,
+        2
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        55,
+        70,
+        1,
+        1
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        57,
+        70,
+        1,
+        2
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        63,
+        70,
+        1,
+        1
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        89,
+        70,
+        1,
+        2
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        27,
+        71,
+        4,
+        1
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        32,
+        71,
+        16,
+        1
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        72,
+        71,
+        16,
+        1
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🔳",
+      "rect": [
+        90,
+        71,
+        2,
+        1
+      ],
+      "label": "Dais / pedana rialzata (ci si sale sopra: NON e' un muro)"
+    },
+    {
+      "terrain": "🟦",
+      "rect": [
+        67,
+        24,
+        1,
+        1
+      ],
+      "label": "Acqua profonda"
+    },
+    {
+      "terrain": "🟦",
+      "rect": [
+        22,
+        73,
+        36,
+        4
+      ],
+      "label": "Acqua profonda"
+    },
+    {
+      "terrain": "🟦",
+      "rect": [
+        62,
+        73,
+        36,
+        4
+      ],
+      "label": "Acqua profonda"
+    },
+    {
+      "terrain": "🟩",
+      "rect": [
+        94,
+        45,
+        6,
+        13
+      ],
+      "label": "Pianura / area aperta"
+    },
+    {
+      "terrain": "🟩",
+      "rect": [
+        98,
+        58,
+        2,
+        22
+      ],
+      "label": "Pianura / area aperta"
+    },
+    {
+      "terrain": "🟩",
+      "rect": [
+        94,
+        63,
+        4,
+        10
+      ],
+      "label": "Pianura / area aperta"
+    },
+    {
+      "terrain": "🟩",
+      "rect": [
+        0,
+        73,
+        22,
+        7
+      ],
+      "label": "Pianura / area aperta"
+    },
+    {
+      "terrain": "🟩",
+      "rect": [
+        100,
+        73,
+        20,
+        7
+      ],
+      "label": "Pianura / area aperta"
+    },
+    {
+      "terrain": "🟩",
+      "rect": [
+        22,
+        77,
+        36,
+        3
+      ],
+      "label": "Pianura / area aperta"
+    },
+    {
+      "terrain": "🟩",
+      "rect": [
+        62,
+        77,
+        36,
+        3
+      ],
+      "label": "Pianura / area aperta"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        30,
+        42,
+        8,
+        4
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        82,
+        42,
+        8,
+        4
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        38,
+        44,
+        1,
+        25
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        81,
+        44,
+        1,
+        25
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        39,
+        45,
+        42,
+        6
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        31,
+        46,
+        7,
+        21
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        82,
+        46,
+        7,
+        21
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        39,
+        51,
+        12,
+        14
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        68,
+        51,
+        13,
+        4
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        51,
+        54,
+        17,
+        11
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        68,
+        55,
+        2,
+        10
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        80,
+        55,
+        1,
+        14
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        30,
+        57,
+        1,
+        10
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        89,
+        57,
+        1,
+        10
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        70,
+        58,
+        10,
+        7
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        39,
+        65,
+        9,
+        1
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        58,
+        65,
+        4,
+        7
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        72,
+        65,
+        8,
+        1
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        39,
+        66,
+        1,
+        3
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        44,
+        66,
+        4,
+        3
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        72,
+        66,
+        4,
+        3
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        32,
+        67,
+        6,
+        2
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        82,
+        67,
+        6,
+        2
+      ],
+      "label": "Terra battuta / sentiero"
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        58,
+        78,
+        4,
+        2
+      ],
+      "label": "Terra battuta / sentiero"
+    }
+  ],
+  "structures": [
+    {
+      "type": "⚒",
+      "at": [
+        50,
+        23
+      ]
+    },
+    {
+      "type": "❔",
+      "at": [
+        59,
+        20
+      ]
+    },
+    {
+      "type": "🌉",
+      "at": [
+        28,
+        45
+      ]
+    },
+    {
+      "type": "🌉",
+      "rect": [
+        58,
+        73,
+        4,
+        5
+      ]
+    },
+    {
+      "type": "🌉",
+      "at": [
+        91,
+        45
+      ]
+    },
+    {
+      "type": "🎯",
+      "at": [
+        25,
+        26
+      ]
+    },
+    {
+      "type": "🎯",
+      "at": [
+        28,
+        72
+      ]
+    },
+    {
+      "type": "🎯",
+      "at": [
+        30,
+        72
+      ]
+    },
+    {
+      "type": "🎯",
+      "at": [
+        49,
+        71
+      ]
+    },
+    {
+      "type": "🎯",
+      "at": [
+        52,
+        71
+      ]
+    },
+    {
+      "type": "🎯",
+      "at": [
+        67,
+        71
+      ]
+    },
+    {
+      "type": "🎯",
+      "at": [
+        70,
+        71
+      ]
+    },
+    {
+      "type": "🎯",
+      "at": [
+        94,
+        26
+      ]
+    },
+    {
+      "type": "🏗",
+      "at": [
+        49,
+        26
+      ]
+    },
+    {
+      "type": "🏗",
+      "at": [
+        70,
+        26
+      ]
+    },
+    {
+      "type": "🏮",
+      "rect": [
+        50,
+        21,
+        2,
+        1
+      ]
+    },
+    {
+      "type": "🔔",
+      "at": [
+        67,
+        20
+      ]
+    },
+    {
+      "type": "🗼",
+      "rect": [
+        26,
+        71,
+        1,
+        2
+      ]
+    },
+    {
+      "type": "🗼",
+      "at": [
+        27,
+        72
+      ]
+    },
+    {
+      "type": "🗼",
+      "at": [
+        29,
+        72
+      ]
+    },
+    {
+      "type": "🗼",
+      "at": [
+        31,
+        67
+      ]
+    },
+    {
+      "type": "🗼",
+      "at": [
+        31,
+        72
+      ]
+    },
+    {
+      "type": "🗼",
+      "at": [
+        48,
+        71
+      ]
+    },
+    {
+      "type": "🗼",
+      "at": [
+        51,
+        71
+      ]
+    },
+    {
+      "type": "🗼",
+      "at": [
+        53,
+        71
+      ]
+    },
+    {
+      "type": "🗼",
+      "at": [
+        66,
+        20
+      ]
+    },
+    {
+      "type": "🗼",
+      "at": [
+        66,
+        71
+      ]
+    },
+    {
+      "type": "🗼",
+      "at": [
+        68,
+        71
+      ]
+    },
+    {
+      "type": "🗼",
+      "at": [
+        71,
+        71
+      ]
+    },
+    {
+      "type": "🗼",
+      "at": [
+        88,
+        67
+      ]
+    },
+    {
+      "type": "🗼",
+      "at": [
+        88,
+        72
+      ]
+    },
+    {
+      "type": "🗼",
+      "at": [
+        90,
+        72
+      ]
+    },
+    {
+      "type": "🗼",
+      "rect": [
+        93,
+        71,
+        1,
+        2
+      ]
+    },
+    {
+      "type": "🗼",
+      "at": [
+        92,
+        72
+      ]
+    },
+    {
+      "type": "🗿",
+      "rect": [
+        59,
+        21,
+        2,
+        2
+      ]
+    },
+    {
+      "type": "🚪",
+      "at": [
+        28,
+        27
+      ]
+    },
+    {
+      "type": "🚪",
+      "at": [
+        28,
+        42
+      ]
+    },
+    {
+      "type": "🚪",
+      "at": [
+        28,
+        44
+      ]
+    },
+    {
+      "type": "🚪",
+      "at": [
+        28,
+        67
+      ]
+    },
+    {
+      "type": "🚪",
+      "at": [
+        31,
+        71
+      ]
+    },
+    {
+      "type": "🚪",
+      "rect": [
+        36,
+        32,
+        1,
+        2
+      ]
+    },
+    {
+      "type": "🚪",
+      "rect": [
+        39,
+        24,
+        2,
+        1
+      ]
+    },
+    {
+      "type": "🚪",
+      "rect": [
+        58,
+        40,
+        4,
+        2
+      ]
+    },
+    {
+      "type": "🚪",
+      "rect": [
+        58,
+        72,
+        4,
+        1
+      ]
+    },
+    {
+      "type": "🚪",
+      "rect": [
+        61,
+        20,
+        4,
+        1
+      ]
+    },
+    {
+      "type": "🚪",
+      "rect": [
+        80,
+        24,
+        2,
+        1
+      ]
+    },
+    {
+      "type": "🚪",
+      "at": [
+        88,
+        71
+      ]
+    },
+    {
+      "type": "🚪",
+      "at": [
+        91,
+        27
+      ]
+    },
+    {
+      "type": "🚪",
+      "at": [
+        91,
+        42
+      ]
+    },
+    {
+      "type": "🚪",
+      "at": [
+        91,
+        44
+      ]
+    },
+    {
+      "type": "🚪",
+      "at": [
+        92,
+        67
+      ]
+    },
+    {
+      "type": "🧱",
+      "rect": [
+        22,
+        20,
+        1,
+        7
+      ]
+    },
+    {
+      "type": "🧱",
+      "rect": [
+        48,
+        72,
+        10,
+        1
+      ]
+    },
+    {
+      "type": "🧱",
+      "rect": [
+        62,
+        72,
+        10,
+        1
+      ]
+    },
+    {
+      "type": "🧱",
+      "rect": [
+        97,
+        20,
+        1,
+        7
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        28,
+        26
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        28,
+        43
+      ]
+    },
+    {
+      "type": "🪜",
+      "rect": [
+        30,
+        46,
+        1,
+        11
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        31,
+        68
+      ]
+    },
+    {
+      "type": "🪜",
+      "rect": [
+        38,
+        42,
+        20,
+        2
+      ]
+    },
+    {
+      "type": "🪜",
+      "rect": [
+        40,
+        66,
+        4,
+        3
+      ]
+    },
+    {
+      "type": "🪜",
+      "rect": [
+        49,
+        39,
+        9,
+        1
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        57,
+        65
+      ]
+    },
+    {
+      "type": "🪜",
+      "rect": [
+        62,
+        39,
+        9,
+        1
+      ]
+    },
+    {
+      "type": "🪜",
+      "rect": [
+        62,
+        42,
+        20,
+        2
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        62,
+        65
+      ]
+    },
+    {
+      "type": "🪜",
+      "rect": [
+        76,
+        66,
+        4,
+        3
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        88,
+        68
+      ]
+    },
+    {
+      "type": "🪜",
+      "rect": [
+        89,
+        46,
+        1,
+        11
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        91,
+        26
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        91,
+        43
+      ]
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        24,
+        35,
+        2,
+        38
+      ]
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        0,
+        45,
+        24,
+        28
+      ]
+    },
+    {
+      "type": "🪨",
+      "at": [
+        48,
+        23
+      ]
+    },
+    {
+      "type": "🪨",
+      "at": [
+        48,
+        29
+      ]
+    },
+    {
+      "type": "🪨",
+      "at": [
+        48,
+        36
+      ]
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        52,
+        22,
+        2,
+        1
+      ]
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        52,
+        28,
+        2,
+        1
+      ]
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        65,
+        22,
+        2,
+        1
+      ]
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        65,
+        28,
+        2,
+        1
+      ]
+    },
+    {
+      "type": "🪨",
+      "at": [
+        71,
+        23
+      ]
+    },
+    {
+      "type": "🪨",
+      "at": [
+        71,
+        29
+      ]
+    },
+    {
+      "type": "🪨",
+      "at": [
+        71,
+        36
+      ]
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        89,
+        67,
+        3,
+        2
+      ]
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        93,
+        67,
+        1,
+        2
+      ]
+    },
+    {
+      "type": "🪨",
+      "at": [
+        92,
+        68
+      ]
+    },
+    {
+      "type": "🪨",
+      "at": [
+        89,
+        69
+      ]
+    },
+    {
+      "type": "🪨",
+      "at": [
+        89,
+        72
+      ]
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        90,
+        58,
+        8,
+        5
+      ]
+    },
+    {
+      "type": "🪨",
+      "at": [
+        91,
+        72
+      ]
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        94,
+        35,
+        2,
+        10
+      ]
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        100,
+        45,
+        20,
+        28
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "type": "🕳",
+      "at": [
+        27,
+        45
+      ]
+    },
+    {
+      "type": "🕳",
+      "at": [
+        29,
+        45
+      ]
+    },
+    {
+      "type": "🕳",
+      "at": [
+        90,
+        45
+      ]
+    },
+    {
+      "type": "🕳",
+      "at": [
+        92,
+        45
+      ]
+    }
+  ],
+  "units": [
+    {
+      "token": "🔵",
+      "area": {
+        "rect": [
+          23,
+          20,
+          6,
+          5
+        ]
+      },
+      "quantity": 30,
+      "name": "PG / alleati"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        24,
+        25
+      ],
+      "name": "PG / alleati"
+    },
+    {
+      "token": "🔵",
+      "area": {
+        "rect": [
+          26,
+          25,
+          2,
+          1
+        ]
+      },
+      "quantity": 2,
+      "name": "PG / alleati"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        23,
+        26
+      ],
+      "name": "PG / alleati"
+    },
+    {
+      "token": "🔵",
+      "area": {
+        "rect": [
+          26,
+          67,
+          2,
+          4
+        ]
+      },
+      "quantity": 8,
+      "name": "PG / alleati"
+    },
+    {
+      "token": "🔵",
+      "area": {
+        "rect": [
+          29,
+          67,
+          2,
+          4
+        ]
+      },
+      "quantity": 8,
+      "name": "PG / alleati"
+    },
+    {
+      "token": "🔵",
+      "area": {
+        "rect": [
+          28,
+          68,
+          1,
+          3
+        ]
+      },
+      "quantity": 3,
+      "name": "PG / alleati"
+    },
+    {
+      "token": "🔵",
+      "area": {
+        "rect": [
+          50,
+          65,
+          1,
+          7
+        ]
+      },
+      "quantity": 7,
+      "name": "PG / alleati"
+    },
+    {
+      "token": "🔵",
+      "area": {
+        "rect": [
+          49,
+          66,
+          1,
+          5
+        ]
+      },
+      "quantity": 5,
+      "name": "PG / alleati"
+    },
+    {
+      "token": "🔵",
+      "area": {
+        "rect": [
+          51,
+          66,
+          7,
+          4
+        ]
+      },
+      "quantity": 28,
+      "name": "PG / alleati"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        48,
+        70
+      ],
+      "name": "PG / alleati"
+    },
+    {
+      "token": "🔵",
+      "area": {
+        "rect": [
+          51,
+          70,
+          4,
+          1
+        ]
+      },
+      "quantity": 4,
+      "name": "PG / alleati"
+    },
+    {
+      "token": "🔵",
+      "area": {
+        "rect": [
+          56,
+          70,
+          1,
+          2
+        ]
+      },
+      "quantity": 2,
+      "name": "PG / alleati"
+    },
+    {
+      "token": "🔵",
+      "area": {
+        "rect": [
+          54,
+          71,
+          2,
+          1
+        ]
+      },
+      "quantity": 2,
+      "name": "PG / alleati"
+    },
+    {
+      "token": "🔵",
+      "area": {
+        "rect": [
+          51,
+          51,
+          17,
+          3
+        ]
+      },
+      "quantity": 51,
+      "name": "PG / alleati"
+    },
+    {
+      "token": "🔵",
+      "area": {
+        "rect": [
+          55,
+          31,
+          5,
+          1
+        ]
+      },
+      "quantity": 5,
+      "name": "PG / alleati"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        58,
+        35
+      ],
+      "name": "PG / alleati"
+    },
+    {
+      "token": "🔵",
+      "area": {
+        "rect": [
+          60,
+          32,
+          10,
+          2
+        ]
+      },
+      "quantity": 20,
+      "name": "PG / alleati"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        59,
+        33
+      ],
+      "name": "PG / alleati"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        60,
+        35
+      ],
+      "name": "PG / alleati"
+    },
+    {
+      "token": "🔵",
+      "area": {
+        "rect": [
+          63,
+          66,
+          9,
+          4
+        ]
+      },
+      "quantity": 36,
+      "name": "PG / alleati"
+    },
+    {
+      "token": "🔵",
+      "area": {
+        "rect": [
+          64,
+          70,
+          8,
+          1
+        ]
+      },
+      "quantity": 8,
+      "name": "PG / alleati"
+    },
+    {
+      "token": "🔵",
+      "area": {
+        "rect": [
+          63,
+          71,
+          3,
+          1
+        ]
+      },
+      "quantity": 3,
+      "name": "PG / alleati"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        69,
+        71
+      ],
+      "name": "PG / alleati"
+    },
+    {
+      "token": "🔵",
+      "area": {
+        "rect": [
+          70,
+          55,
+          10,
+          3
+        ]
+      },
+      "quantity": 30,
+      "name": "PG / alleati"
+    },
+    {
+      "token": "🔵",
+      "area": {
+        "rect": [
+          90,
+          69,
+          4,
+          2
+        ]
+      },
+      "quantity": 8,
+      "name": "PG / alleati"
+    },
+    {
+      "token": "🔵",
+      "area": {
+        "rect": [
+          91,
+          20,
+          6,
+          5
+        ]
+      },
+      "quantity": 30,
+      "name": "PG / alleati"
+    },
+    {
+      "token": "🔵",
+      "area": {
+        "rect": [
+          92,
+          25,
+          2,
+          1
+        ]
+      },
+      "quantity": 2,
+      "name": "PG / alleati"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        95,
+        25
+      ],
+      "name": "PG / alleati"
+    },
+    {
+      "token": "🔵",
+      "at": [
+        96,
+        26
+      ],
+      "name": "PG / alleati"
+    }
+  ],
+  "notes": [
+    "Bozza generata da import_ultraclear da «MAPPA 4-B: Danni a fine Giorno 2» (fonte: griglia emoji (figura))."
+  ],
+  "luogo": "Hammerfist, porta principale",
+  "quota": "600 m ; s.l.m., la soglia del cancello principale",
+  "dislivello": "+80 m ; sulla piana, in fondo alla strada a tornanti",
+  "cartellini": ["AN28 ; cortile interno | +100 m (620 m s.l.m.)", "AN56 ; cortile esterno e cancello | +80 m (600 m s.l.m.)"]
+}

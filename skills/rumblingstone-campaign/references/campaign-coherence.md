@@ -224,11 +224,12 @@ anything related. Players feel the cost of inaction.
 
 The Red Hand of Doom arc uses **two independent** clocks:
 
-1. **March Clock** (Day 1 → Day 40): AP-deterministic waypoint ledger
+1. **March Clock** (Day 1 → Day 42): AP-deterministic waypoint ledger
    (`00_Red Hand Of Doom/Armate-SINCRONIZZAZIONE-CAMPAGNA.md` §2). Ticks
    +1 per in-world day. Governs **when** the Horde arrives and with which
-   numbers (baseline ~10.000 → ~5.800–7.400 at Rethmar depending on PG
-   interference).
+   numbers: ~10.000 at the start, 8.390 on arrival at Rethmar (Day 42),
+   then from ~7.590 to ~9.790 across the five siege scenarios, depending on
+   PG interference (`Armate-CALCOLI-ESERCITI-DINAMICI.md` §6).
 2. **Ritual Clock** Azarr Kul (`/18`, `state.md` §2): governs **whether**
    the Avatar of Tiamat manifests in Fase 3 of the Rethmar battle.
 
@@ -239,7 +240,7 @@ automatically affect the other unless explicitly listed.
 
 - **Day 19** = Terrelton (Channath Vale) falls **=** Battle of Hammerfist
   ends. This is canonical and cannot be retimed.
-- **Day 40** = Horde arrives at Rethmar = Fase 1 Assedio begins.
+- **Day 42** = Horde arrives at Rethmar; **Day 43** = Fase 1 Assedio begins (ADR-0164).
 
 **PG did NOT do at Red Hand AP** (campaign canon, not hypothetical):
 

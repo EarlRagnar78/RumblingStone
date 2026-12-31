@@ -2525,9 +2525,6 @@
 <rect x="410" y="573" width="392" height="56" fill="none" stroke="#7a1f1f" stroke-width="1.4" stroke-dasharray="6 4" opacity="0.85"/>
 <rect x="412" y="575" width="16.3" height="19" rx="2" fill="#f3e8cb" opacity="0.9"/>
 <text x="420.1" y="589.5" font-size="18.1" text-anchor="middle" fill="#7a1f1f" font-weight="normal" font-style="italic">e</text>
-<path d="M1012 811L648 755" fill="none" stroke="#f3e8cb" stroke-width="3.6" opacity="0.6" stroke-linejoin="round"/>
-<path d="M1012 811L648 755" fill="none" stroke="#1d6fd8" stroke-width="1.9" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M648 755L654.52 752.46L653.46 759.38Z" fill="#1d6fd8"/>
 <path d="M592 615L424 559L396 475L396 111" fill="none" stroke="#f3e8cb" stroke-width="3.6" opacity="0.6" stroke-linejoin="round"/>
 <path d="M592 615L424 559L396 475L396 111" fill="none" stroke="#2c8c3c" stroke-width="1.9" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M396 111L399.5 117.06L392.5 117.06Z" fill="#2c8c3c"/>
@@ -2632,4 +2629,6 @@
 <text x="270" y="870.1" font-size="18.1" text-anchor="middle" fill="#2e2316" font-weight="normal" font-style="normal">12</text>
 <text x="326" y="870.1" font-size="18.1" text-anchor="middle" fill="#2e2316" font-weight="normal" font-style="normal">15</text>
 <text x="340" y="852" font-size="18.1" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="italic">metri</text>
+<g class="cartiglio-quota"><path d="M620 448.63L620 643" stroke="#241c10" stroke-width="2.5"/><circle cx="620" cy="643" r="7" fill="#241c10"/><rect x="456" y="395" width="326.51" height="53.63" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="619.26" y="415.91" font-size="18.18" font-weight="bold" text-anchor="middle" fill="#241c10">piattaforma sopra il cancello</text><text x="619.26" y="438.63" font-size="18.18" font-weight="bold" text-anchor="middle" fill="#241c10">615 m s.l.m., +15 m</text></g>
+<g class="cartiglio-quota"><rect x="162" y="255" width="179.76" height="53.63" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="251.88" y="275.91" font-size="18.18" font-weight="bold" text-anchor="middle" fill="#241c10">cortile esterno</text><text x="251.88" y="298.63" font-size="18.18" font-weight="bold" text-anchor="middle" fill="#241c10">600 m s.l.m.</text></g>
 </svg>

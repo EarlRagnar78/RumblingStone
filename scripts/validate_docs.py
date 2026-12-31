@@ -898,8 +898,13 @@ def main(argv=None) -> int:
     problems.sort(key=lambda p: (p["doc"], p["line"], p["path"]))
 
     if args.json:
-        print(json.dumps({"report_version": 1, "docs": docs, "problems": problems},
-                         indent=2, ensure_ascii=False, sort_keys=False))
+        # R-117, terzo lotto: con --sorgenti «docs» sono ~1.700 percorsi
+        # (125 KB) che nessuno legge; l'elenco torna con --verbose.
+        rapporto = {"report_version": 1, "docs_totali": len(docs)}
+        if args.verbose or not args.sorgenti:
+            rapporto["docs"] = docs
+        rapporto["problems"] = problems
+        print(json.dumps(rapporto, indent=2, ensure_ascii=False, sort_keys=False))
         return 1 if problems else 0
 
     assoluti = [p for p in problems if p["source"] == "assoluto"]

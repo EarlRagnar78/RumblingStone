@@ -1,6 +1,8 @@
 <!-- revisione-testo: r1 · 2026-10-03 -->
 # ARC-07 · DEFINITIVO #1 — IL PIANO DELLA TERRA & TERROS L'ANTICO
+<!-- breve: Il Piano della Terra e Terros -->
 ## Il Portale della Forgia Eterna — Seconda Gemma (Smeraldo della Forza)
+<!-- breve: - -->
 
 <!-- apparato -->
 > ⭐ **MASTER DEFINITIVO — versione unica, piena e autosufficiente.**
@@ -65,6 +67,7 @@
 ---
 
 ## §0 — QUICKSTART DM (una pagina)
+<!-- breve: Quickstart del DM -->
 
 **Dove siete.** I Rumbling Stones sono entrati nel Portale della Forgia
 Eterna per recuperare le tre gemme della Corona di Adamantio e riportare in
@@ -186,6 +189,7 @@ modulo, non giocate.
 ---
 
 ## §0-bis — QUICK-REFERENCE DM (da stampare: tutto lo scontro in una pagina)
+<!-- breve: Riferimento rapido -->
 
 ### CD chiave della parte
 | Prova | CD | Dove |
@@ -256,6 +260,7 @@ modalità sonica del Blast di Artemis in 8c-1.
 ---
 
 ## §1 — HIGHLIGHT ASIMMETRICI PER PG (conoscenza divisa)
+<!-- breve: Il momento di ogni PG -->
 
 > **Principio di regia (richiesto dal DM).** In questa parte i quattro non
 > condividono lo stesso mondo. I tre nel Piano della Terra **non sanno** nulla
@@ -349,6 +354,7 @@ modalità sonica del Blast di Artemis in 8c-1.
 ---
 
 ## §2 — INGRESSO E BENEDIZIONE (Gravità 2× «Iraconda»)
+<!-- breve: Ingresso e benedizione -->
 
 ### SCENA 1 — Il risveglio nella Sala, e l'affresco che si apre
 
@@ -374,20 +380,18 @@ Benedizioni; la voce di Moradin arriva quando la preghiera finisce.
 > brace sotto la cenere, e aspettano soltanto una preghiera per riaccendersi.
 > Quando la preghiera tace, parla Moradin. La voce passa per le ossa.*
 
-> **MORADIN (attraverso Corona/Aegis):** *«Figli. Il Piano della Terra non vi
-> odierà col calore, come il Fuoco. Vi opprimerà col peso: è portare una
-> montagna sulle spalle. Ma ho preparato: la vostra Pelle di Pietra diventerà
-> Forza di Pietra. Reggerete. Cercate il Tempio di Mithral, al centro. Là
-> l'Altare della Forza custodisce lo Smeraldo, e un guardiano più duro di
-> quello del Fuoco. E incontrerete i Cristalli Viventi: non sono malvagi. Vi
-> giudicheranno. Se degni, aiuteranno. Se no… ostacoleranno.»*
+> **MORADIN (attraverso Corona/Aegis):** *«Figli. Il Fuoco l'avete passato.
+> Adesso tocca alla Terra, e la Terra non ha fretta. La pelle ve l'ho già
+> indurita. Oggi vi rinforzo la schiena, e ne avrete bisogno. Di più non vi
+> dico. Andate piano, e tornate tutti.»*
 
 *Quando la voce tace, la pelle dei PG si scalda e indurisce, un istante, e
 Aegis Fang vibra una volta.*
 
-La «Forza di Pietra» di cui parla Moradin è la Benedizione «Forza della
-Montagna», qui sotto. Non è una quarta Benedizione, e Pelle di Pietra resta
-com'è.
+La «schiena» che Moradin rinforza è la Benedizione «Forza della Montagna», qui
+sotto; la pelle già indurita è Pelle di Pietra, che resta com'è. Del Tempio,
+del guardiano e dei Cristalli Viventi Moradin non parla: lo Smeraldo lo nomina
+l'iscrizione dell'affresco A5, il resto lo scoprono i PG.
 
 **Benedizione «Forza della Montagna»** (mentre il party prega, pre-partenza):
 - **Effetto**: riduce le penalità della gravità 2× (fino a 2× normale) a
@@ -447,6 +451,7 @@ fronte, guida. Aegis Fang canta: *«Seconda gemma. Seconda prova. Avanti.»*
 ---
 
 ## §3 — GRAVITÀ AUMENTATA: REGOLE 3.5 COMPLETE (movimento lento)
+<!-- breve: Gravità aumentata -->
 
 > **Non tagliare questa gestione: è ciò che rende il piano un nemico.** Ogni
 > spostamento è lento e faticoso; i PG **non corrono** qui.
@@ -473,10 +478,13 @@ pesante, i passi che affondano. Le distanze del §4 sono lunghe **apposta**.
 ---
 
 ## §4 — IL VIAGGIO VERSO IL TEMPIO (~2,5 ore, movimento rallentato)
+<!-- breve: Il viaggio verso il Tempio -->
 
 ### SCENA 2 — Le piattaforme di cristallo
 
 **In scena** — Dove: le piattaforme — Chi: nessuno
+
+**Quote:** piattaforme e ponti sospesi nel vuoto, sopra e sotto · ponti di pietra larghi 2-3 m, Equilibrio **CD 10** (15 di corsa) · chi cade dal ponte va alla deriva: **nessun danno immediato**, si recupera con corda o volo
 
 La scena copre l'arrivo e la Zona 1. Le zone dopo hanno la loro scena: la
 foresta è la Scena 3 (§5), il giardino dei cristalli la Scena 4 (§6),
@@ -515,16 +523,19 @@ lontani.
     statblock, non nel naso di chi cammina (ADR-0014 §2, il mostro spiegato).
 
 > **Read-aloud (LotR lead) — le piattaforme, l'orizzonte.** *Aegis Fang tira
-> il braccio da una parte sola. Da quella parte, a portata di mano, piattaforme
-> di cristallo unite da ponti di pietra che galleggiano. Più in là una foresta
-> di cristalli alti come torri, accesi di luce interna. Oltre ancora, in
-> silenzio, scorre lento un oceano di roccia grigia, liquida. E lontanissimo,
-> sopra quell'oceano, un cubo d'argento perfetto ruota piano su sé stesso: il
-> Tempio di Mithral.*
+> il braccio da una parte sola. Da quella parte, a portata di mano, ci sono
+> piattaforme di cristallo unite da ponti di pietra che galleggiano sul buio.
+> L'aria è densa, sa di pietra bagnata, e il rumore più forte è quello del
+> respiro. Più in là c'è una foresta di cristalli alti come torri, accesi di
+> una luce bianca e azzurra, e fra l'uno e l'altro l'ombra è nera e profonda.
+> Oltre non si vede niente. Ogni tanto, da laggiù, arriva un rintocco sordo,
+> come di una campana sepolta.*
 
-Il cubo è il **Tempio di Mithral**, cento metri di lato, nella direzione che
-indica Aegis Fang; i cristalli della foresta sono alti trenta-sessanta metri.
-Le misure restano al DM: al tavolo bastano «torri» e «lontanissimo».
+Da qui l'oceano di roccia e il **Tempio di Mithral** non si vedono: li coprono
+i cristalli della foresta, alti trenta-sessanta metri. Si vedono dalla riva,
+nel box della Scena 6 (§7a). Il Tempio è un cubo di cento metri di lato, nella
+direzione che indica Aegis Fang. Le misure restano al DM: al tavolo basta
+«torri».
 
 **Aegis Fang guida (bussola tattile).** Nell'aria densa il suono viaggia male:
 l'ascia non canta, **vibra** — pulsa più forte man mano che ti orienti verso
@@ -639,10 +650,14 @@ Vedi **MAPPA T-1** (orizzonte) e **MAPPA T-2** (foresta).
 ---
 
 ## §5 — INCONTRO 1: GLI XORN DELLA FORESTA (grigio, ma DURO)
+<!-- breve: Gli Xorn della foresta -->
+<!-- livello: EL 13 -->
 
 ### SCENA 3 — La foresta, e gli Xorn al pilastro
 
 **In scena** — Dove: la foresta — Chi: Fauci di Diamante · gli Xorn
+
+**Quote:** colonne alte 30-60 m · fenditure profonde **18 m**, risalita Scalare **CD 20** · caduta nella fenditura **6d10** (gravità aumentata, 1d10 ogni 3 m: §3)
 
 > **Read-aloud (LotR lead, Salvatore support) — la foresta.** *Le piattaforme
 > finiscono e comincia la foresta. Nessun albero è mai cresciuto così: colonne
@@ -832,7 +847,7 @@ tattica: Sotto 15 pf scavano via.
 
 - **Prima del contatto.** Fauci di Diamante (🟣 **G09**, Grande: G09-H10) sta divorando la vena
   di mithral alla base del pilastro (💠 G08); i due Xorn standard pattugliano
-  in Earth Glide sotto il sentiero (🕳️ **G02** e **O05**). **Percezione
+  in Earth Glide sotto il sentiero (🌱 **G02** e **O05**). **Percezione
   tremorica 18 m**: sentono il party dai passi appesantiti dalla gravità ben
   prima di vederlo. Se il party si ferma a parlamentare (via C), emergono a
   metà; se avanza in armi, tendono l'agguato.
@@ -845,7 +860,7 @@ tattica: Sotto 15 pf scavano via.
   Xorn non guardano e non ascoltano, sentono il peso.
 - **Round 1 — l'agguato.** I due standard emergono **sotto/dietro** i PG più
   arretrati (bersaglio preferito: **Artemis**, il più leggero e il più
-  metallico di anelli). Le 🕳️ G02 e O05 sono dove pattugliano: mentre il
+  metallico di anelli). I 🌱 G02 e O05 sono dove pattugliano: mentre il
   party si avvicina si portano sotto il bersaglio, e al round 1 emergono già
   accanto a lui. Se il party non li ha sentiti, è un round di sorpresa, in
   cui emergere è la loro sola azione; il morso arriva col round normale. Fauci di Diamante NON emerge: aspetta di sentire dove
@@ -855,7 +870,7 @@ tattica: Sotto 15 pf scavano via.
   **cura 30 pf** e i suoi occhi si accendono di fame). I due standard, già in
   superficie dal round 1, fanno l'attacco completo su chi hanno accanto; se
   il bersaglio si è spostato, si rituffano e riemergono accanto a un altro.
-- **Round 3+ — logoramento.** Emersioni alternate dai punti 🕳️; Fauci di
+- **Round 3+ — logoramento.** Emersioni alternate dai punti 🌱; Fauci di
   Diamante ruota attorno a Thorik per tenere il pilastro (la sua dispensa)
   alle spalle. Se un PG resta isolato oltre una colonna (copertura totale che
   taglia le linee di vista), è LUI il prossimo bersaglio.
@@ -896,6 +911,8 @@ non crolla, cioè con le vie B e C; 2 geodi d'ametista (400 mo l'uno) e un grana
 ---
 
 ## §6 — INCONTRO 2 (OPZIONALE): I CRISTALLI VIVENTI — Skill Challenge
+<!-- breve: I Cristalli Viventi -->
+<!-- livello: EL 11 -->
 
 ### SCENA 4 — Il giardino che canta
 
@@ -1024,6 +1041,7 @@ I PG non capiscono: è un presagio, non un'istruzione. Non spiegarlo.
 ---
 
 ## §6-bis — IL SEME-MERCATO DI VARIS (quest personale di Artemis, NEL TEMPIO) `[CANONE — DM 2026-07-23; posizione aggiornata DM 2026-07-30; l'esito (accetta/rifiuta) si gioca]`
+<!-- breve: Il seme-mercato di Varis -->
 
 ### SCENA 5 — Il Seme-Mercato (si gioca dopo la Scena 7)
 
@@ -1369,10 +1387,14 @@ anni prima di lui, e per un mercante non c'è niente di più interessante.
 ---
 
 ## §7 — IL TEMPIO DI MITHRAL: PUZZLE GRAVITAZIONALE + SENTINELLA
+<!-- breve: Il Tempio di Mithral -->
+<!-- livello: EL 11 -->
 
 ### SCENA 6 — L'oceano di roccia, e il salto verso il Tempio
 
 **In scena** — Dove: l'oceano di roccia — Chi: nessuno
+
+**Quote:** portale del Tempio **50 m** sopra l'oceano, a **40 m** dalla riva · attorno al Tempio gravità zero: si va alla deriva, **senza danno** · se crolla la scala di blocchi, **1d10 ogni 3 m** dalla quota raggiunta (§3)
 
 > **Read-aloud (LotR lead, Salvatore support) — l'oceano di roccia e il cubo sospeso.** *Qui il suolo
 > smette di fingere di essere solido. Fino a un orizzonte che non esiste si
@@ -1385,6 +1407,7 @@ anni prima di lui, e per un mercante non c'è niente di più interessante.
 > riva e la porta del Tempio c'è soltanto aria. Che fate?*
 
 ### 7a. Raggiungere il Tempio (co-op: Ancora, Traghettatore, Navigatore)
+<!-- breve: Il salto verso il Tempio -->
 Il portale è **sotto** il cubo, 50 m sopra l'oceano di roccia; il Tempio ha
 **gravità propria** e intorno c'è **gravità zero** con detriti fluttuanti.
 Conoscenze (Arcane) **CD 18** o Osservare **CD 20** per capire il campo
@@ -1486,6 +1509,8 @@ centro. Due hazard opzionali, ognuno con il suo esito:
 **In scena** — Dove: l'anticamera — Chi: la Sentinella · i Bracieri · Moradin
 
 ### 7b. ⚒️ ANTICAMERA DELLA MAGNETITE — La Sentinella (risveglio pieno dei Bracieri)
+<!-- breve: La Sentinella di Mithral -->
+<!-- livello: EL 11 -->
 
 > **Il beat di Tordek.** Stanza esagonale (18 m), pareti di **Magnetite
 > Stellare** (roccia nera venata di viola elettrico). La porta si sigilla con
@@ -1562,7 +1587,7 @@ muove, ed è fuori dallo scontro, costretto a guardare.
 
 ```statblocco
 nome: Sentinella Silenziosa (Golem di Mithral)
-gs: —
+gs: 11
 tipo: Costrutto Enorme
 taglia: Enorme
 spazio: 4,5 m
@@ -1694,11 +1719,15 @@ golem (~5.000 mo di frammenti di mithral).
 
 ---
 
-## §8 — BOSS: TERROS L'ANTICO (CR 15 · «Hard Mode» voluto) — economia d'azione 3.5
+## §8 — BOSS: TERROS L'ANTICO («Hard Mode» voluto) — economia d'azione 3.5
+<!-- breve: Terros l’Antico -->
+<!-- livello: EL 15+ -->
 
 ### SCENA 8 — Terros l'Antico
 
 **In scena** — Dove: la soglia · l'Altare — Chi: Terros
+
+**Quote:** sfera di **60 m** di diametro a gravità zero, gravità normale solo sull'Altare · l'Onda sposta di **9 m**: contro una superficie Riflessi **CD 22** o **4d6** e prono, altrimenti sospesi senza danni · ricaduta sull'Altare: Riflessi **CD 15** o prono, senza danni
 
 **Scheda d'entrata — Terros l'Antico, l'Incudine del Mondo** *(statistiche: qui sotto, dopo 8b)*
 
@@ -1719,6 +1748,7 @@ golem (~5.000 mo di frammenti di mithral).
 > preparate** o **prove contrapposte**.
 
 ### 8a. L'ARRIVO — la soglia, l'attracco e i primi sei secondi
+<!-- breve: L’arrivo -->
 
 **Dati per il DM (non da leggere).** Camera **sferica**, Ø **60 m**, a
 **gravità zero** ovunque tranne l'**Altare della Forza** (piattaforma di
@@ -1779,6 +1809,7 @@ risveglio qui sotto.
 > anche una voce antica abbassa il capo.*
 
 ### 8b. IL DISTACCO — l'Altare si centra sul guardiano `[CANONE — DM 2026-07-30]`
+<!-- breve: Il distacco -->
 
 **Cosa succede.** All'inizio del **round del risveglio** (round 1), l'Altare **molla
 l'ormeggio** e scivola fino al **centro esatto della sfera**, come se il
@@ -2050,6 +2081,7 @@ Terros** (oggetto meraviglioso: componente da **20.000 mo**, o base per un
 ---
 
 ### 8c. QUANDO ARRIVA ADDOSSO A TERROS — manuale d'uso del guardiano `[CANONE — DM 2026-07-31]`
+<!-- breve: Manuale d’uso del guardiano -->
 
 > **Cos'è questa sezione e cosa NON è.** Non è un prontuario di combo per i
 > giocatori: è la **lista delle cose che il party può tirare fuori e cosa fa
@@ -2058,8 +2090,9 @@ Terros** (oggetto meraviglioso: componente da **20.000 mo**, o base per un
 > improvvisare la risposta a tavolo aperto, non a suggerire tattiche a nessuno.
 
 #### 8c-1. Artemis — il Blast, e i tentacoli neri
+<!-- breve: Artemis contro Terros -->
 
-**Cosa arriva.** Eldritch Blast **7d6** + 1d6 fuoco + 1d6 freddo (*Dual Flame
+**Cosa arriva.** Eldritch Blast **6d6** + 1d6 fuoco + 1d6 freddo (*Dual Flame
 Blessing*), tocco a distanza **contro CA di contatto 7**. Con *Eldritch Spear*
 la gittata è **75 m**: dentro una sfera di 60 m, **Artemis colpisce da
 ovunque a ovunque**. Con *Quicken Spell-Like Ability* (**3/giorno**) ne tira
@@ -2125,12 +2158,14 @@ lo sono guadagnati.
 
 | Invocazione | Contro Terros |
 |---|---|
-| *Word of Changing* (**Baleful Polymorph**) | **morta**: Terros è immune agli **effetti di forma**. Dillo al giocatore **prima** che la bruci — non è un gotcha, è informazione che il personaggio ha |
-| *Dark Foresight* | funziona: +2 intuizione a CA e Riflessi, mai colto alla sprovvista. È il TS Riflessi contro Onda e Stalattiti |
 | *Flee the Scene* | la sua uscita di sicurezza: azione di movimento, rompe la presa, attraversa lo zero-G. Il doppio illusorio **inganna davvero** Terros in volo (la percezione tremorica legge solo la pietra) |
+| *Noxious Blast* | Tempra o nauseato (solo azioni di movimento): vale solo se Terros fallisce, e la sua Tempra la decide la scheda |
+| *Voracious Dispelling* | *dissolvi magie* che fa 1 danno per livello dell'effetto dissolto: serve contro gli incantesimi attivi su Terros |
+| *Fell Flight* | volo a volontà, manovrabilità buona: Artemis può lasciare il terreno |
 | *See the Unseen* · *Voidsense* | inerti qui |
 
 #### 8c-2. Tordek — l'Ancoraggio contro la Spinta, e perché non può lottare
+<!-- breve: Tordek contro Terros -->
 
 ⚒️ **Preparati a questa, perché è già sulla sua scheda e cambia il duello.**
 I Bracieri completi hanno **Ancoraggio della Montagna (Su), 2/giorno, azione
@@ -2156,6 +2191,7 @@ descritto. Conseguenze pratiche:
   parenti.
 
 #### 8c-2b. La lotta: perché Tordek non può, e perché Terros non deve
+<!-- breve: La lotta con Terros -->
 
 **La regola prima di tutto: in 3.5 NON esiste alcun limite di taglia alla
 lotta.** La taglia entra solo come modificatore (Enorme **+8**). Quindi
@@ -2191,6 +2227,7 @@ contro un Tordek Medio. Se un giocatore la chiede, diglielo prima del tiro.
 riportata a CD 25 statica proprio per questo.
 
 #### 8c-3. Le sinergie degli artefatti — cosa cambia e cosa no
+<!-- breve: Le sinergie degli artefatti -->
 
 **Due dati di Terros azzoppano metà delle clausole: è di allineamento
 Neutrale, e la sua RD è 10/—.**
@@ -2224,6 +2261,7 @@ Neutrale, e la sua RD è 10/—.**
 > soli, concedilo pieno: è una giocata bellissima.
 
 #### 8c-4. Se hanno dormito prima di entrare
+<!-- breve: Se hanno dormito prima -->
 
 Il riposo costa **−12 h** di countdown (§0), ma la conseguenza che ti riguarda
 è un'altra: **tornano tutti i poteri 1/giorno** — Trinità, Colpo dell'Alba
@@ -2285,6 +2323,7 @@ arriva a risorse piene. Mostra l'affresco, non minacciare l'orologio.
 >   curato i Cristalli, §6).
 
 ## §9 — IL RITUALE DELLO SMERALDO: «L'Incudine del Mondo» (volontà + poteri di TUTTI)
+<!-- breve: L’Incudine del Mondo -->
 
 ### SCENA 9 — Il rituale dello Smeraldo
 
@@ -2638,6 +2677,7 @@ vittoria del -1000, `DEF-4`).
 ---
 
 ## §10 — «LA FORGIA RICORDA»: CONSEGUENZE NEGLI AFFRESCHI (Cronaca Vivente)
+<!-- breve: La Forgia ricorda -->
 
 > **Sistema definitivo** (progettato qui, sviluppato a pieno nel `DEF-2`).
 > Gli affreschi della **Sala della Forgia** e le incisioni della **Stanza della
@@ -2664,6 +2704,7 @@ futuro). *Lista completa degli 8 affreschi e del gancio → `DEF-2`.*
 ---
 
 ## §11 — ECHI E CONSEGUENZE A LUNGO TERMINE (Echo Ledger di questa parte)
+<!-- breve: Echi e conseguenze -->
 
 | Evento (qui) | Eco | Quando riemerge | Dove si gestisce |
 |---|---|---|---|
@@ -2678,6 +2719,7 @@ futuro). *Lista completa degli 8 affreschi e del gancio → `DEF-2`.*
 ---
 
 ## §11-bis — AVANZAMENTO DEI PG: PX, TESORO E VALORE ARTEFATTI
+<!-- breve: Avanzamento, tesoro e artefatti -->
 
 > **A cosa serve.** Per valutare la progressione al tavolo servono **tre**
 > numeri, non uno: i **PX** guadagnati, il **tesoro ordinario** (conta verso il
@@ -2766,6 +2808,7 @@ futuro). *Lista completa degli 8 affreschi e del gancio → `DEF-2`.*
 ---
 
 ## §12 — RITORNO ALLA SALA (ponte al `DEF-2`)
+<!-- breve: Ritorno alla sala -->
 
 ### SCENA 10 — Il ritorno alla Sala
 
@@ -2797,6 +2840,7 @@ contata a parte (audit WBL).
 ---
 
 ## §13 — HANDOUT & ASSET DEL BEAT (cosa mostrare, cosa suonare, quando)
+<!-- breve: Handout e asset -->
 
 ### Handout giocatore (stampabili da questo master)
 1. **L'Iscrizione di Moradin** (§2) — consegnala scritta in caratteri runici
@@ -2860,6 +2904,7 @@ finale del Fuoco/P3) ·
 > identiche; là hanno gli add-on DM.
 
 ### MAPPA T-1 — PIANO DELLA TERRA: orizzonte & percorso (schematica)
+<!-- breve: T-1 · Il Piano della Terra -->
 
 ![T-1 — Il Piano della Terra, dall'arrivo al Tempio](Mappe/schemi/T-1-piano-della-terra.svg)
 
@@ -2887,6 +2932,7 @@ Lo schema ASCII di prima, da cui è stato disegnato lo schema (`scripts/render_s
 <!-- /apparato -->
 
 ### MAPPA T-2 — FORESTA DI CRISTALLI: agguato degli Xorn (§5, tattica)
+<!-- breve: T-2 · La foresta di cristalli -->
 
 ![T-2 — La foresta di cristalli](Mappe/rendered-stampa-pianta/ARC07-MAPPE-DEFINITIVO_map01_foresta-di-cristalli-giganti-27-m-15-m-18-col-10.svg)
 
@@ -2906,20 +2952,20 @@ La griglia ASCII da cui è generata la pianta (si modifica la griglia, poi si ri
 ════════════════════════════════════════════════════════════════════════
 COL →  A  B  C  D  E  F  G  H  I  J  K  L  M  N  O  P  Q  R
 01    🟫 🟫 🔷 🔷 🟫 🟫 🟫 🟫 🟫 🌫 🌫 🟫 🟫 🔷 🔷 🔷 🟫 🟫
-02    🟫 🔷 🔷 🟫 🟫 🟫 🕳️ 🟫 🟫 🌫 🌫 🟫 🔷 🔷 🟫 🟫 🟫 🟫   🕳️ G02 = Xorn 1 emerge
+02    🟫 🔷 🔷 🟫 🟫 🟫 🌱 🟫 🟫 🌫 🌫 🟫 🔷 🔷 🟫 🟫 🟫 🟫   🌱 G02 = Xorn 1 emerge
 03    🔷 🔷 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🌫 🌫 🟫 🔷 🔷 🟫 🟫 🟫
-04    🔷 🟫 🟫 🟫 🟫 🛡️ 🟫 🟫 🔮 🟫 🌫 🌫 🟫 🟫 🟫 🟫 🟫 🟫   🛡️F04 Thorik · 🔮I04 Artemis
-05    🟫 🟫 🟫 🟫 🟫 🟫 🥋 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🕳️ 🟫 🟫 🟫   🥋G05 Tordek · 🕳️O05 Xorn 2
-06    🟫 🟫 🟫 🪨 🪨 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪨 🪨 🟫 🟫 🟫
-07    🟫 🟫 🔷 🪨 🪨 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🪨 🪨 🔷 🔷 🟫
+04    🔷 🟫 🟫 🟫 🟫 🛡️ 🟫 🟫 🌙 🟫 🌫 🌫 🟫 🟫 🟫 🟫 🟫 🟫   🛡️F04 Thorik · 🌙I04 Artemis
+05    🟫 🟫 🟫 🟫 🟫 🟫 🥋 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🌱 🟫 🟫 🟫   🥋G05 Tordek · 🌱O05 Xorn 2
+06    🟫 🟫 🟫 💚 💚 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 💚 💚 🟫 🟫 🟫
+07    🟫 🟫 🔷 💚 💚 🟫 🟫 🟫 🟫 🟫 🟫 🟫 🟫 💚 💚 🔷 🔷 🟫
 08    🟫 🔷 🔷 🟫 🟫 🟫 💠 🟫 🟫 🟫 🌫 🌫 🟫 🟫 🔷 🔷 🟫 🟫   💠G08 = PILASTRO corroso (crolla)
 09    🟫 🔷 🟫 🟫 🟫 🟫 🟣 🟣 🟫 🟫 🌫 🌫 🟫 🟫 🔷 🟫 🟫 🟫   🟣G09-H10 = «Fauci di Diamante» (Grande, sotto il pilastro)
 10    🔷 🟫 🟫 🟫 🟫 🟫 🟣 🟣 🟫 🟫 🟫 🌫 🌫 🔷 🟫 🟫 🟫 🟫
 LEGENDA · 🔷 = Cristallo Gigante (copertura totale, indistruttibile)
-        🟫 = roccia frastagliata (difficile) · 🕳️ = punto d'emersione Xorn
-        🟣 = Fauci di Diamante (élite, Grande: 2×2) · 💠 = base corrosa del pilastro · 🛡️ Thorik · 🥋 Tordek · 🔮 Artemis
-        🌫 = fenditura larga 3 m, profonda 18 m (caduta 6d10, risalita Scalare CD 20)
-        🪨 = geode di cristallo alto 3-5 m (copertura totale, PF 80, Durezza 8, si spacca)
+        🟫 = roccia frastagliata (difficile) · 🌱 = punto d'emersione Xorn
+        🟣 = Fauci di Diamante (élite, Grande: 2×2) · 💠 = base corrosa del pilastro · 🛡️ Thorik · 🥋 Tordek · 🌙 Artemis
+        🌫 = fenditura larga 3 m, profonda 18 m (caduta 6d10, risalita Scalare CD 20) ·
+        💚 = geode di cristallo alto 3-5 m (copertura totale, PF 80, Durezza 8, si spacca)
         Chi emerge e morde resta in superficie fino al suo turno: Earth Glide (§5)
 ════════════════════════════════════════════════════════════════════════
 @north N
@@ -2929,6 +2975,7 @@ LEGENDA · 🔷 = Cristallo Gigante (copertura totale, indistruttibile)
 <!-- /apparato -->
 
 ### MAPPA T-3 — CAMPO DEI CRISTALLI VIVENTI (skill challenge, §6)
+<!-- breve: T-3 · Il campo dei Cristalli Viventi -->
 
 ![T-3 — Il campo dei cristalli viventi](Mappe/rendered-stampa-pianta/ARC07-MAPPE-DEFINITIVO_map02_campo-dei-cristalli-viventi-30-m-12-m-20-col-8-r.svg)
 
@@ -2972,6 +3019,7 @@ questa griglia J05 è suolo, il varco a sud del cerchio interno da cui si
 arriva alla Madre Cristallo dal corridoio.
 
 ### MAPPA T-4 — TEMPIO DI MITHRAL: approccio & salto gravitazionale (§7a)
+<!-- breve: T-4 · Il Tempio di Mithral -->
 
 ![T-4 — L'approccio al Tempio, in sezione](Mappe/schemi/T-4-approccio-al-tempio.svg)
 
@@ -3000,6 +3048,7 @@ Lo schema ASCII di prima, da cui è stato disegnato lo schema (`scripts/render_s
 <!-- /apparato -->
 
 ### MAPPA T-5 — ANTICAMERA DELLA MAGNETITE: la Sentinella (§7b, tattica)
+<!-- breve: T-5 · L’anticamera della magnetite -->
 
 ![T-5 — L'anticamera della magnetite](Mappe/rendered-stampa-pianta/ARC07-MAPPE-SCHEMATICHE-IN-SCALA_map01_t-5-anticamera-della-magnetite-esagono-18-m-12-c.svg)
 
@@ -3036,6 +3085,7 @@ La griglia ASCII di prima, da cui è stata ridisegnata la pianta in scala (`Mapp
 <!-- /apparato -->
 
 ### MAPPA T-6 — CAMERA DELL'ALTARE: TERROS L'ANTICO (§8, tattica)
+<!-- breve: T-6 · La camera dell’altare -->
 
 ![T-6 — La camera dell'altare](Mappe/rendered-stampa-pianta/ARC07-MAPPE-DEFINITIVO_map03_camera-centrale-sfera-60-m-zero-g-ovunque-tranne.svg)
 

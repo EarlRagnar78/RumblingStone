@@ -1,0 +1,19 @@
+{
+  "file": "165a89a4-96cd-4bda-89b2-8cd35d46e7e8",
+  "pagine_misurate": 12,
+  "righe_misurate": 528,
+  "font": "PrioriSerifOT-Regular",
+  "corpo_pt": 9.0,
+  "x_height_em": 0.347,
+  "x_height_pt": 3.12,
+  "x_height_mm": 1.1,
+  "angolo_gradi_a_40cm": 0.158,
+  "passo_pt": 12.0,
+  "interlinea": 1.333,
+  "larghezza_colonna_pt": 214.7,
+  "car_per_riga": 65,
+  "inchiostro_per_carattere": 0.041,
+  "contrasto_wcag": 20.8,
+  "car_per_pagina": 4041,
+  "car_per_cm2": 6.9
+}

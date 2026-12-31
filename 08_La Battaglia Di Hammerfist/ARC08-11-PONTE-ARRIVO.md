@@ -30,10 +30,10 @@ duplicare qui.**
 | Elemento | Stato all'inizio del finale di Hammerfist |
 |---|---|
 | **Hella** | Viva, template **Ibrido Treant** attivo; porta la **Collana dei Semi Eterni**. **Durik** è sempre presente: è legato alla Collana e arriva con lei (`ARC07-DEF-5` Scena 2). Se il drago l'ha distrutto nel duello, Hella lo richiama col seme III, se è carico e l'Evocazione non è spenta; altrimenti torna all'alba |
-| **I tre Doni** (`ARC07-DEF-3` §5) | Germogliati in Hella, ciascuno da chi ha detto sì: **Scudo del Custode** (da Thorik), **Pelle di Adamantio**, RD 3/adamantino (da Tordek, che cede l'*Ancoraggio della Montagna* dei Bracieri), **Rovo Eldritch** (da Artemis, che scende a 6d6 di *Eldritch Blast*). Un Dono rifiutato resta un debito aperto (`ARC07-DEF-5` §7, «Doni mancati») |
+| **I tre Doni** (`ARC07-DEF-3` §5) | Germogliati in Hella, ciascuno da chi ha detto sì: **Scudo del Custode** (da Thorik), **Pelle di Adamantio**, RD 3/adamantino (da Tordek, che cede l'*Ancoraggio della Montagna* dei Bracieri), **Rovo Eldritch** (da Artemis, che scende a 5d6 di *Eldritch Blast*). Un Dono rifiutato resta un debito aperto (`ARC07-DEF-5` §7, «Doni mancati») |
 | **Thorik** | **−4 DES / +2 COS / +4 CAR permanenti** (−2 DES dalla Corona quando l'ha indossata; −2 DES, +2 COS e +4 CAR dal rito dello Smeraldo). ⚠️ **Nessun −2 COS.** Se al rito di Hella ha donato metà della deflessione della Corona (Scudo del Custode), resta a **−1 CA permanente**: la Corona +3 gli dà +2 di deviazione invece di +3, lo stesso punto contato una volta (`ARC07-DEF-5` §0-bis); ed è accelerato 3 round verso chi Hella protegge. Porta il **Debito della Radice** (E-07g), prezzo ignoto. Fonte: `campaign/state.md` §1 del ramo di gruppo |
 | **Cuore di Moradin** | **Speso** (catalizzatore della resurrezione — uso singolo bruciato). Non entra nel salto del Rubino `[CANONE — DM 2026-09-30, D32]` |
-| **Corona di Adamantio** | **Topazio** (Tempo) e **Smeraldo** (Terra) accesi; il **Rubino** (la Possanza Nanica) si accende alla vittoria della battaglia antica e **si consuma** nel salto che li riporta qui (uso singolo, D16). Dal Rituale 4: Corona +3, Senzienza, *Aura della Forgia Eterna* 1/settimana, che la prima volta dura fino all'alba della battaglia antica (`PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md` del ramo di gruppo) |
+| **Corona di Adamantio** | **Topazio** (Tempo) e **Smeraldo** (Terra) accesi; il **Rubino** (la Possanza Nanica) compare sulla Corona alla vittoria della battaglia antica, si accende dopo il rito, la forgia, il vento e la voce di Moradin (`ARC07-DEF-4` Scene 12-13) `[CANONE — DM 2026-12-13, sequenza Rubino]` e **si consuma** nel salto che li riporta qui (uso singolo, D16). Dal Rituale 4: Corona +3, Senzienza, *Aura della Forgia Eterna* 1/settimana, che la prima volta dura fino all'alba della battaglia antica (`PG/Artefatti/ARTEFATTI-MATRICE-VERSIONI.md` del ramo di gruppo) |
 | **Carry-over B4** | Quello che il duello del −1000 lascia a Fauci, registrato al `ARC07-DEF-4` (esito di Skullcrusher e ferite). Il duello è col **Vecchio** e le 2 wyvern, EL 17 (`ARC07-DEF-4` Appendice A.1-bis e A.6) `[CANONE — DM 2026-10-19]`; l'Adulto di A.1 resta per i gruppi più deboli |
 | **Party** | APL **13** alla partenza (D8), **14** all'arrivo se i PX lo hanno pagato (§3.2-bis); tutti gli artefatti nello stato di `state.md` §6 |
 
@@ -47,8 +47,9 @@ duplicare qui.**
 > la più recente) li fa riemergere al **Cuore della Montagna, Giorno 3
 > dell'assedio** (P6, Incontro 3B). **D16 vince.** Questo è il raccordo.
 
-**Il motore**: alla vittoria della battaglia antica (Anno −1000), il
-**Rubino** si accende: il suo potere, la *Possanza Nanica*
+**Il motore**: dopo la vittoria della battaglia antica (Anno −1000), il rito,
+la forgia, il vento e la voce di Moradin (`ARC07-DEF-4` Scene 12-13), il
+**Rubino** si accende `[CANONE — DM 2026-12-13, sequenza Rubino]`: il suo potere, la *Possanza Nanica*
 (`PG/Artefatti/LaCorona_di_Adamantio-DM.md`), e la **Forgia del 1372**,
 che fa da ancora, agganciano i loro spiriti e li tirano attraverso le ere.
 Il **Cuore di Moradin** è speso nella resurrezione e non entra in questa
@@ -69,7 +70,7 @@ P6-INTEGRAZIONE-Completa.md` r.621-753)**:
   `ARC08-12-CRONOLOGIA-MARCH-CLOCK.md`), **round 9-10** dell'ultima resistenza
   (guida, Incontro 3C); i giocatori prendono i loro PG al round 11.
 - **90 guerrieri nanici** superstiti, morale −4.
-- **Re Thorek** a **8 pf**, avvelenato dal soffio del drago, morente:
+- **Re Thorek** a **8 pf**, avvelenato dal soffio del drago:
   una prova di Guarigione CD 25 a ogni round finché nessuno lo cura per
   magia, e al terzo fallimento muore `[CANONE — DM 2026-10-19, D12]`.
   Madre Dana lo tiene in vita con le mani: le restano 20 pf e un solo
@@ -115,8 +116,10 @@ dell'Handout 0, e i quattro pregen erano fissi (Borin, Dara, Harbek, Nala).
 Il salto del Rubino e le sei gemme lo superano (decisione di Jfs del 30/11).*
 <!-- /storico -->
 
-I Rumbling Stones **non hanno vissuto** l'assedio — ma **arrivano
-informati**, perché il salto del Rubino porta con sé la memoria della
+I Rumbling Stones l'assedio **lo hanno vissuto nei corpi dei nani**: la loro
+essenza ci è entrata col salto e ci è rimasta per le tre serate
+(`ARC07-DEF-4` Scena 13-bis) `[CANONE — DM 2026-11-30]`. Tornano nei propri
+corpi **informati**, perché il salto del Rubino porta con sé la memoria della
 battaglia antica *e* perché i bonus del flashback maturano come
 "conoscenza incarnata":
 
@@ -133,7 +136,7 @@ battaglia antica *e* perché i bonus del flashback maturano come
 Ogni PG entra in scena con un beat proprio (il DM li distribuisce nel
 Round dell'apparizione):
 
-- **Thorik** (guerriero, Corona con Topazio e Smeraldo; il Rubino si è consumato nel salto): tocca terra per primo, la
+- **Thorik** (guerriero, Corona con Topazio, Smeraldo e Rubino: il Rubino è speso e resta nell'incasso, e la Corona è intera, +3 e Senzienza, `ARC07-DEF-5` §3 e Scena 2 `[CANONE — DM, D6]`): tocca terra per primo, la
   Corona che brucia tricolore; Re Thorek — a 8 pf — apre gli occhi e lo
   **riconosce** (stesso sangue, la Corona che risponde). Ha fiato per una
   frase sola, prima di perdere i sensi: *«Moradin ha… ascoltato… la
@@ -174,8 +177,11 @@ All'arrivo nel Cuore della Montagna:
   l'eccedenza si perde. Il salto non dà PX. Per il gruppo di oggi Thorik,
   Tordek e Artemis prendono il 14° e restano a 104.999, un punto sotto il 15°
   (105.000), e i PX dei beat giocati prima del salto per loro sono persi.
-  Hella prende il 14° se il registro del ramo di gruppo le dà almeno 91.000
-  PX: le mancavano 4.646 PX, quelli della tenda, di Vatore e delle mura;
+  Con i PX della battaglia passano di nuovo la soglia e prendono il 15° al
+  primo riposo dopo la battaglia `[CANONE — DM 2026-12-01, card «prendono il
+  15°?»]`.
+  Hella prende il 14° anche lei: il registro le dà 91.066 PX, oltre i 91.000.
+  Le mancavano 4.646 PX, quelli della tenda, di Vatore e delle mura;
 - il pegno di Artemis **non** passa col salto: resta fino all'alba dopo
   l'arrivo (§3.2);
 - i bonus del §3.3 restano tutti: pagano il lavoro dei pregen, non il livello.

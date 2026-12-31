@@ -1,0 +1,112 @@
+{
+ "1-moradin": {
+  "A": "oggi",
+  "B": "lungo_pulito",
+  "C": "lungo_con_fatti",
+  "D": "corto_pulito"
+ },
+ "1-sala": {
+  "A": "oggi",
+  "B": "lungo_pulito"
+ },
+ "1-orizzonte": {
+  "A": "lungo_pulito",
+  "B": "oggi"
+ },
+ "1-contratto": {
+  "A": "lungo_pulito",
+  "B": "oggi"
+ },
+ "1-ritorno": {
+  "A": "lungo_pulito",
+  "B": "oggi"
+ },
+ "2-moradin": {
+  "A": "oggi",
+  "B": "lungo_pulito",
+  "C": "lungo_con_fatti",
+  "D": "corto_pulito"
+ },
+ "2-sala": {
+  "A": "lungo_pulito",
+  "B": "oggi"
+ },
+ "2-orizzonte": {
+  "A": "lungo_pulito",
+  "B": "oggi"
+ },
+ "2-contratto": {
+  "A": "oggi",
+  "B": "lungo_pulito"
+ },
+ "2-ritorno": {
+  "A": "oggi",
+  "B": "lungo_pulito"
+ },
+ "3-moradin": {
+  "A": "corto_pulito",
+  "B": "oggi",
+  "C": "lungo_con_fatti",
+  "D": "lungo_pulito"
+ },
+ "3-sala": {
+  "A": "lungo_pulito",
+  "B": "oggi"
+ },
+ "3-orizzonte": {
+  "A": "lungo_pulito",
+  "B": "oggi"
+ },
+ "3-contratto": {
+  "A": "oggi",
+  "B": "lungo_pulito"
+ },
+ "3-ritorno": {
+  "A": "oggi",
+  "B": "lungo_pulito"
+ },
+ "4-moradin": {
+  "A": "corto_pulito",
+  "B": "lungo_con_fatti",
+  "C": "lungo_pulito",
+  "D": "oggi"
+ },
+ "4-sala": {
+  "A": "oggi",
+  "B": "lungo_pulito"
+ },
+ "4-orizzonte": {
+  "A": "oggi",
+  "B": "lungo_pulito"
+ },
+ "4-contratto": {
+  "A": "lungo_pulito",
+  "B": "oggi"
+ },
+ "4-ritorno": {
+  "A": "lungo_pulito",
+  "B": "oggi"
+ },
+ "5-moradin": {
+  "A": "corto_pulito",
+  "B": "oggi",
+  "C": "lungo_pulito",
+  "D": "lungo_con_fatti"
+ },
+ "5-sala": {
+  "A": "lungo_pulito",
+  "B": "oggi"
+ },
+ "5-orizzonte": {
+  "A": "oggi",
+  "B": "lungo_pulito"
+ },
+ "5-contratto": {
+  "A": "oggi",
+  "B": "lungo_pulito"
+ },
+ "5-ritorno": {
+  "A": "oggi",
+  "B": "lungo_pulito"
+ }
+}

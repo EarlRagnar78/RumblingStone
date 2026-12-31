@@ -1,0 +1,16 @@
+# interfacce/locale/LIBRERIE.toml: la libreria portata dentro l'interfaccia locale (R-238)
+#
+# Stessa regola delle librerie portate dentro il motore (ADR-0112): copiata intera e non toccata,
+# con versione, sha256 e licenza, così l'interfaccia gira senza rete e senza npm.
+# Aggiornare = scaricare il pacchetto npm nuovo, copiare il file, riscrivere qui versione e sha256.
+# `scripts/tests/test_interfaccia_locale.py` ricontrolla lo sha256.
+
+[htmx]
+versione = "2.0.4"
+licenza = "0BSD"
+file_licenza = "static/LICENSE-htmx"
+fonte = "https://www.npmjs.com/package/htmx.org/v/2.0.4"
+repo = "https://github.com/bigskysoftware/htmx"
+pacchetto = "htmx.org-2.0.4.tgz (registry.npmjs.org)"
+file = { "static/htmx.min.js" = "e209dda5c8235479f3166defc7750e1dbcd5a5c1808b7792fc2e6733768fb447" }
+perche = "R-238, ADR-0181 §6: sostituzioni di frammenti HTML senza scrivere JavaScript; un file, 0BSD, nessuna dipendenza; senza di lui l'interfaccia funziona lo stesso (il modulo si invia come form normale)"

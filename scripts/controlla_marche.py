@@ -41,7 +41,7 @@ SUFFISSI = (".md", ".yaml", ".yml")
 
 
 def diff(base: str, cwd: Path = ROOT) -> str:
-    r = subprocess.run(["git", "diff", "-M", "-U0", "--no-color", f"{base}...HEAD", "--"],
+    r = subprocess.run(["git", "diff", "-M", "-U0", "--no-color", "--end-of-options", f"{base}...HEAD", "--"],
                        cwd=cwd, capture_output=True, text=True)
     if r.returncode != 0:
         raise SystemExit(f"ERRORE: git diff {base}...HEAD: {r.stderr.strip()}")

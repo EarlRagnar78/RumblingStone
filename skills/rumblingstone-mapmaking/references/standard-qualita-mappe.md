@@ -90,13 +90,18 @@ funzione disegna un luogo in cui poi si combatte.
 
 ## Le regole misurabili
 
-Il comando:
+La verifica standard di una mappa è `python3 scripts/verifica_mappe.py [FILE.md]`
+([ADR-0196](../../../plans/adr/ADR-0196-la-verifica-standard-delle-mappe-e-un-comando-solo.md)):
+di questo standard blocca solo gli errori, gli avvisi restano avvisi.
+
+Per metriche e voto:
 
 ```bash
 python3 scripts/qualita_mappe.py FILE.md            # metriche, rilievi e voto
 python3 scripts/qualita_mappe.py --classifica       # tutto il corpus, dal peggiore
 python3 scripts/qualita_mappe.py FILE.md --strict   # esce 1 se resta un errore
 python3 scripts/qualita_mappe.py --json OUT.json    # per un altro programma
+python3 scripts/qualita_mappe.py --aggiorna-noti    # riscrive l'elenco del controllo della legenda
 ```
 
 Gli **errori** (E) sono fatti: l'intestazione mente, una direttiva punta fuori
@@ -107,7 +112,10 @@ con un motivo di almeno 15 caratteri, come nel collaudo.
 | Codice | Classe | Regola e soglia | Fonte |
 |---|---|---|---|
 | `scala/dichiarata` | E | l'intestazione `N col × M righe` coincide con la griglia disegnata | contratto di fedeltà (SKILL.md, regola 6) |
-| `direttive/fuori-griglia` | E | ogni cella scritta in `@mark`, `@path`, `@zone`, `@taglia`, `@collega`, `@verso` esiste | idem |
+| `direttive/fuori-griglia` | E | ogni cella che il renderer legge da una direttiva, e ogni coordinata scritta nel testo di `@mark` e `@zone`, esiste nella griglia; restano esclusi CD, DV e GS | R-377 |
+| `direttive/senza-pedina` | E | un `@ruolo` ha almeno una pedina nella sua area: il riferimento e il disegno coincidono | R-377 |
+| `legenda/senza-voce` | E | ogni simbolo della griglia e ogni ruolo hanno un nome in legenda | R-377 |
+| `legenda/voce-orfana` | E | ogni voce della `LEGENDA` scritta nel master ha almeno una cella sulla mappa | R-377 |
 | `scala/tattica-non-a-1-5` | A | una mappa tattica è a 1,5 m per quadretto | SKILL.md, regola 2; Flip-Mat |
 | `scala/titolo` | A | le misure in metri del titolo valgono la griglia per la scala, ±15%; un titolo «strategico» vuole `@tipo strategica` | audit 2026-10-21 (1A-3, MAPPA 1) |
 | `dimensioni/oltre-tavolo` | A | una tattica non supera due Flip-Mat Enormous (2.760 quadretti) | Paizo, Flip-Mat Enormous 30 × 46 |
@@ -134,6 +142,12 @@ con un motivo di almeno 15 caratteri, come nel collaudo.
 | `contesto/quota-illeggibile` | E | `@quota` e `@dislivello` hanno un numero in metri o piedi | contratto di fedeltà |
 | `contesto/quota-mancante` | A | una mappa all'aperto, di abitato o strategica dichiara `@quota` e `@dislivello` | DM, 2026-10-22; NSS, controllo verticale |
 | `contesto/quote-discordi` | A | le mappe con lo stesso `@luogo` dichiarano la stessa quota, entro 5 m | DM, 2026-10-22 |
+
+Il controllo della legenda (R-377) blocca le mappe nuove o modificate. Quelle che lo
+fallivano il giorno in cui è entrato stanno in `docs/audit/legenda-mappe-noti.json` e
+danno un avviso finché griglia, direttive e `LEGENDA` non cambiano. Il controllo guarda
+i dati che il renderer legge; non confronta i pixel dell'SVG e non sa se un testo
+descrive bene ciò che sta in una casella.
 
 Il punteggio parte da 100. Ogni errore toglie 12 punti, gli avvisi i pesi
 scritti in testa allo script (da 1 a 6). Pesano anche i rilievi del collaudo:
@@ -197,8 +211,9 @@ della profondità a piedi (§3 della ricerca, e le metriche profonde qui sotto)
 python3 scripts/qualita_mappe.py --json OUT.json --profonde
 ```
 
-Le calcola `scripts/qualita_mappe_profonde.py` e finiscono **solo nel JSON**
-(`map_quality/1`), sotto la chiave `profonde` di ogni mappa. Non hanno soglia,
+Finiscono **solo nel JSON** (`map_quality/1`), sotto la chiave `profonde` di
+ogni mappa; le calcola `scripts/qualita_mappe_profonde.py`, salvo
+`ridondanza_vie` e `controllo_pg`, che stanno in `scripts/qualita_mappe.py`. Non hanno soglia,
 non cambiano il voto e non danno avvisi: nessuna fonte dà un numero giusto per
 una battlemap, e servono a confrontare due mappe, o due versioni della stessa,
 come vuole il metodo di Smith e Whitehead. Le mappe strategiche e gli schemi si
@@ -212,6 +227,34 @@ vista è quadratica nelle celle.
 | `vista_accesso_r` | r di Pearson fra l'integrazione di ogni cella alla vista e a piedi. Basso: quello che si vede non è quello che si raggiunge (la lava, i ponti, le feritoie) | Martin, [*A spatial analysis of the JBA headquarters in Splinter Cell: Double Agent*](https://nottingham-repository.worktribe.com/output/722027/a-spatial-analysis-of-the-jba-headquarters-in-splinter-cell-double-agent) (2014). La formula è della ricerca: l'abstract di Martin non la dà |
 | `simmetria` | quota di celle uguali allo specchio sinistra-destra (`orizzontale`), alto-basso (`verticale`) e alla rotazione di 180 gradi, sulle classi di cella (muro, ostacolo, porta, scala, pericolo, copertura, creatura, pavimento, fuori) | Summerville et al., [*Understanding Mario*](https://webdocs.cs.ualberta.ca/~santanad/papers/2017/summervilleMSOL17.pdf) (2017) |
 | `pattern_2x2` | le finestre 2 × 2 sulle stesse classi: quante (`finestre`), quante diverse (`distinti`), entropia di Shannon della distribuzione in bit (`entropia_bit`) | Lucas e Volz, [*Tile Pattern KL-Divergence*](https://arxiv.org/pdf/1905.05077) (2019); [ETPKLDiv](https://github.com/amidos2006/ETPKLDiv) (MIT) |
+
+### Vie e controllo d'area
+
+| Chiave | Che cosa misura | Fonte |
+|---|---|---|
+| `ridondanza_vie` | costo della seconda via dai PG al nemico raggiungibile più vicino, vietando un corridoio di 2 celle attorno alla prima (salvo entro 3 celle dalla partenza e dall'arrivo), diviso il costo della prima | Jaquays, «more than one route» |
+| `controllo_pg` | quota delle celle raggiunte da almeno una delle due parti che sono più vicine ai PG che ai nemici; a pari distanza la cella non è di nessuno | Liapis, Yannakakis e Togelius (2013), «area control» |
+
+Il grafo è quello di movimento del collaudo, ma qui la diagonale costa 1,5 e il
+`move_cost` del terreno moltiplica il passo. Il corridoio di 2 celle e le 3
+celle agli estremi sono una scelta del repo, senza una fonte.
+
+Quando mancano:
+
+| Caso | `ridondanza_vie` | `controllo_pg` |
+|---|---|---|
+| mappa strategica o schema (`"saltata"`) | assente | assente |
+| nessun PG, nessun nemico o nessun nemico raggiungibile | assente | assente |
+| la prima via non ha celle da vietare: sta tutta entro 3 celle dagli estremi | assente | presente |
+| tolto il corridoio, il nemico non si raggiunge più | `null` | presente |
+
+`null` dice che una seconda via non c'è; la chiave assente dice che la misura
+non si può fare. Sulle 39 mappe d'arco, degli stand-alone e d'assedio con PG e
+nemici (2026-12-22, senza `plans/` e archivi, copie comprese) la seconda via si
+misura su 17 (mediana 1,14, da 1,04 a 1,45), manca su 4 e non è misurabile su
+18; `controllo_pg` ha mediana 0,44, da 0,06 a 0,93. Una mappa chiusa per scelta
+(galleria, cripta) dà `null` senza avere un difetto. La griglia non modella il volo:
+dove i PG arrivano dall'alto, `controllo_pg` li misura chiusi a terra.
 
 Come si leggono, e i limiti:
 
@@ -268,6 +311,18 @@ collaudatore a freddo controllano sul PNG:
 - **Leggibilità.** Nord, barra di scala e legenda nell'SVG; i simboli si
   distinguono senza la legenda locale; colonne e corridoi stanno sulla griglia;
   le annotazioni non coprono le celle.
+- **Segni accesi (`@stile simboli`).** Lista di controllo, sul PNG:
+  - [ ] rosa dei venti, «NORD» e «SUD» nel margine, leggibili senza zoom e
+        coerenti con `@north`;
+  - [ ] pregenerati e alleati nominati col cerchio dorato, orda col segno del
+        tipo, capi col nome;
+  - [ ] taglie dalla scheda: Grande 2×2, Enorme 3×3;
+  - [ ] ogni scala con il suo verso, porte e torrette sul lato giusto;
+  - [ ] nessuna scritta sopra segnalini o simboli;
+  - [ ] in stampa nessuna scritta sotto i 7 pt, legenda con tutti i fogli;
+  - [ ] con `@tavola`, le righe di tutte le tavole coprono la parte che si
+        gioca, e le tavole sono rigenerate (`validate_maps.py` non le guarda);
+  - [ ] il DM ha visto il prima e il dopo.
 - **Verticalità.** Dove ci sono dislivelli, una tavola di profilo con le quote
   (SKILL.md, «Le tavole di supporto»).
 
@@ -301,6 +356,21 @@ Lo strumento legge le tre direttive, avvisa se una mappa all'aperto, di abitato
 o strategica non dichiara quota e dislivello, dà errore se il valore non è un
 numero, e confronta le quote delle mappe con lo stesso `@luogo`. Le mappe al
 chiuso e in caverna non sono obbligate; dichiararle aiuta lo stesso.
+
+Il disegno mostra la quota in un cartiglio. Una mappa senza `@curva` e senza
+`@cartellino` lo ha in un angolo, da `@quota` e `@dislivello`; un dislivello di
+zero non si scrive. Quando un punto della mappa sta a un'altra altezza,
+`@cartellino` mette un cartiglio su quel punto, uno per riga, e quello d'angolo
+non si disegna: ogni livello che serve al tavolo vuole il suo.
+
+```text
+@cartellino P13 ; altare di Moradin | +3 m
+```
+
+La casella è quella del punto, il testo dopo `;` è il soggetto e ogni `|` va a
+capo. Il cartiglio si posa sul suolo nudo più vicino, fuori dalle icone, e un
+filo lo lega al punto quando resta lontano. Nel contratto JSON le stesse righe
+stanno nel campo `cartellini`.
 
 ### Che cosa si controlla a vista
 

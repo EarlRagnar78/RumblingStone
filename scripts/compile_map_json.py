@@ -92,6 +92,7 @@ class SpecError(Exception):
 # Rects/areas snap BOTH edges to the grid (origin and far edge independently),
 # which preserves the true footprint better than converting width alone.
 VALID_UNITS = ("squares", "meters")
+_QUOTA_RE = re.compile(r"[+\-\u2212]\d+(,\d+)?( ?m)?")
 
 
 def _num_m(v, where: str, errors: list[str]) -> float:
@@ -219,6 +220,13 @@ def normalize_units(spec: dict) -> dict:
         if "at" in tg:
             tg["at"] = _conv_point(tg["at"], s, w, errors)
 
+    for i, sc in enumerate(out.get("sale", []) or []):
+        w = f"sale[{i}]"
+        if "at" in sc:
+            sc["at"] = _conv_point(sc["at"], s, w, errors)
+        if "rect" in sc:
+            sc["rect"] = _conv_rect(sc["rect"], s, w, errors)
+
     if errors:
         raise SpecError("JSON in metri non convertibile — correggi e reinvia:\n  - "
                         + "\n  - ".join(errors))
@@ -263,6 +271,10 @@ def validate(spec: dict) -> tuple[int, int]:
                                                 spec[chiave], re.I)):
             errors.append(f"'{chiave}': un numero in metri o piedi, poi «; riferimento» "
                           f"(es. «12 m ; s.l.m.»).")
+    curve = spec.get("curve", [])
+    if not (isinstance(curve, list)
+            and all(isinstance(c, str) and re.match(r"^\s*[+\-−]?\d+(?:[.,]\d+)?\s*m\s*;\s*\S", c) for c in curve)):
+        errors.append("'curve': un elenco di «quota m ; caselle» (es. «+40 m ; B5»).")
     if "luogo" in spec and not (isinstance(spec["luogo"], str) and len(spec["luogo"].strip()) >= 3):
         errors.append("'luogo': il nome del luogo, almeno 3 caratteri.")
     for i, d in enumerate(spec.get("deroghe", []) or []):
@@ -291,6 +303,13 @@ def validate(spec: dict) -> tuple[int, int]:
         if k in SYMBOLS:
             errors.append(f"simboli_locali: '{k}' è già nella legenda universale, "
                           f"non va ridichiarato.")
+
+    nomi = spec.get("nomi_in_legenda") or {}
+    if not (isinstance(nomi, dict)
+            and all(k in SYMBOLS and isinstance(v, str) and v.strip()
+                    and not set(";·\r\n") & set(v)
+                    for k, v in nomi.items())):
+        errors.append("'nomi_in_legenda': {simbolo universale: nome}, nome non vuoto, senza «;», «·» né a capo.")
 
     def check_symbol(sym, where, want_fill=False, want_unit=False):
         if isinstance(sym, str) and sym in locali and not want_unit and sym != base:
@@ -434,6 +453,31 @@ def validate(spec: dict) -> tuple[int, int]:
             errors.append(f"{w}: serve 'at' oppure 'area.rect'.")
         if "quantity" in u and (not isinstance(u["quantity"], int) or u["quantity"] < 1):
             errors.append(f"{w}: 'quantity' intero >= 1.")
+        if "sigla" in u and not rms._SIGLA_RE.fullmatch(str(u["sigla"])):
+            errors.append(f"{w}: 'sigla' e' di due lettere (es. «BG»), non {u['sigla']!r}.")
+        if "taglia" in u:
+            lato = rms.LATO_TAGLIA.get(str(u["taglia"]).lower())
+            if not lato:
+                errors.append(f"{w}: 'taglia' e' Grande, Enorme, Mastodontica o Colossale.")
+            elif "at" not in u or not _is_coord(u["at"]):
+                errors.append(f"{w}: 'taglia' vuole 'at', l'angolo nord-ovest dell'ingombro.")
+            elif u["at"][0] + lato > cols or u["at"][1] + lato > rows:
+                errors.append(f"{w}: l'ingombro {lato}×{lato} esce dalla mappa.")
+
+    # sale: il verso (e le quote) di una scala, gemella di `@sale`
+    for i, sc in enumerate(spec.get("sale", []) or []):
+        w = f"sale[{i}]"
+        if "rect" in sc:
+            check_rect(sc["rect"], w)
+        elif _is_coord(sc.get("at")):
+            in_bounds(sc["at"][0], sc["at"][1], w)
+        else:
+            errors.append(f"{w}: serve 'at' [x,y] oppure 'rect'.")
+        if sc.get("verso") not in ("N", "S", "E", "O"):
+            errors.append(f"{w}: 'verso' e' N, S, E o O, non {sc.get('verso')!r}.")
+        for chiave in ("quota_da", "quota_a"):
+            if chiave in sc and not _QUOTA_RE.fullmatch(str(sc[chiave])):
+                errors.append(f"{w}: '{chiave}' e' una quota con il segno (es. «+10,5»), non {sc[chiave]!r}.")
 
     if errors:
         raise SpecError("JSON non valido — correggi e reinvia:\n  - " + "\n  - ".join(errors))
@@ -576,9 +620,18 @@ def _annotation_lines(spec: dict) -> list[str]:
     for chiave in ("luogo", "quota", "dislivello"):
         if spec.get(chiave):
             lines.append(f"@{chiave} {spec[chiave].strip()}")
+    # le quote disegnate come cartellino sulla mappa
+    for c in spec.get("curve", []) or []:
+        lines.append(f"@curva {c.strip()}")
+    for c in spec.get("cartellini", []) or []:
+        lines.append(f"@cartellino {c.strip()}")
     # le soglie non rispettate di proposito, con la ragione
     for d in spec.get("deroghe", []) or []:
         lines.append(f"@deroga {d['codice'].strip()} ; {d['motivo'].strip()}")
+
+    # il nome che un simbolo universale prende nella legenda di questa mappa
+    for emoji, nome in (spec.get("nomi_in_legenda") or {}).items():
+        lines.append(f"@nome {emoji} ; {nome.strip()}")
 
     # le gemelle delle tessere fra livelli (D12): il collaudo le segue
     for obj in spec.get("structures", []) or []:
@@ -590,6 +643,18 @@ def _annotation_lines(spec: dict) -> list[str]:
     for tg in spec.get("taglie", []) or []:
         lines.append(f"@taglia {_coord_label(*tg['at'])} ; {tg['taglia']}")
 
+    # il verso delle scale
+    for sc in spec.get("sale", []) or []:
+        if "rect" in sc:
+            x, y, w, h = sc["rect"]
+            celle = f"{_coord_label(x, y)}-{_coord_label(x + w - 1, y + h - 1)}"
+        else:
+            celle = _coord_label(*sc["at"])
+        riga = f"@sale {celle} ; {sc['verso']}"
+        if "quota_da" in sc or "quota_a" in sc:
+            riga += f" ; {sc.get('quota_da', '')} ; {sc.get('quota_a', '')}".replace(";  ;", "; ;").rstrip(" ;")
+        lines.append(riga)
+
     # numbered roster (one @mark per unit)
     for i, u in enumerate(spec.get("units", []) or [], 1):
         cell = _unit_cell(u)
@@ -598,7 +663,13 @@ def _annotation_lines(spec: dict) -> list[str]:
         name = u.get("name", SYMBOLS.get(u["token"], {}).get("it", u["token"]))
         if u.get("cr"):
             name = f"{name} ({u['cr']})"
-        lines.append(f"@mark {i} ; {_coord_label(*cell)} ; {name}")
+        sigla = (u.get("sigla") or "").strip()  # campo opzionale (R-346)
+        coda = f" ; {sigla}" if sigla else ""
+        if u.get("capo"):
+            coda = f" ; {sigla} ; capo"
+        if u.get("taglia"):
+            lines.append(f"@taglia {_coord_label(*cell)} ; {u['taglia']}")
+        lines.append(f"@mark {i} ; {_coord_label(*cell)} ; {name}{coda}")
 
     # movement routes
     for mv in spec.get("movements", []) or []:

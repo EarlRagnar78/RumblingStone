@@ -260,19 +260,19 @@ def esegui(dati: dict, radice: Path = RADICE, solo: "str | None" = None) -> dict
 # Il cricchetto contro REF
 # --------------------------------------------------------------------------- #
 def _git_show(radice: Path, ref: str, percorso: str) -> "str | None":
-    p = subprocess.run(["git", "-C", str(radice), "show", f"{ref}:{percorso}"],
+    p = subprocess.run(["git", "-C", str(radice), "show", "--end-of-options", f"{ref}:{percorso}"],
                        capture_output=True, text=True)
     return p.stdout if p.returncode == 0 else None
 
 
 def _ref_esiste(radice: Path, ref: str) -> bool:
     p = subprocess.run(["git", "-C", str(radice), "rev-parse", "--verify", "--quiet",
-                        f"{ref}^{{commit}}"], capture_output=True, text=True)
+                        "--end-of-options", f"{ref}^{{commit}}"], capture_output=True, text=True)
     return p.returncode == 0
 
 
 def _merge_base(radice: Path, ref: str) -> "str | None":
-    p = subprocess.run(["git", "-C", str(radice), "merge-base", ref, "HEAD"],
+    p = subprocess.run(["git", "-C", str(radice), "merge-base", "--end-of-options", ref, "HEAD"],
                        capture_output=True, text=True)
     return p.stdout.strip() if p.returncode == 0 and p.stdout.strip() else None
 

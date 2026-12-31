@@ -27,6 +27,7 @@ COLONNE:  A B C D E F G H I J K L M N
 @north N
 @tipo tattica interni
 @luogo Qasr al-Milah, la Grande Cisterna, dentro la Torre delle Volte
+@dislivello +6 m ; sul fondo della cisterna, al ponte maestro e ai cornicioni
 @collega A07 ; QM-3-QUOTA-MEDIA-E-FONDO.md AB14
 @collega H07 ; QM-5-SANTUARIO-DI-SALE.md AC07
 @mark 1 ; E8 ; I PG, dalla porta

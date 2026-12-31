@@ -797,6 +797,7 @@ Fase S — Sviluppo
 □ V9  generatore di bozze (se D4 = sì)
 □ V10 riparazione proposta in diff
 ☑ V11-bis il collaudatore di mappe, ruolo LLM (2026-10-08: `collaudo-mappe.md`, regola 9 della skill, due norme registrate; 2026-10-09: rubrica completata e prima esecuzione vera su M7-C, 18 rilievi)
+◐ R-331 percorsi pesati (2026-12-22): quattro avvisi `percorso/solo-a-nuoto`, `solo-nel-pericolo`, `solo-nel-folto`, `solo-sul-ciglio` nel collaudo, ADR-0194; corpus di 104 mappe, avvisi da 87 a 94, errori E 4 e 4, sette mappe a meno un punto da giudicare col DM; il costo del cammino e le opere d'assedio temporanee (lotto B) non sono fatti
 □ V11 skill, guida, chiusura
 
 Fase V — Validazione: la tabella di §4, lotto per lotto

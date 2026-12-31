@@ -5,7 +5,7 @@ Arco-Post-Hammerfist-P2-LHESPER-OVERVIEW.md
 
 ## 1. Obiettivi narrativi
 
-- Portare i PG (livello 11–13) nella **città sommersa di Lhesper**, ex capitale ora palude infestata.[web:80][web:122]  
+- Portare i PG (livello 13) nella **città sommersa di Lhesper**, ex capitale ora palude infestata.[web:80][web:122]  
 - Affrontare e distruggere:
   - Wyrmlord Saarvith (comandante goblin)  
   - il drago nero adulto Regiarix  

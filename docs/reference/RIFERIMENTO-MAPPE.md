@@ -4,6 +4,18 @@
 
 ---
 
+## Lo stile dei simboli si accende per mappa
+
+Le direttive e i segni di R-346 valgono solo nelle mappe il cui blocco porta
+`@stile simboli` (ADR-0201). Le altre si disegnano con la copia congelata del
+renderer e le loro SVG non cambiano. `RS_STILE_MAPPE=simboli` accende lo stile
+per tutte, solo per i fogli di confronto: non si usa per rigenerare il repo.
+
+Con lo stile acceso la mappa porta nel margine la rosa dei venti e «NORD»/«SUD»
+(da `@north`), e `--tavole` divide le mappe con `@tavola` in tavole con la legenda
+a parte. Direttive in §5.8, tavole in §5.9, legenda a fogli in §5.10. Come si usa:
+[GUIDA-MAPPE §2.7](../how-to/GUIDA-MAPPE.md#27-accendere-i-segni-che-dicono-chi-è-chi).
+
 ## 5. Consegna: SVG, PNG, UVTT
 
 | Formato | Comando | Quando |
@@ -114,7 +126,7 @@ python3 scripts/dm.py maps texture
 
 # 3) le due mappe del confronto in PNG, da guardare accanto alla versione a glifi
 python3 scripts/export_map_png.py '07_il Portale Della Forgia Eterna/Mappe/hammerfist-372-1372/rendered-texture/M7-D-livello-1-1372_map01_m7-d-1372-il-corridoio-della-fucina-livello-1-gi.svg' -o /tmp/M7-D-oggetti.png
-python3 scripts/export_map_png.py '07_il Portale Della Forgia Eterna/Mappe/rendered-texture/ARC07-MAPPE-DEFINITIVO_map05_cortile-interno-36-m-27-m-24-col-18-righe-1-5-m.svg' -o /tmp/ARC07-cortile-oggetti.png
+python3 scripts/export_map_png.py '07_il Portale Della Forgia Eterna/Mappe/rendered-texture/ARC07-MAPPE-DEFINITIVO_map05_copia-del-dm-non-mostrare-ai-giocatori-cortile-i.svg' -o /tmp/ARC07-cortile-oggetti.png
 
 # 4) se la prova va, tutti i modelli di Poly Haven, poi di nuovo il tema
 .venv/bin/python scripts/build_oggetti_cc0.py
@@ -456,5 +468,153 @@ del repo (ADR-0106):
 - in stampa la voce di legenda è intera, parentesi comprese («copertura +4
   CA, terreno difficile»), e i simboli locali prendono il nome dalla legenda
   del master.
+- un simbolo universale può avere un nome suo su una mappa: `@nome 🔳 ; …`
+  nella griglia e `nomi_in_legenda` nel contratto JSON. Il disegno resta lo
+  stesso. Il nome vale in tutti e tre i temi, a schermo e in stampa, e anche
+  per il terreno base; non può contenere «;», «·» né andare a capo.
+- il soffio di acido (zona «Cono» o «Linea» con «acido» nel testo) ha righe
+  oblique con gocce e bordo a tratti, e una voce in legenda: si distingue dal
+  prato anche in bianco e nero;
+- `@tratto <etichetta> ; <col,riga col,riga …> ; #colore ; <col,riga> ; <testo>`
+  disegna un tratto di rotta con la punta e la targa (numero e quota) nel posto
+  indicato; il testo va in elenco sotto la mappa. Le coordinate accettano i
+  decimali e uscire di poco dalla griglia.
+- `@acido <cella>-<cella> ; <testo>` segna la strisciata di un soffio a terra
+  sulle caselle della linea; dove attraversa un muro disegna la breccia.
+- `@torretta <zona> ; rinforzata <lato>` mette una porta di legno rinforzata di
+  ferro, distinta dalla porta `ferrata`.
 
 Pergamena e texture restano per lo schermo e per i VTT.
+
+### 5.6 Lo stato di una scena: `stato_scena.py` (R-274)
+
+Uno stato di scena è un file JSON che dice dove sono i token in un momento
+(schieramento, ondata, fine serata) sopra il contratto JSON di una mappa. Lo
+schema è `scripts/schemas/stato_scena.schema.json`, l'esempio
+`scripts/schemas/esempi/stato_scena.json`. Il verificatore è in canale
+`unstable`: in CI gira senza fermare la PR.
+
+```bash
+python3 scripts/stato_scena.py STATO.json                      # uno o più stati
+python3 scripts/stato_scena.py --check                         # l'esempio del repo
+python3 scripts/stato_scena.py STATO.json --vista thorik nemico-1
+python3 scripts/stato_scena.py STATO.json --immagine griglia.png
+```
+
+Esce 0 senza errori, 1 con almeno un errore, 2 se un file non si legge o la
+chiamata è sbagliata. Sono errori: uno stato fuori schema, un `id` ripetuto, un
+token o un ingresso fuori dalla mappa o dentro un ostacolo, due token nella
+stessa cella, un token che nessun ingresso raggiunge, un `quota_m` a più di
+0,5 m dalla quota della mappa e, con `--immagine`, una cella non quadrata
+oltre il 2%. Se la `quota` della mappa non è un numero in metri, il confronto
+salta con un avviso.
+
+**Le celle.** `[colonna, riga]`, intere, da 0, origine in alto a sinistra: la
+convenzione di `at` nel contratto e delle `lights` di `export_uvtt.py`. In
+unità di griglia UVTT il centro di `[c, r]` è `(c + 0.5, r + 0.5)`.
+
+La [descrizione del formato Universal VTT](https://arkenforge.com/universal-vtt-files/)
+pubblicata da Arkenforge (letta il 22/12/2026; il formato è di Megasploot, e
+questa non è una sua specifica) dice che posizioni e misure sono in quadretti:
+`map_size` in quadretti, `pixels_per_grid` intero, muri, porte e luci come punti
+`{x, y}`. La cella `[c, r]` copre quindi il quadretto da `(c, r)` a
+`(c + 1, r + 1)`. Il verificatore assume `map_origin` a zero, come scrive
+`export_uvtt.py`; l'origine in alto a sinistra è la convenzione di
+`export_uvtt.py`, la pagina non la dichiara.
+
+**Limiti:**
+
+- ogni token occupa una cella, quindi le creature Grandi non sono controllate;
+- per il passo tutte le porte sono aperte, comprese quelle chiuse a chiave,
+  segrete e le grate;
+- fra due sbarre in diagonale si passa;
+- 🌲 e 🌳 non fermano la vista;
+- la vista ignora la quota e i `simboli_locali` non bloccano;
+- `quota_m` usa il riferimento della `quota` della mappa, perciò un token in
+  volo o su una torre oltre la tolleranza risulta un errore;
+- `--immagine` vuole l'immagine della sola griglia, senza titolo né legenda.
+
+### 5.7 Il verso di una scala: `@sale`
+
+Dice da che parte sale una scala 🪜 quando la mappa non lo scrive. Il renderer disegna la freccia e, se ci sono, le due quote.
+
+```text
+@sale <cella o intervallo> ; N|S|E|O [; quota_da ; quota_a]
+@sale C8-C16 ; N ; ; +10,5 m
+```
+
+Nel contratto JSON il campo è `sale`, un elenco di voci con `at` ([x, y]) oppure `rect` ([x, y, larghezza, altezza]), `verso` (N, S, E, O) e le quote facoltative `quota_da` e `quota_a`, col segno (`"+10,5"`). È un campo nostro perché lo standard degli editor di mappe non ha un posto per il verso: Universal VTT porta solo muri, porte e luci.
+
+### 5.8 Le direttive dello stile simboli
+
+Vanno nel blocco della griglia, dopo le righe. Le coordinate sono quelle del
+righello (`M6`, `A9-C21`); i campi si separano con «;». `@sale` è in §5.7.
+
+| Direttiva | Che cosa dice |
+|---|---|
+| `@stile simboli` | accende lo stile su questa mappa |
+| `@north <gradi o N, NE, E…>` | dove punta il nord, in senso orario dall'alto del disegno; vale anche senza lo stile, per la bussola |
+| `@taglia <casella> ; Grande\|Enorme\|Mastodontica\|Colossale` | ingombro 2×2, 3×3, 4×4, 6×6, dalla casella nord-ovest |
+| `@volo <casella> ; <quota>` | la creatura del richiamo su quella casella è in volo |
+| `@ruolo <area> ; <tipo>` | tipo delle pedine (`reale`, `elite`, `balestriere`, `ingegnere` o un tipo dell'orda) |
+| `@forze <area> ; N <ruolo> ; … ; nome <testo>` | quante creature stanno nell'area («×N») |
+| `@porta <casella> ; N\|S\|E\|O` | porta ferrata nel muro, su quel lato |
+| `@torretta <area> ; …` | torretta scalare; `ferrata`, `rinforzata` o `porta` seguiti dal lato |
+| `@veste <area> ; <glifo dei dati> ; <glifo disegnato>` | la griglia dà le regole, il disegno mostra altro |
+| `@vuoto <area>`, `@ponticello <area>` | camminamento tagliato; tavole che si tolgono |
+| `@archi <area>` | scala su arcate: sotto si passa |
+| `@salto <area> ; lato` | il piano cambia quota su quel lato |
+| `@continua <area> ; N\|S ; testo` | il disegno prosegue oltre il bordo |
+| `@fascia <righe> ; <quota> ; <nome>` | quota del terreno, al margine |
+| `@livello <casella> ; <quota>` | indicatore di livello di un piano |
+| `@cartellino <casella> ; <soggetto> \| <quota>` | cartiglio di quota su quel punto, anche senza lo stile; ogni barra va a capo |
+| `@sezione <righe> ; <quota> ; <nome> ; <tipo>` | un pezzo del profilo nord-sud (`suolo`, `opera`, `oltre`, `acqua`, `lontano`, `rampa`) |
+| `@soffio <bocca> ; <area> ; …` | cono inclinato: bocca e caselle prese |
+| `@acido <cella>-<cella> ; testo` | strisciata di un soffio a terra |
+| `@tratto <etichetta> ; <punti> ; #colore ; <targa> ; testo` | tratto di rotta numerato |
+| `@tavola <nome> ; <da-a> ; <testo>` | una tavola (§5.9) |
+| `@punta <da> ; <a> [; sigla]` | balista nella casella `<da>`, ingrandita e girata verso `<a>`, con la sigla sopra |
+| `@impronta <area> ; <testo>` | riquadro tratteggiato dove una creatura atterrerà; il testo va a capo prima di «cade» |
+| `@partenza <casella>` | cerchio tratteggiato vuoto: da lì parte chi poi si sposta |
+| `@fossa <area> [; nome]` | fossa a metà, coi pali |
+| `@tronco <area> [; nome]` | un albero abbattuto, disegnato intero (in legenda «Pino abbattuto: terreno difficile») |
+| `@legati <area> [; nome]` | massi tenuti dalle corde, la frana pronta |
+| `@scritta <casella> ; <testo>` | un nome grande in un riquadro scuro, sopra il disegno |
+| `@fuori-scala` | schema: niente coordinate né barra di scala, e la scritta «SCHEMA FUORI SCALA» |
+| `@fazioni` | i nominati nostri in oro e il nemico nominato nero con l'orlo rosso, con le due voci in legenda |
+| `@nomi-interi` | il segnalino dell'eroe porta il nome per intero e non la sigla; «Borin o Yrsa» va su due righe |
+| `@nome <glifo> ; -` | toglie dalla legenda la voce di quel glifo |
+
+Le voci `@punta`, `@impronta`, `@partenza`, `@fossa`, `@tronco`, `@legati`,
+`@scritta`, `@fuori-scala` e `@fazioni` le disegnano i temi pergamena e texture,
+non il tema pianta. La legenda lascia fuori un glifo se tutte le sue caselle
+stanno sotto `@fossa`, `@tronco` o `@legati`. `@nomi-interi` riconosce solo i
+nomi elencati in `_EROE_RE` di `render_map_svg.py`.
+
+Il contratto JSON scrive `north`, `sale`, `taglia`, `sigla` e `capo`. Non ha un
+campo per `@stile` né per `@tavola`: ricompilando un master dal suo JSON quelle
+righe si perdono e vanno rimesse.
+
+### 5.9 Le tavole: `@tavola`
+
+```text
+@tavola <nome> ; <prima riga>-<ultima riga> ; <testo>
+```
+
+```bash
+python3 scripts/render_map_svg.py <master.md> --tavole [-o <cartella>]
+```
+
+Vale con `@stile simboli`, nei temi pergamena e texture. Per ogni tavola esce
+`<master>_mapNN_<nome>.svg`, con coordinate comuni alla mappa intera, rosa dei
+venti, NORD e SUD e la barra di scala («7,5 m (5 caselle da 1,5 m)»); la legenda
+è in `…_legenda.svg`. La cartella di default è `tavole/` accanto al master, e
+`validate_maps.py` non la controlla.
+
+### 5.10 La legenda da stampa su più fogli
+
+Nel tema pianta in modo di stampa, con o senza `@stile simboli`, la legenda che
+non entra in una pagina passa a due colonne e a più fogli: `…_legenda.svg`,
+`…_legenda2.svg`, `…_legenda3.svg`. Nessuna scritta scende sotto i 7 pt. Se entra
+in una pagina, il file è uno. `validate_maps.py` e `validate_booklets.py`
+chiedono tutti i fogli.

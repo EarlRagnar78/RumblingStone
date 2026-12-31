@@ -21,3 +21,5 @@ e prima del push `python3 scripts/gate_locale.py --pre-push`.
 
 Restituisci: i file toccati, i comandi lanciati con l'esito, i limiti e cosa resta.
 Chiudi con la riga «Documentazione da aggiornare:» e i documenti che la modifica tocca, oppure «nessuna»: l'agente `autore-documenti` lavora da qui.
+
+Nella catena composta: Produttore: nella catena di una richiesta mista viene dopo `art-director` e prima di `sviluppatore`; poi i verificatori e `autore-documenti` (ADR-0175).

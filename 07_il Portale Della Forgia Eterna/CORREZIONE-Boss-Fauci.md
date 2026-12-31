@@ -4,7 +4,7 @@
 > **Stato (A6)**: *ricalibrazione* dello statblock di Fauci di Palude. ⚠️
 > Contiene un **doppio profilo** (GS 15 Anno 1372 / GS 12 versione P6): il
 > profilo GS 12 è **storia superata** (finale 1372 di P6, deprecato in A3);
-> per il 1372 vale il **GS 15** dei file ARC-08. La verifica formale
+> per il 1372 vale il **GS 15** dei file ARC-08 (**superato** dal 2026-12-01: GS 16, versione A). La verifica formale
 > BAB/TS/CD e gli XP dell'incontro si chiudono in **B5** (errata 3.5). Vedi
 > `ARC07-MATRICE-VERSIONI.md`.
 
@@ -341,7 +341,7 @@
 ### **XP**
 > ⚠️ **ERRATA (B5)**: "8.000 XP (2.000/PG)" è **errato** per PG di 13° vs GS 12
 > (corretto ≈ **2.925/PG**, ~11.700 totali su 4 PG — sotto di ~30%). E comunque
-> questo profilo GS 12 è **superato** (nel 1372 vale il GS 15 dell'ARC-08, A3).
+> questo profilo GS 12 è **superato** (nel 1372 vale il GS 16 dell'ARC-08, A3).
 > Vedi `ERRATA-ARC07-35-Verification.md` §1.
 - **Fauci di Palude GS 12:** ~~8.000 XP (2.000/PG)~~ → **~2.925/PG** (13° vs GS 12)  
 - **Ondate precedenti:** ~200 XP residui  

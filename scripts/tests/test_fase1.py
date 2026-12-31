@@ -40,6 +40,33 @@ class TestFase1(unittest.TestCase):
         self.assertEqual(r.returncode, 1, "un archivio dichiarato deve far uscire 1")
         self.assertIn("archivi dichiarati", r.stdout)
 
+    def test_il_tetto_taglia_gli_elenchi_per_bersaglio(self):
+        """R-117, terzo lotto: con molti bersagli l'uscita non cresce senza fine."""
+        r = self.corri("07_*/*.md")
+        righe = [x for x in r.stdout.splitlines() if x.startswith(("    📜", "    ⛔", "    🌿"))]
+        tutte = [x for x in self.corri("--limite", "0", "07_*/*.md").stdout.splitlines()
+                 if x.startswith(("    📜", "    ⛔", "    🌿"))]
+        self.assertLessEqual(len(righe), 3 * 8, r.stdout)
+        self.assertGreater(len(tutte), len(righe), "con --limite 0 si vede tutto")
+        self.assertIn("--limite 0", r.stdout, "il taglio si dichiara")
+        # un archivio si nomina sempre: chi legge non deve modificarlo per un elenco corto
+        archivi = [x for x in tutte if x.startswith("    ⛔")]
+        self.assertGreater(len(archivi), 1)
+        stretta = self.corri("--limite", "1", "07_*/*.md").stdout.splitlines()
+        self.assertEqual([x for x in stretta if x.startswith("    ⛔")], archivi)
+
+    def test_il_tetto_non_nasconde_un_archivio_a_check(self):
+        snap = next(ROOT.rglob("_SNAPSHOT-STORICO.md"))
+        bersaglio = next(f for f in sorted(snap.parent.glob("*.md"))
+                         if f.name != "_SNAPSHOT-STORICO.md")
+        vivi = [str(p.relative_to(ROOT)) for p in sorted((ROOT / "plans").glob("PIANO-*.md"))[:5]]
+        r = self.corri("--check", "--limite", "1", *vivi, str(bersaglio.relative_to(ROOT)))
+        self.assertEqual(r.returncode, 1, r.stdout)
+
+    def test_limite_negativo_esce_due(self):
+        self.assertEqual(self.corri("--limite", "-1", "plans/INDEX.md").returncode, 2)
+
+
     def test_un_modello_che_non_pesca_niente_e_rumoroso(self):
         """La lezione di `misura_craft.espandi`: uno zero muto e' peggio di un errore."""
         r = self.corri("cartella-che-non-esiste/**/*.md")

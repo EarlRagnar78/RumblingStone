@@ -1,0 +1,52 @@
+# sistemi/dnd5e/sistema.toml — D&D 5e (SRD 5.2.1): sistema minimo, prova della guida R-298
+
+id = "dnd5e"
+nome = "D&D 5e (SRD 5.2.1)"
+tipo = "sistema"
+famiglia = "d20"
+licenza = "CC-BY-4.0"
+fonti = ["SRD 5.2.1 (dndbeyond.com/srd), API dnd5eapi.co"]
+riconosci = ["5e\\b","5\\.5e","D&D 5"]
+skill = []
+
+[capacita]
+"termini.vietati" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"lessico.abilita" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"lessico.entita" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"lessico.italiano" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"fonti.regole" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"pe.soglie" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"tesoro.per_livello" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"incontri.livello" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"creature.costruzione" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"creature.statistiche_per_gs" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"creature.incantesimi" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"creature.regole_di_tipo" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"creature.conformita" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"creature.talenti" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"creature.gradi" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"creature.liste_incantesimi" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"statblocco.campi" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"statblocco.taglie" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"formule.regole" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"creature.armi" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"creature.incantatori" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"creature.png_livelli" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"creature.prestigio" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"creature.base" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"creature.invocazioni" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"creature.psionici" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"bonus.cumulo" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"stampa.etichette" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"regole.condizioni" = { dati = ["sistemi/dnd5e/dati/condizioni.toml"], nota = "SRD 5.2.1, Rules Glossary: solo i nomi; prova R-298" }
+"regole.modelli" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"regole.trappole" = { non_supportato = "l'API dnd5eapi.co 2024 (SRD 5.2.1) non ha un endpoint delle trappole: nessuna fonte aperta da cui leggerle (R-321)" }
+"regole.veleni_malattie" = { dati = ["sistemi/dnd5e/dati/veleni_malattie.toml"], nota = "SRD 5.2.1 via dnd5eapi.co: 14 veleni (nome, via, prezzo, CD, tiro salvezza, danni); nessuna malattia nell'SRD; R-320 lotto 2" }
+"regole.ambienti" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"regole.archetipi" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"regole.tratti" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"regole.domini" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"regole.epico" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"regole.mitico" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"regole.tabelle_gioco" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"regole.abilita_usi" = { dati = ["sistemi/dnd5e/dati/abilita_usi.toml"], nota = "SRD 5.2.1 (CC-BY-4.0): 18 abilità con la caratteristica chiave, da dnd5eapi.co; generato da estrai_abilita_5x_pf2e.py; R-320 lotto 4" }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""misura_mappe_schede.py — le pedine delle mappe contro le schede (in prova).
+"""misura_mappe_schede.py — le pedine delle mappe contro le schede.
 
 Giro di lettura del 2026-11-10: sulla pianta le pedine non dicono quale
 scheda sono, quindi nessuno controlla se nello scontro esce la variante
@@ -21,7 +21,7 @@ più di una. Da lì si misurano:
     python3 scripts/misura_mappe_schede.py               # tabella
     python3 scripts/misura_mappe_schede.py --proponi     # collegamenti certi, da nome o da id fra parentesi
     python3 scripts/misura_mappe_schede.py --scrivi      # li scrive nei JSON, e allinea `taglie`
-    python3 scripts/misura_mappe_schede.py --check       # avvisa se una misura peggiora (non ferma)
+    python3 scripts/misura_mappe_schede.py --check       # esce 1 se una misura peggiora
     python3 scripts/misura_mappe_schede.py --aggiorna    # riscrive docs/audit/mappe-schede.json
 """
 from __future__ import annotations
@@ -314,7 +314,7 @@ def main(argv: list[str] | None = None) -> int:
     if a.aggiorna:
         REGISTRO.write_text(json.dumps({
             "_cos_e": "Le pedine delle mappe contro le schede (scripts/misura_mappe_schede.py). In prova: "
-                      "--check avvisa se «collegate» scende o le altre salgono, senza fermare.",
+                      "--check esce 1 se «collegate» scende o le altre salgono.",
             "totale": totale,
             "mappe": {n: {k: v[k] for k in MISURE} for n, v in sorted(risultati.items())},
         }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -328,14 +328,19 @@ def main(argv: list[str] | None = None) -> int:
             for chiave in ("rotte", "taglie_discordi"):
                 for voce in v["dettaglio"][chiave]:
                     print(f"  {Path(n).name}: {chiave}: {voce}")
-    if a.check and REGISTRO.is_file():
+    if a.check:
+        if not REGISTRO.is_file():
+            print(f"✗ manca il registro {REGISTRO.name}: si riscrive con --aggiorna", file=sys.stderr)
+            return 1
         prima = json.loads(REGISTRO.read_text(encoding="utf-8"))["totale"]
         peggio = [f"{k} = {totale[k]}, era {prima[k]}" for k in ("rotte", "taglie_discordi", "senza_scala")
                   if totale[k] > prima.get(k, 0)]
         if totale["collegate"] < prima.get("collegate", 0):
             peggio.append(f"collegate = {totale['collegate']}, erano {prima['collegate']}")
         for riga in peggio:
-            print(f"⚠ {riga} (in prova, non ferma)", file=sys.stderr)
+            print(f"✗ {riga}", file=sys.stderr)
+        if peggio:
+            return 1
     return 0
 
 

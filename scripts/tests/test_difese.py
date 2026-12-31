@@ -69,9 +69,6 @@ class TestDati(unittest.TestCase):
         self.assertEqual(self.d["rd"]["classi"]["barbarian"]["per_livello"],
                          [0, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5])
 
-    def test_pf1e_non_ha_la_tabella(self):
-        self.assertNotIn("difese", S.dati("pf1e", "creature.costruzione"))
-
 
 class TestResistenzaAgliIncantesimi(unittest.TestCase):
     def test_drow_con_tre_livelli(self):

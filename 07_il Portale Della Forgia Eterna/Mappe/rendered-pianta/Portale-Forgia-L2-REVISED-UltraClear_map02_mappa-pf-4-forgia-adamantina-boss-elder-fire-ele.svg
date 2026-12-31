@@ -321,4 +321,5 @@
 <text x="686" y="1119" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Porta / ingresso</text>
 <rect x="662" y="1127" width="16" height="13" fill="#c0392b" stroke="#2e2316" stroke-width="0.8"/>
 <text x="686" y="1138" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Zona letale</text>
+<g class="cartiglio-quota"><path d="M480 354.96L480 544" stroke="#241c10" stroke-width="2.5"/><circle cx="480" cy="544" r="7" fill="#241c10"/><rect x="400" y="310" width="155.37" height="44.96" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="477.69" y="327.53" font-size="15.24" font-weight="bold" text-anchor="middle" fill="#241c10">altare levitante</text><text x="477.69" y="346.58" font-size="15.24" font-weight="bold" text-anchor="middle" fill="#241c10">+5 m</text></g>
 </svg>

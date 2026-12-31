@@ -11,16 +11,7 @@ Faerûn, 1372 DR), per un tavolo adulto di PG al 13° livello.
 [![CI](https://github.com/gsamuele78/RumblingStone/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/gsamuele78/RumblingStone/actions/workflows/ci.yml)
 [![Release](https://github.com/gsamuele78/RumblingStone/actions/workflows/release.yml/badge.svg)](https://github.com/gsamuele78/RumblingStone/actions/workflows/release.yml)
 [![Ultimo rilascio](https://img.shields.io/github/v/release/gsamuele78/RumblingStone?label=rilascio&sort=semver)](https://github.com/gsamuele78/RumblingStone/releases)
-[![Keep a Changelog](https://img.shields.io/badge/changelog-Keep%20a%20Changelog-E05735)](CHANGELOG.md)
-[![SemVer](https://img.shields.io/badge/versioni-SemVer%202.0-blue)](https://semver.org/lang/it/)
-
-[![Python 3.13](https://img.shields.io/badge/python-3.13-3776AB?logo=python&logoColor=white)](plans/adr/ADR-0099-la-piattaforma-ha-tre-canali-come-debian.md)
 [![Testo: CC BY-NC-SA 4.0](https://img.shields.io/badge/testo-CC%20BY--NC--SA%204.0-lightgrey)](LICENSE)
-[![Strumenti: MIT](https://img.shields.io/badge/strumenti-MIT-yellow)](LICENSES.md)
-[![OGL 1.0a](https://img.shields.io/badge/regole-OGL%201.0a-8B0000)](OGL.txt)
-[![D&D 3.5](https://img.shields.io/badge/sistema-D%26D%203.5-red)](skills/dnd-35-srd/SKILL.md)
-[![Dependabot](https://img.shields.io/badge/Dependabot-attivo-025E8C?logo=dependabot)](.github/dependabot.yml)
-[![Sigstore](https://img.shields.io/badge/rilasci-attestati%20Sigstore-6E40C9)](docs/how-to/RILASCIO.md)
 
 [Architettura](docs/explanation/ARCHITETTURA.md) ·
 [Indice dei documenti](docs/INDEX.md) ·
@@ -66,7 +57,7 @@ corregge solo il master, e PDF, mappe, recap e pacchetti si rigenerano.
 
 | | Cosa | Dove |
 |---|---|---|
-| 📜 | Archi della campagna, master **DEF** al livello di un Adventure Path | `00_…` → `09_…` |
+| 📜 | Archi della campagna, master **DEF** al livello di un Adventure Path | `00_…` → `09_…`, elenco in [La campagna in breve](docs/reference/LA-CAMPAGNA.md) |
 | 👹 | Bestiario: mostri, PNG, villain con statblocco e dossier a sezioni fisse | [`Bestiario/`](Bestiario/) |
 | 🧝 | Schede dei quattro PG | [`PG/`](PG/) |
 | 🗺️ | Mappe a scala reale: griglia, JSON, SVG pergamena, PNG, UVTT per Foundry e Roll20 | [GUIDA-MAPPE](docs/how-to/GUIDA-MAPPE.md) |
@@ -76,17 +67,17 @@ corregge solo il master, e PDF, mappe, recap e pacchetti si rigenerano.
 | 🛠️ | `dm.py` e gli script, ognuno con il suo contratto nel manifest | [`scripts/`](scripts/), [registro](docs/tools/README.md) |
 | 🎯 | Regole come plugin di dati: D&D 3.5 per la campagna, Pathfinder 1e per due dei moduli autonomi; `dm.py sistemi` dice quale sistema usa un file | [`sistemi/`](sistemi/), [GUIDA-SISTEMI-DI-GIOCO](docs/how-to/GUIDA-SISTEMI-DI-GIOCO.md), [cancelli delle regole](docs/how-to/GUIDA-CANCELLI-DELLE-REGOLE.md) |
 | 🧩 | Quattro moduli autonomi, fuori dalla campagna o agganciati a un solo punto | [`10-stand-alone/`](10-stand-alone/), [sotto](#i-moduli-autonomi) |
-| 🔄 | Convertitori di contenuto (PDF, HTML e immagini verso markdown e webp), distinti dall'automazione del DM | [`converters/`](converters/) |
+| 🔄 | Convertitori di contenuto (PDF, HTML e immagini verso markdown e webp), distinti dall'automazione del DM; i plugin di `dm.py` si accendono da `integrazioni.toml`, con l'esempio in [`plugin-esempio/`](plugin-esempio/) e i plugin veri in [`plugins/`](plugins/); l'interfaccia locale senza Foundry sta in [`interfacce/`](interfacce/locale/__init__.py) | [`converters/`](converters/) |
 | 📦 | Materiale esterno al repo, con la sua provenienza e licenza | [`asset-esterni/`](asset-esterni/) |
-| 🧭 | Piani, 169 ADR, decisioni del DM tracciate | [`plans/`](plans/) |
+| 🧭 | Piani, 197 ADR, decisioni del DM tracciate | [`plans/`](plans/) |
 | ✍️ | Misure della prosa e voto al cieco del DM | ADR-0093 |
 
 ## Come funziona
 
-Il disegno completo, con trenta diagrammi (infrastruttura, integrazione fra
+Il disegno completo, con trentasei diagrammi (infrastruttura, integrazione fra
 strumenti e fonti, casi d'uso, la catena della prosa, la serata, il giro
 delle letture, le mappe e i booklet in stampa, i rilasci, il motore delle
-regole e i suoi plugin, da dove viene un numero),
+regole con la sua porta, dalla richiesta alla milestone, da dove viene un numero),
 sta in **[docs/explanation/ARCHITETTURA.md](docs/explanation/ARCHITETTURA.md)**. In breve:
 
 ```mermaid
@@ -142,54 +133,10 @@ tre livelli, il prima, durante e dopo della serata, gli orologi, e come
 ripartire con un gruppo nuovo (`python3 scripts/dm.py gruppo nuovo`, un
 questionario, nessun YAML a mano). Ogni gruppo gioca sul suo ramo
 `campaign-group-<nome>` ([ADR-0007](plans/adr/ADR-0007-scritture-canone-triplo-vincolo.md)).
+Per una serata: `python3 scripts/dm.py session next` (prepara il brief per il DM e il teaser per i giocatori, senza spoiler), poi la [checklist del Playbook](campaign/DM-CAMPAIGN-PLAYBOOK.md#2--pre-session-checklist-15-min-prima-del-tavolo). L'installazione serve una volta per macchina: [GUIDA-SETUP-MACCHINA](docs/tutorials/GUIDA-SETUP-MACCHINA.md).
 
-<details>
-<summary><b>Gli archi</b></summary>
-
-| Arco | Cartella |
-|---|---|
-| 00 · L'adattamento di *Red Hand of Doom* | `00_Red Hand Of Doom` |
-| 01 · La miniera | `01_LaMiniera` |
-| 02 · La Scala d'Ossa e l'Abbattor dei funghi | `02_scaladossa-abbattor-funghi` |
-| 03 · La Cittadella | `03_la Cittadella` |
-| 04 · La tomba di Belkram | `04_tomba_di_Belkram` |
-| 05 · La stanza runica | `05_aa-stanza-runica` |
-| 06 · La stanza della Corona di Adamantio | `06_Stanza-corona-di-adamantio` |
-| 07 · Il Portale della Forgia Eterna | `07_il Portale Della Forgia Eterna` |
-| 08 · La battaglia di Hammerfist | `08_La Battaglia Di Hammerfist` |
-| 09 · Dopo Hammerfist: Rethmar, Dauth, Channathgate | `09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist` |
-
-</details>
-
-<details>
-<summary><b>I personaggi giocanti</b></summary>
-
-| PG | Classe | Al tavolo |
-|---|---|---|
-| **Thorik** | Guerriero 13 | lo stratega, l'erede della Corona di Adamantio |
-| **Tordek** | Guerriero 4 / Monaco 9 | l'ingegnere del campo di battaglia, i Bracieri Gemelli |
-| **Hella** | Ranger / Druido | la bussola morale, con il compagno rinoceronte di pietra |
-| **Artemis** | Warlock 13 | l'analista: furtività, commercio planare |
-
-</details>
-
-<details>
-<summary><b>PNG e villain principali</b></summary>
-
-- **Azarr Kul**, Gran Signore dei Wyrm di Tiamat, il comandante dell'orda della Mano Rossa.
-- **Il Collezionista**, rakshasa collezionista di artefatti e segreti, la mente nell'ombra.
-- **Sonjak**, matrona drow che muove le forze del Sottosuolo nella Valle.
-- **Conte Valerius**, che finanzia l'orda con prestiti «patriottici»: non si batte con la spada.
-- **Salvatore «Sal» della Luna d'Argento**, spia temporale e mercante del deserto.
-- **Maestro Varis «Seta-Argento»**, mediatore di Rethmar che vende statue che erano vive.
-- **Zeth il Murato**, il lich druido del Thornwaste, alleato o nemico secondo le scelte del gruppo.
-- **Xal'thor**, comandante githyanki illithid sulle tracce dei Bracieri.
-- **Therysol**, **Capitana Lorana**, il **Consiglio di Rethmar**.
-
-Schede e dossier in [`Bestiario/villain/`](Bestiario/villain/) e
-[`Bestiario/png/`](Bestiario/png/), costruiti con lo standard di ADR-0091.
-
-</details>
+Gli archi con la cartella di ciascuno, i personaggi giocanti, i PNG e i villain principali stanno in
+[La campagna in breve](docs/reference/LA-CAMPAGNA.md).
 
 Lo stile del tavolo: conseguenze che durano archi interi, intrigo politico,
 ambienti distruttibili e un momento di gloria scritto per ogni PG, senza
@@ -237,39 +184,7 @@ moduli sono autoconclusivi: [ADR-0017](plans/adr/ADR-0017-moduli-autoconclusivi-
 
 ## Il lavoro rimasto
 
-Come funziona il registro, i canali e gli automatismi, con i limiti: [riferimento](docs/reference/RIFERIMENTO-PIANO-DI-RIPRESA.md) e [spiegazione](docs/explanation/PIANO-DI-RIPRESA-PERCHE.md).
-
-<!-- piano:inizio -->
-Registro del lavoro rimasto: 150 punti, 10.0% chiusi ([piano](plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --cruscotto`).
-
-```mermaid
-graph LR
-  A["A · Debito di infrastruttura<br/>5/8"]:::incorso
-  B["B · Piattaforma<br/>0/9"]:::aperto
-  C["C · Contesto<br/>0/8"]:::aperto
-  D["D · Milestone e rilascio<br/>0/12"]:::aperto
-  E["E · ARC-08 e gioco<br/>1/12"]:::incorso
-  F["F · Casi in sospeso e…<br/>2/26"]:::incorso
-  G["G · Questo piano e la sua…<br/>2/7"]:::incorso
-  H["H · Documentazione e README a…<br/>1/9"]:::incorso
-  I["I · Gli automatismi del grafo…<br/>4/59"]:::incorso
-  classDef fatto fill:#2e7d32,color:#fff
-  classDef incorso fill:#f9a825
-  classDef aperto fill:#eceff1,color:#000
-```
-
-| Ondata | Fatti | Stato |
-|---|---|---|
-| A · Debito di infrastruttura | 5/8 | iniziata |
-| B · Piattaforma | 0/9 | aperta |
-| C · Contesto | 0/8 | aperta |
-| D · Milestone e rilascio | 0/12 | aperta |
-| E · ARC-08 e gioco | 1/12 | iniziata |
-| F · Casi in sospeso e disciplina | 2/26 | iniziata |
-| G · Questo piano e la sua misura | 2/7 | iniziata |
-| H · Documentazione e README a ogni rilascio di piattaforma | 1/9 | iniziata |
-| I · Gli automatismi del grafo e i messaggi di rientro | 4/59 | iniziata |
-<!-- piano:fine -->
+Il registro dei punti ancora aperti, con le ondate e la percentuale di chiusi, sta nel [cruscotto](docs/reference/LAVORO-RIMASTO.md); il piano intero in [plans/PIANO-RIPRESA-ORCHESTRATA.md](plans/PIANO-RIPRESA-ORCHESTRATA.md). Una milestone è una versione con criteri misurabili, in [plans/milestone.json](plans/milestone.json); ogni punto del piano dichiara a quale appartiene ([ADR-0177](plans/adr/ADR-0177-ogni-nodo-del-piano-dichiara-la-sua-milestone.md)), e `python3 scripts/milestone_pronte.py --pronte` stampa le versioni pronte (tutti i criteri veri, salvo changelog, versione e tag), una per riga; se non stampa niente, nessuna è pronta. Nel campo `Milestone:` del punto, `continuo` vuol dire lavoro che non blocca un rilascio e `da-collocare` un punto appena nato, in attesa di una versione. Ogni PR, unita o aperta, ha la milestone di GitHub della sua versione ([ADR-0190](plans/adr/ADR-0190-ogni-pr-ha-la-sua-milestone-e-la-barra-misura-il-lavoro-fatto.md)), messa dal workflow `milestone-pr.yml`: la barra misura il lavoro fatto, e nella descrizione di ogni milestone c'è la percentuale dei nodi del piano fatti; la prontezza al rilascio resta `piano_ripresa.py --milestone`.
 
 ## Versioni e rilasci
 
@@ -286,26 +201,10 @@ Debian ([ADR-0099](plans/adr/ADR-0099-la-piattaforma-ha-tre-canali-come-debian.m
 
 ## Contribuire
 
-Il lavoro passa da un ramo e da una PR, con il modello in
-[`.github/pull_request_template.md`](.github/pull_request_template.md): in testa
-un riassunto leggibile da chi non apre il diff (che cosa fa, perché, in quale
-parte del progetto, come si verifica, rischi e limiti), sotto le righe tecniche.
-Prima di aprirla:
-
-- la CI deve essere verde: `python3 -m pytest scripts/tests -q` e i cancelli
-  `validate_*` in locale danno lo stesso esito;
-- un lotto chiuso aggiorna nello stesso commit il piano, `plans/INDEX.md` e
-  `plans/CHANGELOG.md` (skill [rumblingstone-plans](skills/rumblingstone-plans/SKILL.md));
-- un cambiamento per chi usa gli strumenti va sotto «Non rilasciato» in
-  [CHANGELOG.md](CHANGELOG.md);
-- una scelta strutturale diventa un ADR, con il numero prenotato in
-  `plans/adr-prenotati.json`;
-- una skill nuova chiude con la sezione «Cancelli deterministici», i comandi
-  che la verificano ([ADR-0108](plans/adr/ADR-0108-i-cancelli-deterministici-stanno-in-ogni-skill.md));
-  una tecnica nuova diventa standard solo se una prova ne misura il guadagno
-  sul repo;
-- i documenti seguono [rumblingstone-prosa-documenti](skills/rumblingstone-prosa-documenti/SKILL.md),
-  la prosa di gioco [rumblingstone-narrative-style](skills/rumblingstone-narrative-style/SKILL.md).
+Il lavoro passa da un ramo e da una PR, con la CI verde e il piano, l'indice e
+il changelog aggiornati nello stesso commit. Le regole intere sono in
+[CONTRIBUTING.md](CONTRIBUTING.md); le segnalazioni di sicurezza in
+[SECURITY.md](SECURITY.md).
 
 ## Licenze e proprietà intellettuale
 

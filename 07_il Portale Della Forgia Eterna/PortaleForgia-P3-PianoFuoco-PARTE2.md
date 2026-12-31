@@ -1,6 +1,8 @@
 <!-- revisione-testo: r1 · 2026-10-03 -->
 # IL PORTALE DELLA FORGIA ETERNA
 
+> ⚠️ **Turni simulati con l'Eldritch Blast di Artemis a 8d6** (7d6 base). Dal 9/12 la base di Artemis è 6d6 (7d6 con la Benedizione, ~25 danni): i punti ferita dei bersagli e gli esiti «UCCISO» qui sotto non sono stati ricalcolati. Sono un esempio di svolgimento, non una regola; a tavolo valgono i numeri della scheda.
+
 ## PARTE 3 - Piano Elementale del Fuoco (PARTE 2/2 - COMPLETAMENTO)
 
 ### Avventura D&D 3.5 - Livello 13 - Forgotten Realms

@@ -1,0 +1,77 @@
+# sistemi/dnd5e/dati/abilita_usi.toml: le abilità di D&D 5e (SRD 5.2.1, CC-BY-4.0) come nome e caratteristica chiave (R-320, lotto 4)
+#
+# GENERATO da plans/esperimenti/r320-abilita-5x-pf2e/estrai_abilita_5x_pf2e.py. Non si corregge a mano.
+# Attribuzione richiesta da CC-BY-4.0: vedi LICENSES.md, sezione sull'SRD 5.2.1.
+# Solo nome e numeri; nessuna descrizione. Non è `lessico.abilita`: quello è il lessico italiano (ADR-0110).
+
+[[abilita]]
+nome = "Acrobatics"
+caratteristica = "Dex"
+
+[[abilita]]
+nome = "Animal Handling"
+caratteristica = "Wis"
+
+[[abilita]]
+nome = "Arcana"
+caratteristica = "Int"
+
+[[abilita]]
+nome = "Athletics"
+caratteristica = "Str"
+
+[[abilita]]
+nome = "Deception"
+caratteristica = "Cha"
+
+[[abilita]]
+nome = "History"
+caratteristica = "Int"
+
+[[abilita]]
+nome = "Insight"
+caratteristica = "Wis"
+
+[[abilita]]
+nome = "Intimidation"
+caratteristica = "Cha"
+
+[[abilita]]
+nome = "Investigation"
+caratteristica = "Int"
+
+[[abilita]]
+nome = "Medicine"
+caratteristica = "Wis"
+
+[[abilita]]
+nome = "Nature"
+caratteristica = "Int"
+
+[[abilita]]
+nome = "Perception"
+caratteristica = "Wis"
+
+[[abilita]]
+nome = "Performance"
+caratteristica = "Cha"
+
+[[abilita]]
+nome = "Persuasion"
+caratteristica = "Cha"
+
+[[abilita]]
+nome = "Religion"
+caratteristica = "Int"
+
+[[abilita]]
+nome = "Sleight of Hand"
+caratteristica = "Dex"
+
+[[abilita]]
+nome = "Stealth"
+caratteristica = "Dex"
+
+[[abilita]]
+nome = "Survival"
+caratteristica = "Wis"

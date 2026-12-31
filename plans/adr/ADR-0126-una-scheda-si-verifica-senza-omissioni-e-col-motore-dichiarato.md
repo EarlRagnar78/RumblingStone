@@ -1,6 +1,6 @@
 # ADR-0126 — Una scheda si verifica senza omissioni, senza tolleranza e col motore di gioco dichiarato
 
-**Stato**: accettata (2026-12-05), con i lotti 9-12 ancora da fare; D-B, D-B-bis, D-B-ter e D-C scelte dal DM il 2026-11-12
+**Stato**: attuata (2026-12-10), con i residui dichiarati nell'addendum del 2026-12-10 e tracciati dai nodi R-218..R-222; D-B, D-B-bis, D-B-ter e D-C scelte dal DM il 2026-11-12
 **Data**: 2026-11-12
 **Decisione-fonte**: il DM (Jfs), 2026-11-12: completare le regole di SRD d20, D&D 3.5 e PF1e «senza omettere nulla», stringere la tolleranza sui bonus («un +4 è un bonus davvero importante»), aggiungere la variante della campagna (il risultato più forte fra SRD → 3.5 → PF1e) con una logica deterministica, poter vincolare il motore di gioco, accettare le forme ibride solo nella variante.
 **Rapporti**: prosegue [ADR-0124](ADR-0124-le-regole-si-verificano-in-python-e-l-llm-riceve-regola-e-controesempio.md) (verifica via MCP); applica [ADR-0118](ADR-0118-un-numero-entra-solo-se-la-regola-lo-calcola.md) (il numero più forte vale solo se si ricostruisce) e [ADR-0121](ADR-0121-un-plugin-di-regole-si-misura-contro-la-fonte.md) (un plugin si misura contro la fonte). È un ADR di programma: una sezione per lotto, aggiunta quando il lotto arriva.
@@ -1091,7 +1091,7 @@ lo sa da `GS_COL_NOME_VECCHIO`. Il `pf-dado` di Terros è `30d8+213`.
 
 ### Lotto 8, quarta parte — prezzo base, dove sta scritto l'equipaggiamento, dati di ADR-0134 (2026-11-14)
 
-`oggetti.toml` del 3.5 ha `[oggetti.comuni]` (66 armi, 12 armature, scudi
+`oggetti.toml` del 3.5 ha `[prezzi_prd.comuni]` (66 armi, 12 armature, scudi
 per bonus alla CA, dalle tabelle «Weapons» e «Armor and Shields» dell'SRD) e
 `[oggetti.perfetta]` (300 mo l'arma, 150 l'armatura). La verifica `ricchezza`
 somma il prezzo base e la fattura a ogni arma o armatura magica e conta gli
@@ -1260,7 +1260,7 @@ modo di trattare i master e non passano da questa funzione.
 
 **Decisione.** I prezzi che l'SRD 3.5 ha si leggono dall'SRD, col generatore e non a mano:
 
-- `estrai_oggetti.py` scrive in `oggetti.toml` le merci di «Table: Goods and Services» (`[oggetti.comuni.merci]`; sotto 1 mo valgono 0), i proiettili col numero di pezzi del prezzo (`ammo`), lo scudo d'acciaio (`scudi_acciaio`), le armi che costano 0, le perle del potere e le collane delle palle di fuoco per tipo, il costo per punto di Forza dell'arco composito (`arco_forza`: 100 mo il lungo, 75 il corto) e i 6 mo di fattura perfetta di un proiettile.
+- `estrai_oggetti.py` scrive in `oggetti.toml` le merci di «Table: Goods and Services» (`[prezzi_prd.comuni.merci]`; sotto 1 mo valgono 0), i proiettili col numero di pezzi del prezzo (`ammo`), lo scudo d'acciaio (`scudi_acciaio`), le armi che costano 0, le perle del potere e le collane delle palle di fuoco per tipo, il costo per punto di Forza dell'arco composito (`arco_forza`: 100 mo il lungo, 75 il corto) e i 6 mo di fattura perfetta di un proiettile.
 - `_oggetti_col_prezzo` conta: le merci in inglese e in italiano (i nomi italiani vengono dal lessico, tipo `equipaggiamento`); le armi a più pezzi («2 pugnali +1», «giavellotti (4)») e al plurale; i proiettili comuni e magici (potenziamento diviso 50 per pezzo, più fattura e prezzo base); lo scudo «d'acciaio» scritto prima o dopo il bonus; «mezza armatura»; le pozioni con la forza nel nome e il numero di dosi; l'arco composito con la Forza scritta fra parentesi («(For +1)», «(+2 Str)»).
 - «Pozione di scudo della fede +2» non è più letta come uno scudo +2.
 
@@ -1466,3 +1466,220 @@ Il verificatore è cieco su tiri salvezza, attacchi, CD, abilità con penalità 
 **Decisione.** Il DM (Jfs, 2026-12-05) accetta l'ADR ora, con i lotti 9-12 dichiarati aperti nello stesso documento. Sulla card aveva premuto prima «Spezza» e poi ha chiesto di aspettare e ha scelto di tenere un solo ADR: non nasce nessun ADR per i lotti 9-12. I lotti 9-12 (psionici, invocazioni, manovre e sottosistemi; PF1e completo da aonprd; parametro `motore`, variante e registro delle ibride; MCP, documentazione e chiusura) si fanno in quest'ordine: 11, 9, 10, 12, ciascuno come nodo del piano con una PR e la misura prima e dopo.
 
 **Conseguenze.** Un ADR accetta la decisione, non il lavoro finito: D-A, D-B, D-B-bis, D-B-ter e D-C valgono da oggi come regole del repo, e i lotti 1-8 le applicano già. Restano aperti, e quindi dichiarati come limite: il parametro `motore` non esiste ancora in `verifica_scheda.py`, `sistemi/rumblingstone/` e il registro `ibride.toml` non esistono, e i sottosistemi dei lotti 9 e 10 non sono coperti. Finché non sono fatti, una scheda non si può dichiarare verificata «senza omissioni» su quei sottosistemi. Restano anche i residui già promessi: prezzi, mostri dei manuali, dadi degli attacchi naturali, verificatore cieco a razza e ira, derivati e copie in prosa.
+
+### Addendum 2026-12-09: lotto 9, prima parte, i punti potere dei psionici
+
+**Contesto.** Il lotto 9 copre tutto ciò che una scheda può scrivere fuori dagli incantesimi di classe. La prima fetta prende i psionici dell'SRD 3.5, la sola parte del lotto che sta in una fonte aperta: invocazioni, manovre, incarnum, truenaming, patto e magia delle ombre vengono da manuali fuori SRD, e per quelli entrano solo nomi e numeri, con due fonti per dato.
+
+**Decisione.** `plans/esperimenti/regole-senza-omissioni-2026-11-12/estrai_psionici.py` legge dall'SRD in cache e scrive `sistemi/dnd35/dati/psionici.toml`: punti potere al giorno, poteri conosciuti e livello massimo di Psion, Wilder e Psychic Warrior (20 livelli ciascuno, riscontrati a mano dal verificatore), e i punti in più della caratteristica chiave. Quella tabella è ridotta alla formula `(punteggio // 2 - 5) * livello // 2`, minimo 0, e lo script si ferma se una riga non torna. Solo numeri. La capacità `creature.psionici` entra in `sistemi/catalogo.toml`: dnd35 con dati, pf1e `non_supportato`, perché la magia psichica di Occult Adventures è un altro sistema (R-177). In `verifica_scheda.py` la regola `numero.psionici.punti` (funzione `psionici`) giudica che i punti potere scritti siano tabella più punti in più, senza tolleranza, con un giudizio per classe e livello.
+
+Vanno fra i non verificabili: i prestigi che manifestano nel file, due classi psioniche, un talento, una razza o un oggetto che dà punti in più (Psionic Talent, Elan, Duergar, Half-giant, Maenad, Skin of the Psion), un livello o una caratteristica non leggibili. Non si leggono i numeri «era:», i punti tra parentesi, le righe di tesoro, le note «>» e le creature senza classe psionica.
+
+**Misura.** `verifica_scheda.py Bestiario 0*/ --json`, 152 schede, contro main 13a494e8: violazioni 3 → 3, non verificabili 337 → 338. Nessuna violazione psionica nuova. Zarim (Psion 4, 25 punti = 17 + 8) torna giusta. Sethrax (Psion 5, 37 punti = 25 + 12 da Int 20) passa fra i non verificabili perché la scheda ha Psionic Talent, che per l'SRD (psionic-feats) dà 2 punti in più: il 37 potrebbe essere 39. Nessuna scheda è stata toccata. La verifica indipendente (bug-hunter) ha confermato i dati e trovato sei difetti della regola (grafia Elocator e prestigi di Complete Psionic, «PP» letto fuori contesto, scritture italiane, caratteristica presa da un'altra creatura, nota che cambia il livello, bonus di talento, razza o oggetto): corretti con nove test, 19 in `scripts/tests/test_psionici.py`.
+
+**Limiti dichiarati.** Il lotto 9 non è chiuso. Mancano invocazioni (warlock, dragonfire adept), manovre (Tome of Battle), incarnum, truenaming, patto e magia delle ombre, tutti fuori SRD. I poteri conosciuti e il livello massimo dei psionici stanno nei dati ma non si giudicano, perché una scheda elenca di rado i poteri. Domanda aperta per Jfs: se Sethrax abbia 37 o 39 punti, cioè se il Psionic Talent è già nel conto. Risolta il 9/12 sulla card di Jfs: corretto a 39 (25 + 12 + 2 da Psionic Talent) in Sethrax.md e nella copia del Torneo (P2B); la regola lo tratta ancora come non verificabile.
+
+### Addendum 2026-12-09: lotto 9, seconda parte, Warlock e Swordsage
+
+**Decisione.** `estrai_invocazioni.py` scrive `sistemi/dnd35/dati/invocazioni.toml`: per il Warlock i dadi di eldritch blast e le invocazioni conosciute a ogni livello da 1 a 20. I dati hanno due fonti che concordano, srd.dndtools.org e realmshelps.net; per i dadi c'è anche la formula di PCGen, (livello + 1) / 4 (BahamutDragon/pcgen@d353e9b). La regola `numero.invocazioni.warlock` giudica i dadi e le invocazioni scritti contro la tabella al livello scritto, senza tolleranza. La capacità `creature.invocazioni` entra nel catalogo; il PF1e la dichiara `non_supportato`.
+
+Lo Swordsage ha una fonte sola (dndtools): PCGen tiene soltanto la prosa, che riscontra le stanze ma non le manovre conosciute e pronte. Per D-A un dato a una fonte non si giudica, e ogni «Swordsage N» in una scheda va fra i non verificabili con la regola `numero.invocazioni.swordsage`. Vanno fra i non verificabili anche i file con più livelli di Warlock, con un talento che dà invocazioni (Extra Invocation) o con una classe di prestigio che cambia dadi o conto (Eldritch Disciple, Eldritch Knight, Hellfire Warlock e simili).
+
+**Misura.** Misura su `Bestiario 0*/` (152 schede): violazioni 3 → 9 (le 6 nuove sono di Artemis, nei master di ARC07), non verificabili 338 → 377 (39 sono del Warlock e dello Swordsage); su `Bestiario` solo, il cancello in CI: 0 violazioni, 223 non verificabili, nessuna voce nuova. Sui master `07_…` e `09_…` le violazioni nuove sono 6, tutte di Artemis (Warlock 13: 7d6 scritti contro 6d6 della tabella, 7 invocazioni contro 8). Dopo la card di Jfs (9/12) i dadi sono corretti a 6d6 (dono a 5d6) nei master e nei booklet; resta la riga delle invocazioni (7 contro 8), in attesa di una scelta di Jfs. Il cancello in CI guarda solo `Bestiario`, quindi i master non lo fanno diventare rosso. 28 test in `scripts/tests/test_invocazioni.py`.
+
+**Fonte.** srd.dndtools.org, che nel lotto precedente risultava bloccato, ora risponde 200. L'inventario di ciò che il sito ha e i dati non hanno è in `plans/esperimenti/regole-senza-omissioni-2026-11-12/COPERTURA-DNDTOOLS-2026-12-09.md`.
+
+**Limiti dichiarati.** Il lotto 9 resta aperto. Mancano i nomi e i gradi delle invocazioni, le manovre e i poteri per nome, truename, patto, magia delle ombre e incarnum, e le classi base Ninja e prestigio Lord of Tides.
+
+### Addendum 2026-12-09: i dati PF1e di aonprd (nodo R-177)
+
+**Contesto.** Il lotto 10 chiede il PF1e completo da aonprd. Il testo di aonprd.com è quello di PSRD-Data, già in cache, quindi non serve una fonte nuova.
+
+**Decisione.** Il plugin `pf1e` prende due file generati dal PRD: `prezzi.toml` (2.544 voci con prezzo di tutti i libri, 514 nomi senza prezzo fisso dichiarati a parte) e `armi_manuali.toml` (198 armi di apg, uc, ue, arg e tech). La misura `misura_plugin_regole.py` li legge dall'HTML del PRD e non dai file: 457 prezzi e 198 armi, tutti coperti.
+
+**Conseguenze.** La misura del plugin PF1e arriva a 1063 righe coperte (1059 giuste, 4 non verificabili). Restano aperti, e dichiarati nel nodo: `verifica_scheda` non legge ancora né i prezzi né le armi dei manuali (la ricchezza di una scheda PF1e e il danno delle armi non sono verificati); 4 armi hanno un nome senza traduzione nel lessico; RI/RD, velocità, linguaggi e modificatore di livello delle razze PF1e non hanno ancora un file come nel 3.5. Il lotto 10 non è chiuso.
+
+### Addendum 2026-12-09: il danno delle armi del Core si giudica anche nel PF1e (nodo R-215)
+
+**Contesto.** Il lotto 2 diceva che il plugin `pf1e` ereditava `creature.armi` e che la verifica del danno restava sul 3.5 fino al lotto 10. Era un guard in `danno()`: ogni scheda non 3.5 usciva senza giudizio, e le due righe sbagliate del Drappo di Tarsilia non comparivano.
+
+**Decisione.** Il guard è tolto. `creature.armi` del pf1e non eredita più da dnd35: legge `sistemi/dnd35/dati/armi.toml` (le 72 armi del Core sono uguali) più `sistemi/pf1e/dati/armi_sorgenti.toml`, sotto la chiave `sorgenti_aggiunte`, perché `S.dati` fonde per chiave e una chiave `sorgenti` la cancellerebbe. Il file porta l'Addestramento nelle armi del Guerriero, che vale «forse»: il gruppo non si lega all'arma, quindi non nasce un falso rosso e nessuna omissione passa per giusta. Giardino e Drappo escono a 0 violazioni; nel Drappo sono corretti il pugno (1d3+1) e il critico ×3 della lancia lunga.
+
+**Conseguenze.** Il danno delle armi del Core si verifica nei moduli PF1e. Restano fuori le 198 armi dei manuali (arma che la tabella non ha: non verificabile) e il danno degli attacchi naturali PF1e. Le righe del lotto 2 e dell'addendum R-177 che dicono il contrario valgono fino a questa data.
+
+### Lotto 11 — il parametro `motore`, la variante `rumblingstone` e il registro delle ibride (2026-12-09)
+
+**Contesto.** D-B, D-B-bis e D-B-ter dichiaravano un motore per scheda, ma `verifica_scheda.py` giudicava ogni elemento sul sistema in cui lo trovava e non sapeva dire «questo talento non è del 3.5». Il lotto 11 è il primo dei quattro aperti (ordine 11, 9, 10, 12).
+
+**Decisione.** `scripts/motore_scheda.py` è il modulo e ha una piccola CLI che elenca il registro (esce 1 se illeggibile). `verifica_scheda.py --motore srd35|dnd35|pf1e|rumblingstone` lo usa:
+
+- Con un motore vincolato, un talento o un incantesimo di un altro sistema è una violazione `motore.fuori`.
+- La variante `rumblingstone` accetta ciò che sta in uno dei tre sistemi e sceglie il sistema per elemento intero, nell'ordine SRD, poi 3.5, poi PF1e. La forza di un talento non si calcola: vale l'ordine dell'ADR, dichiarato.
+- Un elemento che il sistema della scheda non ha è ibrido e passa solo se sta in `sistemi/rumblingstone/ibride.toml` (chiave: tipo, nome inglese, origine, sistema della scheda). Altrimenti la violazione è `ibrida.non_dichiarata`. Il registro cerca col nome inglese canonico, non con quello italiano della scheda.
+- «Scrive il sistema sulla scheda» è l'uscita JSON `motore.scelte`, che dà per ogni elemento il sistema che lo decide. Il file della scheda non viene modificato.
+- Un registro malformato dà uscita 2 con `--motore`.
+
+`sistemi/rumblingstone/` non è un plugin: niente `sistema.toml`. Il registro è vuoto al 2026-12-09; le voci le accetta il DM. Il server MCP espone `motore` perché legge il manifest (argomento con `choices`): non c'è codice MCP a parte.
+
+**Misura** sul Bestiario (`verifica_scheda.py Bestiario 0*/ --json`, 152 schede, main 13a494e8). Senza il flag, prima e dopo: identico, 3 violazioni e 337 voci non verificabili. Con `--motore`: 1145 elementi giudicati e 40 sconosciuti.
+
+| Motore | `motore.fuori` | Schede |
+|---|---|---|
+| srd35 | 30 | 23 |
+| dnd35 | 0 | 0 |
+| pf1e | 41 | 33 |
+| rumblingstone | 0 | 0 |
+
+Nella variante non c'è nessuna ibrida: ogni elemento sta nel sistema della sua scheda. Le altre violazioni restano le stesse in tutti i motori. Prove: 19 test in `test_motore_scheda.py`; `test_mcp_server`, `test_capacita_verifica_scheda` e `test_sistemi` passano; `tools_manifest.py --check` conforme. Una verifica indipendente ha trovato un bug (il registro non riconosceva i nomi italiani), corretto con test, e ha fatto dare l'uscita 2 al registro malformato e simmetrici i plurali.
+
+**Limiti dichiarati.** Sono coperti solo talenti e incantesimi scritti per livello; classi, oggetti e capacità speciali no, perché nei dati non hanno il sistema d'origine. `fatti()` legge la prima riga «Talenti» del file, quindi un file con più schede (PREGEN) ne copre una. Gli elementi di cui nessuna fonte dice il sistema sono contati come `sconosciuti`, non giudicati. srd-epici e srd-psionici contano come SRD 3.5. Il passo della CI non cambia: `verifica_scheda` resta in testing e non è un cancello. Restano aperti i lotti 9, 10 e 12.
+
+### Addendum 2026-12-10: la ricchezza di una scheda PF1e si giudica (nodo R-216)
+
+**Contesto.** Il lotto 8 diceva che una scheda PF1e non si giudicava perché mancavano i prezzi, e l'addendum di R-177 che `verifica_scheda` non leggeva i prezzi dei manuali. Dopo R-177 i prezzi c'erano (`prezzi.toml`) e la Tabella 14-9 stava già in `[oggetti.png]` (ADR-0134), ma nessuno li passava alla ricchezza.
+
+**Decisione.** `_oggetti_pf1e`, in `scripts/verifica_scheda.py`, porta il PF1e nella forma dei dati del 3.5, e la ricchezza si giudica con lo stesso conto. Il tetto è la Tabella 14-9 del PRD: colonna «PNG base» se tutte le classi della scheda sono da PNG, «eroico» altrimenti. I prezzi vengono da `prezzi.toml`. Test in `scripts/tests/test_ricchezza_pf1e.py`; i moduli PF1e e il Bestiario non cambiano.
+
+**Conseguenze.** Le righe del lotto 8 e dell'addendum R-177 che dicono il contrario valgono fino a questa data. Restano fuori dal conto, che somma come minimo, scudi, materiali, pergamene e archi compositi, e hanno modificatore di livello 0 solo le sette razze del Core. Le 198 armi dei manuali restano non lette: il danno non cambia rispetto all'addendum R-215.
+
+### Addendum 2026-12-10: le armi dei manuali PF1e si giudicano (nodo R-217)
+
+**Contesto.** L'addendum R-177 lasciava fuori le 198 armi di `armi_manuali.toml`, e quello di R-215 le ripeteva fra i residui: un'arma che la tabella non aveva restava non verificabile.
+
+**Decisione.** `creature.armi` del pf1e legge anche `sistemi/pf1e/dati/armi_manuali.toml`, e `_armi_dei_manuali` in `scripts/dmcore/danno.py` ne porta le voci nella forma della tabella del Core. Il nome è quello inglese del PRD. Sui nomi uguali vince il Core. L'estrattore scrive anche `impugnatura`, ricavata dalla sezione della tabella del PRD (181 armi su 198). Il dado «Special» di 4 armi e il bonus di Forza delle armi a distanza non si giudicano.
+
+**Conseguenze.** Dado e critico delle armi dei libri si verificano nei moduli PF1e. Una scheda in italiano che usa un nome senza equivalente inglese nel lessico resta «arma che la tabella non ha». Le righe di R-177 e R-215 che dicono il contrario valgono fino a questa data.
+
+### Addendum 2026-12-10: la velocità a terra delle schede PF1e si giudica (nodo R-223)
+
+**Contesto.** Il plugin `pf1e` non aveva la voce `movimento` di `creature.costruzione`: `velocita()` usciva senza dire nulla per ogni scheda PF1e, e l'addendum R-177 lo elencava fra i residui.
+
+**Decisione.** `sistemi/pf1e/dati/movimento.toml` è scritto dal PRD da `estrai_movimento_pf1e.py` (razze del Core, armature con categoria, tabella «Base Speed», barbaro, monaco). `creature_base.toml` porta `vel`. `verifica_scheda` usa lo stesso conto del 3.5, con la differenza scritta nei dati: `non_rallenta` (il nano). Il monaco perde la velocità con armatura o scudo, come nel 3.5 (`scudo_toglie = true`); uno scudo che la tabella non legge rende dubbia la sua velocità. La categoria dell'armatura si legge dal nome, non dai numeri, perché in PF1e la pelle e il giaco di maglia hanno gli stessi (+4, Des 4). Una CA che scrive «+N armatura» senza dire quale è un dubbio, anche nel 3.5.
+
+**Conseguenze.** Nei moduli PF1e e nel Bestiario nessuna violazione nuova (10 righe di velocità PF1e, 1 dubbio). Le righe di R-177 che dicono il contrario valgono fino a questa data. Restano fuori il carico e le velocità di scavare, nuotare, scalare e volare.
+
+### Addendum 2026-12-10: i linguaggi automatici delle schede PF1e si giudicano (nodo R-224)
+
+**Contesto.** Il plugin `pf1e` non aveva la voce `linguaggi` di `creature.costruzione`: `linguaggi()` usciva senza dire nulla per ogni scheda PF1e, e l'addendum R-177 lo elencava fra i residui.
+
+**Decisione.** `sistemi/pf1e/dati/linguaggi.toml` è scritto dal PRD da `estrai_linguaggi_pf1e.py`: la voce «Languages» delle sette razze del Core e «Bonus Languages» del druido. `verifica_scheda` usa lo stesso conto del 3.5; per riconoscere la razza prende da quello i nomi delle sette razze del Core (`_con_le_razze_del_core`). Il gnomo PF1e parla anche Silvano. I linguaggi a scelta per l'Intelligenza non si giudicano.
+
+**Conseguenze.** Nei moduli PF1e e nel Bestiario nessuna violazione, e nessuna scheda in più giudicata: oggi nessuna scheda PF1e di una razza del Core ha la riga dei linguaggi. Le razze fuori dal Core restano non verificabili fino ai modificatori di livello (R-225).
+
+### Addendum 2026-12-10: lotto 12, i residui dichiarati e la proposta di chiusura (nodo R-178)
+
+**Contesto.** I lotti 9, 10 e 11 sono su main: psionici, invocazioni e le classi e gli incantesimi dei manuali da dndtools (R-176, R-212, R-213, R-214), i dati PF1e di aonprd con i prezzi e il danno delle armi del Core (R-177, R-215), il parametro `motore` con la variante `rumblingstone` e il registro delle ibride (R-175). Il lotto 12 chiede che gli strumenti MCP espongano `motore` e la verifica completa, che le guide dicano lo stato vero e che i residui promessi siano chiusi o dichiarati.
+
+**Misura.** Gli strumenti MCP vengono dal manifest: `verifica_scheda` ha `motore` fra i suoi argomenti e `motore_scheda` è uno strumento a sé (`docs/tools/mcp-tools.json`, `tools_manifest.py --check` conforme). `verifica_scheda.py Bestiario --json` su main 60a0eb32: 133 schede, 0 violazioni, 223 non verificabili. Per regola, i non verificabili sono: grado di sfida 65 (razza senza dado vita noto, composizione dei dadi vita non scritta, modello), danno 51 (attacchi naturali con il dado che viene dalla creatura, armi fuori tabella), CA 26 (voci non elencate), nome di talento 12, nome di incantesimo 11, velocità 10 (armatura con più righe di CA), prestigio 10, e gli altri 38 sparsi in una ventina di regole da uno a quattro casi (somma 223).
+
+**Residui dichiarati, non chiusi.**
+1. Mostri dei manuali e razze fuori dalla fonte: abishai, flind, naga d'ossa, githyanki, orog, myconid, razorfiend. Il grado di sfida non si ricostruisce senza il dado vita e il grado della base (65 schede).
+2. Il dado degli attacchi naturali coi modelli e le armi fuori tabella (51 righe).
+3. Razza e ira del verificatore cieco, derivati e copie in prosa: promessi dall'addendum del 5/12 e non misurati in questo giro.
+4. Di R-176: manovre e poteri per nome, truename, patto, ombra e incarnum. I dati di Warlock, Swordsage e psionici ci sono, questi cinque no.
+5. Le nove pagine di manuali di dndtools che danno 404 (spellsca, cadv, cc, cdiv, cmage, cscou, cwar, fc1, fc2) e le 198 armi PF1e oltre il Core.
+
+**Decisione.** Il DM (Jfs, 2026-12-10, card) sceglie «attuata, residui dichiarati»: l'ADR passa ad attuata con l'elenco misurato qui sopra come limite scritto. Il programma dei dodici lotti è finito; i residui non sono lavoro nascosto ma nodi del piano. Le altre due strade, lasciare «accettata» con un nodo per residuo o tenere aperto il lotto 12, non sono state scelte.
+
+**I residui come nodi.** I residui diventano nodi del piano master, con una PR e la misura prima e dopo ciascuno: R-218 (grado di sfida delle razze e dei modelli), R-219 (dado degli attacchi naturali coi modelli), R-220 (CA, velocità, prestigi), R-221 (manovre, poteri, truename, patto, ombra, incarnum), R-222 (le nove pagine di dndtools in 404). Le 198 armi dei manuali, e con esse le armi fuori tabella, sono di R-217 nel thread PF1e; il danno degli attacchi naturali PF1e non ha nodo qui. I nodi sono nel piano in v1.3.0, milestone confermata dal coordinatore.
+
+### Addendum 2026-12-10: le 29 razze dell'Advanced Race Guide entrano nei dati del PF1e (nodo R-230)
+
+**Contesto.** Fuori dal Core, `verifica_scheda` non riconosceva la razza di una scheda PF1e, e velocità e linguaggi restavano non verificabili. Il PRD PF1e non ha il modificatore di livello: l'unico «level adjustment» dei libri letti è in una metamagia.
+
+**Decisione.** Le razze giocabili dell'Advanced Race Guide sono per un personaggio di 1° livello senza dadi vita razziali, quindi `mdl = 0`. `estrai_mdl_pf1e.py` scrive `sistemi/pf1e/dati/mdl.toml` (tipo dal PRD; nomi con cui una scheda scrive la razza: quelli del 3.5 dove esistono, il nome inglese altrove, dichiarati «non dal PRD»), e gli estrattori di movimento e linguaggi leggono le stesse 29 razze da `razze_arg_pf1e.py`. Il duergar, il merfolk e l'oread (Media con «Slow Speed») non rallentano in armatura. Le razze con linguaggi a scelta o senza linguaggi nel file non entrano in `linguaggi.toml`.
+
+**Conseguenze.** 35 razze con velocità (le sette del Core più 28 dell'ARG), 20 con linguaggi (le sette del Core più 13 dell'ARG), 29 ARG riconosciute. Su tutto il repo le violazioni restano le 5 di main (3.5, abbazia). Residui: RI e RD (R-231, addendum seguente).
+
+### Addendum 2026-12-10: RI, RD e immunità dei tipi delle schede PF1e si giudicano (nodo R-231)
+
+**Contesto.** Il plugin `pf1e` non aveva la voce `difese`: `difese()` usciva senza dire nulla per ogni scheda PF1e.
+
+**Decisione.** `sistemi/pf1e/dati/difese.toml` è scritto dal PRD da `estrai_difese_pf1e.py`: la RI di drow (6 + livelli) e svirfneblin (11 + livelli) dall'Advanced Race Guide, «Diamond Soul» del monaco (livello + 10 dal 13°), la RD del barbaro (1/— dal 7°, poi +1 al 10°, 13°, 16°, 19°) e le immunità dei tipi dal Bestiary. La RD del barbaro è uguale a quella del 3.5; a differenza del 3.5 i costrutti e i non morti sono immuni anche al sanguinamento. `verifica_scheda` non cambia: usa la stessa funzione e legge i dati del plugin. `senza_mente` (i tipi che perdono l'immunità alla mente con l'Intelligenza) è un dato del plugin: nel PF1e melme e parassiti, non i costrutti. Non entrano la RI dei singoli mostri, le immunità che una parola non esprime (Tempra, danni fisici alle caratteristiche, sguardi), il tipo elementale, le resistenze a energia di razza.
+
+**Conseguenze.** Su tutto il repo restano le 5 violazioni di main (3.5): nessuna scheda PF1e oggi ha una di queste difese, quindi il guadagno misurato è 0 schede. Il controllo vale per le schede nuove.
+
+### Addendum 2026-12-10: i nomi italiani delle armi PF1e dei libri (nodo R-233)
+
+**Contesto.** Le 198 armi PF1e di `armi_manuali.toml` hanno solo il nome inglese del PRD: una scheda italiana che le nomina non viene riconosciuta. Il wiki italiano Golarion Insider ha una tabella delle armi con nome italiano e numeri, ma nessun nome inglese né rimando al PRD, e non si legge in automatico.
+
+**Decisione.** Jfs ha salvato a mano le pagine «Armi» e «Armi da Fuoco». `estrai_nomi_armi_pf1e.py` abbina ogni riga a un'arma inglese per firma numerica (costo, danno Piccola e Media, critico, gittata) e scrive in `sistemi/pf1e/dati/armi_nomi_it.toml` solo il nome italiano, l'arma inglese e la fonte, per le 80 coppie in cui la firma ha una sola riga italiana e una sola arma inglese. `dmcore.danno` aggiunge il nome italiano ai nomi dell'arma. Niente testo copiato, pagine fuori dal repo.
+
+**Conseguenze.** 118 armi restano senza nome italiano. L'abbinamento è un'ipotesi misurata e va riletto da chi ha il manuale italiano; nel repo nessuna scheda PF1e usa oggi questi nomi, quindi il guadagno misurato è 0 schede.
+
+### Addendum 2026-12-11: gli scudi PF1e nella riga della CA (nodo R-246)
+
+**Contesto.** La tabella degli scudi PF1e usa i nomi del PRD con la virgola («shield, heavy steel») e valori con `ca` e `des_max`; la riga della CA delle schede non li riconosceva e il conto avrebbe fallito sul tipo.
+
+**Decisione.** `classe_armatura.tabelle('pf1e')` legge i valori come numeri e aggiunge ogni nome in ordine di lettura e in italiano, più i generici: «shield», «scudo», «heavy shield», «scudo pesante» valgono +2; «light shield», «scudo leggero» +1. `verifica_scheda` dà il dubbio «armatura senza nome» anche quando la CA riconosce solo lo scudo. Il monaco con scudo riconosciuto perde la velocità.
+
+**Conseguenze.** Su tutto il repo il risultato non cambia (143 schede, 5 violazioni 3.5, 230 non verificabili): 0 schede in più, il guadagno è per le schede nuove. Restano dichiarati: valori degli scudi non riletti sul PRD (manca il Core Rulebook in cache), «+4 shield» senza asterisco letto come scudo, «scudo di fede» letto come scudo.
+
+
+### Addendum 2026-12-11: le 70 creature PF1e senza velocità a terra (nodo R-247)
+
+**Contesto.** Settanta creature di `creature_base.toml` non hanno `vel`: sembravano un dato mancante.
+
+**Decisione.** La riga «Speed» del PRD dice che hanno solo volo (48), solo nuoto (21) o entrambi (1): non camminano. `vel` resta assente e la scheda resta non verificabile; non si scrive `vel = 0`, perché il PRD non lo dice e le schede dei volanti scrivono il volo senza velocità a terra. Un test fissa il conto.
+
+**Conseguenze.** Nessun dato cambia e nessuna scheda del repo usa queste creature come base: 0 schede in più. Un giudizio sul volo e sul nuoto delle schede richiederebbe un nodo a parte.
+
+### Addendum 2026-12-11: carico e peso, e gli scudi PF1e sul Core Rulebook (nodo R-248)
+
+**Contesto.** «Carico e peso» era un residuo dichiarato. Insieme, i valori degli scudi PF1e di R-246 restavano non riletti, perché il Core Rulebook sembrava assente dalla cache.
+
+**Decisione.** Il Core Rulebook è in cache come `book-cr.db`. Un test riscontra sulla sua tabella «Armor and Shields» i sei scudi del plugin (CA, Des massima, penalità, fallimento arcano): coincidono. Il carico non entra nei dati, perché nessuna scheda lo dichiara e il motore non lo calcola per nessun sistema.
+
+**Conseguenze.** 0 schede in più. Il calcolo del carico (tabella per Forza, ×4 ogni +10, quadrupedi, effetti su velocità e Des massima) resta da fare quando una scheda o il motore lo chiederà; le tabelle sono nel PRD alle sezioni «Carrying Capacity» ed «Encumbrance Effects».
+
+### Addendum 2026-12-11: i nomi italiani di talenti mitici e incantesimi PF1e (nodo R-249)
+
+**Contesto.** Il lessico italiano PF1e, preso da Golarion Insider il 7/11, dà il nome a 1060 talenti su 1227 e a 1480 incantesimi su 1536. Il resto sembrava un buco di fonte.
+
+**Decisione.** Riletta la colonna «Nome Originale» delle pagine salvate a mano da Jfs il 10/12: nessun conflitto con i nomi che ci sono. I talenti mitici (162) mancavano perché il lessico li esclude di proposito; `talenti_mitici_it.toml`, generato da `estrai_nomi_mitici_pf1e.py`, dà 159 nomi abbinati per nome originale. Otto incantesimi erano nel lessico con la barra scritta in altro modo: il generatore confronta ora senza maiuscole né punteggiatura. `dmcore.talenti.nome_inglese` prova prima il nome intero.
+
+**Conseguenze.** Talenti con nome italiano 1219 su 1227, incantesimi 1488 su 1536. Nel repo nessuna scheda PF1e li usa: 0 schede in più. Restano senza nome 8 talenti e 48 incantesimi.
+
+### Addendum 2026-12-11: impugnatura e Forza a distanza delle armi PF1e dei libri (nodo R-250)
+
+**Contesto.** Delle 198 armi PF1e dei libri, 17 non avevano l'impugnatura e tutte le armi a distanza avevano il bonus di Forza non giudicato.
+
+**Decisione.** Il primo gruppo di ogni tabella del PRD sta nella cella di testa: `estrai_armi_pf1e.py` lo legge e le armi senza impugnatura scendono a 3; le armi «Ranged» di qualunque gruppo sono «distanza», anche quelle a due mani della Technology Guide. `forza_distanza.toml` dà la Forza per intero a 9 armi da lancio e nessuna Forza a balestre e armi da fuoco, con la fonte del PRD e l'INFERRED dichiarato per amentum, throwing shield e armi da fuoco; `dmcore.danno` lo applica.
+
+**Conseguenze.** Nessuna scheda del repo usa queste armi: 0 schede in più. Le armi della Technology Guide, rope dart, tube arrow shooter e autograpnel restano non giudicate; 118 armi restano senza nome italiano.
+
+### Addendum 2026-12-11: le difese PF1e che restano (nodo R-251)
+
+**Contesto.** Le difese lasciate fuori da R-231 (sottotipo elementale, resistenza all'energia di razza, immunità a Tempra, danni fisici e sguardi, RI dei singoli mostri) restavano residui dichiarati.
+
+**Decisione.** La misura su tutto il repo non trova nessuna scheda con difese non verificabili: le uniche difese PF1e scritte sono quelle di Karkator, numeri del mostro letti senza rilievi. Non entra nessun dato nuovo; i residui restano scritti nel nodo e si aprono quando una scheda li chiede.
+
+**Conseguenze.** 0 schede in più, nessun codice in più. Il sottotipo elementale chiederebbe di far leggere a `_immunita_del_tipo` anche la parentesi del tipo; la resistenza all'energia di razza chiederebbe un lettore nuovo.
+
+### Addendum 2026-12-11: i requisiti narrativi dei prestigi li dichiara la scheda (nodo R-244)
+
+**Contesto.** Sei schede restavano non verificabili per un requisito di prestigio che non è un numero: l'omicidio d'ingresso dell'Assassino, il contatto pacifico con un esterno malvagio della Guardia Nera, regione, divinità e appartenenza del Martello di Moradin. Le fonti (SRD d20srd.org, realmshelps.net, dndtools.net) li confermano come fatti di storia; una scheda non li mostra.
+
+**Decisione.** Jfs, sulla card dell'11/12: la scheda dichiara come li ha soddisfatti, in una riga `> Requisito speciale (Classe): voce; voce`, con una voce per requisito non numerico e il marcatore INFERRED dove il repo non racconta il fatto. Il verificatore conta le voci: tante quante i requisiti dei dati, il non verificabile cade; meno, resta con «N su M». In più il deep diviner passa a zero requisiti non numerici, perché due fonti non gliene danno (la seconda scrive 5 gradi in Knowledge (Underdark local), la prima e PCGen 8: si tiene 8), e il Martello di Moradin da quattro a tre.
+
+**Conseguenze.** Cinque schede chiuse sul fatto narrativo, una (dovil runecaster) sul dato corretto. Il fatto dichiarato non è giudicato: è scritto, e le cinque righe portano l'INFERRED da sciogliere con il DM. Restano quattro non verificabili «gradi» (drow assassina, Guardia Nera di Abbathor, Zin'thara, dovil) perché quelle schede non hanno una riga delle abilità: sono lavoro di build.
+
+### Addendum 2026-12-11: le razze ARG con dati mancanti (nodo R-252)
+
+**Contesto.** Dopo R-230 lo svirfneblin non aveva velocità e 16 razze dell'Advanced Race Guide non avevano linguaggi.
+
+**Decisione.** Lo svirfneblin prende 20 piedi dal «Base Speed» Slow della sua scheda di razza e dalla voce generica «Slow Speed» del PRD. I linguaggi restano fuori finché non c'è il nome di scheda delle lingue: il PRD non lo dà e un nome inventato darebbe falsi rilievi.
+
+**Conseguenze.** `movimento.toml` ha 36 razze; nessuna scheda del repo usa queste razze (0 schede in più). Le razze con lingua a scelta (changeling, suli, tiefling) restano non automatiche.
+
+## Addendum (11/12/2026): i gradi dei prestigi e la penalità d'armatura (nodo R-244)
+
+Ogni scheda con una classe di prestigio che chiede gradi scrive la riga delle abilità, con gradi che stanno nel budget di punti della sua build. Per le abilità di Forza e Destrezza il lettore somma ai gradi che il bonus regge la penalità di armatura e scudo, la più bassa possibile, come già fa il controllo delle abilità: una scheda in armatura completa non resta non verificabile solo perché porta l'armatura. Zin'thara Vel'Ryn passa a Ladra 1 / Maga 9 / Danzatrice delle Ombre 2 (scelta di Jfs, card dell'11/12), perché un Mago puro non arriva a 10 gradi di Nascondersi prima del 17° livello.
+
+### Addendum 2026-12-11: il carico PF1e (nodo R-254)
+
+**Contesto.** R-248 aveva lasciato il carico come residuo: il PRD lo ha, il repo no, e nessuna scheda lo dichiara.
+
+**Decisione.** Il plugin `pf1e` ha `carico.toml`, scritto dal Core Rulebook, e `dmcore/carico.py` calcola limiti, categoria ed effetti. I limiti per taglia sono frazioni esatte. Il 3.5 non ha il dato e non cambia.
+
+**Conseguenze.** Il carico è disponibile a chi costruisce un PG o una cavalcatura; il giudizio sulle schede e la somma dei pesi restano fuori finché una scheda non li chiede.

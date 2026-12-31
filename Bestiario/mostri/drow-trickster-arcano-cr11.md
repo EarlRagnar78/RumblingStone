@@ -4,7 +4,7 @@
 
 ```statblocco
 gs: 11
-tipo: Medium humanoid (elf), NE
+tipo: Medium humanoid (elf), NE, Rogue 3 / Wizard 5 / Arcane Trickster 2
 taglia: Media
 spazio: 1,5 m
 portata: 1,5 m
@@ -19,6 +19,8 @@ attacchi:
   - Mischia stocco perfetto +5 (1d6−1/18-20)
 ```
 
+> Requisito speciale (Arcane Trickster): sa lanciare *mano magica* (nella lista da mago della scheda); ha attacco furtivo +2d6 (Ladro 3), prima del +1d6 del prestigio (SRD 3.5, Prestige Classes).
+
 
 > [CANONE — DM 2026-09-23, D4] correzione 3.5 da `scripts/conformita_statblocchi.py`: **D4, deciso dal DM il 2026-09-23: BAB +5**, cioè Ladro 3 (+2), Mago 5 (+2), Trickster Arcano 2 (+1). Lotta +3 → **+4** (For 8, −1). Balestra a mano +9 torna già con +5. Lo stocco con For 8 dà +4: il +5 della scheda è di uno **stocco perfetto** (BAB +5, For −1, +1 perfetto), e il danno è 1d6−1 `[CANONE — regola, ADR-0118]`.
 
@@ -32,6 +34,8 @@ Medium humanoid (elf), NE. **DV 3d6 + 7d4**. **hp 28**. **CA 18** (+3 Des, +4 *a
 **Qualità speciali** Scurovisione 36 m, cecità alla luce solare, **individuazione delle trappole**, schivare prodigioso, **prestidigitazione a distanza**.
 **Capacità magiche** (1/giorno, CL 10): *luci danzanti*, *oscurità*, *fuoco fatuo*.
 **Talenti** Scrivere Pergamene, Iniziativa Migliorata, Furtivo, Tiro Ravvicinato, Tiro Preciso (*Precise Shot*), Incantesimi Focalizzati (Invocazione).
+
+**Abilità** Decifrare Scritture +13, Artista della Fuga +12, Disattivare Congegni +11, Conoscenze (arcane) +14, Sapienza Magica +14, Concentrazione +8, Nascondersi +11, Muoversi Silenziosamente +11, Scassinare +11, Utilizzare Oggetti Magici +7, Acrobazia +9, Cercare +12, Osservare +9, Ascoltare +7, Raggirare +7 (113 gradi su 118: Ladro 3, Mago 5, Trickster Arcano 2; Int 19). La razza dà +2 ad Ascoltare, Cercare e Osservare. Requisiti del Trickster Arcano (SRD): Decifrare Scritture 7, Disattivare Congegni 7, Artista della Fuga 7, Conoscenze (arcane) 4 gradi.
 
 **Prestidigitazione a Distanza (Str, 1/giorno)**: usa **Rapidità di Mano**, Disattivare Congegni o Scassinare Serrature **a 9 m di distanza**, come azione standard. La prova subisce +5 alla CD e provoca un attacco di opportunità se il DM lo ritiene percepibile.
 

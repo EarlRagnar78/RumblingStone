@@ -251,3 +251,11 @@ I controlli che non chiedono un giudizio, da far girare prima di consegnare.
 Quello che qui non c'è resta giudizio di chi legge (registro delle norme).
 
 - `python3 scripts/validate_booklets.py`: le immagini citate esistono e le mappe entrano in pianta (ADR-0106).
+
+## §9 · Ambienti e pipeline ibrida (R-050)
+
+Per ogni immagine ambientale fatta con FLUX 3 Image Klein (deroga ADR-0019 §1-ter),
+prima di mostrarla si apre `docs/how-to/GUIDA-IMMAGINI.md` §8: richieste del DM,
+tecniche che hanno funzionato e fallito, e la lista di controllo figura per figura
+(§8.4). Confronto con Gemini sempre a sinistra. Lo script `verifica.py` segnala
+ma ha falsi positivi (§8.5). Kaggle: un job alla volta, al massimo uno ogni 4 ore.

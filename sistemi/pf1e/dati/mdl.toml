@@ -1,0 +1,73 @@
+# sistemi/pf1e/dati/mdl.toml — le razze PF1e senza dadi vita razziali (R-230)
+#
+# GENERATO da plans/esperimenti/regole-pf1e-aonprd-2026-12-09/estrai_mdl_pf1e.py
+# dal PRD PF1e (PSRD-Data@76ea4784, book-arg.db, OGL; stesso testo di aonprd.com). Non si corregge a mano.
+# Il PRD non ha il modificatore di livello: le razze giocabili dell'Advanced Race Guide sono per un
+# personaggio di 1° livello senza dadi vita razziali, quindi `mdl = 0` (il capitolo «Challenging Advanced and Monstrous Races»
+# dà un'altra cosa: un aggiustamento dell'APL per i punti razza spesi). Stessa forma di
+# sistemi/dnd35/dati/mdl.toml.
+
+[mdl.razze]
+# PRD, Advanced Race Guide, «<Razza> Racial Traits»: tipo di creatura
+"aasimar" = { mdl = 0, tipo = "outsider", fonte = "book-arg.db" }
+"catfolk" = { mdl = 0, tipo = "humanoid", fonte = "book-arg.db" }
+"changeling" = { mdl = 0, tipo = "humanoid", fonte = "book-arg.db" }
+"dhampir" = { mdl = 0, tipo = "humanoid", fonte = "book-arg.db" }
+"drow" = { mdl = 0, tipo = "humanoid", fonte = "book-arg.db" }
+"duergar" = { mdl = 0, tipo = "humanoid", fonte = "book-arg.db" }
+"fetchling" = { mdl = 0, tipo = "outsider", fonte = "book-arg.db" }
+"gillman" = { mdl = 0, tipo = "humanoid", fonte = "book-arg.db" }
+"goblin" = { mdl = 0, tipo = "humanoid", fonte = "book-arg.db" }
+"grippli" = { mdl = 0, tipo = "humanoid", fonte = "book-arg.db" }
+"hobgoblin" = { mdl = 0, tipo = "humanoid", fonte = "book-arg.db" }
+"ifrit" = { mdl = 0, tipo = "outsider", fonte = "book-arg.db" }
+"kitsune" = { mdl = 0, tipo = "humanoid", fonte = "book-arg.db" }
+"kobold" = { mdl = 0, tipo = "humanoid", fonte = "book-arg.db" }
+"merfolk" = { mdl = 0, tipo = "humanoid", fonte = "book-arg.db" }
+"nagaji" = { mdl = 0, tipo = "humanoid", fonte = "book-arg.db" }
+"orc" = { mdl = 0, tipo = "humanoid", fonte = "book-arg.db" }
+"oread" = { mdl = 0, tipo = "outsider", fonte = "book-arg.db" }
+"ratfolk" = { mdl = 0, tipo = "humanoid", fonte = "book-arg.db" }
+"strix" = { mdl = 0, tipo = "humanoid", fonte = "book-arg.db" }
+"suli" = { mdl = 0, tipo = "outsider", fonte = "book-arg.db" }
+"svirfneblin" = { mdl = 0, tipo = "humanoid", fonte = "book-arg.db" }
+"sylph" = { mdl = 0, tipo = "outsider", fonte = "book-arg.db" }
+"tengu" = { mdl = 0, tipo = "humanoid", fonte = "book-arg.db" }
+"tiefling" = { mdl = 0, tipo = "outsider", fonte = "book-arg.db" }
+"undine" = { mdl = 0, tipo = "outsider", fonte = "book-arg.db" }
+"vanara" = { mdl = 0, tipo = "humanoid", fonte = "book-arg.db" }
+"vishkanya" = { mdl = 0, tipo = "humanoid", fonte = "book-arg.db" }
+"wayang" = { mdl = 0, tipo = "humanoid", fonte = "book-arg.db" }
+
+[mdl.nomi]
+# come una scheda scrive la razza (espressioni regolari; non vengono dal PRD: quelle delle razze che il 3.5
+# ha già sono le sue, le altre sono il nome inglese col plurale)
+"aasimar" = '''aasimar'''
+"catfolk" = '''catfolk'''
+"changeling" = '''changeling(?:s|es)?'''
+"dhampir" = '''dhampir[is]?'''
+"drow" = '''drow'''
+"duergar" = '''duergar'''
+"fetchling" = '''fetchling(?:s|es)?'''
+"gillman" = '''gillm[ae]n'''
+"goblin" = '''goblin'''
+"grippli" = '''grippli(?:s|es)?'''
+"hobgoblin" = '''hobgoblin'''
+"ifrit" = '''ifrit[is]?'''
+"kitsune" = '''kitsune(?:s|es)?'''
+"kobold" = '''kobold[oi]?|cobold[oi]'''
+"merfolk" = '''merfolk|marinid[ei]'''
+"nagaji" = '''nagaji(?:s|es)?'''
+"orc" = '''(?<!half-)(?<!mezz)orc(?:[oa]|hi|he|s)?'''
+"oread" = '''oread(?:s|es)?'''
+"ratfolk" = '''ratfolk'''
+"strix" = '''strix(?:s|es)?'''
+"suli" = '''suli(?:s)?'''
+"svirfneblin" = '''svirfneblin|gnom[oi] delle profondità|deep gnomes?'''
+"sylph" = '''sylph(?:s|es)?'''
+"tengu" = '''tengu'''
+"tiefling" = '''tiefling'''
+"undine" = '''undine(?:s|es)?'''
+"vanara" = '''vanara(?:s|es)?'''
+"vishkanya" = '''vishkanya(?:s|es)?'''
+"wayang" = '''wayang(?:s|es)?'''

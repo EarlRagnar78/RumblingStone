@@ -313,27 +313,59 @@
    "token": "🔵",
    "area": {
     "rect": [
+     14,
      13,
-     13,
-     7,
+     5,
      1
     ]
    },
-   "quantity": 7
+   "quantity": 5
   },
   {
    "faction": "Nani",
-   "name": "Balestrieri, cerchio interno SUD",
+   "name": "Balestrieri, cerchio interno SUD (O20-P20)",
    "token": "🔵",
    "area": {
     "rect": [
-     13,
+     14,
      19,
-     7,
+     2,
      1
     ]
    },
-   "quantity": 7
+   "quantity": 2
+  },
+  {
+   "faction": "Nani",
+   "name": "Balestrieri, cerchio interno SUD (R20-S20)",
+   "token": "🔵",
+   "area": {
+    "rect": [
+     17,
+     19,
+     2,
+     1
+    ]
+   },
+   "quantity": 2
+  },
+  {
+   "faction": "Nani",
+   "name": "Balestriere, cerchio interno SUD, passato da Q20 a Q21",
+   "token": "🔵",
+   "at": [
+    16,
+    20
+   ]
+  },
+  {
+   "faction": "Nani",
+   "name": "Madre Dagmar Forgiapietra (Dana), accanto alla barella",
+   "token": "🔵",
+   "at": [
+    16,
+    19
+   ]
   },
   {
    "faction": "Nani",
@@ -347,7 +379,7 @@
      5
     ]
    },
-   "quantity": 3
+   "quantity": 5
   },
   {
    "faction": "Nani",
@@ -361,11 +393,11 @@
      5
     ]
    },
-   "quantity": 3
+   "quantity": 5
   },
   {
    "faction": "Nani",
-   "name": "Re Thorek XIII sulla barella (8 PF, morente)",
+   "name": "Re Thorek XIII sulla barella (8 PF, ferito)",
    "token": "🔵",
    "at": [
     16,
@@ -405,8 +437,8 @@
    "name": "Borin Giuraferro (Ftr)",
    "token": "🔵",
    "at": [
-    16,
-    14
+    18,
+    18
    ]
   },
   {
@@ -576,24 +608,15 @@
     ]
    ],
    "color": "#d62828"
-  },
-  {
-   "name": "Round 4 (eventuale): 30 orchi inseguitori dal SUD",
-   "path": [
-    [
-     16,
-     32
-    ],
-    [
-     16,
-     28
-    ],
-    [
-     16,
-     24
-    ]
-   ],
-   "color": "#8c2fb8"
   }
+ ],
+ "deroghe": [
+  {
+   "codice": "freccia/bloccata",
+   "motivo": "la freccia arriva sull'anello nord, dove il richiamo 15 mette Dara; resa approvata com'è"
+  }
+ ],
+ "note_dm": [
+   "Foglio DM, ingresso non in campo: 30 orchi (meno quelli morti per le rune in M7-E, N, e nella fucina grande M7-F, F: 30 − N − F) dal tunnel SUD (da Q33 verso l'anello sud), solo se nella Scena 7 la fase 3 si è chiusa senza nessuno al chokepoint, e solo quando la diversione è caduta: al round 4 se i sette hobgoblin sono già a terra, altrimenti il round dopo l'ultimo. Il round prima si sentono i passi di ferro nel tunnel sud. Fonte: ARC08-DEF-2, tabella dei round dell'imboscata."
  ]
 }

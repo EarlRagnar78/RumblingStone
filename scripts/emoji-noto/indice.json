@@ -3,7 +3,7 @@
  "emoji": {
   "☁": {
    "file": "emoji_u2601.svg",
-   "celle": 213
+   "celle": 212
   },
   "✝": {
    "file": "emoji_u271d.svg",
@@ -11,7 +11,7 @@
   },
   "🌙": {
    "file": "emoji_u1f319.svg",
-   "celle": 1
+   "celle": 3
   },
   "🌱": {
    "file": "emoji_u1f331.svg",
@@ -23,11 +23,11 @@
   },
   "💚": {
    "file": "emoji_u1f49a.svg",
-   "celle": 4
+   "celle": 20
   },
   "💠": {
    "file": "emoji_u1f4a0.svg",
-   "celle": 98
+   "celle": 2
   },
   "📜": {
    "file": "emoji_u1f4dc.svg",
@@ -56,6 +56,10 @@
   "🧲": {
    "file": "emoji_u1f9f2.svg",
    "celle": 28
+  },
+  "🪝": {
+   "file": "emoji_u1fa9d.svg",
+   "celle": 4
   }
  }
 }

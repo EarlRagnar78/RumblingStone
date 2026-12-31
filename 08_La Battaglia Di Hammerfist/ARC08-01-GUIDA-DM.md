@@ -27,7 +27,7 @@
 
 3.  **Capitolo 1: I PNG Chiave**
     *   **PNG Nemici Principali**
-        *   🐉 Fauci di Palude (Drago Nero Adulto Avanzato)
+        *   🐉 Fauci di Palude (Drago Nero Vecchio)
         *   Cavaliere Hobgoblin di Fauci di Palude
         *   ⚔️ Generale Grimjaw (Orog Guerriero/Signore della Guerra)
         *   👹 Gorthak il Trifronte (Ettin a Tre Teste Corazzato)
@@ -107,7 +107,7 @@
 ## **1. INTRODUZIONE E STRUTTURA DELLA CAMPAGNA**
 
 ### **RAPPORTO DI FORZE INIZIALI**
-*   **Esercito Nemico:** 900 unità (7:1 di superiorità numerica)
+*   **Esercito Nemico:** 900 unità (3:1 di superiorità numerica)
 *   **Difensori Nanici:** 300 unità (vantaggio difensivo e tattico)
 *   **Fattore Chiave:** I Personaggi Giocanti. Le loro azioni eroiche, le scelte strategiche e la leadership sono l'elemento decisivo che può ribaltare un esito apparentemente segnato.
 
@@ -160,56 +160,84 @@ SIMBOLI TATTICI:
 
 ### **PNG NEMICI PRINCIPALI**
 
-#### **🐉 FAUCI DI PALUDE (Drago Nero Adulto Avanzato, GS 15)**
+#### **🐉 FAUCI DI PALUDE (Drago Nero Vecchio, GS 16)**
 **Descrizione da Leggere:**
 > *"Dalle nebbie mattutine emerge una forma colossale. 'Fauci di Palude' è un drago nero di antica stirpe, le cui scaglie si bevono la luce. I suoi occhi gialli brillano di malvagità millenaria, e dalle sue fauci gocciola un acido che corrode la pietra stessa. Sul suo dorso, un cavaliere hobgoblin in armatura nera brandisce uno stendardo con la Mano Rossa del Destino."*
 
 *NM Drago Enorme (Acqua)*
 **Caratteristiche:** For 31, Des 10, Cos 25, Int 16, Sag 17, Car 16
-**Iniziativa:** +4; 
-**Sensi:** Percezione cieca 18 m (SRD: chi Fauci non vede resta occultato del tutto, anche se ne sa il quadretto), Scurovisione 36m, Visione Crepuscolare; Ascoltare +27, Osservare +27
-**CA:** 33 (-2 taglia, +21 naturale, +2 potenziamento all'armatura naturale, +2 deviazione), contatto 10, colto alla sprovvista 33 (41 con *Armatura Magica* e *Scudo*)
+**Iniziativa:** +4; **Sensi:** Percezione cieca 18 m (SRD: chi Fauci non vede resta occultato del tutto, anche se ne sa il quadretto), Scurovisione 36m, Visione Crepuscolare; Ascoltare +27, Osservare +27
+
+**CA:** 36 (-2 taglia, +24 naturale, +2 potenziamento all'armatura naturale, +2 deviazione), contatto 10, colto alla sprovvista 36; **40 con *Armatura Magica***, lanciata ore prima (7 ore), che è la CA con cui arriva. Lo *Scudo* non lo lancia: con CA 44 la mischia colpisce solo col 20 naturale `[CANONE — scelta di Jfs, card del 2026-12-01]`
 **PF:** 337 (25d12+175)
-**TS:** Tempra +24, Riflessi +19, Volontà +22 (+3 del *mantello della resistenza*; il trucchetto *Resistenza*, se lo tiene, non si somma: due bonus di resistenza non si cumulano, SRD)
-**Immunità:** Acido, Paralisi, Sonno; **RD:** 10/magia; **RI:** 21
+**TS:** Tempra +24, Riflessi +19, Volontà +20 (+3 del *mantello della resistenza*; il trucchetto *Resistenza*, se lo tiene, non si somma: due bonus di resistenza non si cumulano, SRD)
+**Immunità:** Acido, Paralisi, Sonno; **RD:** 10/magia; **RI:** 22
+
 **Velocità:** 18m, Nuotare 18m, Volare 45m (scarsa)
-**Attacco Base:** +25; 
-**Lotta:** +43
+**Attacco Base:** +25; **Lotta:** +43
 **Attacco:** Morso +34 in mischia (2d8+10/19-20)
 **Attacco Completo:** Morso +34 (2d8+10/19-20), 2 artigli +31 (2d6+5), 2 ali +31 (1d8+5), colpo di coda +31 (2d6+15)
 **Spazio/Portata:** 4,5m/3m (4,5m con morso)
-**Attacchi Speciali:**
-*   **Soffio (Sop):** Linea di 30 m di acido, una volta ogni 1d4 round. Danni 14d4 acido, TS Riflessi CD 29 per dimezzare.
-*   **Soffio a Cono (Str):** 1/giorno, Fauci di Palude può spendere un'azione di round completo per concentrare il suo potere acido. Nel round successivo, come azione standard, può emettere il suo soffio in un cono di 18 metri invece che in una linea. I danni e la CD del Tiro Salvezza rimangono invariati. Narrativamente, l'azione di round completo viene spesa mentre sale in quota per preparare la picchiata.
-*   **Presenza terrificante (Str):** Raggio 90m (potenziamento: l'SRD dà 9 m per categoria d'età, 63 m all'adulto maturo), creature con meno di 25 DV devono superare un TS Volontà CD 25 o essere in preda al panico (4d6 round) se hanno 4 DV o meno, scosse (4d6 round) se ne hanno di più.
-*   **Odio della stirpe (Str):** +4 ai tiri per colpire e ai danni contro Thorik, il portatore della Corona e di Aegis Fang, sempre: odia la stirpe che porta le armi dei nani, comunque sia andata all'alba del −1000 (non SRD, canone del DM 2026-10-18). Vale sul morso che apre la presa e sui danni dei morsi in presa; e anche sulle prove di lotta di Fauci contro Thorik, che l'SRD tratta «come un tiro per colpire in mischia» `[CANONE — DM 2026-10-20]`.
-*   **Corrompere Acqua (Mag):** A volontà (potenziamento: l'SRD dice 1/giorno); gittata pari al raggio della Presenza terrificante (SRD), ristagna acqua.
-*   **Capacità Magiche:** 3/giorno: *oscurità* (raggio 21 m).
-*   **Incantesimi:** Lancia come uno Stregone di 7° livello.
-    *   **Incantesimi Conosciuti (6/7/7/5 al giorno, LI 7°; fino al 2026-11-19 6/8/8/6, scelta del DM sulla card del 2026-11-19):**
-        *   3° (CD 16): *Dissolvi Magie*, *Nube Maleodorante*
-        *   2° (CD 15): *Freccia Acida*, *Immagine Speculare*, *Invisibilità*
-        *   1° (CD 14): *Armatura Magica*, *Colpo Accurato*, *Dardo Incantato*, *Protezione dal Bene*, *Scudo*
-        *   0° (CD 13): *Frastornare*, *Individuazione del Magico*, *Luce*, *Mano Magica*, *Prestidigitazione*, *Raggio di Gelo*, *Lettura del Magico* `[CANONE — DM 2026-11-21, card]`
-**Talenti:** Arma Focalizzata (morso), Attacco in Volo, Critico Migliorato (Morso), Iniziativa Migliorata, Multiattacco, Volontà di Ferro, Riflessi Fulminei, Fluttuare, Ghermire (gli ultimi tre confermati dal DM, 2026-10-18). Arma Focalizzata (morso) ha preso il posto di Allerta, la scelta più forte tra le due versioni confrontate: morso +34, Ascoltare e Osservare +27 `[CANONE — DM 2026-11-09, INVENTARIO D4]`.
 
-**Equipaggiamento** `[CANONE — DM 2026-11-21, card: «A · Signore dell'assedio»]`: *anello di protezione +2* (8.000 mo), *amuleto dell'armatura naturale +2* (8.000 mo), *mantello della resistenza +3* (9.000 mo); 2 pergamene di *nebbia acida* (LI 11°, 1.650 mo l'una), 2 pergamene di *invisibilità superiore* (LI 7°, 700 mo l'una), 2 pozioni di *cura ferite gravi* (LI 5°, 750 mo l'una). Prezzi dell'SRD. In tutto 31.200 mo, il 47% del suo tesoro: un drago nero ha tesoro triplo (SRD, «Treasure: Triple standard»), e a GS 15 il tesoro standard è 22.000 mo (Guida del DM 3.5, «Treasure Values per Encounter»): 3 × 22.000 = 66.000 mo; il resto, 34.800 mo, è il covo.
+**Attacchi Speciali:**
+*   **Soffio (Sop):** linea di 30 m di acido, oppure, con *Shape Breath* (talento, sotto), cono di 15 m. Attesa dopo il soffio: 1d4 round dopo una linea, 1d4+1 dopo un cono; la forma si sceglie a ogni soffio. Danno 16d4 acido, TS Riflessi CD 29 dimezza.
+*   **Presenza Terrificante (Str):** Raggio 90m (potenziamento: l'SRD dà 9 m per categoria d'età, 72 m al Vecchio, e la stirpe di Skullcrusher ne aggiunge 18), creature con meno di 25 DV: TS Volontà CD 25 o in preda al panico per 4d6 round (4 DV o meno) o scosse per 4d6 round (5 DV o più).
+*   **Odio della stirpe (Str):** +4 ai tiri per colpire e ai danni contro Thorik, il portatore della Corona e di Aegis Fang, sempre: odia la stirpe che porta le armi dei nani, comunque sia andata all'alba del −1000 (non SRD, canone del DM 2026-10-18). Vale sul morso che apre la presa e sui danni dei morsi in presa; e anche sulle prove di lotta di Fauci contro Thorik, che l'SRD tratta «come un tiro per colpire in mischia» `[CANONE — DM 2026-10-20]`.
+*   **Corrompere Acqua (Mag):** A volontà (potenziamento: l'SRD dice 1/giorno).
+*   **Capacità Magiche:** 3/giorno: *oscurità* (raggio 24 m; era 21 m, 3 m per categoria d'età, SRD); 1/giorno: *crescita vegetale* (LI 7°). La *crescita vegetale* è del covo nella palude, non dell'assedio: a Hammerfist non la usa.
+*   **Incantesimi:** Come Stregone di 7° liv. (LI 7°; 6/7/7/5 al giorno: 6/6/4 dalla tabella SRD più 1 bonus per livello con Car 16; fino al 2026-11-19 la scheda diceva 6/8/8/6, scelta del DM sulla card del 2026-11-19).
+    *   *3° (CD 16):* *Dissolvi Magie*, *Nube Maleodorante*
+    *   *2° (CD 15):* *Freccia Acida*, *Immagine Speculare*, *Invisibilità*
+    *   *1° (CD 14):* *Armatura Magica*, *Colpo Accurato*, *Dardo Incantato*, *Protezione dal Bene*, *Scudo*
+    *   *0° (CD 13):* *Frastornare*, *Individuazione del Magico*, *Luce*, *Mano Magica*, *Prestidigitazione*, *Raggio di Gelo*, *Lettura del Magico* `[CANONE — DM 2026-11-21, card]`
+
+**Talenti:** Arma Focalizzata (morso), Attacco in Volo, Critico Migliorato (Morso), Iniziativa Migliorata, Multiattacco, Riflessi Fulminei, Fluttuare, Ghermire (gli ultimi tre confermati dal DM, 2026-10-18), *Shape Breath* `[Private source — Draconomicon]` `[CANONE — DM 2026-12-23]`, al posto di *Volontà di Ferro*. Arma Focalizzata (morso) ha preso il posto di Allerta, la scelta più forte tra le due versioni confrontate: morso +34, Ascoltare e Osservare +27 `[CANONE — DM 2026-11-09, INVENTARIO D4]`.
+
+**Equipaggiamento** `[CANONE — DM 2026-11-21, card: «A · Signore dell'assedio»]`: *anello di protezione +2* (8.000 mo), *amuleto dell'armatura naturale +2* (8.000 mo), *mantello della resistenza +3* (9.000 mo); 2 pergamene di *nebbia acida* (LI 11°, 1.650 mo l'una), 2 pergamene di *invisibilità superiore* (LI 7°, 700 mo l'una), 2 pozioni di *cura ferite gravi* (LI 5°, 750 mo l'una), una *bacchetta di nube di nebbia* (Sor/Mag 2°, LI 3°, 50 cariche: 4.500 mo) e una *pozione di velocità* (LI 5°, 750 mo) `[CANONE — DM 2026-12-01, card «versione A»]`. Prezzi dell'SRD. In tutto 36.450 mo, il 43% del suo tesoro: un drago nero ha tesoro triplo (SRD, «Treasure: Triple standard»), e a GS 16 il tesoro standard è 28.000 mo (Guida del DM 3.5, «Treasure Values per Encounter»): 3 × 28.000 = 84.000 mo; il resto, 47.550 mo, è il covo.
 - **Le pergamene (SRD, *Scrolls*).** *Nebbia acida* e *invisibilità superiore* sono incantesimi arcani della lista dello stregone, e Fauci lancia come uno stregone (SRD, *Dragon*): le può usare. Car 16 basta anche per il 6° livello (serve 10 + il livello). *Invisibilità superiore* ha il suo LI, 7°, e non chiede prove. *Nebbia acida* ha LI 11°, sopra il suo: prova di livello dell'incantatore CD 12, d20 + 7, che riesce 80 volte su 100; se fallisce, la pergamena è persa e una prova di Saggezza CD 5 evita l'incidente. Leggerla è un'azione standard, come lanciare un incantesimo, e provoca attacchi di opportunità. Prima va decifrata, e Fauci lo fa prima della battaglia con *lettura del magico* `[CANONE — DM 2026-11-21, card]`.
 - **Le pozioni.** *Cura ferite gravi* rende 3d8+5 pf, in media 18 o 19. Prenderla è un'azione di movimento, berla un'azione standard, e tutte e due provocano attacchi di opportunità (SRD).
+- **La bacchetta (SRD, *Wands*, *Fog Cloud*).** *Nube di nebbia* è nella lista dello stregone, quindi Fauci la usa senza prove; usarla è un'azione standard e provoca attacchi di opportunità. Gittata media (39 m al LI 3°), 6 m di raggio e 6 di altezza, 10 minuti per livello (30 minuti). Chi è dentro vede a 1,5 m: oltre, occultamento totale, 50% di mancare e il quadretto va indovinato; la scurovisione non la attraversa. Un vento moderato la disperde in 4 round, uno forte (*folata di vento*) in 1. La nebbia acceca nei due versi: nemmeno Fauci vede chi c'è dentro. La sua percezione cieca (18 m) non usa la vista e trova il quadretto, ma da sopra i 18 m della sua quota arriva appena o non arriva; e l'occultamento resta (SRD, *Blindsense*).
+- **La pozione (SRD, *Haste*).** 5 round: +1 a colpire, +1 di schivare alla CA e ai Riflessi, un attacco in più col bonus pieno in un attacco completo, +9 m a ogni velocità (volo 54 m).
+
+> **Verifica 3.5 (versione A, scelta di Jfs del 2026-12-01).** Fauci ha i 25 DV
+> e le capacità dell'età **Vecchio** SRD: armatura naturale +24, RI 22, RD
+> 10/magia, soffio 16d4, LI 7°, *oscurità* a 24 m, *crescita vegetale*. Fino
+> al 2026-11-30 la scheda teneva i dadi del Vecchio con le capacità
+> dell'adulto maturo (naturale +21, RI 21, soffio 14d4). Restano potenziamenti
+> dichiarati: le caratteristiche (For 31, Cos 25, Int 16, Sag 17, Car 16)
+> superano quelle SRD del Vecchio (29/21/14/15/14), e da qui vengono i 337 pf
+> (25d12+175, contro i 287 dell'SRD), la CD 29 del soffio (27 nell'SRD) e la
+> CD 25 della Presenza (24); la Presenza a 90 m e *corrompere acqua* a
+> volontà, segnati sulle loro righe. Attacchi, TS e talenti non cambiano: il
+> BAB e i DV sono gli stessi. La CA 36 e i TS +24/+19/+20 vengono dagli
+> oggetti (card del 2026-11-21): senza, CA 32 e TS +21/+16/+17.
+
+**Boost log** (npc-villain-boosting): adulto maturo avanzato a 25 DV (GS 15) → capacità del Vecchio (GS 16), più bacchetta e pozione. Motivo: il gruppo fa circa 55 danni a round e ha Bane e Dragondoom contro di lui, e con la fuga a 112 pf la scheda canone arrivava alla soglia in 3 round. EL 16 contro APL 14 (+2, il gruppo è al 14° dal salto del Rubino): sotto il tetto di APL+4 = 18. Benchmark: SRD drago nero Vecchio, GS 16. `[CANONE — DM 2026-12-01, card «versione A»]`
+
+<!-- storico -->
+**Boost log** (2026-12-23, scelta di Jfs): *Volontà di Ferro* sostituito da *Shape Breath*. GS 16 → 16; Volontà +22 → +20 (senza il *mantello*: +17); soffio in linea di 30 m o cono di 15 m; la riga *Soffio a Cono* di 18 m, house rule, è tolta. EL e benchmark invariati. `[CANONE — DM 2026-12-23]`
+
+Prima della versione A (fino al 2026-11-30): *Drago Nero Adulto Avanzato, GS 15*; CA 33 (41 con *armatura magica* e *scudo*), RI 21, soffio 14d4 (CD 29), *oscurità* a 21 m, Presenza a 63 m; tesoro 31.200 mo, covo 34.800; Boost log 2026-11-21 e «EL 16 contro APL 13: +3» della card di versione A, che ora vale APL 14 (+2).
+<!-- /storico -->
 
 **Tattiche:**
 
-- **Prima del combattimento.** Inizia con *Armatura Magica* e *Scudo* attivi, e prima di farsi vedere lancia *Immagine Speculare* `[CANONE — DM 2026-11-15]`. Al LI 7° durano 7 ore la prima e 7 minuti le altre due (SRD), più di tutto lo scontro: quando si fa vedere ha già tutte e tre addosso, e in Sessione 4 questo è il round 1, quando il box lo fa ruggire contro i gufi. Invisibile non lo è ancora: l'*invisibilità superiore* viene dopo (qui sotto, «Picchiata»). Prima di avvicinarsi alle mura mette *Oscurità* su un sasso che tiene fra gli artigli: chi gli tira contro ha il 20% di mancarlo, anche con la scurovisione (SRD 3.5), mentre il soffio e la nube colpiscono un'area e non ne risentono. Non la mette sulle baliste: l'occultamento andrebbe ai serventi, non a lui, e le baliste (+10) lo colpiscono solo col 20 naturale. Le cisterne di Hammerfist non le tocca: *corrompere acqua* resta fuori dalla tattica `[CANONE — DM 2026-11-15]`.
+- **Prima del combattimento.** Inizia con *Armatura Magica* attiva, e prima di farsi vedere lancia *Immagine Speculare* `[CANONE — DM 2026-11-15]`. Al LI 7° durano 7 ore la prima e 7 minuti la seconda (SRD), più di tutto lo scontro: quando si fa vedere le ha già addosso tutte e due, e in Sessione 4 questo è il round 1, quando il box lo fa ruggire contro i gufi. Invisibile non lo è ancora: l'*invisibilità superiore* viene dopo (qui sotto, «Picchiata»). Prima di avvicinarsi alle mura mette *Oscurità* su un sasso che tiene fra gli artigli: chi gli tira contro ha il 20% di mancarlo, anche con la scurovisione (SRD 3.5), mentre il soffio e la nube colpiscono un'area e non ne risentono. Non la mette sulle baliste: l'occultamento andrebbe ai serventi, non a lui, e le baliste (+10) lo colpiscono solo col 20 naturale. Le cisterne di Hammerfist non le tocca: *corrompere acqua* resta fuori dalla tattica `[CANONE — DM 2026-11-15]`.
 - **Assedio.** Finché non riconosce Aegis Fang combatte da drago d'assedio: Soffio sui difensori ammassati e *Nube Maleodorante* dall'alto; con Fluttuare resta sospeso sopra le mura e soffia senza atterrare. Nell'assedio legge *nebbia acida* sul camminamento dei difensori `[CANONE — DM 2026-11-21, card]`; in Sessione 4 la legge sui bastioni in uno dei round 1-3, mentre il cuneo si forma, e a quel punto si è già fatto vedere `[CANONE — DM 2026-11-21, card]`. Fauci è immune all'acido, ma la nebbia rallenterebbe anche lui: non ci entra. Che cosa fa la nebbia è nella nota qui sotto.
 - **Dal riconoscimento di Aegis Fang.** Dal turno dopo il primo canto di Aegis Fang, o il primo colpo dell'ascia, sa chi ha davanti e ha un bersaglio solo: Thorik. Lo prende in bocca, una volta, quando lo decide lui. Il soffio che non serve alla presa va su chi cura: ha visto chi tiene in piedi i nani `[CANONE — DM 2026-11-15]`.
-- **Picchiata (in Sessione 4, round 15-17).** Leggere una pergamena o lanciare un incantesimo è un'azione standard (SRD), e prima della picchiata ne fa una per round: round 15 *immagine speculare* (o *dissolvi magie*), round 16 *nebbia acida*, round 17 *invisibilità superiore*, che dura fino al round 23 e copre la presa e il duello `[CANONE — DM 2026-11-21, card]`. Se gli servono sia *immagine speculare* sia *dissolvi magie*, l'immagine passa al round 14.
+- **Fuori dalla portata dell'ascia** `[proposta A — Jfs 2026-12-01]`. Dal riconoscimento di Aegis Fang non va mai a portata di Thorik se non per la presa (round 18) e per finirlo a terra (round 21-23). Con *Fluttuare* resta fermo in aria almeno 18 m sopra il punto più alto dove sta un PG: col camminamento della cinta a 12 m sono 30 m dal suolo (33 dai bastioni, 38 dalle torri). Aegis Fang è ritornante e Thorik la può lanciare ogni round, ma come arma da lancio improvvisata ha incremento 3 m e al massimo 15 m (canone verificato il 2026-10-19, `plans/esperimenti/giro-arc08-2026-10-19/VERIFICA.md` r.25).
+- **Il soffio dall'alto costa** `[proposta A — Jfs 2026-12-01]`. Da 18 m sopra il bersaglio una linea di 30 m scende in diagonale ripida e tocca terra solo in fondo: prende chi sta lì, pochi quadretti, non una fila di difensori. È il prezzo della prudenza, e Fauci lo paga: dall'alto soffia su un bersaglio solo, chi cura (come già vuole la scheda); per spazzare una fila deve scendere a 9-12 m, e lo fa solo dove Thorik non c'è.
+- **Sopra il salto** `[proposta A — Jfs 2026-12-01]`. Il primo salto dei Bracieri che arriva a lui lo sorprende: non sa fin dove salta quel nano. Dal turno dopo si tiene almeno 18 m sopra il punto da cui Tordek può saltare, fuori dal Salto Fiammeggiante: Tordek sale al massimo 12 m e colpisce fino alla sua portata più su, 1,5 m da Medio e 3 m da Grande (SRD, *Reach*), quindi 13,5 m o 15 m (l'attacco parte comunque dopo l'atterraggio). La quota si conta dal punto di partenza, non dal suolo: dal camminamento della cinta, a 12 m, vuol dire 30 m dal suolo. Conto nella tabella di `PG/Artefatti/Artefatti-Pg/Tordek/05b_Bracieri_Salto_Fiammeggiante.md` `[INFERRED — gradi di Saltare di Tordek al 14°, quanti?; base: PCGen al 12°, Saltare 23 = 5 + 12 + 6]`, e scende sotto solo per la presa. Nei round 15-17, che la scheda chiama «Picchiata», resta a quota mentre lancia e legge: la discesa vera è l'azione di movimento del round 18.
+- **La nebbia su chi vola** `[proposta A — Jfs 2026-12-01]`. La prima volta che un PG in volo lo ferisce da lontano (Artemis, o chi beve una pozione di *volare*), nel suo turno dopo usa la bacchetta di *nube di nebbia* su di lui, se non è un round già scritto qui sotto. Chi è dentro non lo vede: per tirargli deve uscire dalla nebbia o indovinare il quadretto. Se Hella la disperde con *folata di vento*, la rimette la volta dopo che le serve, finché ha cariche e non ha di meglio.
+- **La pozione** `[proposta A — Jfs 2026-12-01]`. La beve sempre al round 14: vale dal 14 al 18. Gli dà +1 al morso della presa (+39 contro Thorik, +41 invisibile), +1 alla CA e il volo a 54 m (52 m se ha la cicatrice della tabella B4, che gli toglie 2 m), che al round 18 gli lascia più strada per risalire dopo il morso.
+- **Picchiata (in Sessione 4, round 15-17).** Leggere una pergamena o lanciare un incantesimo è un'azione standard (SRD), e prima della picchiata ne fa una per round: round 15 *immagine speculare* (o *dissolvi magie*), round 16 *nebbia acida*, round 17 *invisibilità superiore*, che dura fino al round 23 e copre la presa e il duello `[CANONE — DM 2026-11-21, card]`. Se gli servono sia *immagine speculare* sia *dissolvi magie*, l'immagine passa al round 13.
   - *L'immagine e il dissolvi.* Prima della picchiata rinnova *Immagine Speculare* se le immagini sono finite, e lancia *Dissolvi Magie* su chi vola vicino a Thorik e potrebbe prenderlo al volo (una pozione di *volare*, Hella con lo Scudo del Custode), ma solo se lo ha già visto farlo: la prima volta il trucco dei PG funziona `[CANONE — DM 2026-11-15]`.
   - *La seconda nebbia.* Prima della picchiata legge l'altra *nebbia acida* sui compagni di Thorik, mai su Thorik: dentro la nebbia avrebbe occultamento anche lui contro il morso `[CANONE — DM 2026-11-21, card]`. La mette su chi cura e su chi tira da lontano, non su chi deve correre alla zona ⚡: Thorik resta fuori dai 6 m del raggio, e la zona dove lo lascerà cadere pure, perché chi cade dentro la nebbia prende 1d6 in meno ogni 3 m di vapore (SRD, *Solid Fog*). Chi è nella nebbia si muove di 1,5 m a round, e il soffio con Thorik in bocca lo trova ancora lì; chi corre alla zona ⚡ ne è fuori, e i PG convergono in 2 round come dice la guida dello scontro.
-  - *L'invisibilità.* Nell'avvicinamento alle mura legge una pergamena di *invisibilità superiore*: 7 round, e attaccare non la rompe `[CANONE — DM 2026-11-21, card]`. In Sessione 4 l'avvicinamento è quello della picchiata, al round 17. Invisibile, chi gli tira contro deve indovinare il quadretto e ha il 50% di mancarlo; lui ha +2 a colpire, e chi è attaccato da lui perde la Destrezza alla CA (SRD, *Invisibility*). Per la presa vuol dire: morso +40 contro Thorik (il +38 della presa e il +2), e Thorik senza Destrezza alla CA; la prova di lotta di *Ghermire* resta +27 contro +18, perché il +2 vale sui tiri per colpire e non sulla lotta, e il soffio con lui in bocca colpisce un'area e non cambia. Non sa che Artemis vede l'invisibile (*See the Unseen*): la prima volta l'invisibilità funziona contro tutti gli altri, non contro di lui `[CANONE — DM 2026-11-21, card]`. Cosa faccia della seconda pergamena, dopo che se n'è accorto, non è deciso `[INFERRED — Fauci tiene la seconda invisibilità per dove Artemis non ha la linea di vista, come Tyrgarun?; base: la card dice solo che la prima volta funziona]`.
-  - *Il sasso.* Finché è invisibile il sasso con l'*Oscurità* non serve: le probabilità di mancare non si sommano, vale la più alta (SRD, *Concealment*), e una sfera di buio che vola direbbe dov'è `[INFERRED — Fauci tiene coperto il sasso finché è invisibile, e lo scopre quando l'invisibilità finisce?; base: SRD, *Darkness*: una copertura opaca blocca l'effetto]`. Prima della picchiata su Thorik lascia cadere il sasso lontano dalle mura, così il morso non ha il 20% di mancare `[CANONE — DM 2026-11-15]`.
+  - *L'invisibilità.* Nell'avvicinamento alle mura legge una pergamena di *invisibilità superiore*: 7 round, e attaccare non la rompe `[CANONE — DM 2026-11-21, card]`. In Sessione 4 l'avvicinamento è quello della picchiata, al round 17. Invisibile, chi gli tira contro deve indovinare il quadretto e ha il 50% di mancarlo; lui ha +2 a colpire, e chi è attaccato da lui perde la Destrezza alla CA (SRD, *Invisibility*). Per la presa vuol dire: morso +40 contro Thorik (il +38 della presa e il +2), e Thorik senza Destrezza alla CA; la prova di lotta di *Ghermire* resta +27 contro +18, perché il +2 vale sui tiri per colpire e non sulla lotta, e il soffio con lui in bocca colpisce un'area e non cambia. Non sa che Artemis vede l'invisibile (*See the Unseen*): la prima volta l'invisibilità funziona contro tutti gli altri, non contro di lui `[CANONE — DM 2026-11-21, card]`. Cosa faccia della seconda pergamena, dopo che se n'è accorto, non è deciso `[CANONE — DM 2026-12-09, card]`.
+  - *Il sasso.* Finché è invisibile il sasso con l'*Oscurità* non serve: le probabilità di mancare non si sommano, vale la più alta (SRD, *Concealment*), e una sfera di buio che vola direbbe dov'è `[CANONE — DM 2026-12-09, card]`. Prima della picchiata su Thorik lascia cadere il sasso lontano dalle mura, così il morso non ha il 20% di mancare `[CANONE — DM 2026-11-15]`.
 - **Presa (round 18-20).** Morso, salita con Thorik in bocca, soffio con lui in bocca e caduta nella zona ⚡: la sequenza e i numeri sono qui sotto, in «La presa di Thorik».
 - **A terra (round 21-23).** Atterra solo per finire Thorik dopo averlo lasciato cadere. Prima di atterrare per finire Thorik lancia *Nube Maleodorante* sui compagni che gli corrono incontro, così scende quando nessuno può rispondere `[CANONE — DM 2026-11-15]`. Se la *nebbia acida* è ancora su di loro, la nube va su chi ne è fuori.
-- **Se i PG si sono protetti dall'acido** `[INFERRED — Fauci, coi PG protetti dall'acido, tiene la nebbia per rallentare e sposta il soffio su chi non lo è?; base: SRD, *Resist Energy* (da LI 7° toglie 20 danni a ogni attacco, quindi tutti i 2d6 della nebbia) e *Protection from Energy*; Regiarix fa lo stesso (P2-LHESPER STATBLOCCHI r.93)]`, lo capisce la prima volta che la nebbia o il soffio non li bruciano. La nebbia la usa ancora, per quello che le resta: rallentare e separare. I 2d6 non passano, il movimento di 1,5 m a round e la vista corta sì. Il soffio va su chi cura solo se chi cura non è protetto, se no su chi non lo è; se lo sono tutti, non soffia su di loro e usa la *nube maleodorante*, che non è acido. La presa di Thorik resta com'è.
+- **Se i PG si sono protetti dall'acido** `[CANONE — DM 2026-12-09, card]`, lo capisce la prima volta che la nebbia o il soffio non li bruciano. La nebbia la usa ancora, per quello che le resta: rallentare e separare. I 2d6 non passano, il movimento di 1,5 m a round e la vista corta sì. Il soffio va su chi cura solo se chi cura non è protetto, se no su chi non lo è; se lo sono tutti, non soffia su di loro e usa la *nube maleodorante*, che non è acido. La presa di Thorik resta com'è.
 - **Morale.** Quando scende sotto i 150 pf beve una pozione di *cura ferite gravi*, prima di decidere se fuggire `[CANONE — DM 2026-11-21, card]`: due pozioni fanno in media 37 pf, e lo tengono sopra la soglia un round o due in più. Fugge sotto un terzo dei pf, **112 PF** `[CANONE — DM 2026-11-15]`: con INT 16 non resta a terra in mezzo a una fortezza nanica, e torna come nemesi.
 
 > **Nota di regola alle tattiche.** *Nebbia acida* (SRD, *Acid Fog*, *Solid Fog*, *Fog Cloud*): gittata 63 m (media, col LI 11° della pergamena), 6 m di raggio e 6 di altezza, 11 round. Nel turno di Fauci fa 2d6 acido a chi c'è dentro, senza TS né RI; dentro ci si muove di 1,5 m a round qualunque sia la velocità, si ha −2 a colpire e ai danni in mischia, non si fa il passo di 1,5 m, le armi a distanza non servono, e oltre 1,5 m non si vede, nemmeno con la scurovisione. La disperde in un round solo un vento violento, come quello di *folata di vento* (SRD). Il *See the Unseen* di Artemis non attraversa l'*Oscurità*: dà la scurovisione, che nell'oscurità magica non serve (SRD 3.5), e *Voidsense* gli dice solo il quadretto, il 20% resta. Thorik, col *Mind Blank* permanente della Corona, non subisce la Presenza terrificante: è un effetto di paura che influenza la mente (SRD *Mind Blank*). Simulazione: `plans/esperimenti/tattiche-draghi-2026-11-15/`.
@@ -217,12 +245,12 @@ SIMBOLI TATTICI:
 **La presa di Thorik** `[CANONE — DM 2026-10-19]`. È la firma di Fauci: la usa solo su Thorik, per odio, e solo da quando ha riconosciuto l'ascia. Non ghermisce nessun altro. Una volta per incontro `[CANONE — DM 2026-10-20]`. Se Aegis Fang non ha mai cantato né colpito, la presa non c'è.
 
 - **Il morso (round 18).** *Attacco in Volo* (SRD): scende in picchiata con un'azione di movimento e morde a metà discesa con l'azione standard, morso +38 (+34, più l'Odio della stirpe), 2d8+14, critico 19-20. Dopo il morso finisce il movimento risalendo, con la manovrabilità scarsa: 45° e metà velocità in salita (SRD). Una carica in volo darebbe +40, ma chiude il movimento accanto a Thorik.
-- **La presa.** Se il morso colpisce, *Ghermire* (SRD, *Snatch*) apre la lotta come la presa migliorata: azione gratuita, nessun attacco di opportunità, prova di lotta contrapposta. Fauci lo tiene con la sola bocca, a Lotta +27 (+43 −20, più l'Odio della stirpe): così non è in lotta, continua a volare, minaccia e usa gli altri attacchi su chi gli sta intorno (SRD, *Improved Grab*). Contro la Lotta di Thorik, +18 con BAB +13 e FOR 20 (i numeri che il repo usa: la scheda di Thorik non c'è), la presa riesce 86 volte su 100 (a parità vince Fauci, che ha il modificatore più alto). Thorik è Medio, due taglie sotto un Enorme: la stretta automatica di *Ghermire* vale solo da tre taglie in giù, e qui non c'è. Ogni prova di lotta che Fauci vince nei round dopo fa il danno del morso, 2d8+14 (presa migliorata, SRD).
+- **La presa.** Se il morso colpisce, *Ghermire* (SRD, *Snatch*) apre la lotta come la presa migliorata: azione gratuita, nessun attacco di opportunità, prova di lotta contrapposta. Fauci lo tiene con la sola bocca, a Lotta +27 (+43 −20, più l'Odio della stirpe): così non è in lotta, continua a volare, minaccia e usa gli altri attacchi su chi gli sta intorno (SRD, *Improved Grab*). Contro la Lotta di Thorik, +19 con BAB +14 e FOR 20 (`PG/schede/thorik.yaml`), la presa riesce 83 volte su 100 (334 su 400) (a parità vince Fauci, che ha il modificatore più alto). Thorik è Medio, due taglie sotto un Enorme: la stretta automatica di *Ghermire* vale solo da tre taglie in giù, e qui non c'è. Ogni prova di lotta che Fauci vince nei round dopo fa il danno del morso, 2d8+14 (presa migliorata, SRD).
 - **La salita (round 19).** *Fluttuare* (SRD, *Hover*): con un'azione di movimento si ferma e sale dritto a metà velocità, 22,5 m, fino a 30-35 m; con l'azione standard fa una prova di lotta, che morde se la vince. Che fermarsi e salire stiano nella stessa azione di movimento è una lettura del testo SRD («può poi volare in qualunque direzione a metà velocità»).
-- **Il soffio con lui in bocca (round 20).** Comincia il turno fermo in aria, e ha il round intero (SRD, *Hover*). Soffia sulla linea dei compagni che gli corrono sotto: chi è in bocca non ha il TS sui Riflessi (SRD, *Snatch*), e Thorik prende i 14d4 pieni.
+- **Il soffio con lui in bocca (round 20).** Comincia il turno fermo in aria, e ha il round intero (SRD, *Hover*). Soffia sulla linea dei compagni che gli corrono sotto: chi è in bocca non ha il TS sui Riflessi (SRD, *Snatch*), e Thorik prende i 16d4 pieni.
 - **La caduta.** Lasciarlo è un'azione gratuita (SRD, *Snatch*). Lo lascia a fine round 20 sopra la zona ⚡ della MAPPA 4, alle spalle della punta: 1d6 ogni 3 m, al massimo 20d6 (SRD), cioè 10d6-12d6 da 30-35 m. Al round 21 scende lì a finirlo, ed è il duello dei round 21-23. Se invece lo scaglia (azione standard): 1d6 × 3 m di volo, 1d6 ogni 3 m, o la caduta se è di più (SRD).
-- **Quanto pesa.** Se nessuno lo ferma: morso 23, una stretta 20 (86 volte su 100), soffio 35, caduta da 35 m 38. Circa 116: Thorik arriva a terra vivo, e il drago gli scende addosso. Se il DM vuole il massimo, al round 20 Fauci sale ancora 22,5 m (azione di movimento) prima di soffiare, e lo lascia da circa 55 m: 18d6, media 63, e il conto arriva a circa 141. Il tetto SRD, 20d6, è da 60 m.
-- **Come se ne esce.** Al posto di un attacco, una prova di lotta contrapposta al +27 di Fauci; o Artista della Fuga, con un'azione standard (SRD). Con +18/+13/+8 Thorik se ne libera circa una volta su cinque a round (18 su 100; 26 con lo *Scosso*), e chi si libera in aria cade dalla quota in cui è. Attivare un oggetto magico si può, senza prova di lotta (SRD).
+- **Quanto pesa.** Se nessuno lo ferma: morso 23, una stretta 19 (83 volte su 100), soffio 40, caduta da 35 m 38. Circa 120: Thorik arriva a terra vivo, e il drago gli scende addosso. Se il DM vuole il massimo, al round 20 Fauci sale ancora 22,5 m (azione di movimento) prima di soffiare, e lo lascia da circa 55 m: 18d6, media 63, e il conto arriva a circa 145 (23 + 19 + 40 + 63: morso, stretta, soffio 16d4 e caduta da 55 m). Il tetto SRD, 20d6, è da 60 m.
+- **Come se ne esce.** Al posto di un attacco, una prova di lotta contrapposta al +27 di Fauci; o Artista della Fuga, con un'azione standard (SRD). Con +19/+14/+9 Thorik se ne libera circa una volta su cinque a round (21 su 100; 31 con lo *Scosso*), e chi si libera in aria cade dalla quota in cui è. Attivare un oggetto magico si può, senza prova di lotta (SRD).
 - **L'ascia che non serve.** In lotta si attacca solo senz'armi, con armi naturali o con armi leggere, a −4 (SRD). Aegis Fang è un'ascia da guerra nanica, non leggera: in bocca al drago non colpisce, e lavorano gli altri tre.
 - **Lo *Scosso* del Bane.** Azione gratuita, 1 per incontro, e si usa anche in bocca: il flashback dei mille anni gli fa allentare la presa: −2 alle prove di lotta di Fauci finché dura lo *Scosso* `[CANONE — DM 2026-10-20]`.
 - **Cosa dice.** Parla una volta, quando apre la bocca per lasciarlo. Non sa il nome di nessuno: i nomi li sentiva Skullcrusher, non lui. Riconosce l'ascia che ha lasciato la cicatrice ancestrale al capostipite, e odia chi la porta; gli altri non li ha mai visti `[CANONE — DM 2026-10-20]`.
@@ -242,67 +270,62 @@ SIMBOLI TATTICI:
 - **Sul collo** `[CANONE — DM 2026-10-20]`: Thorik non è più in lotta e il drago non lo morde, perché è fuori dalla portata della sua bocca. Come chi scala, perde la Destrezza alla CA e non usa lo scudo (SRD, *Climb*), e colpisce con Aegis Fang.
 - **Scrollarselo** `[CANONE — DM 2026-10-20]`: all'inizio di ogni turno di Fauci, Thorik ripete Scalare CD 25. Se fallisce di 5 o più, cade dalla quota del drago. Fauci per toglierselo può anche atterrare, ed è il duello dei round 21-23 con Thorik già addosso.
 
-**Colpi mirati: l'occhio e l'ala** `[CANONE — DM 2026-10-20: regola della casa da PF1e, solo per questo scontro]`. L'SRD 3.5 non ha colpi mirati; qui si usano quelli di Pathfinder 1e (*Ultimate Combat*, «Called Shots», OGL). Un colpo mirato è un attacco singolo con un'azione di round completo, contro la CA normale (33, 41 con *armatura magica* e *scudo*). Non si somma alla carica, né a una raffica o a un attacco completo.
+**Colpi mirati: l'occhio e l'ala** `[CANONE — DM 2026-10-20: regola della casa da PF1e, solo per questo scontro]`. L'SRD 3.5 non ha colpi mirati; qui si usano quelli di Pathfinder 1e (*Ultimate Combat*, «Called Shots», OGL). Un colpo mirato è un attacco singolo con un'azione di round completo, contro la CA normale (36, 40 con *armatura magica*). Non si somma alla carica, né a una raffica o a un attacco completo.
 - **L'occhio, −10.** Se colpisce, per 1 round i nemici di Fauci hanno occultamento contro i suoi attacchi, e lui ha −2 a Osservare. Con un critico perde la vista da quell'occhio per 1d4 minuti, e l'effetto di prima dura altrettanto. Non cade e non è accecato: gli restano l'altro occhio e la percezione cieca a 18 m, che però non gli toglie la probabilità di mancare chi è occultato (SRD).
 - **L'ala, −2** (le ali contano come braccia). Se colpisce, Fauci ha −2 per 1d4 round a ciò che fa con quell'ala. In PF1e deve anche superare una prova di Volare o scendere contro la sua volontà. In 3.5 quella prova non c'è, e al suo posto fa un TS sui Riflessi con CD pari alla CA colpita: se fallisce, nel suo turno scende di 22,5 m, metà della sua velocità di volo, e non può salire `[CANONE — DM 2026-10-20]` (la distanza la regola PF1e non la dice).
 - **Da dove.** In mischia senza penalità se il bersaglio è adiacente, −2 altrimenti; a distanza le penalità di gittata raddoppiano, minimo −2 oltre i 9 m. Dal collo del drago l'occhio è a portata: meglio Aegis Fang in mano che lanciata, perché un attacco a distanza fatto nello spazio di chi minaccia provoca un attacco di opportunità (SRD).
 
-**Tordek ingrandito contro Fauci** `[CANONE — DM 2026-11-07, P16, Tordek contro Fauci]`. Tutto da regole SRD 3.5, nessuna regola nuova. Tordek (guerriero 4 / monaco 9) diventa Grande con i Bracieri («Diventare una Collina», come *ingrandire persona*): portata 3 m, FOR 22. I Bracieri si accendono da soli la prima volta che uno scontro con una creatura Enorme lo porta sotto metà pf.
+**Tordek ingrandito contro Fauci** `[CANONE — DM 2026-11-07, P16, Tordek contro Fauci]`. Tutto da regole SRD 3.5, nessuna regola nuova. Tordek (guerriero 4 / monaco 10 `[CANONE — DM 2026-12-05, card classi al 14°/15°]`) diventa Grande con i Bracieri («Diventare una Collina», come *ingrandire persona*): portata 3 m, FOR 22. I Bracieri si accendono da soli la prima volta che uno scontro con una creatura Enorme lo porta sotto metà pf.
 
 | | Tordek ingrandito | Fauci |
 |---|---|---|
-| Lotta | **+24** (attacco base +10, FOR +6, taglia +4, Lottare Migliorato +4) | **+43** (attacco base +25, FOR +10, taglia +8) |
+| Lotta | **+25** (attacco base +11, FOR +6, taglia +4, Lottare Migliorato +4) | **+43** (attacco base +25, FOR +10, taglia +8) |
 | Sbilanciare | **+14** (FOR +6, taglia +4, Sbilanciare Migliorato +4) | **+22** per resistere (FOR +10, taglia +8, più di due zampe +4) |
-| CA di contatto | — | 8 |
+| CA di contatto | — | 10 |
 
-- **La lotta non riesce.** Attacco di contatto contro CA 8, poi prova contrapposta +24 contro +43; a parità vince chi ha il modificatore più alto. Tordek dovrebbe superarlo di 20 col dado: non succede mai (0 su 400; 3 su 400 con l'aiuto di un compagno, +2). La scheda PCGen del 12° livello scrive Lotta +15 e sembra non contare il +4 di Lottare Migliorato, che pure elenca.
+- **La lotta non riesce.** Attacco di contatto contro CA 10, poi prova contrapposta +25 contro +43; a parità vince chi ha il modificatore più alto. Tordek dovrebbe superarlo di 19 col dado: succede solo con 20 contro 1 (1 su 400; 6 su 400 con l'aiuto di un compagno, +2). La scheda PCGen del 12° livello scrive Lotta +15 e sembra non contare il +4 di Lottare Migliorato, che pure elenca.
 - **Sbilanciare, solo quando Fauci è a terra.** Si sbilancia chi è al massimo una taglia più grande: Grande contro Enorme va bene (SRD, *Trip*). In volo, a 30-45 m, Tordek non lo raggiunge. Attacco di contatto senz'armi contro CA 8; con **Sbilanciare Migliorato** non provoca attacchi di opportunità. Poi FOR +14 contro +22: Tordek vince **circa 1 volta su 6** (66 su 400). Se perde, Fauci può provare subito a sbilanciare lui.
 - **Se Fauci cade prono.** Sbilanciare Migliorato dà a Tordek **un attacco in mischia subito**, come se non avesse usato l'attacco per sbilanciare. Prono, Fauci ha −4 ai suoi attacchi in mischia e chi lo colpisce in mischia ha +4. **Rialzarsi** è un'azione di movimento che **provoca attacchi di opportunità** da tutti quelli che lo minacciano: è il momento in cui il gruppo lo colpisce in più. Finché non si rialza non decolla.
 - PF1e, solo come riscontro: lì *Improved Trip* dà +2 alla manovra e *Greater Trip* fa provocare un attacco di opportunità a chi viene sbilanciato; Tordek non ha *Greater Trip*, quindi al tavolo vale la versione 3.5 qui sopra.
 
-> **Verifica 3.5 (versione più forte, lotto delle schede PNG; ricontata al giro
-> di letture del 2026-10-19)**: Fauci resta un **adulto maturo** per canone,
-> portato a 25 DV. ⚠️ L'SRD fa avanzare l'adulto maturo a 23-24 DV, e 25 DV
-> sono i dadi dell'età **Vecchio** (25d12+125, naturale +24, RI 22, soffio
-> 16d4): qui si tengono i dadi del Vecchio con le capacità dell'adulto maturo,
-> ed è un potenziamento dichiarato. L'armatura naturale +21, la linea del soffio
-> di 30 m (taglia Enorme), RI 21 e RD 10/magia sono quelli dell'adulto maturo
-> SRD. Gli attacchi tornano col BAB: +25, For +10, taglia −2 fanno morso +33 (+34 con Arma
-> Focalizzata, dal 2026-11-09) e secondari +31 con Multiattacco (la prima stesura diceva +35/+33). I draghi
-> hanno **percezione cieca**, non vista cieca. Presenza terrificante a 90 m e
-> *corrompere acqua* a volontà sono potenziamenti, segnati sulla riga. I pf tornano coi dadi:
-> 25d12+175 = 337. Le caratteristiche (For 31, Cos 25, Int 16, Sag 17,
-> Car 16) superano quelle SRD dell'età (27/21/14/15/14) e il LI 7° è quello
-> dell'età Vecchio: restano, come potenziamento della stirpe di Skullcrusher.
-> 25 DV danno 9 talenti: i tre che
-> mancavano sono Fluttuare, Ghermire e Riflessi Fulminei. *Oscurità* è una capacità magica dell'età, non
-> un incantesimo conosciuto; *Volare* esce dagli incantesimi (un drago vola
-> già, e superava i due conosciuti di 3°). L'Odio della stirpe viene dalla
-> CORREZIONE del boss nell'arco 07. La CA 33 e i TS +24/+19/+22 vengono dagli oggetti della riga
-> Equipaggiamento (card del 2026-11-21), non dai dadi: senza, CA 29 e TS +21/+16/+19.
+> **Verifica 3.5 (versione A, scelta di Jfs del 2026-12-01).** Fauci ha i 25 DV
+> e le capacità dell'età **Vecchio** SRD: armatura naturale +24, RI 22, RD
+> 10/magia, soffio 16d4, LI 7°, *oscurità* a 24 m, *crescita vegetale*. Fino
+> al 2026-11-30 la scheda teneva i dadi del Vecchio con le capacità
+> dell'adulto maturo (naturale +21, RI 21, soffio 14d4). Restano potenziamenti
+> dichiarati: le caratteristiche (For 31, Cos 25, Int 16, Sag 17, Car 16)
+> superano quelle SRD del Vecchio (29/21/14/15/14), e da qui vengono i 337 pf
+> (25d12+175, contro i 287 dell'SRD), la CD 29 del soffio (27 nell'SRD) e la
+> CD 25 della Presenza (24); la Presenza a 90 m e *corrompere acqua* a
+> volontà, segnati sulle loro righe. Attacchi, TS e talenti non cambiano: il
+> BAB e i DV sono gli stessi. La CA 36 e i TS +24/+19/+20 vengono dagli
+> oggetti (card del 2026-11-21): senza, CA 32 e TS +21/+16/+17.
 
 **Tattiche in Combattimento:**
-- **Round 1-3 (Sessione 4):** si fa vedere al round 1, come nel box, con *armatura magica*, *scudo* e *immagine speculare* già attivi; sorvolo e soffio sulle concentrazioni nemiche, e in uno dei tre round la prima *nebbia acida* sui bastioni, mentre il cuneo si forma (qui sopra, «Tattiche», Assedio)
+- **Round 1-3 (Sessione 4):** si fa vedere al round 1, come nel box, con *armatura magica* e *immagine speculare* già attive; sorvolo e soffio sulle concentrazioni nemiche, e in uno dei tre round la prima *nebbia acida* sui bastioni, mentre il cuneo si forma (qui sopra, «Tattiche», Assedio)
 - **Round 4-14 (Sessione 4):** combattimento aereo contro i gufi, logoramento
 - **Round 15-17 (Sessione 4):** una pergamena o un incantesimo per round: *immagine speculare* se le immagini sono finite, la seconda *nebbia acida* su chi cura e chi tira da lontano, *invisibilità superiore* al 17 (qui sopra, «Tattiche», Picchiata) `[CANONE — DM 2026-11-21, card]`
 - **Round 18-20 (Sessione 4):** picchiata e presa di Thorik: morso, salita, soffio con lui in bocca, caduta nella zona ⚡ (qui sopra, «La presa di Thorik») `[CANONE — DM 2026-10-19]`; poi il duello a terra ai round 21-23 (Incontro 4A) `[CANONE — DM 2026-10-19, D9]`
 
 <div style="page-break-before:always"></div>
 
-#### **CAVALIERE HOBGOBLIN DI FAUCI DI PALUDE (Guerriero 6°/Guardia Nera 4°, GS 10)**
+#### **CAVALIERE HOBGOBLIN DI FAUCI DI PALUDE (Guerriero 7°/Guardia Nera 4°, GS 11)**
 *LM Umanoide Medio (Goblinoide)*
 **Iniziativa:** +1; **Sensi:** Scurovisione 18m; Ascoltare +4, Osservare +4
 
-**CA:** 23 (+1 Des, +9 armatura, +2 scudo, +1 deflessione), contatto 12, colto alla sprovvista 22
-**PF:** 95 (10d10+40)
-**TS:** Tempra +15, Riflessi +6, Volontà +6
+**CA:** 23 (+1 Des, +9 armatura, +2 naturale da *pelle coriacea*, +1 deflessione), contatto 12, colto alla sprovvista 22; in sella tiene la lancia a due mani e lascia lo scudo appeso (a piedi, con la spada a due mani, 23; 25 solo se imbraccia lo scudo, e allora con la spada bastarda a una mano ha −4) `[CANONE — DM 2026-12-30, card e chat «cavaliere di Fauci»: in sella senza scudo, pelle coriacea, sfocatura, mantello +1, forza del toro e arma corrotta]`
+**PF:** 104 (11d10+44)
+**TS:** Tempra +16, Riflessi +7, Volontà +7. Tempra: Guerriero 5, Costituzione 4, Guardia Nera 4, Benedizione oscura (Car) 2, mantello 1. Riflessi: Guerriero 2, Destrezza 1, Guardia Nera 1, Car 2, mantello 1. Volontà: Guerriero 2, Saggezza 1, Guardia Nera 1, Car 2, mantello 1. (Guardia Nera = Blackguard SRD: Tempra buona, Riflessi e Volontà deboli.)
 
 **Velocità:** 6m (in armatura completa)
-**Attacco Base:** +10; **Lotta:** +14
-**Attacco:** *Lancia da cavaliere +1* +16 in mischia (1d8+7/x3; in carica in sella danni tripli) o *Spada bastarda +1* a due mani +15 (1d10+7/19-20)
-**Attacco Completo:** *Lancia da cavaliere +1* +16/+11 in mischia (1d8+7/x3)
+**Attacco Base:** +11; **Lotta:** +15
+**Attacco:** *Lancia da cavaliere +1* +17 in mischia (1d8+7/x3; in carica in sella, con Carica Devastante (*Spirited Charge*, SRD), danni tripli) o *Spada bastarda +1* a due mani +16 (1d10+7/19-20)
+**Attacco Completo:** *Lancia da cavaliere +1* +17/+12/+7 in mischia (1d8+7/x3)
+**Carica in sella:** +21, 3d8+66, critico 5d8+110, con *forza del toro* già dentro. Il +21: BAB 11, Forza 22 +6, lancia +1, Arma Focalizzata +1, carica +2, posizione più alta +1, Punire il Bene +2, Attacco Poderoso −3 (guida con le ginocchia, due mani, *forza del toro*, Attacco Poderoso −3, Punire il Bene acceso, *arma corrotta* sulla lancia: contro i buoni ogni 20 naturale è un critico, senza conferma). Scomposizione del danno: dado 1d8 ×3 (lancia in carica da cavalcatura, *Spirited Charge* SRD); fisso 22 = For 22 ×1,5 a due mani (+9) + enh 1 + Arma Specializzata 2 + Punire 4 + Attacco Poderoso 6 (+2 per punto a due mani, SRD); il fisso ×3 dà 66, quindi 3d8+66. Critico: moltiplicatore 3 della carica e 3 del critico non si moltiplicano, ma ognuno lavora sul danno originale (SRD, *Multiplying Damage*): la lancia ha critico ×3 (SRD), quindi carica ×3 e critico ×3 fanno ×5 (ogni moltiplicatore dopo il primo aggiunge il suo valore meno uno: 3 + 2), cioè 5 × (1d8+22) = 5d8+110.
 
 **Caratteristiche:** For 18, Des 13, Cos 18, Int 12, Sag 12, Car 14
+
+**Gradi (42 punti):** Cavalcare 14 (+15 totale), Nascondersi 5, Conoscenze (religioni) 2, Ascoltare 3, Osservare 3, Addestrare Animali 2.
 
 **Attacchi Speciali:**
 *   **Punire il Bene (Sop):** 1/giorno. +2 (Car) al tiro per colpire e +4 (livello di Guardia Nera) ai danni contro un bersaglio buono.
@@ -312,22 +335,17 @@ SIMBOLI TATTICI:
 *   **Comando Tattico (Str):** Fornisce +2 morale agli attacchi degli alleati hobgoblin entro 9m.
 
 **Qualità Speciali:** Aura del male, Individuazione del bene, Uso dei veleni, Benedizione oscura (il Car ai TS, già contato).
-**Incantesimi da Guardia Nera (LI 4°; 2 di 1° al giorno, CD 12):** *Incuti Paura*, *Infliggi Ferite Leggere*.
+**Incantesimi da Guardia Nera (LI 4°; due di 1° al giorno (uno è per la Saggezza 12), CD 12, e uno di 2°, CD 13):** *arma corrotta*, *incuti paura*; di 2°, *forza del toro* (4 minuti).
 
 **Talenti:** Attacco Poderoso, Incalzare, Spezzare Migliorato, Combattere in Sella, Attacco in Sella, Carica Devastante, Arma Focalizzata (lancia da cavaliere), Arma Specializzata (lancia da cavaliere) (la scheda non li elencava; i primi tre sono i requisiti della Guardia Nera).
 
-**Equipaggiamento:** *Armatura Completa +1*, *Scudo Leggero di Acciaio +1*, *Lancia da Cavaliere +1*, *Spada Bastarda +1*, *Anello di Protezione +1*, *Amuleto della Salute +2* (è la fonte di Cos 18 e dei 95 pf).
+**Equipaggiamento:** *Armatura Completa +1*, *Scudo Leggero di Acciaio +1*, *Lancia da Cavaliere +1*, *Spada Bastarda +1*, *Anello di Protezione +1*, *Amuleto della Salute +2* (è la fonte di Cos 18 e dei 104 pf), una pozione di *pelle coriacea* +2 (300 mo, LI 3°, 30 minuti) e una di *sfocatura* (300 mo, 20% di mancarlo per 30 round), un *mantello della resistenza +1*, le pozioni bevute prima di farsi vedere; in sella, sella esotica militare (60 mo, 18 kg, SRD). La pozione di *resistere all'energia* (fuoco) è un'opzione aperta: la decide il DM.
 
-> **Verifica 3.5 (versione più forte)**: Guerriero 6/Guardia Nera 4 rende
-> legali l'Aura di Disperazione della prima stesura (arriva al 3° livello di
-> Guardia Nera) e l'attacco furtivo che l'errata B5 dava a un Guardia Nera di
-> 2° (arriva al 4°). Un 5/5 avrebbe anche Punire il Bene 2/giorno, ma la
-> Guardia Nera chiede BAB +6 per entrare, e un Guerriero 5 non ce l'ha. Il
-> +10 ai danni della prima stesura non ha una via legale: il bonus è il
-> livello di Guardia Nera. BAB, TS, CA e attacchi sono ricontati sull'SRD
-> (la Benedizione oscura somma il Car ai TS).
+> **Verifica 3.5 (scelta del DM, 2026-12-23)**: Guerriero 7/Guardia Nera 4 è legale. La Guardia Nera chiede BAB +6, Nascondersi 5 e Conoscenze (religioni) 2, e il guerriero li copre; Aura di Disperazione (arriva al 3° livello di Guardia Nera) e attacco furtivo (4°) restano. BAB, TS, CA e attacchi sono ricontati sull'SRD (la Benedizione oscura somma il Car ai TS). La carica in sella usa il +1 di terreno più alto (SRD, *Combat while Mounted*), Attacco Poderoso a due mani +2 per punto (SRD), e i moltiplicatori separati dal danno originale (SRD, *Multiplying Damage*).
 
-**Tattiche:** *Prima del combattimento*: resta in sella a Fauci di Palude, stendardo alzato: il suo compito è difendere il drago e guidarlo. Lancia *Incuti Paura* sul primo difensore che lo vede arrivare. *Durante il combattimento*: nei passaggi radenti tiene l'Aura di Disperazione sui nani vicini al drago, così Presenza Terrificante e soffio trovano TS più bassi; quando il drago carica, colpisce in sella con la lancia (Attacco in Sella, Carica Devastante) e spende Punire il Bene sul primo leader nanico o paladino a portata. Se il drago atterra, scende a coprirgli il fianco con la spada bastarda e cerca di fiancheggiare per l'attacco furtivo. *Morale*: se Fauci fugge, resta in sella e lascia il campo con lui; sotto i 30 pf, disarcionato e col drago lontano, combatte fino alla morte: per un Guardia Nera arrendersi ai nani è peggio della fine. Che cosa sa, se lo prendono vivo, e il blocco «Se lo divinano»: `ARC08-10-ESITI-E-CONTINGENZE.md` §4.2 `[CANONE — DM 2026-10-19, D15]`.
+**In Sessione 4**, se le ha già usate nella Scena 6: le due pozioni sono finite (CA 21, nessuna *sfocatura*) e *forza del toro*, *arma corrotta* e Punire il Bene sono spesi, perché non ha riposato. Una seconda dose delle pozioni costa 600 mo, se il DM la vuole.
+
+**Tattiche:** *Prima del combattimento*: resta in sella a Fauci di Palude, stendardo alzato: il suo compito è difendere il drago e guidarlo. Nei passaggi precedenti i difensori l'hanno già visto: prima della Scena 6, fuori dal conto dei round, lontano e fuori tiro, beve le due pozioni e lancia *forza del toro* e *arma corrotta* sulla lancia: quattro azioni standard, in quattro round; durano tutti oltre il round 6 della scena. *Incuti paura* lo tiene per un difensore con 5 DV o meno: sugli eroi non ha effetto. *Durante il combattimento*: nei passaggi radenti tiene l'Aura di Disperazione sui nani vicini al drago, così Presenza Terrificante e soffio trovano TS più bassi; quando il drago carica, colpisce in sella con la lancia (Attacco in Sella, Carica Devastante) e spende Punire il Bene sul primo leader nanico o paladino a portata. Se il drago atterra, scende a coprirgli il fianco con la spada bastarda e cerca di fiancheggiare per l'attacco furtivo. *Morale*: se Fauci fugge, resta in sella e lascia il campo con lui; sotto i 30 pf, disarcionato e col drago lontano, combatte fino alla morte: per un Guardia Nera arrendersi ai nani è peggio della fine. Che cosa sa, se lo prendono vivo, e il blocco «Se lo divinano»: `ARC08-10-ESITI-E-CONTINGENZE.md` §4.2 `[CANONE — DM 2026-10-19, D15]`.
 
 <div style="page-break-before:always"></div>
 
@@ -354,10 +372,10 @@ SIMBOLI TATTICI:
 *   **Tattico Superiore (Str):** Come azione gratuita, può fornire +2 bonus a un tipo di tiro (attacco, danno, TS) a tutti gli alleati entro 18m per 1 round.
 
 **Talenti:** Arma Focalizzata (Spada Bastarda), Arma Specializzata (Spada Bastarda), Critico Migliorato (Spada Bastarda), Volontà di Ferro, Attacco Poderoso, Incalzare, Arma Focalizzata Superiore (Spada Bastarda), Competenza nelle Armi Esotiche (Spada Bastarda), Robustezza, Robustezza Migliorata, Iniziativa Migliorata. Volontà di Ferro al posto di Schivare, Robustezza Migliorata al posto di Incalzare Potenziato `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`.
-**Abilità:** Intimidire +16, Cavalcare +3 `[INFERRED — Come spende i punti abilità, e quanti ne dà il Signore della Guerra?; base: Guerriero 11 con Int 8 dà 14 punti, la classe di prestigio forse 3; Ascoltare e Osservare non sono abilità del guerriero, e la penalità di armatura è −6]`
+**Abilità:** Intimidire +16, Cavalcare +3 `[CANONE — DM 2026-12-09, card]`
 **Equipaggiamento:** *Armatura Completa Demoniaca +2* (Resistenza al Fuoco 10), *Scudo Pesante in Acciaio +1 con Spuntoni*, *Spada Bastarda Demoniaca +1*, *Mantello della Resistenza +2*, *Arco Composito Lungo Poderoso +1 (+6 For)*, *Amuleto dell'Armatura Naturale +1*, *Anello di Protezione +1* `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]` e 2 *Pozioni di Cura Ferite Gravi*.
 
-**Tattiche:** Grimjaw è un comandante, non un combattente solitario. Rimane sempre protetto dalle sue Guardie Nere Orog. Usa Tattico Superiore ogni round per potenziare le sue truppe. Attiva la Furia Comandante solo quando la battaglia raggiunge il suo culmine o viene ingaggiato personalmente. La sua morte causa un crollo del morale di -3 a tutto l'esercito. *Morale* `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`: non combatte fino alla morte. Sotto metà dei pf (61) ripiega dietro le Guardie Nere, e lì beve una *cura ferite gravi*; sotto un quarto (30), o se cade Fauci, suona la ritirata e torna al campo. Resta solo se Thorik lo ha sfidato davanti all'esercito: lì l'arroganza è più forte della prudenza.
+**Tattiche:** Grimjaw è un comandante, non un combattente solitario. Rimane sempre protetto dalle sue Guardie Nere Orog. Usa Tattico Superiore ogni round per potenziare le sue truppe. Attiva la Furia Comandante solo quando la battaglia raggiunge il suo culmine o viene ingaggiato personalmente. La sua morte causa un crollo del morale di -3 a tutto l'esercito. *Morale* `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`: non combatte fino alla morte. Sotto metà dei pf (61) ripiega dietro le Guardie Nere, e lì beve una *cura ferite gravi*; sotto un quarto (30), o se cade Fauci, suona la ritirata e torna fra i suoi. Resta solo se Thorik lo ha sfidato davanti all'esercito: lì l'arroganza è più forte della prudenza.
 
 > **Fonti e verifica 3.5**: l'**orog** non è nell'SRD
 > [Private source — Monsters of Faerûn]; il **Signore della Guerra** non è
@@ -378,9 +396,7 @@ SIMBOLI TATTICI:
 > + 1 (anello); BAB 11 + 3; spada 14 + 7 (For) + 1 (arma) + 2 (le due Arma
 > Focalizzata) = +24, danno 7 + 2 (Specializzata) + 1 = +10; Tempra 7 + 3 +
 > 2 (Cos) + 2 (mantello) = +14, Volontà 3 + 1 − 1 + 2 + 2 (Volontà di
-> Ferro) = +7 `[INFERRED — Che progressione di TS ha il Signore della
-> Guerra?; base: la classe non è identificata; qui Tempra buona, +3/+1/+1 al
-> 3°]`; la CD della Presenza è 10 + 7 (½ di 14) + 2 (Car) = 19. 14 livelli
+> Ferro) = +7 `[CANONE — DM 2026-12-09, card]`; la CD della Presenza è 10 + 7 (½ di 14) + 2 (Car) = 19. 14 livelli
 > danno 11 talenti (5 generici, 6 da guerriero). Schivare esce perché chiede
 > Des 13 (SRD).
 >
@@ -460,14 +476,14 @@ SIMBOLI TATTICI:
 **Velocità:** 6m
 **Attacco Base:** +16; 
 **Lotta:** +21
-**Attacco:** *Martello da Guerra degli Antenati +3* +26 in mischia (1d8+12/19-20/x3)
-**Attacco Completo:** *Martello da Guerra degli Antenati +3* +26/+21/+16/+11 in mischia (1d8+12/19-20/x3)
+**Attacco:** *Martello da Guerra degli Antenati +2* +25 in mischia (1d8+11/19-20/x3)
+**Attacco Completo:** *Martello da Guerra degli Antenati +2* +25/+20/+15/+10 in mischia (1d8+11/19-20/x3)
 **Attacchi Speciali:**
 *   **Presenza Regale (Str):** Alleati nanici entro 18m ottengono +3 morale a tiri per colpire e danni.
 *   **Chiamata alle Armi (Str):** 3/giorno, come azione standard, tutti i nani entro 60m ottengono un bonus morale di +5 ai tiri per colpire e ai TS contro paura per 5 round.
 
 **Talenti:** Arma Focalizzata (Martello da Guerra), Arma Specializzata (Martello da Guerra), Attacco Poderoso, Incalzare, Incalzare Potenziato, Robustezza, Volontà di Ferro, Arma Focalizzata Superiore (Martello da Guerra), Arma Specializzata Superiore (Martello da Guerra), Critico Migliorato (Martello da Guerra), Tempra Possente, Riflessi Fulminei, Autorità, Spezzare Migliorato (gli ultimi sette confermati dal DM, 2026-10-18: 15 livelli di guerriero e 2 di aristocratico danno 14 talenti).
-**Equipaggiamento:** *Corona dei Re Hammerfist* (+4 Car, *Comando* 3/giorno), *Armatura Completa Ancestrale +4*, *Scudo Pesante Runico +3* (RI 19; le rune danno +2 ai TS contro incantesimi), *Martello da Guerra degli Antenati +3* (*Ritornante*, *Annientatore*), *Anello di Protezione +2* (è la fonte della deflessione).
+**Equipaggiamento:** *Corona dei Re Hammerfist* (+4 Car, *Comando* 3/giorno), *Armatura Completa Ancestrale +4*, *Scudo Pesante Runico +3* (RI 19; le rune danno +2 ai TS contro incantesimi), *Martello da Guerra degli Antenati +2* (*Ritornante*, *Annientatore*; +5 equivalenti), *Anello di Protezione +2* (è la fonte della deflessione).
 
 **Tattiche:** *Prima del combattimento*: resta al centro della linea, dove la Presenza Regale (18 m) copre più nani possibile; se vede arrivare l'assalto, spende la prima Chiamata alle Armi sul primo urto. *Durante il combattimento*: round 1 Chiamata alle Armi (+5 ai nani entro 60 m); poi attacco completo sul nemico più grosso a portata, con Attacco Poderoso contro i giganti e senza contro i bersagli corazzati; usa *Comando* della Corona («In ginocchio!») su chi minaccia un ferito, e tiene la seconda e la terza Chiamata per quando una breccia cede o il drago passa basso. *Morale*: non lascia il campo finché un nano è in piedi; sotto i 50 pf lo trascinano via le Guardie Reali o Borin, ed è l'unico modo in cui ripiega.
 
@@ -544,6 +560,7 @@ SIMBOLI TATTICI:
 > dominio della Protezione dà 1/giorno una protezione al tocco, +12 di
 > resistenza al prossimo TS (SRD) (scelta del DM sulla card del 2026-11-19).
 
+*Numeri di Dana:* Volontà +18 e Ascoltare +21 vengono dalla classe (Cantante Divina), senza fonte SRD.
 
 <div style="page-break-before:always"></div>
 
@@ -792,19 +809,20 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Iniziativa:** +1; 
 **Sensi:** Scurovisione 18m; Ascoltare +2, Osservare +2
 **Caratteristiche:** For 20, Des 13, Cos 20, Int 10, Sag 10, Car 12
-**CA:** 25 (+1 Des, +10 armatura, +3 scudo, +1 schivare), contatto 12, colto alla sprovvista 23
+**CA:** 26 (+1 Des, +10 armatura, +3 scudo, +1 schivare, +1 schivare da Campione Nanico), contatto 13, colto alla sprovvista 26 (Schivare Prodigioso del Campione Nanico al 2° livello, il Difensore Nanico dell'SRD: i bonus di schivare restano)
 **PF:** 142 (10d10+3d12+68)
-**TS:** Tempra +13, Riflessi +6, Volontà +8
+**TS:** Tempra +15, Riflessi +5, Volontà +8
 **Velocità:** 6m
 **Attacco Base:** +13; 
 **Lotta:** +18
 **Attacco:** *Martello da Guerra degli Avi +2* +21 in mischia (1d8+9/x3)
 **Attacco Completo:** *Martello da Guerra degli Avi +2* +21/+16/+11 in mischia (1d8+9/x3)
-**Abilità Speciali:** Postura Difensiva (+4 For/Cos, +2 TS Vol, 3/giorno), Colpo Devastante (+4d6 danni, 3/giorno), Presenza Comandante (+2 morale alleati entro 9m).
-**Talenti:** Attacco Poderoso, Incalzare, Arma Focalizzata (Martello da Guerra), Arma Specializzata (Martello da Guerra), Robustezza, Schivare, Volontà di Ferro, Resistenza Fisica, Spezzare Migliorato, Riflessi in Combattimento (gli ultimi tre aggiunti dal lotto, confermati dal DM il 2026-10-18).
-**Abilità:** Intimidire +17, Artigianato (pietra) +12, Ascoltare +2, Osservare +2, Percepire Intenzioni +2, Diplomazia +1, Scalare −1, Nascondersi −5, Muoversi Silenziosamente −5 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`).
+**Attacco Poderoso (a una mano con lo scudo: i danni crescono di 1× la penalità, SRD):** togli 3: +18/+13/+8 (1d8+12/×3); togli 6: +15/+10/+5 (1d8+15/×3); togli 10: +11/+6/+1 (1d8+19/×3).
+**Abilità Speciali:** Postura Difensiva (2/giorno al 3° livello di Campione Nanico: +2 For, +4 Cos, +2 resistenza a tutti i TS, +4 CA schivare; durata 10 round (3 + mod Cos 24), poi senza fiato: −2 For fino a fine scontro), Schivare Prodigioso (Campione Nanico 2°, SRD Dwarven Defender), Colpo Devastante (+4d6 danni, 3/giorno) [Private source], Presenza Comandante (+2 morale ai tiri salvezza degli alleati entro 9 m) [Private source].
+**Talenti:** Attacco Poderoso, Incalzare, Arma Focalizzata (Martello da Guerra), Arma Specializzata (Martello da Guerra), Robustezza, Schivare, Volontà di Ferro, Resistenza Fisica, Spezzare Migliorato, Riflessi in Combattimento (gli ultimi tre aggiunti dal lotto, confermati dal DM il 2026-10-18), Incalzare Potenziato (`[CANONE — DM 2026-12-16, card «Borin: Incalzare Potenziato»]`: l'undicesimo talento, quello generale del 12° livello, che non cambia nessun numero).
+**Abilità:** Intimidire +17, Artigianato (pietra) +12, Ascoltare +2, Osservare +2, Percepire Intenzioni +2, Diplomazia +1, Sopravvivenza +0, Scalare −1, Nascondersi −5, Muoversi Silenziosamente −5 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`).
 **Lingue:** Comune, Nanico.
-**Equipaggiamento:** *Armatura Completa Nanica +2*, *Scudo Pesante Runico +1*, *Martello da Guerra degli Avi +2* (Ritornante), 3 *Pozioni di Cura Ferite Gravi*.
+**Equipaggiamento:** *Armatura Completa Nanica +2*, *Scudo Pesante Runico +1*, *Martello da Guerra degli Avi +2* (nessuna proprietà di ritorno: vale solo per le armi da lancio, SRD), 3 *Pozioni di Cura Ferite Gravi*.
 
 **Tattiche di Combattimento:**
 - **Aprire:** Carica devastante contro l'élite nemica
@@ -814,9 +832,9 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 
 > **Verifica 3.5 (versione più forte)**: il Campione Nanico si legge come il
 > Difensore Nanico dell'SRD (dado vita d12, chiede Schivare, Resistenza Fisica e
-> Robustezza): 10d10+3d12+68 dà i 142 pf. Schivare entra nella CA
-> (25). Arma Focalizzata porta il martello a +21. Colpo Devastante, Presenza
-> Comandante e la Postura 3/giorno al 3° livello sono della classe della
+> Robustezza): 10d10+3d12+68 dà i 142 pf. Schivare e il Difensore Nanico entrano nella CA
+> (26). Arma Focalizzata porta il martello a +21. Colpo Devastante, Presenza
+> Comandante e la Postura 2/giorno al 3° livello sono della classe della
 > campagna, non dell'SRD [Private source — classe della campagna]. PF1e:
 > Difensore Inamovibile (*stalwart defender*), non si applica.
 
@@ -834,20 +852,23 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 
 **Iniziativa:** +4; 
 **Sensi:** Scurovisione 18m; Ascoltare +18, Osservare +18
-**CA:** 21 (+5 armatura, +4 Des, +1 schivare, +1 naturale), contatto 15, colto alla sprovvista 16
+**CA:** 20 (+5 armatura, +4 Des, +1 naturale), contatto 14, colto alla sprovvista 16
 **PF:** 102 (12d8+48)
-**TS:** Tempra +12, Riflessi +14, Volontà +9
-**Velocità:** 9m
-**Attacco Base:** +11; 
-**Lotta:** +14
-**Attacco:** *Arco Lungo Composito Potente (+3) +3* +19 a distanza (1d8+6/x3)
-**Attacco Completo:** *Arco Lungo Composito +3* +19/+14/+9 a distanza (1d8+6/x3), o *Asce Gemelle +2* +16/+11 (1d6+5) con una, +14/+9 (1d6+5) e +14 (1d6+3) con due
-**Abilità Speciali:** Nemico Prescelto (Orchi +6, Giganti +4, Draghi +2, a colpire e ai danni), Stile di Combattimento Migliorato (Tiro Rapido, Tiro Multiplo), Andatura Montana (ignora terreno difficile in montagna), Comando Balestrieri (+4 attacco a unità di tiratori entro 18m).
+**TS:** Tempra +14, Riflessi +11, Volontà +5
+**Velocità:** 6m
+**Attacco Base:** +12; 
+**Lotta:** +15
+**Attacco:** *Arco Lungo Composito Potente (+3) +3* +20 a distanza (1d8+6/x3)
+**Attacco Completo:** *Arco Lungo Composito +3* +20/+15/+10 a distanza (1d8+6/x3), o *Asce da Mano +2* +17/+12/+7 (1d6+5) con una; con due, senza il talento, +13/+8/+3 (1d6+5) e +9 (1d6+3)
+**Abilità Speciali:** Nemico Prescelto (Orchi +4, Giganti +2, a colpire e ai danni), Stile di Combattimento Migliorato (Tiro Rapido, Tiro Multiplo), Andatura Montana (ignora terreno difficile in montagna), Comando Balestrieri (+4 attacco a unità di tiratori entro 18m).
+**Capacità del Cragtop Archer 4° (Races of Stone):** Scalatrice Abile (non perdi il bonus di Destrezza alla CA mentre scali); Vista Lontana (metà della penalità di distanza a Osservare, −1 ogni 6 m invece di −1 ogni 3 m, e −1 per incremento di gittata ai tiri a distanza invece di −2); Colpo dall'Alto (+2 ai danni con un attacco a distanza da posizione più alta del bersaglio); Tiro ad Arco (con almeno 12 m di spazio libero sopra di te, la gittata massima è di quindici incrementi invece di dieci); Tiro all'Orizzonte (azione a round completo: un solo attacco a distanza senza penalità di gittata, entro la gittata massima). Mountain Warrior: +1 a colpire con un attacco a distanza da posizione più alta del bersaglio, e chi ti attacca in mischia da posizione più alta non ha il suo +1. `[CANONE — DM 2026-12-18, card «Dara: talento per Mountain Warrior» e «Dara: capacità del Cragtop Archer»]`
 **Caratteristiche:** For 16, Des 18, Cos 18, Int 12, Sag 14, Car 10 (Cos 18 per i pf)
-**Talenti:** Tiro Ravvicinato, Tiro Preciso, Resistenza Fisica, Combattere con Due Armi, Arma Focalizzata (Arco Lungo Composito), Schivare (la CA conta il bonus di schivare).
-**Abilità:** Osservare +18, Ascoltare +18 (+24 contro gli orchi), Nascondersi +24 (con il *mantello elfico*), Muoversi Silenziosamente +19, Sopravvivenza +17 (+19 all'aperto, +23 sulle tracce degli orchi), Scalare +18, Conoscenze (natura) +18 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). Il punto in più di Osservare e Ascoltare (+18 contro il +17 del conto) si legge come un bonus dell'Esploratrice dei Picchi `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`.
+**Talenti:** Tiro Ravvicinato, Tiro Preciso (prerequisito: Tiro Ravvicinato), Resistenza Fisica (è l'Endurance dell'SRD: bonus del Ranger al 3°), Arma Focalizzata (Arco Lungo Composito), Mountain Warrior (Races of Stone, prerequisito del Cragtop Archer: Sopravvivenza 5 gradi e BAB +3), Tiro Lontano (Far Shot, prerequisito Tiro Ravvicinato) (`[CANONE — DM 2026-12-16, card «Dara: Tiro Lontano»]`: occupa lo spazio generale che Resistenza Fisica lasciava libero; porta l'incremento di gittata dell'arco lungo composito a 49,5 m, come scrivono carta e ARC08-02). Sono sei: cinque da livello (1°, 3°, 6°, 9°, 12°: Tiro Ravvicinato, Tiro Preciso, Arma Focalizzata, Mountain Warrior, Tiro Lontano) più Resistenza Fisica, bonus del Ranger al 3° (SRD feats.md). Combattere con Due Armi esce.
+
+*Nota sui talenti:* sei, di cui cinque a scelta (quanti ne ha un 12° livello: 1°, 3°, 6°, 9°, 12°, SRD) più Resistenza Fisica; Tiro in Movimento e Mobilità escono (scelta del DM sulla card del 2026-11-19); Schivare esce per Mountain Warrior, richiesto dal Cragtop Archer (scelta del DM, 2026-12-17).
+**Abilità:** Osservare +18, Ascoltare +18 (+22 contro gli orchi), Nascondersi +24 (con il *mantello elfico*), Muoversi Silenziosamente +19, Sopravvivenza +17 (+19 all'aperto, +23 sulle tracce degli orchi all'aperto), Scalare +18, Conoscenze (natura) +18, Percepire Intenzioni +2, Diplomazia +0, Intimidire +0 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). Il punto in più di Osservare e Ascoltare (+18 contro il +17 del conto) si legge come un bonus dell'Esploratrice dei Picchi `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`.
 **Lingue:** Comune, Nanico, Gigante.
-**Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito Elfico +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, *Asce Naniche Gemelle +2*, *Mantello Elfico*, cannocchiale (senza, le CD per contare l'orda dal crinale salgono di 10).
+**Equipaggiamento:** *Armatura di Cuoio Borchiato +2*, *Arco Lungo Composito +3*, 20 *Frecce +2*, 10 *Frecce Anatema degli Orchi*, 5 *Frecce Ricercanti*, 2 *Asce da Mano +2*, *Amuleto dell'Armatura Naturale +1* (2.000 mo), *Mantello Elfico*, cannocchiale nanico ×10, non magico, senza bonus a Osservare (senza, dell'orda dal crinale si vede solo la massa).
 
 **Tattiche di Combattimento:**
 - **Posizionamento:** Cerca sempre terreno sopraelevato
@@ -856,17 +877,16 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 - *Morale*: sotto i 30 pf lascia la posizione per la successiva e continua a tirare; non si arrende agli orchi.
 
 > **Verifica 3.5 (versione più forte)**: l'armatura di cuoio borchiato +2 vale
-> +5 (CA 21). 12d8+36 non arriva a 98: Cos 18 dà 102. Bonus d'attacco con
-> l'arco +11 BAB, +4 Des, +3 arco, +1 Arma Focalizzata = +19.
-> Talenti: cinque a scelta, quanti ne ha un 12° livello (1°, 3°, 6°, 9°, 12°, SRD); Tiro in Movimento e Mobilità escono (scelta del DM sulla card del 2026-11-19).
+> +5 (CA 20 senza Schivare, che ha lasciato il posto a Mountain Warrior). 12d8+36 non arriva a 98: Cos 18 dà 102. Bonus d'attacco con
+> l'arco +12 BAB, +4 Des, +3 arco, +1 Arma Focalizzata = +20.
+> Talenti: cinque a scelta, quanti ne ha un 12° livello (1°, 3°, 6°, 9°, 12°, SRD); Tiro in Movimento e Mobilità escono (scelta del DM sulla card del 2026-11-19); Schivare esce per Mountain Warrior, richiesto dal Cragtop Archer (scelta del DM, 2026-12-18).
 > <!-- storico: fino al 2026-11-19 «Non SRD (DM 2026-10-18, vince la versione più forte): Tiro in Corsa resta, con Mobilità aggiunta come suo prerequisito SRD», due talenti oltre il conto -->
-> PF1e: il ranger del 12° ha nove talenti (sei di livello e tre di stile), e i suoi sette ci stanno: in PF1e la scheda è legale. Il terzo nemico prescelto e i
-> bonus +6/+4/+2 vengono dall'Esploratrice dei Picchi, classe non dell'SRD
-> [Private source — classe della campagna]. Restano come la scheda li dà.
+> PF1e: il ranger del 12° ha nove talenti (sei di livello e tre di stile), e i suoi sette ci stanno: in PF1e la scheda è legale. I due nemici prescelti (orchi +4, giganti +2) sono quelli del ranger 8° dell'SRD: scelta del DM 2026-12-25 `[CANONE — DM 2026-12-25, card «+4, come da regole»]`. L'Esploratrice dei Picchi non ne aggiunge un terzo.
 > Il bonus vale a colpire e ai danni: è la lettura di PF1e (Ranger, Favored
 > Enemy), ⚠️ non SRD 3.5, che lo dà ai danni e a cinque abilità e non ai
 > tiri per colpire (ADR-0118). Fra le letture legali il DM tiene la più
 > forte `[CANONE — DM 2026-11-25, card «schede canone di Yrsa e Dara»]`.
+> Attacco base e tiri salvezza: l'Esploratrice dei Picchi è il **Cragtop Archer** di Races of Stone (5 livelli; al 4° BAB +4, Tempra +4, Riflessi +1, Volontà +1) `[CANONE — DM 2026-12-17, card «Dara: Highland Stalker o Cragtop Archer di Races of Stone?»: Cragtop Archer]`. Col ranger 8° dell'SRD (BAB +8, Tempra +6, Riflessi +6, Volontà +2) e Cos 18, Des 18, Sag 14: BAB +12, Tempra +14, Riflessi +11, Volontà +5. Non dà Nemico Prescelto. Requisiti: BAB +6, Scalare 10 gradi, Osservare 5, Sopravvivenza 5, Tiro Lontano e Mountain Warrior.
 > PF1e: Viandante dell'Orizzonte (*horizon walker*), non si applica.
 
 **Momenti Eroici Consigliati:**
@@ -881,17 +901,19 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Personalità e Ruolo:**
 > *"Harbek è anziano per gli standard di battaglia (280 anni) ma la sua fede in Moradin brucia come lava fusa. La sua barba bianca è decorata con rune sacre d'oro, e i suoi occhi grigio acciaio vedono il divino in ogni battaglia. È il consigliere spirituale di Re Thorek e il custode delle tradizioni più antiche."*
 
+*Nota di regola:* 280 anni supera la soglia «venerabile» dell'SRD (250) e i modificatori d'età non sono applicati; nessuna scelta di Jfs a verbale.
+
 **Iniziativa:** +1; 
 **Sensi:** Scurovisione 18m; Ascoltare +6, Osservare +6
 **CA:** 22 (+1 Des, +8 armatura, +3 scudo), contatto 11, colto alla sprovvista 21
 **PF:** 114 (12d8+60)
-**TS:** Tempra +13, Riflessi +7, Volontà +16
+**TS:** Tempra +14, Riflessi +5, Volontà +17
 **Caratteristiche:** For 16, Des 12, Cos 20, Int 13, Sag 22, Car 15 (For e Cos, Cos con *Amuleto della Salute +2*)
 **Velocità:** 6m
 **Attacco Base:** +8; 
 **Lotta:** +11
-**Attacco:** *Martello da Guerra Sacro +2* +13 in mischia (1d8+5)
-**Abilità Speciali:** Scacciare Non Morti 9/giorno (+4 bonus), Rune di Potere 3/giorno (+1 bonus potenziamento per 1 ora), Benedizione di Massa (+1 morale alleati entro 18m per 10 min), Controllo Pietra.
+**Attacco:** *Martello da Guerra Sacro +2* +13/+8 in mischia (1d8+5)
+**Abilità Speciali:** Scacciare Non Morti 9/giorno (+4 bonus; danni 2d6+11), Rune di Potere 3/giorno (+1 bonus potenziamento per 1 ora), Benedizione di Massa (+1 morale alleati entro 18m per 10 min), Controllo Pietra.
 **Incantesimi da Chierico (CL 12°; 6/7+1/6+1/5+1/4+1/4+1/3+1 per giorno, con Sag 22; Domini Protezione e Terra):**
 <!-- storico: fino al 2026-11-19 Domini Guerra e Terra, Arma Focalizzata dal dominio e martello +14, Colpo Infuocato nello slot di dominio di 5° e Comunione fra gli altri; Scrivere Pergamene fra i talenti (scelta del DM sulla card del 2026-11-19) -->
 *   6° (CD 22): *Guarigione*, *Ferire*, *Barriera di Lame*, *Pelle di Pietra* (D)
@@ -902,7 +924,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 *   1° (CD 17): *Cura Ferite Leggere* (x4), *Benedizione* (x2), *Favore Divino*, *Santuario* (D)
 *   0°: *Guida*, *Individuazione del Magico*, *Luce*, *Riparare*, *Resistenza*, *Virtù*
 **Talenti:** Incantesimi Potenziati, Creare Oggetti Meravigliosi, Volontà di Ferro, Scacciare Extra, Incidere Rune [Private source — Forgotten Realms Campaign Setting].
-**Abilità:** Concentrazione +20, Conoscenze (religione) +8, Sapienza Magica +16, Ascoltare +6, Osservare +6, Percepire Intenzioni +6, Sopravvivenza +6, Guarire +6, Diplomazia +2, Intimidire +2, Artigianato (pietra) +11, Nascondersi −5, Muoversi Silenziosamente −5 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). Ascoltare e Osservare erano +5: con Sag 22 sono +6.
+**Abilità:** Concentrazione +20, Conoscenze (religione) +8, Sapienza Magica +16, Ascoltare +6, Osservare +6, Percepire Intenzioni +6, Sopravvivenza +6, Guarire +6, Diplomazia +2, Intimidire +2, Artigianato (pietra) +11, Scalare −3, Equilibrio −5, Nascondersi −5, Muoversi Silenziosamente −5 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). Ascoltare e Osservare erano +5: con Sag 22 sono +6.
 **Lingue:** Comune, Nanico, Terran.
 **Equipaggiamento:** *Armatura a Bande +2*, *Scudo Pesante Runico +1* (RI 15), *Martello da Guerra Sacro +2*, *Simbolo Sacro di Mithral*.
 
@@ -922,6 +944,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 > [Private source — Forgotten Realms Campaign Setting], che chiede il talento
 > Incidere Rune: è fra i talenti, e per stare nei cinque di un 12° livello
 > esce Scrivere Pergamene (scelta del DM sulla card del 2026-11-19).
+> `[CANONE — DM 2026-12-16, card «Harbek: competenza del martello»: la classe di prestigio Runecaster gli dà la competenza nelle armi da guerra, quindi il martello da guerra sacro vale +13/+8]`
 > Incidere Rune chiede Int 13 e il Runecaster 8 gradi in Artigianato
 > (FRCS p. 36 e p. 51, verificato su dnd.arkalseif.info il 2026-11-19):
 > l'aumento del 12° va su Int (Car 16 → 15, Scacciare 10 → 9) e 8 gradi
@@ -947,21 +970,21 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **CA:** 20 (+4 armatura, +4 Des, +1 naturale, +1 schivare), contatto 15, colto alla sprovvista 15
 **PF:** 90 (12d6+48)
 **TS:** Tempra +7, Riflessi +14, Volontà +9
-**Velocità:** 9m
-**Attacco Base:** +8; 
-**Lotta:** +10
-**Attacco:** *Stocco Affilato +1* +13 in mischia (1d6+3/15-20)
-**Abilità Speciali:** Musica Bardica 8/giorno (Ispirare Coraggio +2, Suggestione, etc.), Canto di Guerra Nanico (+1 morale ai nani oltre Ispirare Coraggio: +3 agli attacchi), Attacco Furtivo +1d6, Abilità da Spia (Camuffare, Raggirare, Nascondere Oggetti).
+**Velocità:** 6m
+**Attacco Base:** +9 `[CANONE — DM 2026-12-16, card «Dara TS e BAB di Nala» (ricalcolo dalle classi): Bardo 8 SRD +6 e Spia Maestra 4 +3, Spymaster del Complete Adventurer p. 76, dnd.arkalseif.info]`; 
+**Lotta:** +11
+**Attacco:** *Stocco Affilato +1* +14/+9 in mischia (1d6+3/15-20)
+**Abilità Speciali:** Musica Bardica 8/giorno (Ispirare Coraggio +2, Suggestione, etc.), Canto di Guerra Nanico (+3 invece di +2 per i nani con Ispirare Coraggio, a colpire, ai danni e ai TS contro paura e charme) `[CANONE — DM 2026-12-12, card «Canto di Guerra Nanico»]`, Attacco Furtivo +1d6, Abilità da Spia (Camuffare, Raggirare, Nascondere Oggetti).
 **Incantesimi da Bardo Conosciuti (CL 8°; 3/4/4/2 per giorno, con Car 18):**
-*   3° (CD 17): *Velocità*, *Suggestione*, *Dissolvi Magie*
-*   2° (CD 16): *Invisibilità*, *Immagine Speculare*, *Silenzio*, *Frantumare*
+*   3° (CD 17): *Velocità*, *Immagine Maggiore* `[CANONE — DM 2026-12-20]`, *Dissolvi Magie*
+*   2° (CD 16): *Invisibilità*, *Immagine Speculare*, *Silenzio*, *Suggestione*
 *   1° (CD 15): *Charme su Persone*, *Identificare*, *Immagine Silenziosa*, *Cura Ferite Leggere*
 *   0°: *Suono Fantasma*, *Prestidigitazione*, *Individuazione del Magico*, *Lettura del Magico*, *Mano Magica*, *Messaggio*
 **Caratteristiche:** For 14, Des 18, Cos 18, Int 14, Sag 10, Car 18 (Cos 18 per i pf)
 **Talenti:** Schivare, Mobilità, Arma Accurata, Volontà di Ferro, Abilità Focalizzata (Raggirare) (Arma Accurata al posto della Competenza nello Stocco, che un bardo ha già).
-**Abilità:** Diplomazia +23, Raggirare +22, Intrattenere (canto) +16, Ascoltare +15, Osservare +15, Camuffare +14 (+16 per recitare una parte), Nascondersi +14, Muoversi Silenziosamente +14, Raccogliere Informazioni +12, Percepire Intenzioni +10, Sapere bardico +10, Acrobazia +9, Intimidire +6, Falsificare +6, Conoscenze (locali) +7 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). I punti abilità della Spia Maestra (8 + Int a livello) e Osservare come sua abilità di classe sono `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`.
+**Abilità:** Diplomazia +23, Raggirare +22, Intrattenere (canto) +16, Ascoltare +15, Osservare +15, Camuffare +14 (+16 per recitare una parte), Nascondersi +14, Muoversi Silenziosamente +14, Raccogliere Informazioni +12, Percepire Intenzioni +10, Sapere bardico +10, Acrobazia +9, Intimidire +6, Falsificare +6, Scalare +2, Equilibrio +4, Conoscenze (locali) +7 (conto grado per grado: `plans/esperimenti/giro-arc08-sessione1-2026-10-21/ABILITA-PREGEN.md`). I punti abilità della Spia Maestra (8 + Int a livello) e Osservare come sua abilità di classe sono `[CANONE — DM 2026-11-04, P16, le forze e i pregen]`.
 **Lingue:** Comune, Nanico, Orchesco, Goblin: capisce gli ordini dell'orda entro 9 m con Ascoltare CD 15.
-**Equipaggiamento:** *Armatura di Cuoio +2* (Senza Tracce), *Stocco Elfico Affilato +1*, 8 *Pugnali da Lancio +1*, *Kit da Scasso Perfetto*.
+**Equipaggiamento:** *Armatura di Cuoio +2* `[CANONE — DM 2026-12-16, card «Nala: kit e armatura»: il *Kit da Scasso Perfetto* torna sulla scheda; l'armatura resta di cuoio +2, senza effetto «Senza Tracce»]`, *Stocco Affilato +1*, 8 *Pugnali da Lancio +1*, *Amuleto dell'Armatura Naturale +1* (2.000 mo), *Kit da Scasso Perfetto*.
 
 **Tattiche di Combattimento:**
 - **Inizio Battaglia:** Buff alleati con Inspire Courage e Haste
@@ -971,7 +994,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 
 > **Verifica 3.5 (versione più forte)**: lo stocco affilato ha critico 15-20.
 > Un bardo sa già usare lo stocco: il talento passa ad Arma Accurata, che
-> spiega il +13 (BAB +8, Des +4, +1 arma). Bardo 8° con Car 18: 3/4/4/2 al
+> spiega il +14 (BAB +9, Des +4, +1 arma). Bardo 8° con Car 18: 3/4/4/2 al
 > giorno, e quattro incantesimi di 1° conosciuti (*Sonno* esce). 12d6+36
 > non arriva a 84: Cos 18 dà 90. CA 20 con Schivare.
 > La Spia Maestra è lo Spymaster [Private source — Complete Adventurer, p. 76]
@@ -1005,13 +1028,13 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **Velocità:** 6m
 **Attacco Base:** +6;
 **Lotta:** +5
-**Attacco:** *Bastone del Fuoco* (bastone ferrato) +5 in mischia (1d6−1)
+**Attacco:** *bastone ferrato* non magico +5 in mischia (1d6−1)
 **Attacco Completo:** *Bastone del Fuoco* +5/+0 in mischia (1d6−1)
 **Abilità Speciali:** tratti dei nani; Sapere (+10, come la conoscenza bardica); Segreti della Maestra del Sapere: Conoscenza Applicabile (talento Incantesimi Rapidi) e Altro Arcano Ritrovato (uno slot di 2° in più).
 **Talenti:** Scrivere Pergamene (bonus da mago), Iniziativa Migliorata, Incantesimi Focalizzati (Invocazione), Abilità Focalizzata (Conoscenze arcane), Incantesimi Massimizzati (bonus da mago), Incantesimi Potenziati, Creare Bacchette (bonus da mago), Incantesimi Focalizzati Superiore (Invocazione), Incantesimi Rapidi (dal segreto).
 **Abilità:** Conoscenze (arcane) +26, Sapienza Magica +25, Conoscenze (storia) +23, Concentrazione +20, Decifrare Scritture +17, Conoscenze (piani) +17, Conoscenze (religioni) +17, Conoscenze (dungeon) +15.
 **Lingue:** Comune, Nanico, Draconico, Gigante, Orchesco, Terran.
-**Equipaggiamento:** *Bastone del Fuoco* (50 cariche), *Fascia dell'Intelletto +4*, *Amuleto della Salute +2*, *Bracciali dell'Armatura +4*, *Anello di Protezione +2*, *Mantello della Resistenza +3*, *Perla del Potere* (3°), 2 *Pergamene di Palla di Fuoco Ritardata*, 3 *Pozioni di Cura Ferite Moderate*, libro degli incantesimi.
+**Equipaggiamento:** un *bastone ferrato* (non magico), *Bastone del Fuoco* (50 cariche), *Fascia dell'Intelletto +4*, *Amuleto della Salute +2*, *Bracciali dell'Armatura +4*, *Anello di Protezione +2*, *Mantello della Resistenza +3*, *Perla del Potere* (3°), 2 *Pergamene di Palla di Fuoco Ritardata*, 3 *Pozioni di Cura Ferite Moderate*, libro degli incantesimi, polvere di diamante da 250 mo (*pelle di pietra*), uno specchio d'argento da 1.000 mo (*scrutare*) e una perla da 100 mo (*identificare*).
 
 **Incantesimi da Mago (LI 13°; 5/7/8/7/6/5/4/3 al giorno, uno per livello dalla scuola di Invocazione; scuole proibite Ammaliamento e Illusione):**
 *   7° (CD 26 Invocazione, 24 altre): *Palla di Fuoco Ritardata*, *Mano Stringente di Bigby*, *Palla di Fuoco* (rapida)
@@ -1063,16 +1086,16 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 **CA:** 32 (+12 armatura, +5 scudo con Scudo Focalizzato, +1 Des, +2 deviazione, +2 naturale), contatto 13, colta alla sprovvista 31 (−2 quando lancia una sfida, tranne contro il bersaglio)
 **PF:** 114 (12d10+48)
 **TS:** Tempra +14, Riflessi +8, Volontà +10 (+2 contro veleni, incantesimi e capacità magiche)
-**Velocità:** 6m (anche in armatura pesante)
+**Velocità:** 9m con gli *Stivali dell'Andatura e del Balzo* (6m senza, anche in armatura pesante)
 **Attacco Base:** +12;
 **BMC:** +19; **DMC:** 32 (36 contro spingere e sbilanciare)
 **Attacco:** *Ascia da Guerra Nanica +3* +23 in mischia (1d10+10/×3)
-**Attacco Completo:** *Ascia da Guerra Nanica +3* +23/+18/+13 in mischia (1d10+10/×3); con Attacco Poderoso +19/+14/+9 (1d10+18/×3)
+**Attacco Completo:** *Ascia da Guerra Nanica +3* +23/+18/+13 in mischia (1d10+10/×3); con Attacco Poderoso −4 a colpire e +8 ai danni: +19/+14/+9 (1d10+18/×3)
 **Abilità Speciali:**
 - **Stendardo:** finché lo stendardo è visibile, gli alleati entro 18 m hanno +3 morale ai TS contro paura e +2 morale a colpire in carica.
 - **Sfida (4/giorno, azione veloce):** +12 danni in mischia contro il bersaglio (+18 col bonus della razza preferita). I suoi alleati hanno +4 di circostanza a colpire in mischia il bersaglio finché Yrsa lo minaccia (Ordine del Drago), e il bersaglio ha −2 alla CA contro chiunque altro finché resta nella sua area minacciata (Sfida Pressante).
 - **Tattico (3/giorno, azione veloce):** concede un talento di squadra per uso, Muro di Scudi o Difesa Coordinata a sua scelta, agli alleati entro 9 m che la vedono e la sentono, per 9 round `[CANONE — DM 2026-11-25, card «schede canone di Yrsa e Dara»]`.
-- **Strategia (azione standard, una volta per alleato per combattimento):** a ogni alleato entro 9 m, a scelta, +2 schivare alla CA per 1 round, +2 morale a colpire per 1 round, o un movimento immediato.
+- **Strategia (azione standard, una volta per alleato per combattimento):** a ogni alleato entro 9 m, lei compresa, a scelta, +2 schivare alla CA per 1 round, +2 morale a colpire per 1 round, o un movimento immediato.
 - **Aiutare gli Alleati:** quando usa aiutare un altro, l'alleato prende +4 invece di +2.
 - Carica del Cavaliere e Carica Possente valgono solo in sella: sulle mura non si usano.
 **Talenti:** Attacco Poderoso, Arma Focalizzata (ascia da guerra nanica), Robustezza, Volontà di Ferro, Concentrazione Furiosa (Furious Focus), Iniziativa Migliorata; bonus da cavaliere: Riflessi in Combattimento, Scudo Focalizzato; da tattico: Muro di Scudi, Difesa Coordinata (Coordinated Defense).
@@ -1118,7 +1141,7 @@ Chi non vuole guidare un eroe guarda, oppure guida un'unità di nani (statistich
 ### **MECCANICHE DI TRANSIZIONE**
 
 **SESSIONE 3: IL PASSAGGIO DEL TESTIMONE**
-Nel momento culminante della Sessione 3, i PNG giocabili si dissolvono, trasferendo un bonus permanente ai veri PG (i Rumbling Stones), che emergono da una sfera di metallo fuso.
+Nel momento culminante della Sessione 3, i PNG giocabili si dissolvono, trasferendo un bonus permanente ai veri PG (i Rumbling Stones), che emergono da una sfera di metallo fuso. *(Storico: superato dalle scelte del 15/11 e del 25-30/11; nessun bonus passa ai PG.)*
 *   **Da Borin → PG Guerriero:** +2 bonus morale permanente ai tiri per colpire con armi naniche.
 *   **Da Dara → PG Druido/Ranger:** +4 bonus di competenza a Sopravvivenza e Osservare in ambienti montani.
 *   **Da Harbek → PG Monaco/Paladino:** +2 bonus sacro alla CA quando difende un alleato.
@@ -1131,12 +1154,13 @@ Nel momento culminante della Sessione 3, i PNG giocabili si dissolvono, trasfere
 
 ### **COMPOSIZIONE E STRUTTURA TATTICA**
 
-L'esercito è organizzato in quattro linee d'assalto principali, con supporto aereo e sui fianchi.
+L'esercito è organizzato in quattro linee d'assalto principali, con un parco d'assedio, il supporto aereo e il supporto sui fianchi.
 
 *   **1ª LINEA - ONDATA D'URTO (450 unità):** Fanteria Hobgoblin e Orchesca per assorbire le difese iniziali.
 *   **2ª LINEA - FORZA D'URTO (233 unità):** Unità più resistenti, sergenti e comandanti di campo per sfondare le brecce.
-*   **3ª LINEA - SUPPORTO E ARTIGLIERIA (45 unità):** Giganti per il bombardamento e maghi per il controllo del campo.
+*   **3ª LINEA - SUPPORTO E ARTIGLIERIA (55 unità):** 8 Giganti delle Colline e 2 Ettin per il bombardamento; 20 War Adepts, 15 Doom Hand Warpriests e 10 Shamani Draconici per il controllo del campo `[CANONE — DM 2026-12-25, delegata: la composizione dei 55]`.
 *   **4ª LINEA - COMANDO E RISERVA (66 unità):** Il comando centrale, protetto e pronto a sfruttare le debolezze nemiche.
+*   **PARCO D'ASSEDIO E GENIO (45 unità):** 16 orchi serventi delle catapulte, 16 hobgoblin guastatori, 2 ogre Frantumapietra, 2 troll dell'ariete e 9 goblin carrettieri `[CANONE — DM 2026-12-25, delegata: il parco d'assedio]`; statistiche in `ARC08-04` §2.
 *   **SUPPORTO AEREO (1 unità):** Fauci di Palude e il suo cavaliere per terrorizzare e colpire punti strategici.
 *   **FIANCHI (50 unità):** Cavalcature veloci per aggirare le difese.
 ---
@@ -1144,10 +1168,11 @@ L'esercito è organizzato in quattro linee d'assalto principali, con supporto ae
 ### **🔴 ESERCITO DELLA MANO ROSSA (900 unità)**
 *(Statistiche e tattiche complete per ogni tipo di unità)*
 
-*   **Comandanti:** Fauci di Palude (GS 15), Generale Grimjaw (GS 15), Gorthak il Trifronte (GS 12).
-*   **Élite:** Cavaliere Hobgoblin (GS 10), Orog Guardie Nere (GS 7), Sergenti Hobgoblin (GS 5).
+*   **Comandanti:** Fauci di Palude (GS 16), Generale Grimjaw (GS 15), Gorthak il Trifronte (GS 12).
+*   **Élite:** Cavaliere Hobgoblin (GS 11), Orog Guardie Nere (GS 7), Sergenti Hobgoblin (GS 5).
 *   **Supporto Magico:** Doom Hand Warpriests (GS 8, **Tattica:** potenziano le prime linee e usano *Dissolvi Magie*), War Adepts (GS 6, **Tattica:** aprono con *Palla di Fuoco* sulle unità compatte), Shamani Draconici (GS 5, **Tattica:** forniscono resistenza al fuoco e buff).
 *   **Artiglieria:** Giganti delle Colline (GS 7, **Tattica:** bombardano le mura da lontano), Ettin Standard (GS 6).
+*   **Parco d'assedio e genio (45):** orchi serventi, hobgoblin guastatori, ogre Frantumapietra, troll dell'ariete e goblin carrettieri (numeri e schede in `ARC08-04` §2).
 *   **Cavalleria:** Goblin Worg Riders (GS 3, **Tattica:** aggirano i fianchi per colpire arcieri e maghi).
 *   **Fanteria Pesante:** Hobgoblin Guerrieri (GS 2, **Tattica:** la spina dorsale dell'esercito, avanzano dopo la prima ondata).
 *   **Fanteria Leggera:** Hobgoblin Standard (GS 1/2), Fanteria Orchesca (GS 1, **Tattica:** carne da cannone per assorbire le prime perdite).
@@ -1169,6 +1194,12 @@ L'esercito è organizzato in quattro linee d'assalto principali, con supporto ae
 <div style="page-break-before:always"></div>
 
 ### **UNITÀ DI BATTAGLIA COMPLETE: ESERCITO DELLA MANO ROSSA**
+
+> **Nell'assedio col libretto questi non sono i numeri dei reparti.** Valgono
+> quelli di `ARC08-18` §11, già da orda terrificante: AU e DU sono 13 e 23 per
+> gli hobgoblin, 9 e 21 per i guerrieri, 9 e 17 per gli orchi, 10 e 20 per i
+> lupi e goblin. Per la ferocia non si somma nulla `[CANONE — DM 2026-12-25]`.
+> Qui sotto ci sono i valori di base, che la ferocia non cambia.
 
 #### **FANTERIA HOBGOBLIN (30 Unità, 300 creature)**
 *Fanteria Standard, 1ª Linea*
@@ -1445,7 +1476,7 @@ For 18, Des 12, Cos 20, Int 10, Sag 12, Car 10.
 STATISTICHE UNITÀ: 10 Nani Esperti 4° per unità
 - PF Unità: 8/8 | CA Unità: 16 | Morale: -1
 - Attacco Unità: +4 (Martello da Guerra)
-- Capacità: Caricano 6 Baliste Pesanti Naniche (+10, 3d8+2, incremento di gittata 36 m; ognuna la punta un mastro artigliere, Guerriero 8, scheda nel Bestiario), Riparazione Rapida (ripristina 1d4 PF a strutture), Trappole Improvvisate.
+- Capacità: Caricano 10 Baliste Pesanti Naniche (+10, 3d8+2, incremento di gittata 36 m; ricarica: 1 round con 4 serventi, 2 round con 2, vedi `ARC08-02`; ognuna la punta un mastro artigliere, Guerriero 8, scheda nel Bestiario), Riparazione Rapida (ripristina 1d4 PF a strutture), Trappole Improvvisate. Dieci baliste con 4 serventi occupano tutti e 40 gli ingegneri: chi ne stacca per riparare o per le trappole lascia qualche balista a 2 serventi.
 ---
 STATISTICHE CREATURA SINGOLA (Esperto Nano di 4° liv.):
 GS 3; 
@@ -1593,7 +1624,7 @@ I 90 nani superstiti si barricano nella Caverna Sacra. I PG devono affrontare on
 
 
 ### **OBIETTIVO:**
-I PNG sopravvissuti devono proteggere Re Thorek morente e i superstiti nanici fino all'apparizione miracolosa dei Rumbling Stones.
+I PNG sopravvissuti devono proteggere Re Thorek avvelenato e i superstiti nanici fino all'apparizione miracolosa dei Rumbling Stones.
 
 ### **MAPPA: IL CUORE DELLA MONTAGNA**
 > 🗺️ **Griglia ultra-clear:** `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` → MAPPA 5 REVISED (67×53, 1,5 m)
@@ -1617,7 +1648,7 @@ IL CUORE DELLA MONTAGNA - CAVERNA SACRA (100m x 80m)
 ▓    RE 3      MORADIN      RE 4  ▓
 ▓              (CENTRO)           ▓
 ▓                👑               ▓
-▓         [RE THOREK MORENTE]     ▓
+▓         [RE THOREK FERITO]      ▓
 ▓                                 ▓
 ▓ [T] 🛡️ CERCHIO 🛡️ DIFENSIVO 🛡️ ▓
 ▓  ⛪[DANA] 🛡️ 🔵 🛡️ 🔵 🛡️     ▓
@@ -1901,12 +1932,12 @@ Ogni PG può scegliere un'azione speciale:
 <div style="page-break-before:always"></div>
 
 ## **INCONTRO 3B: I RUMBLING STONES ENTRANO IN AZIONE**
-*PE: Appendice C della guida, 2.600 al gruppo (650 a testa). È una rotta, e i PE sono quelli di una rotta: nessun EL dichiarato `[CANONE — DM 2026-10-19, D19]`*
+*PE: Appendice C della guida, 1.980 al gruppo (495 a testa), ricalcolati per il 14° dai PE tarati sul 13°, a GS costante: ×14/13×2^(−1/2) ≈ 0,7615 (DMG tabella 2-6, che a pari GS dà 300 × livello e dimezza ogni due livelli di scarto) `[Private source — DMG 3.5 p. 38]`. È una rotta, e i PE sono quelli di una rotta: nessun EL dichiarato `[CANONE — DM 2026-10-19, D19]` `[CANONE — DM 2026-12-06, risposta sulla card PX di Hammerfist: al −1000 i PG sono al 13°, a Hammerfist nel presente al 14°, il livello passa durante il salto del Rubino]`*
 
 > **Scalare lo scontro** `[CANONE — DM 2026-10-19, D19]` *(i PE restano quelli dell'Appendice C; la riga dice solo chi c'è)*
 > - **Con 3 PG**: Grimjaw entra con cinque guardie invece di dieci; le altre cinque restano nel tunnel a coprire i bugbear in fuga, e il corno del round 11 è l'unico segnale.
 > - **Con 5 PG**: Grimjaw entra con tutte e dieci le guardie, e il sergente hobgoblin della seconda ondata, se è vivo, raduna i suoi quindici in ritirata e li riporta dentro al round 12.
-> - **Stasera**: il gruppo è di 4 PG di 13° (`campaign/state.md` del ramo di gruppo). Non vale nessuna delle due righe: si gioca com'è scritto.
+> - **Stasera**: il gruppo è di 4 PG di 14° (`campaign/state.md` del ramo di gruppo; il 14° si prende al salto del Rubino, `ARC08-11` §3.2-bis). Non vale nessuna delle due righe: si gioca com'è scritto.
 
 ### **OBIETTIVO:**
 I giocatori prendono controllo dei loro veri PG (Rumbling Stones) e ribaltano immediatamente la situazione, trasformando una sconfitta certa in contrattacco vittorioso.
@@ -1952,22 +1983,22 @@ DOPO L'APPARIZIONE - NUOVE FORZE (Round 11-15)
 
 **AZIONI INIZIALI RUMBLING STONES** *(proposte: decide il giocatore, e valgono i numeri della sua scheda)*:
 
-**THORIK (guerriero 13, Corona di Adamantio, Aegis Fang):**
+**THORIK (guerriero 14, Corona di Adamantio, Aegis Fang)** `[CANONE — DM 2026-12-05, card classi al 14°/15°]` `[INFERRED — talenti del 14° e 15° non registrati in PG/schede/thorik.yaml; base: talento bonus del guerriero ai livelli pari, SRD. Domanda al DM: quale talento, con la versione più forte coerente col build (Aegis Fang, ascia da guerra nanica 1d10)]`:
 - **Aura della Forgia Eterna** (Corona, Rituale 4): 1/settimana, +4 di morale ai nani entro 30 m. Se l'ha già spesa nella battaglia antica, dove la prima volta dura fino all'alba, questa settimana non c'è: conta il tempo di Thorik, per cui sono passati pochi giorni, non i mille anni del mondo `[CANONE — DM 2026-11-04, P16]`. La «Presenza Regale +6 a 18 m» della prima stesura non è un potere della Corona.
 - **Aegis Fang** (+2 Ritornante *Dragondoom*, 1d10): un bersaglio per attacco. Lanciata vale come arma da lancio improvvisata (−4, incremento 3 m, gittata massima 15 m: SRD) e torna in mano.
 - **Movimento:** si mette davanti a Re Thorek.
 
-**HELLA (ranger 1 / druida 12, Ibrido Treant):**
+**HELLA (ranger 1 / druida 13, Ibrido Treant)** `[CANONE — DM 2026-12-05, card classi al 14°/15°]`:
 - **Evocare alleato naturale V:** 1d4+1 lupi crudeli (dalla lista di 3°: SRD), oppure un solo alleato della lista di 5°.
-- **Pelle coriacea:** +5 all'armatura naturale (LI 12: SRD).
+- **Pelle coriacea:** +5 all'armatura naturale (LI 13: SRD; il tetto di *Pelle coriacea* è +5 dal 12°).
 - **Movimento:** controllo del campo. *Intralciare* qui non prende: nella caverna non ci sono piante (SRD).
 
-**TORDEK (guerriero 4 / monaco 9):**
-- **Raffica di colpi** sul bugbear più vicino; **Pugno stordente** con TS su Tempra, CD 16 + mod. di Sag della sua scheda (SRD).
+**TORDEK (guerriero 4 / monaco 10)** `[CANONE — DM 2026-12-05, card classi al 14°/15°]`:
+- **Raffica di colpi** sul bugbear più vicino; **Pugno stordente** con TS su Tempra, CD 17 + mod. di Sag della sua scheda (SRD: 10 + ½ del livello del personaggio, 14 → +7; con Sag 18, CD 21).
 - **Movimento:** attraversa il campo con Acrobazia.
 
-**ARTEMIS (warlock 13, Anello dell'Illuminazione Caotica):**
-- **Deflagrazione occulta 6d6** (dal dono del 2026-09-25, `campaign/state.md` §1) `[Private source — Complete Arcane]`.
+**ARTEMIS (warlock 14, Anello dell'Illuminazione Caotica)** `[CANONE — DM 2026-12-05, card classi al 14°/15°]`:
+- **Deflagrazione occulta 6d6**: la tabella del warlock dà 7d6 al 14° (6d6 dall'11° al 13°), meno 1d6 per il Dono del 2026-09-25 (`campaign/state.md` §1; scelta di Jfs del 2026-12-09, MS-0365: 5d6 al 13° dopo il Dono); 7d6 se il Dono non è stato versato `[Private source — Complete Arcane]`.
 - **Oscurità:** dentro la *luce del giorno* permanente dell'Apparizione si annulla dove le due aree si toccano (SRD *Daylight*). Artemis è umano: se la scheda non ha *Vista del Diavolo*, nel buio che crea non vede.
 - **Movimento:** vola con le Ali d'Ombra (18 m).
 
@@ -2079,7 +2110,7 @@ RESA DEI CONTI FINALE (Round 12-15)
 > | Capitani su worg | 4, coi loro worg | strafing («4 rimanenti»); quante unità di worg riders restano, il Registro non lo dice `[CANONE — DM 2026-11-04, P16, le forze e i pregen]` |
 > | Altre «élite» | ~70 | l'Atlante dà 80 fra «giganti, ettin ed élite»: tolti i 10 qui sopra ne restano 70 senza nome. Proposta: le unità di worg riders dei 4 capitani (40) e 30 sergenti hobgoblin `[CANONE — DM 2026-11-04, P16, le forze e i pregen]` |
 > | Incantatori | ~20 | Atlante («20 Maghi/Chierici»): i 15 Doom Hand warpriests delle strafing e 5 war adepts `[CANONE — DM 2026-11-04, P16, le forze e i pregen]` |
-> | Grimjaw e le guardie orog | 0, o quelli usciti vivi dal 3B | Grimjaw è in campo se nel 3B ha suonato la ritirata (scheda in `ARC08-02` §1, *Morale*), con le guardie rimaste; o se è stato abbattuto nell'assedio e la guardia lo ha riportato al campo, indebolito (`ARC08-DEF-2`, §0-bis, «I bonus»; se rianimato, la scheda è `Bestiario/villain/Generale_Grimjaw.md`, «Variante: Grimjaw rianimato (GS 14)»; con sé ha solo le guardie che l'hanno portato via `[CANONE — DM 2026-11-27, card «Al finale quante guardie ha Grimjaw tornato dopo l'abbattimento?»: solo i due portatori]`) `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]` |
+> | Grimjaw e le guardie orog | 0, o quelli usciti vivi dal 3B | Grimjaw è in campo se nel 3B ha suonato la ritirata (scheda in `ARC08-02` §1, *Morale*), con le guardie rimaste; o se è stato abbattuto nell'assedio e la guardia lo ha riportato fra i suoi, indebolito (`ARC08-DEF-2`, §0-bis, «I bonus»; se rianimato, la scheda è `Bestiario/villain/Generale_Grimjaw.md`, «Variante: Grimjaw rianimato (GS 14)»; con sé ha solo le guardie che l'hanno portato via `[CANONE — DM 2026-11-27, card «Al finale quante guardie ha Grimjaw tornato dopo l'abbattimento?»: solo i due portatori]`) `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]` |
 > | Fauci di Palude e il cavaliere | 1 + 1 | `ARC08-02` §1; pf di partenza qui sotto, «FAUCI DI PALUDE» |
 >
 > Della rotta del 3B arrivano al campo solo quelli usciti dalla porta di mithral prima che si chiudesse: sono già contati nei ~400.
@@ -2109,19 +2140,26 @@ RESA DEI CONTI FINALE (Round 12-15)
 <div style="page-break-before:always"></div>
 
 ## **INCONTRO 4A: LA BATTAGLIA AEREA SUPREMA**
-*PE: Appendice C della guida, 4.600 al gruppo per la Sessione 4 (1.150 a testa). Nessun EL dichiarato: i PE sono quelli dell'appendice `[CANONE — DM 2026-10-19, D19]`*
+*PE: Appendice C della guida, 3.504 al gruppo per la Sessione 4 (876 a testa), ricalcolati per il 14° come nel 3B `[CANONE — DM 2026-12-06, risposta sulla card PX di Hammerfist: al −1000 i PG sono al 13°, a Hammerfist nel presente al 14°, il livello passa durante il salto del Rubino]`. Nessun EL dichiarato: i PE sono quelli dell'appendice `[CANONE — DM 2026-10-19, D19]`*
 
 > **Scalare lo scontro** `[CANONE — DM 2026-10-19, D19]` *(i PE restano quelli dell'Appendice C; la riga dice solo chi c'è)*
 > - **Con 3 PG**: il cavaliere non è in sella. È a terra, con Gorthak, a tenere insieme la prima linea; Fauci scende ai round 18-20 da solo, e il duello resta quello dei round 21-23.
 > - **Con 5 PG**: il cavaliere resta in sella per tutto il duello, e i due ettin del Registro stanno accanto a Gorthak invece che nelle retrovie.
-> - **Stasera**: il gruppo è di 4 PG di 13° (`campaign/state.md` del ramo di gruppo). Non vale nessuna delle due righe: si gioca com'è scritto.
+> - **Stasera**: il gruppo è di 4 PG di 14° (`campaign/state.md` del ramo di gruppo; il 14° si prende al salto del Rubino, `ARC08-11` §3.2-bis). Non vale nessuna delle due righe: si gioca com'è scritto.
 
 > **La linea del tempo della Sessione 4** `[CANONE — DM 2026-10-19, D9]` *(vale per questa guida, per la «Guida agli Scontri», per la MAPPA 4 di `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` e per l'Atlante)*
-> - **Round 1-3**: sui bastioni il discorso del Re (round 1) e il cuneo si forma; in aria l'apertura dei gufi (round 1-2), Orion salta al round 3, il cavaliere può cadere ai round 3-4.
-> - **Round 4-5**: il cuneo scende il pendio; la Cantata di Tempestas e i fulmini di Orion.
-> - **Round 6**: l'urto sulla linea ⚔ della riga 37. Strafing dei gufi ai round 6-8; fino al round 10 la convergenza, e Thorik ingaggia Gorthak, se Gorthak è vivo (se è stato abbattuto nell'assedio: `ARC08-DEF-2`, §0-bis, «Gorthak abbattuto»).
-> - **Round 11-17**: logoramento, in aria e a terra. Fauci non fugge.
+> - **Round 1-3**: sui bastioni il discorso del Re (round 1) e il cuneo si forma; le due ali a piedi partono già al round 1, mentre gli altri si schierano; in aria l'apertura dei gufi (round 1-2), Orion salta al round 3, il cavaliere può cadere ai round 3-4.
+> - **Round 4-5**: gli arieti scendono il pendio e tagliano i tornanti sul prato: circa 80 m in linea retta contro circa 160 m per la strada. La fanteria tiene la strada; la Cantata di Tempestas e i fulmini di Orion.
+> - **Round 6**: l'urto degli arieti sulla linea ⚔ della riga 37. **Round 7**: arrivano le ali a piedi. Strafing dei gufi ai round 6-8 (a piedi, i 3 che coprono l'assalto passano ai round 8-10); ai round 6-10 (a piedi 8-12) la convergenza, e Thorik ingaggia Gorthak, se Gorthak è vivo (se è stato abbattuto nell'assedio: `ARC08-DEF-2`, §0-bis, «Gorthak abbattuto»).
+> - **Round 11-17** (a piedi 13-17): logoramento, in aria e a terra. Fauci non fugge.
 > - **Round 18-20**: la picchiata di Fauci su Thorik, e la presa. **Round 21-23**: il duello. A fine round 23, la vittoria.
+> - **Senza arieti**: il cuneo parte al round 2, dopo il discorso, scende per la strada e urta al **round 8**, al 9 se perde il passo ai gomiti; le ali partono al round 4, in coda al cuneo, e arrivano al **round 10**, all'11 se il cuneo ha tardato. La linea hobgoblin non si muove. Picchiata e duello restano ai round 18-23.
+> - Fonti: `[CANONE — DM 2026-12-30, card «arieti»: tagliano i tornanti; card «linea hobgoblin»: resta dov'è]` `[INFERRED — Vanno bene questi tempi: in sella ali dal round 1 al 7; senza arieti cuneo all'8 (9 se perde il passo ai gomiti), cuneo dal round 2, ali dal round 4 al 10 (11)?; base: scelta del coordinatore; 27 m a round a piedi, cioè corsa ×3 di un nano in armatura pesante più il 50% della discesa]` `[CANONE — DM 2026-12-30, sì di Jfs: a piedi Thorik e Gorthak si affrontano ai round 8-12]` `[INFERRED — A piedi, i 3 gufi che coprono l'assalto passano ai round 8-10, e gli altri 8 restano ai 6-8?; base: scelta del coordinatore del 2026-12-30: prima del round 8 non c'è un assalto da coprire, e gli altri preparano l'urto]`
+> - I numeri della carica, e che cosa fare se il fronte cede: Incontro 4C, «Scheda del fronte».
+
+<!-- storico -->
+*Dal 2026-10-19 al 2026-12-30 l'urto era al round 6 per tutto il cuneo, a piedi, e le ali arrivavano con lui.*
+<!-- /storico -->
 
 ### **OBIETTIVO:**
 I Rumbling Stones guidano l'assalto finale fuori dalle caverne, coordinando con gli alleati aerei (gufi giganti + druido orso + bardo tempeste) per sconfiggere definitivamente l'esercito della Mano Rossa.
@@ -2299,7 +2337,7 @@ SE IL CAVALIERE CADE (dal round 3)
 
 - **Tordek:** Deviare Frecce non devia una caduta; può aspettarlo dove atterra e lottarci
 - **Hella:** *caduta morbida* non è nella lista del druido (SRD: Brd 1, Mag/Str 1); per prenderlo vivo serve una pergamena o una forma selvatica che voli e lo afferri
-- **Artemis:** lasciarlo cadere. Da 45 m sono 15d6 (media 52): coi suoi 95 pf il cavaliere arriva a terra vivo e ferito
+- **Artemis:** lasciarlo cadere. Da 45 m sono 15d6 (media 52): coi suoi 104 pf il cavaliere arriva a terra vivo e ferito
 
 #### **ROUND 18-23: LA PICCHIATA E IL DUELLO** `[CANONE — DM 2026-10-19, D9]`
 
@@ -2313,7 +2351,7 @@ Fauci resta in aria e logora fino al round 17, e scende quando lo decide lui.
 
 **Se i PG volano** (lo zaino ha 5 pozioni di *volare*: 18 m, 12 m in armatura media o pesante, manovrabilità buona, 5 minuti a LI 5, SRD) — **Fauci combatte in aria, non fugge**:
 - **Fluttuare** (SRD): resta sospeso e fa l'attacco completo senza le ali, morso +34 (2d8+10), 2 artigli +31 (2d6+5), coda +31 (2d6+15); contro Thorik +4 al colpire e ai danni. Oppure soffia.
-- **Il soffio in linea** (30 m, 14d4, Riflessi CD 29) sui PG in volo che si allineano.
+- **Il soffio in linea** (30 m, 16d4, Riflessi CD 29) sui PG in volo che si allineano.
 - **Ghermire** (SRD) solo su Thorik: è la presa della scheda, e gli altri PG in volo non li prende. Se Thorik vola, prima gli toglie il volo con *dissolvi magie* (LI 7°: d20+7 contro CD 16 per una pozione di LI 5°, SRD), poi lo prende; se il volo regge, alla fine non lo lascia ma lo scaglia (azione standard: 1d6×3 m, 1d6 ogni 3 m, SRD). Chi tiene in bocca non ha il TS contro il soffio.
 - **Attacco in Volo** per staccarsi dal più lento: vola a 45 m, un PG in armatura pesante a 12 m.
 - **Il cavaliere** carica in sella e copre il fianco del drago.
@@ -2375,7 +2413,7 @@ STRAFING RUNS - ATTACCHI DALL'ALTO (Round 6-8)
 **FORMAZIONE "TEMPESTA DI PIUME":**
 - **4 Gufi:** Attacchi in picchiata sui giganti (priorità alta)
 - **4 Gufi:** Strafing run sulle formazioni hobgoblin
-- **3 Gufi:** Supporto aereo per l'assalto nanico
+- **3 Gufi:** Supporto aereo per l'assalto nanico (round 6-8; a piedi, round 8-10)
 
 **CAPITANO LUNAPIENA (Leader dei Ranger):**
 - **Corno del Valhalla:** Evoca 2d4 barbari di 4° livello per 1 ora
@@ -2436,14 +2474,15 @@ STRAFING RUNS - ATTACCHI DALL'ALTO (Round 6-8)
 
 **FORMAZIONE DELLA CARICA EPICA:**
 ```
-CARICA NANICA DEVASTANTE (Round 4-10)
+CARICA NANICA DEVASTANTE (Round 4-10, a piedi 4-12)
            VISTA DALL'ALTO
 
          🏰 HAMMERFIST 🏰
               ⬇️⬇️⬇️
 
          FORMAZIONE A CUNEO
-    [GUERRIERO-👑] RE THOREK [👑]
+   [RE THOREK 👑] RETROGUARDIA
+          [GUERRIERO-👑]
       /                    \
    [MONACO]                [DRUIDO]
     /                        \
@@ -2466,7 +2505,6 @@ CARICA NANICA DEVASTANTE (Round 4-10)
 **La Formazione di Carica Nanica:**
 
 **PUNTA DEL CUNEO:**
-- **Re Thorek Hammerfist** (centro)
 - **Il PG Guerriero con Corona** (flanking destro)
 - **Il PG Monaco Distruttore** (flanking sinistro)
 
@@ -2476,6 +2514,7 @@ CARICA NANICA DEVASTANTE (Round 4-10)
 - **20 Guerrieri Nanici Élite**
 
 **TERZA LINEA:**
+- **Re Thorek Hammerfist**, in retroguardia: avanza con la colonna
 - **70 Nani Veterani** in formazione stretta
 - **Il PG Druido** con evocazioni animali
 - **Il PG Warlock** che fornisce copertura magica
@@ -2483,7 +2522,7 @@ CARICA NANICA DEVASTANTE (Round 4-10)
 #### **Meccaniche della Carica Epica:**
 
 **BONUS DELLA CARICA** *(regole SRD e regolamento di massa, `ARC08-02` §4)*:
-- **Morale: vale solo il più alto** (SRD: due bonus dello stesso tipo non si sommano). Candidati: *Aura della Forgia Eterna* di Thorik +4, se questa settimana non è già spesa; il discorso di Re Thorek +4; il canto delle Cantitrici; la melodia di Tempestas +2. Nel regolamento di massa il morale di un'unità va da −5 a +5.
+- **Morale, per il singolo nano: vale solo il più alto** (SRD: due bonus dello stesso tipo non si sommano). Candidati: *Aura della Forgia Eterna* di Thorik +4, se questa settimana non è già spesa; il discorso di Re Thorek +4; il canto delle Cantitrici; la melodia di Tempestas +2. Per un'unità, nel regolamento di massa, i modificatori invece si sommano, da −5 a +5.
 - **Benedizione di Moradin:** +4 sacro, solo se un incantesimo la dà davvero (`ARC08-02` §4, «Incantesimi di supporto»): senza l'incantesimo il +4 non c'è (SRD, i bonus vengono da una fonte).
 - **Carica:** +2 al tiro per colpire (SRD); nessun bonus ai danni.
 - **Terreno in discesa:** +1 al tiro per colpire dall'altura (SRD).
@@ -2494,9 +2533,128 @@ CARICA NANICA DEVASTANTE (Round 4-10)
 > *"La carica nanica colpisce le linee nemiche come un martello divino che si abbatte su un'incudine. Gli hobgoblin, già demoralizzati dai fulmini e dalle frecce, non hanno nemmeno il tempo di alzare le lance. Il suono dell'impatto è assordante: il clangore di cento asce che trovano il loro bersaglio, lo schianto di scudi che spezzano ossa, le grida di terrore dei nemici che vedono la morte negli occhi dei nani in carica."*
 
 **MECCANICHE:**
-- **Le tre unità di testa** (Nani d'élite, AU +9, `ARC08-02` §6): **AU +17** al primo urto (+21 con la benedizione sacra), danno 1d8+4 dalla loro scheda. Il conto: AU +9, più il morale dell'unità, che in `ARC08-02` §4 è un valore da −5 a +5 (Iniziale +2, Guardia del Re +2 entro 9 m da Re Thorek, discorso +4: si sommano sulla scala, ma il tetto è +5), più carica +2 e altura +1. Il cuneo si risolve con AU contro DU, non colpo per colpo
+- **Le due unità di testa** (Nani d'élite, AU +9, `ARC08-02` §6): **AU +17** al primo urto (+21 con la benedizione sacra), danno 1d8+4 dalla loro scheda. Il conto: AU +9, più il morale dell'unità, che in `ARC08-02` §4 è un valore da −5 a +5 (Iniziale +2, discorso +4: si sommano sulla scala, ma il tetto è +5; la Guardia del Re, +2 entro 9 m da Re Thorek, all'urto non conta, perché il Re è in retroguardia), più carica +2 e altura +1. Il cuneo si risolve con AU contro DU, non colpo per colpo
 - **Impatto Psicologico:** Nemici devono TS Volontà CD 20 o Panicked
-- **Breakthrough:** Linee nemiche si spezzano istantaneamente
+- **Breakthrough:** un reparto nemico si spezza quando perde i suoi PFU (guida, § 4C, «Scheda del fronte»)
+
+#### **Scheda del fronte: la carica, in sella e a piedi**
+
+*Per il DM. Vale fra l'urto e il round 17, col regolamento di massa di `ARC08-02` §4.*
+
+Si gioca in sella; la colonna «Senza arieti» serve se il DM li ha tolti di mezzo `[INFERRED — La versione a piedi si usa solo se il DM ha tolto gli arieti?; base: la card «arieti» del 2026-12-30 mette il cuneo in sella]`. Gli arieti sono venti, dieci per reparto.
+
+**L'ariete da guerra** è il rinoceronte dell'SRD rifatto: velocità 9 m, carica 18 m, di corsa 45 m col talento Correre. Per urtare al round 6 fanno un doppio movimento o una corsa ai round 4 e 5, quanto serve per fermarsi a 18 m dalla linea, e caricano al 6: chi corre non carica nello stesso round (SRD). `[INFERRED — Va bene questo ariete, con Correre al posto di Allerta?; base: lettura nostra, dalla bozza della variante montata; non è l'ariete di Rurik del Bestiario]`
+
+| | In sella | Senza arieti |
+|---|---|---|
+| **Chi urta per primo** | 2 reparti di nani d'élite sugli arieti | gli stessi 2 reparti, a piedi |
+| **Discesa** | dritti sul prato: doppio movimento o corsa ai round 4 e 5, carica (18 m) al 6 | 27 m a round, sulla strada larga 6 m |
+| **Le ali** (veterani) partono | round 1 | round 4, dietro il cuneo |
+| **Urto del cuneo** | **round 6** | **round 8** (9 se perde il passo ai gomiti) |
+| **Arrivo delle ali** | **round 7** | **round 10** (11) |
+
+- **Gli arieti sul prato.** Cavalcare **CD 10**; chi fallisce inciampa `[CANONE — DM 2026-12-30, card «arieti»: tagliano i tornanti, Cavalcare CD 10, urto al round 6]`. `[INFERRED — Che cosa costa l'inciampo a un reparto: un solo tiro per reparto, e chi fallisce arriva al round 7 senza il +2 della carica?; base: la card dice solo che inciampa; un nano d'élite non ha gradi in Cavalcare]`
+- **La linea hobgoblin** resta dov'è, in tutte e due le versioni `[CANONE — DM 2026-12-30, card «linea hobgoblin»: resta dov'è]`.
+- **I nostri.** Reparto d'élite: AU +9, DU 20, **12 PFU** se sono intatti, se no quelli del Registro (`ARC08-02` §6, `ARC08-10` §5.3). Re Thorek è in retroguardia: la sua Guardia del Re (entro 9 m) all'inizio non vale per chi urta.
+- **L'orda in campo.** Circa 400: la tabella «Chi è ancora in campo», all'inizio della Sessione 4 `[CANONE — DM 2026-10-19, D13]`.
+
+**Due valori che il DM regola**, prima dell'urto o mentre si gioca:
+
+1. **Quanti reparti nemici toccano il fronte**: 3, 4 o 6. Ognuno attacca una volta a round.
+2. **Il morale dei nani**: parte da +2 (`ARC08-02` §6); `ARC08-10` §5.3 aggiunge
+   +2 se la ritirata è stata in formazione, toglie 2 dopo una rotta (e la carica
+   costa un round in più); il discorso del Re aggiunge +4. Il tetto è +5.
+
+**Che morale resta.** Col discorso si è a +5, o a +4 dopo una rotta. Senza
+discorso, o col Re fuori gioco, si è a +4, +2 o 0 secondo com'è andata la
+ritirata, e +1 se i PG distruggono un'unità d'élite (`ARC08-02` §4).
+`[INFERRED — Il +2 della ritirata in formazione si somma al +2 della scheda del reparto?; base: ARC08-10 §5.3 distingue «+2», «senza bonus» e «shaken», quindi si legge sopra il morale di partenza]`
+
+**La Chiamata alle Armi.** Se al contatto il morale è +3 o meno (in pratica +2 o
+0), e il Re è cosciente ed entro 60 m (`ARC08-02` §2), spende **da sé** la prima *Chiamata alle Armi* (conta fra
+le tre del giorno), senza usare l'azione: per 5 round i nani hanno +5 a colpire
+e ai TS contro la paura. L'AU usa quel +5 al posto del morale; la DU no, e resta
+col morale che c'è. `[INFERRED — La Chiamata alle Armi scatta da sola al
+contatto quando il morale è +3 o meno, col Re già entro 60 m?; base: scelta del
+coordinatore del 2026-12-30: il Re parte in retroguardia e avanza con la
+colonna; la sua scheda dice già che spende la prima Chiamata se vede arrivare
+l'assalto]` Se il Re è fuori gioco (`ARC08-10` §5.3), niente Chiamata.
+
+Degli hobgoblin, i guerrieri sono cinque reparti: con sei sul fronte ce n'è
+almeno uno d'altro tipo. La fanteria (`ARC08-02` §5) è più dura, e contro di lei
+il fronte soffre già a +2.
+
+Quante volte su 100 i due reparti d'élite sono ancora in piedi (6 PFU o più) quattro round dopo l'urto:
+
+| Contro | Morale | 3 reparti | 4 reparti | 6 reparti |
+|---|---|---|---|---|
+| guerrieri | **+5** o **+4** | 100 | 100 | 100 |
+| guerrieri | **+2** | 100 | 100 | 97 |
+| guerrieri | **0** | 93 | 86 | 48 |
+| guerrieri | **0**, con la Chiamata | 95 | 88 | 51 |
+| fanteria | **+5** o **+4** | 100 | 100 | 98 o più |
+| fanteria | **+2** | 94 | 86 | 50 |
+| fanteria | **0** | 72 | 53 | 11 |
+
+`[INFERRED — Queste percentuali bastano per tarare il fronte?; base: plans/esperimenti/carica-arieti-2026-12-30/sim_fronte.py, 20.000 prove, senza ali né PG; ogni riga con tutti i reparti dello stesso tipo, guerrieri a morale +1 e fanteria a +2: col −6 della MAPPA 4, fuori dalla scala ±5, il fronte terrebbe sempre]`
+
+**Se il fronte cede.** Un reparto a 5 PFU o meno è in rotta: non attacca e ha −2 alla DU. `[INFERRED — Regola di casa: va bene la rotta a 5 PFU, con −2 alla DU?; base: non è in ARC08-02 §4; è la soglia usata nella simulazione qui sopra]` Quando sono in rotta tutti e due, oppure uno è distrutto e l'altro è sotto i 5 PFU, il DM ricorda al tavolo quello che ha ancora in mano:
+
+- **Guardia del Re** (`ARC08-02` §6): se il Re avanza a 9 m da un reparto d'élite, +2 al morale, su AU e DU.
+- **Il discorso del Re** (+4), se non l'ha ancora fatto.
+- **Chiamata alle Armi** (`ARC08-02` §2, 3 al giorno, azione standard): +5 di morale ad attacchi e TS contro la paura, per 5 round, ai nani entro 60 m.
+- **Comandare Unità** (`ARC08-02` §4): un PG accanto al reparto, Carisma **CD 15**, +2 all'AU del prossimo attacco.
+
+Il morale di un reparto non passa mai +5: a +5, per colpire serve solo Comandare Unità. Riserve di nani non ce ne sono: se il DM fa accorrere qualcuno dalle mura lo racconta, senza numeri.
+
+#### **L'ariete da guerra e chi lo monta**
+
+Al round 1, finito il discorso del Re, ogni giocatore sceglie per il suo PG se salire in sella: vale anche per Thorik `[CANONE — DM 2026-12-23: i nani possono caricare in groppa agli arieti, se i giocatori lo scelgono]`. Gli arieti sono venti per i due reparti d'élite, più uno per ogni PG che monta `[INFERRED — Nelle stalle ci sono fino a quattro arieti in più, uno per PG?; base: la bozza della variante montata]`. I due reparti vanno in sella in ogni caso `[INFERRED — I due reparti d'élite montano senza che nessuno scelga?; base: la card «arieti» del 30/12 mette il cuneo in sella]`; un PG in sella, al round 18, è già smontato `[INFERRED — Al round 18 chi ha caricato in sella è a piedi?; base: la presa di Fauci è scritta per Thorik a piedi]`.
+
+| Il PG va… | È sulla linea | Che cosa guadagna | Che cosa rischia |
+|---|---|---|---|
+| **in sella** | round **6**, col cuneo | la carica, e un ariete che combatte con lui | fino al 7 ha accanto solo i venti nani in sella |
+| **a piedi** | round **7**, se parte con le ali al round 1 | ha intorno i veterani | arriva a varco già aperto, o già chiuso |
+| **in volo**, solo coi suoi mezzi | round **6** | arriva con gli arieti e resta fuori dalla mischia | è un bersaglio in aria, fra i gufi |
+
+`[INFERRED — Chi vola arriva al 6 insieme agli arieti?; base: la bozza della variante lo fa arrivare con loro; il round è quello dell'urto di questa guida]` Gli arieti non volano, e nessuno presta ali: il DM lo dice prima di chiedere.
+
+All'urto ogni giocatore sceglie il bersaglio del suo PG e del suo ariete, fra quelli che raggiunge in linea
+retta `[SRD: Charge]` `[CANONE — DM 2026-12-30, sì di Jfs: l'ariete ha la sua scheda, il bersaglio lo sceglie ogni giocatore]`.
+
+```
+ARIETE DA GUERRA (il rinoceronte dell'SRD rifatto ad ariete):
+GS 4;
+N Animale Grande (spazio 3 m, portata 1,5 m), 8 DV;
+Iniz +0; Ascoltare +12, Osservare +1, visione crepuscolare;
+CA 19 (−1 taglia, +7 naturale, +3 bardatura di cuoio borchiato perfetta), contatto 9, impreparato 19;
+PF 76 (8d8+40);
+TS Temp +11, Rifl +6, Vol +3;
+Velocità 9 m; carica 18 m; corsa 45 m (Correre);
+Attacco Base +6; Lotta +18;
+Att Incornata +13 (2d6+12); in carica +15 (4d6+24, Carica Poderosa);
+For 26, Des 10, Cos 21, Int 2, Sag 13, Car 2.
+Talenti: Correre, Resistenza Fisica, Attacco Naturale Migliorato (incornata).
+```
+
+`[SRD: Rhinoceros]` per tutti i numeri, meno due cambi: la bardatura (+3 alla CA) e *Correre* al posto di *Allerta*, che toglie 2 ad Ascoltare e Osservare. `[INFERRED — Vanno bene la bardatura di cuoio borchiato perfetta e l'addestramento alla guerra?; base: la bozza della variante montata; il rinoceronte dell'SRD non ha né l'una né l'altro]` La domanda su *Correre* è nella «Scheda del fronte». Questa scheda vale solo per la carica.
+
+**Spinta**, al posto dell'incornata: prova di Forza a **+12**, **+14** in carica, contro la Forza del bersaglio. Se vince lo butta indietro di 1,5 m, e di altri 1,5 m ogni 5 punti di scarto se lo segue. Entrare nel suo spazio provoca attacchi di opportunità `[SRD: Bull Rush]`.
+
+**In sella** valgono queste regole per tutti, anche senza il talento Combattere in Sella `[SRD: Ride; Mounted Combat]`:
+
+| Che cosa | Come |
+|---|---|
+| guidare con le ginocchia, a mani libere | Cavalcare **CD 5**; se fallisce, una mano sulle redini per quel round |
+| far attaccare l'ariete e attaccare anche lui | Cavalcare **CD 10**, azione gratuita |
+| se l'ariete fa più di 1,5 m | il cavaliere ha **un solo attacco** in mischia |
+| in carica | **+2** a colpire, **−2** alla CA fino al turno dopo; danno doppio solo con la lancia da cavaliere |
+| contro chi è a piedi e più piccolo dell'ariete | **+1** a colpire in mischia; è già il +1 dell'altura, si conta una volta |
+| smontare | azione di movimento; gratuita con Cavalcare **CD 20**, a cui si toglie la penalità dell'armatura |
+| l'ariete cade o muore | Cavalcare **CD 15**, o **1d6** danni nella caduta |
+
+La discesa sul prato chiede la sua prova, CD 10: è nella «Scheda del fronte». I nani d'élite non hanno gradi in Cavalcare e tirano a **+1**, dalla Destrezza.
+
 
 
 <div style="page-break-before:always"></div>
@@ -2539,7 +2697,7 @@ DUELLO FINALE: GORTHAK vs FORMAZIONE
 - **Testa Centrale:** Ultimo comando alle truppe rimaste
 - **Testa Destra:** Cerca vie di fuga (ormai impossibili)
 
-**SE GRIMJAW È SOPRAVVISSUTO:** (se è stato abbattuto nell'assedio e riportato al campo: pf e scheda in `ARC08-DEF-2`, §0-bis, «I bonus»)
+**SE GRIMJAW È SOPRAVVISSUTO:** (se è stato abbattuto nell'assedio e riportato fra i suoi: pf e scheda in `ARC08-DEF-2`, §0-bis, «I bonus»)
 ```
 VENDETTA DEL GENERALE
 
@@ -2641,7 +2799,7 @@ CERIMONIA DELLE ASCE - TRAMONTO
 > *"Voi, Rumbling Stones, avete fatto più che salvare Hammerfist. Avete salvato l'anima stessa del popolo nanico. Per questo..." Il Re si inginocchia davanti a voi, un gesto che fa sussultare ogni nano presente. "Io, Thorek Hammerfist, Re dei Rifugi, vi nomino Custodi Eterni di Hammerfist. Le nostre porte saranno sempre aperte per voi, le nostre forge sempre al vostro servizio, le nostre sale sempre pronte ad accogliervi."*
 
 **RICOMPENSE MATERIALI:**
-- **Circa 30.000 mo** in gemme ciascuno, alla Cerimonia del Giorno 21 (`ARC08-13-TESORO-WBL-AUDIT.md` §3: la cifra della prima stesura, 50.000, portava il gruppo oltre il WBL del 13°)
+- **Circa 30.000 mo** in gemme ciascuno, alla Cerimonia del Giorno 21 (opzione A di `ARC08-13-TESORO-WBL-AUDIT.md` §3; con il gruppo al 14° dal salto del Rubino la cifra la sceglie il DM fra le opzioni del §3)
 - **Armi/Armature Masterwork Personalizzate** dai migliori fabbri nanici: non subito, dopo Rethmar (`ARC08-17-BANCO-HAMMERFIST-1372.md` §2)
 - **Titoli Nobiliari:** Ciascun PG diventa "Thane" (Signore) con terre proprie
 - **Al posto dell'oggetto su misura, le reliquie del 372**: le armi e armature magiche che i PG vendettero mille anni fa tornano come reliquie, il Giorno 21 (`ARC08-17` §2, strada B `[CANONE — DM 2026-10-07, D41]`). L'oggetto da ~10.000 mo dei fabbri non è pronto in tempo
@@ -2680,10 +2838,11 @@ CERIMONIA DELLE ASCE - TRAMONTO
 ## **5. CAPITOLO 3: DETTAGLIO FORZE IN CAMPO**
 
 ### **ESERCITO DELLA MANO ROSSA (900 unità)**
-*   **Comandanti:** Fauci di Palude (GS 15), Generale Grimjaw (GS 15), Gorthak il Trifronte (GS 12)
-*   **Élite:** Cavaliere Hobgoblin (GS 10), Orog Guardie Nere (GS 7), Sergenti Hobgoblin (GS 5)
-*   **Supporto Magico:** Doom Hand Warpriests (GS 8), War Adepts (GS 6), Shamani Draconici (GS 5)
-*   **Artiglieria:** Giganti delle Colline (GS 7), Ettin Standard (GS 6)
+*   **Comandanti:** Fauci di Palude (GS 16), Generale Grimjaw (GS 15), Gorthak il Trifronte (GS 12)
+*   **Élite:** Cavaliere Hobgoblin (GS 11), Orog Guardie Nere (GS 7), Sergenti Hobgoblin (GS 5)
+*   **Supporto Magico:** 15 Doom Hand Warpriests (GS 8), 20 War Adepts (GS 6), 10 Shamani Draconici (GS 5) `[CANONE — DM 2026-12-25, delegata: la composizione dei 55]`
+*   **Artiglieria:** 8 Giganti delle Colline (GS 7), 2 Ettin Standard (GS 6)
+*   **Parco d'assedio e genio (45):** orchi serventi, hobgoblin guastatori, ogre Frantumapietra, troll dell'ariete, goblin carrettieri (`ARC08-04` §2)
 *   **Cavalleria:** Goblin Worg Riders (GS 3)
 *   **Fanteria Pesante:** Hobgoblin Warrior 3 (GS 2)
 *   **Fanteria Leggera:** Hobgoblin Standard (GS 1/2), Fanteria Orchesca (GS 1)
@@ -2705,7 +2864,7 @@ CERIMONIA DELLE ASCE - TRAMONTO
 ```
 SCALA: Ogni carattere ~ 10 metri
 PENDIO: le mura sono 80 m sopra la piana; 300 m di pendio e una strada a tornanti.
-Gli accampamenti sono sulla piana, a 500 m-1 km, fuori mappa.
+I bivacchi sono sulla piana, a 500 m-1 km, fuori mappa.
                     NORD ↑
 
 ---------------------- 300m ----------------------
@@ -2786,6 +2945,8 @@ SCALA: Ogni carattere ~ 5 metri
 > 🗺️ **Griglia ultra-clear:** `Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md` → MAPPA 2A REVISED (VISTA 1/3/4)
 
 #### **A) Vista dall'Alto (Top-Down View) Corretta**
+
+> ⚠️ **Schema superato nelle misure.** Il cancello è largo 6 m (non 10) e il ponte levatoio è 6 × 7,5 m (non 15 m): valgono `Mappe/Hammerfist-L2-REVISED-Ultra-Clear.md`, tabella delle misure. Lo schema resta per la disposizione. Dai bastioni sud G1 e G2 (+95) si scende al cortile per una scala chiusa nel bastione (27 m di gradini, 5 round) `[CANONE — DM 2026-12-22, card «discesa dai bastioni sud»]`.
 ```
 SCALA: Ogni quadrato (##) ~ 3x3 metri
                  
@@ -2840,6 +3001,8 @@ SCALA: Orizzontale ~ 20m per sezione | Verticale ~ 3m per livello
 QUOTE (sul cortile esterno, che è +80 m sulla piana): scarpa di 20 m con due scale,
 cortile interno +20 m, bastioni nord +40 m. La fortezza del 372 era il cortile
 interno e la torre nord; il ripiano esterno era la spianata degli arieti.
+LA TORRE DELLE CAMPANE del 372 nel 1372 è inglobata nel muro nord; B2 è una
+costruzione nuova [CANONE — DM 2026-12-24].
 
                                                                    (MONTAGNA)
                                                                     /
@@ -2925,18 +3088,23 @@ Il morale è un valore da -5 a +5 che si applica ai tiri per colpire e ai tiri s
 ### **SESSIONE 3a — Ultima Resistenza (pregen):** 0 PX ai Rumbling Stones (D9) — bonus per il finale in B1
 
 ### **SESSIONE 3b — Rumbling Stones:**
-- **TOTALE:** 2.600 XP (650 per PG) (proposta dosata: il DM la
+- **TOTALE:** 1.980 XP (495 per PG), ricalcolati per il 14° dai PE tarati sul 13°, a GS costante: ×14/13×2^(−1/2) ≈ 0,7615 (DMG tabella 2-6, che a pari GS dà 300 × livello e dimezza ogni due livelli di scarto) `[Private source — DMG 3.5 p. 38]` (proposta dosata: il DM la
   ritocca al tavolo contro la XP reale del gruppo)
 
 ### **SESSIONE 4 (Rumbling Stones):**
-- **TOTALE:** 4.600 XP (1.150 per PG), con la stessa riserva
+- **TOTALE:** 3.504 XP (876 per PG), ricalcolati per il 14° come la 3b, con la stessa riserva
 
-### **GRAN TOTALE PX REALE (solo Rumbling Stones):** 7.200 XP (1.800 per PG)
-*Dal 2026-12-01 il gruppo arriva al 14° (salto del Rubino, `ARC08-11` §3.2-bis), e i PX dell'arco non fanno scattare il 15°. Prima:*
-*Party APL 13 in ingresso (ARC-07 D8) → resta 13° a fine arco (D9:
+### **GRAN TOTALE PX REALE (solo Rumbling Stones):** 5.484 XP (1.371 per PG), al 14° `[CANONE — DM 2026-12-06, risposta sulla card PX di Hammerfist: al −1000 i PG sono al 13°, a Hammerfist nel presente al 14°, il livello passa durante il salto del Rubino]`
+<!-- storico: 7.200 XP (1.800 per PG), tarati sull'ingresso al 13° -->
+*Dal 2026-12-01 il gruppo arriva al 14° (salto del Rubino, `ARC08-11` §3.2-bis). Thorik, Tordek e Artemis arrivano a 104.999 PX: con i PX di questo arco passano la soglia del 15° (105.000) e lo prendono al primo riposo dopo la battaglia `[CANONE — DM 2026-12-01, card «prendono il 15°?»]`. Hella, entrata al 14° con poco più di 91.000 PX, resta al 14°.*
+
+<!-- storico -->
+Prima: *Party APL 13 in ingresso (ARC-07 D8) → resta 13° a fine arco (D9:
 "Hammerfist consolida il 13°"); il grosso dell'esperienza matura
-nelle quest personali di ARC-09. **Nessun passaggio 13°→15°.**
-Il 3B e la 4A non hanno un EL dichiarato: valgono i PE di questa
+nelle quest personali di ARC-09. **Nessun passaggio 13°→15°.***
+<!-- /storico -->
+
+*Il 3B e la 4A non hanno un EL dichiarato: valgono i PE di questa
 appendice, e le righe di scala per 3 e 5 PG stanno in testa ai due
 incontri `[CANONE — DM 2026-10-19, D19]`.*
 *   **Ricompense Materiali Finali:** circa 30.000 mo in gemme per PG (`ARC08-13` §3), titoli nobiliari di "Thane di Hammerfist", fortezza personale, e le reliquie del 372 al posto dell'oggetto magico dei fabbri (`ARC08-17` §2, strada B, D41).
@@ -2988,18 +3156,18 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 
 **Scheda 1: BORIN GIURAFERRO, Colui che non arretra (Guerriero/Campione Nanico)**
 *   **Ruolo:** Leader in prima linea, tank, ispiratore.
-*   **Statistiche Chiave:** PF 142, CA 25, Attacco Martello +21/+16/+11 (1d8+9/x3)
+*   **Statistiche Chiave:** PF 142, CA 26, Attacco Martello +21/+16/+11 (1d8+9/x3)
 *   **Abilità Principali:**
     *   **Colpo Devastante (3/giorno):** Aggiungi +4d6 danni a un attacco.
-    *   **Postura Difensiva (3/giorno):** Ottieni +4 For/Cos e +2 TS Volontà per 3 round.
+    *   **Postura Difensiva (2/giorno):** Ottieni +2 For, +4 Cos, +2 TS a tutti e +4 CA di schivare per 10 round.
     *   **Presenza Comandante:** Gli alleati entro 9m hanno +2 morale.
 *   **Tattica:** Carica i nemici più grossi, usa la tua presenza per tenere salda la linea, proteggi il Re.
 
 **Scheda 2: DARA OCCHIOLESTO, Morte dai Picchi (Ranger/Esploratrice)**
 *   **Ruolo:** Cecchino, scout, cacciatrice di élite.
-*   **Statistiche Chiave:** PF 102, CA 21, Attacco Arco +19/+14/+9 (1d8+6/x3)
+*   **Statistiche Chiave:** PF 102, CA 20, Attacco Arco +20/+15/+10 (1d8+6/x3)
 *   **Abilità Principali:**
-    *   **Nemico Prescelto:** +6 a colpire e ai danni contro gli Orchi, +4 contro i Giganti, +2 contro i Draghi.
+    *   **Nemico Prescelto:** +4 a colpire e ai danni contro gli Orchi, +2 contro i Giganti.
     *   **Munizioni Speciali:** Usa le frecce anatema/ricercanti contro i bersagli giusti.
     *   **Comando Balestrieri:** Con un'azione, dai +4 al tiro per colpire a un'unità di balestrieri.
 *   **Tattica:** Trova una posizione sopraelevata, elimina i comandanti e i maghi nemici, usa la tua conoscenza del terreno per preparare imboscate.
@@ -3025,9 +3193,9 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 #### **PER IL DM (Schede Rapide dei Boss)**
 
 **Scheda Boss 1: FAUCI DI PALUDE (Drago Nero)**
-*   **GS 15 - PF 337 - CA 33** (41 con *armatura magica* e *scudo*)
-*   **Immunità:** Acido, Sonno, Paralisi. **RD 10/magia, RI 21.**
-*   **Attacchi Principali:** Morso +34 (2d8+10), Soffio (14d4 acido, CD 29, 1/1d4 round)
+*   **GS 16 - PF 337 - CA 36** (40 con *armatura magica*; niente *scudo*)
+*   **Immunità:** Acido, Sonno, Paralisi. **RD 10/magia, RI 22.**
+*   **Attacchi Principali:** Morso +34 (2d8+10), Soffio (16d4 acido, CD 29, 1/1d4 round)
 *   **Oggetti** `[CANONE — DM 2026-11-21, card]`: 2 pergamene di *invisibilità superiore*, 2 di *nebbia acida*, 2 pozioni di *cura ferite gravi* (scheda, «Equipaggiamento»).
 *   **Tattiche Chiave:**
     *   **Inizio:** Vola alto, usa **Soffio** sulle unità ammassate.
@@ -3058,7 +3226,9 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 
 ## **8. TEMPLATE STAMPABILI: SCHEDE PNG GIOCABILI**
 
-*(Da stampare e consegnare ai giocatori per le Sessioni 1 e 2)*
+*(Copia di consultazione per il DM. La scheda da dare al giocatore è `ARC08-15-HANDOUTS-GIOCATORE.md`, con la carta dei poteri.)*
+
+> Copia ridotta: lingue, equipaggiamento, abilità complete e (per Ragnhild e Yrsa) le schede intere stanno in `ARC08-02` §3 e negli handout 1-4b di `ARC08-15`, con le carte dei poteri (incantesimi al giorno, CD, punto eroe). Se i numeri differiscono, valgono quelli di ARC08-02 §3.
 
 ---
 ### **Scheda 1: BORIN GIURAFERRO, Colui che non arretra**
@@ -3069,16 +3239,16 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | STATISTICA | VALORE | DETTAGLI |
 | :--- | :--- | :--- |
 | **PF** | **142** | |
-| **CA** | **25** | (Arm. Completa +2, Scudo Pesante +1, Des +1, Schivare +1) |
+| **CA** | **26** | (Arm. Completa +2, Scudo Pesante +1, Des +1, Schivare +1, Schivare +1 da Difensore Nanico) |
 | **Velocità** | 6m | |
-| **TS** | Temp **+13**, Rifl **+6**, Vol **+8** | |
+| **TS** | Temp **+15**, Rifl **+5**, Vol **+8** | |
 | **Attacco Base** | +13 | |
 | **Attacco Melee**| **+21/+16/+11** | *Martello da Guerra degli Avi +2* (1d8+9, critico x3) |
 | **For** 20, **Des** 13, **Cos** 20 | | |
 
 **ABILITÀ PRINCIPALI:**
 *   **Colpo Devastante (3/giorno):** Come azione gratuita, dichiari un colpo devastante prima di attaccare. Se colpisci, aggiungi **+4d6 danni**.
-*   **Postura Difensiva (3/giorno):** Come azione standard, entri in una postura difensiva per 3 round. Ottieni **+4 a Forza e Costituzione** e **+2 ai Tiri Salvezza sulla Volontà**.
+*   **Postura Difensiva (2/giorno):** Come azione gratuita nel tuo turno, per 10 round: **+2 Forza, +4 Costituzione** (+26 pf), **+2 a tutti i TS**, **+4 CA di schivare**.
 *   **Presenza Comandante:** Gli alleati entro 9 metri da te ottengono un **bonus morale di +2** ai tiri salvezza.
 *   **Attacco Poderoso:** Puoi sottrarre un numero dal tuo tiro per colpire (fino a -13) e aggiungerlo al danno.
 
@@ -3094,19 +3264,20 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | STATISTICA | VALORE | DETTAGLI |
 | :--- | :--- | :--- |
 | **PF** | **102** | |
-| **CA** | **21** | (Cuoio Borchiato +2, Des +4, Schivare +1, Naturale +1) |
-| **Velocità** | 9m | Ignori terreno difficile in montagna |
-| **TS** | Temp **+12**, Rifl **+14**, Vol **+9** | |
-| **Attacco Base** | +11 | |
-| **Attacco a Distanza**| **+19/+14/+9** | *Arco Lungo Composito +3* (1d8+6, critico x3) |
-| **Attacco Melee** | +16/+11, o +14/+9 e +14 con due asce | *Asce Gemelle +2* (1d6+5; la seconda 1d6+3) |
+| **CA** | **20** | (Cuoio Borchiato +2, Des +4, Naturale +1) |
+| **Velocità** | 6m | Ignori terreno difficile in montagna |
+| **TS** | Temp **+14**, Rifl **+11**, Vol **+5** | |
+| **Attacco Base** | +12 | |
+| **Attacco a Distanza**| **+20/+15/+10** | *Arco Lungo Composito +3* (1d8+6, critico x3) |
+| **Attacco Melee** | **+17/+12/+7** | *Asce da Mano +2* (1d6+5), una in mano; con due, senza il talento: +13/+8/+3 (1d6+5) e +9 (1d6+3) |
 | **For** 16, **Des** 18, **Cos** 18 | | |
 
 **ABILITÀ PRINCIPALI:**
-*   **Nemico Prescelto:** Ottieni bonus ai tiri per colpire e ai danni contro: **Orchi (+6)**, **Giganti (+4)**, **Draghi (+2)**.
+*   **Nemico Prescelto:** Ottieni bonus ai tiri per colpire e ai danni contro: **Orchi (+4)**, **Giganti (+2)**.
+*   **Capacità del Cragtop Archer 4°:** Scalatrice Abile (non perdi il bonus di Destrezza alla CA mentre scali); Vista Lontana (metà della penalità di distanza a Osservare, −1 ogni 6 m invece di −1 ogni 3 m, e −1 per incremento di gittata ai tiri a distanza invece di −2); Colpo dall'Alto (+2 ai danni con un attacco a distanza da posizione più alta del bersaglio); Tiro ad Arco (con almeno 12 m di spazio libero sopra di te, la gittata massima è di quindici incrementi invece di dieci); Tiro all'Orizzonte (azione a round completo: un solo attacco a distanza senza penalità di gittata, entro la gittata massima). Mountain Warrior: +1 a colpire con un attacco a distanza da posizione più alta del bersaglio, e chi ti attacca in mischia da posizione più alta non ha il suo +1.
 *   **Munizioni Speciali:**
     *   **10 Frecce Anatema degli Orchi:** Danno extra di +2d6 contro gli orchi.
-    *   **5 Frecce Ricercanti:** Ignorano la copertura (tranne quella totale).
+    *   **5 Frecce Ricercanti:** Annullano la probabilità di mancare dovuta all'occultamento; la copertura conta ancora.
 *   **Stile di Combattimento (Tiro):** Possiedi i talenti Tiro Rapido (un attacco extra a -2) e Tiro Multiplo.
 *   **Comando Balestrieri:** Come azione standard, puoi dare un bonus di **+4 al tiro per colpire** a un'unità di tiratori alleati entro 18m per 1 round.
 
@@ -3124,19 +3295,20 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | **PF** | **114** | |
 | **CA** | **22** | (Armatura a Bande +2, Scudo Pesante +1, Des +1) |
 | **Velocità** | 6m | |
-| **TS** | Temp **+13**, Rifl **+7**, Vol **+16** | |
+| **TS** | Temp **+14**, Rifl **+5**, Vol **+17** | |
 | **Attacco Base** | +8 | |
-| **Attacco Melee** | **+13** | *Martello da Guerra Sacro +2* (1d8+5) |
+| **Attacco Melee** | **+13/+8** | *Martello da Guerra Sacro +2* (1d8+5) |
 | **For** 16, **Cos** 20, **Int** 13, **Sag** 22, **Car** 15 | | |
 
 **ABILITÀ PRINCIPALI:**
 *   **Scacciare Non Morti (9/giorno):** Bonus di +4 al tiro.
 *   **Rune di Potere (3/giorno):** Come azione di round completo, puoi incidere una runa su un'arma. L'arma ottiene un **bonus di potenziamento di +1** per 1 ora (non cumulabile con bonus esistenti).
 *   **Incantesimi Chiave:**
-    *   **Guarigione:** *Guarigione*, *Cura Ferite Critiche* (x2), *Cura Ferite Gravi* (x2), *Cura Ferite Moderate* (x3).
+    *   **Al giorno** (Sag 22, CD 16 + livello dell'incantesimo): 6 trucchetti, 8 di 1°, 7 di 2°, 6 di 3°, 5 di 4°, 5 di 5°, 4 di 6°, di cui uno per livello di dominio. La lista pregata ogni mattina e la carta dei poteri stanno nell'handout 3.
+    *   **Guarigione:** *Guarigione*, *Cura Ferite Critiche*, *Cura Ferite Gravi*, *Cura Ferite Moderate*, *Cura Ferite Leggere* (x4).
     *   **Supporto:** *Potere Divino* (+bonus attacco, PF temp), *Preghiera* (+1 a tutti i tiri alleati, -1 nemici), *Forza del Toro* (x2).
     *   **Attacco:** *Colpo Infuocato*, *Ferire*.
-    *   **Domini:** Protezione (1/giorno, +9 al prossimo TS di chi tocca), Terra (*Scolpire Pietra*).
+    *   **Domini:** Protezione (1/giorno, +9 al prossimo TS di chi tocca), Terra (*Scolpire Pietra*, *Muro di Pietra*, *Pelle di Pietra*).
     <!-- storico: fino al 2026-11-19 Guerra (competenza e focus nelle armi), che Moradin non dà; attacco +14 (scelta del DM sulla card del 2026-11-19) -->
 
 ---
@@ -3152,10 +3324,10 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 | :--- | :--- | :--- |
 | **PF** | **90** | |
 | **CA** | **20** | (Armatura di Cuoio +2, Des +4, Naturale +1, Schivare +1) |
-| **Velocità** | 9m | |
+| **Velocità** | 6m | |
 | **TS** | Temp **+7**, Rifl **+14**, Vol **+9** | |
-| **Attacco Base** | +8 | |
-| **Attacco Melee** | **+13** | *Stocco Affilato +1* (1d6+3, critico 15-20/x2) |
+| **Attacco Base** | +9 | |
+| **Attacco Melee** | **+14/+9** | *Stocco Affilato +1* (1d6+3, critico 15-20/x2) |
 | **Attacco Furtivo** | **+1d6** | Danno extra contro bersagli colti alla sprovvista o fiancheggiati. |
 | **Des** 18, **Cos** 18, **Car** 18 | | |
 
@@ -3163,12 +3335,13 @@ incontri `[CANONE — DM 2026-10-19, D19]`.*
 *   **Musica Bardica (8/giorno):**
     *   **Ispirare Coraggio (+2):** Come azione standard, fornisci **+2 ai tiri per colpire e ai danni** a tutti gli alleati che ti sentono. Dura finché canti + 5 round. È la tua abilità più importante.
     *   **Suggestione:** Puoi influenzare le azioni di una creatura.
+*   **Incantesimi** (CD 14 + livello): al giorno 3 trucchetti, 4 di 1°, 4 di 2°, 2 di 3°; ne conosci 6, 4, 4 e 3.
 *   **Incantesimi Chiave:**
-    *   **Velocità (3° liv):** L'incantesimo più potente del tuo arsenale. Fornisce un attacco extra e altri bonus a un alleato per round.
+    *   **Velocità (3° liv):** L'incantesimo più potente del tuo arsenale. Fino a 8 alleati: un attacco extra e altri bonus per 8 round.
     *   **Invisibilità (2° liv):** Per le tue missioni di infiltrazione.
     *   **Immagine Speculare (2° liv):** Ottima difesa personale.
     *   **Silenzio (2° liv):** Per neutralizzare incantatori nemici.
-*   **Canto di Guerra Nanico:** Quando usi Ispirare Coraggio, i nani alleati ottengono un **bonus morale extra di +1** ai tiri per colpire.
+*   **Canto di Guerra Nanico:** Quando usi Ispirare Coraggio, i nani alleati ottengono un **+3 invece di +2**, a colpire, ai danni e ai TS contro paura e charme; sostituisce il +2, non si somma `[CANONE — DM 2026-12-12, card «Canto di Guerra Nanico»]`.
 
 ---
 **"Che il fuoco di Moradin bruci sempre nei vostri cuori, e che le vostre asce non conoscano mai la ruggine. BARUK KHAZAD!"**

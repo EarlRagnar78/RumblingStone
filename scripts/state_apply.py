@@ -57,6 +57,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dmcore import REPO  # noqa: E402
 from dmcore import config as cfg  # noqa: E402
 from dmcore import gitio  # noqa: E402
+from dmcore.testo import nome_semplice  # noqa: E402
 from dmcore.masters import per_master  # noqa: E402
 from dmcore import delta_sessione  # noqa: E402
 from dmcore.regions import RegionError, find_regions, replace_region, wrap  # noqa: E402
@@ -538,7 +539,7 @@ def main(argv: "list[str] | None" = None) -> int:
                     "regioni marcate auto: (ADR-0007).")
     ap.add_argument("--migrate", action="store_true",
                     help="inserisce i marker auto: in state.md (idempotente)")
-    ap.add_argument("--session", help="file sotto campaign/sessions/ (default: l'ultimo)")
+    ap.add_argument("--session", type=nome_semplice, help="file sotto campaign/sessions/ (default: l'ultimo)")
     ap.add_argument("--check", action="store_true", help="solo diff, nessuna scrittura")
     ap.add_argument("--yes", action="store_true", help="applica senza chiedere conferma")
     ap.add_argument("--commit", action="store_true", help="committa state.md dopo l'applicazione")

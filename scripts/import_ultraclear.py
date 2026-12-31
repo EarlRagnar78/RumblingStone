@@ -210,6 +210,8 @@ class ParsedMap:
     # {emoji: descrizione}, from the in-fence «LEGENDA · …» line first, then
     # from a legend line elsewhere in the file («- 🛡 = scudo …»)
     local_legend: dict = field(default_factory=dict)
+    # nomi di scena in legenda, direttiva «@nome» dentro la griglia
+    nomi: dict = field(default_factory=dict)
 
     @property
     def actual_dims(self) -> tuple[int, int]:
@@ -345,6 +347,7 @@ def parse_maps(md_text: str) -> list[ParsedMap]:
             raw_lines=raw,
             north=_scan_north(raw),
             local_legend=_local_legend(md_text, g, _matrix_from_grid(g)),
+            nomi=rms.parse_annotations(g.get("annotations", []) or [])["nomi"],
         ))
     return parsed
 
@@ -712,6 +715,9 @@ def _assemble(pmap, map_size, base, regions, structures, hazards, units, notes, 
         draft["hazards"] = hazards
     if units:
         draft["units"] = units
+    nomi = {k: v for k, v in pmap.nomi.items() if k in SYMBOLS}
+    if nomi:
+        draft["nomi_in_legenda"] = nomi
     head = [f"Bozza generata da import_ultraclear da «{pmap.title}» (fonte: {source})."]
     draft["notes"] = head + list(notes)
     return draft

@@ -6,6 +6,10 @@ Come è fatto il repo e come girano le sue catene, con un diagramma per
 ognuna. I diagrammi sono in Mermaid: GitHub li disegna da solo, e in locale
 li mostra qualunque editor con l'anteprima Markdown.
 
+Una scelta che si rifà a uno standard cita la fonte letta, con indirizzo e
+data di lettura ([ADR-0179](../../plans/adr/ADR-0179-le-decisioni-su-uno-standard-citano-la-fonte-letta.md)):
+gli ADR citati qui la riportano, e questa pagina rimanda a loro.
+
 Chi cerca **perché** una cosa è fatta così trova la decisione negli ADR
 ([`plans/adr/`](../../plans/adr/)), citati sotto ogni diagramma. Chi cerca
 **come si usa** uno strumento parte dal
@@ -29,6 +33,7 @@ Chi cerca **perché** una cosa è fatta così trova la decisione negli ADR
 14. [Il giro di una modifica: dal thread al merge](#14-il-giro-di-una-modifica-dal-thread-al-merge)
     - 14.1 [Agenti, hook e cancelli del thread](#141-agenti-hook-e-cancelli-del-thread)
     - 14.2 [Il registro dei nodi, il consumo e la sveglia del coordinatore](#142-il-registro-dei-nodi-il-consumo-e-la-sveglia-del-coordinatore)
+    - 14.3 [Dalla richiesta al nodo, alla milestone, alla sveglia](#143-dalla-richiesta-al-nodo-alla-milestone-alla-sveglia)
 15. [Le decisioni del DM](#15-le-decisioni-del-dm)
 16. [La piattaforma e i suoi tre canali](#16-la-piattaforma-e-i-suoi-tre-canali)
 17. [Il rilascio](#17-il-rilascio)
@@ -769,6 +774,31 @@ master e lo schema dei fronti (`scripts/schemas/fronti_orologi.schema.json`).
 | Stanza contro spaCy (PR #270) | non vince | resta spaCy |
 | coerenza fra ARC-07 e ARC-08 | contraddizioni vere, 4 residui dichiarati | cancello in CI |
 
+### 10.7 Il giudice automatico non entra nel flusso
+
+Un secondo parere automatico sulla qualità della prosa costerebbe quasi niente,
+ma farebbe passare per buono un testo che non lo è se sbaglia. Per questo il
+giudice è un candidato e non un passo ([ADR-0174](../../plans/adr/ADR-0174-il-giudice-automatico-della-prosa-non-entra-nel-flusso-finche-non-batte-la-linea-di-base.md)).
+La verità a cui si misura sono le 83 coppie votate alla cieca dal DM (59 di
+qualità, 24 di ritmo); la linea da battere è il modello a tratti con spaCy, 39
+coppie su 59 (0,661, Wilson 95% [0,534; 0,769]). Con Qwen3-4B su CPU nessuna
+configurazione la batte: il diretto fa 0,644 e ogni pratica aggiunta
+(rubrica, esempi, ragionamento) peggiora, per il bias di posizione. Il giudice
+resta fuori dalla catena finché non supera quella soglia e κ 0,60 col DM
+([ADR-0089](../../plans/adr/ADR-0089-un-llm-locale-per-la-prosa-si-misura-prima.md)); l'ultima parola
+resta il voto cieco ([ADR-0093](../../plans/adr/ADR-0093-la-prosa-migliora-se-la-sceglie-il-dm-alla-cieca.md)).
+
+```mermaid
+flowchart LR
+    SET["83 coppie votate alla cieca dal DM<br/>59 qualità, 24 ritmo"] --> BASE["linea di base<br/>modello a tratti con spaCy: 0,661"]
+    SET --> GIU["giudice automatico<br/>Qwen3-4B, 5 configurazioni"]
+    BASE --> CFR{"il giudice batte la base<br/>e κ ≥ 0,60 col DM?"}
+    GIU --> CFR
+    CFR -- "oggi no (diretto 0,644)" --> FUORI["resta fuori dalla catena<br/>unstable, solo misura"]
+    CFR -- "se sì" --> AIUTO["aiuto prima del voto,<br/>testing poi stable (ADR-0099)"]
+    AIUTO --> VOTO["voto cieco del DM<br/>ultima parola (ADR-0093)"]
+```
+
 ## 11. La catena delle mappe
 
 Una mappa nasce come griglia o contratto JSON e se ne ricavano tutte le
@@ -789,6 +819,7 @@ flowchart LR
     J["Contratto JSON<br/>schema, legenda unica,<br/>simboli_locali"] -->|"compile_map_json"| MD["Master con griglia"]
     MD -. "test_contratti_mappe:<br/>ricompilato = identico" .-> J
     MD -->|"render_map_svg"| SVG["rendered/<br/>SVG pergamena e texture"]
+    MD -->|"--tavole (con @tavola)"| TAV["tavole/<br/>una SVG per tavola e legenda"]
     SVG -->|"export_map_png"| PNG["PNG per lo schermo"]
     MD -->|"--tema pianta"| PIA["rendered-pianta/<br/>render_map_pianta"]
     MD -->|"--tema pianta --stampa"| STP["rendered-stampa-pianta/<br/>mappa e _legenda, 7,4 pt"]
@@ -807,6 +838,15 @@ flowchart LR
 booklet che stampa la pergamena o un disegno a caratteri al posto dello
 schema; `render_schemi.py --check` e `genera_pianta_citta.py --tutte --check`
 girano in CI.
+
+I segni che dicono chi è chi, quanto è grande e da che parte si sale si
+accendono mappa per mappa con `@stile simboli`
+([ADR-0201](../../plans/adr/ADR-0201-i-simboli-delle-mappe-dicono-chi-quanto-grande-e-da-che-parte.md),
+proposta). Senza la riga, `render_map_svg` passa la mappa alle copie congelate
+`render_map_classico.py` e `render_map_classico_pianta.py`, che ridanno l'SVG di
+prima. Con la riga entrano anche `rosa_venti.py` (rosa e NORD/SUD nel margine) e
+`posa_etichette.py` (posa delle scritte). La legenda da stampa su più fogli
+(`legenda_pagine.py`) vale in entrambi i casi.
 
 Riferimenti: [ADR-0048](../../plans/adr/ADR-0048-legenda-funzionale-fonte-unica.md) (legenda funzionale, fonte unica), [ADR-0098](../../plans/adr/ADR-0098-la-qualita-delle-mappe-si-misura-con-uno-standard.md) (standard di
 qualità delle mappe), [ADR-0102](../../plans/adr/ADR-0102-lo-stile-delle-piante-e-i-generatori-delle-citta-nel-repo.md) (tema pianta e generatori delle città),
@@ -832,6 +872,7 @@ flowchart LR
     ALL --> TYP
     VOL --> VB{"validate_booklets --stampa"}
     VOL --> MS{"misura_stampa<br/>tetti per booklet"}
+    VOL --> FR{"misura_fregio, misura_carattere<br/>linguetta nel margine, carattere contro gli AP<br/>testing, ADR-0184"}
     VOL --> MD["misura_distanza_pagine<br/>scena → numeri, indicatore"]
     VOL --> SV{"misura_distanza_pagine --volume<br/>S1-S5 contro Burnt Offerings e RHoD<br/>testing, ADR-0122"}
     RIF["riferimenti annotati<br/>chiavi delle mappe di carta"] -.-> SV
@@ -855,6 +896,9 @@ booklet; Terros resta fuori perché la misura peggiorava.
 | `misura_statblocchi_booklet --check` | le schede che non escono nel riquadro, per booklet | bloccante, tetto che scende |
 | `misura_stampa --tutti --check` | corpo sotto 7 pt, testo oltre la gabbia, immagini sotto 300 dpi, riquadri spezzati, font | job `stampa-misurata`, tetti in `docs/audit/stampa-booklet.json` |
 | `misura_standard_tavolo` | per capitolo e persona: numeri, aspetto, ritratto, chi è, cosa vuole, tattica, mappa; note di lavoro in stampa | cricchetto nei test sulle note di lavoro |
+| `misura_fregio --base main --check` | la linguetta del margine esterno (ADR-0184): 5 mm dal bordo, contrasto ≥ 4,5, nulla sotto, testo del corpo uguale a main; `misura_carattere` misura corpo, x-height e contrasto contro gli AP | passo non bloccante nel job `stampa-misurata` |
+| `misura_stampa` sulle tabelle (ADR-0185, ADR-0188) | da quattro colonne in su la tabella sta a tutta pagina; da una a tre sta in colonna, e se in colonna è più alta di 12 cm scavalca, purché a tutta pagina non superi i 20 cm (oltre, scorre in colonna: un float non si spezza). `<!-- tabella: larga -->` e `<!-- tabella: colonna -->` vincono sempre | cancello di stampa, la guardia sull'altezza è nel tema |
+| il giudice dell'impaginazione (ADR-0187) | tre strati in ordine: guardia (le misure fisse di `misura_stampa`, che scartano prima del voto), leggibilità (occhio ≥ 1,46 mm, interlinea 1,20-1,45 e ≥ 3 volte l'occhio, 45-66 caratteri per riga, contrasto ≥ 7:1), voto cieco di Jfs. Il modello visivo è solo un segnalatore facoltativo | guardia in CI; il voto cieco resta del DM |
 | `misura_distanza_pagine` | sul PDF, le pagine fra dove una persona agisce e la pagina con CA e pf | indicatore, a mano |
 | `misura_distanza_pagine --volume` | lo standard del volume (ADR-0122): introduzione di capitolo (S1), chiavi d'area testo ↔ mappa (S2), mappa entro una pagina (S3), appendice regione e PNG (S4), ritratto dei PNG principali (S5), con le soglie prese da *Burnt Offerings* e *Red Hand of Doom* in `docs/audit/volume-booklet.json` | job `stampa-misurata`, passo non bloccante (testing) |
 
@@ -863,6 +907,11 @@ Riferimenti: [ADR-0105](../../plans/adr/ADR-0105-ogni-creatura-esce-nello-stesso
 [ADR-0107](../../plans/adr/ADR-0107-chi-si-incontra-sta-nel-capitolo.md) (chi si incontra sta nel capitolo),
 [ADR-0108](../../plans/adr/ADR-0108-i-cancelli-deterministici-stanno-in-ogni-skill.md) (cricchetti e distanza in pagine),
 [ADR-0122](../../plans/adr/ADR-0122-il-volume-segue-lo-schema-degli-adventure-path.md) (lo standard del volume),
+[ADR-0184](../../plans/adr/ADR-0184-il-booklet-ha-un-fregio-nel-margine-esterno.md) (il fregio del margine e il carattere misurato),
+[ADR-0185](../../plans/adr/ADR-0185-le-tabelle-larghe-stanno-a-tutta-pagina.md) (le tabelle larghe a tutta pagina, con la guardia dei 12 e 20 cm),
+[ADR-0187](../../plans/adr/ADR-0187-il-giudice-dell-impaginazione-ha-tre-strati.md) (il giudice dell'impaginazione a tre strati),
+[ADR-0188](../../plans/adr/ADR-0188-le-tabelle-seguono-gli-ap-con-una-guardia-sull-altezza.md) (le tabelle seguono gli AP, con una guardia sull'altezza; supera le soglie di ADR-0185),
+[ADR-0190](../../plans/adr/ADR-0190-ogni-pr-ha-la-sua-milestone-e-la-barra-misura-il-lavoro-fatto.md) (la milestone su ogni PR),
 [GUIDA-BOOKLET-E-PDF](../how-to/GUIDA-BOOKLET-E-PDF.md).
 
 ## 13. La catena delle skill
@@ -969,7 +1018,8 @@ flowchart LR
 |---|---|---|
 | `vincolo_skill.py` (PreToolUse su Edit e Write) | la prosa di gioco scritta senza `rumblingstone-narrative-style` | ADR-0146 |
 | `instradamento_agenti.py --prompt`, `--stop` | niente: suggerisce e misura | ADR-0146 |
-| `instradamento_agenti.py --cancello` | push e PR finché manca un agente della riga «Catena:», letta dal registro o, per il messaggio di avvio del thread, dalla trascrizione; il canone fuori dal ramo di gruppo | ADR-0146, ADR-0149, ADR-0153 |
+| `instradamento_agenti.py --cancello` | push e PR finché manca un agente della riga «Catena:», letta dal registro o, per il messaggio di avvio del thread, dalla trascrizione; agenti chiamati e deroghe, se la trascrizione non c'è più, dal registro per sessione; il canone fuori dal ramo di gruppo | ADR-0146, ADR-0149, ADR-0153 |
+| `catena_agenti.py` (ADR-0175) | niente: per una richiesta mista compone la catena a strati, prima i produttori (il master prima della prosa), poi i verificatori (`custode-canone`, `lettore-a-freddo`), poi `autore-documenti` una volta; dichiara la confidenza (alta, media, bassa); il cancello avvisa degli agenti che il diff chiede e la sessione non ha chiamato, senza bloccare | ADR-0175 |
 | `cricchetto_prosa.py` in CI | una norma di prosa che peggiora sui file di gioco cambiati | ADR-0146 |
 | `verifica_px.py`, `verifica_rimandi.py`, `.claude/agent-evals/` in CI | somme di PX e rimandi sbagliati; un agente che non passa i suoi tre casi | ADR-0148 |
 | `documentazione_allineata.py` in CI | un agente, uno script, un workflow, un hook, una cartella di primo livello o un modulo di `10-stand-alone/` aggiunto senza la riga nel suo indice (le cartelle, nel README); il debito vecchio sta sotto un tetto che scende | ADR-0153, ADR-0173 |
@@ -1031,6 +1081,55 @@ e stampa le azioni da compiere (risolvere, riprendere dopo il reset, attendere,
 fermare); propone e non esegue. Entrambi sono file unici in sola libreria
 standard, che il coordinatore, senza il repo, installa con `--installa`.
 
+### 14.3 Dalla richiesta al nodo, alla milestone, alla sveglia
+
+Una richiesta nuova deve entrare nel piano sotto un'ondata, e il suo nodo deve
+dire a quale rilascio punta. `piano_ripresa.py --colloca` dà l'ondata come la
+media di dieci voti con librerie standard (Complement Naive Bayes, kNN con
+BM25, LinearSVC, regressione logistica, embedding multilingue); senza librerie
+o modelli ripiega sul modo base (BM25 e Naive Bayes in sola libreria standard),
+dichiara il motivo e la fiducia, e sotto la soglia del suo modo apre una card
+invece di collocare ([ADR-0180](../../plans/adr/ADR-0180-la-collocazione-delle-richieste-e-la-media-di-dieci-voti-standard-con-il-modo-base-come-ripiego.md),
+spiegazione in [COLLOCAZIONE-DELLE-RICHIESTE-PERCHE](COLLOCAZIONE-DELLE-RICHIESTE-PERCHE.md)).
+Ogni nodo ha il campo `Milestone:` (`v1.1.0`…`v1.5.0`, `continuo` o
+`da-collocare`) e la prontezza di una milestone si calcola dai nodi più i
+criteri di uscita, non dai contatori di GitHub
+([ADR-0177](../../plans/adr/ADR-0177-ogni-nodo-del-piano-dichiara-la-sua-milestone.md)).
+Un nodo non sta su una release precedente a quella di una sua dipendenza
+aperta, e `--check` boccia il piano se succede
+([ADR-0205](../../plans/adr/ADR-0205-le-milestone-non-vanno-in-stallo.md),
+proposta).
+La sveglia del coordinatore chiude un'azione con la prova dell'effetto:
+`--eseguite CHIAVE=PROVA` rifiuta una chiave senza prova (`msg:`, `stato:`,
+`pr:`, `nodo:`, `visto:` o `salto:`), e il giro dopo verifica che l'effetto ci
+sia ([ADR-0178](../../plans/adr/ADR-0178-la-sveglia-chiude-con-la-prova-dell-effetto.md)).
+Il riallineo del README del piano cede il posto alla coda dei merge: con una PR
+non bozza e auto-merge acceso fuori da `piano/readme` il job non apre niente, e
+`piano-readme-cede.yml` spegne l'auto-merge del riallineo se una PR vi entra
+dopo ([ADR-0183](../../plans/adr/ADR-0183-il-riallineo-del-readme-cede-alla-coda.md)).
+
+Al 20/12 gli ADR 0175, 0178, 0180 e 0183 sono ancora «proposta» e girano nel canale
+unstable (ADR-0099); gli ADR 0177 e 0179 sono accettati.
+
+```mermaid
+flowchart TD
+    RICH["richiesta nuova<br/>(thread, PR, messaggio)"] --> COL["piano_ripresa.py --colloca<br/>media di 10 voti, o modo base"]
+    COL --> SOGLIA{"fiducia sopra la soglia<br/>del suo modo?"}
+    SOGLIA -- no --> CARD["card a Jfs<br/>con l'ondata consigliata"]
+    SOGLIA -- sì --> NODO["nodo R-nnn sotto l'ondata<br/>con Milestone: (ADR-0177)"]
+    CARD --> NODO
+    NODO --> MIL["--milestone<br/>nodi fatti + criteri di uscita"]
+    NODO --> PR["PR con «Nodo: R-nnn»<br/>hook sul push, --diff-nodo in CI"]
+    PR --> MERGE["coda dei merge<br/>auto-merge, uno alla volta"]
+    MERGE --> RDM{"PR non bozza fuori da piano/readme<br/>con auto-merge acceso? (ADR-0183)"}
+    RDM -- sì --> ATT["il riallineo del README aspetta<br/>piano-readme-cede.yml lo spegne"]
+    RDM -- no --> RAL["riallineo del README<br/>piano/readme"]
+    MERGE --> SV["sveglia del coordinatore<br/>propone le azioni"]
+    SV --> PROVA["--eseguite CHIAVE=PROVA<br/>msg, stato, pr, nodo, visto, salto"]
+    PROVA --> GIRO["il giro dopo cerca l'effetto<br/>(ADR-0178)"]
+    GIRO -- "effetto assente" --> SV
+```
+
 ## 15. Le decisioni del DM
 
 ```mermaid
@@ -1066,11 +1165,11 @@ stateDiagram-v2
     oldstable --> [*]: dopo tre mesi
 ```
 
-| Componente | Canale al 2026-12-03 |
+| Componente | Canale al 2026-12-03, con le promozioni del 2026-12-23 |
 |---|---|
 | Python 3.13 (Debian 13), pytest, pip-audit, Dependabot, typst e pdfimpose da PyPI (ADR-0116); ruff, uv e il job dei convertitori dal 2026-11-08 (#353, misure in `plans/esperimenti/promozioni-2026-11-08/`); dal 2026-11-25 pytest-xdist nel passo pytest del job principale e i cancelli delle marche sulle righe cambiate (`controlla_marche.py`, ADR-0109), della scheda in `validate_skills` (ADR-0114), dei numeri (`--cancello-numeri`, ADR-0118), dei 14 conti PF1e ora `fatti` (ADR-0119) e della *d* eufonica (ADR-0120), scelta del DM D8 (misure in `plans/esperimenti/promozioni-2026-11-25/`); dal 2026-12-03 shapely e il passo delle piante delle città (ADR-0102, misure in `plans/esperimenti/promozioni-2026-11-27/`) | stable |
-| workflow Release, riscontro SRD (ADR-0103), il job della suite su Python 3.14 (non bloccante) | testing |
-| `misura_plugin_regole.py --check` (ADR-0121), ancora in `plans/esperimenti/plugin-regole-2026-11-09/`; esce 1 sotto il 100% e senza le fonti in cache, e da dicembre è un passo non bloccante di `riscontro-srd` | testing |
+| riscontro SRD (ADR-0103) dal 2026-12-02; dal 2026-12-23, con l'ok di Jfs: pedine delle mappe contro le schede, varianti di stampa, verificatori delle regole sulle schede (ADR-0124), indice dei prompt media (ADR-0172), misure dei componenti (ADR-0155), rimandi per sezione (ADR-0148), `shellcheck` sugli `.sh`, misura dei plugin 3.5 e PF1e (ADR-0121). Il ruleset di `main` richiede solo quattro job: i controlli di «Misure di stampa dei booklet» e di «Verificatori delle regole sulle schede» diventano rossi senza fermare il merge | stable |
+| workflow Release, il job della suite su Python 3.14 e i convertitori su 3.14 (non bloccanti) | testing |
 | spaCy, Stanza, LLM locale, mypy, sentence-transformers (`misura_ripetizioni_frasi`), transformers con un NLI multilingue (`misura_fedelta_nli`), tutti solo in locale | unstable |
 | NLI per le contraddizioni fra file, varianti dei nomi, numeri incrociati (provati due volte per ADR-0108) | non adottati: nessun guadagno misurato |
 
@@ -1105,6 +1204,17 @@ sequenceDiagram
     REL->>GHR: tag vX.Y.Z, archivio, note dal CHANGELOG
     note over REL,GHR: a ogni push che tocca il CHANGELOG<br/>le note pubblicate si riallineano
 ```
+
+Il tag non parte con i fatti del README sbagliati
+([ADR-0176](../../plans/adr/ADR-0176-la-release-non-si-tagga-con-i-fatti-del-readme-sbagliati.md)):
+`validate_docs.py --readme-fatti` confronta con il disco i diagrammi che README
+e `docs/INDEX.md` dichiarano (i blocchi mermaid di questo file) e le skill del
+README, in cifre o in lettere, e gira nel controllo predefinito e quindi nel
+rilascio, che riesegue `ci.yml` sul commit da taggare. Il passo «revisione
+della documentazione» di [RILASCIO](../how-to/RILASCIO.md) aggiunge
+`--readme-adr`, `documentazione_allineata.py --debito --check` e la lettura a
+mano di README, indice, diagrammi, roadmap e milestone, con la misura prima e
+dopo nella voce MS.
 
 A ogni release stable il workflow `.github/workflows/distribuzione.yml` apre
 una PR su EarlRagnar78/Rumblingstone, con auto-merge in squash, che porta
@@ -1363,16 +1473,173 @@ sono rimaste identiche byte per byte.
 | Funzioni registrate nel plugin | `[moduli]`, `sistemi/<id>/codice/` | fatto (F5): «potenze» e «somma_px» |
 | Schema JSON per ogni file di dati (ADR-0112 §3) | — | **non ancora nel codice**: `sistemi.py --check` controlla la struttura del plugin, non i campi dei file di dati |
 | Regole complete delle creature (lotti 1-5, #369-#375) | capacità `creature.talenti` (`sistemi/<id>/dati/talenti.toml`, regola in `dmcore/talenti.py`; in PF1e anche i requisiti di 18 classi di prestigio in `[requisiti]`); in `creature.toml` le tabelle `[tratti_tipo]` (costrutti e non morti senza Costituzione, melme e parassiti senza Intelligenza) e `[pf_bonus_costrutti]` (pf bonus per taglia) | fatto: tratti dei tipi 45/45 in 3.5 e PF1e, bonus dei costrutti 9/9; li usa `genera_creatura` (e `creature_pf1e` per PF1e) |
-| Verifica di una scheda via MCP (ADR-0124, proposta) | `scripts/verifica_talenti.py`, `scripts/verifica_scheda.py`, capacità `creature.gradi` e `creature.liste_incantesimi`; talenti e classi dei manuali 3.5 fuori SRD solo con nomi e numeri | fatto: prerequisiti dei talenti nell'ordine SRD d20 → 3.5 → PF1e, gradi, incantesimi per livello, numeri di `conformita_statblocchi` in una chiamata |
-| Cumulo dei bonus per tipo (ADR-0126, accettata; lotti 9-12 aperti) | capacità `bonus.cumulo` in `sistemi/d20/dati/bonus.toml`, `dmcore/bonus.py` | lotto 1 di 12 del programma «regole senza omissioni»: `verifica_scheda` giudica TS e attacco senza tolleranza; gli altri lotti cambieranno questa riga |
+| Verifica di una scheda via MCP (ADR-0124, accettata il 2026-12-05) | `scripts/verifica_talenti.py`, `scripts/verifica_scheda.py`, capacità `creature.gradi` e `creature.liste_incantesimi`; talenti e classi dei manuali 3.5 fuori SRD solo con nomi e numeri | fatto: prerequisiti dei talenti nell'ordine SRD d20 → 3.5 → PF1e, gradi, incantesimi per livello, numeri di `conformita_statblocchi` in una chiamata |
+| Cumulo dei bonus per tipo (ADR-0126, attuata; lotti 9-12 fatti, residui nei nodi R-218..R-222) | capacità `bonus.cumulo` in `sistemi/d20/dati/bonus.toml`, `dmcore/bonus.py` | lotto 1 di 12 del programma «regole senza omissioni»: `verifica_scheda` giudica TS e attacco senza tolleranza; gli altri lotti cambieranno questa riga |
 | Coerenza della storia (ADR-0125, accettata) | `coerenza_campagna.py fatti … --state` contro `campaign/state.yaml` | in testing, solo sui fatti strutturati |
 | Prova con un plugin d20 finto e uno non d20 | `scripts/tests/dati/prova-d20-due/`, `prova-mucchio-d10/` | fatto: d20 senza toccare il nucleo; non d20 lavorato per intero da 4 strumenti e in parte da 3 (suggest_encounter, genera_creatura, verifica_scheda), 15 lo rifiutano. Resta una prova, non un sistema supportato |
+
+### 19.1 Una scheda, le capacità `creature.*` e i dati dei manuali
+
+`verifica_scheda.py` non porta con sé nessuna tabella. Legge la scheda, chiede
+il sistema del file a `dmcore.sistemi` e interroga le capacità `creature.*` del
+plugin; i prerequisiti dei talenti li fa giudicare a `verifica_talenti.py`, che
+legge `creature.talenti`. Le voci che la regola non sa decidere escono come
+«non verificabili», mai come violazioni.
+
+```mermaid
+flowchart LR
+    SCH["scheda<br/>Bestiario/…-crN.md"] --> VS["verifica_scheda.py"]
+    VS -->|"sistema_di(file)"| SIS["dmcore/sistemi.py"]
+    VS --> VT["verifica_talenti.py"]
+    VS -->|"giudica i numeri"| CF["conformita_statblocchi.py"]
+    SIS --> CAP
+    subgraph CAP["Capacità creature.* di sistemi/dnd35/"]
+        C1["creature.costruzione<br/>tipi, BAB, taglie, classi dei manuali"]
+        C2["creature.gradi<br/>gradi massimi, effetti dei talenti"]
+        C3["creature.liste_incantesimi<br/>incantesimi per classe e livello"]
+        C4["creature.talenti<br/>prerequisiti, talenti dei manuali"]
+        C5["creature.base · incantatori<br/>prestigio · psionici · invocazioni · armi"]
+    end
+    VT --> C4
+    VS --> C1
+    VS --> C2
+    VS --> C3
+    VS --> C5
+    CAP --> ESITO{"violazione<br/>o non verificabile"}
+    ESITO -->|"riga, regola, fonte"| OUT(["testo, --json o --check"])
+```
+
+### 19.2 I dati dei manuali: quattro file, fonti singole o doppie
+
+I manuali 3.5 fuori SRD non entrano come testo: nel repo restano nomi e numeri
+(ADR-0124 §8). Quattro file di `sistemi/dnd35/dati/` li portano, e ognuno
+dichiara nell'intestazione da quale fonte viene e quale script lo scrive. Dove
+le fonti sono due, una voce nel campo `dati` dice `dndtools+pcgen`; dove la
+fonte è una sola, dice `dndtools` o `pcgen`, e il riscontro incrociato manca.
+Un nome dell'SRD vince sempre sul manuale.
+
+```mermaid
+flowchart TB
+    subgraph FONTI["Fonti, solo nomi e numeri"]
+        DT["srd.dndtools.org"]
+        ND["new.dndtools.org"]
+        PC["PCGen<br/>BahamutDragon/pcgen"]
+    end
+    subgraph FILE["sistemi/dnd35/dati/"]
+        CM["classi_manuali.toml<br/>660 classi"]
+        LM["liste_incantesimi_manuali.toml<br/>liste dei manuali"]
+        LD["liste_incantesimi_dndtools.toml<br/>incantesimi che PCGen non ha"]
+        CB["creature_base_dndtools.toml<br/>creature che l'SRD non ha"]
+    end
+    DT -->|"pagine delle classi"| CM
+    PC -->|"*classes*.lst"| CM
+    PC -->|"*spells*.lst, *class*.lst"| LM
+    DT -->|"pagine degli incantesimi"| LD
+    DT -->|"mind flayer"| CB
+    ND -->|"monsters/nome"| CB
+    CM -->|"dndtools+pcgen: diverge<br/>vince il manuale"| CAP2(["creature.costruzione<br/>creature.gradi"])
+    LM -->|"vince l'SRD sul livello diverso"| CAP3(["creature.liste_incantesimi"])
+    LD -->|"una fonte sola"| CAP3
+    CB -->|"una fonte sola, vince l'SRD"| CAP4(["creature.base"])
+    NIN["Ninja (R-212)<br/>Lord of Tides (R-213)<br/>FUORI_SITEMAP"] -.->|"pagine fuori elenco"| DT
+```
+
+Il Ninja (Complete Adventurer) non è nella sitemap del sito; il Lord of Tides
+(Sandstorm) è nell'indice con un collegamento rotto, e la pagina vera ha
+un'altra maiuscola. Lo script le scarica da un elenco a parte,
+`FUORI_SITEMAP`: sono i due casi dei nodi R-212 e R-213.
+
+### 19.3 Gli estrattori: dal sito al cancello
+
+I file dei manuali non si scrivono a mano. Ogni estrattore ha un `--check` che
+esce 1 se il file sul disco non è quello che le fonti darebbero, e la
+misura dei plugin gira dopo di loro. Gli script stanno in
+`plans/esperimenti/`, in attesa della promozione di ADR-0099.
+
+```mermaid
+flowchart LR
+    SRC1["srd.dndtools.org<br/>sitemap e pagine"] --> E1["estrai_classi.py<br/>scarica · PAGINE · --pcgen · --check"]
+    SRC2["PCGen<br/>clone di pcgen"] --> E1
+    SRC2 --> E2["estrai_liste_manuali.py<br/>CLONE · --check"]
+    SRC1 --> E3["estrai_liste_dndtools.py<br/>scarica · CARTELLA · --check"]
+    SRC3["new.dndtools.org<br/>monsters/"] --> E4["estrai_creature_dndtools.py<br/>R-218"]
+    E1 --> T["TOML in sistemi/dnd35/dati/"]
+    E2 --> T
+    E3 --> T
+    E4 --> T
+    T --> CAPA["capacità del plugin<br/>sistemi/dnd35/sistema.toml"]
+    CAPA --> VS2["verifica_scheda.py"]
+    CAPA --> MIS["misura_plugin_regole.py --check"]
+    VS2 --> CI(["job verificatori-regole<br/>rosso, non richiesto"])
+```
+
+Nei nodi R-212..R-214 questo percorso è stato percorso tre volte: il Ninja e
+il Lord of Tides in `classi_manuali.toml`, poi 152 incantesimi che né l'SRD né
+PCGen nominano in `liste_incantesimi_dndtools.toml`. Come si ripete lo si legge
+nella [guida per aggiungere regole](../how-to/GUIDA-AGGIUNGERE-REGOLE.md).
+
+### 19.4 Il motore ha una porta sola, e le interfacce sono adattatori
+
+Il motore del DM ha una porta sola: l'esecutore del manifest esce da
+`mcp_server.py` e va in `dmcore/` (nodo R-235), applica le sei difese già in
+vigore (S-1 allowlist, S-2 niente shell, S-3 schema, S-4 percorsi, S-5 sola
+lettura, S-6 tempo e taglia) e restituisce una busta JSON con versione. Ogni
+interfaccia è un adattatore che chiama la porta e non ha logica propria: la riga
+di comando `dm.py`, il server MCP per gli agenti e l'API REST (contratto
+OpenAPI 3.1 generato dal registro dei comandi, server a libreria standard su `127.0.0.1` con
+token e in sola lettura per difetto); sopra l'API e mai dentro il motore stanno
+l'interfaccia locale (pagine htmx, che disegna i moduli dagli schemi del
+contratto) e il modulo di Foundry VTT, l'interfaccia principale al tavolo, che
+importa le scene dall'esportazione UVTT. Le integrazioni che si accendono e si
+spengono (ComfyUI, Homebrewery, Kaggle, Canva, l'esportazione per Foundry) le
+dichiara `integrazioni.toml`, nello stesso formato TOML di `sistemi.toml`. Lo
+stato è «accettata» e il codice arriva per nodi: oggi esistono la porta in
+`dmcore/`, il server MCP, le integrazioni, l'API e l'interfaccia locale con il
+menu del motore di regole; il modulo di Foundry (R-240) non c'è ancora
+([ADR-0181](../../plans/adr/ADR-0181-il-motore-del-dm-ha-una-porta-e-le-interfacce-sono-adattatori.md)).
+
+```mermaid
+flowchart TB
+    subgraph ADATT["Adattatori, senza logica propria"]
+        CLI["dm.py<br/>riga di comando (ADR-0002)"]
+        MCP["server MCP<br/>per gli agenti (ADR-0030)"]
+        REST["API REST, contratto OpenAPI 3.1<br/>127.0.0.1 con token, sola lettura (R-237)"]
+    end
+    subgraph SOPRA["Sopra l'API, mai dentro il motore"]
+        LOC["interfaccia locale htmx<br/>ripiego senza Foundry (R-238)"]
+        FVTT["modulo Foundry VTT<br/>scene UVTT, handout (principale al tavolo)"]
+    end
+    REST --> LOC
+    REST --> FVTT
+    CLI --> PORTA
+    MCP --> PORTA
+    REST --> PORTA
+    PORTA["porta del motore in dmcore/ (R-235)<br/>nome del tool + parametri → busta JSON<br/>difese S-1…S-6"] --> MAN["manifest dei tool<br/>scripts/tools.manifest.json"]
+    MAN --> SCR["script e plugin di sistema<br/>sistemi/&lt;id&gt;/"]
+    INT["integrazioni.toml (R-236)<br/>ComfyUI, Homebrewery, Kaggle, Canva, Foundry"] -. "accese o spente" .-> PORTA
+    SEL["motore: srd35, dnd35, pf1e, rumblingstone (R-239)"] -.-> REST
+```
+
+### 19.5 Il libro letto in memoria
+
+`scripts/riscontro_libro.py` confronta le schede con i blocchi delle appendici
+di *Red Hand of Doom* (pp. 112-125 stampate) aprendo il PDF in memoria (percorso
+in `RHOD_PDF`): non scrive testo del libro su disco e non stampa i numeri, salvo
+con `--mostra`, solo in locale. Nel repo resta l'esito, in
+`sistemi/dnd35/dati/libro_rhod.toml`: nome del blocco, pagina, ricetta e, per
+ogni campo, `torna`, `potenziato` (più livelli o DV del blocco: il numero cambia
+per regola) o `scarto` (stessi livelli, numero diverso, da guardare).
+`verifica_scheda.py` chiude con quel registro le voci su velocità, dado dei
+colpi e grado di sfida; un GS sopra la regola non è un'eccezione solo perché il
+libro ha un altro numero ([ADR-0182](../../plans/adr/ADR-0182-il-libro-si-legge-in-memoria-e-nel-repo-resta-l-esito.md)).
 
 Riferimenti: [ADR-0111](../../plans/adr/ADR-0111-il-sistema-di-gioco-e-un-plugin-di-dati.md),
 [ADR-0112](../../plans/adr/ADR-0112-il-motore-e-agnostico-e-le-regole-d20-sono-dati-e-formule.md),
 [ADR-0124](../../plans/adr/ADR-0124-le-regole-si-verificano-in-python-e-l-llm-riceve-regola-e-controesempio.md),
 [ADR-0125](../../plans/adr/ADR-0125-la-coerenza-della-storia-si-verifica-contro-state-yaml-solo-sui-fatti-strutturati.md),
 [ADR-0126](../../plans/adr/ADR-0126-una-scheda-si-verifica-senza-omissioni-e-col-motore-dichiarato.md),
+[ADR-0181](../../plans/adr/ADR-0181-il-motore-del-dm-ha-una-porta-e-le-interfacce-sono-adattatori.md),
+[ADR-0182](../../plans/adr/ADR-0182-il-libro-si-legge-in-memoria-e-nel-repo-resta-l-esito.md),
 [GUIDA-SISTEMI-DI-GIOCO](../how-to/GUIDA-SISTEMI-DI-GIOCO.md) (uso),
 [RIFERIMENTO-PLUGIN-DI-SISTEMA](../reference/RIFERIMENTO-PLUGIN-DI-SISTEMA.md) (chi scrive un plugin).
 
@@ -1463,6 +1730,9 @@ Riferimenti: [ADR-0109](../../plans/adr/ADR-0109-una-marcatura-sola-e-il-dm-deci
 | il nome ufficiale di una regola | `scripts/lessico_it_35.tsv`, `scripts/lessico_it_pf1.tsv`, `python3 scripts/lessico_regole.py` (ADR-0110) |
 | come si marca chi ha deciso un fatto | [`reference/GUIDA-MARCATURE.md`](../reference/GUIDA-MARCATURE.md) (ADR-0109) |
 | i comandi che verificano una skill | la sezione «Cancelli deterministici» del suo `SKILL.md` (ADR-0108) |
+| se una scheda del Bestiario torna col blocco del libro | `python3 scripts/riscontro_libro.py` (ADR-0182) |
+| come si colloca una richiesta nel piano | `python3 scripts/piano_ripresa.py --colloca "testo"` (ADR-0180) |
+| la milestone di un nodo e quanto è pronta | campo `Milestone:` del nodo, `piano_ripresa.py --milestone` (ADR-0177) |
 | i tetti delle misure di stampa | `docs/audit/stampa-booklet.json`, `docs/audit/statblocchi-booklet.json` |
 | perché una cosa è fatta così | [`plans/adr/`](../../plans/adr/), indice in [`docs/INDEX.md`](../INDEX.md) §4 |
 | cosa resta da fare | [`plans/INDEX.md`](../../plans/INDEX.md), [`plans/STATO-E-ORDINE-DEI-PIANI.md`](../../plans/STATO-E-ORDINE-DEI-PIANI.md) |

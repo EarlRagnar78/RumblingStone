@@ -91,6 +91,7 @@ proprio, finché uno dei due ha pietra sotto i piedi) e *Legame* (ordini col
 pensiero entro 18 m).<!-- apparato --> Vedi `02_Durik_Guardiano_di_Pietra.html`.<!-- /apparato -->
 
 #### 6. I Doni dei Semi (3 slot) `[CANONE — DM 2026-09-12]`
+<!-- rimandi: master 3 -->
 I tre semi custodiscono i **sacrifici che i compagni offrirono al
 rituale**, e da oggi si sa **quali**: al rito ogni PG dona **un potere del
 proprio artefatto**, che lascia quell'artefatto **per sempre** e
@@ -100,7 +101,7 @@ proprio artefatto**, che lascia quell'artefatto **per sempre** e
 |---|---|---|
 | **I** | 🛡️ Thorik — il **+2 di deflessione** della Corona | **Lo Scudo del Custode**: 1/giorno, azione immediata, Hella prende su di sé il danno destinato a un alleato entro **9 m**, **dimezzato**. 🔄 E **Thorik è accelerato 3 round, verso chi è stato protetto** |
 | **II** | ⚒️ Tordek — **Ancoraggio della Montagna** (2/g) dai Bracieri | **Pelle di Adamantio: RD 3/adamantino**. 🔎 È la **sua unica** riduzione del danno: l'Ibrido Treant non ne dà, e la Via della Guardia (RD 2/−) non è la strada che ha scelto |
-| **III** | 🔮 Artemis — **1d6 di *Eldritch Blast*** (7d6 → 6d6) | **Il Rovo Eldritch**: **a volontà**, azione standard, contatto a distanza 18 m, **2d6** — metà rovi, metà fuoco. Non si prepara e non finisce mai |
+| **III** | 🔮 Artemis — **1d6 di *Eldritch Blast*** (6d6 → 5d6) | **Il Rovo Eldritch**: **a volontà**, azione standard, contatto a distanza 18 m, **2d6** — metà rovi, metà fuoco. Non si prepara e non finisce mai |
 
 **Un seme non donato resta dormiente**: evoca il suo guardiano come sopra, ma
 **non germoglia niente**. Si può colmare **in gioco** più avanti (quest personali

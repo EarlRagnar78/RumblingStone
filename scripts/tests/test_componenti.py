@@ -38,6 +38,15 @@ class TestLeProve(unittest.TestCase):
         out = self.prove("Sapienza Magica **CD 24**, o Conoscenze storia CD 22")
         self.assertEqual(out, [("Sapienza Magica", 24), ("Conoscenze storia", 22)])
 
+    def test_parentesi_aperta_non_tronca_la_cella(self):
+        # Caso reale: «(Scalare CD 12)» usciva nell'apparato come «corda ... muro (Scalare».
+        self.assertEqual(self.prove("corda annodata contro il muro (Scalare **CD 12**)"),
+                         [("Scalare", 12)])
+
+    def test_parentesi_dopo_una_chiusa(self):
+        self.assertEqual(self.prove("*palla di fuoco* rapida (10d6, Riflessi **CD 22**) al round 1"),
+                         [("10d6, Riflessi", 22)])
+
     def test_alternativa_fra_parentesi(self):
         out = self.prove("Diplomazia/Intimidire **CD 20** (**CD 16** col Nome)")
         self.assertEqual(out[1], ("Diplomazia/Intimidire, alternativa", 16))

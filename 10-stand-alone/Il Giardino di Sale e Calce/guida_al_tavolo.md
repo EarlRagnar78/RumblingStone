@@ -16,7 +16,7 @@
 - L'appendice delle creature, una copia per il DM.
 - L'inserto per lo schermo e la scheda di playtest di questa guida.
 
-**Cosa decidere prima.** Il punto del March Clock (fra il Giorno 28 e il 38), i clock di Sonjak e di Sal, se Tredora può scendere. Poi chiedi ai giocatori cosa portano per respirare sott'acqua e contro il veleno e la paralisi.
+**Cosa decidere prima.** Il punto del March Clock (fra il Giorno 28 e il 38, oppure il 44, durante l'assedio), i clock di Sonjak e di Sal, se Tredora può scendere. Poi chiedi ai giocatori cosa portano per respirare sott'acqua e contro il veleno e la paralisi.
 
 ## La serata passo passo
 

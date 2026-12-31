@@ -1,0 +1,144 @@
+# sistemi/dnd5e/dati/veleni_malattie.toml: i veleni dell'SRD 5.2.1 (R-320, lotto 2)
+#
+# GENERATO da plans/esperimenti/r320-5x-veleni/estrai_veleni_5x.py da dnd5eapi.co (SRD 5.2.1,
+# CC-BY-4.0). Non si corregge a mano. Solo nome, via, prezzo, CD, tiro salvezza e danni come dadi;
+# nessuna descrizione. Le malattie non sono voci dell'SRD 5.2.1.
+# Attribuzione richiesta da CC-BY-4.0: vedi LICENSES.md.
+
+[[veleni]]
+nome = "Assassin's Blood"
+via = "ingested"
+prezzo_mo = 150
+cd = 10
+ts = "constitution"
+danni = "1d12"
+tipo_danni = "poison"
+meta_danni_se_riesce = true
+durata = "24"
+unita_durata = "hour"
+
+[[veleni]]
+nome = "Burnt Othur Fumes"
+via = "inhaled"
+prezzo_mo = 500
+cd = 13
+ts = "constitution"
+danni = "3d6"
+tipo_danni = "poison"
+meta_danni_se_riesce = false
+danni_successivi = "1d6"
+
+[[veleni]]
+nome = "Crawler Mucus"
+via = "contact"
+prezzo_mo = 200
+cd = 13
+ts = "constitution"
+durata = "1"
+unita_durata = "minute"
+
+[[veleni]]
+nome = "Essence of Ether"
+via = "inhaled"
+prezzo_mo = 300
+cd = 15
+ts = "constitution"
+durata = "8"
+unita_durata = "hour"
+
+[[veleni]]
+nome = "Malice"
+via = "inhaled"
+prezzo_mo = 250
+cd = 15
+ts = "constitution"
+durata = "1"
+unita_durata = "hour"
+
+[[veleni]]
+nome = "Midnight Tears"
+via = "ingested"
+prezzo_mo = 1500
+cd = 17
+ts = "constitution"
+danni = "9d6"
+tipo_danni = "poison"
+meta_danni_se_riesce = true
+
+[[veleni]]
+nome = "Oil of Taggit"
+via = "contact"
+prezzo_mo = 400
+cd = 13
+ts = "constitution"
+durata = "24"
+unita_durata = "hour"
+
+[[veleni]]
+nome = "Pale Tincture"
+via = "ingested"
+prezzo_mo = 250
+cd = 16
+ts = "constitution"
+danni = "1d6"
+tipo_danni = "poison"
+meta_danni_se_riesce = false
+ogni_ore = 24
+danni_successivi = "1d6"
+
+[[veleni]]
+nome = "Purple Worm Poison"
+via = "injury"
+prezzo_mo = 2000
+cd = 21
+ts = "constitution"
+danni = "10d6"
+tipo_danni = "poison"
+meta_danni_se_riesce = true
+
+[[veleni]]
+nome = "Serpent Venom"
+via = "injury"
+prezzo_mo = 200
+cd = 11
+ts = "constitution"
+danni = "3d6"
+tipo_danni = "poison"
+meta_danni_se_riesce = true
+
+[[veleni]]
+nome = "Spider's Sting"
+via = "injury"
+prezzo_mo = 200
+cd = 13
+ts = "constitution"
+durata = "1"
+unita_durata = "hour"
+
+[[veleni]]
+nome = "Torpor"
+via = "ingested"
+prezzo_mo = 600
+cd = 15
+ts = "constitution"
+durata = "4d6"
+unita_durata = "hour"
+
+[[veleni]]
+nome = "Truth Serum"
+via = "ingested"
+prezzo_mo = 150
+cd = 11
+ts = "constitution"
+durata = "1"
+unita_durata = "hour"
+
+[[veleni]]
+nome = "Wyvern Poison"
+via = "injury"
+prezzo_mo = 1200
+cd = 14
+ts = "constitution"
+danni = "7d6"
+tipo_danni = "poison"
+meta_danni_se_riesce = true

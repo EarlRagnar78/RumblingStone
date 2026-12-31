@@ -10,7 +10,7 @@ spazio: 1,5 m
 portata: 1,5 m
 sensi: scurovisione 36 m
 ca: 15
-ca-dettaglio: touch 12, flat-footed 13
+ca-dettaglio: touch 12, flat-footed 13 (+3 cuoio borchiato perfetto, +2 Des)
 pf: 8
 pf-dado: 1d6+1
 ts: Temp +2, Rifl +4, Vol +0

@@ -48,6 +48,15 @@ def _fatti(testo: str = SCHEDA) -> dict:
         return V.fatti(p)
 
 
+class TestConfiniSulTestoGrezzo(unittest.TestCase):
+    """R-359: la riga di storia non si legge, ma chiude ancora la sezione."""
+
+    def test_una_riga_benchmark_chiude_le_tattiche(self):
+        testo = ("# Prova\n\n**Tattiche** Carica subito.\n\n"
+                 "**Benchmark**: CA 30 contro 28.\n\n```statblocco\ngs: 5\n```\n")
+        self.assertEqual(_fatti(testo)["tattiche"], [{"inizio": 3, "fine": 3}])
+
+
 class TestBlocchi(unittest.TestCase):
     """`blocchi`: una voce per scheda del file, e ogni fatto porta l'indice della sua."""
 

@@ -3,6 +3,7 @@
 import datetime as dt
 import json
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -137,6 +138,116 @@ class Cli(unittest.TestCase):
                     os.environ["GITHUB_OUTPUT"] = vecchio
             self.assertEqual(uscita.read_text(encoding="utf-8").split(), ["promozioni=true", "lunedi=true"])
 
+
+
+def pr(numero, ramo="claude/x", bozza=False, auto=True):
+    return {"number": numero, "draft": bozza, "auto_merge": {"merge_method": "squash"} if auto else None,
+            "head": {"ref": ramo}}
+
+
+class Readme(unittest.TestCase):
+    """R-243: il riallineo del README aspetta le PR in auto-merge e si misura."""
+
+    def test_coda_solo_pr_pronte_in_auto_merge(self):
+        aperte = [pr(800), pr(801, ramo="piano/readme"), pr(802, bozza=True), pr(803, auto=False), pr(799)]
+        self.assertEqual(m.coda_readme(aperte), [799, 800])
+
+    def test_in_coda_segue_l_ultimo_evento_prima_dell_istante(self):
+        ev = [{"evento": "auto_squash_enabled", "quando": "2026-12-10T10:00:00Z"},
+              {"evento": "auto_merge_disabled", "quando": "2026-12-10T10:20:00Z"},
+              {"evento": "auto_merge_enabled", "quando": "2026-12-10T10:40:00Z"},
+              {"evento": "merged", "quando": "2026-12-10T11:00:00Z"}]
+        self.assertFalse(m.in_coda(ev, m.istante("2026-12-10T09:59:00Z")))
+        self.assertTrue(m.in_coda(ev, m.istante("2026-12-10T10:10:00Z")))
+        self.assertFalse(m.in_coda(ev, m.istante("2026-12-10T10:30:00Z")))
+        self.assertTrue(m.in_coda(ev, m.istante("2026-12-10T10:50:00Z")))
+        self.assertFalse(m.in_coda(ev, m.istante("2026-12-10T11:30:00Z")))
+
+    def test_misura_distingue_coda_all_apertura_e_dopo(self):
+        dati = {"riallinei": [{"numero": 801, "aperta": "2026-12-10T10:00:00Z", "unita": "2026-12-10T10:17:00Z"},
+                              {"numero": 805, "aperta": "2026-12-10T12:00:00Z", "unita": None}],
+                "pr": [{"numero": 800, "eventi": [{"evento": "auto_squash_enabled", "quando": "2026-12-10T09:00:00Z"}]},
+                       {"numero": 802, "eventi": [{"evento": "auto_squash_enabled", "quando": "2026-12-10T10:01:00Z"}]},
+                       {"numero": 803, "eventi": [{"evento": "auto_squash_enabled", "quando": "2026-12-10T10:30:00Z"}]}]}
+        r = m.misura_readme(dati)
+        self.assertEqual((r["riallinei"], r["minuti"], r["mediana"]), (1, 17, 17.0))
+        self.assertEqual(sorted((c["pr"], c["quando"]) for c in r["colpi"]),
+                         [(800, "in coda all'apertura"), (802, "entrata in coda dopo l'apertura")])
+
+    def test_cli_coda_esce_3_con_la_coda_e_0_senza(self):
+        with tempfile.TemporaryDirectory() as d:
+            piena, vuota = Path(d, "piena.json"), Path(d, "vuota.json")
+            piena.write_text(json.dumps([pr(800)]), encoding="utf-8")
+            vuota.write_text(json.dumps([pr(801, ramo="piano/readme"), pr(802, bozza=True)]), encoding="utf-8")
+            self.assertEqual(m.main(["--coda-readme", "--da-file", str(piena)]), 3)
+            self.assertEqual(m.main(["--coda-readme", "--da-file", str(vuota)]), 0)
+            # API muta: il riallineo procede come prima di R-243.
+            self.assertEqual(m.main(["--coda-readme", "--da-file", str(Path(d, "manca.json"))]), 0)
+
+    def test_quiete_conta_i_minuti_dall_ultimo_commit(self):
+        adesso = m.istante("2026-12-11T22:00:00Z")
+        self.assertEqual(m.quiete_readme("2026-12-11T21:40:00Z", adesso), 20.0)
+        self.assertEqual(m.quiete_readme("2026-12-11T21:59:30Z", adesso), 0.5)
+
+    def test_cli_quiete_esce_3_con_main_in_movimento_e_0_con_main_fermo(self):
+        with tempfile.TemporaryDirectory() as d:
+            mosso, fermo = Path(d, "mosso.json"), Path(d, "fermo.json")
+            mosso.write_text(json.dumps({"ultimo": "2026-12-11T21:45:00Z", "adesso": "2026-12-11T22:00:00Z"}), encoding="utf-8")
+            fermo.write_text(json.dumps({"ultimo": "2026-12-11T21:40:00Z", "adesso": "2026-12-11T22:00:00Z"}), encoding="utf-8")
+            self.assertEqual(m.main(["--quiete-readme", "--da-file", str(mosso)]), 3)
+            self.assertEqual(m.main(["--quiete-readme", "--da-file", str(fermo)]), 0)
+            self.assertEqual(m.main(["--quiete-readme", "--minuti", "10", "--da-file", str(mosso)]), 0)
+            # API muta: il riallineo procede, il tetto lo dà già il cron.
+            self.assertEqual(m.main(["--quiete-readme", "--da-file", str(Path(d, "manca.json"))]), 0)
+
+    def test_serve_readme_vuole_blocco_storto_tre_ore_e_main_fermo(self):
+        adesso = m.istante("2026-12-12T04:00:00Z")
+        fermo, mosso = "2026-12-12T03:30:00Z", "2026-12-12T03:50:00Z"
+        vecchio, recente = "2026-12-12T00:30:00Z", "2026-12-12T02:00:00Z"
+        self.assertEqual(m.serve_readme(fermo, vecchio, False, adesso)[0], True)
+        self.assertEqual(m.serve_readme(fermo, None, False, adesso)[0], True)
+        self.assertEqual(m.serve_readme(fermo, vecchio, True, adesso)[0], False)
+        self.assertEqual(m.serve_readme(fermo, recente, False, adesso)[0], False)
+        self.assertEqual(m.serve_readme(mosso, vecchio, False, adesso)[0], False)
+        self.assertEqual(m.serve_readme(mosso, vecchio, False, adesso, minuti=5)[0], True)
+        self.assertEqual(m.serve_readme(fermo, recente, False, adesso, ore=1)[0], True)
+        # Con una PR in auto-merge il job cederebbe (R-243): il giro non lancia.
+        vai, motivo = m.serve_readme(fermo, vecchio, False, adesso, coda=[867])
+        self.assertEqual(vai, False)
+        self.assertIn("#867", motivo)
+
+    def test_ultimo_riallineo_conta_le_unite_e_le_aperte(self):
+        prs = [{"state": "closed", "merged_at": "2026-12-11T20:00:00Z", "updated_at": "2026-12-11T20:00:00Z"},
+               {"state": "closed", "merged_at": None, "updated_at": "2026-12-12T01:00:00Z"},
+               {"state": "open", "merged_at": None, "updated_at": "2026-12-11T22:00:00Z"}]
+        self.assertEqual(m.ultimo_riallineo(prs), "2026-12-11T22:00:00Z")
+        self.assertIsNone(m.ultimo_riallineo(prs[1:2]))
+
+    def test_cli_serve_readme_esce_0_solo_quando_il_giro_deve_lanciare(self):
+        with tempfile.TemporaryDirectory() as d:
+            base = {"ultimo": "2026-12-12T03:30:00Z", "riallineo": "2026-12-12T00:30:00Z",
+                    "allineato": False, "adesso": "2026-12-12T04:00:00Z"}
+            casi = {"vai": ({}, 0), "allineato": ({"allineato": True}, 3),
+                    "recente": ({"riallineo": "2026-12-12T02:00:00Z"}, 3),
+                    "mosso": ({"ultimo": "2026-12-12T03:50:00Z"}, 3), "mai": ({"riallineo": None}, 0),
+                    "coda": ({"coda": [867, 868]}, 3), "coda vuota": ({"coda": []}, 0)}
+            for nome, (diff, atteso) in casi.items():
+                f = Path(d, nome + ".json")
+                f.write_text(json.dumps({**base, **diff}), encoding="utf-8")
+                self.assertEqual(m.main(["--serve-readme", "--da-file", str(f)]), atteso, nome)
+            # API muta: il giro non lancia, resta il cron.
+            self.assertEqual(m.main(["--serve-readme", "--da-file", str(Path(d, "manca.json"))]), 3)
+    def test_workflow_il_dispatch_del_giro_fa_girare_solo_readme(self):
+        """R-259: job=readme e repository_dispatch piano-readme entrano in «readme» e non in «turno»."""
+        wf = (Path(__file__).resolve().parents[2] / ".github" / "workflows" / "piano.yml").read_text(encoding="utf-8")
+        blocchi = dict(re.findall(r"^  ([a-z]+):\n(.*?)(?=^  [a-z]+:\n|\Z)", wf.split("\njobs:", 1)[1], re.M | re.S))
+        se = {j: re.search(r"^    if: (.+)$", blocchi[j], re.M).group(1) for j in ("readme", "turno")}
+        self.assertIn("types: [piano-readme]", wf)
+        self.assertIn("options: [tutti, readme]", wf)
+        self.assertIn("github.event.action == 'piano-readme'", se["readme"])
+        self.assertIn("inputs.job != 'readme'", se["turno"])
+        self.assertNotIn("repository_dispatch", se["turno"])
+        self.assertIn("schedule != '23 */3 * * *'", se["turno"])
 
 if __name__ == "__main__":
     unittest.main()

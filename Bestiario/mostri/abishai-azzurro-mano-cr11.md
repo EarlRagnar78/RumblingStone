@@ -1,5 +1,5 @@
 # Abishai azzurro della Mano — il cane da guardia di Tiamat (esterno, baatezu) [CANONE — DM 2026-10-18]
-**Faction**: red-hand | **Role**: elite-skirmisher | **Environment**: any | **CR**: 11 | **Source**: ricostruito su SRD 3.5 (tipo esterno, capacità dei diavoli); idea da `[Private — Red Hand of Doom WE, pp. 29, 33]` | **Status**: ACCEPTED — DM-canon 2026-10-18 (PR #247, poi canone su richiesta del DM)
+**Faction**: red-hand | **Role**: elite-skirmisher | **Environment**: any | **CR**: 11 | **Source**: SRD Abishai, Blue (avanzamento a 14 DV), ricostruito su SRD 3.5 (tipo esterno, capacità dei diavoli); idea da `[Private — Red Hand of Doom WE, pp. 29, 33]` | **Status**: ACCEPTED — DM-canon 2026-10-18 (PR #247, poi canone su richiesta del DM)
 
 ```statblocco
 gs: 11
@@ -23,6 +23,8 @@ voci:
   - Talenti: Iniziativa Migliorata, Multiattacco, Attacco in Volo, Arma Focalizzata (coda), Riflessi in Combattimento
 fonte: ricostruzione del repo su SRD 3.5, 2026-10-18
 ```
+
+> Grado di sfida diverso dalla regola: 11 contro il 10 dell'abishai blu avanzato da 7 a 14 DV (CR 7, +1 ogni 2 DV in più), scelta del DM (DM-canon 2026-10-18); base new.dndtools.org/monsters/abishai-blue, avanzamento «Improving Monsters» dell'SRD.
 
 **Iniziativa** +8 · **Sensi** scurovisione 18 m, vedere nell'oscurità; Ascoltare +20, Osservare +20
 

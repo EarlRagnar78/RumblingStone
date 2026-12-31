@@ -1,6 +1,8 @@
 """Test del wizard di fine sessione (Lotto B): answers-file → log canonico
 che gli altri script capiscono (state_sync, update_xp, visibility)."""
 
+import contextlib
+import io
 import json
 import subprocess
 import sys
@@ -186,6 +188,110 @@ class TestIlWizardScriveIlDelta(unittest.TestCase):
             ["--answers", str(risposte), "--repo-root", str(self.repo), "--no-commit"]), 0)
         log = self.repo / "campaign" / "sessions" / "2026-08-01_session-5.md"
         self.assertTrue(log.read_text(encoding="utf-8").startswith("# Session 5"))
+
+
+
+class TestDomandeERisposteJson(unittest.TestCase):
+    """R-238: le schermate chiedono le domande e mandano le risposte inline."""
+
+    setUp = TestSessionWizard.setUp
+    tearDown = TestSessionWizard.tearDown
+
+    def lancia(self, *argv):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            rc = session_wizard.main([*argv, "--repo-root", str(self.repo)])
+        return rc, out.getvalue(), err.getvalue()
+
+    def test_domande_coprono_le_risposte_anche_fuori_dal_ramo_di_gruppo(self):
+        subprocess.run(["git", "-C", str(self.repo), "checkout", "-q", "main"], check=True)
+        rc, out, _ = self.lancia("--domande")
+        self.assertEqual(rc, 0)
+        domande = json.loads(out)
+        self.assertEqual([d["chiave"] for d in domande],
+                         list(session_wizard.DEFAULT_ANSWERS))
+        for d in domande:
+            self.assertTrue(d["titolo"])
+            self.assertIn(d["tipo"], ("stringa", "intero", "testo_lungo", "json"))
+        self.assertEqual(list((self.repo / "campaign" / "sessions").iterdir()), [])
+
+    def test_risposte_json_inline(self):
+        rc, _, _ = self.lancia("--risposte-json", json.dumps(ANSWERS))
+        self.assertEqual(rc, 0)
+        out = self.repo / "campaign" / "sessions" / "2026-08-01_session-4.md"
+        self.assertIn("**Total**: 825 xp", out.read_text(encoding="utf-8"))
+
+    def test_risposte_json_malformate_o_non_oggetto(self):
+        for testo in ("{", "[1]", '"x"', ""):
+            with self.subTest(testo=testo):
+                rc, _, err = self.lancia("--risposte-json", testo)
+                self.assertEqual(rc, 2)
+                self.assertIn("--risposte-json", err)
+        self.assertEqual(list((self.repo / "campaign" / "sessions").iterdir()), [])
+
+    def test_risposte_json_su_main_non_scrive(self):
+        subprocess.run(["git", "-C", str(self.repo), "checkout", "-q", "main"], check=True)
+        self.assertEqual(self.lancia("--risposte-json", "{}")[0], 1)
+
+
+class TestRisposteOstili(unittest.TestCase):
+    """Niente traccia e niente file fuori da campaign/sessions/ (nemmeno dentro, a metà)."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.repo = Path(tmp.name) / "repo"
+        (self.repo / "campaign" / "sessions").mkdir(parents=True)
+        self.fuori = Path(tmp.name)
+
+    def lancia(self, *argv):
+        err = io.StringIO()
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+            rc = session_wizard.main([*argv, "--repo-root", str(self.repo), "--no-guard", "--no-commit"])
+        return rc, err.getvalue()
+
+    def rifiutato(self, *argv):
+        prima = sorted(self.fuori.rglob("*"))
+        rc, err = self.lancia(*argv)
+        self.assertEqual(rc, 2, err)
+        self.assertIn("✗", err)
+        self.assertEqual(sorted(self.fuori.rglob("*")), prima)
+
+    def test_out_solo_un_nome_semplice_md(self):
+        for out in ("../x.md", "../../../x.md", str(self.fuori / "x.md"), "a/b.md", "a\\b.md", "x.txt",
+                    ".md", "", "a\x00.md", "x" * 300 + ".md"):
+            with self.subTest(out=out):
+                self.rifiutato("--risposte-json", "{}", f"--out={out}")
+
+    def test_date_e_number_non_entrano_nel_percorso(self):
+        for r in ({"date": "../../x"}, {"date": "/tmp/x"}, {"date": "2026-13-01"}, {"date": 5},
+                  {"number": "../../x"}, {"number": "4"}, {"number": 1.5}, {"number": True}):
+            with self.subTest(risposte=r):
+                self.rifiutato("--risposte-json", json.dumps(r))
+
+    def test_tipi_sbagliati(self):
+        for r in ({"summary": "stringa"}, {"decisions": [1]}, {"xp_total": "800"}, {"title": ["a"]},
+                  {"march_clock": 3}, {"splits": "x"}, {"splits": ["x"]}, {"splits": [{"body": 3}]},
+                  {"splits": [{"body": [3]}]}, {"splits": [{"pgs": 3}]}):
+            with self.subTest(risposte=r):
+                self.rifiutato("--risposte-json", json.dumps(r))
+
+    def test_answers_da_file_sbagliato(self):
+        f = self.fuori / "a.json"
+        for testo in ("{", "[]", '{"loot": "x"}'):
+            with self.subTest(testo=testo):
+                f.write_text(testo, encoding="utf-8")
+                self.rifiutato("--answers", str(f))
+        self.rifiutato("--answers", str(self.fuori / "manca.json"))
+
+    def test_players_vuoto_prende_quelli_dell_ultima_sessione(self):
+        sessioni = self.repo / "campaign" / "sessions"
+        (sessioni / "2026-07-01_session-3.md").write_text("**Players present**: Marco (Thorik)\n",
+                                                          encoding="utf-8")
+        rc, err = self.lancia("--risposte-json", '{"date": "2026-08-01"}')
+        self.assertEqual(rc, 0, err)
+        self.assertIn("**Players present**: Marco (Thorik)",
+                      (sessioni / "2026-08-01_session-4.md").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

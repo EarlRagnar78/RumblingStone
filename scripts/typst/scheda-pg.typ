@@ -97,7 +97,9 @@
   piede: "",
 ) = page(
   columns: 1,
-  margin: (x: 1.0cm, top: 0.9cm, bottom: 0.8cm),
+  // Il lato esterno lascia il posto alla linguetta del fregio, che sta a
+  // 0,5 cm dal bordo ed è larga 22,5 pt: con 1 cm copriva il testo (R-354).
+  margin: (inside: 1.0cm, outside: 1.4cm, top: 0.9cm, bottom: 0.8cm),
   header: none,
   footer: none,
 )[

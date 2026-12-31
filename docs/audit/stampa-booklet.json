@@ -328,6 +328,244 @@
         "parole_ripetute": 6575
       }
     },
+    "08_La Battaglia Di Hammerfist/homebrew/ARC08-DM-EROI.manifest.json": {
+      "tetti": {
+        "testi_sotto_minimo": 0,
+        "fuori_margine": 0,
+        "immagini_sotto_300dpi": 0,
+        "schede_spezzate": 0,
+        "font_non_incorporati": 0,
+        "rimandi_sbagliati": 0,
+        "immagini_tagliate": 0,
+        "difetti_ordine": 0,
+        "pagine_senza_pie": 0,
+        "simboli_nei_titoli": 0,
+        "spunte_nel_testo": 0,
+        "icone_fuori_elenco": 0,
+        "pie_in_prima_pagina": 0,
+        "fiorellini": 0
+      },
+      "misura": {
+        "pagine": 7,
+        "corpo_mediano_pt": 11.0,
+        "corpo_minimo_pt": 9.0,
+        "schede": 0,
+        "pagine_con_immagine": 0.0,
+        "pagine_con_immagine_decimo": 0.0,
+        "parole": 2491,
+        "quota_parole_ripetute": 0.123
+      },
+      "in_prova": {
+        "sigle_morte": 0,
+        "righe_brevi_incomplete": 0,
+        "titoli_rovinati": 0,
+        "parole_ripetute": 307
+      }
+    },
+    "08_La Battaglia Di Hammerfist/homebrew/ARC08-GIOCATORE-DARA.manifest.json": {
+      "tetti": {
+        "testi_sotto_minimo": 0,
+        "fuori_margine": 0,
+        "immagini_sotto_300dpi": 0,
+        "schede_spezzate": 0,
+        "font_non_incorporati": 0,
+        "rimandi_sbagliati": 0,
+        "immagini_tagliate": 0,
+        "difetti_ordine": 0,
+        "pagine_senza_pie": 0,
+        "simboli_nei_titoli": 0,
+        "spunte_nel_testo": 0,
+        "icone_fuori_elenco": 0,
+        "pie_in_prima_pagina": 0,
+        "fiorellini": 0
+      },
+      "misura": {
+        "pagine": 3,
+        "corpo_mediano_pt": 11.0,
+        "corpo_minimo_pt": 9.0,
+        "schede": 0,
+        "pagine_con_immagine": 0.0,
+        "pagine_con_immagine_decimo": 0.0,
+        "parole": 1088,
+        "quota_parole_ripetute": 0.0
+      },
+      "in_prova": {
+        "sigle_morte": 0,
+        "righe_brevi_incomplete": 0,
+        "titoli_rovinati": 0,
+        "parole_ripetute": 0
+      }
+    },
+    "08_La Battaglia Di Hammerfist/homebrew/ARC08-GIOCATORE-HARBEK.manifest.json": {
+      "tetti": {
+        "testi_sotto_minimo": 0,
+        "fuori_margine": 0,
+        "immagini_sotto_300dpi": 0,
+        "schede_spezzate": 0,
+        "font_non_incorporati": 0,
+        "rimandi_sbagliati": 0,
+        "immagini_tagliate": 0,
+        "difetti_ordine": 0,
+        "pagine_senza_pie": 0,
+        "simboli_nei_titoli": 0,
+        "spunte_nel_testo": 0,
+        "icone_fuori_elenco": 0,
+        "pie_in_prima_pagina": 0,
+        "fiorellini": 0
+      },
+      "misura": {
+        "pagine": 4,
+        "corpo_mediano_pt": 11.0,
+        "corpo_minimo_pt": 9.0,
+        "schede": 0,
+        "pagine_con_immagine": 0.0,
+        "pagine_con_immagine_decimo": 0.0,
+        "parole": 1412,
+        "quota_parole_ripetute": 0.008
+      },
+      "in_prova": {
+        "sigle_morte": 0,
+        "righe_brevi_incomplete": 0,
+        "titoli_rovinati": 0,
+        "parole_ripetute": 11
+      }
+    },
+    "08_La Battaglia Di Hammerfist/homebrew/ARC08-GIOCATORE-NALA.manifest.json": {
+      "tetti": {
+        "testi_sotto_minimo": 0,
+        "fuori_margine": 0,
+        "immagini_sotto_300dpi": 0,
+        "schede_spezzate": 0,
+        "font_non_incorporati": 0,
+        "rimandi_sbagliati": 0,
+        "immagini_tagliate": 0,
+        "difetti_ordine": 0,
+        "pagine_senza_pie": 0,
+        "simboli_nei_titoli": 0,
+        "spunte_nel_testo": 0,
+        "icone_fuori_elenco": 0,
+        "pie_in_prima_pagina": 0,
+        "fiorellini": 0
+      },
+      "misura": {
+        "pagine": 3,
+        "corpo_mediano_pt": 11.0,
+        "corpo_minimo_pt": 9.0,
+        "schede": 0,
+        "pagine_con_immagine": 0.0,
+        "pagine_con_immagine_decimo": 0.0,
+        "parole": 1285,
+        "quota_parole_ripetute": 0.019
+      },
+      "in_prova": {
+        "sigle_morte": 0,
+        "righe_brevi_incomplete": 0,
+        "titoli_rovinati": 0,
+        "parole_ripetute": 24
+      }
+    },
+    "08_La Battaglia Di Hammerfist/homebrew/ARC08-GIOCATORE-YRSA.manifest.json": {
+      "tetti": {
+        "testi_sotto_minimo": 0,
+        "fuori_margine": 0,
+        "immagini_sotto_300dpi": 0,
+        "schede_spezzate": 0,
+        "font_non_incorporati": 0,
+        "rimandi_sbagliati": 0,
+        "immagini_tagliate": 0,
+        "difetti_ordine": 0,
+        "pagine_senza_pie": 0,
+        "simboli_nei_titoli": 0,
+        "spunte_nel_testo": 0,
+        "icone_fuori_elenco": 0,
+        "pie_in_prima_pagina": 0,
+        "fiorellini": 0
+      },
+      "misura": {
+        "pagine": 2,
+        "corpo_mediano_pt": 11.0,
+        "corpo_minimo_pt": 9.0,
+        "schede": 0,
+        "pagine_con_immagine": 0.0,
+        "pagine_con_immagine_decimo": 0.0,
+        "parole": 918,
+        "quota_parole_ripetute": 0.019
+      },
+      "in_prova": {
+        "sigle_morte": 0,
+        "righe_brevi_incomplete": 0,
+        "titoli_rovinati": 0,
+        "parole_ripetute": 17
+      }
+    },
+    "08_La Battaglia Di Hammerfist/homebrew/ARC08-GIOCATORI-HANDOUT.manifest.json": {
+      "tetti": {
+        "testi_sotto_minimo": 0,
+        "fuori_margine": 0,
+        "immagini_sotto_300dpi": 0,
+        "schede_spezzate": 0,
+        "font_non_incorporati": 0,
+        "rimandi_sbagliati": 0,
+        "immagini_tagliate": 0,
+        "difetti_ordine": 0,
+        "pagine_senza_pie": 0,
+        "simboli_nei_titoli": 0,
+        "spunte_nel_testo": 0,
+        "icone_fuori_elenco": 0,
+        "pie_in_prima_pagina": 0,
+        "fiorellini": 0
+      },
+      "misura": {
+        "pagine": 1,
+        "corpo_mediano_pt": 11.0,
+        "corpo_minimo_pt": 10.0,
+        "schede": 0,
+        "pagine_con_immagine": 0.0,
+        "pagine_con_immagine_decimo": 0.0,
+        "parole": 123,
+        "quota_parole_ripetute": 0.0
+      },
+      "in_prova": {
+        "sigle_morte": 0,
+        "righe_brevi_incomplete": 0,
+        "titoli_rovinati": 0,
+        "parole_ripetute": 0
+      }
+    },
+    "08_La Battaglia Di Hammerfist/homebrew/ARC08-GIOCATORI-SCHEDE-PREGEN.manifest.json": {
+      "tetti": {
+        "testi_sotto_minimo": 0,
+        "fuori_margine": 0,
+        "immagini_sotto_300dpi": 0,
+        "schede_spezzate": 0,
+        "font_non_incorporati": 0,
+        "rimandi_sbagliati": 0,
+        "immagini_tagliate": 0,
+        "difetti_ordine": 0,
+        "pagine_senza_pie": 0,
+        "simboli_nei_titoli": 0,
+        "spunte_nel_testo": 0,
+        "icone_fuori_elenco": 0,
+        "pie_in_prima_pagina": 0,
+        "fiorellini": 0
+      },
+      "misura": {
+        "pagine": 19,
+        "corpo_mediano_pt": 11.0,
+        "corpo_minimo_pt": 9.0,
+        "schede": 0,
+        "pagine_con_immagine": 0.0,
+        "pagine_con_immagine_decimo": 0.0,
+        "parole": 7220,
+        "quota_parole_ripetute": 0.228
+      },
+      "in_prova": {
+        "sigle_morte": 0,
+        "righe_brevi_incomplete": 0,
+        "titoli_rovinati": 0,
+        "parole_ripetute": 1645
+      }
+    },
     "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/homebrew/PALIO-BOOKLET.manifest.json": {
       "tetti": {
         "testi_sotto_minimo": 97,
@@ -337,23 +575,29 @@
         "font_non_incorporati": 0,
         "rimandi_sbagliati": 0,
         "immagini_tagliate": 0,
-        "difetti_ordine": 0
+        "difetti_ordine": 0,
+        "pagine_senza_pie": 0,
+        "simboli_nei_titoli": 0,
+        "spunte_nel_testo": 0,
+        "icone_fuori_elenco": 0,
+        "pie_in_prima_pagina": 0,
+        "fiorellini": 0
       },
       "misura": {
-        "pagine": 65,
-        "corpo_mediano_pt": 10.0,
+        "pagine": 68,
+        "corpo_mediano_pt": 11.0,
         "corpo_minimo_pt": 3.0,
         "schede": 5,
-        "pagine_con_immagine": 0.031,
-        "pagine_con_immagine_decimo": 0.031,
-        "parole": 29699,
-        "quota_parole_ripetute": 0.051
+        "pagine_con_immagine": 0.029,
+        "pagine_con_immagine_decimo": 0.029,
+        "parole": 30372,
+        "quota_parole_ripetute": 0.035
       },
       "in_prova": {
         "sigle_morte": 0,
         "righe_brevi_incomplete": 5,
         "titoli_rovinati": 0,
-        "parole_ripetute": 1506
+        "parole_ripetute": 1062
       }
     },
     "10-stand-alone/Il Giardino di Sale e Calce PF1e/homebrew/giardino-sale-calce-pf1e.manifest.json": {
@@ -442,30 +686,36 @@
     },
     "10-stand-alone/Il-Drappo-di-Tarsilia/homebrew/DRAPPO-BOOKLET-DM.manifest.json": {
       "tetti": {
-        "testi_sotto_minimo": 30,
+        "testi_sotto_minimo": 0,
         "fuori_margine": 0,
         "immagini_sotto_300dpi": 19,
         "schede_spezzate": 0,
         "font_non_incorporati": 0,
         "rimandi_sbagliati": 0,
         "immagini_tagliate": 0,
-        "difetti_ordine": 0
+        "difetti_ordine": 0,
+        "pagine_senza_pie": 0,
+        "simboli_nei_titoli": 0,
+        "spunte_nel_testo": 0,
+        "icone_fuori_elenco": 0,
+        "pie_in_prima_pagina": 0,
+        "fiorellini": 0
       },
       "misura": {
-        "pagine": 88,
-        "corpo_mediano_pt": 10.0,
-        "corpo_minimo_pt": 6.1,
+        "pagine": 86,
+        "corpo_mediano_pt": 11.0,
+        "corpo_minimo_pt": 7.0,
         "schede": 14,
-        "pagine_con_immagine": 0.114,
-        "pagine_con_immagine_decimo": 0.205,
-        "parole": 40835,
-        "quota_parole_ripetute": 0.059
+        "pagine_con_immagine": 0.093,
+        "pagine_con_immagine_decimo": 0.198,
+        "parole": 40472,
+        "quota_parole_ripetute": 0.047
       },
       "in_prova": {
         "sigle_morte": 0,
         "righe_brevi_incomplete": 0,
         "titoli_rovinati": 0,
-        "parole_ripetute": 2411
+        "parole_ripetute": 1917
       }
     },
     "10-stand-alone/Il-Drappo-di-Tarsilia/homebrew/DRAPPO-BOOKLET-GIOCATORI.manifest.json": {

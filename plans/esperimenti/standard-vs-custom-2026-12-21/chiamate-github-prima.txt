@@ -1,0 +1,30 @@
+# Punti di chiamata a GitHub in scripts/ — prima di R-303 (21/12/2026)
+# comando: grep -n '"gh"\|api.github.com\|urllib.request' sugli script
+
+scripts/distribuzione_allinea.py:122:        ["gh", "api", *args, *(["--input", "-"] if corpo is not None else [])], capture_output=True, text=True, timeout=90,
+scripts/distribuzione_dry_run.py:69:    r = subprocess.run(["gh", "api", path], capture_output=True, text=True, env={**os.environ, "GH_TOKEN": token}, timeout=6
+scripts/gpu_orchestra.py:50:import urllib.request
+scripts/gpu_orchestra.py:513:    Fonte("skypilot-release", None, "https://api.github.com/repos/skypilot-org/skypilot/releases/latest",
+scripts/gpu_orchestra.py:524:    req = urllib.request.Request(url, headers={"User-Agent": "gpu-orchestra/1 (controllo settimanale)"})
+scripts/gpu_orchestra.py:525:    with urllib.request.urlopen(req, timeout=timeout) as r:   # noqa: S310 - solo lettura, URL fissi
+scripts/instradamento_agenti.py:792:        r = subprocess.run(["gh", "api", f"repos/{owner}/{repo}/pulls/{int(numero)}", "--jq",
+scripts/lavoro_in_corso.py:65:import urllib.request
+scripts/lavoro_in_corso.py:320:        url = (f"https://api.github.com/repos/{owner}/{repo}/pulls"
+scripts/lavoro_in_corso.py:322:        req = urllib.request.Request(url, headers={
+scripts/lavoro_in_corso.py:327:            with urllib.request.urlopen(req, timeout=timeout) as r:
+scripts/milestone_pr.py:85:    r = subprocess.run(["gh", *args], capture_output=True, text=True, input=ingresso)
+scripts/milestone_pronte.py:293:    if shutil.which("gh") is None:
+scripts/milestone_pronte.py:296:        p = subprocess.run(["gh", "api", "--paginate", "--jq", ".[] | {number, title}",
+scripts/piano_corse.py:153:    out = subprocess.run(["gh", "api", percorso], capture_output=True, text=True, timeout=60)
+scripts/piano_corse.py:271:    out = subprocess.run(["gh", "api", "--paginate", percorso], capture_output=True, text=True, timeout=120)
+scripts/piano_corse.py:384:            commit = json.loads(subprocess.run(["gh", "api", f"repos/{a.repo}/commits/main"], capture_output=True,
+scripts/piano_corse.py:427:            commit = json.loads(subprocess.run(["gh", "api", f"repos/{a.repo}/commits/main"], capture_output=True,
+scripts/piano_ripresa.py:763:        gh = shutil.which("gh")
+scripts/piano_ripresa.py:765:            return {"fonte": "gh", "misurata": False, "motivo": "gh assente"}
+scripts/piano_ripresa.py:771:            return {"fonte": "gh", "misurata": False, "motivo": str(e)}
+scripts/piano_ripresa.py:773:            return {"fonte": "gh", "misurata": False, "motivo": r.stderr.strip()[:200]}
+scripts/piano_ripresa.py:775:        fonte = "gh"
+scripts/rami_git.py:22:    r = subprocess.run(["gh", "api", percorso], capture_output=True, text=True)
+scripts/rami_git.py:31:    r = subprocess.run(["gh", "api", "--paginate", "--slurp", percorso], capture_output=True, text=True)
+
+script con punti di chiamata: 10 (gh: 8, urllib: 2: lavoro_in_corso, gpu_orchestra); sveglia_coordinatore e memoria_custode citano gh senza chiamarlo direttamente

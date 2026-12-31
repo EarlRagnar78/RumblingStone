@@ -195,7 +195,13 @@ def espandi(modelli: "list[str]") -> "list[Path]":
     return tenuti
 
 
-def rami_accanto(files: "list[Path]") -> None:
+def altri(nascosti: int) -> None:
+    """La riga che dice quante voci il tetto ha tagliato (R-117, lotto 3)."""
+    if nascosti > 0:
+        print(f"    … e altri {nascosti} (`--limite 0` per tutti)")
+
+
+def rami_accanto(files: "list[Path]", limite: int = 0) -> None:
     """Il lavoro rimasto nei rami, prima di riscriverlo (lotto 4i-2).
 
     «Qualunque piano nuovo rischia di riscriverne il contenuto: e' gia'
@@ -225,8 +231,10 @@ def rami_accanto(files: "list[Path]") -> None:
     print(f"\n    Nei rami, {len(trovati)} file mai arrivati su main: "
           f"{len(esito['senza_posto'])} senza posto, "
           f"{len(esito['per_stato'].get('da-decidere', []))} in attesa del DM.")
-    for p in accanto:
+    mostrati = accanto[:limite] if limite else accanto
+    for p in mostrati:
         print(f"    🌿 accanto a un bersaglio: {p}  ← {', '.join(trovati[p][:3])}")
+    altri(len(accanto) - len(mostrati))
     if esito["senza_posto"]:
         print("    ⚠️  righe senza posto: `python3 scripts/contenuti_nei_rami.py`")
 
@@ -237,7 +245,13 @@ def main() -> int:
                     help="file o modelli glob relativi alla radice del repo")
     ap.add_argument("--check", action="store_true",
                     help="esce 1 se un bersaglio e' un archivio dichiarato")
+    ap.add_argument("--limite", type=int, default=8, metavar="N",
+                    help="righe per elenco (norme, bersagli, rami); 0 = tutte. "
+                         "Gli archivi si nominano sempre e --check conta ogni bersaglio")
     args = ap.parse_args()
+    if args.limite < 0:
+        ap.error("--limite vuole 0 (tutte) o un numero positivo")
+    limite = args.limite
 
     files = espandi(args.bersagli)
     snapshot = cartelle_snapshot()
@@ -255,8 +269,9 @@ def main() -> int:
           f"{len(misurate)} con un misuratore vero")
     print("    «questa cosa la misura gia' qualcuno?» Se si', si riusa:")
     print("    una norma, un rilevatore.\n")
-    for f, norma, chi in misurate:
+    for f, norma, chi in (misurate[:limite] if limite else misurate):
         print(f"    🟢 {norma[:58]:58} {chi}")
+    altri(len(misurate) - limite if limite else 0)
     senza = [n for n in norme if primo_semaforo(n[2]) == "🔴"]
     if senza:
         print(f"\n    ⚠️  {len(senza)} norme senza misuratore, con la ragione scritta:")
@@ -295,23 +310,27 @@ def main() -> int:
     print(f"    Nomi propri della campagna: **{len(registro)}**, presi da")
     print("    `Bestiario/` e dalla prima colonna di `campaign/state.md`.")
     print("    Non scrivere una lista di nomi: usare questa.\n")
-    archiviati = []
+    # Il tetto taglia solo cio' che si stampa: `archiviati` conta ogni
+    # bersaglio, perche' `--check` non deve passare per un elenco corto. Un
+    # archivio (⛔) si nomina sempre: oltre il tetto perde solo il dettaglio.
+    archiviati, voci = [], []
     for f in files:
         rel = f.relative_to(ROOT)
         detto = stato_del_file(f, snapshot)
         righe_matrice = matrici.get(f.name, [])
         if detto:
             archiviati.append(rel)
-            print(f"    ⛔ {rel}")
-            for d in detto:
-                print(f"         {d}")
+            dettaglio = not limite or len(archiviati) <= limite
+            print("\n".join([f"    ⛔ {rel}"] + [f"         {d}" for d in detto if dettaglio]))
         if righe_matrice:
-            print(f"    📜 {rel} — nominato in una matrice delle versioni:")
-            for r in righe_matrice[:2]:
-                print(f"         {r[:150]}")
+            voci.append([f"    📜 {rel} — nominato in una matrice delle versioni:"]
+                        + [f"         {r[:150]}" for r in righe_matrice[:2]])
+    for voce in (voci[:limite] if limite else voci):
+        print("\n".join(voce))
+    altri(len(voci) - limite if limite else 0)
     if not archiviati:
         print("    ✅ Nessun bersaglio e' un archivio dichiarato.")
-    rami_accanto(files)
+    rami_accanto(files, limite)
 
     # ── Passo 4 ──────────────────────────────────────────────────────────
     print("\n4 · LE MISURE DI OGGI — da che numero parti")

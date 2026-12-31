@@ -1,0 +1,355 @@
+# sistemi/dnd35/dati/domini.toml — generato da plans/esperimenti/r292-domini-35/estrai_domini_35.py
+# da SRD 3.5, olimot/srd-v3.5-md@c7f30a0c (Open Game Content, OGL 1.0a). Non si corregge a mano.
+# Solo nomi e numeri: il nome del dominio e gli incantesimi per livello; nessuna descrizione (R-292, lotto 16).
+
+[[domini]]
+nome = "Air"
+tipo = "dominio"
+libro = "srd"
+
+[domini.incantesimi]
+1 = "obscuring mist"
+2 = "wind wall"
+3 = "gaseous form"
+4 = "air walk"
+5 = "control winds"
+6 = "chain lightning"
+7 = "control weather"
+8 = "whirlwind"
+9 = "elemental swarm"
+
+[[domini]]
+nome = "Animal"
+tipo = "dominio"
+libro = "srd"
+
+[domini.incantesimi]
+1 = "calm animals"
+2 = "hold animal"
+3 = "dominate animal"
+4 = "summon nature's ally iv"
+5 = "commune with nature"
+6 = "antilife shell"
+7 = "animal shapes"
+8 = "summon nature's ally viii"
+9 = "shapechange f"
+
+[[domini]]
+nome = "Chaos"
+tipo = "dominio"
+libro = "srd"
+
+[domini.incantesimi]
+1 = "protection from law"
+2 = "shatter"
+3 = "magic circle against law"
+4 = "chaos hammer"
+5 = "dispel law"
+6 = "animate objects"
+7 = "word of chaos"
+8 = "cloak of chaos f"
+9 = "summon monster ix"
+
+[[domini]]
+nome = "Death"
+tipo = "dominio"
+libro = "srd"
+
+[domini.incantesimi]
+1 = "cause fear"
+2 = "death knell"
+3 = "animate dead m"
+4 = "death ward"
+5 = "slay living"
+6 = "create undead m"
+7 = "destruction f"
+8 = "create greater undead m"
+9 = "wail of the banshee"
+
+[[domini]]
+nome = "Destruction"
+tipo = "dominio"
+libro = "srd"
+
+[domini.incantesimi]
+1 = "inflict light wounds"
+2 = "shatter"
+3 = "contagion"
+4 = "inflict critical wounds"
+5 = "inflict light wounds, mass"
+6 = "harm"
+7 = "disintegrate"
+8 = "earthquake"
+9 = "implosion"
+
+[[domini]]
+nome = "Earth"
+tipo = "dominio"
+libro = "srd"
+
+[domini.incantesimi]
+1 = "magic stone"
+2 = "soften earth and stone"
+3 = "stone shape"
+4 = "spike stones"
+5 = "wall of stone"
+6 = "stoneskin m"
+7 = "earthquake"
+8 = "iron body"
+9 = "elemental swarm"
+
+[[domini]]
+nome = "Evil"
+tipo = "dominio"
+libro = "srd"
+
+[domini.incantesimi]
+1 = "protection from good"
+2 = "desecrate m"
+3 = "magic circle against good"
+4 = "unholy blight"
+5 = "dispel good"
+6 = "create undead m"
+7 = "blasphemy"
+8 = "unholy aura f"
+9 = "summon monster ix"
+
+[[domini]]
+nome = "Fire"
+tipo = "dominio"
+libro = "srd"
+
+[domini.incantesimi]
+1 = "burning hands"
+2 = "produce flame"
+3 = "resist energy"
+4 = "wall of fire"
+5 = "fire shield"
+6 = "fire seeds"
+7 = "fire storm"
+8 = "incendiary cloud"
+9 = "elemental swarm"
+
+[[domini]]
+nome = "Good"
+tipo = "dominio"
+libro = "srd"
+
+[domini.incantesimi]
+1 = "protection from evil"
+2 = "aid"
+3 = "magic circle against evil"
+4 = "holy smite"
+5 = "dispel evil"
+6 = "blade barrier"
+7 = "holy word f"
+8 = "holy aura"
+9 = "summon monster ix"
+
+[[domini]]
+nome = "Healing"
+tipo = "dominio"
+libro = "srd"
+
+[domini.incantesimi]
+1 = "cure light wounds"
+2 = "cure moderate wounds"
+3 = "cure serious wounds"
+4 = "cure critical wounds"
+5 = "cure light wounds, mass"
+6 = "heal"
+7 = "regenerate"
+8 = "cure critical wounds, mass"
+9 = "heal, mass"
+
+[[domini]]
+nome = "Knowledge"
+tipo = "dominio"
+libro = "srd"
+
+[domini.incantesimi]
+1 = "detect secret doors"
+2 = "detect thoughts"
+3 = "clairaudience/clairvoyance"
+4 = "divination m"
+5 = "true seeing m"
+6 = "find the path"
+7 = "legend lore mf"
+8 = "discern location"
+9 = "foresight"
+
+[[domini]]
+nome = "Law"
+tipo = "dominio"
+libro = "srd"
+
+[domini.incantesimi]
+1 = "protection from chaos"
+2 = "calm emotions"
+3 = "magic circle against chaos"
+4 = "order's wrath"
+5 = "dispel chaos"
+6 = "hold monster"
+7 = "dictum"
+8 = "shield of law f"
+9 = "summon monster ix"
+
+[[domini]]
+nome = "Luck"
+tipo = "dominio"
+libro = "srd"
+
+[domini.incantesimi]
+1 = "entropic shield"
+2 = "aid"
+3 = "protection from energy"
+4 = "freedom of movement"
+5 = "break enchantment"
+6 = "mislead"
+7 = "spell turning"
+8 = "moment of prescience"
+9 = "miracle x"
+
+[[domini]]
+nome = "Magic"
+tipo = "dominio"
+libro = "srd"
+
+[domini.incantesimi]
+1 = "magic aura"
+2 = "identify"
+3 = "dispel magic"
+4 = "imbue with spell ability"
+5 = "spell resistance"
+6 = "antimagic field"
+7 = "spell turning"
+8 = "protection from spells mf"
+9 = "mage's disjunction"
+
+[[domini]]
+nome = "Plant"
+tipo = "dominio"
+libro = "srd"
+
+[domini.incantesimi]
+1 = "entangle"
+2 = "barkskin"
+3 = "plant growth"
+4 = "command plants"
+5 = "wall of thorns"
+6 = "repel wood"
+7 = "animate plants"
+8 = "control plants"
+9 = "shambler"
+
+[[domini]]
+nome = "Protection"
+tipo = "dominio"
+libro = "srd"
+
+[domini.incantesimi]
+1 = "sanctuary"
+2 = "shield other f"
+3 = "protection from energy"
+4 = "spell immunity"
+5 = "spell resistance"
+6 = "antimagic field"
+7 = "repulsion"
+8 = "mind blank"
+9 = "prismatic sphere"
+
+[[domini]]
+nome = "Strength"
+tipo = "dominio"
+libro = "srd"
+
+[domini.incantesimi]
+1 = "enlarge person"
+2 = "bull's strength"
+3 = "magic vestment"
+4 = "spell immunity"
+5 = "righteous might"
+6 = "stoneskin m"
+7 = "grasping hand"
+8 = "clenched fist"
+9 = "crushing hand"
+
+[[domini]]
+nome = "Sun"
+tipo = "dominio"
+libro = "srd"
+
+[domini.incantesimi]
+1 = "endure elements"
+2 = "heat metal"
+3 = "searing light"
+4 = "fire shield"
+5 = "flame strike"
+6 = "fire seeds"
+7 = "sunbeam"
+8 = "sunburst"
+9 = "prismatic sphere"
+
+[[domini]]
+nome = "Travel"
+tipo = "dominio"
+libro = "srd"
+
+[domini.incantesimi]
+1 = "longstrider"
+2 = "locate object"
+3 = "fly"
+4 = "dimension door"
+5 = "teleport"
+6 = "find the path"
+7 = "teleport, greater"
+8 = "phase door"
+9 = "astral projection m"
+
+[[domini]]
+nome = "Trickery"
+tipo = "dominio"
+libro = "srd"
+
+[domini.incantesimi]
+1 = "disguise self"
+2 = "invisibility"
+3 = "nondetection m"
+4 = "confusion"
+5 = "false vision m"
+6 = "mislead"
+7 = "screen"
+8 = "polymorph any object"
+9 = "time stop"
+
+[[domini]]
+nome = "War"
+tipo = "dominio"
+libro = "srd"
+
+[domini.incantesimi]
+1 = "magic weapon"
+2 = "spiritual weapon"
+3 = "magic vestment"
+4 = "divine power"
+5 = "flame strike"
+6 = "blade barrier"
+7 = "power word blind"
+8 = "power word stun"
+9 = "power word kill"
+
+[[domini]]
+nome = "Water"
+tipo = "dominio"
+libro = "srd"
+
+[domini.incantesimi]
+1 = "obscuring mist"
+2 = "fog cloud"
+3 = "water breathing"
+4 = "control water"
+5 = "ice storm"
+6 = "cone of cold"
+7 = "acid fog"
+8 = "horrid wilting"
+9 = "elemental swarm"

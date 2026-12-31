@@ -11,8 +11,8 @@
 **Notes**: uno dei 4 pregen (D6). Distinto dai Rumbling Stones (PG reali). Nome e appellativo scelti dal DM il 2026-11-14.
 <!-- storico -->Fino al 2026-11-14: Borin Ferropugno, «Il Martello di Hammerfist».<!-- /storico -->
 
-Boost log: correzione dei conti — GS 13 → 13 — Campione Nanico letto come il Difensore Nanico dell'SRD (d12, 10d10+3d12+68 = 142 pf), Schivare nella CA (25), martello +21/+16/+11.
-Benchmark: PF T1-1 riga 13: CA 25 vs 28 (3 sotto) / pf 142 vs 180 (sotto) / atk +21 vs +22 (1 sotto) / TS buono +13 vs +16 (sotto). PF1e: Difensore Inamovibile.
+Boost log: correzione dei conti — GS 13 → 13 — Campione Nanico letto come il Difensore Nanico dell'SRD (d12, 10d10+3d12+68 = 142 pf), Schivare e Difensore Nanico nella CA (26), martello +21/+16/+11.
+Benchmark: PF T1-1 riga 13: CA 26 vs 28 (2 sotto) / pf 142 vs 180 (sotto) / atk +21 vs +22 (1 sotto) / TS buono +15 vs +16 (1 sotto). PF1e: Difensore Inamovibile.
 <!-- storico -->
 Prima della correzione (2026-10-16): CA 24, martello +20/+15/+10, PF 142 (13d10+65).
 <!-- /storico -->

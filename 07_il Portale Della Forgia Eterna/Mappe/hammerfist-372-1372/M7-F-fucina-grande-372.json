@@ -587,7 +587,40 @@
    "quantity": 24
   }
  ],
- "notes": [
+ "hazards": [
+  {
+   "type": "🏮",
+   "at": [
+    5,
+    3
+   ],
+   "label": "Forge accese",
+   "effect": "fanno luce per 9 m di raggio, come ogni 🏮 della legenda"
+  },
+  {
+   "type": "🟪",
+   "at": [
+    7,
+    7
+   ],
+   "label": "Pilastri",
+   "effect": "copertura totale per chi ci sta dietro; sono otto, in H, L, S e W, righe 08 e 15"
+  }
+ ],
+ "tattiche": [
+  "**Nessuno scontro previsto, e nessuna scena.** Nel 372 la fucina grande si vede dall'affaccio delle gallerie (M7-E, T14).",
+  "**Chi si trova dove**: ventiquattro fabbri lavorano per l'alba davanti alle forge del lato nord (F05–Y05). Le forge accese sono dodici, sei per lato.",
+  "**Se i PG scendono lo stesso** dalla scala di O02: la Scena 5 non dà ai fabbri né nomi né merci `[INFERRED — Cosa succede se i PG scendono dai fabbri?; base: la nota qui sotto, «non è una scena giocata»; la proposta è che non smettano di lavorare e rimandino a Gunnvor]`."
+ ],
+ "evoluzione": [
+  {
+   "stato": "B · Mille anni dopo",
+   "trigger": "è il Giorno 3 dell'assedio, nel 1372",
+   "griglia": "si usa la M7-F/1372: le forge sono fredde, e ci sono i muretti",
+   "effetto": "la sala è sulla via della ritirata verso il Cuore della Montagna"
+  }
+ ],
+ "note_dm": [
   "D45 (2026-10-08): la terza fucina, la più ampia, sotto le gallerie di Zeth. «In ogni regno nanico, più si scende e più le stanze sono ampie» (il DM, D28).",
   "Misure, pilastri e numero di forge sono quelli di questa griglia, approvati con D48. Nel 372 non è una scena giocata: la si vede dall'affaccio delle gallerie."
  ]

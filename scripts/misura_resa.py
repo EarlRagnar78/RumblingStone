@@ -139,7 +139,7 @@ def _raster(svg: str, browser: str, np, trasparente: bool = False):
         if r.returncode != 0 or not out.exists():
             raise RuntimeError(f"rasterizzazione fallita: {r.stderr.strip()[-300:]}")
         modo = "RGBA" if trasparente else "RGB"
-        return np.asarray(Image.open(out).convert(modo), dtype=np.float64) / 255.0
+        return np.asarray(Image.open(out, formats=("PNG", "JPEG", "WEBP")).convert(modo), dtype=np.float64) / 255.0
 
 
 def _solo_figure(svg: str) -> str:
@@ -865,7 +865,7 @@ def affianca(svg: Path, rev: str, browser: str, np, ritaglio: str | None = None)
     cella sola. Torna l'immagine e la quota di pixel cambiati."""
     from PIL import Image, ImageDraw, ImageFont
     rel = svg.resolve().relative_to(REPO).as_posix()
-    r = subprocess.run(["git", "show", f"{rev}:{rel}"], cwd=REPO, capture_output=True, text=True)
+    r = subprocess.run(["git", "show", "--end-of-options", f"{rev}:{rel}"], cwd=REPO, capture_output=True, text=True)
     if r.returncode != 0:
         raise RuntimeError(f"{rel} non esiste in {rev}: {r.stderr.strip()[-200:]}")
     a, b = (_raster(s, browser, np) for s in (r.stdout, svg.read_text(encoding="utf-8")))

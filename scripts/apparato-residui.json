@@ -6,8 +6,8 @@
   },
   "volumi": {
     "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/homebrew/PALIO-BOOKLET.manifest.json": {
-      "tetto": 25,
-      "perche": "3 sono l'attribuzione di licenza delle icone (CREDITS.md), che deve restare stampata; 1 è il rimando al gate d'uscita IP nel colophon; il resto (le «patch a state.md», la procedura di rigenerazione degli stemmi, i rimandi a schede del Bestiario) chiede un giudizio dentro il modulo: lotto successivo di CICLO-SESSIONE 2g"
+      "tetto": 27,
+      "perche": "3 sono l'attribuzione di licenza delle icone (CREDITS.md), che deve restare stampata; 1 è il rimando al gate d'uscita IP nel colophon; il resto (le «patch a state.md», la procedura di rigenerazione degli stemmi, i rimandi a schede del Bestiario) chiede un giudizio dentro il modulo: lotto successivo di CICLO-SESSIONE 2g; da 25 a 27 col corpo 10,8 (ADR-0187): gli stessi rimandi, spezzati su più righe, contano due volte (CREDITS.md e la procedura degli stemmi)"
     },
     "10-stand-alone/L'abbazia Della Rotta Sicura/homebrew/abbazia-rotta-sicura.manifest.json": {
       "tetto": 1,

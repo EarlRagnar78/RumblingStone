@@ -89,3 +89,11 @@ registra; il 3 è stato corretto dopo.
    1 con un traceback, non 2; senza `git` nel PATH il runner solleva
    `FileNotFoundError`. Il contratto dei codici d'uscita vale per i comandi
    delle voci e per il registro di oggi, non per ciò che arriva da git.
+
+## Aggiornamento 2026-12-23 · Promozione a stable
+
+Ok di Jfs su card (ADR-0099, addendum dello stesso giorno). Il runner `eval_componenti.py` è nel canale stable e il suo passo blocca. Il
+passo di `instradamento_skill.py --check` resta, e la sua misura si ripete due
+volte. La voce `instradamento_agenti` di `plans/eval/componenti.json` e
+scikit-learn sono ancora `testing`, ma il runner blocca anche su di loro: è
+contro ADR-0099, ed è una scelta aperta di Jfs.

@@ -105,5 +105,30 @@ class TestRegistroCanali(unittest.TestCase):
         self.assertEqual(superate, [], f"eccezioni che non corrispondono piu' a un passo: {superate}")
 
 
+class TestPassiNonBloccanti(unittest.TestCase):
+    """R-128: ogni `continue-on-error` di ci.yml dice canale e data, nel suo passo o job."""
+
+    def test_ogni_passo_non_bloccante_ha_canale_e_data(self):
+        righe = CI.read_text(encoding="utf-8").split("\n")
+        canale = re.compile(r"# canale: (unstable|testing|stable) dal \d{4}-\d{2}-\d{2}")
+        senza = []
+        for i, riga in enumerate(righe):
+            m = re.match(r"( +)(?:- )?continue-on-error:", riga)
+            if not m:
+                continue
+            inizio = i - 1
+            capo = r" {6}- " if len(m.group(1)) > 4 else r" {2}[\w-]+:\s*$"
+            while not re.match(capo, righe[inizio]):
+                inizio -= 1
+            while righe[inizio - 1].strip().startswith("#"):
+                inizio -= 1
+            fine = i + 1
+            while fine < len(righe) and righe[fine].strip().startswith("#"):
+                fine += 1
+            if not canale.search("\n".join(righe[inizio:fine])):
+                senza.append(f"ci.yml:{i + 1}")
+        self.assertEqual(senza, [])
+
+
 if __name__ == "__main__":
     unittest.main()

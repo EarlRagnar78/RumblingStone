@@ -1,0 +1,1230 @@
+# sistemi/dnd35/dati/trappole.toml — le trappole d'esempio dell'SRD 3.5
+#
+# GENERATO da plans/esperimenti/r292-trappole/estrai_trappole.py da SRD 3.5, Traps (olimot/srd-v3.5-md@c7f30a0c)
+# (Open Game Content, OGL 1.0a). Non si corregge a mano. Solo nome, CR, tipo, innesco, ripristino e
+# numeri; nessuna descrizione né dado di danno (R-292, lotto 3).
+
+[[trappole]]
+nome = "Basic Arrow Trap"
+cr = 1
+tipo = "mechanical"
+innesco = "proximity"
+ripristino = "manual"
+attacco = 10
+cerca_cd = 20
+disattiva_cd = 20
+prezzo_mo = 2000
+
+[[trappole]]
+nome = "Camouflaged Pit Trap"
+cr = 1
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+cd_ts = 20
+cerca_cd = 24
+disattiva_cd = 20
+prezzo_mo = 1800
+ts = "reflex"
+
+[[trappole]]
+nome = "Deeper Pit Trap"
+cr = 1
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+cd_ts = 15
+cerca_cd = 20
+disattiva_cd = 23
+prezzo_mo = 1300
+ts = "reflex"
+
+[[trappole]]
+nome = "Fusillade of Darts"
+cr = 1
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+attacco = 10
+cerca_cd = 14
+disattiva_cd = 20
+prezzo_mo = 500
+
+[[trappole]]
+nome = "Poison Dart Trap"
+cr = 1
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+attacco = 8
+cd_ts = 12
+cerca_cd = 20
+disattiva_cd = 18
+prezzo_mo = 700
+ts = "fortitude"
+
+[[trappole]]
+nome = "Poison Needle Trap"
+cr = 1
+tipo = "mechanical"
+innesco = "touch"
+ripristino = "manual"
+attacco = 8
+cerca_cd = 22
+disattiva_cd = 20
+prezzo_mo = 1300
+
+[[trappole]]
+nome = "Portcullis Trap"
+cr = 1
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+attacco = 10
+cerca_cd = 20
+disattiva_cd = 20
+prezzo_mo = 1400
+
+[[trappole]]
+nome = "Razor-Wire across Hallway"
+cr = 1
+tipo = "mechanical"
+innesco = "location"
+ripristino = "no"
+attacco = 10
+cerca_cd = 22
+disattiva_cd = 15
+prezzo_mo = 400
+
+[[trappole]]
+nome = "Rolling Rock Trap"
+cr = 1
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+attacco = 10
+cerca_cd = 20
+disattiva_cd = 22
+prezzo_mo = 1400
+
+[[trappole]]
+nome = "Scything Blade Trap"
+cr = 1
+tipo = "mechanical"
+innesco = "location"
+ripristino = "automatic"
+attacco = 8
+cerca_cd = 21
+disattiva_cd = 20
+prezzo_mo = 1700
+
+[[trappole]]
+nome = "Spear Trap"
+cr = 1
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+attacco = 12
+cerca_cd = 20
+disattiva_cd = 20
+prezzo_mo = 1200
+
+[[trappole]]
+nome = "Swinging Block Trap"
+cr = 1
+tipo = "mechanical"
+innesco = "touch"
+ripristino = "manual"
+attacco = 5
+cerca_cd = 20
+disattiva_cd = 20
+prezzo_mo = 500
+
+[[trappole]]
+nome = "Wall Blade Trap"
+cr = 1
+tipo = "mechanical"
+innesco = "touch"
+ripristino = "automatic"
+attacco = 10
+cerca_cd = 22
+disattiva_cd = 22
+prezzo_mo = 2500
+
+[[trappole]]
+nome = "Box of Brown Mold"
+cr = 2
+tipo = "mechanical"
+innesco = "touch"
+ripristino = "automatic"
+cerca_cd = 22
+disattiva_cd = 16
+prezzo_mo = 3000
+
+[[trappole]]
+nome = "Bricks from Ceiling"
+cr = 2
+tipo = "mechanical"
+innesco = "touch"
+ripristino = "repair"
+attacco = 12
+cerca_cd = 20
+disattiva_cd = 20
+prezzo_mo = 2400
+
+[[trappole]]
+nome = "Burning Hands Trap"
+cr = 2
+tipo = "magic"
+innesco = "proximity"
+ripristino = "automatic"
+cd_ts = 11
+cerca_cd = 26
+disattiva_cd = 26
+prezzo_mo = 500
+ts = "reflex"
+
+[[trappole]]
+nome = "Camouflaged Pit Trap"
+cr = 2
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+cd_ts = 20
+cerca_cd = 24
+disattiva_cd = 19
+prezzo_mo = 3400
+ts = "reflex"
+
+[[trappole]]
+nome = "Inflict Light Wounds Trap"
+cr = 2
+tipo = "magic"
+innesco = "touch"
+ripristino = "automatic"
+cd_ts = 11
+cerca_cd = 26
+disattiva_cd = 26
+prezzo_mo = 500
+ts = "will"
+
+[[trappole]]
+nome = "Javelin Trap"
+cr = 2
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+attacco = 16
+cerca_cd = 20
+disattiva_cd = 18
+prezzo_mo = 4800
+
+[[trappole]]
+nome = "Large Net Trap"
+cr = 2
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+attacco = 5
+cd_ts = 14
+cerca_cd = 20
+disattiva_cd = 25
+prezzo_mo = 3000
+ts = "reflex"
+
+[[trappole]]
+nome = "Pit Trap"
+cr = 2
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+cd_ts = 20
+cerca_cd = 20
+disattiva_cd = 20
+prezzo_mo = 2000
+ts = "reflex"
+
+[[trappole]]
+nome = "Poison Needle Trap"
+cr = 2
+tipo = "mechanical"
+innesco = "touch"
+ripristino = "repair"
+attacco = 17
+cd_ts = 14
+cerca_cd = 22
+disattiva_cd = 17
+prezzo_mo = 4720
+ts = "fortitude"
+
+[[trappole]]
+nome = "Spiked Pit Trap"
+cr = 2
+tipo = "mechanical"
+innesco = "location"
+ripristino = "automatic"
+attacco = 10
+cd_ts = 20
+cerca_cd = 18
+disattiva_cd = 15
+prezzo_mo = 1600
+ts = "reflex"
+
+[[trappole]]
+nome = "Tripping Chain"
+cr = 2
+tipo = "mechanical"
+innesco = "location"
+ripristino = "automatic"
+attacco = 15
+cerca_cd = 15
+disattiva_cd = 18
+prezzo_mo = 3800
+
+[[trappole]]
+nome = "Well-Camouflaged Pit Trap"
+cr = 2
+tipo = "mechanical"
+innesco = "location"
+ripristino = "repair"
+cd_ts = 20
+cerca_cd = 27
+disattiva_cd = 20
+prezzo_mo = 4400
+ts = "reflex"
+
+[[trappole]]
+nome = "Burning Hands Trap"
+cr = 3
+tipo = "magic"
+innesco = "proximity"
+ripristino = "automatic"
+cd_ts = 11
+cerca_cd = 26
+disattiva_cd = 26
+prezzo_mo = 2500
+ts = "reflex"
+
+[[trappole]]
+nome = "Camouflaged Pit Trap"
+cr = 3
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+cd_ts = 20
+cerca_cd = 24
+disattiva_cd = 18
+prezzo_mo = 4800
+ts = "reflex"
+
+[[trappole]]
+nome = "Ceiling Pendulum"
+cr = 3
+tipo = "mechanical"
+innesco = "timed"
+ripristino = "automatic"
+attacco = 15
+cerca_cd = 15
+disattiva_cd = 27
+prezzo_mo = 14100
+
+[[trappole]]
+nome = "Fire Trap"
+cr = 3
+tipo = "magic"
+innesco = "spell"
+ripristino = "no"
+cd_ts = 13
+cerca_cd = 27
+disattiva_cd = 27
+prezzo_mo = 85
+ts = "reflex"
+
+[[trappole]]
+nome = "Extended Bane Trap"
+cr = 3
+tipo = "magic"
+innesco = "proximity"
+ripristino = "automatic"
+cd_ts = 13
+cerca_cd = 27
+disattiva_cd = 27
+prezzo_mo = 3500
+ts = "will"
+
+[[trappole]]
+nome = "Ghoul Touch Trap"
+cr = 3
+tipo = "magic"
+innesco = "touch"
+ripristino = "automatic"
+cd_ts = 13
+cerca_cd = 27
+disattiva_cd = 27
+prezzo_mo = 3000
+ts = "fortitude"
+
+[[trappole]]
+nome = "Hail of Needles"
+cr = 3
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+attacco = 20
+cerca_cd = 22
+disattiva_cd = 22
+prezzo_mo = 5400
+
+[[trappole]]
+nome = "Acid Arrow Trap"
+cr = 3
+tipo = "magic"
+innesco = "proximity"
+ripristino = "automatic"
+attacco = 2
+cerca_cd = 27
+disattiva_cd = 27
+prezzo_mo = 3000
+
+[[trappole]]
+nome = "Pit Trap"
+cr = 3
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+cd_ts = 20
+cerca_cd = 20
+disattiva_cd = 20
+prezzo_mo = 3000
+ts = "reflex"
+
+[[trappole]]
+nome = "Poisoned Arrow Trap"
+cr = 3
+tipo = "mechanical"
+innesco = "touch"
+ripristino = "manual"
+attacco = 12
+cd_ts = 14
+cerca_cd = 19
+disattiva_cd = 15
+prezzo_mo = 2900
+ts = "fortitude"
+
+[[trappole]]
+nome = "Spiked Pit Trap"
+cr = 3
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+attacco = 10
+cd_ts = 20
+cerca_cd = 21
+disattiva_cd = 20
+prezzo_mo = 3600
+ts = "reflex"
+
+[[trappole]]
+nome = "Stone Blocks from Ceiling"
+cr = 3
+tipo = "mechanical"
+innesco = "location"
+ripristino = "repair"
+attacco = 10
+cerca_cd = 25
+disattiva_cd = 20
+prezzo_mo = 5400
+
+[[trappole]]
+nome = "Bestow Curse Trap"
+cr = 4
+tipo = "magic"
+innesco = "touch"
+ripristino = "automatic"
+cd_ts = 14
+cerca_cd = 28
+disattiva_cd = 28
+prezzo_mo = 8000
+ts = "will"
+
+[[trappole]]
+nome = "Camouflaged Pit Trap"
+cr = 4
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+cd_ts = 20
+cerca_cd = 25
+disattiva_cd = 17
+prezzo_mo = 6800
+ts = "reflex"
+
+[[trappole]]
+nome = "Collapsing Column"
+cr = 4
+tipo = "mechanical"
+innesco = "touch"
+ripristino = "no"
+attacco = 15
+cerca_cd = 20
+disattiva_cd = 24
+prezzo_mo = 8800
+
+[[trappole]]
+nome = "Glyph of Warding (Blast)"
+cr = 4
+tipo = "magic"
+innesco = "spell"
+ripristino = "no"
+cd_ts = 14
+cerca_cd = 28
+disattiva_cd = 28
+prezzo_mo = 350
+ts = "reflex"
+
+[[trappole]]
+nome = "Lightning Bolt Trap"
+cr = 4
+tipo = "magic"
+innesco = "proximity"
+ripristino = "automatic"
+cd_ts = 14
+cerca_cd = 28
+disattiva_cd = 28
+prezzo_mo = 7500
+ts = "reflex"
+
+[[trappole]]
+nome = "Pit Trap"
+cr = 4
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+cd_ts = 20
+cerca_cd = 20
+disattiva_cd = 20
+prezzo_mo = 4000
+ts = "reflex"
+
+[[trappole]]
+nome = "Poisoned Dart Trap"
+cr = 4
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+attacco = 15
+cd_ts = 10
+cerca_cd = 21
+disattiva_cd = 22
+prezzo_mo = 12090
+ts = "fortitude"
+
+[[trappole]]
+nome = "Sepia Snake Sigil Trap"
+cr = 4
+tipo = "magic"
+innesco = "spell"
+ripristino = "no"
+cd_ts = 14
+cerca_cd = 28
+disattiva_cd = 28
+prezzo_mo = 650
+ts = "reflex"
+
+[[trappole]]
+nome = "Spiked Pit Trap"
+cr = 4
+tipo = "mechanical"
+innesco = "location"
+ripristino = "automatic"
+attacco = 10
+cd_ts = 20
+cerca_cd = 20
+disattiva_cd = 20
+prezzo_mo = 4000
+ts = "reflex"
+
+[[trappole]]
+nome = "Wall Scythe Trap"
+cr = 4
+tipo = "mechanical"
+innesco = "location"
+ripristino = "automatic"
+attacco = 20
+cerca_cd = 21
+disattiva_cd = 18
+prezzo_mo = 17200
+
+[[trappole]]
+nome = "Water-Filled Room Trap"
+cr = 4
+tipo = "mechanical"
+innesco = "location"
+ripristino = "automatic"
+cerca_cd = 17
+disattiva_cd = 23
+prezzo_mo = 11200
+
+[[trappole]]
+nome = "Wide-Mouth Spiked Pit Trap"
+cr = 4
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+attacco = 10
+cd_ts = 20
+cerca_cd = 18
+disattiva_cd = 25
+prezzo_mo = 7200
+ts = "reflex"
+
+[[trappole]]
+nome = "Camouflaged Pit Trap"
+cr = 5
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+cd_ts = 20
+cerca_cd = 25
+disattiva_cd = 17
+prezzo_mo = 8500
+ts = "reflex"
+
+[[trappole]]
+nome = "Doorknob Smeared with Contact Poison"
+cr = 5
+tipo = "mechanical"
+innesco = "touch"
+ripristino = "manual"
+cd_ts = 13
+cerca_cd = 25
+disattiva_cd = 19
+prezzo_mo = 9650
+ts = "fortitude"
+
+[[trappole]]
+nome = "Falling Block Trap"
+cr = 5
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+attacco = 15
+cerca_cd = 20
+disattiva_cd = 25
+prezzo_mo = 15000
+
+[[trappole]]
+nome = "Fire Trap"
+cr = 5
+tipo = "magic"
+innesco = "spell"
+ripristino = "no"
+cd_ts = 16
+cerca_cd = 29
+disattiva_cd = 29
+prezzo_mo = 305
+ts = "reflex"
+
+[[trappole]]
+nome = "Fireball Trap"
+cr = 5
+tipo = "magic"
+innesco = "touch"
+ripristino = "automatic"
+cd_ts = 14
+cerca_cd = 28
+disattiva_cd = 28
+prezzo_mo = 12000
+ts = "reflex"
+
+[[trappole]]
+nome = "Flooding Room Trap"
+cr = 5
+tipo = "mechanical"
+innesco = "proximity"
+ripristino = "automatic"
+cerca_cd = 20
+disattiva_cd = 25
+prezzo_mo = 17500
+
+[[trappole]]
+nome = "Fusillade of Darts"
+cr = 5
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+attacco = 18
+cerca_cd = 19
+disattiva_cd = 25
+prezzo_mo = 18000
+
+[[trappole]]
+nome = "Moving Executioner Statue"
+cr = 5
+tipo = "mechanical"
+innesco = "location"
+ripristino = "automatic"
+attacco = 16
+cerca_cd = 25
+disattiva_cd = 18
+prezzo_mo = 22500
+
+[[trappole]]
+nome = "Phantasmal Killer Trap"
+cr = 5
+tipo = "magic"
+innesco = "proximity"
+ripristino = "automatic"
+cd_ts = 16
+cerca_cd = 29
+disattiva_cd = 29
+prezzo_mo = 14000
+ts = "will"
+
+[[trappole]]
+nome = "Pit Trap"
+cr = 5
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+cd_ts = 20
+cerca_cd = 20
+disattiva_cd = 20
+prezzo_mo = 5000
+ts = "reflex"
+
+[[trappole]]
+nome = "Poison Wall Spikes"
+cr = 5
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+attacco = 16
+cd_ts = 12
+cerca_cd = 17
+disattiva_cd = 21
+prezzo_mo = 12650
+ts = "fortitude"
+
+[[trappole]]
+nome = "Spiked Pit Trap"
+cr = 5
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+attacco = 10
+cd_ts = 25
+cerca_cd = 21
+disattiva_cd = 20
+prezzo_mo = 13500
+ts = "reflex"
+
+[[trappole]]
+nome = "Spiked Pit Trap (80 Ft. Deep)"
+cr = 5
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+attacco = 10
+cd_ts = 20
+cerca_cd = 20
+disattiva_cd = 20
+prezzo_mo = 5000
+ts = "reflex"
+
+[[trappole]]
+nome = "Ungol Dust Vapor Trap"
+cr = 5
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+cd_ts = 15
+cerca_cd = 20
+disattiva_cd = 16
+prezzo_mo = 9000
+ts = "fortitude"
+
+[[trappole]]
+nome = "Built-to-Collapse Wall"
+cr = 6
+tipo = "mechanical"
+innesco = "proximity"
+ripristino = "no"
+attacco = 20
+cerca_cd = 14
+disattiva_cd = 16
+prezzo_mo = 15000
+
+[[trappole]]
+nome = "Compacting Room"
+cr = 6
+tipo = "mechanical"
+innesco = "timed"
+ripristino = "automatic"
+cerca_cd = 20
+disattiva_cd = 22
+prezzo_mo = 25200
+
+[[trappole]]
+nome = "Flame Strike Trap"
+cr = 6
+tipo = "magic"
+innesco = "proximity"
+ripristino = "automatic"
+cd_ts = 17
+cerca_cd = 30
+disattiva_cd = 30
+prezzo_mo = 22750
+ts = "reflex"
+
+[[trappole]]
+nome = "Fusillade of Spears"
+cr = 6
+tipo = "mechanical"
+innesco = "proximity"
+ripristino = "repair"
+attacco = 21
+cerca_cd = 26
+disattiva_cd = 20
+prezzo_mo = 31200
+
+[[trappole]]
+nome = "Glyph of Warding (Blast)"
+cr = 6
+tipo = "magic"
+innesco = "spell"
+ripristino = "no"
+cd_ts = 14
+cerca_cd = 28
+disattiva_cd = 28
+prezzo_mo = 680
+ts = "reflex"
+
+[[trappole]]
+nome = "Lightning Bolt Trap"
+cr = 6
+tipo = "magic"
+innesco = "proximity"
+ripristino = "automatic"
+cd_ts = 14
+cerca_cd = 28
+disattiva_cd = 28
+prezzo_mo = 15000
+ts = "reflex"
+
+[[trappole]]
+nome = "Spiked Blocks from Ceiling"
+cr = 6
+tipo = "mechanical"
+innesco = "location"
+ripristino = "repair"
+attacco = 20
+cerca_cd = 24
+disattiva_cd = 20
+prezzo_mo = 21600
+
+[[trappole]]
+nome = "Spiked Pit Trap (100 Ft. Deep)"
+cr = 6
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+attacco = 10
+cd_ts = 20
+cerca_cd = 20
+disattiva_cd = 20
+prezzo_mo = 6000
+ts = "reflex"
+
+[[trappole]]
+nome = "Whirling Poison Blades"
+cr = 6
+tipo = "mechanical"
+innesco = "timed"
+ripristino = "automatic"
+attacco = 10
+cd_ts = 24
+cerca_cd = 20
+disattiva_cd = 20
+prezzo_mo = 30200
+ts = "fortitude"
+
+[[trappole]]
+nome = "Wide-Mouth Pit Trap"
+cr = 6
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+cd_ts = 25
+cerca_cd = 26
+disattiva_cd = 25
+prezzo_mo = 28200
+ts = "reflex"
+
+[[trappole]]
+nome = "Wyvern Arrow Trap"
+cr = 6
+tipo = "mechanical"
+innesco = "proximity"
+ripristino = "manual"
+attacco = 14
+cd_ts = 17
+cerca_cd = 20
+disattiva_cd = 16
+prezzo_mo = 17400
+ts = "fortitude"
+
+[[trappole]]
+nome = "Acid Fog Trap"
+cr = 7
+tipo = "magic"
+innesco = "proximity"
+ripristino = "automatic"
+cerca_cd = 31
+disattiva_cd = 31
+prezzo_mo = 33000
+
+[[trappole]]
+nome = "Blade Barrier Trap"
+cr = 7
+tipo = "magic"
+innesco = "proximity"
+ripristino = "automatic"
+cd_ts = 19
+cerca_cd = 31
+disattiva_cd = 31
+prezzo_mo = 33000
+ts = "reflex"
+
+[[trappole]]
+nome = "Burnt Othur Vapor Trap"
+cr = 7
+tipo = "mechanical"
+innesco = "location"
+ripristino = "repair"
+cd_ts = 18
+cerca_cd = 21
+disattiva_cd = 21
+prezzo_mo = 17500
+ts = "fortitude"
+
+[[trappole]]
+nome = "Chain Lightning Trap"
+cr = 7
+tipo = "magic"
+innesco = "proximity"
+ripristino = "automatic"
+cd_ts = 19
+cerca_cd = 31
+disattiva_cd = 31
+prezzo_mo = 33000
+ts = "reflex"
+
+[[trappole]]
+nome = "Black Tentacles Trap"
+cr = 7
+tipo = "magic"
+innesco = "proximity"
+ripristino = "no"
+attacco = 7
+cerca_cd = 29
+disattiva_cd = 29
+prezzo_mo = 1400
+
+[[trappole]]
+nome = "Fusillade of Greenblood Oil Darts"
+cr = 7
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+attacco = 18
+cd_ts = 13
+cerca_cd = 25
+disattiva_cd = 25
+prezzo_mo = 33000
+ts = "fortitude"
+
+[[trappole]]
+nome = "Lock Covered in Dragon Bile"
+cr = 7
+tipo = "mechanical"
+innesco = "touch"
+ripristino = "no"
+cd_ts = 26
+cerca_cd = 27
+disattiva_cd = 16
+prezzo_mo = 11300
+ts = "fortitude"
+
+[[trappole]]
+nome = "Summon Monster VI Trap"
+cr = 7
+tipo = "magic"
+innesco = "proximity"
+ripristino = "no"
+cerca_cd = 31
+disattiva_cd = 31
+prezzo_mo = 3300
+
+[[trappole]]
+nome = "Water-Filled Room"
+cr = 7
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+cerca_cd = 20
+disattiva_cd = 25
+prezzo_mo = 21000
+
+[[trappole]]
+nome = "Well-Camouflaged Pit Trap"
+cr = 7
+tipo = "mechanical"
+innesco = "location"
+ripristino = "repair"
+cd_ts = 25
+cerca_cd = 27
+disattiva_cd = 18
+prezzo_mo = 24500
+ts = "reflex"
+
+[[trappole]]
+nome = "Deathblade Wall Scythe"
+cr = 8
+tipo = "mechanical"
+innesco = "touch"
+ripristino = "manual"
+attacco = 16
+cd_ts = 20
+cerca_cd = 24
+disattiva_cd = 19
+prezzo_mo = 31400
+ts = "fortitude"
+
+[[trappole]]
+nome = "Destruction Trap"
+cr = 8
+tipo = "magic"
+innesco = "touch"
+ripristino = "automatic"
+cd_ts = 20
+cerca_cd = 32
+disattiva_cd = 32
+prezzo_mo = 45500
+ts = "fortitude"
+
+[[trappole]]
+nome = "Earthquake Trap"
+cr = 8
+tipo = "magic"
+innesco = "proximity"
+ripristino = "automatic"
+cerca_cd = 32
+disattiva_cd = 32
+prezzo_mo = 45500
+
+[[trappole]]
+nome = "Insanity Mist Vapor Trap"
+cr = 8
+tipo = "mechanical"
+innesco = "location"
+ripristino = "repair"
+cd_ts = 15
+cerca_cd = 25
+disattiva_cd = 20
+prezzo_mo = 23900
+ts = "fortitude"
+
+[[trappole]]
+nome = "Acid Arrow Trap"
+cr = 8
+tipo = "magic"
+innesco = "visual"
+ripristino = "automatic"
+attacco = 9
+cerca_cd = 27
+disattiva_cd = 27
+prezzo_mo = 83500
+
+[[trappole]]
+nome = "Power Word Stun Trap"
+cr = 8
+tipo = "magic"
+innesco = "touch"
+ripristino = "no"
+cerca_cd = 32
+disattiva_cd = 32
+prezzo_mo = 4550
+
+[[trappole]]
+nome = "Prismatic Spray Trap"
+cr = 8
+tipo = "magic"
+innesco = "proximity"
+ripristino = "automatic"
+cd_ts = 20
+cerca_cd = 32
+disattiva_cd = 32
+prezzo_mo = 45500
+ts = "reflex"
+
+[[trappole]]
+nome = "Reverse Gravity Trap"
+cr = 8
+tipo = "magic"
+innesco = "proximity"
+ripristino = "automatic"
+cd_ts = 20
+cerca_cd = 32
+disattiva_cd = 32
+prezzo_mo = 45500
+ts = "reflex"
+
+[[trappole]]
+nome = "Well-Camouflaged Pit Trap"
+cr = 8
+tipo = "mechanical"
+innesco = "location"
+ripristino = "repair"
+cd_ts = 20
+cerca_cd = 27
+disattiva_cd = 18
+prezzo_mo = 16000
+ts = "reflex"
+
+[[trappole]]
+nome = "Word of Chaos Trap"
+cr = 8
+tipo = "magic"
+innesco = "proximity"
+ripristino = "automatic"
+cerca_cd = 32
+disattiva_cd = 32
+prezzo_mo = 46000
+
+[[trappole]]
+nome = "Drawer Handle Smeared with Contact Poison"
+cr = 9
+tipo = "mechanical"
+innesco = "touch"
+ripristino = "manual"
+cd_ts = 20
+cerca_cd = 18
+disattiva_cd = 26
+prezzo_mo = 21600
+ts = "fortitude"
+
+[[trappole]]
+nome = "Dropping Ceiling"
+cr = 9
+tipo = "mechanical"
+innesco = "location"
+ripristino = "repair"
+cerca_cd = 20
+disattiva_cd = 16
+prezzo_mo = 12600
+
+[[trappole]]
+nome = "Incendiary Cloud Trap"
+cr = 9
+tipo = "magic"
+innesco = "proximity"
+ripristino = "automatic"
+cd_ts = 22
+cerca_cd = 33
+disattiva_cd = 33
+prezzo_mo = 60000
+ts = "reflex"
+
+[[trappole]]
+nome = "Wide-Mouth Pit Trap"
+cr = 9
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+cd_ts = 25
+cerca_cd = 25
+disattiva_cd = 25
+prezzo_mo = 40500
+ts = "reflex"
+
+[[trappole]]
+nome = "Wide-Mouth Spiked Pit with Poisoned Spikes"
+cr = 9
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+attacco = 10
+cd_ts = 20
+cerca_cd = 20
+disattiva_cd = 20
+prezzo_mo = 11910
+ts = "reflex"
+
+[[trappole]]
+nome = "Crushing Room"
+cr = 10
+tipo = "mechanical"
+innesco = "location"
+ripristino = "automatic"
+cerca_cd = 22
+disattiva_cd = 20
+prezzo_mo = 29000
+
+[[trappole]]
+nome = "Crushing Wall Trap"
+cr = 10
+tipo = "mechanical"
+innesco = "location"
+ripristino = "automatic"
+cerca_cd = 20
+disattiva_cd = 25
+prezzo_mo = 25000
+
+[[trappole]]
+nome = "Energy Drain Trap"
+cr = 10
+tipo = "magic"
+innesco = "visual"
+ripristino = "automatic"
+attacco = 8
+cd_ts = 23
+cerca_cd = 34
+disattiva_cd = 34
+prezzo_mo = 124000
+ts = "fortitude"
+
+[[trappole]]
+nome = "Forcecage and Summon Monster VII trap"
+cr = 10
+tipo = "magic"
+innesco = "proximity"
+ripristino = "automatic"
+cerca_cd = 32
+disattiva_cd = 32
+prezzo_mo = 241000
+
+[[trappole]]
+nome = "Poisoned Spiked Pit Trap"
+cr = 10
+tipo = "mechanical"
+innesco = "location"
+ripristino = "manual"
+attacco = 10
+cd_ts = 20
+cerca_cd = 16
+disattiva_cd = 25
+prezzo_mo = 19700
+ts = "reflex"
+
+[[trappole]]
+nome = "Wail of the Banshee Trap"
+cr = 10
+tipo = "magic"
+innesco = "proximity"
+ripristino = "automatic"
+cd_ts = 23
+cerca_cd = 34
+disattiva_cd = 34
+prezzo_mo = 76500
+ts = "fortitude"

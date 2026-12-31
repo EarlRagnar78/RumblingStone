@@ -58,7 +58,14 @@ TEXTURE_DIR = ROOT / "scripts" / "blender" / "texture"
 
 
 def _carica(nome: str, percorso: Path):
-    """Importa un modulo del repo per percorso, senza pacchetto."""
+    """Importa un modulo del repo per percorso, senza pacchetto.
+
+    Se è già importato dallo stesso file si riusa: una seconda copia in
+    `sys.modules` finirebbe negli import pigri del renderer (R-379).
+    """
+    gia = sys.modules.get(nome)
+    if gia is not None and Path(getattr(gia, "__file__", None) or "").resolve() == percorso.resolve():
+        return gia
     spec = importlib.util.spec_from_file_location(nome, percorso)
     modulo = importlib.util.module_from_spec(spec)
     sys.modules[nome] = modulo

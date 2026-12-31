@@ -259,8 +259,20 @@ python3 scripts/provenienza_immagini.py --scrivi   # la mette dove manca
 python3 scripts/provenienza_immagini.py --check    # il cancello dei test
 ```
 
-Vale solo dove il master ha il manifesto firmato. Un'immagine senza manifesto
-resta senza etichetta: lo strumento non indovina.
+Il termine viene dal manifesto firmato del master. Se il manifesto non ne dà
+uno, o non c'è, vale un marcatore scritto a mano nella riga di quel file in
+`PROVENIENZA.txt`, nella stessa cartella del master:
+
+```text
+il-drappo.png · … · sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia · …
+```
+
+La riga deve cominciare col nome del file seguito da ` · `. I termini accettati
+sono `trainedAlgorithmicMedia` (generata da un modello) e
+`compositeWithTrainedAlgorithmicMedia` (composta con parti generate), uno solo
+per riga. La prosa della riga non conta, e un manifesto che dà un termine
+prevale sul marcatore. Senza l'uno né l'altro la copia resta senza etichetta:
+lo strumento non indovina.
 
 ### 4.3 Agganciarla dove serve
 
@@ -317,3 +329,119 @@ Esempio reale di handout con immagine:
 | Mappe tattiche (tutt'altro flusso) | [GUIDA-MAPPE](GUIDA-MAPPE.md) |
 | Incorporare le immagini nei booklet | [GUIDA-BOOKLET-E-PDF](GUIDA-BOOKLET-E-PDF.md) |
 | Cosa si può condividere | [GUIDA-CONDIVISIONE-IP](GUIDA-CONDIVISIONE-IP.md) |
+
+## 8. Ambienti e personaggi con la pipeline ibrida (R-050)
+
+Regole nate dal Drappo di Tarsilia (v1→v28, dicembre 2026) e valide per ogni
+immagine ambientale fatta con FLUX 3 Image Klein (deroga ADR-0019 §1-ter). Fonte
+verbatim delle richieste del DM: `/mnt/project-files/ambienti-flux-r050-2026-12-03/regole-drappo/messaggi-jfs.md`.
+
+### 8.1 Le richieste del DM e la regola generale
+
+Richieste del DM, in ordine (fonte: `/mnt/project-files/ambienti-flux-r050-2026-12-03/regole-drappo/messaggi-jfs.md`, riscontrate il 2026-12-25):
+
+| Data (2026, UTC) | Richiesta, in sintesi | Regola generale |
+|---|---|---|
+| 12-04 05:21 | la via con un riquadro per oggetto è FLUX 3 Klein; «vai in deroga alla adr» per i due fogli | licenza e deroga ADR-0019 §1-bis, registrate |
+| 12-05 06:38 | misurare la distanza anche per i personaggi, e usare le tecniche che riducono la distanza in entrambi i casi | schema standard per personaggi e ambienti |
+| 12-18 05:53 | Drappo: personaggi «diversi e simili a quelli di gemini», abiti e oggetti diversi, non solo facce | ogni figura ha abito e oggetto suo |
+| 12-18 06:23 | scegliere il seme che minimizza la distanza da Gemini | il seme si sceglie con la misura |
+| 12-18 10:22 | analizzare l'immagine Gemini: oggetti in mano e abiti diversi, controllare i dettagli | confronto figura per figura con Gemini |
+| 12-19 13:57 | «Per il drappo prendi quello che minimizza la distanza» | il seme si sceglie con la misura |
+| 12-19 16:19 | «braccia che non esistono», «oggetti strani»: controllare e fixare | conteggio di arti e oggetti prima di mostrare |
+| 12-19 16:26 | astrolabio nelle mani della dama in basso a destra; confrontare numero e tipi di oggetti con Gemini | oggetti e numero come in Gemini |
+| 12-20 13:33 | collana: misurare la distanza; Gemini a sinistra, la nostra a destra | confronto affiancato, Gemini a sinistra |
+| 12-20 14:49 | per il Drappo: immagine al centro con Gemini a sinistra | layout di confronto del Drappo |
+| 12-20 14:51 | volto del vecchio «strano»; volti e abiti delle fanciulle quasi uguali; rimettere astrolabio e oggetti | ogni volto e ogni abito distinti dai vicini |
+| 12-20 14:53 | abiti e copricapi diversi, confrontare con Gemini | copricapo distinto per figura |
+| 12-20 14:54 | astrolabio in mano alla dama «fatto meglio», sembra un medaglione | oggetto riconoscibile |
+| 12-22 11:42 | testa mozzata sulla dama col drappo rosso; copricapi e acconciature diversi come in Gemini; astrolabio troppo grande, di dimensioni simili a Gemini | verifica di coerenza, dimensioni come in Gemini |
+| 12-22 12:58 | rifare la dama, il vecchio con 4 sopracciglia; cavalieri simili a Gemini, rimuovere cavalli e figure incomplete; passo di verifica di coerenza di volti e corpi | verifica prima di mostrare |
+| 12-22 18:35 | commento sul confronto v22: «dama gigante», considerare le dimensioni delle figure rispetto a Gemini | scala relativa come in Gemini |
+| 12-24 17:04 | v22 da allineare a Gemini: «cugini brutti e vecchi» | allineamento a Gemini |
+| 12-25 06:55 | approvazione della v28: «tieni in conto tutte le regole e i fix… anche per altre immagini ambientali» | le regole valgono per tutte le ambientali |
+
+Regola generale: **il set di figure si confronta con Gemini figura per figura**
+(scala, abito, copricapo, oggetti in mano, numero di oggetti e di arti), non per
+impressione d'insieme.
+
+### 8.2 Tecniche che hanno funzionato
+
+- **Riferimento col volto sfocato**: GaussianBlur 40 sul volto, denoise
+  0.80-1.00 (funzione `graf()` in `coda.kernel.txt`). Il riferimento col volto intero
+  ricopiava il volto. Maschera del volto sfumata con GaussianBlur 10.
+- **Ritaglio per figura**: un ritaglio per ogni volto, rigenerato e reincollato
+  con maschera ellittica, colore allineato in Lab sull'anello attorno al volto
+  (`comp27.py`).
+- **Semi multipli per ritaglio**, scelti a occhio e con la misura; l'immagine
+  finale non ha un seed unico (vedi PROVENIENZA).
+- **Ritocco locale su CPU** (`fix28.py`): pulizia del fumo, contorno del pezzo
+  nero, maschera di contrasto sul cappello.
+
+### 8.3 Tecniche fallite
+
+- Riferimento col volto intero: ricopia il volto e ne copia le fattezze.
+- Solo prosa, senza riquadri: gli oggetti e le posizioni non tornano (ADR-0019 §1-bis).
+- Un solo seme e nessun confronto con Gemini: il DM ha scartato le versioni
+  con la scala sbagliata e gli abiti uguali.
+
+### 8.4 Lista di controllo, prima di mostrare un'immagine
+
+Da fare **allo zoom**, ritagliando a piena risoluzione (mai sulla miniatura).
+
+1. Numero di figure e posizione rispetto a Gemini (`verifica.py --riferimento`).
+2. Scala dei volti: scarto oltre il 20% rispetto a Gemini è da rifare.
+3. Per ogni figura: abito e colore distinti dai vicini.
+4. Copricapi distinti (berretto, cappello, velo, rete).
+5. Oggetti in mano: quali e quanti, confrontati con Gemini; l'astrolabio deve
+   essere in mano a chi lo tiene in Gemini.
+6. Arti: nessun braccio o mano in più o senza corpo.
+7. Bordi: barba, lembi di manica, bordo dei ritagli.
+8. Incarnato coerente, nessun testo o runa.
+9. Il confronto affiancato ha Gemini a sinistra.
+
+#### Esiti sulle prime due immagini (2026-12-25)
+
+**Drappo v28**, confrontata con Gemini sul gruppo frontale:
+
+| Figura o gruppo | Esito |
+|---|---|
+| Teste delle nove figure | 4 oltre il 20% di scarto di scala; la peggiore è il vecchio col libro, +38% |
+| Uomo con la barba | bordo sinistro della barba netto |
+| Un lembo di manica | si capisce poco che cosa sia |
+| Donna col velo | manca la fascia bianca |
+| Ragazzo | manca il neo |
+| Incarnato, in generale | meno porcellana di Gemini |
+| Cavalieri sullo sfondo | non coerenti: circa 6 contro circa 9, in posizioni diverse |
+
+Jfs ha approvato la v28 con questi difetti: l'approvazione non li cancella. Restano limiti noti
+dell'immagine: non si rilancia per correggerli.
+
+**Limiti della prova.** La misura a pixel (la distanza di `misura_ritaglio.py`)
+non è stata fatta su questo confronto. Sulla Ruota è stata guardata allo zoom
+solo la zona in basso a sinistra; il resto dell'immagine non è verificato.
+`verifica.py` sulla Ruota dà 57 segnalazioni, in gran parte falsi positivi, e
+quindi non sostituisce lo zoom.
+
+### 8.5 verifica.py: cosa segnala e cosa no
+
+Script: `plans/esperimenti/r050-drappo-ibrida/verifica.py` (copia del
+verificatore di `/mnt/project-files/ambienti-flux-r050-2026-12-03/verifica-coerenza/`). Rileva volti (YuNet), persone e cavalli (RT-DETR),
+sopracciglia (OWLv2). **Non copre** mani, occhi, volti sotto i 30 px, oggetti,
+abiti, né volti simili fra loro.
+
+Falsi positivi osservati (prova del 2026-12-25):
+- «figure sovrapposte in verticale» su una folla: 36 sulla Ruota, un avviso e non un errore;
+- «cavaliere senza cavallo» sui cavalieri in gradinata e su chi è in primo piano;
+- «tagliata dal bordo» su figure al limite del dipinto;
+- la soglia dello script è 18%, la regola del DM è 20%: un volto a +19% è
+  segnalato e non è fuori regola.
+
+### 8.6 Lanci Kaggle
+
+- Un job alla volta; al massimo **uno ogni 4 ore** per tutto il progetto.
+- Prima di lanciare, leggere `consumi/kaggle-attesa.jsonl` (dato del DM del
+  2026-12-11: «una richiesta ogni 4 ore»).
+- Utente Kaggle: nei file del repo si scrive il segnaposto `UTENTE-KAGGLE`.
+- Gli script e i parametri del lancio sono in
+  `plans/esperimenti/r050-drappo-ibrida/` (vedi il README lì).

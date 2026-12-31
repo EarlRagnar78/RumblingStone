@@ -177,6 +177,14 @@ A character who has multiple attacks from high BAB MUST take a Full-Round Action
 
 **Run**: 4× speed (3× in heavy armor); straight line; lose DEX bonus to AC (unless Run feat); can sustain Con-score rounds, then DC 10 Con checks
 
+### Stairs
+
+Source: d20srd.org/srd/dungeons.htm, «Miscellaneous Features» › «Stairs» (SRD 3.5).
+
+- **Gradual stairs** (rise less than 5 ft per 5 ft of horizontal distance): no effect on movement. Attacking a foe below: +1 attack roll (higher ground). Most dungeon stairs are gradual, except spiral stairs.
+- **Steep stairs** (45° or steeper): moving up, each square of stairs costs 2 squares of movement. Running or charging down: DC 10 Balance check on entering the first steep stairs square. Failure: stumble, movement ends 1d2×5 ft later. Failure by 5 or more: 1d6 damage and prone in the square where movement ends. Steep stairs raise Tumble DCs by 5.
+- **Spiral stairs**: steep stairs. The central support gives cover (see Cover) against foes below.
+
 ---
 
 ## Cover and Concealment

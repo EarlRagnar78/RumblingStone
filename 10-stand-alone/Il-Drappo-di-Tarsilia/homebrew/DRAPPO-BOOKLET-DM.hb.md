@@ -4236,7 +4236,7 @@ ___
 
 **ATTACCO**
 ___
-**Mischia** bastone da tinozza +1 *(1d6 non letale)* · pugno +1 (1d3 non letale)  
+**Mischia** bastone da tinozza +1 *(1d6 non letale)* · pugno +1 (1d3+1 non letale)  
 
 **TATTICHE**
 ___
@@ -4289,7 +4289,7 @@ ___
 
 **ATTACCO**
 ___
-**Mischia** lancia lunga +5 (1d8+3) · spada corta +4 (1d6+2/19–20) · **BAB** +2  
+**Mischia** lancia lunga +5 (1d8+3/×3) · spada corta +4 (1d6+2/19–20) · **BAB** +2  
 
 **TATTICHE**
 ___
@@ -4607,7 +4607,7 @@ dovrebbe stare.
 *Scriba del catasto. Ha studiato due anni al Drago e li ha lasciati
 senza titolo. Sa dov'è ogni registro della città perché li ha copiati tutti.*
 
-**Iniziativa** +2 · **Percezione** +3 · **Velocità** 9 m
+**Iniziativa** +6 · **Percezione** +3 · **Velocità** 9 m
 
 ### Difesa
 **CA** 12, contatto 12, colto alla sprovvista 10 *(16 con* armatura magica *attiva)*

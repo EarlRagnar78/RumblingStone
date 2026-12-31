@@ -353,3 +353,18 @@ class TestCanali(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestPrDallaRete(unittest.TestCase):
+    """R-303: le PR aperte si leggono con l'helper unico di GitHub, non più con urllib."""
+
+    def test_legge_con_l_helper_e_riporta_l_errore(self):
+        import lavoro_in_corso as lic
+        with mock.patch.object(lic._gh, "api", return_value=[{"number": 1}]) as api:
+            self.assertEqual(lic.pr_dalla_rete("o", "r"), ([{"number": 1}], None))
+        self.assertIn("repos/o/r/pulls", api.call_args.args[0])
+        self.assertTrue(api.call_args.kwargs["paginate"])
+        with mock.patch.object(lic._gh, "api", side_effect=lic._gh.GhError("403")):
+            prs, errore = lic.pr_dalla_rete("o", "r")
+        self.assertIsNone(prs)
+        self.assertIn("403", errore)

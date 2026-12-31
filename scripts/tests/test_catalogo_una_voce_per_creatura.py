@@ -303,5 +303,20 @@ class TestIDueConclaviIllithid(unittest.TestCase):
                 self.assertIn(prova, t)
 
 
+
+class TestUnMasterNonEUnMostro(unittest.TestCase):
+    """R-336: il §8 di DEF-1 ha perso «CR 15» nel titolo (in stampa resta l'EL).
+
+    Senza intestazioni col GS il master finiva nel pool come un mostro di GS 12,
+    il primo scritto nel testo. Le sue creature hanno gia' la loro voce.
+    """
+
+    def test_il_master_citato_dal_bestiario_non_entra_come_mostro(self):
+        bmc = _bmc()
+        interi = [r["name"] for r in bmc.scan_directory(ROOT)
+                  if re.search(r"-DEF-\d+", r["source_file"]) and "DEFINITIVO" in r["name"]]
+        self.assertEqual(interi, [])
+
+
 if __name__ == "__main__":
     unittest.main()

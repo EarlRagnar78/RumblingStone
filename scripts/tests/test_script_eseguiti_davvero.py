@@ -53,6 +53,25 @@ class TestExportBookletPdf(unittest.TestCase):
 
 
 class TestVariantiStampa(unittest.TestCase):
+    def test_interlinea_misura_il_corpo_del_volume_non_la_prima_pagina(self):
+        # Il colophon in corpo minore apriva il volume, e la misura dava lo
+        # stesso numero a ogni variante (fascicolo cieco del 15/12).
+        import pymupdf
+        import varianti_stampa as V
+        riga = "Una riga di corpo abbastanza lunga da contare per la misura."
+        with tempfile.TemporaryDirectory() as d:
+            doc = pymupdf.open()
+            pagina = doc.new_page()
+            for i in range(6):
+                pagina.insert_text((50, 80 + i * 10), riga, fontsize=8)
+            for _ in range(3):
+                pagina = doc.new_page()
+                for i in range(30):
+                    pagina.insert_text((50, 80 + i * 13), riga, fontsize=10)
+            pdf = Path(d) / "v.pdf"
+            doc.save(pdf)
+            self.assertAlmostEqual(V.interlinea(pdf), 1.3, places=2)
+
     def test_fascicolo_senza_coppie_non_cade(self):
         import varianti_stampa as V
         with tempfile.TemporaryDirectory() as d:
@@ -68,7 +87,7 @@ class TestVariantiStampa(unittest.TestCase):
             V.fascicolo_cieco([], out, 1)
             self.assertFalse(out.exists())
 
-    def _main_con(self, coppie, chiave, vecchio=False):
+    def _main_con(self, coppie, chiave, vecchio=False, ritrovata=True):
         """main() con la compilazione e il campione finti: prova solo l'esito."""
         import varianti_stampa as V
         from unittest import mock
@@ -86,6 +105,7 @@ class TestVariantiStampa(unittest.TestCase):
                 (out / "CIECO.pdf").write_bytes(b"%PDF-vecchio")
             with mock.patch.object(V, "compila_variante", finta), \
                     mock.patch.object(V, "pagine_campione", return_value=coppie), \
+                    mock.patch.object(V, "pagina_con", return_value=0 if ritrovata else None), \
                     mock.patch.object(V, "fascicolo_cieco", return_value=chiave) as fc:
                 fc.side_effect = lambda c, o, s: (o.unlink(missing_ok=True), chiave)[1]
                 rc = V.main([str(Path(d) / "x.manifest.json"), "--out", str(out)])
@@ -99,6 +119,12 @@ class TestVariantiStampa(unittest.TestCase):
         rc, esiste = self._main_con(["ancora di testo"], {}, vecchio=True)
         self.assertEqual(rc, 1)
         self.assertFalse(esiste)
+
+    def test_ancora_che_non_si_ritrova_nella_variante_e_un_errore(self):
+        # La variante ha mandato a capo la riga altrove: nessuna coppia, e non va
+        # dato per buono come «nessuna variante tenuta».
+        rc, _ = self._main_con(["ancora"], {}, ritrovata=False)
+        self.assertEqual(rc, 1)
 
     def test_coppie_ritrovate_esce_zero(self):
         rc, _ = self._main_con(["ancora"], {"1": {"sinistra": "base", "destra": "x", "ancora": "a"}})

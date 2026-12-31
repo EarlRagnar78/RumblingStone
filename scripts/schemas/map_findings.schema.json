@@ -41,7 +41,16 @@
                 "classe": {"enum": ["E", "A"]},
                 "cella": {"type": ["string", "null"]},
                 "messaggio": {"type": "string"},
-                "deroga": {"type": ["string", "null"]}
+                "deroga": {"type": ["string", "null"]},
+                "spessore": {
+                  "description": "Solo nei percorso/*: il minimo di celle di quel terreno da attraversare per arrivare al bersaglio piu' facile (R-341)",
+                  "type": "object",
+                  "required": ["celle", "metri"],
+                  "properties": {
+                    "celle": {"type": "integer", "minimum": 1},
+                    "metri": {"type": "number", "minimum": 0}
+                  }
+                }
               }
             }
           }

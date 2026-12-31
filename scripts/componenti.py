@@ -110,7 +110,10 @@ def _etichetta_prova(prima: str) -> str:
     coda = prima[tagli[-1].end():] if tagli else prima
     coda = re.sub(r"\n\s*>?", " ", coda)  # il nome della prova può andare a capo
     coda = re.sub(r"[*_`>]|\[([^\]]*)\]\([^)]*\)", r"\1", coda)
-    coda = re.sub(r"[\s(,]+$", "", re.sub(r"\s+", " ", coda)).strip()
+    coda = re.sub(r"\s+", " ", coda)
+    if coda.rfind("(") > coda.rfind(")"):  # la parentesi si chiude dopo la CD: l'etichetta è dentro
+        coda = coda[coda.rfind("(") + 1:]
+    coda = re.sub(r"[\s(,]+$", "", coda).strip()
     return " ".join(coda.split()[-6:]).lstrip("(-–, o").strip()
 
 

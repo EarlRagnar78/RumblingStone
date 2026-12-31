@@ -167,6 +167,47 @@ Il corredo è preparazione, non canone: il tavolo si chiude con `dm.py session e
   `creatura` → `genera_creatura`, `conformita` → `conformita_statblocchi`.
   `dm.py bestiario creatura --help` stampa l'aiuto dello script, e il codice
   d'uscita è quello dello script. Gli script restano invocabili per nome.
+- `regola [capacità [chiave]] [--sistema dnd35|pf1e|dnd5e|pf2e] [--json]`:
+  consulta in sola lettura le dodici capacità di regole che i plugin hanno nei
+  dati (condizioni, trappole, veleni e malattie, ambienti, archetipi, tratti,
+  domini, epico, mitico, tabelle di gioco, abilità e CD, PNG con livelli). Senza
+  argomenti elenca capacità e sistemi; con la sola capacità, i nomi; con la
+  chiave, la voce. Passa dall'esecutore di R-235 e non scrive niente. Esce 0
+  se trova, 1 se la chiave non c'è, 2 se l'uso è sbagliato, 3 se il sistema non
+  ha quella capacità.
+- `registro [--json] [--check]`: il registro unico dei comandi (R-311), una voce
+  per ogni tool del manifest e per ogni comando di `dm.py`, con schema di
+  ingresso e di uscita, `scrive` e plugin di appartenenza. `--json` lo stampa;
+  `--check` esce 0 se registro, manifest e parser coincidono e 1 se no, e
+  segnala come avviso i comandi che non dichiarano ancora se scrivono (R-314).
+- `--sola-lettura` (R-314, anche dopo il sottocomando): rifiuta con codice 2 ogni
+  sottocomando che scrive o che non dichiara se scrive. Le dichiarazioni sono in
+  `scripts/dmcore/permessi.py` e `dm.py registro --check` boccia un comando
+  che ne manca. Nel dubbio una dichiarazione è `True`: un comando che scrive in
+  almeno un modo non parte in sola lettura.
+- `registro --check-interfacce [--json]` e `registro --emit-openapi` (R-315): le tre
+  interfacce nascono dal registro. `--check-interfacce` esce 1 se il catalogo MCP
+  generato, `docs/tools/openapi.json` e i sottocomandi di `dm.py` non coincidono col
+  registro; `--emit-openapi` riscrive `openapi.json`. Una voce nuova del registro
+  compare in MCP e in REST senza altro codice.
+- `integrazioni [elenca|abilita NOME|disabilita NOME] [--check] [--json]`: i plugin che
+  `integrazioni.toml` accende (R-236). `--check` esce 1 con file e riga di ogni difetto;
+  `abilita` e `disabilita` riscrivono il file e `--sola-lettura` li rifiuta (codice 2).
+  Riferimento in `docs/reference/RIFERIMENTO-PLUGIN-DM.md`.
+- `plugin (--schema | --check CARTELLA [--json])`: il contratto di `plugin.toml`
+  (R-312). `--schema` stampa lo schema JSON; `--check` valida la cartella e dice
+  file e riga di ogni difetto, uscendo 1 se ce ne sono. Esempio commentato in
+  `plugin-esempio/`, riferimento in `docs/reference/RIFERIMENTO-PLUGIN-DM.md`.
+- `mappa-dipinta <azione> [flag]`: la pipeline ibrida delle mappe dipinte
+  (ADR-0186) da un solo ingresso. `piano` stampa i passi, i parametri e ciò
+  che il comando non fa; `prepara` ritaglia la pianta e rifà il Canny;
+  `pittura` stampa il comando `kaggle kernels push` e spinge solo con
+  `--lancia`, a quattro ore dall'ultima richiesta Kaggle di qualunque kernel
+  del progetto; `cpu` fa colore, muri, contrasto e strati; `misure` dà le
+  metriche contro gli AP, il gate sugli oggetti e muri contro pavimento. I
+  numeri stanno in `PARAMETRI-P4.json` (`standard_mappe_dipinte.eseguibile`).
+  Non dipinge, non vota, non passa il gate sulle licenze. Guida:
+  `docs/how-to/GUIDA-MAPPA-DIPINTA.md`.
 - `prosa <azione> [flag]`: la catena della prosa (ADR-0101) da un solo
   ingresso, nell'ordine d'uso. `misura` → `misura_craft`, `ciclo` →
   `ciclo_prosa`, `mqm` → `punteggio_mqm`, `sintassi` → `misura_sintassi`
@@ -177,7 +218,9 @@ Il corredo è preparazione, non canone: il tavolo si chiude con `dm.py session e
 - `post --session <file>`: flusso manuale legacy (ledger + report-only).
 - `recap --hype` · `handout --tipo T --da <file>` · `dossier` (⚠️ solo DM) —
   vesti Homebrewery V3: i `.hb.md` sono **generati**, mai editati a mano.
-- `hype setup|start|docker`: Homebrewery self-hosted (ADR-0004).
+- `hype setup|start|docker|docker-stop`: Homebrewery self-hosted (ADR-0004), plugin
+  `homebrewery` (R-236). Spento, esce 2 e dice come riaccenderlo; MCP e API non
+  espongono i suoi tool.
 - `booklet <manifest.json> [--format html|hb|both] [--pdf|--pdf-all]`: booklet
   «pergamena» da manifest (**ADR-0013**): HTML autonomo, `.hb.md` V3 per il
   self-hosted, e **PDF A4 per scheda** (prefissi `pg-`/`dm-`). Standard
@@ -190,7 +233,10 @@ Il corredo è preparazione, non canone: il tavolo si chiude con `dm.py session e
 - `maps render|validate`: per il *contenuto* delle mappe caricare
   `rumblingstone-mapmaking` (questa skill copre solo l'invocazione).
 - `skills build|sync`: rebuild dei mirror per-agente (generati, gitignored).
-- `doctor [--ci]`: diagnosi ambiente: primo comando se qualcosa non va.
+- `api [--porta N] [--allow-write] [--check]`: l'API REST locale sopra l'esecutore, su 127.0.0.1 con token e in sola lettura per difetto; `--check` verifica il contratto OpenAPI (R-237). Riferimento in `docs/reference/RIFERIMENTO-API-LOCALE.md`.
+- Guida per accendere, scrivere e provare un plugin in locale: `docs/how-to/GUIDA-PLUGIN-DI-DM.md` (R-318); `integrazioni --check-commenti` controlla che ogni chiave di `integrazioni.toml` abbia un commento con un esempio.
+- Il test di contratto dei plugin: `python3 -m pytest -q scripts/tests/test_contratto_plugin.py` (R-316), una suite sola su ogni plugin di `integrazioni.toml`; riferimento nella sezione «Il test di contratto» di `docs/reference/RIFERIMENTO-PLUGIN-DM.md`.
+- `doctor [--ci] [--json] [--plugin NOME]`: diagnosi ambiente e, in coda, i controlli `dm_verifica` di ogni plugin acceso (R-313; il doctor esegue il codice dei plugin). Esce 1 se un plugin ha un errore. Primo comando se qualcosa non va.
 
 ## Formato d'uscita
 

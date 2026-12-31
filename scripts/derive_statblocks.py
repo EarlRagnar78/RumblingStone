@@ -61,6 +61,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from dmcore import sistemi as S  # noqa: E402
 from dmcore.statblock import Statblocco, rendi  # noqa: E402
 from dmcore.statblock import estrai  # noqa: E402
+from dmcore.testo import senza_storia  # noqa: E402
 from extract_statblocks import APERTURA, e_non_creatura, inserisci, schede  # noqa: E402
 
 # ===========================================================================
@@ -112,7 +113,7 @@ class Lettura:
 
 
 def leggi_scheda(f: Path) -> Lettura:
-    t = f.read_text(encoding="utf-8")
+    t = senza_storia(f.read_text(encoding="utf-8"))
     testa = t[:4000]
     L = Lettura(nome=f.stem)
 

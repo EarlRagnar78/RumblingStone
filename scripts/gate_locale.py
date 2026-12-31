@@ -18,8 +18,9 @@ Cosa salta, e lo dice:
 - con `--rapido`, il corridore dei test (`pytest`).
 
 Un passo con `continue-on-error` che fallisce è un avviso, non un errore. Lo è
-anche un passo che fallisce nominando uno strumento che in CI porta un passo
-«Install X» saltato qui (typst, per esempio), se sulla macchina manca.
+anche un passo che fallisce nominando uno strumento che in CI c'è (lo porta un
+passo «Install X» saltato qui, come typst, o il runner lo ha già, come
+shellcheck), se sulla macchina manca.
 
     python3 scripts/gate_locale.py              # tutto il job validate
     python3 scripts/gate_locale.py --rapido     # senza il corridore dei test
@@ -59,6 +60,13 @@ LENTI: dict[str, tuple[int, str]] = {
 }
 
 
+def ramo(v: str) -> str:
+    """Un nome di ramo, non un pezzo di comando."""
+    if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9._/-]*", v) or ".." in v:
+        raise argparse.ArgumentTypeError(f"«{v}» non è un nome di ramo")
+    return v
+
+
 def passi(ci: Path = CI, base: str = "main") -> list[dict]:
     """I passi `run:` del job, ognuno con il suo esito previsto: esegui o salta, e perché."""
     import yaml
@@ -68,9 +76,10 @@ def passi(ci: Path = CI, base: str = "main") -> list[dict]:
         if "run" not in p:
             continue
         nome = p.get("name") or p["run"].strip().splitlines()[0]
-        run = p["run"].replace("${{ github.base_ref }}", base)
+        # il ramo arriva al passo da variabile d'ambiente, mai incollato nel testo che bash esegue
+        run = p["run"].replace("${{ github.base_ref }}", "${GITHUB_BASE_REF}")
         voce = {"n": i, "nome": nome, "run": run, "avviso": bool(p.get("continue-on-error")),
-                "salta": None}
+                "salta": None, "env": {"GITHUB_BASE_REF": base}}
         altre = ESPRESSIONE.findall(run)
         if INSTALLA.search(run):
             voce["salta"] = "installa"
@@ -83,11 +92,15 @@ def passi(ci: Path = CI, base: str = "main") -> list[dict]:
     return out
 
 
+#: Strumenti che il runner di GitHub ha già, senza un passo «Install X» in ci.yml.
+DEL_RUNNER = ("shellcheck",)
+
+
 def mancanti(elenco: list[dict]) -> set[str]:
-    """Gli strumenti che un passo saltato «Install X» avrebbe portato e che qui
-    non ci sono: un passo che poi fallisce nominandoli non è un rosso del codice."""
+    """Gli strumenti che in CI ci sono (un passo saltato «Install X», o DEL_RUNNER)
+    e qui no: un passo che poi fallisce nominandoli non è un rosso del codice."""
     import shutil
-    out = set()
+    out = {s for s in DEL_RUNNER if shutil.which(s) is None}
     for v in elenco:
         m = re.match(r"install\s+(\w[\w-]*)", v["nome"], re.I)
         if v["salta"] == "installa" and m and m.group(1).lower() != "dependencies":
@@ -118,7 +131,7 @@ def filtra(elenco: list[dict], rapido: bool = False, solo: list[str] | None = No
 
 def esegui(voce: dict, env: dict) -> tuple[int, str, float]:
     t = time.monotonic()
-    r = subprocess.run(["bash", "-eo", "pipefail", "-c", voce["run"]], cwd=REPO, env=env,
+    r = subprocess.run(["bash", "-eo", "pipefail", "-c", voce["run"]], cwd=REPO, env={**env, **voce.get("env", {})},
                        capture_output=True, text=True)
     return r.returncode, (r.stdout + r.stderr).strip(), time.monotonic() - t
 
@@ -131,7 +144,7 @@ def main(argv=None) -> int:
     ap.add_argument("--elenco", action="store_true", help="elenca i passi e cosa ne farebbe, senza eseguire")
     ap.add_argument("--solo", action="append", default=[], metavar="TESTO",
                     help="esegue solo i passi il cui nome o comando contiene TESTO (ripetibile)")
-    ap.add_argument("--base", default="main", help="il ramo per i gate che confrontano (default: main)")
+    ap.add_argument("--base", default="main", type=ramo, help="il ramo per i gate che confrontano (default: main)")
     args = ap.parse_args(argv)
     try:
         elenco = passi(base=args.base)
@@ -167,10 +180,11 @@ def main(argv=None) -> int:
         if rc == 0:
             print(f"✓ {v['nome']} ({sec:.0f} s)")
             continue
-        colpa = [s for s in assenti if s in testo.lower()]
+        # uno strumento del runner scusa solo il passo che lo lancia, non chi lo nomina
+        colpa = [s for s in assenti if s in testo.lower() and (s not in DEL_RUNNER or s in v["run"])]
         avviso = v["avviso"] or bool(colpa)
         segno = "⚠" if avviso else "✗"
-        nota = f" — manca {', '.join(colpa)}, che in CI installa un passo saltato qui" if colpa else ""
+        nota = f" — manca {', '.join(colpa)}, che in CI c'è" if colpa else ""
         print(f"{segno} {v['nome']} — uscita {rc} ({sec:.0f} s){nota}")
         for riga in testo.splitlines()[-8:]:
             print(f"    {riga}")

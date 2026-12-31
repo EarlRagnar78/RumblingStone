@@ -159,14 +159,14 @@ class TestDifese(unittest.TestCase):
         self.assertEqual(argv[-2:], ["controlla", "--agenti"])
 
     def test_S6_il_timeout_e_un_risultato_non_un_guasto(self):
-        r = M.esegui({"id": "finto", "exit_codes": {}},
-                     [sys.executable, "-c", "import time; time.sleep(5)"], timeout=1)
+        r = M.a_mcp(M.esegui({"id": "finto", "exit_codes": {}},
+                              [sys.executable, "-c", "import time; time.sleep(5)"], timeout=1))
         self.assertTrue(r["isError"])
         self.assertIn("entro 1 s", r["content"][0]["text"])
 
     def test_S6_output_troncato(self):
-        r = M.esegui({"id": "finto", "exit_codes": {}},
-                     [sys.executable, "-c", "print('x' * 5000)"], tetto=100)
+        r = M.a_mcp(M.esegui({"id": "finto", "exit_codes": {}},
+                              [sys.executable, "-c", "print('x' * 5000)"], tetto=100))
         self.assertIn("troncato", r["content"][0]["text"])
 
 
@@ -176,7 +176,7 @@ class TestEsitiDeiTool(unittest.TestCase):
         # un errore JSON-RPC, il client vedrebbe un guasto dove c'e' un referto.
         # Era `suggest_encounter` senza --el, che dal 2026-09-03 riesce leggendo
         # il Party APL da state.md. Serve un tool che decida ancora di no.
-        r = chiama("build_chapter_marks")        # ne' --serie ne' --all: uscita 2
+        r = chiama("build_chapter_marks", scrittura=True)        # ne' --serie ne' --all: uscita 2
         self.assertNotIn("error", r)
         self.assertTrue(r["result"]["isError"])
         self.assertIn("uscita 2", r["result"]["content"][0]["text"])
@@ -241,8 +241,8 @@ class TestAderenzaAlManifest(unittest.TestCase):
 
     def test_coerenza_campagna_fatti_state_via_mcp(self):
         t = M.carica()["coerenza_campagna"]
-        esito = M.esegui(t, M.costruisci(t, {"cmd": "fatti", "percorsi": ["campaign"],
-                                             "state": True, "json": True}))
+        esito = M.a_mcp(M.esegui(t, M.costruisci(t, {"cmd": "fatti", "percorsi": ["campaign"],
+                                                      "state": True, "json": True})))
         self.assertFalse(esito.get("isError"), esito)
         testo = esito["content"][0]["text"]
         self.assertIn('"storia"', testo)

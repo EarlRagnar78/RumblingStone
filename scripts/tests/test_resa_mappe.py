@@ -179,5 +179,60 @@ class TestTipo(unittest.TestCase):
         self.assertEqual(senza, [], "mappe senza @tipo: classificale (D18)")
 
 
+class TestEtichetteDiZona(unittest.TestCase):
+    """Nei temi a schermo l'etichetta di zona sta su muri e scarpe scure: vuole
+    un alone color carta, e non deve uscire dalla griglia."""
+
+    @classmethod
+    def setUpClass(cls):          # segni di R-346: opt-in
+        cls._stile, R.STILE = R.STILE, "simboli"
+        cls.addClassCleanup(lambda: setattr(R, "STILE", cls._stile))
+
+    RIGHE = ["⬛" * 12] * 4
+    LUNGA = "Il carro del fieno, scaricato a metà, con le stanghe verso il portone: MURA e BRECCE"
+
+    def _etichette(self, zona, testo, tema="pergamena", stampa=False):
+        g = _griglia(self.RIGHE)
+        g["annotations"] = [f"@zone {zona}; {testo}"]
+        svg = R.render_svg(g, "prova.md", tema, stampa=stampa)
+        righe = re.findall(r'<text x="([\d.]+)" y="([\d.]+)" font-size="10\.5"([^>]*)>([^<]*)</text>', svg)
+        return [(float(x), float(y), attr, t) for x, y, attr, t in righe]
+
+    def test_l_etichetta_ha_l_alone_color_carta(self):
+        for tema in ("pergamena", "texture"):
+            (x, y, attr, t), = self._etichette("B2-D3", "Cortile", tema)
+            self.assertIn(f'stroke="{R.PAPER}"', attr)
+            self.assertIn('paint-order="stroke"', attr)
+            self.assertIn('fill="#2c2313"', attr)
+
+    def test_un_etichetta_corta_resta_dov_era(self):
+        (x, y, _, t), = self._etichette("B2-D3", "Cortile")
+        self.assertEqual((x, y, t), (R.MARGIN + R.CELL + 4, self._oy() + R.CELL + 13, "Cortile"))
+
+    def _oy(self):
+        svg = R.render_svg(_griglia(self.RIGHE), "prova.md")
+        return float(re.search(r'<text x="[\d.]+" y="([\d.]+)"[^>]*>A</text>', svg).group(1)) + 8
+
+    def test_un_etichetta_lunga_non_esce_dalla_griglia(self):
+        destra = R.MARGIN + 12 * R.CELL
+        basso = self._oy() + 4 * R.CELL
+        for zona in ("A1-B2", "K1-L2", "K4-L4"):
+            righe = self._etichette(zona, self.LUNGA)
+            self.assertGreater(len(righe), 1, zona)
+            self.assertEqual(" ".join(t for *_, t in righe), self.LUNGA, zona)
+            for x, y, _, t in righe:
+                # 0,69 em a carattere: il massimo misurato col browser sulle
+                # etichette dei master (Cinzel grassetto)
+                self.assertLessEqual(x + len(t) * 0.69 * 10.5, destra, f"{zona}: {t}")
+                self.assertGreaterEqual(x, R.MARGIN, zona)
+                self.assertLessEqual(y + 3, basso, f"{zona}: {t}")
+
+    def test_la_stampa_non_ha_alone(self):
+        g = _griglia(self.RIGHE)
+        g["annotations"] = ["@zone B2-D3; Cortile"]
+        svg = R.render_svg(g, "prova.md", "pergamena", stampa=True)
+        self.assertNotIn('paint-order', svg)
+
+
 if __name__ == "__main__":
     unittest.main()

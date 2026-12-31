@@ -32,6 +32,11 @@ class TestIlRepoEPulito(unittest.TestCase):
     def test_le_viste_sono_allineate(self):
         self.assertEqual(rp.main(["--check"]), 0)
 
+    def test_le_pregenerate_sono_sei_e_non_cambiano_l_esito(self):
+        pg = vp.pregenerate()
+        self.assertEqual(pg["schede"], 6)
+        self.assertEqual(vp.main([]), 0)
+
     def test_una_scheda_per_ogni_pg_di_party(self):
         nomi = {d["pg"] for d in vp.schede().values()}
         self.assertEqual(nomi, set(vp.pg_di_party()),

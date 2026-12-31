@@ -189,7 +189,7 @@ def affianca(gemini: Path, flux: list[Path], dest: Path) -> bool:
     alt = 1024
     tavole = []
     for p in [gemini, *flux]:
-        im = Image.open(p).convert("RGB")
+        im = Image.open(p, formats=("PNG", "JPEG", "WEBP")).convert("RGB")
         tavole.append(im.resize((round(im.width * alt / im.height), alt)))
     larg = sum(t.width for t in tavole) + 16 * (len(tavole) - 1)
     tela = Image.new("RGB", (larg, alt + 40), "white")

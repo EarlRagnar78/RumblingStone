@@ -1,10 +1,10 @@
 {
  "nota": "Set d'oro dell'instradamento degli agenti (ADR-0154). Messaggi veri: le radici dei thread del progetto scritte da Jfs (dal 10/10 al 27/11), più gli avvisi del coordinatore e i resoconti dei sottoagenti che l'hook UserPromptSubmit riceve come se fossero messaggi. «atteso» è il primo agente che il lavoro chiede, o «nessuno» se il messaggio non chiede lavoro a uno specialista; etichetta del thread «Misurare e migliorare agenti, skill e automatismi», poi una seconda etichettatura alla cieca (annotatore_b, un sottoagente che non vedeva le prime: kappa di Cohen 0,78 sui primi 28, accordo 23 su 28). Dove le due etichette differiscono, quella di B è fra le «accettabili». Split temporale: «dev» prima del 2026-11-19, «test» dal 2026-11-19; le regole si tarano solo sul dev. I testi lunghi con un articolo incollato tengono solo la parte scritta da Jfs. Etichette confermate dal DM caso per caso su card il 2026-11-27 (scelte in /mnt/project-files/agenti-eval-2026-11-27/SCELTE-JFS.tsv): cambiati i casi «stack MCP» (→ piattaforma), «ricerca accanto al changelog» (→ autore-documenti), «Skullcrusher nel cortile» (→ autore-master), «best practice di Claude Code» (→ sviluppatore), «uso reale di connettori» (→ piattaforma); tolto «Sì grazie» perché senza contesto non si etichetta. Dopo l'arrivo di custode-memoria (#529, ADR-0151), Jfs ha rietichettato «memoria del progetto oltre il limite» da sviluppatore a custode-memoria (card del 2026-11-27). Il kappa sopra è quello misurato prima della conferma. Dal 2026-11-27 i casi raccolti ogni settimana dai thread nuovi (raccogli_casi_agenti.py, etichetta confermata da Jfs su card) portano id_messaggio e hanno lo split per hash: sha256 dell'id, pari dev e dispari test, come gli split stabili di TFDS e Hugging Face, che non si rimescolano quando il set cresce.",
  "tetto": {
-  "nota": "Cricchetto di instradamento_agenti.py --check sullo split test (ADR-0154): conteggi interi minimi e macro-F1 esatta. Rimesso il 2026-11-27 dopo la conferma delle etichette da parte del DM: è cambiato il set, non l'hook (prima 4/18, 107/1155 sulle etichette non confermate), poi alzato dopo il riallineo a main 77748c5b con la rietichettatura di custode-memoria. Alzato il 2026-11-27 dalla macro-F1 41/252 a 58/315 con gli omonimi dei trigger (M2, tecnica 2; giusti invariati). Si alza a mano quando --check avvisa che la misura è salita; non si abbassa. Ultima rimessa (raccogli_casi_agenti.py applica): 2026-12-05, entrati 1 casi confermati da Jfs; è cambiato il set, non l'hook (prima sul test giusti 4/21, indulgenti 4/21, macro-F1 329/1950). Il tetto si rimette solo con applica, che misura l'hook invariato sul set nuovo: a mano non si abbassa.",
-  "giusti": 4,
-  "giusti_indulgenti": 4,
-  "macro_f1": "358/2145"
+  "nota": "Cricchetto di instradamento_agenti.py --check sullo split test (ADR-0154): conteggi interi minimi e macro-F1 esatta. Rimesso il 2026-11-27 dopo la conferma delle etichette da parte del DM: è cambiato il set, non l'hook (prima 4/18, 107/1155 sulle etichette non confermate), poi alzato dopo il riallineo a main 77748c5b con la rietichettatura di custode-memoria. Alzato il 2026-11-27 dalla macro-F1 41/252 a 58/315 con gli omonimi dei trigger (M2, tecnica 2; giusti invariati). Si alza a mano quando --check avvisa che la misura è salita; non si abbassa. Ultima rimessa (raccogli_casi_agenti.py applica): 2026-12-20, entrati 1 casi confermati da Jfs; è cambiato il set, non l'hook (prima sul test giusti 7/32, indulgenti 7/32, macro-F1 1363/7956). Il tetto si rimette solo con applica, che misura l'hook invariato sul set nuovo: a mano non si abbassa.",
+  "giusti": 7,
+  "giusti_indulgenti": 7,
+  "macro_f1": "1363/8619"
  },
  "casi": [
   {
@@ -333,7 +333,18 @@
    "accettabili": [],
    "annotatore_b": null,
    "split": "dev",
-   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEG6UNwZcQKiVpik6sUrbQWSR"
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEG6UNwZcQKiVpik6sUrbQWSR",
+   "catena_attesa": [
+    "autore-master",
+    "autore-prosa-gioco",
+    "regolista",
+    "art-director",
+    "impaginatore",
+    "sincronizzatore-giocato",
+    "custode-canone",
+    "lettore-a-freddo",
+    "autore-documenti"
+   ]
   },
   {
    "data": "2026-11-27",
@@ -344,7 +355,11 @@
    "accettabili": [],
    "annotatore_b": null,
    "split": "test",
-   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGP8xJtqRjRmr9nRz91sUJNU"
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGP8xJtqRjRmr9nRz91sUJNU",
+   "catena_attesa": [
+    "sviluppatore",
+    "autore-documenti"
+   ]
   },
   {
    "data": "2026-11-29",
@@ -355,7 +370,12 @@
    "accettabili": [],
    "annotatore_b": null,
    "split": "test",
-   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGKjFAKZtkChrXaqf9wHaxvz"
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGKjFAKZtkChrXaqf9wHaxvz",
+   "catena_attesa": [
+    "custode-memoria",
+    "sviluppatore",
+    "autore-documenti"
+   ]
   },
   {
    "data": "2026-11-27",
@@ -366,7 +386,12 @@
    "accettabili": [],
    "annotatore_b": null,
    "split": "test",
-   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGKAW5K9ygJ3SwbVcruFVdZc"
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGKAW5K9ygJ3SwbVcruFVdZc",
+   "catena_attesa": [
+    "piattaforma",
+    "sviluppatore",
+    "autore-documenti"
+   ]
   },
   {
    "data": "2026-11-27",
@@ -377,7 +402,8 @@
    "accettabili": [],
    "annotatore_b": null,
    "split": "test",
-   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGBHCd8CWc4inMPSrPv9mEJ7"
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGBHCd8CWc4inMPSrPv9mEJ7",
+   "catena_attesa": []
   },
   {
    "data": "2026-11-27",
@@ -388,7 +414,231 @@
    "accettabili": [],
    "annotatore_b": null,
    "split": "test",
-   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEG1SCZ5Z4A435egC6q1netyR"
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEG1SCZ5Z4A435egC6q1netyR",
+   "catena_attesa": [
+    "sviluppatore",
+    "autore-documenti"
+   ]
+  },
+  {
+   "data": "2026-12-10",
+   "fonte": "thread «Verificare le schede con il libro RHoD»",
+   "tipo": "dm",
+   "testo": "per la lettura del libro cosa aspetti ps magari ha senso usare  https://github.com/ocrmypdf/OCRmyPDF se la licenza lo permette e ha senso utilizzarlo ed integratro tra i tool del repo anche per leggere il libro ?",
+   "atteso": "piattaforma",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "dev",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEG4yp34EwVr4WQQRnYtPxxLR"
+  },
+  {
+   "data": "2026-12-10",
+   "fonte": "thread «Progettare la UX del DM separata dal motore»",
+   "tipo": "dm",
+   "testo": "aggiungili quando ha più senso aggiungerli come nodi non credi valuta e aggiungili dove inzia ad avere senso anche dm deve avere dei plugin ed integration che devon oessere facili da abilitare e disbilitare quindi non un menu a una ux per dm direi magari gia pensata con api rest se ha senso in modo che sia + facile cambiare ed aggiornare l'intefaccia grafica e la ux e divide l'engine dal interfaccia se ha senso e segue  le best pratices dello sviluppo softare e ingegneristico",
+   "atteso": "integratore-dm",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "test",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEG9ck461QxMArDL3tbQeJCBa"
+  },
+  {
+   "data": "2026-12-10",
+   "fonte": "thread «Collegare ai nodi i thread fermi»",
+   "tipo": "dm",
+   "testo": "ci sono altri threads senza nodi assegnati inattivi che dovrebbero averlo in mod da non dimenticarli ? controlla ed aggiornali se necessario",
+   "atteso": "autore-documenti",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "test",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEG8rJw7XYwQYs6KC1f9jzeCp"
+  },
+  {
+   "data": "2026-12-13",
+   "fonte": "thread «Sistemare il notebook giudice su Kaggle»",
+   "tipo": "dm",
+   "testo": "Senti ho fatto partire a mano il notebook giudice 169 ed ora e partito e mi ja dato questo errore in testa che ti incollati possono risolvere e poi vedere se si puo fare partire un job in batch con ip notebook corretto se non altri job in coda?",
+   "atteso": "sviluppatore",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "test",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGXqj9nMRfiaVLxaLjMXxhYS"
+  },
+  {
+   "data": "2026-12-09",
+   "fonte": "thread «Legare le milestone al piano master»",
+   "tipo": "dm",
+   "testo": "quali sono i migliori metodi per gestire coerentemente le milestone con il completamento del pinao e la sua futura espansione raffinamentio quali sono le best pratices della communiti si possono applicare le nostro Repo e plan e progetto ?",
+   "atteso": "piattaforma",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "test",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGXTDL8vAmRbfQLASBPJwohh"
+  },
+  {
+   "data": "2026-12-09",
+   "fonte": "thread «Far avanzare il piano in automatico»",
+   "tipo": "dm",
+   "testo": "si grazie per favore avviaalo e correggi tutto altrimenti aumentano solo threads il piano non fva avanti e si aprono solo casistiche che non si chudono mai",
+   "atteso": "sviluppatore",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "dev",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGWBguuaVfVbm7G1ZeafJNfj"
+  },
+  {
+   "data": "2026-12-09",
+   "fonte": "thread «Riorganizzare il README sugli standard enterprise»",
+   "tipo": "dm",
+   "testo": "no le voglio nella documentazione per tutte le decisione che si rifanno  a standard che mi sembrerebbe normale per un progetto del genere o mi sbaglio . Ps il readme segue lo standar dei migliori progetti enterprise like presenti su github o potrebbe essere migliorato o riorganizzato meglio ?",
+   "atteso": "autore-documenti",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "test",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGPqwoyJFNier3hawjWnCE9u"
+  },
+  {
+   "data": "2026-12-09",
+   "fonte": "avviso del coordinatore nel canale",
+   "tipo": "coordinatore",
+   "testo": "Ho chiuso #705, #706 e #636, ognuna con il rimando alla PR già unita che ne contiene il lavoro: #707 e #708 per le prime due, #675 per la #636.",
+   "atteso": "nessuno",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "test",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGL8wJUNXe6DeEEEu5hrAH4W"
+  },
+  {
+   "data": "2026-12-05",
+   "fonte": "thread «Portare in CI tutti gli script e i test»",
+   "tipo": "dm",
+   "testo": "Ci sono anche altri test che non venivano solo dichiarati email eseguiti nella ci?se si correggi e fixa anche gli script non solo i verificatori",
+   "atteso": "sviluppatore",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "dev",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGXMAmFJDLNoc4jEe4AuqVYZ"
+  },
+  {
+   "data": "2026-12-03",
+   "fonte": "thread «Ricalcolare la cronologia fino all'assedio di Rethmar»",
+   "tipo": "dm",
+   "testo": "In che giorno arriva Rethmar alla Fase 1: il 40 o il 42? considera nel ciclo anche l'assedio a lla citta di dauth dove c'è il tornelo e il palio di cananthgate e che la battaglia di hammerfist 1372 credo l'abbiamo fatta finire al giorno 19 credo dovo la sconfitta di tilverton verifica e cerca e poi vedi la data + plausibile per far quadrare il tutto , considera che l'armata di red hand of doom ha soggiogato i loxo e i centauri e magari questo l'ha un pochino rallentata non so ricarlocal facendo combaciare tutto ci son oanche altri possibili path che si possono fare nell arc09 ma non credo sia fattibile che i pg facciano tutti credo anche s esono di 14 livello controlla e calcola e vedi come fare , ps l'assedio ri rethmar è molto + lungo la battaglia mi sembra duri almeno 3 giorni con molte e varie cose e fazioni che vengono fuori e anche sabotaggi insomma molto figo ma da controllare calcolare bene",
+   "atteso": "autore-master",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "dev",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEG8w2JCEdUGSkHzGw71QEkxf"
+  },
+  {
+   "data": "2026-12-03",
+   "fonte": "thread «Completare il volume dell'arco 07 dal portale in poi»",
+   "tipo": "dm",
+   "testo": "nel il volume dell'arco 07 ci manca  dal salto del portale presente nella sala della corona  in poi credo probabilemte si devono riscrivere i def perche non presenti nel volume e probabilemtne da aggiornare vedere probabilmente da aggiornare la parte 1 proprio del portale della forgia eterna  la descrizione della sala gli affreschi le colonne ecc. ecc ecc  2  la parte del piano elementale del fuoco dove tra le altre cose trovano terisol e poi il resto ovviamente che devo rileggere oghi piano fuoco e terra dopo lo scontro finale ha la parte di forgiatura della gemma con il rituale e quando ritornano c'è la parte di resurrezione di hella , nel frattempo hella ha fatto il suo viaggio spirituale dello spirito con la scelata dei suoi doni e delle sue specifiche prima della resurrezione e poi c'è il salto verso hammerfist a -1000 ci sono tutte queste cose nel volume se mancano forse devono essere scritte come def probabilmente e controllate , se hai dubbi sull ordine chiedi se hai dubbi sulle cose citate",
+   "atteso": "autore-master",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "dev",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGPY5CVYjvyFjbJqxCZvFTXh"
+  },
+  {
+   "data": "2026-12-05",
+   "fonte": "thread «Dare una tattica al re contro Skullcrusher»",
+   "tipo": "dm",
+   "testo": "Diciamo che rido al drago 74 più un altro colpo e al giocatore le roind completi partendo da dove ora che la minoatura del nano in armatura thordek sui camminamenti ?lasciando il resto inalterato puo essere equa come soluzione? Ps mi sono accorto che nella fase del combattimento contro skullcruscer il re prende solo danni non fa niente possibile che non ci sia una tattica o un qualcosa per farlo almeno resistere nel combattimento e non sembrare una pedina?",
+   "atteso": "regolista",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "dev",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGJd1D1u2He5pGp8ki7uDRXU"
+  },
+  {
+   "data": "2026-12-05",
+   "fonte": "thread «Chiarire il Salto della Fiamma di Tordek»",
+   "tipo": "dm",
+   "testo": "Il salto della fiamma il potere dei bracciali che tordeck lo voleva usare in combinazione con l'attacco cosa che sembra non possa fare in più a adoratori sembrava strano che ilnpersonaggio di tordeck prendesse i danni da caduta ogni volta mettendoncome.scusa quantità di moto e altri principi fisici che hanno poco a che fare con il gioco",
+   "atteso": "regolista",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "dev",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGL2e7awgeoWJqmPVJ6bpL5W"
+  },
+  {
+   "data": "2026-12-03",
+   "fonte": "thread «Correggere il nome del drago dell'altare»",
+   "tipo": "dm",
+   "testo": "Il drago rosso dell'altare si chiama Abithriax o Arbitrax? vedi il nome vero del drago in rete e correggi tutto quello che devi correggere",
+   "atteso": "custode-canone",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "dev",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGF1LeHAjFvDfQWGCKc9ghgv"
+  },
+  {
+   "data": "2026-12-03",
+   "fonte": "thread «Verificare se lo stile è peggiorato»",
+   "tipo": "dm",
+   "testo": "Prova a controllare vedere se riscrivere i prompt senza opere protette ha impoverito lo stile e e la parte di creazione delel avventure e dello stile rispetto a prima perchè mi sembrano peggiorati",
+   "atteso": "autore-prosa-gioco",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "test",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEG8KGbDuPQZEpjK9RtLSDxL5"
+  },
+  {
+   "data": "2026-12-05",
+   "fonte": "thread «Misurare in automatico la qualità editoriale dei booklet»",
+   "tipo": "dm",
+   "testo": "Ok vedi se esiste anche un misuratore automatico di standard editoriale per i booklet di stampa nello stesso modo del misuratore automatico della qualità della prosa e che sia applicabile a questo repo plan e progetto?",
+   "atteso": "sviluppatore",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "test",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGHUWTWuYbj2t8WvfzyqGCcr"
+  },
+  {
+   "data": "2026-12-05",
+   "fonte": "thread «Capire perché la 1.1.0 non è arrivata su EarlRagnar78»",
+   "tipo": "dm",
+   "testo": "Ma perche la release 1.1.0 non ha fatto riallineamento la versione su EarlRagnar78 non doveva farlo in automatico o non ja funzionato qualcosa?",
+   "atteso": "piattaforma",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "test",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGNp13j1z26wJGi3ibzTQs94"
+  },
+  {
+   "data": "2026-12-06",
+   "fonte": "thread «Aggiornare il README di release e il cancello della documentazione»",
+   "tipo": "dm",
+   "testo": "Ma il readme e ancora quello vecchio o anche nel repo di gsamuele78ne ancora con 1 scandalose e altre simpatiche cose che erano vecchie?  Non doveva esserci un trigger che obbligava l aggiornamento completo della documentazione tra i passi per la pubblicazione di una release?",
+   "atteso": "piattaforma",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "test",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGGatj7CA4nsExVWp3KV3RD5"
+  },
+  {
+   "data": "2026-12-06",
+   "fonte": "avviso del coordinatore nel canale",
+   "tipo": "coordinatore",
+   "testo": "Ho rimesso a posto il contatore dei token, che era fermo da due giorni: la settimana è al 93%, sopra la tua soglia del 70%. Fino al reset del 9/12 alle 8:00 (ora italiana) non avvio lavoro nuovo. Porto a termine solo i merge già decisi, cioè la release 1.1.1, il controllo dei nodi e pdfimpose, e tengo attivi i controlli. Dimmi se qualcosa ti serve prima e va considerato urgente.",
+   "atteso": "nessuno",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "dev",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEGVQjFb3gMuzofa7DtGrFqcd"
+  },
+  {
+   "data": "2026-12-09",
+   "fonte": "thread «Valutare cartelle degli archi per DEF»",
+   "tipo": "dm",
+   "testo": "quando hai tempo vedi se vale la pena  e ha senso di organizzare le foldere degli archi dove ogni def è una subfolder delel arco fatta come una stand alone ?",
+   "atteso": "autore-master",
+   "accettabili": [],
+   "annotatore_b": null,
+   "split": "test",
+   "id_messaggio": "cmsg_019sykApdKEBBe8D8NJyiFEG4xTLUbPJu1E4Qn9FH7X5zP"
   }
  ]
 }

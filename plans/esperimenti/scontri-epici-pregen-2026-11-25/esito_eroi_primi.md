@@ -20,144 +20,144 @@
 
 | eroi | il comandante fugge | a 0 pf o meno | al primo round | round medi alla fuga | round medi a 0 pf | un eroe a terra | l'eroe piu' ferito, pf medi rimasti |
 |---|---|---|---|---|---|---|---|
-| Borin | 67% | 33% | 66% | 1.1 | 1.9 | 0% | 99% |
+| Borin | 66% | 34% | 65% | 1.1 | 1.9 | 0% | 99% |
 | Yrsa | 91% | 9% | 96% | 1.0 | 1.4 | 0% | 100% |
-| Nala | 92% | 1% | 0% | 3.9 | 4.6 | 7% | 51% |
+| Nala | 94% | 1% | 0% | 3.7 | 4.3 | 5% | 55% |
 | Harbek | 95% | 4% | 2% | 3.5 | 3.9 | 0% | 76% |
 
 ## Sergente, versione piu' dura: Avanzato + 2 veterani di guardia, si aggirano, dal round 1
 
 | eroi | il comandante fugge | a 0 pf o meno | al primo round | round medi alla fuga | round medi a 0 pf | un eroe a terra | l'eroe piu' ferito, pf medi rimasti |
 |---|---|---|---|---|---|---|---|
-| Borin | 41% | 59% | 20% | 1.5 | 2.0 | 0% | 92% |
+| Borin | 42% | 58% | 20% | 1.5 | 2.0 | 0% | 94% |
 | Yrsa | 85% | 15% | 85% | 1.1 | 1.8 | 0% | 99% |
-| Nala | 24% | 0% | 0% | 3.5 | – | 77% | 7% |
+| Nala | 31% | 0% | 0% | 3.4 | – | 71% | 10% |
 | Harbek | 66% | 1% | 1% | 3.9 | 4.5 | 35% | 27% |
-| Borin + Yrsa | 12% | 88% | 88% | 1.0 | 1.1 | 0% | 97% |
-| Harbek + Dara | 84% | 16% | 22% | 2.0 | 2.3 | 0% | 78% |
-| Nala + Dara | 88% | 12% | 19% | 2.1 | 2.3 | 4% | 68% |
+| Borin + Yrsa | 12% | 88% | 88% | 1.0 | 1.1 | 0% | 98% |
+| Harbek + Dara | 76% | 24% | 45% | 1.5 | 1.9 | 0% | 87% |
+| Nala + Dara | 76% | 24% | 42% | 1.5 | 1.9 | 0% | 82% |
 
 ## Sergente, variante scartata A: Avanzato + 4 veterani dal round 2
 
 | eroi | il comandante fugge | a 0 pf o meno | al primo round | round medi alla fuga | round medi a 0 pf | un eroe a terra | l'eroe piu' ferito, pf medi rimasti |
 |---|---|---|---|---|---|---|---|
-| Borin | 43% | 57% | 22% | 1.5 | 2.0 | 0% | 94% |
+| Borin | 41% | 59% | 20% | 1.5 | 2.0 | 0% | 95% |
 | Yrsa | 86% | 14% | 85% | 1.0 | 1.8 | 0% | 100% |
-| Nala | 17% | 0% | 0% | 3.2 | – | 85% | 5% |
+| Nala | 23% | 0% | 0% | 3.2 | – | 79% | 7% |
 | Harbek | 56% | 1% | 1% | 3.7 | 4.0 | 46% | 23% |
 
 ## Sergente, variante scartata B: Avanzato + 4 veterani di guardia, si aggirano, dal round 1
 
 | eroi | il comandante fugge | a 0 pf o meno | al primo round | round medi alla fuga | round medi a 0 pf | un eroe a terra | l'eroe piu' ferito, pf medi rimasti |
 |---|---|---|---|---|---|---|---|
-| Borin | 42% | 58% | 21% | 1.5 | 2.0 | 0% | 92% |
+| Borin | 42% | 58% | 21% | 1.5 | 2.0 | 0% | 94% |
 | Yrsa | 85% | 15% | 85% | 1.1 | 1.7 | 0% | 99% |
-| Nala | 14% | 0% | 0% | 3.1 | – | 88% | 4% |
+| Nala | 19% | 0% | 0% | 3.1 | – | 84% | 5% |
 | Harbek | 49% | 1% | 1% | 3.5 | 3.9 | 53% | 19% |
-| Borin + Yrsa | 13% | 87% | 88% | 1.0 | 1.1 | 0% | 97% |
+| Borin + Yrsa | 12% | 88% | 89% | 1.0 | 1.1 | 0% | 98% |
 
 ## Gorthak, oggi, senza lo sportello (riferimento del primo giro)
 
 | eroi | il comandante fugge | a 0 pf o meno | al primo round | round medi alla fuga | round medi a 0 pf | un eroe a terra | l'eroe piu' ferito, pf medi rimasti |
 |---|---|---|---|---|---|---|---|
-| Borin | 18% | 0% | 0% | 2.8 | – | 99% | 0% |
-| Borin + Yrsa | 73% | 27% | 5% | 2.0 | 2.1 | 60% | 17% |
-| Borin + Dara | 98% | 2% | 4% | 2.1 | 2.2 | 84% | 4% |
-| Borin + Yrsa + Dara | 58% | 42% | 42% | 1.3 | 2.0 | 15% | 39% |
-| Borin + Yrsa + Ragnhild | 84% | 16% | 85% | 1.0 | 1.8 | 3% | 43% |
+| Borin | 25% | 0% | 0% | 2.9 | – | 99% | 0% |
+| Borin + Yrsa | 71% | 29% | 4% | 2.0 | 2.0 | 52% | 20% |
+| Borin + Dara | 97% | 3% | 5% | 2.1 | 2.2 | 71% | 7% |
+| Borin + Yrsa + Dara | 59% | 41% | 47% | 1.2 | 2.0 | 10% | 44% |
+| Borin + Yrsa + Ragnhild | 84% | 16% | 85% | 1.0 | 1.8 | 2% | 46% |
 
 ## Gorthak, oggi, con lo sportello
 
 | eroi | il comandante fugge | a 0 pf o meno | al primo round | round medi alla fuga | round medi a 0 pf | un eroe a terra | l'eroe piu' ferito, pf medi rimasti |
 |---|---|---|---|---|---|---|---|
-| Borin | 12% | 0% | 0% | 2.7 | – | 100% | 0% |
+| Borin | 18% | 0% | 0% | 2.8 | – | 99% | 0% |
 | Yrsa | 77% | 9% | 4% | 2.5 | 2.7 | 48% | 17% |
-| Borin + Yrsa | 87% | 13% | 0% | 2.4 | 2.9 | 69% | 5% |
-| Yrsa + Borin | 86% | 13% | 4% | 2.1 | 2.6 | 11% | 33% |
-| Borin + Dara | 98% | 2% | 4% | 2.1 | 2.1 | 89% | 3% |
-| Borin + Yrsa + Dara | 76% | 24% | 3% | 2.0 | 2.1 | 49% | 15% |
-| Yrsa + Borin + Dara | 61% | 39% | 11% | 1.8 | 2.0 | 4% | 48% |
-| Borin + Yrsa + Ragnhild | 70% | 30% | 45% | 1.4 | 2.0 | 17% | 28% |
+| Borin + Yrsa | 86% | 14% | 0% | 2.3 | 2.9 | 55% | 9% |
+| Yrsa + Borin | 86% | 14% | 4% | 2.1 | 2.6 | 10% | 34% |
+| Borin + Dara | 98% | 2% | 5% | 2.1 | 2.2 | 81% | 4% |
+| Borin + Yrsa + Dara | 74% | 26% | 5% | 1.9 | 2.0 | 34% | 21% |
+| Yrsa + Borin + Dara | 58% | 42% | 12% | 1.8 | 2.0 | 4% | 50% |
+| Borin + Yrsa + Ragnhild | 71% | 29% | 44% | 1.4 | 2.0 | 14% | 31% |
 | Yrsa + Borin + Ragnhild | 76% | 24% | 63% | 1.2 | 1.9 | 2% | 54% |
 | Harbek + Nala | 0% | 0% | 0% | – | – | 100% | 0% |
-| Harbek + Nala + Dara | 100% | 0% | 1% | 3.0 | 2.7 | 100% | 0% |
+| Harbek + Nala + Dara | 100% | 0% | 1% | 2.8 | 3.1 | 99% | 0% |
 | Harbek + Nala + Ragnhild | 100% | 0% | 4% | 2.1 | – | 97% | 0% |
-| Ragnhild + Dara | 99% | 1% | 63% | 1.4 | 2.0 | 0% | 85% |
+| Ragnhild + Dara | 99% | 1% | 68% | 1.3 | 1.9 | 0% | 86% |
 | Ragnhild | 100% | 0% | 0% | 2.5 | – | 0% | 72% |
-| Dara | 100% | 0% | 0% | 3.5 | – | 0% | 100% |
+| Dara | 100% | 0% | 0% | 3.2 | 3.0 | 0% | 100% |
 
 ## Gorthak, oggi, con lo sportello, il secondo randello come sulla scheda (2d6+5)
 
 | eroi | il comandante fugge | a 0 pf o meno | al primo round | round medi alla fuga | round medi a 0 pf | un eroe a terra | l'eroe piu' ferito, pf medi rimasti |
 |---|---|---|---|---|---|---|---|
-| Borin | 19% | 0% | 0% | 2.8 | – | 99% | 0% |
-| Borin + Yrsa | 85% | 15% | 0% | 2.4 | 2.9 | 59% | 8% |
-| Yrsa + Borin | 87% | 13% | 4% | 2.1 | 2.6 | 6% | 39% |
-| Borin + Dara | 98% | 2% | 4% | 2.1 | 2.1 | 79% | 4% |
-| Borin + Yrsa + Dara | 76% | 24% | 4% | 2.0 | 2.1 | 38% | 19% |
-| Borin + Yrsa + Ragnhild | 69% | 31% | 44% | 1.4 | 2.0 | 13% | 34% |
-| Yrsa + Borin + Ragnhild | 77% | 23% | 64% | 1.2 | 1.9 | 1% | 59% |
+| Borin | 28% | 0% | 0% | 2.9 | – | 98% | 0% |
+| Borin + Yrsa | 84% | 16% | 0% | 2.3 | 2.9 | 47% | 12% |
+| Yrsa + Borin | 86% | 14% | 3% | 2.2 | 2.6 | 5% | 40% |
+| Borin + Dara | 97% | 3% | 5% | 2.1 | 2.1 | 67% | 7% |
+| Borin + Yrsa + Dara | 72% | 28% | 5% | 1.9 | 2.0 | 26% | 25% |
+| Borin + Yrsa + Ragnhild | 69% | 31% | 44% | 1.4 | 2.0 | 9% | 39% |
+| Yrsa + Borin + Ragnhild | 77% | 23% | 64% | 1.2 | 1.9 | 0% | 59% |
 
 ## Gorthak, oggi, con lo sportello, randelli Grandi dell'SRD (1d8+10 e 1d8+10)
 
 | eroi | il comandante fugge | a 0 pf o meno | al primo round | round medi alla fuga | round medi a 0 pf | un eroe a terra | l'eroe piu' ferito, pf medi rimasti |
 |---|---|---|---|---|---|---|---|
-| Borin | 21% | 0% | 0% | 2.8 | – | 99% | 0% |
-| Borin + Yrsa | 85% | 15% | 0% | 2.4 | 2.9 | 53% | 9% |
-| Yrsa + Borin | 87% | 13% | 4% | 2.1 | 2.6 | 6% | 40% |
-| Borin + Dara | 98% | 2% | 4% | 2.1 | 2.2 | 80% | 4% |
-| Borin + Yrsa + Dara | 77% | 23% | 4% | 2.0 | 2.1 | 32% | 20% |
-| Borin + Yrsa + Ragnhild | 70% | 30% | 44% | 1.4 | 2.0 | 12% | 35% |
-| Yrsa + Borin + Ragnhild | 75% | 25% | 62% | 1.2 | 1.9 | 1% | 60% |
+| Borin | 29% | 0% | 0% | 2.9 | – | 98% | 0% |
+| Borin + Yrsa | 84% | 16% | 0% | 2.3 | 3.0 | 41% | 14% |
+| Yrsa + Borin | 87% | 13% | 4% | 2.1 | 2.6 | 5% | 41% |
+| Borin + Dara | 97% | 3% | 5% | 2.1 | 2.2 | 65% | 7% |
+| Borin + Yrsa + Dara | 72% | 28% | 5% | 1.9 | 2.0 | 20% | 28% |
+| Borin + Yrsa + Ragnhild | 71% | 29% | 44% | 1.4 | 2.0 | 8% | 39% |
+| Yrsa + Borin + Ragnhild | 76% | 24% | 62% | 1.2 | 1.9 | 1% | 60% |
 
 ## Gorthak, oggi, con lo sportello, il nemico prescelto di Dara solo ai danni (SRD 3.5)
 
 | eroi | il comandante fugge | a 0 pf o meno | al primo round | round medi alla fuga | round medi a 0 pf | un eroe a terra | l'eroe piu' ferito, pf medi rimasti |
 |---|---|---|---|---|---|---|---|
-| Borin + Dara | 99% | 1% | 1% | 2.6 | 2.4 | 95% | 1% |
-| Borin + Yrsa + Dara | 87% | 13% | 1% | 2.1 | 2.3 | 58% | 9% |
-| Yrsa + Borin + Dara | 73% | 27% | 6% | 2.0 | 2.1 | 6% | 42% |
-| Harbek + Nala + Dara | 99% | 0% | 0% | 4.3 | – | 100% | 0% |
-| Ragnhild + Dara | 100% | 0% | 39% | 1.6 | 2.1 | 0% | 82% |
-| Dara | 98% | 0% | 0% | 5.0 | 5.0 | 0% | 100% |
+| Borin + Dara | 98% | 2% | 3% | 2.2 | 2.2 | 84% | 3% |
+| Borin + Yrsa + Dara | 81% | 19% | 3% | 2.0 | 2.1 | 39% | 17% |
+| Yrsa + Borin + Dara | 64% | 36% | 10% | 1.9 | 2.0 | 5% | 47% |
+| Harbek + Nala + Dara | 100% | 0% | 0% | 3.2 | – | 100% | 0% |
+| Ragnhild + Dara | 99% | 1% | 58% | 1.4 | 2.0 | 0% | 84% |
+| Dara | 100% | 0% | 0% | 3.7 | 4.5 | 0% | 100% |
 
 ## Gorthak Avanzato (scartato), con lo sportello
 
 | eroi | il comandante fugge | a 0 pf o meno | al primo round | round medi alla fuga | round medi a 0 pf | un eroe a terra | l'eroe piu' ferito, pf medi rimasti |
 |---|---|---|---|---|---|---|---|
-| Borin | 0% | 0% | 0% | 2.3 | – | 100% | 0% |
-| Borin + Yrsa | 80% | 4% | 0% | 3.0 | 3.2 | 97% | 0% |
-| Yrsa + Borin | 79% | 10% | 2% | 2.7 | 2.9 | 58% | 10% |
-| Borin + Dara | 100% | 0% | 0% | 3.3 | 2.0 | 100% | 0% |
-| Borin + Yrsa + Dara | 93% | 7% | 0% | 2.3 | 2.7 | 89% | 2% |
-| Borin + Yrsa + Ragnhild | 89% | 11% | 8% | 1.9 | 2.0 | 75% | 5% |
-| Yrsa + Borin + Ragnhild | 85% | 15% | 24% | 1.7 | 2.0 | 20% | 27% |
+| Borin | 1% | 0% | 0% | 2.6 | – | 100% | 0% |
+| Borin + Yrsa | 83% | 4% | 0% | 3.0 | 3.2 | 93% | 1% |
+| Yrsa + Borin | 81% | 9% | 3% | 2.7 | 2.9 | 56% | 10% |
+| Borin + Dara | 100% | 0% | 0% | 3.0 | 2.5 | 99% | 0% |
+| Borin + Yrsa + Dara | 93% | 7% | 1% | 2.3 | 2.6 | 81% | 3% |
+| Borin + Yrsa + Ragnhild | 88% | 12% | 8% | 1.9 | 2.0 | 66% | 7% |
+| Yrsa + Borin + Ragnhild | 84% | 16% | 24% | 1.7 | 2.1 | 21% | 27% |
 
 ## Gorthak, oggi, con lo sportello, Ragnhild senza l'apertura
 
 | eroi | il comandante fugge | a 0 pf o meno | al primo round | round medi alla fuga | round medi a 0 pf | un eroe a terra | l'eroe piu' ferito, pf medi rimasti |
 |---|---|---|---|---|---|---|---|
-| Borin + Yrsa + Ragnhild | 70% | 30% | 1% | 2.0 | 2.0 | 44% | 17% |
+| Borin + Yrsa + Ragnhild | 70% | 30% | 2% | 2.0 | 2.0 | 34% | 20% |
 | Yrsa + Borin + Ragnhild | 52% | 48% | 6% | 1.9 | 2.0 | 4% | 50% |
 
 ## Gorthak e troll tutti Avanzati, con lo sportello (scartato)
 
 | eroi | il comandante fugge | a 0 pf o meno | al primo round | round medi alla fuga | round medi a 0 pf | un eroe a terra | l'eroe piu' ferito, pf medi rimasti |
 |---|---|---|---|---|---|---|---|
-| Borin + Yrsa | 76% | 3% | 0% | 3.0 | 3.3 | 98% | 0% |
-| Yrsa + Borin | 78% | 8% | 3% | 2.7 | 2.9 | 67% | 8% |
+| Borin + Yrsa | 79% | 4% | 0% | 3.0 | 3.3 | 96% | 0% |
+| Yrsa + Borin | 79% | 8% | 3% | 2.7 | 2.9 | 66% | 8% |
 
 ## Grimjaw e quattro orog, oggi: la guardia si aggira
 
 | eroi | il comandante fugge | a 0 pf o meno | al primo round | round medi alla fuga | round medi a 0 pf | un eroe a terra | l'eroe piu' ferito, pf medi rimasti |
 |---|---|---|---|---|---|---|---|
-| Borin | 29% | 0% | 0% | 2.0 | 2.0 | 81% | 7% |
+| Borin | 32% | 0% | 0% | 2.0 | 2.0 | 77% | 9% |
 | Yrsa | 48% | 21% | 3% | 2.2 | 2.1 | 37% | 39% |
-| Borin + Yrsa | 72% | 26% | 50% | 1.4 | 1.9 | 15% | 49% |
-| Borin + Yrsa + Harbek | 70% | 30% | 52% | 1.3 | 1.9 | 32% | 34% |
+| Borin + Yrsa | 74% | 25% | 50% | 1.4 | 1.9 | 11% | 54% |
+| Borin + Yrsa + Harbek | 69% | 30% | 53% | 1.3 | 1.9 | 32% | 35% |
 | Borin + Yrsa + Ragnhild | 61% | 39% | 94% | 1.0 | 1.1 | 0% | 100% |
 | Harbek + Nala | 0% | 0% | 0% | 2.0 | – | 100% | 0% |
-| Harbek + Nala + Ragnhild | 100% | 0% | 50% | 1.8 | 2.3 | 6% | 88% |
+| Harbek + Nala + Ragnhild | 100% | 0% | 51% | 1.7 | 3.0 | 5% | 90% |
 | Ragnhild | 97% | 0% | 32% | 2.0 | – | 3% | 88% |
 
 ## Grimjaw e quattro orog, variante: la rampa chiusa, se ne abbatte uno
@@ -165,25 +165,25 @@
 | eroi | il comandante fugge | a 0 pf o meno | al primo round | round medi alla fuga | round medi a 0 pf | un eroe a terra | l'eroe piu' ferito, pf medi rimasti |
 |---|---|---|---|---|---|---|---|
 | Borin | 0% | 0% | 0% | 3.3 | – | 100% | 0% |
-| Borin + Yrsa | 66% | 13% | 0% | 2.7 | 3.2 | 62% | 15% |
-| Borin + Yrsa + Harbek | 74% | 17% | 0% | 2.6 | 3.0 | 67% | 13% |
+| Borin + Yrsa | 67% | 15% | 0% | 2.7 | 3.3 | 56% | 19% |
+| Borin + Yrsa + Harbek | 75% | 18% | 0% | 2.6 | 3.0 | 61% | 15% |
 | Borin + Yrsa + Ragnhild | 61% | 39% | 94% | 1.0 | 1.1 | 0% | 100% |
-| Harbek + Nala + Ragnhild | 100% | 0% | 48% | 1.8 | 2.0 | 6% | 88% |
+| Harbek + Nala + Ragnhild | 100% | 0% | 52% | 1.7 | 2.0 | 5% | 90% |
 
 ## Grimjaw, la guardia si aggira, Ragnhild senza l'apertura
 
 | eroi | il comandante fugge | a 0 pf o meno | al primo round | round medi alla fuga | round medi a 0 pf | un eroe a terra | l'eroe piu' ferito, pf medi rimasti |
 |---|---|---|---|---|---|---|---|
-| Borin + Yrsa + Ragnhild | 69% | 31% | 56% | 1.2 | 1.9 | 11% | 52% |
+| Borin + Yrsa + Ragnhild | 68% | 32% | 55% | 1.2 | 1.9 | 8% | 57% |
 
 ## Grimjaw, orog Avanzati (scartato)
 
 | eroi | il comandante fugge | a 0 pf o meno | al primo round | round medi alla fuga | round medi a 0 pf | un eroe a terra | l'eroe piu' ferito, pf medi rimasti |
 |---|---|---|---|---|---|---|---|
-| Borin | 24% | 0% | 0% | 2.0 | 2.0 | 91% | 2% |
-| Borin + Yrsa | 73% | 22% | 50% | 1.4 | 1.9 | 30% | 33% |
-| Borin + Yrsa + Harbek | 72% | 26% | 54% | 1.3 | 1.9 | 51% | 22% |
-| Borin + Yrsa + Ragnhild | 63% | 37% | 94% | 1.0 | 1.1 | 0% | 95% |
+| Borin | 26% | 0% | 0% | 2.0 | 2.0 | 89% | 3% |
+| Borin + Yrsa | 73% | 24% | 51% | 1.4 | 1.9 | 25% | 37% |
+| Borin + Yrsa + Harbek | 70% | 29% | 53% | 1.3 | 1.9 | 49% | 23% |
+| Borin + Yrsa + Ragnhild | 62% | 38% | 94% | 1.0 | 1.1 | 0% | 95% |
 
 ## Limiti delle prove
 

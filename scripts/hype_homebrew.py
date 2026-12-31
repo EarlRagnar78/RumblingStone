@@ -32,7 +32,7 @@ from pathlib import Path
 
 import sys as _sys
 _sys.path.insert(0, str(Path(__file__).resolve().parent))
-from dmcore.testo import riscala_link  # noqa: E402
+from dmcore.testo import nome_semplice, riscala_link  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 RECAPS = REPO / "campaign" / "recaps"
@@ -360,9 +360,9 @@ def main(argv: list[str] | None = None) -> int:
         description="Recap e handout in veste Homebrewery V3 (artefatti generati).",
     )
     ap.add_argument("--recap", help="file recap specifico (default: l'ultimo)")
-    ap.add_argument("--pg", help="veste per-PG: usa l'ultimo campaign/recaps/pg/"
+    ap.add_argument("--pg", type=nome_semplice, help="veste per-PG: usa l'ultimo campaign/recaps/pg/"
                                  "recap-*-<pg>.md (Lotto D, piano AUTOMAZIONE)")
-    ap.add_argument("--handout", metavar="TIPO",
+    ap.add_argument("--handout", metavar="TIPO", type=nome_semplice,
                     help="genera un handout: lettera, profezia, avviso-torneo, scheda-artefatto")
     ap.add_argument("--da", help="(handout) file markdown sorgente col contenuto")
     ap.add_argument("--sezione", help="(handout) estrai solo la sezione '## …' che contiene questo testo")

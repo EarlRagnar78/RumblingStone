@@ -57,7 +57,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from dmcore.testo import capitoli_del_volume, con_apertura, con_chiusura, fondi_contratto_e_scheda, leggi_per_la_stampa, riscala_link, togli_storico  # noqa: E402
+from dmcore.testo import TITOLO_SCELTE, appendice_scelte, capitoli_del_volume, raccogli_scelte, con_apertura, con_chiusura, fondi_contratto_e_scheda, leggi_per_la_stampa, riscala_link, togli_storico  # noqa: E402
 from dmcore.statblock import (  # noqa: E402
     FASCE, StatblockError, accosta_parte_leggibile, caratteristiche, etichetta_gs, ingombro, leggi as leggi_statblocco,
     sezioni_leggibili, senza_caratteristiche,
@@ -328,7 +328,7 @@ def img_html(alt: str, src: str, base: Path) -> str:
 
                 from PIL import Image
 
-                im = Image.open(p).convert("RGB")
+                im = Image.open(p, formats=("PNG", "JPEG", "WEBP")).convert("RGB")
                 im.thumbnail((1400, 1400), Image.LANCZOS)
                 buf = io.BytesIO()
                 im.save(buf, "JPEG", quality=82, optimize=True)
@@ -821,19 +821,20 @@ def build(manifest_path: Path, out_override: Path | None = None) -> Path:
     APPENDICE = {} if mf.get("schede", "appendice") == "appendice" else None
     panes = [cover]
     tabs = ['<button role="tab" aria-selected="true" data-pane="c0">Copertina</button>']
-    for k, ch in enumerate(mf["chapters"], 1):
-        p = base / ch["file"]
-        md = _letto(p, capitoli, ch.get("sezioni"))
-        if ch.get("apertura"):   # ADR-0122, S1: l'introduzione del capitolo
-            md = con_apertura(md, (base / ch["apertura"]).read_text(encoding="utf-8"))
-        if ch.get("chiusura"):   # i PX del capitolo, in fondo
-            md = con_chiusura(md, (base / ch["chiusura"]).read_text(encoding="utf-8"))
-        body = md_to_html(spoglia_homebrewery(md), p.parent)
-        tag = TAGS.get(ch.get("tag", ""), "")
-        foot = player_footer if ch.get("tag") == "player" else footer
-        tabs.append(f'<button role="tab" aria-selected="false" data-pane="c{k}">'
-                    f'{html.escape(ch["title"])}</button>')
-        panes.append(f"""
+    with raccogli_scelte() as scelte:
+        for k, ch in enumerate(mf["chapters"], 1):
+            p = base / ch["file"]
+            md = _letto(p, capitoli, ch.get("sezioni"))
+            if ch.get("apertura"):   # ADR-0122, S1: l'introduzione del capitolo
+                md = con_apertura(md, (base / ch["apertura"]).read_text(encoding="utf-8"))
+            if ch.get("chiusura"):   # i PX del capitolo, in fondo
+                md = con_chiusura(md, (base / ch["chiusura"]).read_text(encoding="utf-8"))
+            body = md_to_html(spoglia_homebrewery(md), p.parent)
+            tag = TAGS.get(ch.get("tag", ""), "")
+            foot = player_footer if ch.get("tag") == "player" else footer
+            tabs.append(f'<button role="tab" aria-selected="false" data-pane="c{k}">'
+                        f'{html.escape(ch["title"])}</button>')
+            panes.append(f"""
 <section class="pane" id="c{k}">
   <div class="sheet">{tag}
     <div class="chapter-body">{body}</div>
@@ -858,6 +859,19 @@ def build(manifest_path: Path, out_override: Path | None = None) -> Path:
   </div>
 </section>""")
     APPENDICE = None
+
+    aperte = appendice_scelte(mf, scelte)   # R-362: solo nel volume del DM
+    if aperte:
+        k = len(panes)
+        tabs.append(f'<button role="tab" aria-selected="false" data-pane="c{k}">{TITOLO_SCELTE}</button>')
+        panes.append(f"""
+<section class="pane" id="c{k}">
+  <div class="sheet">{TAGS.get("dm", "")}
+    <div class="chapter-body"><h2>{TITOLO_SCELTE}</h2>{md_to_html(aperte, base)}</div>
+    <div class="pagefoot"><span>{html.escape(footer)} · {TITOLO_SCELTE}</span>
+    <span class="n">{k + 1}</span></div>
+  </div>
+</section>""")
 
     page = f"""<!DOCTYPE html>
 <html lang="it">
@@ -964,22 +978,26 @@ def testo_hb(manifest_path: Path, out_override: Path | None = None) -> tuple[Pat
         parts += ["\\page\n", _incorpora(base / mf["intro_md"])]
     global APPENDICE_HB
     APPENDICE_HB = {} if mf.get("schede", "appendice") == "appendice" else None
-    for ch in mf["chapters"]:
-        parts.append("\n\\page\n")
-        parts.append(f"# {ch['title']}\n")
-        tag = HB_TAGS.get(ch.get("tag", ""))
-        if tag:
-            parts.append(tag + "\n")
-        corpo = _incorpora(base / ch["file"], ch.get("sezioni"))
-        if ch.get("apertura"):   # ADR-0122, S1: l'introduzione del capitolo
-            corpo = con_apertura(corpo, (base / ch["apertura"]).read_text(encoding="utf-8"))
-        if ch.get("chiusura"):
-            corpo = con_chiusura(corpo, (base / ch["chiusura"]).read_text(encoding="utf-8"))
-        parts.append(corpo)
+    with raccogli_scelte() as scelte:
+        for ch in mf["chapters"]:
+            parts.append("\n\\page\n")
+            parts.append(f"# {ch['title']}\n")
+            tag = HB_TAGS.get(ch.get("tag", ""))
+            if tag:
+                parts.append(tag + "\n")
+            corpo = _incorpora(base / ch["file"], ch.get("sezioni"))
+            if ch.get("apertura"):   # ADR-0122, S1: l'introduzione del capitolo
+                corpo = con_apertura(corpo, (base / ch["apertura"]).read_text(encoding="utf-8"))
+            if ch.get("chiusura"):
+                corpo = con_chiusura(corpo, (base / ch["chiusura"]).read_text(encoding="utf-8"))
+            parts.append(corpo)
     if APPENDICE_HB:
         parts += ["\n\\page\n", "# Appendice: le creature\n"]
         parts += [r for _, r in sorted(APPENDICE_HB.values(), key=lambda v: v[0].lower())]
     APPENDICE_HB = None
+    aperte = appendice_scelte(mf, scelte)
+    if aperte:
+        parts += ["\n\\page\n", f"# {TITOLO_SCELTE}\n", HB_TAGS["dm"] + "\n", aperte]
     return out, "\n".join(parts) + "\n"
 
 

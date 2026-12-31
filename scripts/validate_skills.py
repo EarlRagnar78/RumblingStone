@@ -3,9 +3,11 @@
 validate_skills.py — CI gate for the RumblingStone skill trees.
 
 Checks (hard errors, exit 1):
-  1. Every skills/<name>/SKILL.md has YAML frontmatter with:
-     - name  == directory name
-     - description (non-empty, at most 1024 characters: agentskills.io spec)
+  1. Every skills/<name>/SKILL.md has readable YAML frontmatter, with no key
+     written twice and no YAML alias, name == directory name, and a description
+     that is text, not empty or only whitespace, at most 1024 characters.
+  A markdown file of skills/ that cannot be read (not UTF-8, a directory, a
+  broken link) is an error too.
   2. Every markdown link [text](path) in skills/**/*.md that points to a
      relative path resolves to an existing file/dir (repo-relative fallback).
   3. Every data YAML in scripts/ (catalogs, alliances, loot, map templates)
@@ -15,6 +17,11 @@ Checks (hard errors, exit 1):
      - every skills/<name>/ cited in AGENTS.md exists on disk
 
 Warnings (printed, exit 0):
+  - `schema (avviso): ...`: the frontmatter does not validate against
+    scripts/schemas/skill_frontmatter.schema.json (R-307), applied by
+    `jsonschema`, or a `metadata` key is not text. A warning while `jsonschema`
+    is in the testing channel (ADR-0099); without it, one warning says so.
+  - a frontmatter field the specification does not list.
   - reference files not mentioned anywhere in their skill's SKILL.md
     (orphaned references an agent would never load).
 
@@ -23,9 +30,12 @@ Usage:  python3 scripts/validate_skills.py [--repo-root PATH]
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 try:
@@ -36,27 +46,190 @@ except ImportError:  # pragma: no cover
 
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)#\s]+)(?:#[^)]*)?\)")
 
+# i due `---` stanno su una riga intera: dentro un valore non chiudono niente
+FRONTMATTER_RE = re.compile(r"\A---[ \t]*\n(.*?)^---[ \t]*$", re.S | re.M)
+
 DATA_YAML_GLOBS = [
     "scripts/*.yaml",
     "scripts/map_templates/*.yaml",
 ]
 
 
+class _SenzaDoppioni(yaml.SafeLoader):
+    """SafeLoader che rifiuta una chiave scritta due volte: PyYAML tiene l'ultima e tace."""
+
+
+class FrontmatterRifiutato(yaml.YAMLError):
+    """YAML che si legge ma che il frontmatter di una skill non ammette."""
+
+
+def _componi_senza_alias(loader, parent, index):
+    # un alias ripetuto a strati occupa poco qui e tutta la memoria in chi lo percorre
+    if loader.check_event(yaml.events.AliasEvent):
+        raise FrontmatterRifiutato("alias YAML non ammessi nel frontmatter: scrivi il valore per esteso")
+    return yaml.SafeLoader.compose_node(loader, parent, index)
+
+
+_SenzaDoppioni.compose_node = _componi_senza_alias
+
+
+def _mappa_senza_doppioni(loader, nodo, deep=False):
+    viste = set()
+    for chiave, _ in nodo.value:
+        if not isinstance(chiave, yaml.ScalarNode):
+            continue  # una chiave composta la rifiuta gia' PyYAML
+        if (chiave.tag, chiave.value) in viste:
+            raise FrontmatterRifiutato(f"chiave ripetuta: {chiave.value}")
+        viste.add((chiave.tag, chiave.value))
+    return yaml.SafeLoader.construct_mapping(loader, nodo, deep=deep)
+
+
+_SenzaDoppioni.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _mappa_senza_doppioni)
+
+
 def parse_frontmatter(text: str) -> dict | None:
-    if not text.startswith("---"):
-        return None
-    parts = text.split("---", 2)
-    if len(parts) < 3:
+    """Il frontmatter come mappa, None se manca o non si legge.
+
+    Solleva `FrontmatterRifiutato` per una chiave ripetuta o un alias.
+    """
+    blocco = FRONTMATTER_RE.match(text)
+    if not blocco:
         return None
     try:
-        data = yaml.safe_load(parts[1])
-    except yaml.YAMLError:
+        data = yaml.load(blocco.group(1), Loader=_SenzaDoppioni)
+    except FrontmatterRifiutato:
+        raise
+    except Exception:  # PyYAML lancia anche ValueError o KeyError su scalari rotti
         return None
     return data if isinstance(data, dict) else None
 
 
-#: Il tetto della specifica agentskills.io per il campo `description`.
+# Lo schema del frontmatter e' copiato byte per byte da agentskills/agentskills
+# (Apache-2.0), PR #169, aperta e non unita quando e' stata presa:
+# https://raw.githubusercontent.com/agentskills/agentskills/refs/pull/169/head/schema/skill.schema.json
+# Non si modifica a mano: si ricopia dalla fonte.
+SCHEMA_FRONTMATTER = Path(__file__).resolve().parent / "schemas" / "skill_frontmatter.schema.json"
+
+#: I tipi JSON detti a chi legge l'errore.
+TIPI = {"string": "un testo", "object": "una mappa"}
+
+
+#: Commit, data e licenza della copia, e le impronte contro cui confrontarla.
+FONTE_SCHEMA = SCHEMA_FRONTMATTER.with_name("skill_frontmatter.fonte.json")
+
+
+def _scarica(url: str) -> bytes | None:
+    """Il contenuto di `url`, None se non esiste."""
+    try:
+        with urllib.request.urlopen(url, timeout=30) as risposta:
+            return risposta.read()
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None
+        raise
+
+
+def avvisi_fonte(fonte: dict, scarica=_scarica) -> list[str]:
+    """Che cosa e' cambiato a monte rispetto alla copia dello schema."""
+    def diverso(chiave: str, impronta: str) -> bool:
+        dati = scarica(fonte["url"][chiave])
+        return dati is not None and hashlib.sha256(dati).hexdigest() != fonte[impronta]
+
+    avvisi = []
+    if diverso("pr", "sha256_schema"):
+        avvisi.append("la PR dello schema e' cambiata dalla copia")
+    if diverso("main", "sha256_schema"):
+        avvisi.append("su main della specifica c'e' uno schema diverso dalla copia")
+    if diverso("spec", "sha256_specifica"):
+        avvisi.append("il testo della specifica e' cambiato: rileggere i vincoli del frontmatter")
+    return avvisi
+
+
+def controlla_fonte() -> int:
+    """Scarica le fonti e avvisa. 0 anche con avvisi; 3 se la rete non risponde."""
+    try:
+        avvisi = avvisi_fonte(json.loads(FONTE_SCHEMA.read_text(encoding="utf-8")))
+    except OSError as e:
+        print(f"WARN  fonte dello schema non raggiungibile: {e}")
+        return 3
+    for a in avvisi:
+        print(f"WARN  {a}")
+    print(f"validate_skills --controlla-fonte: {len(avvisi)} avvisi")
+    return 0
+
+
+def _messaggio(e, campo: str) -> str:
+    if e.validator == "type":
+        return (f"campo `{campo}`: deve essere {TIPI.get(e.validator_value, e.validator_value)}, "
+                f"non {type(e.instance).__name__}")
+    if e.validator == "maxLength":
+        return f"campo `{campo}`: {len(e.instance)} caratteri, oltre i {e.validator_value}"
+    if e.validator == "minLength":
+        return f"campo `{campo}`: vuoto"
+    if e.validator == "pattern":
+        return (f"campo `{campo}`: {e.instance!r} non ammesso; solo minuscole ASCII, cifre e "
+                "trattini singoli, senza trattino all'inizio o alla fine")
+    return f"campo `{campo}`: {e.message}"
+
+
+#: La specifica agentskills.io fissa la descrizione a 1024 caratteri.
 TETTO_DESCRIZIONE = 1024
+
+#: Il prefisso degli esiti dello schema, avvisi finche' `jsonschema` e' in testing.
+AVVISO_SCHEMA = "schema (avviso): "
+
+
+def _validatore():
+    """`(validatore, motivo)`: senza validatore il motivo dice perche'.
+
+    `jsonschema` e' in testing (ADR-0099): niente di suo puo' fermare il controllo.
+    """
+    try:
+        from jsonschema import Draft202012Validator
+
+        return Draft202012Validator(json.loads(SCHEMA_FRONTMATTER.read_text(encoding="utf-8"))), ""
+    except ImportError:
+        return None, "manca jsonschema: pip install -r requirements.txt"
+    except Exception as e:
+        return None, f"jsonschema o lo schema non si caricano ({type(e).__name__})"
+
+
+def avvisi_schema(fm: dict, validatore) -> list[str]:
+    """Gli avvisi del frontmatter contro lo schema pubblicato."""
+    schema = validatore.schema
+    fuori, sconosciuti = [], []
+    for e in validatore.iter_errors(fm):
+        campo = ".".join(str(p) for p in e.path)
+        if e.validator == "required":
+            fuori += [f"campo `{k}`: manca" for k in e.validator_value if k not in e.instance]
+        elif e.validator == "additionalProperties" and not campo:
+            # Decisione R-307: un campo che la specifica non elenca si avvisa,
+            # senza il prefisso perche' non e' una violazione.
+            sconosciuti += [f"campo `{k}` fuori dalla specifica agentskills.io"
+                            for k in e.instance if k not in schema["properties"]]
+        else:
+            fuori.append(_messaggio(e, campo))
+    # la specifica vuole anche le chiavi di `metadata` testuali; lo schema no
+    metadata = fm.get("metadata")
+    if isinstance(metadata, dict):
+        fuori += [f"campo `metadata`: la chiave {k!r} non e' un testo"
+                  for k in metadata if not isinstance(k, str)]
+    # `required` da' un errore per campo, e ognuno li elenca tutti
+    return list(dict.fromkeys([AVVISO_SCHEMA + m for m in fuori] + sconosciuti))
+
+
+def _leggi(f: Path, root: Path, errors: list[str]) -> str | None:
+    """Il testo di `f`, o None con l'errore aggiunto a `errors`."""
+    try:
+        if f.exists() and not (f.is_file() or f.is_dir()):
+            raise OSError("non e' un file")
+        return f.read_text(encoding="utf-8")
+    except UnicodeDecodeError as e:
+        motivo = f"non e' UTF-8 (byte {e.start})"
+    except OSError as e:  # una cartella, un link rotto, un permesso
+        motivo = e.strerror or str(e) or type(e).__name__
+    errors.append(f"{f.relative_to(root)}: non si legge: {motivo}")
+    return None
 
 
 def check_skills(root: Path) -> tuple[list[str], list[str]]:
@@ -67,14 +240,26 @@ def check_skills(root: Path) -> tuple[list[str], list[str]]:
     if not skill_dirs:
         return ["no skill directories found under skills/"], warnings
 
+    validatore, motivo = _validatore()
+    if validatore is None:
+        warnings.append(
+            f"scripts/schemas/{SCHEMA_FRONTMATTER.name}: {AVVISO_SCHEMA}frontmatter non "
+            f"confrontato con lo schema: {motivo}")
+
     for skill in skill_dirs:
         skill_md = skill / "SKILL.md"
-        if not skill_md.exists():
+        if not skill_md.exists() and not skill_md.is_symlink():
             errors.append(f"{skill.relative_to(root)}: missing SKILL.md")
             continue
-        text = skill_md.read_text(encoding="utf-8")
-        fm = parse_frontmatter(text)
+        text = _leggi(skill_md, root, errors)
+        if text is None:
+            continue
         rel = skill_md.relative_to(root)
+        try:
+            fm = parse_frontmatter(text)
+        except FrontmatterRifiutato as e:
+            errors.append(f"{rel}: {e}")
+            continue
         if fm is None:
             errors.append(f"{rel}: missing or unparseable YAML frontmatter")
             continue
@@ -82,18 +267,22 @@ def check_skills(root: Path) -> tuple[list[str], list[str]]:
             errors.append(
                 f"{rel}: frontmatter name {fm.get('name')!r} != directory name {skill.name!r}"
             )
+        # come su main: un `description` non testuale lo segnala solo lo schema
         descrizione = str(fm.get("description") or "")
         if not descrizione.strip():
             errors.append(f"{rel}: frontmatter description missing/empty")
         # La specifica agentskills.io fissa la descrizione a 1024 caratteri.
         # Misurato il 2026-09-30 con lo `skill_lint.py` di awesome-llm-apps
         # (PIANO-AGENT-SKILLS-ESTERNE L6): tre skill oltre, 1.068-1.195.
-        # Cosa fa ogni agente con una descrizione piu' lunga non e' verificato:
-        # il limite si rispetta perche' i mirror vanno in agenti diversi.
         elif len(descrizione) > TETTO_DESCRIZIONE:
             errors.append(
                 f"{rel}: description di {len(descrizione)} caratteri, oltre i "
                 f"{TETTO_DESCRIZIONE} della specifica agentskills.io")
+        if validatore is not None:
+            try:
+                warnings += [f"{rel}: {a}" for a in avvisi_schema(fm, validatore)]
+            except Exception as e:  # la verifica e' in avviso anche quando si rompe
+                warnings.append(f"{rel}: {AVVISO_SCHEMA}confronto non riuscito ({type(e).__name__})")
 
         # Orphaned reference files (warning only)
         refs_dir = skill / "references"
@@ -109,7 +298,9 @@ def check_skills(root: Path) -> tuple[list[str], list[str]]:
 def check_links(root: Path) -> list[str]:
     errors: list[str] = []
     for md in sorted((root / "skills").rglob("*.md")):
-        text = md.read_text(encoding="utf-8")
+        text = _leggi(md, root, errors)
+        if text is None:
+            continue
         for match in LINK_RE.finditer(text):
             target = match.group(1)
             if re.match(r"^[a-z][a-z0-9+.-]*:", target):  # URL scheme
@@ -150,7 +341,9 @@ def check_agents_routing(root: Path) -> list[str]:
     agents = root / "AGENTS.md"
     if not agents.exists():
         return ["AGENTS.md: assente — non si puo' verificare l'instradamento (ADR-0041)"]
-    text = agents.read_text(encoding="utf-8")
+    text = _leggi(agents, root, errors)
+    if text is None:
+        return errors
 
     on_disk = {d.name for d in (root / "skills").iterdir()
                if d.is_dir() and (d / "SKILL.md").exists()}
@@ -189,9 +382,11 @@ def check_orchestrazione(root: Path) -> list[str]:
     """
     errors: list[str] = []
     f = root / "skills" / "ORCHESTRAZIONE.md"
-    if not f.exists():
+    if not f.exists() and not f.is_symlink():
         return ["skills/ORCHESTRAZIONE.md: assente (ADR-0058)"]
-    text = f.read_text(encoding="utf-8")
+    text = _leggi(f, root, errors)
+    if text is None:
+        return errors
 
     def _tabella(marca: str) -> "list[str]":
         i = text.find(marca)
@@ -281,9 +476,11 @@ def check_regole_doro(root: Path) -> list[str]:
     """
     errors: list[str] = []
     f = root / "skills" / "REGOLE-DORO.md"
-    if not f.exists():
+    if not f.exists() and not f.is_symlink():
         return ["skills/REGOLE-DORO.md: assente (ADR-0061)"]
-    text = f.read_text(encoding="utf-8")
+    text = _leggi(f, root, errors)
+    if text is None:
+        return errors
 
     def _tabella(marca: str) -> "list[str]":
         i = text.find(marca)
@@ -340,7 +537,9 @@ def check_regole_doro(root: Path) -> list[str]:
             errors.append(
                 f"REGOLE-DORO.md: id mancanti nella sequenza: {', '.join(mancanti)}")
 
-    agents = (root / "AGENTS.md").read_text(encoding="utf-8")
+    agents = _leggi(root / "AGENTS.md", root, errors)
+    if agents is None:
+        return errors
     for gid in sorted(visti, key=lambda s: int(s[1:])):
         if gid not in agents:
             errors.append(
@@ -377,7 +576,9 @@ def check_schede(root: Path) -> list[str]:
     errori: list[str] = []
     for f in sorted((root / "skills").glob("*/SKILL.md")):
         nome = f.parent.name
-        testo = f.read_text(encoding="utf-8")
+        testo = _leggi(f, root, errori)
+        if testo is None:
+            continue
         m = re.match(r"---\n.*?\n---\n", testo, re.S)
         corpo = testo[m.end():] if m else testo
         titoli = [t.strip() for t in re.findall(r"^## (.+)$", corpo, re.M)]
@@ -409,7 +610,14 @@ def main() -> int:
     )
     ap.add_argument("--json", action="store_true",
                     help="emette il report in JSON (opt-in) invece del testo")
+    ap.add_argument("--controlla-fonte", action="store_true",
+                    help="confronta la copia dello schema con la fonte (serve la rete; non in CI)")
     args = ap.parse_args()
+    # un surrogato isolato in una chiave YAML non deve far cadere la stampa
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
+    if args.controlla_fonte:
+        return controlla_fonte()
     root = args.repo_root.resolve()
 
     skill_errors, warnings = check_skills(root)

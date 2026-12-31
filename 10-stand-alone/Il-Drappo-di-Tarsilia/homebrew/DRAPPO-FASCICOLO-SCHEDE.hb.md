@@ -208,7 +208,7 @@ dovrebbe stare.
 *Scriba del catasto. Ha studiato due anni al Drago e li ha lasciati
 senza titolo. Sa dov'è ogni registro della città perché li ha copiati tutti.*
 
-**Iniziativa** +2 · **Percezione** +3 · **Velocità** 9 m
+**Iniziativa** +6 · **Percezione** +3 · **Velocità** 9 m
 
 ### Difesa
 **CA** 12, contatto 12, colto alla sprovvista 10 *(16 con* armatura magica *attiva)*

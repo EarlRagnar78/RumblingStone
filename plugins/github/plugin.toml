@@ -1,0 +1,25 @@
+# plugin.toml — il plugin «github» di dm.py (R-317, ADR-0193): i tool che leggono o scrivono su
+# GitHub (la CLI `gh`, la REST di GitHub o il repo di distribuzione). Spegnerlo
+# (`dm.py integrazioni disabilita github`) li toglie dal registro, dal server MCP e dall'API; nel
+# repo resta acceso e le uscite sono identiche a prima (`python3 scripts/tests/cattura_uscite_tool.py`).
+nome = "github"
+versione = "0.1.0"
+descrizione = "Milestone, corse, rami, note di rilascio, lavoro in corso e distribuzione su GitHub."
+canale = "unstable"
+modulo = "plugin.py"
+capacita = ["github.lettura", "github.distribuzione"]
+
+# I tool del manifest che appartengono a questo plugin. Gli id sono quelli di scripts/tools.manifest.json.
+strumenti = ["milestone_pr", "milestone_pronte", "piano_corse", "rami_git", "release_notes", "lavoro_in_corso", "distribuzione_dry_run", "distribuzione_allinea"]
+
+[[dipendenze_esterne]]
+nome = "gh"
+tipo = "binario"
+obbligatoria = false
+nota = "La CLI di GitHub: serve a milestone_pr, milestone_pronte, piano_corse, rami_git e release_notes; senza, il tool risponde con il suo errore."
+
+[[dipendenze_esterne]]
+nome = "GitHub"
+tipo = "servizio"
+obbligatoria = false
+nota = "REST di GitHub, con un token facoltativo (GITHUB_TOKEN o GH_TOKEN), per lavoro_in_corso e la distribuzione su EarlRagnar78."

@@ -1,4 +1,5 @@
 # ARC-07 · Il barile sulla tenda di Zog'tar
+<!-- detto: supplemento -->
 
 > **Che cos'è.** Il supplemento alle Scene 7 e 8 di DEF-4<!-- apparato --> (`ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md`)<!-- /apparato -->
 > per quello che il tavolo ha fatto davvero: invece di entrare nella tenda del

@@ -28,13 +28,36 @@ sys.path.insert(0, str(REPO / "scripts"))
 
 import dm  # noqa: E402
 
+ABBAZIA = (REPO / "10-stand-alone" / "L'abbazia Della Rotta Sicura" /
+           "homebrew" / "abbazia-rotta-sicura.manifest.json")
+
 
 def _lancia(*args: str) -> subprocess.CompletedProcess:
     return subprocess.run([sys.executable, str(REPO / "scripts" / "dm.py"), "volume", *args],
                           capture_output=True, text=True, cwd=REPO)
 
 
+def _copia_del_manifest(cartella: Path) -> Path:
+    """Il manifest dell'Abbazia in `cartella`, con i capitoli a percorso assoluto.
+
+    Il passo «schermo» scrive l'HTML accanto al manifest: sull'originale
+    riscriverebbe un file versionato.
+    """
+    dati = json.loads(ABBAZIA.read_text(encoding="utf-8"))
+    for c in dati["chapters"]:
+        c["file"] = str((ABBAZIA.parent / c["file"]).resolve())
+    copia = cartella / ABBAZIA.name
+    copia.write_text(json.dumps(dati, ensure_ascii=False), encoding="utf-8")
+    return copia
+
+
 class TestOrdine(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        d = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(d.cleanup)
+        cls.manifest = str(_copia_del_manifest(Path(d.name)))
+
     def test_i_mestieri_sono_in_ordine_e_dichiarati(self):
         # L'ordine è il contenuto di questo comando: se cambia, è una decisione.
         # «struttura» (ADR-0122) misura il volume appena stampato, prima di imporlo.
@@ -43,14 +66,12 @@ class TestOrdine(unittest.TestCase):
                           "schermo", "stampa", "struttura", "imposizione"))
 
     def test_senza_stampa_non_si_misura_la_struttura(self):
-        r = _lancia(str(REPO / "10-stand-alone" / "L'abbazia Della Rotta Sicura" /
-                        "homebrew" / "abbazia-rotta-sicura.manifest.json"))
+        r = _lancia(self.manifest)
         riga = next(l for l in r.stdout.splitlines() if l.startswith("[dm] passi:"))
         self.assertNotIn("struttura", riga)
 
     def test_senza_stampa_la_catena_si_ferma_allo_schermo(self):
-        r = _lancia(str(REPO / "10-stand-alone" / "L'abbazia Della Rotta Sicura" /
-                        "homebrew" / "abbazia-rotta-sicura.manifest.json"))
+        r = _lancia(self.manifest)
         self.assertIn("passi:", r.stdout)
         riga = next(l for l in r.stdout.splitlines() if l.startswith("[dm] passi:"))
         self.assertNotIn("stampa", riga)
@@ -58,8 +79,7 @@ class TestOrdine(unittest.TestCase):
 
     def test_solo_seleziona_un_passo_soltanto(self):
         r = _lancia("--solo", "colophon",
-                    str(REPO / "10-stand-alone" / "L'abbazia Della Rotta Sicura" /
-                        "homebrew" / "abbazia-rotta-sicura.manifest.json"))
+                    str(ABBAZIA))
         riga = next(l for l in r.stdout.splitlines() if l.startswith("[dm] passi:"))
         self.assertEqual(riga.split(":", 1)[1].strip(), "colophon")
 
@@ -100,8 +120,7 @@ class TestGuasti(unittest.TestCase):
     def test_il_cancello_ip_viene_sempre_detto(self):
         # Non è automatizzabile e non si finge che lo sia: si dice.
         r = _lancia("--solo", "colophon",
-                    str(REPO / "10-stand-alone" / "L'abbazia Della Rotta Sicura" /
-                        "homebrew" / "abbazia-rotta-sicura.manifest.json"))
+                    str(ABBAZIA))
         self.assertIn("GUIDA-CONDIVISIONE-IP", r.stdout)
         self.assertIn("ADR-0005", r.stdout)
 
@@ -109,8 +128,7 @@ class TestGuasti(unittest.TestCase):
         # ADR-0027: dichiara e non fallisce. Il volume resta stampabile.
         import binari
         from unittest import mock
-        mp = (REPO / "10-stand-alone" / "L'abbazia Della Rotta Sicura" /
-              "homebrew" / "abbazia-rotta-sicura.manifest.json")
+        mp = ABBAZIA
         with mock.patch.object(binari, "disponibile", return_value=False):
             nome, segno, dettaglio = dm._imponi(mp)
         self.assertEqual(segno, "○")

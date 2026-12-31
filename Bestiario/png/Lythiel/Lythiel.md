@@ -153,7 +153,7 @@ Niente subito. Solo: *"Quando vedi Saraah, dille che ho mantenuto la promessa. L
 
 **Tiri Salvezza:** Tempra +7, Riflessi +11, Volontà +5 (+2 contro ammaliamento, immune al *sonno* magico; +1 a tutti dal *mantello della resistenza +1*)
 
-**BAB/Lotta:** +8 / +9
+**BAB:** +8; **Lotta:** +9
 
 **Attacchi:**
 - Arco lungo composito +1 (For 12) +14/+9 (1d8+2, ×3); con Tiro Rapido +12/+12/+7; con Tiro Multiplo, azione standard, 2 frecce a +10 (1d8+2 ciascuna)

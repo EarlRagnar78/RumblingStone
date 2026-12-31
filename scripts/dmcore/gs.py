@@ -74,7 +74,9 @@ def modello_noto(dove: str, tabella: dict) -> "tuple[str, dict, str] | None":
     for nome in dati.get("ordine", []):
         for espr in dati[nome]["nomi"]:
             if re.search(espr, resto, re.I):
-                resto = re.sub(espr, " ", resto, flags=re.I)
+                # il fantasma si scrive in più modi (ghost, fantasma, spettrale): le altre forme non sono un secondo modello
+                for tolta in (dati[nome]["nomi"] if dati[nome].get("forme_equivalenti") else [espr]):
+                    resto = re.sub(tolta, " ", resto, flags=re.I)
                 trovati.append(nome)
                 break
     for parola in dati.get("neutri", []):
@@ -169,6 +171,15 @@ def atteso(livelli: "dict[str, int]", dv_razziali: int, base: "dict | None", dov
         fuori = next((n for n in tabella.get("fuori_fonte", []) if re.search(rf"\b{n}\b", dove, re.I)), None)
         if fuori:
             return {"perche": f"«{fuori}»: razza fuori dalla fonte, la sua regola del grado di sfida non è nei dati"}
+        # Forma selvatica: il grado di un personaggio viene dai livelli di classe (3.5: SRD, «Improving Monsters»,
+        # livello; PF1e: Core Rulebook, «Adding NPCs», livello − 1), e la forma non li tocca: la forma selvatica
+        # 3.5 funziona come «Alternate Form», che conserva dadi vita e privilegi di classe. Deduzione da due righe:
+        # nessuna fonte scrive il grado di chi è in forma selvatica. Vale solo col druido e dopo le razze fuori fonte.
+        if livelli.get("druid") and not l_png and re.search(r"forma selvatica\s*:", dove, re.I):
+            g = _gradino(tot + tabella["pg"], tabella["gradini"])
+            if g is not None:
+                return {"min": g, "max": g, "regola": "gs.forma_selvatica",
+                        "conto": f"{tot} livelli da PG {tabella['pg']:+d}: la forma selvatica non aggiunge grado di sfida"}
         if not any(re.search(rf"\b{n}\b", dove, re.I) for n in tabella.get("razze_fonte", [])):
             return {"perche": "razza non riconosciuta fra quelle da un dado vita della fonte: il grado di sfida non si ricostruisce"}
         r = razza(dove, tabella)

@@ -88,7 +88,7 @@ elenca.
 | 4 | il campo di Sonjak | campi drow, solo da ospiti | — | 5.000 | 7° (Sonjak) | 15.000 mo in gemme e monete di Talar | nessuno, per voi |
 | 5 | i recinti di loxo e centauri | campi della Mano Rossa, di notte | baratto | niente monete | 3° (lo sciamano) | quello che sanno | nessuno |
 | 6 | Rethmar | Giorni 30-41 | 4.000 | 25.000 | 7° | 40.000 mo la gilda, 30.000 Varis | Sertieren il Saggio |
-| 7 | Channathgate | Giorni 27-36 | 12.000 | 85.000 | 9° (8° e 9° solo come favore di contrada) | la Piuma d'Oro: 250.000 mo | le Guglie |
+| 7 | Channathgate | Giorni 34-38 | 12.000 | 85.000 | 9° (8° e 9° solo come favore di contrada) | la Piuma d'Oro: 250.000 mo | le Guglie |
 | 8 | la galleria di Sal | sulla strada del deserto, o in piazza a Rethmar | — | compra solo quello che gli interessa | — | ha tutto il denaro che gli serve | lui, e mente |
 | 9 | il Collezionista | dove decide lui | — | nessuno | 9° | nessuna | lui, e dice il vero |
 
@@ -298,7 +298,7 @@ Torneo finisce dopodomani, e dopodomani non ne ho più.»*
 | Anello della caduta morbida | 2.200 mo | 1 | |
 | Periapto della saggezza +2 · Guanti della destrezza +2 | 4.000 mo | 1 · 1 | |
 | Stivali del passo e del balzo | 5.500 mo | 1 | appena sotto il valore base della fiera: dal Giorno 33 non c'è più |
-| Amuleto dei pugni possenti +1 | 6.000 mo | 0 | sopra il valore base: ce l'ha la Rete Nera, più sotto |
+| Amuleto dei pugni potenti +1 | 6.000 mo | 0 | sopra il valore base: ce l'ha la Rete Nera, più sotto |
 | Cintura del monaco | 13.000 mo | 1 | **non si vende**. È il premio del Torneo, accanto alla borsa del campione `[CANONE — DM 2026-10-07, D42]`: i premi oggi sono in `...DAUTH-CONSEGUENZE-ECHI-LUNGO-PERIODO.md`, e la cintura lì non c'è |
 
 **Identificare.** La speziala identifica le pozioni: Sapienza Magica +15 e
@@ -341,7 +341,7 @@ fluviale (Raccogliere Informazioni **CD 20**) o lasciandosi trovare.
 
 | Cosa | Prezzo | Quante | Nota per il DM |
 |---|---:|---:|---|
-| Amuleto dei pugni possenti +1 | 7.200 mo | 1 | il prezzo SRD più un quinto, il ricarico della Rete |
+| Amuleto dei pugni potenti +1 | 7.200 mo | 1 | il prezzo SRD più un quinto, il ricarico della Rete |
 | Pietra ioun, fuso trasparente | 4.800 mo | 1 | |
 | Pietra ioun, rosa polverosa | 6.000 mo | 1 | |
 | Pietra ioun, azzurro pallido · incandescente blu | 9.600 mo | 1 · 1 | Forza +2 · Saggezza +2 |
@@ -671,7 +671,7 @@ cassa della gilda tiene.
 | *Resurrezione* | 10.910 mo | il Tempio ha **un** diamante da 10.000 mo `[CANONE — DM 2026-10-07, D42]` |
 
 ⚠️ Il chierico lo dice a chi compra: ogni incantesimo di 5° o più lanciato prima
-del Giorno 42 è uno slot che il Tempio non avrà nella Fase 0, quando i drow
+del Giorno 40 è uno slot che il Tempio non avrà nella Fase 0, quando i drow
 entrano nelle cripte.
 
 ### La bottega di Varis «Seta-Argento»
@@ -693,7 +693,7 @@ perché non è stato usato.
 
 ---
 
-## §7 · Channathgate · proprio tutto *(Giorni 27-36)*
+## §7 · Channathgate · proprio tutto *(Giorni 34-38)*
 
 La città più popolosa del vale, ricca, aperta (solo l'arg ha mura), non
 ancora attaccata, e piena di gilde. Qui si trova quello che altrove manca, e qui
@@ -751,7 +751,7 @@ bacchette e le pergamene fino al 4° livello ci sono sempre.
 | Ascia da guerra nanica +3 | 18.330 mo | il Bastione |
 | Corazza di piastre completa +4 | 17.650 mo | il Bastione |
 | Cintura della forza del gigante +6 | 36.000 mo | il Bastione |
-| Amuleto dei pugni possenti +2 | 24.000 mo | all'asta della Piuma d'Oro, il secondo giorno |
+| Amuleto dei pugni potenti +2 | 24.000 mo | all'asta della Piuma d'Oro, il secondo giorno |
 | Anello della libertà di movimento | 40.000 mo | le Guglie |
 | Anello di protezione +3 | 18.000 mo | la Piuma d'Oro |
 | Mantello di resistenza +4 | 16.000 mo | la Piuma d'Oro |
@@ -1027,7 +1027,7 @@ quando.
 | Un oggetto maledetto comprato alla Torre o ai campi drow | si rivela nel momento sbagliato | quando il DM sceglie, di solito a Rethmar |
 | Un amuleto della localizzazione inevitabile al collo di un PG | Sonjak sa sempre dov'è quel PG | Fase 0 di Rethmar: i drow entrano dove lui dorme |
 | Monete di Talar spese a Rethmar | un profugo di Talar le riconosce | il primo acquisto a Rethmar |
-| Un'informazione su Rethmar venduta ai drow per liberare uno schiavo | un vantaggio dei PG in meno nella Fase 0 | Rethmar, Giorno 42 |
+| Un'informazione su Rethmar venduta ai drow per liberare uno schiavo | un vantaggio dei PG in meno nella Fase 0 | Rethmar, Giorno 40 |
 | Un prigioniero venduto ai drow | un anello nella catena del Collezionista | Fase 4 di Rethmar: la statua ha la sua faccia |
 | Armi passate ai recinti | la rivolta dei centauri, o la loro carica contro i PG | Rethmar, Fase 1 |
 | Un affare con la Rete Nera | un credito che la Rete riscuote | ARC-09, quando fa più male |

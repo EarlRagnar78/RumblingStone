@@ -79,7 +79,7 @@ def chiave_pagina(p: Path) -> str:
 
 def webp_data_uri(sorgente: Path) -> str:
     from PIL import Image  # noqa: WPS433 — dipendenza opzionale, vedi docstring
-    im = Image.open(sorgente)
+    im = Image.open(sorgente, formats=("PNG", "JPEG", "WEBP"))
     im = im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB")
     im.thumbnail((LATO, LATO))
     buf = io.BytesIO()

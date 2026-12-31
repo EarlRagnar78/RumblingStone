@@ -416,3 +416,6 @@ docs/audit/INFERRED-INVENTARIO.md
 .strumenti-cache/
 .piano-off
 .claude/.kaggle-attesa.jsonl
+
+# mutmut (R-304): copia mutata del codice e cache, non si committano
+mutants/

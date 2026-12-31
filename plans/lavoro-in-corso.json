@@ -154,6 +154,27 @@
       "aspetta": "",
       "prossimo": "PR del registro e dello script, poi la documentazione",
       "aggiornato": "2026-11-27"
+    },
+    {
+      "id": "mura-hammerfist-372",
+      "titolo": "Mura di Hammerfist nel 372 a 10,5 m e quote a colpo d'occhio (R-338)",
+      "stato": "in-corso",
+      "thread": "Chiarire il Salto della Fiamma di Tordek",
+      "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGL2e7awgeoWJqmPVJ6bpL5W",
+      "pr": [],
+      "rami": [
+        "claude/r-mura-1372-1222"
+      ],
+      "mnt": [
+        "mura-quote-2026-12-22"
+      ],
+      "repo": [
+        "07_il Portale Della Forgia Eterna/ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md",
+        "07_il Portale Della Forgia Eterna/Mappe/ARC07-MAPPE-DEFINITIVO.md"
+      ],
+      "aspetta": "le domande del DM di MS-0569 (drago a 19,5 m, passaggio segreto)",
+      "prossimo": "PR del ramo quando il coordinatore dà il via",
+      "aggiornato": "2026-12-22"
     }
   ]
 }

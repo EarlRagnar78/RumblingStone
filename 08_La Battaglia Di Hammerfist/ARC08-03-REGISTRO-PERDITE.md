@@ -7,9 +7,9 @@
 > unità. **Regole (C1)**: fonte normativa `mass_combat_guide_Dm.md`;
 > quick-reference `ARC08-02` §4. Questo file è il **foglio di
 > tracciamento** del sistema canonico AU/DU/PFU.
-> **Stato**: canonico (materiale di modulo; canone di trama in
-> `campaign/state.md`, non ancora giocato — vedi piano ARC-08 A0).
-> **Ultima revisione**: 2026-07-02.
+> **Stato**: canonico (materiale di modulo<!-- apparato -->; canone di trama in
+> `campaign/state.md`, non ancora giocato — vedi piano ARC-08 A0<!-- /apparato -->).
+> <!-- storico -->**Ultima revisione**: 2026-07-02.<!-- /storico -->
 
 > **↩ Echi del rituale P3B (T9 — propagazione ramo del rifiuto)**: se al
 > tavolo il rituale di resurrezione di Hella è stato giocato con un **dono
@@ -39,8 +39,8 @@
 > all'indietro. Fonte e tabella completa: il master della resurrezione di
 > Hella, `ARC07-DEF-3` §5, «Il rifiuto — e cosa succede alla Collana» e la
 > tabella delle reazioni degli artefatti. Quando il rito è giocato, l'esito
-> reale va in `campaign/state.md` sul ramo di gruppo (ADR-0007) e i rami non
-> presi si chiudono lì.
+> reale si segna<!-- apparato --> in `campaign/state.md` sul ramo di gruppo (ADR-0007)<!-- /apparato --> e i rami non
+> presi si chiudono<!-- apparato --> lì<!-- /apparato -->.
 
 ### **Come Usare Queste Schede**
 Queste schede sono progettate per velocizzare il combattimento di massa.
@@ -218,6 +218,7 @@ Queste schede sono progettate per velocizzare il combattimento di massa.
 
 ### **Nani d'Élite (Guardia del Cancello)**
 **Quantità Totale:** 5 Unità | **Statistiche Chiave:** AU: **+9** | DU: **20** | Morale Base: **+2**
+*Valori di base, come nella scheda di `ARC08-02` §6: il morale si somma ad AU e DU, quindi in scena (`ARC08-18` §11, `ARC08-DEF-1`) la Guardia è AU 11, DU 22. I numeri dell'orda nell'assedio sono in `ARC08-18` §11.*
 **Abilità Speciali:** Guardia del Re (+2 Morale), Tenere la Posizione (DU 23), Spezzare la Carica (1/battaglia, 1d4 PFU).
 
 | # | Punti Ferita Unità (PFU) | Note / Status Attuale |
@@ -246,21 +247,27 @@ Queste schede sono progettate per velocizzare il combattimento di massa.
     *   Unità 3: `[ ]`
     *   Unità 4: `[ ]`
 
-**Baliste Pesanti Naniche (6 Macchine)**
+**Baliste Pesanti Naniche (10 Macchine)**
 
+<!-- apparato -->
 > Uno contro uno: `Bestiario/mostri/nano-mastro-artigliere-guerriero8-cr8.md`
+<!-- /apparato -->
 
 **AU:** +10 | **Danno:** 3d8+2 (ignora durezza con la regola opzionale)
-*Richiede un'unità di Ingegneri per operare e un round completo per ricaricare.*
+*Quattro serventi per balista ricaricano in 1 round, due in 2 round (`ARC08-02`). I 40 ingegneri bastano giusto per tutte e dieci: chi si stacca per riparare lascia una balista a due serventi.*
 
-| # | Stato | Note (Assegnata a Unità Ingegneri #) |
-| :- | :--- | :--- |
-| **1** | Operativa / Danneggiata / Distrutta | |
-| **2** | Operativa / Danneggiata / Distrutta | |
-| **3** | Operativa / Danneggiata / Distrutta | |
-| **4** | Operativa / Danneggiata / Distrutta | |
-| **5** | Operativa / Danneggiata / Distrutta | |
-| **6** | Operativa / Danneggiata / Distrutta | |
+| # | Postazione | Stato | Note (Assegnata a Unità Ingegneri #) |
+| :- | :--- | :--- | :--- |
+| **1** | Torre Ovest | Operativa / Danneggiata / Distrutta | |
+| **2** | Torre Ovest | Operativa / Danneggiata / Distrutta | |
+| **3** | Torre Est | Operativa / Danneggiata / Distrutta | |
+| **4** | Torre Est | Operativa / Danneggiata / Distrutta | |
+| **5** | Bastione Sud G1 | Operativa / Danneggiata / Distrutta | |
+| **6** | Bastione Sud G1 | Operativa / Danneggiata / Distrutta | |
+| **7** | Bastione Sud G2 | Operativa / Danneggiata / Distrutta | |
+| **8** | Bastione Sud G2 | Operativa / Danneggiata / Distrutta | |
+| **9** | Bastione Nord B1 | Operativa / Danneggiata / Distrutta | |
+| **10** | Bastione Nord B2 | Operativa / Danneggiata / Distrutta | |
 
 ---
 <div style="page-break-before:always"></div>
@@ -270,13 +277,13 @@ Queste schede sono progettate per velocizzare il combattimento di massa.
 
 | Nome Eroe/Comandante | PF Attuali / PF Massimi | Status / Note (Abilità usate, incantesimi attivi, condizioni) |
 | :--- | :--- | :--- |
-| **Re Thorek Hammerfist** | _______ / 195 | Chiamata alle Armi `[ ] [ ] [ ]` |
+| **Re Thorek Hammerfist** | _______ / 196 | Chiamata alle Armi `[ ] [ ] [ ]` |
 | **Madre Sup. Dana** | _______ / 142 | Canto di Battaglia `[ ]` |
 | **Le Cantitrici della Pietra** | _______ / 98 (ciascuna) | Coro della Montagna: Terremoto `[ ]` Cura di Massa `[ ]` Urlo `[ ]` |
 | | | |
 | **Generale Grimjaw** | _______ / 122 (150 in Furia) | Furia Comandante `[ ]` · sotto 61 ripiega e beve, sotto 30 si ritira |
-| **Gorthak il Trifronte** | _______ / 195 | Furia sotto 97 PF |
-| **Fauci di Palude** | _______ / 337 (meno il carry-over, `ARC08-10` §4.1) | Soffio a Cono `[ ]` · Presa di Thorik `[ ]` |
+| **Gorthak il Trifronte** | _______ / 202 | Furia sotto 101 PF |
+| **Fauci di Palude** | _______ / 337 (meno il carry-over, `ARC08-10` §4.1) | Soffio (linea o cono, talento *Shape Breath*) `[ ]` · Presa di Thorik `[ ]` |
 | | | |
 | **ARRIVO RINFORZI (SESSIONE 4)** | | |
 | **Signore Ventolesto** | _______ / 95 | Punire il Male `[ ]` |

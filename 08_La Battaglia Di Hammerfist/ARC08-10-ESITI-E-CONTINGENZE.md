@@ -10,7 +10,7 @@
 > Stones — MAI in PX.
 > **Stato**: canonico (contenuto di modulo; canone di trama in
 > `campaign/state.md`, non ancora giocato — piano ARC-08 A0/B1).
-> **Ultima revisione**: 2026-07-02.
+> **Ultima revisione**: 2026-12-15.
 > **Benchmark**: `Arco-Post-Hammerfist-P3-BATTAGLIA-FINALE-ESITI-
 > CONSEGUENZE.md` (ARC-09, per struttura); `Cerimonia-delle-100-Asce.md`
 > (per tono).
@@ -53,11 +53,18 @@ annientata/dispersa.
 |---|---|---|
 | Nani difensori iniziali | 300 | E8; Guida DM |
 | Nani caduti | **210** = 118 a Hammerfist + 92 nei mesi precedenti. I 9 di Drellin's Ferry si nominano nel Giuramento ma non si contano `[CANONE — DM 2026-10-19, D17]` | E2; Cerimonia §1.1 |
-| Nani superstiti | **90**, guidati da Re Thorek. Al tavolo si contano dal Registro: la somma dei PFU rimasti alle unità naniche di `ARC08-03`, un nano per PFU (`ARC08-02` §4) `[CANONE — DM 2026-10-19, D17]` | E2 |
+| Nani superstiti | **90** al più, guidati da Re Thorek. Al tavolo si contano dal Registro: la somma dei PFU rimasti alle unità naniche di `ARC08-03`, un nano per PFU (`ARC08-02` §4) `[CANONE — DM 2026-10-19, D17]`, mai più di 90, la colonna che parte con la ritirata (`ARC08-DEF-2`, Scena 7) `[CANONE — DM 2026-11-04, P16]`; la formula è in §5.3, «Quanti arrivano». Nel default la colonna è intera e nessuno cade dopo la ritirata: 90 `[CANONE — DM 2026-12-16, card «quanti nani al Cuore»]` | E2 |
 | Orda avanguardia in campo | 900 | E8 |
 | Perdite orda | **−900 effettivi** (~500 morti + ~400 dispersi in rotta, non si ricongiungono) | D11; state.md §2.2 |
 | Fine battaglia | **Day 19** del March Clock (= caduta di Terrelton, sync ARC-09) | E3 |
-| Livello party | 13 alla partenza, **14 dall'arrivo** (salto del Rubino, `ARC08-11` §3.2-bis); i PX dell'arco non fanno scattare il 15° (un livello alla volta) | E4/D9; DM 2026-12-01 |
+| Livello party | 13 alla partenza, **14 dall'arrivo** (salto del Rubino, `ARC08-11` §3.2-bis); Thorik, Tordek e Artemis prendono il 15° al primo riposo dopo la battaglia, Hella resta al 14° | E4/D9; DM 2026-12-01 (card «prendono il 15°?») |
+
+<!-- storico -->
+*Fino al 2026-12-15 la riga «Nani superstiti» diceva: «90, guidati da Re
+Thorek. Al tavolo si contano dal Registro: la somma dei PFU rimasti alle unità
+naniche di `ARC08-03`, un nano per PFU (`ARC08-02` §4)». La Scena 8 di
+`ARC08-DEF-2` ne schierava 80 e non diceva dove fossero gli altri dieci.*
+<!-- /storico -->
 
 **Conseguenze immediate**:
 
@@ -169,9 +176,9 @@ qualitativa (nessun valore duplicato, per non divergere).
 
 | Esito del duello P5 (Skullcrusher) | Effetto su Fauci a Hammerfist (sintesi — valori nella tabella B4) |
 |---|---|
-| **Skullcrusher ucciso** | *Cicatrice ancestrale*: Fauci entra in campo con **PF ridotti** e **Presenza Terrificante meno efficace** contro i portatori d'artefatto |
-| **Skullcrusher ferito grave** (fugge) | **−1 uso del soffio** (il primo Soffio a Cono indisponibile; prima linea a CD ridotta) |
-| **Skullcrusher fuggito** (quasi illeso) | Fauci **vi riconosce** (+2 iniziativa, niente sorpresa) ma **morale fragile** → soglia di ritirata **alzata** (fugge prima) |
+| **Skullcrusher ucciso** | *Cicatrice ancestrale*: Fauci entra in campo con **PF ridotti** e **Presenza Terrificante meno efficace** contro i portatori d'artefatto; riconosce l'ascia di Thorik dai racconti di famiglia |
+| **Skullcrusher ferito grave** (fugge) | **−1 uso del soffio** (il primo soffio a cono indisponibile; prima linea a CD ridotta) `[INFERRED — Che cosa toglie il «−1 uso» ora che con Shape Breath il cono non è più 1/giorno?; base: la tabella B4 è scritta per il cono 1/giorno di prima; il cono di 15 m torna ogni 1d4+1 round]` |
+| **Skullcrusher fuggito** (quasi illeso) | Fauci **riconosce l'ascia di Thorik**, non il gruppo (+2 iniziativa, niente sorpresa) ma **morale fragile** → soglia di ritirata **alzata** (fugge prima) |
 | **Ferite ancestrali segnate (N≤3)** | I portatori d'artefatto scelgono **+N al colpire** *oppure* **+Nd6 danni** contro Fauci; cicatrice fisica su un'ala = **−Volare** + bonus a colpirlo in volo |
 | **Gancio inverso — Aegis Fang** | Quando Fauci entra in scena, Aegis Fang "canta" → **Thorik +2 di circostanza** contro Fauci e preavviso del primo soffio |
 
@@ -188,12 +195,12 @@ i due esiti possibili di quel duello.
 
 ### 4.2 Che cosa sa il cavaliere, e se lo divinano `[CANONE — DM 2026-10-19, D15]`
 
-Il cavaliere di Fauci (Guerriero 6 / Guardia Nera 4, scheda in `ARC08-02`
+Il cavaliere di Fauci (Guerriero 7 / Guardia Nera 4, scheda in `ARC08-02`
 §1 e `ARC08-01`) resta in sella finché Fauci vola, e sotto i 30 pf,
 disarcionato e col drago lontano, combatte fino alla morte. Lo si
 interroga solo se lo prendono vivo: incosciente, legato, o con un
 incantesimo. È una Guardia Nera e non parla per paura: servono *charme*,
-*dominare* o *zona di verità*, e il suo TS Volontà è +6 (scheda).
+*dominare* o *zona di verità*, e il suo TS Volontà è +7 (scheda).
 
 **Tre cose che sa:**
 
@@ -213,13 +220,13 @@ incantesimo. È una Guardia Nera e non parla per paura: servono *charme*,
    `[CANONE — DM 2026-11-04, P16, dopo la battaglia]`.
 
 **Se lo divinano** *(una riga per segreto: chi lo rompe, cosa ottiene, come
-prosegue il modulo; `skills/rumblingstone-module-standard/references/sviluppo-degli-incontri.md` §9)*
+prosegue il modulo)* <!-- norma: skills/rumblingstone-module-standard/references/sviluppo-degli-incontri.md §9 -->
 
 | Segreto | Chi lo rompe | Cosa ottiene | Come prosegue |
 |---|---|---|---|
-| **Fauci in fuga, dov'è** | Lo *scrutare* di Hella (SRD): Fauci tira Volontà +22 contro la CD della sua scheda. L'hanno visto da vicino (nessun modificatore di conoscenza); con una **scaglia** strappata in battaglia il TS ha −10 (parte del corpo, SRD) | Lo vede ferito e a terra, nelle montagne meridionali; il posto i file non lo descrivono `[CANONE — DM 2026-11-04, P16, dopo la battaglia]` | La carta S2 (§6.3) si può anticipare: i PG lo cacciano prima di Rethmar, e se lo uccidono vale il ramo «ucciso» di §4 (−1 drago a Rethmar) `[CANONE — DM 2026-11-04, P16, dopo la battaglia]` |
+| **Fauci in fuga, dov'è** | Lo *scrutare* di Hella (SRD): Fauci tira Volontà +20 contro la CD della sua scheda. L'hanno visto da vicino (nessun modificatore di conoscenza); con una **scaglia** strappata in battaglia il TS ha −10 (parte del corpo, SRD) | Lo vede ferito e a terra, nelle montagne meridionali; il posto i file non lo descrivono `[CANONE — DM 2026-11-04, P16, dopo la battaglia]` | La carta S2 (§6.3) si può anticipare: i PG lo cacciano prima di Rethmar, e se lo uccidono vale il ramo «ucciso» di §4 (−1 drago a Rethmar) `[CANONE — DM 2026-11-04, P16, dopo la battaglia]` |
 | **Tornerà?** | La **Corona** di Thorik: *comunione* una volta al mese da un Nodo (`campaign/state.md` del ramo di gruppo, Corona di Adamantio) | Moradin risponde sì o no, una domanda per livello dell'incantatore (SRD); il livello della comunione della Corona i file non lo danno `[CANONE — DM 2026-11-04, P16, dopo la battaglia]` | Se chiedono del ritorno, la risposta segue la carta S2 (§6.3): se il DM la tiene nel mazzo, è «sì», se l'ha tolta è «no». Il modulo non cambia; il tavolo sa che il conto è aperto |
-| **Che cosa sa il cavaliere** | *Zona di verità*, *charme*, *dominare*, *parlare con i morti* se è caduto | Le tre cose qui sopra; con *parlare con i morti* risponde col TS Volontà +6 (SRD) | Nessuna scena nuova: le tre risposte agganciano §4 e §6.3 |
+| **Che cosa sa il cavaliere** | *Zona di verità*, *charme*, *dominare*, *parlare con i morti* se è caduto | Le tre cose qui sopra; con *parlare con i morti* risponde col TS Volontà +7 (SRD) | Nessuna scena nuova: le tre risposte agganciano §4 e §6.3 |
 
 ---
 
@@ -249,16 +256,46 @@ maturati e si applicano al finale.
 | Obiettivo | Pieno | Parziale | Fallito |
 |---|---|---|---|
 | **Breccia contenuta** (Assedio Mura) | La fortezza regge più a lungo → **1 incontro del finale a −1 CR** (meno nemici filtrati all'interno) | Breccia rallentata → mezzo bonus (−1 CR a un solo round) | Breccia aperta subito → il finale inizia con **+1 ondata** |
-| **Comandanti nemici logorati** (Grimjaw / Gorthak fuggiti feriti o abbattuti durante l'assedio) | Grimjaw e/o Gorthak arrivano al finale **feriti**: −20% pf iniziali, −2 morale all'orda. Gorthak abbattuto al finale manca, e per lui il −20% non vale; Grimjaw abbattuto, la guardia lo riporta al campo, e al finale c'è, curato (−20% pf) o rianimato con un livello in meno `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`; come il suo −3 sta col −2 è in `ARC08-DEF-2`, §0-bis, «I bonus» | Uno solo dei due logorato | Entrambi freschi al finale |
+| **Comandanti nemici logorati** (Grimjaw / Gorthak fuggiti feriti o abbattuti durante l'assedio) | Grimjaw e/o Gorthak arrivano al finale **feriti**: −20% pf iniziali, −2 morale all'orda. Gorthak abbattuto al finale manca, e per lui il −20% non vale; Grimjaw abbattuto, la guardia lo riporta fra i suoi, e al finale c'è, curato (−20% pf) o rianimato con un livello in meno `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`; come il suo −3 sta col −2 è in `ARC08-DEF-2`, §0-bis, «I bonus». ⚠️ **Grimjaw abbattuto nell'assedio manca alla 3A**: all'ondata finale, al round 12, entra al suo posto il **capitano hobgoblin** (`Bestiario/mostri/hobgoblin-captain-cr8.md`) con le dieci guardie nere, non sfida nessuno, e al suo turno del round 13 esce dalla porta di mithral; il duello fra Thorik e Grimjaw non si gioca `[CANONE — DM 2026-11-26, card «capitano al posto di Grimjaw»; card «Sessione 3 senza Grimjaw»]` | Uno solo dei due logorato | Entrambi freschi al finale |
 | **Cantitrici della Pietra protette** (Soffio del Drago) | Le Cantitrici sopravvivono → nel finale forniscono **Cura Ferite Gravi di Massa 1/incontro** + Ispirare Coraggio ai 90 | Metà Cantitrici → un solo uso di cura | Cantitrici perse → nessun supporto divino di massa nel finale |
 
 ### 5.3 Sessione 3a — Ultima Resistenza (pregen, fino al passaggio di testimone)
 
 | Obiettivo | Pieno | Parziale | Fallito |
 |---|---|---|---|
-| **Posizioni difensive tenute** (ritirata ordinata al Cuore della Montagna) | I 90 arrivano al finale **in formazione** → cuneo di carica ottimale, +2 morale iniziale | Ritirata caotica → formazione ma senza bonus morale | Rotta → i 90 iniziano il finale **shaken** (−2), la carica costa un round in più |
+| **Posizioni difensive tenute** (ritirata ordinata al Cuore della Montagna) | La colonna (al più 90, sotto) arriva al finale **in formazione** → cuneo di carica ottimale, +2 morale iniziale | Ritirata caotica → formazione ma senza bonus morale | Rotta → la colonna inizia il finale **shaken** (−2), la carica costa un round in più |
 | **Re Thorek stabilizzato** (Harbek Runaforte lo tiene in vita) | Re Thorek vivo a 8 pf per la riscossa (E6, default) → pronuncia il discorso della carica finale (+4 morale) | Thorek incosciente ma vivo → nessun discorso, +0 | Thorek muore prima della riemersione → **ramo vittoria costosa** (§2) |
 | **Evacuazione dei civili/feriti** (Passaggi Antichi) | Tutti evacuati → nessun ostaggio, i PG combattono liberi | Evacuazione parziale → 1 round del finale speso a proteggere feriti | Evacuazione fallita → il finale ha un obiettivo secondario "proteggi i feriti" sotto pressione |
+
+**Quanti arrivano al Cuore.** Lo dice il Registro (`ARC08-03`): la 3A
+comincia con
+
+> nani al Cuore = la somma dei PFU rimasti alle unità naniche, un nano per
+> PFU (`ARC08-02` §4), al più 90
+
+`[CANONE — DM 2026-10-19, D17]`. I caduti della ritirata (Scena 7) e
+dell'incrocio (Scena 8) si scrivono nel Registro alla fine di ogni scena, e
+la somma li ha già dentro. 90 è il massimo, non la regola: è la colonna che
+parte con la ritirata, quelli che restano attorno al Re (`ARC08-DEF-2`,
+Scena 7), e la 3A comincia con quelli che restano
+`[CANONE — DM 2026-11-04, P16]`. La riga «Posizioni tenute» non cambia il
+numero. Con la colonna intera, dentro i 90 ci sono i 60 veterani e i 20
+balestrieri dell'anello dell'incrocio e i dieci della scorta della barella
+(`ARC08-DEF-2`, Scena 8, «Chi sono i dieci»). I superstiti di fine
+battaglia, quelli di §1 e §7, sono i nani al Cuore meno quelli che cadono
+nella 3A e nel finale.
+`[CANONE — DM 2026-12-16, card «quanti nani al Cuore»]`
+
+<!-- storico -->
+*Fino al 2026-12-16 la formula era «nani al Cuore = 90 − i caduti della
+ritirata (Scena 7) − i caduti dell'incrocio (Scena 8)», con 90 come tetto
+alla partenza della ritirata, e la marca chiedeva: «Jfs conferma che i 90
+sono il tetto alla partenza della ritirata, e che la somma dei PFU del
+Registro (D17) non li riduce prima della Scena 7?». Il terzo giro ha
+rimesso D17 come regola, con 90 come massimo, e il 2026-12-16 Jfs ha
+risposto alla card «quanti nani al Cuore» con la somma dei PFU del Registro
+(scelta A, la consigliata): la domanda D17 è chiusa.*
+<!-- /storico -->
 
 ### 5.4 Regola di somma
 
@@ -271,7 +308,7 @@ maturati e si applicano al finale.
   **caduta** (§3) — ma i Rumbling Stones al finale possono ancora
   ribaltarla: è il loro momento (E6).
 - **In nessun caso** questi bonus diventano PX (D9). Il finale assegna
-  PX da APL 13 dosati a parte (`ARC08-01-GUIDA-DM.md` Appendice C /
+  PX dosati a parte (1.980 per il 3B e 3.504 per la Sessione 4, ricalcolati per il 14° dalla proposta tarata sul 13°, che il DM ritocca al tavolo `[CANONE — DM 2026-12-06, risposta sulla card PX di Hammerfist: al −1000 i PG sono al 13°, a Hammerfist nel presente al 14°, il livello passa durante il salto del Rubino]`) (`ARC08-01-GUIDA-DM.md` Appendice C /
   `hammerfist_encounters-...-final.md` §RIASSUNTO XP).
 
 
@@ -300,8 +337,11 @@ la **Sessione 3a**.
   `[CANONE — DM 2026-11-26, card «comandante a 0 pf nell'assedio»]`:
   Gorthak al finale manca, Grimjaw torna indebolito
   `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`;
-  la regola è in `ARC08-DEF-2`, §0-bis, «Il comandante a 0 pf o meno». Re
-  Thorek e l'evacuazione restano come sopra.
+  la regola è in `ARC08-DEF-2`, §0-bis, «Il comandante a 0 pf o meno». Fra
+  l'assedio e il finale c'è la 3A: se Grimjaw è stato abbattuto, al round 12
+  dell'ondata finale entra il capitano hobgoblin con le dieci guardie, e se
+  ne va da solo al round 13 (§5.2, l'avviso). Re Thorek e l'evacuazione
+  restano come sopra.
 
 <!-- storico -->
 *Fino al 2026-11-26 questa riga diceva: «Nell'assedio i comandanti non
@@ -321,9 +361,29 @@ da qui:
 - **Cantitrici**: metà, un solo uso di cura.
 - **P5 non giocato**: statblock di Fauci invariato, e in Sessione 4 Fauci parte da 337 pf (§4.1) `[CANONE — DM 2026-10-19, D9]`.
 
+Le leve nate dopo il 2026-11-04, nei master `ARC08-DEF-1` e `ARC08-DEF-2`,
+partono così quando il flashback non si gioca:
+
+| Leva | Default |
+|---|---|
+| **I nani al Cuore** | 90, il massimo: senza flashback il Registro non ha perdite, nessuno cade nella ritirata né all'incrocio (§5.3, «Quanti arrivano»), come nel default E2 di §1 `[CANONE — DM 2026-12-16, card «quanti nani al Cuore»]` |
+| **Comandanti abbattuti** | nessuno: Gorthak e Grimjaw sono vivi, e l'orda non porta il −3 (`ARC08-DEF-2`, §0-bis). Alla 3A Grimjaw entra al round 12, come in `ARC08-01` |
+| **La Madre Superiora** | al Cuore con 20 pf e il suo ultimo *muro di pietra* `[CANONE — DM 2026-10-19]` |
+| **La corona nera** | annerita: il soffio prende il Re in ogni ramo (`ARC08-DEF-2`, Scena 6) `[CANONE — DM 2026-10-22]` |
+| **Il cavaliere di Fauci** | in sella: nessuno lo ha preso, e nel finale non lo interroga nessuno (§4.2) |
+| **Le frecce di Dara, il punto eroe, il morale della rocca** | non passano al finale: valgono solo nell'assedio |
+| **La mina sotto le torri** (`ARC08-DEF-2`, Scena 5) | non pesa: il Giorno 3 non si gioca. Le rune delle gallerie restano non trascritte, e il seguito facoltativo col Ghostlord non c'è |
+
 ### 5.6 Se uno o più giocatori non vogliono guidare un eroe `[CANONE — DM 2026-11-15]`
 
-L'eroe rifiutato lo muove il DM sullo sfondo, con le tre righe di tattica di `ARC08-01-GUIDA-DM.md` («Se un giocatore non vuole guidare un eroe»); il giocatore guarda o guida un'unità di nani.
+L'eroe rifiutato lo muove il DM sullo sfondo, con le tre righe di tattica di `ARC08-01-GUIDA-DM.md` («Se un giocatore non vuole guidare un eroe»). Il giocatore non guarda: sceglie fra i due posti del libretto (`ARC08-18` §9, «Chi non vuole un pregen»), il **capitano** (modo C, tre reparti suoi e nessuna scheda d'eroe; nella ricognizione due esploratori di scorta, prove di gruppo a +8) o **l'orda**, col DM accanto.
+
+**Dara: meglio se la gioca qualcuno** `[CANONE — DM 2026-11-30]`: se nessun giocatore la prende, la muove il DM come guida del gruppo di ricognizione, e dove andare lo decidono i giocatori; nell'assedio la sua torre non resta mai senza di lei (`ARC08-DEF-1`, Scena 8, «Sei eroi, quattro giocatori»; `ARC08-DEF-2`, §0-bis).
+
+<!-- storico -->
+*Fino al 2026-12-15 questa riga finiva con «il giocatore guarda o guida
+un'unità di nani», e non diceva che Dara gioca sempre.*
+<!-- /storico -->
 
 > **Proposte, non decise dal DM:** (1) le righe di §5.1-§5.3 si contano come sempre, quindi un eroe mosso dal DM non toglie e non aggiunge bonus; (2) se rifiutano tre o quattro giocatori, il flashback non si gioca e vale §5.5.
 
@@ -344,7 +404,7 @@ L'eroe rifiutato lo muove il DM sullo sfondo, con le tre righe di tattica di `AR
 | **Fauci ucciso** (ramo alternativo D10) | −1 drago a Rethmar; nessuna nemesi (ma l'uovo resta) | Day 42 Rethmar | `campaign/state.md` §2.3 |
 | **Runa dei Custodi Eterni** (Cerimonia Atto 3) | Status sociale presso i nani del Vale (§6.2) | Ogni interazione coi nani in ARC-09/10 | `Cerimonia-delle-100-Asce.md` §2; questa §6.2 |
 | **150 lance di Re Thorek** (D4) | Rinforzo condizionale a Rethmar | Day 42, se gli hook politici riescono | `state.md` §2.5; `Bestiario/png/Khorn/Khorn.md`; HOOKS-Thorik |
-| **Eroi di Hammerfist pregen** (D14, se sopravvivono) | Borin campione / Dara staffette / Harbek culto / Nala a Dauth / Ragnhild incide la Runa / Yrsa porta lo stendardo alla Cerimonia `[CANONE — DM 2026-11-15]` | Sparsi in ARC-09 (Ragnhild e Yrsa restano a Hammerfist) | schede `Bestiario/png/Borin_Giuraferro.md`, `Bestiario/png/Dara_Occhiolesto.md`, `Bestiario/png/Harbek_Runaforte.md`, `Bestiario/png/Nala_Cantapietre.md`, `Bestiario/png/Ragnhild_Mantoferro.md`, `Bestiario/png/Yrsa_Portastendardo.md` |
+| **Eroi di Hammerfist pregen** (D14, se sopravvivono; chi muore nell'assedio torna ad assedio finito `[CANONE — DM 2026-12-25]`) | Borin campione / Dara staffette / Harbek culto / Nala a Dauth / Ragnhild incide la Runa / Yrsa porta lo stendardo alla Cerimonia `[CANONE — DM 2026-11-15]` | Sparsi in ARC-09 (Ragnhild e Yrsa restano a Hammerfist) | schede `Bestiario/png/Borin_Giuraferro.md`, `Bestiario/png/Dara_Occhiolesto.md`, `Bestiario/png/Harbek_Runaforte.md`, `Bestiario/png/Nala_Cantapietre.md`, `Bestiario/png/Ragnhild_Mantoferro.md`, `Bestiario/png/Yrsa_Portastendardo.md` |
 | **Raid drow al tempio di Hammerfist** (Sonjak, `state.md` §3) | Prefigura la Fase 0 (Notte dei Drow) di Rethmar | Day 40, Fase 0 Rethmar | `state.md` §3; ARC-09 FASE0 |
 | **Lunapiena resta di presidio** (D13) | Hammerfist difesa, ma NON rinforza Rethmar | Statico | `Bestiario/png/Capitano_Lunapiena.md`; ARMATE-SYNC §7 |
 
@@ -397,7 +457,7 @@ di campagna) da aggiungere a
 
 | Esito | Superstiti | Re Thorek | Perdite orda | Custodi/Cerimonia | 150 lance | ARC-09 |
 |---|---|---|---|---|---|---|
-| **Vittoria piena** (default) | 90 | Vivo (8 pf) | −900 | Sì | Condizionale (D4) | Baseline E1-E8 |
+| **Vittoria piena** (default) | 90 al più: la somma dei PFU del Registro (D17, §5.3) `[CANONE — DM 2026-12-16, card «quanti nani al Cuore»]` | Vivo (8 pf) | −900 | Sì | Condizionale (D4) | Baseline E1-E8 |
 | **Vittoria costosa** | <50 | Morto | −900 | Sì (officiata da Dana) | Complicate (+CD) | Hook Thorik cambiano tono |
 | **Caduta** | Sparsi | Morto/in fuga | ~−300 | No | Perse | Orda +600 a Rethmar; rinegoziare |
 

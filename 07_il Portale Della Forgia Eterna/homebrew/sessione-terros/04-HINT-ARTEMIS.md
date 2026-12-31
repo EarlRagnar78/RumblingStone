@@ -1,4 +1,5 @@
 # 🔮 Artemis — L'Occhio del Predone
+<!-- breve: Per Artemis -->
 
 > *Per il giocatore di Artemis. Leggi in privato. Qui non ci sono istruzioni:
 > sono cose che il TUO personaggio vede, sente o desidera. Cosa farne, se

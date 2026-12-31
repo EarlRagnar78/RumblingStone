@@ -1,0 +1,20 @@
+# sistemi/dnd5e/dati/condizioni.toml: i nomi delle condizioni (prova R-298, solo nomi)
+# Fonte: SRD 5.1 (dnd5eapi.co, CC-BY-4.0). Generato da plans/esperimenti/r298-prova-guida/estrai_condizioni_minime.py.
+
+condizioni = [
+  "Blinded",
+  "Charmed",
+  "Deafened",
+  "Exhaustion",
+  "Frightened",
+  "Grappled",
+  "Incapacitated",
+  "Invisible",
+  "Paralyzed",
+  "Petrified",
+  "Poisoned",
+  "Prone",
+  "Restrained",
+  "Stunned",
+  "Unconscious",
+]

@@ -107,7 +107,7 @@ pieno/parziale/fallito in %.
 Ogni trappola fino alla sesta vale ora tre o quattro punti di breccia
 «pieno» con l'orda feroce. Con 3-6 trappole la riga «Feroce» del libretto
 passa da 7 a 8-9 su 10 di breccia contenuta e da poco più di metà a sei su
-dieci di posizioni tenute. La ferocia di default resta feroce.
+dieci di posizioni tenute. La ferocia di default restava feroce; dal 2026-12-25 l'assedio parte da terrificante.
 
 Le politiche estreme, orda feroce e 4 trappole:
 
@@ -134,6 +134,16 @@ stessi numeri:
 | dopo il round 4 | 5,0 (6+ nel 36%) | 0,9 |
 | dopo il round 5 | 3,9 | 1,9 |
 | dopo il round 6 | 2,2 | 2,9 |
+
+Dal 2026-12-25 l'orda dell'assedio è terrificante. `avanguardia.py 3 R`:
+
+| Avanguardia, orda terrificante | Trappole portate a casa | Squadre travolte |
+|---|---|---|
+| ritirata dopo il round 2 | 4,0 (sempre 4) | 0 |
+| ritirata dopo il round 3 | 4,8 (6+ nel 24%) | 0,4 |
+| dopo il round 4 | 4,2 (6+ nel 17%) | 1,3 |
+| dopo il round 5 | 2,9 | 2,4 |
+| dopo il round 6 | 1,4 | 3,3 |
 
 ## Cosa non è provato
 

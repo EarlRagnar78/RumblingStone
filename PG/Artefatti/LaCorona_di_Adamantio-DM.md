@@ -913,10 +913,10 @@ Scena C: FAUCI DI PALUDE
 cavaliere in 10 round.
 • Statistiche dei Nemici:
 
-◦ FAUCI DI PALUDE (Drago Nero Adulto Avanzato, GS 15):
-▪ PF: 312; CA: 28; TS: Temp +21, Rifl +15, Vol +19
-▪ Immunità: Acido, Paralisi, Sonno; RD: 10/magia; RI: 21
-▪ Soffio (Sop): Linea di 24m, 14d4 acido, TS Riflessi CD 29 dimezza.
+◦ FAUCI DI PALUDE (Drago Nero Vecchio, GS 16):
+▪ PF: 337; CA: 36; TS: Temp +24, Rifl +19, Vol +22
+▪ Immunità: Acido, Paralisi, Sonno; RD: 10/magia; RI: 22
+▪ Soffio (Sop): Linea di 30m, 16d4 acido, TS Riflessi CD 29 dimezza.
 ▪ Tattiche: Userà il suo soffio al 3° round.
 
 ◦ CAVALIERE HOBGOBLIN (Guerriero 8/Guardia Nera 2, GS 10):
@@ -1182,7 +1182,7 @@ Scelta C: Salvare la Fede, Ferire la Bestia
 
 Descrizione della Scena:
 
-Alla tua destra, una visione terrificante. Fauci di Palude, un drago nero adulto la cui stazza
+Alla tua destra, una visione terrificante. Fauci di Palude, un drago nero vecchio la cui stazza
 
 oscura il cielo, vola in cerchi lenti e predatori. Le sue scaglie umide brillano di una luce
 
@@ -1234,12 +1234,12 @@ per spezzare il suo controllo.
 
 Statistiche Chiave:
 
-• Fauci di Palude (GS 15):
+• Fauci di Palude (GS 16):
 
-◦ PF: 312; CA: 28; Velocità di Volo: 45m (scarsa)
+◦ PF: 337; CA: 36; Velocità di Volo: 45m (scarsa)
 ◦ Tattiche: È in volo. Userà il suo movimento per avvicinarsi e al 3° round userà il suo
 
-Soffio (Linea 24m, 14d4 acido, CD Riflessi 29) sulle Cantitrici. Usa Attacco in Volo se il
+Soffio (Linea 30m, 16d4 acido, CD Riflessi 29) sulle Cantitrici. Usa Attacco in Volo se il
 
 Portatore si avvicina volando.
 

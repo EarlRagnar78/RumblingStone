@@ -562,6 +562,7 @@ canone è cambiato; (4) aggiorna la checklist qui sotto.
 - [x] C1 (2026-07-02) · [x] C2 (2026-07-02) · [x] C3 (2026-07-02, ~67% pin preciso + 100% a gruppo; rinomina file differita) · [x] C4 (2026-07-02) — **LOTTO C COMPLETO**
 - [x] D1…D14 — **tutte le decisioni DM acquisite (2026-07-02); nessuna
   domanda aperta bloccante** (D13-D14 sono default [INFERRED] emendabili)
+- [x] Coda 2026-12-01: ARC-08 al 14°, WBL di `ARC08-13` sul 14°, Fauci di Palude versione A (drago Vecchio, GS 16). 🟡 Aperte al DM cinque questioni (MS-0462): EL del Giorno 3 di DEF-2, ricchezza d'ingresso, gemme A/B/C, fuga di Fauci, APL di ARC-09.
 
 ---
 

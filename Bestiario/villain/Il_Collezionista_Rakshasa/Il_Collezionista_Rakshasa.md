@@ -1,13 +1,13 @@
 # IL COLLEZIONISTA
 
-
+**Source**: SRD 3.5 *Rakshasa* (7 DV) + Stregone 11, rifatto a mano (Boost log in fondo)
 
 
 
 
 ```statblocco
 gs: 18
-tipo: Medium outsider (native, evil, lawful), rakshasa / Stregone 11 (18 DV), LM
+tipo: Medium outsider (native, evil, lawful), Stregone 11, LM
 taglia: Media
 spazio: 1,5 m
 portata: 1,5 m
@@ -137,7 +137,7 @@ Il Collezionista indossa l'**Amuleto dell'Eclissi Planare** (Artefatto Minore):
 
 ## Esiti possibili
 
-Un ramo per patto (§Con i PG) e uno per l'attacco (§In combattimento). La colonna «Che cosa gli resta» è `[INFERRED — Che cosa fa il Collezionista con quello che ottiene da ogni patto?; base: la scheda dà il patto e il suo prezzo (r.102-128), non il dopo; da rivedere quando si fonde il master DEF-04/05]`.
+Un ramo per patto (§Con i PG) e uno per l'attacco (§In combattimento). Nella colonna «Che cosa gli resta» ciò che ottiene da ogni patto lo tiene e lo usa da mastermind manipolatore e rakshasa: diabolico, spietato e mai frontale. Colleziona ciò che gli allieta il piano e chi lo serve (anime, talenti, persone rare) e le sue tattiche restano subdole `[CANONE — DM 2026-12-09, parole di Jfs]`.
 
 | Scelta dei PG | Conseguenza scritta nella scheda | Che cosa gli resta |
 |:---|:---|:---|

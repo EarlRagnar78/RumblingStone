@@ -20,12 +20,12 @@
 | i dadi vita di `pf-dado` tornano | `python3 scripts/conformita_statblocchi.py --check` | 0065 | bloccante |
 | le schede dei moduli PF1e tornano col PRD | `python3 scripts/conformita_statblocchi.py --cancello-moduli` | 0119 | bloccante |
 | nessun numero di combattimento è inventato | `python3 scripts/conformita_statblocchi.py --cancello-numeri` | 0118 | bloccante |
-| una scheda rispetta tutte le regole in una chiamata | `python3 scripts/verifica_scheda.py FILE` | 0124 | job `verificatori-regole`, non bloccante (testing) |
-| i talenti di una scheda hanno i prerequisiti | `python3 scripts/verifica_talenti.py FILE` | 0124 | job `verificatori-regole`, non bloccante (testing) |
+| una scheda rispetta tutte le regole in una chiamata | `python3 scripts/verifica_scheda.py FILE` | 0124 | job `verificatori-regole`: rosso su una violazione, fuori dai controlli richiesti (stable) |
+| i talenti di una scheda hanno i prerequisiti | `python3 scripts/verifica_talenti.py FILE` | 0124 | job `verificatori-regole`: rosso su una violazione, fuori dai controlli richiesti (stable) |
 | i nomi dei talenti sono quelli ufficiali | `python3 scripts/lessico_regole.py controlla --tutto --check` | 0110 | bloccante |
 | un master dice quello che dice l'SRD | `python3 scripts/riscontro_srd.py riscontra FILE.yaml` | 0103 | rapporto |
 | la lingua non ha refusi, *ad* e *ed* compresi | `python3 scripts/validate_lingua.py` | 0079, 0120 | bloccante |
-| le tabelle di un plugin sono complete e giuste | `python3 plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py --check` | 0121, 0152 | non bloccante (testing) |
+| le tabelle di un plugin sono complete e giuste | `python3 plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py --check` | 0121, 0152 | bloccante, nel job `riscontro-srd` (stable); saltato se manca la rete |
 | una creatura nuova nasce in regola | `python3 scripts/genera_creatura.py --gs 5 --sistema pf1e` | 0112, 0121 | no |
 
 Quasi tutti si lanciano dalla radice del repo. Quelli che confrontano con
@@ -156,6 +156,7 @@ grande si lancia in background.
 | `--json` | per l'agente: `schede`, `violazioni`, `non_verificabili` con file, riga, regola e fonte |
 | `--fatti` | non giudica; stampa in JSON, per scheda, talenti, incantesimi, capacità speciali e le righe di «Tattiche» e «Descrizione» |
 | `--tolleranza` | rimette la tolleranza di prima su tiri salvezza (+4) e attacco (da −1 a +2). Il difetto è tolleranza zero (scelta del DM, 2026-11-12) |
+| `--motore srd35\|dnd35\|pf1e\|rumblingstone` | vincola la scheda a un sistema: un talento o un incantesimo di un altro sistema è `motore.fuori`. Con `rumblingstone` vale ciò che sta in uno dei tre, e un elemento che il sistema della scheda non ha passa solo se è in `sistemi/rumblingstone/ibride.toml` (`ibrida.non_dichiarata` altrimenti). Copre talenti e incantesimi scritti per livello; `motore.scelte` nel JSON dice quale sistema decide ogni elemento |
 
 `--fatti` è il ponte verso chi giudica a mano o con un modello: la macchina
 estrae i fatti, il giudizio resta fuori. Sulla scheda dell'abishai dà un
@@ -165,6 +166,28 @@ elemento con le chiavi `file`, `sistema`, `talenti` (5), `incantesimi` (0),
 Le voci **non verificabili** non sono errori: sono i casi in cui la regola non
 può decidere, per esempio «Mischia coda: attacco naturale, il dado viene dalla
 creatura». Il conto va letto, non azzerato.
+
+I punti potere di Psion, Wilder e Psychic Warrior si giudicano con la regola `numero.psionici.punti`: punti scritti uguali alla tabella dell'SRD più i punti in più della caratteristica chiave, senza tolleranza. Un talento, una razza o un oggetto che danno punti in più (Psionic Talent, Elan, Duergar, Half-giant, Maenad, Skin of the Psion), un prestigio che manifesta o una seconda classe psionica mandano la voce fra i non verificabili. Nel PF1e la regola non c'è.
+
+Un caso con una classe dei manuali: il mezzo-immondo `Dragon Shaman 6` di
+`Bestiario/villain/draxoksus-shamano-draconico-cr8.md`. Il Dragon Shaman non è
+nell'SRD; sta in `sistemi/dnd35/dati/classi_manuali.toml` con dado vita, BAB e
+tiri salvezza da due fonti (`dndtools+pcgen`), e il cancello lo conta come una
+classe nota. Lanciato il 2026-12-17 (2,2 secondi):
+
+```bash
+python3 scripts/verifica_scheda.py Bestiario/villain/draxoksus-shamano-draconico-cr8.md --json
+```
+
+La scheda esce con 0 violazioni e quattro voci non verificabili, nessuna sulla
+classe: i tre attacchi naturali (riga 21: «morso»; riga 22: «Mischia 2 artigli»
+e «morso», con regola `numero.danno`, «il dado viene dalla creatura») e il
+modello (riga 5, regola `numero.caratteristiche.modello`: «half-fiend», che la
+fonte non lega a una creatura base dell'SRD, quindi gli aumenti di
+caratteristica non si riscontrano). Senza `--json` la riga finale è sempre la
+stessa: `✓ verifica_scheda: 1 schede, 0 violazioni in 0 schede, 4 voci non verificabili`.
+Il conto non si azzera: ogni voce dice la riga, la regola e perché la regola
+non decide.
 
 Per vedere un rosso ho copiato la scheda dell'abishai in una cartella di
 lavoro e ho tolto Destrezza (18 → 10) e aggiunto *Mobilità*:
@@ -358,7 +381,7 @@ regolare per far tornare l'esito.
 se la tabella dietro è completa e se i numeri sono quelli della fonte.
 Estraggono le tabelle vere dall'SRD e dal PRD in cache e le confrontano riga per
 riga col plugin. Stanno in `plans/esperimenti/` in attesa della promozione di
-ADR-0099; in CI gira solo `--check` della prima, non bloccante, e lo lancia
+ADR-0099; in CI gira solo `--check` della prima, bloccante dal 2026-12-23, e lo lancia
 anche il workflow delle milestone, che scarica prima la cache. Vanno lanciate con `--md` e `--json` verso una
 cartella che non sia quella del repo, se non vuoi generare file.
 
@@ -370,7 +393,7 @@ python3 plans/esperimenti/regole-complete-2026-11-10/misura_regole_complete.py -
 
 | Misura | Tempo | dnd35 | pf1e |
 |---|---|---|---|
-| `misura_plugin_regole`: classi, armature, abilità, incantesimi al giorno, tipi, soglie PE | 29 s | 791/791 coperte, 791 giuste | 217/217 coperte, 217 giuste |
+| `misura_plugin_regole`: classi, armature, abilità, incantesimi al giorno, tipi, soglie PE, e in pf1e i prezzi degli oggetti e le armi dei libri oltre il Core | 27 s | 791/791 coperte, 791 giuste | 1063/1063 coperte, 1059 giuste, 4 non verificabili |
 | `misura_regole_complete`: tesoro, PE, talenti dei PNG, nomi italiani di talenti, condizioni, incantesimi | 35 s | 243/243 coperte, 243 giuste | 1882/1882 coperte, 1881 giuste, 1 non verificabile |
 
 Le colonne sono Fonte, Coperte, Giuste, Sbagliate, Non verificabili e Campi
@@ -470,12 +493,14 @@ decisione 1).
   unità non hanno un conto (ADR-0118, «quello che non è misurato»).
 - I 73 file del cancello dei numeri sono ricordati, non letti.
 - `verifica_scheda` e `verifica_talenti` girano in CI nel job
-  `verificatori-regole`, canale testing (ADR-0099): non bloccante, misura il
-  numero di violazioni. Non sono ancora promossi a stable. L'ADR-0124 è
-  accettata (2026-12-05).
+  `verificatori-regole`, canale stable dal 2026-12-23: il job diventa rosso su
+  una violazione. Non ferma il merge, perché il ruleset di `main` non lo
+  richiede finché Jfs non lo aggiunge dal web.
 - Gli incantesimi, le abilità e gli oggetti magici delle schede sono contati ma
   non bloccati (§3, 17 + 28 + 29 sconosciuti).
-- Le due misure del §7 sono in prova: se un plugin cambia, nessuna CI avvisa.
+- Delle due misure del §7, `misura_plugin_regole --check` ferma la CI dal
+  2026-12-23 (senza rete il passo si salta). `misura_regole_complete` è ancora
+  in prova: se le parti che guarda cambiano, nessuna CI avvisa.
 - Il rapporto di `--master` e il riscontro di ARC-08 non sono cancelli.
 - Il lessico copre il 3.5 e il PF1e, non altri sistemi; un sistema nuovo
   porta il suo lessico e la sua misura contro la fonte (ADR-0121).

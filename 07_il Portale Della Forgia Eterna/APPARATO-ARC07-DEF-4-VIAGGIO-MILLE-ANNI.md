@@ -51,15 +51,15 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 4 | Diplomazia/Intimidire | 20 |
 | SCENA 4 | Diplomazia/Intimidire, alternativa | 16 |
 | SCENA 5 | palla di fuoco da 5d6, Riflessi | 14 |
-| SCENA 5 | dell'ala (Scena 11, Forza | 25 |
-| SCENA 5 | stessa cera nera sulle dita (Osservare | 15 |
+| SCENA 5 | Scena 11, Forza | 25 |
+| SCENA 5 | Osservare | 15 |
 | SCENA 5 | lei, Artigianato (fabbricare armi) o Valutare | 15 |
 | SCENA 5 | druido), Artemis con Usare Oggetti Magici | 23 |
 | SCENA 5 | la legge con Usare Oggetti Magici | 21 |
 | SCENA 5 | identifica una pozione con Sapienza Magica | 25 |
 | SCENA 5 | Tempra | 15 |
-| SCENA 5 | ha sulle dita (Scena 9, Osservare | 15 |
-| SCENA 5 | con una suggestione a settimana (Volontà | 16 |
+| SCENA 5 | Scena 9, Osservare | 15 |
+| SCENA 5 | Volontà | 16 |
 | SCENA 5 | firma si estirpa con Sapienza Magica | 20 |
 | SCENA 5 | legge Artemis con Usare Oggetti Magici | 27 |
 | SCENA 5 | livello dell'incantatore, come il silenzio a | 23 |
@@ -83,35 +83,31 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 6 | chi è solo nascosto tira Nascondersi | 18 |
 | SCENA 6 | DES grezza | 14 |
 | SCENA 6 | FOR grezza | 16 |
-| SCENA 6 | una mano sulla bocca (FOR grezza | 16 |
 | SCENA 6 | scoppio sonoro, 5d8, Riflessi | 18 |
 | SCENA 6 | Cercare | 28 |
 | SCENA 6 | toglierli con Disattivare Congegni | 28 |
-| SCENA 6 | dissolvi magie contro il 13° livello | 24 |
+| SCENA 6 | toglierli con Disattivare Congegni, alternativa | 24 |
 | SCENA 6 | piedi della Scena 8 a Nascondersi | 26 |
 | SCENA 7 | Osservare | 20 |
 | SCENA 7 | Diplomazia | 18 |
 | SCENA 7 | Sapienza Magica | 24 |
 | SCENA 7 | Conoscenze (storia) | 22 |
 | SCENA 7 | ai nani, 5d8 sonori con Riflessi | 18 |
-| SCENA 7 | cosa sta incidendo sull'ardesia (Osservare | 20 |
 | SCENA 7 | Conoscenze storia | 22 |
 | SCENA 7 | 13d6, Riflessi | 21 |
-| SCENA 7 | round 1 e slay living (Tempra | 20 |
+| SCENA 7 | Tempra | 20 |
 | SCENA 7 | Vale come l'Osservare | 20 |
-| SCENA 8 | comando (Volontà | 13 |
+| SCENA 8 | Volontà | 13 |
 | SCENA 8 | Tempra | 15 |
 | SCENA 8 | Intimidire | 22 |
-| SCENA 8 | la Luce in vista (Sapienza Magica | 20 |
+| SCENA 8 | Sapienza Magica | 20 |
 | SCENA 8 | cinque blocchi a Nascondersi | 22 |
 | SCENA 8 | e | 26 |
 | SCENA 8 | Forza | 20 |
 | SCENA 8 | terra, intralciato, finché non supera Riflessi | 15 |
 | SCENA 8 | entro 9 m l'uno dall'altro, Volontà | 20 |
-| SCENA 8 | comando «Cadi!» (Volontà | 13 |
 | SCENA 8 | il bersaglio tira Tempra | 15 |
-| SCENA 8 | Lancia comando («Cadi!», Volontà | 13 |
-| SCENA 8 | Sapienza Magica | 20 |
+| SCENA 8 | «Cadi!», Volontà | 13 |
 | SCENA 8 | dovrà superare Volontà | 18 |
 | SCENA 8 | è finita, quindi si tira Nascondersi | 22 |
 | SCENA 8 | un PG garantisce per lui, Diplomazia | 20 |
@@ -131,19 +127,20 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 11 | Ascoltare | 20 |
 | SCENA 11 | Forza | 25 |
 | SCENA 11 | danno massiccio, Tempra | 15 |
-| SCENA 11 | Cala dall'alto (Presenza Terrificante | 26 |
+| SCENA 11 | Presenza Terrificante | 26 |
 | SCENA 11 | round di sorpresa chi supera Ascoltare | 20 |
-| SCENA 11 | sul gruppo più fitto (Riflessi | 31 |
+| SCENA 11 | Riflessi | 31 |
 | SCENA 11 | Ognuna tira a parte Volontà | 25 |
 | SCENA 11 | un incantesimo nella nube serve Concentrazione | 21 |
-| SCENA 11 | contro il volare della pozione | 16 |
-| SCENA 11 | volte su 10, contro l'invisibilità comprata | 14 |
-| SCENA 11 | quella del re (incantatore di 12° | 23 |
+| SCENA 11 | un incantesimo nella nube serve Concentrazione, alternativa | 16 |
+| SCENA 11 | un incantesimo nella nube serve Concentrazione, alternativa, alternativa | 14 |
+| SCENA 11 | incantatore di 12° | 23 |
 | SCENA 11 | Volontà | 17 |
 | SCENA 11 | prova di Forza | 25 |
 | SCENA 11 | Forza | 10 |
+| SCENA 11 | fa 2d6 entro 3 m, Riflessi | 20 |
 | SCENA 11 | se il gancio prende, Forza | 25 |
-| SCENA 11 | aiuta, +2 a testa (aiutare, Forza | 10 |
+| SCENA 11 | aiutare, Forza | 10 |
 | SCENA 11 | armatura magica), contatto 13, soffio 16d4 | 31 |
 | SCENA 11 | Presenza | 26 |
 | SCENA 11 | m, pungiglione +10 con veleno Tempra | 17 |
@@ -180,22 +177,27 @@ Il foglio del cast, l'inserto con le CD e l'indice dei read-aloud, presi dai com
 | SCENA 8 | la tenda, il seggio | Salvatore lead | 6 |
 | SCENA 9 | fra le tende, l'incontro che non capiscono | Andor lead | 6 |
 | SCENA 9 | l'anello | Andor lead | 2 |
+| SCENA 9 | sulle mura, lo stesso incontro | Andor lead | 6 |
 | SCENA 10 | le mura | Salvatore lead, LotR support | 9 |
 | SCENA 10 | il camminamento | Salvatore lead | 7 |
 | SCENA 11 | il cortile | Salvatore lead | 11 |
 | SCENA 11 | la visione, solo per Thorik | Mercer lead | 3 |
 | SCENA 11 | la runa sotto la scaglia | Salvatore lead | 4 |
+| SCENA 11 | la sfida del re | Mercer lead, Casa di Davide support | 10 |
+| SCENA 11 | la picchiata | Salvatore lead | 2 |
 | SCENA 12 | l'incudine, e l'incasso che si chiude | LotR lead | 10 |
 | SCENA 12 | l'ascia prende la parola | Mercer lead | 4 |
 | SCENA 12 | l'aura | LotR lead | 6 |
 | SCENA 12 | il torque | Casa di Davide lead | 5 |
-| SCENA 13 | l'incudine, 1 di 3: la profezia compiuta | Casa di Davide lead | 5 |
-| SCENA 13 | l'incudine, 2 di 3: il canto | Salvatore | 7 |
-| SCENA 13 | l'incudine, 3 di 3: la voce | LotR lead | 6 |
-| SCENA 13 | la caduta, 1 di 3: la piena | LotR lead | 9 |
-| SCENA 13 | Hammerfist, quella che avete difeso stamattina, cresce come cresce una | — | 7 |
-| SCENA 13 | la caduta, 3 di 3: sei | LotR lead | 8 |
-| SCENA 13 | Per te il viaggio finisce di colpo, Thorik. La tua essenza è attirata | — | 7 |
-| SCENA 13 | Tordek. Tre respiri. Il primo è ancora tuo, nella luce rossa. Il secon | — | 9 |
-| SCENA 13 | il corpo nuovo, Hella come un seme | BG3 lead | 8 |
-| SCENA 13 | il corpo nuovo, Artemis buttato giù | Salvatore lead | 7 |
+| SCENA 13 | l'incudine: la forgia e il vento | LotR lead | 7 |
+| SCENA 13 | l'incudine, 1 di 3: la profezia compiuta | Casa di Davide lead | 4 |
+| SCENA 13 | l'incudine, 2 di 3: il canto | Salvatore lead | 7 |
+| SCENA 13 | l'incudine, 3 di 3: la voce | LotR lead | 7 |
+| SCENA 13 | la voce nella valle | LotR lead | 7 |
+| SCENA 13 | la caduta, 1 di 3: la piena | LotR lead | 12 |
+| SCENA 13 | la caduta, 2 di 3: la fortezza che cresce | LotR lead | 10 |
+| SCENA 13 | la caduta, 3 di 3: sei | LotR lead | 11 |
+| SCENA 13 | Per te lo strappo finisce di colpo, Thorik, come un martello che trova | — | 7 |
+| SCENA 13 | Tordek. Tre respiri. Il primo è ancora tuo, nel rosso. Il secondo non | — | 8 |
+| SCENA 13 | il corpo nuovo, Hella come un seme | BG3 lead | 9 |
+| SCENA 13 | il corpo nuovo, Artemis buttato giù | Salvatore lead | 9 |

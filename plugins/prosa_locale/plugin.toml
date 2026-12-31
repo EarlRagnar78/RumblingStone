@@ -1,0 +1,25 @@
+# plugin.toml — il plugin «prosa_locale» di dm.py (R-317, lotto 3, ADR-0193): i tool che avviano o
+# interrogano un server locale per leggere o riscrivere la prosa (LanguageTool, un modello compatibile
+# OpenAI). Spegnerlo (`dm.py integrazioni disabilita prosa_locale`) li toglie dal registro, dal server
+# MCP e dall'API; nel repo resta acceso e le uscite sono identiche a prima.
+nome = "prosa_locale"
+versione = "0.1.0"
+descrizione = "I server locali di prosa: LanguageTool e il modello compatibile OpenAI."
+canale = "unstable"
+modulo = "plugin.py"
+capacita = ["prosa_locale.languagetool", "prosa_locale.modello"]
+
+# I tool del manifest che appartengono a questo plugin. Gli id sono quelli di scripts/tools.manifest.json.
+strumenti = ["avvia_languagetool", "banco_prosa_locale"]
+
+[[dipendenze_esterne]]
+nome = "java"
+tipo = "binario"
+obbligatoria = false
+nota = "Serve ad avvia_languagetool; con Maven scarica i jar la prima volta."
+
+[[dipendenze_esterne]]
+nome = "llama-server"
+tipo = "servizio"
+obbligatoria = false
+nota = "Un endpoint compatibile OpenAI sul proprio computer, per banco_prosa_locale."

@@ -1,0 +1,298 @@
+# sistemi/dnd35/dati/veleni_malattie.toml — veleni e malattie d'esempio dell'SRD 3.5
+#
+# GENERATO da plans/esperimenti/r292-veleni-malattie/estrai_veleni_malattie.py da SRD 3.5, Special Abilities (olimot/srd-v3.5-md@c7f30a0c)
+# (Open Game Content, OGL 1.0a). Non si corregge a mano. Solo nome, via, CD, tiro salvezza, tempi,
+# danni come dadi e prezzo; nessuna descrizione (R-292, lotto 4).
+
+[[veleni]]
+nome = "Nitharit"
+via = "contact"
+cd = 13
+danno_iniziale = "0"
+danno_secondario = "3d6 Con"
+prezzo_mo = 650
+
+[[veleni]]
+nome = "Sassone leaf residue"
+via = "contact"
+cd = 16
+danno_iniziale = "2d12 hp"
+danno_secondario = "1d6 Con"
+prezzo_mo = 300
+
+[[veleni]]
+nome = "Malyss root paste"
+via = "contact"
+cd = 16
+danno_iniziale = "1 Dex"
+danno_secondario = "2d4 Dex"
+prezzo_mo = 500
+
+[[veleni]]
+nome = "Terinav root"
+via = "contact"
+cd = 16
+danno_iniziale = "1d6 Dex"
+danno_secondario = "2d6 Dex"
+prezzo_mo = 750
+
+[[veleni]]
+nome = "Black lotus extract"
+via = "contact"
+cd = 20
+danno_iniziale = "3d6 Con"
+danno_secondario = "3d6 Con"
+prezzo_mo = 4500
+
+[[veleni]]
+nome = "Dragon bile"
+via = "contact"
+cd = 26
+danno_iniziale = "3d6 Str"
+danno_secondario = "0"
+prezzo_mo = 1500
+
+[[veleni]]
+nome = "Striped toadstool"
+via = "ingested"
+cd = 11
+danno_iniziale = "1 Wis"
+danno_secondario = "2d6 Wis + 1d4 Int"
+prezzo_mo = 180
+
+[[veleni]]
+nome = "Arsenic"
+via = "ingested"
+cd = 13
+danno_iniziale = "1 Con"
+danno_secondario = "1d8 Con"
+prezzo_mo = 120
+
+[[veleni]]
+nome = "Id moss"
+via = "ingested"
+cd = 14
+danno_iniziale = "1d4 Int"
+danno_secondario = "2d6 Int"
+prezzo_mo = 125
+
+[[veleni]]
+nome = "Oil of taggit"
+via = "ingested"
+cd = 15
+danno_iniziale = "0"
+danno_secondario = "Unconsciousness"
+prezzo_mo = 90
+
+[[veleni]]
+nome = "Lich dust"
+via = "ingested"
+cd = 17
+danno_iniziale = "2d6 Str"
+danno_secondario = "1d6 Str"
+prezzo_mo = 250
+
+[[veleni]]
+nome = "Dark reaver powder"
+via = "ingested"
+cd = 18
+danno_iniziale = "2d6 Con"
+danno_secondario = "1d6 Con + 1d6 Str"
+prezzo_mo = 300
+
+[[veleni]]
+nome = "Ungol dust"
+via = "inhaled"
+cd = 15
+danno_iniziale = "1 Cha"
+danno_secondario = "1d6 Cha + 1 Cha"
+prezzo_mo = 1000
+
+[[veleni]]
+nome = "Insanity mist"
+via = "inhaled"
+cd = 15
+danno_iniziale = "1d4 Wis"
+danno_secondario = "2d6 Wis"
+prezzo_mo = 1500
+
+[[veleni]]
+nome = "Burnt othur fumes"
+via = "inhaled"
+cd = 18
+danno_iniziale = "1 Con"
+danno_secondario = "3d6 Con"
+prezzo_mo = 2100
+
+[[veleni]]
+nome = "Black adder venom"
+via = "injury"
+cd = 11
+danno_iniziale = "1d6 Con"
+danno_secondario = "1d6 Con"
+prezzo_mo = 120
+
+[[veleni]]
+nome = "Small centipede poison"
+via = "injury"
+cd = 11
+danno_iniziale = "1d2 Dex"
+danno_secondario = "1d2 Dex"
+prezzo_mo = 90
+
+[[veleni]]
+nome = "Bloodroot"
+via = "injury"
+cd = 12
+danno_iniziale = "0"
+danno_secondario = "1d4 Con + 1d3 Wis"
+prezzo_mo = 100
+
+[[veleni]]
+nome = "Drow poison"
+via = "injury"
+cd = 13
+danno_iniziale = "Unconsciousness"
+danno_secondario = "Unconsciousness for 2d4 hours"
+
+[[veleni]]
+nome = "Greenblood oil"
+via = "injury"
+cd = 13
+danno_iniziale = "1 Con"
+danno_secondario = "1d2 Con"
+prezzo_mo = 100
+
+[[veleni]]
+nome = "Blue whinnis"
+via = "injury"
+cd = 14
+danno_iniziale = "1 Con"
+danno_secondario = "Unconsciousness"
+prezzo_mo = 120
+
+[[veleni]]
+nome = "Medium spider venom"
+via = "injury"
+cd = 14
+danno_iniziale = "1d4 Str"
+danno_secondario = "1d4 Str"
+prezzo_mo = 150
+
+[[veleni]]
+nome = "Shadow essence"
+via = "injury"
+cd = 17
+danno_iniziale = "1 Str"
+danno_secondario = "2d6 Str"
+prezzo_mo = 250
+
+[[veleni]]
+nome = "Wyvern poison"
+via = "injury"
+cd = 17
+danno_iniziale = "2d6 Con"
+danno_secondario = "2d6 Con"
+prezzo_mo = 3000
+
+[[veleni]]
+nome = "Large scorpion venom"
+via = "injury"
+cd = 18
+danno_iniziale = "1d6 Str"
+danno_secondario = "1d6 Str"
+prezzo_mo = 200
+
+[[veleni]]
+nome = "Giant wasp poison"
+via = "injury"
+cd = 18
+danno_iniziale = "1d6 Dex"
+danno_secondario = "1d6 Dex"
+prezzo_mo = 210
+
+[[veleni]]
+nome = "Deathblade"
+via = "injury"
+cd = 20
+danno_iniziale = "1d6 Con"
+danno_secondario = "2d6 Con"
+prezzo_mo = 1800
+
+[[veleni]]
+nome = "Purple worm poison"
+via = "injury"
+cd = 24
+danno_iniziale = "1d6 Str"
+danno_secondario = "2d6 Str"
+prezzo_mo = 700
+
+[[malattie]]
+nome = "Blinding sickness"
+via = "ingested"
+cd = 16
+incubazione = "1d3 days"
+danno = "1d4 Str"
+
+[[malattie]]
+nome = "Cackle fever"
+via = "inhaled"
+cd = 16
+incubazione = "1 day"
+danno = "1d6 Wis"
+
+[[malattie]]
+nome = "Demon fever"
+via = "injury"
+cd = 18
+incubazione = "1 day"
+danno = "1d6 Con"
+
+[[malattie]]
+nome = "Devil chills"
+via = "injury"
+cd = 14
+incubazione = "1d4 days"
+danno = "1d4 Str"
+
+[[malattie]]
+nome = "Filth fever"
+via = "injury"
+cd = 12
+incubazione = "1d3 days"
+danno = "1d3 Dex, 1d3 Con"
+
+[[malattie]]
+nome = "Mindfire"
+via = "inhaled"
+cd = 12
+incubazione = "1 day"
+danno = "1d4 Int"
+
+[[malattie]]
+nome = "Mummy rot"
+via = "contact"
+cd = 20
+incubazione = "1 day"
+danno = "1d6 Con"
+
+[[malattie]]
+nome = "Red ache"
+via = "injury"
+cd = 15
+incubazione = "1d3 days"
+danno = "1d6 Str"
+
+[[malattie]]
+nome = "Shakes"
+via = "contact"
+cd = 13
+incubazione = "1 day"
+danno = "1d8 Dex"
+
+[[malattie]]
+nome = "Slimy doom"
+via = "contact"
+cd = 14
+incubazione = "1 day"
+danno = "1d4 Con"

@@ -60,7 +60,7 @@ che sblocca quel contributo — e molto altro.
   contrabbando di statue e col Mythal (le statue-golem!).
 
 **Perché il Palio decide la guerra**: i membri del **Consiglio di Rethmar restano a
-Rethmar** (le sedute canoniche Day 30/33/35 si tengono lì) — a Channathgate operano i loro
+Rethmar** (le sedute canoniche Day 29/33/39 si tengono lì) — a Channathgate operano i loro
 **emissari e agenti** (Pesa-Oro per Kaal, Sethis Vhal per Valerius, Nania Seriv del Traghetto per Lorana, ecc.:
 vedi STATBLOCCHI §4.2), venuti a mendicare aiuto e a comprare il Palio ciascuno per la
 propria fazione. Il Consiglio di Channathgate,
@@ -323,7 +323,7 @@ partire per Channathgate.
 [ Il Palio di Channathgate ]         → i PG corrono per attivare la Meraviglia scelta
 ```
 
-- **Durante il Consiglio** (`Consiglio_Rethmar.md`, sessioni Day 30/33/35): i PG
+- **Durante il Consiglio** (`Consiglio_Rethmar.md`, sessioni Day 29/33/39): i PG
   intercettano che il Circolo degli Otto esiste ma è bloccato dal veto di Kaal / mancanza
   di Matrice.
 - **Registri di Valerius**: rivelano i **Golem dormienti** e la rete di statue del

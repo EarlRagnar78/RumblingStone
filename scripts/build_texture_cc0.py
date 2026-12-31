@@ -156,7 +156,7 @@ def _sorgente_cartella(cartella: Path, tid: str) -> tuple[bytes, dict]:
 def tessera(Image, dati: bytes) -> bytes:
     """La diffusa ridotta a LATO×LATO, webp. Una texture di Poly Haven si ripete
     senza giunte, e la riduzione intera la lascia ripetibile."""
-    im = Image.open(io.BytesIO(dati)).convert("RGB").resize((LATO, LATO), Image.LANCZOS)
+    im = Image.open(io.BytesIO(dati), formats=("PNG", "JPEG", "WEBP")).convert("RGB").resize((LATO, LATO), Image.LANCZOS)
     out = io.BytesIO()
     im.save(out, "WEBP", quality=QUALITA, method=6)
     return out.getvalue()

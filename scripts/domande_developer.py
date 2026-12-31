@@ -75,6 +75,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import copertura_scene as cs  # noqa: E402
 from dmcore.sistemi import sistema_di  # noqa: E402
+from dmcore.testo import _DIRETTIVE_INDICE  # noqa: E402
 from dmcore import sistemi as _S  # noqa: E402
 import componenti as comp  # noqa: E402
 
@@ -350,7 +351,9 @@ def analizza(testo: str, profilo: "dict | None" = None,
              con_ts: bool = True) -> "list[tuple[str, str, str]]":
     """(regola, scena, dettaglio) per ogni domanda senza risposta nel testo."""
     profilo = profilo or {}
-    testo = cs.pulisci(testo)
+    # le direttive dell'indice («<!-- livello: EL 11 -->») non sono testo di
+    # scena: un «EL» scritto lì non fa di una sezione uno scontro
+    testo = cs.pulisci(_DIRETTIVE_INDICE.sub("", testo))
     scene = cs.scene(testo, profilo.get("scena", cs.SCENA_DEF), profilo.get("escludi"))
     boss = _scene_boss(testo, scene)
     apl = profilo.get("apl", APL_CAMPAGNA)

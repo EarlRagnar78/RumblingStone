@@ -1,6 +1,6 @@
 # ADR-0138 — La coda della memoria storica ha un cancello
 
-**Stato**: accettata (2026-11-18)
+**Stato**: accettata (2026-11-18), aggiornata il 2026-12-24 (R-151, punti 6 e 7)
 **Data**: 2026-11-18
 **Decisione-fonte**: il DM (Jfs), 2026-11-18, chat di progetto, dopo aver scelto la coda per thread di [ADR-0137](ADR-0137-la-memoria-storica-si-scrive-a-ogni-blocco-di-lavoro-non-solo-al-merge.md): «aggiungi anche il cancello di verifica per il punto 3 per superare dall'inizio il limite trovato».
 **Rapporti**: completa il punto 3 di ADR-0137, che lasciava la voce a fine blocco come sola regola scritta. Estende il cancello di forma di [ADR-0127](ADR-0127-la-memoria-corta-archivia-nel-repo-prima-di-togliere.md).
@@ -46,6 +46,28 @@ mani di chi risolve un thread e della routine del lunedì.
    si legge (per esempio `MS-????` copiata a mano dalla coda), che prima
    spariva dentro la voce precedente.
 
+### Aggiornamento del 2026-12-24 (R-151)
+
+Il 2026-12-24 la coda aveva 151 difetti di testa o di nome del file e 333
+voci senza tutti i campi: il controllo c'era, ma nessuno lo lanciava fra un
+lunedì e l'altro. Il coordinatore ha chiesto che da una data fissata ogni
+voce nuova sia completa, verificata da sola su tutti i file.
+
+6. **`--complete-dal [DATA]`** (se omessa, 2027-01-04), con `--check`,
+   `--thread` e `--threads`: le voci incomplete datate prima si contano e non
+   bocciano, quelle da quella data in poi sì. Teste malformate, date
+   illeggibili e nomi di file sbagliati bocciano sempre. `--piega` rifiuta
+   l'opzione: nel repo entra solo una coda tutta in forma.
+7. **`--hook-scrittura`**, un hook `PostToolUse` su Bash, Edit e Write in
+   `.claude/settings.json`: quando una chiamata nomina un file della coda lo
+   controlla ed esce 2 con i difetti; se nomina solo la cartella li controlla
+   tutti. Costa 0,07 s quando la coda non c'entra e 0,15 s quando c'entra
+   (mediane; massimo 0,3 s). Un errore interno esce 0: un hook rotto non
+   ferma il lavoro. Il suo canale è testing (ADR-0099), non bloccante.
+
+Le voci di prima del 2027-01-04 si completano a parte (R-372), solo da fonte
+verificabile.
+
 ## Conseguenze
 
 - Thread risolti dal 2026-11-12 senza voce: 13 su 13, ora misurabili con un
@@ -62,8 +84,11 @@ mani di chi risolve un thread e della routine del lunedì.
 - Alla prima prova vera la piega si è fermata su un file della coda scritto
   da un altro thread senza la testa «### MS-????»: il cancello fa il suo
   lavoro, e finché quel file non è corretto la piega del lunedì non passa.
-- **Cosa il cancello non vede.** Non parte da solo: se nessuno lo lancia
-  non boccia niente. Non sa di una card chiusa dentro un thread ancora
+- **Cosa il cancello non vede.** Fino al 2026-12-24 non partiva da solo. Con
+  il punto 7 parte a ogni scrittura che nomina la coda, ma avvisa dopo che il
+  file è scritto, scatta anche su una lettura e non vede chi scrive senza
+  nominare la cartella: per quei casi resta il controllo del lunedì. Una voce
+  nuova con una data vecchia passa per vecchia. Non sa di una card chiusa dentro un thread ancora
   aperto. Non giudica se la voce dice tutto: controlla la forma e una
   lunghezza minima. Il titolo del thread deve essere quello dell'elenco: un
   thread rinominato dopo aver scritto la voce risulta senza voce finché il

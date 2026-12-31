@@ -1,0 +1,1726 @@
+# sistemi/pf2e/dati/trappole.toml: i pericoli (trappole, infestazioni, ambientali) (R-320, lotto 3)
+#
+# GENERATO da plans/esperimenti/r320-pf2e-pericoli/estrai_pericoli_pf2e.py dall'indice di Archives of
+# Nethys (Community Use Policy di Paizo, OGL 1.0a). Non si corregge a mano. Solo nomi e numeri.
+# `legacy`: stesso nome in un manuale più recente (deduzione per data di uscita). `*_avventura_per_fonte`:
+# Product Identity di Paizo: solo il conto per titolo di prodotto, nessun nome di pericolo, malattia o maledizione.
+
+[[pericoli]]
+nome = "Armageddon Orb"
+fonte = "GM Core"
+rarita = "rare"
+livello = 23
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 10
+tratti = ["Magical", "Rare", "Trap"]
+
+[[pericoli]]
+nome = "Banshee's Symphony"
+fonte = "Core Rulebook"
+rarita = "common"
+livello = 18
+tipo = "Trap"
+complessita = "Complex"
+tratti = ["Complex", "Magical", "Trap"]
+
+[[pericoli]]
+nome = "Blood Tears"
+fonte = "Book of the Dead"
+rarita = "common"
+livello = 10
+tipo = "Haunt"
+complessita = "Simple"
+cd_furtivita = 32
+tratti = ["Haunt"]
+
+[[pericoli]]
+nome = "Blood-Soaked Soil"
+fonte = "Book of the Dead"
+rarita = "common"
+livello = 0
+tipo = "Haunt"
+complessita = "Simple"
+cd_furtivita = 16
+tratti = ["Haunt"]
+
+[[pericoli]]
+nome = "Bloodthirsty Toy"
+fonte = "Book of the Dead"
+rarita = "common"
+livello = 2
+tipo = "Haunt"
+complessita = "Simple"
+cd_furtivita = 17
+tratti = ["Haunt"]
+
+[[pericoli]]
+nome = "Bloodthirsty Urge"
+fonte = "GM Core"
+rarita = "common"
+livello = 10
+tipo = "Haunt"
+complessita = "Simple"
+cd_furtivita = 31
+tratti = ["Haunt"]
+
+[[pericoli]]
+nome = "Boneburst"
+fonte = "War of Immortals"
+rarita = "rare"
+livello = 14
+complessita = "Complex"
+tratti = ["Complex", "Magical", "Rare", "Unholy"]
+
+[[pericoli]]
+nome = "Bottomless Pit"
+fonte = "GM Core"
+rarita = "common"
+livello = 9
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 30
+tratti = ["Magical", "Mechanical", "Trap"]
+
+[[pericoli]]
+nome = "Bounding Hounds"
+fonte = "Dark Archive"
+rarita = "common"
+livello = 13
+tipo = "Haunt"
+complessita = "Complex"
+cd_furtivita = 37
+tratti = ["Complex", "Haunt"]
+
+[[pericoli]]
+nome = "Brown Mold"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 2
+tipo = "Environmental"
+complessita = "Simple"
+cd_furtivita = 21
+tratti = ["Environmental", "Fungus"]
+
+[[pericoli]]
+nome = "Call of the Void"
+fonte = "Dark Archive (Remastered)"
+rarita = "unique"
+livello = 12
+tipo = "Environmental"
+complessita = "Complex"
+cd_furtivita = 25
+tratti = ["Complex", "Environmental", "Magical", "Unique"]
+
+[[pericoli]]
+nome = "Cannibalistic Echoes"
+fonte = "Book of the Dead"
+rarita = "common"
+livello = 16
+tipo = "Haunt"
+complessita = "Simple"
+cd_furtivita = 42
+tratti = ["Haunt"]
+
+[[pericoli]]
+nome = "Clone Mirrors"
+fonte = "Dark Archive (Remastered)"
+rarita = "common"
+livello = 6
+tipo = "Trap"
+complessita = "Complex"
+cd_furtivita = 21
+tratti = ["Complex", "Magical", "Trap"]
+
+[[pericoli]]
+nome = "Cold Spot"
+fonte = "Book of the Dead"
+rarita = "common"
+livello = 1
+tipo = "Haunt"
+complessita = "Simple"
+cd_furtivita = 17
+tratti = ["Haunt"]
+
+[[pericoli]]
+nome = "Collapsing Structure (Ebeshra)"
+fonte = "Monsters of Myth"
+rarita = "rare"
+livello = 15
+tipo = "Environmental"
+complessita = "Complex"
+tratti = ["Complex", "Environmental", "Kaiju", "Rare"]
+
+[[pericoli]]
+nome = "Confounding Betrayal"
+fonte = "GM Core"
+rarita = "common"
+livello = 8
+tipo = "Haunt"
+complessita = "Complex"
+tratti = ["Complex", "Haunt"]
+
+[[pericoli]]
+nome = "Confounding Portal"
+fonte = "Dark Archive (Remastered)"
+rarita = "common"
+livello = 0
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 16
+tratti = ["Illusion", "Magical", "Mental", "Trap"]
+
+[[pericoli]]
+nome = "Constricting Hall"
+fonte = "Dark Archive (Remastered)"
+rarita = "common"
+livello = 8
+tipo = "Trap"
+complessita = "Complex"
+cd_furtivita = 31
+tratti = ["Complex", "Magical", "Trap"]
+
+[[pericoli]]
+nome = "Cracked Earth"
+fonte = "Impossible Lands"
+rarita = "common"
+livello = 3
+tipo = "Environmental"
+complessita = "Simple"
+cd_furtivita = 22
+tratti = ["Environmental"]
+
+[[pericoli]]
+nome = "Crystal Pin"
+fonte = "Monsters of Myth"
+rarita = "rare"
+livello = 20
+tipo = "Environmental"
+complessita = "Simple"
+cd_furtivita = 10
+tratti = ["Abjuration", "Divine", "Environmental", "Kaiju", "Rare"]
+
+[[pericoli]]
+nome = "Dance of Death"
+fonte = "GM Core"
+rarita = "common"
+livello = 16
+tipo = "Haunt"
+complessita = "Complex"
+tratti = ["Complex", "Haunt"]
+
+[[pericoli]]
+nome = "Darkside Mirror"
+fonte = "Dark Archive (Remastered)"
+rarita = "common"
+livello = 14
+tipo = "Haunt"
+complessita = "Complex"
+tratti = ["Complex", "Haunt"]
+
+[[pericoli]]
+nome = "Desperate Hunger"
+fonte = "Book of the Dead"
+rarita = "common"
+livello = 12
+tipo = "Haunt"
+complessita = "Simple"
+cd_furtivita = 35
+tratti = ["Haunt"]
+
+[[pericoli]]
+nome = "Disembodied Voices"
+fonte = "Book of the Dead"
+rarita = "common"
+livello = 0
+tipo = "Haunt"
+complessita = "Simple"
+cd_furtivita = 16
+tratti = ["Haunt"]
+
+[[pericoli]]
+nome = "Disorienting Illusions"
+fonte = "Dark Archive (Remastered)"
+rarita = "common"
+livello = 1
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 20
+tratti = ["Illusion", "Magical", "Trap", "Visual"]
+
+[[pericoli]]
+nome = "Distortion Mirror"
+fonte = "Dark Archive (Remastered)"
+rarita = "common"
+livello = 14
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 38
+tratti = ["Magical", "Transmutation", "Trap"]
+
+[[pericoli]]
+nome = "Drowning Pit"
+fonte = "GM Core"
+rarita = "common"
+livello = 3
+tipo = "Trap"
+complessita = "Complex"
+cd_furtivita = 22
+tratti = ["Complex", "Mechanical", "Trap"]
+
+[[pericoli]]
+nome = "Ectoplasmic Grasp"
+fonte = "Book of the Dead"
+rarita = "common"
+livello = 5
+tipo = "Haunt"
+complessita = "Simple"
+cd_furtivita = 23
+tratti = ["Haunt"]
+
+[[pericoli]]
+nome = "Electric Latch Rune"
+fonte = "GM Core"
+rarita = "common"
+livello = 3
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 20
+tratti = ["Electricity", "Magical", "Trap"]
+
+[[pericoli]]
+nome = "Entombed Spirit"
+fonte = "Book of the Dead"
+rarita = "common"
+livello = 2
+tipo = "Haunt"
+complessita = "Complex"
+tratti = ["Complex", "Haunt"]
+
+[[pericoli]]
+nome = "Entrapping Chair"
+fonte = "Dark Archive (Remastered)"
+rarita = "common"
+livello = 5
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 26
+tratti = ["Mechanical", "Trap"]
+
+[[pericoli]]
+nome = "Eternal Flame"
+fonte = "GM Core"
+rarita = "common"
+livello = 7
+tipo = "Haunt"
+complessita = "Complex"
+tratti = ["Complex", "Haunt"]
+
+[[pericoli]]
+nome = "Exhaling Portal"
+fonte = "Dark Archive (Remastered)"
+rarita = "common"
+livello = 9
+tipo = "Trap"
+complessita = "Complex"
+cd_furtivita = 33
+tratti = ["Complex", "Magical", "Trap"]
+
+[[pericoli]]
+nome = "False Floor"
+fonte = "Dark Archive (Remastered)"
+rarita = "common"
+livello = 3
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 23
+tratti = ["Illusion", "Magical", "Trap"]
+
+[[pericoli]]
+nome = "False Step Floor"
+fonte = "Dark Archive (Remastered)"
+rarita = "common"
+livello = 6
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 25
+tratti = ["Conjuration", "Magical", "Teleportation", "Trap"]
+
+[[pericoli]]
+nome = "Final Words"
+fonte = "Book of the Dead"
+rarita = "common"
+livello = 4
+tipo = "Haunt"
+complessita = "Simple"
+cd_furtivita = 22
+tratti = ["Haunt"]
+
+[[pericoli]]
+nome = "Fireball Rune"
+fonte = "GM Core"
+rarita = "common"
+livello = 5
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 24
+tratti = ["Fire", "Magical", "Trap"]
+
+[[pericoli]]
+nome = "Flensing Blades"
+fonte = "GM Core"
+rarita = "common"
+livello = 12
+tipo = "Haunt"
+complessita = "Complex"
+tratti = ["Complex", "Haunt"]
+
+[[pericoli]]
+nome = "Flood of Spirits"
+fonte = "Book of the Dead"
+rarita = "common"
+livello = 18
+tipo = "Haunt"
+complessita = "Simple"
+cd_furtivita = 45
+tratti = ["Haunt"]
+
+[[pericoli]]
+nome = "Frenetic Musician"
+fonte = "Book of the Dead"
+rarita = "common"
+livello = 8
+tipo = "Haunt"
+complessita = "Simple"
+cd_furtivita = 28
+tratti = ["Haunt"]
+
+[[pericoli]]
+nome = "Frozen Moment"
+fonte = "Core Rulebook"
+rarita = "common"
+livello = 17
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 40
+tratti = ["Magical", "Trap"]
+
+[[pericoli]]
+nome = "Ghost Stampede"
+fonte = "Book of the Dead"
+rarita = "common"
+livello = 15
+tipo = "Haunt"
+complessita = "Complex"
+tratti = ["Complex", "Haunt"]
+
+[[pericoli]]
+nome = "Ghostly Choir"
+fonte = "GM Core"
+rarita = "common"
+livello = 6
+tipo = "Haunt"
+complessita = "Simple"
+cd_furtivita = 20
+tratti = ["Haunt"]
+
+[[pericoli]]
+nome = "Glimpse Grave"
+fonte = "Book of the Dead"
+rarita = "common"
+livello = 20
+tipo = "Haunt"
+complessita = "Simple"
+cd_furtivita = 48
+tratti = ["Haunt"]
+
+[[pericoli]]
+nome = "Grasp of the Damned"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 17
+tipo = "Haunt"
+complessita = "Simple"
+cd_furtivita = 43
+tratti = ["Haunt"]
+
+[[pericoli]]
+nome = "Grasping Dead"
+fonte = "Book of the Dead"
+rarita = "common"
+livello = 5
+tipo = "Haunt"
+complessita = "Complex"
+tratti = ["Complex", "Haunt"]
+
+[[pericoli]]
+nome = "Green Slime"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 9
+tipo = "Environmental"
+complessita = "Simple"
+cd_furtivita = 30
+tratti = ["Environmental"]
+
+[[pericoli]]
+nome = "Hallucination Powder Trap"
+fonte = "GM Core"
+rarita = "common"
+livello = 6
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 24
+tratti = ["Magical", "Trap"]
+
+[[pericoli]]
+nome = "Hammer Of Forbiddance"
+fonte = "GM Core"
+rarita = "common"
+livello = 11
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 30
+tratti = ["Magical", "Mechanical", "Trap"]
+
+[[pericoli]]
+nome = "Hammer of Forbiddance"
+fonte = "Core Rulebook"
+rarita = "common"
+livello = 11
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 30
+tratti = ["Magical", "Mechanical", "Trap"]
+
+[[pericoli]]
+nome = "Hampering Web"
+fonte = "GM Core"
+rarita = "common"
+livello = 1
+tipo = "Environmental"
+complessita = "Simple"
+cd_furtivita = 18
+tratti = ["Environmental"]
+
+[[pericoli]]
+nome = "Hidden Pit"
+fonte = "GM Core"
+rarita = "common"
+livello = 0
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 18
+tratti = ["Mechanical", "Trap"]
+
+[[pericoli]]
+nome = "Insistent Privacy Fence"
+fonte = "Guns & Gears (Remastered)"
+rarita = "rare"
+livello = 8
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 30
+tratti = ["Electricity", "Mechanical", "Rare", "Trap"]
+
+[[pericoli]]
+nome = "Jealous Abjurer"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 11
+tipo = "Haunt"
+complessita = "Simple"
+cd_furtivita = 33
+tratti = ["Haunt"]
+
+[[pericoli]]
+nome = "Lava Flume Tubes"
+fonte = "Core Rulebook"
+rarita = "common"
+livello = 10
+tipo = "Trap"
+complessita = "Complex"
+tratti = ["Complex", "Mechanical", "Trap"]
+
+[[pericoli]]
+nome = "Lightning's Dance"
+fonte = "War of Immortals"
+rarita = "rare"
+livello = 11
+complessita = "Complex"
+cd_furtivita = 33
+tratti = ["Complex", "Kaiju", "Mythic", "Primal", "Rare"]
+
+[[pericoli]]
+nome = "Locking Door"
+fonte = "Book of the Dead"
+rarita = "common"
+livello = -1
+tipo = "Haunt"
+complessita = "Simple"
+cd_furtivita = 18
+tratti = ["Haunt"]
+
+[[pericoli]]
+nome = "Malevolent Mannequins"
+fonte = "Guns & Gears (Remastered)"
+rarita = "uncommon"
+livello = 14
+tipo = "Haunt"
+complessita = "Complex"
+tratti = ["Clockwork", "Complex", "Haunt", "Mechanical", "Uncommon"]
+
+[[pericoli]]
+nome = "Mana Whorl"
+fonte = "Impossible Lands"
+rarita = "common"
+livello = 7
+tipo = "Environmental"
+complessita = "Complex"
+tratti = ["Complex", "Environmental", "Magical"]
+
+[[pericoli]]
+nome = "Mirror Door"
+fonte = "Dark Archive (Remastered)"
+rarita = "common"
+livello = -1
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 15
+tratti = ["Magical", "Trap", "Visual"]
+
+[[pericoli]]
+nome = "Perilous Flash Flood"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 10
+tipo = "Environmental"
+complessita = "Complex"
+tratti = ["Complex", "Environmental"]
+
+[[pericoli]]
+nome = "Phantom Footsteps"
+fonte = "Book of the Dead"
+rarita = "common"
+livello = -1
+tipo = "Haunt"
+complessita = "Simple"
+cd_furtivita = 15
+tratti = ["Haunt"]
+
+[[pericoli]]
+nome = "Phantom Jailer"
+fonte = "Book of the Dead"
+rarita = "common"
+livello = 3
+tipo = "Haunt"
+complessita = "Simple"
+cd_furtivita = 20
+tratti = ["Haunt"]
+
+[[pericoli]]
+nome = "Pharaoh's Ward"
+fonte = "GM Core"
+rarita = "common"
+livello = 7
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 25
+tratti = ["Magical", "Trap"]
+
+[[pericoli]]
+nome = "Planar Rift"
+fonte = "GM Core"
+rarita = "common"
+livello = 13
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 35
+tratti = ["Magical", "Trap"]
+
+[[pericoli]]
+nome = "Planar Tear"
+fonte = "Monsters of Myth"
+rarita = "rare"
+livello = 22
+tipo = "Environmental"
+complessita = "Complex"
+tratti = ["Complex", "Conjuration", "Divine", "Environmental", "Kaiju", "Rare", "Teleportation"]
+
+[[pericoli]]
+nome = "Plummeting Doom"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 15
+tipo = "Haunt"
+complessita = "Simple"
+cd_furtivita = 40
+tratti = ["Haunt"]
+
+[[pericoli]]
+nome = "Poisoned Dart Gallery"
+fonte = "GM Core"
+rarita = "common"
+livello = 8
+tipo = "Trap"
+complessita = "Complex"
+cd_furtivita = 31
+tratti = ["Complex", "Mechanical", "Trap"]
+
+[[pericoli]]
+nome = "Poisoned Lock"
+fonte = "GM Core"
+rarita = "common"
+livello = 1
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 17
+tratti = ["Mechanical", "Trap"]
+
+[[pericoli]]
+nome = "Poisonous Mold"
+fonte = "GM Core"
+rarita = "common"
+livello = 2
+tipo = "Environmental"
+complessita = "Simple"
+cd_furtivita = 21
+tratti = ["Environmental", "Fungus"]
+
+[[pericoli]]
+nome = "Polymorph Trap"
+fonte = "GM Core"
+rarita = "common"
+livello = 12
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 34
+tratti = ["Magical", "Trap"]
+
+[[pericoli]]
+nome = "Primal Chaos Aura"
+fonte = "War of Immortals"
+rarita = "rare"
+livello = 5
+complessita = "Complex"
+cd_furtivita = 26
+tratti = ["Complex", "Kaiju", "Magical", "Mythic", "Primal", "Rare"]
+
+[[pericoli]]
+nome = "Quaking Slither"
+fonte = "Monsters of Myth"
+rarita = "rare"
+livello = 14
+tipo = "Environmental"
+complessita = "Simple"
+cd_furtivita = 10
+tratti = ["Environmental", "Kaiju", "Rare"]
+
+[[pericoli]]
+nome = "Quicksand"
+fonte = "GM Core"
+rarita = "common"
+livello = 3
+tipo = "Environmental"
+complessita = "Complex"
+tratti = ["Complex", "Environmental"]
+
+[[pericoli]]
+nome = "Reflected Desires"
+fonte = "Dark Archive (Remastered)"
+rarita = "common"
+livello = 1
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 17
+tratti = ["Enchantment", "Magical", "Mental", "Trap", "Visual"]
+
+[[pericoli]]
+nome = "Sadistic Conductor"
+fonte = "Book of the Dead"
+rarita = "common"
+livello = 4
+tipo = "Haunt"
+complessita = "Complex"
+tratti = ["Complex", "Haunt"]
+
+[[pericoli]]
+nome = "Scythe Blades"
+fonte = "GM Core"
+rarita = "common"
+livello = 4
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 23
+tratti = ["Mechanical", "Trap"]
+
+[[pericoli]]
+nome = "Second Chance"
+fonte = "Core Rulebook"
+rarita = "common"
+livello = 21
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 44
+tratti = ["Magical", "Trap"]
+
+[[pericoli]]
+nome = "Shattered Window"
+fonte = "Book of the Dead"
+rarita = "common"
+livello = 1
+tipo = "Haunt"
+complessita = "Simple"
+cd_furtivita = 17
+tratti = ["Haunt"]
+
+[[pericoli]]
+nome = "Shrieker"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = -1
+tipo = "Environmental"
+complessita = "Simple"
+cd_furtivita = 12
+tratti = ["Environmental", "Fungus"]
+
+[[pericoli]]
+nome = "Shrinking Hall"
+fonte = "Dark Archive (Remastered)"
+rarita = "common"
+livello = 2
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 18
+tratti = ["Mechanical", "Trap"]
+
+[[pericoli]]
+nome = "Shrouded Assailant"
+fonte = "Dark Archive (Remastered)"
+rarita = "common"
+livello = 17
+tipo = "Haunt"
+complessita = "Complex"
+cd_furtivita = 43
+tratti = ["Complex", "Haunt"]
+
+[[pericoli]]
+nome = "Shuffling Hall"
+fonte = "Dark Archive (Remastered)"
+rarita = "common"
+livello = -1
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 15
+tratti = ["Mechanical", "Trap"]
+
+[[pericoli]]
+nome = "Sigil of Deepest Fears"
+fonte = "Dark Archive (Remastered)"
+rarita = "common"
+livello = 17
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 43
+tratti = ["Magical", "Trap"]
+
+[[pericoli]]
+nome = "Siphoning Spirit"
+fonte = "Book of the Dead"
+rarita = "common"
+livello = 19
+tipo = "Haunt"
+complessita = "Complex"
+tratti = ["Complex", "Haunt"]
+
+[[pericoli]]
+nome = "Slamming Door"
+fonte = "GM Core"
+rarita = "common"
+livello = 1
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 17
+tratti = ["Mechanical", "Trap"]
+
+[[pericoli]]
+nome = "Snowfall"
+fonte = "GM Core"
+rarita = "common"
+livello = 0
+tipo = "Environmental"
+complessita = "Simple"
+cd_furtivita = 16
+tratti = ["Environmental"]
+
+[[pericoli]]
+nome = "Spear Launcher"
+fonte = "GM Core"
+rarita = "common"
+livello = 2
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 20
+tratti = ["Mechanical", "Trap"]
+
+[[pericoli]]
+nome = "Spectral Reflection"
+fonte = "GM Core"
+rarita = "common"
+livello = 5
+tipo = "Haunt"
+complessita = "Simple"
+cd_furtivita = 26
+tratti = ["Haunt"]
+
+[[pericoli]]
+nome = "Spell Pitchers"
+fonte = "Impossible Lands"
+rarita = "common"
+livello = 1
+tipo = "Environmental"
+complessita = "Simple"
+cd_furtivita = 20
+tratti = ["Environmental"]
+
+[[pericoli]]
+nome = "Spinning Blade Pillar"
+fonte = "GM Core"
+rarita = "common"
+livello = 4
+tipo = "Trap"
+complessita = "Complex"
+cd_furtivita = 26
+tratti = ["Complex", "Mechanical", "Trap"]
+
+[[pericoli]]
+nome = "Spirit Cyclone"
+fonte = "Book of the Dead"
+rarita = "common"
+livello = 9
+tipo = "Haunt"
+complessita = "Complex"
+tratti = ["Complex", "Haunt"]
+
+[[pericoli]]
+nome = "Spirit Window"
+fonte = "Dark Archive (Remastered)"
+rarita = "common"
+livello = 20
+tipo = "Haunt"
+complessita = "Simple"
+cd_furtivita = 51
+tratti = ["Haunt"]
+
+[[pericoli]]
+nome = "Sportlebore"
+fonte = "Monster Core 2"
+rarita = "common"
+livello = 7
+complessita = "Simple"
+cd_furtivita = 26
+
+[[pericoli]]
+nome = "Steam Vents"
+fonte = "Guns & Gears (Remastered)"
+rarita = "uncommon"
+livello = 4
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 22
+tratti = ["Mechanical", "Steam", "Trap", "Uncommon"]
+
+[[pericoli]]
+nome = "Storm Discharge"
+fonte = "Monsters of Myth"
+rarita = "rare"
+livello = 18
+tipo = "Environmental"
+complessita = "Simple"
+cd_furtivita = 10
+tratti = ["Divine", "Electricity", "Environmental", "Evocation", "Kaiju", "Rare"]
+
+[[pericoli]]
+nome = "Summoning Rune"
+fonte = "GM Core"
+rarita = "common"
+livello = 1
+tipo = "Trap"
+complessita = "Complex"
+tratti = ["Complex", "Magical", "Trap"]
+
+[[pericoli]]
+nome = "Telekinetic Swarm Trap"
+fonte = "Core Rulebook"
+rarita = "common"
+livello = 12
+tipo = "Trap"
+complessita = "Complex"
+tratti = ["Complex", "Magical", "Mechanical", "Trap"]
+
+[[pericoli]]
+nome = "Thalassophobic Pool"
+fonte = "Dark Archive (Remastered)"
+rarita = "common"
+livello = 12
+tipo = "Trap"
+complessita = "Complex"
+cd_furtivita = 25
+tratti = ["Complex", "Magical", "Trap"]
+
+[[pericoli]]
+nome = "Titanic Flytrap"
+fonte = "GM Core"
+rarita = "common"
+livello = 4
+tipo = "Environmental"
+complessita = "Simple"
+cd_furtivita = 25
+tratti = ["Environmental"]
+
+[[pericoli]]
+nome = "Toppling Furniture"
+fonte = "Book of the Dead"
+rarita = "common"
+livello = 2
+tipo = "Haunt"
+complessita = "Simple"
+cd_furtivita = 18
+tratti = ["Haunt"]
+
+[[pericoli]]
+nome = "Treacherous Scree"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 3
+tipo = "Environmental"
+complessita = "Simple"
+cd_furtivita = 23
+tratti = ["Environmental"]
+
+[[pericoli]]
+nome = "Trump of the Oliphaunt"
+fonte = "War of Immortals"
+rarita = "rare"
+livello = 12
+tipo = "Environmental"
+complessita = "Complex"
+tratti = ["Complex", "Environmental", "Mythic", "Rare"]
+
+[[pericoli]]
+nome = "Violent Shove"
+fonte = "Book of the Dead"
+rarita = "common"
+livello = 3
+tipo = "Haunt"
+complessita = "Simple"
+cd_furtivita = 23
+tratti = ["Haunt"]
+
+[[pericoli]]
+nome = "Vorpal Executioner"
+fonte = "GM Core"
+rarita = "common"
+livello = 19
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 43
+tratti = ["Mechanical", "Trap"]
+
+[[pericoli]]
+nome = "Web Lurker Deadfall"
+fonte = "Bestiary"
+rarita = "common"
+livello = 3
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 23
+tratti = ["Mechanical", "Trap"]
+
+[[pericoli]]
+nome = "Web Lurker Noose"
+fonte = "Bestiary"
+rarita = "common"
+livello = 2
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 22
+tratti = ["Mechanical", "Trap"]
+
+[[pericoli]]
+nome = "Weight of Guilt"
+fonte = "Book of the Dead"
+rarita = "common"
+livello = 7
+tipo = "Haunt"
+complessita = "Simple"
+cd_furtivita = 30
+tratti = ["Haunt"]
+
+[[pericoli]]
+nome = "Wheel of Misery"
+fonte = "GM Core"
+rarita = "common"
+livello = 6
+tipo = "Trap"
+complessita = "Complex"
+tratti = ["Complex", "Magical", "Mechanical", "Trap"]
+
+[[pericoli]]
+nome = "Wind Surge"
+fonte = "War of Immortals"
+rarita = "rare"
+livello = 7
+complessita = "Simple"
+cd_furtivita = 27
+tratti = ["Kaiju", "Mythic", "Primal", "Rare"]
+
+[[pericoli]]
+nome = "Yellow Mold"
+fonte = "Core Rulebook"
+rarita = "common"
+livello = 8
+tipo = "Environmental"
+complessita = "Simple"
+cd_furtivita = 28
+tratti = ["Environmental", "Fungus"]
+
+[[pericoli_legacy]]
+nome = "Armageddon Orb"
+fonte = "Core Rulebook"
+rarita = "rare"
+livello = 23
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 10
+tratti = ["Magical", "Rare", "Trap"]
+
+[[pericoli_legacy]]
+nome = "Bloodthirsty Urge"
+fonte = "Core Rulebook"
+rarita = "common"
+livello = 10
+tipo = "Haunt"
+complessita = "Simple"
+cd_furtivita = 31
+tratti = ["Haunt"]
+
+[[pericoli_legacy]]
+nome = "Bottomless Pit"
+fonte = "Core Rulebook"
+rarita = "common"
+livello = 9
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 30
+tratti = ["Magical", "Mechanical", "Trap"]
+
+[[pericoli_legacy]]
+nome = "Call of the Void"
+fonte = "Dark Archive"
+rarita = "unique"
+livello = 12
+tipo = "Environmental"
+complessita = "Complex"
+cd_furtivita = 25
+tratti = ["Complex", "Environmental", "Magical", "Unique"]
+
+[[pericoli_legacy]]
+nome = "Clone Mirrors"
+fonte = "Dark Archive"
+rarita = "common"
+livello = 6
+tipo = "Trap"
+complessita = "Complex"
+cd_furtivita = 21
+tratti = ["Complex", "Magical", "Trap"]
+
+[[pericoli_legacy]]
+nome = "Confounding Betrayal"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 8
+tipo = "Haunt"
+complessita = "Complex"
+tratti = ["Complex", "Haunt"]
+
+[[pericoli_legacy]]
+nome = "Confounding Portal"
+fonte = "Dark Archive"
+rarita = "common"
+livello = 0
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 16
+tratti = ["Illusion", "Magical", "Mental", "Trap"]
+
+[[pericoli_legacy]]
+nome = "Constricting Hall"
+fonte = "Dark Archive"
+rarita = "common"
+livello = 8
+tipo = "Trap"
+complessita = "Complex"
+cd_furtivita = 31
+tratti = ["Complex", "Magical", "Trap"]
+
+[[pericoli_legacy]]
+nome = "Dance of Death"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 16
+tipo = "Haunt"
+complessita = "Complex"
+tratti = ["Complex", "Haunt"]
+
+[[pericoli_legacy]]
+nome = "Darkside Mirror"
+fonte = "Core Rulebook"
+rarita = "common"
+livello = 14
+tipo = "Trap"
+complessita = "Complex"
+tratti = ["Complex", "Magical", "Mechanical", "Trap"]
+
+[[pericoli_legacy]]
+nome = "Disorienting Illusions"
+fonte = "Dark Archive"
+rarita = "common"
+livello = 1
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 20
+tratti = ["Illusion", "Magical", "Trap", "Visual"]
+
+[[pericoli_legacy]]
+nome = "Distortion Mirror"
+fonte = "Dark Archive"
+rarita = "common"
+livello = 14
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 38
+tratti = ["Magical", "Transmutation", "Trap"]
+
+[[pericoli_legacy]]
+nome = "Drowning Pit"
+fonte = "Core Rulebook"
+rarita = "common"
+livello = 3
+tipo = "Trap"
+complessita = "Complex"
+cd_furtivita = 22
+tratti = ["Complex", "Mechanical", "Trap"]
+
+[[pericoli_legacy]]
+nome = "Electric Latch Rune"
+fonte = "Core Rulebook"
+rarita = "common"
+livello = 3
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 20
+tratti = ["Electricity", "Evocation", "Magical", "Trap"]
+
+[[pericoli_legacy]]
+nome = "Entrapping Chair"
+fonte = "Dark Archive"
+rarita = "common"
+livello = 5
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 26
+tratti = ["Mechanical", "Trap"]
+
+[[pericoli_legacy]]
+nome = "Eternal Flame"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 7
+tipo = "Haunt"
+complessita = "Complex"
+tratti = ["Complex", "Haunt"]
+
+[[pericoli_legacy]]
+nome = "Exhaling Portal"
+fonte = "Dark Archive"
+rarita = "common"
+livello = 9
+tipo = "Trap"
+complessita = "Complex"
+cd_furtivita = 33
+tratti = ["Complex", "Magical", "Trap"]
+
+[[pericoli_legacy]]
+nome = "False Floor"
+fonte = "Dark Archive"
+rarita = "common"
+livello = 3
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 23
+tratti = ["Illusion", "Magical", "Trap"]
+
+[[pericoli_legacy]]
+nome = "False Step Floor"
+fonte = "Dark Archive"
+rarita = "common"
+livello = 6
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 25
+tratti = ["Conjuration", "Magical", "Teleportation", "Trap"]
+
+[[pericoli_legacy]]
+nome = "Fireball Rune"
+fonte = "Core Rulebook"
+rarita = "common"
+livello = 5
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 24
+tratti = ["Evocation", "Fire", "Magical", "Trap"]
+
+[[pericoli_legacy]]
+nome = "Flensing Blades"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 12
+tipo = "Haunt"
+complessita = "Complex"
+tratti = ["Complex", "Haunt"]
+
+[[pericoli_legacy]]
+nome = "Ghostly Choir"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 6
+tipo = "Haunt"
+complessita = "Simple"
+cd_furtivita = 20
+tratti = ["Haunt"]
+
+[[pericoli_legacy]]
+nome = "Hallucination Powder Trap"
+fonte = "Core Rulebook"
+rarita = "common"
+livello = 6
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 24
+tratti = ["Mechanical", "Trap"]
+
+[[pericoli_legacy]]
+nome = "Hampering Web"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 1
+tipo = "Environmental"
+complessita = "Simple"
+cd_furtivita = 18
+tratti = ["Environmental"]
+
+[[pericoli_legacy]]
+nome = "Hidden Pit"
+fonte = "Core Rulebook"
+rarita = "common"
+livello = 0
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 18
+tratti = ["Mechanical", "Trap"]
+
+[[pericoli_legacy]]
+nome = "Insistent Privacy Fence"
+fonte = "Guns & Gears"
+rarita = "rare"
+livello = 8
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 30
+tratti = ["Electricity", "Mechanical", "Rare", "Trap"]
+
+[[pericoli_legacy]]
+nome = "Malevolent Mannequins"
+fonte = "Guns & Gears"
+rarita = "uncommon"
+livello = 14
+tipo = "Haunt"
+complessita = "Complex"
+tratti = ["Clockwork", "Complex", "Haunt", "Mechanical", "Uncommon"]
+
+[[pericoli_legacy]]
+nome = "Mirror Door"
+fonte = "Dark Archive"
+rarita = "common"
+livello = -1
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 15
+tratti = ["Magical", "Trap", "Visual"]
+
+[[pericoli_legacy]]
+nome = "Pharaoh's Ward"
+fonte = "Core Rulebook"
+rarita = "common"
+livello = 7
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 25
+tratti = ["Magical", "Trap"]
+
+[[pericoli_legacy]]
+nome = "Planar Rift"
+fonte = "Core Rulebook"
+rarita = "common"
+livello = 13
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 35
+tratti = ["Magical", "Trap"]
+
+[[pericoli_legacy]]
+nome = "Poisoned Dart Gallery"
+fonte = "Core Rulebook"
+rarita = "common"
+livello = 8
+tipo = "Trap"
+complessita = "Complex"
+cd_furtivita = 31
+tratti = ["Complex", "Mechanical", "Trap"]
+
+[[pericoli_legacy]]
+nome = "Poisoned Lock"
+fonte = "Core Rulebook"
+rarita = "common"
+livello = 1
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 17
+tratti = ["Mechanical", "Trap"]
+
+[[pericoli_legacy]]
+nome = "Polymorph Trap"
+fonte = "Core Rulebook"
+rarita = "common"
+livello = 12
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 34
+tratti = ["Magical", "Trap"]
+
+[[pericoli_legacy]]
+nome = "Quicksand"
+fonte = "Core Rulebook"
+rarita = "common"
+livello = 3
+tipo = "Environmental"
+complessita = "Complex"
+tratti = ["Complex", "Environmental"]
+
+[[pericoli_legacy]]
+nome = "Reflected Desires"
+fonte = "Dark Archive"
+rarita = "common"
+livello = 1
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 17
+tratti = ["Enchantment", "Magical", "Mental", "Trap", "Visual"]
+
+[[pericoli_legacy]]
+nome = "Scythe Blades"
+fonte = "Core Rulebook"
+rarita = "common"
+livello = 4
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 23
+tratti = ["Mechanical", "Trap"]
+
+[[pericoli_legacy]]
+nome = "Shrinking Hall"
+fonte = "Dark Archive"
+rarita = "common"
+livello = 2
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 18
+tratti = ["Mechanical", "Trap"]
+
+[[pericoli_legacy]]
+nome = "Shrouded Assailant"
+fonte = "Dark Archive"
+rarita = "common"
+livello = 17
+tipo = "Haunt"
+complessita = "Complex"
+cd_furtivita = 43
+tratti = ["Complex", "Haunt"]
+
+[[pericoli_legacy]]
+nome = "Shuffling Hall"
+fonte = "Dark Archive"
+rarita = "common"
+livello = -1
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 15
+tratti = ["Mechanical", "Trap"]
+
+[[pericoli_legacy]]
+nome = "Sigil of Deepest Fears"
+fonte = "Dark Archive"
+rarita = "common"
+livello = 17
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 43
+tratti = ["Magical", "Trap"]
+
+[[pericoli_legacy]]
+nome = "Slamming Door"
+fonte = "Core Rulebook"
+rarita = "common"
+livello = 1
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 17
+tratti = ["Mechanical", "Trap"]
+
+[[pericoli_legacy]]
+nome = "Snowfall"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 0
+tipo = "Environmental"
+complessita = "Simple"
+cd_furtivita = 16
+tratti = ["Environmental"]
+
+[[pericoli_legacy]]
+nome = "Spear Launcher"
+fonte = "Core Rulebook"
+rarita = "common"
+livello = 2
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 20
+tratti = ["Mechanical", "Trap"]
+
+[[pericoli_legacy]]
+nome = "Spectral Reflection"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 5
+tipo = "Haunt"
+complessita = "Simple"
+cd_furtivita = 26
+tratti = ["Haunt"]
+
+[[pericoli_legacy]]
+nome = "Spinning Blade Pillar"
+fonte = "Core Rulebook"
+rarita = "common"
+livello = 4
+tipo = "Trap"
+complessita = "Complex"
+cd_furtivita = 26
+tratti = ["Complex", "Mechanical", "Trap"]
+
+[[pericoli_legacy]]
+nome = "Spirit Window"
+fonte = "Dark Archive"
+rarita = "common"
+livello = 20
+tipo = "Haunt"
+complessita = "Simple"
+cd_furtivita = 51
+tratti = ["Haunt"]
+
+[[pericoli_legacy]]
+nome = "Sportlebore"
+fonte = "Bestiary 2"
+rarita = "common"
+livello = 7
+tipo = "Environmental"
+complessita = "Simple"
+cd_furtivita = 26
+tratti = ["Animal", "Environmental"]
+
+[[pericoli_legacy]]
+nome = "Steam Vents"
+fonte = "Guns & Gears"
+rarita = "uncommon"
+livello = 4
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 22
+tratti = ["Mechanical", "Steam", "Trap", "Uncommon"]
+
+[[pericoli_legacy]]
+nome = "Summoning Rune"
+fonte = "Core Rulebook"
+rarita = "common"
+livello = 1
+tipo = "Trap"
+complessita = "Complex"
+tratti = ["Complex", "Magical", "Trap"]
+
+[[pericoli_legacy]]
+nome = "Thalassophobic Pool"
+fonte = "Dark Archive"
+rarita = "common"
+livello = 12
+tipo = "Trap"
+complessita = "Complex"
+cd_furtivita = 25
+tratti = ["Complex", "Magical", "Trap"]
+
+[[pericoli_legacy]]
+nome = "Titanic Flytrap"
+fonte = "Gamemastery Guide"
+rarita = "common"
+livello = 4
+tipo = "Environmental"
+complessita = "Simple"
+cd_furtivita = 25
+tratti = ["Environmental"]
+
+[[pericoli_legacy]]
+nome = "Vorpal Executioner"
+fonte = "Core Rulebook"
+rarita = "common"
+livello = 19
+tipo = "Trap"
+complessita = "Simple"
+cd_furtivita = 43
+tratti = ["Mechanical", "Trap"]
+
+[[pericoli_legacy]]
+nome = "Wheel of Misery"
+fonte = "Core Rulebook"
+rarita = "common"
+livello = 6
+tipo = "Trap"
+complessita = "Complex"
+tratti = ["Complex", "Magical", "Mechanical", "Trap"]
+
+[pericoli_avventura_per_fonte]
+"A Name that Means Death" = 2
+"A Vast Abyss Above" = 2
+"Against Hell" = 1
+"Among the Thorns" = 2
+"Castle Grounds" = 2
+"Claws of the Tyrant" = 15
+"Coils of the King" = 8
+"Corentyn" = 6
+"Crown of the Kobold King" = 15
+"Dead Man's Party" = 2
+"Devils of Chitterwood" = 4
+"Echoes in the Earth" = 5
+"Five Hundred Feet to Freedom" = 3
+"For the Cause" = 3
+"GM's Toolbox: Gravehall" = 1
+"Gatewalkers (Hardcover)" = 25
+"Gathering Allies" = 2
+"Hellcoast Heresies" = 3
+"Into the Jaws" = 5
+"Kingmaker Adventure Path" = 31
+"Kingmaker Companion Guide" = 5
+"Midnight Burning" = 5
+"Miles Below, Long Ago" = 2
+"Night of the Gray Death" = 2
+"One Way Out" = 2
+"Operation Broken Key" = 1
+"Pathfinder #145: Hellknight Hill" = 3
+"Pathfinder #146: Cult of Cinders" = 6
+"Pathfinder #147: Tomorrow Must Burn" = 5
+"Pathfinder #148: Fires of the Haunted City" = 4
+"Pathfinder #149: Against the Scarlet Triad" = 6
+"Pathfinder #150: Broken Promises" = 3
+"Pathfinder #151: The Show Must Go On" = 3
+"Pathfinder #152: Legacy of the Lost God" = 7
+"Pathfinder #153: Life's Long Shadows" = 2
+"Pathfinder #154: Siege of the Dinosaurs" = 5
+"Pathfinder #155: Lord of the Black Sands" = 5
+"Pathfinder #156: The Apocalypse Prophet" = 6
+"Pathfinder #157: Devil at the Dreaming Palace" = 11
+"Pathfinder #158: Sixty Feet Under" = 4
+"Pathfinder #163: Ruins of Gauntlight" = 6
+"Pathfinder #164: Hands of the Devil" = 4
+"Pathfinder #165: Eyes of Empty Death" = 5
+"Pathfinder #166: Despair on Danger Island" = 3
+"Pathfinder #167: Ready? Fight!" = 7
+"Pathfinder #168: King of the Mountain" = 1
+"Pathfinder #169: Kindled Magic" = 1
+"Pathfinder #170: Spoken on the Song Wind" = 4
+"Pathfinder #171: Hurricane's Howl" = 2
+"Pathfinder #173: Doorway to the Red Star" = 5
+"Pathfinder #174: Shadows of the Ancients" = 1
+"Pathfinder #175: Broken Tusk Moon" = 4
+"Pathfinder #176: Lost Mammoth Valley" = 10
+"Pathfinder #177: Burning Tundra" = 5
+"Pathfinder #178: Punks in a Powderkeg" = 9
+"Pathfinder #179: Cradle of Quartz" = 6
+"Pathfinder #180: The Smoking Gun" = 1
+"Pathfinder #181: Zombie Feast" = 8
+"Pathfinder #182: Graveclaw" = 6
+"Pathfinder #183: Field of Maidens" = 5
+"Pathfinder #184: The Ghouls Hunger" = 10
+"Pathfinder #186: Ghost King's Rage" = 24
+"Pathfinder #187: The Seventh Arch" = 16
+"Pathfinder #188: They Watched the Stars" = 6
+"Pathfinder #189: Dreamers of the Nameless Spires" = 3
+"Pathfinder #190: The Choosing" = 3
+"Pathfinder #191: The Destiny War" = 5
+"Pathfinder #192: Worst of All Possible Worlds" = 2
+"Pathfinder #193: Mantle of Gold" = 5
+"Pathfinder #194: Cult of the Cave Worm" = 3
+"Pathfinder #195: Heavy is the Crown" = 9
+"Pathfinder #196: The Summer That Never Was" = 2
+"Pathfinder #197: Let the Leaves Fall" = 7
+"Pathfinder #198: No Breath to Cry" = 4
+"Pathfinder #199: To Bloom Below the Web" = 3
+"Pathfinder #200: Seven Dooms for Sandpoint" = 16
+"Pathfinder #201: Pactbreaker" = 3
+"Pathfinder #202: Severed at the Root" = 12
+"Pathfinder #203 Shepherd of Decay" = 2
+"Pathfinder #213: Thirst for Blood" = 3
+"Pathfinder #214: The Broken Palace" = 3
+"Pathfinder #215: To Blot Out the Sun" = 18
+"Pathfinder #217: Death Sails a Wine-Dark Sea" = 2
+"Pathfinder #218: Titanbane" = 8
+"Pathfinder #219: Lord of the Trinity Star" = 5
+"Pathfinder #220: Crypt of Runes" = 14
+"Pathfinder #221: Into the Apocalypse Archive" = 4
+"Pathfinder #224: Bastion of Blasphemies" = 1
+"Pathfinder #225: Vaultlines" = 2
+"Pathfinder Game Night: Dawn of the Frogs" = 1
+"Prey for Death" = 4
+"Rotten to the Core" = 3
+"Rusthenge" = 7
+"Sabotage!" = 2
+"Season of Ghosts (Hardcover)" = 17
+"Shadows at Sundown" = 5
+"Springing Sarini Manor" = 1
+"Sweet Tooth" = 4
+"Tailors and Traitors" = 4
+"The Cellars" = 5
+"The Count of Petals" = 3
+"The Dead God's Hand" = 10
+"The Disgraced Dollmaker" = 9
+"The Dungeon" = 2
+"The Enmity Cycle" = 5
+"The Eye of Khari" = 1
+"The Final Damnation" = 1
+"The Haunted Shore" = 4
+"The Palace of Screaming Flesh" = 6
+"The Path River Peeler" = 3
+"The Private Halls" = 2
+"The Reception Halls" = 5
+"The Towers" = 1
+"They Hunger Below" = 5
+"Tip of the Spear" = 1
+"War is Hell" = 2
+"Wight Queen's Thaw" = 2

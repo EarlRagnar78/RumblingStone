@@ -1,0 +1,104 @@
+# sistemi/dnd35/dati/regole_prosa.toml — generato da plans/esperimenti/r292-regole-prosa/estrai_regole_prosa_35.py
+# da SRD 3.5, olimot/srd-v3.5-md@c7f30a0c (Open Game Content, OGL 1.0a). Non si corregge a mano.
+# Solo nomi e numeri: tipo d'azione, attacco di opportunità e modificatori citati dal testo (R-292, lotto 20).
+# `modificatori` sono le menzioni numeriche in ordine, non regole distinte: lo stesso valore può comparire due volte.
+# `testo_cita_aoo` è la presenza della frase affermativa nel testo, non un giudizio sulla regola.
+# `durate` e `bersagli` sono le etichette in grassetto delle sezioni Duration e Aiming a Spell, non tipi in senso stretto.
+
+[[attacchi_speciali]]
+nome = "Aid Another"
+azione = "standard"
+testo_cita_aoo = false
+modificatori = ["+2", "+2"]
+
+[[attacchi_speciali]]
+nome = "Bull Rush"
+azione = "standard"
+testo_cita_aoo = true
+modificatori = ["+4", "-4", "+2", "+4"]
+
+[[attacchi_speciali]]
+nome = "Charge"
+azione = "full-round"
+testo_cita_aoo = false
+modificatori = ["+2", "-2", "+2"]
+
+[[attacchi_speciali]]
+nome = "Disarm"
+azione = ""
+testo_cita_aoo = true
+modificatori = ["+4", "-4", "+4", "-4", "+10", "+4", "+4"]
+
+[[attacchi_speciali]]
+nome = "Feint"
+azione = "standard"
+testo_cita_aoo = false
+modificatori = ["-4", "-8"]
+
+[[attacchi_speciali]]
+nome = "Grapple"
+azione = ""
+testo_cita_aoo = true
+modificatori = ["+16", "+12", "+8", "+4", "+0", "-4", "-8", "-12", "-16", "-4", "-4", "-4", "+4", "-4", "+4", "-4"]
+
+[[attacchi_speciali]]
+nome = "Mounted Combat"
+azione = ""
+testo_cita_aoo = false
+modificatori = ["+1", "-4", "-8"]
+
+[[attacchi_speciali]]
+nome = "Overrun"
+azione = "standard"
+testo_cita_aoo = true
+modificatori = ["+4", "-4", "+4"]
+
+[[attacchi_speciali]]
+nome = "Sunder"
+azione = ""
+testo_cita_aoo = true
+modificatori = ["+4", "-4", "+4"]
+
+[[attacchi_speciali]]
+nome = "Throw Splash Weapon"
+azione = ""
+testo_cita_aoo = false
+modificatori = []
+
+[[attacchi_speciali]]
+nome = "Trip"
+azione = ""
+testo_cita_aoo = true
+modificatori = ["+4", "-4", "+4"]
+
+[[attacchi_speciali]]
+nome = "Turn or Rebuke Undead"
+azione = ""
+testo_cita_aoo = false
+modificatori = ["+2", "+2"]
+
+[[attacchi_speciali]]
+nome = "Two-Weapon Fighting"
+azione = ""
+testo_cita_aoo = false
+modificatori = ["-6", "-10", "-6", "-10", "-4", "-8", "-4", "-4", "-2", "-2"]
+
+[portate.close]
+base_piedi = 25
+piedi_per_incremento = 5
+livelli_per_incremento = 2
+
+[portate.medium]
+base_piedi = 100
+piedi_per_incremento = 10
+livelli_per_incremento = 1
+
+[portate.long]
+base_piedi = 400
+piedi_per_incremento = 40
+livelli_per_incremento = 1
+
+[magia]
+durate = ["Timed Durations", "Instantaneous", "Permanent", "Concentration", "Subjects, Effects, and Areas", "Touch Spells and Holding the Charge", "Discharge", "(D) Dismissible"]
+bersagli = ["Target or Targets", "Effect", "Area", "Line of Effect"]
+tempi_di_lancio = ["standard", "round", "minute", "free"]

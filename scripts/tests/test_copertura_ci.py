@@ -67,6 +67,22 @@ class TestCoperturaCi(unittest.TestCase):
                 self.assertIsNone(
                     C.delegato("scripts/figlio.py", es, {"scripts/chiama.py": {"livello": "A"}}, []))
 
+    def test_il_delegato_segue_la_catena_dei_delegati(self):
+        with tempfile.TemporaryDirectory() as d:
+            tmp = Path(d)
+            with mock.patch.object(C, "RADICE", tmp):
+                (tmp / "scripts").mkdir()
+                (tmp / "scripts" / "radice.py").write_text("import mezzo", encoding="utf-8")
+                (tmp / "scripts" / "mezzo.py").write_text("import foglia", encoding="utf-8")
+                es = {"delegati": {"scripts/foglia.py": "scripts/mezzo.py",
+                                   "scripts/mezzo.py": "scripts/radice.py"}}
+                noti = {"scripts/radice.py": {"livello": "A"}}       # mezzo non è ancora classificato
+                self.assertEqual(C.delegato("scripts/foglia.py", es, noti, []), "scripts/mezzo.py")
+                self.assertIsNone(C.delegato("scripts/foglia.py", es,
+                                             {"scripts/radice.py": {"livello": "X"}}, []))
+                es["delegati"]["scripts/radice.py"] = "scripts/foglia.py"   # un giro chiuso non si impianta
+                self.assertIsNone(C.delegato("scripts/foglia.py", es, {}, []))
+
     @unittest.skipIf(datetime.date.today() < PROMOZIONE,
                      reason="testing fino al 2026-12-19: nel frattempo lo dice il job copertura-script")
     def test_il_repo_non_ha_file_fuori_da_ci(self):
@@ -75,6 +91,19 @@ class TestCoperturaCi(unittest.TestCase):
         fuori = sorted(f for f, v in esito.items() if v["livello"] == "X")
         assert not fuori, f"file senza prova di esecuzione: {fuori}"
 
+
+    def test_il_livello_T_vale_solo_con_la_prova_bats_tracciata(self):
+        """Gli .sh in elenco sono T perché la prova bats li lancia: senza il file, X."""
+        provati = json.loads(C.SH_PROVATI.read_text(encoding="utf-8"))
+        assert C.PROVA_SH.exists() and "sh_con_finti.bats" in C.PROVA_SH.name
+        assert provati["script"], "l'elenco non è vuoto"
+        assert set(provati["senza_finti"]) <= set(provati["script"])
+        esito = C.classifica()["file"]
+        ts = {f for f, v in esito.items() if v["livello"] == "T"}
+        assert ts and ts <= set(provati["script"])
+        with mock.patch.object(C, "PROVA_SH", C.PROVA_SH.with_name("non_esiste.bats")):
+            senza = C.classifica()["file"]
+        assert not [f for f, v in senza.items() if v["livello"] == "T"]
 
     def test_le_esenzioni_hanno_ragione_e_nessuna_e_inutile(self):
         es = json.loads(C.ESENZIONI.read_text(encoding="utf-8"))

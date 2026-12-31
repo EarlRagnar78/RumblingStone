@@ -182,6 +182,50 @@ class TestNelloStrumento(unittest.TestCase):
         # 6 colonne per 3 righe: (6-1) x (3-1) = 10 finestre 2x2
         self.assertEqual(p["pattern_2x2"]["finestre"], 10)
 
+    def test_corridoio_senza_seconda_via_e_controllo_d_area(self):
+        """Un corridoio con PG a una estremita' e un nemico all'altra: non c'e' una
+        seconda via (ridondanza assente), e i PG controllano la meta' delle celle."""
+        righe = ["🏰" * 14, "🏰🔵" + "⬜" * 10 + "🔴🏰", "🏰" * 14]
+        p = Q.misura(_master(self.tmp, "v.md", righe, NORD), {})[0].profonde()
+        self.assertIn("ridondanza_vie", p)
+        self.assertIsNone(p["ridondanza_vie"])
+        self.assertEqual(p["controllo_pg"], 0.5)
+
+    def test_due_corridoi_gemelli_sono_due_vie_allo_stesso_costo(self):
+        sbarra = "🏰" + "⬜" * 14 + "🏰"
+        muro = "🏰⬜" + "🏰" * 12 + "⬜🏰"
+        righe = ["🏰" * 16, sbarra, muro, muro, "🏰🔵" + "🏰" * 12 + "🔴🏰", muro, muro, sbarra, "🏰" * 16]
+        p = Q.misura(_master(self.tmp, "w.md", righe, NORD), {})[0].profonde()
+        self.assertEqual(p["ridondanza_vie"], 1.0)
+
+    def test_il_corridoio_oltre_un_muro_non_viene_vietato(self):
+        """La seconda via corre parallela, dietro una sola riga di muro."""
+        righe = ["🏰" * 18, "🏰🔵" + "⬜" * 14 + "🔴🏰", "🏰⬜" + "🏰" * 14 + "⬜🏰",
+                 "🏰" + "⬜" * 16 + "🏰", "🏰" * 18]
+        p = Q.misura(_master(self.tmp, "u.md", righe, NORD), {})[0].profonde()
+        self.assertIsNotNone(p["ridondanza_vie"])
+        self.assertGreater(p["ridondanza_vie"], 1.0)
+
+    def test_via_troppo_corta_la_ridondanza_non_si_misura(self):
+        """Tutta la via sta entro 3 celle dagli estremi: non c'e' niente da vietare,
+        e la «seconda via» sarebbe la prima (un 1.0 falso in un corridoio)."""
+        righe = ["🏰" * 9, "🏰🔵" + "⬜" * 5 + "🔴🏰", "🏰" * 9]
+        p = Q.misura(_master(self.tmp, "y.md", righe, NORD), {})[0].profonde()
+        self.assertNotIn("ridondanza_vie", p)
+        self.assertIn("controllo_pg", p)
+
+    def test_pareggi_e_sacche_chiuse_non_sono_controllo_dei_pg(self):
+        # 11 celle: 5 piu' vicine ai PG, una a pari distanza; la sacca sotto non la raggiunge nessuno
+        righe = ["🏰" * 13, "🏰🔵" + "⬜" * 9 + "🔴🏰", "🏰" * 13,
+                 "🏰" + "⬜" * 6 + "🏰" * 6, "🏰" * 13]
+        p = Q.misura(_master(self.tmp, "z.md", righe, NORD), {})[0].profonde()
+        self.assertEqual(p["controllo_pg"], round(5 / 11, 2))
+
+    def test_senza_nemici_le_due_chiavi_mancano(self):
+        p = Q.misura(_master(self.tmp, "x.md", CORRIDOIO, NORD), {})[0].profonde()
+        self.assertNotIn("ridondanza_vie", p)
+        self.assertNotIn("controllo_pg", p)
+
     def test_la_vista_dietro_un_pilastro_e_piu_profonda(self):
         aperta = Q.misura(_master(self.tmp, "a.md", _sala(pilastro=False), NORD), {})[0].profonde()
         pilastro = Q.misura(_master(self.tmp, "b.md", _sala(pilastro=True), NORD), {})[0].profonde()

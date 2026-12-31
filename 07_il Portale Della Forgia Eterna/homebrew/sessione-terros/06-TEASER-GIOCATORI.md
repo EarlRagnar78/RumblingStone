@@ -1,4 +1,5 @@
 # Il cammino fin qui (per chi ha la memoria corta e il cuore pieno)
+<!-- breve: L’Ultima Porta -->
 
 > *Ripasso lampo dell'ultima sessione — solo la storia COMUNE, quella che
 > avete vissuto tutti insieme. I momenti vostri, quelli che contano davvero,

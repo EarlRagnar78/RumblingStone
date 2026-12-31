@@ -60,7 +60,7 @@
       ]
     },
     {
-      "type": "🔮",
+      "type": "🌙",
       "at": [
         8,
         3
@@ -199,7 +199,7 @@
       ]
     },
     {
-      "type": "🪨",
+      "type": "💚",
       "rect": [
         3,
         5,
@@ -208,7 +208,7 @@
       ]
     },
     {
-      "type": "🪨",
+      "type": "💚",
       "rect": [
         13,
         5,
@@ -219,14 +219,14 @@
   ],
   "hazards": [
     {
-      "type": "🕳",
+      "type": "🌱",
       "at": [
         6,
         1
       ]
     },
     {
-      "type": "🕳",
+      "type": "🌱",
       "at": [
         14,
         4
@@ -254,6 +254,9 @@
   "simboli_locali": {
     "💠": "base corrosa del pilastro",
     "🛡": "Thorik",
-    "🥋": "Tordek"
+    "🥋": "Tordek",
+    "🌙": "Artemis (I04)",
+    "🌱": "punto d'emersione degli Xorn",
+    "💚": "geodi di cristallo alti 3-5 m (D-E 06-07, N-O 06-07: copertura totale, PF 80, Durezza 8, si spaccano)"
   }
 }

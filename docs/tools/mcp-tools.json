@@ -364,10 +364,6 @@
           "misura-stile": {
             "type": "boolean",
             "description": "Luminanza, contrasto, saturazione e dettaglio di ogni tessera, con le medie per fonte."
-          },
-          "blender": {
-            "type": "string",
-            "description": "Il comando di Blender, se non è nel PATH (senza: il binario, poi il modulo bpy)."
           }
         },
         "required": [],
@@ -569,14 +565,6 @@
               "inkscape",
               "browser"
             ]
-          },
-          "browser": {
-            "type": "string",
-            "description": "Binario Chromium/Chrome da usare."
-          },
-          "inkscape": {
-            "type": "string",
-            "description": "Binario Inkscape da usare."
           }
         },
         "required": [
@@ -639,6 +627,26 @@
         "2": "errore uso"
       },
       "deterministic": true
+    },
+    {
+      "name": "genera_fogli_salita",
+      "description": "«Ristampo i fogli della salita: come rifaccio le immagini approvate?»\n\nProvvisorio: i quattro fogli della salita a Hammerfist, per giocatori e DM, in 8 PNG da stampare in 08_La Battaglia Di Hammerfist/Mappe/salita-stampa/, con il credito delle icone in una fascia in fondo. Geometria e testi sono scritti nello script, che non legge i contratti di sentiero-specchio/. Lo sostituirà render_map_svg (proposta ADR-0202, non ancora nel repo). Rasterizza con genera_fogli_salita.js: vuole node e playwright installati a mano (canale unstable).",
+      "use_case": "«Ristampo i fogli della salita: come rifaccio le immagini approvate?»",
+      "invocation": "python3 scripts/genera_fogli_salita.py",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "08_La Battaglia Di Hammerfist/Mappe/salita-stampa/"
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "node o playwright mancanti, o rasterizzazione fallita"
+      },
+      "deterministic": false
     },
     {
       "name": "genera_pianta_citta",
@@ -760,6 +768,91 @@
       "exit_codes": {
         "0": "ok",
         "1": "errore (JSON non valido o dungeon troppo grande)"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "mappa_dipinta",
+      "description": "«Come rifaccio la mappa dipinta standard della Stanza della Corona, o di un'altra mappa con lo stesso contratto, dalla pianta alle misure?»\n\nLa pipeline ibrida delle mappe dipinte (R-288, ADR-0186) rifacibile con i parametri di PARAMETRI-P4.json: piano dei passi e di ciò che non fa; ritaglio e Canny della pianta, con confronto col Canny dei kernel; la pittura su Kaggle (stampa `kaggle kernels push -p`, spinge solo con --lancia e solo se l'ultima richiesta di qualunque kernel del progetto ha più di 4 ore, e registra il lancio); i quattro passi sulla CPU (colore della v3 sulla luminosità della v5, celle muro dalla v3, CLAHE e nitidezza, strati con griglia marcata, coordinate, chiavi, scala e bussola); le misure contro gli AP, il gate sulla posizione degli oggetti e muri contro pavimento. Non dipinge, non vota, non passa il gate d'uscita sulle licenze (unstable: OpenCV è in canale testing).",
+      "use_case": "«Come rifaccio la mappa dipinta standard della Stanza della Corona, o di un'altra mappa con lo stesso contratto, dalla pianta alle misure?»",
+      "invocation": "python3 scripts/mappa_dipinta.py [--parametri F] (piano | prepara --pianta PNG --uscita DIR | pittura [--kernel v3|v5] [--lancia] [--registro F] | cpu --dettaglio PNG --colore PNG [--muri PNG] [--contratto JSON] --uscita DIR [--stile S] | misure --pittura PNG [--contratto JSON] [--pagine-ap DIR] [--controllo])",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parametri": {
+            "type": "string",
+            "description": "PARAMETRI-P4.json (predefinito: quello di plans/esperimenti/pipeline-ibride-layout-mappe-2026-12-18)."
+          },
+          "pianta": {
+            "type": "string",
+            "description": "prepara: PNG del render a pianta, fuori dal repo."
+          },
+          "uscita": {
+            "type": "string",
+            "description": "prepara e cpu: cartella delle immagini prodotte (fuori dal repo)."
+          },
+          "kernel": {
+            "type": "string",
+            "description": "pittura: v3 o v5; senza, stampa i comandi di tutti e due.",
+            "enum": [
+              "v3",
+              "v5"
+            ]
+          },
+          "registro": {
+            "type": "string",
+            "description": "pittura: registro dei lanci (predefinito quello di kaggle_attesa.py)."
+          },
+          "dettaglio": {
+            "type": "string",
+            "description": "cpu: pittura v5, da cui viene la luminosità."
+          },
+          "colore": {
+            "type": "string",
+            "description": "cpu: pittura v3, da cui vengono il colore e, senza --muri, le celle muro."
+          },
+          "muri": {
+            "type": "string",
+            "description": "cpu: pittura da cui prendere le celle muro."
+          },
+          "contratto": {
+            "type": "string",
+            "description": "cpu e misure: contratto JSON della mappa (predefinito: Stanza della Corona)."
+          },
+          "stile": {
+            "type": "string",
+            "description": "cpu: stile della griglia.",
+            "enum": [
+              "marcata",
+              "ciano",
+              "ap"
+            ]
+          },
+          "pittura": {
+            "type": "string",
+            "description": "misure: la sola scacchiera senza margini (3-contrasto.png)."
+          },
+          "pagine-ap": {
+            "type": "string",
+            "description": "misure: cartella dei ritagli PNG delle pagine AP, che stanno solo in /mnt; se mancano il passo si salta."
+          },
+          "controllo": {
+            "type": "boolean",
+            "description": "misure: anche il controllo negativo del gate (oggetti spostati: deve bocciare)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "<--uscita>/*.png",
+        "/mnt/project-files/consumi/kaggle-attesa.jsonl"
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "regola delle 4 ore non rispettata con --lancia, push fallito, gate sugli oggetti non superato, Canny diverso da quello dei kernel",
+        "2": "uso errato o file mancante",
+        "3": "manca una libreria facoltativa (il messaggio dice quale)"
       },
       "deterministic": true
     },
@@ -969,10 +1062,6 @@
             "type": "boolean",
             "description": "Tiene le insidie nella pianta (default: fuori, sono note del DM)."
           },
-          "blender": {
-            "type": "string",
-            "description": "Comando di Blender, se non e' nel PATH."
-          },
           "piano-solo": {
             "type": "boolean",
             "description": "Scrive il piano di scena ed esce: nessun Blender, nessun render."
@@ -1075,6 +1164,83 @@
       "deterministic": true
     },
     {
+      "name": "sovrapposizione_372_1372",
+      "description": "«Il cortile del 1372 e' lo stesso del 372 invecchiato, o l'abbiamo disegnato altrove?»\n\nCanale testing (ADR-0099, R-266). La coerenza fra il cortile di Hammerfist del 372 (ARC-07, MAPPA M7-B) e quello del 1372 (ARC-08, MAPPA 2A e H3-1): quali degli oggetti del cortile del 372 (fucina, incudine, pozzo, campane, gru, postierla, torre est, statua) ci sono ancora, se l'asse porta-statua, la distanza torre nord-statua e la posizione e larghezza dell'atrio cadono entro le tolleranze. Ancore e tolleranze stanno in plans/sovrapposizione-372-1372.json (schema_version); il 372 si legge dai simboli della griglia, il 1372 da @zone, @mark e contratti JSON con il parser di render_map_svg. Un'assenza o uno scarto si dichiara nel file dati con motivo e decisione di Jfs. Misura e basta: non tocca le mappe.",
+      "use_case": "«Il cortile del 1372 e' lo stesso del 372 invecchiato, o l'abbiamo disegnato altrove?»",
+      "invocation": "python3 scripts/sovrapposizione_372_1372.py [--json OUT] [--strict]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dati": {
+            "type": "string",
+            "description": "Il file dati con le ancore e le tolleranze."
+          },
+          "radice": {
+            "type": "string",
+            "description": "La radice da cui si leggono i master (default: il repo)."
+          },
+          "json": {
+            "type": "string",
+            "description": "Scrive il rapporto in JSON (schema_version 1.0)."
+          },
+          "strict": {
+            "type": "boolean",
+            "description": "Esce 1 se resta un rilievo non dichiarato."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "<stdout>",
+        "<--json>"
+      ],
+      "exit_codes": {
+        "0": "rapporto prodotto, anche con rilievi",
+        "1": "rilievi non dichiarati con --strict",
+        "2": "errore d'uso; dati, master o contratti illeggibili o malformati; --json non scrivibile"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "stato_scena",
+      "description": "«Questo schieramento è possibile su questa mappa, e l'arciere vede il mago?»\n\nControlla uno stato di scena (dove sono i token) contro il contratto JSON della mappa: cella dentro la mappa e fuori dagli ostacoli, nessuna sovrapposizione, raggiungibile da un ingresso, quota in metri, quadratura dell'immagine; dice se fra due token la vista è libera. R-274, canale unstable.",
+      "use_case": "«Questo schieramento è possibile su questa mappa, e l'arciere vede il mago?»",
+      "invocation": "python3 scripts/stato_scena.py STATO.json",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "stati": {
+            "type": "string",
+            "description": "File di stato di scena (JSON)."
+          },
+          "check": {
+            "type": "boolean",
+            "description": "Controlla gli esempi di scripts/schemas/esempi/."
+          },
+          "immagine": {
+            "type": "string",
+            "description": "Boccia un'immagine con celle non quadrate oltre il 2%."
+          },
+          "vista": {
+            "type": "string",
+            "description": "Due id di token: dice se la linea di vista è libera (un solo stato)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "<stdout>"
+      ],
+      "exit_codes": {
+        "0": "nessun errore",
+        "1": "almeno un errore",
+        "2": "un file non si legge o uso errato"
+      },
+      "deterministic": true
+    },
+    {
       "name": "validate_maps",
       "description": "«Ho toccato un master di mappe: gli SVG committati corrispondono ancora, o ne ho lasciato indietro uno?»\n\nGate CI: coerenza fra le griglie-emoji master e gli SVG renderizzati (i master sono la fonte, gli SVG artefatti).",
       "use_case": "«Ho toccato un master di mappe: gli SVG committati corrispondono ancora, o ne ho lasciato indietro uno?»",
@@ -1100,6 +1266,37 @@
       "exit_codes": {
         "0": "coerente",
         "1": "violazioni (SVG out-of-sync o malformato)"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "verifica_mappe",
+      "description": "«Le mappe passano? Che cosa mi ferma e che cosa e' solo un avviso?»\n\nLa verifica standard delle mappe, un comando solo sopra collaudo_mappe, qualita_mappe e sovrapposizione_372_1372, sul corpus del collaudo senza plans/. Bloccano i rilievi E del collaudo, i quattro percorso/* e gli errori di qualita_mappe non derogati; avvisano soltanto M1, M2, M4, gli altri rilievi, la sovrapposizione 372-1372 e le mappe con ridondanza_vie null. In sola lettura.",
+      "use_case": "«Le mappe passano? Che cosa mi ferma e che cosa e' solo un avviso?»",
+      "invocation": "python3 scripts/verifica_mappe.py [FILE ...] [--json OUT]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "files": {
+            "type": "string",
+            "description": "Master markdown da verificare (default: il corpus senza plans/; con dei file la sovrapposizione non si misura)."
+          },
+          "json": {
+            "type": "string",
+            "description": "Scrive il rapporto in JSON (schema map_check/1)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "<stdout>",
+        "<--json>"
+      ],
+      "exit_codes": {
+        "0": "nessun rilievo bloccante",
+        "1": "almeno un rilievo bloccante",
+        "2": "errore d'uso, file illeggibile o con una griglia non letta, file passato a mano senza mappe, dipendenze mancanti, --json non scrivibile"
       },
       "deterministic": true
     },
@@ -1173,6 +1370,66 @@
         "0": "ok / canone scrivibile",
         "1": "canone non scrivibile qui (guard)",
         "2": "errore uso"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "cerca_scheda",
+      "description": "«Dov'è la scheda di quel PNG, e cosa c'è scritto?»\n\nCerca le schede di Bestiario/{mostri,png,villain} per parole nel nome (senza accenti né maiuscole) o ne stampa una, solo se sta dentro Bestiario/. Sola lettura (R-238).",
+      "use_case": "«Dov'è la scheda di quel PNG, e cosa c'è scritto?»",
+      "invocation": "python3 scripts/cerca_scheda.py",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cerca": {
+            "type": "string",
+            "description": "Parole che il nome della scheda deve contenere, tutte."
+          },
+          "file": {
+            "type": "string",
+            "description": "Percorso della scheda da stampare, dentro Bestiario/."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "stdout"
+      ],
+      "exit_codes": {
+        "0": "ok (anche senza esiti)",
+        "1": "scheda inesistente",
+        "2": "errore d'uso o percorso fuori da Bestiario/"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "leggi_stato",
+      "description": "«Com'è messa la campagna adesso, senza aprire tutto state.md?»\n\nStampa una sezione di campaign/state.md (default §0, il cruscotto) o l'elenco dei titoli. Sola lettura (R-238).",
+      "use_case": "«Com'è messa la campagna adesso, senza aprire tutto state.md?»",
+      "invocation": "python3 scripts/leggi_stato.py",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sezione": {
+            "type": "integer",
+            "description": "Numero della sezione (§N)."
+          },
+          "elenco": {
+            "type": "boolean",
+            "description": "Stampa i titoli delle sezioni."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "stdout"
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "sezione o file inesistente",
+        "2": "errore d'uso"
       },
       "deterministic": true
     },
@@ -1270,6 +1527,14 @@
       "inputSchema": {
         "type": "object",
         "properties": {
+          "domande": {
+            "type": "boolean",
+            "description": "Stampa in JSON le domande di fine sessione (chiave, titolo, tipo); non chiede il ramo di gruppo e non scrive."
+          },
+          "risposte-json": {
+            "type": "string",
+            "description": "Le risposte come JSON inline (oggetto), in alternativa a --answers."
+          },
           "answers": {
             "type": "string",
             "description": "Risposte da file JSON (non-interattivo, test/CI)."
@@ -1293,7 +1558,8 @@
       "exit_codes": {
         "0": "ok",
         "1": "errore (guardia branch / scrittura)",
-        "130": "interrotto dall'utente"
+        "130": "interrotto dall'utente",
+        "2": "uso: risposte non valide (JSON non oggetto, tipi sbagliati, date o number non accettati), --answers illeggibile o --out che non è un nome .md semplice"
       },
       "deterministic": true
     },
@@ -1424,6 +1690,38 @@
       "deterministic": true
     },
     {
+      "name": "validate_specchietti",
+      "description": "«Il giocatore sa cosa NON puo' fare con questo artefatto, e ogni artefatto ha la sua pagina?»\n\nGate sugli specchietti lato giocatore degli artefatti (PG/Artefatti/Artefatti-Pg/*/*SPECCHIETTO-GIOCATORE.md): ogni potere un blocco `##` con le cinque etichette in ordine (Fa, Non fa, Tipo di azione e usi, Dopo l'uso, Chiedi al DM), nessuna vuota, azione tra quelle ammesse, commento «NOTE PER IL DM» con fonte; segnala gli artefatti senza specchietto (avviso, errore con --richiedi-tutti) e i poteri della scheda senza blocco (avviso). Esce 0/1, --json.",
+      "use_case": "«Il giocatore sa cosa NON puo' fare con questo artefatto, e ogni artefatto ha la sua pagina?»",
+      "invocation": "python3 scripts/validate_specchietti.py",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "json": {
+            "type": "boolean",
+            "description": "Uscita machine-readable."
+          },
+          "richiedi-tutti": {
+            "type": "boolean",
+            "description": "Modo severo: un artefatto senza specchietto e' un errore."
+          },
+          "radice": {
+            "type": "string",
+            "description": "Cartella degli artefatti (default PG/Artefatti/Artefatti-Pg)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "formato valido (e senza mancanti con --richiedi-tutti)",
+        "1": "errori di formato o specchietti mancanti in modo severo",
+        "2": "errore d'uso"
+      },
+      "deterministic": true
+    },
+    {
       "name": "validate_state",
       "description": "«Questo file di stato e' ancora coerente, e quanti fatti sono rimasti senza un tempo?»\n\nGate su campaign/state.yaml: lo schema piu' le regole di coerenza che uno schema non esprime, fra cui R7 — le righe che NON dichiarano il proprio tempo si contano invece di indovinarle (oggi 58). Limite dichiarato: uno schema vincola la forma, non la verita'; cio' che rende impossibile e' scrivere un fatto senza dire a quale tempo appartiene, dove il canone quel tempo lo dichiara.",
       "use_case": "«Questo file di stato e' ancora coerente, e quanti fatti sono rimasti senza un tempo?»",
@@ -1448,6 +1746,34 @@
         "0": "valido",
         "1": "violazioni",
         "2": "errore d'uso o dipendenza mancante"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "verifica_copie_pregen",
+      "description": "«La scheda che il giocatore ha in mano dice gli stessi numeri di quella del DM?»\n\nCancello sulle copie delle sette schede pregen di ARC-08: pf, CA, contatto, sprovvista, tiri salvezza, velocità, attacco e danni principali, Attacco Poderoso, usi al giorno e danni di scacciare di ARC08-15, ARC08-01 e Bestiario/png si confrontano con ARC08-02; la storia non conta. Esce 0/1 con file:riga.",
+      "use_case": "«La scheda che il giocatore ha in mano dice gli stessi numeri di quella del DM?»",
+      "invocation": "python3 scripts/verifica_copie_pregen.py",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "radice": {
+            "type": "string",
+            "description": "Radice del repo da controllare (default: questo)."
+          },
+          "check": {
+            "type": "boolean",
+            "description": "Comportamento di sempre: esce 1 se diverge."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "le copie coincidono",
+        "1": "una copia diverge o una scheda manca",
+        "2": "errore d'uso"
       },
       "deterministic": true
     },
@@ -1720,10 +2046,6 @@
           "outdir": {
             "type": "string",
             "description": "Cartella di output (default: <manifest dir>/pdf/, gitignored via *.pdf)."
-          },
-          "browser": {
-            "type": "string",
-            "description": "Binario Chromium/Chrome da usare."
           }
         },
         "required": [
@@ -1924,6 +2246,40 @@
       "deterministic": true
     },
     {
+      "name": "misura_carattere",
+      "description": "«Il carattere dei booklet è leggibile quanto quello di Burnt Offerings e di Red Hand of Doom?»\n\nMisura il carattere del corpo di un PDF per metterlo accanto a un AP (R-287, ADR-0184): corpo, altezza della x sui pixel e a 40 cm, interlinea, caratteri per riga, inchiostro per carattere, contrasto WCAG e densità. Indicatore, non cancello: non misura la bellezza.",
+      "use_case": "«Il carattere dei booklet è leggibile quanto quello di Burnt Offerings e di Red Hand of Doom?»",
+      "invocation": "python3 scripts/misura_carattere.py PDF --pagine 21-38 --json",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pdf": {
+            "type": "string",
+            "description": "il PDF da misurare"
+          },
+          "pagine": {
+            "type": "string",
+            "description": "pagine di testo corrente, es. 21-26,33-38"
+          },
+          "json": {
+            "type": "boolean",
+            "description": "stampa JSON"
+          }
+        },
+        "required": [
+          "pdf",
+          "pagine"
+        ],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "la misura è stampata",
+        "2": "manca una libreria"
+      },
+      "deterministic": true
+    },
+    {
       "name": "misura_distanza_pagine",
       "description": "«Quante pagine sfoglia il DM, nel volume stampato, per trovare i numeri di chi ha davanti?»\n\nLegge il PDF stampato con PyMuPDF e, per ogni persona che ha un riquadro nel repo, misura quante pagine separano le pagine dove agisce (nominata almeno 3 volte) dalla pagina con la sua CA e i suoi pf. È la misura della lettura a mano della prova ADR-0107 resa ripetibile. Indicatore, non cancello. Con --volume misura lo standard del volume (ADR-0122): introduzione di capitolo, chiavi d'area fra testo e mappa, mappa entro una pagina, appendice di regione e PNG, ritratto dei PNG principali, contro le soglie di Burnt Offerings e Red Hand of Doom.",
       "use_case": "«Quante pagine sfoglia il DM, nel volume stampato, per trovare i numeri di chi ha davanti?»",
@@ -2020,6 +2376,51 @@
       "deterministic": true
     },
     {
+      "name": "misura_fregio",
+      "description": "«Il fregio nuovo toglie spazio al testo? Sta dentro l'area stampabile? Come si confronta con quello degli AP?»\n\nMisura la linguetta del margine esterno di un booklet stampato (R-287, ADR-0184): su quante pagine c'è e da che lato, la quota della pagina, la distanza dal bordo (sotto 5 mm la stampante di casa la taglia) e dal testo, i colori, il contrasto WCAG dell'etichetta, che non ci sia nulla sotto, e col --base che il testo orizzontale di ogni pagina e il numero di pagine siano identici al PDF di main. Legge anche la linguetta di Paizo (--tipo paizo) e l'etichetta ruotata di Wizards (--tipo wizards) dai PDF originali, che restano in /mnt/project-files.",
+      "use_case": "«Il fregio nuovo toglie spazio al testo? Sta dentro l'area stampabile? Come si confronta con quello degli AP?»",
+      "invocation": "python3 scripts/misura_fregio.py NUOVO.pdf --base MAIN.pdf --check",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pdf": {
+            "type": "string",
+            "description": "il PDF da misurare"
+          },
+          "tipo": {
+            "type": "string",
+            "description": "nostro (default), paizo o wizards"
+          },
+          "base": {
+            "type": "string",
+            "description": "il PDF di main da confrontare"
+          },
+          "pagine": {
+            "type": "string",
+            "description": "intervallo, es. 21-117"
+          },
+          "json": {
+            "type": "boolean",
+            "description": "stampa JSON"
+          },
+          "check": {
+            "type": "boolean",
+            "description": "esce 1 se una soglia è violata"
+          }
+        },
+        "required": [
+          "pdf"
+        ],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "misura stampata",
+        "1": "con --check: fuori dall'area stampabile, sopra il testo, contrasto sotto 4,5 o corpo cambiato rispetto al --base"
+      },
+      "deterministic": true
+    },
+    {
       "name": "misura_mappe_schede",
       "description": "«Sulla pianta la creatura Grande occupa i suoi quadretti, e nello scontro esce la sua scheda?»\n\nLe pedine delle mappe JSON contro le schede: quante unità nemiche con un nome dichiarano `scheda`, i collegamenti rotti, le taglie della pianta che non sono quelle della scheda, le mappe senza scala. Con --booklet, per ogni booklet, le unità delle mappe stampate la cui scheda non è nel booklet. In prova (ADR-0128): avvisa, non ferma.",
       "use_case": "«Sulla pianta la creatura Grande occupa i suoi quadretti, e nello scontro esce la sua scheda?»",
@@ -2061,7 +2462,8 @@
       },
       "outputs": [],
       "exit_codes": {
-        "0": "sempre: è una misura in prova"
+        "0": "misura eseguita (o nessun peggioramento con --check)",
+        "1": "peggioramento o registro mancante, solo con --check"
       },
       "deterministic": true
     },
@@ -2159,6 +2561,10 @@
           "check": {
             "type": "boolean",
             "description": "Esce 1 se un booklet supera un suo tetto o non è registrato."
+          },
+          "costi": {
+            "type": "boolean",
+            "description": "Solo la guardia statica: né widow né orphan a 0% nel typst del tema, del motore e delle varianti; gira anche dentro --check."
           },
           "aggiorna": {
             "type": "boolean",
@@ -2260,7 +2666,7 @@
     },
     {
       "name": "provenienza_immagini",
-      "description": "«Le immagini generate che finiscono nei booklet dicono ancora di essere generate, come i loro master?»\n\nEtichetta di provenienza nelle copie web/ delle immagini: legge la sorgente digitale dal manifesto C2PA firmato del master e la scrive nella copia JPEG come XMP IPTC (DigitalSourceType), senza ricomprimerla. Non indovina: senza manifesto firmato la copia resta senza.",
+      "description": "«Le immagini generate che finiscono nei booklet dicono ancora di essere generate, come i loro master?»\n\nEtichetta di provenienza nelle copie web/ delle immagini: legge la sorgente digitale dal manifesto C2PA firmato del master o, se non ne dà, dal marcatore «sorgente digitale IPTC: <termine>» nella riga del file in PROVENIENZA.txt, e la scrive nella copia JPEG come XMP IPTC (DigitalSourceType), senza ricomprimerla. Non indovina: senza termine la copia resta senza.",
       "use_case": "«Le immagini generate che finiscono nei booklet dicono ancora di essere generate, come i loro master?»",
       "invocation": "python3 scripts/provenienza_immagini.py [cartella ...] [--scrivi] [--check] [--json]",
       "inputSchema": {
@@ -2798,43 +3204,6 @@
       "deterministic": true
     },
     {
-      "name": "build_skills",
-      "description": "«Come faccio arrivare le skill aggiornate all'agente che uso, nel formato che vuole lui?»\n\nCostruisce i pacchetti skill per-agente (compact.md/structured.yaml/machine.json) e li deploya in ~/.<agent>/skills/.",
-      "use_case": "«Come faccio arrivare le skill aggiornate all'agente che uso, nel formato che vuole lui?»",
-      "invocation": "./scripts/build-skills.sh",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "no-deploy": {
-            "type": "boolean",
-            "description": "Solo build (per CI)."
-          },
-          "skill": {
-            "type": "string",
-            "description": "Costruisce una sola skill."
-          },
-          "measure": {
-            "type": "boolean",
-            "description": "Report compressione."
-          },
-          "dry-run": {
-            "type": "boolean",
-            "description": "Mostra cosa farebbe."
-          }
-        },
-        "required": [],
-        "additionalProperties": false
-      },
-      "outputs": [
-        "build/<skill>/*"
-      ],
-      "exit_codes": {
-        "0": "ok",
-        "1": "errore build"
-      },
-      "deterministic": true
-    },
-    {
       "name": "build_legenda_skill",
       "description": "«La pagina della skill che i giocatori e gli agenti leggono dice ancora la verita' su cosa sia un muro?»\n\nGenera le tabelle di skills/rumblingstone-mapmaking/references/legenda-universale.md dalla fonte unica, fra i marcatori legenda:auto-begin/end. Era una copia a mano: le 63 voci coincidevano, ma niente lo garantiva, e un blocco di nota infilato fra le righe spezzava gia' una tabella in due.",
       "use_case": "«La pagina della skill che i giocatori e gli agenti leggono dice ancora la verita' su cosa sia un muro?»",
@@ -2974,7 +3343,18 @@
         "properties": {
           "comando": {
             "type": "string",
-            "description": "controlla · prepara · esito · valuta · esempi · impronta · esegui · registra · cricchetto"
+            "description": "controlla · prepara · esito · valuta · esempi · impronta · esegui · registra · cricchetto",
+            "enum": [
+              "controlla",
+              "prepara",
+              "esito",
+              "valuta",
+              "esempi",
+              "impronta",
+              "esegui",
+              "registra",
+              "cricchetto"
+            ]
           },
           "minimo": {
             "type": "integer",
@@ -3188,29 +3568,6 @@
       "deterministic": true
     },
     {
-      "name": "avvia_languagetool",
-      "description": "«Voglio una verifica in più sulla grammatica di un master, senza mandare il testo a un servizio esterno: come avvio il server?»\n\nAvvia un server LanguageTool 6.8 locale (solo 127.0.0.1) per il secondo lettore di `ciclo_prosa.py segnala --languagetool`; scarica i jar da Maven Central in ~/.cache la prima volta.",
-      "use_case": "«Voglio una verifica in più sulla grammatica di un master, senza mandare il testo a un servizio esterno: come avvio il server?»",
-      "invocation": "./scripts/avvia_languagetool.sh [PORTA]",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "PORTA": {
-            "type": "integer",
-            "description": "Porta locale del server (default 8081)."
-          }
-        },
-        "required": [],
-        "additionalProperties": false
-      },
-      "outputs": [],
-      "exit_codes": {
-        "0": "ok",
-        "1": "Java o Maven mancante"
-      },
-      "deterministic": true
-    },
-    {
       "name": "azzera_partita",
       "description": "«Un gruppo nuovo riparte da zero: cosa si azzera, cosa resta, e la sua CI e' verde?»\n\nAzzera la PARTITA per un gruppo nuovo (stato, storico, sessioni, recap) e lascia il prodotto; l'elenco e' dmcore/partita.py. Valida il nuovo state.yaml prima di scrivere e rigenera state.md (ADR-0050 §7).",
       "use_case": "«Un gruppo nuovo riparte da zero: cosa si azzera, cosa resta, e la sua CI e' verde?»",
@@ -3246,9 +3603,14 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "corsa": {
+          "comando": {
             "type": "string",
-            "description": "Genera i dieci casi contro il modello locale."
+            "description": "corsa (modello locale) · coppie (foglio cieco) · esito FOGLIO",
+            "enum": [
+              "corsa",
+              "coppie",
+              "esito"
+            ]
           },
           "url": {
             "type": "string",
@@ -3312,10 +3674,6 @@
             "type": "boolean",
             "description": "Stampa le dimensioni dei prompt: nessuna rete, nessun file."
           },
-          "coppie": {
-            "type": "string",
-            "description": "Foglio alla cieca fra due corse, chiave a parte."
-          },
           "a": {
             "type": "string",
             "description": "Corsa di riferimento, es. B-con-1."
@@ -3328,13 +3686,13 @@
             "type": "string",
             "description": "Dove scrivere il foglio."
           },
-          "esito": {
-            "type": "string",
-            "description": "Legge il foglio compilato e la chiave."
-          },
           "giudice": {
             "type": "string",
             "description": "Lo stesso foglio compilato da un giudice automatico."
+          },
+          "foglio": {
+            "type": "string",
+            "description": "Con esito: il foglio compilato."
           }
         },
         "required": [],
@@ -3402,6 +3760,35 @@
       "deterministic": true
     },
     {
+      "name": "catena_agenti",
+      "description": "«Per questa richiesta mista, in che ordine chiamo gli agenti?»\n\nLa catena degli agenti per una richiesta mista (ADR-0175, lotto A di R-007): segnali() legge parole del prompt e percorsi del diff, componi() mette produttori, verificatori e autore-documenti a strati, il master prima della prosa; catena vuota se il messaggio non chiede lavoro. Il suggerimento resta tale: la scelta del primo agente è di instradamento_agenti.",
+      "use_case": "«Per questa richiesta mista, in che ordine chiamo gli agenti?»",
+      "invocation": "python3 scripts/catena_agenti.py --prova \"<richiesta>\" [--percorso <file>]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prova": {
+            "type": "string",
+            "description": "Il testo della richiesta."
+          },
+          "percorso": {
+            "type": "string",
+            "description": "Un percorso del diff (ripetibile)."
+          }
+        },
+        "required": [
+          "prova"
+        ],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "catena stampata, anche vuota",
+        "2": "errore d'uso"
+      },
+      "deterministic": true
+    },
+    {
       "name": "check_plans_discipline",
       "description": "«Ho toccato scripts/ o un ADR: ho lasciato la riga di tracciatura che la regola d'oro chiede?»\n\nGate ADR-0009: modifiche strutturali (scripts/, skills/, converters/, .github/, plans/adr/) senza riga in plans/CHANGELOG.md -> exit 1. Passa se i commit strutturali sono tutti di Dependabot (PI-3b).",
       "use_case": "«Ho toccato scripts/ o un ADR: ho lasciato la riga di tracciatura che la regola d'oro chiede?»",
@@ -3442,21 +3829,22 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "segnala_FILE": {
+          "comando": {
             "type": "string",
-            "description": "Primo giro: i passaggi da correggere, con la norma e il rimedio."
-          },
-          "revisione_ORIGINALE_RISCRITTO": {
-            "type": "string",
-            "description": "Il documento di revisione da approvare modifica per modifica."
+            "description": "segnala FILE · revisione ORIGINALE RISCRITTO · applica REVISIONE · lotto FILE... · misura ORIGINALE RISCRITTO · registro · rigenera REVISIONE.md",
+            "enum": [
+              "segnala",
+              "revisione",
+              "applica",
+              "lotto",
+              "misura",
+              "registro",
+              "rigenera"
+            ]
           },
           "o": {
             "type": "string",
             "description": "Dove scrivere il documento di revisione (altrimenti a schermo)."
-          },
-          "applica_REVISIONE": {
-            "type": "string",
-            "description": "Secondo giro: applica le modifiche spuntate e rimisura."
           },
           "data": {
             "type": "string",
@@ -3470,25 +3858,13 @@
             "type": "boolean",
             "description": "Applica anche le modifiche segnate «auto» e lo scrive nel documento di revisione."
           },
-          "lotto_FILE...": {
-            "type": "string",
-            "description": "I pacchetti da riscrivere, uno per file, e la classifica dei file per punteggio MQM."
-          },
-          "misura_ORIGINALE_RISCRITTO": {
-            "type": "string",
-            "description": "Di quanto il riscritto migliora l'originale, norma per norma e in punti MQM; esce 1 se qualcosa peggiora."
-          },
-          "registro": {
-            "type": "string",
-            "description": "I miglioramenti applicati, uno per revisione, con il totale."
-          },
           "check": {
             "type": "boolean",
             "description": "Con `registro`: il cancello, esce 1 se una revisione applicata ha peggiorato la misura."
           },
-          "rigenera_REVISIONE.md": {
+          "file": {
             "type": "string",
-            "description": "Quando l'originale è cambiato dopo la revisione: le stesse modifiche riportate sul testo di oggi, e il documento riscritto con le spunte azzerate."
+            "description": "I file del sottocomando, nell'ordine in cui li vuole."
           }
         },
         "required": [],
@@ -3512,17 +3888,14 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "campione": {
+          "comando": {
             "type": "string",
-            "description": "Sceglie e congela i box: --ref, --seme, --per-file, --uscita, FILE..."
-          },
-          "coppie": {
-            "type": "string",
-            "description": "Scheda e chiave: --campione, --dopo, --seme, --scheda, --chiave."
-          },
-          "esito": {
-            "type": "string",
-            "description": "Scioglie la chiave: --chiave, --voti."
+            "description": "campione · coppie · esito",
+            "enum": [
+              "campione",
+              "coppie",
+              "esito"
+            ]
           }
         },
         "required": [],
@@ -3531,33 +3904,6 @@
       "outputs": [],
       "exit_codes": {
         "0": "ok"
-      },
-      "deterministic": true
-    },
-    {
-      "name": "claude_progetto",
-      "description": "«Perché nei thread del progetto non girano l'hook, le skill del repo e rumblingstone-tools?»\n\nScrive nella cartella che contiene il clone un CLAUDE.md corto, il settings.json e il .mcp.json del repo a percorsi assoluti (ADR-0140).",
-      "use_case": "«Perché nei thread del progetto non girano l'hook, le skill del repo e rumblingstone-tools?»",
-      "invocation": "./scripts/claude-progetto.sh [cartella]",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "cartella": {
-            "type": "string",
-            "description": "Dove scrivere; di default la cartella che contiene il repo."
-          }
-        },
-        "required": [],
-        "additionalProperties": false
-      },
-      "outputs": [
-        "<cartella>/CLAUDE.md",
-        "<cartella>/.claude/settings.json",
-        "<cartella>/.mcp.json"
-      ],
-      "exit_codes": {
-        "0": "ok",
-        "1": "errore"
       },
       "deterministic": true
     },
@@ -3706,37 +4052,18 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "registra": {
+          "azione": {
             "type": "string",
-            "description": "Aggiunge al registro JSONL le istantanee di get_session (FILE o - per stdin)."
-          },
-          "stato": {
-            "type": "string",
-            "description": "Spesa della settimana corrente per sessione, token per tipo, finestra di 5 ore, budget."
-          },
-          "verdetto": {
-            "type": "string",
-            "description": "Quanti dei N thread avviare: AVVIA k insieme, AVVIA 1 o ATTENDI."
-          },
-          "calibra": {
-            "type": "string",
-            "description": "Propone il budget dalla spesa della settimana del primo limite settimanale registrato."
-          },
-          "finestre": {
-            "type": "string",
-            "description": "Registra la lettura delle finestre (utilization di settimana e cinque ore) da stream-json di claude -p o da get_session."
-          },
-          "sonda": {
-            "type": "string",
-            "description": "Lancia claude -p con modello piccolo, legge il rate_limit_event e registra le finestre; uscita 2 se claude manca o non risponde."
-          },
-          "gradino": {
-            "type": "string",
-            "description": "Gradino di pausa dalla lettura valida: 0, a (sopra soglia), b (soglia + 0,05, send_later), c (cinque ore >= 0,90, interrupt_session)."
-          },
-          "comando": {
-            "type": "string",
-            "description": "Con sonda, il comando al posto di quello in configurazione."
+            "description": "registra FILE · stato · verdetto N · calibra · finestre FILE · sonda · gradino",
+            "enum": [
+              "registra",
+              "stato",
+              "verdetto",
+              "calibra",
+              "finestre",
+              "sonda",
+              "gradino"
+            ]
           },
           "registro": {
             "type": "string",
@@ -3765,6 +4092,14 @@
           "check-copia": {
             "type": "string",
             "description": "Esce 1 se la copia non corrisponde al sorgente."
+          },
+          "file": {
+            "type": "string",
+            "description": "Con registra e finestre: i file da leggere."
+          },
+          "n": {
+            "type": "integer",
+            "description": "Con verdetto: quanti thread."
           }
         },
         "required": [],
@@ -4044,7 +4379,7 @@
     },
     {
       "name": "dm",
-      "description": "«Devo fare una cosa con il repo e non ricordo quale script: da dove passo?»\n\nEntrypoint unico: orchestra tutti gli script per fase del Playbook (prep/post/session/recap/handout/maps/hype/dossier/skills/doctor/bestiario/prosa/sistemi). ADR-0002. Il sottocomando «volume» (ADR-0031) esegue la catena editoriale in ordine da un manifest a un volume, e chiude ricordando il cancello d'uscita IP: non e' automatizzabile, ma e' il momento in cui va detto. «corredo» fa lo stesso per tutti i volumi e i fogli di una serata.",
+      "description": "«Devo fare una cosa con il repo e non ricordo quale script: da dove passo?»\n\nEntrypoint unico: orchestra tutti gli script per fase del Playbook (prep/post/session/recap/handout/maps/hype/dossier/skills/doctor/bestiario/prosa/sistemi/mappa-dipinta). ADR-0002. Il sottocomando «volume» (ADR-0031) esegue la catena editoriale in ordine da un manifest a un volume, e chiude ricordando il cancello d'uscita IP: non e' automatizzabile, ma e' il momento in cui va detto. «corredo» fa lo stesso per tutti i volumi e i fogli di una serata. «registro» (R-311, ADR-0193) elenca con `--json` le voci del registro unico dei comandi e con `--check` verifica che coincida col manifest e col parser. `registro --check-interfacce` e `--emit-openapi` (R-315) verificano e scrivono le interfacce generate dal registro. `--sola-lettura` (R-314, prima del sottocomando) rifiuta i sottocomandi che scrivono o non dichiarano se scrivono. «plugin» (R-312) stampa con `--schema` lo schema di plugin.toml e con `--check CARTELLA` lo valida, con file e riga di ogni difetto. «integrazioni» (R-236) elenca, accende e spegne i plugin di integrazioni.toml, con `--check` ne verifica il contratto e con `--check-commenti` che ogni chiave del file abbia un commento con un esempio (R-318); `abilita` e `disabilita` riscrivono il file e non partono con `--sola-lettura`. «api» (R-237) serve l'API REST locale su 127.0.0.1 con token, in sola lettura per difetto (`--allow-write` come il server MCP, non con `--sola-lettura`), e con `--check` verifica che il contratto OpenAPI coincida col registro e con le rotte del server. «doctor» (R-313) raccoglie anche i controlli `dm_verifica` di ogni plugin acceso (ne esegue il codice): `--plugin NOME` limita il rapporto a uno e `--json` aggiunge la chiave `plugin`; esce 1 se un plugin ha un errore.",
       "use_case": "«Devo fare una cosa con il repo e non ricordo quale script: da dove passo?»",
       "invocation": "python3 scripts/dm.py",
       "inputSchema": {
@@ -4052,7 +4387,7 @@
         "properties": {
           "comando": {
             "type": "string",
-            "description": "Sottocomando di fase; i flag sono inoltrati allo script sottostante. «volume» e' la catena dei mestieri in ordine (prosa, lingua, manifest, colophon, schermo, stampa, imposizione) e assorbe il «dm.py stampa» mai fatto. «bestiario» passa i flag a uno dei cinque script delle creature (estrai, deriva, attributi, creatura, conformita). «corredo» fa l'intero corredo della serata da un *.corredo.json: controlla i pezzi, fa ogni volume con la catena di «volume» e misura i PDF. «prosa» passa i flag a uno degli script della catena della prosa (ADR-0101), in ordine d'uso: misura, ciclo, mqm, sintassi, coerenza, domande, migliora, cieco, banco, voto. «sistemi» passa i flag a scripts/sistemi.py (ADR-0111): i sistemi attivi, il sistema di un file con --di, la matrice strumenti × sistemi, il cancello con --check.",
+            "description": "Sottocomando di fase; i flag sono inoltrati allo script sottostante. «volume» e' la catena dei mestieri in ordine (prosa, lingua, manifest, colophon, schermo, stampa, imposizione) e assorbe il «dm.py stampa» mai fatto. «bestiario» passa i flag a uno dei cinque script delle creature (estrai, deriva, attributi, creatura, conformita). «corredo» fa l'intero corredo della serata da un *.corredo.json: controlla i pezzi, fa ogni volume con la catena di «volume» e misura i PDF. «prosa» passa i flag a uno degli script della catena della prosa (ADR-0101), in ordine d'uso: misura, ciclo, mqm, sintassi, coerenza, domande, migliora, cieco, banco, voto. «regole» passa i flag a verifica_scheda, estrai_classi o estrai_liste_dndtools (gli ultimi due restano in plans/esperimenti/, ADR-0099; per loro --help non lancia nulla). «sistemi» passa i flag a scripts/sistemi.py (ADR-0111): i sistemi attivi, il sistema di un file con --di, la matrice strumenti × sistemi, il cancello con --check. «regola» consulta in sola lettura le regole nei dati dei sistemi (R-297) e passa dall'esecutore di R-235 allo strumento regola_consulta.",
             "enum": [
               "prep",
               "post",
@@ -4068,12 +4403,19 @@
               "corredo",
               "bestiario",
               "prosa",
+              "regole",
               "asset",
               "ambiente",
               "booklet",
               "prompts",
               "gruppo",
-              "sistemi"
+              "sistemi",
+              "mappa-dipinta",
+              "regola",
+              "registro",
+              "api",
+              "plugin",
+              "integrazioni"
             ]
           }
         },
@@ -4087,7 +4429,7 @@
       ],
       "exit_codes": {
         "0": "ok",
-        "1": "errore del sottocomando",
+        "1": "errore del sottocomando; per doctor, almeno un avviso (con --ci non fallisce) o un errore di un plugin (R-313)",
         "2": "errore uso"
       },
       "deterministic": true
@@ -4216,10 +4558,6 @@
           "rispetto-a": {
             "type": "string",
             "description": "Il ref git dei tetti di confronto per il cricchetto; se non esiste il controllo si salta."
-          },
-          "registro": {
-            "type": "string",
-            "description": "Il registro delle voci."
           }
         },
         "required": [],
@@ -4250,6 +4588,10 @@
           "check": {
             "type": "boolean",
             "description": "esce 1 se un bersaglio e' un archivio dichiarato"
+          },
+          "limite": {
+            "type": "integer",
+            "description": "righe per elenco (norme, bersagli, rami); 0 = tutte. Gli archivi si nominano sempre e --check conta ogni bersaglio"
           }
         },
         "required": [
@@ -4263,48 +4605,6 @@
       "exit_codes": {
         "0": "analisi stampata",
         "1": "--check: un bersaglio e' un archivio dichiarato"
-      },
-      "deterministic": true
-    },
-    {
-      "name": "gate_locale",
-      "description": "«Prima di spingere: la CI tornerà verde?»\n\nI gate del job validate della CI eseguiti sulla macchina, letti da .github/workflows/ci.yml e non da una lista copiata: un gate nuovo in CI entra da solo. Salta, dicendolo, i passi che installano e quelli con espressioni di GitHub che qui non hanno valore; continue-on-error vale come avviso; --rapido salta i corridori dei test. --pre-push tiene solo i gate bloccanti e veloci: è il hook pre-push (ADR-0143).",
-      "use_case": "«Prima di spingere: la CI tornerà verde?»",
-      "invocation": "python3 scripts/gate_locale.py --rapido",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "rapido": {
-            "type": "boolean",
-            "description": "Salta i corridori dei test (unittest, pytest)."
-          },
-          "pre-push": {
-            "type": "boolean",
-            "description": "Come --rapido, senza i passi non bloccanti né quelli lenti di LENTI: è il hook pre-push (ADR-0143)."
-          },
-          "elenco": {
-            "type": "boolean",
-            "description": "Elenca i passi e cosa ne farebbe, senza eseguire."
-          },
-          "solo": {
-            "type": "string",
-            "description": "Esegue solo i passi il cui nome o comando contiene il testo."
-          },
-          "base": {
-            "type": "string",
-            "description": "Il ramo per i gate che confrontano."
-          }
-        },
-        "required": [],
-        "additionalProperties": false
-      },
-      "outputs": [
-        "stdout"
-      ],
-      "exit_codes": {
-        "0": "tutti i gate bloccanti verdi",
-        "1": "almeno un gate rosso",
-        "2": "ci.yml illeggibile"
       },
       "deterministic": true
     },
@@ -4394,7 +4694,7 @@
     },
     {
       "name": "indice_prompt",
-      "description": "«Che prompt abbiamo per questo arco, per questo motore, a che stadio? L'albero è ancora in ordine?»\n\nADR-0172. L'albero dei prompt media (campaign/ai-media-prompts/): legge il front matter `prompt_media` di ogni .md e il registro-esterni.json, genera INDICE.md (per arco, personaggi, stand-alone; tabelle per tipo, motore, stadio; elenco degli id), con --check boccia un indice non aggiornato, un front matter assente o non valido, una cartella o un rimando che non esistono o che non linkano l'albero, un file del registro mancante e un */Immagini/PROMPT-*.md non registrato; con --cerca trova un termine in id, titoli e testo. Dipende da PyYAML (già in requirements.txt). Canale testing in CI (continue-on-error) fino a 14 giorni e 10 run su main.",
+      "description": "«Che prompt abbiamo per questo arco, per questo motore, a che stadio? L'albero è ancora in ordine?»\n\nADR-0172. L'albero dei prompt media (campaign/ai-media-prompts/): legge il front matter `prompt_media` di ogni .md e il registro-esterni.json, genera INDICE.md (per arco, personaggi, stand-alone; tabelle per tipo, motore, stadio; elenco degli id), con --check boccia un indice non aggiornato, un front matter assente o non valido, una cartella o un rimando che non esistono o che non linkano l'albero, un file del registro mancante e un */Immagini/PROMPT-*.md non registrato; con --cerca trova un termine in id, titoli e testo. Dipende da PyYAML (già in requirements.txt). Stable in CI dal 2026-12-23 (ADR-0099).",
       "use_case": "«Che prompt abbiamo per questo arco, per questo motore, a che stadio? L'albero è ancora in ordine?»",
       "invocation": "python3 scripts/indice_prompt.py [--scrivi | --check | --cerca TERMINE] [--radice DIR]",
       "inputSchema": {
@@ -4461,28 +4761,8 @@
       "deterministic": true
     },
     {
-      "name": "install_git_hooks",
-      "description": "«Come faccio a non scoprire in CI quello che il repo poteva dirmi prima del push?»\n\nInstalla gli hook git locali: post-merge (resync mirror skill) e pre-push (gate ADR-0009).",
-      "use_case": "«Come faccio a non scoprire in CI quello che il repo poteva dirmi prima del push?»",
-      "invocation": "./scripts/install-git-hooks.sh",
-      "inputSchema": {
-        "type": "object",
-        "properties": {},
-        "required": [],
-        "additionalProperties": false
-      },
-      "outputs": [
-        ".git/hooks/*"
-      ],
-      "exit_codes": {
-        "0": "ok",
-        "1": "errore"
-      },
-      "deterministic": true
-    },
-    {
       "name": "instradamento_agenti",
-      "description": "«Il thread chiama l'agente giusto per questo lavoro?»\n\nGli hook UserPromptSubmit, PreToolUse e Stop di Claude Code nei thread: riconosce il tipo di lavoro del messaggio che arriva (riusando i trigger delle skill) e suggerisce agente e catena; se le istruzioni scrivono una riga «Catena: …», ferma push e PR finché la sessione non ha chiamato quegli agenti e autore-documenti, salvo una deroga con motivo; ferma sempre, anche nei sottoagenti, un push (comandi git, sh -c, opzioni globali, HEAD risolto) o una scrittura con gli strumenti MCP di GitHub che riscrive o cancella un ramo campaign-group-*, tocca un ramo morto del registro o porta canone su main (ADR-0007, ADR-0090); a fine turno registra se gli agenti sono stati chiamati (ADR-0146); con --eval e --check misura il primo agente suggerito contro il set d'oro di plans/instradamento/agenti-oro.json, con le metriche di eval_metriche (scikit-learn e scipy, importati solo da --eval e --check, mai dagli hook), a cricchetto sullo split test su interi e frazioni esatte (ADR-0154).",
+      "description": "«Il thread chiama l'agente giusto per questo lavoro?»\n\nGli hook UserPromptSubmit, PreToolUse e Stop di Claude Code nei thread: riconosce il tipo di lavoro del messaggio che arriva (riusando i trigger delle skill) e suggerisce agente e catena; se le istruzioni scrivono una riga «Catena: …», ferma push e PR finché la sessione non ha chiamato quegli agenti e autore-documenti, salvo una deroga con motivo legata a un nodo, un ramo e una PR (R-384); agenti chiamati e riga «Nodo:», se la trascrizione non c'è più, si ritrovano dal registro per sessione (R-187); ferma sempre, anche nei sottoagenti, un push (comandi git, sh -c, opzioni globali, HEAD risolto) o una scrittura con gli strumenti MCP di GitHub che riscrive o cancella un ramo campaign-group-*, tocca un ramo morto del registro o porta canone su main (ADR-0007, ADR-0090); a fine turno registra se gli agenti sono stati chiamati (ADR-0146); con --eval e --check misura il primo agente suggerito contro il set d'oro di plans/instradamento/agenti-oro.json, con le metriche di eval_metriche (scikit-learn e scipy, importati solo da --eval e --check, mai dagli hook), a cricchetto sullo split test su interi e frazioni esatte (ADR-0154).",
       "use_case": "«Il thread chiama l'agente giusto per questo lavoro?»",
       "invocation": "python3 scripts/instradamento_agenti.py --riepilogo",
       "inputSchema": {
@@ -4502,7 +4782,11 @@
           },
           "deroga": {
             "type": "string",
-            "description": "Via d'uscita dal cancello, con un motivo di almeno 15 caratteri."
+            "description": "Via d'uscita dal cancello della catena, con un motivo di almeno 15 caratteri: con --nodo, per un ramo e una PR, 24 ore."
+          },
+          "nodo": {
+            "type": "string",
+            "description": "Con --deroga: il nodo R-nnn per cui vale."
           },
           "prova": {
             "type": "string",
@@ -4537,7 +4821,7 @@
       ],
       "exit_codes": {
         "0": "passa (con o senza suggerimento)",
-        "1": "deroga senza motivo; --check: regressione sotto il tetto o tetto mancante",
+        "1": "deroga non registrata (motivo, nodo, ramo o sessione mancanti); --check: regressione sotto il tetto o tetto mancante",
         "2": "push o PR bloccati (--cancello)"
       },
       "deterministic": true
@@ -4805,43 +5089,6 @@
       "deterministic": true
     },
     {
-      "name": "mcp_server",
-      "description": "«Voglio che l'agente chiami gli strumenti del repo da solo: come glieli espongo?»\n\nEspone i tool del repo a un client MCP: JSON-RPC su stdio, stdlib, catalogo preso da questo stesso manifest (ADR-0012, ADR-0030). E' una superficie d'esecuzione e si difende come tale: solo allowlist, mai una shell, argomenti validati sullo schema prima di partire, percorsi confinati sotto la radice del repo, timeout e tetto all'output. I tool che scrivono contenuto o fanno commit sono ELENCATI ma non partono senza --allow-write, perche' il canone si scrive su un branch di gruppo con l'occhio del DM sopra (ADR-0007). Un'uscita diversa da zero e' un risultato tradotto con gli exit_codes del manifest, non un errore di protocollo.",
-      "use_case": "«Voglio che l'agente chiami gli strumenti del repo da solo: come glieli espongo?»",
-      "invocation": "python3 scripts/mcp_server.py",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "allow-write": {
-            "type": "boolean",
-            "description": "Abilita i tool che scrivono contenuto o fanno commit."
-          },
-          "verbose": {
-            "type": "boolean",
-            "description": "Diagnostica su stderr (mai su stdout)."
-          },
-          "timeout": {
-            "type": "integer",
-            "description": "Secondi per chiamata."
-          },
-          "self-check": {
-            "type": "boolean",
-            "description": "Verifica catalogo, schemi e righe di comando; non parla il protocollo."
-          }
-        },
-        "required": [],
-        "additionalProperties": false
-      },
-      "outputs": [
-        "stdout"
-      ],
-      "exit_codes": {
-        "0": "stdin chiuso, uscita pulita (o --self-check senza guasti)",
-        "1": "--self-check: almeno un tool non costruisce una riga valida"
-      },
-      "deterministic": true
-    },
-    {
       "name": "memoria",
       "description": "«Sono in una sessione nuova: cosa aspetta il DM, da dove riparto, cosa è stato fatto, senza perdere niente di quello che le sessioni prima hanno deciso?»\n\nADR-0087: la memoria del lavoro in un posto solo. Genera MEMORIA.md nella radice leggendo le fonti che hanno già la loro casa: le decisioni aperte (decisioni_dm), la lista viva di STATO-E-ORDINE §0, le revisioni della prosa ancora da approvare, il CHANGELOG recente, il registro dei miglioramenti. Nessuna data e nessuna rete: lo stesso repo dà lo stesso file, e --check in CI lo boccia quando resta indietro.",
       "use_case": "«Sono in una sessione nuova: cosa aspetta il DM, da dove riparto, cosa è stato fatto, senza perdere niente di quello che le sessioni prima hanno deciso?»",
@@ -4868,9 +5115,9 @@
     },
     {
       "name": "memoria_coda",
-      "description": "«Sto per risolvere un thread, o è lunedì: le scelte prese su card e il lavoro senza PR hanno la loro voce di memoria storica, scritta bene?»\n\nADR-0138: il cancello della coda della memoria storica. Ogni thread scrive in un file suo (cartella condivisa, fuori dal repo) la voce del lavoro che non finisce in una PR: scelte su card, dati verificati, thread risolti (ADR-0137). --check controlla la forma di ogni voce in coda; --thread esce 1 se un thread non ha una voce, né in coda né già nel repo; --threads fa lo stesso per i thread risolti di un elenco JSON; --piega porta le voci nuove in plans/MEMORIA-STORICA.md numerandole, solo se il file risultante passa memoria_storica.py --check. La CI del repo non vede la coda: lo lancia chi risolve un thread e la routine del lunedì.",
+      "description": "«Sto per risolvere un thread, o è lunedì: le scelte prese su card e il lavoro senza PR hanno la loro voce di memoria storica, scritta bene?»\n\nADR-0138: il cancello della coda della memoria storica. Ogni thread scrive in un file suo (cartella condivisa, fuori dal repo) la voce del lavoro che non finisce in una PR: scelte su card, dati verificati, thread risolti (ADR-0137). --check controlla la forma di ogni voce in coda; --thread esce 1 se un thread non ha una voce, né in coda né già nel repo; --threads fa lo stesso per i thread risolti di un elenco JSON; --piega porta le voci nuove in plans/MEMORIA-STORICA.md numerandole, solo se il file risultante passa memoria_storica.py --check. Con --complete-dal (mai con --piega) i difetti delle voci datate prima del giorno (predefinito 2027-01-04) si contano come vecchie da completare e non fanno uscire 1. La CI del repo non vede la coda: lo lancia chi risolve un thread, la routine del lunedì e --hook-scrittura (PostToolUse su Bash, Edit, Write e MultiEdit), che dopo una chiamata che nomina la coda controlla tutti i file dal 2027-01-04 ed esce 2 con al più 10 difetti.",
       "use_case": "«Sto per risolvere un thread, o è lunedì: le scelte prese su card e il lavoro senza PR hanno la loro voce di memoria storica, scritta bene?»",
-      "invocation": "python3 scripts/memoria_coda.py DIR [--check] [--thread TITOLO ...] [--threads JSON] [--dal DATA] [--piega] [--nome TITOLO] [--json]",
+      "invocation": "python3 scripts/memoria_coda.py DIR [--check] [--thread TITOLO ...] [--threads JSON] [--dal DATA] [--complete-dal [DATA]] [--piega] [--nome TITOLO] [--json] | --hook-scrittura",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4893,6 +5140,10 @@
           "dal": {
             "type": "string",
             "description": "Con --threads: solo i thread risolti da questo giorno (AAAA-MM-GG)."
+          },
+          "complete-dal": {
+            "type": "string",
+            "description": "Con --check, --thread, --threads: le voci incomplete datate prima del giorno (AAAA-MM-GG; senza valore 2027-01-04) si contano e non fanno uscire 1. Non vale con --piega."
           },
           "piega": {
             "type": "boolean",
@@ -4917,7 +5168,7 @@
       "exit_codes": {
         "0": "coda in forma e nessun thread senza voce",
         "1": "una voce scritta male, un thread senza voce, o piega che romperebbe il file storico",
-        "2": "errore d'uso: cartella, file o elenco mancante, data non valida"
+        "2": "errore d'uso: cartella, file o elenco mancante, data non valida, --complete-dal con --piega; --hook-scrittura: la chiamata nomina la coda e una voce nuova è incompleta"
       },
       "deterministic": true
     },
@@ -5059,33 +5310,22 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "dataset": {
+          "comando": {
             "type": "string",
-            "description": "Ricostruisce pipeline/VOTI.json dalle coppie votate (tiene i voti della pipeline)."
+            "description": "dataset · modello · scegli · migliora FILE · campione · esito · languagetool",
+            "enum": [
+              "dataset",
+              "modello",
+              "scegli",
+              "migliora",
+              "campione",
+              "esito",
+              "languagetool"
+            ]
           },
-          "modello": {
+          "file": {
             "type": "string",
-            "description": "Leave-one-out, caso, «vince la più lunga», pesi: --scrivi aggiorna MODELLO.txt; --varianti [--tratti-esterni FILE] confronta base, +LT, +ppl, +Stanza, +tutto con McNemar."
-          },
-          "scegli": {
-            "type": "string",
-            "description": "Box da migliorare con un seme: --seme, --n, --uscita."
-          },
-          "migliora": {
-            "type": "string",
-            "description": "FILE --box N --candidate C.md [--scelte S.json --id P01] [--lt URL]: filtra, ordina, dice la migliore."
-          },
-          "campione": {
-            "type": "string",
-            "description": "Scheda cieca vincitrice contro originale: --scelte, --seme, --scheda, --chiave."
-          },
-          "esito": {
-            "type": "string",
-            "description": "Registra i voti e rifà il modello: --scelte, --chiave, --voti [--data]."
-          },
-          "languagetool": {
-            "type": "string",
-            "description": "[--url U] [--tratti-esterni F] [--scrivi] | --campione N --seme S --uscita F: rilievi di LanguageTool, precisione, calibrazione, varianti (languagetool/MISURE.txt)."
+            "description": "Con migliora: il file."
           }
         },
         "required": [],
@@ -5098,6 +5338,45 @@
       ],
       "exit_codes": {
         "0": "ok"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "milestone_pr",
+      "description": "«Quale milestone ha questa PR, e quante ne mancano?»\n\nDà una milestone di GitHub a ogni PR (unita prima del 23/10 v1.0.0, fino al 5/12 v1.1.0, dopo la milestone del suo nodo nel piano), con prova a secco, scrittura a lotti, una PR sola per il workflow al merge e `--descrizioni` che scrive l'avanzamento del piano nella descrizione di ogni milestone. Senza una versione dal nodo la PR prende la versione che la contiene, scelta dal contenuto. Legge e scrive solo con gh api (ADR-0190, canale testing).",
+      "use_case": "«Quale milestone ha questa PR, e quante ne mancano?»",
+      "invocation": "python3 scripts/milestone_pr.py --prova",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prova": {
+            "type": "boolean",
+            "description": "Prova a secco: non scrive niente."
+          },
+          "tsv": {
+            "type": "string",
+            "description": "File dove scrivere la prova (numero, stato, milestone, regola)."
+          },
+          "da": {
+            "type": "integer",
+            "description": "Prima PR del lotto."
+          },
+          "a": {
+            "type": "integer",
+            "description": "Ultima PR del lotto."
+          },
+          "stati": {
+            "type": "string",
+            "description": "Uscita di milestone_pronte.py --json."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "registro integro (qualunque sia lo stato delle milestone)",
+        "2": "registro rotto o errore d'uso"
       },
       "deterministic": true
     },
@@ -5128,14 +5407,6 @@
           "github": {
             "type": "boolean",
             "description": "Confronta numero e titolo con le milestone di GitHub via gh; senza gh, non misurato."
-          },
-          "registro": {
-            "type": "string",
-            "description": "Il registro delle milestone."
-          },
-          "radice": {
-            "type": "string",
-            "description": "La radice del repo da cui si lanciano i comandi e si leggono i file."
           },
           "timeout": {
             "type": "number",
@@ -5307,6 +5578,126 @@
       "deterministic": true
     },
     {
+      "name": "misura_documentazione",
+      "description": "«Com'è la documentazione prima e dopo la revisione di un rilascio? Il README è sotto il tetto e rimanda a roadmap e milestone?»\n\nUn solo comando misura la documentazione (R-081): link rotti dei tre documenti d'ingresso, righe e badge del README contro il tetto di plans/misura-documentazione.json, rimandi del README a roadmap e milestone, «N ADR» del README, diagrammi Mermaid per cartella, pagine di docs/ che gli indici non nominano, età di ogni pagina dall'ultimo commit, Gulpease, debito di struttura. Richiama validate_docs, documentazione_allineata e misura_craft; con --check esce 1 se un controllo bloccante è rosso.",
+      "use_case": "«Com'è la documentazione prima e dopo la revisione di un rilascio? Il README è sotto il tetto e rimanda a roadmap e milestone?»",
+      "invocation": "python3 scripts/misura_documentazione.py --json",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "json": {
+            "type": "boolean",
+            "description": "Uscita JSON."
+          },
+          "check": {
+            "type": "boolean",
+            "description": "Esce 1 se un controllo bloccante è rosso."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "stdout"
+      ],
+      "exit_codes": {
+        "0": "niente di nuovo scoperto, o debito entro il tetto; con --attiva sempre",
+        "1": "un elemento nuovo non citato, o debito oltre il tetto",
+        "2": "errore d'uso (revisione inesistente, git assente, tetto illeggibile)"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "misura_mcp_sdk",
+      "description": "«Il server con l'SDK e' pari a quello a mano e quanto pesa il bundle?»\n\nMisura il server MCP con l'SDK contro quello a mano: parita' tool per tool, tempo di avvio, e il bundle (numero, peso e ruote compilate di `pip download` per una piattaforma). Esce 1 se non rispetta le soglie del nodo R-305.",
+      "use_case": "«Il server con l'SDK e' pari a quello a mano e quanto pesa il bundle?»",
+      "invocation": "python3 scripts/misura_mcp_sdk.py tutto --prove 5",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "comando": {
+            "type": "string",
+            "description": "parita, avvio, bundle o tutto.",
+            "enum": [
+              "parita",
+              "avvio",
+              "bundle",
+              "tutto"
+            ]
+          },
+          "prove": {
+            "type": "integer",
+            "description": "Prove di avvio (mediana)."
+          },
+          "piattaforma": {
+            "type": "string",
+            "description": "Piattaforma pip del bundle, es. manylinux2014_x86_64."
+          },
+          "python": {
+            "type": "string",
+            "description": "Versione di Python del bundle."
+          },
+          "json": {
+            "type": "boolean",
+            "description": "Una riga sola."
+          }
+        },
+        "required": [
+          "comando"
+        ],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "stdout"
+      ],
+      "exit_codes": {
+        "0": "soglie rispettate",
+        "1": "almeno una soglia non rispettata (solo `tutto`)"
+      },
+      "deterministic": false
+    },
+    {
+      "name": "misura_piattaforma",
+      "description": "«Perché la CI è diventata più lenta? Il passo pytest ha più prove o ogni prova costa di più?»\n\nMisura della piattaforma (P2): di un run di ci.yml dà secondi per job e passo, prove, rilievi di ruff e pacchetti fuori versione; con --check dice quante volte i workflow eseguono la suite e perché.",
+      "use_case": "«Perché la CI è diventata più lenta? Il passo pytest ha più prove o ogni prova costa di più?»",
+      "invocation": "python3 scripts/misura_piattaforma.py --check",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "integer",
+            "description": "Il run di ci.yml da misurare (posizionale)"
+          },
+          "check": {
+            "type": "boolean",
+            "description": "Quante volte gira la suite e perché; esce 1 su un doppione"
+          },
+          "da-file": {
+            "type": "string",
+            "description": "Il grezzo di un run già scaricato, al posto dell'API"
+          },
+          "confronta": {
+            "type": "string",
+            "description": "La misura precedente: divide il tempo fra prove e secondi per prova"
+          },
+          "repo": {
+            "type": "string",
+            "description": "Repository owner/nome"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "ok",
+        "1": "--check: un doppione o nessuna esecuzione della suite",
+        "2": "errore d'uso",
+        "3": "l'API non risponde"
+      },
+      "deterministic": true
+    },
+    {
       "name": "misura_sintassi",
       "description": "«Quanti calchi sintattici e quante frasi oltre i due livelli di subordinate hanno i box di questo master?»\n\nI calchi sintattici di Cerruti (soggetto preverbale indefinito, aggettivo complesso anteposto, stare + gerundio, pronome soggetto) e i tratti alla Profiling-UD (profondità, livelli di subordinate, lunghezza delle dipendenze, MATTR e ripetizione dei lemmi) sui box read-aloud, con spaCy e it_core_news_md. Misura, non cancello: senza spaCy dice che salta ed esce 0.",
       "use_case": "«Quanti calchi sintattici e quante frasi oltre i due livelli di subordinate hanno i box di questo master?»",
@@ -5334,6 +5725,31 @@
       "exit_codes": {
         "0": "ok, anche senza spaCy (misura saltata)",
         "2": "file assente"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "motore_scheda",
+      "description": "«Quali forme ibride ha accettato il DM, e il registro e' valido?»\n\nADR-0126, lotto 11 (D-B-bis e D-B-ter). Il motore di gioco di una scheda: i quattro valori (srd35, dnd35, pf1e, rumblingstone), l'ordine SRD, 3.5, PF1e con cui la variante sceglie il sistema di un elemento, e il registro delle forme ibride (sistemi/rumblingstone/ibride.toml). Da riga di comando elenca il registro e esce 1 se non si legge o una voce e' incompleta; il giudizio sulle schede lo da' verifica_scheda.py --motore, che usa questo modulo. Sola lettura.",
+      "use_case": "«Quali forme ibride ha accettato il DM, e il registro e' valido?»",
+      "invocation": "python3 scripts/motore_scheda.py [--json]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "json": {
+            "type": "boolean",
+            "description": "Uscita machine-readable: motori, ordine e voci del registro."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "<stdout>"
+      ],
+      "exit_codes": {
+        "0": "registro valido",
+        "1": "registro illeggibile o voce incompleta"
       },
       "deterministic": true
     },
@@ -5404,6 +5820,18 @@
             "type": "boolean",
             "description": "Corse attese, riuscite e giorni saltati negli ultimi N giorni finiti"
           },
+          "coda-readme": {
+            "type": "boolean",
+            "description": "Esce 3 se una PR aperta e non in bozza ha l'auto-merge attivo: il riallineo del README aspetta (R-243)"
+          },
+          "misura-readme": {
+            "type": "boolean",
+            "description": "Riallinei del README nelle ultime --ore ore e PR in coda che hanno colpito (R-243)"
+          },
+          "ore": {
+            "type": "integer",
+            "description": "Finestra di --misura-readme in ore"
+          },
           "giorni": {
             "type": "integer",
             "description": "Finestra della misura"
@@ -5442,7 +5870,7 @@
     },
     {
       "name": "piano_ripresa",
-      "description": "«Che cosa resta del lavoro rimasto e che punto tocca adesso?»\n\nLegge il registro plans/PIANO-RIPRESA-ORCHESTRATA.md (punti R-nnn con casella, responsabile, dipendenze, data, chiusura e misura) e dà percentuale di chiusi, età dei punti aperti, punti non verificabili, fermi e pronti a partire, e le PR aperte non citate. Con --check esce 1 se il registro è rotto (id doppio, dipendenza inesistente o in ciclo, campo mancante, WIP superato). Misura, non scrive niente, salvo --visto e --aggiorna-readme. Altri modi: --ordine, --paralleli N (fino a N nodi da avviare insieme, col tetto di contatore_token), --rientro, --ramo, --stato, --potatura, --ricostruisci, --cruscotto, --check-readme, --nodo-in, --diff-nodo, --misura-mensile, --hook (ADR-0161).",
+      "description": "«Che cosa resta del lavoro rimasto e che punto tocca adesso?»\n\nLegge il registro plans/PIANO-RIPRESA-ORCHESTRATA.md (punti R-nnn con casella, responsabile, dipendenze, data, chiusura e misura) e dà percentuale di chiusi, età dei punti aperti, punti non verificabili, fermi e pronti a partire, e le PR aperte non citate. Con --check esce 1 se il registro è rotto (id doppio, dipendenza inesistente o in ciclo, campo mancante, WIP superato). Misura, non scrive niente, salvo --visto, --aggiorna-readme e il registro degli esiti di --colloca (plans/colloca-esiti.jsonl, solo in coda: --colloca-registra, --colloca-esito e l'hook). Altri modi: --ordine, --paralleli N (fino a N nodi da avviare insieme, col tetto di contatore_token), --rientro (con --ordine, al più --limite N righe per elenco, default 10, 0 = tutte), --ramo, --stato, --potatura, --ricostruisci, --cruscotto, --check-readme, --nodo-in, --diff-nodo, --misura-mensile, --hook (ADR-0161), --colloca e --colloca-misura (R-139: dove sta una richiesta nuova; modo base stdlib, modo completo S10 con le librerie standard via colloca_ml.py, scelto da --colloca-modo auto|base|completo, che l'uscita dichiara sempre; seguito: --colloca-card, --colloca-esito, --colloca-esiti e --hook-prompt, l'hook UserPromptSubmit che alla prima richiesta di un thread suggerisce ondata e prossimo id, senza scrivere nel piano).",
       "use_case": "«Che cosa resta del lavoro rimasto e che punto tocca adesso?»",
       "invocation": "python3 scripts/piano_ripresa.py --json",
       "inputSchema": {
@@ -5455,6 +5883,10 @@
           "check": {
             "type": "boolean",
             "description": "Esce 1 se il registro è rotto, 0 altrimenti."
+          },
+          "limite": {
+            "type": "integer",
+            "description": "Righe per elenco di --ordine e per tipo di deviazione di --rientro; 0 = tutte, negativo esce 2."
           },
           "github": {
             "type": "boolean",
@@ -5480,7 +5912,8 @@
       "exit_codes": {
         "0": "registro integro, o misura senza --check",
         "1": "registro rotto sotto --check",
-        "2": "errore d'uso o file mancante"
+        "2": "errore d'uso o file mancante",
+        "3": "--colloca sotto la soglia: la collocazione è dubbia e serve una card"
       },
       "deterministic": true
     },
@@ -5635,15 +6068,19 @@
     },
     {
       "name": "rami_git",
-      "description": "«A che punto sono la CI e i rami delle PR aperte, per il giro dei 20 minuti?»\n\nScrive il --git della sveglia del coordinatore: per ogni PR aperta ramo, bozza, CI (dall'ultimo run di ogni check della testa), ultimo commit e distanza da main, letti con gh api REST.",
+      "description": "«A che punto sono la CI e i rami delle PR aperte, per il giro dei 20 minuti?»\n\nScrive il --git della sveglia del coordinatore: per ogni PR aperta ramo, bozza, CI (dall'ultimo run di ogni check della testa), ultimo commit, distanza da main e i «Nodo: R-nnn» del corpo, letti con gh api REST.",
       "use_case": "«A che punto sono la CI e i rami delle PR aperte, per il giro dei 20 minuti?»",
-      "invocation": "python3 -I scripts/rami_git.py [--repo OWNER/NOME] > git-HHMM.json",
+      "invocation": "python3 -I scripts/rami_git.py [--repo OWNER/NOME] [--copia DIR] > git-HHMM.json",
       "inputSchema": {
         "type": "object",
         "properties": {
           "repo": {
             "type": "string",
             "description": "Repository da leggere."
+          },
+          "copia": {
+            "type": "string",
+            "description": "Cartella dove ricopiare piano master e memoria storica del checkout così com'è, senza fetch (si lancia da un main aggiornato) e scrivendo su stderr ramo e commit; la sveglia li legge con --piano e --memoria-storica."
           }
         },
         "required": [],
@@ -5691,6 +6128,65 @@
         "0": "ok o avviso",
         "1": "un master sotto cancello ha una lettura da rifare",
         "2": "registro malformato"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "regola_consulta",
+      "description": "«Che cosa fa la condizione spaventato, quale CD ha questa trappola, quali poteri dà il dominio della Guerra, e in che sistema?»\n\nConsulta in sola lettura le regole che i plugin di sistema hanno nei dati (R-297): condizioni, trappole, veleni e malattie, ambienti, archetipi, tratti, domini, epico, mitico, tabelle di gioco, abilità e CD, PNG con livelli. Senza argomenti elenca le dodici capacità e i sistemi che le hanno; con la capacità elenca i nomi; con la chiave stampa la voce (nome senza maiuscole, anche parziale se univoco; se ambiguo elenca i candidati). Dove il sistema non ha la capacità dice «non supportata» col motivo del plugin ed esce 3. Legge con dmcore.sistemi.dati, non scrive nulla. Dal DM: `python3 scripts/dm.py regola ...`, che passa dall'esecutore di R-235.",
+      "use_case": "«Che cosa fa la condizione spaventato, quale CD ha questa trappola, quali poteri dà il dominio della Guerra, e in che sistema?»",
+      "invocation": "python3 scripts/regola_consulta.py [CAPACITA [CHIAVE]] [--sistema dnd35|pf1e|dnd5e|pf2e] [--json]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "capacita": {
+            "type": "string",
+            "description": "La capacità da consultare (senza: l'elenco delle capacità e dei sistemi che le hanno).",
+            "enum": [
+              "condizioni",
+              "trappole",
+              "veleni-malattie",
+              "ambienti",
+              "archetipi",
+              "tratti",
+              "domini",
+              "epico",
+              "mitico",
+              "tabelle-gioco",
+              "abilita-usi",
+              "png-livelli"
+            ]
+          },
+          "chiave": {
+            "type": "string",
+            "description": "Il nome da cercare, senza maiuscole; parziale se univoco. Senza: l'elenco delle voci."
+          },
+          "sistema": {
+            "type": "string",
+            "description": "Il sistema di gioco (predefinito: quello di sistemi.toml).",
+            "enum": [
+              "dnd35",
+              "dnd5e",
+              "pf1e",
+              "pf2e"
+            ]
+          },
+          "json": {
+            "type": "boolean",
+            "description": "Uscita JSON."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "stdout"
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "la chiave non trova voci, o ne trova più d'una (e le elenca)",
+        "2": "uso: capacità o sistema sconosciuti",
+        "3": "la capacità non è supportata in quel sistema (col motivo del plugin)"
       },
       "deterministic": true
     },
@@ -5822,6 +6318,44 @@
         "0": "ok",
         "1": "lettura non chiusa, o master senza intenzione dichiarata",
         "2": "errore d'uso"
+      },
+      "deterministic": true
+    },
+    {
+      "name": "riscontro_libro",
+      "description": "«Questa scheda RHoD torna col libro? Su quale pagina, e con quale ricetta di potenziamento?»\n\nR-228. Confronta le schede RHoD del Bestiario col libro acquistato di Jfs (PDF con livello di testo, letto in memoria con PyMuPDF, mai copiato nel repo). Per ogni scheda del registro sistemi/dnd35/dati/libro_rhod.toml dice, campo per campo, torna, potenziato (la scheda ha piu' livelli o dadi vita del blocco del libro) o scarto, con la pagina stampata e la ricetta (libro: classi e livelli, scheda: classi e livelli). I numeri del libro non si stampano senza --mostra e non si scrivono mai su disco; --scrivi aggiorna solo esito, pagina e ricetta nel registro. Senza il PDF esce 0: la CI legge solo il registro, e verifica_scheda.py chiude con quello le voci di velocita' che tornano al libro.",
+      "use_case": "«Questa scheda RHoD torna col libro? Su quale pagina, e con quale ricetta di potenziamento?»",
+      "invocation": "python3 scripts/riscontro_libro.py [--pdf PDF] [--mostra] [--scrivi] [--elenco]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pdf": {
+            "type": "string",
+            "description": "Il PDF del libro (anche con la variabile RHOD_PDF)."
+          },
+          "mostra": {
+            "type": "boolean",
+            "description": "Stampa anche i numeri del libro: solo in locale, mai in un log di CI."
+          },
+          "scrivi": {
+            "type": "boolean",
+            "description": "Aggiorna esito, pagina e ricetta nel registro libro_rhod.toml."
+          },
+          "elenco": {
+            "type": "boolean",
+            "description": "Elenca i blocchi del libro (nome, GS, pagina) senza altri numeri."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "sistemi/dnd35/dati/libro_rhod.toml",
+        "<stdout>"
+      ],
+      "exit_codes": {
+        "0": "confronto fatto, oppure PDF assente",
+        "1": "un blocco o una scheda del registro non si trova"
       },
       "deterministic": true
     },
@@ -6078,10 +6612,6 @@
             "type": "string",
             "description": "sana: l'id dell'eluso da sanare"
           },
-          "esegui": {
-            "type": "boolean",
-            "description": "Esegue i comandi dei criteri: conta solo quelli che escono 0"
-          },
           "fatto": {
             "type": "string",
             "description": "dichiara: che cosa è fatto"
@@ -6149,7 +6679,7 @@
       "name": "sveglia_coordinatore",
       "description": "«Quali thread posso chiudere, quali riprendere dopo il limite, quali fermare perché la quota è alta?»\n\nDai thread aperti ricava le azioni per il coordinatore (risolvi con prove, riprendi, attendi o programma dopo un limite d'uso, pausa ed emergenza ai non urgenti), con --prs dice a quali PR aperte dare il via (merge) o quali thread riavviare, e dice se si può avviare un thread nuovo (avvio), con i thread senza nodo e il nodo più somigliante, senza eseguire nulla.",
       "use_case": "«Quali thread posso chiudere, quali riprendere dopo il limite, quali fermare perché la quota è alta?»",
-      "invocation": "python3 scripts/sveglia_coordinatore.py --threads FILE [--sessioni FILE...] [--piano FILE] [--memoria-storica FILE] [--coda DIR] [--registro FILE] [--urgenti LISTA] [--non-urgenti LISTA] [--prs FILE] [--giri FILE [--scrivi-giro]] [--config F] [--ora ISO] [--json] | --installa DIR | --check-copia FILE | --check-nodi FILE",
+      "invocation": "python3 scripts/sveglia_coordinatore.py --threads FILE [--sessioni FILE...] [--piano FILE] [--memoria-storica FILE] [--coda DIR] [--registro FILE] [--urgenti LISTA] [--non-urgenti LISTA] [--prs FILE] [--giri FILE [--scrivi-giro | --eseguite CHIAVE=PROVA,...]] [--milestone FILE] [--config F] [--ora ISO] [--json] | --misura FILE | --installa DIR | --check-copia FILE | --check-nodi FILE",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6289,7 +6819,7 @@
           },
           "json": {
             "type": "boolean",
-            "description": "Rapporto machine-readable invece del testo."
+            "description": "Rapporto machine-readable invece del testo. Con --sorgenti conta i documenti in docs_totali e li elenca solo con --verbose."
           },
           "prossimo-adr": {
             "type": "boolean",
@@ -6552,7 +7082,7 @@
     },
     {
       "name": "verifica_rimandi",
-      "description": "«Questo §N esiste ancora nel file a cui rimanda?»\n\nADR-0148. I rimandi per sezione dei file di gioco («`ARC08-02` §1», «state.md §2», «vedi §4») puntano a un titolo che esiste nel bersaglio (titolo con «§N» o che inizia con il numero). Il bersaglio si risolve solo se il nome individua un solo .md del repo; un nome ambiguo, una riga che nomina un altro documento o un elenco di § finiscono fra i non verificabili, mai fra le violazioni. Le violazioni già portate al DM stanno in IN_ATTESA. Solo stdlib; --check esce 1 su una violazione nuova. Canale testing in CI (continue-on-error) fino al 2026-12-04.",
+      "description": "«Questo §N esiste ancora nel file a cui rimanda?»\n\nADR-0148. I rimandi per sezione dei file di gioco («`ARC08-02` §1», «state.md §2», «vedi §4») puntano a un titolo che esiste nel bersaglio (titolo con «§N» o che inizia con il numero). Il bersaglio si risolve solo se il nome individua un solo .md del repo; un nome ambiguo, una riga che nomina un altro documento o un elenco di § finiscono fra i non verificabili, mai fra le violazioni. Le violazioni già portate al DM stanno in IN_ATTESA. Solo stdlib; --check esce 1 su una violazione nuova. Stable in CI dal 2026-12-23 (ADR-0099).",
       "use_case": "«Questo §N esiste ancora nel file a cui rimanda?»",
       "invocation": "python3 scripts/verifica_rimandi.py [PERCORSI ...] [--json] [--check]",
       "inputSchema": {
@@ -6586,9 +7116,9 @@
     },
     {
       "name": "verifica_scheda",
-      "description": "«Che cosa non torna in questa scheda, con quale regola e quale valore dovrebbe avere?»\n\nADR-0124. Tutte le verifiche di regola di una scheda in una chiamata, sola lettura: i prerequisiti dei talenti (verifica_talenti, fonti nell'ordine SRD d20, manuali 3.5, PF1e) e i numeri (conformita_statblocchi.giudica: pf nella fascia dei dadi vita, BAB, tiri salvezza, lotta, attacco, iniziativa) e i gradi delle abilita' (massimo per abilita' e punti disponibili, capacita' creature.gradi del plugin) e gli incantesimi scritti per livello (nella lista della classe o in un dominio, non sotto il loro livello: capacita' creature.liste_incantesimi, SRD e poi liste dei manuali 3.5). Ogni violazione dice file:riga, verifica, regola, atteso, ha e fonte; con --json e' l'uscita che un agente legge per correggere e richiamare. Cio' che le regole del plugin non sanno giudicare (classi che la lettura non conosce, schede a dossier, talenti senza prerequisiti nel repo) va in non_verificabili, non fra le violazioni. Dal lotto 1 di ADR-0126 tiri salvezza e attacco si giudicano senza tolleranza: ogni punto sopra la base deve venire da un bonus che la scheda dichiara (capacita' bonus.cumulo: due bonus dello stesso tipo non si sommano); --tolleranza rimette la fascia di prima. Dal lotto 1-bis la CA del 3.5 si ricostruisce dalle voci di ca-dettaglio (armature e scudi dalla tabella, bonus per tipo, contatto e sprovvista: regole numero.CA e numero.CA.*), e si controllano i sensi della razza (numero.sensi) e la CD delle capacita' speciali (numero.CD_*); una scheda senza le voci della CA va in non_verificabili. Dal lotto 2 il danno delle armi della tabella (capacita' creature.armi): dado per taglia, bonus di Forza, potenziamento e talenti, critico (regole numero.danno.dado, numero.danno.bonus, numero.danno.critico); attacchi naturali e armi fuori tabella vanno in non_verificabili. Dal lotto 3 gli incantatori (capacita' creature.incantatori, 3.5 dall'SRD e PF1e dal PRD): incantesimi al giorno dalla tabella della classe piu' gli incantesimi bonus e lo slot di dominio o di scuola, conosciuti di bardo e stregone, livello massimo lanciabile e CD (regole numero.incantesimi.al_giorno, .conosciuti, .livello, .cd); una lista di cui non si leggono classe, livello o caratteristica va in non_verificabili, e cosi' la tabella PF1e del bardo scelta dal DM (numero.incantesimi.variante). Canale testing (ADR-0099): misura, non cancello. Lotto 3-bis: i requisiti delle classi di prestigio (capacita' creature.prestigio: 493 classi 3.5 dall'SRD e dai manuali, 10 PF1e dal PRD, solo nomi e numeri): bonus di attacco base delle altre classi, gradi, talenti, razza, allineamento, livello d'incantesimo; i requisiti speciali escono fra i non verificabili. Lotto 4: il numero dei talenti (regola numero.talenti): per dadi vita, talenti bonus di classe, talento dell'umano; fuori dal conto i concessi dalla classe e quelli dichiarati accanto al nome ((B), razziale, dominio, difetto); di piu' o di meno e' una violazione, con una classe senza talenti bonus nel plugin un dubbio. Dal lotto 5, seconda parte: il grado di sfida scritto contro livelli di classe (da PG o da PNG), eccezioni di razza e creatura base (regola numero.gs, tabella [gs] di creature.costruzione).",
+      "description": "«Che cosa non torna in questa scheda, con quale regola e quale valore dovrebbe avere?»\n\nADR-0124. Tutte le verifiche di regola di una scheda in una chiamata, sola lettura: i prerequisiti dei talenti (verifica_talenti, fonti nell'ordine SRD d20, manuali 3.5, PF1e) e i numeri (conformita_statblocchi.giudica: pf nella fascia dei dadi vita, BAB, tiri salvezza, lotta, attacco, iniziativa) e i gradi delle abilita' (massimo per abilita' e punti disponibili, capacita' creature.gradi del plugin) e gli incantesimi scritti per livello (nella lista della classe o in un dominio, non sotto il loro livello: capacita' creature.liste_incantesimi, SRD e poi liste dei manuali 3.5). Ogni violazione dice file:riga, verifica, regola, atteso, ha e fonte; con --json e' l'uscita che un agente legge per correggere e richiamare. Cio' che le regole del plugin non sanno giudicare (classi che la lettura non conosce, schede a dossier, talenti senza prerequisiti nel repo) va in non_verificabili, non fra le violazioni. Dal lotto 1 di ADR-0126 tiri salvezza e attacco si giudicano senza tolleranza: ogni punto sopra la base deve venire da un bonus che la scheda dichiara (capacita' bonus.cumulo: due bonus dello stesso tipo non si sommano); --tolleranza rimette la fascia di prima. Dal lotto 1-bis la CA del 3.5 si ricostruisce dalle voci di ca-dettaglio (armature e scudi dalla tabella, bonus per tipo, contatto e sprovvista: regole numero.CA e numero.CA.*), e si controllano i sensi della razza (numero.sensi) e la CD delle capacita' speciali (numero.CD_*); una scheda senza le voci della CA va in non_verificabili. Dal lotto 2 il danno delle armi della tabella (capacita' creature.armi): dado per taglia, bonus di Forza, potenziamento e talenti, critico (regole numero.danno.dado, numero.danno.bonus, numero.danno.critico); attacchi naturali e armi fuori tabella vanno in non_verificabili. Dal lotto 3 gli incantatori (capacita' creature.incantatori, 3.5 dall'SRD e PF1e dal PRD): incantesimi al giorno dalla tabella della classe piu' gli incantesimi bonus e lo slot di dominio o di scuola, conosciuti di bardo e stregone, livello massimo lanciabile e CD (regole numero.incantesimi.al_giorno, .conosciuti, .livello, .cd); una lista di cui non si leggono classe, livello o caratteristica va in non_verificabili, e cosi' la tabella PF1e del bardo scelta dal DM (numero.incantesimi.variante). Stable in CI dal 2026-12-23 (ADR-0099): su una violazione il job verificatori-regole diventa rosso. Lotto 3-bis: i requisiti delle classi di prestigio (capacita' creature.prestigio: 493 classi 3.5 dall'SRD e dai manuali, 10 PF1e dal PRD, solo nomi e numeri): bonus di attacco base delle altre classi, gradi, talenti, razza, allineamento, livello d'incantesimo; i requisiti speciali escono fra i non verificabili. Lotto 4: il numero dei talenti (regola numero.talenti): per dadi vita, talenti bonus di classe, talento dell'umano; fuori dal conto i concessi dalla classe e quelli dichiarati accanto al nome ((B), razziale, dominio, difetto); di piu' o di meno e' una violazione, con una classe senza talenti bonus nel plugin un dubbio. Dal lotto 5, seconda parte: il grado di sfida scritto contro livelli di classe (da PG o da PNG), eccezioni di razza e creatura base (regola numero.gs, tabella [gs] di creature.costruzione). Dal lotto 9 i punti potere al giorno di Psion, Wilder e Psychic Warrior (capacita' creature.psionici, SRD 3.5 psionico): tabella della classe piu' punti in piu' della caratteristica chiave, senza tolleranza (regola numero.psionici.punti); classi di prestigio che manifestano, due classi psioniche o una caratteristica che non si legge vanno in non_verificabili; poteri conosciuti e livello massimo sono nei dati ma non ancora giudicati; lotto 11 il motore di gioco (--motore srd35|dnd35|pf1e|rumblingstone, ADR-0126 D-B-bis e D-B-ter): un talento o un incantesimo di un altro sistema e' motore.fuori, nella variante una forma ibrida non registrata in sistemi/rumblingstone/ibride.toml e' ibrida.non_dichiarata e ogni elemento giudicato dichiara il sistema che lo decide (ordine SRD, 3.5, PF1e); classi, oggetti e capacita' speciali non sono ancora coperti.",
       "use_case": "«Che cosa non torna in questa scheda, con quale regola e quale valore dovrebbe avere?»",
-      "invocation": "python3 scripts/verifica_scheda.py SCHEDA|CARTELLA ... [--json] [--check] [--tolleranza] [--fatti]",
+      "invocation": "python3 scripts/verifica_scheda.py SCHEDA|CARTELLA ... [--json] [--check] [--tolleranza] [--fatti] [--motore srd35|dnd35|pf1e|rumblingstone]",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6607,6 +7137,16 @@
           "tolleranza": {
             "type": "boolean",
             "description": "Rimette la tolleranza di prima su tiri salvezza (+4) e attacco (-1..+2)."
+          },
+          "motore": {
+            "type": "string",
+            "description": "Vincola il motore di gioco (ADR-0126, D-B-bis): un talento o un incantesimo di un altro sistema e' motore.fuori; con rumblingstone vale cio' che sta in uno dei tre sistemi e una forma ibrida non registrata in sistemi/rumblingstone/ibride.toml e' ibrida.non_dichiarata. Senza, vale il sistema dichiarato dal file.",
+            "enum": [
+              "srd35",
+              "dnd35",
+              "pf1e",
+              "rumblingstone"
+            ]
           }
         },
         "required": [
@@ -6649,7 +7189,7 @@
     },
     {
       "name": "verifica_talenti",
-      "description": "«Questa scheda puo' avere Incalzare Potenziato? Quale prerequisito manca, e quanto vale quello che ha?»\n\nADR-0124. I prerequisiti dei talenti delle schede che esistono (difetto: Bestiario/), con la stessa regola del generatore (dmcore.talenti.violazioni). Per ogni violazione dice file:riga, talento, regola (car.X, bab, lic, classe.X, talento, capacita), valore atteso e valore che la scheda ha: con --json e' l'uscita che un agente legge per correggere la scheda e richiamare. Esclude i talenti bonus senza prerequisiti (monaco, ranger) e le competenze date dalla classe; senza classi dichiarate, lic/capacita/classe vanno fra i non verificabili. Canale testing (ADR-0099): misura, non cancello.",
+      "description": "«Questa scheda puo' avere Incalzare Potenziato? Quale prerequisito manca, e quanto vale quello che ha?»\n\nADR-0124. I prerequisiti dei talenti delle schede che esistono (difetto: Bestiario/), con la stessa regola del generatore (dmcore.talenti.violazioni). Per ogni violazione dice file:riga, talento, regola (car.X, bab, lic, classe.X, talento, capacita), valore atteso e valore che la scheda ha: con --json e' l'uscita che un agente legge per correggere la scheda e richiamare. Esclude i talenti bonus senza prerequisiti (monaco, ranger) e le competenze date dalla classe; senza classi dichiarate, lic/capacita/classe vanno fra i non verificabili. Stable in CI dal 2026-12-23 (ADR-0099): su una violazione il job verificatori-regole diventa rosso.",
       "use_case": "«Questa scheda puo' avere Incalzare Potenziato? Quale prerequisito manca, e quanto vale quello che ha?»",
       "invocation": "python3 scripts/verifica_talenti.py [SCHEDA|CARTELLA ...] [--json] [--check]",
       "inputSchema": {

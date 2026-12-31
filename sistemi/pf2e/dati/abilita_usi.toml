@@ -1,0 +1,178 @@
+# sistemi/pf2e/dati/abilita_usi.toml: le abilità di Pathfinder 2e (Archives of Nethys) come nome e caratteristica chiave (R-320, lotto 4)
+#
+# GENERATO da plans/esperimenti/r320-abilita-5x-pf2e/estrai_abilita_5x_pf2e.py. Non si corregge a mano.
+# Fonte: indice di Archives of Nethys (Community Use Policy di Paizo, OGL 1.0a); la voce in LICENSES.md è una questione aperta.
+# Solo nome e numeri; nessuna descrizione. Non è `lessico.abilita`: quello è il lessico italiano (ADR-0110).
+
+[[abilita]]
+nome = "Acrobatics"
+caratteristica = "Dex"
+fonte = "Player Core"
+
+[[abilita]]
+nome = "Arcana"
+caratteristica = "Int"
+fonte = "Player Core"
+
+[[abilita]]
+nome = "Athletics"
+caratteristica = "Str"
+fonte = "Player Core"
+
+[[abilita]]
+nome = "Crafting"
+caratteristica = "Int"
+fonte = "Player Core"
+
+[[abilita]]
+nome = "Deception"
+caratteristica = "Cha"
+fonte = "Player Core"
+
+[[abilita]]
+nome = "Diplomacy"
+caratteristica = "Cha"
+fonte = "Player Core"
+
+[[abilita]]
+nome = "Intimidation"
+caratteristica = "Cha"
+fonte = "Player Core"
+
+[[abilita]]
+nome = "Lore"
+caratteristica = "Int"
+fonte = "Player Core"
+
+[[abilita]]
+nome = "Medicine"
+caratteristica = "Wis"
+fonte = "Player Core"
+
+[[abilita]]
+nome = "Nature"
+caratteristica = "Wis"
+fonte = "Player Core"
+
+[[abilita]]
+nome = "Occultism"
+caratteristica = "Int"
+fonte = "Player Core"
+
+[[abilita]]
+nome = "Performance"
+caratteristica = "Cha"
+fonte = "Player Core"
+
+[[abilita]]
+nome = "Religion"
+caratteristica = "Wis"
+fonte = "Player Core"
+
+[[abilita]]
+nome = "Society"
+caratteristica = "Int"
+fonte = "Player Core"
+
+[[abilita]]
+nome = "Stealth"
+caratteristica = "Dex"
+fonte = "Player Core"
+
+[[abilita]]
+nome = "Survival"
+caratteristica = "Wis"
+fonte = "Player Core"
+
+[[abilita]]
+nome = "Thievery"
+caratteristica = "Dex"
+fonte = "Player Core"
+
+[[abilita_legacy]]
+nome = "Acrobatics"
+caratteristica = "Dex"
+fonte = "Core Rulebook"
+
+[[abilita_legacy]]
+nome = "Arcana"
+caratteristica = "Int"
+fonte = "Core Rulebook"
+
+[[abilita_legacy]]
+nome = "Athletics"
+caratteristica = "Str"
+fonte = "Core Rulebook"
+
+[[abilita_legacy]]
+nome = "Crafting"
+caratteristica = "Int"
+fonte = "Core Rulebook"
+
+[[abilita_legacy]]
+nome = "Deception"
+caratteristica = "Cha"
+fonte = "Core Rulebook"
+
+[[abilita_legacy]]
+nome = "Diplomacy"
+caratteristica = "Cha"
+fonte = "Core Rulebook"
+
+[[abilita_legacy]]
+nome = "Intimidation"
+caratteristica = "Cha"
+fonte = "Core Rulebook"
+
+[[abilita_legacy]]
+nome = "Lore"
+caratteristica = "Int"
+fonte = "Core Rulebook"
+
+[[abilita_legacy]]
+nome = "Medicine"
+caratteristica = "Wis"
+fonte = "Core Rulebook"
+
+[[abilita_legacy]]
+nome = "Nature"
+caratteristica = "Wis"
+fonte = "Core Rulebook"
+
+[[abilita_legacy]]
+nome = "Occultism"
+caratteristica = "Int"
+fonte = "Core Rulebook"
+
+[[abilita_legacy]]
+nome = "Performance"
+caratteristica = "Cha"
+fonte = "Core Rulebook"
+
+[[abilita_legacy]]
+nome = "Religion"
+caratteristica = "Wis"
+fonte = "Core Rulebook"
+
+[[abilita_legacy]]
+nome = "Society"
+caratteristica = "Int"
+fonte = "Core Rulebook"
+
+[[abilita_legacy]]
+nome = "Stealth"
+caratteristica = "Dex"
+fonte = "Core Rulebook"
+
+[[abilita_legacy]]
+nome = "Survival"
+caratteristica = "Wis"
+fonte = "Core Rulebook"
+
+[[abilita_legacy]]
+nome = "Thievery"
+caratteristica = "Dex"
+fonte = "Core Rulebook"
+
+[abilita_avventura_per_fonte]
+"Kingmaker Adventure Path" = 16

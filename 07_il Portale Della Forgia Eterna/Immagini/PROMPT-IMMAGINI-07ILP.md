@@ -126,7 +126,7 @@ artisti viventi]
 - **Stato**: ⬜ prompt da scrivere
 
 > *Estratto sorgente (da cui ricavare il prompt — non è il prompt):*
-> Aegis Fang tira il braccio da una parte sola. Da quella parte, a portata di mano, piattaforme di cristallo unite da ponti di pietra che galleggiano. Più in là una foresta di cristalli alti come torri, accesi di luce interna. Oltre ancora, in silenzio, scorre lento un oceano di roccia grigia, liquida. E lontanissimo, sopra quell'oceano, un cubo d'argento perfetto ruota piano su sé stesso: il Tempio di Mithral.
+> Aegis Fang tira il braccio da una parte sola. Da quella parte, a portata di mano, ci sono piattaforme di cristallo unite da ponti di pietra che galleggiano sul buio. L'aria è densa, sa di pietra bagnata, e il rumore più forte è quello del respiro. Più in là c'è una foresta di cristalli alti come torri, accesi di una luce bianca e azzurra, e fra l'uno e l'altro l'ombra è nera e profonda. Oltre non si vede niente. Ogni tanto, da laggiù, arriva un rintocco sordo, come di una campana sepolta.
 
 **Prompt (EN)**
 ```text
@@ -2077,7 +2077,7 @@ artisti viventi]
 - **Stato**: ⬜ prompt da scrivere
 
 > *Estratto sorgente (da cui ricavare il prompt — non è il prompt):*
-> Il camminamento è largo quanto un tavolo da pranzo e lungo quanto la fortezza. Sotto, l'orda non urla più: ha smesso quando ha cominciato a salire, e il silenzio che ha lasciato è peggio. Un uncino morde la pietra a tre passi da voi, poi un altro, poi sei insieme. Il capitano delle mura guarda voi, non i suoi. Che fate?
+> Il camminamento è largo quanto due nani spalla a spalla e lungo quanto la fortezza. Sotto, l'orda non urla più: ha smesso quando ha cominciato a salire, e il silenzio che ha lasciato è peggio. Un uncino morde la pietra a tre passi da voi, poi un altro, poi sei insieme. Il capitano delle mura guarda voi, non i suoi. Che fate?
 
 **Prompt (EN)**
 ```text
@@ -2277,7 +2277,7 @@ artisti viventi]
 - **Stato**: ⬜ prompt da scrivere
 
 > *Estratto sorgente (da cui ricavare il prompt — non è il prompt):*
-> Poi una voce, come una campana che batte una volta sola: «Ben fatto, figli miei. Avete salvato la fortezza come doveva accadere. Avete chiuso il cerchio.» Nessuno ha visto muoversi una bocca: la voce è nei denti, e ci resta. La luce comincia a tirare e vi porta via, verso casa, verso una fortezza che brucia mille anni più in là.
+> Sentite tutti il rumore dell'incudine echeggiare nell'aria. Poi una voce, come una campana che batte una volta sola: «Ben fatto, figli miei. Avete salvato la fortezza come doveva accadere. Avete chiuso il cerchio. Questo ferro l'ho messo io sul fuoco, e stamattina l'avete battuto voi, davanti a tutti. Quello che è battuto non torna minerale.» Un momento dopo, più piano, come si parla a chi ha già la mano sul mantice: «Ora lasciate fare alla pietra rossa.»
 
 **Prompt (EN)**
 ```text

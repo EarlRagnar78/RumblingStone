@@ -25,6 +25,7 @@ COLONNE:  A B C D E F G H I J K L
 @luogo Dauth, Porta Sud
 @quota 530 m ; s.l.m., l'androne della Porta Sud
 @dislivello +40 m ; sul borgo dei carrettieri e sulla piana a sud, in fondo alla rampa
+@curva +40 m ; B5
 @collega A06 ; fuori mappa ; il camminamento sopra la porta non ha una griglia: la carta lo dice solo «sui lati»
 @collega L06 ; fuori mappa ; il camminamento sopra la porta non ha una griglia: la carta lo dice solo «sui lati»
 @mark 1 ; F9 ; Comandante del Vanguard (hobgoblin-captain-cr8) (GS 8)

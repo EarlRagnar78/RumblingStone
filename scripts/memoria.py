@@ -145,6 +145,17 @@ def registro_prosa() -> "tuple[int, int, float] | None":
     return len(voci), ds, round(dq, 2)
 
 
+def riga_del_gruppo(file: Path) -> str | None:
+    """Le voci nate sul ramo di gruppo, se il ramo ne ha: hanno numeri propri, in un file loro,
+    e senza `--file` la ricerca non le trova (R-383)."""
+    voci = ms.leggi(file.read_text(encoding="utf-8")) if file.is_file() else []
+    if not voci:
+        return None
+    return (f"- **Memoria storica del gruppo**: {len(voci)} voci, l'ultima {voci[-1].id} del "
+            f"{voci[-1].data}, con numeri propri: `python3 scripts/memoria_storica.py "
+            f"--file plans/{file.name} parole` (R-383).")
+
+
 def rendi() -> str:
     decisioni, _ = dd.leggi_fonti(RADICE)
     aperte = [d for d in decisioni if d.aperta]
@@ -223,6 +234,9 @@ def rendi() -> str:
     if storiche:
         r.append(f"- **Memoria storica**: {len(storiche)} voci, l'ultima {storiche[-1].id} del "
                  f"{storiche[-1].data} (`memoria_storica.py`, ADR-0127).")
+    gruppo = riga_del_gruppo(ms.FILE.with_name("MEMORIA-STORICA-GRUPPO.md"))
+    if gruppo:
+        r.append(gruppo)
     if reg:
         r.append(f"- **Prosa**: {reg[0]} revisioni applicate, segnalazioni {reg[1]:+d}, "
                  f"MQM {reg[2]:+.2f} punti (`ciclo_prosa.py registro`).")

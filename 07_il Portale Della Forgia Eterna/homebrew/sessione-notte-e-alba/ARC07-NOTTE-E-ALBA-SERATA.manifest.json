@@ -236,7 +236,7 @@
   ],
   "ruoli_sezioni": [
     {
-      "titolo": "^§0 · La serata in una tabella",
+      "titolo": "^La serata in una tabella",
       "ruolo": "sintesi",
       "riassume": "^(III|V|VI|VIII) · "
     },
@@ -298,7 +298,7 @@
       "riassume": "^SCENA 11 "
     },
     {
-      "titolo": "^§7 — ECHO LEDGER",
+      "titolo": "^ECHO LEDGER",
       "ruolo": "fuori-serata"
     },
     {
@@ -306,11 +306,11 @@
       "ruolo": "avvio"
     },
     {
-      "titolo": "^§0-ter",
+      "titolo": "^QUANDO UN GIOCATORE",
       "ruolo": "preparazione"
     },
     {
-      "titolo": "^§1 — HIGHLIGHT",
+      "titolo": "^HIGHLIGHT",
       "ruolo": "preparazione"
     },
     {

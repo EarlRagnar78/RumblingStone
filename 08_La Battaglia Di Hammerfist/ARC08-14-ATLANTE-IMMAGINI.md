@@ -35,8 +35,8 @@
 | `sentieroNascosto.webp` | ✅ | 1A-1 Sentiero Nascosto (3 worg) | 1 | — | Ricognizione, incontro pattuglia worg | `hammerfist-s1-sentiero-nascosto.webp` |
 | `00_PM.webp` | ✅ | 1A-1 recon (pregen B/D/T/N) | 1 | — | Apertura ricognizione, i 4 pregen osservano | `hammerfist-s1-recon-pregen.webp` |
 | `torreVedetta.webp` | ✅ | 1A-2 Torrione di Vedetta | 1 | — | Salita al torrione, osservazione | `hammerfist-s1-torrione.webp` |
-| `01.webp` | ✅ | 1A-2/1A-3 Dara col cannocchiale | 1 | — | Dara osserva il campo nemico | `hammerfist-s1-dara-cannocchiale.webp` |
-| `03.webp` | ✅ | 1A-3/MAPPA 1 Orda + Fauci in volo | 1-2 | 3.1 | Rivelazione dell'orda schierata | `hammerfist-s2-orda-schierata.webp` |
+| `01.webp` | ✅ | 1A-2/1A-3 Dara col cannocchiale | 1 | — | Dara osserva la colonna in marcia | `hammerfist-s1-dara-cannocchiale.webp` |
+| `03.webp` | ✅ | MAPPA 1 Orda + Fauci in volo | 1-2 | 3.1 | Rivelazione dell'orda schierata | `hammerfist-s2-orda-schierata.webp` |
 | `02.webp` | ✅ | MAPPA 1 Disposizione + drago + giganti | 2 | 3.1 | Alba del primo giorno d'assedio | `hammerfist-s2-alba-assedio.webp` |
 | `05.webp` | ✅ | MAPPA 2 Fortezza + baliste | 2 | 3.2 | Establishing della fortezza | `hammerfist-s2-fortezza.webp` |
 | `06.webp` | ✅ | Mura sfondate / breccia + cancello in fiamme | 2 | 3.2 | Breccia alle mura esterne | `hammerfist-s2-breccia.webp` |

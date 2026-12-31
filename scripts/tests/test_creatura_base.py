@@ -47,11 +47,21 @@ def regole(voci: "list[dict]") -> "set[str]":
 
 
 class TestDati(unittest.TestCase):
+    def test_dndtools_senza_naturale(self):
+        """Le voci di new.dndtools non danno l'armatura naturale: manca la chiave, non vale zero (R-218)."""
+        tab = CB.tabella("dnd35")
+        for nome in ("abishai, blue", "myconid sovereign", "loxo"):
+            self.assertIn(nome, tab)
+            self.assertNotIn("naturale", tab[nome], nome)
+        self.assertEqual(tab["myconid sovereign"]["dv"], 6)
+
     def test_forma(self):
         tab = CB.tabella("dnd35")
         self.assertGreater(len(tab), 400)
         for nome, v in tab.items():
-            self.assertTrue({"taglia", "tipo", "dv", "dado", "naturale", "fonte"} <= set(v), nome)
+            # «naturale» è facoltativo solo per le voci di new.dndtools, che non la danno
+            obbligatori = {"taglia", "tipo", "dv", "dado", "fonte"} | (set() if "dndtools" in v["fonte"] else {"naturale"})
+            self.assertTrue(obbligatori <= set(v), nome)
             self.assertIn(v["dado"], (4, 6, 8, 10, 12), nome)
             for a in (v.get("attacchi") or {}).values():
                 self.assertRegex(a["dado"], r"^\d+d\d+$", nome)
@@ -250,7 +260,7 @@ class TestGiudizi(unittest.TestCase):
         self.assertEqual((v["ha"], v["atteso"]), (7, 5))
 
     def test_taglia_diversa_resta_dubbio(self):
-        viol, nv = giudica(tipo="Huge giant, CE", ca="-2 taglia, +8 naturale")
+        viol, nv = giudica(tipo="Gargantuan giant, CE", ca="-4 taglia, +13 naturale")
         self.assertNotIn("numero.CA.naturale", regole(viol))
         self.assertIn("numero.CA.naturale", regole(nv))
 

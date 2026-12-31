@@ -79,6 +79,7 @@ import json
 import os
 import sys
 import time
+from datetime import date
 from pathlib import Path
 
 RADICE = Path(__file__).resolve().parent.parent
@@ -264,7 +265,7 @@ def voci_coda(coda: "Path | None") -> "tuple[list[dict], list[str], str]":
     for nome, vv in per_file.items():
         for v in vv:
             voci.append({"file": nome + ".md", "riga": v["riga"], "data": v["data"],
-                         "titolo": v["titolo"], "campi": v["campi"],
+                         "titolo": v["titolo"], "campi": v["campi"], "difetti": v["difetti"],
                          "testo": v["titolo"] + "\n" + "\n".join(v["righe"])})
     testo = "\n".join((coda / f).read_text(encoding="utf-8", errors="replace")
                       for f in sorted(os.listdir(coda)) if f.endswith(".md"))
@@ -406,6 +407,21 @@ def specchia(memoria: "dict[str, str]", specchio: Path, sorgente: Path) -> "tupl
 
 # --------------------------------------------------------------------- verifica
 
+def avviso_coda(voci: "list[dict]", errori: "list[str]") -> str:
+    """L'avviso sulla coda: le voci nuove incomplete a parte dalle vecchie (R-372)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import memoria_coda as mc
+    dal = date.fromisoformat(mc.COMPLETE_DAL)
+    da_correggere, vecchie = mc.separa(voci, errori, dal)
+    nuove = sum(1 for v in voci if v["difetti"] and not mc.vecchia(v, dal))
+    avviso = (f"coda della memoria storica: {nuove} voci nuove incomplete (dal {mc.COMPLETE_DAL}), "
+              f"{vecchie} vecchie da completare (R-372)")
+    if da_correggere:
+        avviso += (f"; {len(da_correggere)} difetti da correggere (memoria_coda.py --check "
+                   f"--complete-dal), il primo: {da_correggere[0]}")
+    return avviso
+
+
 def verifica(memoria_dir: Path, specchio: Path, coda: "Path | None", radice: Path,
              avanza: bool = True) -> dict:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -435,10 +451,9 @@ def verifica(memoria_dir: Path, specchio: Path, coda: "Path | None", radice: Pat
         avvisi.append(f"{len(lm['rotti'])} link a note che non ci sono, su {lm['totali']} "
                       f"(leciti: marcano una nota da scrivere): {elenco}"
                       + (f" e altri {altri}" if altri > 0 else ""))
-    _, errori_coda, _ = ctx.coda_()
+    voci_in_coda, errori_coda, _ = ctx.coda_()
     if errori_coda:
-        avvisi.append(f"coda della memoria storica: {len(errori_coda)} difetti di forma "
-                      f"(memoria_coda.py --check), il primo: {errori_coda[0]}")
+        avvisi.append(avviso_coda(voci_in_coda, errori_coda))
     passa = not non and not sopra_limite
     istantanea, scritta = nome, False
     if passa and avanza:

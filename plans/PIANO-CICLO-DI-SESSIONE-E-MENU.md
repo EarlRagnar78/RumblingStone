@@ -1,5 +1,16 @@
 # PIANO — Il ciclo di sessione automatizzato, e il menu che lo guida
 
+> **Aggiornamento del 2026-12-10 ([ADR-0181](adr/ADR-0181-il-motore-del-dm-ha-una-porta-e-le-interfacce-sono-adattatori.md))**:
+> la pausa del 27/11 sul menu è **superata** da una richiesta di Jfs più larga: non un
+> menu, ma una UX per il DM, con il motore separato dall'interfaccia da un'API
+> REST (contratto OpenAPI), integrazioni di `dm.py` che si accendono e si spengono,
+> Foundry VTT come interfaccia principale del tavolo e un'interfaccia locale di
+> ripiego quando Foundry non c'è. I lotti 3a e 3b diventano i nodi R-235..R-241 di
+> `PIANO-RIPRESA-ORCHESTRATA` (§6, «Interfaccia del DM separata dal motore»). Restano
+> qui, perché l'interfaccia li usa: 0a (le regole stdout/stderr passano in ADR-0181 §1),
+> 0c (gli schemi) e la Fase 1 (`--domande` e `--answers`, che la chiusura a domande
+> dell'interfaccia chiama). La Fase 4 (collaudo al tavolo) diventa R-241.
+>
 > **Stato (2026-11-27)**: 🟡 **~15%**, ripreso ridotto dalla revisione dei
 > piani fermi (verifica su `main` `21906369`). Chiusi 2f, 2g e 0b; **2d
 > superato** (card di Jfs del 27/11). Il valore sta nel ramo della chiusura:
@@ -418,7 +429,7 @@ volumi si stampano o si condividono, e Jfs ha risposto «No, per ora» (27/11,
 
 ### Fase 3 · Il menu
 
-#### ⏸ 3a · `dm.py menu`, testuale *(in attesa: scelta di Jfs del 27/11, 11:52 UTC; oggi il DM lavora con thread, agenti e card, e il contratto JSON di 0a serve comunque)*
+#### 🔀 3a · `dm.py menu`, testuale *(superato il 2026-12-10 da ADR-0181: la UX del DM è un adattatore sopra l'API, nodi R-237 e R-238; qui resta per la storia. Era in attesa per scelta di Jfs del 27/11, 11:52 UTC)*
 `[engine: Sonnet 5 · effort: medio · qualità: ogni voce produce la stessa riga di comando del manuale; test con risposte su stdin]`
 
 Classe **C**, dopo 0a e D4. Un menu a numeri, per fase: *Prepara*, *Chiudi*,
@@ -426,7 +437,7 @@ Classe **C**, dopo 0a e D4. Un menu a numeri, per fase: *Prepara*, *Chiudi*,
 ognuna la riga di `dm.py` e, se serve, il modulo da riempire. Il menu non ha
 logica sua; chiama `dm.py` e mostra l'uscita.
 
-#### ⏸ 3b · `dm.py menu --json` *(in attesa, con 3a)*
+#### 🔀 3b · `dm.py menu --json` *(superato il 2026-12-10: lo fa il contratto OpenAPI generato dal manifest, nodo R-237)*
 `[engine: Sonnet 5 · effort: basso · qualità: un test disegna il menu dal JSON e lo confronta con quello testuale]`
 
 Classe **C**. Le voci, i moduli e i comandi in JSON, per un'interfaccia.
@@ -441,13 +452,17 @@ il menu dall'inizio alla fine; si cronometra ogni fase.
 
 ---
 
-## §6 · L'interfaccia grafica, dopo
+## §6 · L'interfaccia grafica (decisa il 2026-12-10, ADR-0181)
 
-Fuori da questo piano. Quando arriverà, le due forme candidate sono una
-**pagina locale** servita da `http.server` della libreria standard, che legge
-`dm.py menu --json` e i moduli in JSON, e un'interfaccia desktop. Tutte e due
-funzionano solo se la Fase 3 rispetta il contratto: nessuna logica nel menu, i
-moduli come dati, stdout pulito. Per questo il contratto si scrive adesso.
+Non è più «dopo e fuori da questo piano». La forma candidata di allora, una
+pagina locale servita da `http.server` che legge `dm.py menu --json`, resta come
+idea di partenza ma cambia il punto d'appoggio: la pagina non legge un menu, legge
+il contratto OpenAPI dell'API locale, e il motore non sa che esiste. Le interfacce
+sono due, sopra la stessa porta: Foundry VTT come principale al tavolo (modulo
+nostro, nodo R-240) e un'interfaccia locale di ripiego quando Foundry non c'è
+(R-238). Le regole del contratto scritte qui sotto (stdout ai dati, moduli come
+dati, nessuna logica nel guscio) valgono tali e quali. Le alternative valutate e
+scartate, con le fonti lette, sono in ADR-0181.
 
 ---
 
@@ -509,5 +524,5 @@ test che non hanno bisogno di una tastiera.
 - ⬜ Fase 0 · 0a ADR-0068 · 0c i contratti versionati (ripresi il 2026-11-27, senza il menu) · ✅ 0b risposte a D1-D7 (2026-09-30)
 - ⬜ Fase 1 · 1a motore dei moduli (insieme a 1b) · 1b proposte → domande (ex 4f-5, ripreso) · 1c cronaca · 1d catena di chiusura
 - 🟡 Fase 2 · ✅ 2f il corredo della serata (2026-09-25) · ✅ 2g l'apparato fuori dalla stampa (2026-09-25) · ⏸ 2g-bis i residui del Palio e del Drappo (in attesa, «No, per ora») · ⏸ 2a ridotto a echi e turno del mondo · 2b ricognizione · 2c inventario · 🔀 2d brief di scrittura (superato, 2026-11-27) · 2e manifest
-- ⏸ Fase 3 · 3a menu testuale · 3b menu in JSON (in attesa, scelta di Jfs del 27/11)
-- ⬜ Fase 4 · 4a collaudo al tavolo
+- 🔀 Fase 3 · 3a menu testuale · 3b menu in JSON (superati il 2026-12-10 da ADR-0181: nodi R-235..R-239 del piano master)
+- ⬜ Fase 4 · 4a collaudo al tavolo (diventa R-241, con le due interfacce)

@@ -20,7 +20,7 @@ Faerûn, 1372 DR), per un tavolo adulto di PG al 13° livello.
 [Piani](plans/INDEX.md) ·
 [Changelog](CHANGELOG.md)
 
-Avanzamento · <!-- release:inizio -->**Prossima versione: v1.3.0** `█████████░░░░░░░░░░░` 46% · 6 nodi fatti su 13 · aperti: R-228, R-033, R-245, R-397, R-434, R-435, R-421 ([elenco](docs/reference/LAVORO-RIMASTO.md)). Nodi fatti non vuol dire release pronta: i [criteri](plans/milestone.json) sono di più, e li misura `python3 scripts/milestone_pronte.py`.<!-- release:fine -->
+Avanzamento · <!-- release:inizio -->**Prossima versione: v1.3.0** `██████████░░░░░░░░░░` 53% · 7 nodi fatti su 13 · aperti: R-228, R-033, R-245, R-397, R-434, R-435 ([elenco](docs/reference/LAVORO-RIMASTO.md)). Nodi fatti non vuol dire release pronta: i [criteri](plans/milestone.json) sono di più, e li misura `python3 scripts/milestone_pronte.py`.<!-- release:fine -->
 
 </div>
 

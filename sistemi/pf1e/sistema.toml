@@ -33,12 +33,12 @@ skill = ["pathfinder-1e-srd"]
 "lessico.italiano" = { dati = ["scripts/lessico_it_pf1.tsv"] }
 "regole.condizioni" = { dati = ["sistemi/pf1e/dati/condizioni.toml"], nota = "PRD, Core Rulebook «Conditions»: solo nome e numeri; R-292 lotto 1" }
 "regole.modelli" = { dati = ["sistemi/pf1e/dati/modelli.toml"], nota = "PRD Bestiary, modelli semplici; già lotto J, dichiarato qui da R-292 lotto 2" }
-"regole.trappole" = { dati = ["sistemi/pf1e/dati/trappole.toml"], nota = "PRD PF1e, trap_details di tutti i libri (57); generato da estrai_trappole.py; R-292 lotto 3" }
+"regole.trappole" = { dati = ["sistemi/pf1e/dati/trappole.toml"], nota = "PRD PF1e, trap_details di tutti i libri (47 trappole, 10 trappole del ranger a parte, 1 haunt da haunt_details); generato da estrai_trappole.py; R-292 lotto 3, R-397" }
 "regole.veleni_malattie" = { dati = ["sistemi/pf1e/dati/veleni_malattie.toml"], nota = "PRD PF1e, affliction_details di tutti i libri (160 veleni, 46 malattie, 11 maledizioni); generato da estrai_veleni_malattie.py; R-292 lotto 4" }
 "regole.ambienti" = { dati = ["sistemi/pf1e/dati/ambienti.toml"], nota = "PRD PF1e, Core Rulebook Environment (16 tabelle, 50 pericoli); generato da estrai_ambienti.py; R-292 lotto 6" }
 "regole.archetipi" = { dati = ["sistemi/pf1e/dati/archetipi.toml"], nota = "PRD PF1e, class_archetype di tutti i libri (323 archetipi, 1800 capacità); generato da estrai_opzioni_classe.py; R-292 lotto 7" }
-"regole.tratti" = { dati = ["sistemi/pf1e/dati/tratti.toml"], nota = "PRD PF1e, trait di Advanced Player's Guide e Ultimate Campaign (298 tratti, 216 con bonus); generato da estrai_opzioni_classe.py; R-292 lotto 7" }
-"regole.domini" = { dati = ["sistemi/pf1e/dati/domini.toml"], nota = "PRD PF1e, 33 domini del chierico, 66 sottodomini e 13 domini del druido; generato da estrai_opzioni_classe.py; R-292 lotto 7" }
+"regole.tratti" = { dati = ["sistemi/pf1e/dati/tratti.toml"], nota = "PRD PF1e, trait di Advanced Player's Guide e Ultimate Campaign (298 tratti, 232 con bonus, 66 con il motivo per cui non ne hanno); generato da estrai_opzioni_classe.py; R-292 lotto 7, R-397" }
+"regole.domini" = { dati = ["sistemi/pf1e/dati/domini.toml"], nota = "PRD PF1e, 34 domini del chierico, 68 sottodomini e 13 domini del druido; generato da estrai_opzioni_classe.py; R-292 lotto 7, R-397" }
 "regole.epico" = { non_supportato = "il livello epico è del 3.5: il PF1e ha il mitico, in regole.mitico" }
 "regole.mitico" = { dati = ["sistemi/pf1e/dati/incantesimi_mitici.toml"], nota = "PRD PF1e, mythic_spell_details di Mythic Adventures (276 versioni mitiche); generato da estrai_mitico_epico.py; R-292 lotto 8" }
 "regole.tabelle_gioco" = { dati = ["sistemi/pf1e/dati/regole_gioco.toml", "sistemi/pf1e/dati/regole_prosa.toml"], nota = "PRD PF1e, Core Rulebook, Combat, Magic e Additional Rules (24 tabelle; lotto 9) e le regole in prosa di combattimento e magia come nomi e numeri (12 attacchi speciali, portate, durate, bersagli, tempi di lancio; R-325, estrai_regole_prosa_pf1e.py)" }

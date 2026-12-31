@@ -25,6 +25,7 @@ ripristino = "manual"
 cerca_cd = 15
 disattiva_cd = 20
 attacco = 10
+anche_in = ["ue"]
 
 [[trappole]]
 nome = "Dragonfire Trap"
@@ -533,9 +534,8 @@ ripristino = "automatic"
 cerca_cd = 15
 disattiva_cd = 10
 
-[[trappole]]
+[[trappole_del_ranger]]
 nome = "Alarm Trap* (Ex or Su)"
-cr = "None"
 tipo = "mechanical or magical"
 libro = "um"
 innesco = "location"
@@ -543,9 +543,8 @@ ripristino = "none"
 cerca_cd = 10
 disattiva_cd = 10
 
-[[trappole]]
+[[trappole_del_ranger]]
 nome = "Burning Trap* (Ex or Su)"
-cr = "None"
 tipo = "mechanical or magical"
 libro = "um"
 innesco = "location"
@@ -553,9 +552,8 @@ ripristino = "none"
 cerca_cd = 10
 disattiva_cd = 10
 
-[[trappole]]
+[[trappole_del_ranger]]
 nome = "Exploding Trap* (Ex or Su)"
-cr = "None"
 tipo = "mechanical or magical"
 libro = "um"
 innesco = "location"
@@ -563,9 +561,8 @@ ripristino = "none"
 cerca_cd = 10
 disattiva_cd = 10
 
-[[trappole]]
+[[trappole_del_ranger]]
 nome = "Fire Trap (Ex or Su)"
-cr = "None"
 tipo = "mechanical or magical"
 libro = "um"
 innesco = "location"
@@ -573,9 +570,8 @@ ripristino = "none"
 cerca_cd = 10
 disattiva_cd = 10
 
-[[trappole]]
+[[trappole_del_ranger]]
 nome = "Freezing Trap (Su)"
-cr = "None"
 tipo = "magical"
 libro = "um"
 innesco = "location"
@@ -583,9 +579,8 @@ ripristino = "none"
 cerca_cd = 10
 disattiva_cd = 10
 
-[[trappole]]
+[[trappole_del_ranger]]
 nome = "Marking Trap* (Ex or Su)"
-cr = "None"
 tipo = "mechanical or magical"
 libro = "um"
 innesco = "location"
@@ -593,9 +588,8 @@ ripristino = "none"
 cerca_cd = 10
 disattiva_cd = 10
 
-[[trappole]]
+[[trappole_del_ranger]]
 nome = "Poison Trap (Ex or Su)"
-cr = "None"
 tipo = "mechanical or magical"
 libro = "um"
 innesco = "location"
@@ -603,9 +597,8 @@ ripristino = "none"
 cerca_cd = 10
 disattiva_cd = 10
 
-[[trappole]]
+[[trappole_del_ranger]]
 nome = "Sleet Trap (Su)"
-cr = "None"
 tipo = "magical"
 libro = "um"
 innesco = "location"
@@ -613,9 +606,8 @@ ripristino = "none"
 cerca_cd = 10
 disattiva_cd = 10
 
-[[trappole]]
+[[trappole_del_ranger]]
 nome = "Snare Trap (Ex or Su)"
-cr = "None"
 tipo = "mechanical or magical"
 libro = "um"
 innesco = "location"
@@ -623,12 +615,23 @@ ripristino = "none"
 cerca_cd = 10
 disattiva_cd = 10
 
-[[trappole]]
+[[trappole_del_ranger]]
 nome = "Swarm Trap (Ex or Su)"
-cr = "None"
 tipo = "mechanical or magical"
 libro = "um"
 innesco = "location"
 ripristino = "none"
 cerca_cd = 10
 disattiva_cd = 10
+
+[[haunt]]
+nome = "Bleeding Walls"
+cr = "5"
+tipo = "haunt"
+libro = "gmg"
+innesco = "proximity"
+ripristino = "1 day"
+pf = 10
+percezione_cd = 20
+livello_incantatore = 5
+cd_ts = 16

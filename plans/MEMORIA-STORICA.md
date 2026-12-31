@@ -8327,3 +8327,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** 48 gruppi GS, tipo e taglia non univoci; 3 coppie dubbie fuori; classi di prestigio senza abbinamento inglese.
 - **Rimandi:** R-435.
 - **Numero:** MS-0664.
+
+### MS-0665 · 2026-12-31 · R-397: i dati PF1e di R-292 riconciliati col PRD
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** ADR-0204
+- **Nodo:** R-397
+- **Temi:** pf1e tratti archetipi trappole haunt domini prd estrattori bonus frammenti
+- **Origine:** richiesta di Jfs del 30/12 e del 31/12 (colmare i buchi delle regole).
+- **Testo:** correzioni dagli estrattori, rilette a freddo. Le dieci voci di capacità del ranger escono dalle trappole in una tabella a parte; l'haunt della GameMastery Guide sta nella sua; le liste nuove sono dichiarate come tali; tre domini del Bestiary 4 senza etichetta nel PRD.
+- **Misura:** tratti senza bonus da 82 a 66, tutti con motivo; frammenti di livello da 46 a 0; trappole da 57 a 47; domini da 112 a 115.
+- **Questioni aperte:** quali numeri dei tratti contano come bonus.
+- **Rimandi:** ADR-0204.
+- **Numero:** MS-0665.

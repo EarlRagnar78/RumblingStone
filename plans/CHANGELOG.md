@@ -14,6 +14,7 @@
 
 | Data | Piano | Lotto | Riferimento | Esito |
 |---|---|---|---|---|
+| 2026-12-31 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-397: tratti, archetipi, trappole e domini PF1e riconciliati col PRD | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0665 | 🟡 tratti senza numero da 82 a 66, tutti motivati; frammenti di livello da 46 a 0; quali numeri dei tratti contano come bonus resta da rileggere |
 | 2026-12-31 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-435: nomi italiani 3.5 dei mostri, solo coppie univoche riviste a mano, con la fonte dichiarata non ufficiale | MS-0664 | 🟡 mostri nel lessico da 31 a 91; restano 3 coppie dubbie, 48 gruppi non univoci e le classi di prestigio senza abbinamento inglese |
 | 2026-12-31 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-422…R-433: nodi per l'ARC-09 approvato dal DM il 30/12 (rito e debito, anello, Sotto Dauth, Sonjak, anime, regia, mappe, Witchcross, Re morto, Durgan) e R-436 per i difetti di date e cifre | `plans/PIANO-RIPRESA-ORCHESTRATA.md` · MS-0660 | ✅ tredici nodi scritti e aperti; il testo di gioco entra con le PR dei singoli nodi |
 | 2026-12-31 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-434: le errata ufficiali 3.5 entrano nei dati con un passo ripetibile | [ADR-0206](adr/ADR-0206-le-errata-vincono-sul-testo-le-faq-le-sceglie-il-dm.md) · MS-0659 | 🟡 correzioni da 0 a 16 su 16; restano errata PF1e, dominio Ocean, Dimensional Lock |

@@ -279,7 +279,7 @@ libro = "acg"
 [[archetipi.capacita]]
 nome = "Sword Bond"
 livello = 1
-sostituisce = ["arcanist exploits gained at 1st", "9th levels"]
+sostituisce = ["arcanist exploits gained at lv 1/9"]
 
 [[archetipi.capacita]]
 nome = "Sentient Sword"
@@ -311,7 +311,7 @@ libro = "acg"
 
 [[archetipi.capacita]]
 nome = "Bloodline"
-sostituisce = ["arcanist exploits gained at 1st", "3rd", "9th", "15th levels", "magical supremacy"]
+sostituisce = ["arcanist exploits gained at lv 1/3/9/15", "magical supremacy"]
 
 [[archetipi]]
 nome = "Brown-Fur Transmuter"
@@ -422,7 +422,7 @@ libro = "acg"
 [[archetipi.capacita]]
 nome = "School Focus"
 livello = 1
-sostituisce = ["arcanist exploits gained at 1st", "3rd", "7th levels"]
+sostituisce = ["arcanist exploits gained at lv 1/3/7"]
 
 [[archetipi]]
 nome = "Spell Specialist"
@@ -441,7 +441,7 @@ nome = "Spell Bender"
 
 [[archetipi.capacita]]
 nome = "Spellwarp"
-sostituisce = ["arcanist exploits gained at 1st", "7th", "13th", "19th levels"]
+sostituisce = ["arcanist exploits gained at lv 1/7/13/19"]
 
 [[archetipi]]
 nome = "Unlettered Arcanist"
@@ -464,7 +464,7 @@ libro = "acg"
 [[archetipi.capacita]]
 nome = "Spontaneous Healing"
 livello = 1
-sostituisce = ["arcanist exploits gained at 1st", "9th levels"]
+sostituisce = ["arcanist exploits gained at lv 1/9"]
 
 [[archetipi.capacita]]
 nome = "Greater Exploit"
@@ -1706,12 +1706,12 @@ sostituisce = ["brawler's weapon", "armor proficiencies"]
 [[archetipi.capacita]]
 nome = "Throw Shield"
 livello = 3
-sostituisce = ["maneuver training at 3rd", "7th", "11th levels"]
+sostituisce = ["maneuver training at lv 3/7/11"]
 
 [[archetipi.capacita]]
 nome = "Champion Defense"
 livello = 15
-sostituisce = ["maneuver training gained at 15th", "19th levels"]
+sostituisce = ["maneuver training gained at lv 15/19"]
 
 [[archetipi.capacita]]
 nome = "Returning Shield"
@@ -1734,12 +1734,12 @@ sostituisce = ["martial flexibility"]
 [[archetipi.capacita]]
 nome = "Snake Feint"
 livello = 3
-sostituisce = ["maneuver training gained at 3rd", "7th levels"]
+sostituisce = ["maneuver training gained at lv 3/7"]
 
 [[archetipi.capacita]]
 nome = "Opportunist"
 livello = 11
-sostituisce = ["maneuver training gained at 11th", "19th levels"]
+sostituisce = ["maneuver training gained at lv 11/19"]
 
 [[archetipi]]
 nome = "Steel-Breaker"
@@ -1798,7 +1798,7 @@ nome = "Class Skills"
 [[archetipi.capacita]]
 nome = "Animal Companion"
 livello = 1
-sostituisce = ["bonus combat feats gained at 2nd", "5th", "11th", "14th levels"]
+sostituisce = ["bonus combat feats gained at lv 2/5/11/14"]
 
 [[archetipi.capacita]]
 nome = "Hunter's Tricks"
@@ -1812,7 +1812,7 @@ modifica = ["maneuver training"]
 [[archetipi.capacita]]
 nome = "Wild Tricks"
 livello = 5
-sostituisce = ["bonus combat feats gained at 5th", "8th", "11th", "14th", "17th", "20th levels"]
+sostituisce = ["bonus combat feats gained at lv 5/8/11/14/17/20"]
 
 [[archetipi]]
 nome = "Beast Rider"
@@ -2140,7 +2140,7 @@ nome = "Public Speaker"
 [[archetipi.capacita]]
 nome = "Sermonic Performance"
 livello = 1
-sostituisce = ["1st-", "9th-", "15th-level channel energy abilities"]
+sostituisce = ["lv 1/9/15 channel energy abilities"]
 
 [[archetipi.capacita]]
 nome = "Spontaneous Casting"
@@ -4078,7 +4078,7 @@ sostituisce = ["nimble"]
 [[archetipi.capacita]]
 nome = "Armor Training"
 livello = 4
-sostituisce = ["bonus feats the gunslinger gains at 4th level", "every four levels thereafter"]
+sostituisce = ["bonus feats the gunslinger gains at 4th level (+every four)"]
 
 [[archetipi]]
 nome = "Musket Master"
@@ -4261,7 +4261,7 @@ sostituisce = ["bonus tricks", "improved empathic link", "greater empathic link"
 [[archetipi.capacita]]
 nome = "Summon Pack"
 livello = 6
-sostituisce = ["teamwork feats gained at 6th", "9th", "12th", "15th", "18th levels"]
+sostituisce = ["teamwork feats gained at lv 6/9/12/15/18"]
 
 [[archetipi]]
 nome = "Packmaster"
@@ -4993,7 +4993,7 @@ sostituisce = ["spell recall", "improved spell recall"]
 [[archetipi.capacita]]
 nome = "Weapon Training"
 livello = 6
-sostituisce = ["magus arcana normally gained at 6th", "12th", "18th levels"]
+sostituisce = ["magus arcana normally gained at lv 6/12/18"]
 
 [[archetipi.capacita]]
 nome = "Fighter Training"
@@ -5181,7 +5181,8 @@ libro = "uc"
 [[archetipi.capacita]]
 nome = "Bonus Feat"
 livello = 6
-sostituisce = ["normal monk bonus feats with the following: Agile Maneuvers", "Combat Reflexes", "Deflect Arrows", "Dodge", "Improved Reposition", "Improved Trip", "Nimble Moves", "Weapon Finesse"]
+sostituisce = ["normal monk bonus feats"]
+lista_nuova = [{ nome = "Agile Maneuvers" }, { nome = "Combat Reflexes" }, { nome = "Deflect Arrows" }, { nome = "Dodge" }, { nome = "Improved Reposition" }, { nome = "Improved Trip" }, { nome = "Nimble Moves" }, { nome = "Weapon Finesse" }, { nome = "Acrobatic Steps", livello = 6 }, { nome = "Bodyguard", livello = 6 }, { nome = "Improved Disarm", livello = 6 }, { nome = "Improved Feint", livello = 6 }, { nome = "Ki Throw", livello = 6 }, { nome = "Mobility", livello = 6 }, { nome = "Second Chance", livello = 6 }, { nome = "Sidestep", livello = 6 }, { nome = "In Harm's Way", livello = 10 }, { nome = "Repositioning Strike", livello = 10 }, { nome = "Snatch Arrows", livello = 10 }, { nome = "Spring Attack", livello = 10 }, { nome = "Tripping Strike", livello = 10 }]
 
 [[archetipi.capacita]]
 nome = "Redirection"
@@ -5577,7 +5578,7 @@ sostituisce = ["evasion", "bonus feat gained at 2nd level"]
 [[archetipi.capacita]]
 nome = "Mystic Wisdom"
 livello = 6
-sostituisce = ["bonus feats at 6th", "12th", "18th level"]
+sostituisce = ["bonus feats at lv 6/12/18"]
 
 [[archetipi]]
 nome = "Sohei"
@@ -5944,7 +5945,7 @@ sostituisce = ["bonus class skills gained from the oracle's mystery"]
 [[archetipi.capacita]]
 nome = "Bonded Spirit"
 livello = 3
-sostituisce = ["revelations gained at 3rd", "7th", "15th levels"]
+sostituisce = ["revelations gained at lv 3/7/15"]
 
 [[archetipi.capacita]]
 nome = "Recommended Mysteries"
@@ -5982,7 +5983,7 @@ libro = "acg"
 [[archetipi.capacita]]
 nome = "Martial Flexibility"
 livello = 1
-sostituisce = ["revelations gained at 1st", "7th", "11th", "15th levels"]
+sostituisce = ["revelations gained at lv 1/7/11/15"]
 
 [[archetipi.capacita]]
 nome = "Recommended Mysteries"
@@ -6442,7 +6443,7 @@ sostituisce = ["detect evil"]
 [[archetipi.capacita]]
 nome = "Ghost Touch Aura"
 livello = 3
-sostituisce = ["paladin's 3rd-level", "9th-level mercies"]
+sostituisce = ["paladin's lv 3/9 mercies"]
 
 [[archetipi.capacita]]
 nome = "Aura of Life"
@@ -7279,7 +7280,7 @@ sostituisce = ["ranger's second", "third", "fourth", "fifth favored enemy abilit
 [[archetipi.capacita]]
 nome = "Wild Talents"
 livello = 6
-sostituisce = ["ranger's 6th-", "10th-", "14th-", "18th-level combat style feat abilities"]
+sostituisce = ["ranger's lv 6/10/14/18 combat style feat abilities"]
 
 [[archetipi]]
 nome = "Acrobat"
@@ -7823,7 +7824,7 @@ nome = "Alignment"
 [[archetipi.capacita]]
 nome = "Channel Energy"
 livello = 4
-sostituisce = ["hexes gained at 4th", "12th levels"]
+sostituisce = ["hexes gained at lv 4/12"]
 
 [[archetipi.capacita]]
 nome = "Counter Curse"
@@ -7883,7 +7884,7 @@ sostituisce = ["lore master"]
 [[archetipi.capacita]]
 nome = "Crumbling Blast"
 livello = 11
-sostituisce = ["second", "third daily uses of spell kenning gained at 11th", "17th levels"]
+sostituisce = ["second/third daily uses of spell kenning gained at lv 11/17"]
 
 [[archetipi]]
 nome = "Spell Warrior"
@@ -8155,7 +8156,7 @@ libro = "acg"
 [[archetipi.capacita]]
 nome = "Martial Flexibility"
 livello = 1
-sostituisce = ["sorcerer's bloodline powers gained 1st", "9th", "15th levels"]
+sostituisce = ["sorcerer's bloodline powers gained lv 1/9/15"]
 
 [[archetipi.capacita]]
 nome = "Bloodline Weapons"
@@ -8174,7 +8175,7 @@ modifica = ["bloodline class feature", "bloodline powers", "bloodline spells"]
 [[archetipi.capacita]]
 nome = "Bloodline Spells"
 livello = 7
-sostituisce = ["bloodline feats gained at 7th", "13th", "19th level"]
+sostituisce = ["bloodline feats gained at lv 7/13/19"]
 
 [[archetipi]]
 nome = "Wildblooded"
@@ -8998,7 +8999,7 @@ sostituisce = ["focus weapon"]
 [[archetipi.capacita]]
 nome = "Sneak Attack"
 livello = 3
-sostituisce = ["bonus feats gained at 3rd", "9th", "15th levels"]
+sostituisce = ["bonus feats gained at lv 3/9/15"]
 
 [[archetipi.capacita]]
 nome = "Enthrall"
@@ -9127,7 +9128,7 @@ sostituisce = ["bonus feat gained at 3rd level"]
 [[archetipi.capacita]]
 nome = "Bonus Style Feat"
 livello = 6
-sostituisce = ["bonus feats gained at 6th", "12th", "18th levels"]
+sostituisce = ["bonus feats gained at lv 6/12/18"]
 
 [[archetipi.capacita]]
 nome = "Ki Pool"
@@ -9174,7 +9175,8 @@ libro = "um"
 
 [[archetipi.capacita]]
 nome = "Spells"
-sostituisce = ["6th- animate dead", "12th- create undead", "14th- control undead", "16th- create greater undead"]
+sostituisce = ["some of her patron spells"]
+lista_nuova = [{ nome = "command undead", livello = 4 }, { nome = "animate dead", livello = 6 }, { nome = "create undead", livello = 12 }, { nome = "control undead", livello = 14 }, { nome = "create greater undead", livello = 16 }]
 
 [[archetipi.capacita]]
 nome = "Spell Poppet"
@@ -9230,7 +9232,8 @@ nome = "Patron"
 
 [[archetipi.capacita]]
 nome = "Spells"
-sostituisce = ["4th- gust of wind", "6th- water breathing", "8th- control water", "10th- cloudkill", "12th- control wind", "14th- control weather", "16th- vortex", "18th- tsunami"]
+sostituisce = ["some of her patron spells"]
+lista_nuova = [{ nome = "touch of sea", livello = 2 }, { nome = "gust of wind", livello = 4 }, { nome = "water breathing", livello = 6 }, { nome = "control water", livello = 8 }, { nome = "cloudkill", livello = 10 }, { nome = "control wind", livello = 12 }, { nome = "control weather", livello = 14 }, { nome = "vortex", livello = 16 }, { nome = "tsunami", livello = 18 }]
 
 [[archetipi.capacita]]
 nome = "Know Direction"

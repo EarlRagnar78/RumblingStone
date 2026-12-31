@@ -351,7 +351,7 @@ Prima della versione A (fino al 2026-11-30): *Drago Nero Adulto Avanzato, GS 15*
 
 #### **⚔️ GENERALE GRIMJAW (Orog Guerriero 11°/Signore della Guerra 3°, GS 15)** — orog e Signore della Guerra [Private source — vedi nota] `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`
 **Descrizione da Leggere:**
-> *"Al centro della formazione hobgoblin cavalca un orog dalle cicatrici profonde. Generale Grimjaw porta i segni di cento battaglie: un occhio coperto da una benda nera, tre dita mozzate della mano sinistra, e una terribile cicatrice che va dall'orecchio al mento. La sua armatura nera riflette le fiamme dell'inferno, e la sua voce tuona ordini che trasformano una massa caotica in una macchina da guerra perfetta."*
+> *"Al centro della formazione hobgoblin cavalca un orog dalle cicatrici profonde. Generale Grimjaw porta i segni di cento battaglie: un occhio coperto da una benda nera, solo il pollice alla mano sinistra, e una terribile cicatrice che va dalla fronte alla mascella, sotto la benda. La sua armatura nera riflette le fiamme dell'inferno, e la sua voce tuona ordini che trasformano una massa caotica in una macchina da guerra perfetta."*
 
 *LM Umanoide Medio (orco)*
 **Caratteristiche:** For 24, Des 10, Cos 14, Int 8, Sag 8, Car 15

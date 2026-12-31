@@ -84,6 +84,7 @@ Cartella: [08_La Battaglia Di Hammerfist/](../../08_La%20Battaglia%20Di%20Hammer
 
 | File | Titolo | Tipi | Motori | Stadio | Immagini | Video | Musica | Id |
 |---|---|---|---|---|---|---|---|---|
+| [PROMPT-ADOTTATI.md](PROMPT-ADOTTATI.md) | Prompt delle immagini adottate, per arco | immagine | gemini, flux | provato | 0 | 0 | 0 |  |
 | [ARC08-prompt-media.md](archi/ARC08-battaglia-hammerfist/ARC08-prompt-media.md) | ARC 08 — LA BATTAGLIA DI HAMMERFIST: LA MANO ROSSA DEL DESTINO | video, immagine, note-musica | generico | bozza | 5 | 1 | 0 |  |
 | [ARC08-schede-video-musica.md](archi/ARC08-battaglia-hammerfist/ARC08-schede-video-musica.md) | ARC08 · Schede video e musica, pronte per Gemini e per i motori aperti | video, musica | gemini-omni, gemini-lyria, wan2.2-ti2v-5b, ace-step-1.5 | pronto | 0 | 1 | 5 | `v-arc08-assedio`, `m-arc08-1-ombra`, `m-arc08-2-urto`, `m-arc08-3-soffio`, `m-arc08-4-martello`, `m-arc08-5-asce` |
 
@@ -112,7 +113,7 @@ Cartella: [09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/](../../
 
 | Valore | File | Dove |
 |---|---|---|
-| immagine | 14 | ARC00, ARC01, ARC02, ARC03, ARC04, ARC05, ARC06, ARC07, ARC08, ARC09, personaggi, stand-alone (drappo-di-tarsilia) |
+| immagine | 15 | ARC00, ARC01, ARC02, ARC03, ARC04, ARC05, ARC06, ARC07, ARC08, ARC09, personaggi, stand-alone (drappo-di-tarsilia) |
 | musica | 10 | ARC00, ARC01, ARC02, ARC03, ARC04, ARC05, ARC06, ARC07, ARC08, ARC09 |
 | note-musica | 10 | ARC00, ARC01, ARC02, ARC03, ARC04, ARC05, ARC06, ARC07, ARC08, ARC09 |
 | video | 20 | ARC00, ARC01, ARC02, ARC03, ARC04, ARC05, ARC06, ARC07, ARC08, ARC09 |
@@ -123,6 +124,8 @@ Cartella: [09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/](../../
 |---|---|---|
 | ace-step-1.5 | 10 | ARC00, ARC01, ARC02, ARC03, ARC04, ARC05, ARC06, ARC07, ARC08, ARC09 |
 | comfyui-flux | 2 | ARC07, stand-alone (drappo-di-tarsilia) |
+| flux | 1 | ARC08 |
+| gemini | 1 | ARC08 |
 | gemini-lyria | 10 | ARC00, ARC01, ARC02, ARC03, ARC04, ARC05, ARC06, ARC07, ARC08, ARC09 |
 | gemini-nano-banana | 1 | stand-alone (drappo-di-tarsilia) |
 | gemini-omni | 10 | ARC00, ARC01, ARC02, ARC03, ARC04, ARC05, ARC06, ARC07, ARC08, ARC09 |
@@ -135,11 +138,11 @@ Cartella: [09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/](../../
 |---|---|---|
 | bozza | 12 | ARC00, ARC01, ARC02, ARC03, ARC04, ARC05, ARC06, ARC07, ARC08, ARC09, personaggi |
 | pronto | 11 | ARC00, ARC01, ARC02, ARC03, ARC04, ARC05, ARC06, ARC07, ARC08, ARC09 |
-| provato | 1 | stand-alone (drappo-di-tarsilia) |
+| provato | 2 | ARC08, stand-alone (drappo-di-tarsilia) |
 
 ## Totali
 
-24 file (3 fuori dall'albero), 234 immagini, 22 video, 14 brani musicali.
+25 file (3 fuori dall'albero), 234 immagini, 22 video, 14 brani musicali.
 
 ## Id
 

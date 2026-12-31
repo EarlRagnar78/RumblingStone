@@ -312,6 +312,9 @@ Esempio reale di handout con immagine:
 - [ ] Ridimensionata (≤ ~2 MB) prima del commit
 - [ ] Riga aggiunta all'**atlante asset** con «quando mostrarla»
 - [ ] Scheda del prompt aggiornata a ✅ col nome del file
+- [ ] Immagine adottata: la sua voce in
+      [`PROMPT-ADOTTATI.md`](../../campaign/ai-media-prompts/PROMPT-ADOTTATI.md)
+      (prompt veri, modifiche in ordine; se manca, «prompt non conservato»)
 - [ ] Se va in un booklet: rigenerato con `dm.py booklet <manifest>`
 
 ---
@@ -395,7 +398,8 @@ Da fare **allo zoom**, ritagliando a piena risoluzione (mai sulla miniatura).
 4. Copricapi distinti (berretto, cappello, velo, rete).
 5. Oggetti in mano: quali e quanti, confrontati con Gemini; l'astrolabio deve
    essere in mano a chi lo tiene in Gemini.
-6. Arti: nessun braccio o mano in più o senza corpo.
+6. Arti: nessun braccio o mano in più o senza corpo. Contare anche i piedi,
+   compresi quelli coperti da fumo o da altre figure.
 7. Bordi: barba, lembi di manica, bordo dei ritagli.
 8. Incarnato coerente, nessun testo o runa.
 9. Il confronto affiancato ha Gemini a sinistra.

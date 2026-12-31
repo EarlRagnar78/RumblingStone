@@ -1211,7 +1211,7 @@ scaveranno.
 
 | | |
 |---|---|
-| **Aspetto** | un orog con le cicatrici di cento battaglie: una benda nera su un occhio, tre dita mozzate alla mano sinistra, una cicatrice dall'orecchio al mento. Armatura nera |
+| **Aspetto** | un orog con le cicatrici di cento battaglie: una benda nera su un occhio, solo il pollice alla mano sinistra, una cicatrice dalla fronte alla mascella che passa sotto la benda. Armatura nera `[CANONE — DM 2026-12-31, cicatrice e mano di Grimjaw]` |
 | **Vuole** | che l'orda arrivi alle mura come un esercito e non come una massa; e Hammerfist, intera |
 | **Suona** | non lo si sente, stasera: da 400 m si vede solo che gli altri tacciono quando parla |
 | **Sa** | che i nani lo stanno guardando: lo sa sempre |
@@ -1221,7 +1221,7 @@ scaveranno.
 
 | | |
 |---|---|
-| **Aspetto** | un ettin a tre teste, più alto di qualunque gigante delle colline. La corazza è fatta di dieci corazze saldate insieme da fabbri orchi |
+| **Aspetto** | un ettin a tre teste, più alto di qualunque gigante delle colline. Pelle grigio-bruna, tre facce da gigante con la barba rada, i denti rotti e gli occhi giallastri. La corazza è fatta di dieci corazze saldate insieme da fabbri orchi |
 | **Vuole** | il Cancello. Le tre teste non sono d'accordo su nient'altro |
 | **Suona** | tre voci in gigante che litigano: la sinistra ruggisce, quella al centro ghigna, la destra sta zitta e guarda |
 | **Sa** | come si sfonda una porta |

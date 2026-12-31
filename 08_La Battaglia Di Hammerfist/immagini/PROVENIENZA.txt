@@ -1,4 +1,4 @@
-PROVENIENZA DELLE IMMAGINI — ARC-08, vedute dell'orda in marcia (R-396)
+PROVENIENZA DELLE IMMAGINI — ARC-08, vedute dell'orda e ritratti (R-396)
 =====================================================================
 
 Vale solo per i file elencati qui sotto. Le altre immagini della cartella
@@ -12,6 +12,44 @@ hammerfist-s1-cavaliere-sul-drago.webp · Google Gemini, app, modello non dichia
   sha256 del webp nel repo a02b7cae0baa1cc10fd612600a51abab69bde67df453ed2247bb94cc07c5f7d4
 originali/hammerfist-s1-cavaliere-sul-drago-gemini.jpg · il file generato, byte per byte: è il sorgente (ADR-0019 §2-bis) · manifesto C2PA firmato da Google LLC, con filigrana SynthID dichiarata
   sha256 18134334edf2e4d633260fe3e0f76efe4f18afde101ba9ea54082867687f55e5
+
+hammerfist-s1-orda-di-notte.webp · FLUX 3 Image Klein Base int8 (ComfyUI, Kaggle) + Real-ESRGAN x4plus · FLUX Kommunity License v1.0 (ADR-0019 §1-ter); Real-ESRGAN BSD-3 · seed 386 · 2026-12-31 · Claude per Jfs
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del PNG d'origine de29f821ae31e456039279f0ee1be545556ed3159cb04728c55d8649acda3be6
+  sha256 del webp nel repo f3e794a972641a7c7bd0637d56a7147f1235299506cab90fab854afe02ee1911
+
+ritratti/generale-grimjaw.jpg · Google Gemini, app, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritocco in locale)
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del file nel repo 55ec21608ca0d17129790d1dff93d1ada7ee820b49bac1d3ed085278a9a3b395
+
+ritratti/generale-grimjaw-mezzo-busto.jpg · Google Gemini, app, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritocco in locale)
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del file nel repo 6ce802081c4d156abf81dd4c03db098426fd6825db0e9b14b33a32b95a35a765
+
+originali/generale-grimjaw-gemini.jpg · il file arrivato dal DM, byte per byte · manifesto C2PA firmato da Google LLC
+  sha256 7099ba2357a7a4c1f26cacf7f85dc088af74ac854dd49bfe589266bf5a90845e
+
+ritratti/guardia-nera.jpg · Gemini secondo il DM, non confermato dal manifesto · Termini di servizio Google, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritocco in locale)
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del file nel repo c22074e852cd419aeec56c14d8c4a82cda190a8e92facb5ae3a369a47425eab1
+
+ritratti/guardia-nera-mezzo-busto.jpg · Gemini secondo il DM, non confermato dal manifesto · Termini di servizio Google, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritocco in locale)
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del file nel repo 39731ab04c91f8f2958405ff533f33555fa0023de46ad76d7a0e3e0544b8df58
+
+originali/guardia-nera-gemini.jpg · il file arrivato dal DM, byte per byte · manifesto C2PA del passaggio in chat, non del generatore
+  sha256 6a74cf58f1d38d67ff666275221b1915429108603e331a375ae1cac3ef716899
+
+ritratti/gorthak-il-trifronte.jpg · Google Gemini, app, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritocco in locale)
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del file nel repo d10b01e77071e3b1c2e9a69b178a2906eb0ba2462c0f089d4a785fd6378dd446
+
+originali/gorthak-il-trifronte-gemini.jpg · il file arrivato dal DM, byte per byte · manifesto C2PA firmato da Google LLC
+  sha256 e1c06ff1982cd7b578eee31769558efce33d775af55d20b62aae2f32690b4832
+
+I ritratti sono approvati dal DM il 31 dicembre 2026. Ritocchi in locale:
+armatura scurita (Grimjaw, guardia nera), ritaglio per i mezzi busti, pelle
+di Gorthak portata al grigio-bruno.
 
 La veduta di notte è approvata dal DM il 31 dicembre 2026 ed è in webp senza
 perdita: i pixel sono identici al PNG che ha visto.
@@ -49,15 +87,6 @@ VAE flux2-vae, euler/simple, 50 passi, CFG 4.
 notte: img2img su una guida disegnata 1536x864, denoise 0.55; rifinitura a
 1920x1088.
 
-Prompt, cavaliere (un testo solo, incollato in Gemini)
-------------------------------------------------------
-A cinematic epic fantasy matte painting, photorealistic oil painting quality, dramatic atmosphere, rich detail, deep perspective, volumetric light. Painted by hand with visible brushwork, like a great classical battle painting: every figure different, atmospheric perspective, soft hazy edges in the distance, natural colour. A very long telephoto close view of one detail of a colossal goblinoid war host on the march, seen from high above, flattened perspective, a little heat or cold haze, the detail filling the centre of the frame. Late afternoon, low raking golden light under a heavy brooding sky, huge clouds of dust lit from the side, long shadows. One huge black dragon in flight, seen in clean side profile, flying from right to left, head to the left, its whole body, long head, open jaws and both wings entirely inside the picture against the sky; at its shoulders, just in front of the wings and behind the base of the neck, a single hobgoblin rider in black plate armor sits in a low leather saddle, strapped in with leather belts, wearing a war helm carved from the horned skull of a great reptile beast: the thick bone skull cap sits firmly on the crown of the head and covers it, the upper jaw with its row of teeth juts forward above the brow like a short visor and casts a shadow over the forehead, dark padded leather lining shows under the rim, a buckled leather chin strap runs from the helm down under the jaw, long pointed ears come out through openings at the sides, the eyes, nose and mouth completely bare and uncovered, nothing stuck on the face, looking down and counting the troops, holding one very long cavalry lance, about ten feet long, that runs alongside the dragon neck with its point forward past the shoulder; far below, out of focus, the marching ranks. Every part of the ground is crowded with warriors. Everyone is on foot or mounted and moving forward. A clean painted picture from edge to edge, showing the attacking army alone. No mask, no bone on the nose or mouth. No tents, no camp, only the attacking army. No text, no lettering, no watermark, no border.
-
-
-Prompt, notte
--------------
-A cinematic epic fantasy matte painting, photorealistic oil painting quality, painted by hand with visible brushwork, like a great classical battle painting: atmospheric perspective, soft hazy edges in the distance, natural colour. The viewer stands high on a watchtower and looks far out. The lower half of the picture is empty land: the deep drop under the tower, a steep rocky slope with scrub, a wide bare meadow crossed by a thin winding track. No living thing in the lower half. The army is far away, about half a mile off, in the upper half of the picture: its front line starts at mid-height, the warriors are tiny silhouettes without visible faces, and the column goes on to the horizon. Night under a clear starry sky, very dark land. Far down the valley only countless tiny campfires of different sizes, in irregular clusters along a winding road, long gaps of darkness between them, a little drifting smoke lit from below. Nothing else can be seen: only the fires and the dark. Dark mountains behind.
-
-Prompt negativo, notte
-----------------------
-blurry, low quality, jpeg artifacts, deformed faces, extra limbs, duplicate figures, cloned identical soldiers, distorted hands, modern clothing, text, lettering, caption, watermark, signature, frame, border, tents, pavilion, video game screenshot, 3D render, CGI, low polygon, plastic figurines, toy soldiers, chess pieces, sparse small group, empty bare ground between the ranks, a few dozen soldiers, facing the viewer, marching toward the camera, column coming head-on, flat vector shapes, cartoon, paper cut-out, giants, ogres, two-headed monsters, catapults, siege towers, siege engines, rider on the dragon, saddle, emblems on banners, hand symbol, readable faces, large figures, large dragon, dragon, visible soldiers, moonlit army, warriors in the foreground, crowd at the bottom of the picture, large close faces
+Prompt
+------
+I prompt completi stanno in campaign/ai-media-prompts/PROMPT-ADOTTATI.md.

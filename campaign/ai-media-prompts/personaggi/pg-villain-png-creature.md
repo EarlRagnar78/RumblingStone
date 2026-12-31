@@ -303,10 +303,10 @@ menacing and coldly elegant.
 A double portrait of the two field commanders of the Red Hand horde. 
 In the foreground stands General Grimjaw, a massive, heavily scarred Orog 
 (half-orc/half-ogre) wearing spiked, demonic black iron armor that seems to 
-glow faintly with internal forge heat. He holds a massive, brutal executioner's 
-axe. Directly behind him looms Gorthak, a colossal Ettin giant with THREE 
+glow faintly with internal forge heat. He holds a massive, brutal bastard 
+sword. Directly behind him looms Gorthak, a colossal Ettin giant with THREE 
 deformed, screaming heads. Gorthak wears pieced-together rusted plate armor 
-and holds three massive wooden clubs wrapped in spiked iron chains. 
+and holds two massive spiked morning stars, one in each hand. 
 They stand amidst a burning battlefield.
 
 [STILE] Warhammer Fantasy chaos army aesthetic, extremely gritty, brutal 

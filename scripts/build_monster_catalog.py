@@ -538,6 +538,9 @@ def scan_directory(root):
             # I fogli dei giocatori riportano il GS dei pregen: non sono la
             # fonte di uno statblocco, e il loro titolo entrava come mostro.
             'handouts-giocatore',
+            # Un master diviso (ADR-0208): storia e regole di un'edizione sono un
+            # modulo, come il master unico; le creature hanno già la loro voce.
+            '-storia.md', '-regole-dnd35', '-regole-pf1e', '-regole-srd',
         ]
         if any(b in rel_lower for b in BLOCK_SUBSTR):
             continue

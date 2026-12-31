@@ -355,7 +355,9 @@ jobs:
       # Il master come componenti (ADR-0074): l'apparato d'uso si genera dal
       # master, e una copia sincronizzata (i numeri di Balvar in DEF-4) non
       # resta indietro rispetto alla sua fonte nel Bestiario.
-      - name: Componenti — apparato generato e copie sincronizzate
+      # Lo stesso --check guarda i master divisi in STORIA e REGOLE: nessun numero
+      # di sistema nella storia, gli stessi slot in ogni edizione.
+      - name: Componenti — apparato, copie sincronizzate, storia e regole
         run: python scripts/componenti.py --check
 
       - name: Chiavi del quiz a due agenti ben formate

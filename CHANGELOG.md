@@ -17,7 +17,17 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 
 ## [Non rilasciato]
 
+### Aggiunto
+
 - Immagini e mappe nuove partono da una base approvata: registro unico in `docs/reference/basi-approvate.toml`, procedura e prove in GUIDA-IMMAGINI §9 (R-440, ADR-0207 proposta).
+- Un master DEF si può scrivere in due parti, la storia senza numeri di sistema e un file di regole per edizione: `componenti.py --componi` compone il volume, `--storie` (in CI) controlla che la storia non porti numeri e che ogni edizione risponda a tutti i richiami (ADR-0208). Il primo è la terza serata di ARC-08 (DEF-3), in `08_La Battaglia Di Hammerfist/diviso/`, per ora solo 3.5.
+- Il manifest di un booklet accetta `"controlli_stampa": true`: tabelle da tre colonne a tutta pagina, «Read-aloud» stampato in italiano, e il PDF non esce con un titolo solo in fondo a pagina o una nota di lavoro. Nessun volume del repo la accende ancora.
+- Il manifest di un booklet accetta `"indice": false` e `"tabelle_intere": true` (righe di tabella mai spezzate; non è il predefinito perché su alcuni volumi porta testo fuori margine).
+
+### Cambiato
+
+- In stampa una scheda che sta in una colonna non si divide più fra colonne o pagine, e l'esportazione si ferma se succede. Restano fuori dal controllo le schede larghe o alte quasi una colonna.
+- Una tabella con la testata vuota stampa senza riga d'intestazione, e l'etichetta «MAPPA 5 REVISED» esce in stampa come «MAPPA 5».
 
 ## [1.2.0] - 2026-12-31
 

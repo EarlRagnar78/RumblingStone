@@ -275,6 +275,18 @@ senza «§N» e ogni rimando «§N» diventa un numero di pagina
 I sorgenti tengono il «§». Con `"indice_profondita": 1` l'indice si ferma ai
 capitoli. La catena HTML toglie le direttive e lascia i «§».
 
+Due chiavi del manifest valgono per la sola stampa
+([ADR-0208](../../plans/adr/ADR-0208-i-master-def-sono-indipendenti-dal-sistema-di-regole.md)):
+`"indice": false` toglie l'indice dalla testa del volume e lascia i segnalibri;
+`"tabelle_intere": true` non spezza le righe di tabella, ma su alcuni volumi
+porta testo fuori margine.
+
+Con `"controlli_stampa": true` l'esportatore manda a tutta pagina le tabelle da
+tre colonne in su, stampa «Read-aloud» come «Da leggere ad alta voce» e non fa
+uscire il PDF se trova un titolo solo in fondo a pagina o colonna, una tabella
+di tre o più colonne rimasta in colonna o una nota di lavoro (un nodo `R-nnn`,
+un percorso del repo, un nome di file `.md`, «Decisioni per il DM»).
+
 Le direttive sono commenti scritti sotto il titolo, fra righe vuote o altri
 commenti:
 

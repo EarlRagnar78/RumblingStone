@@ -371,6 +371,29 @@ incontri e prove, misteri).
     succede se lo firmano o lo stracciano).
     Esemplare: `10-stand-alone/Il-Drappo-di-Tarsilia/ALLEGATI/handout/`.
 
+### Storia e regole: un DEF indipendente dal sistema (ADR-0208)
+
+Un master DEF si scrive in due parti: `<base>-STORIA.md`, senza numeri di
+sistema, e accanto un `<base>-REGOLE-<edizione>.md` per edizione. La storia
+richiama `<!-- regole: id -->`, su una riga sua o in linea; il file di regole
+risponde col blocco `<!-- blocco: id -->` di ADR-0074, e le schede `a<n>-…`
+vanno in appendice. Le regole non cambiano chi c'è, quanti sono, quando entrano
+e come finisce. I due file stanno insieme nella cartella `diviso/` dell'arco
+(esempio: `08_La Battaglia Di Hammerfist/diviso/`, DEF-3): fuori dai bersagli
+dello stile. `build_monster_catalog.py` salta i nomi `-STORIA.md` e
+`-REGOLE-<edizione>.md`, perché le creature hanno già la loro voce. Le immagini
+sono quelle del repo. Si parte da D&D 3.5, poi
+PF1e; il bilanciamento di un'edizione si prova a parte.
+
+```bash
+python3 scripts/componenti.py --componi STORIA.md --regole REGOLE.md --appendice -o VOLUME.md
+python3 scripts/componenti.py --storie
+```
+
+`--storie` (in CI dentro `--check`) boccia un numero nella storia e uno slot
+senza blocco in un'edizione. Riconosce solo forme scritte (CD, CA, GS, EL, pf,
+dadi, bonus ai tiri): la storia si rilegge comunque.
+
 ### La scheda d'entrata viaggia col capitolo (ADR-0107)
 
 `dmcore.chi_si_incontra` porta nel capitolo del booklet la scheda d'entrata,

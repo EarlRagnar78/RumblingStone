@@ -8426,3 +8426,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** draghi force e prismatici per età; attacchi naturali secondari di Chichimec.
 - **Rimandi:** R-400.
 - **Numero:** MS-0671.
+
+### MS-0672 · 2026-12-31 · I master DEF sono indipendenti dal sistema di regole
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** ADR-0208
+- **Nodo:** R-437
+- **Temi:** def storia regole edizione multisistema pf1e compositore slot schede stampa tabelle_intere indice
+- **Origine:** messaggio di Jfs del 31/12: DEF agnostici al sistema di regole, immagini quelle del repo, bilanciamento dopo, prima il 3.5 giocato e poi PF1e.
+- **Testo:** storia senza numeri di sistema più un file di regole per edizione; `componenti.py --componi` e `--storie`. In stampa una scheda che sta in una colonna non si divide (cancello in `export_booklet_typst.py`); `indice: false` e `tabelle_intere` nel manifest. La prova sulla Scena 7 di DEF-3 (tre edizioni, fra cui solo SRD) sta fuori dal repo, in `/mnt/project-files/def-storia-regole-2026-12-31/`.
+- **Misura:** due letture alla cieca, unito 6 e 7, diviso 7 e 6. Schede divise sui 29 manifest: 0. Con `tabelle_intere` forzato sugli 11 manifest di ARC-07, `fuori_margine` da 0 a 4, 7, 7, 10 e 18 su cinque volumi, invariato sugli altri sei.
+- **Poi:** DEF-3 intero diviso con uno script (101 pezzi, nessun numero perso), stampato in 28 pagine, lettura a freddo 7 su 10; cancelli `controlli_stampa` (tabelle da tre colonne a tutta pagina, titoli soli, note di lavoro).
+- **Questioni aperte:** nel testo di DEF-3 la posizione dei novanta (30 m contro 4,5-15 m) la decide Jfs; il pulitore di stampa sta fuori dal repo; il master unico di DEF-3 è ancora nella PR #970; conversione di DEF-1 e DEF-2 non fatta; `misura_stampa` non legge `tabelle_intere`.
+- **Numero:** MS-0672.

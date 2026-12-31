@@ -4,7 +4,7 @@
 Un master DEF è scritto in prosa, ma dentro ha blocchi con un tipo e una forma
 fissa: la scena, il contratto «In scena», il box read-aloud etichettato, la
 scheda d'entrata, la tabella delle comparse, la battuta `**NOME:**`, la prova
-con la sua CD. Questo script li legge, e ne fa tre cose.
+con la sua CD. Questo script li legge, e ne fa quattro cose.
 
 1. **L'indice** (`--json`): scena per scena, dove, chi, box, schede, comparse,
    prove. È il dato su cui si possono fare domande a tutto l'arco.
@@ -26,13 +26,24 @@ con la sua CD. Questo script li legge, e ne fa tre cose.
    file senza stamparlo lo legge; la fonte resta una sola, perché lo script lo
    riscrive dalla fonte e la CI boccia una copia che non combacia più.
 
+4. **La storia e le regole**: un master diviso in `<base>-STORIA.md` (scene e
+   scritti, niente numeri di sistema) e un `<base>-REGOLE-<edizione>.md` per
+   edizione, accanto. La storia richiama `<!-- regole: id -->`, anche in linea;
+   il file di regole risponde col blocco di ADR-0074. `--componi` mette ogni
+   blocco al suo richiamo (le schede `a<n>-…` in appendice); `--storie` boccia
+   un numero di sistema nella storia, un richiamo senza blocco in un'edizione e
+   un blocco che nessuno usa.
+
 Uso:
     python3 scripts/componenti.py MASTER.md [--json]     # l'indice
     python3 scripts/componenti.py --apparato [--check]  # l'apparato di ogni master col contratto
     python3 scripts/componenti.py --includi [--check]   # riallinea le copie alle fonti
-    python3 scripts/componenti.py --check                # tutte e due le verifiche, per la CI
+    python3 scripts/componenti.py --componi STORIA.md --regole REGOLE.md [-o VOLUME.md] [--appendice]
+    python3 scripts/componenti.py --storie [STORIA.md …]  # senza file: tutte quelle del repo
+    python3 scripts/componenti.py --check                # tutte le verifiche, per la CI
 
-Solo libreria standard. Exit code: 0 = ok · 1 = apparato o copie non allineati (--check).
+Solo libreria standard. Exit code: 0 = ok · 1 = apparato o copie non allineati, storia o regole che non
+tornano, composizione fallita.
 """
 from __future__ import annotations
 
@@ -260,6 +271,103 @@ def file_con_inclusioni() -> "list[Path]":
     return fuori
 
 
+# ─── la storia e le regole ──────────────────────────────────────────────────
+
+_SLOT = re.compile(r"<!--\s*regole:\s*([\w-]+)\s*-->")
+#: Il blocco di ADR-0074, con i marcatori a inizio riga: una citazione nella prosa non conta.
+_BLOCCO = re.compile(r"^<!--\s*blocco:\s*([\w-]+)\s*-->\n(.*?)^<!--\s*/blocco\s*-->[ \t]*$", re.M | re.S)
+#: `a4-grimjaw`: la scheda 4 dell'appendice, che nessun richiamo deve nominare.
+_SCHEDA_APP = re.compile(r"a(\d+)-")
+
+
+def componi(storia: str, regole: str, appendice: bool = False) -> "tuple[str, list[str]]":
+    """Il volume di un'edizione e ciò che non torna fra storia e regole. Pura sul testo."""
+    trovati = _BLOCCO.findall(regole)
+    ids, voluti = [k for k, _ in trovati], _SLOT.findall(storia)
+    blocchi = {k: v.strip() for k, v in trovati}
+    errori = [f"id doppio nelle regole: {k}" for k in blocchi if ids.count(k) > 1]
+    errori += [f"richiamo doppio nella storia: {k}" for k in dict.fromkeys(voluti) if voluti.count(k) > 1]
+    errori += [f"regola senza richiamo: {k}" for k in blocchi if k not in voluti and not _SCHEDA_APP.match(k)]
+
+    def riga(linea: str) -> str:
+        def metti(m):
+            k, testo = m.group(1), blocchi.get(m.group(1))
+            da_solo = linea.strip() == m.group(0)
+            # In linea un blocco può essere vuoto: quell'edizione lì non ha niente da dire.
+            if testo is None or (da_solo and not testo):
+                errori.append(f"slot senza regola: {k}")
+                return ""
+            if da_solo:
+                return testo
+            testo = " ".join(testo.split())
+            if "|" in testo and linea.startswith("|"):
+                errori.append(f"barra in una cella: {k}")
+            if testo and testo[0] not in ",.;:)" and m.string[:m.start()][-1:] not in (" ", "(", ""):
+                testo = " " + testo
+            return testo
+        return _SLOT.sub(metti, linea)
+
+    md = "\n".join(map(riga, storia.split("\n")))
+    schede = sorted((k for k in blocchi if k not in voluti and _SCHEDA_APP.match(k)),
+                    key=lambda k: int(_SCHEDA_APP.match(k).group(1)))
+    if appendice and schede:
+        md = (md.rstrip().removesuffix("---").rstrip()
+              + "\n\n<!-- pagina: una-colonna -->\n\n## APPENDICE A — STATISTICHE\n\n"
+              + "\n\n".join(blocchi[k] for k in schede) + "\n\n<!-- /pagina -->\n")
+    return md, errori
+
+
+_SEGNO = r"[+−–-]\s?\d+"
+_TIRO = r"(?:colpire|attacc\w+|tir[oi]\b(?:\s+salvezza)?|TS\b|dann[oi]\b)"
+#: I numeri che cambiano con il sistema di regole. Metri, round, date e il
+#: morale dell'assedio sono fatti di scena: nessuna forma qui li prende.
+_NUMERI = [re.compile(r) for r in (
+    r"\b(?:CD|DC|CA)\s*:?\s*\d+",
+    r"\b(?:GS|EL|APL)\s*[:+−–-]?\s*\d+",
+    r"(?i)\b\d+\s*pf\b|\bpf\b\s*:?\s*\d+",
+    r"(?i)\b\d*d(?:2|3|4|6|8|10|12|20|100)\b",
+    rf"{_SEGNO}\s+(?:a|al|ai|allo|alla|agli|alle|sul|sui)\s+{_TIRO}",
+    rf"(?i:\b(?:Tempra|Riflessi|Volontà|TS|attacco|colpire))\s*:?\s*{_SEGNO}",
+    r"\+\d+(?:/\+\d+)+",
+)]
+_NON_STAMPATO = re.compile(r"<!--\s*apparato\s*-->.*?<!--\s*/apparato\s*-->|<!--.*?-->", re.S)
+
+
+def numeri_di_sistema(testo: str) -> "list[tuple[int, str, str]]":
+    """(riga, che cosa, testo della riga) per ogni riga stampata con un numero di sistema."""
+    # commenti e apparato si svuotano tenendo gli a capo: i numeri di riga restano veri
+    stampato = _NON_STAMPATO.sub(lambda m: "\n" * m.group(0).count("\n"), testo)
+    out = []
+    for n, (riga, intera) in enumerate(zip(stampato.split("\n"), testo.split("\n")), 1):
+        nuda = riga.replace("*", "")
+        trovati = [m.group(0) for r in _NUMERI for m in r.finditer(nuda)]
+        if trovati:
+            out.append((n, ", ".join(trovati), intera))
+    return out
+
+
+def storie_del_repo() -> "list[Path]":
+    return [f for f in sorted(ROOT.rglob("*-STORIA.md"))
+            if not f.relative_to(ROOT).as_posix().startswith(("build/", ".claude/", ".git/"))
+            and "_ARCHIVIO" not in f.relative_to(ROOT).parts]
+
+
+def _nome(f: Path) -> str:
+    return f.relative_to(ROOT).as_posix() if f.is_relative_to(ROOT) else str(f)
+
+
+def controlla_storia(storia: Path) -> "list[str]":
+    testo = storia.read_text(encoding="utf-8")
+    errori = [f"{_nome(storia)}:{n}: numero di sistema nella storia ({cosa}): {riga.strip()}"
+              for n, cosa, riga in numeri_di_sistema(testo)]
+    edizioni = sorted(storia.parent.glob(storia.name.removesuffix("-STORIA.md") + "-REGOLE-*.md"))
+    if not edizioni:
+        errori.append(f"{_nome(storia)}: nessun file di regole accanto (-REGOLE-<edizione>.md)")
+    for regole in edizioni:
+        errori += [f"{_nome(regole)}: {e}" for e in componi(testo, regole.read_text(encoding="utf-8"))[1]]
+    return errori
+
+
 # ─── main ───────────────────────────────────────────────────────────────────
 
 def main(argv=None) -> int:
@@ -269,7 +377,34 @@ def main(argv=None) -> int:
     ap.add_argument("--apparato", action="store_true")
     ap.add_argument("--includi", action="store_true")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--componi", type=Path, metavar="STORIA")
+    ap.add_argument("--regole", type=Path)
+    ap.add_argument("-o", "--uscita", type=Path)
+    ap.add_argument("--appendice", action="store_true")
+    ap.add_argument("--storie", nargs="*", action="extend", type=Path, metavar="STORIA")
     a = ap.parse_args(argv)
+
+    if a.componi:
+        if not a.regole:
+            ap.error("--componi vuole --regole")
+        storia, regole = (f.read_text(encoding="utf-8") for f in (a.componi, a.regole))
+        md, errori = componi(storia, regole, a.appendice)
+        if errori:
+            for e in errori:
+                print(f"✗ {e}", file=sys.stderr)
+        elif a.uscita:
+            a.uscita.write_text(md, encoding="utf-8")
+        else:
+            print(md, end="")
+        return 1 if errori else 0
+
+    if a.storie is not None:
+        storie = [f.resolve() for f in a.storie] or storie_del_repo()
+        errori = [e for f in storie for e in controlla_storia(f)]
+        for e in errori:
+            print(f"✗ {e}")
+        print(f"{'✗' if errori else '✓'} storie: {len(storie)} controllate, {len(errori)} rilievi")
+        return 1 if errori else 0
 
     if a.master:
         idx = indice(a.master.resolve())
@@ -279,6 +414,8 @@ def main(argv=None) -> int:
     fare_apparato = a.apparato or (a.check and not a.includi)
     fare_includi = a.includi or (a.check and not a.apparato)
     errori = []
+    if a.check and not (a.apparato or a.includi):
+        errori += [e for f in storie_del_repo() for e in controlla_storia(f)]
     if fare_includi:
         for f in file_con_inclusioni():
             prima = f.read_text(encoding="utf-8")
@@ -305,8 +442,8 @@ def main(argv=None) -> int:
     for e in errori:
         print(f"✗ {e}")
     if a.check:
-        print("✓ componenti: apparato e copie allineati" if not errori
-              else f"✗ componenti: {len(errori)} da rigenerare")
+        print("✓ componenti: apparato, copie e storie in ordine" if not errori
+              else f"✗ componenti: {len(errori)} da sistemare")
     return 1 if errori else 0
 
 

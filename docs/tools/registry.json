@@ -10645,8 +10645,8 @@
       "path": "scripts/componenti.py",
       "category": "G-orchestration-governance",
       "language": "python",
-      "invocation": "python3 scripts/componenti.py [MASTER.md [--json]] [--apparato] [--includi] [--check]",
-      "summary": "Il master DEF letto come componenti tipizzati (ADR-0074): scena, contratto In scena, box read-aloud, scheda d'entrata, comparse, battute, prove con CD. Ne ricava l'indice, genera l'apparato d'uso APPARATO-<master>.md (foglio del cast, inserto delle CD, indice dei read-aloud) e tiene allineate le copie sincronizzate fra <!-- include: fonte#blocco --> e <!-- /include --> (#statblocco prende il recinto della scheda del Bestiario).",
+      "invocation": "python3 scripts/componenti.py [MASTER.md [--json]] [--apparato] [--includi] [--componi STORIA.md --regole REGOLE.md [--uscita VOLUME.md] [--appendice]] [--storie [STORIA.md ...]] [--check]",
+      "summary": "Il master DEF letto come componenti tipizzati (ADR-0074): scena, contratto In scena, box read-aloud, scheda d'entrata, comparse, battute, prove con CD. Ne ricava l'indice, genera l'apparato d'uso APPARATO-<master>.md (foglio del cast, inserto delle CD, indice dei read-aloud) e tiene allineate le copie sincronizzate fra <!-- include: fonte#blocco --> e <!-- /include --> (#statblocco prende il recinto della scheda del Bestiario). Master diviso in <base>-STORIA.md e un <base>-REGOLE-<edizione>.md per edizione: --componi mette i blocchi ai richiami <!-- regole: id --> (anche in linea); --storie boccia numeri di sistema nella storia (CD, CA, pf, GS, EL, APL, dadi, bonus di attacco e ai TS), richiami senza blocco e blocchi non usati.",
       "use_case": "«Mi dai il foglio del cast e tutte le CD di questo modulo su un foglio, con i numeri di Balvar uguali a quelli del Bestiario?»",
       "stability": "beta",
       "stdlib_only": true,
@@ -10690,13 +10690,58 @@
           "desc": "Riscrive ogni copia sincronizzata dalla sua fonte."
         },
         {
+          "name": "--componi",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "La STORIA da comporre con le regole di --regole."
+        },
+        {
+          "name": "--regole",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Il file di regole di un'edizione, per --componi."
+        },
+        {
+          "name": "--uscita",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Con --componi: scrive il volume qui (anche -o); senza, lo stampa."
+        },
+        {
+          "name": "--appendice",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Con --componi: le schede a<n>-… in coda, in Appendice A."
+        },
+        {
+          "name": "--storie",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": true,
+          "desc": "Controlla queste STORIA con le loro REGOLE (senza valori: tutte quelle del repo)."
+        },
+        {
           "name": "--check",
           "type": "bool",
           "required": false,
           "default": false,
           "choices": null,
           "repeatable": false,
-          "desc": "Cancello CI: esce 1 se un apparato o una copia non combaciano con la fonte; nessuna scrittura."
+          "desc": "Cancello CI: esce 1 se un apparato o una copia non combaciano con la fonte, o se una STORIA del repo o le sue REGOLE non tornano; nessuna scrittura."
         }
       ],
       "inputs": [
@@ -10710,6 +10755,18 @@
           "path": "**/ARC*-DEF-*.md",
           "kind": "markdown",
           "required": true,
+          "schema": null
+        },
+        {
+          "path": "**/*-STORIA.md",
+          "kind": "markdown",
+          "required": false,
+          "schema": null
+        },
+        {
+          "path": "**/*-REGOLE-*.md",
+          "kind": "markdown",
+          "required": false,
           "schema": null
         }
       ],
@@ -10727,11 +10784,18 @@
           "overwrites": true,
           "generated_header": false,
           "schema": null
+        },
+        {
+          "path": "<--uscita>",
+          "kind": "markdown",
+          "overwrites": true,
+          "generated_header": false,
+          "schema": null
         }
       ],
       "exit_codes": {
         "0": "ok",
-        "1": "apparato o copia non allineati (--check)"
+        "1": "apparato o copia non allineati, storia o regole che non tornano, composizione fallita"
       },
       "determinism": {
         "deterministic": true,
@@ -10744,7 +10808,8 @@
         "network": false,
         "mcp_scrittura": [
           "--apparato",
-          "--includi"
+          "--includi",
+          "--uscita"
         ]
       },
       "idempotent": true,
@@ -10752,7 +10817,8 @@
       "produces_schema": null,
       "ci_smoke": "python scripts/componenti.py --check",
       "tests": [
-        "scripts/tests/test_componenti.py"
+        "scripts/tests/test_componenti.py",
+        "scripts/tests/test_componenti_storia.py"
       ],
       "docs": [
         "plans/adr/ADR-0074-il-master-come-componenti.md",

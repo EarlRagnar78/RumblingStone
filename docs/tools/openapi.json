@@ -4587,9 +4587,17 @@
           "description": "Rigenera APPARATO-<master>.md per ogni master col contratto In scena.",
           "type": "boolean"
          },
-         "check": {
-          "description": "Cancello CI: esce 1 se un apparato o una copia non combaciano con la fonte; nessuna scrittura.",
+         "appendice": {
+          "description": "Con --componi: le schede a<n>-… in coda, in Appendice A.",
           "type": "boolean"
+         },
+         "check": {
+          "description": "Cancello CI: esce 1 se un apparato o una copia non combaciano con la fonte, o se una STORIA del repo o le sue REGOLE non tornano; nessuna scrittura.",
+          "type": "boolean"
+         },
+         "componi": {
+          "description": "La STORIA da comporre con le regole di --regole.",
+          "type": "string"
          },
          "includi": {
           "description": "Riscrive ogni copia sincronizzata dalla sua fonte.",
@@ -4601,6 +4609,30 @@
          },
          "master": {
           "description": "Un master: stampa l'apparato (o l'indice con --json) senza scrivere.",
+          "type": "string"
+         },
+         "regole": {
+          "description": "Il file di regole di un'edizione, per --componi.",
+          "type": "string"
+         },
+         "storie": {
+          "description": "Controlla queste STORIA con le loro REGOLE (senza valori: tutte quelle del repo).",
+          "oneOf": [
+           {
+            "description": "Controlla queste STORIA con le loro REGOLE (senza valori: tutte quelle del repo).",
+            "type": "string"
+           },
+           {
+            "items": {
+             "description": "Controlla queste STORIA con le loro REGOLE (senza valori: tutte quelle del repo).",
+             "type": "string"
+            },
+            "type": "array"
+           }
+          ]
+         },
+         "uscita": {
+          "description": "Con --componi: scrive il volume qui (anche -o); senza, lo stampa.",
           "type": "string"
          }
         },
@@ -4707,7 +4739,7 @@
       "$ref": "#/components/responses/NonElaborabile"
      }
     },
-    "summary": "Il master DEF letto come componenti tipizzati (ADR-0074): scena, contratto In scena, box read-aloud, scheda d'entrata, comparse, battute, prove con CD. Ne ricava l'indice, genera l'apparato d'uso APPARATO-<master>.md (foglio del cast, inserto delle CD, indice dei read-aloud) e tiene allineate le copie sincronizzate fra <!-- include: fonte#blocco --> e <!-- /include --> (#statblocco prende il recinto della scheda del Bestiario).",
+    "summary": "Il master DEF letto come componenti tipizzati (ADR-0074): scena, contratto In scena, box read-aloud, scheda d'entrata, comparse, battute, prove con CD. Ne ricava l'indice, genera l'apparato d'uso APPARATO-<master>.md (foglio del cast, inserto delle CD, indice dei read-aloud) e tiene allineate le copie sincronizzate fra <!-- include: fonte#blocco --> e <!-- /include --> (#statblocco prende il recinto della scheda del Bestiario). Master diviso in <base>-STORIA.md e un <base>-REGOLE-<edizione>.md per edizione: --componi mette i blocchi ai richiami <!-- regole: id --> (anche in linea); --storie boccia numeri di sistema nella storia (CD, CA, pf, GS, EL, APL, dadi, bonus di attacco e ai TS), richiami senza blocco e blocchi non usati.",
     "tags": [
      "nucleo"
     ],

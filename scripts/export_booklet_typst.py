@@ -145,6 +145,36 @@ def dimensioni(f: Path) -> tuple[int, int] | None:
     return None
 
 
+# Etichette che la stampa cambia senza toccare il sorgente (congelato): la mappa
+# di ARC08 si chiama «MAPPA 5 REVISED» nel file, e sul foglio è un nome che il
+# giocatore non legge. Si applica solo alla copia che va in stampa.
+ETICHETTE_DI_STAMPA = {"MAPPA 5 REVISED:": "MAPPA 5:"}
+# dove scrivere le copie degli SVG con l'etichetta cambiata (la cartella del PDF)
+CARTELLA_SVG: "Path | None" = None
+# manifest `tabelle_intere`: righe mai spezzate, tabelle corte intere (i DEF)
+TABELLE_INTERE = False
+# `controlli_stampa` nel manifest (DEF-3): le tabelle a più di due colonne vanno a
+# tutta pagina, «Read-aloud» si stampa «Da leggere ad alta voce», e il cancello
+# `controlla_stampa` ferma il PDF se resta un titolo solo o una nota di lavoro.
+CONTROLLI_STAMPA = False
+
+
+def _svg_di_stampa(f: Path) -> Path:
+    """La copia dell'SVG con le etichette di stampa, o il file stesso se non ne ha."""
+    if f.suffix.lower() != ".svg" or CARTELLA_SVG is None:
+        return f
+    testo = f.read_text(encoding="utf-8")
+    cambiato = testo
+    for vecchio, nuovo in ETICHETTE_DI_STAMPA.items():
+        cambiato = cambiato.replace(vecchio, nuovo)
+    if cambiato == testo:
+        return f
+    CARTELLA_SVG.mkdir(parents=True, exist_ok=True)
+    copia = CARTELLA_SVG / f.name
+    copia.write_text(cambiato, encoding="utf-8")
+    return copia
+
+
 def figura(alt: str, src: str, base: Path, pagina: bool = False) -> str:
     """`![alt](src)` → `#figura(...)`, con l'avviso se il file non c'è.
 
@@ -162,7 +192,7 @@ def figura(alt: str, src: str, base: Path, pagina: bool = False) -> str:
         return ("#block(width: 100%, inset: 8pt, stroke: (dash: \"dashed\", paint: rgb(\"#b9a789\")))"
                 f"[#align(center)[#text(size: 8pt, fill: rgb(\"#7d2b1f\"))[immagine mancante: {inline(src)}]]]")
     try:
-        dentro = typ_path(f)
+        dentro = typ_path(_svg_di_stampa(f))
     except ValueError:
         # Con `--root`, Typst vede SOLO ciò che sta sotto la radice: un master
         # che punta fuori dal repo non è un caso da gestire, è un master da
@@ -626,6 +656,8 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False,
     # «[CANONE — DM 2026-07-31]») resta nel sorgente e non va in stampa. Prima
     # dei commenti: i marcatori sono commenti, e il testo fra i due non lo è.
     md = togli_storico(md)
+    if CONTROLLI_STAMPA:
+        md = md.replace("**Read-aloud", "**Da leggere ad alta voce")
     citate = citate | sigle_citate(md)
     md = alleggerisci(md, citate)         # le regole dei simboli (R-348)
     # I commenti HTML non sono testo: la catena HTML li toglie, questa li
@@ -773,17 +805,28 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False,
             while i < len(righe) and righe[i].strip().startswith("|"):
                 corpo.append(_celle(righe[i]))
                 i += 1
+            # Una testata tutta vuota (la «Scheda d'entrata» di ARC08-S7) non si
+            # stampa: la tabella esce senza riga d'intestazione.
+            senza_testata = bool(testa) and not any(c.strip() for c in testa)
             n = len(testa)
             if n >= 4 and len(corpo) > RIGHE_TABELLA_FLOTTANTE and not aperte:
                 _su_a4(f"una tabella da {len(corpo)} righe, troppo alta per scavalcare le colonne,")
+            # con `controlli_stampa` una tabella a tre colonne scavalca come quelle
+            # a quattro: in colonna non ci sta senza sovrapporsi
+            if CONTROLLI_STAMPA and forza_tabella is None and n >= 3 and not aperte:
+                forza_tabella = "true"
             forza = f" larga: {forza_tabella}," if forza_tabella else ""
             if ultimo_titolo:
                 forza += " sezione: " + json.dumps(_testo_semplice(ultimo_titolo), ensure_ascii=False) + ","
+                if CONTROLLI_STAMPA:
+                    forza += " sezione-una-volta: true,"
             forza_tabella = None
             # una tabella intera si porta sempre il titolo: stanno nello stesso
             # blocco che non si spezza, e il titolo non resta orfano
+            # con `controlli_stampa` il titolo che precede la tabella va con lei: un
+            # float non tiene il titolo sticky, e il titolo restava solo (DEF-3)
             titoli = ([] if aperte and not intera
-                      else _titoli_della_tabella(out, righe, i, sempre=intera))
+                      else _titoli_della_tabella(out, righe, i, sempre=intera or CONTROLLI_STAMPA))
             testa_typ = f"#tabella({n}, pagina: true," if aperte else f"#tabella({n},{forza}"
             if pesi_tabella and len(pesi_tabella) != n:
                 print(f"  ⚠ colonne: {len(pesi_tabella)} pesi per una tabella di {n} colonne, ignorati",
@@ -791,6 +834,10 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False,
             if len(pesi_tabella) == n:
                 testa_typ += f" pesi: ({', '.join(pesi_tabella)}),"
             pesi_tabella = []
+            if senza_testata:
+                testa_typ += " testata: false,"
+            if TABELLE_INTERE:
+                testa_typ += " unite: true,"
             if grandi:
                 testa_typ += " grandi: true,"
                 grandi = False
@@ -803,7 +850,8 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False,
             else:
                 out.append(testa_typ + presenta)
             presenta = ""
-            out += [f"  [*{inline(h)}*]," if h.strip() else "  []," for h in testa]
+            if not senza_testata:
+                out += [f"  [*{inline(h)}*]," if h.strip() else "  []," for h in testa]
             for r in corpo:
                 out += [f"  [{inline(c)}]," for c in (r + [""] * n)[:n]]
             out.append(")")
@@ -1496,7 +1544,7 @@ CHIAVI_NOTE = {
     "player_footer", "front_matter", "cover_image", "cover_tag", "intro_md",
     "out", "chapters", "carta", "capolettera", "fregio", "colophon", "formato",
     "schede", "chi_si_incontra", "pagine_nei_rimandi", "indice_analitico",
-    "guida_righe_finali", "indice_profondita",
+    "guida_righe_finali", "indice_profondita", "indice", "tabelle_intere",
     # Non le compone nessuna delle due catene: le legge misura_ordine.py
     # (ADR-0145), e il manifest è il loro posto perché stanno accanto ai
     # capitoli che giudicano.
@@ -1588,6 +1636,9 @@ def intestazione(man: dict, apparato: bool | None = None, base: Path | None = No
         extra.append(f'  formato: {json.dumps(formato, ensure_ascii=False)},')
     if man.get("indice_profondita"):
         extra.append(f'  indice-profondita: {int(man["indice_profondita"])},')
+    if man.get("indice") is False:
+        # un volume di una scena o poche pagine non porta l'indice (ARC08-S7)
+        extra.append("  indice: false,")
     return [
         f'#import "{typ_path(TEMA)}": *',
         f'#import "{typ_path(SCHEDA_PG)}": scheda',
@@ -1967,6 +2018,110 @@ def per_scheda(man: dict, base: Path, tutti: bool, binario: str, nome: str,
     return 0
 
 
+def schede_divise(segnaposti: list) -> list[str]:
+    """I nomi delle schede che stanno in una colonna e sono uscite divise.
+
+    `segnaposti`: [etichetta, nome, {page, x, y}] in ordine di documento. Il
+    tema mette `<sb-entra>` dopo `<sb-inizio>` quando la scheda sta in una
+    colonna: se fine e inizio cadono in pagine o colonne diverse è un difetto.
+    """
+    divise, inizio, entra = [], None, False
+    for etichetta, nome, dove in segnaposti:
+        if etichetta == "sb-inizio":
+            inizio, entra = dove, False
+        elif etichetta == "sb-entra":
+            entra = True
+        elif inizio is not None:
+            x0, x1 = float(inizio["x"][:-2]), float(dove["x"][:-2])
+            if entra and (inizio["page"] != dove["page"] or abs(x1 - x0) > 40):
+                divise.append(nome)
+            inizio = None
+    return divise
+
+
+def tabelle_in_colonna(segnaposti: list) -> list[str]:
+    """Le tabelle a più di due colonne che il tema ha messo in colonna.
+
+    `segnaposti`: [etichetta, numero di colonne, {page, x, y}]; il tema mette
+    `<tab-colonna>` con il numero di colonne solo quando una tabella resta in
+    colonna. Da tre colonne in su in colonna si schiacciano: vanno a tutta pagina.
+    """
+    return [f"{n} colonne a pagina {dove['page']}"
+            for etichetta, n, dove in segnaposti
+            if etichetta == "tab-colonna" and int(n) > 2]
+
+
+def titoli_soli(voci: list) -> list[str]:
+    """I titoli che restano soli in fondo a una pagina o a una colonna.
+
+    `voci`: [tipo, testo, {page, x, y}] in ordine di documento, con tipo
+    «titolo» o «testo». Il primo testo dopo il titolo deve stare nella stessa
+    pagina e nella stessa colonna (o più in basso): se è sulla pagina dopo, o
+    più in alto nella colonna accanto, il titolo è rimasto solo.
+    """
+    soli = []
+    for i, (tipo, testo, dove) in enumerate(voci):
+        if tipo != "titolo":
+            continue
+        dopo = next((v for v in voci[i + 1:] if v[0] == "testo"), None)
+        if dopo is None:
+            continue
+        x0, x1 = float(dove["x"][:-2]), float(dopo[2]["x"][:-2])
+        y0, y1 = float(dove["y"][:-2]), float(dopo[2]["y"][:-2])
+        if dopo[2]["page"] != dove["page"] or (abs(x1 - x0) > 40 and y1 < y0):
+            soli.append(testo)
+    return soli
+
+
+# Le note di lavoro che non vanno in stampa (ADR-0069, ADR-0070): il numero di
+# un lavoro sulle mappe, il rinvio a un piano, un percorso del repo, la sezione
+# «Decisioni per il DM». Il Bestiario e il .md sono percorsi di file.
+RESIDUI_DI_LAVORO = re.compile(
+    r"Decisioni per il DM|\bR-\d{3}\b|\b(?:plans|scripts|campaign|Bestiario|Mappe|skills|docs)/|\.md\b"
+)
+
+
+def residui_di_lavoro(testi: list[str]) -> list[str]:
+    """Le parti di testo che sono note di lavoro e non stanno in un volume."""
+    return [m.group(0) for t in testi for m in RESIDUI_DI_LAVORO.finditer(t)]
+
+
+def controlla_stampa(typ: Path, ingressi: dict[str, str] | None = None) -> list[str]:
+    """Il cancello di `controlli_stampa`: tabelle in colonna, titoli soli, residui.
+
+    Interroga il volume composto in una sola valutazione e dice cosa non va.
+    """
+    # il testo di un titolo si ricompone qui: `to-string` sta nel tema, e questa
+    # valutazione non ci passa
+    voci = typst_motore.valuta(
+        typ, "{ let txt(c) = if c.has(\"text\") { c.text } else if c.has(\"children\") "
+             "{ c.children.map(txt).join(\"\") } else if c.has(\"body\") { txt(c.body) } else { \"\" }; "
+             "query(selector(heading).or(selector(par)).or(selector(table)).or(selector(image)).or(<testo-lista>).or(<leggi>))"
+             ".filter(e => e.at(\"label\", default: none) != <fuori-flusso>)"
+             ".map(e => (if e.func() == heading { \"titolo\" } else { \"testo\" },"
+             " if e.func() == heading or e.func() == par { txt(e.body) } else { \"\" },"
+             " e.location().position()))"
+             " + query(selector(<tab-colonna>)).map(m => (\"tab-colonna\", m.value, m.location().position())) }",
+        root=ROOT, font=FONTS, pacchetti=PACCHETTI, solo_font_del_repo=True, ingressi=ingressi)
+    difetti = []
+    titoli = [v for v in voci if v[0] in ("titolo", "testo")]
+    for t in titoli_soli(titoli):
+        difetti.append(f"titolo solo in fondo a pagina o colonna: «{t}»")
+    for riga in tabelle_in_colonna([v for v in voci if v[0] == "tab-colonna"]):
+        difetti.append(f"tabella in colonna ({riga}): va a tutta pagina")
+    for pezzo in residui_di_lavoro([v[1] for v in voci if v[0] in ("titolo", "testo")]):
+        difetti.append(f"nota di lavoro in stampa: «{pezzo}»")
+    return difetti
+
+
+def controlla_schede(typ: Path, ingressi: dict[str, str] | None = None) -> list[str]:
+    """Il cancello di stampa: interroga il volume composto (ADR in preparazione)."""
+    return schede_divise(typst_motore.valuta(
+        typ, "query(selector(<sb-inizio>).or(<sb-entra>).or(<sb-fine>))"
+             ".map(m => (str(m.label), m.value, m.location().position()))",
+        root=ROOT, font=FONTS, pacchetti=PACCHETTI, solo_font_del_repo=True, ingressi=ingressi))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("manifest", help="il manifest del booklet (lo stesso dell'HTML)")
@@ -2000,6 +2155,10 @@ def main() -> int:
         return 2
     man = json.loads(mp.read_text(encoding="utf-8"))
     base = mp.parent
+    global CARTELLA_SVG, TABELLE_INTERE, CONTROLLI_STAMPA
+    CARTELLA_SVG = base / "_svg-stampa"
+    TABELLE_INTERE = man.get("tabelle_intere") is True
+    CONTROLLI_STAMPA = man.get("controlli_stampa") is True
     _etichette_per(mp)
 
     if args.list:
@@ -2029,12 +2188,25 @@ def main() -> int:
 
     completo: list = []
     esito, degradato = compila(binario, typ, pdf, completo, ingressi)
+    divise = controlla_schede(typ, ingressi) if esito.returncode == 0 else []
+    difetti = controlla_stampa(typ, ingressi) if CONTROLLI_STAMPA and esito.returncode == 0 else []
 
     if not args.keep_typ:
         typ.unlink(missing_ok=True)
     if esito.returncode != 0:
         print(esito.stderr.strip()[:4000], file=sys.stderr)
         print("✗ export_booklet_typst: compilazione fallita", file=sys.stderr)
+        return 1
+    if difetti:
+        pdf.unlink(missing_ok=True)
+        print("✗ export_booklet_typst: controlli_stampa, il PDF non esce:", file=sys.stderr)
+        for d in difetti:
+            print(f"    · {d}", file=sys.stderr)
+        return 1
+    if divise:
+        pdf.unlink(missing_ok=True)
+        print(f"✗ export_booklet_typst: scheda divisa fra colonne o pagine: {', '.join(divise)}",
+              file=sys.stderr)
         return 1
     if degradato:
         print("  ⚠ tag PDF disattivati: bug interno di typst sull'albero dei tag.\n"

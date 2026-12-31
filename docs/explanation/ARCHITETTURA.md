@@ -322,7 +322,9 @@ Tre regole tengono in ordine questo traffico:
 
 **Il markdown è la verità, tutto il resto si rigenera**
 ([ADR-0003](../../plans/adr/ADR-0003-markdown-master-layout-generati.md)). Non si corregge un PDF, un SVG o un `.typ`: si
-corregge il master e si rifà.
+corregge il master e si rifà. Un master DEF diviso in storia e regole
+([ADR-0208](../../plans/adr/ADR-0208-i-master-def-sono-indipendenti-dal-sistema-di-regole.md))
+si compone con `componenti.py --componi`, un volume per edizione.
 
 ```mermaid
 flowchart LR

@@ -145,6 +145,12 @@
       "type": "boolean",
       "description": "ADR-0144: ogni rimando a un capitolo del volume («cap. V Scena 6», «il §13 del capitolo III») prende il numero di pagina del titolo citato, come negli AP («see page 50»). Il numero lo calcola Typst; se il titolo non si trova non si stampa niente. Catene: stampa."
     },
+    "tabelle_intere": {"type": "boolean", "description": "Righe di tabella mai spezzate e tabelle corte intere."},
+    "controlli_stampa": {"type": "boolean", "description": "Stampa controllata (DEF-3): tabelle da tre colonne in su a tutta pagina, «Read-aloud» stampato «Da leggere ad alta voce», e il cancello che non fa uscire il PDF se resta un titolo solo in fondo a pagina o colonna, o una nota di lavoro."},
+    "indice": {
+      "type": "boolean",
+      "description": "false toglie l'indice dalla testa del volume (un volume di una scena o di poche pagine); i segnalibri del PDF restano. Predefinito true. Catene: stampa."
+    },
     "indice_profondita": {
       "type": "integer",
       "minimum": 1,

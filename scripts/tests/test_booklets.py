@@ -941,3 +941,127 @@ class TestVariantiDelTema(unittest.TestCase):
                     font=REPO / "scripts" / "fonts",
                     pacchetti=REPO / "scripts" / "typst" / "packages", ingressi=ingressi))
         self.assertTrue(all(p % 2 == 1 for p in pagine), pagine)
+
+
+class TestStampaDefettiARC08(unittest.TestCase):
+    """Difetti del volume ARC08-S7 chiusi nel motore (la prova di stampa):
+    riga d'intestazione vuota, etichetta della mappa in stampa, indice facoltativo."""
+
+    def test_intestazione_vuota_non_si_stampa(self):
+        md = "| | |\n|---|---|\n| Aspetto | Tarsamma demoniaca |\n| Voce | Un'Hammerfist |\n"
+        typ = md_to_typ(md)
+        self.assertIn("Aspetto", typ)
+        # la prima riga di dati diventa testata: nessuna cella vuota in testa
+        self.assertNotRegex(typ, r"#tabella\(2,[^\n]*\n\s*\[\],\s*\[\],")
+
+    def test_etichetta_di_stampa_della_mappa(self):
+        import export_booklet_typst as e
+        with tempfile.TemporaryDirectory(dir=REPO / "scripts") as d:
+            base = Path(d)
+            svg = base / "mappa5.svg"
+            svg.write_text('<svg><text>MAPPA 5 REVISED: Il Cuore</text></svg>', encoding="utf-8")
+            old = e.CARTELLA_SVG
+            e.CARTELLA_SVG = base / "_svg-stampa"
+            try:
+                copia = e._svg_di_stampa(svg)
+                self.assertNotEqual(copia, svg)
+                self.assertIn("MAPPA 5: Il Cuore", copia.read_text(encoding="utf-8"))
+                # il sorgente resta com'era
+                self.assertIn("MAPPA 5 REVISED", svg.read_text(encoding="utf-8"))
+            finally:
+                e.CARTELLA_SVG = old
+
+    def test_indice_facoltativo_nel_manifest(self):
+        import export_booklet_typst as e
+        self.assertIn("indice", e.CHIAVI_NOTE)
+        self.assertIn("indice: false", "\n".join(e.intestazione({"title": "t", "indice": False})))
+        self.assertNotIn("indice: false", "\n".join(e.intestazione({"title": "t"})))
+
+
+import export_booklet_typst as ex  # noqa: E402
+
+
+class TestCancelloSchedeETestate(unittest.TestCase):
+    """Punti 1 e 4 di ARC08-S7: una scheda che sta in colonna non si divide,
+    una tabella non stampa una testata bianca."""
+
+    def test_testata_vuota_non_si_emette(self):
+        typ = ex.md_to_typ("|  |  |\n|---|---|\n| Aspetto | alto |\n", ex.ROOT)
+        self.assertIn("testata: false", typ)
+        self.assertNotIn("\n  [],\n  [],", typ)
+
+    def test_scheda_divisa_fra_colonne(self):
+        dove = lambda p, x: {"page": p, "x": f"{x}pt", "y": "50pt"}
+        divisa = [["sb-inizio", "A", dove(6, 50)], ["sb-entra", "A", dove(6, 50)],
+                  ["sb-fine", "A", dove(6, 310)]]
+        intera = [["sb-inizio", "B", dove(6, 310)], ["sb-entra", "B", dove(6, 310)],
+                  ["sb-fine", "B", dove(6, 310)]]
+        alta = [["sb-inizio", "C", dove(6, 50)], ["sb-fine", "C", dove(7, 50)]]
+        self.assertEqual(["A"], ex.schede_divise(divisa + intera + alta))
+
+    @unittest.skipUnless(ex.typst_motore.disponibile(), "typst assente")
+    def test_il_cancello_ferma_una_stampa_vera(self):
+        with tempfile.TemporaryDirectory(dir=ex.ROOT) as d:
+            typ = Path(d) / "divisa.typ"
+            typ.write_text('#set page(columns: 2)\n#metadata("A") <sb-inizio>\n'
+                           '#metadata("A") <sb-entra>\nsopra\n#colbreak()\nsotto\n'
+                           '#metadata("A") <sb-fine>\n', encoding="utf-8")
+            self.assertEqual(["A"], ex.controlla_schede(typ))
+
+    def test_tabelle_intere_solo_se_il_manifest_le_chiede(self):
+        md = "| a | b |\n|---|---|\n| 1 | 2 |\n"
+        self.assertNotIn("unite:", ex.md_to_typ(md, ex.ROOT))
+        ex.TABELLE_INTERE = True
+        try:
+            self.assertIn("unite: true", ex.md_to_typ(md, ex.ROOT))
+        finally:
+            ex.TABELLE_INTERE = False
+
+
+class TestControlliDiStampa(unittest.TestCase):
+    """Tre controlli del motore, accesi dal manifest con `controlli_stampa`
+    (DEF-3): tabelle a più di due colonne a tutta pagina, titoli soli in fondo
+    a una colonna o a una pagina, note di lavoro che non vanno in stampa."""
+
+    def setUp(self):
+        ex.CONTROLLI_STAMPA = True
+
+    def tearDown(self):
+        ex.CONTROLLI_STAMPA = False
+
+    def test_tabella_a_tre_colonne_va_a_tutta_pagina(self):
+        md = "| a | b | c |\n|---|---|---|\n| 1 | 2 | 3 |\n"
+        self.assertIn("larga: true", ex.md_to_typ(md, ex.ROOT))
+
+    def test_senza_controllo_la_tabella_a_tre_colonne_resta_com_era(self):
+        ex.CONTROLLI_STAMPA = False
+        md = "| a | b | c |\n|---|---|---|\n| 1 | 2 | 3 |\n"
+        self.assertNotIn("larga: true", ex.md_to_typ(md, ex.ROOT))
+
+    def test_read_aloud_si_stampa_da_leggere_ad_alta_voce(self):
+        typ = ex.md_to_typ("> **Read-aloud — la porta.** *Il primo colpo.*\n", ex.ROOT)
+        self.assertNotIn("Read-aloud", typ)
+        self.assertIn("Da leggere ad alta voce", typ)
+
+    def test_tabella_stretta_di_piu_colonne_si_segnala(self):
+        dove = lambda p: {"page": p, "x": "60pt", "y": "100pt"}
+        segnaposti = [["tab-colonna", 3, dove(4)], ["tab-colonna", 2, dove(5)],
+                      ["tab-colonna", 4, dove(6)]]
+        self.assertEqual(["3 colonne a pagina 4", "4 colonne a pagina 6"],
+                         ex.tabelle_in_colonna(segnaposti))
+
+    def test_titolo_solo_in_fondo_a_pagina_o_colonna(self):
+        p = lambda pag, x, y: {"page": pag, "x": f"{x}pt", "y": f"{y}pt"}
+        voci = [["titolo", "La Resistenza", p(10, 60, 700)],
+                ["testo", "", p(11, 60, 40)],
+                ["titolo", "Comparse", p(12, 60, 100)],
+                ["testo", "", p(12, 60, 120)],
+                ["titolo", "Mezzo", p(13, 60, 700)],
+                ["testo", "", p(13, 300, 40)]]
+        self.assertEqual(["La Resistenza", "Mezzo"], ex.titoli_soli(voci))
+
+    def test_note_di_lavoro_non_vanno_in_stampa(self):
+        testi = ["Il sergente", "Decisioni per il DM", "vedi R-268 e plans/PIANO-X.md",
+                 "scripts/dm.py", "Bestiario/mostri/x.md", "Gli orchi"]
+        self.assertEqual(["Decisioni per il DM", "R-268", "plans/", ".md", "scripts/", "Bestiario/", ".md"],
+                         ex.residui_di_lavoro(testi))

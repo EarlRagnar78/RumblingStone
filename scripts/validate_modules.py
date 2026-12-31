@@ -31,7 +31,7 @@ REQUIRED = [
     (r"QUICK-REFERENCE", "Quick-Reference stampabile", False),
     (r"HIGHLIGHT", "Highlight asimmetrici per PG", False),
     (r"Tattiche .*round", "Tattiche round-per-round (stile RHoD)", True),
-    (r"Scalare lo scontro", "Sidebar scaling (stile RHoD)", True),
+    (r"(?:Scalare|Adattare) lo scontro", "Sidebar scaling (stile RHoD)", True),
     (r"Contingenze", "Contingenze «Se i PG fanno X»", False),
     (r"[Ss]confitta|[Ff]alliment", "Ramo sconfitta/fallimento (mai punizione gratuita)", False),
     (r"Sviluppi", "Riga Sviluppi negli incontri/scene", False),

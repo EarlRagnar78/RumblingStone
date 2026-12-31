@@ -96,13 +96,13 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-31 | … | R-396: a canone le due vedute dell'orda approvate dal DM il 31/12, il cannocchi… | 🟡 mancano i ritratti dei sei alleati e la veduta dalle mura |
 | 2026-12-31 | … | R-435: nomi italiani 3.5 dei mostri, solo coppie univoche riviste a mano, con l… | 🟡 mostri nel lessico da 31 a 91; restano 3 coppie dubbie, 48 gruppi non univoci e le classi di prestigio senza abbinamento inglese |
 | 2026-12-31 | … | R-397: tratti, archetipi, trappole e domini PF1e riconciliati col PRD | 🟡 tratti senza numero da 82 a 66, tutti motivati; frammenti di livello da 46 a 0; quali numeri dei tratti contano come bonus resta da rileggere |
+| 2026-12-31 | … | R-437: master DEF indipendenti dal sistema di regole (compositore e cancello su… | 🟡 DEF-3 diviso per la sola 3.5; PF1e da provare, DEF-1 e DEF-2 da convertire |
 | 2026-12-31 | … | R-398: oggetti magici epici, progressioni di prestigio epiche, errata ELH | 🟡 oggetti da 0 a 120, progressioni da 0 a 21; Create Living Vault e due contraddizioni della fonte restano dichiarate |
-| 2026-12-31 | … | R-440: ogni immagine e mappa nuova parte da una base approvata; registro unico,… | 🟡 registro di 23 voci e 10 categorie con un riferimento; foglio confermato da Jfs il 31/12 e cancello su mani e dita; manca il controllo automatico |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 338 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 671 voci, l'ultima MS-0671 del 2026-12-31 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 672 voci, l'ultima MS-0672 del 2026-12-31 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

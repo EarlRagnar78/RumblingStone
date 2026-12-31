@@ -689,7 +689,7 @@
 }
 
 // Nota di regia per il DM.
-#let nota(body) = block(
+#let nota(body) = [#metadata("nota") <testo-lista>] + block(
   width: 100%, inset: (x: 8pt, y: 6pt),
   stroke: (left: 1.5pt + rgb("#b9a789")),
   breakable: true,
@@ -930,7 +930,17 @@
 // `titolo`: il titolo (o i titoli) di una tabella che chiude il capitolo.
 // Lasciato nel flusso, un float in cima alla pagina ci finisce sopra: viaggia
 // con la tabella, al posto della riga di `sezione` (R-348).
-#let tabella(n, pagina: false, larga: auto, sezione: none, presenta: none, titolo: none, rientro: false, pesi: none, grandi: false, intera: false, ..celle) = {
+// `controlli_stampa` (DEF-3): una tabella da tre colonne in su che resta in
+// colonna lascia un segnaposto `<tab-colonna>` col numero di colonne. Il cancello
+// dell'esportatore lo legge e non fa uscire il PDF.
+// Il cancello dei titoli soli conta anche un elenco come testo che segue: le
+// voci di elenco non sono interrogabili, e lasciano questo segnaposto.
+#let segna-elenco(it) = [#metadata("elenco") <testo-lista>] + it
+#let in-colonna(n, c) = {
+  if n >= 3 [#metadata(n) <tab-colonna>]
+  c
+}
+#let tabella(n, pagina: false, larga: auto, sezione: none, presenta: none, titolo: none, rientro: false, pesi: none, grandi: false, intera: false, testata: true, unite: false, sezione-una-volta: false, ..celle) = {
   // `misurata` è la griglia tutta giustificata: decide se la tabella scavalca.
   // `griglia` è quella che si stampa, con la prima colonna (i nomi, in celle
   // strette) a bandiera, perché la giustificazione ci apriva buchi (R-348).
@@ -941,12 +951,12 @@
     columns: if pesi != none { pesi } else if grandi { (auto,) * n } else { n },
     stroke: none,
     inset: (x: 6pt, y: 4.5pt),
-    fill: (_, row) => if row == 0 { seppia.lighten(60%) }
+    fill: (_, row) => if row == 0 and testata { seppia.lighten(60%) }
                       else if calc.odd(row) { boxLato } else { none },
     // la prima riga è la testata: Typst non la lascia sola in fondo a una
     // colonna e la ripete se la tabella continua (R-345)
-    table.header(repeat: true, ..celle.pos().slice(0, n)),
-    ..celle.pos().slice(n),
+    ..if testata { (table.header(repeat: true, ..celle.pos().slice(0, n)),) + celle.pos().slice(n) }
+      else { celle.pos() },
   )
   let griglia = {
     show table.cell.where(x: 0): set par(justify: false, linebreaks: "optimized")
@@ -956,8 +966,10 @@
       set par(justify: false)
       it
     }
-    // tabella dei poteri (colonne pesate): la riga non si spezza fra due pagine
-    set table.cell(breakable: false) if pesi != none
+    // `unite` (manifest `tabelle_intere`): le righe non si spezzano e una
+    // tabella di poche righe sta intera. Non è il predefinito: sui volumi
+    // dell'arco 07 portava celle fuori margine.
+    set table.cell(breakable: false) if pesi != none or unite
     // riquadro dei numeri di una scheda: valori grandi, etichette piccole
     show table.cell: it => if not grandi { it } else {
       set align(center)
@@ -971,11 +983,11 @@
     titolo
     if presenta != none { attacco(presenta, tabella: true, rientro: rientro) }
     // colonne pesate (carte dei poteri, schede): 3pt d'aria dalla linguetta del margine
-    block(breakable: not intera, if pesi == none { griglia } else { pad(x: 3pt, griglia) })
+    block(breakable: not (intera or (unite and celle.pos().len() <= 5 * n)), if pesi == none { griglia } else { pad(x: 3pt, griglia) })
   }
   // `<!-- tabella: intera -->`: titolo e tabella in un blocco solo, che passa
   // intero alla colonna o alla pagina dopo
-  let corpo = if intera { block(breakable: false, width: 100%, corpo) } else { corpo }
+  let corpo = if intera or (unite and celle.pos().len() <= 5 * n) { block(breakable: false, width: 100%, corpo) } else { corpo }
   // `clearance` 18pt, non 10: con 10 la riga della `sezione` di un float in
   // fondo alla pagina finiva sulla stessa linea della didascalia di un
   // ritratto nella colonna sopra, 7 pt dentro lo spazio riservato (booklet
@@ -992,10 +1004,24 @@
   let dove = top
   let dentro = [
     #titolo
-    #if sezione != none and titolo == none [
-      #text(font: TITOLI, size: 7.5pt, fill: seppia, tracking: 0.3pt)[#upper(sezione)]
-      #v(-4pt)
-    ]
+    #if sezione != none and titolo == none {
+      let riga = [
+        #text(font: TITOLI, size: 7.5pt, fill: seppia, tracking: 0.3pt)[#upper(sezione)]
+        #v(-4pt)
+      ]
+      if not sezione-una-volta { riga } else {
+        // `controlli_stampa`: la riga non ripete un titolo che sta già sulla
+        // stessa pagina, né la riga di un'altra tabella salita lì sopra
+        context {
+          let qui = here().page()
+          let liscio(t) = lower(to-string(t)).replace(regex("[^\\p{L}\\p{N}]"), "")
+          let voluto = liscio(sezione)
+          let titoli = query(heading).filter(h => h.location().page() == qui and liscio(h.body).ends-with(voluto))
+          let prime = query(selector(<sez-riga>).before(here())).filter(m => m.location().page() == qui and m.value == voluto)
+          if titoli.len() == 0 and prime.len() == 0 [#metadata(voluto) <sez-riga>#riga]
+        }
+      }
+    }
     #if presenta != none { par(first-line-indent: 0pt, presenta) }
     #griglia
   ]
@@ -1025,9 +1051,9 @@
       let alta = measure(misurata, width: TABELLA-PAGINA).height
       let stretta = measure(misurata, width: TABELLA-COLONNA).height
       if n >= 4 { if troppo-alta() { su-pagina } else { scavalca } }
-      else if alta > TABELLA-FLOAT-MAX { corpo }
+      else if alta > TABELLA-FLOAT-MAX { in-colonna(n, corpo) }
       else if stretta > TABELLA-INTERA-IN-COLONNA { scavalca }
-      else { corpo }
+      else { in-colonna(n, corpo) }
     }
   }
 }
@@ -1126,7 +1152,7 @@
     #fascia("Capacità speciali", capacita)
     #if fonte != "" [ #v(3pt) #text(size: 7.4pt, fill: seppia)[#fonte] ]
   ]
-  let intero(tattiche, spezzabile: true) = block(
+  let intero(tattiche, spezzabile: true, entra: false) = block(
     width: 100%, fill: boxLato, inset: (x: 9pt, y: 8pt), radius: 2pt,
     stroke: (top: 1.4pt + rosso, bottom: 1.4pt + rosso),
     breakable: spezzabile,
@@ -1134,6 +1160,8 @@
     // Segnaposti invisibili per la misura di stampa (scripts/misura_stampa.py):
     // la pagina del primo e dell'ultimo segnaposto dice se il riquadro si spezza.
     #metadata(to-string(nome)) <sb-inizio>
+    // il cancello di stampa (export_booklet_typst.schede_divise)
+    #if entra [#metadata(to-string(nome)) <sb-entra>]
     #testa
     // ADR-0133: in una pagina a una colonna la scheda sarebbe larga tutta la
     // pagina, con righe da 130 caratteri e più. Burnt Offerings e Red Hand of
@@ -1294,10 +1322,11 @@
         // nella scheda di Hella (volume dei giocatori della serata) cominciava
         // in fondo a p. 11 e finiva a p. 12 (R-169). È la regola già usata
         // sotto per «entrambe», che converge.
-        let spezza = if page.columns < 2 and not larga {
-          measure(intero(tattiche, spezzabile: false), width: larghezza).height >= colonna * 0.92
-        } else { true }
-        let corpo = intero(tattiche, spezzabile: spezza)
+        // Una scheda che sta in una colonna non si divide, né in una pagina a
+        // una colonna né a due (Orog, ARC08-S7, p. 5-6). La scheda larga e
+        // quella più alta di una colonna si spezzano.
+        let spezza = larga or measure(intero(tattiche, spezzabile: false), width: larghezza).height >= colonna * 0.92
+        let corpo = intero(tattiche, spezzabile: spezza, entra: not spezza)
         if larga { place(top, float: true, scope: "parent", clearance: 10pt, corpo) } else { corpo }
         return
       }
@@ -1310,7 +1339,7 @@
       // spostava di una pagina tutto quello che segue, e il volume d'arco
       // stampava 15 rimandi sbagliati su 242 (misura_rimandi.py, 2026-11-19).
       if page.columns < 2 {
-        intero(tattiche, spezzabile: alto >= colonna * 0.92)
+        intero(tattiche, spezzabile: alto >= colonna * 0.92, entra: alto < colonna * 0.92)
         return
       }
       // Qui c'era un primo «a capo colonna» preso sulla posizione prima del
@@ -1326,7 +1355,7 @@
         // in cima a una colonna quasi intera si fa come prima della prova
         // (#305): intero se sta in una colonna; Typst lo porta avanti da sé
         if alto < qui or (qui > colonna * 0.8 and alto < colonna * 0.92) {
-          intero(tattiche, spezzabile: false)
+          intero(tattiche, spezzabile: false, entra: true)
         }
         // in fondo a una colonna resterebbe il solo titolo: si va a capo, e
         // lì si spezza solo se la colonna è accorciata da un float
@@ -1345,7 +1374,10 @@
             // e va alla pagina dopo (lo Skullcrusher Vecchio nel volume
             // d'arco, pp. 204-205, finiva su tre colonne).
             else if alto > 2 * qui2 - 12pt and qui2 < colonna * 0.8 { colbreak(); colbreak() }
-            intero(tattiche, spezzabile: true)
+            // Una scheda che sta in una colonna non si divide mai: titolo e
+            // corpo in colonne diverse (Grimjaw, ARC08-S7, p. 6-7) era il
+            // difetto. Solo quella più alta di una colonna si spezza.
+            intero(tattiche, spezzabile: alto >= colonna * 0.92, entra: alto < colonna * 0.92)
           }
         } else {
           // un riquadro più alto di una colonna si spezza. Nella colonna di
@@ -1506,7 +1538,7 @@
 // «da stampare stasera» non sono lo stesso file.
 #let libro(titolo: "", sottotitolo: "", brand: "", banner: "", meta: "", capitolo: "",
            apparato: true, carta: "avorio", formato: "a4", copertina: none, intro: none,
-           crediti: none, indice-profondita: 4,
+           crediti: none, indice-profondita: 4, indice: true,
            corpo) = {
   // A5 è il formato «libretto»: **una colonna sola**, perché in A5 due colonne
   // sarebbero da 5 cm e nessuno impagina un manuale così.
@@ -1517,6 +1549,8 @@
   // stampano ma non si leggono al tavolo. Comporre in A5 e poi imporre due
   // pagine per foglio A4 tiene il corpo a 9.6 pt, che è la misura di un manuale
   // tascabile vero.
+  show list: segna-elenco
+  show enum: segna-elenco
   let a5 = formato == "a5"
   let fondo = if carta == "bianca" { white } else { avorio }
   set document(title: titolo)
@@ -1700,11 +1734,15 @@
     pagebreak()
   }
 
-  // Indice cliccabile (e segnalibri PDF dagli heading)
-  align(center)[#text(font: TITOLI, size: 13pt, fill: rosso)[Indice]]
-  v(0.4cm)
-  outline(title: none, depth: indice-profondita, indent: 1em)
-  pagebreak()
+  // Indice cliccabile (e segnalibri PDF dagli heading). Un volume di una
+  // scena sola non ne ha bisogno: il manifest dice `indice: false` (il DEF
+  // intero lo tiene). I segnalibri restano in ogni caso.
+  if indice {
+    align(center)[#text(font: TITOLI, size: 13pt, fill: rosso)[Indice]]
+    v(0.4cm)
+    outline(title: none, depth: indice-profondita, indent: 1em)
+    pagebreak()
+  }
 
   set page(columns: if a5 { 1 } else { 2 })
   corpo

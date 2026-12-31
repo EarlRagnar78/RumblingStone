@@ -30,6 +30,9 @@ scelte = { comando = ["cerca"] }
 [sistemi]
 argomenti = ["di", "skill", "json", "check"]
 
+[componenti]
+argomenti = ["master", "json", "componi", "regole", "appendice", "storie", "check"]
+
 [fase1]
 argomenti = ["bersagli", "check", "limite"]
 

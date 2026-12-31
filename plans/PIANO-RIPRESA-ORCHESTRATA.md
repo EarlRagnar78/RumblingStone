@@ -2809,6 +2809,14 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [x] la progressione delle classi di prestigio epiche corrisponde all'SRD · `python3 -m pytest -q scripts/tests/test_epico_prestigio.py`
     - [x] il lettore mostra le voci nuove · `python3 -m pytest -q scripts/tests/test_regola_consulta.py -k oggetti_epici`
 
+- [ ] **R-437** Storia e regole separate nei master DEF
+  - Padre: E · Canale: unstable · Resp: `integratore-dm`, `autore-prosa-gioco`, `impaginatore`, `lettore-a-freddo`, poi `autore-documenti` · Dip: — · Dal: 2026-12-31 · Fonte: Jfs 31/12: DEF agnostici al sistema di regole, immagini del repo, si parte dal d20 3.5 giocato e poi PF1e · Budget: 30 · Milestone: continuo
+  - Chiusura: ADR-0208 accettata, compositore e cancello sui numeri con test, cancelli di stampa, e DEF-3 di ARC-08 diviso in storia e regole che si compone e si stampa. DEF-4 si scrive già diviso; DEF-1 e DEF-2 dopo il 6/1.
+  - Misura: `python3 scripts/componenti.py --check`; lettura a freddo di DEF-3 composto 7 su 10.
+  - Criteri:
+    - [ ] l'ADR è nel repo · `ls plans/adr/ADR-0208-*.md`
+    - [ ] le storie del repo non hanno numeri di sistema · `python3 scripts/componenti.py --check`
+
 - [ ] **R-399** Ambienti e terreni PF1e della GameMastery Guide
   - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 30 · Milestone: v1.4.0
   - Chiusura: difficoltà 2, fonte `book-gmg.db` del PRD in cache. Tabelle e pericoli entrano in `sistemi/pf1e/dati/ambienti.toml` come nomi e numeri, con la fonte per voce, dall'estrattore degli ambienti. Lettore: `dm.py regola ambienti`.

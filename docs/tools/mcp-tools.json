@@ -4033,9 +4033,9 @@
     },
     {
       "name": "componenti",
-      "description": "«Mi dai il foglio del cast e tutte le CD di questo modulo su un foglio, con i numeri di Balvar uguali a quelli del Bestiario?»\n\nIl master DEF letto come componenti tipizzati (ADR-0074): scena, contratto In scena, box read-aloud, scheda d'entrata, comparse, battute, prove con CD. Ne ricava l'indice, genera l'apparato d'uso APPARATO-<master>.md (foglio del cast, inserto delle CD, indice dei read-aloud) e tiene allineate le copie sincronizzate fra <!-- include: fonte#blocco --> e <!-- /include --> (#statblocco prende il recinto della scheda del Bestiario).",
+      "description": "«Mi dai il foglio del cast e tutte le CD di questo modulo su un foglio, con i numeri di Balvar uguali a quelli del Bestiario?»\n\nIl master DEF letto come componenti tipizzati (ADR-0074): scena, contratto In scena, box read-aloud, scheda d'entrata, comparse, battute, prove con CD. Ne ricava l'indice, genera l'apparato d'uso APPARATO-<master>.md (foglio del cast, inserto delle CD, indice dei read-aloud) e tiene allineate le copie sincronizzate fra <!-- include: fonte#blocco --> e <!-- /include --> (#statblocco prende il recinto della scheda del Bestiario). Master diviso in <base>-STORIA.md e un <base>-REGOLE-<edizione>.md per edizione: --componi mette i blocchi ai richiami <!-- regole: id --> (anche in linea); --storie boccia numeri di sistema nella storia (CD, CA, pf, GS, EL, APL, dadi, bonus di attacco e ai TS), richiami senza blocco e blocchi non usati.",
       "use_case": "«Mi dai il foglio del cast e tutte le CD di questo modulo su un foglio, con i numeri di Balvar uguali a quelli del Bestiario?»",
-      "invocation": "python3 scripts/componenti.py [MASTER.md [--json]] [--apparato] [--includi] [--check]",
+      "invocation": "python3 scripts/componenti.py [MASTER.md [--json]] [--apparato] [--includi] [--componi STORIA.md --regole REGOLE.md [--uscita VOLUME.md] [--appendice]] [--storie [STORIA.md ...]] [--check]",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4055,9 +4055,29 @@
             "type": "boolean",
             "description": "Riscrive ogni copia sincronizzata dalla sua fonte."
           },
+          "componi": {
+            "type": "string",
+            "description": "La STORIA da comporre con le regole di --regole."
+          },
+          "regole": {
+            "type": "string",
+            "description": "Il file di regole di un'edizione, per --componi."
+          },
+          "uscita": {
+            "type": "string",
+            "description": "Con --componi: scrive il volume qui (anche -o); senza, lo stampa."
+          },
+          "appendice": {
+            "type": "boolean",
+            "description": "Con --componi: le schede a<n>-… in coda, in Appendice A."
+          },
+          "storie": {
+            "type": "string",
+            "description": "Controlla queste STORIA con le loro REGOLE (senza valori: tutte quelle del repo)."
+          },
           "check": {
             "type": "boolean",
-            "description": "Cancello CI: esce 1 se un apparato o una copia non combaciano con la fonte; nessuna scrittura."
+            "description": "Cancello CI: esce 1 se un apparato o una copia non combaciano con la fonte, o se una STORIA del repo o le sue REGOLE non tornano; nessuna scrittura."
           }
         },
         "required": [],
@@ -4065,11 +4085,12 @@
       },
       "outputs": [
         "<arco>/APPARATO-<master>.md",
-        "file con <!-- include: -->"
+        "file con <!-- include: -->",
+        "<--uscita>"
       ],
       "exit_codes": {
         "0": "ok",
-        "1": "apparato o copia non allineati (--check)"
+        "1": "apparato o copia non allineati, storia o regole che non tornano, composizione fallita"
       },
       "deterministic": true
     },

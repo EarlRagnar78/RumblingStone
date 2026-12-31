@@ -2838,10 +2838,10 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
 - [ ] **R-401** I requisiti di prestigio 3.5 che si riducono a nomi: divinità, lingua, regione, razza
   - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 40 · Milestone: v1.7.0
   - Chiusura: difficoltà 3, per la v1.7.0. Dalle fonti già usate (PCGen e SRD) i requisiti che sono un nome entrano in `prestigio.toml` e `verifica_scheda` li controlla; il testo dei manuali resta fuori (ADR-0126).
-  - Misura: `python3 scripts/verifica_scheda.py --json Bestiario`, il 30/12: 875 requisiti non ridotti a numeri in 431 classi (somma di `non_verificati` in `prestigio.toml`). Dopo: il conto residuo nella PR.
+  - Misura: `python3 scripts/verifica_scheda.py --json Bestiario`, il 30/12: 875 requisiti non ridotti a numeri in 431 classi (somma di `non_verificati` in `prestigio.toml`). Dopo, il 31/12: 813 requisiti non ridotti in 422 classi; nessuna violazione nuova sulle schede. Restano «una divinità qualsiasi», «N lingue», i tipi di creatura e le alternative fra regione e gradi.
   - Criteri:
-    - [ ] i requisiti a nome sono nei dati e il conto dei non verificati cala · `python3 -m pytest -q scripts/tests/test_prestigio_requisiti_nomi.py`
-    - [ ] `verifica_scheda` li legge, col caso che non deve passare · `python3 -m pytest -q scripts/tests/test_verifica_scheda.py -k requisito_a_nome`
+    - [x] i requisiti a nome sono nei dati e il conto dei non verificati cala · `python3 -m pytest -q scripts/tests/test_prestigio_requisiti_nomi.py`
+    - [x] `verifica_scheda` li legge, col caso che non deve passare · `python3 -m pytest -q scripts/tests/test_verifica_scheda.py -k requisito_a_nome`
 
 - [ ] **R-402** Oltre l'SRD, per nome: gli incantesimi che mancano
   - Padre: R-329 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 40 · Milestone: v1.7.0

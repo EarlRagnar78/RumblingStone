@@ -23,7 +23,8 @@ Scopo
              lanciabile e CD (capacità `creature.incantatori`; ADR-0126, lotto 3)
     prestigio  i requisiti delle classi di prestigio: bonus di attacco base
              delle altre classi, gradi (massimo prima dell'ingresso e abilità
-             scritta), talenti, razza, allineamento, livello d'incantesimo
+             scritta), talenti, razza, allineamento, livello d'incantesimo,
+             divinità, lingua e regione dichiarate dalla scheda (R-401)
              (capacità `creature.prestigio`; ADR-0126, lotto 3-bis)
     creatura_base  dadi vita razziali e armatura naturale della creatura base
              che la fonte della scheda dichiara («SRD *Ogre* + …»), e il dado
@@ -1189,11 +1190,29 @@ def _speciali_dichiarati(testo: str, nomi: "set[str]") -> int:
     return 0
 
 
+#: «Divinità: Moradin», «Regione: Shaar»: etichetta a inizio riga o dopo «·», «|», «.», e un nome maiuscolo
+_NOME_DICHIARATO = {campo: re.compile(
+    rf"(?:^[>\s*|-]*|[.·|]\s*)\**(?i:{etichette})\**\s*:\**\s*\**"
+    r"([A-ZÀ-Ý][\w'’-]*(?: (?:of |the )*[\w'’-]+){0,3}?)\**\s*(?=$|[,;.(·|\[—])")
+    for campo, etichette in (("divinita", "divinit[aà]|deity|patrono|patron"), ("regione", "regione|region"))}
+
+
+def _nomi_dichiarati(testo: str) -> dict:
+    """Divinità, regione e riga dei linguaggi che la scheda dichiara; None se mancano o sono più d'una."""
+    righe = [r for r in testo.splitlines() if not _RIGA_DI_STORIA.match(r)]
+
+    def uno(regex) -> "str | None":
+        trovati = [m.group(1) for r in righe for m in regex.finditer(r)]
+        return trovati[0] if len(trovati) == 1 else None
+    return {**{campo: uno(regex) for campo, regex in _NOME_DICHIARATO.items()}, "linguaggi": uno(_RIGA_LINGUAGGI)}
+
+
 def prestigio(p: Path) -> "tuple[list[dict], list[dict]]":
     """(violazioni, non verificabili) dei requisiti delle classi di prestigio
     (ADR-0126, lotto 3-bis). Regole `prestigio.bab`, `.gradi.massimo`, `.gradi`,
-    `.talenti`, `.razza`, `.allineamento`, `.incantesimi`; i requisiti che non
-    si riducono a un numero vanno fra i non verificabili (`prestigio.speciali`)."""
+    `.talenti`, `.razza`, `.allineamento`, `.incantesimi`, `.divinita`,
+    `.lingue`, `.regione`; i requisiti che non si riducono a un numero o a un
+    nome vanno fra i non verificabili (`prestigio.speciali`)."""
     import lessico_regole as LR
     from dmcore import prestigio as PR
     from dmcore import sistemi as S
@@ -1219,6 +1238,8 @@ def prestigio(p: Path) -> "tuple[list[dict], list[dict]]":
     di_prestigio = {**costruzione.get("prestigio", {}),
                     **{k: v for k, v in costruzione.get("classi_manuali", {}).items() if v.get("prestigio")}}
     viol, nv = [], []
+    dichiarati = _nomi_dichiarati(s.testo)
+    linguaggi_it = {k.lower(): v for k, v in (costruzione.get("linguaggi") or {}).get("nomi", {}).items()}
     for nome, n in livelli.items():
         k = nome.lower()
         en = _prestigio_en(nome, sistema) if dati else None
@@ -1250,6 +1271,7 @@ def prestigio(p: Path) -> "tuple[list[dict], list[dict]]":
             "classi_ignote": any(c in ignote or c in di_prestigio or _classi_it().get(c, c) in di_prestigio
                                  for c in livelli if c != nome),
             "speciali_dichiarati": _speciali_dichiarati(s.testo, {k, en.lower(), PR.senza_parentesi(nome)}),
+            "linguaggi_it": linguaggi_it, **dichiarati,
         }
         scarti, incerti = PR.giudica(req, fatti, sistema)
         chi = f"{nome} {n}"

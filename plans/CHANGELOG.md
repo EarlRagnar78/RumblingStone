@@ -14,6 +14,7 @@
 
 | Data | Piano | Lotto | Riferimento | Esito |
 |---|---|---|---|---|
+| 2026-12-31 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-401: requisiti di prestigio che sono un nome, letti da verifica_scheda | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0674 | 🟡 requisiti non ridotti da 875 a 813; restano divinità e lingue a scelta, tipi di creatura e alternative |
 | 2026-12-31 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-396: ritratto di Dana (primo dei sei alleati) e i sette mezzi busti dei cattivi, confermati dal DM (il capitano con un ritaglio nuovo) | MS-0673 | 🟡 alleati ritratti 1 su 6, mezzi busti a canone 7 su 7 |
 | 2026-12-31 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-400: mostri epici 3.5 nelle creature base | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0671 | 🟡 creature epiche da 0 a 58, 7 intestazioni escluse col motivo; draghi force e prismatici per età aperti |
 | 2026-12-31 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-399: ambienti e pericoli PF1e della GameMastery Guide | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0669 | ✅ voci di ambiente PF1e da 69 a 119 |

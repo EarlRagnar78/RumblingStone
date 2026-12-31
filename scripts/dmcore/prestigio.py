@@ -10,10 +10,13 @@ necessaria:
   permettono, e l'abilità sta nella scheda con un bonus che li regge;
 * i talenti richiesti stanno nella scheda (per nome; la parentesi non si giudica);
 * razza e allineamento sono quelli scritti;
+* divinità, lingua e regione (R-401) si confrontano con quello che la scheda
+  dichiara: senza dichiarazione, o con un nome che i dati non conoscono (una
+  traduzione, una frase), il requisito resta non verificabile;
 * il livello d'incantesimo richiesto lo raggiunge una delle altre classi.
 
-I requisiti che non si riducono a un numero (speciali, divinità, lingue) non
-sono nei dati: se ne conosce solo il numero, e la scheda li porta fra i non
+I requisiti che non si riducono a un numero o a un nome (speciali) non sono
+nei dati: se ne conosce solo il numero, e la scheda li porta fra i non
 verificabili. Qui stanno i giudizi; leggere la scheda è lavoro di
 `verifica_scheda.prestigio`.
 """
@@ -21,6 +24,7 @@ from __future__ import annotations
 
 import functools
 import re
+import unicodedata
 
 from dmcore import magia as M
 from dmcore import sistemi as S
@@ -40,6 +44,18 @@ def classe(nome: str, sistema: str = "dnd35") -> "dict | None":
 
 def senza_parentesi(nome: str) -> str:
     return re.sub(r"\s*\(.*$", "", nome).strip().lower()
+
+
+def norma_nome(nome: str) -> str:
+    """Un nome proprio senza accenti, maiuscole e spazi doppi: «Selûne» è «selune»."""
+    piatto = unicodedata.normalize("NFKD", nome).encode("ascii", "ignore").decode()
+    return " ".join(piatto.lower().split())
+
+
+@functools.cache
+def nomi_noti(chiave: str, sistema: str = "dnd35") -> "frozenset[str]":
+    """Tutte le divinità (o regioni) che i requisiti del `sistema` nominano."""
+    return frozenset(norma_nome(x) for c in requisiti(sistema)["prestigio"].values() for x in c.get(chiave, ()))
 
 
 def bab_di(gruppi: list) -> int:
@@ -72,8 +88,10 @@ def giudica(req: dict, fatti: dict, sistema: str = "dnd35") -> "tuple[list[dict]
     `razza`          il testo dove cercare la razza; `razze_it` i nomi italiani noti
     `allineamento`   la sigla, o None
     `classi`         {classe: livelli} delle altre classi, `car` i punteggi di caratteristica; `classi_ignote` se qualcuna non si conosce
+    `divinita`, `regione`  il nome che la scheda dichiara, o None
+    `linguaggi`      la riga dei linguaggi, o None; `linguaggi_it` {linguaggio minuscolo: come si scrive (regex)}
     """
-    scarti, nv = [], []
+    scarti, nv, nomi_aperti = [], [], []
 
     def scarto(campo, scritto, atteso, nota):
         scarti.append({"campo": campo, "scritto": scritto, "atteso": atteso, "nota": nota})
@@ -142,6 +160,29 @@ def giudica(req: dict, fatti: dict, sistema: str = "dnd35") -> "tuple[list[dict]
             incerto("allineamento", f"la classe chiede: {', '.join(req['allineamento'])}")
         elif a not in req["allineamento"]:
             scarto("allineamento", a, ", ".join(req["allineamento"]), f"la scheda è {a}")
+    for campo, etichetta in (("divinita", "la divinità"), ("regione", "la regione")):
+        if campo not in req:
+            continue
+        chiesti = ", ".join(req[campo])
+        dichiarato = norma_nome(fatti.get(campo) or "")
+        if dichiarato in {norma_nome(x) for x in req[campo]}:
+            continue
+        if dichiarato and dichiarato in nomi_noti(campo, sistema):
+            scarto(campo, fatti[campo], chiesti, f"la scheda dichiara {fatti[campo]}, la classe chiede: {chiesti}")
+        else:
+            nomi_aperti.append(f"{etichetta}: {chiesti}")
+    for gruppo in req.get("lingue", ()):
+        riga, noti = fatti.get("linguaggi"), fatti.get("linguaggi_it", {})
+        forme = {x: rf"{re.escape(x)}|{noti[x]}" if x in noti else re.escape(x) for x in gruppo["fra"]}
+        ha = [x for x, f in forme.items() if riga is not None and re.search(rf"\b(?:{f})\b", riga, re.I)]
+        if len(ha) >= gruppo["quanti"]:
+            continue
+        chiesti = f"{gruppo['quanti']} fra: {', '.join(gruppo['fra'])}"
+        # di un linguaggio che non si sa come si scriva in italiano l'assenza non si prova
+        if riga is not None and all(x in noti for x in gruppo["fra"]):
+            scarto("lingue", len(ha), gruppo["quanti"], f"la riga dei linguaggi non ne ha abbastanza; servono {chiesti}")
+        else:
+            nomi_aperti.append(f"le lingue, {chiesti}")
     for i in req.get("incantesimi", ()):
         if _lancia(fatti.get("classi", {}), fatti.get("car", {}), i["tipo"], i["livello"], sistema):
             pass
@@ -152,20 +193,23 @@ def giudica(req: dict, fatti: dict, sistema: str = "dnd35") -> "tuple[list[dict]
             scarto("incantesimi", "nessuna classe", f"{i['tipo']} {i['livello']}°",
                    f"nessuna delle altre classi lancia incantesimi {i['tipo']} di {i['livello']}°")
     if not req.get("non_verificati") and not set(req) & {"bab", "abilita", "talenti", "razza", "allineamento",
-                                                         "incantesimi"}:
+                                                         "incantesimi", "divinita", "lingue", "regione"}:
         incerto("speciali", "i dati non hanno nessun requisito per questa classe: va letta sul manuale")
-    if req.get("non_verificati"):
-        # la scheda dichiara come li ha soddisfatti (card di Jfs, 11/12): una voce per requisito, separate da «;»
+    totale = req.get("non_verificati", 0) + len(nomi_aperti)
+    if totale:
+        # la scheda dichiara come li ha soddisfatti (card di Jfs, 11/12): una voce per requisito, separate da «;».
+        # Un nome che la scheda non scrive nel suo campo (divinità, lingue, regione) si conta qui.
         dichiarati = fatti.get("speciali_dichiarati", 0)
-        if dichiarati >= req["non_verificati"]:
+        nomi = "".join(f"; {x}" for x in nomi_aperti)
+        if dichiarati >= totale:
             pass
         elif dichiarati:
-            incerto("speciali", f"la scheda ne dichiara {dichiarati} su {req['non_verificati']} requisiti della classe "
-                                "che non si riducono a un numero (speciale, divinità, regione)")
+            incerto("speciali", f"la scheda ne dichiara {dichiarati} su {totale} requisiti della classe "
+                                f"che non si verificano dai suoi campi (speciale, divinità, regione){nomi}")
         else:
-            incerto("speciali", f"{req['non_verificati']} requisiti della classe non si riducono a un numero "
-                                "(speciale, divinità, lingua): vanno letti sul manuale, o dichiarati nella scheda "
-                                "con «Requisito speciale (classe): …»")
+            incerto("speciali", f"{totale} requisiti della classe non si verificano dai campi della scheda: "
+                                "vanno letti sul manuale, o dichiarati con «Requisito speciale (classe): …»"
+                                f"{nomi}")
     return scarti, nv
 
 

@@ -269,6 +269,54 @@ class Incantesimi(unittest.TestCase):
         self.assertIn("Fireball", pf["liste"]["wizard"]["3"])
 
 
+class RequisitoANome(unittest.TestCase):
+    """R-401: divinità, lingua e regione richieste da una classe di prestigio, contro la scheda."""
+
+    def _giudica(self, classe: str, *righe: str):
+        testo = "\n".join(["# Prova", "", "```statblocco", "gs: 8",
+                           f"tipo: Medium humanoid (dwarf), Cleric 7 / {classe} 1, LG",
+                           "attributi: For 12 Des 10 Cos 12 Int 14 Sag 16 Car 12", "```", "", *righe, ""])
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "prova-cr8.md"
+            p.write_text(testo, encoding="utf-8")
+            viol, nv = V.prestigio(p)
+        return {x["regola"] for x in viol}, " ".join(x["testo"] for x in nv)
+
+    def test_requisito_a_nome_divinita_sbagliata(self):   # il caso che non deve passare
+        viol, _ = self._giudica("Hammer of Moradin", "**Divinità**: Tyr")
+        self.assertIn("prestigio.divinita", viol)
+
+    def test_requisito_a_nome_divinita_giusta(self):
+        viol, nv = self._giudica("Hammer of Moradin", "Divinità: **Moradin**, padre dei nani")
+        self.assertNotIn("prestigio.divinita", viol)
+        self.assertNotIn("divinità: moradin", nv)
+
+    def test_requisito_a_nome_senza_dichiarazione_o_in_prosa_non_e_violazione(self):
+        for righe in ((), ("**Divinità**: bestemmia affettuosamente **Tyr**",), ("Divinità: Lliira",)):
+            viol, nv = self._giudica("Hammer of Moradin", *righe)
+            self.assertNotIn("prestigio.divinita", viol, righe)
+            self.assertIn("divinità: moradin", nv, righe)
+
+    def test_requisito_a_nome_lingua(self):
+        viol, _ = self._giudica("Dragon Disciple", "Linguaggi: comune, nanico")
+        self.assertIn("prestigio.lingue", viol)
+        viol, nv = self._giudica("Dragon Disciple", "Linguaggi: comune, draconico")
+        self.assertNotIn("prestigio.lingue", viol)
+        self.assertNotIn("le lingue", nv)
+        viol, nv = self._giudica("Dragon Disciple")
+        self.assertNotIn("prestigio.lingue", viol)
+        self.assertIn("le lingue", nv)
+
+    def test_requisito_a_nome_regione(self):
+        viol, _ = self._giudica("Hammer of Moradin", "Regione: Rashemen")
+        self.assertIn("prestigio.regione", viol)
+        viol, nv = self._giudica("Hammer of Moradin", "Regione: Spine of the World")
+        self.assertNotIn("prestigio.regione", viol)
+        self.assertNotIn("la regione", nv)
+        viol, _ = self._giudica("Hammer of Moradin", "Regione: le montagne a nord della valle")
+        self.assertNotIn("prestigio.regione", viol)
+
+
 class ClasseDiPrestigioEOggetto(unittest.TestCase):
     """R-319: BAB e TS di una classe di prestigio e potenziamento dell'oggetto, se la scheda li dichiara con la fonte."""
 

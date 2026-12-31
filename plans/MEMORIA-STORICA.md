@@ -8454,3 +8454,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** cinque ritratti di alleati.
 - **Rimandi:** R-396, #1188.
 - **Numero:** MS-0673.
+
+### MS-0674 · 2026-12-31 · R-401: requisiti di prestigio a nome
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** ADR-0126
+- **Nodo:** R-401
+- **Temi:** prestigio requisiti divinità lingua regione razza verifica scheda pcgen
+- **Origine:** «completale» di Jfs del 31/12.
+- **Testo:** entrano solo i nomi; due righe corrette a mano nel toml passano nell'estrattore; una errata (PgtF p. 75) in errata.toml.
+- **Misura:** requisiti non ridotti da 875 a 813; violazioni nuove sulle schede: 0.
+- **Questioni aperte:** divinità escluse o qualsiasi, lingue a scelta, tipi di creatura; errata PgtF p. 132 (talento).
+- **Rimandi:** R-401.
+- **Numero:** MS-0674.

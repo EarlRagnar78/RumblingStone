@@ -590,3 +590,12 @@ semi = [{ nome = "conjure", cd = 21 }]
 fattori_cd = [2, 40, 133, -20, -130, -361, -11, -400, -20]
 moltiplicatori_cd = [5]
 rituale = true'''
+
+# R-401: Player's Guide to Faerûn, requisiti delle classi di prestigio
+
+[[correzioni]]
+dati = "sistemi/dnd35/dati/prestigio.toml"
+documento = "PgtF_Errata07192004.pdf"
+pagina = 75
+prima = '''"spellguard of silverymoon" = { fonte = "3.5 manuali (PCGen), Players Guide To Faerun", non_verificati = 2, allineamento = ["LG", "NG", "CG", "LN", "N", "CN"], talenti = [{ quanti = 1, fra = ["combat casting"] }], regione = ["silverymoon", "silver marches"], abilita = [{ quanti = 1, fra = { concentration = 8 } }, { quanti = 1, fra = { spellcraft = 5 } }], incantesimi = [{ tipo = "arcane", livello = 4 }], avanza = { tipo = "arcane", livelli = [1, 2, 3, 4, 5] } }'''
+dopo = '''"spellguard of silverymoon" = { fonte = "3.5 manuali (PCGen), Players Guide To Faerun", non_verificati = 2, allineamento = ["LG", "NG", "CG", "LN", "N", "CN"], talenti = [{ quanti = 1, fra = ["combat casting"] }], abilita = [{ quanti = 1, fra = { concentration = 8 } }, { quanti = 1, fra = { spellcraft = 5 } }], incantesimi = [{ tipo = "arcane", livello = 4 }], avanza = { tipo = "arcane", livelli = [1, 2, 3, 4, 5] } }'''

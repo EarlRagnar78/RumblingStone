@@ -7,7 +7,7 @@
 # Le immagini di terzi non sono basi per ciò che va nel repo pubblico.
 
 # Raccolta dei ritratti ARC-08 (pregen, cattivi, alleati): /mnt/project-files/ritratti-arc08/
-# I prompt dei sei pregen non sono conservati (caricati dal DM il 30/11).
+# I sei pregen sono nel repo (immagini/ritratti/ dell'ARC-08); i loro prompt non sono conservati.
 [registro]
 aggiornato = "2026-12-31"
 conferma_foglio = "confermato da Jfs il 31/12 alle 13:09:57 UTC (cmsg_019sykApdKEBBe8D8NJyiFEGSqqC5x6tq7YdQQfvc1EaPz), per le categorie che il foglio mostrava con un'immagine: /mnt/project-files/basi-approvate/candidate-figure-ambienti.jpg"
@@ -735,3 +735,117 @@ generazione = {modello = "Google Gemini, app; modello non dichiarato", ritocco =
 mancano = ["seme"]
 origine = "generata con Gemini dal DM su prompt nostro"
 licenza = "Termini di servizio Google e Prohibited Use Policy, riletti il 31/12; C2PA di Google nell'originale"
+
+[[base]]
+id = "ritratto-pregen-borin"
+tipo = "immagine"
+categoria = "ritratto di pregenerato"
+titolo = "Borin Giuraferro"
+file = "08_La Battaglia Di Hammerfist/immagini/ritratti/borin-giuraferro.jpg"
+sha256 = "89d22bfeb89b7b9f5990703492e8181ea7337a2d278de032b79f426e6c7b2127"
+nel_repo = "08_La Battaglia Di Hammerfist/immagini/ritratti/borin-giuraferro.jpg (ramo claude/r396-vedute-canone, non ancora su main)"
+sorgente = "il file stesso; campaign/ai-media-prompts/PROMPT-ADOTTATI.md; 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt"
+approvata_il = "2026-12-31"
+messaggio = "Jfs 31/12 17:28:57 UTC: «le immagini dei pregen sono adottar e quindi entrano nel repo»"
+stato = "approvata"
+congelato = ["l'immagine adottata: non si ritocca senza richiesta del DM"]
+modificabile = ["posa e fondo di una scena nuova"]
+generazione = {modello = "Google Gemini; modello non dichiarato"}
+mancano = ["prompt (non conservato)", "seme", "modello"]
+origine = "generata dal DM con Gemini"
+licenza = "Termini di servizio Google e Prohibited Use Policy, riletti il 31/12"
+
+[[base]]
+id = "ritratto-pregen-dara"
+tipo = "immagine"
+categoria = "ritratto di pregenerato"
+titolo = "Dara Occhiolesto"
+file = "08_La Battaglia Di Hammerfist/immagini/ritratti/dara-occhiolesto.jpg"
+sha256 = "eab5efa5ad39e0c2979f1ead14802b6c9ea5553ae2fa6ab857f0403a60e905ca"
+nel_repo = "08_La Battaglia Di Hammerfist/immagini/ritratti/dara-occhiolesto.jpg (ramo claude/r396-vedute-canone, non ancora su main)"
+sorgente = "il file stesso; campaign/ai-media-prompts/PROMPT-ADOTTATI.md; 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt"
+approvata_il = "2026-12-31"
+messaggio = "Jfs 31/12 17:28:57 UTC: «le immagini dei pregen sono adottar e quindi entrano nel repo»"
+stato = "approvata"
+congelato = ["l'immagine adottata: non si ritocca senza richiesta del DM"]
+modificabile = ["posa e fondo di una scena nuova"]
+generazione = {modello = "Google Gemini; modello non dichiarato"}
+mancano = ["prompt (non conservato)", "seme", "modello"]
+origine = "generata dal DM con Gemini"
+licenza = "Termini di servizio Google e Prohibited Use Policy, riletti il 31/12"
+
+[[base]]
+id = "ritratto-pregen-harbek"
+tipo = "immagine"
+categoria = "ritratto di pregenerato"
+titolo = "Harbek Runaforte"
+file = "08_La Battaglia Di Hammerfist/immagini/ritratti/harbek-runaforte.jpg"
+sha256 = "2d5818ed0493e1e7418774524e2457b865dccfb4348aed3b2e081a80cfdd824a"
+nel_repo = "08_La Battaglia Di Hammerfist/immagini/ritratti/harbek-runaforte.jpg (ramo claude/r396-vedute-canone, non ancora su main)"
+sorgente = "il file stesso; campaign/ai-media-prompts/PROMPT-ADOTTATI.md; 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt"
+approvata_il = "2026-12-31"
+messaggio = "Jfs 31/12 17:28:57 UTC: «le immagini dei pregen sono adottar e quindi entrano nel repo»"
+stato = "approvata"
+congelato = ["l'immagine adottata: non si ritocca senza richiesta del DM"]
+modificabile = ["posa e fondo di una scena nuova"]
+generazione = {modello = "Google Gemini; modello non dichiarato"}
+mancano = ["prompt (non conservato)", "seme", "modello"]
+origine = "generata dal DM con Gemini"
+licenza = "Termini di servizio Google e Prohibited Use Policy, riletti il 31/12"
+
+[[base]]
+id = "ritratto-pregen-nala"
+tipo = "immagine"
+categoria = "ritratto di pregenerato"
+titolo = "Nala Cantapietre"
+file = "08_La Battaglia Di Hammerfist/immagini/ritratti/nala-cantapietre.jpg"
+sha256 = "6755c5f20bcb6bc94a92363a8470f1d730cdf6d7537b4074fb9a088775fdf0fa"
+nel_repo = "08_La Battaglia Di Hammerfist/immagini/ritratti/nala-cantapietre.jpg (ramo claude/r396-vedute-canone, non ancora su main)"
+sorgente = "il file stesso; campaign/ai-media-prompts/PROMPT-ADOTTATI.md; 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt"
+approvata_il = "2026-12-31"
+messaggio = "Jfs 31/12 17:28:57 UTC: «le immagini dei pregen sono adottar e quindi entrano nel repo»"
+stato = "approvata"
+congelato = ["l'immagine adottata: non si ritocca senza richiesta del DM"]
+modificabile = ["posa e fondo di una scena nuova"]
+generazione = {modello = "Google Gemini; modello non dichiarato"}
+mancano = ["prompt (non conservato)", "seme", "modello"]
+origine = "generata dal DM con Gemini"
+licenza = "Termini di servizio Google e Prohibited Use Policy, riletti il 31/12"
+
+[[base]]
+id = "ritratto-pregen-ragnhild"
+tipo = "immagine"
+categoria = "ritratto di pregenerato"
+titolo = "Ragnhild Mantoferro"
+file = "08_La Battaglia Di Hammerfist/immagini/ritratti/ragnhild-mantoferro.jpg"
+sha256 = "81e609ceb168f60646e3aaaaa786cef6a25fc53f578fbc9efcf157a72e03d765"
+nel_repo = "08_La Battaglia Di Hammerfist/immagini/ritratti/ragnhild-mantoferro.jpg (ramo claude/r396-vedute-canone, non ancora su main)"
+sorgente = "il file stesso; campaign/ai-media-prompts/PROMPT-ADOTTATI.md; 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt"
+approvata_il = "2026-12-31"
+messaggio = "Jfs 31/12 17:28:57 UTC: «le immagini dei pregen sono adottar e quindi entrano nel repo»"
+stato = "approvata"
+congelato = ["l'immagine adottata: non si ritocca senza richiesta del DM"]
+modificabile = ["posa e fondo di una scena nuova"]
+generazione = {modello = "Google Gemini; modello non dichiarato"}
+mancano = ["prompt (non conservato)", "seme", "modello"]
+origine = "generata dal DM con Gemini"
+licenza = "Termini di servizio Google e Prohibited Use Policy, riletti il 31/12"
+
+[[base]]
+id = "ritratto-pregen-yrsa"
+tipo = "immagine"
+categoria = "ritratto di pregenerato"
+titolo = "Yrsa Portastendardo"
+file = "08_La Battaglia Di Hammerfist/immagini/ritratti/yrsa-portastendardo.jpg"
+sha256 = "65e5241bc1d8f25bd0b7fbc23cebe74c808d371ac581bef1394297e9a0e8ce74"
+nel_repo = "08_La Battaglia Di Hammerfist/immagini/ritratti/yrsa-portastendardo.jpg (ramo claude/r396-vedute-canone, non ancora su main)"
+sorgente = "il file stesso; campaign/ai-media-prompts/PROMPT-ADOTTATI.md; 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt"
+approvata_il = "2026-12-31"
+messaggio = "Jfs 31/12 17:28:57 UTC: «le immagini dei pregen sono adottar e quindi entrano nel repo»"
+stato = "approvata"
+congelato = ["l'immagine adottata: non si ritocca senza richiesta del DM"]
+modificabile = ["posa e fondo di una scena nuova"]
+generazione = {modello = "Google Gemini; modello non dichiarato"}
+mancano = ["prompt (non conservato)", "seme", "modello"]
+origine = "generata dal DM con Gemini"
+licenza = "Termini di servizio Google e Prohibited Use Policy, riletti il 31/12"

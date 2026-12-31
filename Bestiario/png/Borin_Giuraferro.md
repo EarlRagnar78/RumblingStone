@@ -1,4 +1,6 @@
 # Borin Giuraferro, Colui che non arretra [RIMANDO]
+
+![Borin Giuraferro](../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/borin-giuraferro.jpg)
 **Role**: ally (pregen giocabile "Eroi di Hammerfist" → PNG dopo, Arco 08)
 **Status**: alive (se sopravvive al giocato); **campione di Re Thorek a Hammerfist** (D14)
 **Location**: Hammerfist (flashback pregen → presidio dopo la battaglia)

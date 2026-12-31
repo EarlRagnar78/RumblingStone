@@ -1,4 +1,6 @@
 # Dara Occhiolesto, Morte dai Picchi [RIMANDO]
+
+![Dara Occhiolesto](../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/dara-occhiolesto.jpg)
 **Role**: ally (pregen giocabile "Eroi di Hammerfist" → PNG dopo, Arco 08)
 **Status**: alive (se sopravvive al giocato); **nelle staffette per Thorik** dopo la battaglia (D14, Cerimonia §6.4)
 **Location**: picchi attorno a Hammerfist (ricognizione, flashback) → staffette del Vale (dopo)

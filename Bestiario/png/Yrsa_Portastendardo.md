@@ -1,4 +1,6 @@
 # Yrsa Portastendardo, lo Stendardo dei Novanta [RIMANDO]
+
+![Yrsa Portastendardo](../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/yrsa-portastendardo.jpg)
 **Role**: ally (pregen giocabile "Eroi di Hammerfist" → PNG dopo, Arco 08); uno dei dieci capi dei novanta
 **Status**: alive (se sopravvive al giocato); **porta lo stendardo alla Cerimonia delle 100 Asce** `[CANONE — DM 2026-11-15]`
 **Location**: Hammerfist (flashback pregen → presidio, dopo)

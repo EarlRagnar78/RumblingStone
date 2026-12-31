@@ -26,7 +26,7 @@ I prompt stanno in [PROMPT-RITRATTI-E-TAVOLE-ARC07.md](../../07_il%20Portale%20D
 
 ## ARC-08
 
-Tutti i ritratti dell'arco, pregen e alleati compresi, sono raccolti fuori dal repo in `/mnt/project-files/ritratti-arc08/` (`pregen/`, `cattivi/`, `alleati/`). Lì vanno anche i prossimi adottati. I ritratti dei sei pregen (Borin, Dara, Harbek, Nala, Ragnhild, Yrsa) li ha caricati il DM il 30/11: **prompt non conservati**.
+I ritratti dei pregen e dei cattivi stanno in `08_La Battaglia Di Hammerfist/immagini/ritratti/`; una copia di lavoro è in `/mnt/project-files/ritratti-arc08/`, fuori dal repo. I sei pregen (Borin, Dara, Harbek, Nala, Ragnhild, Yrsa) li ha caricati il DM il 30/11: **prompt non conservati**.
 
 ### Cavaliere sul drago
 
@@ -348,6 +348,25 @@ ANATOMY AND CLEAN-UP: exactly two arms and two hands. Every visible hand has fou
 - Strumento: Google Gemini, app, modello non dichiarato (lo dice il manifesto C2PA delle basi). Seme: nessuno.
 - Ritocco in locale: composizione delle due basi, descritta in `PROVENIENZA.txt`. Sì del DM: 31 dicembre 2026.
 - Prompt di partenza: non conservato.
+
+### Pregenerati, gli Eroi di Hammerfist
+
+<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/borin-giuraferro.jpg" width="240"> Borin Giuraferro
+
+<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/dara-occhiolesto.jpg" width="240"> Dara Occhiolesto
+
+<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/harbek-runaforte.jpg" width="240"> Harbek Runaforte
+
+<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/nala-cantapietre.jpg" width="240"> Nala Cantapietre
+
+<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/ragnhild-mantoferro.jpg" width="240"> Ragnhild Mantoferro
+
+<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/yrsa-portastendardo.jpg" width="240"> Yrsa Portastendardo
+
+- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/`, uno per pregenerato, byte per byte come ricevuti.
+- Strumento: Google Gemini; modello non dichiarato. Prompt: non conservati. Seme: nessuno. Caricati dal DM il 30 novembre 2026.
+- Sì del DM all'ingresso nel repo: 31 dicembre 2026.
+- Difetti noti, accettati: rune decorative senza significato su armi, scudi e vesti (Borin, Harbek, Ragnhild); la corda dell'arco di Dara è disegnata in modo ambiguo.
 
 ## Stand-alone, Il Drappo di Tarsilia
 

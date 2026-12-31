@@ -1,4 +1,6 @@
 # Nala Cantapietre, Il Sorriso prima della Lama [RIMANDO]
+
+![Nala Cantapietre](../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/nala-cantapietre.jpg)
 **Role**: ally (pregen giocabile "Eroi di Hammerfist" → PNG dopo, Arco 08)
 **Status**: alive (se sopravvive al giocato); **passa a Dauth** dopo la battaglia (D14, aggancio Torneo ARC-09)
 **Location**: Hammerfist (infiltrazione, flashback) → Dauth (dopo)

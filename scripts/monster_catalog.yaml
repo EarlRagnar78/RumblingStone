@@ -1308,7 +1308,7 @@ monsters:
     cr: 12.0
     faction: hammerfist-hero
     role: ally
-    environment: forest
+    environment: mountain
     source_file: "Bestiario/png/Dara_Occhiolesto.md"
     notes: "uno dei 4 pregen (D6). Appellativo scelto dal DM il 2026-11-14."
   - id: harbek-runaforte-custode-dell-ultima-runa-9f9c11

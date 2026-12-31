@@ -1,4 +1,6 @@
 # Ragnhild Mantoferro, la Mano che Scrive il Fuoco [RIMANDO]
+
+![Ragnhild Mantoferro](../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/ragnhild-mantoferro.jpg)
 **Role**: ally (pregen giocabile "Eroi di Hammerfist" → PNG dopo, Arco 08)
 **Status**: alive (se sopravvive al giocato); **incide la Runa dei Custodi Eterni** dopo la battaglia `[CANONE — DM 2026-11-15]`
 **Location**: Hammerfist (flashback pregen → biblioteca del tempio, dopo)

@@ -1,4 +1,6 @@
 # Harbek Runaforte, Custode dell'Ultima Runa [RIMANDO]
+
+![Harbek Runaforte](../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/harbek-runaforte.jpg)
 **Role**: ally (pregen giocabile "Eroi di Hammerfist" → PNG dopo, Arco 08)
 **Status**: alive (se sopravvive al giocato); **officia il culto dei caduti** dopo la battaglia (D14)
 **Location**: Hammerfist (supporto divino, flashback → tempio, dopo)

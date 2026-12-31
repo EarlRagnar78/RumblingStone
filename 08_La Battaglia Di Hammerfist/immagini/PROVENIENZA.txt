@@ -153,3 +153,23 @@ notte: img2img su una guida disegnata 1536x864, denoise 0.55; rifinitura a
 Prompt
 ------
 I prompt completi stanno in campaign/ai-media-prompts/PROMPT-ADOTTATI.md.
+
+PREGENERATI (gli Eroi di Hammerfist)
+ritratti/borin-giuraferro.jpg · Google Gemini, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-11-30 (caricato dal DM) · Jfs
+  file ricevuto, byte per byte; prompt non conservati; nessun EXIF, XMP o C2PA
+  sha256 del file nel repo 89d22bfeb89b7b9f5990703492e8181ea7337a2d278de032b79f426e6c7b2127
+ritratti/dara-occhiolesto.jpg · Google Gemini, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-11-30 (caricato dal DM) · Jfs
+  file ricevuto, byte per byte; prompt non conservati; nessun EXIF, XMP o C2PA
+  sha256 del file nel repo eab5efa5ad39e0c2979f1ead14802b6c9ea5553ae2fa6ab857f0403a60e905ca
+ritratti/harbek-runaforte.jpg · Google Gemini, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-11-30 (caricato dal DM) · Jfs
+  file ricevuto, byte per byte; prompt non conservati; nessun EXIF, XMP o C2PA
+  sha256 del file nel repo 2d5818ed0493e1e7418774524e2457b865dccfb4348aed3b2e081a80cfdd824a
+ritratti/nala-cantapietre.jpg · Google Gemini, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-11-30 (caricato dal DM) · Jfs
+  file ricevuto, byte per byte; prompt non conservati; nessun EXIF, XMP o C2PA
+  sha256 del file nel repo 6755c5f20bcb6bc94a92363a8470f1d730cdf6d7537b4074fb9a088775fdf0fa
+ritratti/ragnhild-mantoferro.jpg · Google Gemini, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-11-30 (caricato dal DM) · Jfs
+  file ricevuto, byte per byte; prompt non conservati; nessun EXIF, XMP o C2PA
+  sha256 del file nel repo 81e609ceb168f60646e3aaaaa786cef6a25fc53f578fbc9efcf157a72e03d765
+ritratti/yrsa-portastendardo.jpg · Google Gemini, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-11-30 (caricato dal DM) · Jfs
+  file ricevuto, byte per byte; prompt non conservati; nessun EXIF, XMP o C2PA
+  sha256 del file nel repo 65e5241bc1d8f25bd0b7fbc23cebe74c808d371ac581bef1394297e9a0e8ce74

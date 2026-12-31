@@ -2803,11 +2803,11 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
 - [ ] **R-398** Il livello epico del 3.5: oggetti magici epici e progressione delle classi di prestigio epiche
   - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 30 · Milestone: v1.4.0
   - Chiusura: difficoltà 2, fonte SRD 3.5 `epic/` in cache. Gli oggetti magici epici entrano in `epico.toml` come nomi e numeri, con estrattore `--scrivi` e `--check`; la progressione delle 22 classi di prestigio epiche si confronta con le tabelle dell'SRD e le differenze si correggono. Lettore: `dm.py regola epico`.
-  - Misura: `python3 scripts/dm.py regola epico --sistema dnd35`, il 30/12: 0 voci di oggetti magici in `epico.toml`; 22 classi di prestigio epiche presenti per nome, progressione non controllata. Dopo: voci di oggetti e classi controllate, nella PR.
+  - Misura: `python3 scripts/dm.py regola epico --sistema dnd35`, il 30/12: 0 voci di oggetti magici in `epico.toml`; 22 classi di prestigio epiche presenti per nome, progressione non controllata. Dopo, il 31/12: 120 oggetti, 5 tabelle prezzi, 21 progressioni (12 di prestigio e 9 solo epiche; il ventiduesimo titolo apriva una sezione); errata ELH applicate (25/25 in `errata.toml`).
   - Criteri:
-    - [ ] gli oggetti magici epici sono nei dati e corrispondono alla fonte · `python3 -m pytest -q scripts/tests/test_epico_oggetti.py`
-    - [ ] la progressione delle classi di prestigio epiche corrisponde all'SRD · `python3 -m pytest -q scripts/tests/test_epico_prestigio.py`
-    - [ ] il lettore mostra le voci nuove · `python3 -m pytest -q scripts/tests/test_regola_consulta.py -k oggetti_epici`
+    - [x] gli oggetti magici epici sono nei dati e corrispondono alla fonte · `python3 -m pytest -q scripts/tests/test_epico_oggetti.py`
+    - [x] la progressione delle classi di prestigio epiche corrisponde all'SRD · `python3 -m pytest -q scripts/tests/test_epico_prestigio.py`
+    - [x] il lettore mostra le voci nuove · `python3 -m pytest -q scripts/tests/test_regola_consulta.py -k oggetti_epici`
 
 - [ ] **R-399** Ambienti e terreni PF1e della GameMastery Guide
   - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 30 · Milestone: v1.4.0

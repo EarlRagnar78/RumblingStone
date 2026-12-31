@@ -8354,3 +8354,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** 91.000 + 1.371 = 92.371; soglia del 15° a 105.000.
 - **Rimandi:** MS-0462, `campaign/REGISTRO-PX.md` sul ramo di gruppo.
 - **Numero:** MS-0666.
+### MS-0667 · 2026-12-31 · R-398: il livello epico 3.5 e le errata ELH
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** ADR-0206
+- **Nodo:** R-398
+- **Temi:** epico oggetti magici classi di prestigio incantesimi errata elh estrattore
+- **Origine:** «completale» di Jfs del 31/12.
+- **Testo:** tre difetti di lettura di R-292 corretti (trattino U+2011, separatore delle migliaia, glifo Symbol). Create Living Vault resta ai valori SRD: l'errata è in notazione 3.0. Le contraddizioni della fonte stanno nel campo discorde.
+- **Misura:** oggetti epici da 0 a 120; progressioni da 0 a 21; CD di incantesimi che non tornano da 6 a 1; errata.toml 25/25.
+- **Questioni aperte:** Create Living Vault, Epic Dwarven Defender (Trap Sense), lista talenti Epic Psychic Warrior.
+- **Rimandi:** R-398, ADR-0206.
+- **Numero:** MS-0667.

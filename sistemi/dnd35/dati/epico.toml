@@ -1,8 +1,9 @@
 # sistemi/dnd35/dati/epico.toml — il livello epico del 3.5
 #
-# GENERATO da plans/esperimenti/r292-mitico-epico/estrai_mitico_epico.py da SRD 3.5, Epic Spells e Epic Class
-# Progressions (olimot/srd-v3.5-md@c7f30a0c, Open Game Content, OGL 1.0a). Non si corregge a mano.
-# Solo nome e numeri: CD di Spellcraft, costo di sviluppo, semi, fattori, dadi vita e tabelle (R-292, lotto 8).
+# GENERATO da plans/esperimenti/r292-mitico-epico/estrai_mitico_epico.py da SRD 3.5, Epic Spells, Epic Class
+# Progressions, Epic Prestige Class Progressions e Epic Magic Items (olimot/srd-v3.5-md@c7f30a0c, Open Game Content, OGL 1.0a). Non si corregge a mano.
+# Solo nome e numeri: CD di Spellcraft, costo di sviluppo, semi, fattori, dadi vita e tabelle (R-292, lotto 8),
+# prezzi, livelli d'incantatore e progressioni di prestigio (R-398). `discorde` = la fonte si contraddice.
 
 [[incantesimi]]
 nome = "Animus Blast"
@@ -60,9 +61,10 @@ sviluppo_mo = 540000
 sviluppo_giorni = 11
 sviluppo_xp = 21600
 semi = [{ nome = "animate", cd = 25 }, { nome = "large chunk of stone, fortify", cd = 27 }]
-fattori_cd = [20, 184, 105, 28, 15, -20, -200, -9]
+fattori_cd = [20, 184, 105, 28, 15, -20, -200, -9, -133, -1600]
 moltiplicatori_cd = [5]
 rituale = true
+discorde = "costo: scritto 540000 mo, 9.000 mo per punto di CD danno 522000"
 
 [[incantesimi]]
 nome = "Crown of Vermin"
@@ -110,6 +112,7 @@ semi = [{ nome = "slay", cd = 25 }, { nome = "animate dead", cd = 23 }, { nome =
 fattori_cd = [-10, 8, 20]
 moltiplicatori_cd = []
 rituale = false
+discorde = "costo: scritto 738000 mo, 9.000 mo per punto di CD danno 720000"
 
 [[incantesimi]]
 nome = "Dire Winter"
@@ -154,7 +157,7 @@ sviluppo_mo = 450000
 sviluppo_giorni = 9
 sviluppo_xp = 18000
 semi = [{ nome = "summon", cd = 14 }]
-fattori_cd = [10, 24, 20, -187, -240]
+fattori_cd = [10, 24, -187, -240, -3]
 moltiplicatori_cd = [10]
 rituale = true
 
@@ -172,6 +175,7 @@ semi = [{ nome = "transport", cd = 27 }]
 fattori_cd = [2]
 moltiplicatori_cd = []
 rituale = false
+discorde = "PE: scritti 10400, costo/25 dà 10440"
 
 [[incantesimi]]
 nome = "Eclipse"
@@ -188,6 +192,7 @@ semi = [{ nome = "conjure", cd = 21 }, { nome = "transport", cd = 27 }]
 fattori_cd = [40, 2, 10, -18, -40]
 moltiplicatori_cd = []
 rituale = false
+discorde = "PE: scritti 151200, costo/25 dà 15120"
 
 [[incantesimi]]
 nome = "Eidolon"
@@ -262,7 +267,7 @@ sviluppo_giorni = 10
 sviluppo_xp = 18720
 semi = [{ nome = "ward", cd = 14 }]
 fattori_cd = [-18]
-moltiplicatori_cd = []
+moltiplicatori_cd = [5]
 rituale = false
 
 [[incantesimi]]
@@ -277,7 +282,8 @@ sviluppo_xp = 25200
 semi = [{ nome = "reflect", cd = 27 }]
 fattori_cd = [160, 2, -20, -82, -20, -90, -665]
 moltiplicatori_cd = [5]
-rituale = false
+rituale = true
+discorde = "costo: scritto 630000 mo, 9.000 mo per punto di CD danno 612000"
 
 [[incantesimi]]
 nome = "Eternal Freedom"
@@ -290,7 +296,7 @@ sviluppo_giorni = 27
 sviluppo_xp = 54000
 semi = [{ nome = "ward", cd = 14 }]
 fattori_cd = [0, 8, 4, 16, 6, 6, 0, 4, 6, 16, 4, -170, -100]
-moltiplicatori_cd = []
+moltiplicatori_cd = [5]
 rituale = false
 
 [[incantesimi]]
@@ -347,6 +353,7 @@ semi = [{ nome = "ward", cd = 14 }, { nome = "reflect", cd = 27 }]
 fattori_cd = [4, 30, 25]
 moltiplicatori_cd = []
 rituale = false
+discorde = "costo: scritto 927000 mo, 9.000 mo per punto di CD danno 900000"
 
 [[incantesimi]]
 nome = "Let Go of Me"
@@ -420,6 +427,7 @@ semi = [{ nome = "slay", cd = 25 }]
 fattori_cd = [8, 28, 4, 20]
 moltiplicatori_cd = []
 rituale = false
+discorde = "CD di Spellcraft: scritta 86, semi e fattori danno 85"
 
 [[incantesimi]]
 nome = "Mummy Dust"
@@ -464,7 +472,8 @@ sviluppo_xp = 14400
 semi = [{ nome = "conjure", cd = 21 }, { nome = "life", cd = 27 }, { nome = "fortify", cd = 17 }]
 fattori_cd = [20, 12, 6, 33, 15, -50, -20, -200, -100, -187, -150, -10]
 moltiplicatori_cd = [5]
-rituale = false
+rituale = true
+discorde = "costo: scritto 360000 mo, 9.000 mo per punto di CD danno 342000"
 
 [[incantesimi]]
 nome = "Peripety"
@@ -491,7 +500,7 @@ sviluppo_xp = 37440
 semi = [{ nome = "afflict", cd = 19 }]
 fattori_cd = [10, 10, 200, 21, -18, -38, -100]
 moltiplicatori_cd = []
-rituale = false
+rituale = true
 
 [[incantesimi]]
 nome = "Rain of Fire"
@@ -521,7 +530,8 @@ sviluppo_xp = 14400
 semi = [{ nome = "conjure", cd = 21 }]
 fattori_cd = [2, 40, 133, -20, -130, -361, -11, -400, -20]
 moltiplicatori_cd = [5]
-rituale = false
+rituale = true
+discorde = "costo: scritto 360000 mo, 9.000 mo per punto di CD danno 342000"
 
 [[incantesimi]]
 nome = "Ruin"
@@ -682,7 +692,7 @@ sviluppo_mo = 1530000
 sviluppo_giorni = 31
 sviluppo_xp = 61200
 semi = [{ nome = "conjure", cd = 21 }]
-fattori_cd = [2, 196, 8, 19, 60, -18, -121, -21]
+fattori_cd = [2, 196, 8, 19, 60, -18, -121, -21, -1200]
 moltiplicatori_cd = [5]
 rituale = false
 
@@ -1186,4 +1196,1353 @@ righe = [
   ["28th", "Surging euphoria +4"],
   ["29th", "Volatile mind (7 power points)"],
   ["30th", "-"],
+]
+
+[[oggetti]]
+nome = "Acid Warding"
+categoria = "abilita_armatura"
+li = 21
+bonus_prezzo = [{ variante = "", bonus = 6 }]
+
+[[oggetti]]
+nome = "Cold Warding"
+categoria = "abilita_armatura"
+li = 21
+bonus_prezzo = [{ variante = "", bonus = 6 }]
+
+[[oggetti]]
+nome = "Exceptional Arrow Deflection"
+categoria = "abilita_armatura"
+li = 23
+bonus_prezzo = [{ variante = "", bonus = 8 }]
+
+[[oggetti]]
+nome = "Fire Warding"
+categoria = "abilita_armatura"
+li = 21
+bonus_prezzo = [{ variante = "", bonus = 6 }]
+
+[[oggetti]]
+nome = "Great Invulnerability"
+categoria = "abilita_armatura"
+li_varianti = [{ variante = "10/magic", li = 19 }, { variante = "15/magic", li = 20 }, { variante = "5/epic", li = 21 }, { variante = "10/epic", li = 22 }]
+bonus_prezzo = [{ variante = "10/magic", bonus = 4 }, { variante = "15/magic", bonus = 5 }, { variante = "5/epic", bonus = 6 }, { variante = "10/epic", bonus = 7 }]
+
+[[oggetti]]
+nome = "Great Reflection"
+categoria = "abilita_armatura"
+li = 25
+bonus_prezzo = [{ variante = "", bonus = 10 }]
+
+[[oggetti]]
+nome = "Great Spell Resistance"
+categoria = "abilita_armatura"
+li_varianti = [{ variante = "SR 21", li = 21 }, { variante = "SR 23", li = 22 }, { variante = "SR 25", li = 23 }, { variante = "SR 27", li = 24 }]
+bonus_prezzo = [{ variante = "SR 21", bonus = 6 }, { variante = "SR 23", bonus = 7 }, { variante = "SR 25", bonus = 8 }, { variante = "SR 27", bonus = 9 }]
+
+[[oggetti]]
+nome = "Infinite Arrow Deflection"
+categoria = "abilita_armatura"
+li = 21
+bonus_prezzo = [{ variante = "", bonus = 6 }]
+
+[[oggetti]]
+nome = "Lightning Warding"
+categoria = "abilita_armatura"
+li = 21
+bonus_prezzo = [{ variante = "", bonus = 6 }]
+
+[[oggetti]]
+nome = "Negating"
+categoria = "abilita_armatura"
+li = 20
+bonus_prezzo = [{ variante = "", bonus = 5 }]
+
+[[oggetti]]
+nome = "Sonic Warding"
+categoria = "abilita_armatura"
+li = 21
+bonus_prezzo = [{ variante = "", bonus = 6 }]
+
+[[oggetti]]
+nome = "Antimagic Armor"
+categoria = "armatura"
+li = 21
+prezzo_mo = 871500
+creare_mo = 436500
+creare_pe = 18700
+
+[[oggetti]]
+nome = "Armor of the Abyssal Horde"
+categoria = "armatura"
+li = 20
+prezzo_mo = 768260
+creare_mo = 385260
+creare_pe = 17660
+
+[[oggetti]]
+nome = "Armor of the Celestial Battalion"
+categoria = "armatura"
+li = 20
+prezzo_mo = 616300
+creare_mo = 308300
+creare_pe = 16160
+
+[[oggetti]]
+nome = "Bulwark of the Great Dragon"
+categoria = "armatura"
+li = 20
+prezzo_mo = 1612970
+creare_mo = 806570
+creare_pe = 26128
+prezzo_tabella_mo = 1612980
+discorde = "la descrizione scrive 1612970 mo, la tabella casuale 1612980 mo"
+
+[[oggetti]]
+nome = "Dragonskin Armor"
+categoria = "armatura"
+li = 24
+prezzo_mo = 564550
+creare_mo = 283250
+creare_pe = 15629
+
+[[oggetti]]
+nome = "Shapeshifter’s Armor"
+categoria = "armatura"
+li = 21
+prezzo_mo = 400165
+creare_mo = 200165
+creare_pe = 14000
+
+[[oggetti]]
+nome = "Warlord’s Breastplate"
+categoria = "armatura"
+li = 21
+prezzo_mo = 416200
+creare_mo = 210200
+creare_pe = 14120
+
+[[oggetti]]
+nome = "Acidic Blast"
+categoria = "abilita_arma"
+li = 21
+bonus_prezzo = [{ variante = "", bonus = 6 }]
+
+[[oggetti]]
+nome = "Anarchic Power"
+categoria = "abilita_arma"
+li = 21
+bonus_prezzo = [{ variante = "", bonus = 8 }]
+
+[[oggetti]]
+nome = "Axiomatic Power"
+categoria = "abilita_arma"
+li = 23
+bonus_prezzo = [{ variante = "", bonus = 8 }]
+
+[[oggetti]]
+nome = "Distant Shot"
+categoria = "abilita_arma"
+li = 21
+bonus_prezzo = [{ variante = "", bonus = 6 }]
+
+[[oggetti]]
+nome = "Dread"
+categoria = "abilita_arma"
+li = 22
+bonus_prezzo = [{ variante = "", bonus = 7 }]
+
+[[oggetti]]
+nome = "Everdancing"
+categoria = "abilita_arma"
+li = 23
+bonus_prezzo = [{ variante = "", bonus = 8 }]
+
+[[oggetti]]
+nome = "Fiery Blast"
+categoria = "abilita_arma"
+li = 21
+bonus_prezzo = [{ variante = "", bonus = 6 }]
+
+[[oggetti]]
+nome = "Holy Power"
+categoria = "abilita_arma"
+li = 23
+bonus_prezzo = [{ variante = "", bonus = 8 }]
+
+[[oggetti]]
+nome = "Icy Blast"
+categoria = "abilita_arma"
+li = 21
+bonus_prezzo = [{ variante = "", bonus = 6 }]
+
+[[oggetti]]
+nome = "Lightning Blast"
+categoria = "abilita_arma"
+li = 21
+bonus_prezzo = [{ variante = "", bonus = 6 }]
+
+[[oggetti]]
+nome = "Mighty Disruption"
+categoria = "abilita_arma"
+li = 21
+bonus_prezzo = [{ variante = "", bonus = 6 }]
+
+[[oggetti]]
+nome = "Sonic Blast"
+categoria = "abilita_arma"
+li = 21
+bonus_prezzo = [{ variante = "", bonus = 6 }]
+
+[[oggetti]]
+nome = "Triple-Throw"
+categoria = "abilita_arma"
+li = 21
+bonus_prezzo = [{ variante = "", bonus = 6 }]
+
+[[oggetti]]
+nome = "Unerring Accuracy"
+categoria = "abilita_arma"
+li = 21
+bonus_prezzo = [{ variante = "", bonus = 6 }]
+
+[[oggetti]]
+nome = "Unholy Power"
+categoria = "abilita_arma"
+li = 23
+bonus_prezzo = [{ variante = "", bonus = 8 }]
+
+[[oggetti]]
+nome = "Backstabber"
+categoria = "arma"
+li = 21
+prezzo_mo = 770310
+creare_mo = 385310
+creare_pe = 17700
+
+[[oggetti]]
+nome = "Chaosbringer"
+categoria = "arma"
+li = 23
+prezzo_mo = 4025350
+creare_mo = 2012850
+creare_pe = 50250
+
+[[oggetti]]
+nome = "Elven Greatbow"
+categoria = "arma"
+li = 23
+prezzo_mo = 2900400
+creare_mo = 1450400
+creare_pe = 39400
+discorde = "PE di creazione: scritti 39400, la formula prezzo/100 + 10.000 dà 39004"
+
+[[oggetti]]
+nome = "Everwhirling Chain"
+categoria = "arma"
+li = 23
+prezzo_mo = 5220325
+creare_mo = 2610325
+creare_pe = 52200
+discorde = "PE di creazione: scritti 52200, la formula prezzo/100 + 10.000 dà 62203"
+
+[[oggetti]]
+nome = "Finaldeath"
+categoria = "arma"
+li = 22
+prezzo_mo = 3580308
+creare_mo = 1790308
+creare_pe = 45800
+
+[[oggetti]]
+nome = "Gripsoul"
+categoria = "arma"
+li = 27
+prezzo_mo = 1856500
+creare_mo = 934500
+creare_pe = 28440
+discorde = "PE di creazione: scritti 28440, la formula prezzo/100 + 10.000 dà 28565"
+
+[[oggetti]]
+nome = "Holy Devastator"
+categoria = "arma"
+li = 23
+prezzo_mo = 4620315
+creare_mo = 2310315
+creare_pe = 56200
+
+[[oggetti]]
+nome = "Mace of Ruin"
+categoria = "arma"
+li = 21
+prezzo_mo = 1000312
+creare_mo = 500312
+creare_pe = 20000
+
+[[oggetti]]
+nome = "Quarterstaff of Alacrity"
+categoria = "arma"
+li = 21
+prezzo_mo = 462600
+creare_mo = 231600
+creare_pe = 14620
+
+[[oggetti]]
+nome = "Souldrinker"
+categoria = "arma"
+li = 21
+prezzo_mo = 478335
+creare_mo = 239315
+creare_pe = 14780
+
+[[oggetti]]
+nome = "Stormbrand"
+categoria = "arma"
+li = 21
+prezzo_mo = 235350
+creare_mo = 117850
+creare_pe = 12350
+
+[[oggetti]]
+nome = "Unholy Despoiler"
+categoria = "arma"
+li = 23
+prezzo_mo = 4650315
+creare_mo = 2325315
+creare_pe = 56500
+prezzo_tabella_mo = 4620315
+discorde = "la descrizione scrive 4650315 mo, la tabella casuale 4620315 mo"
+
+[[oggetti]]
+nome = "Universal Energy Resistance, Minor"
+categoria = "anello"
+li = 15
+prezzo_mo = 84000
+epico = false
+
+[[oggetti]]
+nome = "Adamant Law"
+categoria = "anello"
+li = 15
+prezzo_mo = 250000
+
+[[oggetti]]
+nome = "Chaotic Fury"
+categoria = "anello"
+li = 15
+prezzo_mo = 250000
+
+[[oggetti]]
+nome = "Energy Immunity"
+categoria = "anello"
+li = 20
+prezzo_mo = 240000
+
+[[oggetti]]
+nome = "Protection"
+categoria = "anello"
+li = 20
+prezzi = [{ variante = "+6", mo = 720000 }, { variante = "+7", mo = 980000 }, { variante = "+8", mo = 1280000 }, { variante = "+9", mo = 1620000 }, { variante = "+10", mo = 2000000 }]
+
+[[oggetti]]
+nome = "Epic Wizardry"
+categoria = "anello"
+li_varianti = [{ variante = "epic wizardry V", li = 23 }, { variante = "epic wizardry VI", li = 26 }, { variante = "epic wizardry VII", li = 29 }, { variante = "epic wizardry VIII", li = 32 }, { variante = "epic wizardry IX", li = 35 }]
+prezzi = [{ variante = "epic wizardry V", mo = 250000 }, { variante = "epic wizardry VI", mo = 360000 }, { variante = "epic wizardry VII", mo = 490000 }, { variante = "epic wizardry VIII", mo = 640000 }, { variante = "epic wizardry IX", mo = 810000 }]
+
+[[oggetti]]
+nome = "Ineffable Evil"
+categoria = "anello"
+li = 15
+prezzo_mo = 250000
+
+[[oggetti]]
+nome = "Ironskin"
+categoria = "anello"
+li = 20
+prezzo_mo = 400000
+
+[[oggetti]]
+nome = "Rapid Healing"
+categoria = "anello"
+li = 20
+prezzo_mo = 300000
+
+[[oggetti]]
+nome = "Sequestering"
+categoria = "anello"
+li = 20
+prezzo_mo = 300000
+
+[[oggetti]]
+nome = "Universal Energy Immunity"
+categoria = "anello"
+li = 20
+prezzo_mo = 2160000
+
+[[oggetti]]
+nome = "Universal Energy Resistance, Greater"
+categoria = "anello"
+li = 20
+prezzo_mo = 308000
+creare_mo = 154000
+creare_pe = 13080
+
+[[oggetti]]
+nome = "Virtuous Good"
+categoria = "anello"
+li = 15
+prezzo_mo = 250000
+creare_mo = 125000
+creare_pe = 12500
+
+[[oggetti]]
+nome = "Weaponbreaking"
+categoria = "anello"
+li = 20
+prezzo_mo = 600000
+creare_mo = 300000
+creare_pe = 16000
+
+[[oggetti]]
+nome = "Epic Psionics"
+categoria = "anello"
+li_tipo = "manifestatore"
+li_varianti = [{ variante = "epic psionics V", li = 23 }, { variante = "epic psionics VI", li = 26 }, { variante = "epic psionics VII", li = 29 }, { variante = "epic psionics VIII", li = 32 }, { variante = "epic psionics IX", li = 35 }]
+prezzi = [{ variante = "epic psionics V", mo = 250000 }, { variante = "epic psionics VI", mo = 360000 }, { variante = "epic psionics VII", mo = 490000 }, { variante = "epic psionics VIII", mo = 640000 }, { variante = "epic psionics IX", mo = 810000 }]
+
+[[oggetti]]
+nome = "Besiegement"
+categoria = "verga"
+li = 24
+prezzo_mo = 447745
+creare_mo = 224025
+creare_pe = 14474
+
+[[oggetti]]
+nome = "Epic Absorption"
+categoria = "verga"
+li = 23
+prezzo_mo = 1500000
+
+[[oggetti]]
+nome = "Epic Cancellation"
+categoria = "verga"
+li = 25
+prezzo_mo = 330000
+
+[[oggetti]]
+nome = "Epic Might"
+categoria = "verga"
+li = 30
+prezzo_mo = 4293432
+creare_mo = 2151372
+creare_pe = 52841
+discorde = "PE di creazione: scritti 52841, la formula prezzo/100 + 10.000 dà 52934"
+
+[[oggetti]]
+nome = "Epic Negation"
+categoria = "verga"
+li = 24
+prezzo_mo = 446000
+
+[[oggetti]]
+nome = "Epic Rulership"
+categoria = "verga"
+li = 25
+prezzo_mo = 575000
+creare_mo = 300000
+creare_pe = 15500
+discorde = "PE di creazione: scritti 15500, la formula prezzo/100 + 10.000 dà 15750"
+
+[[oggetti]]
+nome = "Epic Spellcaster"
+categoria = "verga"
+li = 21
+prezzo_mo = 245400
+prezzo_tabella_mo = 245000
+discorde = "la descrizione scrive 245400 mo, la tabella casuale 245000 mo"
+
+[[oggetti]]
+nome = "Epic Splendor"
+categoria = "verga"
+li = 21
+prezzo_mo = 297400
+creare_mo = 191200
+creare_pe = 12124
+prezzo_tabella_mo = 297000
+discorde = "la descrizione scrive 297400 mo, la tabella casuale 297000 mo; PE di creazione: scritti 12124, la formula prezzo/100 + 10.000 dà 12974"
+
+[[oggetti]]
+nome = "Excellent Magic"
+categoria = "verga"
+li = 21
+prezzo_mo = 650000
+creare_mo = 325000
+creare_pe = 26000
+discorde = "PE di creazione: scritti 26000, la formula prezzo/100 + 10.000 dà 16500"
+
+[[oggetti]]
+nome = "Fortification"
+categoria = "verga"
+li = 24
+prezzo_mo = 465665
+creare_mo = 231985
+creare_pe = 14634
+
+[[oggetti]]
+nome = "Invulnerability"
+categoria = "verga"
+li = 20
+prezzo_mo = 600000
+
+[[oggetti]]
+nome = "Nightmares"
+categoria = "verga"
+li = 21
+prezzo_mo = 284000
+
+[[oggetti]]
+nome = "Paradise"
+categoria = "verga"
+li = 24
+prezzo_mo = 610000
+
+[[oggetti]]
+nome = "The Path"
+categoria = "verga"
+li = 21
+prezzo_mo = 306870
+
+[[oggetti]]
+nome = "Restless Death"
+categoria = "verga"
+li = 21
+prezzo_mo = 625000
+
+[[oggetti]]
+nome = "Wyrm"
+categoria = "verga"
+li_varianti = [{ variante = "white or brass", li = 34 }, { variante = "black or copper", li = 35 }, { variante = "green or bronze", li = 36 }, { variante = "blue or silver", li = 37 }, { variante = "red or gold", li = 38 }]
+prezzi = [{ variante = "brass or white", mo = 1458200 }, { variante = "black or copper", mo = 1562600 }, { variante = "bronze or green", mo = 1670600 }, { variante = "blue or silver", mo = 1782200 }, { variante = "gold or red", mo = 1897400 }]
+creare = [{ variante = "brass or white", mo = 729400, pe = 24576 }, { variante = "black or copper", mo = 781600, pe = 25620 }, { variante = "bronze or green", mo = 835600, pe = 26700 }, { variante = "blue or silver", mo = 891400, pe = 27816 }, { variante = "gold or red", mo = 949000, pe = 28968 }]
+
+[[oggetti]]
+nome = "Cosmos"
+categoria = "bastone"
+li = 27
+prezzo_mo = 683437
+prezzo_tabella_mo = 683487
+discorde = "la descrizione scrive 683437 mo, la tabella casuale 683487 mo"
+
+[[oggetti]]
+nome = "Domination"
+categoria = "bastone"
+li = 21
+prezzo_mo = 464400
+
+[[oggetti]]
+nome = "Fiery Power"
+categoria = "bastone"
+li = 25
+prezzo_mo = 500000
+
+[[oggetti]]
+nome = "The Hierophants"
+categoria = "bastone"
+li = 27
+prezzo_mo = 501187
+
+[[oggetti]]
+nome = "Mighty Force"
+categoria = "bastone"
+li = 21
+prezzo_mo = 265000
+
+[[oggetti]]
+nome = "Nature’s Fury"
+categoria = "bastone"
+li = 21
+prezzo_mo = 500000
+
+[[oggetti]]
+nome = "Necromancy"
+categoria = "bastone"
+li = 27
+prezzo_mo = 1505312
+creare_mo = 1290156
+creare_pe = 14303
+discorde = "PE di creazione: scritti 14303, la formula prezzo/100 + 10.000 dà 25053"
+
+[[oggetti]]
+nome = "Planar Might"
+categoria = "bastone"
+li = 21
+prezzo_mo = 460000
+
+[[oggetti]]
+nome = "Prism"
+categoria = "bastone"
+li = 21
+prezzo_mo = 326812
+
+[[oggetti]]
+nome = "Rapid Barrage"
+categoria = "bastone"
+li = 25
+prezzo_mo = 417750
+
+[[oggetti]]
+nome = "Spheres"
+categoria = "bastone"
+li = 21
+prezzo_mo = 228375
+
+[[oggetti]]
+nome = "Walls"
+categoria = "bastone"
+li = 30
+prezzo_mo = 275625
+
+[[oggetti]]
+nome = "Winter"
+categoria = "bastone"
+li = 24
+prezzo_mo = 292500
+
+[[oggetti]]
+nome = "Amulet of Epic Natural Armor"
+categoria = "meraviglioso"
+li = 20
+prezzi = [{ variante = "+6", mo = 720000 }, { variante = "+7", mo = 980000 }, { variante = "+8", mo = 1280000 }, { variante = "+9", mo = 1620000 }, { variante = "+10", mo = 2000000 }]
+
+[[oggetti]]
+nome = "Belt of Epic Strength"
+categoria = "meraviglioso"
+li = 20
+prezzi = [{ variante = "+8", mo = 640000 }, { variante = "+10", mo = 1000000 }, { variante = "+12", mo = 1440000 }]
+peso_lb = "1"
+
+[[oggetti]]
+nome = "Boots of Swiftness"
+categoria = "meraviglioso"
+li = 20
+prezzo_mo = 256000
+peso_lb = "1"
+
+[[oggetti]]
+nome = "Bracers of Epic Armor"
+categoria = "meraviglioso"
+li = 20
+prezzi = [{ variante = "+11", mo = 1210000 }, { variante = "+12", mo = 1440000 }, { variante = "+13", mo = 1690000 }, { variante = "+14", mo = 1960000 }, { variante = "+15", mo = 2250000 }]
+peso_lb = "1"
+
+[[oggetti]]
+nome = "Bracers of Epic Health"
+categoria = "meraviglioso"
+li = 20
+prezzi = [{ variante = "+8", mo = 640000 }, { variante = "+10", mo = 1000000 }, { variante = "+12", mo = 1440000 }]
+peso_lb = "1"
+
+[[oggetti]]
+nome = "Bracers of Relentless Might"
+categoria = "meraviglioso"
+li = 20
+prezzo_mo = 4384000
+peso_lb = "1"
+
+[[oggetti]]
+nome = "Cabinet of Feasting"
+categoria = "meraviglioso"
+li = 40
+prezzo_mo = 288000
+peso_lb = "20"
+
+[[oggetti]]
+nome = "Cloak of Epic Charisma"
+categoria = "meraviglioso"
+li = 20
+prezzi = [{ variante = "+8", mo = 640000 }, { variante = "+10", mo = 1000000 }, { variante = "+12", mo = 1440000 }]
+peso_lb = "1"
+
+[[oggetti]]
+nome = "Cloak of Epic Resistance"
+categoria = "meraviglioso"
+li = 20
+prezzi = [{ variante = "+6", mo = 360000 }, { variante = "+7", mo = 490000 }, { variante = "+8", mo = 640000 }, { variante = "+9", mo = 810000 }, { variante = "+10", mo = 1000000 }]
+peso_lb = "1"
+
+[[oggetti]]
+nome = "Gate Key"
+categoria = "meraviglioso"
+li = 21
+prezzo_mo = 378000
+peso_lb = "1"
+
+[[oggetti]]
+nome = "Gloves of Epic Dexterity"
+categoria = "meraviglioso"
+li = 20
+prezzi = [{ variante = "+8", mo = 640000 }, { variante = "+10", mo = 1000000 }, { variante = "+12", mo = 1440000 }]
+
+[[oggetti]]
+nome = "Headband of Epic Intellect"
+categoria = "meraviglioso"
+li = 20
+prezzi = [{ variante = "+8", mo = 640000 }, { variante = "+10", mo = 1000000 }, { variante = "+12", mo = 1440000 }]
+
+[[oggetti]]
+nome = "Horseshoes of the Peerless Steed"
+categoria = "meraviglioso"
+li = 20
+prezzo_mo = 217000
+peso_lb = "1"
+
+[[oggetti]]
+nome = "Mantle of Epic Spell Resistance"
+categoria = "meraviglioso"
+li = 29
+prezzo_mo = 290000
+peso_lb = "1"
+
+[[oggetti]]
+nome = "Mantle of Great Stealth"
+categoria = "meraviglioso"
+li = 20
+prezzo_mo = 242000
+peso_lb = "1"
+
+[[oggetti]]
+nome = "Periapt of Epic Wisdom"
+categoria = "meraviglioso"
+li = 20
+prezzi = [{ variante = "+8", mo = 640000 }, { variante = "+10", mo = 1000000 }, { variante = "+12", mo = 1440000 }]
+
+[[oggetti]]
+nome = "Everfull Purse"
+categoria = "artefatto_minore"
+li = 20
+peso_lb = "1/2"
+
+[[oggetti]]
+nome = "Libram of Gainful Conjuration"
+categoria = "artefatto_minore"
+li = 19
+peso_lb = "3"
+
+[[oggetti]]
+nome = "Libram of Ineffable Damnation"
+categoria = "artefatto_minore"
+li = 19
+peso_lb = "3"
+
+[[oggetti]]
+nome = "Libram of Silver Magic"
+categoria = "artefatto_minore"
+li = 19
+peso_lb = "3"
+
+[[oggetti]]
+nome = "Manual of Puissant Skill at Arms"
+categoria = "artefatto_minore"
+li = 19
+peso_lb = "3"
+
+[[oggetti]]
+nome = "Manual of Stealthy Pilfering"
+categoria = "artefatto_minore"
+li = 19
+peso_lb = "3"
+
+[[oggetti]]
+nome = "Rogue’s Dice"
+categoria = "artefatto_minore"
+li = 20
+
+[[oggetti]]
+nome = "Axe of the Dwarvish Lords"
+categoria = "artefatto_maggiore"
+
+[[oggetti]]
+nome = "Codex of the Infinite Planes"
+categoria = "artefatto_maggiore"
+
+[[oggetti]]
+nome = "Cup and Talisman of the Demigod"
+categoria = "artefatto_maggiore"
+
+[[oggetti]]
+nome = "Eye of the Orc"
+categoria = "artefatto_maggiore"
+
+[[oggetti]]
+nome = "Golem Armor"
+categoria = "artefatto_maggiore"
+
+[[oggetti]]
+nome = "Invulnerable Coat"
+categoria = "artefatto_maggiore"
+
+[[oggetti]]
+nome = "Iron Gauntlet of War"
+categoria = "artefatto_maggiore"
+
+[[oggetti]]
+nome = "Ring of Nine Facets"
+categoria = "artefatto_maggiore"
+
+[[tabelle_oggetti]]
+nome = "Armor and Shields"
+colonne = ["Enhancement Bonus", "Market Price"]
+righe = [
+  ["+1 shield", "+1,000 gp"],
+  ["+1 armor", "+1,000 gp"],
+  ["+2 shield", "+4,000 gp"],
+  ["+2 armor", "+4,000 gp"],
+  ["+3 shield", "+9,000 gp"],
+  ["+3 armor", "+9,000 gp"],
+  ["+4 shield", "+16,000 gp"],
+  ["+4 armor", "+16,000 gp"],
+  ["+5 shield", "+25,000 gp"],
+  ["+5 armor", "+25,000 gp"],
+  ["+6 shield", "+360,000 gp"],
+  ["+6 armor", "+360,000 gp"],
+  ["+7 shield", "+490,000 gp"],
+  ["+7 armor", "+490,000 gp"],
+  ["+8 shield", "+640,000 gp"],
+  ["+8 armor", "+640,000 gp"],
+  ["+9 shield", "+810,000 gp"],
+  ["+9 armor", "+810,000 gp"],
+  ["+10 shield", "+1,000,000 gp"],
+  ["+10 armor", "+1,000,000 gp"],
+]
+
+[[tabelle_oggetti]]
+nome = "Epic Armor and Shields"
+colonne = ["Enhancement Bonus", "Market Price"]
+righe = [
+  ["+11", "+1,210,000 gp"],
+  ["+12", "+1,440,000 gp"],
+  ["+13", "+1,690,000 gp"],
+  ["+14", "+1,960,000 gp"],
+  ["+15", "+2,250,000 gp"],
+  ["+16", "+2,560,000 gp"],
+  ["+17", "+2,890,000 gp"],
+  ["+18", "+3,240,000 gp"],
+  ["+19", "+3,610,000 gp"],
+  ["+20", "+4,000,000 gp"],
+]
+
+[[tabelle_oggetti]]
+nome = "Weapons"
+colonne = ["Enhancement Bonus", "Market Price"]
+righe = [
+  ["+1", "+2,000 gp"],
+  ["+2", "+8,000 gp"],
+  ["+3", "+18,000 gp"],
+  ["+4", "+32,000 gp"],
+  ["+5", "+50,000 gp"],
+  ["+6", "+720,000 gp"],
+  ["+7", "+980,000 gp"],
+  ["+8", "+1,280,000 gp"],
+  ["+9", "+1,620,000 gp"],
+  ["+10", "+2,000,000 gp"],
+]
+
+[[tabelle_oggetti]]
+nome = "Epic Weapons"
+colonne = ["Enhancement Bonus", "Market Price"]
+righe = [
+  ["+11", "+2,420,000 gp"],
+  ["+12", "+2,880,000 gp"],
+  ["+13", "+3,380,000 gp"],
+  ["+14", "+3,920,000 gp"],
+  ["+15", "+4,500,000 gp"],
+  ["+16", "+5,120,000 gp"],
+  ["+17", "+5,780,000 gp"],
+  ["+18", "+6,480,000 gp"],
+  ["+19", "+7,220,000 gp"],
+  ["+20", "+8,000,000 gp"],
+]
+
+[[tabelle_oggetti]]
+nome = "Epic Scroll Spell Levels"
+colonne = ["Spell Level", "Spell's Caster Level", "Market Price", "XP Cost"]
+righe = [
+  ["10th", "21st", "5,250 gp", "1,210 XP"],
+  ["11th", "22nd", "6,050 gp", "1,242 XP"],
+  ["12th", "23rd", "6,900 gp", "1,276 XP"],
+  ["13th", "24th", "7,800 gp", "1,312 XP"],
+  ["14th", "25th", "8,750 gp", "1,350 XP"],
+  ["15th", "26th", "9,750 gp", "1,390 XP"],
+  ["16th", "27th", "10,800 gp", "1,432 XP"],
+  ["17th", "28th", "11,900 gp", "1,476 XP"],
+  ["18th", "29th", "13,050 gp", "1,522 XP"],
+  ["19th", "30th", "14,250 gp", "1,570 XP"],
+]
+
+[[classi_prestigio]]
+nome = "Epic Arcane Archer"
+tipo = "progressione"
+dado_vita = 8
+punti_abilita = 4
+talento_bonus_ogni = 4
+talento_bonus_oltre = 10
+talento_bonus_primo = 14
+talenti_bonus = ["Blinding Speed", "Combat Archery", "Distant Shot", "Epic Prowess", "Epic Speed", "Epic Toughness", "Epic Weapon Focus (any bow other than a crossbow)", "Improved Arrow of Death", "Improved Combat Casting", "Improved Low-Light Vision", "Improved Manyshot", "Swarm of Arrows", "Uncanny Accuracy"]
+colonne = ["Level", "Special"]
+righe = [
+  ["11th", "Enchant arrow +6"],
+  ["12th", "-"],
+  ["13th", "Enchant arrow +7"],
+  ["14th", "Bonus feat"],
+  ["15th", "Enchant arrow +8"],
+  ["16th", "-"],
+  ["17th", "Enchant arrow +9"],
+  ["18th", "Bonus feat"],
+  ["19th", "Enchant arrow +10"],
+  ["20th", "-"],
+]
+
+[[classi_prestigio]]
+nome = "Epic Arcane Trickster"
+tipo = "progressione"
+dado_vita = 4
+punti_abilita = 4
+talento_bonus_ogni = 4
+talento_bonus_oltre = 10
+discorde = "talento bonus: il testo dice ogni 4 livelli oltre il 10°; la tabella lo segna a: nessun livello"
+talenti_bonus = ["Automatic Silent Spell", "Automatic Still Spell", "Blinding Speed", "Epic Skill Focus", "Improved Combat Casting", "Improved Sneak Attack", "Improved Spell Capacity", "Lingering Damage", "Self-Concealment", "Sneak Attack of Opportunity", "Spell Knowledge", "Spell Opportunity", "Spell Stowaway"]
+colonne = ["Level", "Special"]
+righe = [
+  ["11th", "Impromptu sneak attack 3/day"],
+  ["12th", "Sneak attack +8d6"],
+  ["13th", "Ranged legerdemain 4/day"],
+  ["14th", "Sneak attack +9d6"],
+  ["15th", "Impromptu sneak attack 4/day"],
+  ["16th", "Sneak attack +10d6"],
+  ["17th", "Ranged legerdemain 5/day"],
+  ["18th", "Sneak attack +11d6"],
+  ["19th", "Impromptu sneak attack 5/day"],
+  ["20th", "Sneak attack +12d6"],
+]
+
+[[classi_prestigio]]
+nome = "Epic Assassin"
+tipo = "progressione"
+dado_vita = 6
+punti_abilita = 4
+talento_bonus_ogni = 4
+talento_bonus_oltre = 10
+talento_bonus_primo = 14
+talenti_bonus = ["Dexterous Fortitude", "Dexterous Will", "Improved Combat Casting", "Improved Death Attack", "Improved Sneak Attack", "Improved Spell Capacity", "Legendary Tracker", "Lingering Damage", "Sneak Attack of Opportunity", "Spell Knowledge", "Spontaneous Spell", "Superior Initiative", "Tenacious Magic", "Uncanny Accuracy"]
+colonne = ["Level", "Special"]
+righe = [
+  ["11th", "Sneak attack +6d6"],
+  ["12th", "+6 save against poison"],
+  ["13th", "Sneak attack +7d6"],
+  ["14th", "+7 save against poison, bonus feat"],
+  ["15th", "Sneak attack +8d6"],
+  ["16th", "+8 save against poison"],
+  ["17th", "Sneak attack +9d6"],
+  ["18th", "+9 save against poison, bonus feat"],
+  ["19th", "Sneak attack +10d6"],
+  ["20th", "+10 save against poison"],
+]
+
+[[classi_prestigio]]
+nome = "Epic Blackguard"
+tipo = "progressione"
+dado_vita = 10
+punti_abilita = 2
+talento_bonus_ogni = 3
+talento_bonus_oltre = 10
+talento_bonus_primo = 13
+talenti_bonus = ["Armor Skin", "Devastating Critical", "Epic Leadership", "Epic Prowess", "Epic Reputation", "Epic Toughness", "Epic Weapon Focus", "Great Smiting", "Improved Aura of Despair", "Improved Combat Casting", "Improved Sneak Attack", "Improved Spell Capacity", "Legendary Commander", "Legendary Rider", "Lingering Damage", "Negative Energy Burst", "Overwhelming Critical", "Perfect Health", "Permanent Emanation", "Planar Turning", "Spontaneous Spell", "Undead Mastery", "Unholy Strike", "Widen Aura of Despair", "Zone of Animation"]
+colonne = ["Level", "Special"]
+righe = [
+  ["11th", "-"],
+  ["12th", "-"],
+  ["13th", "Sneak attack +4d6, bonus feat"],
+  ["14th", "-"],
+  ["15th", "Smite good 4/day"],
+  ["16th", "Sneak attack +5d6, bonus feat"],
+  ["17th", "-"],
+  ["18th", "-"],
+  ["19th", "Sneak attack +6d6, bonus feat"],
+  ["20th", "Smite good 5/day"],
+]
+
+[[classi_prestigio]]
+nome = "Epic Dragon Disciple"
+tipo = "progressione"
+dado_vita = 12
+punti_abilita = 2
+talento_bonus_ogni = 4
+talento_bonus_oltre = 10
+talento_bonus_primo = 14
+talenti_bonus = ["Armor Skin", "Damage Reduction", "Epic Prowess", "Epic Skill Focus (Knowledge [arcana])", "Epic Toughness", "Extended Life Span", "Flyby Attack", "Great Charisma", "Great Constitution", "Great Strength", "Hover", "Improved Combat Casting", "Improved Darkvision", "Improved Spell Capacity", "Improved Spell Resistance", "Snatch", "Spell Knowledge", "Wingover"]
+colonne = ["Level", "Special"]
+righe = [
+  ["11th", "-"],
+  ["12th", "-"],
+  ["13th", "Breath weapon (8d8), natural armor +5"],
+  ["14th", "Bonus feat"],
+  ["15th", "-"],
+  ["16th", "Natural armor +6"],
+  ["17th", "Breath weapon (10d8)"],
+  ["18th", "Bonus feat"],
+  ["19th", "Natural armor +7"],
+  ["20th", "-"],
+]
+
+[[classi_prestigio]]
+nome = "Epic Duelist"
+tipo = "progressione"
+dado_vita = 10
+punti_abilita = 4
+talento_bonus_ogni = 3
+talento_bonus_oltre = 10
+talento_bonus_primo = 13
+talenti_bonus = ["Blinding Speed", "Epic Prowess", "Epic Reputation", "Epic Skill Focus", "Epic Speed", "Epic Weapon Focus (rapier)", "Exceptional Deflection", "Improved Combat Reflexes", "Improved Whirlwind Attack", "Infinite Deflection", "Perfect Two-Weapon Fighting", "Superior Initiative", "Two-Weapon Rend"]
+colonne = ["Level", "Special"]
+righe = [
+  ["11th", "-"],
+  ["12th", "-"],
+  ["13th", "Bonus feat"],
+  ["14th", "-"],
+  ["15th", "Precise strike +3d6"],
+  ["16th", "Bonus feat"],
+  ["17th", "-"],
+  ["18th", "-"],
+  ["19th", "Bonus feat"],
+  ["20th", "Precise strike +4d6"],
+]
+
+[[classi_prestigio]]
+nome = "Epic Dwarven Defender"
+tipo = "progressione"
+dado_vita = 12
+punti_abilita = 2
+talento_bonus_ogni = 5
+talento_bonus_oltre = 10
+discorde = "talento bonus: il testo della copia SRD dice ogni 5 livelli oltre il 10°; la tabella delle errata lo segna a: 13°, 16°, 19°, e non segna il Trap Sense che il testo dà"
+talenti_bonus = ["Armor Skin", "Bulwark of Defense", "Damage Reduction", "Devastating Critical", "Energy Resistance", "Epic Endurance", "Epic Prowess", "Epic Toughness", "Epic Weapon Focus", "Fast Healing", "Improved Combat Reflexes", "Improved Dark-vision", "Instant Reload", "Mobile Defense", "Overwhelming Critical", "Perfect Health", "Spellcasting Harrier"]
+colonne = ["Level", "AC Bonus", "Special"]
+righe = [
+  ["11th", "+4", "Defensive stance 6/day"],
+  ["12th", "+4", "-"],
+  ["13th", "+5", "Defensive stance 7/day, bonus feat"],
+  ["14th", "+5", "Damage reduction 9/-"],
+  ["15th", "+5", "Defensive stance 8/day"],
+  ["16th", "+6", "Bonus feat"],
+  ["17th", "+6", "Defensive stance 9/day"],
+  ["18th", "+6", "Damage reduction 12/-"],
+  ["19th", "+7", "Defensive stance 10/day, bonus feat"],
+  ["20th", "+7", "-"],
+]
+
+[[classi_prestigio]]
+nome = "Epic Eldritch Knight"
+tipo = "progressione"
+dado_vita = 6
+punti_abilita = 2
+talento_bonus_ogni = 4
+talento_bonus_oltre = 10
+talento_bonus_primo = 14
+talenti_bonus = ["Armor Skin", "Automatic Still Spell", "Combat Archery", "Damage Reduction", "Devastating Critical", "Dire Charge", "Distant Shot", "Enhance Spell", "Epic Prowess", "Epic Spell Focus", "Epic Spell Penetration", "Epic Spellcasting", "Epic Toughness", "Epic Weapon Focus", "Ignore Material Components", "Improved Combat Casting", "Improved Combat Reflexes", "Improved Manyshot", "Improved Spell Capacity", "Improved Whirlwind Attack", "Instant Reload", "Legendary Rider", "Overwhelming Critical", "Penetrate Damage Reduction", "Perfect Two-Weapon Fighting", "Permanent Emanation", "Spell Knowledge", "Spell Opportunity", "Spell Stowaway", "Spellcasting Harrier", "Spontaneous Spell", "Storm of Throws", "Superior Initiative", "Swarm of Arrows", "Tenacious Magic", "Two-Weapon Rend", "Uncanny Accuracy"]
+colonne = ["Level", "Special"]
+righe = [
+  ["11th", "-"],
+  ["12th", "-"],
+  ["13th", "-"],
+  ["14th", "Bonus feat"],
+  ["15th", "-"],
+  ["16th", "-"],
+  ["17th", "-"],
+  ["18th", "Bonus feat"],
+  ["19th", "-"],
+  ["20th", "-"],
+]
+
+[[classi_prestigio]]
+nome = "Epic Horizon Walker"
+tipo = "progressione"
+dado_vita = 8
+punti_abilita = 4
+talento_bonus_ogni = 4
+talento_bonus_oltre = 10
+talento_bonus_primo = 14
+talenti_bonus = ["Armor Skin", "Blinding Speed", "Energy Resistance", "Epic Endurance", "Epic Prowess", "Epic Reputation", "Epic Skill Focus", "Epic Speed", "Epic Toughness", "Extended Life Span", "Legendary Climber", "Perfect Health", "Polyglot"]
+colonne = ["Level", "Special"]
+righe = [
+  ["11th", "Improved Terrain Mastery"],
+  ["12th", "Improved Terrain Mastery"],
+  ["13th", "Improved Terrain Mastery"],
+  ["14th", "Bonus feat, improved Terrain Mastery"],
+  ["15th", "Improved Terrain Mastery"],
+  ["16th", "Improved Terrain Mastery"],
+  ["17th", "Improved Terrain Mastery"],
+  ["18th", "Bonus feat, improved Terrain Mastery"],
+  ["19th", "Improved Terrain Mastery"],
+  ["20th", "Improved Terrain Mastery"],
+]
+
+[[classi_prestigio]]
+nome = "Epic Loremaster"
+tipo = "progressione"
+dado_vita = 4
+punti_abilita = 4
+talento_bonus_ogni = 3
+talento_bonus_oltre = 10
+talento_bonus_primo = 13
+talenti_bonus = ["Augmented Alchemy", "Automatic Quicken Spell", "Automatic Silent Spell", "Automatic Still Spell", "Craft Epic Magic Arms and Armor", "Craft Epic Rod", "Craft Epic Staff", "Craft Epic Wondrous Item", "Efficient Item Creation", "Enhance Spell", "Epic Spell Focus", "Epic Spell Penetration", "Epic Spellcasting", "Forge Epic Ring", "Ignore Material Components", "Improved Combat Casting", "Improved Heighten Spell", "Improved Metamagic", "Improved Spell Capacity", "Intensify Spell", "Master Staff", "Master Wand", "Multispell", "Permanent Emanation", "Polyglot", "Scribe Epic Scroll", "Spell Knowledge", "Spell Stowaway", "Spell Opportunity", "Spontaneous Spell", "Tenacious Magic"]
+colonne = ["Level", "Special"]
+righe = [
+  ["11th", "-"],
+  ["12th", "-"],
+  ["13th", "Bonus feat"],
+  ["14th", "-"],
+  ["15th", "-"],
+  ["16th", "Bonus feat"],
+  ["17th", "-"],
+  ["18th", "-"],
+  ["19th", "Bonus feat"],
+  ["20th", "-"],
+]
+
+[[classi_prestigio]]
+nome = "Epic Mystic Theurge"
+tipo = "progressione"
+dado_vita = 4
+punti_abilita = 2
+talento_bonus_ogni = 6
+talento_bonus_oltre = 10
+talento_bonus_primo = 16
+talenti_bonus = ["Automatic Quicken Spell", "Automatic Silent Spell", "Automatic Still Spell", "Bonus Domain", "Enhance Spell", "Epic Spell Focus", "Epic Spell Penetration", "Epic Spellcasting", "Ignore Material Components", "Improved Alignment-Based Casting", "Improved Combat Casting", "Improved Heighten Spell", "Improved Metamagic", "Improved Spell Capacity", "Intensify Spell", "Multispell", "Permanent Emanation", "Spell Knowledge", "Spell Opportunity", "Spell Stowaway", "Spontaneous Domain Access", "Spontaneous Spell", "Tenacious Magic"]
+colonne = ["Level", "Special"]
+righe = [
+  ["11th", "-"],
+  ["12th", "-"],
+  ["13th", "-"],
+  ["14th", "-"],
+  ["15th", "-"],
+  ["16th", "Bonus feat"],
+  ["17th", "-"],
+  ["18th", "-"],
+  ["19th", "-"],
+  ["20th", "-"],
+]
+
+[[classi_prestigio]]
+nome = "Epic Shadowdancer"
+tipo = "progressione"
+dado_vita = 8
+punti_abilita = 6
+talento_bonus_ogni = 3
+talento_bonus_oltre = 20
+discorde = "talento bonus: il testo dice ogni 3 livelli oltre il 20°; la tabella lo segna a: 13°, 16°, 19°"
+talenti_bonus = ["Blinding Speed", "Dexterous Fortitude", "Dexterous Will", "Epic Dodge", "Epic Skill Focus", "Epic Speed", "Exceptional Deflection", "Improved Combat Reflexes", "Improved Darkvision", "Improved Whirlwind Attack", "Infinite Deflection", "Legendary Leaper", "Reflect Arrows", "Self-Concealment", "Spellcasting Harrier", "Superior Initiative"]
+colonne = ["Level", "Special"]
+righe = [
+  ["11th", "-"],
+  ["12th", "Summon shadow (four of 9 HD each), shadow jump (320 ft.)"],
+  ["13th", "Bonus feat"],
+  ["14th", "Shadow jump (640 ft.)"],
+  ["15th", "Summon shadow (five of 11 HD each)"],
+  ["16th", "Shadow jump (1,280 ft.), bonus feat"],
+  ["17th", "-"],
+  ["18th", "Summon shadow (six of 13 HD each), shadow jump (2,560 ft.)"],
+  ["19th", "Bonus feat"],
+  ["20th", "Shadow jump (5,120 ft.)"],
+]
+
+[[classi_prestigio]]
+nome = "Agent Retriever"
+tipo = "epica"
+dado_vita = 6
+punti_abilita = 6
+talento_bonus_ogni = 5
+talento_bonus_primo = 5
+talenti_bonus = ["Epic Endurance", "Epic Prowess", "Epic Speed", "Epic Toughness", "Epic Weapon Focus", "Fast Healing", "Improved Combat Casting", "Improved Spell Capacity", "Legendary Climber", "Legendary Rider", "Legendary Tracker", "Perfect Health", "Permanent Emanation", "Spontaneous Spell", "Storm of Throws", "Swarm of Arrows", "Uncanny Accuracy"]
+colonne = ["Level", "Special", "Spells per Day"]
+righe = [
+  ["1st", "Uncanny location, tracking bonus +10", "+1 level of existing class"],
+  ["2nd", "Plane shift 1/day", "+1 level of existing class"],
+  ["3rd", "Force sphere 1/day", "+1 level of existing class"],
+  ["4th", "Ethereal jaunt 1/day", "+1 level of existing class"],
+  ["5th", "Bonus feat", "+1 level of existing class"],
+  ["6th", "Tracking bonus +20", "+1 level of existing class"],
+  ["7th", "Plane shift 2/day", "+1 level of existing class"],
+  ["8th", "Force sphere 2/day", "+1 level of existing class"],
+  ["9th", "Ethereal jaunt 2/day", "+1 level of existing class"],
+  ["10th", "Bonus feat", "+1 level of existing class"],
+]
+
+[[classi_prestigio]]
+nome = "Cosmic Descryer"
+tipo = "epica"
+dado_vita = 4
+punti_abilita = 2
+talenti_bonus = ["Augmented Alchemy", "Automatic Quicken Spell", "Automatic Silent Spell", "Automatic Still Spell", "Combat Casting", "Craft Epic Magic Arms and Armor", "Craft Epic Rod", "Craft Epic Staff", "Craft Epic Wondrous Item", "Efficient Item Creation", "Enhance Spell", "Epic Spell Focus", "Epic Spell Penetration", "Epic Spellcasting", "Familiar Spell", "Forge Epic Ring", "Ignore Material Components", "Improved Combat Casting", "Improved Heighten Spell", "Improved Metamagic", "Improved Spell Capacity", "Intensify Spell", "Multispell", "Permanent Emanation", "Scribe Epic Scroll", "Spell Focus", "Spell Knowledge", "Spell Mastery", "Spell Opportunity", "Spell Penetration", "Spell Stowaway", "Spontaneous Spell", "Tenacious Magic"]
+colonne = ["Level", "Special", "Spells per Day"]
+righe = [
+  ["1st", "Superior planar summoning (+4 HD)", ""],
+  ["2nd", "Naturalization (1 plane)", "+1 level of existing class"],
+  ["3rd", "Enduring gate (1 day)", ""],
+  ["4th", "Naturalization (2 planes)", "+1 level of existing class"],
+  ["5th", "Bonus feat, superior planar summoning (+8 HD)", ""],
+  ["6th", "Naturalization (3 planes), enduring gate (2 days)", "+1 level of existing class"],
+  ["7th", "Cosmic connection 1/day", ""],
+  ["8th", "Naturalization (4 planes)", "+1 level of existing class"],
+  ["9th", "Superior planar summoning (+12 HD), enduring gate (3 days)", ""],
+  ["10th", "Naturalization (5 planes), bonus feat", "+1 level of existing class"],
+]
+
+[[classi_prestigio]]
+nome = "Divine Emissary"
+tipo = "epica"
+dado_vita = 10
+punti_abilita = 4
+talento_bonus_ogni = 10
+talento_bonus_primo = 6
+talenti_bonus = ["Armor Skin", "Devastating Critical", "Epic Leadership", "Epic Prowess", "Epic Reputation", "Epic Toughness", "Epic Weapon Focus", "Great Smiting", "Holy Strike", "Improved Aura of Courage", "Improved Combat Casting", "Improved Spell Capacity", "Legendary Commander", "Legendary Rider", "Overwhelming Critical", "Perfect Health", "Permanent Emanation", "Planar Turning", "Positive Energy Aura", "Spectral Strike", "Spontaneous Spell", "Widen Aura of Courage"]
+colonne = ["Level", "Special"]
+righe = [
+  ["1st", "Divine inspiration 1/day, granted domain"],
+  ["2nd", "Extra smite 2/day"],
+  ["3rd", "Greater planar ally 1/day"],
+  ["4th", "Divine inspiration 2/day"],
+  ["5th", "Extra smite 3/day"],
+  ["6th", "Bonus feat"],
+  ["7th", "Divine inspiration 3/day"],
+  ["8th", "Extra smite 4/day"],
+  ["9th", "Divine hand 1/day"],
+  ["10th", "Divine inspiration 4/day"],
+]
+
+[[classi_prestigio]]
+nome = "Epic Infiltrator"
+tipo = "epica"
+dado_vita = 6
+punti_abilita = 8
+colonne = ["Level", "Special"]
+righe = [
+  ["1st", "Improved cover identity (3), sneak attack +1d6"],
+  ["2nd", "Specialist training"],
+  ["3rd", "Read thoughts 1/day, mind blank 1/day"],
+  ["4th", "Far senses 1/day, sneak attack +2d6"],
+  ["5th", "Specialist training, improved cover identity (4)"],
+  ["6th", "Far senses 2/day"],
+  ["7th", "Read thoughts 2/day, sneak attack +3d6"],
+  ["8th", "Far senses 3/day, specialist training"],
+  ["9th", "Improved cover identity (5)"],
+  ["10th", "Far senses 4/day, sneak attack +4d6"],
+]
+
+[[classi_prestigio]]
+nome = "Guardian Paramount"
+tipo = "epica"
+dado_vita = 10
+punti_abilita = 4
+talento_bonus_ogni = 3
+talento_bonus_primo = 1
+talenti_bonus = ["Bulwark of Defense", "Combat Archery", "Damage Reduction", "Dexterous Fortitude", "Dexterous Will", "Epic Dodge", "Epic Fortitude", "Epic Reflexes", "Epic Reputation", "Epic Skill Focus", "Epic Speed", "Epic Toughness", "Epic Trapfinding", "Epic Will", "Exceptional Deflection", "Fast Healing", "Great Dexterity", "Improved Combat Reflexes", "Improved Sneak Attack", "Improved Spell Resistance", "Infinite Deflection", "Legendary Climber", "Lingering Damage", "Mobile Defense", "Perfect Health", "Reflect Arrows", "Self-Concealment", "Sneak Attack of Opportunity", "Spellcasting Harrier", "Uncanny Accuracy"]
+colonne = ["Level", "Special"]
+righe = [
+  ["1st", "Bonus feat, uncanny dodge enabler 3/day"],
+  ["2nd", "Evasive preceptor 1/day"],
+  ["3rd", "Protective aura 1/day"],
+  ["4th", "Bonus feat, uncanny dodge enabler 4/day"],
+  ["5th", "Adjust probability 2/day, evasive preceptor 2/day"],
+  ["6th", "Call back 1/day, protective aura 2/day"],
+  ["7th", "Bonus feat, uncanny dodge enabler 5/day"],
+  ["8th", "Evasive preceptor 3/day, adjust probability 3/day"],
+  ["9th", "Protective aura 3/day"],
+  ["10th", "Bonus feat, uncanny dodge enabler 6/day"],
+]
+
+[[classi_prestigio]]
+nome = "High Proselytizer"
+tipo = "epica"
+dado_vita = 8
+punti_abilita = 2
+talento_bonus_ogni = 4
+talento_bonus_primo = 4
+talenti_bonus = ["Armor Skin", "Automatic Quicken Spell", "Automatic Silent Spell", "Automatic Still Spell", "Bonus Domain", "Enhance Spell", "Epic Reputation", "Epic Spell Focus", "Epic Spell Penetration", "Epic Spellcasting", "Epic Will", "Extended Life Span", "Great Charisma", "Great Wisdom", "Ignore Material Components", "Improved Alignment-Based Casting", "Improved Combat Casting", "Improved Heighten Spell", "Improved Metamagic", "Improved Spell Capacity", "Intensify Spell", "Legendary Commander", "Multispell", "Negative Energy Burst", "Per-manent Emanation", "Planar Turning", "Polyglot", "Positive Energy Aura", "Spectral Strike", "Spell Stowaway", "Spell Opportunity", "Spontaneous Domain Access", "Spontaneous Spell", "Tenacious Magic", "Undead Mastery", "Zone of Animation"]
+colonne = ["Level", "Special", "Spells per Day"]
+righe = [
+  ["1st", "Proselytize 1/day", ""],
+  ["2nd", "Heal 1/day", "+1 level of divine spellcasting class"],
+  ["3rd", "Proselytize (deific touch) 1/day", ""],
+  ["4th", "Bonus feat", "+1 level of divine spellcasting class"],
+  ["5th", "Proselytize (deific word) 1/day", ""],
+  ["6th", "Heal 2/day", "+1 level of divine spellcasting class"],
+  ["7th", "Proselytize (deific face) 1/day", ""],
+  ["8th", "Bonus feat", "+1 level of divine spellcasting class"],
+  ["9th", "Proselytize (deific aura) 1/day", ""],
+  ["10th", "Heal 3/day", "+1 level of divine spellcasting class"],
+]
+
+[[classi_prestigio]]
+nome = "Legendary Dreadnought"
+tipo = "epica"
+dado_vita = 12
+punti_abilita = 2
+talento_bonus_ogni = 5
+talento_bonus_primo = 5
+talenti_bonus = ["Armor Skin", "Devastating Critical", "Dire Charge", "Epic Fortitude", "Epic Prowess", "Epic Toughness", "Epic Weapon Focus", "Epic Weapon Specialization", "Fast Healing", "Great Constitution", "Great Strength", "Improved Combat Reflexes", "Overwhelming Critical", "Penetrate Damage Reduction"]
+colonne = ["Level", "Special"]
+righe = [
+  ["1st", "Unstoppable 1/day"],
+  ["2nd", "Unmovable 1/day"],
+  ["3rd", "Shrug off punishment"],
+  ["4th", "Thick skinned"],
+  ["5th", "Bonus feat"],
+  ["6th", "Unstoppable 2/day"],
+  ["7th", "Unmovable 2/day"],
+  ["8th", "Shrug off punishment"],
+  ["9th", "Thick skinned"],
+  ["10th", "Bonus feat"],
+]
+
+[[classi_prestigio]]
+nome = "Perfect Wight"
+tipo = "epica"
+dado_vita = 6
+punti_abilita = 8
+talento_bonus_ogni = 5
+talento_bonus_primo = 5
+talenti_bonus = ["Blinding Speed", "Combat Archery", "Dexterous Fortitude", "Dexterous Will", "Epic Dodge", "Epic Reputation", "Epic Skill Focus", "Epic Speed", "Epic Trapfinding", "Improved Combat Reflexes", "Improved Sneak Attack", "Legendary Climber", "Lingering Damage", "Self-Concealment", "Sneak Attack of Opportunity", "Spellcasting Harrier", "Superior Initiative", "Uncanny Accuracy"]
+colonne = ["Level", "Special"]
+righe = [
+  ["1st", "Greater invisibility 1/day"],
+  ["2nd", "Improved legerdemain 1/day"],
+  ["3rd", "Incorporeal 1/day"],
+  ["4th", "Shadow form 1/day"],
+  ["5th", "Bonus feat"],
+  ["6th", "Greater invisibility 2/day"],
+  ["7th", "Improved legerdemain 2/day"],
+  ["8th", "Incorporeal 2/day"],
+  ["9th", "Shadow form 2/day"],
+  ["10th", "Bonus feat"],
+]
+
+[[classi_prestigio]]
+nome = "Union Sentinel"
+tipo = "epica"
+dado_vita = 10
+punti_abilita = 2
+colonne = ["Level", "Special"]
+righe = [
+  ["1st", "Sending 1/day, shield of law 1/day"],
+  ["2nd", "Freedom 1/day, knock 1/day"],
+  ["3rd", "Dimensional anchor 1/day"],
+  ["4th", "Portal guardian 1/day, shield of law 2/day"],
+  ["5th", "Forcecage 1/day"],
+  ["6th", "Dimensional anchor 2/day, knock 2/day"],
+  ["7th", "Imprisonment 1/day, shield of law 3/day"],
+  ["8th", "Freedom 2/day, sending 2/day"],
+  ["9th", "Dimensional anchor 3/day"],
+  ["10th", "Knock 3/day, forcecage 2/day, portal guardian 2/day, shield of law 4/day"],
 ]

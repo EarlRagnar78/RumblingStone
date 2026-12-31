@@ -187,6 +187,27 @@ class TestComando(unittest.TestCase):
                     self.assertIn(ultima.nome, [x.nome for x in trovate])
 
 
+class TestOggettiEpici(unittest.TestCase):
+    """R-398: il lettore mostra gli oggetti magici epici e le classi di prestigio epiche."""
+
+    def test_oggetti_epici_per_nome(self):
+        rc, out, _ = lancia("epico", "antimagic armor")
+        self.assertEqual(rc, 0)
+        self.assertIn("[oggetti] Antimagic Armor", out)
+        self.assertIn("prezzo_mo: 871500", out)
+
+    def test_oggetti_epici_e_classi_di_prestigio_nell_elenco(self):
+        rc, out, _ = lancia("epico")
+        self.assertEqual(rc, 0)
+        for collezione in ("oggetti (120)", "tabelle_oggetti (", "classi_prestigio (21)"):
+            self.assertIn(collezione, out)
+
+    def test_oggetti_epici_tabella_dei_prezzi_base(self):
+        rc, out, _ = lancia("epico", "Epic Weapons")
+        self.assertEqual(rc, 0)
+        self.assertIn("+11 | +2,420,000 gp", out)
+
+
 class TestDmPassaDall_Esecutore(unittest.TestCase):
     def test_lo_strumento_e_nel_catalogo_dell_esecutore(self):
         self.assertIn("regola_consulta", esecutore.carica())

@@ -14,6 +14,7 @@
 
 | Data | Piano | Lotto | Riferimento | Esito |
 |---|---|---|---|---|
+| 2026-12-31 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-396: ritratto di Dana (primo dei sei alleati) e i sette mezzi busti dei cattivi, confermati dal DM (il capitano con un ritaglio nuovo) | MS-0673 | 🟡 alleati ritratti 1 su 6, mezzi busti a canone 7 su 7 |
 | 2026-12-31 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-400: mostri epici 3.5 nelle creature base | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0671 | 🟡 creature epiche da 0 a 58, 7 intestazioni escluse col motivo; draghi force e prismatici per età aperti |
 | 2026-12-31 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-399: ambienti e pericoli PF1e della GameMastery Guide | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0669 | ✅ voci di ambiente PF1e da 69 a 119 |
 | 2026-12-31 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-440: ogni immagine e mappa nuova parte da una base approvata; registro unico, procedura e prove in GUIDA-IMMAGINI §9 | [ADR-0207](adr/ADR-0207-ogni-immagine-e-mappa-parte-da-una-base-approvata.md) · MS-0668 | 🟡 registro di 23 voci e 10 categorie con un riferimento; foglio confermato da Jfs il 31/12 e cancello su mani e dita; manca il controllo automatico |

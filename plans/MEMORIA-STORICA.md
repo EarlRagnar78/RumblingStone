@@ -8440,3 +8440,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Poi:** DEF-3 intero diviso con uno script (101 pezzi, nessun numero perso), stampato in 28 pagine, lettura a freddo 7 su 10; cancelli `controlli_stampa` (tabelle da tre colonne a tutta pagina, titoli soli, note di lavoro).
 - **Questioni aperte:** nel testo di DEF-3 la posizione dei novanta (30 m contro 4,5-15 m) la decide Jfs; il pulitore di stampa sta fuori dal repo; il master unico di DEF-3 è ancora nella PR #970; conversione di DEF-1 e DEF-2 non fatta; `misura_stampa` non legge `tabelle_intere`.
 - **Numero:** MS-0672.
+
+### MS-0673 · 2026-12-31 · Ritratto di Dana e sette mezzi busti a canone
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** ADR-0207
+- **Nodo:** R-396
+- **Temi:** ritratti alleati mezzo busto immagini basi approvate provenienza
+- **Origine:** Jfs il 31/12: «adotta» per Dana; per i mezzi busti «gorthak lascialo cosi» e il ritaglio nuovo del capitano; per gli altri cinque «Sì, tutti e cinque» (card delle 21:37:45 UTC, cmsg_019sykApdKEBBe8D8NJyiFEGGu86uKke9Me99ZcG6seJaS).
+- **Testo:** entra il ritratto di Dana con prompt, provenienza e richiamo nella scheda. Rientrano i sette mezzi busti tolti prima di #1188: Gorthak com'era, il capitano con un ritaglio nuovo, Grimjaw, guardia nera, sergente, berserk e bugbear confermati con la card. Prima di rimetterli, volti e mani ricontrollati su ritagli ingranditi, senza difetti bloccanti.
+- **Misura:** ritratti alleati da 0 a 1 su 6; mezzi busti a canone da 0 a 7 su 7.
+- **Questioni aperte:** cinque ritratti di alleati.
+- **Rimandi:** R-396, #1188.
+- **Numero:** MS-0673.

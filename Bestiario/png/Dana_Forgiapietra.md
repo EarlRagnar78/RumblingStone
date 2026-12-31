@@ -15,3 +15,5 @@ Benchmark: PF T1-1 riga 14: CA 29 vs 29 (pari) / pf 142 vs 200 (sotto) / atk +18
 <!-- storico -->
 Prima della correzione (2026-10-16): CA 24 (+8 armatura, +2 scudo), Lotta +14, martello +15 (1d8+6), *Tempesta di Fuoco*, *Dettame* e *Parola del Ritiro* fra gli incantesimi.
 <!-- /storico -->
+
+![Dana Forgiapietra](../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/dana-forgiapietra.jpg)

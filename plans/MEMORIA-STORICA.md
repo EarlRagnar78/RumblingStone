@@ -8412,3 +8412,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** i ritratti dei sei alleati; la veduta dagli spalti. Differenze note e non corrette: nel cavaliere ala destra fuori quadro, nessuno stendardo con la mano rossa, truppa a pelle verde; nei pregen rune decorative senza significato (Borin, Harbek, Ragnhild) e corda dell'arco di Dara ambigua.
 - **Rimandi:** ADR-0019, ADR-0015.
 - **Numero:** MS-0670, assegnato dal coordinatore (MS-0669 è di R-399).
+
+### MS-0671 · 2026-12-31 · R-400: i mostri epici 3.5 nelle creature base
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** ADR-0204
+- **Nodo:** R-400
+- **Temi:** epico mostri creature base verifica scheda estrattore
+- **Origine:** «completale» di Jfs del 31/12.
+- **Testo:** nuovo file generato creature_base_epiche.toml; la CA non entra nei dati perché in 53 blocchi il totale non torna con le voci.
+- **Misura:** creature epiche da 0 a 58.
+- **Questioni aperte:** draghi force e prismatici per età; attacchi naturali secondari di Chichimec.
+- **Rimandi:** R-400.
+- **Numero:** MS-0671.

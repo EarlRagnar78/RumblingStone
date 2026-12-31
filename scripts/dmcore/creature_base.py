@@ -49,8 +49,9 @@ def tabella(sistema: str = "dnd35") -> dict:
     """Le creature base del `sistema` (capacità `creature.base`); vuota se il sistema non l'ha."""
     try:
         dati = S.dati(sistema, "creature.base")
-        # le creature di dndtools (una fonte sola) dopo quelle dell'SRD del repo, che vincono
-        return {**dati.get("creature_base_dndtools", {}), **dati.get("creature_base", {})}
+        # le creature di dndtools (una fonte sola) e gli epici dell'SRD (R-400); una voce di monsters/ vince
+        return {**dati.get("creature_base_dndtools", {}), **dati.get("creature_base_epiche", {}),
+                **dati.get("creature_base", {})}
     except S.ErroreSistemi:
         return {}
 

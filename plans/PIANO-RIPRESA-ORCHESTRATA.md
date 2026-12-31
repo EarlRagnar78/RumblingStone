@@ -2822,9 +2822,10 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 40 · Milestone: v1.5.0
   - Chiusura: difficoltà 3, fonte SRD 3.5 `epic/` in cache. Le intestazioni di `epic-monsters-a-e.md` e `epic-monsters-g-w.md` che sono creature entrano nelle creature base come numeri; le sezioni di modello si dichiarano e restano fuori. Chiude con il lettore che le usa.
   - Misura: `python3 scripts/sistemi.py --check`, il 30/12: 51 intestazioni su 52 assenti da `creature_base*.toml`, sezioni di modello comprese. Dopo: creature entrate ed escluse una per una, nella PR.
+  - Fatto il 31/12: 45 intestazioni su 52 danno 58 creature, 7 escluse col motivo; le legge `verifica_scheda`. Aperte le tabelle per età dei draghi force e prismatici.
   - Criteri:
-    - [ ] ogni intestazione è una creatura nei dati o un'esclusione motivata · `python3 -m pytest -q scripts/tests/test_mostri_epici.py`
-    - [ ] un lettore usa almeno una creatura epica · `python3 -m pytest -q scripts/tests/test_mostri_epici.py -k lettore`
+    - [x] ogni intestazione è una creatura nei dati o un'esclusione motivata · `python3 -m pytest -q scripts/tests/test_mostri_epici.py`
+    - [x] un lettore usa almeno una creatura epica · `python3 -m pytest -q scripts/tests/test_mostri_epici.py -k lettore`
 
 - [ ] **R-401** I requisiti di prestigio 3.5 che si riducono a nomi: divinità, lingua, regione, razza
   - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 40 · Milestone: v1.7.0

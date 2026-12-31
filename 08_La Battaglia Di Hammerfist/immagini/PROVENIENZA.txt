@@ -22,20 +22,12 @@ ritratti/generale-grimjaw.jpg · Google Gemini, app, modello non dichiarato · T
   sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
   sha256 del file nel repo 55ec21608ca0d17129790d1dff93d1ada7ee820b49bac1d3ed085278a9a3b395
 
-ritratti/generale-grimjaw-mezzo-busto.jpg · Google Gemini, app, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritocco in locale)
-  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
-  sha256 del file nel repo 6ce802081c4d156abf81dd4c03db098426fd6825db0e9b14b33a32b95a35a765
-
 originali/generale-grimjaw-gemini.jpg · il file arrivato dal DM, byte per byte · manifesto C2PA firmato da Google LLC
   sha256 7099ba2357a7a4c1f26cacf7f85dc088af74ac854dd49bfe589266bf5a90845e
 
 ritratti/guardia-nera.jpg · Gemini secondo il DM, non confermato dal manifesto · Termini di servizio Google, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritocco in locale)
   sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
   sha256 del file nel repo c22074e852cd419aeec56c14d8c4a82cda190a8e92facb5ae3a369a47425eab1
-
-ritratti/guardia-nera-mezzo-busto.jpg · Gemini secondo il DM, non confermato dal manifesto · Termini di servizio Google, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritocco in locale)
-  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
-  sha256 del file nel repo 39731ab04c91f8f2958405ff533f33555fa0023de46ad76d7a0e3e0544b8df58
 
 originali/guardia-nera-gemini.jpg · il file arrivato dal DM, byte per byte · manifesto C2PA del passaggio in chat, non del generatore
   sha256 6a74cf58f1d38d67ff666275221b1915429108603e331a375ae1cac3ef716899
@@ -85,26 +77,8 @@ ritratti/bugbear-assassino.jpg · Google Gemini, app, modello non dichiarato · 
 originali/bugbear-assassino-gemini.jpg · il file arrivato dal DM, byte per byte · manifesto C2PA firmato da Google LLC
   sha256 73c27dfa5d222e3422299ea54850d0c579f3f5e5a6a78421cc34c63b5901b4aa
 
-Mezzi busti di Gorthak, sergente, capitano, berserk e bugbear: ritaglio 2:3 in
-locale dal ritratto adottato, senza ridipingere.
-ritratti/gorthak-il-trifronte-mezzo-busto.jpg · Google Gemini, app, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritaglio in locale)
-  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
-  sha256 del file nel repo daffacae8433180823a0b11e4583eaabc9ad31be5f45258dbee80f497d60e0f2
-ritratti/sergente-hobgoblin-mezzo-busto.jpg · Google Gemini, app, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritaglio in locale)
-  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
-  sha256 del file nel repo 002186ccdaa0b45ec3d1517975decc99f6e1a7ca4e115504967cc025240a6480
-ritratti/capitano-hobgoblin-mezzo-busto.jpg · Google Gemini, app, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritaglio in locale)
-  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
-  sha256 del file nel repo ef5a63ec32e3ed738cd1565bfb6571522303a1678f12a3d4498523a00a721322
-ritratti/orco-berserk-mezzo-busto.jpg · Google Gemini, app, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritaglio in locale)
-  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
-  sha256 del file nel repo 2c8b78499b1a546d81336095dcb63e0c5f67313ccd2b7599723d177c037b284d
-ritratti/bugbear-assassino-mezzo-busto.jpg · Google Gemini, app, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritaglio in locale)
-  sorgente digitale IPTC: trainedAlgorithmicMedia
-  sha256 del file nel repo 87c23c7ad17624f43f5fb0ee7ca3f6cf3dad3943c5db386895af4ba88c0c4758
-
 I ritratti sono approvati dal DM il 31 dicembre 2026. Ritocchi in locale:
-armatura scurita (Grimjaw, guardia nera), ritaglio per i mezzi busti, pelle
+armatura scurita (Grimjaw, guardia nera), pelle
 di Gorthak portata al grigio-bruno, cicatrice del sergente schiarita e occhio
 sinistro richiuso dalla sua prima versione, armatura del capitano scurita, linguetta di cuoio
 senza senso tolta accanto alla mano sinistra del berserk.

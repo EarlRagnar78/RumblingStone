@@ -26,7 +26,7 @@ I prompt stanno in [PROMPT-RITRATTI-E-TAVOLE-ARC07.md](../../07_il%20Portale%20D
 
 ## ARC-08
 
-I ritratti dei pregen e dei cattivi stanno in `08_La Battaglia Di Hammerfist/immagini/ritratti/`; una copia di lavoro è in `/mnt/project-files/ritratti-arc08/`, fuori dal repo. I sei pregen (Borin, Dara, Harbek, Nala, Ragnhild, Yrsa) li ha caricati il DM il 30/11: **prompt non conservati**. I mezzi busti dei cattivi sono ritagli dei ritratti, **in attesa del sì del DM**.
+I ritratti dei pregen e dei cattivi stanno in `08_La Battaglia Di Hammerfist/immagini/ritratti/`; una copia di lavoro è in `/mnt/project-files/ritratti-arc08/`, fuori dal repo. I sei pregen (Borin, Dara, Harbek, Nala, Ragnhild, Yrsa) li ha caricati il DM il 30/11: **prompt non conservati**.
 
 ### Cavaliere sul drago
 
@@ -61,12 +61,12 @@ blurry, low quality, jpeg artifacts, deformed faces, extra limbs, duplicate figu
 
 ### Generale Grimjaw
 
-<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/generale-grimjaw.jpg" width="160"> <img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/generale-grimjaw-mezzo-busto.jpg" width="160">
+<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/generale-grimjaw.jpg" width="160">
 
-- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/generale-grimjaw.jpg` e `generale-grimjaw-mezzo-busto.jpg`, sorgente in `originali/`.
+- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/generale-grimjaw.jpg`, sorgente in `originali/`.
 - Strumento: Google Gemini, app, modello non dichiarato. Seme: nessuno.
 - Allegati alla generazione: il ritratto di Zog'tar, forse anche quello di Balvar.
-- Ritocchi in locale: armatura portata quasi al nero, ritaglio 2:3 per il mezzo busto. Sì del DM: 31 dicembre 2026.
+- Ritocchi in locale: armatura portata quasi al nero. Sì del DM: 31 dicembre 2026.
 - Che cosa ha insegnato lo scarto: allegando Zog'tar, altro orco con la benda, Gemini ne ricopiava i tratti. Allegare solo Balvar.
 
 Generazione:
@@ -125,11 +125,11 @@ Edit the attached image. Add one long, deep, pale scar from the ear on the left 
 
 ### Guardia nera
 
-<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/guardia-nera.jpg" width="160"> <img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/guardia-nera-mezzo-busto.jpg" width="160">
+<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/guardia-nera.jpg" width="160">
 
-- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/guardia-nera.jpg` e `guardia-nera-mezzo-busto.jpg`, sorgente in `originali/`.
+- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/guardia-nera.jpg`, sorgente in `originali/`.
 - Strumento: Gemini secondo il nome del lavoro del DM; il file arrivato non porta il manifesto del generatore. Seme: nessuno.
-- Allegato: Balvar. Ritocchi in locale: armatura scurita, ritaglio per il mezzo busto. Sì del DM: 31 dicembre 2026.
+- Allegato: Balvar. Ritocchi in locale: armatura scurita. Sì del DM: 31 dicembre 2026.
 
 Generazione:
 
@@ -171,9 +171,9 @@ Edit this image. Change only the head: a different, younger orog with a broader,
 
 ### Gorthak il Trifronte
 
-<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/gorthak-il-trifronte.jpg" width="160"> <img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/gorthak-il-trifronte-mezzo-busto.jpg" width="160">
+<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/gorthak-il-trifronte.jpg" width="160">
 
-- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/gorthak-il-trifronte.jpg` e `gorthak-il-trifronte-mezzo-busto.jpg`, sorgente in `originali/`. Solo figura intera, per scelta del DM.
+- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/gorthak-il-trifronte.jpg`, sorgente in `originali/`. Solo figura intera, per scelta del DM.
 - Strumento: Google Gemini, app, modello non dichiarato. Seme: nessuno. Allegato: Balvar.
 - Ritocco in locale: pelle portata al grigio-bruno, perché Gemini l'aveva lasciata rosa. Sì del DM: 31 dicembre 2026.
 
@@ -215,9 +215,9 @@ Correzione del piede destro, che si perdeva nel fumo: fatta dal DM su Gemini, pr
 
 ### Sergente hobgoblin
 
-<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/sergente-hobgoblin.jpg" width="160"> <img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/sergente-hobgoblin-mezzo-busto.jpg" width="160">
+<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/sergente-hobgoblin.jpg" width="160">
 
-- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/sergente-hobgoblin.jpg` e `sergente-hobgoblin-mezzo-busto.jpg`, sorgente in `originali/`.
+- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/sergente-hobgoblin.jpg`, sorgente in `originali/`.
 - Strumento: Google Gemini, app, modello non dichiarato. Seme: nessuno. Allegato: un ritratto dell'ARC-07, solo per lo stile (quale file non è registrato).
 - Ritocco in locale: cicatrice resa vecchia e chiara; rimesso l'occhio sinistro chiuso della prima versione, che la modifica del fischietto aveva riaperto. Sì del DM: 31 dicembre 2026.
 
@@ -248,9 +248,9 @@ Edit this image. Change only the whistle: make it a small, rough whistle carved 
 
 ### Capitano hobgoblin
 
-<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/capitano-hobgoblin.jpg" width="160"> <img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/capitano-hobgoblin-mezzo-busto.jpg" width="160">
+<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/capitano-hobgoblin.jpg" width="160">
 
-- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/capitano-hobgoblin.jpg` e `capitano-hobgoblin-mezzo-busto.jpg`, sorgente in `originali/`.
+- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/capitano-hobgoblin.jpg`, sorgente in `originali/`.
 - Strumento: Google Gemini, app, modello non dichiarato. Seme: nessuno.
 - Ritocco in locale: riflessi dell'armatura abbassati. Sì del DM: 31 dicembre 2026.
 
@@ -281,9 +281,9 @@ Edit this image. Change only the mouth and beard: add two small lower fangs, sho
 
 ### Orco berserk
 
-<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/orco-berserk.jpg" width="160"> <img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/orco-berserk-mezzo-busto.jpg" width="160">
+<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/orco-berserk.jpg" width="160">
 
-- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/orco-berserk.jpg` e `orco-berserk-mezzo-busto.jpg`, sorgente in `originali/`.
+- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/orco-berserk.jpg`, sorgente in `originali/`.
 - Strumento: Google Gemini, app, modello non dichiarato. Seme: nessuno.
 - Ritocco in locale: tolta una linguetta di cuoio accanto alla mano sinistra, che sembrava un dito in più. Sì del DM: 31 dicembre 2026.
 
@@ -314,11 +314,11 @@ Edit this image. Add a torn, old studded leather jerkin over his chest and belly
 
 ### Bugbear assassino
 
-<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/bugbear-assassino.jpg" width="160"> <img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/bugbear-assassino-mezzo-busto.jpg" width="160">
+<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/bugbear-assassino.jpg" width="160">
 
-- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/bugbear-assassino.jpg` e `bugbear-assassino-mezzo-busto.jpg`, sorgente in `originali/`.
+- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/bugbear-assassino.jpg`, sorgente in `originali/`.
 - Strumento: Google Gemini, app, modello non dichiarato. Seme: nessuno.
-- Ritocchi in locale: nessuno sul ritratto; ritaglio 2:3 per il mezzo busto. Sì del DM: 31 dicembre 2026.
+- Ritocchi in locale: nessuno sul ritratto. Sì del DM: 31 dicembre 2026.
 - Differenza dal prompt: tiene la stella del mattino con la sinistra. La scheda non dice la mano.
 
 Generazione:

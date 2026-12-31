@@ -2898,6 +2898,35 @@
       "deterministic": true
     },
     {
+      "name": "build_tabella_gs",
+      "description": "«Il GS che leggo nella scheda rapida dei mostri è quello dell'SRD?»\n\nGenera le tabelle dei gradi di sfida di skills/dnd-35-srd/references/monsters.md da creature_base*.toml, fra i marcatori gs-mostri e gs-draghi. La tabella scritta a mano dava GS sbagliati.",
+      "use_case": "«Il GS che leggo nella scheda rapida dei mostri è quello dell'SRD?»",
+      "invocation": "python3 scripts/build_tabella_gs.py",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "check": {
+            "type": "boolean",
+            "description": "Non scrive: esce 1 se le tabelle non sono allineate ai dati."
+          },
+          "srd": {
+            "type": "string",
+            "description": "Cartella srd-v3.5-md-* della cache: riscontra i valori dichiarati nel generatore."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "skills/dnd-35-srd/references/monsters.md"
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "non allineate (--check) o valore diverso dall'SRD"
+      },
+      "deterministic": true
+    },
+    {
       "name": "conformita_statblocchi",
       "description": "«Questo statblocco è coerente con le sue caratteristiche, o c'è un numero che non torna col SRD?»\n\nVerifica le identità SRD 3.5 di ogni statblocco — pf nella fascia legale dei dadi vita, TS dalle progressioni di classe e di tipo coi talenti che li spostano, BAB, lotta, attacco, iniziativa, e la variante Advanced PF1e scritta in prosa (pf +2/DV, CA +4, GS +1) — leggendo la provenienza delle caratteristiche (copiate, trascritte, a mano, generate). Per ogni scarto prova se un template semplice PF1e (Advanced, Giant) lo spiega, lo confronta con la fonte PCGen/SRD, e legge le decisioni aperte al DM dal piano. Con --correggi-pf-dado riscrive i `pf-dado` che portano il danno di un'arma o una parte sola dei dadi, ricostruendoli dalla formula scritta o dalle classi del tipo; --check è il cancello.",
       "use_case": "«Questo statblocco è coerente con le sue caratteristiche, o c'è un numero che non torna col SRD?»",

@@ -8275,3 +8275,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** nodi R-422 (padre) e R-423…R-433 e R-436, padre E, canale unstable, release 1.6.0; le scelte del DM sui contenuti sono citate nei nodi con l'identificativo del messaggio. Il testo di gioco non è in questa PR: entra un nodo per volta.
 - **Questioni aperte:** la taratura del Cerchio Sacro è proposta e non applicata; le date di Lythiel e Tempestas, Witchcross e le cifre delle orde passano a R-436.
 - **Numero:** MS-0660, provvisorio fino all'unione su main.
+
+### MS-0661 · 2026-12-31 · La tabella dei GS dei mostri si genera dai dati
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-421
+- **Temi:** gs mostri draghi tabella skill srd generatore dati
+- **Origine:** GS scritti a mano in `skills/dnd-35-srd/references/monsters.md` diversi da quelli dell'SRD.
+- **Testo:** `scripts/build_tabella_gs.py` genera le due sezioni da `creature_base*.toml`; `--check` gira in CI nel job Riscontro SRD. Le colonne dei draghi senza fonte (taglia, resistenza agli incantesimi, soffio) sono state tolte.
+- **Questioni aperte:** il mind flayer resta segnato come non presente nell'SRD.
+- **Numero:** MS-0661, provvisorio fino all'unione su main.

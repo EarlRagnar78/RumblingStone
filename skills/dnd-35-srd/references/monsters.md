@@ -101,43 +101,51 @@ undead 4+Int, all others 2+Int (min 1 if Int ≥ 1; none if Int —).
 
 ## CR Quick Reference (Common Monsters)
 
+<!-- gs-mostri: generata da scripts/build_tabella_gs.py -->
 | CR | Monster Examples |
 |---|---|
-| 1/2 | Kobold, goblin, skeleton (human) |
-| 1 | Zombie, hobgoblin, giant rat, dire rat |
-| 2 | Gnoll, orc warrior, ghoul, giant spider |
-| 3 | Bugbear, ogre (CR 3), werewolf, doppelganger |
-| 4 | Gargoyle, wereboar, ghast, minotaur |
-| 5 | Troll, weretiger, shadow, wraith |
-| 6 | Wyvern, hill giant, ettin, mind flayer (CR 8) |
-| 7 | Stone giant, lamia, manticore |
-| 8 | Frost giant, young adult dragon (varies by color/age) |
-| 9 | Cloud giant, fire giant |
-| 10 | Adult blue dragon, lich (CR varies) |
-| 12 | Storm giant, vampire |
-| 15 | Ancient red dragon, balor |
-| 20+ | Pit fiend, elder wyrm, tarrasque (CR 20) |
+| 1/4 | kobold |
+| 1/3 | dire rat, goblin, human warrior skeleton |
+| 1/2 | hobgoblin, human commoner zombie, orc |
+| 1 | Medium monstrous spider, ghoul, gnoll |
+| 2 | Large monstrous spider, bugbear |
+| 3 | doppelganger, ghast, ogre, shadow, werewolf |
+| 4 | gargoyle, minotaur, wereboar |
+| 5 | manticore, troll, weretiger, wraith |
+| 6 | ettin, lamia, wyvern |
+| 7 | hill giant |
+| 8 | mind flayer (not in the SRD), stone giant |
+| 9 | frost giant |
+| 10 | fire giant |
+| 11 | cloud giant |
+| 13 | storm giant |
+| 20 | balor, pit fiend, tarrasque |
+<!-- /gs-mostri -->
+
+Humanoids are listed as 1st-level warriors. Templates add to the base creature's CR
+(lich, vampire and ghost: +2).
 
 ---
 
 ## Dragons — Age Categories and CR
 
-| Age Category | Size | CR modifier | Key SR | Breath Weapon |
-|---|---|---|---|---|
-| Wyrmling | Small | Base | 15 | 2d dice |
-| Very Young | Medium | Base+1 | 16 | 4d dice |
-| Young | Medium | Base+2 | 17 | 6d dice |
-| Juvenile | Large | Base+3 | 18 | 8d dice |
-| Young Adult | Large | Base+4 | 19 | 10d dice |
-| Adult | Large | Base+5 | 20 | 12d dice |
-| Mature Adult | Huge | Base+6 | 21 | 14d dice |
-| Old | Huge | Base+7 | 22 | 16d dice |
-| Very Old | Huge | Base+8 | 23 | 18d dice |
-| Ancient | Huge | Base+9 | 24 | 20d dice |
-| Wyrm | Gargantuan | Base+10 | 25 | 22d dice |
-| Great Wyrm | Colossal | Base+11 | 26 | 24d dice |
+CR by color and age. Size, spell resistance and breath weapon also vary by color: see the
+dragon entries of the SRD.
 
-**Base CRs** (adult = CR): Red/Blue 13, Green 11, Black 9, White 8, Gold 15, Silver 14, Brass 10, Bronze 13, Copper 11
+<!-- gs-draghi: generata da scripts/build_tabella_gs.py -->
+| Color | Wyrmling | Very Young | Young | Juvenile | Young Adult | Adult | Mature Adult | Old | Very Old | Ancient | Wyrm | Great Wyrm |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Black | 3 | 4 | 5 | 7 | 9 | 11 | 14 | 16 | 18 | 19 | 20 | 22 |
+| Blue | 3 | 4 | 6 | 8 | 11 | 14 | 16 | 18 | 19 | 21 | 23 | 25 |
+| Brass | 3 | 4 | 6 | 8 | 10 | 12 | 15 | 17 | 19 | 20 | 21 | 23 |
+| Bronze | 3 | 5 | 7 | 9 | 12 | 15 | 17 | 19 | 20 | 22 | 23 | 25 |
+| Copper | 3 | 5 | 7 | 9 | 11 | 14 | 16 | 19 | 20 | 22 | 23 | 25 |
+| Gold | 5 | 7 | 9 | 11 | 14 | 16 | 19 | 21 | 22 | 24 | 25 | 27 |
+| Green | 3 | 4 | 5 | 8 | 11 | 13 | 16 | 18 | 19 | 21 | 22 | 24 |
+| Red | 4 | 5 | 7 | 10 | 13 | 15 | 18 | 20 | 21 | 23 | 24 | 26 |
+| Silver | 4 | 5 | 7 | 10 | 13 | 15 | 18 | 20 | 21 | 23 | 24 | 26 |
+| White | 2 | 3 | 4 | 6 | 8 | 10 | 12 | 15 | 17 | 18 | 19 | 21 |
+<!-- /gs-draghi -->
 
 ---
 

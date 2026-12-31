@@ -1021,6 +1021,12 @@ jobs:
           RUMBLINGSTONE_SRD_CACHE: ${{ runner.temp }}/srd
         run: python plans/esperimenti/plugin-regole-2026-11-09/misura_plugin_regole.py --check
 
+      # R-421: la tabella dei GS di monsters.md è quella generata dai dati, e i
+      # quattro valori dichiarati nel generatore stanno nell'SRD.
+      - name: Tabella dei GS dei mostri (--check)
+        if: env.SRD_RETE_ASSENTE != '1'
+        run: python scripts/build_tabella_gs.py --check --srd "$RUNNER_TEMP"/srd/srd-v3.5-md-*
+
   # ADR-0110, canale STABLE (bloccante da subito, su richiesta del DM dopo la
   # misura 13/40 → 40/40): i nomi dei talenti nelle schede sono quelli della
   # tabella o delle fonti, o portano una marca. Varianti e nomi 3.5 nei moduli

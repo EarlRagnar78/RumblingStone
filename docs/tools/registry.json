@@ -2,7 +2,7 @@
   "generated_by": "scripts/tools_manifest.py",
   "source": "scripts/tools.manifest.json",
   "manifest_version": "1.0.0",
-  "tool_count": 209,
+  "tool_count": 210,
   "tools": [
     {
       "id": "suggest_encounter",
@@ -7455,6 +7455,83 @@
       "tests": [],
       "docs": [
         "scripts/README-automation.md"
+      ]
+    },
+    {
+      "id": "build_tabella_gs",
+      "path": "scripts/build_tabella_gs.py",
+      "category": "E-bestiary-catalog",
+      "language": "python",
+      "invocation": "python3 scripts/build_tabella_gs.py",
+      "summary": "Genera le tabelle dei gradi di sfida di skills/dnd-35-srd/references/monsters.md da creature_base*.toml, fra i marcatori gs-mostri e gs-draghi. La tabella scritta a mano dava GS sbagliati.",
+      "use_case": "«Il GS che leggo nella scheda rapida dei mostri è quello dell'SRD?»",
+      "stability": "stable",
+      "stdlib_only": true,
+      "external_bins": [
+        "python3"
+      ],
+      "external_deps": [],
+      "args": [
+        {
+          "name": "--check",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Non scrive: esce 1 se le tabelle non sono allineate ai dati."
+        },
+        {
+          "name": "--srd",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Cartella srd-v3.5-md-* della cache: riscontra i valori dichiarati nel generatore."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "sistemi/dnd35/dati/creature_base.toml",
+          "kind": "text",
+          "required": true,
+          "schema": null
+        }
+      ],
+      "outputs": [
+        {
+          "path": "skills/dnd-35-srd/references/monsters.md",
+          "kind": "markdown",
+          "overwrites": true,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "ok",
+        "1": "non allineate (--check) o valore diverso dall'SRD"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": ""
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false,
+        "notes": "Riscrive solo i due tratti fra i marcatori."
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python3 scripts/build_tabella_gs.py --check",
+      "tests": [
+        "scripts/tests/test_tabella_gs.py"
+      ],
+      "docs": [
+        "skills/dnd-35-srd/references/monsters.md"
       ]
     },
     {

@@ -1639,8 +1639,8 @@ I piani che ne hanno già uno restano dov'erano: R-008, R-049, R-056, R-071, R-0
   - Criteri:
     - [ ] ogni ramo è nominato nel file degli esiti · `for r in campaign-group-rumblingstone-dm-gianfranco claude/campaign-session-tools-j2dzx1 claude/distribuzione-email-ammesse claude/distribuzione-email-test-puliti claude/document-audit-prd-cleanup-j5ipln claude/gruppo-duello-rubino-nomi claude/gruppo-test-state claude/hammerfist-maps-ultra-clear-9pczfe claude/map-generation-pipeline-7ka5a7 claude/paizo-editorial-components-qky8nv claude/pr-105-raster-generation-bq0efs claude/project-thread-5s3uwh claude/project-thread-65g5a1 claude/project-thread-84sweg claude/project-thread-9mb7pg claude/project-thread-crdmco-r216 claude/project-thread-dk6u1i claude/project-thread-fuv4c0 claude/r117-lotto3-1796828528 claude/r218-gruppo-deathlock claude/r292-conto-per-nome-1797843991 claude/r303-pillow-cve claude/scripts-audit-documentation-u48g28 claude/specchietto-click-durik-179752330521598 claude/stato-dopo-205 claude/stone-audit-best-practices-yver7k claude/visti-r020-r179-r147-r174-1796835255 claude/visti-regole piano/visto-R-006-623 piano/visto-R-030-936 piano/visto-R-030-fine piano/visto-R-238-1073; do grep -qF "$r" plans/esperimenti/rami-2026-12-30/ESITI.md || exit 1; done`
 
-- [ ] **R-417** La barra verso la prossima versione nel README, calcolata dal piano
-  - Padre: H · Resp: `sviluppatore` → `piattaforma` → `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSfjEf8eubsL62cs7gfqdaA); Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12 · Milestone: continuo
+- [x] **R-417** La barra verso la prossima versione nel README, calcolata dal piano
+  - Padre: H · Resp: `sviluppatore` → `piattaforma` → `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSfjEf8eubsL62cs7gfqdaA); Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGSp4UDMXjQuHt9GNJ1fgDAj); documento «Ordine del repo» del 30/12 · Milestone: continuo · Visto: #1178 · d841c32d · 2026-12-31 · azione piano
   - Chiusura: Il README mostra la prossima versione, la percentuale dei nodi fatti e quelli aperti, con scritto che «nodi fatti» non vuol dire «release pronta»; il blocco è generato e la CI ne controlla la forma.
   - Misura: `python3 scripts/piano_ripresa.py --check-readme`.
   - Criteri:
@@ -2813,9 +2813,10 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 30 · Milestone: v1.4.0
   - Chiusura: difficoltà 2, fonte `book-gmg.db` del PRD in cache. Tabelle e pericoli entrano in `sistemi/pf1e/dati/ambienti.toml` come nomi e numeri, con la fonte per voce, dall'estrattore degli ambienti. Lettore: `dm.py regola ambienti`.
   - Misura: `python3 scripts/dm.py regola ambienti --sistema pf1e`, il 30/12: 16 tabelle dal Core Rulebook, nessuna voce dalla GameMastery Guide. Dopo: i conti per libro nella PR.
+  - Fatto il 31/12: voci da 69 a 119 (1 tabella e 49 pericoli della GameMastery Guide); le errata PF1e arrivano col secondo lotto di R-434.
   - Criteri:
-    - [ ] le voci della GameMastery Guide corrispondono alla fonte · `python3 -m pytest -q scripts/tests/test_ambienti.py -k gmg`
-    - [ ] il lettore le mostra · `python3 -m pytest -q scripts/tests/test_regola_consulta.py -k ambienti_gmg`
+    - [x] le voci della GameMastery Guide corrispondono alla fonte · `python3 -m pytest -q scripts/tests/test_ambienti.py -k gmg`
+    - [x] il lettore le mostra · `python3 -m pytest -q scripts/tests/test_regola_consulta.py -k ambienti_gmg`
 
 - [ ] **R-400** I mostri epici 3.5 dell'SRD nelle creature base
   - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 40 · Milestone: v1.5.0

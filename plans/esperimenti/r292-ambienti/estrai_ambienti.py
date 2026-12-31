@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""R-292 lotto 6: ambienti e pericoli dell'SRD 3.5 e del PRD PF1e come nomi e numeri.
+"""R-292 lotto 6 e R-399: ambienti e pericoli dell'SRD 3.5 e del PRD PF1e come nomi e numeri.
 
 Uso: estrai_ambienti.py SRD35_DIR PRD_DIR [--scrivi] [--check]
   SRD35_DIR  la cache di olimot/srd-v3.5-md (basic-rules-and-legal/wilderness-weather-and-environment.md)
-  PRD_DIR    la cache di devonjones/PSRD-Data (book-cr.db, capitolo Environment)
+  PRD_DIR    la cache di devonjones/PSRD-Data (book-cr.db, capitolo Environment; book-gmg.db)
 Senza --scrivi stampa i conti; con --scrivi riscrive i due toml; con --check esce 1 se i toml su
 disco non sono quelli che l'estrattore produce o se un valore non trova riscontro nel testo.
 
@@ -14,6 +14,14 @@ qui: ogni valore porta le espressioni regolari che DEVONO ritrovarsi nel testo d
 un effetto entra in un sistema solo se il testo di quel sistema le conferma. Un numero che l'SRD
 e il PRD scrivono diversi diventa quindi due voci, e uno che un sistema non ha non entra.
 Solo nome e numeri: nessuna descrizione (ADR-0126).
+
+GameMastery Guide (R-399, solo PF1e). Entrano i pericoli (Hazards), i disastri (Volcanoes,
+Tsunamis), i tratti dei piani che hanno numeri e la tabella di Erratic Time. Ogni voce porta
+`libro` e `sezione`; oltre alle espressioni regolari, ogni numero scritto deve essere un numero
+del testo della sezione (`numeri_assenti`). Il GS si scrive solo dove il database lo scrive.
+Restano fuori: Undead Uprising (nessun numero), Wild Magic Effects (effetti in prosa),
+insediamenti, navi, inseguimenti, presenze (haunt), droghe e follia (non sono
+ambienti). Errata PF1e della GameMastery Guide: non ne abbiamo, quindi non se ne applicano.
 """
 from __future__ import annotations
 
@@ -325,6 +333,191 @@ def pericoli(sez35: dict, sez1e: dict) -> tuple[list[dict], list[dict], list[str
     return d35, d1e, avvisi
 
 
+# ---------------------------------------------------------------- GameMastery Guide (R-399)
+# chiavi il cui valore e' un'unita' derivata («each hour» -> 60 minuti) e non una cifra del testo
+DERIVATE = {"ogni_minuti", "cd_per_livello_incantesimo"}   # anche «+ the level of the spell»
+
+
+def _numeri(testo: str) -> list[str]:
+    testo = re.sub(r"(?<=\d),(?=\d{3}\b)", "", _norm(testo).replace("\u2212", "-"))
+    return re.findall(r"\d+d\d+|\d+(?:\.\d+)?", testo)
+
+
+def numeri_assenti(campi: dict, testo: str) -> list[str]:
+    """I numeri dei campi che il testo della sezione non scrive."""
+    nel_testo = set(_numeri(testo))
+    return [n for k, v in campi.items() if k not in DERIVATE and not isinstance(v, bool)
+            for n in _numeri(str(v)) if n not in nel_testo]
+
+
+def _db_gmg(prd_dir: Path):
+    return sqlite3.connect(str(prd_dir / "book-gmg.db"))
+
+
+def sezioni_gmg(prd_dir: Path) -> dict[str, str]:
+    """nome della sezione -> testo con le sottosezioni e i campi delle afflizioni (omonime: la piu' lunga)."""
+    c = _db_gmg(prd_dir)
+    righe = c.execute("select s.name, s.lft, s.rgt, s.body, a.save, a.onset, a.frequency, a.effect, a.initial_effect, "
+                      "a.secondary_effect from sections s left join affliction_details a on a.section_id = s.section_id "
+                      "order by s.lft").fetchall()
+    out: dict[str, str] = {}
+    for nome, a, b, *_ in righe:
+        testo = _norm(" ".join(str(v) for x in righe if x[1] >= a and x[2] <= b for v in x[3:] if v))
+        if nome and len(testo) > len(out.get(nome, "")):
+            out[nome] = testo
+    return out
+
+
+def G(nome, sezione, effetto, v, **campi):
+    return {"nome": nome, "sezione": sezione, "effetto": effetto, "v": v, "campi": campi}
+
+
+_EN = "Elemental and Energy Traits"
+PERICOLI_GMG = [
+    # --- pericoli (Hazards)
+    G("Accursed Pool", "Accursed Pool", "illusione", [r"DC 16 Will save to disbelieve", r"10-foot depth"],
+      ts="will", cd=16, profondita_piedi=10),
+    G("Accursed Pool", "Accursed Pool", "maledizione",
+      [r"DC 16 Will save or be affected", r"depth of 40 feet", r"-10 penalty and are at half normal speed", r"DC of 15 \+ the level"],
+      ts="will", cd=16, profondita_apparente_piedi=40, mod_prove=-10, velocita="meta", cd_base=15,
+      cd_per_livello_incantesimo=1),
+    G("Accursed Pool", "Accursed Pool", "distruzione", [r"caster level check DC 15"], cd_disincanto=15),
+    G("Bad Air", "Bad Air", "gas non infiammabile",
+      [r"carbon dioxide or nitrogen are CR 1", r"DC 25 Survival check to notice", r"Fortitude save \(DC 15 \+1 per previous check\) each hour"],
+      cr=1, cd_notare=25, ts="fortitude", cd=15, cd_per_prova=1, ogni_minuti=60),
+    G("Bad Air", "Bad Air", "gas infiammabile, esplosione",
+      [r"much more dangerous \(CR 4\)", r"6d6 points of damage \(Reflex save DC 15 for half\)", r"within 5 feet of an entrance", r"2d4 minutes"],
+      cr=4, danno="6d6", ts="reflex", cd=15, ts_riduce="meta", distanza_piedi=5, dura_minuti="2d4"),
+    G("Dweomersink", "Dweomersink", "individuazione", [r"DC 20 Spellcraft check"], cd_notare=20),
+    G("Dweomersink", "Dweomersink", "incantesimi nell'area",
+      [r"caster level 8th", r"1d6 points of damage per spell level in a 5-foot burst", r"Reflex save DC 15 for half"],
+      livello_incantatore=8, danno="1d6", per="livello di incantesimo", raggio_piedi=5, ts="reflex", cd=15, ts_riduce="meta"),
+    G("Dweomersink", "Dweomersink", "piu' potente, per ogni +1 di GS",
+      [r"\+1 increase in CR increases the caster level of the dispel check by 2 and the save DC for the damaging burst by 1"],
+      mod_lancio_per_gs=2, mod_cd_per_gs=1),
+    G("Ear Seekers", "Ear Seekers", "infestazione",
+      [r"DC 15 Perception check", r"lay 2d8 eggs", r"hatch 4d6 hours later", r"Fortitude DC 15", r"1/hour", r"1d6 Con damage"],
+      cd_notare=15, uova="2d8", schiusa_ore="4d6", ts="fortitude", cd=15, frequenza="1/hour", danno_cos="1d6"),
+    G("Ear Seekers", "Ear Seekers", "nel legno integro", [r"Perception DC 20"], cd_notare=20),
+    G("Magnetized Ore", "Magnetized Ore", "attrazione",
+      [r"within 20 feet of the ore", r"30 or more pounds", r"CMB of \+7 and CMD 17", r"15 pounds of metal", r"at least 60 pounds",
+       r"-2 for medium armor, -4 for heavy armor", r"pulled up to 20 feet", r"2d6 points of damage"],
+      distanza_piedi=20, peso_min_libbre_piccola=15, peso_min_libbre_media=30, peso_min_libbre_grande=60, bmc=7, dmc=17,
+      mod_dmc_media=-2, mod_dmc_pesante=-4, trascina_piedi=20, danno="2d6"),
+    G("Mnemonic Crystals", "Mnemonic Crystals", "drenaggio",
+      [r"DC 25 Knowledge \(arcana\)", r"within 30 feet", r"DC 22 Will saves each round"],
+      cd_notare=25, raggio_piedi=30, ts="will", cd=22, per="round"),
+    G("Mnemonic Crystals", "Mnemonic Crystals", "rottura",
+      [r"1d6 points of Wisdom damage to all creatures in a 10-foot radius", r"hardness 0, 1 hit point"],
+      danno_sag="1d6", raggio_piedi=10, durezza=0, pf=1),
+    G("Mnemonic Crystals", "Mnemonic Crystals", "passare fra i cristalli", [r"DC 10 Acrobatics checks"],
+      prova="acrobazia", cd=10),
+    G("Poison Oak", "Poison Oak", "contatto",
+      [r"poison oak \(CR 1\)", r"DC 15 Knowledge \(nature\)", r"Fortitude DC 13", r"1 hour", r"1d4 Dex damage"],
+      cr=1, cd_notare=15, ts="fortitude", cd=13, insorgenza="1 hour", danno_des="1d4"),
+    G("Poison Oak", "Poison Oak", "esposizione grave",
+      [r"\(CR 3\)", r"Fortitude DC 16", r"1/hour", r"2d4 Dex damage and 1d4 Con damage", r"1 Con damage"],
+      cr=3, ts="fortitude", cd=16, insorgenza="1 hour", frequenza="1/hour", danno_des_iniziale="2d4",
+      danno_cos_iniziale="1d4", danno_cos="1"),
+    G("Rot Grubs", "Rot Grubs", "evitare le larve", [r"DC 15 Perception check", r"1d6 grubs", r"DC 15 Reflex save"],
+      cd_notare=15, larve="1d6", ts="reflex", cd=15),
+    G("Rot Grubs", "Rot Grubs", "infestazione", [r"Fortitude DC 17", r"immediate", r"1/round", r"1d2 Con damage per grub"],
+      ts="fortitude", cd=17, frequenza="1/round", danno_cos_per_larva="1d2"),
+    G("Rot Grubs", "Rot Grubs", "fiamma sul punto d'ingresso", [r"first round of infestation", r"1d6 points of fire damage"],
+      danno_fuoco="1d6"),
+    G("Rot Grubs", "Rot Grubs", "estrazione", [r"DC 20 Heal check", r"1d6 points of damage per round that"],
+      prova="guarire", cd=20, danno_per_round="1d6"),
+    # --- disastri
+    G("Volcanoes", "Lava", "lava, avanzata", [r"15 feet per round", r"up to 60 feet per round"],
+      piedi_round=15, piedi_round_max_caldo=60),
+    G("Volcanoes", "Lava", "lava in un canale", [r"as fast as 120 feet per round \(a CR 6 hazard\)"],
+      cr=6, piedi_round_canale=120),
+    G("Volcanoes", "Lava", "travolti dalla lava", [r"DC 20 Reflex save or be engulfed"], ts="reflex", cd=20),
+    G("Volcanoes", "Lava Bombs", "bombe di lava",
+      [r"30-foot radius", r"DC 15 Reflex save or take 4d6", r"\+2 bonus on this save", r"CR of 2"],
+      cr=2, raggio_piedi=30, ts="reflex", cd=15, ts_riduce="annulla", danno="4d6", bonus_copertura=2),
+    G("Volcanoes", "Lava Bombs", "bombe di lava, grandi", [r"dealing 12d6", r"large lava bombs have a CR of 5"],
+      cr=5, danno="12d6"),
+    G("Volcanoes", "Poisonous Gas", "gas velenosi",
+      [r"1d6 points of Constitution damage per round", r"Fortitude DC 15 negates, the DC increases by 1", r"50 feet high"],
+      danno_cos="1d6", per="round", ts="fortitude", cd=15, cd_per_prova=1, ts_riduce="annulla", altezza_piedi=50),
+    G("Volcanoes", "Pyroclastic Flows", "flusso piroclastico",
+      [r"500 feet per round", r"2d6 points of fire damage per round", r"10d6 points of damage per round"],
+      piedi_round=500, danno="2d6", tipo_danno="fire", per="round", danno_sepolto="10d6"),
+    G("Tsunamis", "Tsunamis", "edifici distrutti", [r"about 25% of well-built buildings"], distrutti_pct=25),
+    G("Tsunamis", "Tsunamis", "trascinati al largo", [r"DC 25 Swim check", r"6d6x10 feet"],
+      prova="nuotare", cd=25, distanza_piedi="6d6x10"),
+    G("Tsunamis", "Tsunamis", "edificio che crolla", [r"6d6 points of damage \(DC 15 Reflex save for half\)", r"50% chance"],
+      danno="6d6", ts="reflex", cd=15, ts_riduce="meta", danno_edificio_piccolo="meta", sepolto_pct=50),
+    # --- tratti dei piani
+    G("Gravity", "Heavy Gravity", "gravità pesante",
+      [r"-2 circumstance penalty, as do all attack rolls", r"weights are effectively doubled", r"ranges are halved"],
+      mod_prove_e_attacchi=-2, moltiplica_peso="doppio", moltiplica_gittata="meta"),
+    G("Gravity", "Heavy Gravity", "gravità pesante, caduta", [r"1d10 points of damage for each 10 feet", r"maximum of 20d10"],
+      danno="1d10", per_piedi=10, danno_max="20d10"),
+    G("Gravity", "Light Gravity", "gravità leggera",
+      [r"\+2 circumstance bonus on attack rolls", r"weigh half as much", r"ranges double"],
+      mod_attacchi_e_prove=2, moltiplica_peso="meta", moltiplica_gittata="doppio"),
+    G("Gravity", "Light Gravity", "gravità leggera, caduta", [r"1d4 points of damage for each 10 feet", r"maximum 20d4"],
+      danno="1d4", per_piedi=10, danno_max="20d4"),
+    G("Gravity", "Subjective Directional Gravity", "direzione soggettiva",
+      [r"150 feet in the first round and 300 feet", r"DC 16 Wisdom check", r"\+6 bonus on subsequent checks"],
+      piedi_primo_round=150, piedi_round=300, prova="saggezza", cd=16, bonus_tentativi_successivi=6),
+    G("Morphic Traits", "Static", "piano statico, spostare un oggetto", [r"DC 16 Strength check"], prova="forza", cd=16),
+    G(_EN, "Earth-Dominant", "terra dominante, scavare", [r"5 feet per turn"], piedi_turno_scavo=5),
+    G(_EN, "Fire-Dominant", "fuoco dominante", [r"3d10 points of fire damage every round", r"double damage"],
+      danno="3d10", tipo_danno="fire", per="round", moltiplica_danno="doppio"),
+    G(_EN, "Water-Dominant", "acqua dominante, creature di fuoco", [r"1d10 points of damage each round"],
+      danno="1d10", per="round"),
+    G(_EN, "Negative-Dominant", "negativo minore", [r"1d6 points of damage per round"], danno="1d6", per="round"),
+    G(_EN, "Negative-Dominant", "negativo maggiore", [r"DC 25 Fortitude save or gain a negative level"],
+      ts="fortitude", cd=25, per="round"),
+    G(_EN, "Positive-Dominant", "positivo minore", [r"fast healing 2"], guarigione_rapida=2),
+    G(_EN, "Positive-Dominant", "positivo maggiore",
+      [r"DC 15 Fortitude save", r"blinded for 10 rounds", r"fast healing 5", r"gain 5 additional temporary hit points per round",
+       r"1d20 rounds", r"DC 20 Fortitude save each round"],
+      ts="fortitude", cd=15, cecita_round=10, guarigione_rapida=5, pf_temporanei=5, svaniscono_round="1d20", cd_esplosione=20),
+    G("Alignment Traits", "Mildly Aligned", "allineamento lieve", [r"-2 circumstance penalty on all Charisma-based checks"],
+      mod_prove_carisma=-2),
+    G("Alignment Traits", "Strongly Aligned", "allineamento forte",
+      [r"-2 circumstance penalty applies on all Intelligence-, Wisdom-, and Charisma-based checks"], mod_prove_int_sag_car=-2),
+    G("Alignment Traits", "Strongly Aligned", "neutralità forte, penalità doppia", [r"take a -4 penalty"], mod_doppio=-4),
+    G("Magic Traits", "Enhanced Magic", "magia potenziata", [r"caster level was 2 higher"], bonus_livello_incantatore=2),
+    G("Magic Traits", "Impeded Magic", "magia impedita", [r"DC 20 \+ the level of the spell"],
+      cd_base=20, cd_per_livello_incantesimo=1),
+    G("Magic Traits", "Wild Magic", "magia selvaggia", [r"DC 15 \+ the level of the spell"],
+      cd_base=15, cd_per_livello_incantesimo=1),
+]
+TABELLE_GMG = [("Erratic Time", "Erratic Time")]
+
+
+def tabelle_gmg(prd_dir: Path) -> list[dict]:
+    c = _db_gmg(prd_dir)
+    out = []
+    for nome, sezione in TABELLE_GMG:
+        (corpo,) = c.execute("select t.body from sections t join sections p on t.parent_id = p.section_id "
+                             "where p.name = ? and t.type = 'table'", (sezione,)).fetchone()
+        trs = [_celle(t) for t in re.findall(r"<tr[^>]*>(.*?)</tr>", corpo, flags=re.S)]
+        out.append({"nome": nome, "libro": "gmg", "sezione": sezione, "colonne": [x for _, x, _, _ in trs[0]],
+                    "righe": [[x for _, x, _, _ in tr] for tr in trs[1:]]})
+    return out
+
+
+def gmg(prd_dir: Path) -> tuple[list[dict], list[dict], list[str]]:
+    """(pericoli, tabelle, avvisi) della GameMastery Guide."""
+    testi, voci, avvisi = sezioni_gmg(prd_dir), [], []
+    for e in PERICOLI_GMG:
+        testo = testi.get(e["sezione"], "")
+        dove = f"GMG «{e['sezione']} / {e['effetto']}»"
+        mancanti = [rx for rx in e["v"] if not re.search(rx, testo, re.I)]
+        assenti = numeri_assenti(e["campi"], testo)
+        if mancanti or assenti:
+            avvisi.append(f"{dove}: non confermato {mancanti} {assenti}")
+            continue
+        voci.append({"nome": e["nome"], "effetto": e["effetto"], "libro": "gmg", "sezione": e["sezione"], **e["campi"]})
+    return voci, tabelle_gmg(prd_dir), avvisi
+
+
 # ---------------------------------------------------------------- scrittura
 def _val(v) -> str:
     if isinstance(v, bool):
@@ -341,6 +534,7 @@ def scrivi_toml(intestazione: str, tabelle: list[dict], voci: list[dict]) -> str
     for t in tabelle:
         out.append("[[tabelle]]")
         out.append(f"nome = {_val(t['nome'])}")
+        out += [f"{k} = {_val(t[k])}" for k in ("libro", "sezione") if k in t]
         out.append(f"colonne = {_val(t['colonne'])}")
         out.append("righe = [")
         out += [f"  {_val(r)}," for r in t["righe"]]
@@ -356,9 +550,10 @@ def scrivi_toml(intestazione: str, tabelle: list[dict], voci: list[dict]) -> str
 
 def intestazione(sistema: str, con_tabelle: bool) -> str:
     fonte = (f"SRD 3.5, Wilderness, Weather, and Environment ({SRD}, Open Game Content, OGL 1.0a)" if sistema == "dnd35"
-             else f"PRD PF1e, Core Rulebook, Environment ({PRD}, Open Game Content, OGL 1.0a)")
+             else f"PRD PF1e, Core Rulebook, Environment, e GameMastery Guide ({PRD}, Open Game Content, OGL 1.0a)")
     tab = ("Le tabelle sono lette cella per cella dall'SRD." if sistema == "dnd35"
-           else "Le tabelle sono lette cella per cella dalle sezioni «table» del Core Rulebook; quelle delle trappole sono in trappole.toml.")
+           else "Le tabelle sono lette cella per cella dalle sezioni «table»; quelle delle trappole sono in trappole.toml.\n"
+                "# Ogni voce dice il libro (cr, gmg). Le errata PF1e della GameMastery Guide arrivano col secondo lotto di R-434.\n#")
     return (f"# sistemi/{sistema}/dati/ambienti.toml — ambienti e pericoli\n#\n"
             f"# GENERATO da plans/esperimenti/r292-ambienti/estrai_ambienti.py da {fonte}.\n"
             f"# Non si corregge a mano. Solo nome e numeri; nessuna descrizione (R-292, lotto 6).\n"
@@ -373,7 +568,11 @@ def costruisci(srd_dir: Path, prd_dir: Path):
     letti = {r[0]: r[1] for r in lost["righe"]} | {r[2]: r[3] for r in lost["righe"] if len(r) >= 4}
     if letti != PERDERSI_ATTESO:
         avvisi.append(f"tabella «perdersi» diversa dall'atteso: {letti}")
-    return tab, tab1e, d35, d1e, avvisi
+    # solo il PF1e: le voci del Core Rulebook dicono il libro, poi quelle della GameMastery Guide
+    tab1e = [{"libro": "cr", **t} for t in tab1e]
+    d1e = [{"nome": v["nome"], "effetto": v["effetto"], "libro": "cr", **v} for v in d1e]
+    voci_gmg, tab_gmg, avvisi_gmg = gmg(prd_dir)
+    return tab, tab1e + tab_gmg, d35, d1e + voci_gmg, avvisi + avvisi_gmg
 
 
 def main(argv: list[str]) -> int:

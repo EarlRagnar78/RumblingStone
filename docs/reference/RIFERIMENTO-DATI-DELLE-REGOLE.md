@@ -23,7 +23,7 @@
 | `regole.modelli` | `modelli.toml` | `modelli.toml` (3 voci) | nessuno: file scritto dalla fonte (lotto 2) |
 | `regole.trappole` | `trappole.toml` (105) | `trappole.toml` (57) | `r292-trappole` |
 | `regole.veleni_malattie` | 38 (28 veleni, 10 malattie) | 217 | `r292-veleni-malattie` |
-| `regole.ambienti` | `ambienti.toml` (78) | `ambienti.toml` (69: 16 tabelle e 53 pericoli) | `r292-ambienti` |
+| `regole.ambienti` | `ambienti.toml` (78) | `ambienti.toml` (119: 17 tabelle e 102 pericoli; Core Rulebook 16 e 53, GameMastery Guide 1 e 49) | `r292-ambienti` |
 | `regole.archetipi` | non supportato | `archetipi.toml` (2.123) | `r292-archetipi-tratti-domini` |
 | `regole.tratti` | non supportato | `tratti.toml` (298) | stesso |
 | `regole.domini` | `domini.toml` (22) | `domini.toml` (269) | `r292-domini-35` e `r292-archetipi-tratti-domini` |

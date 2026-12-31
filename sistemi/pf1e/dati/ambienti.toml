@@ -1,11 +1,14 @@
 # sistemi/pf1e/dati/ambienti.toml — ambienti e pericoli
 #
-# GENERATO da plans/esperimenti/r292-ambienti/estrai_ambienti.py da PRD PF1e, Core Rulebook, Environment (devonjones/PSRD-Data@76ea4784, Open Game Content, OGL 1.0a).
+# GENERATO da plans/esperimenti/r292-ambienti/estrai_ambienti.py da PRD PF1e, Core Rulebook, Environment, e GameMastery Guide (devonjones/PSRD-Data@76ea4784, Open Game Content, OGL 1.0a).
 # Non si corregge a mano. Solo nome e numeri; nessuna descrizione (R-292, lotto 6).
-# Le tabelle sono lette cella per cella dalle sezioni «table» del Core Rulebook; quelle delle trappole sono in trappole.toml. Ogni pericolo ha il suo valore confermato dal testo della sezione.
+# Le tabelle sono lette cella per cella dalle sezioni «table»; quelle delle trappole sono in trappole.toml.
+# Ogni voce dice il libro (cr, gmg). Le errata PF1e della GameMastery Guide arrivano col secondo lotto di R-434.
+# Ogni pericolo ha il suo valore confermato dal testo della sezione.
 
 [[tabelle]]
 nome = "Walls"
+libro = "cr"
 colonne = ["Wall Type", "Typical Thickness", "break DC", "Hardness", "Hit Points", "Climb DC"]
 righe = [
   ["Masonry", "1 ft.", "35", "8", "90 hp", "20"],
@@ -21,6 +24,7 @@ righe = [
 
 [[tabelle]]
 nome = "Doors"
+libro = "cr"
 colonne = ["Door Type", "Typical Thickness", "Hardness", "Hit Points", "break DC Stuck", "break DC Locked"]
 righe = [
   ["Simple wooden", "1 in.", "5", "10 hp", "13", "15"],
@@ -36,6 +40,7 @@ righe = [
 
 [[tabelle]]
 nome = "Getting Lost"
+libro = "cr"
 colonne = ["Terrain", "Survival DC"]
 righe = [
   ["Desert or plains", "14"],
@@ -48,6 +53,7 @@ righe = [
 
 [[tabelle]]
 nome = "Getting Lost, Situation"
+libro = "cr"
 colonne = ["Situation", "Check Modifier"]
 righe = [
   ["Proper navigational tools (map, sextant)", "+4"],
@@ -56,6 +62,7 @@ righe = [
 
 [[tabelle]]
 nome = "Forest Terrain Features"
+libro = "cr"
 colonne = ["Terrain", "Category of Forest Sparse", "Category of Forest Medium", "Category of Forest Dense"]
 righe = [
   ["Typical trees", "50%", "70%", "80%"],
@@ -66,6 +73,7 @@ righe = [
 
 [[tabelle]]
 nome = "Marsh Terrain Features"
+libro = "cr"
 colonne = ["Terrain", "Marsh Category Moor", "Marsh Category Swamp"]
 righe = [
   ["Shallow bog", "20%", "40%"],
@@ -76,6 +84,7 @@ righe = [
 
 [[tabelle]]
 nome = "Hills Terrain Features"
+libro = "cr"
 colonne = ["Terrain", "Hills Category Gentle Hills", "Hills Category Rugged Hills"]
 righe = [
   ["Gradual slope", "75%", "40%"],
@@ -86,6 +95,7 @@ righe = [
 
 [[tabelle]]
 nome = "Mountain Terrain Features"
+libro = "cr"
 colonne = ["Terrain", "Mountain Category Alpine Meadow", "Mountain Category Rugged", "Mountain Category Forbidding"]
 righe = [
   ["Gradual slope", "50%", "25%", "15%"],
@@ -99,6 +109,7 @@ righe = [
 
 [[tabelle]]
 nome = "Desert Terrain Features"
+libro = "cr"
 colonne = ["Terrain", "Desert Category Tundra", "Desert Category Rocky", "Desert Category Sandy"]
 righe = [
   ["Light undergrowth", "15%", "5%", "5%"],
@@ -110,6 +121,7 @@ righe = [
 
 [[tabelle]]
 nome = "Plains Terrain Features"
+libro = "cr"
 colonne = ["Terrain", "Plains Category Farm", "Plains Category Grassland", "Plains Category Battlefield"]
 righe = [
   ["Light undergrowth", "40%", "20%", "10%"],
@@ -121,6 +133,7 @@ righe = [
 
 [[tabelle]]
 nome = "Combat Adjustments Underwater"
+libro = "cr"
 colonne = ["Condition", "Attack/Damage Slashing or Bludgeoning", "Attack/Damage Piercing", "Movement", "Off Balance?"]
 righe = [
   ["Freedom of movement", "normal/normal", "normal/normal", "normal", "No"],
@@ -132,6 +145,7 @@ righe = [
 
 [[tabelle]]
 nome = "Siege Engines"
+libro = "cr"
 colonne = ["Item", "Cost", "Damage", "Critical Range", "Increment", "Typical Crew"]
 righe = [
   ["Catapult, heavy", "800 gp", "6d6", "-", "200 ft. (100 ft. minimum)", "4"],
@@ -143,6 +157,7 @@ righe = [
 
 [[tabelle]]
 nome = "Catapult Attack Modifiers"
+libro = "cr"
 colonne = ["Condition", "Modifier"]
 righe = [
   ["No line of sight to target square", "-6"],
@@ -152,6 +167,7 @@ righe = [
 
 [[tabelle]]
 nome = "Random Weather"
+libro = "cr"
 colonne = ["d%", "Weather", "Cold Climate", "Temperate Climate", "Desert"]
 righe = [
   ["01-70", "Normal weather", "Cold, calm", "Normal for season", "Hot, calm"],
@@ -163,6 +179,7 @@ righe = [
 
 [[tabelle]]
 nome = "Wind Effects"
+libro = "cr"
 colonne = ["Wind Force", "Wind Speed", "Ranged Attacks Normal/Siege Weapons", "Checked Size", "Blown Away Size", "Fly Penalty"]
 righe = [
   ["Light", "0-10 mph", "-/-", "-", "-", "-"],
@@ -176,6 +193,7 @@ righe = [
 
 [[tabelle]]
 nome = "Damage from Falling Objects"
+libro = "cr"
 colonne = ["Object Size", "Damage"]
 righe = [
   ["Small", "2d6"],
@@ -186,9 +204,23 @@ righe = [
   ["Colossal", "10d6"],
 ]
 
+[[tabelle]]
+nome = "Erratic Time"
+libro = "gmg"
+sezione = "Erratic Time"
+colonne = ["d%", "Time on Material Plane", "Time on Erratic Time Plane"]
+righe = [
+  ["01-10", "1 day", "1 round"],
+  ["11-40", "1 day", "1 hour"],
+  ["41-60", "1 day", "1 day"],
+  ["61-90", "1 hour", "1 day"],
+  ["91-100", "1 round", "1 day"],
+]
+
 [[pericoli]]
 nome = "Acid Effects"
 effetto = "esposizione"
+libro = "cr"
 danno = "1d6"
 per = "round"
 tipo_danno = "acid"
@@ -196,6 +228,7 @@ tipo_danno = "acid"
 [[pericoli]]
 nome = "Acid Effects"
 effetto = "immersione totale"
+libro = "cr"
 danno = "10d6"
 per = "round"
 tipo_danno = "acid"
@@ -203,6 +236,7 @@ tipo_danno = "acid"
 [[pericoli]]
 nome = "Acid Effects"
 effetto = "vapori a ogni round"
+libro = "cr"
 ts = "fortitude"
 cd = 13
 danno_cos = "1"
@@ -211,6 +245,7 @@ per = "round"
 [[pericoli]]
 nome = "Cold Dangers"
 effetto = "freddo"
+libro = "cr"
 sotto_f = 40
 ogni_minuti = 60
 ts = "fortitude"
@@ -222,6 +257,7 @@ tipo_danno = "nonlethal"
 [[pericoli]]
 nome = "Cold Dangers"
 effetto = "freddo severo"
+libro = "cr"
 sotto_f = 0
 ogni_minuti = 10
 ts = "fortitude"
@@ -233,6 +269,7 @@ tipo_danno = "nonlethal"
 [[pericoli]]
 nome = "Cold Dangers"
 effetto = "freddo estremo"
+libro = "cr"
 sotto_f = -20
 ogni_minuti = 1
 danno = "1d6"
@@ -241,6 +278,7 @@ tipo_danno = "lethal"
 [[pericoli]]
 nome = "Cold Dangers"
 effetto = "freddo estremo, tiro salvezza"
+libro = "cr"
 sotto_f = -20
 ts = "fortitude"
 cd = 15
@@ -251,22 +289,26 @@ tipo_danno = "nonlethal"
 [[pericoli]]
 nome = "Ice Effects"
 effetto = "ghiaccio"
+libro = "cr"
 costo_movimento = 2
 mod_cd_prove = 5
 
 [[pericoli]]
 nome = "Darkness"
 effetto = "cieco dal buio, mancanza"
+libro = "cr"
 manca_pct = 50
 
 [[pericoli]]
 nome = "Darkness"
 effetto = "cieco dal buio, tastare"
+libro = "cr"
 manca_pct = 50
 
 [[pericoli]]
 nome = "Falling"
 effetto = "caduta"
+libro = "cr"
 danno = "1d6"
 per_piedi = 10
 danno_max = "20d6"
@@ -274,6 +316,7 @@ danno_max = "20d6"
 [[pericoli]]
 nome = "Falling"
 effetto = "salto volontario o prova di Jump/Acrobatics"
+libro = "cr"
 cd = 15
 primi_piedi_nessun_danno = 10
 successivi_piedi_non_letali = 10
@@ -281,11 +324,13 @@ successivi_piedi_non_letali = 10
 [[pericoli]]
 nome = "Falling"
 effetto = "superficie cedevole"
+libro = "cr"
 primo_d6_non_letale = true
 
 [[pericoli]]
 nome = "Falling"
 effetto = "in acqua"
+libro = "cr"
 acqua_min_piedi = 10
 nessun_danno_piedi = 20
 non_letali_piedi = 20
@@ -295,12 +340,14 @@ danno_oltre = "1d6"
 [[pericoli]]
 nome = "Falling"
 effetto = "incantare in caduta"
+libro = "cr"
 cd_base = 20
 cd_per_livello_incantesimo = 1
 
 [[pericoli]]
 nome = "Heat Dangers"
 effetto = "caldo"
+libro = "cr"
 sopra_f = 90
 ogni_minuti = 60
 ts = "fortitude"
@@ -312,6 +359,7 @@ tipo_danno = "nonlethal"
 [[pericoli]]
 nome = "Heat Dangers"
 effetto = "caldo severo"
+libro = "cr"
 sopra_f = 110
 ogni_minuti = 10
 ts = "fortitude"
@@ -323,11 +371,13 @@ tipo_danno = "nonlethal"
 [[pericoli]]
 nome = "Heat Dangers"
 effetto = "caldo, armatura o vestiti pesanti"
+libro = "cr"
 mod_ts = -4
 
 [[pericoli]]
 nome = "Heat Dangers"
 effetto = "caldo estremo"
+libro = "cr"
 sopra_f = 140
 ogni_minuti = 1
 danno = "1d6"
@@ -336,6 +386,7 @@ tipo_danno = "lethal"
 [[pericoli]]
 nome = "Heat Dangers"
 effetto = "caldo estremo, tiro salvezza"
+libro = "cr"
 sopra_f = 140
 ogni_minuti = 5
 ts = "fortitude"
@@ -347,6 +398,7 @@ tipo_danno = "nonlethal"
 [[pericoli]]
 nome = "Heat Dangers"
 effetto = "acqua bollente"
+libro = "cr"
 danno = "1d6"
 danno_immersione = "10d6"
 per = "round"
@@ -354,6 +406,7 @@ per = "round"
 [[pericoli]]
 nome = "Catching on Fire"
 effetto = "prendere fuoco"
+libro = "cr"
 ts = "reflex"
 cd = 15
 danno = "1d6"
@@ -361,6 +414,7 @@ danno = "1d6"
 [[pericoli]]
 nome = "Catching on Fire"
 effetto = "spegnersi rotolando"
+libro = "cr"
 ts = "reflex"
 cd = 15
 mod_ts = 4
@@ -368,6 +422,7 @@ mod_ts = 4
 [[pericoli]]
 nome = "Lava Effects"
 effetto = "lava"
+libro = "cr"
 danno = "2d6"
 danno_immersione = "20d6"
 per = "round"
@@ -375,12 +430,14 @@ per = "round"
 [[pericoli]]
 nome = "Lava Effects"
 effetto = "lava, dopo il contatto"
+libro = "cr"
 dopo_round = "1d3"
 frazione_danno = 0.5
 
 [[pericoli]]
 nome = "Smoke Effects"
 effetto = "fumo"
+libro = "cr"
 ts = "fortitude"
 cd = 15
 cd_per_prova = 1
@@ -392,6 +449,7 @@ manca_pct = 20
 [[pericoli]]
 nome = "Starvation and Thirst"
 effetto = "sete"
+libro = "cr"
 senza_giorni = 1
 piu_ore_per_cos = 1
 ogni_minuti = 60
@@ -404,6 +462,7 @@ tipo_danno = "nonlethal"
 [[pericoli]]
 nome = "Starvation and Thirst"
 effetto = "fame"
+libro = "cr"
 senza_giorni = 3
 ogni_minuti = 1440
 prova = "costituzione"
@@ -415,6 +474,7 @@ tipo_danno = "nonlethal"
 [[pericoli]]
 nome = "Suffocation"
 effetto = "trattenere il respiro"
+libro = "cr"
 round_per_cos = 2
 prova = "costituzione"
 cd = 10
@@ -423,6 +483,7 @@ cd_per_prova = 1
 [[pericoli]]
 nome = "Suffocation"
 effetto = "soffocamento lento"
+libro = "cr"
 ore_aria = 6
 camera_piedi = 10
 ogni_minuti = 15
@@ -432,6 +493,7 @@ tipo_danno = "nonlethal"
 [[pericoli]]
 nome = "Drowning"
 effetto = "annegamento"
+libro = "cr"
 round_per_cos = 2
 prova = "costituzione"
 cd = 10
@@ -440,6 +502,7 @@ cd_per_prova = 1
 [[pericoli]]
 nome = "Water Dangers"
 effetto = "pressione in profondità"
+libro = "cr"
 danno = "1d6"
 ogni_minuti = 1
 per_piedi = 100
@@ -450,6 +513,7 @@ cd_per_prova = 1
 [[pericoli]]
 nome = "Water Dangers"
 effetto = "acqua gelida"
+libro = "cr"
 danno = "1d6"
 tipo_danno = "nonlethal"
 ogni_minuti = 1
@@ -457,6 +521,7 @@ ogni_minuti = 1
 [[pericoli]]
 nome = "Cave-Ins and Collapses"
 effetto = "crollo, zona di seppellimento"
+libro = "cr"
 zona = "seppellimento"
 danno = "8d6"
 ts = "reflex"
@@ -467,6 +532,7 @@ raggio_piedi = 15
 [[pericoli]]
 nome = "Cave-Ins and Collapses"
 effetto = "crollo, zona di scivolamento"
+libro = "cr"
 zona = "scivolamento"
 danno = "3d6"
 ts = "reflex"
@@ -477,6 +543,7 @@ larghezza_piedi = 10
 [[pericoli]]
 nome = "Cave-Ins and Collapses"
 effetto = "sepolto"
+libro = "cr"
 danno = "1d6"
 ogni_minuti = 1
 tipo_danno = "nonlethal"
@@ -487,17 +554,20 @@ danno_incosciente = "1d6"
 [[pericoli]]
 nome = "Cave-Ins and Collapses"
 effetto = "liberarsi"
+libro = "cr"
 prova = "forza"
 cd = 25
 
 [[pericoli]]
 nome = "Cave-Ins and Collapses"
 effetto = "soffitto instabile"
+libro = "cr"
 cd = 20
 
 [[pericoli]]
 nome = "Avalanches"
 effetto = "valanga, zona di seppellimento"
+libro = "cr"
 zona = "seppellimento"
 danno = "8d6"
 ts = "reflex"
@@ -507,6 +577,7 @@ ts_riduce = "meta"
 [[pericoli]]
 nome = "Avalanches"
 effetto = "valanga, zona di scivolamento"
+libro = "cr"
 zona = "scivolamento"
 danno = "3d6"
 ts = "reflex"
@@ -516,12 +587,14 @@ ts_riduce = "annulla"
 [[pericoli]]
 nome = "Avalanches"
 effetto = "valanga, velocità"
+libro = "cr"
 piedi_round_neve = 500
 piedi_round_roccia = 250
 
 [[pericoli]]
 nome = "Avalanches"
 effetto = "valanga, avvistamento e udito"
+libro = "cr"
 avvistamento_piedi = "1d10x500"
 cd_avvistare = 20
 udito_piedi = "1d6x500"
@@ -530,22 +603,26 @@ cd_udire = 15
 [[pericoli]]
 nome = "Avalanches"
 effetto = "valanga, ampiezza"
+libro = "cr"
 larghezza_piedi = "1d6x100"
 
 [[pericoli]]
 nome = "Forest Fires"
 effetto = "incendio, avanzata"
+libro = "cr"
 piedi_round = 120
 dura_minuti = "2d4x10"
 
 [[pericoli]]
 nome = "Forest Fires"
 effetto = "incendio, avvistamento"
+libro = "cr"
 avvistamento_piedi = "2d6x100"
 
 [[pericoli]]
 nome = "Sandstorms"
 effetto = "tempesta di sabbia"
+libro = "cr"
 visibilita_piedi = "1d10x5"
 mod_prove = -4
 danno = "1d3"
@@ -555,6 +632,7 @@ ogni_minuti = 60
 [[pericoli]]
 nome = "Floods"
 effetto = "piena"
+libro = "cr"
 sale_piedi = "1d10+10"
 larghezza_pct = "1d4x50"
 categorie_nuoto_in_piu = 1
@@ -563,6 +641,7 @@ velocita_pct = 50
 [[pericoli]]
 nome = "Aquatic Terrain"
 effetto = "corrente veloce"
+libro = "cr"
 piedi_round_min = 10
 piedi_round_max = 40
 rapide_piedi_round_min = 60
@@ -573,6 +652,7 @@ cd_nuoto_rapide = 20
 [[pericoli]]
 nome = "Aquatic Terrain"
 effetto = "travolti dalla corrente"
+libro = "cr"
 da_piedi_round = 60
 cd = 20
 prove_per_uscire = 3
@@ -580,6 +660,7 @@ prove_per_uscire = 3
 [[pericoli]]
 nome = "Aquatic Terrain"
 effetto = "acqua ferma"
+libro = "cr"
 cd_calma = 10
 cd_mossa = 15
 cd_tempesta = 20
@@ -587,6 +668,7 @@ cd_tempesta = 20
 [[pericoli]]
 nome = "Slimes, Molds, and Fungi"
 effetto = "green slime"
+libro = "cr"
 danno_cos = "1d6"
 per = "round"
 danno_legno_metallo = "2d6"
@@ -594,6 +676,7 @@ danno_legno_metallo = "2d6"
 [[pericoli]]
 nome = "Slimes, Molds, and Fungi"
 effetto = "yellow mold"
+libro = "cr"
 raggio_piedi = 10
 ts = "fortitude"
 cd = 15
@@ -604,7 +687,475 @@ round_di_fila = 5
 [[pericoli]]
 nome = "Slimes, Molds, and Fungi"
 effetto = "brown mold"
+libro = "cr"
 raggio_piedi = 5
 danno = "3d6"
 tipo_danno = "nonlethal cold"
 raggio_freddo_piedi = 30
+
+[[pericoli]]
+nome = "Accursed Pool"
+effetto = "illusione"
+libro = "gmg"
+sezione = "Accursed Pool"
+ts = "will"
+cd = 16
+profondita_piedi = 10
+
+[[pericoli]]
+nome = "Accursed Pool"
+effetto = "maledizione"
+libro = "gmg"
+sezione = "Accursed Pool"
+ts = "will"
+cd = 16
+profondita_apparente_piedi = 40
+mod_prove = -10
+velocita = "meta"
+cd_base = 15
+cd_per_livello_incantesimo = 1
+
+[[pericoli]]
+nome = "Accursed Pool"
+effetto = "distruzione"
+libro = "gmg"
+sezione = "Accursed Pool"
+cd_disincanto = 15
+
+[[pericoli]]
+nome = "Bad Air"
+effetto = "gas non infiammabile"
+libro = "gmg"
+sezione = "Bad Air"
+cr = 1
+cd_notare = 25
+ts = "fortitude"
+cd = 15
+cd_per_prova = 1
+ogni_minuti = 60
+
+[[pericoli]]
+nome = "Bad Air"
+effetto = "gas infiammabile, esplosione"
+libro = "gmg"
+sezione = "Bad Air"
+cr = 4
+danno = "6d6"
+ts = "reflex"
+cd = 15
+ts_riduce = "meta"
+distanza_piedi = 5
+dura_minuti = "2d4"
+
+[[pericoli]]
+nome = "Dweomersink"
+effetto = "individuazione"
+libro = "gmg"
+sezione = "Dweomersink"
+cd_notare = 20
+
+[[pericoli]]
+nome = "Dweomersink"
+effetto = "incantesimi nell'area"
+libro = "gmg"
+sezione = "Dweomersink"
+livello_incantatore = 8
+danno = "1d6"
+per = "livello di incantesimo"
+raggio_piedi = 5
+ts = "reflex"
+cd = 15
+ts_riduce = "meta"
+
+[[pericoli]]
+nome = "Dweomersink"
+effetto = "piu' potente, per ogni +1 di GS"
+libro = "gmg"
+sezione = "Dweomersink"
+mod_lancio_per_gs = 2
+mod_cd_per_gs = 1
+
+[[pericoli]]
+nome = "Ear Seekers"
+effetto = "infestazione"
+libro = "gmg"
+sezione = "Ear Seekers"
+cd_notare = 15
+uova = "2d8"
+schiusa_ore = "4d6"
+ts = "fortitude"
+cd = 15
+frequenza = "1/hour"
+danno_cos = "1d6"
+
+[[pericoli]]
+nome = "Ear Seekers"
+effetto = "nel legno integro"
+libro = "gmg"
+sezione = "Ear Seekers"
+cd_notare = 20
+
+[[pericoli]]
+nome = "Magnetized Ore"
+effetto = "attrazione"
+libro = "gmg"
+sezione = "Magnetized Ore"
+distanza_piedi = 20
+peso_min_libbre_piccola = 15
+peso_min_libbre_media = 30
+peso_min_libbre_grande = 60
+bmc = 7
+dmc = 17
+mod_dmc_media = -2
+mod_dmc_pesante = -4
+trascina_piedi = 20
+danno = "2d6"
+
+[[pericoli]]
+nome = "Mnemonic Crystals"
+effetto = "drenaggio"
+libro = "gmg"
+sezione = "Mnemonic Crystals"
+cd_notare = 25
+raggio_piedi = 30
+ts = "will"
+cd = 22
+per = "round"
+
+[[pericoli]]
+nome = "Mnemonic Crystals"
+effetto = "rottura"
+libro = "gmg"
+sezione = "Mnemonic Crystals"
+danno_sag = "1d6"
+raggio_piedi = 10
+durezza = 0
+pf = 1
+
+[[pericoli]]
+nome = "Mnemonic Crystals"
+effetto = "passare fra i cristalli"
+libro = "gmg"
+sezione = "Mnemonic Crystals"
+prova = "acrobazia"
+cd = 10
+
+[[pericoli]]
+nome = "Poison Oak"
+effetto = "contatto"
+libro = "gmg"
+sezione = "Poison Oak"
+cr = 1
+cd_notare = 15
+ts = "fortitude"
+cd = 13
+insorgenza = "1 hour"
+danno_des = "1d4"
+
+[[pericoli]]
+nome = "Poison Oak"
+effetto = "esposizione grave"
+libro = "gmg"
+sezione = "Poison Oak"
+cr = 3
+ts = "fortitude"
+cd = 16
+insorgenza = "1 hour"
+frequenza = "1/hour"
+danno_des_iniziale = "2d4"
+danno_cos_iniziale = "1d4"
+danno_cos = "1"
+
+[[pericoli]]
+nome = "Rot Grubs"
+effetto = "evitare le larve"
+libro = "gmg"
+sezione = "Rot Grubs"
+cd_notare = 15
+larve = "1d6"
+ts = "reflex"
+cd = 15
+
+[[pericoli]]
+nome = "Rot Grubs"
+effetto = "infestazione"
+libro = "gmg"
+sezione = "Rot Grubs"
+ts = "fortitude"
+cd = 17
+frequenza = "1/round"
+danno_cos_per_larva = "1d2"
+
+[[pericoli]]
+nome = "Rot Grubs"
+effetto = "fiamma sul punto d'ingresso"
+libro = "gmg"
+sezione = "Rot Grubs"
+danno_fuoco = "1d6"
+
+[[pericoli]]
+nome = "Rot Grubs"
+effetto = "estrazione"
+libro = "gmg"
+sezione = "Rot Grubs"
+prova = "guarire"
+cd = 20
+danno_per_round = "1d6"
+
+[[pericoli]]
+nome = "Volcanoes"
+effetto = "lava, avanzata"
+libro = "gmg"
+sezione = "Lava"
+piedi_round = 15
+piedi_round_max_caldo = 60
+
+[[pericoli]]
+nome = "Volcanoes"
+effetto = "lava in un canale"
+libro = "gmg"
+sezione = "Lava"
+cr = 6
+piedi_round_canale = 120
+
+[[pericoli]]
+nome = "Volcanoes"
+effetto = "travolti dalla lava"
+libro = "gmg"
+sezione = "Lava"
+ts = "reflex"
+cd = 20
+
+[[pericoli]]
+nome = "Volcanoes"
+effetto = "bombe di lava"
+libro = "gmg"
+sezione = "Lava Bombs"
+cr = 2
+raggio_piedi = 30
+ts = "reflex"
+cd = 15
+ts_riduce = "annulla"
+danno = "4d6"
+bonus_copertura = 2
+
+[[pericoli]]
+nome = "Volcanoes"
+effetto = "bombe di lava, grandi"
+libro = "gmg"
+sezione = "Lava Bombs"
+cr = 5
+danno = "12d6"
+
+[[pericoli]]
+nome = "Volcanoes"
+effetto = "gas velenosi"
+libro = "gmg"
+sezione = "Poisonous Gas"
+danno_cos = "1d6"
+per = "round"
+ts = "fortitude"
+cd = 15
+cd_per_prova = 1
+ts_riduce = "annulla"
+altezza_piedi = 50
+
+[[pericoli]]
+nome = "Volcanoes"
+effetto = "flusso piroclastico"
+libro = "gmg"
+sezione = "Pyroclastic Flows"
+piedi_round = 500
+danno = "2d6"
+tipo_danno = "fire"
+per = "round"
+danno_sepolto = "10d6"
+
+[[pericoli]]
+nome = "Tsunamis"
+effetto = "edifici distrutti"
+libro = "gmg"
+sezione = "Tsunamis"
+distrutti_pct = 25
+
+[[pericoli]]
+nome = "Tsunamis"
+effetto = "trascinati al largo"
+libro = "gmg"
+sezione = "Tsunamis"
+prova = "nuotare"
+cd = 25
+distanza_piedi = "6d6x10"
+
+[[pericoli]]
+nome = "Tsunamis"
+effetto = "edificio che crolla"
+libro = "gmg"
+sezione = "Tsunamis"
+danno = "6d6"
+ts = "reflex"
+cd = 15
+ts_riduce = "meta"
+danno_edificio_piccolo = "meta"
+sepolto_pct = 50
+
+[[pericoli]]
+nome = "Gravity"
+effetto = "gravità pesante"
+libro = "gmg"
+sezione = "Heavy Gravity"
+mod_prove_e_attacchi = -2
+moltiplica_peso = "doppio"
+moltiplica_gittata = "meta"
+
+[[pericoli]]
+nome = "Gravity"
+effetto = "gravità pesante, caduta"
+libro = "gmg"
+sezione = "Heavy Gravity"
+danno = "1d10"
+per_piedi = 10
+danno_max = "20d10"
+
+[[pericoli]]
+nome = "Gravity"
+effetto = "gravità leggera"
+libro = "gmg"
+sezione = "Light Gravity"
+mod_attacchi_e_prove = 2
+moltiplica_peso = "meta"
+moltiplica_gittata = "doppio"
+
+[[pericoli]]
+nome = "Gravity"
+effetto = "gravità leggera, caduta"
+libro = "gmg"
+sezione = "Light Gravity"
+danno = "1d4"
+per_piedi = 10
+danno_max = "20d4"
+
+[[pericoli]]
+nome = "Gravity"
+effetto = "direzione soggettiva"
+libro = "gmg"
+sezione = "Subjective Directional Gravity"
+piedi_primo_round = 150
+piedi_round = 300
+prova = "saggezza"
+cd = 16
+bonus_tentativi_successivi = 6
+
+[[pericoli]]
+nome = "Morphic Traits"
+effetto = "piano statico, spostare un oggetto"
+libro = "gmg"
+sezione = "Static"
+prova = "forza"
+cd = 16
+
+[[pericoli]]
+nome = "Elemental and Energy Traits"
+effetto = "terra dominante, scavare"
+libro = "gmg"
+sezione = "Earth-Dominant"
+piedi_turno_scavo = 5
+
+[[pericoli]]
+nome = "Elemental and Energy Traits"
+effetto = "fuoco dominante"
+libro = "gmg"
+sezione = "Fire-Dominant"
+danno = "3d10"
+tipo_danno = "fire"
+per = "round"
+moltiplica_danno = "doppio"
+
+[[pericoli]]
+nome = "Elemental and Energy Traits"
+effetto = "acqua dominante, creature di fuoco"
+libro = "gmg"
+sezione = "Water-Dominant"
+danno = "1d10"
+per = "round"
+
+[[pericoli]]
+nome = "Elemental and Energy Traits"
+effetto = "negativo minore"
+libro = "gmg"
+sezione = "Negative-Dominant"
+danno = "1d6"
+per = "round"
+
+[[pericoli]]
+nome = "Elemental and Energy Traits"
+effetto = "negativo maggiore"
+libro = "gmg"
+sezione = "Negative-Dominant"
+ts = "fortitude"
+cd = 25
+per = "round"
+
+[[pericoli]]
+nome = "Elemental and Energy Traits"
+effetto = "positivo minore"
+libro = "gmg"
+sezione = "Positive-Dominant"
+guarigione_rapida = 2
+
+[[pericoli]]
+nome = "Elemental and Energy Traits"
+effetto = "positivo maggiore"
+libro = "gmg"
+sezione = "Positive-Dominant"
+ts = "fortitude"
+cd = 15
+cecita_round = 10
+guarigione_rapida = 5
+pf_temporanei = 5
+svaniscono_round = "1d20"
+cd_esplosione = 20
+
+[[pericoli]]
+nome = "Alignment Traits"
+effetto = "allineamento lieve"
+libro = "gmg"
+sezione = "Mildly Aligned"
+mod_prove_carisma = -2
+
+[[pericoli]]
+nome = "Alignment Traits"
+effetto = "allineamento forte"
+libro = "gmg"
+sezione = "Strongly Aligned"
+mod_prove_int_sag_car = -2
+
+[[pericoli]]
+nome = "Alignment Traits"
+effetto = "neutralità forte, penalità doppia"
+libro = "gmg"
+sezione = "Strongly Aligned"
+mod_doppio = -4
+
+[[pericoli]]
+nome = "Magic Traits"
+effetto = "magia potenziata"
+libro = "gmg"
+sezione = "Enhanced Magic"
+bonus_livello_incantatore = 2
+
+[[pericoli]]
+nome = "Magic Traits"
+effetto = "magia impedita"
+libro = "gmg"
+sezione = "Impeded Magic"
+cd_base = 20
+cd_per_livello_incantesimo = 1
+
+[[pericoli]]
+nome = "Magic Traits"
+effetto = "magia selvaggia"
+libro = "gmg"
+sezione = "Wild Magic"
+cd_base = 15
+cd_per_livello_incantesimo = 1

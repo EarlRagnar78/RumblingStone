@@ -138,6 +138,19 @@ class TestComando(unittest.TestCase):
             self.assertEqual(rc, 3, s)
             self.assertIn("non supportat", err)
 
+    def test_ambienti_gmg_si_vedono_col_libro(self):
+        rc, out, _ = lancia("ambienti", "--sistema", "pf1e")
+        self.assertEqual(rc, 0)
+        for nome in ("Bad Air", "Volcanoes", "Gravity", "Erratic Time"):
+            self.assertIn(nome, out)
+        rc, out, _ = lancia("ambienti", "Volcanoes", "--sistema", "pf1e")
+        self.assertEqual(rc, 0)
+        self.assertIn("libro: gmg", out)
+        self.assertIn("12d6", out)
+        rc, out, _ = lancia("ambienti", "Erratic Time", "--sistema", "pf1e")
+        self.assertEqual(rc, 0)
+        self.assertIn("91-100 | 1 round | 1 day", out)
+
     def test_i_sistemi_minimi_leggono_le_condizioni_come_lista_di_nomi(self):
         for s in ("dnd5e", "pf2e"):
             rc, out, _ = lancia("condizioni", "blinded", "--sistema", s)

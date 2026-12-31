@@ -2813,9 +2813,10 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 30 · Milestone: v1.4.0
   - Chiusura: difficoltà 2, fonte `book-gmg.db` del PRD in cache. Tabelle e pericoli entrano in `sistemi/pf1e/dati/ambienti.toml` come nomi e numeri, con la fonte per voce, dall'estrattore degli ambienti. Lettore: `dm.py regola ambienti`.
   - Misura: `python3 scripts/dm.py regola ambienti --sistema pf1e`, il 30/12: 16 tabelle dal Core Rulebook, nessuna voce dalla GameMastery Guide. Dopo: i conti per libro nella PR.
+  - Fatto il 31/12: voci da 69 a 119 (1 tabella e 49 pericoli della GameMastery Guide); le errata PF1e arrivano col secondo lotto di R-434.
   - Criteri:
-    - [ ] le voci della GameMastery Guide corrispondono alla fonte · `python3 -m pytest -q scripts/tests/test_ambienti.py -k gmg`
-    - [ ] il lettore le mostra · `python3 -m pytest -q scripts/tests/test_regola_consulta.py -k ambienti_gmg`
+    - [x] le voci della GameMastery Guide corrispondono alla fonte · `python3 -m pytest -q scripts/tests/test_ambienti.py -k gmg`
+    - [x] il lettore le mostra · `python3 -m pytest -q scripts/tests/test_regola_consulta.py -k ambienti_gmg`
 
 - [ ] **R-400** I mostri epici 3.5 dell'SRD nelle creature base
   - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 40 · Milestone: v1.5.0

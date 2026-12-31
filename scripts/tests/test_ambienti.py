@@ -1,4 +1,4 @@
-"""R-292 lotto 6: ambienti e pericoli dell'SRD 3.5 (16 tabelle, 62 pericoli) e del PRD PF1e (16 tabelle, 50 pericoli)."""
+"""R-292 lotto 6: ambienti e pericoli dell'SRD 3.5 (16 tabelle, 62 pericoli) e del PRD PF1e (Core Rulebook: 16 tabelle, 53 pericoli; GameMastery Guide, R-399)."""
 from __future__ import annotations
 
 import importlib.util
@@ -22,6 +22,18 @@ CHIAVI_AMMESSE = {
     "piedi_round_roccia", "piedi_round_min", "piedi_round_max", "rapide_piedi_round_min", "rapide_piedi_round_max",
     "da_piedi_round", "prove_per_uscire", "dura_minuti", "visibilita_piedi", "sale_piedi", "larghezza_pct",
     "categorie_nuoto_in_piu", "velocita_pct",
+    # R-399, GameMastery Guide
+    "libro", "sezione", "cd_notare", "cd_disincanto", "profondita_piedi",
+    "profondita_apparente_piedi", "livello_incantatore", "cd_base_dissolvi", "mod_lancio_per_gs", "mod_cd_per_gs",
+    "danno_per_livello_incantesimo", "uova", "schiusa_ore", "frequenza", "insorgenza", "danno_des", "danno_des_iniziale",
+    "danno_cos_iniziale", "danno_sag", "larve", "danno_fuoco", "danno_per_round", "danno_cos_per_larva",
+    "peso_min_libbre_piccola", "peso_min_libbre_media", "peso_min_libbre_grande", "bmc", "dmc", "mod_dmc_media",
+    "mod_dmc_pesante", "trascina_piedi", "durezza", "pf", "piedi_round_max_caldo", "piedi_round_canale",
+    "bonus_copertura", "altezza_piedi", "distanza_piedi", "danno_sepolto", "distrutti_pct", "vittime_pct",
+    "sepolto_pct", "danno_edificio_piccolo", "mod_prove_e_attacchi", "mod_attacchi_e_prove", "moltiplica_peso",
+    "moltiplica_gittata", "piedi_primo_round", "bonus_tentativi_successivi", "piedi_turno_scavo", "moltiplica_danno",
+    "cecita_round", "guarigione_rapida", "pf_temporanei", "svaniscono_round", "cd_esplosione", "mod_prove_carisma",
+    "mod_prove_int_sag_car", "mod_doppio", "bonus_livello_incantatore", "velocita",
 }
 
 
@@ -44,12 +56,74 @@ def _estrattore():
     return m
 
 
+GMG_PERICOLI = 49
+GMG_SEZIONI = {
+    "Accursed Pool", "Bad Air", "Dweomersink", "Ear Seekers", "Magnetized Ore", "Mnemonic Crystals", "Poison Oak",
+    "Rot Grubs", "Volcanoes", "Tsunamis", "Gravity", "Morphic Traits", "Elemental and Energy Traits",
+    "Alignment Traits", "Magic Traits",
+}
+
+
+def _gmg(chiave):
+    return [x for x in _dati("pf1e")[chiave] if x["libro"] == "gmg"]
+
+
+def _cache_prd():
+    if os.environ.get("RS_PRD_CACHE"):
+        return Path(os.environ["RS_PRD_CACHE"])
+    trovate = sorted((Path.home() / ".cache" / "rumblingstone" / "srd").glob("PSRD-Data-*"))
+    return trovate[-1] if trovate else None
+
+
+class AmbientiGmg(unittest.TestCase):
+    def test_gmg_conti_e_fonte_per_voce(self):
+        self.assertEqual((len(_gmg("pericoli")), len(_gmg("tabelle"))), (GMG_PERICOLI, 1))
+        self.assertEqual({p["nome"] for p in _gmg("pericoli")}, GMG_SEZIONI)
+        for p in _gmg("pericoli"):
+            self.assertTrue(p["sezione"], p["nome"])
+
+    def test_gmg_numeri_noti(self):
+        def g(nome, effetto):
+            return _pericolo("pf1e", nome, effetto)
+
+        self.assertEqual((g("Bad Air", "gas infiammabile, esplosione")["cr"], g("Bad Air", "gas infiammabile, esplosione")["danno"]), (4, "6d6"))
+        self.assertEqual(g("Gravity", "gravità pesante, caduta")["danno_max"], "20d10")
+        self.assertEqual(g("Elemental and Energy Traits", "fuoco dominante")["danno"], "3d10")
+        self.assertEqual((g("Volcanoes", "bombe di lava, grandi")["danno"], g("Volcanoes", "bombe di lava, grandi")["cr"]), ("12d6", 5))
+        self.assertEqual(g("Tsunamis", "edificio che crolla")["sepolto_pct"], 50)
+        self.assertEqual(g("Ear Seekers", "infestazione")["cd"], 15)
+        t = _gmg("tabelle")[0]
+        self.assertEqual((t["nome"], t["righe"][0], t["righe"][-1]),
+                         ("Erratic Time", ["01-10", "1 day", "1 round"], ["91-100", "1 round", "1 day"]))
+
+    def test_gmg_il_gs_che_il_database_non_ha_non_e_inventato(self):
+        for nome in ("Accursed Pool", "Dweomersink", "Magnetized Ore", "Mnemonic Crystals", "Ear Seekers", "Rot Grubs"):
+            self.assertFalse([p for p in _gmg("pericoli") if p["nome"] == nome and "cr" in p], nome)
+
+    def test_gmg_ogni_numero_e_nel_testo_della_sezione(self):
+        prd = _cache_prd()
+        if prd is None:
+            self.skipTest("cache PRD assente")
+        e = _estrattore()
+        voci, tabelle, avvisi = e.gmg(prd)
+        self.assertEqual(avvisi, [])
+        su_disco = [{k: v for k, v in p.items()} for p in _gmg("pericoli")]
+        self.assertEqual(voci, su_disco)
+        self.assertEqual(tabelle, _gmg("tabelle"))
+
+    def test_gmg_il_riscontro_vede_un_numero_sbagliato_e_le_migliaia(self):
+        e = _estrattore()
+        self.assertEqual(e.numeri_assenti({"danno": "6d6", "cd": 16}, "Reflex save DC 15 for 6d6"), ["16"])
+        self.assertEqual(e.numeri_assenti({"distanza_piedi": 1000, "mod_prove": -2}, "1,000 feet and a –2 penalty"), [])
+        self.assertEqual(e.numeri_assenti({"cd": 1}, "1,000 feet"), ["1"])
+
+
 class Ambienti(unittest.TestCase):
     def test_conti(self):
         self.assertEqual(len(_dati("dnd35")["tabelle"]), 16)
         self.assertEqual(len(_dati("dnd35")["pericoli"]), 62)
-        self.assertEqual(len(_dati("pf1e")["pericoli"]), 53)
-        self.assertEqual(len(_dati("pf1e")["tabelle"]), 16)
+        for chiave, n in (("pericoli", 53), ("tabelle", 16)):
+            self.assertEqual(len([x for x in _dati("pf1e")[chiave] if x["libro"] == "cr"]), n, chiave)
 
     def test_chiavi_e_nessuna_descrizione(self):
         for s in ("dnd35", "pf1e"):
@@ -117,7 +191,8 @@ class Ambienti(unittest.TestCase):
             self.skipTest("cache SRD e PRD non impostate (RS_SRD_CACHE, RS_PRD_CACHE)")
         e = _estrattore()
         tab, tab1e, d35, d1e, avvisi = e.costruisci(Path(srd), Path(prd))
-        self.assertEqual((len(tab), len(tab1e), len(d35), len(d1e), avvisi), (16, 16, 62, 53, []))
+        self.assertEqual((len(tab), len(d35), avvisi), (16, 62, []))
+        self.assertEqual((len(tab1e), len(d1e)), (16 + 1, 53 + GMG_PERICOLI))
         self.assertEqual(e.main([srd, prd, "--check"]), 0)
 
 

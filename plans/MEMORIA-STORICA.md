@@ -8383,3 +8383,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Rimandi:** R-299, R-396, MS-0617.
 - **Conferma:** il 31/12 13:09:57 UTC Jfs approva il foglio delle candidate (cmsg_019sykApdKEBBe8D8NJyiFEGSqqC5x6tq7YdQQfvc1EaPz) e chiede mani e dita corrette e niente glitch: cancello bloccante in GUIDA-IMMAGINI §9.4, il ritocco locale sul Klein non è provato.
 - **Numero:** MS-0668.
+
+### MS-0669 · 2026-12-31 · R-399: ambienti PF1e della GameMastery Guide
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** ADR-0204
+- **Nodo:** R-399
+- **Temi:** pf1e ambienti pericoli piani gamemastery guide estrattore
+- **Origine:** «completale» di Jfs del 31/12.
+- **Testo:** ogni voce porta libro e sezione; dove il database non scrive il GS la voce non lo ha. Insediamenti, combattimento navale, inseguimenti, haunt, droghe e follia restano fuori dal perimetro del nodo.
+- **Misura:** voci di ambiente PF1e da 69 a 119.
+- **Questioni aperte:** errata PF1e (secondo lotto di R-434); i sistemi fuori perimetro elencati sopra.
+- **Rimandi:** R-399.
+- **Numero:** MS-0669.

@@ -14,6 +14,7 @@
 
 | Data | Piano | Lotto | Riferimento | Esito |
 |---|---|---|---|---|
+| 2026-12-31 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-399: ambienti e pericoli PF1e della GameMastery Guide | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0669 | ✅ voci di ambiente PF1e da 69 a 119 |
 | 2026-12-31 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-440: ogni immagine e mappa nuova parte da una base approvata; registro unico, procedura e prove in GUIDA-IMMAGINI §9 | [ADR-0207](adr/ADR-0207-ogni-immagine-e-mappa-parte-da-una-base-approvata.md) · MS-???? | 🟡 registro di 23 voci e 10 categorie con un riferimento; foglio confermato da Jfs il 31/12 e cancello su mani e dita; manca il controllo automatico |
 | 2026-12-31 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-398: oggetti magici epici, progressioni di prestigio epiche, errata ELH | [ADR-0206](adr/ADR-0206-le-errata-vincono-sul-testo-le-faq-le-sceglie-il-dm.md) · MS-0667 | 🟡 oggetti da 0 a 120, progressioni da 0 a 21; Create Living Vault e due contraddizioni della fonte restano dichiarate |
 | 2026-12-31 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-397: tratti, archetipi, trappole e domini PF1e riconciliati col PRD | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0665 | 🟡 tratti senza numero da 82 a 66, tutti motivati; frammenti di livello da 46 a 0; quali numeri dei tratti contano come bonus resta da rileggere |

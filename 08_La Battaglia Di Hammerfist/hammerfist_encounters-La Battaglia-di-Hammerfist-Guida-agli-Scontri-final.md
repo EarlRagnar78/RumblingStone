@@ -39,7 +39,7 @@ MOVIMENTO E POSIZIONE:
 # **SESSIONE 1: L'OMBRA SULLA MONTAGNA**
 
 ## **INCONTRO 1A: LA RICOGNIZIONE INIZIALE**
-*Livello di Sfida: EL circa 11, pattuglia e scout insieme (`ARC08-DEF-1`, Appendice A; 3.600 PE, da ricalcolare: erano sul 12)*
+*Livello di Sfida: EL circa 11, pattuglia e scout insieme (`ARC08-DEF-1`, Appendice A)*
 
 ### **OBIETTIVO:**
 I PNG devono raccogliere intelligence sull'esercito nemico che si avvicina, identificare le minacce principali e tornare con informazioni vitali.
@@ -86,7 +86,7 @@ VALLE DELL'AVVISTAMENTO (120m x 80m)
 **NEMICI:** quelli di `ARC08-DEF-1`, Scena 4; numeri completi nella sua Appendice A.
 - **Pattuglia:** 3 goblin cavalcatori di worg e 3 worg (EL 9).
 - **Scout:** 9 hobgoblin regolari, 6 con tre pregen (`Bestiario/mostri/hobgoblin-regular-warrior3-cr2.md`, GS 2), e il sergente (`Bestiario/mostri/hobgoblin-bladebearer-ftr6-cr6.md`, GS 6); EL circa 9.
-- **Con Borin o Yrsa fra gli eroi:** il sergente è quello Avanzato, con due veterani di scorta (Appendice A.4-bis).
+- **Con Borin o Yrsa fra gli eroi:** il sergente è quello Avanzato (Appendice A.4-bis); EL circa 10. I due veterani entrano solo nella Scena 8.
 - **Colonna principale:** visibile ma troppo lontana per scontro diretto.
 
 ### **OBIETTIVI TATTICI PER PNG:**

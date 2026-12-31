@@ -2925,6 +2925,17 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [ ] f. la guida per rifare la pipeline in locale esiste e un lettore a freddo la segue fino a una mappa · `non verificabile: la prova la fa un lettore a freddo dopo la guida`
     - [ ] g. nessuna mappa dipinta e nessuna immagine esce dal repo senza `PROVENIENZA.txt` e senza il gate d'uscita di `rumblingstone-edizione` · `non verificabile: il gate lo passa chi consegna, con l'ok di Jfs`
 
+- [ ] **R-440** Ogni immagine e ogni mappa nuova parte da una base approvata: registro unico, prove e controllo
+  - Padre: B · Canale: unstable · Resp: `art-director` con `cartografo`, poi `autore-documenti` · Dip: R-299 · Dal: 2026-12-31 · Fonte: Jfs 31/12 12:10 e 12:11 UTC (cmsg_019sykApdKEBBe8D8NJyiFEGF3zw77MZPzmNVa6aBF2xJ9, cmsg_019sykApdKEBBe8D8NJyiFEG4oza6GVGkLLXNup7wiHAyb) · Budget: 20 · Milestone: v1.6.0
+  - Chiusura: `docs/reference/basi-approvate.toml` è il solo registro delle basi, una di riferimento per categoria; GUIDA-IMMAGINI §9 dà procedura e prove; `scripts/basi_approvate.py --check` blocca in CI un'immagine o una mappa nuova senza `base: <id>` né `senza base: <motivo>`; il plugin di R-299 legge il registro. Decisione in ADR-0207 (proposta).
+  - Misura: `non verificabile: conteggio del 31/12 sul registro`, 23 voci e 10 categorie con un riferimento; mancano ritratto a figura intera, veduta di giorno, tattica di notte, territorio o città.
+  - Criteri:
+    - [x] a. il registro si legge e nessuna categoria ha due riferimenti · `python3 -c "import tomllib,collections; d=tomllib.load(open('docs/reference/basi-approvate.toml','rb')); c=collections.Counter(b['categoria'] for b in d['base'] if b['stato']=='riferimento'); assert c and max(c.values())==1"`
+    - [ ] b. Jfs conferma il foglio delle candidate e `conferma_foglio` lo registra con l'id del messaggio · `non verificabile: la conferma è di Jfs`
+    - [ ] c. il controllo esiste, con un test che lo vede fallire su una riga di PROVENIENZA senza base né motivo, su due riferimenti nella stessa categoria e su uno sha256 che non torna; le righe precedenti al nodo stanno in un elenco di esenzione chiuso · `non verificabile: lo script e i suoi test si scrivono nel nodo`
+    - [ ] d. il plugin di R-299 scrive nel suo JSON l'id della base o il motivo · `non verificabile: parte dopo R-299`
+    - [ ] e. le due vedute a canone sono su main e le loro voci puntano a percorsi che esistono · `non verificabile: aspetta la PR del ramo claude/r396-vedute-canone`
+
 - [ ] **R-288** Pipeline ibride per impaginazione e mappe: le prove che riducono la distanza dagli AP Paizo e Wizards
   - Padre: B · Canale: unstable · Resp: `impaginatore` con `cartografo` e `autore-documenti` · Dip: — · Dal: 2026-12-18 · Fonte: Jfs 18/12 06:29 («la community usa pipeline ibride per il layout e per le mappe: ha senso provarle?») e card risolte il 18/12 09:07-09:08 · Budget: 40 · Thread: Valutare pipeline ibride per impaginazione e mappe · Milestone: continuo
   - Chiusura: ogni prova scelta da Jfs ha il suo esito misurato in `plans/esperimenti/pipeline-ibride-layout-mappe-2026-12-18/RICERCA.md`: P1 embedding visivi (esito: scartata, 11 su 20 contro soglia 16), P2 varianti di struttura su un capitolo (S3 oggi 0% contro 54%, dopo il cieco di R-169 e d'accordo con R-225), P3 confronto coi modelli Typst della community, P4 hero map con ControlNet e gate di fedeltà dei muri. Una prova resta nel repo solo se batte main oltre lo spread e passa il voto cieco di Jfs.

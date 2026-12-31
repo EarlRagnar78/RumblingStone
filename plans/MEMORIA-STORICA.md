@@ -8354,6 +8354,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** 91.000 + 1.371 = 92.371; soglia del 15° a 105.000.
 - **Rimandi:** MS-0462, `campaign/REGISTRO-PX.md` sul ramo di gruppo.
 - **Numero:** MS-0666.
+
 ### MS-0667 · 2026-12-31 · R-398: il livello epico 3.5 e le errata ELH
 
 - **Data:** 2026-12-31
@@ -8367,3 +8368,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** Create Living Vault, Epic Dwarven Defender (Trap Sense), lista talenti Epic Psychic Warrior.
 - **Rimandi:** R-398, ADR-0206.
 - **Numero:** MS-0667.
+
+### MS-0668 · 2026-12-31 · R-440: ogni immagine e mappa parte da una base approvata
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** ADR-0207 (proposta)
+- **Nodo:** R-440
+- **Temi:** immagini mappe basi approvate stile uniforme registro procedura prove provenienza
+- **Origine:** richiesta di Jfs del 31/12 12:10 e 12:11 UTC (cmsg_019sykApdKEBBe8D8NJyiFEGF3zw77MZPzmNVa6aBF2xJ9, cmsg_019sykApdKEBBe8D8NJyiFEG4oza6GVGkLLXNup7wiHAyb).
+- **Testo:** un solo registro in `docs/reference/basi-approvate.toml`, procedura e prove in GUIDA-IMMAGINI §9, senza un secondo standard accanto a §8 e a GUIDA-MAPPA-DIPINTA. Il controllo automatico è descritto in ADR-0207 e non è scritto: lo farà R-440. Il registro unisce la parte mappe preparata nella cartella condivisa (`/mnt/project-files/basi-approvate/mappe/`), che da qui in poi è una copia di lavoro.
+- **Misura:** 23 voci, 10 categorie con un riferimento (il mezzo busto aggiunto il 31/12 sulla serie ARC-07, fatta con Canva: con Klein il livello è da dimostrare); senza base ritratto a figura intera, veduta panoramica di giorno, tattica di notte, territorio o città.
+- **Questioni aperte:** id mancanti per la carta di gioco e per alcune mappe; le due vedute a canone sono solo sul ramo `claude/r396-vedute-canone`.
+- **Rimandi:** R-299, R-396, MS-0617.
+- **Conferma:** il 31/12 13:09:57 UTC Jfs approva il foglio delle candidate (cmsg_019sykApdKEBBe8D8NJyiFEGSqqC5x6tq7YdQQfvc1EaPz) e chiede mani e dita corrette e niente glitch: cancello bloccante in GUIDA-IMMAGINI §9.4, il ritocco locale sul Klein non è provato.
+- **Numero:** MS-0668.

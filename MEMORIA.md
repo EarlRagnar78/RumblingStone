@@ -96,13 +96,13 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-31 | … | R-435: nomi italiani 3.5 dei mostri, solo coppie univoche riviste a mano, con l… | 🟡 mostri nel lessico da 31 a 91; restano 3 coppie dubbie, 48 gruppi non univoci e le classi di prestigio senza abbinamento inglese |
 | 2026-12-31 | … | R-397: tratti, archetipi, trappole e domini PF1e riconciliati col PRD | 🟡 tratti senza numero da 82 a 66, tutti motivati; frammenti di livello da 46 a 0; quali numeri dei tratti contano come bonus resta da rileggere |
 | 2026-12-31 | … | R-398: oggetti magici epici, progressioni di prestigio epiche, errata ELH | 🟡 oggetti da 0 a 120, progressioni da 0 a 21; Create Living Vault e due contraddizioni della fonte restano dichiarate |
+| 2026-12-31 | … | R-440: ogni immagine e mappa nuova parte da una base approvata; registro unico,… | 🟡 registro di 23 voci e 10 categorie con un riferimento; foglio confermato da Jfs il 31/12 e cancello su mani e dita; manca il controllo automatico |
 | 2026-12-30 | PIANO-RIPRESA-ORCHESTRATA | R-265: ultimi ritocchi ai testi dell'ARC-08 per il 6/1 (tempi a piedi, Cavalier… | 🟡 Il nodo resta aperto: tempi a piedi e preparazione del cavaliere da provare al tavolo; il «35 sul drago non si è sorpresi» non è applicato perché alla prima… |
-| 2026-12-30 | PIANO-RIPRESA-ORCHESTRATA | R-346: cartigli delle quote per livello sulle mappe con più altezze e drago del… | ✅ 82 mappe allineate, verifica della 1A-3 senza bloccanti |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 338 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 667 voci, l'ultima MS-0667 del 2026-12-31 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 668 voci, l'ultima MS-0668 del 2026-12-31 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

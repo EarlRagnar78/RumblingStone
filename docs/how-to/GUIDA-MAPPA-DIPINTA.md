@@ -6,6 +6,8 @@ Dalla pianta in bianco e nero di una mappa a griglia alla mappa dipinta con grig
 
 Tutti i numeri stanno in `PARAMETRI-P4.json` (stessa cartella), chiave `standard_mappe_dipinte`, sotto-chiave `eseguibile`. Lo script non ne ha di suoi: se ne cambi uno cambia la pipeline, e il motivo va scritto accanto.
 
+Prima di dipingere una mappa nuova si sceglie la sua base approvata: registro, procedura e prove stanno in [GUIDA-IMMAGINI §9](GUIDA-IMMAGINI.md#9-la-base-approvata-da-dove-parte-ogni-immagine-e-ogni-mappa).
+
 ## Prima di cominciare
 
 - Librerie dei passi sulla CPU: `pip install -r requirements-dev.txt` (OpenCV `opencv-python-headless` 5.1.0.95, numpy, Pillow, scikit-image). OpenCV è in canale testing ([ADR-0099](../../plans/adr/ADR-0099-la-piattaforma-ha-tre-canali-come-debian.md)). Senza, `piano` e `pittura` girano; `prepara`, `cpu` e `misure` escono con codice 3 e dicono cosa installare.

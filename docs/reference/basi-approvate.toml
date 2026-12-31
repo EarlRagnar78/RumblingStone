@@ -1,0 +1,471 @@
+# Registro unico delle basi approvate: immagini e mappe (R-440, ADR-0207 proposta).
+# Come si usa: docs/how-to/GUIDA-IMMAGINI.md §9. Un campo vuoto vuol dire che il
+# dato non c'è ed è elencato in `mancano`: non si indovina e non si riempie a memoria.
+# stato: riferimento (la base della categoria, una sola) | approvata | superata |
+#        da_confermare | manca.
+# I file sotto /mnt/project-files/ stanno fuori dal repo: qui c'è solo il percorso.
+# Le immagini di terzi non sono basi per ciò che va nel repo pubblico.
+
+[registro]
+aggiornato = "2026-12-31"
+conferma_foglio = "confermato da Jfs il 31/12 alle 13:09:57 UTC (cmsg_019sykApdKEBBe8D8NJyiFEGSqqC5x6tq7YdQQfvc1EaPz), per le categorie che il foglio mostrava con un'immagine: /mnt/project-files/basi-approvate/candidate-figure-ambienti.jpg"
+
+# Immagini
+
+[[base]]
+id = "scena-giorno-con-figura"
+tipo = "immagine"
+categoria = "scena di giorno con figura"
+titolo = "Il cavaliere sul drago (Gemini)"
+file = "/mnt/project-files/basi-approvate/cavaliere-sul-drago/cavaliere-sul-drago-gemini-originale.jpg"
+sha256 = "18134334edf2e4d633260fe3e0f76efe4f18afde101ba9ea54082867687f55e5"
+nel_repo = "08_La Battaglia Di Hammerfist/immagini/originali/hammerfist-s1-cavaliere-sul-drago-gemini.jpg e la copia webp accanto (ramo claude/r396-vedute-canone, commit 2158afe6f, non ancora su main)"
+sorgente = "il file stesso; il testo usato è in 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt (stesso ramo)"
+approvata_il = "2026-12-31"
+messaggio = "Jfs 31/12 14:02 UTC, con l'allegato: «o alla fine lo adottiamo vedi tu»; adozione disposta dal coordinatore"
+stato = "riferimento"
+congelato = ["l'immagine intera: non si ritocca", "stile: olio cinematografico, luce calda radente, figura grande e leggibile, schiere che sfumano nella polvere"]
+modificabile = ["soggetto, posa e inquadratura di una scena nuova", "pelle degli hobgoblin: bruno-rossastra, viso arancio, non verde"]
+generazione = {modello = "Google Gemini, app; modello non dichiarato", metodo = "un testo solo, lungo e dettagliato, con i divieti in coda", seme = "non impostabile", ritocco = "nessuno"}
+mancano = ["modello", "seme"]
+origine = "generata con Gemini dal DM su prompt nostro"
+licenza = "Termini di servizio Google (30/07/2026) e Prohibited Use Policy; C2PA e SynthID nel file"
+
+[[base]]
+id = "scena-giorno-con-figura-klein"
+tipo = "immagine"
+categoria = "scena di giorno con figura"
+titolo = "Il cavaliere sul drago, prova Klein bocciata"
+file = "/mnt/project-files/ambienti-flux-r050-2026-12-03/veduta-orda-r386/v7-epica/scelte-v3/01-cannocchiale-cavaliere-ritaglio.png"
+sha256 = "dd24781a143f9f146b02d3fdf006f03d4186a088fff0f428d1e6fb19f0241ffe"
+nel_repo = ""
+sorgente = "/mnt/project-files/ritratti-villain-2026-12-31/PROMPT-CAVALIERE-SUL-DRAGO.md, parte 1"
+approvata_il = ""
+messaggio = "bocciata da Jfs il 31/12 alle 13:31 UTC per il volto (cmsg_019sykApdKEBBe8D8NJyiFEGPzURu4Wnfcycsbbt7YRggQ)"
+stato = "superata"
+congelato = []
+modificabile = []
+generazione = {modello = "FLUX 3 Image Klein base int8", metodo = "txt2img 1088x1088, rifinitura 1536x1536", seme = "386", ritocco = "ritaglio e velatura a mano"}
+mancano = []
+origine = "nostra"
+licenza = "FLUX Kommunity License v1.0 (ADR-0019 §1-ter)"
+
+[[base]]
+id = "scena-notturna"
+tipo = "immagine"
+categoria = "scena notturna"
+titolo = "L'orda di notte"
+file = "/mnt/project-files/ambienti-flux-r050-2026-12-03/veduta-orda-r386/v7-epica/scelte-v3/04-larga-notte-senza-torre.png"
+sha256 = "de29f821ae31e456039279f0ee1be545556ed3159cb04728c55d8649acda3be6"
+nel_repo = "08_La Battaglia Di Hammerfist/immagini/hammerfist-s1-orda-di-notte.webp (ramo claude/r396-vedute-canone, commit 45a491973, non ancora su main)"
+sorgente = "prompt positivo e negativo completi in 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt (ramo claude/r396-vedute-canone, commit 45a491973, non ancora su main)"
+approvata_il = "2026-12-31"
+messaggio = "Jfs 31/12 08:49 e 08:51 UTC: a canone (cmsg_019sykApdKEBBe8D8NJyiFEGHRg1yGnjwn3K4ctZZMzrZj)"
+stato = "riferimento"
+congelato = ["buio freddo, solo fuochi e torce come luce calda, insieme da lontano senza particolari"]
+modificabile = ["disposizione dei fuochi e del terreno, secondo la mappa"]
+generazione = {modello = "FLUX 3 Image Klein base int8 (flux3-image-klein-base-int8-convrot), CLIP flux3, VAE flux2, euler/simple, 50 passi, CFG 4; Real-ESRGAN x4plus, lanczos, img2img denoise 0.30, 20 passi, CFG 4", metodo = "img2img su guida disegnata 1536x864, denoise 0.55, rifinitura 1920x1088", seme = "386", ritocco = "parapetto composto in locale, tolta una torre in x 682-971, y 665-948; da seme e prompt il file non si rifà"}
+mancano = []
+origine = "nostra"
+licenza = "FLUX Kommunity License v1.0 (ADR-0019 §1-ter)"
+
+[[base]]
+id = "carta-di-gioco"
+tipo = "immagine"
+categoria = "carta di gioco"
+titolo = "Scheda di esempio del campale"
+file = "/mnt/project-files/campale-chiarezza-2026-12-31/manuale/scheda-esempio.png"
+sha256 = "d0b154c65abe327a051958e69d0587c1166bea5236fa7d643a4298f8fc53d17b"
+nel_repo = ""
+sorgente = "/mnt/project-files/campale-chiarezza-2026-12-31/manuale/scheda-esempio.typ"
+approvata_il = ""
+messaggio = "approvazione riferita dal coordinatore: id e data del messaggio mancano"
+stato = "riferimento"
+congelato = ["fondo chiaro, pochi colori piatti, titoli grandi, numeri e simboli prima del testo"]
+modificabile = ["contenuto della carta"]
+generazione = {metodo = "impaginata in Typst, nessun modello generativo; icone game-icons.net CC BY 3.0"}
+mancano = ["id del messaggio di approvazione", "data di approvazione", "licenza della pagina"]
+origine = "nostra"
+licenza = ""
+
+[[base]]
+id = "drappo-v28"
+tipo = "immagine"
+categoria = "stendardo del Drappo di Tarsilia"
+titolo = "Il Drappo, v28 (vale solo per quel modulo)"
+file = "10-stand-alone/Il-Drappo-di-Tarsilia/ALLEGATI/immagini/il-drappo.png"
+sha256 = "b41dc2e515a0de5fb2a0a8360654b81985bbc95383e9a292cba792ea620b8a8b"
+nel_repo = "10-stand-alone/Il-Drappo-di-Tarsilia/ALLEGATI/immagini/il-drappo.png"
+sorgente = "10-stand-alone/Il-Drappo-di-Tarsilia/ALLEGATI/immagini/PROVENIENZA.txt; plans/esperimenti/r050-drappo-ibrida/"
+approvata_il = "2026-12-25"
+messaggio = "Jfs 25/12 06:55 UTC (cmsg_019sykApdKEBBe8D8NJyiFEGXWYgHXgcVVcYEjikdJhQWJ): «Ho finalmente un drappo che mi piace»"
+stato = "riferimento"
+congelato = ["tutta la tavola: non si rilancia per i difetti dichiarati"]
+modificabile = ["nulla; si riusano le correzioni tecniche sulle figure, non lo stile fiammingo"]
+generazione = {modello = "pipeline ibrida R-050: base v25 e 9 ritagli FLUX 3 Image Klein int8, euler/simple, 16 passi, cfg 1.0", metodo = "comp27.py e fix28.py, 864x1536", seme = "52323152, 771302507, 11111111, 424242424"}
+mancano = ["seme unico"]
+origine = "nostra"
+licenza = "FLUX Kommunity License v1.0 (ADR-0019 §1-ter)"
+
+[[base]]
+id = "ritratto-mezzo-busto"
+tipo = "immagine"
+categoria = "ritratto a mezzo busto"
+titolo = "Balvar Fuocospento (capofila della serie ARC-07)"
+file = "07_il Portale Della Forgia Eterna/Immagini/ritratti/balvar-fuocospento.jpg"
+sha256 = "b5423820d5e205caae602afb0aee43b5411b6cfe2ff8f146500bcd5acd73ad1e"
+nel_repo = "07_il Portale Della Forgia Eterna/Immagini/ritratti/balvar-fuocospento.jpg"
+sorgente = "07_il Portale Della Forgia Eterna/Immagini/PROMPT-RITRATTI-E-TAVOLE-ARC07.md §1 e §2; PROVENIENZA.txt nella stessa cartella delle immagini"
+approvata_il = "2026-12-31"
+messaggio = "Jfs 31/12 13:13:53 UTC (cmsg_019sykApdKEBBe8D8NJyiFEGL9yTrCQ89zsR11fHPbRobu): ritratti a mezzo busto usando quelli dell'ARC-07 come modello"
+stato = "riferimento"
+congelato = ["taglio dalla vita in su a tre quarti, fondo scuro, luce di torcia e forgia, resa pittorica"]
+modificabile = ["soggetto e tavolozza, secondo la fazione"]
+generazione = {modello = "Canva AI generate-image (non FLUX Klein)", metodo = "look comune del §1 più descrizione del soggetto, 832x1216"}
+mancano = ["seme", "originale a piena misura (nel repo c'è una copia 533x800)", "prova che FLUX Klein arrivi allo stesso livello"]
+origine = "nostra"
+licenza = "termini di servizio Canva"
+
+[[base]]
+id = "ritratto-figura-intera"
+tipo = "immagine"
+categoria = "ritratto a figura intera"
+titolo = "manca"
+file = ""
+sha256 = ""
+nel_repo = ""
+sorgente = "/mnt/project-files/ritratti-villain-2026-12-31/SCHEDE-E-PROMPT.md"
+approvata_il = ""
+messaggio = "manca: stile e volto si prendono dalla serie a mezzo busto dell'ARC-07 (31/12 13:13:53); nessun ritratto a figura intera approvato; lo sarà quello che Jfs sceglie fra Grimjaw e l'orog della guardia nera (kernel pronto, non lanciato)"
+stato = "manca"
+congelato = []
+modificabile = []
+generazione = {}
+mancano = ["immagine approvata"]
+origine = "nostra"
+licenza = ""
+
+[[base]]
+id = "veduta-panoramica-giorno"
+tipo = "immagine"
+categoria = "veduta panoramica di giorno"
+titolo = "manca"
+file = ""
+sha256 = ""
+nel_repo = ""
+sorgente = "/mnt/project-files/ambienti-flux-r050-2026-12-03/veduta-orda-r386/v7-epica/"
+approvata_il = ""
+messaggio = "manca: la veduta di giorno dalla torretta è in rifacimento (R-396, job v4)"
+stato = "manca"
+congelato = []
+modificabile = []
+generazione = {}
+mancano = ["immagine approvata"]
+origine = "nostra"
+licenza = ""
+
+# Mappe
+
+[[base]]
+id = "panoramica-giorno"
+tipo = "mappa"
+categoria = "panoramica in quota di giorno"
+titolo = "Tutta l'orda e il Torrione, di giorno"
+file = "/mnt/project-files/basi-approvate/mappe/anteprime/panoramica-giorno.png"
+sha256 = "7eb9aae260301b4ef3cea412debed775864aebc35d501f265190b81b7c2f59b8"
+nel_repo = "08_La Battaglia Di Hammerfist/Mappe/orda-dal-torrione/panoramica-giorno-DM.svg"
+sorgente = "/mnt/project-files/orda-in-marcia-2026-12-30/panoramica-gomiti-approvata/panoramica-gomiti.py"
+approvata_il = "2026-12-30"
+messaggio = "cmsg_019sykApdKEBBe8D8NJyiFEGDkouuJfmmgmjYb2BtWuAqw: «sì a tutte e tre» (la prima: la panoramica col sentiero sostituisce la precedente)"
+stato = "riferimento"
+congelato = ["tutto il foglio"]
+modificabile = ["solo ciò che Jfs chiede"]
+generazione = {}
+mancano = ["contratto JSON (il foglio nasce da uno script fuori dal repo)", "licenza"]
+origine = "nostra"
+licenza = ""
+
+[[base]]
+id = "panoramica-giorno-prima"
+tipo = "mappa"
+categoria = "panoramica in quota di giorno"
+titolo = "La panoramica senza sentiero a gomiti"
+file = "/mnt/project-files/orda-in-marcia-2026-12-30/panoramica-approvata/panoramica.png"
+sha256 = "515d367fae69dc168bbd6acccf0d49eee81392defaed7c4b62ff3fa26406082f"
+nel_repo = ""
+sorgente = "/mnt/project-files/orda-in-marcia-2026-12-30/panoramica-approvata/genera-panoramica-approvata.py"
+approvata_il = "2026-12-30"
+messaggio = "cmsg_019sykApdKEBBe8D8NJyiFEGRxeGTJbfd6fbmqTAVPLYN2: «perfetta»; cmsg_019sykApdKEBBe8D8NJyiFEGMNHeV5m5zpWgubJFAweurJ: congelata"
+stato = "superata"
+congelato = ["tutto il foglio"]
+modificabile = []
+generazione = {}
+mancano = ["licenza"]
+origine = "nostra"
+licenza = ""
+
+[[base]]
+id = "panoramica-notte"
+tipo = "mappa"
+categoria = "panoramica in quota di notte"
+titolo = "Tutta l'orda e il Torrione, la sosta di notte"
+file = "/mnt/project-files/basi-approvate/mappe/anteprime/panoramica-notte.png"
+sha256 = "939033624b7e8d023161f786a186c1a8a5298d73da04206a88d7b01ffe2a588d"
+nel_repo = "08_La Battaglia Di Hammerfist/Mappe/orda-dal-torrione/panoramica-notte-DM.svg"
+sorgente = "/mnt/project-files/orda-in-marcia-2026-12-30/panoramica-gomiti-approvata/panoramica-gomiti.py"
+approvata_il = "2026-12-30"
+messaggio = "cmsg_019sykApdKEBBe8D8NJyiFEG7BASqb6nQUFn7niYJ2kxoM: panoramica di notte a gomiti approvata, da congelare"
+stato = "riferimento"
+congelato = ["tutto il foglio"]
+modificabile = ["solo ciò che Jfs chiede"]
+generazione = {}
+mancano = ["contratto JSON", "licenza"]
+origine = "nostra"
+licenza = ""
+
+[[base]]
+id = "tattica-giorno-H3-1"
+tipo = "mappa"
+categoria = "tattica di giorno"
+titolo = "H3-1, cortile sfondato"
+file = "/mnt/project-files/basi-approvate/mappe/anteprime/tattica-giorno-H3-1.png"
+sha256 = "321b0fb682a6a5dd9d910e19a10d435c50923aff60177e7c2c0e6ef563ed5eae"
+nel_repo = "08_La Battaglia Di Hammerfist/Mappe/rendered/Hammerfist-L3-REVISED-Ultra-Clear_map01_mappa-h3-1-revised-cortile-sfondato-ultima-difes.svg"
+sorgente = "08_La Battaglia Di Hammerfist/Mappe/fortezza-json/HF-H3-1-cortile-sfondato.json"
+approvata_il = "2026-12-23"
+messaggio = "manca l'id; 23/12 Jfs approva 2A e H3-1, stile approvato sulla H3-1 (plans/MEMORIA-STORICA.md, voce del 23/12)"
+stato = "riferimento"
+congelato = ["stile dei segni, rosa dei venti, NORD e SUD"]
+modificabile = ["solo ciò che Jfs chiede"]
+generazione = {}
+mancano = ["id del messaggio di approvazione", "licenza"]
+origine = "nostra"
+licenza = ""
+
+[[base]]
+id = "tattica-2A"
+tipo = "mappa"
+categoria = "tattica di giorno"
+titolo = "2A, la fortezza dall'alto"
+file = ""
+sha256 = ""
+nel_repo = ""
+sorgente = "08_La Battaglia Di Hammerfist/Mappe/fortezza-json/HF-2A-fortezza.json"
+approvata_il = "2026-12-23"
+messaggio = "manca l'id; 23/12, con H3-1"
+stato = "approvata"
+congelato = ["disposizione approvata"]
+modificabile = ["solo ciò che Jfs chiede"]
+generazione = {}
+mancano = ["id del messaggio", "immagine di anteprima", "licenza"]
+origine = "nostra"
+licenza = ""
+
+[[base]]
+id = "tattica-3Y"
+tipo = "mappa"
+categoria = "tattica di giorno"
+titolo = "3Y, ponte sospeso"
+file = ""
+sha256 = ""
+nel_repo = ""
+sorgente = "08_La Battaglia Di Hammerfist/Mappe/fortezza-json/HF-3Y-ponte-sospeso.json"
+approvata_il = "2026-12-24"
+messaggio = "manca l'id; 24/12"
+stato = "approvata"
+congelato = ["disposizione approvata"]
+modificabile = ["solo ciò che Jfs chiede"]
+generazione = {}
+mancano = ["id del messaggio", "immagine di anteprima", "licenza"]
+origine = "nostra"
+licenza = ""
+
+[[base]]
+id = "tattica-3Z"
+tipo = "mappa"
+categoria = "tattica di giorno"
+titolo = "3Z, incrocio silenzioso"
+file = ""
+sha256 = ""
+nel_repo = ""
+sorgente = "08_La Battaglia Di Hammerfist/Mappe/fortezza-json/HF-3Z-incrocio-silenzioso.json"
+approvata_il = "2026-12-25"
+messaggio = "card del 25/12 22:44Z «Nuova, freccia solo al DM»; manca l'id"
+stato = "approvata"
+congelato = ["disposizione approvata"]
+modificabile = ["solo ciò che Jfs chiede"]
+generazione = {}
+mancano = ["id del messaggio", "immagine di anteprima", "licenza"]
+origine = "nostra"
+licenza = ""
+
+[[base]]
+id = "tattica-M7-B"
+tipo = "mappa"
+categoria = "tattica di giorno"
+titolo = "M7-B, cortile esterno (DM e giocatori)"
+file = ""
+sha256 = ""
+nel_repo = ""
+sorgente = "/mnt/project-files/simboli-mappe/arc08-definitive/da-fissare/M7-B-DM.png"
+approvata_il = "2026-12-24"
+messaggio = "cmsg_019sykApdKEBBe8D8NJyiFEGQgmu8JtX9aBfeq7guBjk4S: approva le due versioni"
+stato = "approvata"
+congelato = ["disposizione approvata"]
+modificabile = ["solo ciò che Jfs chiede"]
+generazione = {}
+mancano = ["contratto JSON", "licenza"]
+origine = "nostra"
+licenza = ""
+
+[[base]]
+id = "tattica-4"
+tipo = "mappa"
+categoria = "tattica di giorno"
+titolo = "Mappa 4, carica a piedi e in sella"
+file = ""
+sha256 = ""
+nel_repo = ""
+sorgente = "/mnt/project-files/simboli-mappe/arc08-definitive/4/"
+approvata_il = "2026-12-26"
+messaggio = "cmsg_019sykApdKEBBe8D8NJyiFEGKz5c9mius63KNmYsj1gD2k: «La mappa 4 va bene ci manca la carica sugli arieti controlla i numeri dell orda»"
+stato = "approvata"
+congelato = ["disposizione approvata"]
+modificabile = ["solo ciò che Jfs chiede"]
+generazione = {}
+mancano = ["quale dei fogli ha visto (poi ritoccati)", "immagine di anteprima", "licenza"]
+origine = "nostra"
+licenza = ""
+
+[[base]]
+id = "assedio-HF1"
+tipo = "mappa"
+categoria = "tattica di giorno"
+titolo = "HF1, tavole Nord e Sud"
+file = "/mnt/project-files/basi-approvate/mappe/anteprime/assedio-HF1-nord.png"
+sha256 = "9caa8429942431efebeaafc751eb0eec913601d6baf51fb2adfe571efc6a3f2b"
+nel_repo = ""
+sorgente = "/mnt/project-files/simboli-mappe/arc08-definitive/HF1/"
+approvata_il = "2026-12-23"
+messaggio = "manca l'id; 23/12 19:22Z, sulle tavole in HF1/approvate-23-12/"
+stato = "approvata"
+congelato = ["disposizione delle tavole"]
+modificabile = ["numeri dell'orda (900)"]
+generazione = {}
+mancano = ["id del messaggio", "licenza"]
+origine = "nostra"
+licenza = ""
+
+[[base]]
+id = "tattica-notte"
+tipo = "mappa"
+categoria = "tattica di notte"
+titolo = "manca"
+file = ""
+sha256 = ""
+nel_repo = ""
+sorgente = ""
+approvata_il = ""
+messaggio = "manca: nessuna tattica notturna ha un sì di Jfs"
+stato = "manca"
+congelato = []
+modificabile = []
+generazione = {}
+mancano = ["mappa approvata"]
+origine = "nostra"
+licenza = ""
+
+[[base]]
+id = "notte-torrione"
+tipo = "mappa"
+categoria = "tattica di notte"
+titolo = "La sosta di notte e la via del sabotaggio"
+file = ""
+sha256 = ""
+nel_repo = "08_La Battaglia Di Hammerfist/Mappe/orda-dal-torrione/notte-torrione-DM.svg"
+sorgente = "08_La Battaglia Di Hammerfist/Mappe/orda-dal-torrione/README.md"
+approvata_il = ""
+messaggio = "manca: unita con la PR #1168, senza un sì esplicito su questa versione; i fogli precedenti bocciati il 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGYTXkWnj8zdidWgEYcEq26e, cmsg_019sykApdKEBBe8D8NJyiFEG9he7VKS8yDYMQBvHLsrYfG)"
+stato = "da_confermare"
+congelato = []
+modificabile = ["etichette dei ripari, luci, percorso degli orchi"]
+generazione = {}
+mancano = ["sì di Jfs", "licenza"]
+origine = "nostra"
+licenza = ""
+
+[[base]]
+id = "interni-torrione"
+tipo = "mappa"
+categoria = "interni"
+titolo = "1A-2, il Torrione Spezzato: pianta e torre piano per piano"
+file = "/mnt/project-files/basi-approvate/mappe/anteprime/interni-torrione-tondo.png"
+sha256 = "40e0c432ba9f5c2280c5a78594602d1c0633604485c9a7acd49a2b0965445fb9"
+nel_repo = "08_La Battaglia Di Hammerfist/Mappe/fortezza-json/HF-1A2-torrione-di-vedetta.json"
+sorgente = "/mnt/project-files/simboli-mappe/torrione-v8-tonda/"
+approvata_il = "2026-12-26"
+messaggio = "manca l'id; 26/12 10:26Z «La torrione va benissimo così»"
+stato = "riferimento"
+congelato = ["torre tonda, 6 m, con i piani accanto alla pianta"]
+modificabile = ["solo ciò che Jfs chiede"]
+generazione = {}
+mancano = ["id del messaggio", "licenza"]
+origine = "nostra"
+licenza = ""
+
+[[base]]
+id = "interni-gallerie"
+tipo = "mappa"
+categoria = "interni"
+titolo = "Gallerie HF-6, disegno senza texture"
+file = "/mnt/project-files/basi-approvate/mappe/anteprime/interni-gallerie-schizzo.png"
+sha256 = "433fa96a039c774ad979b9cde5298ecf9860276655ead8962a84f11891bd7710"
+nel_repo = ""
+sorgente = "/mnt/project-files/simboli-mappe/gallerie-v2/"
+approvata_il = "2026-12-26"
+messaggio = "cmsg_019sykApdKEBBe8D8NJyiFEG5JpxxdBdXKXhirtFKRQdH5: approvato il disegno senza texture (solo lo schizzo, non le mappe vere)"
+stato = "approvata"
+congelato = ["disegno"]
+modificabile = ["diventa mappa con griglia e contratto"]
+generazione = {}
+mancano = ["mappa vera approvata", "licenza"]
+origine = "nostra"
+licenza = ""
+
+[[base]]
+id = "percorso-salita"
+tipo = "mappa"
+categoria = "percorso a fogli"
+titolo = "Salita al Torrione, quattro fogli"
+file = "/mnt/project-files/basi-approvate/mappe/anteprime/salita-1.png"
+sha256 = "4045360b50587bf90033c4d26bf7ab01e1acb8464eff50fdc95334bd1422066e"
+nel_repo = "08_La Battaglia Di Hammerfist/Mappe/SENTIERO-SPECCHIO-QUATTRO-FOGLI.md"
+sorgente = "08_La Battaglia Di Hammerfist/Mappe/sentiero-specchio/SENT-F1.json … F4.json"
+approvata_il = "2026-12-25"
+messaggio = "cmsg_019sykApdKEBBe8D8NJyiFEGBPd3hTmq4Y5N6uZPuFC64V: approva i fogli finali più leggibili"
+stato = "riferimento"
+congelato = ["stile dei fogli"]
+modificabile = ["solo ciò che Jfs chiede"]
+generazione = {}
+mancano = ["prova che la versione su main sia quella approvata: il tracciato è stato rivisto il 26/12", "licenza"]
+origine = "nostra"
+licenza = ""
+
+[[base]]
+id = "territorio-citta"
+tipo = "mappa"
+categoria = "mappa di territorio o città"
+titolo = "manca"
+file = ""
+sha256 = ""
+nel_repo = ""
+sorgente = ""
+approvata_il = ""
+messaggio = "manca: Jfs non ha approvato nessuna pianta di territorio o città"
+stato = "manca"
+congelato = []
+modificabile = []
+generazione = {}
+mancano = ["mappa approvata"]
+origine = "nostra"
+licenza = ""

@@ -17,6 +17,8 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 
 ## [Non rilasciato]
 
+- Immagini e mappe nuove partono da una base approvata: registro unico in `docs/reference/basi-approvate.toml`, procedura e prove in GUIDA-IMMAGINI §9 (R-440, ADR-0207 proposta).
+
 ## [1.2.0] - 2026-12-31
 
 ### Cosa porta la 1.2.0, e cosa no

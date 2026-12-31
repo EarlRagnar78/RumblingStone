@@ -1246,7 +1246,7 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
   - Padre: E · Ramo: campagna · Milestone: continuo
   - Resp: thread delle immagini ambientali con `cartografo`, `art-director`, `custode-canone` e `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 26/12 e 29/12 nel thread (il coordinatore lo chiamava R-386, numero già preso dalla #1155) · Budget: 60
   - Chiusura: Jfs approva le vedute di un'orda di circa 900 creature in marcia verso Hammerfist, senza accampamento (al massimo fuochi), e la disposizione e le mappe dell'orda usate per disegnarle dicono la stessa cosa.
-  - Misura: non verificabile: l'approvazione è di Jfs e le immagini restano fuori dal repo finché non arriva.
+  - Misura: non verificabile: l'approvazione è di Jfs. Il 31/12 Jfs ha approvato la veduta larga di notte e il cannocchiale sul cavaliere, entrate in `08_La Battaglia Di Hammerfist/immagini/`; la veduta di giorno è in un nuovo giro e il nodo resta aperto.
   - Limiti: la resa è su Kaggle, un lancio ogni 4 ore per tutto il progetto; nei prompt nessun titolo, nome o disegno riconoscibile del film citato da Jfs, che vale solo come effetto di massa.
   - Criteri:
     - [ ] a. disposizione dell'orda in marcia, senza accampamento, controllata sul master e sulle mappe di ARC-08 · `non verificabile: confronto di lettura con il master`

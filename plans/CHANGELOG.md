@@ -14,6 +14,7 @@
 
 | Data | Piano | Lotto | Riferimento | Esito |
 |---|---|---|---|---|
+| 2026-12-31 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-396: a canone le due vedute dell'orda approvate dal DM il 31/12, il cannocchiale sul cavaliere e la veduta larga di notte, in `immagini/` di ARC-08 con provenienza, richiami in atlante e DEF-1 | MS-???? | 🟡 manca la veduta di giorno |
 | 2026-12-31 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-422…R-433: nodi per l'ARC-09 approvato dal DM il 30/12 (rito e debito, anello, Sotto Dauth, Sonjak, anime, regia, mappe, Witchcross, Re morto, Durgan) e R-436 per i difetti di date e cifre | `plans/PIANO-RIPRESA-ORCHESTRATA.md` · MS-0660 | ✅ tredici nodi scritti e aperti; il testo di gioco entra con le PR dei singoli nodi |
 | 2026-12-31 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-434: le errata ufficiali 3.5 entrano nei dati con un passo ripetibile | [ADR-0206](adr/ADR-0206-le-errata-vincono-sul-testo-le-faq-le-sceglie-il-dm.md) · MS-0659 | 🟡 correzioni da 0 a 16 su 16; restano errata PF1e, dominio Ocean, Dimensional Lock |
 | 2026-12-31 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-292: le regole mancanti diventano dodici nodi ordinati per difficoltà (R-397…R-408), fino alle release nuove v1.7.0 e v1.8.0, distribuiti dalle release v1.3.0 in poi, con i limiti senza fonte dichiarati | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0658 | 🟡 Solo nodi e documenti, nessun dato dei plugin cambia; ADR in proposta |

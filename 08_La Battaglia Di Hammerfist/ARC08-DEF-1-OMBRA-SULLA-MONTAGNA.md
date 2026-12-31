@@ -1169,7 +1169,7 @@ coda, ripiano, cielo, testa.
 | la testa | polvere, lance, sagome a quattro zampe | worg con un goblin in groppa, orchi | niente di più | niente di più | la colonna larga; dal 25 le file e gli stendardi |
 | il centro | stendardi nella polvere | blocchi di cento, la mano rossa: novecento | l'orog con la benda, le armature nere, il gigante a tre teste | niente di più | la colonna larga; dal 25 le file; dal 30 il comando |
 | la coda | teli dei carri, bestie | otto figure dalla cintura in su. L'ultimo carro ha una ruota che gira storta, e resta indietro di qualche passo | le catapulte, le tonache | niente di più | la colonna larga; dal 25 i giganti; dal 30 le macchine d'assedio |
-| il cielo | il drago nero, lungo come una nave | niente di più | niente di più | la mandibola, la sella, il cavaliere che conta i reparti | il drago da lontano; al 35 il cavaliere sul drago |
+| il cielo | il drago nero, lungo come una nave | niente di più | niente di più | la mandibola, la sella, il cavaliere che conta i reparti | il drago da lontano; al 35 il cavaliere sul drago (`hammerfist-s1-cavaliere-sul-drago.webp`) |
 | il ripiano e il fuoco degli scout | una banda seduta, voltata da questa parte. Sotto la torre, accanto al fuoco, uno straccio rosso su un bastone | uno scout sfila lo straccio e lo ripianta tre passi più in là. Sul ripiano due orchi si alzano, guardano lo straccio, guardano la torre, si risiedono | niente di più | niente di più | gli orchi di guardia |
 
 **Che cosa ci guadagnano.** Per il DM: ai giocatori lo dice il gioco, quando ci arrivano.
@@ -1200,6 +1200,7 @@ cerchio dei fuochi più fitti, dove stanno i comandi, e vale la stessa leva. La 
 altre sagome; coda, cielo e ripiano sono al buio, e lì non si tira. La scurovisione non aiuta: arriva a
 18 m, 36 per chi ha il doppio.<!-- apparato -->
 `[INFERRED — Che cosa si vede per zona, e di notte, segue questa tabella?; base: le frasi sono quelle dei box; la notte usa i fuochi contati dalle sentinelle (Scena 3), e in coda non ci sono fuochi (§8); il doppio della scurovisione è quello di chi ne ha 36 m]`<!-- /apparato -->
+L'immagine per l'occhio nudo è `hammerfist-s1-orda-di-notte.webp`.
 
 **Le rotte.** Chi guarda la valle dal torrione vede anche il pendio davanti
 al Cancello, segnato dalle orme dei worg: è da lì che salirà
@@ -2601,6 +2602,8 @@ scena alla fine della Sessione 3, con quello che hanno addosso
 | `torreVedetta.webp` | Scena 4, Fase 2 |
 | `01.webp` | Scena 4, Fase 3: Dara col cannocchiale |
 | `fauciDiPalude.webp` | Scena 7, dopo il box |
+| `hammerfist-s1-orda-di-notte.webp` | Di notte dal Torrione, a occhio nudo |
+| `hammerfist-s1-cavaliere-sul-drago.webp` | Cannocchiale sul cielo, tiro 35 o più |
 
 ### Musica e suoni (`ARC08-16-CUE-SONORI.md` §2)
 

@@ -8275,3 +8275,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** nodi R-422 (padre) e R-423…R-433 e R-436, padre E, canale unstable, release 1.6.0; le scelte del DM sui contenuti sono citate nei nodi con l'identificativo del messaggio. Il testo di gioco non è in questa PR: entra un nodo per volta.
 - **Questioni aperte:** la taratura del Cerchio Sacro è proposta e non applicata; le date di Lythiel e Tempestas, Witchcross e le cifre delle orde passano a R-436.
 - **Numero:** MS-0660, provvisorio fino all'unione su main.
+
+### MS-???? · 2026-12-31 · R-396: due vedute dell'orda a canone
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** ADR-0019
+- **Nodo:** R-396
+- **Temi:** arc08 immagini orda torrione cannocchiale drago cavaliere notte flux klein provenienza
+- **Origine:** scelta di Jfs del 31/12 08:51Z (cmsg_019sykApdKEBBe8D8NJyiFEGHRg1yGnjwn3K4ctZZMzrZj): le altre due immagini sono perfette, a canone.
+- **Testo:** entrano i due ritagli visti da Jfs, non le uscite intere del kernel, in webp senza perdita con pixel identici ai PNG: `hammerfist-s1-cavaliere-sul-drago.webp` e `hammerfist-s1-orda-di-notte.webp`. FLUX 3 Image Klein Base int8, seme 386, Real-ESRGAN x4plus e rifinitura 0,30; prompt e hash in `immagini/PROVENIENZA.txt`. La velatura in basso nel primo e la rimozione di un torrione nel secondo sono ritocchi locali che nessuno script del repo rifà.
+- **Misura:** sha256 dd24781a143f9f146b02d3fdf006f03d4186a088fff0f428d1e6fb19f0241ffe e de29f821ae31e456039279f0ee1be545556ed3159cb04728c55d8649acda3be6, sono quelli dei PNG mostrati; pixel del webp confrontati uno per uno; hash dei webp in PROVENIENZA.txt.
+- **Questioni aperte:** la veduta di giorno (quarto giro su Kaggle); la veduta dagli spalti.
+- **Rimandi:** ADR-0019, ADR-0015.
+- **Numero:** MS-????, lo assegna il coordinatore.

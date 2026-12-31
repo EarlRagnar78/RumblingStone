@@ -134,16 +134,130 @@ titolo = "manca"
 file = ""
 sha256 = ""
 nel_repo = ""
-sorgente = "/mnt/project-files/ritratti-villain-2026-12-31/SCHEDE-E-PROMPT.md"
+sorgente = "campaign/ai-media-prompts/PROMPT-ADOTTATI.md"
 approvata_il = ""
-messaggio = "manca: stile e volto si prendono dalla serie a mezzo busto dell'ARC-07 (31/12 13:13:53); nessun ritratto a figura intera approvato; lo sarà quello che Jfs sceglie fra Grimjaw e l'orog della guardia nera (kernel pronto, non lanciato)"
+messaggio = "manca il riferimento: stile e volto si prendono dalla serie a mezzo busto dell'ARC-07 (31/12 13:13:53); quattro figure intere sono approvate qui sotto e Jfs non ha ancora detto quale fa da riferimento"
 stato = "manca"
 congelato = []
 modificabile = []
 generazione = {}
-mancano = ["immagine approvata"]
+mancano = ["scelta del DM del riferimento fra le approvate"]
 origine = "nostra"
 licenza = ""
+
+[[base]]
+id = "ritratto-busto-grimjaw"
+tipo = "immagine"
+categoria = "ritratto a mezzo busto"
+titolo = "Generale Grimjaw, mezzo busto"
+file = "08_La Battaglia Di Hammerfist/immagini/ritratti/generale-grimjaw-mezzo-busto.jpg"
+sha256 = "6ce802081c4d156abf81dd4c03db098426fd6825db0e9b14b33a32b95a35a765"
+nel_repo = "08_La Battaglia Di Hammerfist/immagini/ritratti/generale-grimjaw-mezzo-busto.jpg (ramo claude/r396-vedute-canone, non ancora su main)"
+sorgente = "campaign/ai-media-prompts/PROMPT-ADOTTATI.md; 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt"
+approvata_il = "2026-12-31"
+messaggio = "Jfs 31/12 16:41:59 UTC: «perfetta la guardia nera con le modifiche che hai apportato adottiamola»; id del messaggio mancante"
+stato = "approvata"
+congelato = ["l'immagine adottata: un ritocco chiesto può cambiare altro, si ricontrolla tutta contro questa"]
+modificabile = ["solo il taglio"]
+generazione = {modello = "Google Gemini, app; modello non dichiarato", ritocco = "in locale, descritto in PROVENIENZA.txt"}
+mancano = ["id del messaggio di approvazione", "seme"]
+origine = "generata con Gemini dal DM su prompt nostro"
+licenza = "Termini di servizio Google e Prohibited Use Policy, riletti il 31/12; C2PA di Google nell'originale"
+
+[[base]]
+id = "ritratto-busto-guardia-nera"
+tipo = "immagine"
+categoria = "ritratto a mezzo busto"
+titolo = "Guardia nera, mezzo busto"
+file = "08_La Battaglia Di Hammerfist/immagini/ritratti/guardia-nera-mezzo-busto.jpg"
+sha256 = "39731ab04c91f8f2958405ff533f33555fa0023de46ad76d7a0e3e0544b8df58"
+nel_repo = "08_La Battaglia Di Hammerfist/immagini/ritratti/guardia-nera-mezzo-busto.jpg (ramo claude/r396-vedute-canone, non ancora su main)"
+sorgente = "campaign/ai-media-prompts/PROMPT-ADOTTATI.md; 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt"
+approvata_il = "2026-12-31"
+messaggio = "Jfs 31/12 16:41:59 UTC: «perfetta la guardia nera con le modifiche che hai apportato adottiamola»; id del messaggio mancante"
+stato = "approvata"
+congelato = ["l'immagine adottata: un ritocco chiesto può cambiare altro, si ricontrolla tutta contro questa"]
+modificabile = ["solo il taglio"]
+generazione = {modello = "Google Gemini, app; modello non dichiarato", ritocco = "in locale, descritto in PROVENIENZA.txt"}
+mancano = ["id del messaggio di approvazione", "seme"]
+origine = "generata con Gemini dal DM su prompt nostro"
+licenza = "Termini di servizio Google, riletti il 31/12; Gemini secondo il DM, il manifesto non lo conferma"
+
+[[base]]
+id = "ritratto-intero-grimjaw"
+tipo = "immagine"
+categoria = "ritratto a figura intera"
+titolo = "Generale Grimjaw"
+file = "08_La Battaglia Di Hammerfist/immagini/ritratti/generale-grimjaw.jpg"
+sha256 = "55ec21608ca0d17129790d1dff93d1ada7ee820b49bac1d3ed085278a9a3b395"
+nel_repo = "08_La Battaglia Di Hammerfist/immagini/ritratti/generale-grimjaw.jpg (ramo claude/r396-vedute-canone, non ancora su main)"
+sorgente = "campaign/ai-media-prompts/PROMPT-ADOTTATI.md; 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt"
+approvata_il = "2026-12-31"
+messaggio = "Jfs 31/12 16:41:59 UTC: «perfetta la guardia nera con le modifiche che hai apportato adottiamola»; id del messaggio mancante"
+stato = "approvata"
+congelato = ["l'immagine adottata: un ritocco chiesto può cambiare altro, si ricontrolla tutta contro questa"]
+modificabile = ["posa e fondo di una scena nuova"]
+generazione = {modello = "Google Gemini, app; modello non dichiarato", ritocco = "in locale, descritto in PROVENIENZA.txt"}
+mancano = ["id del messaggio di approvazione", "seme"]
+origine = "generata con Gemini dal DM su prompt nostro"
+licenza = "Termini di servizio Google e Prohibited Use Policy, riletti il 31/12; C2PA di Google nell'originale"
+
+[[base]]
+id = "ritratto-intero-guardia-nera"
+tipo = "immagine"
+categoria = "ritratto a figura intera"
+titolo = "Guardia nera (orog)"
+file = "08_La Battaglia Di Hammerfist/immagini/ritratti/guardia-nera.jpg"
+sha256 = "c22074e852cd419aeec56c14d8c4a82cda190a8e92facb5ae3a369a47425eab1"
+nel_repo = "08_La Battaglia Di Hammerfist/immagini/ritratti/guardia-nera.jpg (ramo claude/r396-vedute-canone, non ancora su main)"
+sorgente = "campaign/ai-media-prompts/PROMPT-ADOTTATI.md; 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt"
+approvata_il = "2026-12-31"
+messaggio = "Jfs 31/12 16:41:59 UTC: «perfetta la guardia nera con le modifiche che hai apportato adottiamola»; id del messaggio mancante"
+stato = "approvata"
+congelato = ["l'immagine adottata: un ritocco chiesto può cambiare altro, si ricontrolla tutta contro questa"]
+modificabile = ["posa e fondo di una scena nuova"]
+generazione = {modello = "Google Gemini, app; modello non dichiarato", ritocco = "in locale, descritto in PROVENIENZA.txt"}
+mancano = ["id del messaggio di approvazione", "seme"]
+origine = "generata con Gemini dal DM su prompt nostro"
+licenza = "Termini di servizio Google, riletti il 31/12; Gemini secondo il DM, il manifesto non lo conferma"
+
+[[base]]
+id = "ritratto-intero-gorthak"
+tipo = "immagine"
+categoria = "ritratto a figura intera"
+titolo = "Gorthak il Trifronte"
+file = "08_La Battaglia Di Hammerfist/immagini/ritratti/gorthak-il-trifronte.jpg"
+sha256 = "062cfcb285d1933e706c86385374c982d3aa10c1870f027a76e87898057867b8"
+nel_repo = "08_La Battaglia Di Hammerfist/immagini/ritratti/gorthak-il-trifronte.jpg (ramo claude/r396-vedute-canone, non ancora su main)"
+sorgente = "campaign/ai-media-prompts/PROMPT-ADOTTATI.md; 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt"
+approvata_il = "2026-12-31"
+messaggio = "Jfs 31/12 16:53:43 UTC: adotta la terza versione col piede corretto; id del messaggio mancante"
+stato = "approvata"
+congelato = ["l'immagine adottata: un ritocco chiesto può cambiare altro, si ricontrolla tutta contro questa"]
+modificabile = ["posa e fondo di una scena nuova"]
+generazione = {modello = "Google Gemini, app; modello non dichiarato", ritocco = "in locale, descritto in PROVENIENZA.txt"}
+mancano = ["id del messaggio di approvazione", "seme"]
+origine = "generata con Gemini dal DM su prompt nostro"
+licenza = "Termini di servizio Google e Prohibited Use Policy, riletti il 31/12; C2PA di Google nell'originale"
+
+[[base]]
+id = "ritratto-intero-sergente"
+tipo = "immagine"
+categoria = "ritratto a figura intera"
+titolo = "Sergente hobgoblin"
+file = "08_La Battaglia Di Hammerfist/immagini/ritratti/sergente-hobgoblin.jpg"
+sha256 = "9d61e1dd29cf47575c1c4db1c7a2e3a4706be90c3aa6624cf35aadfbe681c3a1"
+nel_repo = "08_La Battaglia Di Hammerfist/immagini/ritratti/sergente-hobgoblin.jpg (ramo claude/r396-vedute-canone, non ancora su main)"
+sorgente = "campaign/ai-media-prompts/PROMPT-ADOTTATI.md; 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt"
+approvata_il = "2026-12-31"
+messaggio = "Jfs 31/12 17:00:12 UTC (cmsg_019sykApdKEBBe8D8NJyiFEG7LMRaZWiJSFKCFfMLiM6se): «si adotta la tua versione modificata»"
+stato = "approvata"
+congelato = ["l'immagine adottata: un ritocco chiesto può cambiare altro, si ricontrolla tutta contro questa"]
+modificabile = ["posa e fondo di una scena nuova"]
+generazione = {modello = "Google Gemini, app; modello non dichiarato", ritocco = "in locale, descritto in PROVENIENZA.txt"}
+mancano = ["seme"]
+origine = "generata con Gemini dal DM su prompt nostro"
+licenza = "Termini di servizio Google e Prohibited Use Policy, riletti il 31/12; C2PA di Google nell'originale"
 
 [[base]]
 id = "veduta-panoramica-giorno"

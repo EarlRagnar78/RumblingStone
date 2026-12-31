@@ -42,5 +42,4 @@ Notes: ondate d'assalto orchesche al fianco della Mano Rossa.
 <!-- storico -->
 era (fino al 2026-11-20): CA 13 (contatto 9, colto 13), pf 27 (2d12+8), Temp +7, Vol +2, For 23, Cos 18, grande ascia +9 (1d12+9), ascia da lancio +8 (1d6+6), giavellotto 1d6+6, Lotta +8: i numeri in ira dell'export PCGen, con la riga Ira che aggiungeva di nuovo For e Cos +4.
 <!-- /storico -->
-
-![Orco berserk](../../08_La Battaglia Di Hammerfist/immagini/ritratti/orco-berserk.jpg)
+> ![Orco berserk](../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/orco-berserk.jpg)

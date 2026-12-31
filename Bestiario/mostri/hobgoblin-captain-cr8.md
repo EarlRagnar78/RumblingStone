@@ -43,5 +43,5 @@ Hobgoblin Captain: orda elite officer; +3 morale aura 30 ft to hobgoblins; Comba
 - AP canon names preserved; mechanics derived from SRD/MM/FRCS only.
 
 > correzione 3.5 da `scripts/verifica_scheda.py` (2026-11-12, lotto 2 di ADR-0126): critico di «Mischia spada lunga» scritto (19-20, tabella delle armi dell'SRD).
-
-![Capitano hobgoblin](../../08_La Battaglia Di Hammerfist/immagini/ritratti/capitano-hobgoblin.jpg)
+>
+> ![Capitano hobgoblin](../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/capitano-hobgoblin.jpg)

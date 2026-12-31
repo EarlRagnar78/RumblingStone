@@ -89,4 +89,4 @@ era (fino al 2026-11-26): GS 14, Guerriero 10 / Signore della Guerra 3; For 22 D
 era: Benchmark PF T1-1 riga 14: CA 26 vs 29 (3 sotto) / pf 178 vs 200 (sotto) / atk +22 vs +23 (1 sotto) / CD presenza 19 vs 22 (sotto) / TS buono +18 vs +17 (sopra).
 <!-- /storico -->
 
-![Il generale Grimjaw](../../08_La Battaglia Di Hammerfist/immagini/ritratti/generale-grimjaw.jpg)
+![Il generale Grimjaw](../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/generale-grimjaw.jpg)

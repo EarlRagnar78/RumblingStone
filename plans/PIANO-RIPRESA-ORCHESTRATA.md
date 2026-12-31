@@ -2651,6 +2651,102 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [ ] il conto per nome è rimisurato prima del primo lotto e il numero va nella PR · `python3 -m pytest -q scripts/tests/test_35_per_nome.py`
     - [ ] ogni lotto riduce il divario per un tipo e un gruppo di manuali, senza testo di regole · `non verificabile: i lotti si scrivono dopo la rimisura`
 
+- [ ] **R-397** Le correzioni ai dati PF1e di R-292: bonus dei tratti, frammenti negli archetipi, conti di trappole e domini
+  - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 30 · Milestone: v1.3.0
+  - Chiusura: difficoltà 1, fonte PRD in cache. Gli 82 tratti senza bonus ricevono il numero che il PRD scrive, o il motivo per cui non ne ha; i 46 frammenti di livello escono da `sostituisce`; i 57 record di trappole e i 112 domini si riconciliano col PRD, libro per libro, contro i 47 più 1 e i 99 dell'audit del 20/12. Le correzioni passano dagli estrattori e non dai file scritti a mano. Lettore: `dm.py regola` (R-297).
+  - Misura: `python3 scripts/dm.py regola tratti --sistema pf1e`, il 30/12: tratti senza bonus 82 su 298; frammenti di livello 46; trappole 57; domini 112. Dopo: gli stessi conti nella PR, con ogni residuo motivato.
+  - Criteri:
+    - [ ] ogni tratto ha un bonus o un motivo dichiarato · `python3 -m pytest -q scripts/tests/test_opzioni_classe_pf1e.py -k tratti_senza_bonus`
+    - [ ] nessun frammento di livello in `sostituisce` · `python3 -m pytest -q scripts/tests/test_opzioni_classe_pf1e.py -k frammenti_di_livello`
+    - [ ] i conti di trappole e domini tornano col PRD, libro per libro · `python3 -m pytest -q scripts/tests/test_conti_prd_pf1e.py`
+
+- [ ] **R-398** Il livello epico del 3.5: oggetti magici epici e progressione delle classi di prestigio epiche
+  - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 30 · Milestone: v1.4.0
+  - Chiusura: difficoltà 2, fonte SRD 3.5 `epic/` in cache. Gli oggetti magici epici entrano in `epico.toml` come nomi e numeri, con estrattore `--scrivi` e `--check`; la progressione delle 22 classi di prestigio epiche si confronta con le tabelle dell'SRD e le differenze si correggono. Lettore: `dm.py regola epico`.
+  - Misura: `python3 scripts/dm.py regola epico --sistema dnd35`, il 30/12: 0 voci di oggetti magici in `epico.toml`; 22 classi di prestigio epiche presenti per nome, progressione non controllata. Dopo: voci di oggetti e classi controllate, nella PR.
+  - Criteri:
+    - [ ] gli oggetti magici epici sono nei dati e corrispondono alla fonte · `python3 -m pytest -q scripts/tests/test_epico_oggetti.py`
+    - [ ] la progressione delle classi di prestigio epiche corrisponde all'SRD · `python3 -m pytest -q scripts/tests/test_epico_prestigio.py`
+    - [ ] il lettore mostra le voci nuove · `python3 -m pytest -q scripts/tests/test_regola_consulta.py -k oggetti_epici`
+
+- [ ] **R-399** Ambienti e terreni PF1e della GameMastery Guide
+  - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 30 · Milestone: v1.4.0
+  - Chiusura: difficoltà 2, fonte `book-gmg.db` del PRD in cache. Tabelle e pericoli entrano in `sistemi/pf1e/dati/ambienti.toml` come nomi e numeri, con la fonte per voce, dall'estrattore degli ambienti. Lettore: `dm.py regola ambienti`.
+  - Misura: `python3 scripts/dm.py regola ambienti --sistema pf1e`, il 30/12: 16 tabelle dal Core Rulebook, nessuna voce dalla GameMastery Guide. Dopo: i conti per libro nella PR.
+  - Criteri:
+    - [ ] le voci della GameMastery Guide corrispondono alla fonte · `python3 -m pytest -q scripts/tests/test_ambienti.py -k gmg`
+    - [ ] il lettore le mostra · `python3 -m pytest -q scripts/tests/test_regola_consulta.py -k ambienti_gmg`
+
+- [ ] **R-400** I mostri epici 3.5 dell'SRD nelle creature base
+  - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 40 · Milestone: v1.5.0
+  - Chiusura: difficoltà 3, fonte SRD 3.5 `epic/` in cache. Le intestazioni di `epic-monsters-a-e.md` e `epic-monsters-g-w.md` che sono creature entrano nelle creature base come numeri; le sezioni di modello si dichiarano e restano fuori. Chiude con il lettore che le usa.
+  - Misura: `python3 scripts/sistemi.py --check`, il 30/12: 51 intestazioni su 52 assenti da `creature_base*.toml`, sezioni di modello comprese. Dopo: creature entrate ed escluse una per una, nella PR.
+  - Criteri:
+    - [ ] ogni intestazione è una creatura nei dati o un'esclusione motivata · `python3 -m pytest -q scripts/tests/test_mostri_epici.py`
+    - [ ] un lettore usa almeno una creatura epica · `python3 -m pytest -q scripts/tests/test_mostri_epici.py -k lettore`
+
+- [ ] **R-401** I requisiti di prestigio 3.5 che si riducono a nomi: divinità, lingua, regione, razza
+  - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 40 · Milestone: v1.7.0
+  - Chiusura: difficoltà 3, per la v1.7.0. Dalle fonti già usate (PCGen e SRD) i requisiti che sono un nome entrano in `prestigio.toml` e `verifica_scheda` li controlla; il testo dei manuali resta fuori (ADR-0126).
+  - Misura: `python3 scripts/verifica_scheda.py --json Bestiario`, il 30/12: 875 requisiti non ridotti a numeri in 431 classi (somma di `non_verificati` in `prestigio.toml`). Dopo: il conto residuo nella PR.
+  - Criteri:
+    - [ ] i requisiti a nome sono nei dati e il conto dei non verificati cala · `python3 -m pytest -q scripts/tests/test_prestigio_requisiti_nomi.py`
+    - [ ] `verifica_scheda` li legge, col caso che non deve passare · `python3 -m pytest -q scripts/tests/test_verifica_scheda.py -k requisito_a_nome`
+
+- [ ] **R-402** Oltre l'SRD, per nome: gli incantesimi che mancano
+  - Padre: R-329 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 40 · Milestone: v1.7.0
+  - Chiusura: difficoltà 4, per la v1.7.0. Entrano i soli nomi mancanti, con numeri solo dove una fonte consultabile li scrive, mai il testo. Quelli senza fonte restano dichiarati. Il lettore è quello che già legge la lista 3.5 del tipo.
+  - Misura: `python3 -m pytest -q scripts/tests/test_35_per_nome.py`, Mancano 324 nomi: Eberron 148, Forgotten Realms 126, Supplementals 50. Conti del 21/12 (`plans/esperimenti/r292-oltre-srd-nomi/misura.toml`), non rimisurati il 30/12.
+  - Criteri:
+    - [ ] il conto è rimisurato prima del lotto e il numero va nella PR · `python3 -m pytest -q scripts/tests/test_35_per_nome.py`
+    - [ ] il divario del tipo e del gruppo cala e il lettore trova i nomi nuovi · `python3 -m pytest -q scripts/tests/test_oltre_srd_incantesimi.py`
+
+- [ ] **R-403** Oltre l'SRD, per nome: le classi che mancano
+  - Padre: R-329 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 40 · Milestone: v1.7.0
+  - Chiusura: difficoltà 4, per la v1.7.0. Entrano i soli nomi mancanti, con numeri solo dove una fonte consultabile li scrive, mai il testo. Quelle senza fonte restano dichiarate. Il lettore è quello che già legge la lista 3.5 del tipo.
+  - Misura: `python3 -m pytest -q scripts/tests/test_35_per_nome.py`, Mancano 250 nomi: Supplementals 105, Forgotten Realms 69, Eberron 52, adventures 12, Core 11, Dragonlance 1. Conti del 21/12 (`plans/esperimenti/r292-oltre-srd-nomi/misura.toml`), non rimisurati il 30/12.
+  - Criteri:
+    - [ ] il conto è rimisurato prima del lotto e il numero va nella PR · `python3 -m pytest -q scripts/tests/test_35_per_nome.py`
+    - [ ] il divario del tipo e del gruppo cala e il lettore trova i nomi nuovi · `python3 -m pytest -q scripts/tests/test_oltre_srd_classi.py`
+
+- [ ] **R-404** Oltre l'SRD, per nome: i talenti dei Forgotten Realms e di Dragonlance
+  - Padre: R-329 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 20 · Milestone: v1.7.0
+  - Chiusura: difficoltà 4, per la v1.7.0. Entrano i soli nomi mancanti, con numeri solo dove una fonte consultabile li scrive, mai il testo. Un lotto per i due gruppi, che sono piccoli. Il lettore è quello che già legge la lista 3.5 del tipo.
+  - Misura: `python3 -m pytest -q scripts/tests/test_35_per_nome.py`, Mancano 59 nomi: Forgotten Realms 58, Dragonlance 1. Conti del 21/12 (`plans/esperimenti/r292-oltre-srd-nomi/misura.toml`), non rimisurati il 30/12.
+  - Criteri:
+    - [ ] il conto è rimisurato prima del lotto e il numero va nella PR · `python3 -m pytest -q scripts/tests/test_35_per_nome.py`
+    - [ ] il divario del tipo e del gruppo cala e il lettore trova i nomi nuovi · `python3 -m pytest -q scripts/tests/test_oltre_srd_talenti_fr_dl.py`
+
+- [ ] **R-405** Oltre l'SRD, per nome: i talenti di Eberron
+  - Padre: R-329 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 30 · Milestone: v1.8.0
+  - Chiusura: difficoltà 4, per la v1.8.0. Entrano i soli nomi mancanti, con numeri solo dove una fonte consultabile li scrive, mai il testo. Un lotto per il solo Eberron. Il lettore è quello che già legge la lista 3.5 del tipo.
+  - Misura: `python3 -m pytest -q scripts/tests/test_35_per_nome.py`, Mancano 235 nomi. Conti del 21/12 (`plans/esperimenti/r292-oltre-srd-nomi/misura.toml`), non rimisurati il 30/12.
+  - Criteri:
+    - [ ] il conto è rimisurato prima del lotto e il numero va nella PR · `python3 -m pytest -q scripts/tests/test_35_per_nome.py`
+    - [ ] il divario del tipo e del gruppo cala e il lettore trova i nomi nuovi · `python3 -m pytest -q scripts/tests/test_oltre_srd_talenti_eberron.py`
+
+- [ ] **R-406** Oltre l'SRD, per nome: i talenti dei Supplementals
+  - Padre: R-329 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 40 · Milestone: v1.8.0
+  - Chiusura: difficoltà 4, per la v1.8.0. Entrano i soli nomi mancanti, con numeri solo dove una fonte consultabile li scrive, mai il testo. Unearthed Arcana entra al più per nome. Il lettore è quello che già legge la lista 3.5 del tipo.
+  - Misura: `python3 -m pytest -q scripts/tests/test_35_per_nome.py`, Mancano 282 nomi. Conti del 21/12 (`plans/esperimenti/r292-oltre-srd-nomi/misura.toml`), non rimisurati il 30/12.
+  - Criteri:
+    - [ ] il conto è rimisurato prima del lotto e il numero va nella PR · `python3 -m pytest -q scripts/tests/test_35_per_nome.py`
+    - [ ] il divario del tipo e del gruppo cala e il lettore trova i nomi nuovi · `python3 -m pytest -q scripts/tests/test_oltre_srd_talenti_supplementals.py`
+
+- [ ] **R-407** Il mitico di PF1e oltre gli incantesimi: capacità dei cammini e oggetti mitici, per nome
+  - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12; PRD PF1e, Mythic Adventures (`book-ma.db`, OGL) · Budget: 30 · Milestone: v1.5.0
+  - Chiusura: difficoltà 2. Le capacità dei cammini e quelle universali entrano con nome, cammino e tier, gli oggetti mitici con nome e i numeri scritti. I bonus scritti dentro la prosa restano un limite.
+  - Misura: `python3 scripts/dm.py regola mitico --sistema pf1e`. Il 30/12 il lettore dà solo gli incantesimi; la fonte ha 511 voci di tipo «ability» (non tutte di cammino) e 104 oggetti, di cui 2 già nominati nei dati. Il conto per cammino va nella PR.
+  - Criteri:
+    - [ ] capacità dei cammini e oggetti mitici sono nei dati e il lettore li mostra · `python3 -m pytest -q scripts/tests/test_mitico_cammini_pf1e.py`
+
+- [ ] **R-408** Le varianti di classe di Unearthed Arcana come opzioni spente, nomi e numeri
+  - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: scelta di Jfs del 12/11 (varianti di Unearthed Arcana come opzioni spente); richiesta di Jfs del 30/12; dati PCGen 3.5, clone in sola lettura, solo nomi e numeri (`plans/esperimenti/r292-pcgen-conti/`) · Budget: 40 · Milestone: v1.8.0
+  - Chiusura: difficoltà 4. Le varianti che PCGen trascrive entrano spente, con il manuale, e un lettore le mostra; quelle che la fonte non ha restano un limite dichiarato. Le classi di Unearthed Arcana già in `classi_manuali.toml` non si duplicano.
+  - Misura: `python3 scripts/sistemi.py --check`. Il 30/12 nessuna capacità copre le varianti di classe 3.5; il primo passo conta quante ne ha PCGen e il conto va nella PR.
+  - Criteri:
+    - [ ] le varianti sono nei dati, spente, e il lettore le mostra · `python3 -m pytest -q scripts/tests/test_varianti_ua.py`
+
 - [ ] **R-299** Standard di pipeline per ogni mappa e ogni immagine: un plugin di dm.py con manifest dichiarativo, un lanciatore generico per Kaggle e la guida per rifarla in locale
   - Padre: B · Canale: unstable · Resp: `integratore-dm` con `cartografo` e `art-director`, poi `autore-documenti` · Dip: R-235 · Dal: 2026-12-21 · Fonte: Jfs 21/12 06:29 (cmsg_019sykApdKEBBe8D8NJyiFEGQmNnqDiCdyJyJDzDQYso6t, «questo vale per ogni mappa creata e per ogni immagine generata anche utilizzando kaggle») e 07:09 (sì: plugin che estendono le API di dm.py, secondo le buone pratiche della community) · Budget: 80 · Thread: Valutare pipeline ibride per impaginazione e mappe · Milestone: v1.6.0
   - Chiusura: lo schema che R-288 ha provato sulla Stanza della Corona (PR #943, `dm.py mappa-dipinta`, guida GUIDA-MAPPA-DIPINTA della stessa PR) diventa un plugin del motore, registrato dalla porta di R-235 (`dmcore/esecutore.py`, busta JSON con versione) con un manifest dichiarativo: nome, versione, azioni, schema dei parametri, canale, licenze dei pesi. Aggiungere un plugin aggiunge le sue azioni all'API di dm.py senza toccare il nucleo (stesso schema di ADR-0111 per i sistemi di gioco e di ADR-0181 per le interfacce). Il lanciatore Kaggle è generico, non per mappa: kernel e parametri in un JSON con sha256, registro dei lanci in `/mnt/project-files/consumi/kaggle-attesa.jsonl` e regola di una richiesta ogni 4 ore per tutto il progetto, uguali per mappe, immagini di R-050 e ogni altro filone. Una guida dice come rifare la stessa pipeline in locale o su motori simili (stessi parametri, stesso JSON, passi sulla CPU dichiarati come post-elaborazione). Dipende anche da R-288, che oggi sta solo nel ramo della #943: la dipendenza si aggiunge al merge di quella PR, perché il controllo del piano rifiuta un nodo che non esiste su main.

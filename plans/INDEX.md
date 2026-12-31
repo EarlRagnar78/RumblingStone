@@ -98,6 +98,7 @@
 ## Prossimi passaggi (volutamente in bianco — si riempiono al tavolo / su decisione DM)
 
 ### PIANO-RIPRESA-ORCHESTRATA
+- ⬜ _(2026-12-30, ADR-0204 proposta: le regole mancanti entrano a release con un elenco chiuso, nodi R-397…R-408 e release v1.7.0 e v1.8.0 nel registro; restano a Jfs l'ok e R-322, MS-0648)_
 - ⬜ _(2026-12-26, R-383: S7 non ferma più il riallineo del ramo di gruppo sulla data del dossier e la memoria indica le voci del gruppo; restano il merge su main e la rigenerazione di `MEMORIA.md` sul ramo di gruppo; MS-0638)_
 - ⬜ _(2026-12-26, R-151: la cronologia di ADR-0164 è nei file; restano il +190 di loxo e centauri (card a Jfs), il convoglio da Dauth Day 33 o 36, l'EL delle scene a livello 13 e il controllo delle voci da main dal 4/1/2027; MS-0635)_
 - ⬜ _(2026-12-26, R-382: aperto il nodo sugli scontri dell'arco 09 da tarare al 13°, sulle date del rito e di Nimon's Gap e sulle forze dell'orda nei file dell'assedio; MS-0637)_

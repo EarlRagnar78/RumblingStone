@@ -8235,3 +8235,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Revisione della documentazione (R-080):** il 31/12 `--readme-adr` (197 ADR), `--readme-fatti` (36 diagrammi, 18 skill) e `documentazione_allineata.py --debito --check` passano senza lacune, prima e dopo: nessuna correzione. Letti a mano la tabella delle cartelle del README, i moduli autonomi, il blocco del piano e la sezione sulle milestone: niente di superato trovato.
 - **Questioni aperte:** nessuna sul rilascio; il lotto K resta da fare (R-420).
 - **Numero:** MS-0657.
+
+### MS-0658 · 2026-12-30 · R-292: le regole mancanti in nodi per release e difficoltà
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** ADR-0204
+- **Nodo:** R-292
+- **Temi:** regole plugin dnd35 pf1e release milestone v1.2.0 difficolta epico gmg prestigio oltre-srd limiti
+- **Origine:** richiesta di Jfs del 30/12: colmare a poco a poco le regole mancanti, con nodi in ordine di difficoltà crescente distribuiti sulle release.
+- **Testo:** proposta di ADR: la v1.2.0 resta ferma ai suoi 35 nodi; ogni release successiva ha un elenco chiuso di nodi di regole; un gap trovato dopo va alla release seguente; senza fonte legale resta un limite dichiarato. Nodi R-397 (v1.3.0), R-398 e R-399 (v1.4.0), R-407 e R-400 (v1.5.0), R-401…R-404 (v1.7.0), R-405, R-406 e R-408 (v1.8.0). La v1.6.0 non riceve nodi. Il numero dell'ADR è 0204 perché 0202 è usato sul ramo `claude/project-thread-shauur-r269` e 0203 su `claude/spazio-skill-prosa`, non ancora su main.
+- **Misura:** dnd35 791/791; pf1e 1.063/1.063 coperte e 1.059 giuste; Bestiario 130 schede, 0 violazioni, 68 non verificabili; tratti PF1e 82 su 298 senza bonus; 46 frammenti di livello; trappole PF1e 57; domini 112, cioè i 99 dell'audit più 13 del druido; prestigio 3.5 875 requisiti in 431 classi. Il piano passa da 318 a 330 punti.
+- **Questioni aperte:** ok di Jfs sull'ADR; R-322 (card nella chat del progetto, proposta: spostarlo alla v1.6.0); creare le milestone v1.7.0 e v1.8.0 su GitHub dopo il merge; i conti oltre l'SRD sono del 21/12 e non rimisurati.
+- **Rimandi:** ADR-0204, `plans/esperimenti/r292-oltre-srd-nomi/misura.toml`.
+- **Numero:** MS-0658.

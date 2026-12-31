@@ -1,6 +1,4 @@
 # Ragnhild Mantoferro, la Mano che Scrive il Fuoco [RIMANDO]
-
-![Ragnhild Mantoferro](../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/ragnhild-mantoferro.jpg)
 **Role**: ally (pregen giocabile "Eroi di Hammerfist" → PNG dopo, Arco 08)
 **Status**: alive (se sopravvive al giocato); **incide la Runa dei Custodi Eterni** dopo la battaglia `[CANONE — DM 2026-11-15]`
 **Location**: Hammerfist (flashback pregen → biblioteca del tempio, dopo)
@@ -11,3 +9,5 @@
 - Se sopravvive: resta a Hammerfist a ricopiare le rune del tempio, ed è lei a incidere la Runa dei Custodi Eterni che il re consegna alla Cerimonia (`ARC08-10` §6.2).
 - Ruolo pregen: artiglieria arcana nel flashback (Sessioni 1-3), fino al passaggio di testimone (`ARC08-11-PONTE-ARRIVO.md`).
 **Notes**: quinto eroe giocabile, scelto dal DM sulle card del 15/11 (Maga 10 / Maestra del Sapere 3, tutta SRD). Il nome «Ragnhild» lo ha proposto il thread audit perché «Sigrun» è la guida delle Cantitrici; la specializzazione in Invocazione e le scuole proibite sono una scelta della scheda, non della card.
+
+![Ragnhild Mantoferro](../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/ragnhild-mantoferro.jpg)

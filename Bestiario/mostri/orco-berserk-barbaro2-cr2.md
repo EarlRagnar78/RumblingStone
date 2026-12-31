@@ -1,6 +1,4 @@
 # Orco Berserk (Barbarian 2) [TRANSCRIBED — PCGen, L1 2026-07-08]
-
-![Orco berserk](../../08_La Battaglia Di Hammerfist/immagini/ritratti/orco-berserk.jpg)
 **Faction**: red-hand | **Role**: melee-heavy | **Environment**: any | **CR**: 2 | **Source**: PCGen export `Bestiario/pregen-pcgen/png_La_mano_rossa_del_destino/orco berserk 2liv .htm` (doppione: `orco_berserk_cr2.htm`) | **Status**: transcribed-pcgen
 
 
@@ -44,3 +42,5 @@ Notes: ondate d'assalto orchesche al fianco della Mano Rossa.
 <!-- storico -->
 era (fino al 2026-11-20): CA 13 (contatto 9, colto 13), pf 27 (2d12+8), Temp +7, Vol +2, For 23, Cos 18, grande ascia +9 (1d12+9), ascia da lancio +8 (1d6+6), giavellotto 1d6+6, Lotta +8: i numeri in ira dell'export PCGen, con la riga Ira che aggiungeva di nuovo For e Cos +4.
 <!-- /storico -->
+
+![Orco berserk](../../08_La Battaglia Di Hammerfist/immagini/ritratti/orco-berserk.jpg)

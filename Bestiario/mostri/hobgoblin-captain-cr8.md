@@ -1,7 +1,5 @@
 # hobgoblin-captain-cr8 [CANONE — DM 2026-05-05]
 
-![Capitano hobgoblin](../../08_La Battaglia Di Hammerfist/immagini/ritratti/capitano-hobgoblin.jpg)
-
 **Faction**: red-hand | **Role**: elite-officer | **Environment**: any | **CR**: 8
 
 > [INFERRED — Quanti DV razziali ha?; base: la scheda scrive 8d10, cioè solo i livelli di Guerriero; il dado vita razziale dell'hobgoblin (1d8) non è nel conto di 52 pf, quindi il `tipo:` dichiara «Fighter 8» e la razza (goblinoid) senza dado razziale]
@@ -45,3 +43,5 @@ Hobgoblin Captain: orda elite officer; +3 morale aura 30 ft to hobgoblins; Comba
 - AP canon names preserved; mechanics derived from SRD/MM/FRCS only.
 
 > correzione 3.5 da `scripts/verifica_scheda.py` (2026-11-12, lotto 2 di ADR-0126): critico di «Mischia spada lunga» scritto (19-20, tabella delle armi dell'SRD).
+
+![Capitano hobgoblin](../../08_La Battaglia Di Hammerfist/immagini/ritratti/capitano-hobgoblin.jpg)

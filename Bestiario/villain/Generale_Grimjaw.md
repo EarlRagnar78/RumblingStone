@@ -1,6 +1,4 @@
 # Generale Grimjaw [RIMANDO]
-
-![Il generale Grimjaw](../../08_La Battaglia Di Hammerfist/immagini/ritratti/generale-grimjaw.jpg)
 **Role**: villain (comandante di campo dell'avanguardia, Arco 08)
 **Status**: alive pre-battaglia; **esito condizionale** (☠/🏃) — vedi sotto
 **Location**: con la colonna della Mano Rossa in marcia, poi ai bivacchi davanti a Hammerfist; ondata finale (Cuore della Montagna) se vivo
@@ -90,3 +88,5 @@ Prima della correzione (2026-10-16): CA 25 (+9 armatura), Tempra +16, danno 1d10
 era (fino al 2026-11-26): GS 14, Guerriero 10 / Signore della Guerra 3; For 22 Des 13 Cos 26 Int 14 Sag 13 Car 16; CA 26 (+1 Des, +1 schivare), contatto 12, colto alla sprovvista 24; PF 178 (13d10+107); Iniziativa +5; Temp +18, Rifl +8, Vol +10; Lotta +19; spada +22/+17/+12 (1d10+9), in Furia +24/+19/+14 (1d10+11); arco +15/+10/+5; Presenza CD 19; Ascoltare +13, Osservare +13; Schivare e Incalzare Potenziato fra i talenti; Morale: pozione sotto 60, ritirata sotto 30, fuga dell'assedio sotto 89.
 era: Benchmark PF T1-1 riga 14: CA 26 vs 29 (3 sotto) / pf 178 vs 200 (sotto) / atk +22 vs +23 (1 sotto) / CD presenza 19 vs 22 (sotto) / TS buono +18 vs +17 (sopra).
 <!-- /storico -->
+
+![Il generale Grimjaw](../../08_La Battaglia Di Hammerfist/immagini/ritratti/generale-grimjaw.jpg)

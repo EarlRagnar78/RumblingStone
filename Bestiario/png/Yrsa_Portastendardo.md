@@ -1,6 +1,4 @@
 # Yrsa Portastendardo, lo Stendardo dei Novanta [RIMANDO]
-
-![Yrsa Portastendardo](../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/yrsa-portastendardo.jpg)
 **Role**: ally (pregen giocabile "Eroi di Hammerfist" → PNG dopo, Arco 08); uno dei dieci capi dei novanta
 **Status**: alive (se sopravvive al giocato); **porta lo stendardo alla Cerimonia delle 100 Asce** `[CANONE — DM 2026-11-15]`
 **Location**: Hammerfist (flashback pregen → presidio, dopo)
@@ -15,3 +13,5 @@
 
 Scheda corretta sulla card del 25/11 `[CANONE — DM 2026-11-25, card «schede canone di Yrsa e Dara»]`: la Concentrazione Furiosa vale solo con l'ascia impugnata a due mani, e come combatte Yrsa non si applica: con Attacco Poderoso tira +19/+14/+9; il Tattico dà un talento di squadra per uso (PF1e: due insieme solo dal 17°).
 <!-- storico -->Fino al 2026-11-25: «con Attacco Poderoso +23/+14/+9», e il Tattico concedeva Muro di Scudi e Difesa Coordinata insieme.<!-- /storico -->
+
+![Yrsa Portastendardo](../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/yrsa-portastendardo.jpg)

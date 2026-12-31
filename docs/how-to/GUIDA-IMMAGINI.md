@@ -473,7 +473,7 @@ voce `riferimento`.
 | Stendardo del Drappo | tavola v28 | vale solo per quel modulo |
 | Ritratto a mezzo busto | Balvar Fuocospento, capofila della serie ARC-07 | taglio, luce e resa; fatti con Canva AI, con Klein il livello va dimostrato |
 | Ritratto a figura intera | manca | stile della serie ARC-07; sarà quello scelto fra Grimjaw e l'orog |
-| Veduta panoramica di giorno | manca | in rifacimento |
+| Veduta panoramica di giorno | `08_La Battaglia Di Hammerfist/immagini/hammerfist-s1-orda-di-giorno.webp` | adottata il 31/12 |
 | Mappe: panoramica giorno e notte, tattica di giorno, interni, percorso a fogli | vedi il registro | |
 | Mappa tattica di notte, mappa di territorio o città | manca | |
 

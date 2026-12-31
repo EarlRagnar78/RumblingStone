@@ -1022,7 +1022,7 @@ Se il corno non ha ancora suonato, il DM legge anche questo, subito dopo, e il
 «Che fate?» lo dice una volta sola, alla fine:
 
 > **Read-aloud (Mercer lead) — il torrione, la mano sul corno (solo se il corno non ha ancora suonato).** *Il sergente,
-> intanto, cerca con la mano il corno d'osso che porta al collo. Che fate?*
+> intanto, cerca con la mano il corno d'osso che porta sulla schiena. Che fate?*
 
 **Il prigioniero.** Un hobgoblin, o il sergente, legato: Intimidire **CD 23**
 (Borin +17; scelta del modulo, ⚠️ non SRD: nell'SRD la prova è contrapposta
@@ -1031,11 +1031,13 @@ sergente 17; la CD fissa è più dura). Se parla, dice la stessa cosa che Nala a
 come combatte il Trifronte: «carica col muso basso, e la testa di destra non
 dorme mai». È la leva contro Gorthak (§7).
 
+![Il sergente hobgoblin, capo degli scout](immagini/ritratti/sergente-hobgoblin.jpg)
+
 **Scheda d'entrata — il sergente, capo degli scout** *(statistiche: Appendice A; `ARC08-19` §2)*
 
 | | |
 |---|---|
-| **Aspetto** | un hobgoblin alto, in armatura completa che non è sua: le piastre sono naniche, ribattute per un petto più largo. L'elmo è liscio, senza cresta, e una vecchia cicatrice gli chiude l'occhio sinistro. Due spade lunghe, una alla cintura e una sulla schiena. Ha un corno d'osso appeso al collo e, su un cordino a parte, un piccolo fischietto d'osso cavo |
+| **Aspetto** | un hobgoblin alto, in armatura completa che non è sua: le piastre sono naniche, ribattute per un petto più largo. L'elmo è liscio, senza cresta, e una vecchia cicatrice gli chiude l'occhio sinistro. Due spade lunghe, una alla cintura e una sulla schiena, dove porta a tracolla anche un corno d'osso. Al collo, su un cordino a parte, ha un piccolo fischietto d'osso cavo |
 | **Vuole** | tornare alla colonna con qualcosa da dire, e salire sul pendio con l'avanguardia, dove gli hanno promesso un reparto suo |
 | **Suona** | parla goblin e un comune duro; dà gli ordini in due parole |
 | **Sa** | da dove sale l'avanguardia e quando; che il Trifronte vuole il Cancello |

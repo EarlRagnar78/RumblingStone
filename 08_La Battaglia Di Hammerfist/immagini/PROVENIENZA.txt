@@ -54,10 +54,65 @@ ritratti/sergente-hobgoblin.jpg · Google Gemini, app, modello non dichiarato ·
 originali/sergente-hobgoblin-gemini.jpg · il file arrivato dal DM, byte per byte · manifesto C2PA firmato da Google LLC
   sha256 05333603fd8e0a43aa5a57c814eca8a01d177c6dcf743daf1107cb5342b9ae03
 
+ritratti/capitano-hobgoblin.jpg · Google Gemini, app, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritocco in locale)
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del file nel repo b1d456614fb1a8e7de059e6dba4918b7dda5f04fcab205a93db123dae79acdde
+
+originali/capitano-hobgoblin-gemini.jpg · il file arrivato dal DM, byte per byte · manifesto C2PA di Google
+  sha256 ccb52881e1dc91dbf377de99d2761b52bb57859a43cf0a72ee18e393fd14ee28
+
+hammerfist-s1-orda-di-giorno.webp · composta in locale da due immagini Google Gemini del DM (manifesto C2PA di Google) · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (composizione)
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del JPEG composto 4032f36b6f2eaf377d75e45ec5c8b08c6af18df48fc05259ad2dab176b89dc63
+  sha256 del webp nel repo 2788be9cb2e5a87b963d3e395a193106bcdd9903a2870858e573256736c964e1
+
+originali/hammerfist-s1-orda-di-giorno-gemini-1.jpg · base della composizione, byte per byte
+  sha256 887c41ae8b9a911dacc7ef15bdbbf3209865d9f61e05f67db1d02ffbe0a9d01b
+
+originali/hammerfist-s1-orda-di-giorno-gemini-2.jpg · ariete e sfondo sotto il cannone tolto
+  sha256 4ea064835df600d6a200dc62e119d7c211b7a3676485f5679bff078c60de3ba6
+
+ritratti/orco-berserk.jpg · Google Gemini, app, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritocco in locale)
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del file nel repo ca8bdc1622063d1ed6f6cd08d45be558e866d43b0fe72118d3c342d7c68899d3
+
+originali/orco-berserk-gemini.jpg · il file arrivato dal DM, byte per byte · manifesto C2PA di Google
+  sha256 bab3880396e719fbd3bfea67de0feccd6d6858ea039c6787a835e4849125f08c
+
+ritratti/bugbear-assassino.jpg · Google Gemini, app, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (solo etichetta)
+  sorgente digitale IPTC: trainedAlgorithmicMedia
+  sha256 del file nel repo 9c6cea3edd43896a583505e1fe0e0c71c3c1fa1f8da4fc70843a349786404acf
+originali/bugbear-assassino-gemini.jpg · il file arrivato dal DM, byte per byte · manifesto C2PA firmato da Google LLC
+  sha256 73c27dfa5d222e3422299ea54850d0c579f3f5e5a6a78421cc34c63b5901b4aa
+
+Mezzi busti di Gorthak, sergente, capitano, berserk e bugbear: ritaglio 2:3 in
+locale dal ritratto adottato, senza ridipingere.
+ritratti/gorthak-il-trifronte-mezzo-busto.jpg · Google Gemini, app, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritaglio in locale)
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del file nel repo daffacae8433180823a0b11e4583eaabc9ad31be5f45258dbee80f497d60e0f2
+ritratti/sergente-hobgoblin-mezzo-busto.jpg · Google Gemini, app, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritaglio in locale)
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del file nel repo 002186ccdaa0b45ec3d1517975decc99f6e1a7ca4e115504967cc025240a6480
+ritratti/capitano-hobgoblin-mezzo-busto.jpg · Google Gemini, app, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritaglio in locale)
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del file nel repo ef5a63ec32e3ed738cd1565bfb6571522303a1678f12a3d4498523a00a721322
+ritratti/orco-berserk-mezzo-busto.jpg · Google Gemini, app, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritaglio in locale)
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del file nel repo 2c8b78499b1a546d81336095dcb63e0c5f67313ccd2b7599723d177c037b284d
+ritratti/bugbear-assassino-mezzo-busto.jpg · Google Gemini, app, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritaglio in locale)
+  sorgente digitale IPTC: trainedAlgorithmicMedia
+  sha256 del file nel repo 87c23c7ad17624f43f5fb0ee7ca3f6cf3dad3943c5db386895af4ba88c0c4758
+
 I ritratti sono approvati dal DM il 31 dicembre 2026. Ritocchi in locale:
 armatura scurita (Grimjaw, guardia nera), ritaglio per i mezzi busti, pelle
 di Gorthak portata al grigio-bruno, cicatrice del sergente schiarita e occhio
-sinistro richiuso dalla sua prima versione.
+sinistro richiuso dalla sua prima versione, armatura del capitano scurita, linguetta di cuoio
+senza senso tolta accanto alla mano sinistra del berserk.
+
+La veduta di giorno è approvata dal DM il 31 dicembre 2026. Il «cannone» della
+prima immagine è sostituito dalla polvere e dai carri della seconda; l'ariete è
+ridotto a 0,85 e alzato, con maschera sfumata. Il webp è ricompresso (qualità
+92, 2688x1512) e perde il manifesto C2PA. Prompt di partenza: non conservato.
 
 La veduta di notte è approvata dal DM il 31 dicembre 2026 ed è in webp senza
 perdita: i pixel sono identici al PNG che ha visto.

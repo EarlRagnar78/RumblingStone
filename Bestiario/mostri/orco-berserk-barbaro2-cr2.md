@@ -1,4 +1,6 @@
 # Orco Berserk (Barbarian 2) [TRANSCRIBED — PCGen, L1 2026-07-08]
+
+![Orco berserk](../../08_La Battaglia Di Hammerfist/immagini/ritratti/orco-berserk.jpg)
 **Faction**: red-hand | **Role**: melee-heavy | **Environment**: any | **CR**: 2 | **Source**: PCGen export `Bestiario/pregen-pcgen/png_La_mano_rossa_del_destino/orco berserk 2liv .htm` (doppione: `orco_berserk_cr2.htm`) | **Status**: transcribed-pcgen
 
 

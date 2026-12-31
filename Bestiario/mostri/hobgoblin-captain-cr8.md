@@ -1,5 +1,7 @@
 # hobgoblin-captain-cr8 [CANONE — DM 2026-05-05]
 
+![Capitano hobgoblin](../../08_La Battaglia Di Hammerfist/immagini/ritratti/capitano-hobgoblin.jpg)
+
 **Faction**: red-hand | **Role**: elite-officer | **Environment**: any | **CR**: 8
 
 > [INFERRED — Quanti DV razziali ha?; base: la scheda scrive 8d10, cioè solo i livelli di Guerriero; il dado vita razziale dell'hobgoblin (1d8) non è nel conto di 52 pf, quindi il `tipo:` dichiara «Fighter 8» e la razza (goblinoid) senza dado razziale]

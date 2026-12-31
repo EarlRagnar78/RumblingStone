@@ -1,4 +1,6 @@
 # Gorthak il Trifronte [RIMANDO]
+
+![Gorthak il Trifronte](../../08_La Battaglia Di Hammerfist/immagini/ritratti/gorthak-il-trifronte.jpg)
 **Role**: villain (ariete vivente dell'avanguardia, Arco 08)
 **Status**: alive pre-battaglia; **esito condizionale** (☠/🏃) — vedi sotto
 **Location**: prima linea d'assalto (cancello/brecce); ultimo boss a terra al finale se vivo

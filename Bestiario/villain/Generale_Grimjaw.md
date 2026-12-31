@@ -1,4 +1,6 @@
 # Generale Grimjaw [RIMANDO]
+
+![Il generale Grimjaw](../../08_La Battaglia Di Hammerfist/immagini/ritratti/generale-grimjaw.jpg)
 **Role**: villain (comandante di campo dell'avanguardia, Arco 08)
 **Status**: alive pre-battaglia; **esito condizionale** (☠/🏃) — vedi sotto
 **Location**: con la colonna della Mano Rossa in marcia, poi ai bivacchi davanti a Hammerfist; ondata finale (Cuore della Montagna) se vivo

@@ -2029,14 +2029,6 @@ monsters:
     role: generalist
     environment: any
     source_file: "00_Red Hand Of Doom/Armate-COMPOSIZIONE-DETTAGLIATA.md"
-  - id: gorthak-il-trifronte-040f35
-    name: "Gorthak il Trifronte"
-    cr: 12.0
-    faction: red-hand
-    role: villain
-    environment: aerial
-    source_file: "Bestiario/villain/Gorthak_il_Trifronte.md"
-    notes: "adattamento RHoD (unità pesante upscalata). Non confondere con il \"Fauci di Diamante\" (Xorn di ARC-07 P4), nome simile ma creatura diversa."
   - id: spezzamente-del-kulkor-zhul-la-voce-che-fa-voltare-le-spade-hobgoblin-mago-ammal-f331fd
     name: "Spezzamente del Kulkor Zhul — la voce che fa voltare le spade (hobgoblin, mago ammaliatore 12)"
     cr: 12.0
@@ -2628,6 +2620,14 @@ monsters:
     role: generalist
     environment: any
     source_file: "07_il Portale Della Forgia Eterna/PortaleForgia-P3-PianoFuoco-PARTE2.md"
+  - id: gorthak-il-trifronte-040f35
+    name: "Gorthak il Trifronte"
+    cr: 12.0
+    faction: unknown
+    role: villain
+    environment: aerial
+    source_file: "Bestiario/villain/Gorthak_il_Trifronte.md"
+    notes: "adattamento RHoD (unità pesante upscalata). Non confondere con il \"Fauci di Diamante\" (Xorn di ARC-07 P4), nome simile ma creatura diversa."
   - id: incontro-3-salamandra-nobile-e-schiavi-11d942
     name: "INCONTRO 3: SALAMANDRA NOBILE E SCHIAVI"
     cr: 12.0

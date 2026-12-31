@@ -26,6 +26,8 @@ I prompt stanno in [PROMPT-RITRATTI-E-TAVOLE-ARC07.md](../../07_il%20Portale%20D
 
 ## ARC-08
 
+Tutti i ritratti dell'arco, pregen e alleati compresi, sono raccolti fuori dal repo in `/mnt/project-files/ritratti-arc08/` (`pregen/`, `cattivi/`, `alleati/`). Lì vanno anche i prossimi adottati. I ritratti dei sei pregen (Borin, Dara, Harbek, Nala, Ragnhild, Yrsa) li ha caricati il DM il 30/11: **prompt non conservati**.
+
 ### Cavaliere sul drago
 
 <img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/hammerfist-s1-cavaliere-sul-drago.webp" width="160">
@@ -169,9 +171,9 @@ Edit this image. Change only the head: a different, younger orog with a broader,
 
 ### Gorthak il Trifronte
 
-<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/gorthak-il-trifronte.jpg" width="160">
+<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/gorthak-il-trifronte.jpg" width="160"> <img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/gorthak-il-trifronte-mezzo-busto.jpg" width="160">
 
-- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/gorthak-il-trifronte.jpg`, sorgente in `originali/`. Solo figura intera, per scelta del DM.
+- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/gorthak-il-trifronte.jpg` e `gorthak-il-trifronte-mezzo-busto.jpg`, sorgente in `originali/`. Solo figura intera, per scelta del DM.
 - Strumento: Google Gemini, app, modello non dichiarato. Seme: nessuno. Allegato: Balvar.
 - Ritocco in locale: pelle portata al grigio-bruno, perché Gemini l'aveva lasciata rosa. Sì del DM: 31 dicembre 2026.
 
@@ -213,9 +215,9 @@ Correzione del piede destro, che si perdeva nel fumo: fatta dal DM su Gemini, pr
 
 ### Sergente hobgoblin
 
-<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/sergente-hobgoblin.jpg" width="160">
+<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/sergente-hobgoblin.jpg" width="160"> <img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/sergente-hobgoblin-mezzo-busto.jpg" width="160">
 
-- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/sergente-hobgoblin.jpg`, sorgente in `originali/`.
+- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/sergente-hobgoblin.jpg` e `sergente-hobgoblin-mezzo-busto.jpg`, sorgente in `originali/`.
 - Strumento: Google Gemini, app, modello non dichiarato. Seme: nessuno. Allegato: un ritratto dell'ARC-07, solo per lo stile (quale file non è registrato).
 - Ritocco in locale: cicatrice resa vecchia e chiara; rimesso l'occhio sinistro chiuso della prima versione, che la modifica del fischietto aveva riaperto. Sì del DM: 31 dicembre 2026.
 
@@ -243,6 +245,109 @@ Modifica chiesta:
 ```text
 Edit this image. Change only the whistle: make it a small, rough whistle carved from a hollow bird bone, a simple slightly curved tube with one small hole, ivory and worn. Keep the hand, fingers, cord and everything else exactly the same.
 ```
+
+### Capitano hobgoblin
+
+<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/capitano-hobgoblin.jpg" width="160"> <img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/capitano-hobgoblin-mezzo-busto.jpg" width="160">
+
+- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/capitano-hobgoblin.jpg` e `capitano-hobgoblin-mezzo-busto.jpg`, sorgente in `originali/`.
+- Strumento: Google Gemini, app, modello non dichiarato. Seme: nessuno.
+- Ritocco in locale: riflessi dell'armatura abbassati. Sì del DM: 31 dicembre 2026.
+
+Generazione:
+
+```text
+Create a character portrait.
+
+CHARACTER: a hobgoblin captain who takes command after his general has fallen. Older, orange-brown skin, greying dark hair tied back, pointed ears, tired clever eyes. Not a coward: a professional who has decided to bring his men home.
+WEARS: complete full plate armour, dark steel, dust-covered and dented, a torn dull-red officer's sash.
+HOLDS: a longsword pointed down in the left hand; the right hand bare, raised open at head height, palm forward, the silent order to stop and fall back.
+GESTURE: his body faces the viewer but his head and eyes turn back over his shoulder toward the way out.
+PLACE: a great dwarven cavern with a distant glowing altar at one side and the broken gate behind him, his soldiers withdrawing in good order by torchlight.
+DIFFERENT FROM THE OTHER PORTRAITS: an ageing hobgoblin, NOT an orc: orange-brown skin, lined face, bare head, no big tusks, no eyepatch. Wide space around him, the figure on one side of the picture. Colour mood: pale golden light from the distant altar on one side, darkness on the other.
+
+STYLE: use the attached portrait(s) ONLY as a reference for painting style, light and level of detail. Do not copy their face, race, clothes, weapons or pose. Do not reuse any figure from earlier images in this chat. Dark, realistic fantasy oil painting, rich layered brushwork, no ink outline, no cartoon, no 3D render look. Deep black shadows, low-key lighting, light sources and colours as described above. Very fine detail in skin pores, scars, scratched metal, worn leather and stitching. The background is a real place, softly out of focus, never a plain backdrop.
+
+FRAMING: vertical 2:3 portrait, one main character, seen from the waist or knees up, pose and camera as described above, head and weapons not cut off at the top, face sharp and in the upper third.
+
+ANATOMY AND CLEAN-UP: exactly two arms and two hands. Every visible hand has four fingers and one thumb, the thumb on the correct side, fingers really wrapped around what they hold. Eyes level and looking in the same direction. Weapons straight, whole and in one piece, nothing merging with the body or the armour. No text, letters, runes, watermark, signature or border.
+```
+
+Modifica chiesta:
+
+```text
+Edit this image. Change only the mouth and beard: add two small lower fangs, short and worn, just visible over the upper lip, and remove the beard and sideburns so the face is clean and lined. Keep the eyes, hair, expression, hands, sword, armour and background exactly the same.
+```
+
+### Orco berserk
+
+<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/orco-berserk.jpg" width="160"> <img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/orco-berserk-mezzo-busto.jpg" width="160">
+
+- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/orco-berserk.jpg` e `orco-berserk-mezzo-busto.jpg`, sorgente in `originali/`.
+- Strumento: Google Gemini, app, modello non dichiarato. Seme: nessuno.
+- Ritocco in locale: tolta una linguetta di cuoio accanto alla mano sinistra, che sembrava un dito in più. Sì del DM: 31 dicembre 2026.
+
+Generazione:
+
+```text
+Create a character portrait.
+
+CHARACTER: an orc berserker, massive and lean from days of siege, grey-green skin entirely smeared with pale ash, cracked by sweat, dark streaks around the eyes, large lower tusks, wild black hair. A half-closed cut on the shoulder and a dirty bandage on the forearm: already wounded, and he does not care.
+WEARS: old studded leather armour, belts, scraps of fur; no helmet.
+HOLDS: one great axe with both bare hands, the haft across his chest, hands well apart.
+GESTURE: he is shouting the name of his dead chief, mouth wide open, tendons tense in the neck; grief as much as fury.
+PLACE: a smoky breach in a dwarven wall, flames and ash in the air, other ash-painted orcs charging behind him, out of focus.
+DIFFERENT FROM THE OTHER PORTRAITS: lean and wild, almost no metal on him, no plate armour, no cloak, no eyepatch. Diagonal, unbalanced pose, close to the viewer, everything in motion. Colour mood: pale ash grey against bright fire.
+
+STYLE: use the attached portrait(s) ONLY as a reference for painting style, light and level of detail. Do not copy their face, race, clothes, weapons or pose. Do not reuse any figure from earlier images in this chat. Dark, realistic fantasy oil painting, rich layered brushwork, no ink outline, no cartoon, no 3D render look. Deep black shadows, low-key lighting, light sources and colours as described above. Very fine detail in skin pores, scars, scratched metal, worn leather and stitching. The background is a real place, softly out of focus, never a plain backdrop.
+
+FRAMING: vertical 2:3 portrait, one main character, seen from the waist or knees up, pose and camera as described above, head and weapons not cut off at the top, face sharp and in the upper third.
+
+ANATOMY AND CLEAN-UP: exactly two arms and two hands. Every visible hand has four fingers and one thumb, the thumb on the correct side, fingers really wrapped around what they hold. Eyes level and looking in the same direction. Weapons straight, whole and in one piece, nothing merging with the body or the armour. No text, letters, runes, watermark, signature or border.
+```
+
+Modifica chiesta:
+
+```text
+Edit this image. Add a torn, old studded leather jerkin over his chest and belly, open at the shoulders so the wound and the ash-covered arms stay visible. Keep the face, hands, axe, bandage, pose and background exactly the same.
+```
+
+### Bugbear assassino
+
+<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/bugbear-assassino.jpg" width="160"> <img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/bugbear-assassino-mezzo-busto.jpg" width="160">
+
+- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/bugbear-assassino.jpg` e `bugbear-assassino-mezzo-busto.jpg`, sorgente in `originali/`.
+- Strumento: Google Gemini, app, modello non dichiarato. Seme: nessuno.
+- Ritocchi in locale: nessuno sul ritratto; ritaglio 2:3 per il mezzo busto. Sì del DM: 31 dicembre 2026.
+- Differenza dal prompt: tiene la stella del mattino con la sinistra. La scheda non dice la mano.
+
+Generazione:
+
+```text
+Create a character portrait.
+
+CHARACTER: a bugbear assassin, very large, covered in coarse reddish-brown fur, wide flat nose, long pointed ears, yellow eyes with a calm, patient look. For his size he is frighteningly quiet.
+WEARS: dark, oiled studded leather armour that does not shine, a plain cloth headband across the forehead, three short javelins in a quiver behind the shoulder.
+HOLDS: one morning star held low and close to the body in the right hand, its head darkened with soot; the left hand rests flat on the rock wall.
+GESTURE: he comes out from behind a rock corner, half his body still in black shadow, his eyes already on the target.
+PLACE: a side passage of a dwarven mine, a single lantern far down the corridor, the small shape of an unaware sentry in its light.
+DIFFERENT FROM THE OTHER PORTRAITS: covered in fur, NOT an orc, no tusks, no plate armour, no eyepatch. Half of the picture is black rock; he emerges from one edge of the frame. Colour mood: near darkness, one small yellow lantern far away.
+
+STYLE: use the attached portrait(s) ONLY as a reference for painting style, light and level of detail. Do not copy their face, race, clothes, weapons or pose. Do not reuse any figure from earlier images in this chat. Dark, realistic fantasy oil painting, rich layered brushwork, no ink outline, no cartoon, no 3D render look. Deep black shadows, low-key lighting, light sources and colours as described above. Very fine detail in skin pores, scars, scratched metal, worn leather and stitching. The background is a real place, softly out of focus, never a plain backdrop.
+
+FRAMING: vertical 2:3 portrait, one main character, seen from the waist or knees up, pose and camera as described above, head and weapons not cut off at the top, face sharp and in the upper third.
+
+ANATOMY AND CLEAN-UP: exactly two arms and two hands. Every visible hand has four fingers and one thumb, the thumb on the correct side, fingers really wrapped around what they hold. Eyes level and looking in the same direction. Weapons straight, whole and in one piece, nothing merging with the body or the armour. No text, letters, runes, watermark, signature or border.
+```
+
+### Orda in marcia di giorno
+
+<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/hammerfist-s1-orda-di-giorno.webp" width="320">
+
+- File: `08_La Battaglia Di Hammerfist/immagini/hammerfist-s1-orda-di-giorno.webp`, le due basi in `originali/`.
+- Strumento: Google Gemini, app, modello non dichiarato (lo dice il manifesto C2PA delle basi). Seme: nessuno.
+- Ritocco in locale: composizione delle due basi, descritta in `PROVENIENZA.txt`. Sì del DM: 31 dicembre 2026.
+- Prompt di partenza: non conservato.
 
 ## Stand-alone, Il Drappo di Tarsilia
 

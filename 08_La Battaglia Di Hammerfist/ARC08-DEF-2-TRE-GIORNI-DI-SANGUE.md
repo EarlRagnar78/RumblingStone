@@ -380,7 +380,7 @@ sono quelle del manuale o delle schede.
 | **Grimjaw** | 1 | 27 | 122 (+28 in Furia, dal round 2) | *spada bastarda* +24/+19/+14 (1d10+10, 17-20); in Furia +26/+21/+16 (1d10+12) | sotto **61** ripiega dietro la guardia e beve, sotto **30** o se cade Fauci si ritira `[CANONE — DM 2026-11-26, card «Come rinforzo Grimjaw»]`; a 0 pf o meno è abbattuto |
 | orog della guardia nera | 4 | 21 | 45 | ascia bipenne +14/+9 (1d12+12) | mai: se Grimjaw fugge lo copre e resta indietro, se cade due guardie lo riportano fra i suoi e le altre coprono la ritirata fino alla morte (§0-bis, «La scorta») `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]` |
 | **Fauci di Palude** | 1 | 36 (40 con *armatura magica*; niente *scudo*) ¹ | 337 | soffio 16d4, Riflessi CD 29; a terra morso +34 (2d8+10), artigli, ali e coda +31 | il Giorno 1 dopo un passaggio; il Giorno 3 sotto ~**230** sale in quota |
-| il cavaliere | 1 | 23 | 104 | *lancia da cavaliere* +17 (1d8+7, triplo in carica); in carica in sella +21, 3d8+66 | resta in sella finché Fauci vola |
+| il cavaliere | 1 | 23 (20% di mancarlo) | 104 | *lancia da cavaliere* +17 (1d8+7, triplo in carica); in carica in sella +21, 3d8+66 | resta in sella finché Fauci vola |
 | bugbear assassino | 8 | 20 | 58 | morning star +11 (1d8+3), furtivo +4d6, attacco mortale | quando ne cadono più di 4, o se scoperti prima del colpo |
 | hobgoblin della diversione | 7 | 19 | 43 | spada lunga +10/+5 (1d8+2) | mai |
 | giganti delle colline (sulla strada, non sul campo) | 8 | 20 | 102 | macigno (la carta) | non si combattono: Dara può fermare un macigno (Scena 2) |
@@ -1269,14 +1269,14 @@ Al round 4, dopo la palla di fuoco `[CANONE — DM 2026-11-04, P16, il drago e i
 > sulle mura prima del drago. Tutti alzano la testa nello stesso momento,
 > nani e orchi, e per un istante la battaglia si ferma. Il drago viene
 > giù dalle creste con le ali chiuse, nero sul cielo bianco, col cavaliere
-> stretto al collo e lo stendardo rosso che schiocca. Non scende sui cortili.
+> legato alla spalla e lo stendardo rosso che schiocca. Non scende sui cortili.
 > Gira sopra la Torre Ovest, una volta, piano. Poi apre la bocca. Che fate?*
 
 **Scheda d'entrata — Fauci di Palude, il drago della Mano Rossa** *(statistiche: Appendice A.5; `ARC08-02` §1<!-- apparato -->; `Bestiario/villain/Fauci_di_Palude.md`<!-- /apparato -->. CA 36, 337 pf)* · I numeri di questa scena contano il corredo; senza, sono nella tabella di A.5.
 
 | | |
 |---|---|
-| **Aspetto** | un drago nero più lungo di quanto una torre sia alta, le corna piegate in avanti, le scaglie opache come ferro bagnato, la mandibola più larga del cranio; al collo il cavaliere hobgoblin con lo stendardo |
+| **Aspetto** | un drago nero più lungo di quanto una torre sia alta, le corna piegate in avanti, le scaglie opache come ferro bagnato, la mandibola più larga del cranio; legato alla spalla il cavaliere hobgoblin con lo stendardo |
 | **Vuole** | oggi, che le mura lo guardino. Il Giorno 3, un re davanti all'orda |
 | **Suona** | non parla coi nani. Il cavaliere grida gli ordini in goblin, e il drago non li ascolta |
 | **Sa** | dove sta il Re, ogni giorno: lo cerca dall'alto prima di fare qualsiasi altra cosa |
@@ -2737,11 +2737,11 @@ nel cono: quasi tutto G1, e la piattaforma fino alla colonna T.
 
 | Round | Fauci e il cavaliere | Cosa possono fare i pregen |
 |---|---|---|
-| **1** | **la spirale**: un giro da 60 a 34,5 m, a sud del fossato, sul lato ovest, con una sola azione di movimento. Il soffio in linea è appena passato sulle Mura, e deve tornare (1d4 round, SRD). Il cavaliere tiene alto lo stendardo | prepararsi: incantesimi, spostarsi, azioni preparate; chi arriva a 40 m può già tirare |
+| **1** | **la spirale**: un giro da 60 a 34,5 m, a sud del fossato, sul lato ovest, con una sola azione di movimento. Il soffio in linea è appena passato sulle Mura, e deve tornare (1d4 round, SRD). Il cavaliere tiene alto lo stendardo: pozioni e incantesimi li ha già presi, lontano e fuori tiro, nei quattro round prima di attaccare le Mura, fuori dal conto dei round della scena | prepararsi: incantesimi, spostarsi, azioni preparate; chi arriva a 40 m può già tirare |
 | **2** | **si ferma** in aria a 34,5 m con Fluttuare (azione di movimento), davanti a G1, a circa 27 m dal Re, e lo cerca. **Presenza terrificante**: Volontà CD 25 per tutti entro 90 m. Poi *dissolvi magie* sul Re (sotto, «Il dissolvi del round 2») | Dara tira; Nala lancia l'illusione; Harbek protegge |
 | **3** | resta nello stesso punto per un round intero, a fauci spalancate, e **prepara il cono**. È un segno di scena scelto dal DM, solo per il primo cono: *Shape Breath* non lo chiede, e colpirlo non gli fa perdere il soffio | l'ultimo round per spostare il Re, per rimettergli una protezione caduta o per colpire prima |
 | **4** | **la picchiata e il soffio**: con Attacco in Volo scende a 45° fino a 24 m, avanza di 4,5 m in piano, soffia e risale a 31,5 m, sul bordo nord di G1. **Cono di 15 m**, 16d4 acido, Riflessi **CD 29** dimezza. Dopo un cono il soffio torna in 1d4+1 round | vedi sotto |
-| **5** | **la risalita e la virata**: va avanti a nord sopra il cortile, gira a est di poco più di mezzo giro e scende da 31,5 a 18 m, con la prua sul Re. Due azioni di movimento, nessun attacco | l'ultimo round per mettersi davanti al Re, per alzargli la CA o per tirare al cavaliere |
+| **5** | **la risalita e la virata**: va avanti a nord sopra il cortile, gira a est di poco più di mezzo giro e scende da 31,5 a 18 m, con la prua sul Re. Due azioni di movimento, nessun attacco del drago. | l'ultimo round per mettersi davanti al Re, per alzargli la CA o per tirare al cavaliere |
 | **6** | **la carica**: il drago carica in piano a 18 m, circa 22 m in linea retta da nord, passa sopra il Re e prosegue. Il cavaliere, in sella, colpisce il Re con la lancia: **+21** contro CA 30, **3d8+66** (80 di media), critico 5d8+110 (132 di media) | chi ha preparato un'azione contro il passaggio (sotto, Borin) |
 
 - **La lancia è del cavaliere, la carica è del drago** che lo porta. È una
@@ -2750,12 +2750,13 @@ nel cono: quasi tutto G1, e la piattaforma fino alla colonna T.
   `[SRD: Lance, Mounted Combat]` `[CANONE — DM 2026-12-23, la lancia dalla sella]`.
   L'SRD scrive la regola sul cavallo: il DM la dice prima della scena.
 - **Nel +21 e nel +66 c'è già tutto**: carica, posizione più alta, *forza
-  del toro*, Attacco Poderoso −3 a due mani, Punire il Bene. A due mani il
-  cavaliere non usa lo scudo: nella carica la sua CA scende da 24 a 22.
+  del toro*, Attacco Poderoso −3 a due mani, Punire il Bene. Sulla lancia c'è *arma
+  corrotta*: contro il Re ogni 20 naturale è un critico, senza conferma. A due mani il
+  cavaliere non usa lo scudo: in sella la sua CA è 23, con la *pelle coriacea*.
 - **Quanto colpisce**: 60 volte su 100 contro la CA 30 piena, da 65 a 80 se il
-  cono ha tolto 1d4 alla sua armatura. Se Fauci porta ancora il sasso con
-  l'*oscurità*, un colpo a segno su cinque va a vuoto; se il DM non lo vuole,
-  il drago lo lascia cadere al round 5.
+  cono ha tolto 1d4 alla sua armatura. Il drago lascia cadere il sasso con
+  l'*oscurità* al round 5: al cavaliere basta la *sfocatura*, e la sua lancia non
+  manca per il buio.
 - **Nessun attacco di opportunità** con le armi normali: chi sta sulla
   piattaforma arriva fino a 18 m, non al quadretto sopra.
 - **Se il cavaliere è morto o fuori combattimento** prima del round 6, il
@@ -2885,10 +2886,11 @@ opzioni vengono dalle schede di `ARC08-02` §3.
   dal round 2.
 - **Oppure il cavaliere**: CA 23, 104 pf, a cavallo della spalla. Con +19
   (lo stesso tiro: senza Grazia del Gatto, −1 di distanza) colpisce con 4: con Tiro Rapido
-  (+17/+17/+12/+7) fa circa 24 danni a round, 19 se è scossa, e gliene servono
-  cinque o sei. Da sola, tirando a lui dal round 1, lo mette giù prima della
-  carica del round 6 circa 53 volte su 100 se è scossa, 24 se c'è anche
-  l'*oscurità*; col *colpo infuocato* di Harbek 91, e 72 con l'*oscurità*
+  (+17/+17/+12/+7) fa circa 19 danni a round con la *sfocatura*, 15 se è scossa, e
+  gliene servono sei o sette. Da sola, tirando a lui dal round 1, lo mette giù prima della
+  carica del round 6 circa 24 volte su 100 se è scossa, 31 se usa le
+  5 *frecce ricercanti*; col *colpo infuocato* di Harbek 70, e 77 con le frecce. La
+  *sfocatura* e l'*oscurità* non si sommano
   (conto sui cinque round prima della carica, con Dara scossa nei quattro casi). Se il cavaliere è morto o fuori combattimento prima del
   round 6, la carica non ha la lancia: Fauci passa sulla piattaforma e
   basta. Legato alla sella, non cade: resta lì finché il drago vola.
@@ -2957,10 +2959,10 @@ si alza: Fauci e il cavaliere sono già tre punti sopra l'APL (§0-bis; EL 16,5 
 `[CANONE — DM 2026-10-22]`. Si scrive cosa fa la maga, e cosa fa il drago.
 - **Il cavaliere.** *Palla di fuoco ritardata* (13d6, Riflessi CD 26) e
   *palla di fuoco* rapida (10d6, Riflessi CD 22) al round 1, una palla nei round dopo, centrate sulla spalla del drago: il
-  cavaliere (104 pf, Riflessi +6) ne prende in media 75 nel primo
-  round; con la rapida nei round dopo è giù 57 volte su 100 alla fine del
-  round 2, quasi sempre alla fine del 3. Se Harbek ci aggiunge il *colpo infuocato* al round 1, 67 volte su
-  100 subito e 98 alla fine del round 2. È una strada che il modulo ha già:
+  cavaliere (104 pf, Riflessi +7) ne prende in media 73 nel primo
+  round; con la rapida nei round dopo è giù 49 volte su 100 alla fine del
+  round 2, quasi sempre alla fine del 3. Se Harbek ci aggiunge il *colpo infuocato* al round 1, 60 volte su
+  100 subito e 95 alla fine del round 2. È una strada che il modulo ha già:
   senza il cavaliere la carica del round 6 non ha la lancia
   `[INFERRED — Il cavaliere ha bevuto una pozione di resistere all'energia (fuoco) 20 prima della battaglia?; base: proposta non applicata, 700 mo, LI 7, 70 minuti; con la pozione cade molto più tardi; il conto si rifà quando la pozione è decisa]`. Le due palle prendono anche
   Fauci, che è immune all'acido e non al fuoco: per lui conta la resistenza
@@ -3908,7 +3910,7 @@ Fauci con e senza il corredo, per le scene 2 e 6. La colonna «senza» toglie an
 | *freccia assassina* (Tempra CD 20) e *immagine silenziosa* (Volontà CD 15) | fallisce solo con l'1 | fallisce solo con l'1 | fallisce solo con l'1 |
 | pergamene e pozioni | 2 di *invisibilità superiore*, 2 di *nebbia acida*, 2 di *cura ferite gravi* | nessuna |
 
-**A.6 · Il cavaliere di Fauci** · `ARC08-02` §1 · hobgoblin Guerriero 7 / Guardia Nera 4 · GS 11 · CA **23**, pf **104** · Temp +15, Rifl +6, Vol +6 · *lancia da cavaliere +1* +17/+12/+7 (1d8+7, ×3; in carica in sella con Carica Devastante, danni tripli: **+21, 3d8+66**, critico 5d8+110) · **Aura di disperazione**: −2 ai TS dei nemici entro 3 m · Punire il Bene 1/giorno (+2 a colpire, +4 danni) · Comando Tattico: +2 morale agli hobgoblin entro 9 m · resta in sella finché Fauci vola. `[CANONE — DM 2026-12-23]` (Guardia Nera = Blackguard e Carica Devastante = *Spirited Charge*: SRD)
+**A.6 · Il cavaliere di Fauci** · `ARC08-02` §1 · hobgoblin Guerriero 7 / Guardia Nera 4 · GS 11 · CA **23** in sella, senza scudo, 20% di mancarlo (*sfocatura*), pf **104** · Temp +16, Rifl +7, Vol +7 · *lancia da cavaliere +1* +17/+12/+7 (1d8+7, ×3; in carica in sella con Carica Devastante, danni tripli: **+21, 3d8+66**, critico 5d8+110, con *forza del toro* e *arma corrotta*: contro i buoni ogni 20 naturale è critico) · **Aura di disperazione**: −2 ai TS dei nemici entro 3 m · Punire il Bene 1/giorno (+2 a colpire, +4 danni) · Comando Tattico: +2 morale agli hobgoblin entro 9 m · resta in sella finché Fauci vola. `[CANONE — DM 2026-12-23]` `[CANONE — DM 2026-12-30, card e chat «cavaliere di Fauci»]` (Guardia Nera = Blackguard e Carica Devastante = *Spirited Charge*: SRD)
 
 **A.7 · Bugbear assassino** (×8)<!-- apparato --> · `Bestiario/mostri/bugbear-assassino-ladro5-assassino2-cr9.md`<!-- /apparato --> · Ladro 5 / Assassino 2, GS 9 `[CANONE — DM 2026-10-19]` · Iniz +7 · scurovisione 18 m, fiuto · Ascoltare +13, Osservare +13, **Nascondersi +17**, Muoversi Silenziosamente +21 · CA **20**, contatto 13, colto alla sprovvista 20 · pf **58** · Temp +4, Rifl +13, Vol +2 · eludere, schivare prodigioso migliorato (non si fiancheggia) · *morning star perfetta* +11 (1d8+3); giavellotto +9 (1d6+3) · **attacco furtivo +4d6** · Int 18 · **attacco mortale** dopo 3 round di studio, solo con un furtivo in mischia ed entro 3 round dalla fine dello studio `[SRD: Death Attack]`: Tempra **CD 16** (10 + 2 livelli + 4 di Int) o paralizzato 1d6+2 round (il Re lo uccide invece di paralizzarlo: sui pregen sceglie la paralisi `[CANONE — DM 2026-10-22]`) · *foschia occultante* 2/giorno · Otto: **EL 15**.
 

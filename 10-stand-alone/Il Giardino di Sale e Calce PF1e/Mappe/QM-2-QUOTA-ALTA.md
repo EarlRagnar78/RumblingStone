@@ -41,7 +41,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @north N
 @tipo tattica interni
 @luogo Qasr al-Milah, la Grande Cisterna di Tufo sotto la piazza del Pozzo dei Sospiri, 3 m sotto la volta
-@dislivello +15 m ; passerelle alte
+@dislivello +15 m ; sul fondo della cisterna, alle passerelle alte
 @deroga percorso/solo-nel-folto ; gli ⚫ stanno nei nidi di ragnatele dei Ragni delle Catene (costo 4 a cella): il folto e' il loro nido ed e' voluto
 @collega U13 ; QM-1-POZZO-DEI-SOSPIRI.md O12
 @collega B05 ; QM-3-QUOTA-MEDIA-E-FONDO.md B05

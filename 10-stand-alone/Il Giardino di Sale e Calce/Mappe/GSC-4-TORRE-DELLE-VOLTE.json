@@ -11,7 +11,7 @@
   "tipo": "tattica",
   "ambiente": "interni",
   "luogo": "Rethmar, la Grande Cisterna, dentro la Torre delle Volte",
-  "dislivello": "+6 m ; ponte maestro e cornicioni",
+  "dislivello": "+6 m ; sul fondo della cisterna, al ponte maestro e ai cornicioni",
   "regions": [
     {
       "terrain": "⬜",

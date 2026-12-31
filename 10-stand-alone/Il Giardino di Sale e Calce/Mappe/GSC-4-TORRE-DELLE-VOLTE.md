@@ -27,7 +27,7 @@ COLONNE:  A B C D E F G H I J K L M N
 @north N
 @tipo tattica interni
 @luogo Rethmar, la Grande Cisterna, dentro la Torre delle Volte
-@dislivello +6 m ; ponte maestro e cornicioni
+@dislivello +6 m ; sul fondo della cisterna, al ponte maestro e ai cornicioni
 @collega A07 ; GSC-3-QUOTA-MEDIA-E-FONDO.md AB14
 @collega H07 ; GSC-5-SANTUARIO-DI-SALE.md AC07
 @mark 1 ; E8 ; I PG, dalla porta

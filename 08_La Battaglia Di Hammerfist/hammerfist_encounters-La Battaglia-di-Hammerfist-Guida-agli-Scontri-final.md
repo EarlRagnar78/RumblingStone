@@ -39,7 +39,7 @@ MOVIMENTO E POSIZIONE:
 # **SESSIONE 1: L'OMBRA SULLA MONTAGNA**
 
 ## **INCONTRO 1A: LA RICOGNIZIONE INIZIALE**
-*Livello di Sfida: 12 (3.600 PE)*
+*Livello di Sfida: EL circa 11, pattuglia e scout insieme (`ARC08-DEF-1`, Appendice A; 3.600 PE, da ricalcolare: erano sul 12)*
 
 ### **OBIETTIVO:**
 I PNG devono raccogliere intelligence sull'esercito nemico che si avvicina, identificare le minacce principali e tornare con informazioni vitali.
@@ -83,10 +83,11 @@ VALLE DELL'AVVISTAMENTO (120m x 80m)
 - **Harbek (T):** Posizione centrale, può lanciare buff/debuff
 - **Nala (N):** Nascoste tra le rocce, pronta per infiltrazione
 
-**NEMICI:**
-- **Pattuglia Avanzata:** 5 Orchi (CR 1) + 1 Sergente Orco (CR 3)
-- **Scouts Hobgoblin:** 3 Hobgoblin (CR 1) con cavalcature worg
-- **Colonna principale:** Visibile ma troppo lontana per scontro diretto
+**NEMICI:** quelli di `ARC08-DEF-1`, Scena 4; numeri completi nella sua Appendice A.
+- **Pattuglia:** 3 goblin cavalcatori di worg e 3 worg (EL 9).
+- **Scout:** 9 hobgoblin regolari, 6 con tre pregen (`Bestiario/mostri/hobgoblin-regular-warrior3-cr2.md`, GS 2), e il sergente (`Bestiario/mostri/hobgoblin-bladebearer-ftr6-cr6.md`, GS 6); EL circa 9.
+- **Con Borin o Yrsa fra gli eroi:** il sergente è quello Avanzato, con due veterani di scorta (Appendice A.4-bis).
+- **Colonna principale:** visibile ma troppo lontana per scontro diretto.
 
 ### **OBIETTIVI TATTICI PER PNG:**
 
@@ -108,7 +109,7 @@ VALLE DELL'AVVISTAMENTO (120m x 80m)
 **NALA CANTAPIETRE:**
 - **Azione Primaria:** Infiltrarsi per ascoltare piani nemici (Nascondersi CD 22)
 - **Azione Secondaria:** Creare diversivi con Ghost Sound se necessario
-- **Test Chiave:** Linguaggi CD 15 per comprendere dialetto orchesco
+- **Test Chiave:** Linguaggi CD 15 per capire il goblin che parlano
 
 ### **EVENTI DINAMICI:**
 
@@ -314,7 +315,7 @@ MURA ESTERNE - VISTA DALL'ALTO (200m x 150m)
 - **Posizione:** Nascosta, si muove tra le sezioni
 - **Round 1:** Ghost Sound per simulare rinforzi in arrivo (Volontà CD 16 negare)
 - **Round 2:** Inspire Courage (+2 morale a 20 alleati)
-- **Round 3:** Silent Image di draghi alleati (Volontà CD 17 negare)
+- **Round 3:** Silent Image di draghi alleati (Volontà CD 15 negare)
 
 #### **FASE 2: L'ASSALTO DIRETTO (Round 4-8)**
 
@@ -557,11 +558,8 @@ SOFFIO DRACONICO - AREA EFFETTO (Round 3)
 
 **NALA CANTAPIETRE - "L'Inganno Disperato"**
 - **Posizione:** Tunnel di fuga (non nell'area)
-- **Round 1:** Silent Image di un altro drago che attacca dai fianchi
-  - Fauci di Palude deve TS Volontà CD 17 o essere distratto (-2 att)
-- **Round 2:** Shatter sulla sella del cavaliere hobgoblin
-  - Danni alla cavalcatura: 5d6 sonori, possibile caduta del cavaliere
-- **Round 3:** Inspire Courage (+2 morale) su tutti i sopravvissuti
+- **Round 1:** Ispirare Coraggio: +2 ai TS contro la paura per chi la sente
+- **Round 2:** *Immagine Silenziosa*: un secondo drago sul fianco. Numeri ed effetto in `ARC08-DEF-2`, Scena 6, «Nala» (*Frantumare* sulla sella non serve: la sella non è fragile)
 
 #### **FASE 3: L'IMPATTO E LE CONSEGUENZE (Round 4-6)**
 
@@ -982,12 +980,12 @@ RESA DEI CONTI FINALE (Round 12-15)
 
 > **La linea del tempo della Sessione 4** `[CANONE — DM 2026-10-19, D9]` *(vale per questa guida, per la «Guida agli Scontri», per la MAPPA 4 di `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` e per l'Atlante)*
 > - **Round 1-3**: sui bastioni il discorso del Re (round 1) e il cuneo si forma; le due ali a piedi partono già al round 1, mentre gli altri si schierano; in aria l'apertura dei gufi (round 1-2), Orion salta al round 3, il cavaliere può cadere ai round 3-4.
-> - **Round 4-5**: gli arieti scendono il pendio e tagliano i tornanti sul prato: circa 80 m in linea retta contro 140 m di strada. La fanteria tiene la strada; la Cantata di Tempestas e i fulmini di Orion.
+> - **Round 4-5**: gli arieti scendono il pendio e tagliano i tornanti sul prato: circa 80 m in linea retta contro circa 160 m per la strada. La fanteria tiene la strada; la Cantata di Tempestas e i fulmini di Orion.
 > - **Round 6**: l'urto degli arieti sulla linea ⚔ della riga 37. **Round 7**: arrivano le ali a piedi. Strafing dei gufi ai round 6-8 (a piedi, i 3 che coprono l'assalto passano ai round 8-10); ai round 6-10 (a piedi 8-12) la convergenza, e Thorik ingaggia Gorthak.
 > - **Round 11-17** (a piedi 13-17): logoramento, in aria e a terra. Fauci non fugge.
 > - **Round 18-20**: la picchiata di Fauci su Thorik, e la presa. **Round 21-23**: il duello. A fine round 23, la vittoria.
-> - **Senza arieti**: il cuneo scende per la strada e urta al **round 8**, al 9 se perde il passo ai gomiti; le ali partono al round 2 e arrivano al **round 10**, all'11 se il cuneo ha tardato. La linea hobgoblin non si muove. Picchiata e duello restano ai round 18-23.
-> - Fonti: `[CANONE — DM 2026-12-30, card «arieti»: tagliano i tornanti; card «linea hobgoblin»: resta dov'è]` `[INFERRED — Vanno bene questi tempi: in sella ali dal round 1 al 7; senza arieti cuneo all'8 (9 se perde il passo ai gomiti), ali dal round 2 al 10 (11)?; base: scelta del coordinatore; 27 m a round a piedi, cioè corsa ×3 di un nano in armatura pesante più il 50% della discesa]` `[CANONE — DM 2026-12-30, sì di Jfs: a piedi Thorik e Gorthak si affrontano ai round 8-12]` `[INFERRED — A piedi, i 3 gufi che coprono l'assalto passano ai round 8-10, e gli altri 8 restano ai 6-8?; base: scelta del coordinatore del 2026-12-30: prima del round 8 non c'è un assalto da coprire, e gli altri preparano l'urto]`
+> - **Senza arieti**: il cuneo parte al round 2, dopo il discorso, scende per la strada e urta al **round 8**, al 9 se perde il passo ai gomiti; le ali partono al round 4, in coda al cuneo, e arrivano al **round 10**, all'11 se il cuneo ha tardato. La linea hobgoblin non si muove. Picchiata e duello restano ai round 18-23.
+> - Fonti: `[CANONE — DM 2026-12-30, card «arieti»: tagliano i tornanti; card «linea hobgoblin»: resta dov'è]` `[INFERRED — Vanno bene questi tempi: in sella ali dal round 1 al 7; senza arieti cuneo all'8 (9 se perde il passo ai gomiti), cuneo dal round 2, ali dal round 4 al 10 (11)?; base: scelta del coordinatore; 27 m a round a piedi, cioè corsa ×3 di un nano in armatura pesante più il 50% della discesa]` `[CANONE — DM 2026-12-30, sì di Jfs: a piedi Thorik e Gorthak si affrontano ai round 8-12]` `[INFERRED — A piedi, i 3 gufi che coprono l'assalto passano ai round 8-10, e gli altri 8 restano ai 6-8?; base: scelta del coordinatore del 2026-12-30: prima del round 8 non c'è un assalto da coprire, e gli altri preparano l'urto]`
 > - I numeri della carica, e che cosa fare se il fronte cede: `ARC08-01-GUIDA-DM.md`, Incontro 4C, «Scheda del fronte».
 
 <!-- storico -->

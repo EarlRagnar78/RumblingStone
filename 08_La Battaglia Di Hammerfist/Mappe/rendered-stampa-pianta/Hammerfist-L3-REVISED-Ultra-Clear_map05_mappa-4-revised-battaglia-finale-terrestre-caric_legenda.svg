@@ -83,11 +83,11 @@
 <text x="22" y="324.5" font-size="9.5" text-anchor="middle" fill="#7a1f1f" font-weight="normal" font-style="italic">b</text>
 <text x="38" y="326" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">AB30–AG32 — Zona dove cade Thorik e atterra Fauci (round 20-21)</text>
 <line x1="14" y1="337" x2="30" y2="337" stroke="#1d6fd8" stroke-width="2" stroke-dasharray="6 3"/>
-<text x="38" y="341" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Carica centrale del cuneo (Thorik in punta): AD11 → AD37</text>
+<text x="38" y="341" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Carica centrale del cuneo in sella (Thorik in punta): AD11 → AD37</text>
 <line x1="14" y1="352" x2="30" y2="352" stroke="#1d6fd8" stroke-width="2" stroke-dasharray="6 3"/>
-<text x="38" y="356" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Ala sinistra (Tordek + 30): Y9 → Y37</text>
+<text x="38" y="356" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Ala sinistra (Tordek + 30: si schiera, poi in colonna da AD05): AD5 → AW16 → Y29 → Y37</text>
 <line x1="14" y1="367" x2="30" y2="367" stroke="#1d6fd8" stroke-width="2" stroke-dasharray="6 3"/>
-<text x="38" y="371" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Ala destra (Hella + 2 Treant + 30): AI9 → AI37</text>
+<text x="38" y="371" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Ala destra (Hella + 2 Treant + 30: si schiera, poi in colonna da AD05): AD5 → AW16 → AI23 → AI37</text>
 <line x1="14" y1="382" x2="30" y2="382" stroke="#8c2fb8" stroke-width="2" stroke-dasharray="6 3"/>
 <text x="38" y="386" font-size="11" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Picchiata e presa di Fauci su Thorik (vendetta di sangue): G17 → AD37 → AD31</text>
 <line x1="14" y1="397" x2="30" y2="397" stroke="#d62828" stroke-width="2" stroke-dasharray="6 3"/>

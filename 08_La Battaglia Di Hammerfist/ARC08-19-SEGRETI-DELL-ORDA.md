@@ -317,15 +317,11 @@ magie*: d20 + 7. A terra: morso +34 (2d8+10), artigli, ali e coda +31. Sotto
 ~230 pf se ne va.
 
 **Sulla mappa · il cavaliere**, hobgoblin Guerriero 7 / Guardia Nera 4, GS 11
-`[CANONE — DM 2026-12-23, card «cavaliere di Fauci»]`: CA 23, 21 senza scudo; 104
-pf; Tempra +15, Riflessi +6, Volontà +6. *Lancia da cavaliere +1* +17/+12/+7
+`[CANONE — DM 2026-12-23, card «cavaliere di Fauci»]`: CA 23 in sella, senza scudo, con *pelle coriacea*, e 20% di mancarlo (*sfocatura*) `[CANONE — DM 2026-12-30, card e chat «cavaliere di Fauci»: in sella senza scudo, pelle coriacea, sfocatura, mantello +1, forza del toro e arma corrotta]`; 104
+pf; Tempra +16, Riflessi +7, Volontà +7. *Lancia da cavaliere +1* +17/+12/+7
 (1d8+7, ×3). In carica, con due mani, *forza del toro* e Punire il Bene: +21,
 3d8+66 (critico 5d8+110) con Attacco Poderoso a −3; +24, 3d8+48 senza. Aura di
 Disperazione: −2 ai tiri salvezza entro 3 m.
-
-⚠️ `ARC08-DEF-2` (§0-bis, Scena 6, A.5 e A.6) porta ancora i numeri di prima:
-Volontà +22, cono di 18 m una volta al giorno, cavaliere GS 10 con 95 pf e lancia +16.
-Finché non sono allineati, valgono quelli di qui.
 
 ## 6. Prima della serata
 

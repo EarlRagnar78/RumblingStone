@@ -8208,3 +8208,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** `validate_maps.py` durava 93 s prima della #1170 e 408 s su main, oltre i 600 s in CI con i processi in parallelo; dopo la correzione 97 s (tre misure fatte insieme su 4 core). 8 SVG cambiati, gli altri identici byte per byte. Prove nuove in `scripts/tests/test_composizione_mappe.py`: equivalenza col conto vecchio su 200 casi casuali, marca fuori dal cartiglio (20 passate). Nessuna mappa del pacchetto di stampa del 6 gennaio è toccata.
 - **Rimandi:** MS-0654, #1170, #1171.
 - **Numero:** MS-0655. Questa PR entra prima della #1171, che diventa MS-0656 (ordine del coordinatore).
+
+### MS-0656 · 2026-12-30 · ARC-08: ultimi ritocchi per il 6 gennaio e Cavaliere di Fauci
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-265
+- **Temi:** arc08 hammerfist cavaliere fauci scheda carica tempi ali drago box quote cartigli cisterne sessione4
+- **Origine:** sì del DM del 30/12 a cavaliere in sella senza scudo, ai due box di Fauci e alle scelte consigliate «se legali e fattibili».
+- **Testo:** il cavaliere in sella lascia lo scudo (CA 23), usa pelle coriacea, sfocatura, mantello +1, forza del toro e arma corrotta: carica +21, 3d8+66, critico 5d8+110, TS +16/+7/+7. A piedi con la spada a due mani CA 23; in Sessione 4, senza riposo, pozioni e incantesimi sono spesi. Il drago è «quasi all'altezza della cima della torre», il cavaliere «legato alla spalla». Il cartiglio del cortile interno passa da S6 a T13, la linea hobgoblin è a «circa 570 m», le cisterne dicono rispetto a che cosa è il dislivello.
+- **Questioni aperte:** la proposta «chi fa 35 sul drago non può essere sorpreso alla prima comparsa» non è applicata: nella Scena 7 il drago non attacca per primo, quindi la regola non avrebbe effetto. Il +2 di formazione sul morale e la soglia della Chiamata restano come scelti dal coordinatore.
+- **Numero:** MS-0656, provvisorio fino all'unione su main.

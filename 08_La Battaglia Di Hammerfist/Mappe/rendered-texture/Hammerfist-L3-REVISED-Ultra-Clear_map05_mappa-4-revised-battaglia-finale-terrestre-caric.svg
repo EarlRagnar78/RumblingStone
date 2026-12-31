@@ -1612,13 +1612,13 @@
 <path d="M872 374L872 1102" fill="none" stroke="#1d6fd8" stroke-width="2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="872" cy="374" r="3.4" fill="#1d6fd8" stroke="#ffffff" stroke-width="1"/>
 <path d="M872 1102L868.5 1095.94L875.5 1095.94Z" fill="#1d6fd8"/>
-<path d="M732 318L732 1102" fill="none" stroke="#ffffff" stroke-width="3.6" opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M732 318L732 1102" fill="none" stroke="#1d6fd8" stroke-width="2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="732" cy="318" r="3.4" fill="#1d6fd8" stroke="#ffffff" stroke-width="1"/>
+<path d="M872 206L1404 514L732 878L732 1102" fill="none" stroke="#ffffff" stroke-width="3.6" opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M872 206L1404 514L732 878L732 1102" fill="none" stroke="#1d6fd8" stroke-width="2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="872" cy="206" r="3.4" fill="#1d6fd8" stroke="#ffffff" stroke-width="1"/>
 <path d="M732 1102L728.5 1095.94L735.5 1095.94Z" fill="#1d6fd8"/>
-<path d="M1012 318L1012 1102" fill="none" stroke="#ffffff" stroke-width="3.6" opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1012 318L1012 1102" fill="none" stroke="#1d6fd8" stroke-width="2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="1012" cy="318" r="3.4" fill="#1d6fd8" stroke="#ffffff" stroke-width="1"/>
+<path d="M872 206L1404 514L1012 710L1012 1102" fill="none" stroke="#ffffff" stroke-width="3.6" opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M872 206L1404 514L1012 710L1012 1102" fill="none" stroke="#1d6fd8" stroke-width="2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="872" cy="206" r="3.4" fill="#1d6fd8" stroke="#ffffff" stroke-width="1"/>
 <path d="M1012 1102L1008.5 1095.94L1015.5 1095.94Z" fill="#1d6fd8"/>
 <path d="M228 542L872 1102L872 934" fill="none" stroke="#ffffff" stroke-width="3.6" opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M228 542L872 1102L872 934" fill="none" stroke="#8c2fb8" stroke-width="2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
@@ -1724,13 +1724,13 @@
 <text x="68" y="2295" font-size="11" fill="#3b2e1e">AQ40 — Capitani su worg, 2 (posizione suggerita: AQ40-AQ41)</text>
 <line x1="46" y1="2306" x2="62" y2="2306" stroke="#1d6fd8" stroke-width="2" stroke-dasharray="6 3"/>
 <path d="M64 2306L59.67 2308.5L59.67 2303.5Z" fill="#1d6fd8"/>
-<text x="70" y="2310" font-size="11" fill="#3b2e1e">Carica centrale del cuneo (Thorik in punta): AD11 → AD37</text>
+<text x="70" y="2310" font-size="11" fill="#3b2e1e">Carica centrale del cuneo in sella (Thorik in punta): AD11 → AD37</text>
 <line x1="46" y1="2321" x2="62" y2="2321" stroke="#1d6fd8" stroke-width="2" stroke-dasharray="6 3"/>
 <path d="M64 2321L59.67 2323.5L59.67 2318.5Z" fill="#1d6fd8"/>
-<text x="70" y="2325" font-size="11" fill="#3b2e1e">Ala sinistra (Tordek + 30): Y9 → Y37</text>
+<text x="70" y="2325" font-size="11" fill="#3b2e1e">Ala sinistra (Tordek + 30: si schiera, poi in colonna da AD05): AD5 → AW16 → Y29 → Y37</text>
 <line x1="46" y1="2336" x2="62" y2="2336" stroke="#1d6fd8" stroke-width="2" stroke-dasharray="6 3"/>
 <path d="M64 2336L59.67 2338.5L59.67 2333.5Z" fill="#1d6fd8"/>
-<text x="70" y="2340" font-size="11" fill="#3b2e1e">Ala destra (Hella + 2 Treant + 30): AI9 → AI37</text>
+<text x="70" y="2340" font-size="11" fill="#3b2e1e">Ala destra (Hella + 2 Treant + 30: si schiera, poi in colonna da AD05): AD5 → AW16 → AI23 → AI37</text>
 <line x1="46" y1="2351" x2="62" y2="2351" stroke="#8c2fb8" stroke-width="2" stroke-dasharray="6 3"/>
 <path d="M64 2351L59.67 2353.5L59.67 2348.5Z" fill="#8c2fb8"/>
 <text x="70" y="2355" font-size="11" fill="#3b2e1e">Picchiata e presa di Fauci su Thorik (vendetta di sangue): G17 → AD37 → AD31</text>
@@ -1781,5 +1781,5 @@
 <text x="913.0" y="2628" font-size="11" fill="#3b2e1e">⚔ — Zona di scontro</text>
 <!-- fonte: Hammerfist-L3-REVISED-Ultra-Clear.md · SVG generato da scripts/render_map_svg.py (stile pergamena) · non modificare a mano -->
 <g class="cartiglio-quota"><rect x="50" y="112" width="309.76" height="78.41" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="204.88" y="142.57" font-size="26.58" font-weight="bold" text-anchor="middle" fill="#241c10">fossato e cancello</text><text x="204.88" y="175.79" font-size="26.58" font-weight="bold" text-anchor="middle" fill="#241c10">+80 m (600 m s.l.m.)</text></g>
-<g class="cartiglio-quota"><rect x="64" y="1120" width="281.85" height="78.41" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="204.93" y="1150.57" font-size="26.58" font-weight="bold" text-anchor="middle" fill="#241c10">linea hobgoblin</text><text x="204.93" y="1183.79" font-size="26.58" font-weight="bold" text-anchor="middle" fill="#241c10">+50 m (570 m s.l.m.)</text></g>
+<g class="cartiglio-quota"><rect x="50" y="1120" width="368.77" height="78.41" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="234.39" y="1150.57" font-size="26.58" font-weight="bold" text-anchor="middle" fill="#241c10">linea hobgoblin</text><text x="234.39" y="1183.79" font-size="26.58" font-weight="bold" text-anchor="middle" fill="#241c10">+50 m (circa 570 m s.l.m.)</text></g>
 </svg>

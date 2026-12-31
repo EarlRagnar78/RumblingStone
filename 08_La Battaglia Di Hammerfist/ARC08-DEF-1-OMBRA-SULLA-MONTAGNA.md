@@ -1115,9 +1115,9 @@ non c'è altro da vedere, il DM dice che di lì non si distingue di più, e si p
 > Sui fianchi trottano sagome basse, a quattro zampe. Più indietro ballano i
 > teli dei carri, e fra i carri le schiene delle bestie. Ne passano, e ne
 > arrivano ancora. Più vicina, su un ripiano più basso della torre,
-> una banda è seduta nell'erba, voltata da questa parte. E sopra la banda, appena
-> più su della cima della torre, vola un drago nero, lungo come una nave. Va e
-> viene ad ali ferme, e dove passa la banda si stringe.*
+> una banda è seduta nell'erba, voltata da questa parte. E sopra la banda, quasi
+> all'altezza della cima della torre, vola un drago nero, lungo come una nave.
+> Va e viene ad ali ferme, e dove passa la banda si stringe.*
 
 Con **Osservare 25 o più**, le frasi della zona guardata:
 

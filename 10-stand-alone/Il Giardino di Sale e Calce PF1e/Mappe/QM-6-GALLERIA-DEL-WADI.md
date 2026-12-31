@@ -30,7 +30,7 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 @north N
 @tipo tattica caverna
 @luogo Qasr al-Milah, sotto la città fra il Santuario di Sale e il wadi fuori dalle mura
-@dislivello −12 m ; galleria del wadi
+@dislivello −12 m ; sotto il fondo della cisterna, nella galleria del wadi
 @collega B08 ; QM-5-SANTUARIO-DI-SALE.md AC23
 @collega AM08 ; fuori mappa ; 300 m di galleria in salita fino alla grata nel wadi
 @collega S15 ; fuori mappa ; altri 200 m e lo scavo arriva sotto il pozzo del palazzo: quando l'acqua del Visir sarà corrotta, la città avrà un padrone nuovo

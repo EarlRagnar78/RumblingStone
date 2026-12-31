@@ -313,15 +313,15 @@ Prima della versione A (fino al 2026-11-30): *Drago Nero Adulto Avanzato, GS 15*
 *LM Umanoide Medio (Goblinoide)*
 **Iniziativa:** +1; **Sensi:** Scurovisione 18m; Ascoltare +4, Osservare +4
 
-**CA:** 23 (+1 Des, +9 armatura, +2 scudo, +1 deflessione), contatto 12, colto alla sprovvista 22; 21 senza scudo
+**CA:** 23 (+1 Des, +9 armatura, +2 naturale da *pelle coriacea*, +1 deflessione), contatto 12, colto alla sprovvista 22; in sella tiene la lancia a due mani e lascia lo scudo appeso (a piedi, con la spada a due mani, 23; 25 solo se imbraccia lo scudo, e allora con la spada bastarda a una mano ha −4) `[CANONE — DM 2026-12-30, card e chat «cavaliere di Fauci»: in sella senza scudo, pelle coriacea, sfocatura, mantello +1, forza del toro e arma corrotta]`
 **PF:** 104 (11d10+44)
-**TS:** Tempra +15, Riflessi +6, Volontà +6 (Tempra: Gue 5, Cos 4, GN 4, Car 2; Riflessi: Gue 2, Des 1, GN 1, Car 2; Volontà: Gue 2, Sag 1, GN 1, Car 2. Guardia Nera = Blackguard SRD, Tempra buona, Riflessi e Volontà deboli)
+**TS:** Tempra +16, Riflessi +7, Volontà +7. Tempra: Guerriero 5, Costituzione 4, Guardia Nera 4, Benedizione oscura (Car) 2, mantello 1. Riflessi: Guerriero 2, Destrezza 1, Guardia Nera 1, Car 2, mantello 1. Volontà: Guerriero 2, Saggezza 1, Guardia Nera 1, Car 2, mantello 1. (Guardia Nera = Blackguard SRD: Tempra buona, Riflessi e Volontà deboli.)
 
 **Velocità:** 6m (in armatura completa)
 **Attacco Base:** +11; **Lotta:** +15
 **Attacco:** *Lancia da cavaliere +1* +17 in mischia (1d8+7/x3; in carica in sella, con Carica Devastante (*Spirited Charge*, SRD), danni tripli) o *Spada bastarda +1* a due mani +16 (1d10+7/19-20)
 **Attacco Completo:** *Lancia da cavaliere +1* +17/+12/+7 in mischia (1d8+7/x3)
-**Carica in sella:** +21, 3d8+66, critico 5d8+110 (guida con le ginocchia, due mani, *forza del toro*, Attacco Poderoso −3, Punire il Bene acceso). Scomposizione del danno: dado 1d8 ×3 (lancia in carica da cavalcatura, *Spirited Charge* SRD); fisso 22 = For 22 ×1,5 a due mani (+9) + enh 1 + Arma Specializzata 2 + Punire 4 + Attacco Poderoso 6 (+2 per punto a due mani, SRD); il fisso ×3 dà 66, quindi 3d8+66. Critico: moltiplicatore 3 della carica e 3 del critico non si moltiplicano, ma ognuno lavora sul danno originale (SRD, *Multiplying Damage*): la lancia ha critico ×3 (SRD), quindi carica ×3 e critico ×3 fanno ×5 (ogni moltiplicatore dopo il primo aggiunge il suo valore meno uno: 3 + 2), cioè 5 × (1d8+22) = 5d8+110.
+**Carica in sella:** +21, 3d8+66, critico 5d8+110, con *forza del toro* già dentro. Il +21: BAB 11, Forza 22 +6, lancia +1, Arma Focalizzata +1, carica +2, posizione più alta +1, Punire il Bene +2, Attacco Poderoso −3 (guida con le ginocchia, due mani, *forza del toro*, Attacco Poderoso −3, Punire il Bene acceso, *arma corrotta* sulla lancia: contro i buoni ogni 20 naturale è un critico, senza conferma). Scomposizione del danno: dado 1d8 ×3 (lancia in carica da cavalcatura, *Spirited Charge* SRD); fisso 22 = For 22 ×1,5 a due mani (+9) + enh 1 + Arma Specializzata 2 + Punire 4 + Attacco Poderoso 6 (+2 per punto a due mani, SRD); il fisso ×3 dà 66, quindi 3d8+66. Critico: moltiplicatore 3 della carica e 3 del critico non si moltiplicano, ma ognuno lavora sul danno originale (SRD, *Multiplying Damage*): la lancia ha critico ×3 (SRD), quindi carica ×3 e critico ×3 fanno ×5 (ogni moltiplicatore dopo il primo aggiunge il suo valore meno uno: 3 + 2), cioè 5 × (1d8+22) = 5d8+110.
 
 **Caratteristiche:** For 18, Des 13, Cos 18, Int 12, Sag 12, Car 14
 
@@ -335,15 +335,17 @@ Prima della versione A (fino al 2026-11-30): *Drago Nero Adulto Avanzato, GS 15*
 *   **Comando Tattico (Str):** Fornisce +2 morale agli attacchi degli alleati hobgoblin entro 9m.
 
 **Qualità Speciali:** Aura del male, Individuazione del bene, Uso dei veleni, Benedizione oscura (il Car ai TS, già contato).
-**Incantesimi da Guardia Nera (LI 4°; 2 di 1° al giorno, CD 12):** *Incuti Paura*, *Infliggi Ferite Leggere*.
+**Incantesimi da Guardia Nera (LI 4°; due di 1° al giorno (uno è per la Saggezza 12), CD 12, e uno di 2°, CD 13):** *arma corrotta*, *incuti paura*; di 2°, *forza del toro* (4 minuti).
 
 **Talenti:** Attacco Poderoso, Incalzare, Spezzare Migliorato, Combattere in Sella, Attacco in Sella, Carica Devastante, Arma Focalizzata (lancia da cavaliere), Arma Specializzata (lancia da cavaliere) (la scheda non li elencava; i primi tre sono i requisiti della Guardia Nera).
 
-**Equipaggiamento:** *Armatura Completa +1*, *Scudo Leggero di Acciaio +1*, *Lancia da Cavaliere +1*, *Spada Bastarda +1*, *Anello di Protezione +1*, *Amuleto della Salute +2* (è la fonte di Cos 18 e dei 104 pf), e una pozione di *forza del toro* (300 mo); in sella, sella esotica militare (60 mo, 18 kg, SRD). La pozione di *resistere all'energia* (fuoco) è un'opzione aperta: la decide il DM.
+**Equipaggiamento:** *Armatura Completa +1*, *Scudo Leggero di Acciaio +1*, *Lancia da Cavaliere +1*, *Spada Bastarda +1*, *Anello di Protezione +1*, *Amuleto della Salute +2* (è la fonte di Cos 18 e dei 104 pf), una pozione di *pelle coriacea* +2 (300 mo, LI 3°, 30 minuti) e una di *sfocatura* (300 mo, 20% di mancarlo per 30 round), un *mantello della resistenza +1*, le pozioni bevute prima di farsi vedere; in sella, sella esotica militare (60 mo, 18 kg, SRD). La pozione di *resistere all'energia* (fuoco) è un'opzione aperta: la decide il DM.
 
 > **Verifica 3.5 (scelta del DM, 2026-12-23)**: Guerriero 7/Guardia Nera 4 è legale. La Guardia Nera chiede BAB +6, Nascondersi 5 e Conoscenze (religioni) 2, e il guerriero li copre; Aura di Disperazione (arriva al 3° livello di Guardia Nera) e attacco furtivo (4°) restano. BAB, TS, CA e attacchi sono ricontati sull'SRD (la Benedizione oscura somma il Car ai TS). La carica in sella usa il +1 di terreno più alto (SRD, *Combat while Mounted*), Attacco Poderoso a due mani +2 per punto (SRD), e i moltiplicatori separati dal danno originale (SRD, *Multiplying Damage*).
 
-**Tattiche:** *Prima del combattimento*: resta in sella a Fauci di Palude, stendardo alzato: il suo compito è difendere il drago e guidarlo. Lancia *Incuti Paura* sul primo difensore che lo vede arrivare. *Durante il combattimento*: nei passaggi radenti tiene l'Aura di Disperazione sui nani vicini al drago, così Presenza Terrificante e soffio trovano TS più bassi; quando il drago carica, colpisce in sella con la lancia (Attacco in Sella, Carica Devastante) e spende Punire il Bene sul primo leader nanico o paladino a portata. Se il drago atterra, scende a coprirgli il fianco con la spada bastarda e cerca di fiancheggiare per l'attacco furtivo. *Morale*: se Fauci fugge, resta in sella e lascia il campo con lui; sotto i 30 pf, disarcionato e col drago lontano, combatte fino alla morte: per un Guardia Nera arrendersi ai nani è peggio della fine. Che cosa sa, se lo prendono vivo, e il blocco «Se lo divinano»: `ARC08-10-ESITI-E-CONTINGENZE.md` §4.2 `[CANONE — DM 2026-10-19, D15]`.
+**In Sessione 4**, se le ha già usate nella Scena 6: le due pozioni sono finite (CA 21, nessuna *sfocatura*) e *forza del toro*, *arma corrotta* e Punire il Bene sono spesi, perché non ha riposato. Una seconda dose delle pozioni costa 600 mo, se il DM la vuole.
+
+**Tattiche:** *Prima del combattimento*: resta in sella a Fauci di Palude, stendardo alzato: il suo compito è difendere il drago e guidarlo. Nei passaggi precedenti i difensori l'hanno già visto: prima della Scena 6, fuori dal conto dei round, lontano e fuori tiro, beve le due pozioni e lancia *forza del toro* e *arma corrotta* sulla lancia: quattro azioni standard, in quattro round; durano tutti oltre il round 6 della scena. *Incuti paura* lo tiene per un difensore con 5 DV o meno: sugli eroi non ha effetto. *Durante il combattimento*: nei passaggi radenti tiene l'Aura di Disperazione sui nani vicini al drago, così Presenza Terrificante e soffio trovano TS più bassi; quando il drago carica, colpisce in sella con la lancia (Attacco in Sella, Carica Devastante) e spende Punire il Bene sul primo leader nanico o paladino a portata. Se il drago atterra, scende a coprirgli il fianco con la spada bastarda e cerca di fiancheggiare per l'attacco furtivo. *Morale*: se Fauci fugge, resta in sella e lascia il campo con lui; sotto i 30 pf, disarcionato e col drago lontano, combatte fino alla morte: per un Guardia Nera arrendersi ai nani è peggio della fine. Che cosa sa, se lo prendono vivo, e il blocco «Se lo divinano»: `ARC08-10-ESITI-E-CONTINGENZE.md` §4.2 `[CANONE — DM 2026-10-19, D15]`.
 
 <div style="page-break-before:always"></div>
 
@@ -2147,12 +2149,12 @@ RESA DEI CONTI FINALE (Round 12-15)
 
 > **La linea del tempo della Sessione 4** `[CANONE — DM 2026-10-19, D9]` *(vale per questa guida, per la «Guida agli Scontri», per la MAPPA 4 di `Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md` e per l'Atlante)*
 > - **Round 1-3**: sui bastioni il discorso del Re (round 1) e il cuneo si forma; le due ali a piedi partono già al round 1, mentre gli altri si schierano; in aria l'apertura dei gufi (round 1-2), Orion salta al round 3, il cavaliere può cadere ai round 3-4.
-> - **Round 4-5**: gli arieti scendono il pendio e tagliano i tornanti sul prato: circa 80 m in linea retta contro 140 m di strada. La fanteria tiene la strada; la Cantata di Tempestas e i fulmini di Orion.
+> - **Round 4-5**: gli arieti scendono il pendio e tagliano i tornanti sul prato: circa 80 m in linea retta contro circa 160 m per la strada. La fanteria tiene la strada; la Cantata di Tempestas e i fulmini di Orion.
 > - **Round 6**: l'urto degli arieti sulla linea ⚔ della riga 37. **Round 7**: arrivano le ali a piedi. Strafing dei gufi ai round 6-8 (a piedi, i 3 che coprono l'assalto passano ai round 8-10); ai round 6-10 (a piedi 8-12) la convergenza, e Thorik ingaggia Gorthak, se Gorthak è vivo (se è stato abbattuto nell'assedio: `ARC08-DEF-2`, §0-bis, «Gorthak abbattuto»).
 > - **Round 11-17** (a piedi 13-17): logoramento, in aria e a terra. Fauci non fugge.
 > - **Round 18-20**: la picchiata di Fauci su Thorik, e la presa. **Round 21-23**: il duello. A fine round 23, la vittoria.
-> - **Senza arieti**: il cuneo scende per la strada e urta al **round 8**, al 9 se perde il passo ai gomiti; le ali partono al round 2 e arrivano al **round 10**, all'11 se il cuneo ha tardato. La linea hobgoblin non si muove. Picchiata e duello restano ai round 18-23.
-> - Fonti: `[CANONE — DM 2026-12-30, card «arieti»: tagliano i tornanti; card «linea hobgoblin»: resta dov'è]` `[INFERRED — Vanno bene questi tempi: in sella ali dal round 1 al 7; senza arieti cuneo all'8 (9 se perde il passo ai gomiti), ali dal round 2 al 10 (11)?; base: scelta del coordinatore; 27 m a round a piedi, cioè corsa ×3 di un nano in armatura pesante più il 50% della discesa]` `[CANONE — DM 2026-12-30, sì di Jfs: a piedi Thorik e Gorthak si affrontano ai round 8-12]` `[INFERRED — A piedi, i 3 gufi che coprono l'assalto passano ai round 8-10, e gli altri 8 restano ai 6-8?; base: scelta del coordinatore del 2026-12-30: prima del round 8 non c'è un assalto da coprire, e gli altri preparano l'urto]`
+> - **Senza arieti**: il cuneo parte al round 2, dopo il discorso, scende per la strada e urta al **round 8**, al 9 se perde il passo ai gomiti; le ali partono al round 4, in coda al cuneo, e arrivano al **round 10**, all'11 se il cuneo ha tardato. La linea hobgoblin non si muove. Picchiata e duello restano ai round 18-23.
+> - Fonti: `[CANONE — DM 2026-12-30, card «arieti»: tagliano i tornanti; card «linea hobgoblin»: resta dov'è]` `[INFERRED — Vanno bene questi tempi: in sella ali dal round 1 al 7; senza arieti cuneo all'8 (9 se perde il passo ai gomiti), cuneo dal round 2, ali dal round 4 al 10 (11)?; base: scelta del coordinatore; 27 m a round a piedi, cioè corsa ×3 di un nano in armatura pesante più il 50% della discesa]` `[CANONE — DM 2026-12-30, sì di Jfs: a piedi Thorik e Gorthak si affrontano ai round 8-12]` `[INFERRED — A piedi, i 3 gufi che coprono l'assalto passano ai round 8-10, e gli altri 8 restano ai 6-8?; base: scelta del coordinatore del 2026-12-30: prima del round 8 non c'è un assalto da coprire, e gli altri preparano l'urto]`
 > - I numeri della carica, e che cosa fare se il fronte cede: Incontro 4C, «Scheda del fronte».
 
 <!-- storico -->
@@ -2547,7 +2549,7 @@ Si gioca in sella; la colonna «Senza arieti» serve se il DM li ha tolti di mez
 |---|---|---|
 | **Chi urta per primo** | 2 reparti di nani d'élite sugli arieti | gli stessi 2 reparti, a piedi |
 | **Discesa** | dritti sul prato: doppio movimento o corsa ai round 4 e 5, carica (18 m) al 6 | 27 m a round, sulla strada larga 6 m |
-| **Le ali** (veterani) partono | round 1 | round 2 |
+| **Le ali** (veterani) partono | round 1 | round 4, dietro il cuneo |
 | **Urto del cuneo** | **round 6** | **round 8** (9 se perde il passo ai gomiti) |
 | **Arrivo delle ali** | **round 7** | **round 10** (11) |
 

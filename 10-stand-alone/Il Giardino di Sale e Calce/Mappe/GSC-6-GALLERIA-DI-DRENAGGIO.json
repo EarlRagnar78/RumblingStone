@@ -11,7 +11,7 @@
   "tipo": "tattica",
   "ambiente": "caverna",
   "luogo": "Rethmar, sotto la città fra il Santuario di Sale e il Cannath",
-  "dislivello": "−12 m ; galleria di drenaggio",
+  "dislivello": "−12 m ; sotto il fondo della cisterna, nella galleria di drenaggio",
   "regions": [
     {
       "terrain": "💧",

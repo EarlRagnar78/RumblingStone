@@ -1177,8 +1177,8 @@ riguarda i PG: vuole tornare al campo con qualcosa da mostrare.
 **Se volano, se spariscono, se tacciono.** Le guardie e Grimjaw non hanno
 armi da tiro se non l'arco di Grimjaw <!-- regole: r075 -->: chi vola alto,
 sotto la volta a 40 m, resta fuori dalla mischia, e Grimjaw lo cerca con l'arco
-solo dopo il round 13. Alla mano sinistra gli resta solo il pollice: l'arco lo
-regge un guanto con cinghie. Un PG invisibile non lo vede nessuno: la luce
+solo dopo il round 13. Alla mano sinistra ha solo il pollice: gli
+regge l'arco il guanto con cinghie. Un PG invisibile non lo vede nessuno: la luce
 piena non rivela gli invisibili, e la scurovisione nemmeno; Grimjaw ha
 Ascoltare −1. Il silenzio non serve: la guardia entra comunque, e il corno
 si è già sentito. Chi resta a terra tiene la soglia: Tordek, i Treant e la
@@ -1384,11 +1384,9 @@ avanti comunque fino alla sfera.
 | Scene 1-5, coi pregen | **0** ai PG: i pregen non guadagnano PX e non ne fanno perdere | `ARC08-10` §5.4 |
 | Scene 6-8, il 3B | **1.980** al gruppo, **495** a testa, per la rotta; invariati se entra il capitano `[INFERRED — Domanda 13, consigliata applicata: senza Grimjaw i PX restano 1.980?; base: D19, che li conta sulla rotta]` | `[CANONE — DM 2026-10-19, D19; DM 2026-12-06, card PX di Hammerfist]` (`ARC08-10` §5.4; `ARC08-01`, Appendice C) |
 
-Thorik, Tordek e Artemis arrivano a 104.999 PX (`ARC08-11` §3.2-bis). I 495
-li portano oltre la soglia del 15° (105.000), e il livello lo prendono al
-primo riposo dopo la battaglia `[CANONE — DM 2026-12-01, card «prendono il
-15°?»]` (`ARC08-11` §3.2-bis; `ARC08-10` §1, «Livello party»). Hella resta
-al 14°.
+Thorik, Tordek e Artemis partono dal 14° pulito, con 91.000 PX (`ARC08-11`
+§3.2-bis). Dopo la battaglia nessuno sale: il 15° arriva a regola dentro
+l'ARC-09 `[CANONE — DM 2026-12-31]` (`ARC08-10` §1, «Livello party»).
 
 ### Tesoro pregenerato, sezione per sezione
 

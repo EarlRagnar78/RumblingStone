@@ -41,6 +41,8 @@ import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
+import errata_srd  # noqa: E402  (ADR-0206)
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(ROOT / "plans" / "esperimenti" / "regole-complete-2026-11-10"))
 OUT = ROOT / "sistemi" / "dnd35" / "dati" / "talenti_manuali.toml"
@@ -291,7 +293,7 @@ def main(argv: "list[str]") -> int:
     if "--dndtools" in argv:
         d, conto = fondi(d, Path(argv[argv.index("--dndtools") + 1]))
         print(conto)
-    testo = scrivi(d, commit)
+    testo = errata_srd.applica(scrivi(d, commit), "sistemi/dnd35/dati/talenti_manuali.toml")
     if "--check" in argv:
         ok = OUT.is_file() and OUT.read_text(encoding="utf-8") == testo
         print("✓ talenti_manuali.toml aggiornato" if ok else "✗ talenti_manuali.toml da rigenerare")

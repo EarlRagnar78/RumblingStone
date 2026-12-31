@@ -8,11 +8,11 @@
 nome = "Walls"
 colonne = ["Wall Type", "Typical Thickness", "Break DC", "Hardness", "Hit Points", "Climb DC"]
 righe = [
-  ["Masonry", "1 ft.", "35", "8", "90 hp", "15"],
-  ["Superior masonry", "1 ft.", "35", "8", "90 hp", "20"],
+  ["Masonry", "1 ft.", "35", "8", "90 hp", "20"],
+  ["Superior masonry", "1 ft.", "35", "8", "90 hp", "25"],
   ["Reinforced masonry", "1 ft.", "45", "8", "180 hp", "15"],
-  ["Hewn stone", "3 ft.", "50", "8", "540 hp", "22"],
-  ["Unworked stone", "5 ft.", "65", "8", "900 hp", "20"],
+  ["Hewn stone", "3 ft.", "50", "8", "540 hp", "25"],
+  ["Unworked stone", "5 ft.", "65", "8", "900 hp", "15"],
   ["Iron", "3 in.", "30", "10", "90 hp", "25"],
   ["Paper", "Paper-thin", "1", "-", "1 hp", "30"],
   ["Wood", "6 in.", "20", "5", "60 hp", "21"],
@@ -126,7 +126,7 @@ righe = [
   ["Catapult, heavy", "800 gp", "6d6", "-", "200 ft. (100 ft. minimum)", "4"],
   ["Catapult, light", "550 gp", "4d6", "-", "150 ft. (100 ft. minimum)", "2"],
   ["Ballista", "500 gp", "3d8", "19-20", "120 ft.", "1"],
-  ["Ram", "1,000 gp", "3d6", "-", "-", "10"],
+  ["Ram", "1,000 gp", "3d8", "-", "-", "10"],
   ["Siege tower", "2,000 gp", "-", "-", "-", "20"],
 ]
 

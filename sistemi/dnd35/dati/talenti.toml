@@ -1987,7 +1987,7 @@ talenti = ["Dodge", "Mobility", "Point Blank Shot"]
 
 [talenti."Sidestep Charge"]
 it = ""
-tipi = ["Psionic"]
+tipi = ["General"]
 libro = "srd-psionici"
 car = { "Des" = 13 }
 talenti = ["Dodge"]

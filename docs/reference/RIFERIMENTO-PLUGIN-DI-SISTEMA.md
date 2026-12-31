@@ -102,7 +102,7 @@ aggiorna anche questa tabella.
 | `lessico.abilita` | i nomi delle abilità del sistema, e quelli di altri sistemi da segnalare | domande_developer, validate_prosa | `abilita.toml` | `abilita.toml`, `lessico_it_pf1.tsv` |
 | `lessico.entita` | classi e razze con cui si riconoscono i personaggi nel testo | coerenza_campagna | `entita.toml` | `lessico_it_pf1.tsv` |
 | `lessico.italiano` | i nomi ufficiali italiani delle regole e il loro corrispondente SRD/PRD (ADR-0110) | lessico_regole | `lessico_it_35.tsv` | `lessico_it_pf1.tsv` |
-| `fonti.regole` | il testo di riferimento in cache su cui si riscontrano le regole (ADR-0103) | lessico_regole, riscontro_srd, verifica_scheda | `fonti.toml` | `fonti.toml` |
+| `fonti.regole` | il testo di riferimento in cache su cui si riscontrano le regole (ADR-0103) | errata_srd, lessico_regole, riscontro_srd, verifica_scheda | `fonti.toml` | `fonti.toml` |
 | `pe.soglie` | i punti esperienza per passare di livello | update_xp | `pe.toml` | `pe.toml` |
 | `tesoro.per_livello` | il tesoro per livello d'incontro o per GS | suggest_loot | `loot_tables.yaml`, `magic_items_srd.yaml` | `tesoro.toml` |
 | `incontri.livello` | come si somma la sfida di più creature in un incontro | suggest_encounter | `incontri.toml` | `incontri.toml` |

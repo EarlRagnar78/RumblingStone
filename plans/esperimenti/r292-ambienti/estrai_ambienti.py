@@ -25,6 +25,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
+import errata_srd  # noqa: E402  (ADR-0206)
 SRD = "olimot/srd-v3.5-md@c7f30a0c"
 PRD = "devonjones/PSRD-Data@76ea4784"
 FILE_SRD = "basic-rules-and-legal/wilderness-weather-and-environment.md"
@@ -383,7 +385,8 @@ def main(argv: list[str]) -> int:
     print(f"3.5: {len(tab)} tabelle, {len(d35)} voci di pericolo · PF1e: {len(tab1e)} tabelle, {len(d1e)} voci di pericolo")
     for a in avvisi:
         print("  AVVISO:", a)
-    testi = {ROOT / "sistemi/dnd35/dati/ambienti.toml": scrivi_toml(intestazione("dnd35", True), tab, d35),
+    testi = {ROOT / "sistemi/dnd35/dati/ambienti.toml": errata_srd.applica(
+                 scrivi_toml(intestazione("dnd35", True), tab, d35), "sistemi/dnd35/dati/ambienti.toml"),
              ROOT / "sistemi/pf1e/dati/ambienti.toml": scrivi_toml(intestazione("pf1e", True), tab1e, d1e)}
     if "--scrivi" in argv:
         for p, t in testi.items():

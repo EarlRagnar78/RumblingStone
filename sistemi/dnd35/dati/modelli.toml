@@ -196,6 +196,7 @@ caratteristiche = { For = 2, Des = -2, Cos = "senza", Int = "senza", Sag = 10, C
 danno_schianto = { Fine = "1", Diminutive = "1d2", Tiny = "1d3", Small = "1d4", Medium = "1d6", Large = "1d8", Huge = "2d6", Gargantuan = "2d8", Colossal = "4d6" }
 gs_fisso_per_dv = [[0.5, "1/8"], [1, "1/4"], [2, "1/2"], [4, "1"], [6, "2"], [10, "3"], [14, "4"], [16, "5"], [20, "6"]]
 ml = "—"
+rd = "5/slashing"
 talenti = ["Toughness"]
 tiri_salvezza_base = "Tempra +1/3 DV, Riflessi +1/3 DV, Volontà +1/2 DV +2"
 bab = "metà dei DV"

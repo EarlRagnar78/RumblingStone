@@ -375,6 +375,9 @@ jobs:
       - name: Sistemi di gioco — plugin e capacità
         run: python scripts/sistemi.py --check
 
+      - name: Errata ufficiali — ogni correzione è nei dati (ADR-0206)
+        run: python scripts/errata_srd.py
+
       # R-358: il banco d'invarianza di ADR-0111 era rimasto rosso settimane senza
       # che nessuno lo lanciasse. Dodici uscite, circa 6 s. È rosso anche quando la
       # differenza viene da una modifica legittima a schede, moduli o sessioni:

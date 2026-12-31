@@ -15,10 +15,15 @@ personaggi d'esempio con livelli di classe, non creature base, e si saltano.
 """
 from __future__ import annotations
 
+import contextlib
+import io
 import html
 import re
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
+import errata_srd  # noqa: E402  (ADR-0206)
 
 TAGLIE = ("Fine", "Diminutive", "Tiny", "Small", "Medium", "Large", "Huge", "Gargantuan", "Colossal")
 TIPI = ("aberration", "animal", "construct", "dragon", "elemental", "fey", "giant", "humanoid",
@@ -229,6 +234,16 @@ def _toml(v) -> str:
 
 
 def main(argv: "list[str]") -> int:
+    if len(argv) == 3 and argv[1] == "srd":
+        uscita = io.StringIO()
+        with contextlib.redirect_stdout(uscita):
+            esito = _main(argv)
+        sys.stdout.write(errata_srd.applica(uscita.getvalue(), "sistemi/dnd35/dati/creature_base.toml"))
+        return esito
+    return _main(argv)
+
+
+def _main(argv: "list[str]") -> int:
     if len(argv) != 3 or argv[1] not in ("srd", "prd"):
         print(__doc__, file=sys.stderr)
         return 2

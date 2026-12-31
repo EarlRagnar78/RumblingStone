@@ -26,6 +26,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
+import errata_srd  # noqa: E402  (ADR-0206)
 DEST = ROOT / "sistemi" / "dnd35" / "dati" / "oggetti.toml"
 CACHE = Path.home() / ".cache" / "rumblingstone" / "srd" / "srd-v3.5-md-c7f30a0ce11a"
 
@@ -308,7 +310,7 @@ def main(argv: "list[str]") -> int:
     if not base.is_dir():
         print(f"estrai_oggetti: manca {base}", file=sys.stderr)
         return 2
-    nuovo = testo(base)
+    nuovo = errata_srd.applica(testo(base), "sistemi/dnd35/dati/oggetti.toml")
     if check:
         if not DEST.is_file() or DEST.read_text(encoding="utf-8") != nuovo:
             print(f"estrai_oggetti: {DEST.relative_to(ROOT)} non è aggiornato", file=sys.stderr)

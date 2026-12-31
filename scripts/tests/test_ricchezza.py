@@ -205,7 +205,7 @@ class TestOggetti(unittest.TestCase):
         self.assertEqual(self.trova("wand of cure light wounds (20 charges)"), [("wand of cure light wounds", 300)])
         self.assertEqual(self.trova("pearl of power (1st), necklace of fireballs I"),
                          [("necklace of fireballs type i", 1650), ("pearl of power, 1st-level spell", 1000)])
-        self.assertEqual(self.trova("necklace of fireballs type VII"), [("necklace of fireballs type vii", 9150)])
+        self.assertEqual(self.trova("necklace of fireballs type VII"), [("necklace of fireballs type vii", 8700)])
 
     def test_piu_pezzi_scudo_d_acciaio_e_pozione_di_scudo(self):
         # segnalati dal thread del volume il 2026-11-14 sulle righe «Possessions» di PCGen

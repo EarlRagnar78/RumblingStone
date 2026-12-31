@@ -25,6 +25,8 @@ import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
+import errata_srd  # noqa: E402  (ADR-0206)
 SRD = ROOT / "sistemi" / "dnd35" / "dati" / "liste_incantesimi.toml"
 ESCE = ROOT / "sistemi" / "dnd35" / "dati" / "liste_incantesimi_manuali.toml"
 RADICE = "data/35e/wizards_of_the_coast"
@@ -141,7 +143,7 @@ def main(argv: "list[str]") -> int:
     srd = tomllib.loads(SRD.read_text(encoding="utf-8"))
     liste, d1 = togli_srd(liste, srd.get("liste", {}))
     domini, d2 = togli_srd(domini, srd.get("domini", {}))
-    testo = scrivi(liste, domini, prese, d1 + d2)
+    testo = errata_srd.applica(scrivi(liste, domini, prese, d1 + d2), "sistemi/dnd35/dati/liste_incantesimi_manuali.toml")
     if "--check" in argv:
         ok = ESCE.exists() and ESCE.read_text(encoding="utf-8") == testo
         print("✓ aggiornato" if ok else "✗ da rigenerare")

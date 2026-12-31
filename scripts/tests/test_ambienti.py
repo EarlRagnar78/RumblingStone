@@ -66,7 +66,7 @@ class Ambienti(unittest.TestCase):
     def test_tabelle_dell_srd(self):
         t = {x["nome"]: x for x in _dati("dnd35")["tabelle"]}
         muri = {r[0]: r for r in t["Walls"]["righe"]}
-        self.assertEqual(muri["Masonry"][2:], ["35", "8", "90 hp", "15"])
+        self.assertEqual(muri["Masonry"][2:], ["35", "8", "90 hp", "20"])   # errata DMG p. 60 (ADR-0206)
         self.assertEqual(muri["Iron"][2:], ["30", "10", "90 hp", "25"])
         porte = {r[0]: r for r in t["Doors"]["righe"]}
         self.assertEqual(porte["Strong wooden"][2:], ["5", "20 hp", "23", "25"])
@@ -81,7 +81,7 @@ class Ambienti(unittest.TestCase):
     def test_le_tabelle_del_pf1e_non_sono_quelle_del_3_5(self):
         t5 = {x["nome"]: x for x in _dati("dnd35")["tabelle"]}
         t1 = {x["nome"]: x for x in _dati("pf1e")["tabelle"]}
-        self.assertEqual({r[0]: r[-1] for r in t5["Walls"]["righe"]}["Masonry"], "15")
+        self.assertEqual({r[0]: r[-1] for r in t5["Walls"]["righe"]}["Masonry"], "20")   # errata DMG p. 60
         self.assertEqual({r[0]: r[-1] for r in t1["Walls"]["righe"]}["Masonry"], "20")     # CD di Scalare, PRD
         self.assertEqual({r[0]: r[1] for r in t1["Getting Lost"]["righe"]}["Forest"], "16")  # 3.5: 15
         self.assertEqual(t1["Doors"]["colonne"][-2:], ["break DC Stuck", "break DC Locked"])

@@ -2,7 +2,7 @@
   "generated_by": "scripts/tools_manifest.py",
   "source": "scripts/tools.manifest.json",
   "manifest_version": "1.0.0",
-  "tool_count": 208,
+  "tool_count": 209,
   "tools": [
     {
       "id": "suggest_encounter",
@@ -11842,6 +11842,80 @@
       ],
       "docs": [
         "skills/rumblingstone-plans/SKILL.md"
+      ]
+    },
+    {
+      "id": "errata_srd",
+      "path": "scripts/errata_srd.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/errata_srd.py [--scrivi]",
+      "summary": "Le errata ufficiali 3.5 sopra i dati estratti dall'SRD (ADR-0206): l'elenco sta in sistemi/dnd35/errata.toml. Senza argomenti controlla che ogni correzione sia nei dati; con --scrivi le applica. Gli estrattori la richiamano a ogni rigenerazione.",
+      "use_case": "«Le errata sono ancora nei dati dopo una rigenerazione?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [],
+      "optional_deps": [],
+      "args": [
+        {
+          "name": "--scrivi",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Applica le correzioni ai file dei dati."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "sistemi/dnd35/errata.toml",
+          "kind": "text",
+          "required": true,
+          "schema": null
+        }
+      ],
+      "outputs": [
+        {
+          "path": "sistemi/dnd35/dati/*.toml",
+          "kind": "text",
+          "overwrites": true,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "tutte le correzioni sono nei dati",
+        "1": "ne manca almeno una"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": "Sostituzioni di testo nell'ordine dell'elenco."
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false,
+        "mcp_scrittura": [
+          "--scrivi"
+        ]
+      },
+      "idempotent": true,
+      "sistema": {
+        "capacita": [
+          "fonti.regole"
+        ]
+      },
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python scripts/errata_srd.py",
+      "tests": [
+        "scripts/tests/test_errata_confronto.py",
+        "scripts/tests/test_errata_elenco.py"
+      ],
+      "docs": [
+        "plans/adr/ADR-0206-le-errata-vincono-sul-testo-le-faq-le-sceglie-il-dm.md"
       ]
     },
     {

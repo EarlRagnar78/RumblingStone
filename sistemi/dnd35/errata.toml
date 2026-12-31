@@ -1,0 +1,445 @@
+# sistemi/dnd35/errata.toml — le errata ufficiali e le correzioni che portano nei dati (ADR-0206, R-434)
+#
+# [[documenti]]: la raccolta di Wizards fornita dal DM il 2026-12-30 (i PDF non stanno nel repo).
+# edizione: quella che risulta dal documento; per i manuali nati in 3.0 con errata del 2006 va riverificata.
+# [[correzioni]]: la riga della copia SRD (prima) e la riga dopo l'errata (dopo). Solo nomi e numeri.
+# Si applicano con scripts/errata_srd.py; gli estrattori le riapplicano a ogni rigenerazione.
+
+[[documenti]]
+file = "BookExaltedDeeds_Errata02062006.pdf"
+data = "2006-02-06"
+edizione = "3.5"
+stato = "confrontato"
+
+[[documenti]]
+file = "BookVileFAQ12102002.pdf"
+data = "2002-12-10"
+edizione = "3.0"
+stato = "contesto"
+
+[[documenti]]
+file = "CompArcaneErrata03162005.pdf"
+data = "2005-03-02"
+edizione = "3.5"
+stato = "confrontato"
+
+[[documenti]]
+file = "CompDiv_Errata09102004.pdf"
+data = "2004-09-10"
+edizione = "3.5"
+stato = "confrontato"
+
+[[documenti]]
+file = "CompleteAdventurer_Errata08022005.pdf"
+data = "2005-07-19"
+edizione = "3.5"
+stato = "confrontato"
+
+[[documenti]]
+file = "CompleteWarrior_Errata08012005.pdf"
+data = "2005-08-02"
+edizione = "3.5"
+stato = "confrontato"
+
+[[documenti]]
+file = "ConversionBook.pdf"
+data = "2000-06-26"
+edizione = "3.0"
+stato = "contesto"
+
+[[documenti]]
+file = "d20 Future Tech Errata.pdf"
+data = "2006-04-04"
+edizione = "d20 modern"
+stato = "contesto"
+
+[[documenti]]
+file = "DefendersoftheFaithFAQ1015.pdf"
+data = "2002-10-15"
+edizione = "3.0"
+stato = "contesto"
+
+[[documenti]]
+file = "DeitiesDemigodsFAQ10252002.pdf"
+data = "2002-10-28"
+edizione = "3.0"
+stato = "contesto"
+
+[[documenti]]
+file = "DMG_Errata032004.pdf"
+data = "2004-03-12"
+edizione = "3.5"
+stato = "confrontato"
+
+[[documenti]]
+file = "DMGErrata.pdf"
+data = "2001-08-20"
+edizione = "3.0"
+stato = "contesto"
+
+[[documenti]]
+file = "ECSerrata_02062006.pdf"
+data = "2006-02-06"
+edizione = "3.5"
+stato = "confrontato"
+
+[[documenti]]
+file = "ELH_Errata02062006.pdf"
+data = "2006-02-06"
+edizione = "3.5"
+stato = "confrontato"
+
+[[documenti]]
+file = "EpicLevelFAQ040403.pdf"
+data = "2003-04-03"
+edizione = "3.0"
+stato = "contesto"
+
+[[documenti]]
+file = "ExpPsiHdbk_Errata02062006.pdf"
+data = "2006-02-06"
+edizione = "3.5"
+stato = "confrontato"
+
+[[documenti]]
+file = "FiendFolio_Errata02062006.pdf"
+data = "2006-02-06"
+edizione = "3.5"
+stato = "confrontato"
+
+[[documenti]]
+file = "FRCSerrata.pdf"
+data = "2001-11-16"
+edizione = "3.0"
+stato = "contesto"
+
+[[documenti]]
+file = "FRCSFAQ03062003.pdf"
+data = "2003-03-06"
+edizione = "3.0"
+stato = "contesto"
+
+[[documenti]]
+file = "Frostburn_Errata02062006.pdf"
+data = "2006-02-06"
+edizione = "3.5"
+stato = "confrontato"
+
+[[documenti]]
+file = "LibrisMortis_Errata02112005.pdf"
+data = "2005-01-30"
+edizione = "3.5"
+stato = "confrontato"
+
+[[documenti]]
+file = "LordIronFortressErrata03152006.pdf"
+data = "2006-03-15"
+edizione = "3.5"
+stato = "confrontato"
+
+[[documenti]]
+file = "MagErrata03162006.pdf"
+data = "2006-03-16"
+edizione = "3.5"
+stato = "confrontato"
+
+[[documenti]]
+file = "Main35FAQv03142008.pdf"
+data = "2008-03-10"
+edizione = "3.5"
+stato = "contesto"
+
+[[documenti]]
+file = "MainFAQv06272003.pdf"
+data = "2003-08-14"
+edizione = "3.0"
+stato = "contesto"
+
+[[documenti]]
+file = "ManualPlanes_Errata02062006.pdf"
+data = "2006-02-06"
+edizione = "3.5"
+stato = "confrontato"
+
+[[documenti]]
+file = "ManualPlanesFAQ10152002.pdf"
+data = "2002-10-15"
+edizione = "3.0"
+stato = "contesto"
+
+[[documenti]]
+file = "MastersoftheWildFAQ10152002.pdf"
+data = "2002-10-15"
+edizione = "3.0"
+stato = "contesto"
+
+[[documenti]]
+file = "MM2_Errata02062006.pdf"
+data = "2006-02-06"
+edizione = "3.5"
+stato = "confrontato"
+
+[[documenti]]
+file = "MM3_Errata07122006.pdf"
+data = "2006-07-12"
+edizione = "3.5"
+stato = "confrontato"
+
+[[documenti]]
+file = "MM_Errata02172006.pdf"
+data = "2006-02-17"
+edizione = "3.5"
+stato = "confrontato"
+
+[[documenti]]
+file = "MMerratav03182002.pdf"
+data = "2003-06-19"
+edizione = "3.0"
+stato = "contesto"
+
+[[documenti]]
+file = "MonsterFAQ03062003.pdf"
+data = "2003-03-06"
+edizione = "3.0"
+stato = "contesto"
+
+[[documenti]]
+file = "OAWeberrata_02062006.pdf"
+data = "2006-02-06"
+edizione = "3.5"
+stato = "confrontato"
+
+[[documenti]]
+file = "OrientalAdventuresFAQ040403.pdf"
+data = "2003-04-03"
+edizione = "3.0"
+stato = "contesto"
+
+[[documenti]]
+file = "PgtF_Errata07192004.pdf"
+data = "2004-07-19"
+edizione = "3.5"
+stato = "confrontato"
+
+[[documenti]]
+file = "PHB_Clarifications.pdf"
+data = "2001-08-21"
+edizione = "3.0"
+stato = "contesto"
+
+[[documenti]]
+file = "PHB_Corrections.pdf"
+data = "2001-08-21"
+edizione = "3.0"
+stato = "contesto"
+
+[[documenti]]
+file = "PHBErrata02172006.pdf"
+data = "2006-02-17"
+edizione = "3.5"
+stato = "confrontato"
+
+[[documenti]]
+file = "PlanarHdbk_Errata11262004.pdf"
+data = "2004-11-23"
+edizione = "3.5"
+stato = "confrontato"
+
+[[documenti]]
+file = "PowerofFaerun_Errata05242006.pdf"
+data = "2006-05-23"
+edizione = "3.5"
+stato = "confrontato"
+
+[[documenti]]
+file = "PsionicsHandbookFAQ10152002.pdf"
+data = "2002-10-15"
+edizione = "3.0"
+stato = "contesto"
+
+[[documenti]]
+file = "PsionicsHBErrataV05302002.pdf"
+data = "2002-05-30"
+edizione = "3.0"
+stato = "contesto"
+
+[[documenti]]
+file = "SerpentKingdom_Errata11302004.pdf"
+data = "2004-11-23"
+edizione = "3.5"
+stato = "confrontato"
+
+[[documenti]]
+file = "SharnErrata02062006.pdf"
+data = "2006-02-06"
+edizione = "3.5"
+stato = "confrontato"
+
+[[documenti]]
+file = "SnFErrataV2.pdf"
+data = "2001-12-12"
+edizione = "3.0"
+stato = "contesto"
+
+[[documenti]]
+file = "SongandSilenceFAQ03062003.pdf"
+data = "2003-03-06"
+edizione = "3.0"
+stato = "contesto"
+
+[[documenti]]
+file = "SotLW_Errata12032004.pdf"
+data = "2004-12-02"
+edizione = "3.5"
+stato = "confrontato"
+
+[[documenti]]
+file = "SpellComp_Errata.pdf"
+data = "2007-10-23"
+edizione = "3.5"
+stato = "confrontato"
+
+[[documenti]]
+file = "SwordandFistFAQ05082003.pdf"
+data = "2003-05-08"
+edizione = "3.0"
+stato = "contesto"
+
+[[documenti]]
+file = "TomeandBloodFAQ05082003.pdf"
+data = "2003-05-08"
+edizione = "3.0"
+stato = "contesto"
+
+[[documenti]]
+file = "TomeMagicErrata03232006.pdf"
+data = "2006-03-23"
+edizione = "3.5"
+stato = "confrontato"
+
+[[documenti]]
+file = "UnapproachableEast_Errata02062006.pdf"
+data = "2006-02-06"
+edizione = "3.5"
+stato = "confrontato"
+
+[[correzioni]]
+dati = "sistemi/dnd35/dati/ambienti.toml"
+documento = "DMG_Errata032004.pdf"
+pagina = 60
+prima = '''["Masonry", "1 ft.", "35", "8", "90 hp", "15"]'''
+dopo = '''["Masonry", "1 ft.", "35", "8", "90 hp", "20"]'''
+
+[[correzioni]]
+dati = "sistemi/dnd35/dati/ambienti.toml"
+documento = "DMG_Errata032004.pdf"
+pagina = 60
+prima = '''["Superior masonry", "1 ft.", "35", "8", "90 hp", "20"]'''
+dopo = '''["Superior masonry", "1 ft.", "35", "8", "90 hp", "25"]'''
+
+[[correzioni]]
+dati = "sistemi/dnd35/dati/ambienti.toml"
+documento = "DMG_Errata032004.pdf"
+pagina = 60
+prima = '''["Hewn stone", "3 ft.", "50", "8", "540 hp", "22"]'''
+dopo = '''["Hewn stone", "3 ft.", "50", "8", "540 hp", "25"]'''
+
+[[correzioni]]
+dati = "sistemi/dnd35/dati/ambienti.toml"
+documento = "DMG_Errata032004.pdf"
+pagina = 60
+prima = '''["Unworked stone", "5 ft.", "65", "8", "900 hp", "20"]'''
+dopo = '''["Unworked stone", "5 ft.", "65", "8", "900 hp", "15"]'''
+
+[[correzioni]]
+dati = "sistemi/dnd35/dati/ambienti.toml"
+documento = "DMG_Errata032004.pdf"
+pagina = 100
+prima = '''["Ram", "1,000 gp", "3d6",'''
+dopo = '''["Ram", "1,000 gp", "3d8",'''
+
+[[correzioni]]
+dati = "sistemi/dnd35/dati/oggetti.toml"
+documento = "DMG_Errata032004.pdf"
+pagina = 247
+prima = '''"necklace of fireballs type v" = 6150'''
+dopo = '''"necklace of fireballs type v" = 5850'''
+
+[[correzioni]]
+dati = "sistemi/dnd35/dati/oggetti.toml"
+documento = "DMG_Errata032004.pdf"
+pagina = 249
+prima = '''"necklace of fireballs type vii" = 9150'''
+dopo = '''"necklace of fireballs type vii" = 8700'''
+
+[[correzioni]]
+dati = "sistemi/dnd35/dati/modelli.toml"
+documento = "MM_Errata02172006.pdf"
+pagina = 266
+prima = '''ml = "—"
+talenti = ["Toughness"]'''
+dopo = '''ml = "—"
+rd = "5/slashing"
+talenti = ["Toughness"]'''
+
+[[correzioni]]
+dati = "sistemi/dnd35/dati/creature_base.toml"
+documento = "MM_Errata02172006.pdf"
+pagina = 201
+prima = '''"gelatinous cube" = { taglia = "Huge"'''
+dopo = '''"gelatinous cube" = { taglia = "Large"'''
+
+[[correzioni]]
+dati = "sistemi/dnd35/dati/creature_base.toml"
+documento = "MM_Errata02172006.pdf"
+pagina = 60
+prima = '''"deinonychus" = { taglia = "Large", tipo = "animal", dv = 4, dado = 8, naturale = 5, car = { for = 19, des = 15, cos = 19, int = 2, sag = 12, car = 10 }, attacchi = { talon = { dado = "2d6", n = 1 }, foreclaw = { dado = "1d3", n = 2 }, bite = { dado = "2d4", n = 1 } }'''
+dopo = '''"deinonychus" = { taglia = "Medium", tipo = "animal", dv = 4, dado = 8, naturale = 5, car = { for = 19, des = 15, cos = 19, int = 2, sag = 12, car = 10 }, attacchi = { talon = { dado = "1d8", n = 1 }, foreclaw = { dado = "1d3", n = 2 }, bite = { dado = "2d4", n = 1 } }'''
+
+[[correzioni]]
+dati = "sistemi/dnd35/dati/creature_base.toml"
+documento = "MM_Errata02172006.pdf"
+pagina = 60
+prima = '''"megaraptor" = { taglia = "Huge", tipo = "animal", dv = 8, dado = 8, naturale = 6, car = { for = 21, des = 15, cos = 21, int = 2, sag = 15, car = 10 }, attacchi = { talon = { dado = "2d8", n = 1 }, foreclaw = { dado = "1d4", n = 2 }, bite = { dado = "2d6", n = 1 } }'''
+dopo = '''"megaraptor" = { taglia = "Large", tipo = "animal", dv = 8, dado = 8, naturale = 6, car = { for = 21, des = 15, cos = 21, int = 2, sag = 15, car = 10 }, attacchi = { talon = { dado = "2d6", n = 1 }, foreclaw = { dado = "1d4", n = 2 }, bite = { dado = "1d8", n = 1 } }'''
+
+[[correzioni]]
+dati = "sistemi/dnd35/dati/liste_incantesimi_manuali.toml"
+documento = "CompDiv_Errata09102004.pdf"
+pagina = 142
+tabella = 'liste_manuali."druid"'
+chiave = "3"
+togli = ["Embrace the Wild"]
+
+[[correzioni]]
+dati = "sistemi/dnd35/dati/liste_incantesimi_manuali.toml"
+documento = "MagErrata03162006.pdf"
+pagina = 71
+tabella = 'liste_manuali."druid"'
+chiave = "5"
+aggiungi = ["Monstrous Regeneration"]
+
+[[correzioni]]
+dati = "sistemi/dnd35/dati/talenti.toml"
+documento = "ExpPsiHdbk_Errata02062006.pdf"
+pagina = 51
+prima = '''[talenti."Sidestep Charge"]
+it = ""
+tipi = ["Psionic"]'''
+dopo = '''[talenti."Sidestep Charge"]
+it = ""
+tipi = ["General"]'''
+
+[[correzioni]]
+dati = "sistemi/dnd35/dati/talenti_manuali.toml"
+documento = "PgtF_Errata07192004.pdf"
+pagina = 40
+prima = '''[PREMULT:2,[PRERACE:1,Kir-lanan],[PREREGION:Far Hills]],[PREMULT:2,[PRERACE:1,RACESUBTYPE=Planetouched],[PREREGION:Calimshan],[PREREGION:Delimbiyr Vale]'''
+dopo = '''[PREMULT:2,[PRERACE:1,Fey'ri],[PREREGION:Delimbiyr Vale]],[PREMULT:2,[PRERACE:1,Kir-lanan],[PREREGION:Far Hills]],[PREMULT:2,[PRERACE:1,RACESUBTYPE=Planetouched],[PREREGION:Calimshan],[PREREGION:Delimbiyr Vale]'''
+
+[[correzioni]]
+dati = "sistemi/dnd35/dati/talenti_manuali.toml"
+documento = "PgtF_Errata07192004.pdf"
+pagina = 33
+prima = '''Arcane Schooling]", "PREMULT:1,'''
+dopo = '''Arcane Schooling]", "PREMULT:1,[PREMULT:2,[PRERACE:1,Human],[PREREGION:Underdark (Old Shanatar)]],'''

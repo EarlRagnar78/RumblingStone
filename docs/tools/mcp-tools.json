@@ -4536,6 +4536,31 @@
       "deterministic": true
     },
     {
+      "name": "errata_srd",
+      "description": "«Le errata sono ancora nei dati dopo una rigenerazione?»\n\nLe errata ufficiali 3.5 sopra i dati estratti dall'SRD (ADR-0206): l'elenco sta in sistemi/dnd35/errata.toml. Senza argomenti controlla che ogni correzione sia nei dati; con --scrivi le applica. Gli estrattori la richiamano a ogni rigenerazione.",
+      "use_case": "«Le errata sono ancora nei dati dopo una rigenerazione?»",
+      "invocation": "python3 scripts/errata_srd.py [--scrivi]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scrivi": {
+            "type": "boolean",
+            "description": "Applica le correzioni ai file dei dati."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "sistemi/dnd35/dati/*.toml"
+      ],
+      "exit_codes": {
+        "0": "tutte le correzioni sono nei dati",
+        "1": "ne manca almeno una"
+      },
+      "deterministic": true
+    },
+    {
       "name": "eval_componenti",
       "description": "«Le misure di tutti i componenti sono ancora al loro tetto, e nessuno l'ha abbassato a mano?»\n\nLotto E1 (scelta di Jfs del 2026-11-27): il runner unico delle misure dei componenti sul registro plans/eval/componenti.json, sul modello del registro dei task di lm-eval-harness e OpenAI evals. Ogni voce dichiara componente, set, comando (argv senza shell), metriche (percorso nel JSON d'uscita e verso), tetto e canale di ADR-0099; il tetto che il set scrive già si punta con dal_set e non si copia. Esegue ogni voce, confronta interi e frazioni «a/b» esatte con fractions.Fraction e stampa la tabella componente, metrica, valore, tetto, esito. Cricchetto: un tetto peggiorato rispetto a REF (default origin/main, se esiste) esce 1, salvo la riga di rimessa di raccogli_casi_agenti.py applica nella nota del tetto. Prime voci: instradamento_agenti (giusti, indulgenti, macro-F1 sul test) e instradamento_skill (omissioni, violazioni, conflitti L1). Solo stdlib: scikit-learn lo importa il componente, nel suo processo.",
       "use_case": "«Le misure di tutti i componenti sono ancora al loro tetto, e nessuno l'ha abbassato a mano?»",

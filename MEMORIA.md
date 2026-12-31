@@ -88,6 +88,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 |---|---|---|---|
 | 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-346: posa del cartiglio di nuovo rapida e marca di provenienza tolta dal cart… | ✅ `validate_maps.py` da 408 s a 97 s, nessun timeout alzato |
 | 2026-12-31 | … | R-292: le regole mancanti diventano dodici nodi ordinati per difficoltà (R-397…… | 🟡 Solo nodi e documenti, nessun dato dei plugin cambia; ADR in proposta |
+| 2026-12-31 | … | R-434: le errata ufficiali 3.5 entrano nei dati con un passo ripetibile | 🟡 correzioni da 0 a 16 su 16; restano errata PF1e, dominio Ocean, Dimensional Lock |
 | 2026-12-30 | PIANO-RIPRESA-ORCHESTRATA | R-265: ultimi ritocchi ai testi dell'ARC-08 per il 6/1 (tempi a piedi, Cavalier… | 🟡 Il nodo resta aperto: tempi a piedi e preparazione del cavaliere da provare al tavolo; il «35 sul drago non si è sorpresi» non è applicato perché alla prima… |
 | 2026-12-30 | PIANO-RIPRESA-ORCHESTRATA | R-346: cartigli delle quote per livello sulle mappe con più altezze e drago del… | ✅ 82 mappe allineate, verifica della 1A-3 senza bloccanti |
 | 2026-12-30 | PIANO-RIPRESA-ORCHESTRATA | R-265: cannocchiale di Dara ×10 con prove a 25, 30 e 35, tagli della Scena 4, s… | 🟡 Bozza: aspettano la mappa confermata, i ripari e la ronda di notte |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-30 | … | R-385 (resta aperto): Fauci riconosce solo l'ascia di Thorik; Vatore, se il gru… | 🟡 canone del DM del 26/12 applicato ai master e ai booklet di ARC-07; la scena del debito della radice aspetta il DM |
 | 2026-12-30 | … | R-409…R-417 e R-419 (test a tempo instabile): nodi per il lavoro dell'ordine de… | ✅ nove nodi scritti; i loro criteri sono falsi alla nascita |
 | 2026-12-30 | … | R-409: eccezione «lotto di Visti» in `--diff-nodo` (al massimo 10 nodi fra Vist… | 🟡 test verdi; `--appesi` in `piano.yml` è non bloccante; il job del lotto può fallire ma non è fra i controlli richiesti dal ruleset di `main`; non ancora gira… |
-| 2026-12-30 | … | R-418: le milestone non vanno in stallo (`--check` boccia la dipendenza aperta… | 🟡 `--check` integro (prima 1 violazione, R-322); R-410 resta da fare |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 338 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 658 voci, l'ultima MS-0658 del 2026-12-30 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 659 voci, l'ultima MS-0659 del 2026-12-31 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

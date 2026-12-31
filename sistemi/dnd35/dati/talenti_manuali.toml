@@ -419,7 +419,7 @@ tipi = ["General"]
 libro = "3.5 Players Guide To Faerun"
 dati = "pcgen"
 tipi = ["LevelOneFeatOnly", "Regional"]
-altro = ["PREMULT:1,[!PREABILITY:1,CATEGORY=FEAT,TYPE=Regional],[PREABILITY:1,CATEGORY=FEAT,Arcane Schooling]", "PREMULT:1,[PREMULT:2,[PRERACE:1,Deep Imaskari],[PREREGION:Underdark (Deep Imaskar)]],[PREMULT:2,[PRERACE:1,Human],[PREREGION:Chessenta],[PREREGION:Golden Water],[PREREGION:Halruaa],[PREREGION:Lantan],[PREREGION:Mulhorand],[PREREGION:Nimbral],[PREREGION:Unther],[PREREGION:Wizards' Reach]],[PREMULT:2,[PRERACE:1,RACESUBTYPE=Planetouched],[PREREGION:Chessenta]]"]
+altro = ["PREMULT:1,[!PREABILITY:1,CATEGORY=FEAT,TYPE=Regional],[PREABILITY:1,CATEGORY=FEAT,Arcane Schooling]", "PREMULT:1,[PREMULT:2,[PRERACE:1,Human],[PREREGION:Underdark (Old Shanatar)]],[PREMULT:2,[PRERACE:1,Deep Imaskari],[PREREGION:Underdark (Deep Imaskar)]],[PREMULT:2,[PRERACE:1,Human],[PREREGION:Chessenta],[PREREGION:Golden Water],[PREREGION:Halruaa],[PREREGION:Lantan],[PREREGION:Mulhorand],[PREREGION:Nimbral],[PREREGION:Unther],[PREREGION:Wizards' Reach]],[PREMULT:2,[PRERACE:1,RACESUBTYPE=Planetouched],[PREREGION:Chessenta]]"]
 
 [talenti_manuali."Arcane Strike"]
 libro = "3.5 Complete Warrior"
@@ -8199,7 +8199,7 @@ altro = ["Ability to cast 3rd-level spells"]
 libro = "3.5 Players Guide To Faerun"
 dati = "pcgen"
 tipi = ["LevelOneFeatOnly", "Regional"]
-altro = ["PREMULT:1,[!PREABILITY:1,CATEGORY=FEAT,TYPE=Regional],[PREABILITY:1,CATEGORY=FEAT,Magic in the Blood]", "PREMULT:1,[PREMULT:2,[PRERACE:1,Dwarf],[PREREGION:Oldonnar],[PREREGION:Underdark (Darklands)]],[PREMULT:2,[PRERACE:1,Elf],[PREREGION:Underdark (Menzoberranyr)]],[PREMULT:2,[PRERACE:1,Gnome],[PREREGION:Great Dale],[PREREGION:Thesk],[PREREGION:Underdark (Northdark)]],[PREMULT:2,[PRERACE:1,Kir-lanan],[PREREGION:Far Hills]],[PREMULT:2,[PRERACE:1,RACESUBTYPE=Planetouched],[PREREGION:Calimshan],[PREREGION:Delimbiyr Vale],[PREREGION:Mulhorand],[PREREGION:Unther]],[PREMULT:2,[PRERACE:1,Spirit Folk],[PREREGION:Ashane]]"]
+altro = ["PREMULT:1,[!PREABILITY:1,CATEGORY=FEAT,TYPE=Regional],[PREABILITY:1,CATEGORY=FEAT,Magic in the Blood]", "PREMULT:1,[PREMULT:2,[PRERACE:1,Dwarf],[PREREGION:Oldonnar],[PREREGION:Underdark (Darklands)]],[PREMULT:2,[PRERACE:1,Elf],[PREREGION:Underdark (Menzoberranyr)]],[PREMULT:2,[PRERACE:1,Gnome],[PREREGION:Great Dale],[PREREGION:Thesk],[PREREGION:Underdark (Northdark)]],[PREMULT:2,[PRERACE:1,Fey'ri],[PREREGION:Delimbiyr Vale]],[PREMULT:2,[PRERACE:1,Kir-lanan],[PREREGION:Far Hills]],[PREMULT:2,[PRERACE:1,RACESUBTYPE=Planetouched],[PREREGION:Calimshan],[PREREGION:Delimbiyr Vale],[PREREGION:Mulhorand],[PREREGION:Unther]],[PREMULT:2,[PRERACE:1,Spirit Folk],[PREREGION:Ashane]]"]
 
 [talenti_manuali."Magic of the Land"]
 libro = "3.5 Races Of The Wild"

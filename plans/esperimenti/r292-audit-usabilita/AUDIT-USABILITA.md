@@ -27,7 +27,7 @@ Lettura: ogni capacità con dati ha un lettore. Le dodici che prima non ne aveva
 | `lessico.abilita` | motore | dati | dati | `domande_developer`, `validate_prosa` | — |
 | `lessico.entita` | motore | dati | dati | `coerenza_campagna` | `coerenza_campagna.py` |
 | `lessico.italiano` | motore | dati | dati | `lessico_regole` | — |
-| `fonti.regole` | motore | dati | dati | `lessico_regole`, `riscontro_srd`, `verifica_scheda` | `riscontro_srd.py` |
+| `fonti.regole` | motore | dati | dati | `errata_srd`, `lessico_regole`, `riscontro_srd`, `verifica_scheda` | `riscontro_srd.py` |
 | `pe.soglie` | DM | dati | dati | `update_xp` | `update_xp.py` |
 | `tesoro.per_livello` | DM | dati | dati | `suggest_loot` | `suggest_loot.py` |
 | `incontri.livello` | DM | dati | dati | `suggest_encounter` | `suggest_encounter.py` |

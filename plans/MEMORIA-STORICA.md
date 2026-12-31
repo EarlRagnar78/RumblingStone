@@ -8249,3 +8249,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** ok di Jfs sull'ADR; R-322 (card nella chat del progetto, proposta: spostarlo alla v1.6.0); creare le milestone v1.7.0 e v1.8.0 su GitHub dopo il merge; i conti oltre l'SRD sono del 21/12 e non rimisurati.
 - **Rimandi:** ADR-0204, `plans/esperimenti/r292-oltre-srd-nomi/misura.toml`.
 - **Numero:** MS-0658.
+
+### MS-0659 · 2026-12-31 · R-434: le errata 3.5 entrano nei dati con un passo ripetibile
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** ADR-0206
+- **Nodo:** R-434
+- **Temi:** errata faq srd prd dnd35 pf1e muri ariete collane zombie druido divine-protection slashing-grace jingasa
+- **Origine:** domanda di Jfs del 30/12, se errata e FAQ ufficiali sono state considerate; il 31/12 la richiesta di completare le regole.
+- **Testo:** le copie di SRD e PRD hanno le errata solo in parte (su 9 voci a campione 3 incorporate e 6 no). Le correzioni stanno in `sistemi/dnd35/errata.toml` con documento e pagina; `scripts/errata_srd.py` le applica, gli estrattori lo richiamano e la CI controlla che siano nei dati. Le errata vincono sul testo, una FAQ cambia un numero solo su scelta di Jfs. Nessuna delle correzioni tocca l'ARC-08; la copia SRD ha Righteous Might e Divine Favor superati.
+- **Misura:** prima 0 correzioni su 16 nei dati, dopo 16 su 16.
+- **Questioni aperte:** errata PF1e; dominio Ocean; Dimensional Lock (chierico e stregone di 5° in Magic of Faerûn, 8° nell'SRD).
+- **Rimandi:** ADR-0206.
+- **Numero:** MS-0659.

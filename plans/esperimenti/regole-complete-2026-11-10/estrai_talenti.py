@@ -30,6 +30,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
+import errata_srd  # noqa: E402  (ADR-0206)
 sys.path.insert(0, str(ROOT / "plans/esperimenti/sistemi-plugin-2026-11-07"))
 import estrai_prd_pf1e as E  # noqa: E402
 
@@ -728,6 +730,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     diversi = 0
     for f, testo in genera().items():
+        testo = errata_srd.applica(testo, f.relative_to(ROOT).as_posix())
         if a.check:
             if not f.exists() or f.read_text(encoding="utf-8") != testo:
                 print(f"✗ {f.relative_to(ROOT)} diverso da quello che il PRD/SRD in cache dà")

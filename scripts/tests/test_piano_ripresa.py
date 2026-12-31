@@ -495,7 +495,11 @@ class Grafo(unittest.TestCase):
         self.assertNotIn("non ha una card", r.stdout)
 
 
-def esegui_file(testo, *args, readme=None):
+MARCHE_RELEASE = "# R\nPrima <!-- release:inizio -->vecchio<!-- release:fine --> dopo\n"
+
+
+def esegui_file(testo, *args, readme=None, radice_md=MARCHE_RELEASE, changelog=None):
+    """`readme` è il cruscotto in docs/; `radice_md` il README.md alla radice (scritto solo con `readme`)."""
     with tempfile.TemporaryDirectory() as d:
         radice = Path(d)
         (radice / "plans").mkdir()
@@ -503,11 +507,100 @@ def esegui_file(testo, *args, readme=None):
         if readme is not None:
             (radice / "docs" / "reference").mkdir(parents=True)
             (radice / "docs" / "reference" / "LAVORO-RIMASTO.md").write_text(readme, encoding="utf-8")
+            if radice_md is not None:
+                (radice / "README.md").write_text(radice_md, encoding="utf-8")
+        if changelog is not None:
+            (radice / "CHANGELOG.md").write_text(changelog, encoding="utf-8")
         r = subprocess.run([sys.executable, str(SCRIPT), "--radice", d, "--oggi", "2026-12-02", *args],
                            capture_output=True, text=True, timeout=60)
         piano = (radice / "plans" / "PIANO-RIPRESA-ORCHESTRATA.md").read_text(encoding="utf-8")
         rd = (radice / "docs" / "reference" / "LAVORO-RIMASTO.md").read_text(encoding="utf-8") if readme is not None else None
+        r.readme_radice = ((radice / "README.md").read_text(encoding="utf-8")
+                           if (radice / "README.md").is_file() else None)
         return r, piano, rd
+
+
+def nodo_versione(i, versione, casella=" "):
+    visto = " · Visto: #1 · abcdef1 · a" if casella == "x" else ""
+    return punto(i, casella).replace("Resp: Jfs", f"Padre: A · Milestone: {versione}{visto} · Resp: Jfs")
+
+
+class BarraDiRilascio(unittest.TestCase):
+    """La barra della prossima versione: calcolata dai nodi, generata nel README e nel cruscotto."""
+
+    MARC = "<!-- piano:inizio -->\nvecchio\n<!-- piano:fine -->\n"
+    CL = "# C\n## [Non rilasciato]\n## [1.1.0] - 2026-12-05\n"
+
+    def piano(self, *nodi):
+        return "**Schema**: 1\n\n## Ondata A · prova\n\n" + "\n".join(nodi)
+
+    def genera(self, piano, changelog=None, **kw):
+        r, _, rd = esegui_file(piano, "--aggiorna-readme", readme=self.MARC, changelog=changelog or self.CL, **kw)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        return r.readme_radice, rd
+
+    def tre(self):
+        return self.piano(nodo_versione("R-001", "v1.1.0"), nodo_versione("R-002", "v1.2.0", "x"),
+                          nodo_versione("R-003", "v1.2.0", "x"), nodo_versione("R-004", "v1.2.0"),
+                          nodo_versione("R-005", "v1.10.0"), nodo_versione("R-006", "continuo"))
+
+    def test_prima_versione_non_rilasciata_con_nodi(self):
+        md, rd = self.genera(self.tre())
+        for testo in (md, rd):
+            self.assertIn("v1.2.0", testo)
+            self.assertIn("2 nodi fatti su 3", testo)
+            self.assertIn("66%", testo)  # per difetto, mai arrotondato in su
+            self.assertIn("█" * 13 + "░" * 7, testo)
+            self.assertIn("R-004", testo)
+            self.assertIn("non vuol dire release pronta", testo)
+            self.assertIn("python3 scripts/milestone_pronte.py", testo)
+        self.assertTrue(md.startswith("# R\nPrima <!-- release:inizio -->"))
+        self.assertTrue(md.endswith("<!-- release:fine --> dopo\n"))
+        riga = md[md.index("<!-- release:inizio -->"):md.index("<!-- release:fine -->")]
+        self.assertNotIn("\n", riga)
+
+    def test_ordine_numerico_delle_versioni(self):
+        md, _ = self.genera(self.tre(), changelog=self.CL + "## [1.2.0] - 2027-01-01\n")
+        self.assertIn("v1.10.0", md)
+        self.assertIn("0 nodi fatti su 1", md)
+
+    def test_barra_piena_solo_con_tutti_i_nodi(self):
+        nodi = [nodo_versione(f"R-{i:03d}", "v1.2.0", "x") for i in range(1, 40)]
+        md, _ = self.genera(self.piano(*nodi, nodo_versione("R-040", "v1.2.0")))
+        self.assertIn("█" * 19 + "░", md)
+        self.assertIn("97%", md)
+        md, _ = self.genera(self.piano(*nodi))
+        self.assertIn("█" * 20, md)
+        self.assertIn("aperti: nessuno", md)
+
+    def test_nel_readme_l_elenco_lungo_si_taglia_e_nel_cruscotto_no(self):
+        md, rd = self.genera(self.piano(*[nodo_versione(f"R-{i:03d}", "v1.2.0") for i in range(1, 16)]))
+        self.assertIn("e altri 5", md)
+        self.assertNotIn("R-011", md)
+        self.assertIn("R-015", rd)
+
+    def test_nessuna_versione_da_misurare(self):
+        md, _ = self.genera(self.piano(nodo_versione("R-001", "continuo")))
+        self.assertIn("nessuna versione", md)
+
+    def test_check_readme_vede_la_barra_vecchia(self):
+        md, rd = self.genera(self.tre())
+        ok = esegui_file(self.tre(), "--check-readme", readme=rd, radice_md=md, changelog=self.CL)[0]
+        self.assertEqual(ok.returncode, 0, ok.stdout)
+        storto = esegui_file(self.tre(), "--check-readme", readme=rd, radice_md=MARCHE_RELEASE, changelog=self.CL)[0]
+        self.assertEqual(storto.returncode, 1, storto.stdout)
+        self.assertIn("README.md", storto.stdout)
+
+    def test_senza_marcatori_nel_readme_non_scrive_niente(self):
+        r, _, rd = esegui_file(self.tre(), "--aggiorna-readme", readme=self.MARC, radice_md="# senza\n")
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("README.md", r.stderr)
+        self.assertEqual(rd, self.MARC)
+
+    def test_il_readme_vero_ha_i_marcatori(self):
+        testo = (REPO / "README.md").read_text(encoding="utf-8")
+        self.assertEqual(testo.count("<!-- release:inizio -->"), 1)
+        self.assertEqual(testo.count("<!-- release:fine -->"), 1)
 
 
 class Automatismi(unittest.TestCase):
@@ -967,7 +1060,7 @@ class Automatismi(unittest.TestCase):
         self.assertIn("```mermaid", rd)
         self.assertIn("A · prova", rd)
         self.assertTrue(rd.endswith("fine\n"))
-        r, _, _ = esegui_file(dag(), "--check-readme", readme=rd)
+        r, _, _ = esegui_file(dag(), "--check-readme", readme=rd, radice_md=r.readme_radice)
         self.assertEqual(r.returncode, 0, r.stdout)
         self.assertEqual(esegui_file(dag(), "--check-readme", readme="# senza\n")[0].returncode, 2)
 

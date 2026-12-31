@@ -18,10 +18,11 @@
 > l'arrivo**. Il gruppo arriva al 14° per il salto del Rubino
 > (`ARC08-11-PONTE-ARRIVO.md` §3.2-bis).
 >
-> `[CANONE — DM 2026-12-01, card «prendono il 15°?»]` Thorik, Tordek e Artemis
-> prendono il **15°** al primo riposo dopo la battaglia di Hammerfist; Hella
-> resta al 14°. Il salto al 15° non entra nel conto di quest'arco: si confronta
-> nel passaggio ad ARC-09 (§4).
+> `[CANONE — DM 2026-12-31]` Dopo la battaglia di Hammerfist nessuno sale: i
+> quattro restano al **14°** (tre ripartono da 91.000 PX, Hella ne ha 91.066).
+> Il 15° si prende a regola dentro ARC-09.<!-- storico --> Fino al 2026-12-31 (card del
+> 2026-12-01): Thorik, Tordek e Artemis prendevano il 15° al primo riposo dopo
+> la battaglia, Hella restava al 14°.<!-- /storico -->
 
 | Livello | WBL/PG (DMG 3.5, Table 5-1) | Fonte e stato della verifica |
 |---|---|---|
@@ -110,15 +111,13 @@ dall'audit):
 - **ARC-09 assume ancora l'ingresso al 13°** (110k × 4, §1.2 di
   `09_.../Arco-Post-Hammerfist-TESORO-WBL-AUDIT.md`, r.31 e segg.). Quel
   file non è stato toccato: va aggiornato a 14° dal suo autore.
-- **Passaggio al 15°**: tre PG su quattro (Thorik, Tordek, Artemis) arrivano
-  al 15° al primo riposo dopo la battaglia; Hella resta al 14°
-  `[CANONE — DM 2026-12-01, card «prendono il 15°?»]`. Il corridoio del 15°
-  (DMG: 200.000 mo/PG; ±20% = 160.000-240.000) va confrontato lì, in ARC-09. Con
-  l'uscita di quest'arco (115.000-145.000 per PG, ipotesi §2-§3) i tre restano
-  **55.000-85.000 mo sotto il centro del 15°**; Hella, sotto il 14°, sta **21.000-41.000
-  sotto il suo centro** nel ramo di default. Sono numeri da confermare sul libro e
-  dall'ingresso reale.
-- ARC-09 eroga poi il resto del percorso (16° e oltre) sulle sue quest: questo
+- **Nessun passaggio al 15° in quest'arco** `[CANONE — DM 2026-12-31]`: i
+  quattro restano al 14°. Con l'uscita di quest'arco (§2-§3) e con la
+  gratitudine attuale (§3, A) stanno tutti sotto il centro del 14° (150.000
+  mo/PG): nel ramo di default mancano 21.000-41.000 mo a testa, numeri da
+  confermare sul libro e dall'ingresso reale. Il confronto col WBL del
+  15° (200.000 mo/PG, ±20%) si fa in ARC-09.
+- ARC-09 eroga poi il resto del percorso (15° e oltre) sulle sue quest: questo
   arco **fonda** il punto di partenza, non lo supera.
 - La **runa dei Custodi Eterni** e gli altri cimeli non commerciabili
   passano ad ARC-09 come **eco narrativi** (quantificazione in C2).
@@ -129,8 +128,8 @@ dall'audit):
 
 - Totale d'uscita coerente col WBL del 14° ±20% (§1, §3): **dipende da ramo
   e opzione gemme**; il ramo di default con ingresso basso non regge.
-- Handoff esplicito «uscita ARC-08 = ingresso ARC-09 al 14°» e passaggio al
-  15° per tre PG (§4).
+- Handoff esplicito «uscita ARC-08 = ingresso ARC-09 al 14°», senza
+  passaggio al 15° in ARC-08 (§4).
 - Ogni valore mancante ha una **proposta di dove sta** (armeria,
   gratitudine, bottino, gear dei comandanti — SRD/DMG; plot item flaggati).
 - Ingresso non ancora misurato: **aperto** al DM (§2).

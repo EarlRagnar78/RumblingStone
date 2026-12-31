@@ -48,7 +48,7 @@ LACUNE = [
     "Regole in prosa di combattimento e di magia (manovre, azioni speciali, durata, portata e bersagli degli incantesimi): le tabelle ci sono (lotto 9), le regole scritte no.",
     "Il 3.5 oltre l'SRD si misura per manuale (91, 47 con dati, lotto 18) e non ancora per nome: le liste per nome del sito arkalseif sono raggiungibili con `index.html%3Fpage=N` e non sono ancora lette.",
     "PF1e: abilità e CD dei soli libri base per `regole.abilita_usi`; archetipi, tratti e domini sì di tutti i libri.",
-    "Epico 3.5: mancano classi di prestigio, mostri e oggetti epici; PF1e: manca il livello epico, mancano le creature mitiche.",
+    "Epico 3.5: mancano i mostri epici; PF1e: manca il livello epico, mancano le creature mitiche.",
     "Varianti di classe del 3.5 (Unearthed Arcana) senza una capacità propria.",
     "Consultazione: `dm.py regola` legge tutte le capacità (R-297), ma 0 schede e 0 moduli rimandano al comando (553 file letti); i nomi delle regole nei testi sono in italiano o troppo comuni per un abbinamento automatico senza inventare, e il rimando si aggiunge dove serve. La prova con un giocatore e un DM veri resta a Jfs.",
 ]

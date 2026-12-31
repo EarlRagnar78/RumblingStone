@@ -114,6 +114,10 @@ Il seguito di R-139 (tre pezzi; solo l'hook, e solo in modalità «soglia», scr
 
 Un punto `!` che attende Jfs porta `Card: cmsg_…`; senza, `--rientro` lo segnala (regola 9).
 
+`--aggiorna-readme` scrive due blocchi: il cruscotto (`piano:inizio/fine` in docs/reference/LAVORO-RIMASTO.md) e la barra
+della prossima versione (`release:inizio/fine` in README.md), cioè la più bassa con nodi nel piano e senza `## [X.Y.Z]` nel
+CHANGELOG; `--check-readme` li controlla tutti e due (esce 2 se manca un marcatore, e allora non scrive niente).
+
 `--check` vale anche con `--mermaid` e `--rientro`; un `--thread` illeggibile,
 un TSV senza righe di dati o un JSON che non sia una lista di stringhe esce 2.
 
@@ -1240,13 +1244,54 @@ def esegui_hook(grezzo: str, cwd: Path | None = None) -> int:
     return 0
 
 
-def cruscotto(punti: list[dict], ondate: set[str], titoli_o: dict[str, str], oggi: dt.date) -> str:
+# La barra della prossima versione. Testo e non immagine: nessun servizio esterno, e il diff dice cosa è cambiato.
+# Il badge `github/milestones/progress-percent` di shields.io è scartato: conta issue e PR chiuse, non i nodi.
+INIZIO_RELEASE, FINE_RELEASE = "<!-- release:inizio -->", "<!-- release:fine -->"
+README_RADICE = "README.md"
+LARGHEZZA_BARRA = 20
+APERTI_NEL_README = 10
+RE_VERSIONE = re.compile(r"v(\d+)\.(\d+)\.(\d+)")
+
+
+def prossima_versione(punti: list[dict], changelog: str) -> str | None:
+    """La versione più bassa con nodi nel piano e senza `## [X.Y.Z]` nel CHANGELOG, o None."""
+    versioni = {m.group(0): tuple(map(int, m.groups())) for p in punti
+                if (m := RE_VERSIONE.fullmatch(p["campi"].get("Milestone", "").strip()))}
+    da_fare = [v for v in versioni if not re.search(rf"^## \[{re.escape(v[1:])}\]", changelog, re.M)]
+    return min(da_fare, key=versioni.get) if da_fare else None
+
+
+def barra_release(punti: list[dict], changelog: str, link_piano_criteri: str, limite: int | None = None,
+                  link_elenco: str | None = None) -> str:
+    """Una riga: barra, percentuale per difetto, nodi fatti su totali, nodi aperti e il rimando ai criteri.
+
+    Solo interi e nessuna data: lo stesso piano dà sempre la stessa riga."""
+    v = prossima_versione(punti, changelog)
+    if v is None:
+        return "**Prossima versione**: nessuna versione non rilasciata ha nodi nel piano."
+    nodi = [p for p in punti if p["campi"].get("Milestone", "").strip() == v]
+    aperti = [p["id"] for p in nodi if p["stato"] != "x"]
+    fatti = len(nodi) - len(aperti)
+    piene = LARGHEZZA_BARRA * fatti // len(nodi)
+    elenco = ", ".join(aperti[:limite]) or "nessuno"
+    if limite is not None and len(aperti) > limite:
+        elenco += f" e altri {len(aperti) - limite}"
+    coda = f" ([elenco]({link_elenco}))" if link_elenco else ""
+    return (f"**Prossima versione: {v}** `{'█' * piene}{'░' * (LARGHEZZA_BARRA - piene)}` "
+            f"{100 * fatti // len(nodi)}% · {fatti} nodi fatti su {len(nodi)} · aperti: {elenco}{coda}. "
+            f"Nodi fatti non vuol dire release pronta: i [criteri]({link_piano_criteri}) sono di più, "
+            "e li misura `python3 scripts/milestone_pronte.py`.")
+
+
+def cruscotto(punti: list[dict], ondate: set[str], titoli_o: dict[str, str], oggi: dt.date,
+              changelog: str = "") -> str:
     """Il blocco del cruscotto (docs/reference/LAVORO-RIMASTO.md): un diagramma Mermaid per ondata e la tabella, tutto dal registro."""
     so = stato_ondate(punti, ondate)
     m = metriche(punti, oggi)
     cls = {"fatta": "fatto", "iniziata": "incorso", "aperta": "aperto"}
     righe = [INIZIO, f"Registro del lavoro rimasto: {m['punti']} punti, {m['chiusi_percento']}% chiusi "
              f"([piano](../../plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --aggiorna-readme`).", "",
+             barra_release(punti, changelog, "../../plans/milestone.json"), "",
              "```mermaid", "graph LR"]
     for o, v in so.items():
         righe.append(f'  {o}["{o} · {_corto(titoli_o.get(o, ""))}<br/>{v["fatti"]}/{v["totale"]}"]:::{cls[v["stato"]]}')
@@ -1257,11 +1302,11 @@ def cruscotto(punti: list[dict], ondate: set[str], titoli_o: dict[str, str], ogg
     return "\n".join(righe)
 
 
-def sostituisci_blocco(testo: str, blocco: str) -> str | None:
-    i, j = testo.find(INIZIO), testo.find(FINE)
+def sostituisci_blocco(testo: str, blocco: str, inizio: str = INIZIO, fine: str = FINE) -> str | None:
+    i, j = testo.find(inizio), testo.find(fine)
     if i < 0 or j < 0:
         return None
-    return testo[:i] + blocco + testo[j + len(FINE):]
+    return testo[:i] + blocco + testo[j + len(fine):]
 
 
 RE_NODO = re.compile(r"^[ \t]*Nodo:\s*(R-\d+|nuovo|nessuno\b.*)\s*$", re.M)
@@ -3084,23 +3129,36 @@ def main(argv: list[str] | None = None) -> int:
         print(misura_mensile(punti, oggi, titoli))
         return 0
     if a.cruscotto or a.aggiorna_readme or a.check_readme:
-        blocco = cruscotto(punti, ondate, titoli_ondate(testo), oggi)
+        cl = RADICE / "CHANGELOG.md"
+        changelog = cl.read_text(encoding="utf-8") if cl.is_file() else ""
+        blocco = cruscotto(punti, ondate, titoli_ondate(testo), oggi, changelog)
         if a.cruscotto:
             print(blocco)
             return 0
-        rf = RADICE / CRUSCOTTO
-        nuovo = sostituisci_blocco(rf.read_text(encoding="utf-8"), blocco)
-        if nuovo is None:
-            print(f"piano_ripresa: in {CRUSCOTTO} mancano i marcatori {INIZIO} e {FINE}", file=sys.stderr)
-            return 2
+        barra = barra_release(punti, changelog, "plans/milestone.json", APERTI_NEL_README, CRUSCOTTO)
+        # Prima si calcolano tutti e due i file, poi si scrive: con un marcatore mancante non cambia niente.
+        nuovi = {}
+        for nome, contenuto, inizio, fine in ((CRUSCOTTO, blocco, INIZIO, FINE),
+                                              (README_RADICE, INIZIO_RELEASE + barra + FINE_RELEASE,
+                                               INIZIO_RELEASE, FINE_RELEASE)):
+            rf = RADICE / nome
+            vecchio = rf.read_text(encoding="utf-8") if rf.is_file() else ""
+            nuovo = sostituisci_blocco(vecchio, contenuto, inizio, fine)
+            if nuovo is None:
+                print(f"piano_ripresa: in {nome} mancano i marcatori {inizio} e {fine}", file=sys.stderr)
+                return 2
+            nuovi[nome] = (rf, vecchio, nuovo)
+        storti = [n for n, (_, vecchio, nuovo) in nuovi.items() if vecchio != nuovo]
         if a.aggiorna_readme:
-            rf.write_text(nuovo, encoding="utf-8")
-            print(f"{CRUSCOTTO} aggiornato")
+            for n in storti:
+                nuovi[n][0].write_text(nuovi[n][2], encoding="utf-8")
+            print(f"aggiornati: {', '.join(storti)}" if storti else "blocchi già allineati")
             return 0
-        if nuovo != rf.read_text(encoding="utf-8"):
-            print(f"il blocco del piano in {CRUSCOTTO} non è allineato: python3 scripts/piano_ripresa.py --aggiorna-readme")
+        if storti:
+            print(f"il blocco del piano non è allineato in {', '.join(storti)}: "
+                  "python3 scripts/piano_ripresa.py --aggiorna-readme")
             return 1
-        print(f"{CRUSCOTTO} allineato")
+        print(f"{CRUSCOTTO} e {README_RADICE} allineati")
         return 0
     if a.paralleli is not None:
         if a.paralleli < 1:

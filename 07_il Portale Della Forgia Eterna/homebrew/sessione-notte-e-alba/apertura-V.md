@@ -10,4 +10,4 @@ Per mille anni gli affreschi di Hammerfist diranno che la fortezza resse. Nessun
 > Le corde scricchiolano. Il legno della botte è freddo, e trasuda olio fra le doghe.
 > Si alza un filo di vento. Vicino al fuoco più grande, un lupo alza il muso, e annusa.*
 
-**Il livello degli eroi.** Gli eroi dovrebbero essere al 13° livello all'inizio del capitolo. Il 14° matura nel corso della notte e si prende al primo riposo dopo la battaglia; questo capitolo, da solo, non porta nessuno al livello successivo.
+**Il livello degli eroi.** Gli eroi arrivano a questo capitolo già al 14° livello, preso con il salto del Rubino. Questo capitolo, da solo, non porta nessuno al livello successivo.

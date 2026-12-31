@@ -10,4 +10,4 @@ Cinquant'anni fa Skullcrusher il Nero uccise un re di Hammerfist, e da allora no
 > L'odore arriva prima di lui: palude, ferro, e qualcosa che corrode.
 > Nel cortile interno, Re Thorek stringe Frostcleaver con due mani, e alza gli occhi.*
 
-**Il livello degli eroi.** Gli eroi dovrebbero essere al 13° livello all'inizio del capitolo. Il duello è lo scontro che vale di più della notte: alla fine gli eroi dovrebbero avere i PX del 14°, e lo prendono al primo riposo.
+**Il livello degli eroi.** Gli eroi hanno già il 14° livello, preso con il salto del Rubino. Il duello è lo scontro che vale di più della notte, e nemmeno con quei PX si sale di livello.

@@ -8276,7 +8276,115 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** la taratura del Cerchio Sacro è proposta e non applicata; le date di Lythiel e Tempestas, Witchcross e le cifre delle orde passano a R-436.
 - **Numero:** MS-0660, provvisorio fino all'unione su main.
 
-### MS-???? · 2026-12-31 · R-396: due vedute dell'orda a canone
+### MS-0661 · 2026-12-31 · La tabella dei GS dei mostri si genera dai dati
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-421
+- **Temi:** gs mostri draghi tabella skill srd generatore dati
+- **Origine:** GS scritti a mano in `skills/dnd-35-srd/references/monsters.md` diversi da quelli dell'SRD.
+- **Testo:** `scripts/build_tabella_gs.py` genera le due sezioni da `creature_base*.toml`; `--check` gira in CI nel job Riscontro SRD. Le colonne dei draghi senza fonte (taglia, resistenza agli incantesimi, soffio) sono state tolte.
+- **Questioni aperte:** il mind flayer resta segnato come non presente nell'SRD.
+- **Numero:** MS-0661, provvisorio fino all'unione su main.
+
+### MS-0662 · 2026-12-31 · Scontro 1A: EL degli scout e via i punti esperienza
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-265
+- **Temi:** arc08 hammerfist scontro 1A scout sergente avanzato EL PE PX pregen guida scontri
+- **Origine:** la Guida agli Scontri portava «3.600 PE, da ricalcolare» e metteva i due veterani già nella Scena 4.
+- **Testo:** con Borin o Yrsa il sergente è quello di A.4-bis, da solo (EL degli scout circa 10); i veterani entrano nella Scena 8. La riga dei 3.600 PE è tolta: `ARC08-DEF-1` §10 dice che i pregen non guadagnano PX.
+- **Misura:** EL = 2 log2 della somma di 2^(GS/2): 9 hobgoblin e sergente GS 6 = 9,4; sergente GS 7 = 9,75; con la pattuglia 11,2 e 11,4.
+- **Rimandi:** MS-0656, `ARC08-DEF-1` A.4-bis.
+- **Numero:** MS-0662.
+
+### MS-0663 · 2026-12-30 · La barra della prossima versione nel README
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** ADR-0190
+- **Nodo:** R-417
+- **Temi:** readme barra rilascio milestone avanzamento cruscotto piano_ripresa
+- **Origine:** richiesta del DM (Jfs, 30/12): una barra che segni quanto manca alla prossima release.
+- **Testo:** la barra si calcola dai nodi del piano per la versione più bassa senza `## [X.Y.Z]` in `CHANGELOG.md`, sta in testa al README e nel cruscotto, e la scrive `--aggiorna-readme` (stesso job «readme»). La riga dice che i nodi fatti non bastano: la prontezza la misura `milestone_pronte.py`. Scartato il badge `github/milestones/progress-percent` di shields.io, che conta issue e PR chiuse.
+- **Misura:** il 30/12 la milestone GitHub v1.2.0 aveva 168 chiuse e 0 aperte (100%), il piano 33 nodi fatti su 35 (aperti R-292 e R-322). README a 228 righe, al tetto: le due righe della barra sono compensate ricomponendo due paragrafi di «Versioni e rilasci» senza cambiarne le parole.
+- **Questioni aperte:** nessuna.
+- **Numero:** MS-0663.
+
+### MS-0664 · 2026-12-31 · R-435: nomi italiani dei mostri nel lessico
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-435
+- **Temi:** lessico italiano mostri nomi manuale traduzione classi di prestigio Crystal Keep
+- **Origine:** elenchi italiani caricati da Jfs il 30/12.
+- **Testo:** nel repo solo nomi, tipo e pagina; la fonte di ogni riga dice che il nome non è ufficiale. I PDF restano fuori.
+- **Misura:** righe «mostro» in `scripts/lessico_it_35.tsv` da 31 a 91.
+- **Questioni aperte:** 48 gruppi GS, tipo e taglia non univoci; 3 coppie dubbie fuori; classi di prestigio senza abbinamento inglese.
+- **Rimandi:** R-435.
+- **Numero:** MS-0664.
+
+### MS-0665 · 2026-12-31 · R-397: i dati PF1e di R-292 riconciliati col PRD
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** ADR-0204
+- **Nodo:** R-397
+- **Temi:** pf1e tratti archetipi trappole haunt domini prd estrattori bonus frammenti
+- **Origine:** richiesta di Jfs del 30/12 e del 31/12 (colmare i buchi delle regole).
+- **Testo:** correzioni dagli estrattori, rilette a freddo. Le dieci voci di capacità del ranger escono dalle trappole in una tabella a parte; l'haunt della GameMastery Guide sta nella sua; le liste nuove sono dichiarate come tali; tre domini del Bestiary 4 senza etichetta nel PRD.
+- **Misura:** tratti senza bonus da 82 a 66, tutti con motivo; frammenti di livello da 46 a 0; trappole da 57 a 47; domini da 112 a 115.
+- **Questioni aperte:** quali numeri dei tratti contano come bonus.
+- **Rimandi:** ADR-0204.
+- **Numero:** MS-0665.
+
+### MS-0666 · 2026-12-31 · I pregen partono dal 14° pulito e a Hammerfist non salgono
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-265
+- **Temi:** arc07 arc08 arc09 px livello 14 salto rubino hammerfist pregen registro
+- **Origine:** i testi davano per arrivo 104.999 PX al 13° e, dopo la battaglia, il 15° al primo riposo (card del 1/12, MS-0462).
+- **Testo:** scelta del DM del 31/12: nel salto del Rubino Thorik, Tordek e Artemis partono dal 14° pulito, 91.000 PX (Hella resta a 91.066 nel registro di gruppo); Hammerfist dà 1.371 a testa e nessuno sale; il 15° arriva a regola dentro l'ARC-09. Sostituisce il passo del 15° di MS-0462.
+- **Misura:** 91.000 + 1.371 = 92.371; soglia del 15° a 105.000.
+- **Rimandi:** MS-0462, `campaign/REGISTRO-PX.md` sul ramo di gruppo.
+- **Numero:** MS-0666.
+
+### MS-0667 · 2026-12-31 · R-398: il livello epico 3.5 e le errata ELH
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** ADR-0206
+- **Nodo:** R-398
+- **Temi:** epico oggetti magici classi di prestigio incantesimi errata elh estrattore
+- **Origine:** «completale» di Jfs del 31/12.
+- **Testo:** tre difetti di lettura di R-292 corretti (trattino U+2011, separatore delle migliaia, glifo Symbol). Create Living Vault resta ai valori SRD: l'errata è in notazione 3.0. Le contraddizioni della fonte stanno nel campo discorde.
+- **Misura:** oggetti epici da 0 a 120; progressioni da 0 a 21; CD di incantesimi che non tornano da 6 a 1; errata.toml 25/25.
+- **Questioni aperte:** Create Living Vault, Epic Dwarven Defender (Trap Sense), lista talenti Epic Psychic Warrior.
+- **Rimandi:** R-398, ADR-0206.
+- **Numero:** MS-0667.
+
+### MS-0668 · 2026-12-31 · R-440: ogni immagine e mappa parte da una base approvata
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** ADR-0207 (proposta)
+- **Nodo:** R-440
+- **Temi:** immagini mappe basi approvate stile uniforme registro procedura prove provenienza
+- **Origine:** richiesta di Jfs del 31/12 12:10 e 12:11 UTC (cmsg_019sykApdKEBBe8D8NJyiFEGF3zw77MZPzmNVa6aBF2xJ9, cmsg_019sykApdKEBBe8D8NJyiFEG4oza6GVGkLLXNup7wiHAyb).
+- **Testo:** un solo registro in `docs/reference/basi-approvate.toml`, procedura e prove in GUIDA-IMMAGINI §9, senza un secondo standard accanto a §8 e a GUIDA-MAPPA-DIPINTA. Il controllo automatico è descritto in ADR-0207 e non è scritto: lo farà R-440. Il registro unisce la parte mappe preparata nella cartella condivisa (`/mnt/project-files/basi-approvate/mappe/`), che da qui in poi è una copia di lavoro.
+- **Misura:** 23 voci, 10 categorie con un riferimento (il mezzo busto aggiunto il 31/12 sulla serie ARC-07, fatta con Canva: con Klein il livello è da dimostrare); senza base ritratto a figura intera, veduta panoramica di giorno, tattica di notte, territorio o città.
+- **Questioni aperte:** id mancanti per la carta di gioco e per alcune mappe; le due vedute a canone sono solo sul ramo `claude/r396-vedute-canone`.
+- **Rimandi:** R-299, R-396, MS-0617.
+- **Conferma:** il 31/12 13:09:57 UTC Jfs approva il foglio delle candidate (cmsg_019sykApdKEBBe8D8NJyiFEGSqqC5x6tq7YdQQfvc1EaPz) e chiede mani e dita corrette e niente glitch: cancello bloccante in GUIDA-IMMAGINI §9.4, il ritocco locale sul Klein non è provato.
+- **Numero:** MS-0668.
+
+### MS-0673 · 2026-12-31 · R-396: due vedute dell'orda a canone
 
 - **Data:** 2026-12-31
 - **PR:** —
@@ -8288,4 +8396,4 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** originale 2688x1512, sha256 18134334edf2e4d633260fe3e0f76efe4f18afde101ba9ea54082867687f55e5; webp a02b7cae0baa1cc10fd612600a51abab69bde67df453ed2247bb94cc07c5f7d4; C2PA di Google LLC con SynthID nell'originale. Notte: de29f821ae31e456039279f0ee1be545556ed3159cb04728c55d8649acda3be6, pixel identici al PNG. Cavaliere Klein bocciato: dd24781a143f9f146b02d3fdf006f03d4186a088fff0f428d1e6fb19f0241ffe.
 - **Questioni aperte:** la veduta di giorno; la veduta dagli spalti. Differenze note e non corrette nel cavaliere: ala destra fuori quadro, nessuno stendardo con la mano rossa, truppa a pelle verde (nei prossimi prompt: pelle da hobgoblin).
 - **Rimandi:** ADR-0019, ADR-0015.
-- **Numero:** MS-????, lo assegna il coordinatore.
+- **Numero:** MS-0673, provvisorio fino al via del coordinatore.

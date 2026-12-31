@@ -1301,7 +1301,7 @@ Per mille anni gli affreschi di Hammerfist diranno che la fortezza resse. Nessun
 > Le corde scricchiolano. Il legno della botte è freddo, e trasuda olio fra le doghe.
 > Si alza un filo di vento. Vicino al fuoco più grande, un lupo alza il muso, e annusa.*
 
-**Il livello degli eroi.** Gli eroi dovrebbero essere al 13° livello all'inizio del capitolo. Il 14° matura nel corso della notte e si prende al primo riposo dopo la battaglia; questo capitolo, da solo, non porta nessuno al livello successivo.
+**Il livello degli eroi.** Gli eroi arrivano a questo capitolo già al 14° livello, preso con il salto del Rubino. Questo capitolo, da solo, non porta nessuno al livello successivo.
 
 > **Che cos'è.** Il supplemento alle Scene 7 e 8 di cap. VII
 > per quello che il tavolo ha fatto davvero: invece di entrare nella tenda del
@@ -2134,7 +2134,7 @@ Stanotte, se avanza un'ora, la pergamena del re può farla parlare. Ma qui, mill
 > In fondo, sotto l'ultima riga, uno spazio vuoto.
 > Lo spazio dove va un nome.*
 
-**Il livello degli eroi.** Gli eroi dovrebbero essere al 13° livello all'inizio del capitolo. Il capitolo non dà PX.
+**Il livello degli eroi.** Gli eroi hanno già il 14° livello, preso con il salto del Rubino. Il capitolo non dà PX.
 
 > **Cos'è.** La scena del Seme come la scrive «Il Piano della Terra & Terros l'Antico» §6-bis, copiata
 > qui perché stasera è la prima cosa che il tavolo chiede. La fonte resta il
@@ -2453,7 +2453,7 @@ Il fuoco è caduto, e la notte non è finita. Fra gli eroi e le mura c'è un chi
 > Il cielo, che fino a un momento fa reggeva, comincia a pesare.
 > Fra due tende qualcuno si è fermato. Non guarda l'incendio.*
 
-**Il livello degli eroi.** Gli eroi dovrebbero essere al 13° livello all'inizio del capitolo. È il capitolo che dà più PX prima dell'alba: chi arriva vicino alla soglia può già avere quelli del 14°, che si prende comunque al primo riposo dopo la battaglia.
+**Il livello degli eroi.** Gli eroi arrivano a questo capitolo già al 14° livello, preso con il salto del Rubino. È il capitolo che dà più PX prima dell'alba: si sommano a quelli che hanno, e in questa notte non si sale di livello.
 
 ## §4 — ATTO II · LA NOTTE
 
@@ -4046,7 +4046,7 @@ L'alba arriva dal crinale, grigia, e con lei arriva l'orda. Gli arieti salgono d
 > Il sole tocca il crinale.
 > Di colpo, tutti insieme, i tamburi tacciono.*
 
-**Il livello degli eroi.** Gli eroi dovrebbero essere al 13° livello all'inizio del capitolo. Le mura avvicinano tutti alla soglia del 14°.
+**Il livello degli eroi.** Gli eroi hanno già il 14° livello, preso con il salto del Rubino. Le mura danno PX, senza portare al 15°.
 
 ## §5 — ATTO III · L'ALBA
 
@@ -4306,7 +4306,7 @@ Cinquant'anni fa Skullcrusher il Nero uccise un re di Hammerfist, e da allora no
 > L'odore arriva prima di lui: palude, ferro, e qualcosa che corrode.
 > Nel cortile interno, Re Thorek stringe Frostcleaver con due mani, e alza gli occhi.*
 
-**Il livello degli eroi.** Gli eroi dovrebbero essere al 13° livello all'inizio del capitolo. Il duello è lo scontro che vale di più della notte: alla fine gli eroi dovrebbero avere i PX del 14°, e lo prendono al primo riposo.
+**Il livello degli eroi.** Gli eroi hanno già il 14° livello, preso con il salto del Rubino. Il duello è lo scontro che vale di più della notte, e nemmeno con quei PX si sale di livello.
 
 <!-- pagina: una-colonna -->
 ### C.3 · Il duello in tre scambi (Scena 11)
@@ -5000,7 +5000,7 @@ A testa, per un gruppo di quattro eroi di 13° livello, con la tabella dei PX de
 - **Con tutte le quest, e senza le facoltative, ≈ 4.060 PX.** Skullcrusher Vecchio e Avanzato (GS 17, 3.900) e le due viverne (GS 6, ≈ 160): un incontro di EL 17.
 - Per un gruppo più debole, con Skullcrusher Adulto (GS 14) e le viverne, il duello vale 1.625.
 
-Alla fine del duello gli eroi dovrebbero avere i PX del 14° livello.
+Gli eroi sono al 14° livello dal salto del Rubino: i PX del duello non portano al 15°.
 
 
 \page
@@ -5024,7 +5024,7 @@ La battaglia è finita, e Hammerfist conta. Conta i morti sulle mura e i vivi ne
 > profezia brillano come appena tagliate.
 > Mille anni sono tanti. La pietra, però, ha buona memoria.*
 
-**Il livello degli eroi.** Dopo il primo riposo gli eroi dovrebbero essere al 14° livello. Si sale un livello alla volta, come vuole la regola 3.5.
+**Il livello degli eroi.** Gli eroi hanno già il 14° livello, preso con il salto del Rubino. Il riposo dopo la battaglia non porta nessun livello nuovo.
 
 <!-- pagina: una-colonna -->
 ## §7 — ECHO LEDGER (le conseguenze che attraversano gli archi)
@@ -5101,7 +5101,7 @@ A testa, per un gruppo di quattro eroi di 13° livello, con la tabella dei PX de
 - **Senza le quest facoltative, ≈ 10.210 PX:** l'arrivo e il consiglio (600), la tenda (≈ 3.650), Vatore (500), le mura (600), il duello (≈ 4.060), il Rituale e il Rubino quando si giocano (800).
 - Le facoltative sono la pattuglia (≈ 350), la squadra dei lupi (≈ 250) e la trovata del barile (fino a 975).
 
-Fra il 13° e il 14° livello ci sono 13.000 PX, e la notte da sola ne dà circa diecimila: il resto viene dai capitoli precedenti dell'arco, che portano gli eroi alla notte già vicini alla soglia. Si sale un livello alla volta: chi supera anche la soglia del 15° si ferma a un PX sotto.
+Gli eroi sono al 14° livello dal salto del Rubino. Fra il 14° e il 15° ci sono 14.000 PX, e la notte da sola ne dà circa diecimila: nessuno sale.
 
 
 \page
@@ -5204,7 +5204,7 @@ Una tenda è bruciata in mezzo a diecimila nemici, e il mondo se n'è accorto. L
 > Uno alla volta, in cerchio, senza fretta.
 > Come occhi che si chiudono per vedere meglio al buio.*
 
-**Il livello degli eroi.** Gli eroi dovrebbero essere al 14° livello dopo il primo riposo. Il capitolo non dà PX nuovi: il premio della trovata del barile sta in fondo al capitolo V.
+**Il livello degli eroi.** Gli eroi hanno già il 14° livello, preso con il salto del Rubino. Il capitolo non dà PX nuovi: il premio della trovata del barile sta in fondo al capitolo V.
 
 ## 10. Che cosa cambia per la storia
 

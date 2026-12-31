@@ -1,4 +1,4 @@
-"""R-292 lotto 3: le trappole dell'SRD 3.5 (105) e del PRD PF1e (57) come nomi e numeri."""
+"""R-292 lotto 3: le trappole dell'SRD 3.5 (105) e del PRD PF1e (47) come nomi e numeri."""
 from __future__ import annotations
 
 import importlib.util
@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CHIAVI = {"nome", "cr", "tipo", "libro", "innesco", "ripristino", "attacco", "cd_ts", "ts", "cerca_cd",
-          "disattiva_cd", "prezzo_mo"}
+          "disattiva_cd", "prezzo_mo", "anche_in"}
 
 
 def _dati(sistema):
@@ -28,7 +28,7 @@ def _estrattore():
 class Trappole(unittest.TestCase):
     def test_conti(self):
         self.assertEqual(len(_dati("dnd35")), 105)
-        self.assertEqual(len(_dati("pf1e")), 57)
+        self.assertEqual(len(_dati("pf1e")), 47)
 
     def test_chiavi_e_nessuna_descrizione(self):
         for s in ("dnd35", "pf1e"):
@@ -71,7 +71,7 @@ class Trappole(unittest.TestCase):
             self.skipTest("cache SRD e PRD non impostate (RS_SRD_CACHE, RS_PRD_CACHE)")
         e = _estrattore()
         self.assertEqual(len(e.trappole_35(Path(srd))), 105)
-        self.assertEqual(len(e.trappole_pf1e(Path(prd))), 57)
+        self.assertEqual(len(e.trappole_pf1e(Path(prd))), 47)
 
 
 if __name__ == "__main__":

@@ -449,3 +449,181 @@ Falsi positivi osservati (prova del 2026-12-25):
 - Utente Kaggle: nei file del repo si scrive il segnaposto `UTENTE-KAGGLE`.
 - Gli script e i parametri del lancio sono in
   `plans/esperimenti/r050-drappo-ibrida/` (vedi il README lì).
+
+## 9. La base approvata: da dove parte ogni immagine e ogni mappa
+
+Richiesta di Jfs del 31/12 ([ADR-0207](../../plans/adr/ADR-0207-ogni-immagine-e-mappa-parte-da-una-base-approvata.md),
+proposta): una scena o una mappa nuova parte dalla migliore già approvata nella
+sua categoria, con le correzioni già provate, per avere uno stile uniforme.
+Immagini e mappe hanno categorie separate.
+
+### 9.1 Il registro
+
+[`docs/reference/basi-approvate.toml`](../reference/basi-approvate.toml) è
+l'unico elenco. Ogni voce dice file, data, messaggio di approvazione, modello,
+prompt, seme e parametri quando si conoscono, che cosa è congelato e che cosa si
+può cambiare; quello che manca sta in `mancano`. Ogni categoria ha al massimo una
+voce `riferimento`.
+
+| Categoria | Base | Nota |
+|---|---|---|
+| Scena di giorno con figura | cavaliere sul drago, versione Gemini | scelta dal DM il 31/12; congelata; la prova Klein è superata |
+| Scena notturna | orda di notte | a canone dal 31/12 |
+| Carta di gioco | scheda di esempio del campale | id del messaggio di approvazione mancante |
+| Stendardo del Drappo | tavola v28 | vale solo per quel modulo |
+| Ritratto a mezzo busto | Balvar Fuocospento, capofila della serie ARC-07 | taglio, luce e resa; fatti con Canva AI, con Klein il livello va dimostrato |
+| Ritratto a figura intera | manca | stile della serie ARC-07; sarà quello scelto fra Grimjaw e l'orog |
+| Veduta panoramica di giorno | manca | in rifacimento |
+| Mappe: panoramica giorno e notte, tattica di giorno, interni, percorso a fogli | vedi il registro | |
+| Mappa tattica di notte, mappa di territorio o città | manca | |
+
+Jfs ha confermato il 31/12 il foglio delle candidate
+(`/mnt/project-files/basi-approvate/candidate-figure-ambienti.jpg`): valgono le
+basi che il foglio mostrava con un'immagine. Una categoria che manca resta mancante: nessuna
+candidata si promuove senza il suo sì. Le immagini di terzi, compresi i token
+sotto `Bestiario/tokens/` che portano arte altrui, non sono basi né riferimenti
+per ciò che va nel repo pubblico.
+
+### 9.2 La procedura
+
+1. **Scegli la base.** Cerca nel registro la voce `riferimento` della categoria.
+   Se la categoria manca, lo si dice a Jfs, si prende lo stile della categoria più
+   vicina e il risultato resta una bozza.
+2. **Applica le correzioni note** della tabella 9.3 (e, per le figure, di §8.2 e
+   §8.4).
+3. **Cambia solo ciò che è chiesto.** Quello che la voce dichiara `congelato` non
+   si tocca. Per una mappa si parte dai dati della base (`sorgente`: contratto
+   JSON o script), non da un foglio bianco, e numeri, reparti, distanze e quote si
+   controllano sul testo dell'arco.
+4. **Confronta accanto.** Base e nuovo alla stessa dimensione, figura per figura o
+   segno per segno. Se si capisce meno della base, non si mostra. Sulle mappe a
+   griglia si lanciano anche `verifica_mappe.py` e `qualita_mappe.py`, con la
+   copia del DM separata da quella dei giocatori.
+5. **Passa il cancello di 9.4.** Un'immagine che non lo passa non si mostra.
+6. **Mostra a Jfs.** Solo col suo sì il file entra nel registro; la base
+   precedente passa a `superata` e il suo file si conserva. Nella riga di
+   `PROVENIENZA.txt` si scrive `base: <id>`, oppure `senza base: <motivo>`.
+
+### 9.3 Le prove: cosa ha funzionato e cosa è stato bocciato
+
+#### Figura intera
+
+| Cosa | Esito | Perché, o condizione |
+|---|---|---|
+| Ritratti e personaggi con il riferimento C0 (voto del 03/12) | resta | pari con la variante C2: nessun motivo per cambiare |
+| Riferimento col volto sfocato, denoise 0,80-1,00, ritaglio per figura, più semi, ritocco su CPU | funziona | dettaglio in §8.2 |
+| Volto intero come riferimento, sola prosa senza riquadri, un solo seme senza confronto | bocciato | dettaglio in §8.3 |
+| Stile fiammingo del Drappo per i nuovi ritratti | scartato il 31/12 | dal Drappo si prendono le correzioni tecniche; per i ritratti lo stile viene dalla serie ARC-07 (messaggio del DM del 31/12), per le scene dal cavaliere |
+| Ritratti dei villain col kernel del 31/12 | non provato | preparato e non lanciato |
+
+#### Le correzioni del Drappo nel kernel dei ritratti
+
+Richiesta di Jfs del 31/12: nei ritratti dei villain entrano tutte le correzioni
+provate sul Drappo. Il kernel parte dal solo testo, quindi alcune non si possono
+usare, e quelle già misurate neutre o peggiori restano fuori.
+
+| Correzione | Nel kernel | Motivo |
+|---|---|---|
+| Klein Base, 50 passi, CFG 4 | sì | sul distillato vince oltre lo scarto fra semi solo sulla Ruota |
+| Più semi e confronto | sì, quattro | un seme solo senza confronto è già bocciato |
+| Prompt in prosa, negativo vuoto | sì | il negativo non ha effetto |
+| Conteggi in positivo (una figura, due braccia, un'arma) | sì | non garantiscono: si ricontano sull'uscita |
+| Richiesta di niente scritte, detta in positivo | sì | non basta: si controlla al cancello 9.4 |
+| Mani descritte nel dettaglio | no | qui sono chiuse nei guanti d'arme |
+| Riquadri e colore per figura | no | una sola figura |
+| Riferimento col volto sfocato, immagine di Gemini come riferimento | no | il kernel non ha riferimenti, e dei villain non c'è un'immagine approvata |
+| Ritaglio rigenerato e reincollato, ritocco per regioni a 0,60 | dopo, sui difetti | il ritocco guadagna 0,01, dentro lo scarto fra semi |
+| Ritocco su CPU | dopo, se serve | |
+| Colore di Reinhard, colore per regioni | no | neutri |
+| Guida img2img, ReferenceLatent | no | neutri o peggiori |
+| Il migliore di otto scelto con CLIP | no | +0,022 sul Drappo, −0,004 sulla Ruota |
+| Riscrittore di prompt Qwen | no | su T4 è fallito sei volte su sei |
+| Real-ESRGAN per ingrandire | no | mai misurato |
+| Patina di tela antica | no | lo stile dei ritratti è quello della serie ARC-07 |
+
+#### Scena ambientale
+
+| Cosa | Esito | Perché, o condizione |
+|---|---|---|
+| FLUX 3 Image Klein con un riquadro per oggetto, int8 su T4 | funziona | composizione corretta in 12 prove su 12 |
+| Klein 4B per mettere il mercato al centro | bocciato | 12 prove, con testo, JSON e due fasi |
+| Img2img da schizzo con denoise 0,8 | bocciato | disegno piatto |
+| Tavole ambientali C0 e C3 (voto del 03/12) | scartate | |
+| «no text» nel prompt | non basta | non toglie le pseudo-scritte |
+| Guida disegnata più prompt, denoise 0,55 | funziona | è l'orda di notte a canone |
+| Txt2img Klein, rifinitura e ritaglio a mano (cavaliere, 31/12) | superata | volto bocciato dal DM: il testo chiedeva una maschera che la scheda non ha |
+| Gemini, un testo lungo e dettagliato in un blocco solo | funziona | sulla scena del cavaliere ha superato Klein (31/12); è la versione adottata |
+| Vedute larghe di giorno del 31/12 | non promosse | schiere a strisce, merlatura incollata; voti 3,5-5 |
+| Vedute da vicino della colonna | difetti | volti clonati, elmi vichinghi su soldati che paiono uomini, mano degli stendardi nera |
+| Veduta d'insieme con particolari | bocciata da Jfs il 30/12 | da lontano si vede solo ciò che si vede a occhio nudo; di notte fuochi e buio |
+| Colonna che viene verso l'osservatore, di giorno | bocciata il 30/12 | passa di lato, da destra a sinistra |
+
+Per una scena con figure il testo per Gemini si prepara sempre accanto al lancio
+Kaggle, con i divieti in coda perché il servizio non ha il campo negativo. Il
+seme non si imposta: il file che esce si tiene. Nei testi con hobgoblin si dice
+la pelle (bruno-rossastra, viso arancio): senza, Gemini li ha fatti verdi.
+
+Ogni uscita passa da un lettore a freddo senza contesto, con domande fisse (razza
+delle figure in primo piano, segni di fazione, direzione, distanza, niente fuori
+mappa, niente cloni) e voto da dipinto di almeno 7. La scheda è in
+`/mnt/project-files/ambienti-flux-r050-2026-12-03/veduta-orda-r386/v7-epica/LETTORE-A-FREDDO.md`.
+Un lettore che non riceve la domanda sulla razza delle figure ha promosso una
+tavola con le figure sbagliate.
+
+#### Mappa
+
+| Regola o prova | Esito | Messaggio (prefisso `cmsg_019sykApdKEBBe8D8NJyiFEG`) |
+|---|---|---|
+| Orda, Torrione e drago in un solo foglio | approvata | `RxeGTJbfd6fbmqTAVPLYN2` |
+| Ciò che è stato detto perfetto non si ritocca | regola di Jfs | `MNHeV5m5zpWgubJFAweurJ` |
+| Numeri e cartelli non coprono le icone | correzione chiesta | `RxeGTJbfd6fbmqTAVPLYN2` |
+| Icone, segnalini e macchine d'assedio visibili | richiesta | `BKAUBrE959jwd88uwB26mr` |
+| Orda a 7,5 m per quadretto, in più fogli | approvata | `3JqzFbnshKDcWuvGcnHD6s` |
+| Quote a cartiglio sui dislivelli, mai inventate | approvata | `7BASqb6nQUFn7niYJ2kxoM` |
+| Il drago sta dove lo mette la sua tattica | richiesta | `3JqzFbnshKDcWuvGcnHD6s` |
+| Salita ripida dritta | bocciata: va a gradoni e gomiti | `PxaDC96MMPitUbGpkoC8Zo` |
+| Ronde in fila | bocciate: posti di guardia credibili | `9he7VKS8yDYMQBvHLsrYfG` |
+| Di notte senza ripari nominati, o con luci forti | bocciata | `9he7VKS8yDYMQBvHLsrYfG` |
+| Fogli nuovi che si capiscono meno di quelli approvati | bocciati | `YTXkWnj8zdidWgEYcEq26e` |
+| Lettere in un cerchio al posto dei segni | bocciate | `5o2ku86qM2mA6q4oqunyA6` |
+| Vedute a volo senza massa, con accampamento | bocciate: l'orda è in marcia | `JyWKPsHMw1dM6xeU87FD2B` |
+| Scala tattica 1,5 m, niente nei muri o a mezz'aria | regola di Jfs del 16/12 | id mancante |
+| Taglie Media 1, Grande 4, Enorme 9 quadretti; segnalini dorati per pregenerati e Re | approvato il 23/12 | id mancante |
+
+Nelle due panoramiche di riferimento il cartello «TESTA» copre un cartiglio di
+quota e la barra di scala tocca il cartello «CODA»: sono congelate, si segnala e
+non si corregge senza la richiesta di Jfs.
+
+### 9.4 Il cancello prima di mostrare un'immagine con figure
+
+Richiesta di Jfs del 31/12: niente glitch, mani e dita corrette, gli umani ne
+hanno cinque. Il cancello blocca: basta un punto fallito e l'immagine si scarta
+o si ritocca.
+
+| Controllo | Passa se |
+|---|---|
+| Dita | ogni mano visibile ha il numero giusto: cinque per gli umani; per le altre razze il numero della scheda, e cinque se la scheda non lo dice |
+| Pollice e presa | il pollice sta dal lato giusto e la mano tiene davvero arma, redini o asta |
+| Arti e armi | interi, senza pezzi in più, mancanti o interrotti |
+| Fusioni | nessuna parte del corpo si fonde con un'altra, con l'arma o con la veste |
+| Volto | volto e occhi simmetrici, a meno che la scheda chieda una cicatrice o un occhio perso |
+| Scritte | nessuna scritta o pseudo-scritta |
+| Elmi, maschere e accessori del viso | hanno spessore, un attacco e un appoggio credibili (calotta sul capo, imbottitura, sottogola) e non coprono il volto più di quanto dice la scheda |
+
+Il controllo lo fa un lettore a freddo, senza contesto, su **ritagli ingranditi**
+di ogni mano e di ogni volto. L'immagine intera non basta: un dito in più a
+quella scala non si vede. Il lettore riporta per ogni mano il numero di dita
+contate, o «non contabile».
+
+Elmi, maschere e trofei si controllano due volte: contro la scheda **prima** di
+scrivere il prompt, e sul ritaglio del volto dopo. Il caso di partenza è il
+cavaliere sul drago del 31/12: il prompt chiedeva una maschera di mandibola che
+il master non prevede, e l'osso è venuto incollato al naso. L'ha visto Jfs, non
+il cancello.
+
+Il prompt da solo non basta. Si scelgono pose che riducono il rischio (guanti
+d'arme chiusi sull'elsa, la seconda mano dietro lo scudo, niente dita
+intrecciate) e il difetto residuo di mani e volti si corregge con un ritocco
+locale (inpainting) con la maschera disegnata sull'immagine scelta. Questo
+ritocco sul Klein non è ancora provato.
+

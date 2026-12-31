@@ -9,4 +9,4 @@ Il fuoco è caduto, e la notte non è finita. Fra gli eroi e le mura c'è un chi
 > Il cielo, che fino a un momento fa reggeva, comincia a pesare.
 > Fra due tende qualcuno si è fermato. Non guarda l'incendio.*
 
-**Il livello degli eroi.** Gli eroi dovrebbero essere al 13° livello all'inizio del capitolo. È il capitolo che dà più PX prima dell'alba: chi arriva vicino alla soglia può già avere quelli del 14°, che si prende comunque al primo riposo dopo la battaglia.
+**Il livello degli eroi.** Gli eroi arrivano a questo capitolo già al 14° livello, preso con il salto del Rubino. È il capitolo che dà più PX prima dell'alba: si sommano a quelli che hanno, e in questa notte non si sale di livello.

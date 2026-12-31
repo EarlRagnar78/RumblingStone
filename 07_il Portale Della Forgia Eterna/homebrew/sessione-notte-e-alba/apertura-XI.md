@@ -10,4 +10,4 @@ La battaglia è finita, e Hammerfist conta. Conta i morti sulle mura e i vivi ne
 > profezia brillano come appena tagliate.
 > Mille anni sono tanti. La pietra, però, ha buona memoria.*
 
-**Il livello degli eroi.** Dopo il primo riposo gli eroi dovrebbero essere al 14° livello. Si sale un livello alla volta, come vuole la regola 3.5.
+**Il livello degli eroi.** Gli eroi hanno già il 14° livello, preso con il salto del Rubino. Il riposo dopo la battaglia non porta nessun livello nuovo.

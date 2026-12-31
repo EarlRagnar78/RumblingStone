@@ -189,6 +189,10 @@ richiesti = ["check"]
 argomenti = ["check"]
 richiesti = ["check"]
 
+[build_tabella_gs]
+argomenti = ["check", "srd"]
+richiesti = ["check"]
+
 [build_monster_catalog]
 argomenti = ["check"]
 richiesti = ["check"]

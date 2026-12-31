@@ -2639,7 +2639,7 @@ Benchmark: PF T1-1 riga 7: CA 23 contro 20 (sopra) / pf 62 contro 85 (sotto) / a
 Boost log: 2026-11-25 — archetipo semplice Avanzato di PF1e sul sergente, e due veterani (GS 5, Bestiario) al posto dei due regolari della scorta — GS 6 → 7, EL del duello 6 → 9 — adottato dal DM sulla card del 2026-11-25 («sergente Avanzato»), per la serata in cui fra gli eroi c'è Borin o Yrsa: contro di loro il duello di oggi si chiude in 1,7 round se il sergente fugge e in 1,3 se va a 0 pf o meno con Borin, in 1,1 con Yrsa; coi veterani in 2,3 e 2,0 con Borin, in 1,6 e 1,8 con Yrsa (prove del sesto giro in `plans/esperimenti/scontri-epici-pregen-2026-11-25/`).
 <!-- /apparato -->
 
-Gli scout col sergente: **EL** circa 9 (9,4). Pattuglia e scout insieme: **EL** circa 11 (11,2).
+Gli scout col sergente di A.4: **EL** circa 9 (9,4); col sergente di A.4-bis, 10 (9,75). Pattuglia e scout insieme: **EL** circa 11 nei due casi (11,2 e 11,4).
 
 **A.5 · Fauci di Palude, per la Scena 7** · non si ricopia: statblocco completo in `ARC08-01`, PNG nemici. Per la scena servono: CA **36** (con l'*anello di protezione +2* e l'*amuleto dell'armatura naturale +2* della scheda `[CANONE — DM 2026-11-21, card]`), pf **337**, RD 10/magia, RI **22**, volare 45 m (scarsa), soffio in linea di 30 m **16d4** acido (Riflessi **CD 29** dimezza), Presenza terrificante **90 m**, Volontà **CD 25** (⚠️ potenziamento non SRD: 72 m nell'SRD per il Vecchio).
 

@@ -443,3 +443,150 @@ documento = "PgtF_Errata07192004.pdf"
 pagina = 33
 prima = '''Arcane Schooling]", "PREMULT:1,'''
 dopo = '''Arcane Schooling]", "PREMULT:1,[PREMULT:2,[PRERACE:1,Human],[PREREGION:Underdark (Old Shanatar)]],'''
+
+# R-398: Epic Level Handbook, classi di prestigio epiche
+
+[[correzioni]]
+dati = "sistemi/dnd35/dati/epico.toml"
+documento = "ELH_Errata02062006.pdf"
+pagina = 20
+prima = '''talento_bonus_ogni = 5
+talento_bonus_oltre = 10
+talento_bonus_primo = 15
+talenti_bonus = ["Armor Skin", "Bulwark of Defense", "Damage Reduction", "Devastating Critical", "Energy Resistance", "Epic Endurance", "Epic Prowess", "Epic Toughness", "Epic Weapon Focus", "Fast Healing", "Improved Combat Reflexes", "Improved Dark-vision", "Instant Reload", "Mobile Defense", "Overwhelming Critical", "Perfect Health", "Spellcasting Harrier"]
+colonne = ["Level", "Special"]
+righe = [
+  ["11th", "Defensive stance 6/day"],
+  ["12th", "Trap sense +3"],
+  ["13th", "Defensive stance 7/day"],
+  ["14th", "Damage reduction 9/-"],
+  ["15th", "Bonus feat, defensive stance 8/day"],
+  ["16th", "Trap sense +4"],
+  ["17th", "Defensive stance 9/day"],
+  ["18th", "Damage reduction 12/-"],
+  ["19th", "Defensive stance 10/day"],
+  ["20th", "Bonus feat, trap sense +5"],
+]'''
+dopo = '''talento_bonus_ogni = 5
+talento_bonus_oltre = 10
+discorde = "talento bonus: il testo della copia SRD dice ogni 5 livelli oltre il 10°; la tabella delle errata lo segna a: 13°, 16°, 19°, e non segna il Trap Sense che il testo dà"
+talenti_bonus = ["Armor Skin", "Bulwark of Defense", "Damage Reduction", "Devastating Critical", "Energy Resistance", "Epic Endurance", "Epic Prowess", "Epic Toughness", "Epic Weapon Focus", "Fast Healing", "Improved Combat Reflexes", "Improved Dark-vision", "Instant Reload", "Mobile Defense", "Overwhelming Critical", "Perfect Health", "Spellcasting Harrier"]
+colonne = ["Level", "AC Bonus", "Special"]
+righe = [
+  ["11th", "+4", "Defensive stance 6/day"],
+  ["12th", "+4", "-"],
+  ["13th", "+5", "Defensive stance 7/day, bonus feat"],
+  ["14th", "+5", "Damage reduction 9/-"],
+  ["15th", "+5", "Defensive stance 8/day"],
+  ["16th", "+6", "Bonus feat"],
+  ["17th", "+6", "Defensive stance 9/day"],
+  ["18th", "+6", "Damage reduction 12/-"],
+  ["19th", "+7", "Defensive stance 10/day, bonus feat"],
+  ["20th", "+7", "-"],
+]'''
+
+[[correzioni]]
+dati = "sistemi/dnd35/dati/epico.toml"
+documento = "ELH_Errata02062006.pdf"
+pagina = 22
+prima = '''["12th", "Summon shadow (four of 8 HD each), shadow jump (320 ft.)"]'''
+dopo = '''["12th", "Summon shadow (four of 9 HD each), shadow jump (320 ft.)"]'''
+
+[[correzioni]]
+dati = "sistemi/dnd35/dati/epico.toml"
+documento = "ELH_Errata02062006.pdf"
+pagina = 22
+prima = '''["15th", "Summon shadow (five of 10 HD each)"]'''
+dopo = '''["15th", "Summon shadow (five of 11 HD each)"]'''
+
+[[correzioni]]
+dati = "sistemi/dnd35/dati/epico.toml"
+documento = "ELH_Errata02062006.pdf"
+pagina = 22
+prima = '''["18th", "Summon shadow (six of 12 HD each), shadow jump (2,560 ft.)"]'''
+dopo = '''["18th", "Summon shadow (six of 13 HD each), shadow jump (2,560 ft.)"]'''
+
+# R-398: Epic Level Handbook, incantesimi epici
+
+[[correzioni]]
+dati = "sistemi/dnd35/dati/epico.toml"
+documento = "ELH_Errata02062006.pdf"
+pagina = 77
+prima = '''fattori_cd = [10, 24, 20, -187, -240, -3]'''
+dopo = '''fattori_cd = [10, 24, -187, -240, -3]'''
+
+[[correzioni]]
+dati = "sistemi/dnd35/dati/epico.toml"
+documento = "ELH_Errata02062006.pdf"
+pagina = 73
+prima = '''sviluppo_mo = 630000
+sviluppo_giorni = 13
+sviluppo_xp = 25200
+semi = [{ nome = "reflect", cd = 27 }]
+fattori_cd = [160, 2, -20, -82, -20, -90, -665]
+moltiplicatori_cd = [5]
+rituale = false'''
+dopo = '''sviluppo_mo = 630000
+sviluppo_giorni = 13
+sviluppo_xp = 25200
+semi = [{ nome = "reflect", cd = 27 }]
+fattori_cd = [160, 2, -20, -82, -20, -90, -665]
+moltiplicatori_cd = [5]
+rituale = true'''
+
+[[correzioni]]
+dati = "sistemi/dnd35/dati/epico.toml"
+documento = "ELH_Errata02062006.pdf"
+pagina = 73
+prima = '''sviluppo_mo = 360000
+sviluppo_giorni = 8
+sviluppo_xp = 14400
+semi = [{ nome = "conjure", cd = 21 }, { nome = "life", cd = 27 }, { nome = "fortify", cd = 17 }]
+fattori_cd = [20, 12, 6, 33, 15, -50, -20, -200, -100, -187, -150, -10]
+moltiplicatori_cd = [5]
+rituale = false'''
+dopo = '''sviluppo_mo = 360000
+sviluppo_giorni = 8
+sviluppo_xp = 14400
+semi = [{ nome = "conjure", cd = 21 }, { nome = "life", cd = 27 }, { nome = "fortify", cd = 17 }]
+fattori_cd = [20, 12, 6, 33, 15, -50, -20, -200, -100, -187, -150, -10]
+moltiplicatori_cd = [5]
+rituale = true'''
+
+[[correzioni]]
+dati = "sistemi/dnd35/dati/epico.toml"
+documento = "ELH_Errata02062006.pdf"
+pagina = 73
+prima = '''sviluppo_mo = 936000
+sviluppo_giorni = 19
+sviluppo_xp = 37440
+semi = [{ nome = "afflict", cd = 19 }]
+fattori_cd = [10, 10, 200, 21, -18, -38, -100]
+moltiplicatori_cd = []
+rituale = false'''
+dopo = '''sviluppo_mo = 936000
+sviluppo_giorni = 19
+sviluppo_xp = 37440
+semi = [{ nome = "afflict", cd = 19 }]
+fattori_cd = [10, 10, 200, 21, -18, -38, -100]
+moltiplicatori_cd = []
+rituale = true'''
+
+[[correzioni]]
+dati = "sistemi/dnd35/dati/epico.toml"
+documento = "ELH_Errata02062006.pdf"
+pagina = 73
+prima = '''sviluppo_mo = 360000
+sviluppo_giorni = 8
+sviluppo_xp = 14400
+semi = [{ nome = "conjure", cd = 21 }]
+fattori_cd = [2, 40, 133, -20, -130, -361, -11, -400, -20]
+moltiplicatori_cd = [5]
+rituale = false'''
+dopo = '''sviluppo_mo = 360000
+sviluppo_giorni = 8
+sviluppo_xp = 14400
+semi = [{ nome = "conjure", cd = 21 }]
+fattori_cd = [2, 40, 133, -20, -130, -361, -11, -400, -20]
+moltiplicatori_cd = [5]
+rituale = true'''

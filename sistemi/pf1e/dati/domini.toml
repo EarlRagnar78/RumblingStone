@@ -693,6 +693,29 @@ livello = 8
 9 = "time stop"
 
 [[domini]]
+nome = "Void"
+tipo = "dominio"
+libro = "b4"
+
+[[domini.poteri]]
+nome = "Guarded Mind"
+
+[[domini.poteri]]
+nome = "Part the Veil"
+livello = 8
+
+[domini.incantesimi]
+1 = "feather fall"
+2 = "levitate"
+3 = "fly"
+4 = "lesser planar binding"
+5 = "overland flight"
+6 = "planar binding"
+7 = "reverse gravity"
+8 = "greater planar binding"
+9 = "interplanetary teleport"
+
+[[domini]]
 nome = "War"
 tipo = "dominio"
 libro = "cr"
@@ -1085,7 +1108,7 @@ nome = "Speak With Dead"
 livello = 8
 
 [domini.incantesimi]
-4 = "rest eternal *"
+4 = "rest eternal"
 6 = "geas/quest"
 
 [[domini]]
@@ -1099,7 +1122,7 @@ sostituisce_potere = "hand of the acolyte"
 nome = "Arcane Beacon"
 
 [domini.incantesimi]
-1 = "level- magic aura"
+1 = "magic aura"
 4 = "arcane eye"
 6 = "analyze dweomer"
 
@@ -1131,7 +1154,7 @@ livello = 8
 
 [domini.incantesimi]
 7 = "disintegrate"
-9 = "fiery body *"
+9 = "fiery body"
 
 [[domini]]
 nome = "Azata"
@@ -1191,9 +1214,9 @@ nome = "Tunnel Runner"
 livello = 8
 
 [domini.incantesimi]
-2 = "create pit*"
-3 = "spiked pit *"
-6 = "hungry pit*"
+2 = "create pit"
+3 = "spiked pit"
+6 = "hungry pit"
 
 [[domini]]
 nome = "Cloud"
@@ -1236,7 +1259,7 @@ sostituisce_potere = "bit of luck"
 nome = "Malign Eye"
 
 [domini.incantesimi]
-1 = "level- bane"
+1 = "bane"
 3 = "bestow curse"
 6 = "eyebite"
 
@@ -1257,6 +1280,21 @@ livello = 8
 6 = "planar binding"
 
 [[domini]]
+nome = "Dark Tapestry"
+tipo = "sottodominio"
+libro = "b4"
+dominio_associato = "Void"
+sostituisce_potere = "guarded mind"
+
+[[domini.poteri]]
+nome = "It Came from Beyond"
+
+[domini.incantesimi]
+2 = "summon monster II"
+5 = "summon monster V"
+7 = "insanity"
+
+[[domini]]
 nome = "Day"
 tipo = "sottodominio"
 libro = "apg"
@@ -1268,7 +1306,7 @@ nome = "Day's Resurgence"
 livello = 8
 
 [domini.incantesimi]
-2 = "level- continual flame"
+2 = "continual flame"
 3 = "daylight"
 
 [[domini]]
@@ -1314,7 +1352,7 @@ nome = "Deflection Aura"
 [domini.incantesimi]
 1 = "shield"
 2 = "barkskin"
-7 = "deflection *"
+7 = "deflection"
 
 [[domini]]
 nome = "Demon"
@@ -1355,8 +1393,8 @@ sostituisce_potere = "hand of the acolyte"
 nome = "Divine Vessel"
 
 [domini.incantesimi]
-2 = "level- bless water"
-5 = "cleanse*"
+2 = "bless water"
+5 = "cleanse"
 7 = "resurrection"
 9 = "miracle"
 
@@ -1373,7 +1411,7 @@ nome = "Door Sight"
 [domini.incantesimi]
 1 = "expeditious retreat"
 4 = "locate creature"
-9 = "world wave*"
+9 = "world wave"
 
 [[domini]]
 nome = "Family"
@@ -1402,7 +1440,7 @@ livello = 8
 
 [domini.incantesimi]
 2 = "augury"
-3 = "borrow fortune *"
+3 = "borrow fortune"
 
 [[domini]]
 nome = "Feather"
@@ -1417,7 +1455,7 @@ nome = "Eyes of the Hawk"
 [domini.incantesimi]
 2 = "feather fall"
 3 = "fly"
-6 = "fly*"
+6 = "fly"
 
 [[domini]]
 nome = "Ferocity"
@@ -1561,8 +1599,8 @@ sostituisce_potere = "visions of madness"
 nome = "Insane Focus"
 
 [domini.incantesimi]
-4 = "moonstruck *"
-6 = "phantasmal web *"
+4 = "moonstruck"
+6 = "phantasmal web"
 
 [[domini]]
 nome = "Language"
@@ -1577,7 +1615,7 @@ livello = 6
 
 [domini.incantesimi]
 1 = "comprehend languages"
-2 = "share language *"
+2 = "share language"
 3 = "tongues"
 5 = "telepathic bond"
 
@@ -1592,9 +1630,9 @@ sostituisce_potere = "inspiring word"
 nome = "Inspiring Command"
 
 [domini.incantesimi]
-1 = "level- bless"
+1 = "bless"
 3 = "prayer"
-6 = "brilliant inspiration *"
+6 = "brilliant inspiration"
 
 [[domini]]
 nome = "Light"
@@ -1638,7 +1676,7 @@ nome = "Adoration"
 
 [domini.incantesimi]
 2 = "enthrall"
-8 = "euphoric tranquility *"
+8 = "euphoric tranquility"
 
 [[domini]]
 nome = "Lust"
@@ -1668,7 +1706,7 @@ livello = 8
 
 [domini.incantesimi]
 2 = "shield other"
-6 = "sacrificial oath*"
+6 = "sacrificial oath"
 
 [[domini]]
 nome = "Memory"
@@ -1681,7 +1719,7 @@ sostituisce_potere = "lore keeper"
 nome = "Recall"
 
 [domini.incantesimi]
-2 = "memory lapse*"
+2 = "memory lapse"
 6 = "modify memory"
 8 = "moment of prescience"
 
@@ -1713,8 +1751,8 @@ livello = 8
 
 [domini.incantesimi]
 3 = "keen edge"
-5 = "suffocation *"
-9 = "suffocation*"
+5 = "suffocation"
+9 = "suffocation"
 
 [[domini]]
 nome = "Night"
@@ -1742,7 +1780,7 @@ nome = "Fearful Touch"
 
 [domini.incantesimi]
 4 = "phantasmal killer"
-6 = "cloak of dreams*"
+6 = "cloak of dreams"
 9 = "weird"
 
 [[domini]]
@@ -1756,9 +1794,9 @@ sostituisce_potere = "icicle"
 nome = "Surge"
 
 [domini.incantesimi]
-2 = "slipstream*"
+2 = "slipstream"
 3 = "water walk"
-9 = "tsunami*"
+9 = "tsunami"
 
 [[domini]]
 nome = "Protean"
@@ -1805,7 +1843,7 @@ livello = 8
 
 [domini.incantesimi]
 2 = "bull's strength"
-6 = "moonstruck*"
+6 = "moonstruck"
 
 [[domini]]
 nome = "Resolve"
@@ -1913,6 +1951,21 @@ nome = "Touch the Spirit World"
 9 = "trap the soul"
 
 [[domini]]
+nome = "Stars"
+tipo = "sottodominio"
+libro = "b4"
+dominio_associato = "Void"
+sostituisce_potere = "part the veil"
+
+[[domini.poteri]]
+nome = "The Stars Are Right"
+
+[domini.incantesimi]
+2 = "hypnotic pattern"
+7 = "sunbeam"
+9 = "meteor swarm"
+
+[[domini]]
 nome = "Storms"
 tipo = "sottodominio"
 libro = "apg"
@@ -1925,7 +1978,7 @@ livello = 6
 
 [domini.incantesimi]
 5 = "call lightning storm"
-6 = "sirocco*"
+6 = "sirocco"
 
 [[domini]]
 nome = "Tactics"
@@ -1969,7 +2022,7 @@ nome = "Read Minds"
 livello = 8
 
 [domini.incantesimi]
-3 = "seek thoughts*"
+3 = "seek thoughts"
 5 = "telepathic bond"
 8 = "mind blank"
 
@@ -2031,7 +2084,7 @@ nome = "Warding Rune"
 livello = 6
 
 [domini.incantesimi]
-1 = "level- arcane lock"
+1 = "arcane lock"
 4 = "dimensional anchor"
 6 = "guards and wards"
 
@@ -2048,4 +2101,4 @@ nome = "Wind Blast"
 [domini.incantesimi]
 1 = "whispering wind"
 6 = "wind walk"
-9 = "winds of vengeance*"
+9 = "winds of vengeance"

@@ -32,7 +32,7 @@ class Epico(unittest.TestCase):
     def test_conti(self):
         d = _epico()
         self.assertEqual((len(d["incantesimi"]), len(d["semi"]), len(d["classi"])), (46, 24, 15))
-        self.assertEqual(sum(1 for x in d["incantesimi"] if x["rituale"]), 4)
+        self.assertEqual(sum(1 for x in d["incantesimi"] if x["rituale"]), 8)   # 4 nei titoli SRD, 4 dalle errata ELH
 
     def test_ogni_incantesimo_ha_cd_e_costo_di_sviluppo(self):
         for x in _epico()["incantesimi"]:

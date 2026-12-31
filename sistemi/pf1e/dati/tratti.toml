@@ -36,6 +36,25 @@ bonus = 1
 nome = "Outlander"
 categoria = "campaign"
 libro = "apg"
+motivo = "il bonus dipende dall'opzione scelta: sta in `opzioni`"
+
+[[tratti.opzioni]]
+nome = "Lore Seeker"
+bonus = 1
+incantesimi_scelti = 3
+livello_incantatore = 1
+cd = 1
+
+[[tratti.opzioni]]
+nome = "Exile"
+bonus = 2
+
+[[tratti.opzioni]]
+nome = "Missionary"
+bonus = 1
+incantesimi_scelti = 3
+livello_incantatore = 1
+cd = 1
 
 [[tratti]]
 nome = "Anatomist"
@@ -53,11 +72,15 @@ bonus = 1
 nome = "Armor Expert"
 categoria = "combat"
 libro = "apg"
+motivo = "riduzione della penalita' di armatura alle prove"
+valore = 1
 
 [[tratti]]
 nome = "Armor Expert"
 categoria = "combat"
 libro = "ucampaign"
+motivo = "riduzione della penalita' di armatura alle prove"
+valore = 1
 
 [[tratti]]
 nome = "Axe to Grind"
@@ -75,6 +98,7 @@ bonus = 2
 nome = "Black Powder Bravado"
 categoria = "combat"
 libro = "ucampaign"
+motivo = "concede di ritirare il dado: nessun numero"
 
 [[tratti]]
 nome = "Black Powder Fortune"
@@ -86,11 +110,14 @@ bonus = 2
 nome = "Black Powder Interjection"
 categoria = "combat"
 libro = "ucampaign"
+motivo = "punti grinta recuperati"
+valore = 1
 
 [[tratti]]
 nome = "Bloodthirsty"
 categoria = "combat"
 libro = "ucampaign"
+bonus = 1
 
 [[tratti]]
 nome = "Bullied"
@@ -144,11 +171,13 @@ bonus = 1
 nome = "Dirty Fighter"
 categoria = "combat"
 libro = "apg"
+bonus = 1
 
 [[tratti]]
 nome = "Dirty Fighter"
 categoria = "combat"
 libro = "ucampaign"
+bonus = 1
 
 [[tratti]]
 nome = "Dispelled Battler"
@@ -160,16 +189,22 @@ bonus = 1
 nome = "Easy Way or the Hard Way"
 categoria = "combat"
 libro = "ucampaign"
+motivo = "penalita' ridotta: e' il valore nuovo"
+valore = 2
 
 [[tratti]]
 nome = "Evasive Sting"
 categoria = "combat"
 libro = "ucampaign"
+bonus = 1
+tipo_bonus = "dodge"
 
 [[tratti]]
 nome = "Faith's Hunter"
 categoria = "combat"
 libro = "ucampaign"
+motivo = "round di durata in piu'"
+valore = 1
 
 [[tratti]]
 nome = "Fencer"
@@ -205,31 +240,38 @@ bonus = 1
 nome = "Just Like New"
 categoria = "combat"
 libro = "ucampaign"
+motivo = "costo in mo ridotto"
+valore = 150
 
 [[tratti]]
 nome = "Killer"
 categoria = "combat"
 libro = "apg"
+motivo = "danno variabile, pari al moltiplicatore del critico"
 
 [[tratti]]
 nome = "Killer"
 categoria = "combat"
 libro = "ucampaign"
+motivo = "danno variabile, pari al moltiplicatore del critico"
 
 [[tratti]]
 nome = "Kin Guardian"
 categoria = "combat"
 libro = "ucampaign"
+bonus = 2
 
 [[tratti]]
 nome = "Larger Than Life"
 categoria = "combat"
 libro = "ucampaign"
+motivo = "aumento di taglia per Intimidire: nessun numero in cifre"
 
 [[tratti]]
 nome = "Martial Performer"
 categoria = "combat"
 libro = "ucampaign"
+motivo = "concede di scegliere un talento: nessun numero"
 
 [[tratti]]
 nome = "Nature's Mimic"
@@ -241,6 +283,7 @@ bonus = 1
 nome = "Never Stop Shooting"
 categoria = "combat"
 libro = "ucampaign"
+motivo = "concede di agire sotto 0 pf: nessun bonus"
 
 [[tratti]]
 nome = "Reactionary"
@@ -258,6 +301,7 @@ bonus = 2
 nome = "Reckless"
 categoria = "combat"
 libro = "ucampaign"
+bonus = 1
 
 [[tratti]]
 nome = "Reckless Contempt"
@@ -323,6 +367,8 @@ bonus = 1
 nome = "Beacon of Faith"
 categoria = "faith"
 libro = "ucampaign"
+motivo = "aumento del livello dell'incantatore"
+valore = 2
 
 [[tratti]]
 nome = "Birthmark"
@@ -388,16 +434,20 @@ bonus = 2
 nome = "Ease of Faith"
 categoria = "faith"
 libro = "apg"
+bonus = 1
 
 [[tratti]]
 nome = "Ease of Faith"
 categoria = "faith"
 libro = "ucampaign"
+bonus = 1
 
 [[tratti]]
 nome = "Fate's Favored"
 categoria = "faith"
 libro = "ucampaign"
+motivo = "aumento di un bonus di fortuna gia' presente"
+valore = 1
 
 [[tratti]]
 nome = "Fearless Defiance"
@@ -439,6 +489,7 @@ bonus = 1
 nome = "Inspired"
 categoria = "faith"
 libro = "ucampaign"
+motivo = "concede di tirare due volte: nessun numero"
 
 [[tratti]]
 nome = "Loyalty across Lifetimes"
@@ -456,6 +507,7 @@ bonus = 2
 nome = "Oathbound"
 categoria = "faith"
 libro = "ucampaign"
+motivo = "concede di ritirare il dado: nessun numero"
 
 [[tratti]]
 nome = "Omen"
@@ -473,6 +525,7 @@ bonus = 2
 nome = "Planar Savant"
 categoria = "faith"
 libro = "ucampaign"
+motivo = "cambia la caratteristica di un'abilita': nessun numero"
 
 [[tratti]]
 nome = "Principled"
@@ -508,11 +561,13 @@ bonus = 1
 nome = "Sacred Touch"
 categoria = "faith"
 libro = "apg"
+motivo = "concede un'azione: nessun numero"
 
 [[tratti]]
 nome = "Sacred Touch"
 categoria = "faith"
 libro = "ucampaign"
+motivo = "concede un'azione: nessun numero"
 
 [[tratti]]
 nome = "Scholar of the Great Beyond"
@@ -542,6 +597,8 @@ bonus = 2
 nome = "Tireless Avenger"
 categoria = "faith"
 libro = "ucampaign"
+motivo = "CD base della marcia forzata"
+valore = 10
 
 [[tratti]]
 nome = "Wanderer's Shroud"
@@ -559,6 +616,8 @@ bonus = 1
 nome = "Air-Touched"
 categoria = "magic"
 libro = "ucampaign"
+motivo = "riduzione del danno, non un bonus"
+valore = 1
 
 [[tratti]]
 nome = "Alchemical Adept"
@@ -570,11 +629,14 @@ bonus = 2
 nome = "Alchemical Intuition"
 categoria = "magic"
 libro = "ucampaign"
+motivo = "bonus variabile, pari al modificatore di Carisma"
 
 [[tratti]]
 nome = "Arcane Revitalization"
 categoria = "magic"
 libro = "ucampaign"
+motivo = "punti arcani recuperati"
+valore = 1
 
 [[tratti]]
 nome = "Arcane Temper"
@@ -586,6 +648,8 @@ bonus = 1
 nome = "Ascendant Recollection"
 categoria = "magic"
 libro = "ucampaign"
+motivo = "aumento del livello effettivo"
+valore = 1
 
 [[tratti]]
 nome = "Bladed Magic"
@@ -609,21 +673,27 @@ bonus = 1
 nome = "Cross-Disciplined"
 categoria = "magic"
 libro = "ucampaign"
+motivo = "aumento del livello dell'incantatore"
+valore = 1
 
 [[tratti]]
 nome = "Cross-Knowledge"
 categoria = "magic"
 libro = "ucampaign"
+motivo = "aumento del livello dell'incantatore"
+valore = 1
 
 [[tratti]]
 nome = "Dangerously Curious"
 categoria = "magic"
 libro = "apg"
+bonus = 1
 
 [[tratti]]
 nome = "Dangerously Curious"
 categoria = "magic"
 libro = "ucampaign"
+bonus = 1
 
 [[tratti]]
 nome = "Desperate Resolve"
@@ -635,11 +705,15 @@ bonus = 1
 nome = "Desperate Speed"
 categoria = "magic"
 libro = "ucampaign"
+bonus = 5
+tipo_bonus = "enhancement"
 
 [[tratti]]
 nome = "Earth-Touched"
 categoria = "magic"
 libro = "ucampaign"
+motivo = "riduzione del danno, non un bonus"
+valore = 1
 
 [[tratti]]
 nome = "Eldritch Delver"
@@ -651,16 +725,22 @@ bonus = 1
 nome = "Enduring Mutagen"
 categoria = "magic"
 libro = "ucampaign"
+motivo = "minuti di durata in piu' per livello"
+valore = 1
 
 [[tratti]]
 nome = "Flame-Touched"
 categoria = "magic"
 libro = "ucampaign"
+motivo = "riduzione del danno, non un bonus"
+valore = 1
 
 [[tratti]]
 nome = "Focused Burn"
 categoria = "magic"
 libro = "ucampaign"
+motivo = "danni da fuoco in piu' ogni 2d6"
+valore = 1
 
 [[tratti]]
 nome = "Focused Mind"
@@ -678,16 +758,22 @@ bonus = 2
 nome = "Gifted Adept"
 categoria = "magic"
 libro = "apg"
+motivo = "aumento del livello dell'incantatore di un incantesimo"
+valore = 1
 
 [[tratti]]
 nome = "Gifted Adept"
 categoria = "magic"
 libro = "ucampaign"
+motivo = "aumento del livello dell'incantatore di un incantesimo"
+valore = 1
 
 [[tratti]]
 nome = "Greater Link"
 categoria = "magic"
 libro = "ucampaign"
+motivo = "metri di separazione dell'eidolon (in piedi)"
+valore = 110
 
 [[tratti]]
 nome = "Greater Purpose"
@@ -699,11 +785,15 @@ bonus = 1
 nome = "Hedge Magician"
 categoria = "magic"
 libro = "apg"
+motivo = "sconto percentuale sul costo di creazione"
+valore = 5
 
 [[tratti]]
 nome = "Hedge Magician"
 categoria = "magic"
 libro = "ucampaign"
+motivo = "sconto percentuale sul costo di creazione"
+valore = 5
 
 [[tratti]]
 nome = "Kin Bond"
@@ -721,6 +811,7 @@ bonus = 1
 nome = "Linked Surge"
 categoria = "magic"
 libro = "ucampaign"
+motivo = "usa il punteggio dell'eidolon: nessun bonus"
 
 [[tratti]]
 nome = "Magic Crafter"
@@ -744,31 +835,40 @@ bonus = 2
 nome = "Magical Lineage"
 categoria = "magic"
 libro = "apg"
+motivo = "riduzione del livello effettivo per il metamagico"
+valore = 1
 
 [[tratti]]
 nome = "Magical Lineage"
 categoria = "magic"
 libro = "ucampaign"
+motivo = "riduzione del livello effettivo per il metamagico"
+valore = 1
 
 [[tratti]]
 nome = "Magical Talent"
 categoria = "magic"
 libro = "apg"
+motivo = "concede un trucchetto: nessun numero"
 
 [[tratti]]
 nome = "Magical Talent"
 categoria = "magic"
 libro = "ucampaign"
+motivo = "concede un trucchetto: nessun numero"
 
 [[tratti]]
 nome = "Malleable Magic"
 categoria = "magic"
 libro = "ucampaign"
+motivo = "punti arcani recuperati"
+valore = 1
 
 [[tratti]]
 nome = "Mathematical Prodigy"
 categoria = "magic"
 libro = "ucampaign"
+bonus = 1
 
 [[tratti]]
 nome = "Meticulous Concoction"
@@ -804,6 +904,7 @@ bonus = 2
 nome = "Pragmatic Activator"
 categoria = "magic"
 libro = "ucampaign"
+motivo = "cambia la caratteristica di un'abilita': nessun numero"
 
 [[tratti]]
 nome = "Precise Treatment"
@@ -821,6 +922,8 @@ bonus = 1
 nome = "Resilient Caster"
 categoria = "magic"
 libro = "ucampaign"
+motivo = "aumento del livello dell'incantatore contro il dissolvere"
+valore = 1
 
 [[tratti]]
 nome = "Self-Taught Scholar"
@@ -832,6 +935,7 @@ bonus = 1
 nome = "Shrouded Casting"
 categoria = "magic"
 libro = "ucampaign"
+motivo = "concede l'effetto di un talento: nessun numero"
 
 [[tratti]]
 nome = "Skeptic"
@@ -849,6 +953,8 @@ bonus = 2
 nome = "Storm-Touched"
 categoria = "magic"
 libro = "ucampaign"
+motivo = "riduzione del danno, non un bonus"
+valore = 1
 
 [[tratti]]
 nome = "Strength Foretold"
@@ -860,6 +966,8 @@ bonus = 1
 nome = "Tenacious Shifting"
 categoria = "magic"
 libro = "ucampaign"
+motivo = "round di durata in piu'"
+valore = 2
 
 [[tratti]]
 nome = "Twinned Presence"
@@ -871,26 +979,34 @@ bonus = 1
 nome = "Unscathed"
 categoria = "magic"
 libro = "ucampaign"
+motivo = "aumento delle resistenze all'energia"
+valore = 2
 
 [[tratti]]
 nome = "Unseen but Not Undone"
 categoria = "magic"
 libro = "ucampaign"
+motivo = "concede l'effetto di un talento: nessun numero"
 
 [[tratti]]
 nome = "Unstable Mutagen"
 categoria = "magic"
 libro = "ucampaign"
+motivo = "effetto a tabella su un d6: nessun bonus fisso"
 
 [[tratti]]
 nome = "Volatile Conduit"
 categoria = "magic"
 libro = "ucampaign"
+motivo = "danni extra a dado"
+valore = "1d4"
 
 [[tratti]]
 nome = "Water-Touched"
 categoria = "magic"
 libro = "ucampaign"
+motivo = "riduzione del danno, non un bonus"
+valore = 1
 
 [[tratti]]
 nome = "Brewmaster"
@@ -1130,6 +1246,8 @@ bonus = 1
 nome = "Surface Stranger"
 categoria = "region"
 libro = "ucampaign"
+motivo = "riduzione percentuale della probabilita' di mancare"
+valore = 10
 
 [[tratti]]
 nome = "Tundra Child"
@@ -1267,11 +1385,15 @@ bonus = 1
 nome = "Flame of the Dawnflower"
 categoria = "religion"
 libro = "apg"
+motivo = "danni da fuoco in piu' sui critici"
+valore = 2
 
 [[tratti]]
 nome = "Flame of the Dawnflower"
 categoria = "religion"
 libro = "ucampaign"
+motivo = "danni da fuoco in piu' sui critici"
+valore = 2
 
 [[tratti]]
 nome = "Fortified Drinker"
@@ -1373,36 +1495,43 @@ bonus = 1
 nome = "Voice of Monsters"
 categoria = "religion"
 libro = "ucampaign"
+motivo = "concede un incantesimo: nessun numero"
 
 [[tratti]]
 nome = "Wisdom in the Flesh"
 categoria = "religion"
 libro = "apg"
+motivo = "cambia la caratteristica di un'abilita': nessun numero"
 
 [[tratti]]
 nome = "Wisdom in the Flesh"
 categoria = "religion"
 libro = "ucampaign"
+motivo = "cambia la caratteristica di un'abilita': nessun numero"
 
 [[tratti]]
 nome = "Wrecking Wrath"
 categoria = "religion"
 libro = "ucampaign"
+motivo = "aggiunge il modificatore di Forza: variabile"
 
 [[tratti]]
 nome = "Acrobat"
 categoria = "social"
 libro = "ucampaign"
+bonus = 1
 
 [[tratti]]
 nome = "Adopted"
 categoria = "social"
 libro = "apg"
+motivo = "concede un tratto di razza: nessun numero"
 
 [[tratti]]
 nome = "Adopted"
 categoria = "social"
 libro = "ucampaign"
+motivo = "concede un tratto di razza: nessun numero"
 
 [[tratti]]
 nome = "Ambitious"
@@ -1426,11 +1555,13 @@ bonus = 1
 nome = "Beast Bond"
 categoria = "social"
 libro = "ucampaign"
+bonus = 1
 
 [[tratti]]
 nome = "Bruising Intellect"
 categoria = "social"
 libro = "ucampaign"
+motivo = "cambia la caratteristica di un'abilita': nessun numero"
 
 [[tratti]]
 nome = "Bully"
@@ -1598,21 +1729,27 @@ bonus = 1
 nome = "Poverty-Stricken"
 categoria = "social"
 libro = "apg"
+bonus = 1
 
 [[tratti]]
 nome = "Poverty-Stricken"
 categoria = "social"
 libro = "ucampaign"
+bonus = 1
 
 [[tratti]]
 nome = "Rich Parents"
 categoria = "social"
 libro = "apg"
+motivo = "oro iniziale in mo"
+valore = 900
 
 [[tratti]]
 nome = "Rich Parents"
 categoria = "social"
 libro = "ucampaign"
+motivo = "oro iniziale in mo"
+valore = 900
 
 [[tratti]]
 nome = "Savage"
@@ -1660,6 +1797,7 @@ bonus = 1
 nome = "Tireless Logic"
 categoria = "social"
 libro = "ucampaign"
+motivo = "concede di tirare due volte: nessun numero"
 
 [[tratti]]
 nome = "Trustworthy"
@@ -1707,3 +1845,4 @@ bonus = 1
 nome = "Worldly"
 categoria = "social"
 libro = "ucampaign"
+motivo = "concede di tirare due volte: nessun numero"

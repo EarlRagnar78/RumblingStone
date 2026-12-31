@@ -319,8 +319,8 @@ questo non girano insieme. Il numero ADR si prende con `validate_docs.py --pross
   - Criteri:
     - [x] l'elenco delle differenze è nel repo · `test -s plans/esperimenti/standard-vs-custom-2026-12-21/skills-ref.md`
 
-- [ ] **R-308** Ricerca: cosa copre oggi la piattaforma GitHub (sub-issues, Projects, auto-merge) del piano, della sveglia e dell'instradamento
-  - Padre: R-300 · Canale: unstable · Resp: `piattaforma`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 50 · Milestone: continuo · Thread: Sostituire le soluzioni custom con standard della community
+- [x] **R-308** Ricerca: cosa copre oggi la piattaforma GitHub (sub-issues, Projects, auto-merge) del piano, della sveglia e dell'instradamento
+  - Padre: R-300 · Canale: unstable · Resp: `piattaforma`, poi `autore-documenti` · Dip: — · Dal: 2026-12-21 · Fonte: richiesta di Jfs 21/12; rapporto /mnt/project-files/standard-vs-custom-2026-12-21/RAPPORTO.md · Budget: 50 · Milestone: continuo · Thread: Sostituire le soluzioni custom con standard della community · Visto: #1144 · 82a11a12 · 2026-12-28 · azione piano
   - Chiusura: per i circa 8.500 righe di `piano_ripresa.py`, `sveglia_coordinatore.py`, `instradamento_agenti.py`, `colloca_ml.py` e `catena_agenti.py` il rapporto dice, funzione per funzione, se la piattaforma o uno strumento diffuso la copre, con le fonti lette; nessuna sostituzione si propone senza una misura.
   - Misura: `ls docs/audit | grep -qi orchestrazione`: il rapporto sull'orchestrazione è in `docs/audit/`.
   - Stato 2026-12-26: il rapporto è in `docs/audit/orchestrazione-standard.md`. Le 266 definizioni di primo livello sono nominate tutte, con una riga ciascuna in appendice e la fonte del loro blocco; per 11 blocchi su 30 la riga dice «nessuna trovata» e cita le pagine vicine lette, senza query registrate. Nessuna sostituzione proposta. Il nodo resta aperto finché non ha il Visto. MS-0640.
@@ -1644,8 +1644,8 @@ I piani che ne hanno già uno restano dov'erano: R-008, R-049, R-056, R-071, R-0
   - Chiusura: Il README mostra la prossima versione, la percentuale dei nodi fatti e quelli aperti, con scritto che «nodi fatti» non vuol dire «release pronta»; il blocco è generato e la CI ne controlla la forma.
   - Misura: `python3 scripts/piano_ripresa.py --check-readme`.
   - Criteri:
-    - [ ] la barra è nel README · `grep -q 'Prossima versione' README.md`
-    - [ ] i blocchi generati sono in pari col piano · `python3 scripts/piano_ripresa.py --check-readme`
+    - [x] la barra è nel README · `grep -q 'Prossima versione' README.md`
+    - [x] i blocchi generati sono in pari col piano · `python3 scripts/piano_ripresa.py --check-readme`
 
 - [ ] **R-418** Le milestone non vanno in stallo: nessun nodo aspetta una release successiva alla sua
   - Padre: G · Resp: `sviluppatore` → `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: regola di Jfs del 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEG7aCphd4adzgZ3yupf44CQ1) · Milestone: continuo
@@ -2794,20 +2794,20 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
 - [ ] **R-397** Le correzioni ai dati PF1e di R-292: bonus dei tratti, frammenti negli archetipi, conti di trappole e domini
   - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 30 · Milestone: v1.3.0
   - Chiusura: difficoltà 1, fonte PRD in cache. Gli 82 tratti senza bonus ricevono il numero che il PRD scrive, o il motivo per cui non ne ha; i 46 frammenti di livello escono da `sostituisce`; i 57 record di trappole e i 112 domini si riconciliano col PRD, libro per libro, contro i 47 più 1 e i 99 dell'audit del 20/12. Le correzioni passano dagli estrattori e non dai file scritti a mano. Lettore: `dm.py regola` (R-297).
-  - Misura: `python3 scripts/dm.py regola tratti --sistema pf1e`, il 30/12: tratti senza bonus 82 su 298; frammenti di livello 46; trappole 57; domini 112. Dopo: gli stessi conti nella PR, con ogni residuo motivato.
+  - Misura: `python3 scripts/dm.py regola tratti --sistema pf1e`, il 30/12: tratti senza bonus 82 su 298; frammenti di livello 46; trappole 57; domini 112. Dopo, il 31/12: senza bonus 66, tutti con motivo (37 col numero del PRD, 29 senza perché il PRD non lo scrive); frammenti 0; trappole 47 più 10 del ranger e 1 haunt; domini 115 (i 99 dell'audit, 13 del druido, 3 del Bestiary 4).
   - Criteri:
-    - [ ] ogni tratto ha un bonus o un motivo dichiarato · `python3 -m pytest -q scripts/tests/test_opzioni_classe_pf1e.py -k tratti_senza_bonus`
-    - [ ] nessun frammento di livello in `sostituisce` · `python3 -m pytest -q scripts/tests/test_opzioni_classe_pf1e.py -k frammenti_di_livello`
-    - [ ] i conti di trappole e domini tornano col PRD, libro per libro · `python3 -m pytest -q scripts/tests/test_conti_prd_pf1e.py`
+    - [x] ogni tratto ha un bonus o un motivo dichiarato · `python3 -m pytest -q scripts/tests/test_opzioni_classe_pf1e.py -k tratti_senza_bonus`
+    - [x] nessun frammento di livello in `sostituisce` · `python3 -m pytest -q scripts/tests/test_opzioni_classe_pf1e.py -k frammenti_di_livello`
+    - [x] i conti di trappole e domini tornano col PRD, libro per libro · `python3 -m pytest -q scripts/tests/test_conti_prd_pf1e.py`
 
 - [ ] **R-398** Il livello epico del 3.5: oggetti magici epici e progressione delle classi di prestigio epiche
   - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 30 · Milestone: v1.4.0
   - Chiusura: difficoltà 2, fonte SRD 3.5 `epic/` in cache. Gli oggetti magici epici entrano in `epico.toml` come nomi e numeri, con estrattore `--scrivi` e `--check`; la progressione delle 22 classi di prestigio epiche si confronta con le tabelle dell'SRD e le differenze si correggono. Lettore: `dm.py regola epico`.
-  - Misura: `python3 scripts/dm.py regola epico --sistema dnd35`, il 30/12: 0 voci di oggetti magici in `epico.toml`; 22 classi di prestigio epiche presenti per nome, progressione non controllata. Dopo: voci di oggetti e classi controllate, nella PR.
+  - Misura: `python3 scripts/dm.py regola epico --sistema dnd35`, il 30/12: 0 voci di oggetti magici in `epico.toml`; 22 classi di prestigio epiche presenti per nome, progressione non controllata. Dopo, il 31/12: 120 oggetti, 5 tabelle prezzi, 21 progressioni (12 di prestigio e 9 solo epiche; il ventiduesimo titolo apriva una sezione); errata ELH applicate (25/25 in `errata.toml`).
   - Criteri:
-    - [ ] gli oggetti magici epici sono nei dati e corrispondono alla fonte · `python3 -m pytest -q scripts/tests/test_epico_oggetti.py`
-    - [ ] la progressione delle classi di prestigio epiche corrisponde all'SRD · `python3 -m pytest -q scripts/tests/test_epico_prestigio.py`
-    - [ ] il lettore mostra le voci nuove · `python3 -m pytest -q scripts/tests/test_regola_consulta.py -k oggetti_epici`
+    - [x] gli oggetti magici epici sono nei dati e corrispondono alla fonte · `python3 -m pytest -q scripts/tests/test_epico_oggetti.py`
+    - [x] la progressione delle classi di prestigio epiche corrisponde all'SRD · `python3 -m pytest -q scripts/tests/test_epico_prestigio.py`
+    - [x] il lettore mostra le voci nuove · `python3 -m pytest -q scripts/tests/test_regola_consulta.py -k oggetti_epici`
 
 - [ ] **R-399** Ambienti e terreni PF1e della GameMastery Guide
   - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 30 · Milestone: v1.4.0
@@ -2895,6 +2895,23 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [ ] l'elenco delle errata raggiungibili è nel repo, con ciò che non si raggiunge · `python3 -m pytest -q scripts/tests/test_errata_elenco.py`
     - [ ] il confronto coi dati dà voci e schede toccate, col caso di prova della sella · `python3 -m pytest -q scripts/tests/test_errata_confronto.py`
 
+- [ ] **R-435** Nomi italiani 3.5 dei mostri e delle classi di prestigio: abbinamento all'SRD, solo nomi e riferimento
+  - Padre: R-292 · Canale: unstable · Resp: `regolista`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: elenchi italiani caricati da Jfs il 30/12 · Budget: 15 · Milestone: v1.3.0
+  - Chiusura: difficoltà 2, dopo R-434. I nomi di `Scheda_Mostri.pdf` (fuori dal repo, `/mnt/project-files/nomi-italiani-35-2026-12-30/`) si abbinano alle creature dell'SRD per GS, tipo e taglia; i casi non univoci restano fuori. L'univocità non prova che la creatura sia la stessa (l'elenco è di un appassionato, del 2004, con voci 3.0): ogni coppia si controlla sul nome prima di entrare in `lessico_it_35.tsv`. Il lato inglese è `Monsters-byName` di Crystal Keep (2006-2007, fuori dal repo, `/mnt/project-files/indici-crystal-keep-2026-12-30/`), che copre anche i manuali fuori SRD; gli altri indici sono un secondo riscontro per talenti, classi, invocazioni ed equipaggiamento, mai fonte primaria. Poi si elencano le classi di prestigio di `Guida_Classi_di_Prestigio.pdf` che mancano. Nel repo entrano nomi, manuale e pagina, mai testo.
+  - Misura: `grep -c -i mostr scripts/lessico_it_35.tsv`. Prova del 30/12: 454 righe del Manuale dei Mostri lette, 117 terne GS, tipo e taglia univoche da entrambe le parti. Contro Crystal Keep: 126 terne univoche su 466 righe del Manuale dei Mostri. Ricontrollo del 30/12: i talenti di quell'indice sono già in `scripts/talenti_manuali_35.tsv`, che lo dichiara fra le fonti; le 179 voci d'indice non ritrovate includono titoli di sezione e spezzoni, e per le classi di prestigio (74 su 213) lo stesso: nessuna mancanza è dimostrata. `invocazioni.toml` tiene solo le progressioni per livello, non i nomi delle invocazioni (47 nomi del warlock su 52 non compaiono nei dati). Equipaggiamento non misurato.
+  - Lotto, partito dopo la 1.2.0: dentro ogni gruppo GS, tipo e taglia, abbinamento dei mostri per traduzione del nome, con revisione a mano di ogni coppia. Fatto il 31/12: mostri nel lessico da 31 a 91; restano fuori 3 coppie dubbie e 48 gruppi non univoci. Classi di prestigio: le 15 dell'SRD hanno già il nome, nessuna mancanza dimostrata (195 candidate della Guida senza abbinamento inglese).
+  - Criteri:
+    - [x] le coppie entrate nel lessico sono univoche, controllate sul nome e con la fonte · `python3 -m pytest -q scripts/tests/test_nomi_mostri_it.py`
+    - [ ] l'elenco delle classi di prestigio mancanti è nella PR · `non verificabile: è un elenco da leggere`
+
+- [x] **R-421** La tabella dei GS dei mostri e dei draghi in `monsters.md` si genera dai dati dell'SRD
+  - Padre: R-292 · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: GS scritti a mano sbagliati nella skill `dnd-35-srd` (balor 15 invece di 20, gigante delle colline 6 invece di 7) · Budget: 10 · Milestone: v1.3.0 · Visto: #1176 · a9552c6e · 2026-12-31 · azione piano
+  - Chiusura: le sezioni dei GS in `skills/dnd-35-srd/references/monsters.md` sono scritte da `scripts/build_tabella_gs.py` da `creature_base*.toml`; un controllo in CI boccia la tabella quando non coincide più coi dati; le colonne dei draghi prese da fonte ignota non ci sono più.
+  - Misura: `python3 scripts/build_tabella_gs.py --check`.
+  - Criteri:
+    - [x] la tabella coincide coi dati · `python3 scripts/build_tabella_gs.py --check`
+    - [x] il generatore ha i suoi test · `python3 -m pytest -q scripts/tests/test_tabella_gs.py`
+
 - [ ] **R-299** Standard di pipeline per ogni mappa e ogni immagine: un plugin di dm.py con manifest dichiarativo, un lanciatore generico per Kaggle e la guida per rifarla in locale
   - Padre: B · Canale: unstable · Resp: `integratore-dm` con `cartografo` e `art-director`, poi `autore-documenti` · Dip: R-235 · Dal: 2026-12-21 · Fonte: Jfs 21/12 06:29 (cmsg_019sykApdKEBBe8D8NJyiFEGQmNnqDiCdyJyJDzDQYso6t, «questo vale per ogni mappa creata e per ogni immagine generata anche utilizzando kaggle») e 07:09 (sì: plugin che estendono le API di dm.py, secondo le buone pratiche della community) · Budget: 80 · Thread: Valutare pipeline ibride per impaginazione e mappe · Milestone: v1.6.0
   - Chiusura: lo schema che R-288 ha provato sulla Stanza della Corona (PR #943, `dm.py mappa-dipinta`, guida GUIDA-MAPPA-DIPINTA della stessa PR) diventa un plugin del motore, registrato dalla porta di R-235 (`dmcore/esecutore.py`, busta JSON con versione) con un manifest dichiarativo: nome, versione, azioni, schema dei parametri, canale, licenze dei pesi. Aggiungere un plugin aggiunge le sue azioni all'API di dm.py senza toccare il nucleo (stesso schema di ADR-0111 per i sistemi di gioco e di ADR-0181 per le interfacce). Il lanciatore Kaggle è generico, non per mappa: kernel e parametri in un JSON con sha256, registro dei lanci in `/mnt/project-files/consumi/kaggle-attesa.jsonl` e regola di una richiesta ogni 4 ore per tutto il progetto, uguali per mappe, immagini di R-050 e ogni altro filone. Una guida dice come rifare la stessa pipeline in locale o su motori simili (stessi parametri, stesso JSON, passi sulla CPU dichiarati come post-elaborazione). Dipende anche da R-288, che oggi sta solo nel ramo della #943: la dipendenza si aggiunge al merge di quella PR, perché il controllo del piano rifiuta un nodo che non esiste su main.
@@ -2907,6 +2924,17 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [ ] e. le immagini generate di R-050 e di ogni altro filone scrivono parametri, semi, sha256 e passi di post-elaborazione in un JSON dello stesso schema e passano dal lanciatore · `non verificabile: parte dopo il merge della #943 e di R-235`
     - [ ] f. la guida per rifare la pipeline in locale esiste e un lettore a freddo la segue fino a una mappa · `non verificabile: la prova la fa un lettore a freddo dopo la guida`
     - [ ] g. nessuna mappa dipinta e nessuna immagine esce dal repo senza `PROVENIENZA.txt` e senza il gate d'uscita di `rumblingstone-edizione` · `non verificabile: il gate lo passa chi consegna, con l'ok di Jfs`
+
+- [ ] **R-440** Ogni immagine e ogni mappa nuova parte da una base approvata: registro unico, prove e controllo
+  - Padre: B · Canale: unstable · Resp: `art-director` con `cartografo`, poi `autore-documenti` · Dip: R-299 · Dal: 2026-12-31 · Fonte: Jfs 31/12 12:10 e 12:11 UTC (cmsg_019sykApdKEBBe8D8NJyiFEGF3zw77MZPzmNVa6aBF2xJ9, cmsg_019sykApdKEBBe8D8NJyiFEG4oza6GVGkLLXNup7wiHAyb) · Budget: 20 · Milestone: v1.6.0
+  - Chiusura: `docs/reference/basi-approvate.toml` è il solo registro delle basi, una di riferimento per categoria; GUIDA-IMMAGINI §9 dà procedura e prove; `scripts/basi_approvate.py --check` blocca in CI un'immagine o una mappa nuova senza `base: <id>` né `senza base: <motivo>`; il plugin di R-299 legge il registro. Decisione in ADR-0207 (proposta).
+  - Misura: `non verificabile: conteggio del 31/12 sul registro`, 23 voci e 10 categorie con un riferimento; mancano ritratto a figura intera, veduta di giorno, tattica di notte, territorio o città.
+  - Criteri:
+    - [x] a. il registro si legge e nessuna categoria ha due riferimenti · `python3 -c "import tomllib,collections; d=tomllib.load(open('docs/reference/basi-approvate.toml','rb')); c=collections.Counter(b['categoria'] for b in d['base'] if b['stato']=='riferimento'); assert c and max(c.values())==1"`
+    - [ ] b. Jfs conferma il foglio delle candidate e `conferma_foglio` lo registra con l'id del messaggio · `non verificabile: la conferma è di Jfs`
+    - [ ] c. il controllo esiste, con un test che lo vede fallire su una riga di PROVENIENZA senza base né motivo, su due riferimenti nella stessa categoria e su uno sha256 che non torna; le righe precedenti al nodo stanno in un elenco di esenzione chiuso · `non verificabile: lo script e i suoi test si scrivono nel nodo`
+    - [ ] d. il plugin di R-299 scrive nel suo JSON l'id della base o il motivo · `non verificabile: parte dopo R-299`
+    - [ ] e. le due vedute a canone sono su main e le loro voci puntano a percorsi che esistono · `non verificabile: aspetta la PR del ramo claude/r396-vedute-canone`
 
 - [ ] **R-288** Pipeline ibride per impaginazione e mappe: le prove che riducono la distanza dagli AP Paizo e Wizards
   - Padre: B · Canale: unstable · Resp: `impaginatore` con `cartografo` e `autore-documenti` · Dip: — · Dal: 2026-12-18 · Fonte: Jfs 18/12 06:29 («la community usa pipeline ibride per il layout e per le mappe: ha senso provarle?») e card risolte il 18/12 09:07-09:08 · Budget: 40 · Thread: Valutare pipeline ibride per impaginazione e mappe · Milestone: continuo

@@ -9,4 +9,4 @@ Una tenda è bruciata in mezzo a diecimila nemici, e il mondo se n'è accorto. L
 > Uno alla volta, in cerchio, senza fretta.
 > Come occhi che si chiudono per vedere meglio al buio.*
 
-**Il livello degli eroi.** Gli eroi dovrebbero essere al 14° livello dopo il primo riposo. Il capitolo non dà PX nuovi: il premio della trovata del barile sta in fondo al capitolo V.
+**Il livello degli eroi.** Gli eroi hanno già il 14° livello, preso con il salto del Rubino. Il capitolo non dà PX nuovi: il premio della trovata del barile sta in fondo al capitolo V.

@@ -86,23 +86,23 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-265: i pregen partono dal 14° pulito (91.000 PX dopo il salto del Rubino) e n… | ✅ scelta del DM del 31/12, sostituisce il 15° al primo riposo; 🟡 ARC-09 lo allinea un altro lotto e il registro del ramo di gruppo aspetta il DM |
+| 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-265: scontro 1A di Hammerfist, EL degli scout nella versione dura e via i 3.6… | ✅ EL ricalcolati: 9,4 con il sergente di A.4, 9,75 con quello di A.4-bis; i pregen non guadagnano PX (sì del DM) |
+| 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-421: le tabelle dei GS dei mostri e dei draghi in `monsters.md` si generano d… | ✅ `build_tabella_gs.py --check` allineata; nessuna scheda o arco usava i valori sbagliati (ricerca nel testo) |
 | 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-346: posa del cartiglio di nuovo rapida e marca di provenienza tolta dal cart… | ✅ `validate_maps.py` da 408 s a 97 s, nessun timeout alzato |
 | 2026-12-31 | … | R-292: le regole mancanti diventano dodici nodi ordinati per difficoltà (R-397…… | 🟡 Solo nodi e documenti, nessun dato dei plugin cambia; ADR in proposta |
 | 2026-12-31 | … | R-434: le errata ufficiali 3.5 entrano nei dati con un passo ripetibile | 🟡 correzioni da 0 a 16 su 16; restano errata PF1e, dominio Ocean, Dimensional Lock |
 | 2026-12-31 | … | R-422…R-433: nodi per l'ARC-09 approvato dal DM il 30/12 (rito e debito, anello… | ✅ tredici nodi scritti e aperti; il testo di gioco entra con le PR dei singoli nodi |
+| 2026-12-31 | … | R-435: nomi italiani 3.5 dei mostri, solo coppie univoche riviste a mano, con l… | 🟡 mostri nel lessico da 31 a 91; restano 3 coppie dubbie, 48 gruppi non univoci e le classi di prestigio senza abbinamento inglese |
+| 2026-12-31 | … | R-397: tratti, archetipi, trappole e domini PF1e riconciliati col PRD | 🟡 tratti senza numero da 82 a 66, tutti motivati; frammenti di livello da 46 a 0; quali numeri dei tratti contano come bonus resta da rileggere |
+| 2026-12-31 | … | R-398: oggetti magici epici, progressioni di prestigio epiche, errata ELH | 🟡 oggetti da 0 a 120, progressioni da 0 a 21; Create Living Vault e due contraddizioni della fonte restano dichiarate |
+| 2026-12-31 | … | R-440: ogni immagine e mappa nuova parte da una base approvata; registro unico,… | 🟡 registro di 23 voci e 10 categorie con un riferimento; foglio confermato da Jfs il 31/12 e cancello su mani e dita; manca il controllo automatico |
 | 2026-12-30 | PIANO-RIPRESA-ORCHESTRATA | R-265: ultimi ritocchi ai testi dell'ARC-08 per il 6/1 (tempi a piedi, Cavalier… | 🟡 Il nodo resta aperto: tempi a piedi e preparazione del cavaliere da provare al tavolo; il «35 sul drago non si è sorpresi» non è applicato perché alla prima… |
-| 2026-12-30 | PIANO-RIPRESA-ORCHESTRATA | R-346: cartigli delle quote per livello sulle mappe con più altezze e drago del… | ✅ 82 mappe allineate, verifica della 1A-3 senza bloccanti |
-| 2026-12-30 | PIANO-RIPRESA-ORCHESTRATA | R-265: cannocchiale di Dara ×10 con prove a 25, 30 e 35, tagli della Scena 4, s… | 🟡 Bozza: aspettano la mappa confermata, i ripari e la ronda di notte |
-| 2026-12-30 | … | R-346: su bocciatura dell'accampamento, la MAPPA 1A-3 di Hammerfist diventa la… | 🟡 i testi d'arco parlano ancora di campo: li porta il thread dell'arco 08; aperti tornanti e quote della strada |
-| 2026-12-30 | PIANO-RIPRESA-ORCHESTRATA | R-265: la carica di Hammerfist in sella, con gli arieti che tagliano i tornanti… | 🟡 Approvati da Jfs duello a piedi ai round 8-12 e scheda dell'ariete; da riconfermare la soglia della Chiamata alle Armi; lettore a freddo 6/10 (main 6, stesur… |
-| 2026-12-30 | … | R-265 (resta aperto): il torrione di vedetta di ARC-08 (storia, tre vie, salita… | Fase 2 della Scena 4 sul testo approvato dal DM il 26/12; Fase 1 coi tornanti: cengia di roccia sotto i tratti dritti, 187,5 m, pattuglia 63 round; mappe appro… |
-| 2026-12-30 | … | R-385 (resta aperto): Fauci riconosce solo l'ascia di Thorik; Vatore, se il gru… | 🟡 canone del DM del 26/12 applicato ai master e ai booklet di ARC-07; la scena del debito della radice aspetta il DM |
-| 2026-12-30 | … | R-409…R-417 e R-419 (test a tempo instabile): nodi per il lavoro dell'ordine de… | ✅ nove nodi scritti; i loro criteri sono falsi alla nascita |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 338 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 660 voci, l'ultima MS-0660 del 2026-12-31 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 668 voci, l'ultima MS-0668 del 2026-12-31 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

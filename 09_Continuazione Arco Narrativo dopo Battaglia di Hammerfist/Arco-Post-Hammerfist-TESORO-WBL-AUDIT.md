@@ -37,7 +37,7 @@ per **tutto** l'arco. È **sotto il WBL di un fattore ~8**.
   equivalenti** distribuiti sulle quest. Con i drop già presenti nei file (non
   ri-contati qui) si resta nel corridoio WBL.
 
-> **Nota (2026-12-01)**: il gruppo entra in quest'arco al 14° e tre PG su quattro salgono al 15°, non al 13°: vedi la questione aperta in `plans/MEMORIA-STORICA.md`, MS-0462.
+> **Nota (2026-12-01)**: il gruppo entra in quest'arco al 14° per tutti e quattro, non al 13° (il 15° si prende qui; aggiornata il 2026-12-31): vedi la questione aperta in `plans/MEMORIA-STORICA.md`, MS-0462.
 
 ### 1.3 Gli artefatti legacy NON colmano il delta
 

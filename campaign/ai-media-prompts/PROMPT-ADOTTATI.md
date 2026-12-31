@@ -211,6 +211,39 @@ Edit this image. Change only the joints between the armour plates: remove all ri
 Correzione del piede destro, che si perdeva nel fumo: fatta dal DM su Gemini, prompt di Jfs, non conservato. Poi la pelle è stata riportata al grigio-bruno in locale, con lo stesso ritocco.
 
 
+### Sergente hobgoblin
+
+<img src="../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/sergente-hobgoblin.jpg" width="160">
+
+- File: `08_La Battaglia Di Hammerfist/immagini/ritratti/sergente-hobgoblin.jpg`, sorgente in `originali/`.
+- Strumento: Google Gemini, app, modello non dichiarato. Seme: nessuno. Allegato: un ritratto dell'ARC-07, solo per lo stile (quale file non è registrato).
+- Ritocco in locale: cicatrice resa vecchia e chiara; rimesso l'occhio sinistro chiuso della prima versione, che la modifica del fischietto aveva riaperto. Sì del DM: 31 dicembre 2026.
+
+Generazione:
+
+```text
+Create a character portrait.
+
+CHARACTER: a veteran hobgoblin sergeant, lean and hard, orange-brown skin, flat nose, pointed ears, small lower fangs, a thick old scar that closes one eye completely (the LEFT eye is shut under the scar; the right eye is sharp and alive). He looks like someone who keeps his line standing by voice alone.
+WEARS: well-kept full plate armour of dark steel with dull red cloth beneath, a plain steel helmet with NO crest and an open face; around his neck, on a leather cord, a small whistle carved from bone, clearly visible on the breastplate.
+HOLDS: a longsword held low in the right hand; the left hand bare, raising the bone whistle toward his mouth.
+GESTURE: he turns his head back toward his men, about to blow the signal.
+PLACE: a siege line at night, a wall of shields and spears behind him, torches, smoke, a mountain fortress far away.
+DIFFERENT FROM THE OTHER PORTRAITS: a lean hobgoblin, NOT an orc: orange-brown skin, narrow face, no big tusks. Body in profile, head turned back over the shoulder. Open air at night, no archway. No cloth eyepatch: the closed eye is visible, sealed by the scar. Colour mood: deep blue night, small warm torches far away.
+
+STYLE: use the attached portrait(s) ONLY as a reference for painting style, light and level of detail. Do not copy their face, race, clothes, weapons or pose. Do not reuse any figure from earlier images in this chat. Dark, realistic fantasy oil painting, rich layered brushwork, no ink outline, no cartoon, no 3D render look. Deep black shadows, low-key lighting, light sources and colours as described above. Very fine detail in skin pores, scars, scratched metal, worn leather and stitching. The background is a real place, softly out of focus, never a plain backdrop.
+
+FRAMING: vertical 2:3 portrait, one main character, seen from the waist or knees up, pose and camera as described above, head and weapons not cut off at the top, face sharp and in the upper third.
+
+ANATOMY AND CLEAN-UP: exactly two arms and two hands. Every visible hand has four fingers and one thumb, the thumb on the correct side, fingers really wrapped around what they hold. Eyes level and looking in the same direction. Weapons straight, whole and in one piece, nothing merging with the body or the armour. No text, letters, runes, watermark, signature or border.
+```
+
+Modifica chiesta:
+
+```text
+Edit this image. Change only the whistle: make it a small, rough whistle carved from a hollow bird bone, a simple slightly curved tube with one small hole, ivory and worn. Keep the hand, fingers, cord and everything else exactly the same.
+```
+
 ## Stand-alone, Il Drappo di Tarsilia
 
 I prompt stanno in [PROMPT-RITRATTI-E-TAVOLE.md](../../10-stand-alone/Il-Drappo-di-Tarsilia/ALLEGATI/immagini/PROMPT-RITRATTI-E-TAVOLE.md).

@@ -1035,7 +1035,7 @@ dorme mai». È la leva contro Gorthak (§7).
 
 | | |
 |---|---|
-| **Aspetto** | un hobgoblin alto, in armatura completa che non è sua: le piastre sono naniche, ribattute per un petto più largo. Due spade lunghe, una alla cintura e una sulla schiena. Ha un corno d'osso appeso al collo |
+| **Aspetto** | un hobgoblin alto, in armatura completa che non è sua: le piastre sono naniche, ribattute per un petto più largo. L'elmo è liscio, senza cresta, e una vecchia cicatrice gli chiude l'occhio sinistro. Due spade lunghe, una alla cintura e una sulla schiena. Ha un corno d'osso appeso al collo e, su un cordino a parte, un piccolo fischietto d'osso cavo |
 | **Vuole** | tornare alla colonna con qualcosa da dire, e salire sul pendio con l'avanguardia, dove gli hanno promesso un reparto suo |
 | **Suona** | parla goblin e un comune duro; dà gli ordini in due parole |
 | **Sa** | da dove sale l'avanguardia e quando; che il Trifronte vuole il Cancello |

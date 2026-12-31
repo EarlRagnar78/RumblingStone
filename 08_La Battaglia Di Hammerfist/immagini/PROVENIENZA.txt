@@ -42,14 +42,22 @@ originali/guardia-nera-gemini.jpg · il file arrivato dal DM, byte per byte · m
 
 ritratti/gorthak-il-trifronte.jpg · Google Gemini, app, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritocco in locale)
   sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
-  sha256 del file nel repo d10b01e77071e3b1c2e9a69b178a2906eb0ba2462c0f089d4a785fd6378dd446
+  sha256 del file nel repo 062cfcb285d1933e706c86385374c982d3aa10c1870f027a76e87898057867b8
 
 originali/gorthak-il-trifronte-gemini.jpg · il file arrivato dal DM, byte per byte · manifesto C2PA firmato da Google LLC
   sha256 e1c06ff1982cd7b578eee31769558efce33d775af55d20b62aae2f32690b4832
 
+ritratti/sergente-hobgoblin.jpg · Google Gemini, app, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritocco in locale)
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del file nel repo 9d61e1dd29cf47575c1c4db1c7a2e3a4706be90c3aa6624cf35aadfbe681c3a1
+
+originali/sergente-hobgoblin-gemini.jpg · il file arrivato dal DM, byte per byte · manifesto C2PA firmato da Google LLC
+  sha256 05333603fd8e0a43aa5a57c814eca8a01d177c6dcf743daf1107cb5342b9ae03
+
 I ritratti sono approvati dal DM il 31 dicembre 2026. Ritocchi in locale:
 armatura scurita (Grimjaw, guardia nera), ritaglio per i mezzi busti, pelle
-di Gorthak portata al grigio-bruno.
+di Gorthak portata al grigio-bruno, cicatrice del sergente schiarita e occhio
+sinistro richiuso dalla sua prima versione.
 
 La veduta di notte è approvata dal DM il 31 dicembre 2026 ed è in webp senza
 perdita: i pixel sono identici al PNG che ha visto.

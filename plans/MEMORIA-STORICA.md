@@ -8283,9 +8283,9 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **ADR:** ADR-0019
 - **Nodo:** R-396
 - **Temi:** arc08 immagini orda torrione cannocchiale drago cavaliere notte flux klein provenienza
-- **Origine:** scelta di Jfs del 31/12 08:51Z (cmsg_019sykApdKEBBe8D8NJyiFEGHRg1yGnjwn3K4ctZZMzrZj): le altre due immagini sono perfette, a canone.
-- **Testo:** entrano i due ritagli visti da Jfs, non le uscite intere del kernel, in webp senza perdita con pixel identici ai PNG: `hammerfist-s1-cavaliere-sul-drago.webp` e `hammerfist-s1-orda-di-notte.webp`. FLUX 3 Image Klein Base int8, seme 386, Real-ESRGAN x4plus e rifinitura 0,30; prompt e hash in `immagini/PROVENIENZA.txt`. La velatura in basso nel primo e la rimozione di un torrione nel secondo sono ritocchi locali che nessuno script del repo rifà.
-- **Misura:** sha256 dd24781a143f9f146b02d3fdf006f03d4186a088fff0f428d1e6fb19f0241ffe e de29f821ae31e456039279f0ee1be545556ed3159cb04728c55d8649acda3be6, sono quelli dei PNG mostrati; pixel del webp confrontati uno per uno; hash dei webp in PROVENIENZA.txt.
-- **Questioni aperte:** la veduta di giorno (quarto giro su Kaggle); la veduta dagli spalti.
+- **Origine:** Jfs il 31/12 08:51Z (cmsg_019sykApdKEBBe8D8NJyiFEGHRg1yGnjwn3K4ctZZMzrZj) mette a canone le due vedute; alle 13:31Z boccia il volto del cavaliere; alle 14:02Z manda la versione fatta con Gemini («o alla fine lo adottiamo vedi tu») e il coordinatore la adotta così com'è.
+- **Testo:** la notte è il ritaglio visto da Jfs, in webp senza perdita (FLUX 3 Image Klein Base int8, seme 386, Real-ESRGAN x4plus, rifinitura 0,30; un torrione tolto a mano). Il cavaliere è di Google Gemini (app, prompt 2 in un testo solo, non ritoccato): originale in `immagini/originali/`, webp q92 con l'IPTC riscritto. Sul prompt lungo in un testo solo Gemini ha fatto meglio di Klein su questa scena con figura. La causa del volto era nel prompt: chiedeva una maschera di mandibola che la scheda non ha.
+- **Misura:** originale 2688x1512, sha256 18134334edf2e4d633260fe3e0f76efe4f18afde101ba9ea54082867687f55e5; webp a02b7cae0baa1cc10fd612600a51abab69bde67df453ed2247bb94cc07c5f7d4; C2PA di Google LLC con SynthID nell'originale. Notte: de29f821ae31e456039279f0ee1be545556ed3159cb04728c55d8649acda3be6, pixel identici al PNG. Cavaliere Klein bocciato: dd24781a143f9f146b02d3fdf006f03d4186a088fff0f428d1e6fb19f0241ffe.
+- **Questioni aperte:** la veduta di giorno; la veduta dagli spalti. Differenze note e non corrette nel cavaliere: ala destra fuori quadro, nessuno stendardo con la mano rossa, truppa a pelle verde (nei prossimi prompt: pelle da hobgoblin).
 - **Rimandi:** ADR-0019, ADR-0015.
 - **Numero:** MS-????, lo assegna il coordinatore.

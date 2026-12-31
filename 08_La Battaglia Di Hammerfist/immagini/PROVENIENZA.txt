@@ -7,20 +7,28 @@ non sono coperte da questo foglio.
 Formato di riga (ADR-0019 §2):
   <file> · <strumento> · <licenza/contratto> · seed <n> · <data> · <chi>
 
-hammerfist-s1-cavaliere-sul-drago.webp · FLUX 3 Image Klein Base int8 (ComfyUI, Kaggle) + Real-ESRGAN x4plus · FLUX Kommunity License v1.0 (ADR-0019 §1-ter); Real-ESRGAN BSD-3 · seed 386 · 2026-12-31 · Claude per Jfs
-  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
-  sha256 del PNG d'origine dd24781a143f9f146b02d3fdf006f03d4186a088fff0f428d1e6fb19f0241ffe
-  sha256 del webp nel repo ce4cb60b1a79fe72b3559e3522666deace3b3b195613bc951ae736e5a307f288
-hammerfist-s1-orda-di-notte.webp · FLUX 3 Image Klein Base int8 (ComfyUI, Kaggle) + Real-ESRGAN x4plus · FLUX Kommunity License v1.0 (ADR-0019 §1-ter); Real-ESRGAN BSD-3 · seed 386 · 2026-12-31 · Claude per Jfs
-  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
-  sha256 del PNG d'origine de29f821ae31e456039279f0ee1be545556ed3159cb04728c55d8649acda3be6
-  sha256 del webp nel repo f3e794a972641a7c7bd0637d56a7147f1235299506cab90fab854afe02ee1911
+hammerfist-s1-cavaliere-sul-drago.webp · Google Gemini, app, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (prompt preparato da Claude)
+  sorgente digitale IPTC: trainedAlgorithmicMedia
+  sha256 del webp nel repo a02b7cae0baa1cc10fd612600a51abab69bde67df453ed2247bb94cc07c5f7d4
+originali/hammerfist-s1-cavaliere-sul-drago-gemini.jpg · il file generato, byte per byte: è il sorgente (ADR-0019 §2-bis) · manifesto C2PA firmato da Google LLC, con filigrana SynthID dichiarata
+  sha256 18134334edf2e4d633260fe3e0f76efe4f18afde101ba9ea54082867687f55e5
 
-Approvate dal DM il 31 dicembre 2026. Nel repo sono in webp senza perdita:
-i pixel sono identici ai PNG che ha visto, confrontati uno per uno.
+La veduta di notte è approvata dal DM il 31 dicembre 2026 ed è in webp senza
+perdita: i pixel sono identici al PNG che ha visto.
 
-Lavoro dopo la generazione
---------------------------
+Il cavaliere sul drago è l'immagine che il DM ha generato e scelto il
+31 dicembre 2026. Il webp è ricompresso (qualità 92, stessa dimensione
+2688x1512): perde il manifesto C2PA, tiene la sorgente digitale IPTC in XMP e
+la filigrana SynthID, che sta nei pixel. L'originale non è ritoccato. Google
+non rivendica la proprietà del generato e la responsabilità è di chi lo usa;
+i termini si rileggono prima di pubblicare. Un'immagine generata
+probabilmente non è tutelabile dal diritto d'autore (ADR-0019 §2-bis).
+
+La prima versione (FLUX 3 Klein, seme 386) è stata bocciata dal DM per il
+volto e non è nel repo.
+
+Lavoro dopo la generazione (solo la veduta di notte)
+---------------------------------------------------
 - Real-ESRGAN x4plus (sha256 del peso 4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9d682f1),
   riduzione lanczos, poi un passo img2img con denoise 0.30, 20 passi, CFG 4,
   prompt preceduto da: «Repaint with much finer detail: distinct faces, armour,
@@ -28,31 +36,23 @@ Lavoro dopo la generazione
   composition. »
 - notte: parapetto composto in locale (RGB x0.45).
 
-Due ritocchi a mano, fuori dal kernel
--------------------------------------
-1. cavaliere: ritaglio a 1236x1150 (dalla colonna 300 dell'immagine
-   1536x1536) con una velatura sulla fascia bassa.
-2. notte: tolta una torre, nella zona x 682-971, y 665-948.
-Nessuno script del repo li riproduce: da seme e prompt non si ottiene lo
-stesso file. Il file è il sorgente e non si butta (ADR-0019 §2-bis).
+Un ritocco a mano, fuori dal kernel
+-----------------------------------
+notte: tolta una torre, nella zona x 682-971, y 665-948. Nessuno script del
+repo lo riproduce: il file è il sorgente e non si butta (ADR-0019 §2-bis).
 
 Parametri comuni
 ----------------
 Modello flux3-image-klein-base-int8-convrot.safetensors, CLIP type flux3,
 VAE flux2-vae, euler/simple, 50 passi, CFG 4.
 
-cavaliere: txt2img 1088x1088, denoise 1.0, ModelSamplingFlux max_shift e
-base_shift 2.77259; rifinitura a 1536x1536.
 notte: img2img su una guida disegnata 1536x864, denoise 0.55; rifinitura a
 1920x1088.
 
-Prompt, cavaliere
------------------
-A cinematic epic fantasy matte painting, photorealistic oil painting quality, dramatic atmosphere, rich detail, deep perspective, volumetric light. Painted by hand with visible brushwork, like a great classical battle painting: every figure different, atmospheric perspective, soft hazy edges in the distance, natural colour. A very long telephoto close view of one detail of a colossal goblinoid war host on the march, seen from high above, flattened perspective, a little heat or cold haze, the detail filling the centre of the frame. Late afternoon, low raking golden light under a heavy brooding sky, huge clouds of dust lit from the side, long shadows. One huge black dragon in flight, seen in clean side profile, flying from right to left, head to the left, its whole body, long head, open jaws and both wings entirely inside the picture against the sky; at its shoulders, just in front of the wings and behind the base of the neck, a single hobgoblin rider in black plate armor sits in a low leather saddle, strapped in with leather belts, wearing a mask made from a jawbone over the lower face, looking down and counting the troops, holding one very long cavalry lance, about ten feet long, that runs alongside the dragon neck with its point forward past the shoulder; far below, out of focus, the marching ranks. Every part of the ground is crowded with warriors. Everyone is on foot or mounted and moving forward. A clean painted picture from edge to edge, showing the attacking army alone.
+Prompt, cavaliere (un testo solo, incollato in Gemini)
+------------------------------------------------------
+A cinematic epic fantasy matte painting, photorealistic oil painting quality, dramatic atmosphere, rich detail, deep perspective, volumetric light. Painted by hand with visible brushwork, like a great classical battle painting: every figure different, atmospheric perspective, soft hazy edges in the distance, natural colour. A very long telephoto close view of one detail of a colossal goblinoid war host on the march, seen from high above, flattened perspective, a little heat or cold haze, the detail filling the centre of the frame. Late afternoon, low raking golden light under a heavy brooding sky, huge clouds of dust lit from the side, long shadows. One huge black dragon in flight, seen in clean side profile, flying from right to left, head to the left, its whole body, long head, open jaws and both wings entirely inside the picture against the sky; at its shoulders, just in front of the wings and behind the base of the neck, a single hobgoblin rider in black plate armor sits in a low leather saddle, strapped in with leather belts, wearing a war helm carved from the horned skull of a great reptile beast: the thick bone skull cap sits firmly on the crown of the head and covers it, the upper jaw with its row of teeth juts forward above the brow like a short visor and casts a shadow over the forehead, dark padded leather lining shows under the rim, a buckled leather chin strap runs from the helm down under the jaw, long pointed ears come out through openings at the sides, the eyes, nose and mouth completely bare and uncovered, nothing stuck on the face, looking down and counting the troops, holding one very long cavalry lance, about ten feet long, that runs alongside the dragon neck with its point forward past the shoulder; far below, out of focus, the marching ranks. Every part of the ground is crowded with warriors. Everyone is on foot or mounted and moving forward. A clean painted picture from edge to edge, showing the attacking army alone. No mask, no bone on the nose or mouth. No tents, no camp, only the attacking army. No text, no lettering, no watermark, no border.
 
-Prompt negativo, cavaliere
---------------------------
-blurry, low quality, jpeg artifacts, deformed faces, extra limbs, duplicate figures, cloned identical soldiers, distorted hands, modern clothing, text, lettering, caption, watermark, signature, frame, border, tents, camp, encampment, pavilion, video game screenshot, 3D render, CGI, low polygon, plastic figurines, toy soldiers, chess pieces, sparse small group, empty bare ground between the ranks, a few dozen soldiers
 
 Prompt, notte
 -------------

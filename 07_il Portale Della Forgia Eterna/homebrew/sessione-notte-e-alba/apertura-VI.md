@@ -11,4 +11,4 @@ Stanotte, se avanza un'ora, la pergamena del re può farla parlare. Ma qui, mill
 > In fondo, sotto l'ultima riga, uno spazio vuoto.
 > Lo spazio dove va un nome.*
 
-**Il livello degli eroi.** Gli eroi dovrebbero essere al 13° livello all'inizio del capitolo. Il capitolo non dà PX.
+**Il livello degli eroi.** Gli eroi hanno già il 14° livello, preso con il salto del Rubino. Il capitolo non dà PX.

@@ -171,15 +171,14 @@ All'arrivo nel Cuore della Montagna:
   lasciato il −1000 e recupera quelli di una notte, 1 per livello, più 1
   punto in ogni caratteristica danneggiata (SRD, *Natural Healing*);
 - si prende il livello che i PX hanno già pagato. Il dado vita nuovo si somma
-  ai pf massimi e a quelli attuali. Vale la regola di un livello alla volta
-  (`ARC07-DEF-5` §8; `campaign/REGISTRO-PX.md`, riga 108): si sale di un solo
-  livello, i PX si fermano un punto sotto la soglia del livello dopo e
-  l'eccedenza si perde. Il salto non dà PX. Per il gruppo di oggi Thorik,
-  Tordek e Artemis prendono il 14° e restano a 104.999, un punto sotto il 15°
-  (105.000), e i PX dei beat giocati prima del salto per loro sono persi.
-  Con i PX della battaglia passano di nuovo la soglia e prendono il 15° al
-  primo riposo dopo la battaglia `[CANONE — DM 2026-12-01, card «prendono il
-  15°?»]`.
+  ai pf massimi e a quelli attuali. Il salto non dà PX. Per il gruppo di oggi
+  Thorik, Tordek e Artemis partono dal **14° pulito**: 91.000 PX, e quelli che
+  avevano in più si lasciano cadere `[CANONE — DM 2026-12-31]`. Con i 1.371 PX
+  della battaglia arrivano a 92.371: dopo Hammerfist nessuno sale, e il 15°
+  (105.000) si prende a regola dentro l'ARC-09. <!-- storico -->Fino al
+  2026-12-31: restavano a 104.999, un punto sotto il 15° (un livello alla
+  volta, `campaign/REGISTRO-PX.md`, riga 108), e con i PX della battaglia
+  prendevano il 15° al primo riposo dopo (card del 2026-12-01).<!-- /storico -->
   Hella prende il 14° anche lei: il registro le dà 91.066 PX, oltre i 91.000.
   Le mancavano 4.646 PX, quelli della tenda, di Vatore e delle mura;
 - il pegno di Artemis **non** passa col salto: resta fino all'alba dopo

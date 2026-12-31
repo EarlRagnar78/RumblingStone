@@ -10,4 +10,4 @@ L'alba arriva dal crinale, grigia, e con lei arriva l'orda. Gli arieti salgono d
 > Il sole tocca il crinale.
 > Di colpo, tutti insieme, i tamburi tacciono.*
 
-**Il livello degli eroi.** Gli eroi dovrebbero essere al 13° livello all'inizio del capitolo. Le mura avvicinano tutti alla soglia del 14°.
+**Il livello degli eroi.** Gli eroi hanno già il 14° livello, preso con il salto del Rubino. Le mura danno PX, senza portare al 15°.

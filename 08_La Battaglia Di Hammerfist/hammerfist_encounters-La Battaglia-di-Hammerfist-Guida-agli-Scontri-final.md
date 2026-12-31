@@ -866,7 +866,7 @@ DOPO L'APPARIZIONE - NUOVE FORZE (Round 11-15)
 
 **AZIONI INIZIALI RUMBLING STONES** *(proposte: decide il giocatore, e valgono i numeri della sua scheda)*:
 
-**THORIK (guerriero 14, Corona di Adamantio, Aegis Fang)** `[CANONE — DM 2026-12-05, card classi al 14°/15°]` `[INFERRED — talenti del 14° e 15° non registrati in PG/schede/thorik.yaml; base: talento bonus del guerriero ai livelli pari, SRD. Domanda al DM: quale talento, con la versione più forte coerente col build (Aegis Fang, ascia da guerra nanica 1d10)]`:
+**THORIK (guerriero 14, Corona di Adamantio, Aegis Fang)** `[CANONE — DM 2026-12-05, card classi al 14°/15°]` `[INFERRED — talenti del 14° non registrati in PG/schede/thorik.yaml; base: talento bonus del guerriero ai livelli pari, SRD. Domanda al DM: quale talento, con la versione più forte coerente col build (Aegis Fang, ascia da guerra nanica 1d10)]`:
 - **Aura della Forgia Eterna** (Corona, Rituale 4): 1/settimana, +4 di morale ai nani entro 30 m. Se l'ha già spesa nella battaglia antica, dove la prima volta dura fino all'alba, questa settimana non c'è: conta il tempo di Thorik, per cui sono passati pochi giorni, non i mille anni del mondo `[CANONE — DM 2026-11-04, P16]`. La «Presenza Regale +6 a 18 m» della prima stesura non è un potere della Corona.
 - **Aegis Fang** (+2 Ritornante *Dragondoom*, 1d10): un bersaglio per attacco. Lanciata vale come arma da lancio improvvisata (−4, incremento 3 m, gittata massima 15 m: SRD) e torna in mano.
 - **Movimento:** si mette davanti a Re Thorek.
@@ -1456,7 +1456,9 @@ CERIMONIA DELLE ASCE - TRAMONTO
 
 ### **GRAN TOTALE PX REALE (solo Rumbling Stones):** 5.484 XP (1.371 per PG), al 14° `[CANONE — DM 2026-12-06, risposta sulla card PX di Hammerfist: al −1000 i PG sono al 13°, a Hammerfist nel presente al 14°, il livello passa durante il salto del Rubino]`
 <!-- storico: 7.200 XP (1.800 per PG), tarati sull'ingresso al 13° -->
-*Dal 2026-12-01 il gruppo arriva al 14° (salto del Rubino, `ARC08-11` §3.2-bis). Thorik, Tordek e Artemis arrivano a 104.999 PX: con i PX di questo arco passano la soglia del 15° (105.000) e lo prendono al primo riposo dopo la battaglia `[CANONE — DM 2026-12-01, card «prendono il 15°?»]`. Hella, entrata al 14° con poco più di 91.000 PX, resta al 14°.*
+*Dal 2026-12-01 il gruppo arriva al 14° (salto del Rubino, `ARC08-11` §3.2-bis). Nel salto Thorik, Tordek e Artemis partono dal 14° pulito, 91.000 PX (Hella ne ha 91.066), e la battaglia ne aggiunge 1.371 a testa. Dopo Hammerfist nessuno sale: il 15° si prende a regola dentro l'ARC-09 `[CANONE — DM 2026-12-31]`.*
+
+<!-- storico -->Fino al 2026-12-31: «Thorik, Tordek e Artemis arrivano a 104.999 PX: con i PX di questo arco passano la soglia del 15° e lo prendono al primo riposo dopo la battaglia» (card del 2026-12-01). Hella era entrata al 14° con poco più di 91.000 PX.<!-- /storico -->
 
 <!-- storico -->
 Prima: *Party APL 13 in ingresso (ARC-07 D8) → resta saldamente 13° a fine

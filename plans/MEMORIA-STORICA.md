@@ -8341,3 +8341,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** quali numeri dei tratti contano come bonus.
 - **Rimandi:** ADR-0204.
 - **Numero:** MS-0665.
+
+### MS-0666 · 2026-12-31 · I pregen partono dal 14° pulito e a Hammerfist non salgono
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-265
+- **Temi:** arc07 arc08 arc09 px livello 14 salto rubino hammerfist pregen registro
+- **Origine:** i testi davano per arrivo 104.999 PX al 13° e, dopo la battaglia, il 15° al primo riposo (card del 1/12, MS-0462).
+- **Testo:** scelta del DM del 31/12: nel salto del Rubino Thorik, Tordek e Artemis partono dal 14° pulito, 91.000 PX (Hella resta a 91.066 nel registro di gruppo); Hammerfist dà 1.371 a testa e nessuno sale; il 15° arriva a regola dentro l'ARC-09. Sostituisce il passo del 15° di MS-0462.
+- **Misura:** 91.000 + 1.371 = 92.371; soglia del 15° a 105.000.
+- **Rimandi:** MS-0462, `campaign/REGISTRO-PX.md` sul ramo di gruppo.
+- **Numero:** MS-0666.

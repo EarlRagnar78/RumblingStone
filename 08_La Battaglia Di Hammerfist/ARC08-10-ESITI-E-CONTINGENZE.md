@@ -57,7 +57,7 @@ annientata/dispersa.
 | Orda avanguardia in campo | 900 | E8 |
 | Perdite orda | **−900 effettivi** (~500 morti + ~400 dispersi in rotta, non si ricongiungono) | D11; state.md §2.2 |
 | Fine battaglia | **Day 19** del March Clock (= caduta di Terrelton, sync ARC-09) | E3 |
-| Livello party | 13 alla partenza, **14 dall'arrivo** (salto del Rubino, `ARC08-11` §3.2-bis); Thorik, Tordek e Artemis prendono il 15° al primo riposo dopo la battaglia, Hella resta al 14° | E4/D9; DM 2026-12-01 (card «prendono il 15°?») |
+| Livello party | 13 alla partenza, **14 dall'arrivo** (salto del Rubino, `ARC08-11` §3.2-bis); Thorik, Tordek e Artemis ci arrivano con 91.000 PX (14° pulito); dopo la battaglia nessuno sale | E4/D9; DM 2026-12-31 |
 
 <!-- storico -->
 *Fino al 2026-12-15 la riga «Nani superstiti» diceva: «90, guidati da Re

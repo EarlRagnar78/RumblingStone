@@ -30,7 +30,7 @@ attacchi:
 voci:
   - Talenti: Arma Focalizzata (spada bastarda), Arma Specializzata (spada bastarda), Critico Migliorato (spada bastarda), Volontà di Ferro, Attacco Poderoso, Incalzare, Arma Focalizzata Superiore (spada bastarda), Competenza nelle Armi Esotiche (spada bastarda), Robustezza, Robustezza Migliorata, Iniziativa Migliorata
   - Equipaggiamento da combattimento: 2 pozioni di cura ferite gravi
-  - Altro equipaggiamento: armatura completa +2, scudo pesante di acciaio +1, spada bastarda +1, mantello della resistenza +2, amuleto dell'armatura naturale +1, anello di protezione +1
+  - Altro equipaggiamento: armatura completa +2, scudo pesante di acciaio +1, spada bastarda +1, mantello della resistenza +2, amuleto dell'armatura naturale +1, anello di protezione +1, guanto sinistro con cinghie che reggono l'arco (ha solo il pollice; statistiche invariate) `[CANONE — DM 2026-12-31, card]`
 fonte: ricostruzione del repo, 2026-11-26 — ⚠ Non SRD (orog, Signore della Guerra, Robustezza Migliorata)
 ```
 

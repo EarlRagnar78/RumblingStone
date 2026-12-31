@@ -1094,7 +1094,7 @@ vale la griglia («Chi c'è sul ponte», più sotto).
 
 | | |
 |---|---|
-| **Aspetto** | un ettin corazzato di piastre fatte per un gigante più piccolo, con tre teste: la sinistra sfregiata, la centrale col ghigno, la destra con un occhio solo che non sta mai fermo |
+| **Aspetto** | un ettin corazzato di piastre fatte per un gigante più piccolo, con tre teste: la sinistra sfregiata, la centrale col ghigno, la destra con due occhi che non stanno mai fermi |
 | **Vuole** | il cancello. La testa sinistra vuole il nano più grosso; la centrale vuole tornare fra i suoi intera |
 | **Suona** | tre voci in gigante che si danno sulla voce. «Sfonda!» a sinistra, «Aspetta» al centro; la destra parla solo per contare |
 | **Sa** | che il cancello ha i cardini nuovi, e che i nani hanno uno sportello nel battente: la testa destra l'ha visto aprirsi ieri |

@@ -1,0 +1,149 @@
+PROVENIENZA DELLE IMMAGINI — ARC-08, vedute dell'orda e ritratti (R-396)
+=====================================================================
+
+Vale solo per i file elencati qui sotto. Le altre immagini della cartella
+non sono coperte da questo foglio.
+
+Formato di riga (ADR-0019 §2):
+  <file> · <strumento> · <licenza/contratto> · seed <n> · <data> · <chi>
+
+hammerfist-s1-cavaliere-sul-drago.webp · Google Gemini, app, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (prompt preparato da Claude)
+  sorgente digitale IPTC: trainedAlgorithmicMedia
+  sha256 del webp nel repo a02b7cae0baa1cc10fd612600a51abab69bde67df453ed2247bb94cc07c5f7d4
+originali/hammerfist-s1-cavaliere-sul-drago-gemini.jpg · il file generato, byte per byte: è il sorgente (ADR-0019 §2-bis) · manifesto C2PA firmato da Google LLC, con filigrana SynthID dichiarata
+  sha256 18134334edf2e4d633260fe3e0f76efe4f18afde101ba9ea54082867687f55e5
+
+hammerfist-s1-orda-di-notte.webp · FLUX 3 Image Klein Base int8 (ComfyUI, Kaggle) + Real-ESRGAN x4plus · FLUX Kommunity License v1.0 (ADR-0019 §1-ter); Real-ESRGAN BSD-3 · seed 386 · 2026-12-31 · Claude per Jfs
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del PNG d'origine de29f821ae31e456039279f0ee1be545556ed3159cb04728c55d8649acda3be6
+  sha256 del webp nel repo f3e794a972641a7c7bd0637d56a7147f1235299506cab90fab854afe02ee1911
+
+ritratti/generale-grimjaw.jpg · Google Gemini, app, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritocco in locale)
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del file nel repo 55ec21608ca0d17129790d1dff93d1ada7ee820b49bac1d3ed085278a9a3b395
+
+originali/generale-grimjaw-gemini.jpg · il file arrivato dal DM, byte per byte · manifesto C2PA firmato da Google LLC
+  sha256 7099ba2357a7a4c1f26cacf7f85dc088af74ac854dd49bfe589266bf5a90845e
+
+ritratti/guardia-nera.jpg · Gemini secondo il DM, non confermato dal manifesto · Termini di servizio Google, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritocco in locale)
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del file nel repo c22074e852cd419aeec56c14d8c4a82cda190a8e92facb5ae3a369a47425eab1
+
+originali/guardia-nera-gemini.jpg · il file arrivato dal DM, byte per byte · manifesto C2PA del passaggio in chat, non del generatore
+  sha256 6a74cf58f1d38d67ff666275221b1915429108603e331a375ae1cac3ef716899
+
+ritratti/gorthak-il-trifronte.jpg · Google Gemini, app, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritocco in locale)
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del file nel repo 062cfcb285d1933e706c86385374c982d3aa10c1870f027a76e87898057867b8
+
+originali/gorthak-il-trifronte-gemini.jpg · il file arrivato dal DM, byte per byte · manifesto C2PA firmato da Google LLC
+  sha256 e1c06ff1982cd7b578eee31769558efce33d775af55d20b62aae2f32690b4832
+
+ritratti/sergente-hobgoblin.jpg · Google Gemini, app, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritocco in locale)
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del file nel repo 9d61e1dd29cf47575c1c4db1c7a2e3a4706be90c3aa6624cf35aadfbe681c3a1
+
+originali/sergente-hobgoblin-gemini.jpg · il file arrivato dal DM, byte per byte · manifesto C2PA firmato da Google LLC
+  sha256 05333603fd8e0a43aa5a57c814eca8a01d177c6dcf743daf1107cb5342b9ae03
+
+ritratti/capitano-hobgoblin.jpg · Google Gemini, app, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritocco in locale)
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del file nel repo b1d456614fb1a8e7de059e6dba4918b7dda5f04fcab205a93db123dae79acdde
+
+originali/capitano-hobgoblin-gemini.jpg · il file arrivato dal DM, byte per byte · manifesto C2PA di Google
+  sha256 ccb52881e1dc91dbf377de99d2761b52bb57859a43cf0a72ee18e393fd14ee28
+
+hammerfist-s1-orda-di-giorno.webp · composta in locale da due immagini Google Gemini del DM (manifesto C2PA di Google) · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (composizione)
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del JPEG composto 4032f36b6f2eaf377d75e45ec5c8b08c6af18df48fc05259ad2dab176b89dc63
+  sha256 del webp nel repo 2788be9cb2e5a87b963d3e395a193106bcdd9903a2870858e573256736c964e1
+
+originali/hammerfist-s1-orda-di-giorno-gemini-1.jpg · base della composizione, byte per byte
+  sha256 887c41ae8b9a911dacc7ef15bdbbf3209865d9f61e05f67db1d02ffbe0a9d01b
+
+originali/hammerfist-s1-orda-di-giorno-gemini-2.jpg · ariete e sfondo sotto il cannone tolto
+  sha256 4ea064835df600d6a200dc62e119d7c211b7a3676485f5679bff078c60de3ba6
+
+ritratti/orco-berserk.jpg · Google Gemini, app, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (ritocco in locale)
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del file nel repo ca8bdc1622063d1ed6f6cd08d45be558e866d43b0fe72118d3c342d7c68899d3
+
+originali/orco-berserk-gemini.jpg · il file arrivato dal DM, byte per byte · manifesto C2PA di Google
+  sha256 bab3880396e719fbd3bfea67de0feccd6d6858ea039c6787a835e4849125f08c
+
+ritratti/bugbear-assassino.jpg · Google Gemini, app, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-12-31 · Jfs (generato), Claude (solo etichetta)
+  sorgente digitale IPTC: trainedAlgorithmicMedia
+  sha256 del file nel repo 9c6cea3edd43896a583505e1fe0e0c71c3c1fa1f8da4fc70843a349786404acf
+originali/bugbear-assassino-gemini.jpg · il file arrivato dal DM, byte per byte · manifesto C2PA firmato da Google LLC
+  sha256 73c27dfa5d222e3422299ea54850d0c579f3f5e5a6a78421cc34c63b5901b4aa
+
+I ritratti sono approvati dal DM il 31 dicembre 2026. Ritocchi in locale:
+armatura scurita (Grimjaw, guardia nera), pelle
+di Gorthak portata al grigio-bruno, cicatrice del sergente schiarita e occhio
+sinistro richiuso dalla sua prima versione, armatura del capitano scurita, linguetta di cuoio
+senza senso tolta accanto alla mano sinistra del berserk.
+
+La veduta di giorno è approvata dal DM il 31 dicembre 2026. Il «cannone» della
+prima immagine è sostituito dalla polvere e dai carri della seconda; l'ariete è
+ridotto a 0,85 e alzato, con maschera sfumata. Il webp è ricompresso (qualità
+92, 2688x1512) e perde il manifesto C2PA. Prompt di partenza: non conservato.
+
+La veduta di notte è approvata dal DM il 31 dicembre 2026 ed è in webp senza
+perdita: i pixel sono identici al PNG che ha visto.
+
+Il cavaliere sul drago è l'immagine che il DM ha generato e scelto il
+31 dicembre 2026. Il webp è ricompresso (qualità 92, stessa dimensione
+2688x1512): perde il manifesto C2PA, tiene la sorgente digitale IPTC in XMP e
+la filigrana SynthID, che sta nei pixel. L'originale non è ritoccato. Google
+non rivendica la proprietà del generato e la responsabilità è di chi lo usa;
+i termini si rileggono prima di pubblicare. Un'immagine generata
+probabilmente non è tutelabile dal diritto d'autore (ADR-0019 §2-bis).
+
+La prima versione (FLUX 3 Klein, seme 386) è stata bocciata dal DM per il
+volto e non è nel repo.
+
+Lavoro dopo la generazione (solo la veduta di notte)
+---------------------------------------------------
+- Real-ESRGAN x4plus (sha256 del peso 4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9d682f1),
+  riduzione lanczos, poi un passo img2img con denoise 0.30, 20 passi, CFG 4,
+  prompt preceduto da: «Repaint with much finer detail: distinct faces, armour,
+  weapons and banners, rich painterly texture, natural light. Keep the same
+  composition. »
+- notte: parapetto composto in locale (RGB x0.45).
+
+Un ritocco a mano, fuori dal kernel
+-----------------------------------
+notte: tolta una torre, nella zona x 682-971, y 665-948. Nessuno script del
+repo lo riproduce: il file è il sorgente e non si butta (ADR-0019 §2-bis).
+
+Parametri comuni
+----------------
+Modello flux3-image-klein-base-int8-convrot.safetensors, CLIP type flux3,
+VAE flux2-vae, euler/simple, 50 passi, CFG 4.
+
+notte: img2img su una guida disegnata 1536x864, denoise 0.55; rifinitura a
+1920x1088.
+
+Prompt
+------
+I prompt completi stanno in campaign/ai-media-prompts/PROMPT-ADOTTATI.md.
+
+PREGENERATI (gli Eroi di Hammerfist)
+ritratti/borin-giuraferro.jpg · Google Gemini, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-11-30 (caricato dal DM) · Jfs
+  file ricevuto, byte per byte; prompt non conservati; nessun EXIF, XMP o C2PA
+  sha256 del file nel repo 89d22bfeb89b7b9f5990703492e8181ea7337a2d278de032b79f426e6c7b2127
+ritratti/dara-occhiolesto.jpg · Google Gemini, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-11-30 (caricato dal DM) · Jfs
+  file ricevuto, byte per byte; prompt non conservati; nessun EXIF, XMP o C2PA
+  sha256 del file nel repo eab5efa5ad39e0c2979f1ead14802b6c9ea5553ae2fa6ab857f0403a60e905ca
+ritratti/harbek-runaforte.jpg · Google Gemini, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-11-30 (caricato dal DM) · Jfs
+  file ricevuto, byte per byte; prompt non conservati; nessun EXIF, XMP o C2PA
+  sha256 del file nel repo 2d5818ed0493e1e7418774524e2457b865dccfb4348aed3b2e081a80cfdd824a
+ritratti/nala-cantapietre.jpg · Google Gemini, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-11-30 (caricato dal DM) · Jfs
+  file ricevuto, byte per byte; prompt non conservati; nessun EXIF, XMP o C2PA
+  sha256 del file nel repo 6755c5f20bcb6bc94a92363a8470f1d730cdf6d7537b4074fb9a088775fdf0fa
+ritratti/ragnhild-mantoferro.jpg · Google Gemini, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-11-30 (caricato dal DM) · Jfs
+  file ricevuto, byte per byte; prompt non conservati; nessun EXIF, XMP o C2PA
+  sha256 del file nel repo 81e609ceb168f60646e3aaaaa786cef6a25fc53f578fbc9efcf157a72e03d765
+ritratti/yrsa-portastendardo.jpg · Google Gemini, modello non dichiarato · Termini di servizio Google e Generative AI Prohibited Use Policy, riletti il 2026-12-31 · seed — · 2026-11-30 (caricato dal DM) · Jfs
+  file ricevuto, byte per byte; prompt non conservati; nessun EXIF, XMP o C2PA
+  sha256 del file nel repo 65e5241bc1d8f25bd0b7fbc23cebe74c808d371ac581bef1394297e9a0e8ce74

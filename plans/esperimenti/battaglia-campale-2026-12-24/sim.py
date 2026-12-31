@@ -993,7 +993,7 @@ class Battaglia:
 
     # ---------- la battaglia ----------
     def applica_mina(self):
-        """Evento «mina» (ARC08-DEF-2 r.2329-2345, CANONE, con parti INFERRED): sotto ogni
+        """Evento «mina» (ARC08-DEF-2 r.2337-2353, CANONE, con parti INFERRED): sotto ogni
         torre non fermata, al round 1 del Giorno 3: la balista è muta; i reparti della torre
         perdono 1d4 PFU ciascuno senza tiro; il settore parte con una tacca; morale −2."""
         if self.P["mina"] != "pesa":
@@ -1013,7 +1013,7 @@ class Battaglia:
             self.novita.add((3, 1))
 
     def applica_rampa(self):
-        """Evento «rampa del Muro Est» (ARC08-DEF-2 r.1519-1537, r.1555; CANONE, parti INFERRED):
+        """Evento «rampa del Muro Est» (ARC08-DEF-2 r.1523-1541, r.1559; CANONE, parti INFERRED):
         la rampa di macerie sotto il Muro Est dà ai nemici un accesso in più alla Mura dal
         Giorno 3, se il Coro della Montagna non la fa crollare (CD 22, Scena 4)."""
         if self.P["rampa"] != "intatta":

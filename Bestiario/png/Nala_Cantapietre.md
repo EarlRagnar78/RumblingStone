@@ -16,3 +16,5 @@ Benchmark: PF T1-1 riga 12: CA 20 vs 27 (sotto) / pf 90 vs 165 (sotto) / atk +13
 <!-- storico -->
 Prima della correzione (2026-10-16): CA 18, PF 84 (12d6+36), Tempra +7, stocco 18-20, incantesimi 3/4/3/1 e *Sonno* fra i conosciuti, Competenza nelle Armi Esotiche (Stocco).
 <!-- /storico -->
+
+![Nala Cantapietre](../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/nala-cantapietre.jpg)

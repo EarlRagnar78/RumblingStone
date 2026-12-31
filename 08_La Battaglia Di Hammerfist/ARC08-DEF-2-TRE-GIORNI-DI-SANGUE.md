@@ -485,6 +485,8 @@ Grimjaw il Giorno 2 o il Giorno 3, al round 1, prima del corno del drago
   hobgoblin di GS 8, non sfida nessuno, e al suo turno del round 13 esce dalla
   porta di mithral con le guardie
   `[CANONE — DM 2026-11-26, card «capitano al posto di Grimjaw»: la scheda di Bestiario/mostri/hobgoblin-captain-cr8.md; entra al round 12 con le dieci guardie (Bestiario/mostri/orog-guardia-nera-guerriero6-cr7.md), non sfida nessuno, e al suo turno del round 13 esce dalla porta di mithral con le guardie]`.
+  ![Il capitano hobgoblin, comandante minore](immagini/ritratti/capitano-hobgoblin.jpg)
+
   Al finale (Sessione 4) Grimjaw c'è, indebolito `[CANONE — DM 2026-11-27, card «Grimjaw abbattuto, se la guardia lo riporta al campo»: lo salvano, torna al finale debole]`: è
   il secondo in grado dopo il drago, e i sacerdoti guerrieri di Tiamat del
   l'orda (chierici di 11° livello<!-- apparato -->, `Bestiario/mostri/tiamat-warpriest-elite-cr11.md`<!-- /apparato -->)
@@ -1077,6 +1079,8 @@ round 3, di solito più tardi
 
 #### Gorthak al cancello (élite 2A)
 
+![Gorthak il Trifronte, ettin](immagini/ritratti/gorthak-il-trifronte.jpg)
+
 Al round 3:
 
 > **Read-aloud (Mercer lead) — il cancello, Gorthak.** *Sulla strada la
@@ -1094,7 +1098,7 @@ vale la griglia («Chi c'è sul ponte», più sotto).
 
 | | |
 |---|---|
-| **Aspetto** | un ettin corazzato di piastre fatte per un gigante più piccolo, con tre teste: la sinistra sfregiata, la centrale col ghigno, la destra con un occhio solo che non sta mai fermo |
+| **Aspetto** | un ettin corazzato di piastre fatte per un gigante più piccolo, con tre teste: la sinistra sfregiata, la centrale col ghigno, la destra con due occhi che non stanno mai fermi |
 | **Vuole** | il cancello. La testa sinistra vuole il nano più grosso; la centrale vuole tornare fra i suoi intera |
 | **Suona** | tre voci in gigante che si danno sulla voce. «Sfonda!» a sinistra, «Aspetta» al centro; la destra parla solo per contare |
 | **Sa** | che il cancello ha i cardini nuovi, e che i nani hanno uno sportello nel battente: la testa destra l'ha visto aprirsi ieri |
@@ -1660,6 +1664,10 @@ Il **+1 delle Mura** vale dal Giorno 2 finché le Mura non hanno ceduto una
 volta, e il +1 della Preparazione, se c'è, va dove il gruppo lo ha messo.
 
 #### Grimjaw e la guardia nera (2C)
+
+![Il generale Grimjaw, orog](immagini/ritratti/generale-grimjaw.jpg)
+
+![Un orog della guardia nera](immagini/ritratti/guardia-nera.jpg)
 
 > **Read-aloud (Game of Thrones lead) — la rampa, Grimjaw.** *Sulla rampa
 > salgono quattro orog in armatura nera, con le asce sulle spalle, e in mezzo
@@ -3413,6 +3421,8 @@ minuti.
 <!-- storico -->Il box sostituisce quello della prima stesura, che finiva con «Non siete
 soli»: lo dicono i dadi, non il DM.<!-- /storico -->
 
+![Un bugbear assassino](immagini/ritratti/bugbear-assassino.jpg)
+
 **Comparse**
 
 | Chi | Com'è | Come parla |
@@ -3915,6 +3925,8 @@ Fauci con e senza il corredo, per le scene 2 e 6. La colonna «senza» toglie an
 **A.7 · Bugbear assassino** (×8)<!-- apparato --> · `Bestiario/mostri/bugbear-assassino-ladro5-assassino2-cr9.md`<!-- /apparato --> · Ladro 5 / Assassino 2, GS 9 `[CANONE — DM 2026-10-19]` · Iniz +7 · scurovisione 18 m, fiuto · Ascoltare +13, Osservare +13, **Nascondersi +17**, Muoversi Silenziosamente +21 · CA **20**, contatto 13, colto alla sprovvista 20 · pf **58** · Temp +4, Rifl +13, Vol +2 · eludere, schivare prodigioso migliorato (non si fiancheggia) · *morning star perfetta* +11 (1d8+3); giavellotto +9 (1d6+3) · **attacco furtivo +4d6** · Int 18 · **attacco mortale** dopo 3 round di studio, solo con un furtivo in mischia ed entro 3 round dalla fine dello studio `[SRD: Death Attack]`: Tempra **CD 16** (10 + 2 livelli + 4 di Int) o paralizzato 1d6+2 round (il Re lo uccide invece di paralizzarlo: sui pregen sceglie la paralisi `[CANONE — DM 2026-10-22]`) · *foschia occultante* 2/giorno · Otto: **EL 15**.
 
 **A.8 · Hobgoblin della diversione** (×7: il sergente e sei) · <!-- apparato -->`Bestiario/mostri/hobgoblin-sergente-cr5.md`: <!-- /apparato -->il sergente (CA 21, 37 pf, *spada lunga perfetta* +9, 1d8+4, +1 morale agli hobgoblin entro 3 m) e<!-- apparato -->, `Bestiario/mostri/hobgoblin-veterans-warrior6-cr5.md`,<!-- /apparato --> i sei (GS 5, CA 19, pf **43**, *spada lunga perfetta* +10/+5, 1d8+2) · combattono fino alla morte.
+
+![Un orco berserk](immagini/ritratti/orco-berserk.jpg)
 
 **A.9 · Gli orchi inseguitori** (30, se arrivano)<!-- apparato --> · `Bestiario/mostri/orco-berserk-barbaro2-cr2.md`<!-- /apparato --> · GS 2 · CA 15 · pf **23** · grande ascia +7 (1d12+6, ×3) · Ira 1/giorno: CA 13, pf 27, +9 (1d12+9). <!-- storico -->fino al 2026-11-20 CA 13, pf 27, grande ascia +9 (1d12+9): i numeri in ira dell'export PCGen<!-- /storico -->
 

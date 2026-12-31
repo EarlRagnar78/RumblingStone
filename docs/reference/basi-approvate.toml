@@ -6,6 +6,8 @@
 # I file sotto /mnt/project-files/ stanno fuori dal repo: qui c'è solo il percorso.
 # Le immagini di terzi non sono basi per ciò che va nel repo pubblico.
 
+# Raccolta dei ritratti ARC-08 (pregen, cattivi, alleati): /mnt/project-files/ritratti-arc08/
+# I sei pregen sono nel repo (immagini/ritratti/ dell'ARC-08); i loro prompt non sono conservati.
 [registro]
 aggiornato = "2026-12-31"
 conferma_foglio = "confermato da Jfs il 31/12 alle 13:09:57 UTC (cmsg_019sykApdKEBBe8D8NJyiFEGSqqC5x6tq7YdQQfvc1EaPz), per le categorie che il foglio mostrava con un'immagine: /mnt/project-files/basi-approvate/candidate-figure-ambienti.jpg"
@@ -134,37 +136,149 @@ titolo = "manca"
 file = ""
 sha256 = ""
 nel_repo = ""
-sorgente = "/mnt/project-files/ritratti-villain-2026-12-31/SCHEDE-E-PROMPT.md"
+sorgente = "campaign/ai-media-prompts/PROMPT-ADOTTATI.md"
 approvata_il = ""
-messaggio = "manca: stile e volto si prendono dalla serie a mezzo busto dell'ARC-07 (31/12 13:13:53); nessun ritratto a figura intera approvato; lo sarà quello che Jfs sceglie fra Grimjaw e l'orog della guardia nera (kernel pronto, non lanciato)"
+messaggio = "manca il riferimento: stile e volto si prendono dalla serie a mezzo busto dell'ARC-07 (31/12 13:13:53); quattro figure intere sono approvate qui sotto e Jfs non ha ancora detto quale fa da riferimento"
 stato = "manca"
 congelato = []
 modificabile = []
 generazione = {}
-mancano = ["immagine approvata"]
+mancano = ["scelta del DM del riferimento fra le approvate"]
 origine = "nostra"
 licenza = ""
+
+[[base]]
+id = "ritratto-intero-grimjaw"
+tipo = "immagine"
+categoria = "ritratto a figura intera"
+titolo = "Generale Grimjaw"
+file = "08_La Battaglia Di Hammerfist/immagini/ritratti/generale-grimjaw.jpg"
+sha256 = "55ec21608ca0d17129790d1dff93d1ada7ee820b49bac1d3ed085278a9a3b395"
+nel_repo = "08_La Battaglia Di Hammerfist/immagini/ritratti/generale-grimjaw.jpg (ramo claude/r396-vedute-canone, non ancora su main)"
+sorgente = "campaign/ai-media-prompts/PROMPT-ADOTTATI.md; 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt"
+approvata_il = "2026-12-31"
+messaggio = "Jfs 31/12 16:41:59 UTC: «perfetta la guardia nera con le modifiche che hai apportato adottiamola»; id del messaggio mancante"
+stato = "approvata"
+congelato = ["l'immagine adottata: un ritocco chiesto può cambiare altro, si ricontrolla tutta contro questa"]
+modificabile = ["posa e fondo di una scena nuova"]
+generazione = {modello = "Google Gemini, app; modello non dichiarato", ritocco = "in locale, descritto in PROVENIENZA.txt"}
+mancano = ["id del messaggio di approvazione", "seme"]
+origine = "generata con Gemini dal DM su prompt nostro"
+licenza = "Termini di servizio Google e Prohibited Use Policy, riletti il 31/12; C2PA di Google nell'originale"
+
+[[base]]
+id = "ritratto-intero-guardia-nera"
+tipo = "immagine"
+categoria = "ritratto a figura intera"
+titolo = "Guardia nera (orog)"
+file = "08_La Battaglia Di Hammerfist/immagini/ritratti/guardia-nera.jpg"
+sha256 = "c22074e852cd419aeec56c14d8c4a82cda190a8e92facb5ae3a369a47425eab1"
+nel_repo = "08_La Battaglia Di Hammerfist/immagini/ritratti/guardia-nera.jpg (ramo claude/r396-vedute-canone, non ancora su main)"
+sorgente = "campaign/ai-media-prompts/PROMPT-ADOTTATI.md; 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt"
+approvata_il = "2026-12-31"
+messaggio = "Jfs 31/12 16:41:59 UTC: «perfetta la guardia nera con le modifiche che hai apportato adottiamola»; id del messaggio mancante"
+stato = "approvata"
+congelato = ["l'immagine adottata: un ritocco chiesto può cambiare altro, si ricontrolla tutta contro questa"]
+modificabile = ["posa e fondo di una scena nuova"]
+generazione = {modello = "Google Gemini, app; modello non dichiarato", ritocco = "in locale, descritto in PROVENIENZA.txt"}
+mancano = ["id del messaggio di approvazione", "seme"]
+origine = "generata con Gemini dal DM su prompt nostro"
+licenza = "Termini di servizio Google, riletti il 31/12; Gemini secondo il DM, il manifesto non lo conferma"
+
+[[base]]
+id = "ritratto-intero-gorthak"
+tipo = "immagine"
+categoria = "ritratto a figura intera"
+titolo = "Gorthak il Trifronte"
+file = "08_La Battaglia Di Hammerfist/immagini/ritratti/gorthak-il-trifronte.jpg"
+sha256 = "062cfcb285d1933e706c86385374c982d3aa10c1870f027a76e87898057867b8"
+nel_repo = "08_La Battaglia Di Hammerfist/immagini/ritratti/gorthak-il-trifronte.jpg (ramo claude/r396-vedute-canone, non ancora su main)"
+sorgente = "campaign/ai-media-prompts/PROMPT-ADOTTATI.md; 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt"
+approvata_il = "2026-12-31"
+messaggio = "Jfs 31/12 16:53:43 UTC: adotta la terza versione col piede corretto; id del messaggio mancante"
+stato = "approvata"
+congelato = ["l'immagine adottata: un ritocco chiesto può cambiare altro, si ricontrolla tutta contro questa"]
+modificabile = ["posa e fondo di una scena nuova"]
+generazione = {modello = "Google Gemini, app; modello non dichiarato", ritocco = "in locale, descritto in PROVENIENZA.txt"}
+mancano = ["id del messaggio di approvazione", "seme"]
+origine = "generata con Gemini dal DM su prompt nostro"
+licenza = "Termini di servizio Google e Prohibited Use Policy, riletti il 31/12; C2PA di Google nell'originale"
+
+[[base]]
+id = "ritratto-intero-sergente"
+tipo = "immagine"
+categoria = "ritratto a figura intera"
+titolo = "Sergente hobgoblin"
+file = "08_La Battaglia Di Hammerfist/immagini/ritratti/sergente-hobgoblin.jpg"
+sha256 = "9d61e1dd29cf47575c1c4db1c7a2e3a4706be90c3aa6624cf35aadfbe681c3a1"
+nel_repo = "08_La Battaglia Di Hammerfist/immagini/ritratti/sergente-hobgoblin.jpg (ramo claude/r396-vedute-canone, non ancora su main)"
+sorgente = "campaign/ai-media-prompts/PROMPT-ADOTTATI.md; 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt"
+approvata_il = "2026-12-31"
+messaggio = "Jfs 31/12 17:00:12 UTC (cmsg_019sykApdKEBBe8D8NJyiFEG7LMRaZWiJSFKCFfMLiM6se): «si adotta la tua versione modificata»"
+stato = "approvata"
+congelato = ["l'immagine adottata: un ritocco chiesto può cambiare altro, si ricontrolla tutta contro questa"]
+modificabile = ["posa e fondo di una scena nuova"]
+generazione = {modello = "Google Gemini, app; modello non dichiarato", ritocco = "in locale, descritto in PROVENIENZA.txt"}
+mancano = ["seme"]
+origine = "generata con Gemini dal DM su prompt nostro"
+licenza = "Termini di servizio Google e Prohibited Use Policy, riletti il 31/12; C2PA di Google nell'originale"
+
+[[base]]
+id = "ritratto-intero-capitano"
+tipo = "immagine"
+categoria = "ritratto a figura intera"
+titolo = "Capitano hobgoblin"
+file = "08_La Battaglia Di Hammerfist/immagini/ritratti/capitano-hobgoblin.jpg"
+sha256 = "b1d456614fb1a8e7de059e6dba4918b7dda5f04fcab205a93db123dae79acdde"
+nel_repo = "08_La Battaglia Di Hammerfist/immagini/ritratti/capitano-hobgoblin.jpg (ramo claude/r396-vedute-canone, non ancora su main)"
+sorgente = "campaign/ai-media-prompts/PROMPT-ADOTTATI.md; 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt"
+approvata_il = "2026-12-31"
+messaggio = "Jfs 31/12 17:10:56 UTC (cmsg_019sykApdKEBBe8D8NJyiFEGXCTJoRdX7kUkhLNW71QHvQ): «adotta quelle immagini che vanno bene»"
+stato = "approvata"
+congelato = ["l'immagine adottata: un ritocco chiesto può cambiare altro, si ricontrolla tutta contro questa"]
+modificabile = ["posa e fondo di una scena nuova"]
+generazione = {modello = "Google Gemini, app; modello non dichiarato", ritocco = "in locale, descritto in PROVENIENZA.txt"}
+mancano = ["seme"]
+origine = "generata con Gemini dal DM su prompt nostro"
+licenza = "Termini di servizio Google e Prohibited Use Policy, riletti il 31/12; C2PA di Google nell'originale"
+
+[[base]]
+id = "ritratto-intero-berserk"
+tipo = "immagine"
+categoria = "ritratto a figura intera"
+titolo = "Orco berserk"
+file = "08_La Battaglia Di Hammerfist/immagini/ritratti/orco-berserk.jpg"
+sha256 = "ca8bdc1622063d1ed6f6cd08d45be558e866d43b0fe72118d3c342d7c68899d3"
+nel_repo = "08_La Battaglia Di Hammerfist/immagini/ritratti/orco-berserk.jpg (ramo claude/r396-vedute-canone, non ancora su main)"
+sorgente = "campaign/ai-media-prompts/PROMPT-ADOTTATI.md; 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt"
+approvata_il = "2026-12-31"
+messaggio = "Jfs 31/12 17:10:56 UTC (cmsg_019sykApdKEBBe8D8NJyiFEGXCTJoRdX7kUkhLNW71QHvQ): «adotta quelle immagini che vanno bene»; versione mandata alle 17:15:11 (cmsg_019sykApdKEBBe8D8NJyiFEGBCgqUFyda52qPWh9ffxWrW), letta come adottata"
+stato = "approvata"
+congelato = ["l'immagine adottata: un ritocco chiesto può cambiare altro, si ricontrolla tutta contro questa"]
+modificabile = ["posa e fondo di una scena nuova"]
+generazione = {modello = "Google Gemini, app; modello non dichiarato", ritocco = "in locale, descritto in PROVENIENZA.txt"}
+mancano = ["seme"]
+origine = "generata con Gemini dal DM su prompt nostro"
+licenza = "Termini di servizio Google e Prohibited Use Policy, riletti il 31/12; C2PA di Google nell'originale"
 
 [[base]]
 id = "veduta-panoramica-giorno"
 tipo = "immagine"
 categoria = "veduta panoramica di giorno"
-titolo = "manca"
-file = ""
-sha256 = ""
-nel_repo = ""
-sorgente = "/mnt/project-files/ambienti-flux-r050-2026-12-03/veduta-orda-r386/v7-epica/"
-approvata_il = ""
-messaggio = "manca: la veduta di giorno dalla torretta è in rifacimento (R-396, job v4)"
-stato = "manca"
-congelato = []
-modificabile = []
-generazione = {}
-mancano = ["immagine approvata"]
-origine = "nostra"
-licenza = ""
-
-# Mappe
+titolo = "Orda in marcia di giorno"
+file = "08_La Battaglia Di Hammerfist/immagini/hammerfist-s1-orda-di-giorno.webp"
+sha256 = "2788be9cb2e5a87b963d3e395a193106bcdd9903a2870858e573256736c964e1"
+nel_repo = "08_La Battaglia Di Hammerfist/immagini/hammerfist-s1-orda-di-giorno.webp (ramo claude/r396-vedute-canone, non ancora su main)"
+sorgente = "campaign/ai-media-prompts/PROMPT-ADOTTATI.md; 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt"
+approvata_il = "2026-12-31"
+messaggio = "Jfs 31/12 17:10:56 UTC (cmsg_019sykApdKEBBe8D8NJyiFEGXCTJoRdX7kUkhLNW71QHvQ): «adotta quelle immagini che vanno bene»"
+stato = "approvata"
+congelato = ["l'immagine adottata: un ritocco chiesto può cambiare altro, si ricontrolla tutta contro questa"]
+modificabile = ["luce e ora di una scena nuova"]
+generazione = {modello = "Google Gemini, app; modello non dichiarato", ritocco = "composizione in locale di due immagini, descritta in PROVENIENZA.txt"}
+mancano = ["prompt di partenza (non conservato)", "seme"]
+origine = "generata con Gemini dal DM, composta in locale"
+licenza = "Termini di servizio Google e Prohibited Use Policy, riletti il 31/12; C2PA di Google nell'originale"
 
 [[base]]
 id = "panoramica-giorno"
@@ -469,3 +583,136 @@ generazione = {}
 mancano = ["mappa approvata"]
 origine = "nostra"
 licenza = ""
+
+[[base]]
+id = "ritratto-intero-bugbear"
+tipo = "immagine"
+categoria = "ritratto a figura intera"
+titolo = "Bugbear assassino"
+file = "08_La Battaglia Di Hammerfist/immagini/ritratti/bugbear-assassino.jpg"
+sha256 = "9c6cea3edd43896a583505e1fe0e0c71c3c1fa1f8da4fc70843a349786404acf"
+nel_repo = "08_La Battaglia Di Hammerfist/immagini/ritratti/bugbear-assassino.jpg (ramo claude/r396-vedute-canone, non ancora su main)"
+sorgente = "campaign/ai-media-prompts/PROMPT-ADOTTATI.md; 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt"
+approvata_il = "2026-12-31"
+messaggio = "Jfs 31/12 17:17:48 UTC (cmsg_019sykApdKEBBe8D8NJyiFEG8pyhYK5tJJx3Kfd23GJnTk): «bugbear assassin», letto come adottata"
+stato = "approvata"
+congelato = ["l'immagine adottata: un ritocco chiesto può cambiare altro, si ricontrolla tutta contro questa"]
+modificabile = ["posa e fondo di una scena nuova"]
+generazione = {modello = "Google Gemini, app; modello non dichiarato", ritocco = "in locale, descritto in PROVENIENZA.txt"}
+mancano = ["seme"]
+origine = "generata con Gemini dal DM su prompt nostro"
+licenza = "Termini di servizio Google e Prohibited Use Policy, riletti il 31/12; C2PA di Google nell'originale"
+
+[[base]]
+id = "ritratto-pregen-borin"
+tipo = "immagine"
+categoria = "ritratto di pregenerato"
+titolo = "Borin Giuraferro"
+file = "08_La Battaglia Di Hammerfist/immagini/ritratti/borin-giuraferro.jpg"
+sha256 = "89d22bfeb89b7b9f5990703492e8181ea7337a2d278de032b79f426e6c7b2127"
+nel_repo = "08_La Battaglia Di Hammerfist/immagini/ritratti/borin-giuraferro.jpg (ramo claude/r396-vedute-canone, non ancora su main)"
+sorgente = "il file stesso; campaign/ai-media-prompts/PROMPT-ADOTTATI.md; 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt"
+approvata_il = "2026-12-31"
+messaggio = "Jfs 31/12 17:28:57 UTC: «le immagini dei pregen sono adottar e quindi entrano nel repo»"
+stato = "approvata"
+congelato = ["l'immagine adottata: non si ritocca senza richiesta del DM"]
+modificabile = ["posa e fondo di una scena nuova"]
+generazione = {modello = "Google Gemini; modello non dichiarato"}
+mancano = ["prompt (non conservato)", "seme", "modello"]
+origine = "generata dal DM con Gemini"
+licenza = "Termini di servizio Google e Prohibited Use Policy, riletti il 31/12"
+
+[[base]]
+id = "ritratto-pregen-dara"
+tipo = "immagine"
+categoria = "ritratto di pregenerato"
+titolo = "Dara Occhiolesto"
+file = "08_La Battaglia Di Hammerfist/immagini/ritratti/dara-occhiolesto.jpg"
+sha256 = "eab5efa5ad39e0c2979f1ead14802b6c9ea5553ae2fa6ab857f0403a60e905ca"
+nel_repo = "08_La Battaglia Di Hammerfist/immagini/ritratti/dara-occhiolesto.jpg (ramo claude/r396-vedute-canone, non ancora su main)"
+sorgente = "il file stesso; campaign/ai-media-prompts/PROMPT-ADOTTATI.md; 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt"
+approvata_il = "2026-12-31"
+messaggio = "Jfs 31/12 17:28:57 UTC: «le immagini dei pregen sono adottar e quindi entrano nel repo»"
+stato = "approvata"
+congelato = ["l'immagine adottata: non si ritocca senza richiesta del DM"]
+modificabile = ["posa e fondo di una scena nuova"]
+generazione = {modello = "Google Gemini; modello non dichiarato"}
+mancano = ["prompt (non conservato)", "seme", "modello"]
+origine = "generata dal DM con Gemini"
+licenza = "Termini di servizio Google e Prohibited Use Policy, riletti il 31/12"
+
+[[base]]
+id = "ritratto-pregen-harbek"
+tipo = "immagine"
+categoria = "ritratto di pregenerato"
+titolo = "Harbek Runaforte"
+file = "08_La Battaglia Di Hammerfist/immagini/ritratti/harbek-runaforte.jpg"
+sha256 = "2d5818ed0493e1e7418774524e2457b865dccfb4348aed3b2e081a80cfdd824a"
+nel_repo = "08_La Battaglia Di Hammerfist/immagini/ritratti/harbek-runaforte.jpg (ramo claude/r396-vedute-canone, non ancora su main)"
+sorgente = "il file stesso; campaign/ai-media-prompts/PROMPT-ADOTTATI.md; 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt"
+approvata_il = "2026-12-31"
+messaggio = "Jfs 31/12 17:28:57 UTC: «le immagini dei pregen sono adottar e quindi entrano nel repo»"
+stato = "approvata"
+congelato = ["l'immagine adottata: non si ritocca senza richiesta del DM"]
+modificabile = ["posa e fondo di una scena nuova"]
+generazione = {modello = "Google Gemini; modello non dichiarato"}
+mancano = ["prompt (non conservato)", "seme", "modello"]
+origine = "generata dal DM con Gemini"
+licenza = "Termini di servizio Google e Prohibited Use Policy, riletti il 31/12"
+
+[[base]]
+id = "ritratto-pregen-nala"
+tipo = "immagine"
+categoria = "ritratto di pregenerato"
+titolo = "Nala Cantapietre"
+file = "08_La Battaglia Di Hammerfist/immagini/ritratti/nala-cantapietre.jpg"
+sha256 = "6755c5f20bcb6bc94a92363a8470f1d730cdf6d7537b4074fb9a088775fdf0fa"
+nel_repo = "08_La Battaglia Di Hammerfist/immagini/ritratti/nala-cantapietre.jpg (ramo claude/r396-vedute-canone, non ancora su main)"
+sorgente = "il file stesso; campaign/ai-media-prompts/PROMPT-ADOTTATI.md; 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt"
+approvata_il = "2026-12-31"
+messaggio = "Jfs 31/12 17:28:57 UTC: «le immagini dei pregen sono adottar e quindi entrano nel repo»"
+stato = "approvata"
+congelato = ["l'immagine adottata: non si ritocca senza richiesta del DM"]
+modificabile = ["posa e fondo di una scena nuova"]
+generazione = {modello = "Google Gemini; modello non dichiarato"}
+mancano = ["prompt (non conservato)", "seme", "modello"]
+origine = "generata dal DM con Gemini"
+licenza = "Termini di servizio Google e Prohibited Use Policy, riletti il 31/12"
+
+[[base]]
+id = "ritratto-pregen-ragnhild"
+tipo = "immagine"
+categoria = "ritratto di pregenerato"
+titolo = "Ragnhild Mantoferro"
+file = "08_La Battaglia Di Hammerfist/immagini/ritratti/ragnhild-mantoferro.jpg"
+sha256 = "81e609ceb168f60646e3aaaaa786cef6a25fc53f578fbc9efcf157a72e03d765"
+nel_repo = "08_La Battaglia Di Hammerfist/immagini/ritratti/ragnhild-mantoferro.jpg (ramo claude/r396-vedute-canone, non ancora su main)"
+sorgente = "il file stesso; campaign/ai-media-prompts/PROMPT-ADOTTATI.md; 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt"
+approvata_il = "2026-12-31"
+messaggio = "Jfs 31/12 17:28:57 UTC: «le immagini dei pregen sono adottar e quindi entrano nel repo»"
+stato = "approvata"
+congelato = ["l'immagine adottata: non si ritocca senza richiesta del DM"]
+modificabile = ["posa e fondo di una scena nuova"]
+generazione = {modello = "Google Gemini; modello non dichiarato"}
+mancano = ["prompt (non conservato)", "seme", "modello"]
+origine = "generata dal DM con Gemini"
+licenza = "Termini di servizio Google e Prohibited Use Policy, riletti il 31/12"
+
+[[base]]
+id = "ritratto-pregen-yrsa"
+tipo = "immagine"
+categoria = "ritratto di pregenerato"
+titolo = "Yrsa Portastendardo"
+file = "08_La Battaglia Di Hammerfist/immagini/ritratti/yrsa-portastendardo.jpg"
+sha256 = "65e5241bc1d8f25bd0b7fbc23cebe74c808d371ac581bef1394297e9a0e8ce74"
+nel_repo = "08_La Battaglia Di Hammerfist/immagini/ritratti/yrsa-portastendardo.jpg (ramo claude/r396-vedute-canone, non ancora su main)"
+sorgente = "il file stesso; campaign/ai-media-prompts/PROMPT-ADOTTATI.md; 08_La Battaglia Di Hammerfist/immagini/PROVENIENZA.txt"
+approvata_il = "2026-12-31"
+messaggio = "Jfs 31/12 17:28:57 UTC: «le immagini dei pregen sono adottar e quindi entrano nel repo»"
+stato = "approvata"
+congelato = ["l'immagine adottata: non si ritocca senza richiesta del DM"]
+modificabile = ["posa e fondo di una scena nuova"]
+generazione = {modello = "Google Gemini; modello non dichiarato"}
+mancano = ["prompt (non conservato)", "seme", "modello"]
+origine = "generata dal DM con Gemini"
+licenza = "Termini di servizio Google e Prohibited Use Policy, riletti il 31/12"

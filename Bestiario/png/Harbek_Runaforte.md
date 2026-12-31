@@ -16,3 +16,5 @@ Benchmark: PF T1-1 riga 12: CA 22 vs 27 (sotto) / pf 114 vs 165 (sotto) / CD di 
 <!-- storico -->
 Prima della correzione (2026-10-16): PF 108 (12d8+48), Tempra +12, martello +12, Scacciare 7/giorno, slot 6/6/5/5/4/3/2 con CD 15 + livello.
 <!-- /storico -->
+
+![Harbek Runaforte](../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/harbek-runaforte.jpg)

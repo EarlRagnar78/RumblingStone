@@ -16,3 +16,5 @@ Benchmark: PF T1-1 riga 13: CA 26 vs 28 (2 sotto) / pf 142 vs 180 (sotto) / atk 
 <!-- storico -->
 Prima della correzione (2026-10-16): CA 24, martello +20/+15/+10, PF 142 (13d10+65).
 <!-- /storico -->
+
+![Borin Giuraferro](../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/borin-giuraferro.jpg)

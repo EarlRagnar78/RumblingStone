@@ -22,3 +22,5 @@ Benchmark: PF T1-1 riga 12: CA 20 vs 27 (sotto) / pf 102 vs 165 (sotto) / atk +2
 <!-- storico -->
 Prima della correzione (2026-10-16): CA 20, PF 98 (12d8+36), Tempra +11, arco +18/+13/+8, asce +15/+10.
 <!-- /storico -->
+
+![Dara Occhiolesto](../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/dara-occhiolesto.jpg)

@@ -312,6 +312,9 @@ Esempio reale di handout con immagine:
 - [ ] Ridimensionata (≤ ~2 MB) prima del commit
 - [ ] Riga aggiunta all'**atlante asset** con «quando mostrarla»
 - [ ] Scheda del prompt aggiornata a ✅ col nome del file
+- [ ] Immagine adottata: la sua voce in
+      [`PROMPT-ADOTTATI.md`](../../campaign/ai-media-prompts/PROMPT-ADOTTATI.md)
+      (prompt veri, modifiche in ordine; se manca, «prompt non conservato»)
 - [ ] Se va in un booklet: rigenerato con `dm.py booklet <manifest>`
 
 ---
@@ -395,7 +398,8 @@ Da fare **allo zoom**, ritagliando a piena risoluzione (mai sulla miniatura).
 4. Copricapi distinti (berretto, cappello, velo, rete).
 5. Oggetti in mano: quali e quanti, confrontati con Gemini; l'astrolabio deve
    essere in mano a chi lo tiene in Gemini.
-6. Arti: nessun braccio o mano in più o senza corpo.
+6. Arti: nessun braccio o mano in più o senza corpo. Contare anche i piedi,
+   compresi quelli coperti da fumo o da altre figure.
 7. Bordi: barba, lembi di manica, bordo dei ritagli.
 8. Incarnato coerente, nessun testo o runa.
 9. Il confronto affiancato ha Gemini a sinistra.
@@ -469,7 +473,7 @@ voce `riferimento`.
 | Stendardo del Drappo | tavola v28 | vale solo per quel modulo |
 | Ritratto a mezzo busto | Balvar Fuocospento, capofila della serie ARC-07 | taglio, luce e resa; fatti con Canva AI, con Klein il livello va dimostrato |
 | Ritratto a figura intera | manca | stile della serie ARC-07; sarà quello scelto fra Grimjaw e l'orog |
-| Veduta panoramica di giorno | manca | in rifacimento |
+| Veduta panoramica di giorno | `08_La Battaglia Di Hammerfist/immagini/hammerfist-s1-orda-di-giorno.webp` | adottata il 31/12 |
 | Mappe: panoramica giorno e notte, tattica di giorno, interni, percorso a fogli | vedi il registro | |
 | Mappa tattica di notte, mappa di territorio o città | manca | |
 

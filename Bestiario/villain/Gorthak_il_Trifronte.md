@@ -17,3 +17,7 @@ Boost log: 2026-11-25 — armi dell'ettin SRD al posto dei due randelli: due ste
 Fino al 2026-11-25: due randelli +1, col secondo braccio a metà Forza.
 Prima della correzione (2026-10-16): CA 22 (+3 armatura), PF 195 (15d8+120), Tempra +17, Volontà +8, tre randelli +20/+15/+10 (2d6+9), Furia sotto i 97 pf.
 <!-- /storico -->
+
+![Gorthak il Trifronte](../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/gorthak-il-trifronte.jpg)
+
+**Aspetto**: pelle grigio-bruna; tre facce da gigante con la barba rada, i denti rotti e gli occhi giallastri `[CANONE — DM 2026-12-31, ritratto adottato]`

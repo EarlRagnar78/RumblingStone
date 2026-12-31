@@ -80,7 +80,7 @@ front rides General Grimjaw — a massive, heavily scarred Orog (half
 orc, half ogre) wearing spiked demonic black armor that seems to glow 
 with internal heat. He rides a monstrous armored worg. Beside him stands 
 Gorthak, a colossal three-headed Ettin giant wearing pieced-together 
-plate armor and holding three massive spiked clubs. Behind them, 
+plate armor and holding two massive spiked morning stars. Behind them, 
 endless ranks of disciplined hobgoblin infantry hold shields painted 
 with a bloody red hand. Siege weapons (catapults and towers) loom in 
 the mist behind the army. The sky is dark with storm clouds.

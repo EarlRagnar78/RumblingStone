@@ -30,7 +30,7 @@ attacchi:
 voci:
   - Talenti: Arma Focalizzata (spada bastarda), Arma Specializzata (spada bastarda), Critico Migliorato (spada bastarda), Volontà di Ferro, Attacco Poderoso, Incalzare, Arma Focalizzata Superiore (spada bastarda), Competenza nelle Armi Esotiche (spada bastarda), Robustezza, Robustezza Migliorata, Iniziativa Migliorata
   - Equipaggiamento da combattimento: 2 pozioni di cura ferite gravi
-  - Altro equipaggiamento: armatura completa +2, scudo pesante di acciaio +1, spada bastarda +1, mantello della resistenza +2, amuleto dell'armatura naturale +1, anello di protezione +1
+  - Altro equipaggiamento: armatura completa +2, scudo pesante di acciaio +1, spada bastarda +1, mantello della resistenza +2, amuleto dell'armatura naturale +1, anello di protezione +1, guanto sinistro con cinghie che reggono l'arco (ha solo il pollice; statistiche invariate) `[CANONE — DM 2026-12-31, card]`
 fonte: ricostruzione del repo, 2026-11-26 — ⚠ Non SRD (orog, Signore della Guerra, Robustezza Migliorata)
 ```
 
@@ -88,3 +88,5 @@ Prima della correzione (2026-10-16): CA 25 (+9 armatura), Tempra +16, danno 1d10
 era (fino al 2026-11-26): GS 14, Guerriero 10 / Signore della Guerra 3; For 22 Des 13 Cos 26 Int 14 Sag 13 Car 16; CA 26 (+1 Des, +1 schivare), contatto 12, colto alla sprovvista 24; PF 178 (13d10+107); Iniziativa +5; Temp +18, Rifl +8, Vol +10; Lotta +19; spada +22/+17/+12 (1d10+9), in Furia +24/+19/+14 (1d10+11); arco +15/+10/+5; Presenza CD 19; Ascoltare +13, Osservare +13; Schivare e Incalzare Potenziato fra i talenti; Morale: pozione sotto 60, ritirata sotto 30, fuga dell'assedio sotto 89.
 era: Benchmark PF T1-1 riga 14: CA 26 vs 29 (3 sotto) / pf 178 vs 200 (sotto) / atk +22 vs +23 (1 sotto) / CD presenza 19 vs 22 (sotto) / TS buono +18 vs +17 (sopra).
 <!-- /storico -->
+
+![Il generale Grimjaw](../../08_La%20Battaglia%20Di%20Hammerfist/immagini/ritratti/generale-grimjaw.jpg)

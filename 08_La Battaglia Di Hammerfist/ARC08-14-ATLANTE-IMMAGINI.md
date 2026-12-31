@@ -51,6 +51,8 @@
 | `05bis.webp` | 🟡 | variante di `05` (fortezza) | 2 | — | alt di 05 | `hammerfist-s2-fortezza-alt.webp` |
 | `07-bis.webp` | 🟡 | variante di `07` (soffio drago) | 2 | 3.3 | alt di 07 | `hammerfist-s2-soffio-drago-alt.webp` |
 | `09-bis.webp` | 🟡 | variante di `09` (ponte) | 3 | 3.4 | alt di 09 | `hammerfist-s3-ponte-sospeso-alt.webp` |
+| `hammerfist-s1-cavaliere-sul-drago.webp` | ✅ | 1A-3 Il drago e il suo cavaliere, dal Torrione | 1 | `immagini/PROVENIENZA.txt` | Cannocchiale puntato sul cielo, tiro 35 o più | `hammerfist-s1-cavaliere-sul-drago.webp` |
+| `hammerfist-s1-orda-di-notte.webp` | ✅ | 1A-3 B L'orda ferma, di notte, a occhio nudo | 1 | `immagini/PROVENIENZA.txt` | Di notte, quando guardano dal Torrione senza cannocchiale | `hammerfist-s1-orda-di-notte.webp` |
 
 ## 3. Mappe tattiche (griglia/vista dall'alto) — root `immagini/`
 

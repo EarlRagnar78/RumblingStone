@@ -8384,7 +8384,7 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Conferma:** il 31/12 13:09:57 UTC Jfs approva il foglio delle candidate (cmsg_019sykApdKEBBe8D8NJyiFEGSqqC5x6tq7YdQQfvc1EaPz) e chiede mani e dita corrette e niente glitch: cancello bloccante in GUIDA-IMMAGINI §9.4, il ritocco locale sul Klein non è provato.
 - **Numero:** MS-0668.
 
-### MS-0673 · 2026-12-31 · R-396: vedute dell'orda e ritratti di ARC-08 a canone
+### MS-0670 · 2026-12-31 · R-396: vedute dell'orda e ritratti di ARC-08 a canone
 
 - **Data:** 2026-12-31
 - **PR:** —
@@ -8397,4 +8397,4 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Poi, stesso giorno:** adottate la veduta di giorno e i sette ritratti dei cattivi (Jfs 17:10:56Z) e portati nel repo i sei pregen (17:28:57Z, «le immagini dei pregen sono adottar e quindi entrano nel repo»), generati da Jfs con Gemini, prompt non conservati. La scelta supera quella precedente di tenerli fuori dal repo.
 - **Questioni aperte:** i ritratti dei sei alleati; la veduta dagli spalti. Differenze note e non corrette: nel cavaliere ala destra fuori quadro, nessuno stendardo con la mano rossa, truppa a pelle verde; nei pregen rune decorative senza significato (Borin, Harbek, Ragnhild) e corda dell'arco di Dara ambigua.
 - **Rimandi:** ADR-0019, ADR-0015.
-- **Numero:** MS-0673, provvisorio fino al via del coordinatore.
+- **Numero:** MS-0670, provvisorio fino al via del coordinatore.

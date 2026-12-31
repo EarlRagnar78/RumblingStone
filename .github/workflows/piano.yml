@@ -327,6 +327,8 @@ jobs:
     # R-142: il blocco piano:inizio/fine cambia a ogni Visto e a ogni promozione. Lo scrive
     # un solo job, su main, con una sola PR a ramo fisso (come il gestore degli ADR
     # prenotati prende il numero): niente conflitti fra PR parallele.
+    # La barra della prossima versione nel README (release:inizio/fine) la scrive lo stesso
+    # comando: il commit con -a porta i due file.
     # R-243 (correzione dell'11/12): non più a ogni push su main, che con 50 merge al giorno
     # dava 15 riallinei uniti, ma ogni tre ore e solo con main fermo; a mano, sempre.
     # R-259: anche dal giro, con repository_dispatch «piano-readme», che passa dalla quiete.
@@ -368,7 +370,7 @@ jobs:
           fi
           python3 scripts/piano_ripresa.py --aggiorna-readme
           if git diff --quiet; then
-            echo "Il blocco del cruscotto (docs/reference/LAVORO-RIMASTO.md) è già allineato." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "I blocchi generati (cruscotto e barra del README) sono già allineati." | tee -a "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           # R-243: con una PR in auto-merge il riallineo aspetta (uscita 3, non errore): la corsa
@@ -393,7 +395,7 @@ jobs:
           if [ -z "$n" ]; then
             n=$(gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="Piano: riallinea il blocco del README" \
               -f head="$ramo" -f base=main -F draft=false --jq .number \
-              -f body="Blocco piano:inizio/fine di docs/reference/LAVORO-RIMASTO.md rigenerato da \`piano_ripresa.py --aggiorna-readme\`. Lo scrive solo il job «readme», con questa PR a ramo fisso.
+              -f body="Blocco piano:inizio/fine di docs/reference/LAVORO-RIMASTO.md e barra release:inizio/fine di README.md rigenerati da \`piano_ripresa.py --aggiorna-readme\`. Lo scrive solo il job «readme», con questa PR a ramo fisso.
 
           Nodo: nessuno (blocco generato)")
           fi

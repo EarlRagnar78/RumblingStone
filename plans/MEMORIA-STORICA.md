@@ -8300,3 +8300,16 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** EL = 2 log2 della somma di 2^(GS/2): 9 hobgoblin e sergente GS 6 = 9,4; sergente GS 7 = 9,75; con la pattuglia 11,2 e 11,4.
 - **Rimandi:** MS-0656, `ARC08-DEF-1` A.4-bis.
 - **Numero:** MS-0662.
+
+### MS-0663 · 2026-12-30 · La barra della prossima versione nel README
+
+- **Data:** 2026-12-30
+- **PR:** —
+- **ADR:** ADR-0190
+- **Nodo:** R-417
+- **Temi:** readme barra rilascio milestone avanzamento cruscotto piano_ripresa
+- **Origine:** richiesta del DM (Jfs, 30/12): una barra che segni quanto manca alla prossima release.
+- **Testo:** la barra si calcola dai nodi del piano per la versione più bassa senza `## [X.Y.Z]` in `CHANGELOG.md`, sta in testa al README e nel cruscotto, e la scrive `--aggiorna-readme` (stesso job «readme»). La riga dice che i nodi fatti non bastano: la prontezza la misura `milestone_pronte.py`. Scartato il badge `github/milestones/progress-percent` di shields.io, che conta issue e PR chiuse.
+- **Misura:** il 30/12 la milestone GitHub v1.2.0 aveva 168 chiuse e 0 aperte (100%), il piano 33 nodi fatti su 35 (aperti R-292 e R-322). README a 228 righe, al tetto: le due righe della barra sono compensate ricomponendo due paragrafi di «Versioni e rilasci» senza cambiarne le parole.
+- **Questioni aperte:** nessuna.
+- **Numero:** MS-0663.

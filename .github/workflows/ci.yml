@@ -687,7 +687,7 @@ jobs:
       # suite intera.
       - name: Unit tests — pytest (ADR-0037 em. 2026-09-21 e 2026-10-23; xdist, ADR-0099)
         run: |
-          python -m pytest scripts/tests -q -n auto -m "not scrive_nel_repo"
+          python -m pytest scripts/tests -q -n auto -m "not scrive_nel_repo" --durations=25
           python -m pytest scripts/tests -q -m scrive_nel_repo
 
       - name: dm.py unified CLI smoke test (K-C3)

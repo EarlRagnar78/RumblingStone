@@ -20,6 +20,8 @@ Faerûn, 1372 DR), per un tavolo adulto di PG al 13° livello.
 [Piani](plans/INDEX.md) ·
 [Changelog](CHANGELOG.md)
 
+Avanzamento · <!-- release:inizio -->**Prossima versione: v1.3.0** `██████████░░░░░░░░░░` 50% · 6 nodi fatti su 12 · aperti: R-228, R-033, R-245, R-397, R-434, R-421 ([elenco](docs/reference/LAVORO-RIMASTO.md)). Nodi fatti non vuol dire release pronta: i [criteri](plans/milestone.json) sono di più, e li misura `python3 scripts/milestone_pronte.py`.<!-- release:fine -->
+
 </div>
 
 ---
@@ -188,16 +190,14 @@ Il registro dei punti ancora aperti, con le ondate e la percentuale di chiusi, s
 
 ## Versioni e rilasci
 
-Le versioni seguono il [versionamento semantico](https://semver.org/lang/it/)
-e i cambiamenti sono in [CHANGELOG.md](CHANGELOG.md). **Rilasciare è unire una
-PR** ([ADR-0100](plans/adr/ADR-0100-il-rilascio-e-una-pr.md)): il workflow
-Release crea il tag, pubblica l'archivio riproducibile delle skill con le
-impronte SHA-256 e un'attestazione di provenienza Sigstore. Come verificare un
-archivio scaricato è in [docs/how-to/RILASCIO.md](docs/how-to/RILASCIO.md).
+Le versioni seguono il [versionamento semantico](https://semver.org/lang/it/) e i cambiamenti
+sono in [CHANGELOG.md](CHANGELOG.md). **Rilasciare è unire una PR**
+([ADR-0100](plans/adr/ADR-0100-il-rilascio-e-una-pr.md)): il workflow Release crea il tag, pubblica
+l'archivio riproducibile delle skill con le impronte SHA-256 e un'attestazione di provenienza
+Sigstore. Come verificare un archivio scaricato è in [docs/how-to/RILASCIO.md](docs/how-to/RILASCIO.md).
 
-La piattaforma è una sola: **Python 3.13 ovunque**, e ogni componente di terzi
-sta in uno dei tre canali unstable, testing e stable, come i pacchetti in
-Debian ([ADR-0099](plans/adr/ADR-0099-la-piattaforma-ha-tre-canali-come-debian.md)).
+La piattaforma è una sola: **Python 3.13 ovunque**, e ogni componente di terzi sta in uno dei tre
+canali unstable, testing e stable, come i pacchetti in Debian ([ADR-0099](plans/adr/ADR-0099-la-piattaforma-ha-tre-canali-come-debian.md)).
 
 ## Contribuire
 

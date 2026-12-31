@@ -11,6 +11,8 @@ Nel diagramma, il verde è un'ondata chiusa, l'ambra un'ondata iniziata e il gri
 <!-- piano:inizio -->
 Registro del lavoro rimasto: 358 punti, 24.6% chiusi ([piano](../../plans/PIANO-RIPRESA-ORCHESTRATA.md), generato da `scripts/piano_ripresa.py --aggiorna-readme`).
 
+**Prossima versione: v1.3.0** `██████████░░░░░░░░░░` 50% · 6 nodi fatti su 12 · aperti: R-228, R-033, R-245, R-397, R-434, R-421. Nodi fatti non vuol dire release pronta: i [criteri](../../plans/milestone.json) sono di più, e li misura `python3 scripts/milestone_pronte.py`.
+
 ```mermaid
 graph LR
   A["A · Debito di infrastruttura<br/>5/10"]:::incorso

@@ -1644,8 +1644,8 @@ I piani che ne hanno già uno restano dov'erano: R-008, R-049, R-056, R-071, R-0
   - Chiusura: Il README mostra la prossima versione, la percentuale dei nodi fatti e quelli aperti, con scritto che «nodi fatti» non vuol dire «release pronta»; il blocco è generato e la CI ne controlla la forma.
   - Misura: `python3 scripts/piano_ripresa.py --check-readme`.
   - Criteri:
-    - [ ] la barra è nel README · `grep -q 'Prossima versione' README.md`
-    - [ ] i blocchi generati sono in pari col piano · `python3 scripts/piano_ripresa.py --check-readme`
+    - [x] la barra è nel README · `grep -q 'Prossima versione' README.md`
+    - [x] i blocchi generati sono in pari col piano · `python3 scripts/piano_ripresa.py --check-readme`
 
 - [ ] **R-418** Le milestone non vanno in stallo: nessun nodo aspetta una release successiva alla sua
   - Padre: G · Resp: `sviluppatore` → `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: regola di Jfs del 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEG7aCphd4adzgZ3yupf44CQ1) · Milestone: continuo

@@ -26,7 +26,7 @@ I prompt stanno in [PROMPT-RITRATTI-E-TAVOLE-ARC07.md](../../07_il%20Portale%20D
 
 ## ARC-08
 
-I ritratti dei pregen e dei cattivi stanno in `08_La Battaglia Di Hammerfist/immagini/ritratti/`; una copia di lavoro è in `/mnt/project-files/ritratti-arc08/`, fuori dal repo. I sei pregen (Borin, Dara, Harbek, Nala, Ragnhild, Yrsa) li ha caricati il DM il 30/11: **prompt non conservati**.
+I ritratti dei pregen e dei cattivi stanno in `08_La Battaglia Di Hammerfist/immagini/ritratti/`; una copia di lavoro è in `/mnt/project-files/ritratti-arc08/`, fuori dal repo. I sei pregen (Borin, Dara, Harbek, Nala, Ragnhild, Yrsa) li ha caricati il DM il 30/11: **prompt non conservati**. I mezzi busti dei cattivi sono ritagli dei ritratti, **in attesa del sì del DM**.
 
 ### Cavaliere sul drago
 

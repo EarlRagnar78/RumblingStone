@@ -91,7 +91,7 @@ def test_fronti_e_gorthak():
 
 
 def test_breccia_del_cancello_giorni_2_e_3():
-    cita("19", 236, "il fronte del Cancello è 4"); cita("D2", 1652, "dall'alba il fronte del Cancello è 4")
+    cita("19", 236, "il fronte del Cancello è 4"); cita("D2", 1656, "dall'alba il fronte del Cancello è 4")
     b = battaglia(); b.g = 2
     assert b.fronte(b.sett["Cancello"]) == 4
     b.g = 1
@@ -315,8 +315,8 @@ def test_mina_spenta_di_default_non_cambia_la_battaglia():
 
 
 def test_mina_pesa_al_giorno_3_sulla_torre_est():
-    # ARC08-DEF-2 r.2329-2345: torre non fermata = balista muta, 1d4 PFU ai reparti, una tacca, morale −2
-    cita("D2", 2497, "Se nessuno scende")
+    # ARC08-DEF-2 r.2337-2353: torre non fermata = balista muta, 1d4 PFU ai reparti, una tacca, morale −2
+    cita("D2", 2505, "Se nessuno scende")
     b = sim.Battaglia(politica="niente", seed=7, mina="pesa", p_fermata=0.0)
     b.g = 3
     b.applica_mina()
@@ -343,7 +343,7 @@ def test_worg_fianco_porta_il_lupo_in_testa_al_settore_senza_eroe():
 
 
 def test_rampa_spenta_di_default_e_fronte_piu_uno_se_intatta():
-    # ARC08-DEF-2 r.1519-1537, r.1555: la rampa del Muro Est resta se il Coro non la fa crollare
+    # ARC08-DEF-2 r.1523-1541, r.1559: la rampa del Muro Est resta se il Coro non la fa crollare
     assert sim.PARAMETRI["rampa"] == "no"
     b = sim.Battaglia(politica="niente", seed=7, rampa="intatta", p_rampa_rotta=0.0)
     b.g = 3

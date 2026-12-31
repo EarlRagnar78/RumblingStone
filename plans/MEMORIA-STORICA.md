@@ -8313,3 +8313,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Misura:** il 30/12 la milestone GitHub v1.2.0 aveva 168 chiuse e 0 aperte (100%), il piano 33 nodi fatti su 35 (aperti R-292 e R-322). README a 228 righe, al tetto: le due righe della barra sono compensate ricomponendo due paragrafi di «Versioni e rilasci» senza cambiarne le parole.
 - **Questioni aperte:** nessuna.
 - **Numero:** MS-0663.
+
+### MS-0664 · 2026-12-31 · R-435: nomi italiani dei mostri nel lessico
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-435
+- **Temi:** lessico italiano mostri nomi manuale traduzione classi di prestigio Crystal Keep
+- **Origine:** elenchi italiani caricati da Jfs il 30/12.
+- **Testo:** nel repo solo nomi, tipo e pagina; la fonte di ogni riga dice che il nome non è ufficiale. I PDF restano fuori.
+- **Misura:** righe «mostro» in `scripts/lessico_it_35.tsv` da 31 a 91.
+- **Questioni aperte:** 48 gruppi GS, tipo e taglia non univoci; 3 coppie dubbie fuori; classi di prestigio senza abbinamento inglese.
+- **Rimandi:** R-435.
+- **Numero:** MS-0664.

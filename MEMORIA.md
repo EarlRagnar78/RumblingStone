@@ -97,12 +97,12 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-30 | … | R-409…R-417 e R-419 (test a tempo instabile): nodi per il lavoro dell'ordine de… | ✅ nove nodi scritti; i loro criteri sono falsi alla nascita |
 | 2026-12-30 | … | R-409: eccezione «lotto di Visti» in `--diff-nodo` (al massimo 10 nodi fra Vist… | 🟡 test verdi; `--appesi` in `piano.yml` è non bloccante; il job del lotto può fallire ma non è fra i controlli richiesti dal ruleset di `main`; non ancora gira… |
 | 2026-12-30 | … | R-418: le milestone non vanno in stallo (`--check` boccia la dipendenza aperta… | 🟡 `--check` integro (prima 1 violazione, R-322); R-410 resta da fare |
-| 2026-12-28 | … | R-386: il piano approvato dal DM entra nel repo con dieci nodi in un'ondata nuo… | 🟡 Coi fatti rimessi a posto il testo nuovo è scelto 3 volte su 4; il pilastro guida si riconosce in 2 box su 5, prima e dopo. In `ARC07-DEF-1` entrano Moradin… |
+| 2026-12-30 | … | Con la 1.2.0 si apre il lotto K (incontro tarato sul gruppo): la voce… | 🟡 lotto K da fare |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 338 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 656 voci, l'ultima MS-0656 del 2026-12-30 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 657 voci, l'ultima MS-0657 del 2026-12-30 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

@@ -17,9 +17,24 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 
 ## [Non rilasciato]
 
+## [1.2.0] - 2026-12-31
+
+### Cosa porta la 1.2.0, e cosa no
+
+La milestone «Regole complete: 3.5, SRD e PF1e» ha i suoi criteri in `plans/milestone.json`. Le misure qui sotto sono del 30/12.
+
+- `misura_plugin_regole.py --check` copre tutte le righe delle aree dichiarate e trova giuste tutte quelle verificabili: D&D 3.5 791 su 791, Pathfinder 1e 1059 su 1059 (ADR-0121).
+- `verifica_scheda.py` dà 0 violazioni sulle 130 schede di `Bestiario/` e gira fra i controlli richiesti su `main`.
+
+Cosa la 1.2.0 **non** promette:
+
+- 68 righe delle schede, in 40 file, restano non verificabili: la fonte legale non le prova o il lettore non le legge ancora. Il lavoro è il nodo R-322, sulla 1.6.0.
+- Quattro armi Pathfinder dei libri oltre il Core non hanno il nome italiano nel lessico e non si verificano (id rifle, mindrender, nuclear resonator, stun baton).
+- Le regole nuove contro i gap trovati dopo il congelamento della milestone vanno nelle release successive.
+- Il contenuto di gioco non è coperto dal versionamento.
+
 ### Corretto
 
-- Mappe: il render con i cartigli delle quote è di nuovo rapido (`validate_maps.py` da 408 s a 97 s), e sul cartiglio del cortile di Hammerfist nel 372 (M7-B), anche nella copia dei giocatori, al posto della marca «[CANONE — DM …]» ora c'è il luogo.
 - ARC-07, piano della Terra: la battuta di Moradin prima della partenza non anticipa più il Tempio, il guardiano e i Cristalli Viventi, e il box dell'orizzonte descrive solo ciò che si vede dalle piattaforme (oceano e Tempio compaiono alla Scena 6). Booklet della serata e volume dell'arco sono aggiornati nei sorgenti `.hb.md`.
 - ARC-08, battaglia campale: nella tabella del bianco di DEF-1 i nove numeri erano più bassi di 1 rispetto all'orda terrificante. Il libretto e la parte del DM dicono meglio che cosa decide il conto di fine assedio, quanti reparti guida il capitano di chi ha perso l'eroe e i bonus di Dara, compreso il +1 a colpire entro 9 metri.
 - ARC-08: il Nemico Prescelto di Dara Occhiolesto è quello del ranger 8°
@@ -27,7 +42,11 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
   ricalcolati.
 
 ### Aggiunto
+- ARC-08: la carica contro gli arieti di Hammerfist si gioca in sella, con la scheda del fronte (#1169).
+- ARC-08: ultimi ritocchi per la prova del 6 gennaio (tempi a piedi, il Cavaliere di Fauci in sella senza scudo, due box di Fauci, cartigli e riferimenti di quota) (#1171).
+- ARC-08: la marcia dell'orda su Hammerfist ha le sue mappe (in colonna e nella sosta di notte), i fogli a figure e le regole del sabotaggio notturno e del cannocchiale (#1168).
 - Mappe: la quota si legge in un cartiglio sul disegno. Con la direttiva `@cartellino` (campo `cartellini` nel JSON) ogni livello ha il suo, sul punto a cui si riferisce. Nella 1A-3 di Hammerfist il drago passa sul fianco ovest
+- Mappe: il render con i cartigli delle quote è di nuovo rapido (`validate_maps.py` da 408 s a 97 s), e sul cartiglio del cortile di Hammerfist nel 372 (M7-B), anche nella copia dei giocatori, al posto della marca «[CANONE — DM …]» ora c'è il luogo.
 - ARC-08: le schede dei sei eroi si stampano a riquadri e tabelle, compresi attacchi, Classe Armatura, talenti, tratti, equipaggiamento e Punto eroe, con la velocità anche in quadretti. Nei master da stampare c'è la direttiva `<!-- tabella: numeri -->` per i riquadri dei numeri.
 - ARC-08: Dara Occhiolesto ha il Nemico Prescelto del ranger di 8° livello: +4 contro gli orchi (era +6), +2 contro i giganti (era +4), niente contro i draghi (era +2). Chi gioca Dara ristampa il suo foglio: contro gli orchi l'arco passa da +27 a +25 e i danni da 1d8+12 a 1d8+10. Schede, assedio e percentuali dei duelli sono ricalcolati.
 - Cortile di Hammerfist nel 372 (M7-B): la mappa vera al posto dello schizzo degli argani, in copia del DM e copia dei giocatori. La porta segreta è in B10, nel muro ovest, e si scende dal fianco ovest (anche in M7-A e M7-R).

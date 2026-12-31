@@ -1524,6 +1524,14 @@ I piani che ne hanno già uno restano dov'erano: R-008, R-049, R-056, R-071, R-0
     - [ ] la correzione cita il nodo · `grep -q 'R-419' scripts/tests/test_mcp_sola_lettura.py`
     - [ ] il file passa con 4 processi · `python3 -m pytest -q -n 4 scripts/tests/test_mcp_sola_lettura.py`
 
+- [ ] **R-420** Lotto K: l'incontro tarato sulla composizione del gruppo
+  - Padre: E · Resp: `integratore-dm`, poi `regolista` e `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: scelta di Jfs del 13/11 sulla card D5 (parte quando la v1.2.0 è chiusa), voce `generatore-lotto-k` di `plans/adozioni-in-attesa.json` · Milestone: continuo
+  - Chiusura: `suggest_encounter` ha un'opzione che tara l'incontro sul gruppo (pressione, non contromisure), dichiara per ogni PG su cosa ha presa e si rifiuta quando non ci riesce; a parità di seme l'uscita è la stessa. Il criterio è quello di `plans/PIANO-GENERATORE-CREATURE-E-PNG.md` §10.
+  - Misura: `python3 -m pytest -q scripts/tests -k composizione`.
+  - Criteri:
+    - [ ] i tre comportamenti hanno i loro test · `python3 -m pytest -q scripts/tests -k composizione`
+    - [ ] la voce è chiusa come adottata · `grep -A12 'generatore-lotto-k' plans/adozioni-in-attesa.json | grep -q '"stato": "adottata"'`
+
 ## 9. Ondata G · Questo piano e la sua misura
 
 - [x] **R-090** Scrivere il piano, ADR-0161 e `scripts/piano_ripresa.py`, in una PR in bozza

@@ -616,6 +616,9 @@ in GS reale.
 > misura `adozioni_in_attesa.py` (voce `generatore-lotto-k`: `## [1.2.0]` in
 > `CHANGELOG.md`), e la CI lo dice quando scatta.
 >
+> ▶ **2026-12-30: la 1.2.0 si rilascia e il lotto K si apre.** La voce passa a
+> «da adottare» e il lavoro è il nodo R-420 del piano master.
+>
 > ⚠️ **Proposta, non autorizzata** (fino al 2026-11-13). Nasce da una domanda del DM: *«il generatore
 > ha qualcosa per generare il gruppo di incontro che lavora meglio contro un
 > gruppo di incantatori o guerrieri o misti? ha senso?»*

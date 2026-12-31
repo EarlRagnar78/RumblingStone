@@ -1095,6 +1095,10 @@ Ogni nodo ha il campo `Milestone:` (`v1.1.0`…`v1.5.0`, `continuo` o
 `da-collocare`) e la prontezza di una milestone si calcola dai nodi più i
 criteri di uscita, non dai contatori di GitHub
 ([ADR-0177](../../plans/adr/ADR-0177-ogni-nodo-del-piano-dichiara-la-sua-milestone.md)).
+Un nodo non sta su una release precedente a quella di una sua dipendenza
+aperta, e `--check` boccia il piano se succede
+([ADR-0205](../../plans/adr/ADR-0205-le-milestone-non-vanno-in-stallo.md),
+proposta).
 La sveglia del coordinatore chiude un'azione con la prova dell'effetto:
 `--eseguite CHIAVE=PROVA` rifiuta una chiave senza prova (`msg:`, `stato:`,
 `pr:`, `nodo:`, `visto:` o `salto:`), e il giro dopo verifica che l'effetto ci

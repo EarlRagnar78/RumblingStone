@@ -32,7 +32,7 @@
       "decisione": "Jfs, 2026-11-13 23:40, card del thread audit (D5 del piano di recupero): in attesa, parte quando la milestone v1.2.0 (regole complete) e' chiusa",
       "cosa_porterebbe": "suggest_encounter con un'opzione che tara l'incontro sulla composizione del gruppo: pressione, non contromisure; almeno un bersaglio su cui ogni PG ha presa, o il tool si rifiuta",
       "perche_non_ora": "il lotto legge le regole complete (lotti di ADR-0126) che la v1.2.0 chiude; tararlo prima vuol dire rifarlo",
-      "stato": "in attesa",
+      "stato": "da adottare",
       "condizione": {
         "misura": "versione_rilasciata",
         "versione": "1.2.0",

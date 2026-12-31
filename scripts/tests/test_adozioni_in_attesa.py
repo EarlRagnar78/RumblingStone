@@ -95,9 +95,25 @@ class TestAdozioniInAttesa(unittest.TestCase):
                 AD.CHANGELOG = originale
 
     def test_il_lotto_k_scatta_al_rilascio_della_1_2_0(self):
+        # Il lotto si è aperto col rilascio (R-420): sul registro vero è «da adottare»,
+        # e qui si prova che la stessa voce rimessa in attesa morderebbe ancora.
         AD.MISURE["versione_rilasciata"] = lambda **_: (True, "finta")
         AD.MISURE["file_rimaneggiati_senza_storia"] = lambda **_: (False, "finta")
-        self.assertEqual(AD.main(["--check"]), 1)
+        originale = AD.REGISTRO
+        dati = json.loads(originale.read_text(encoding="utf-8"))
+        voce = next(v for v in dati["adozioni"] if v["id"] == "generatore-lotto-k")
+        self.assertEqual(voce["condizione"]["versione"], "1.2.0")
+        self.assertEqual(voce["stato"], "da adottare")
+        voce["stato"] = "in attesa"
+        with tempfile.TemporaryDirectory() as tmp:
+            copia = Path(tmp) / "r.json"
+            copia.write_text(json.dumps(dati), encoding="utf-8")
+            try:
+                AD.REGISTRO = copia
+                self.assertEqual(AD.main(["--check"]), 1)
+            finally:
+                AD.REGISTRO = originale
+        self.assertEqual(AD.main(["--check"]), 0)
 
     def test_una_condizione_accesa_morde(self):
         AD.MISURE["file_rimaneggiati_senza_storia"] = lambda **_: (True, "finta")

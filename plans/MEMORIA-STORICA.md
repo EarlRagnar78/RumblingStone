@@ -8220,3 +8220,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** il cavaliere in sella lascia lo scudo (CA 23), usa pelle coriacea, sfocatura, mantello +1, forza del toro e arma corrotta: carica +21, 3d8+66, critico 5d8+110, TS +16/+7/+7. A piedi con la spada a due mani CA 23; in Sessione 4, senza riposo, pozioni e incantesimi sono spesi. Il drago è «quasi all'altezza della cima della torre», il cavaliere «legato alla spalla». Il cartiglio del cortile interno passa da S6 a T13, la linea hobgoblin è a «circa 570 m», le cisterne dicono rispetto a che cosa è il dislivello.
 - **Questioni aperte:** la proposta «chi fa 35 sul drago non può essere sorpreso alla prima comparsa» non è applicata: nella Scena 7 il drago non attacca per primo, quindi la regola non avrebbe effetto. Il +2 di formazione sul morale e la soglia della Chiamata restano come scelti dal coordinatore.
 - **Numero:** MS-0656, provvisorio fino all'unione su main.
+
+### MS-0657 · 2026-12-30 · Il rilascio 1.2.0 fa scattare il lotto K del generatore
+
+- **Data:** 2026-12-30
+- **PR:** #1167
+- **ADR:** ADR-0076
+- **Nodo:** R-420
+- **Temi:** rilascio 1.2.0 adozioni in attesa generatore lotto K incontro composizione gruppo note di rilascio
+- **Origine:** Jfs 30/12 (cmsg_019sykApdKEBBe8D8NJyiFEGFa58o3TCbfpX1x8M8Fhyjt), avanti con la 1.2.0; la scelta sul lotto K è la card D5 del 13/11.
+- **Testo:** con `## [1.2.0]` nel CHANGELOG, `adozioni_in_attesa.py --check` esce 1 sulla voce `generatore-lotto-k` e ferma «Validate skills & scripts». La voce passa a «da adottare» e il lotto diventa il nodo R-420.
+- **Decisioni:** il lotto si apre soltanto, il codice non entra nella 1.2.0.
+- **Misura:** prima, `--check` esce 1 sulla bozza di rilascio; dopo, 0.
+- **Revisione della documentazione (R-080):** il 31/12 `--readme-adr` (197 ADR), `--readme-fatti` (36 diagrammi, 18 skill) e `documentazione_allineata.py --debito --check` passano senza lacune, prima e dopo: nessuna correzione. Letti a mano la tabella delle cartelle del README, i moduli autonomi, il blocco del piano e la sezione sulle milestone: niente di superato trovato.
+- **Questioni aperte:** nessuna sul rilascio; il lotto K resta da fare (R-420).
+- **Numero:** MS-0657.

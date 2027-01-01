@@ -3114,8 +3114,8 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Limiti: non tocca gli scontri di Lhesper e del Palio, che non sono stati misurati uno per uno.
   - Criteri:
     - [ ] a. il Rituale dichiara la taratura sul 13° · `grep -qE "(APL|livello) 13" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Rituale-COMPLETO-SCALE.md"`
-    - [ ] b. nel Rituale non c'è più il rito al Day 21 · `test "$(grep -c "Day 21" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Rituale-COMPLETO-SCALE.md")" = 0`
-    - [ ] c. nessun file dell'arco fa cadere Nimon's Gap al Day 26, né conta quattro o cinque giorni dal rito alla caduta · `test "$(grep -rhE "Nimon's Gap.*(Day 26|giorni)|Day 26.*Nimon's Gap|cadono 5 giorni" --include=*.md "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist" | wc -l)" = 0`
+    - [x] b. nel Rituale non c'è più il rito al Day 21 · `test "$(grep -c "Day 21" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Rituale-COMPLETO-SCALE.md")" = 0`
+    - [x] c. nessun file dell'arco fa cadere Nimon's Gap al Day 26, né conta quattro o cinque giorni dal rito alla caduta · `test "$(grep -rhE "Nimon's Gap.*(Day 26|giorni)|Day 26.*Nimon's Gap|cadono 5 giorni" --include=*.md "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist" | wc -l)" = 0`
     - [ ] d. le forze vecchie dell'orda sono sparite dall'assedio · `test "$(grep -rhE "~?(5[.]800|7[.]200|7[.]400)" --include="*P3-BATTAGLIA-FINALE*.md" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist" | wc -l)" = 0`
     - [ ] e. la correzione è su main · `non verificabile: la prova è il Visto del merge`
 

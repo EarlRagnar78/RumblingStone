@@ -1,5 +1,5 @@
 # ARCO POST-HAMMERFIST COMPLETO - PARTE 1B: CERCHIO SACRO E RITUALE
-## PG Livello 13 | Day 20 Sera → Day 21 | Treant Boss + Trasformazione Elementale
+## PG Livello 13 | Day 24 Sera → Day 25 | Treant Boss + Trasformazione Elementale
 
 ---
 
@@ -56,22 +56,23 @@ DISTANZE:
 - Cerchio Sacro (D05) → Campo Drow 2 (D08): 15km (3 hex)
 - Cerchio Sacro (D05) → Terrelton (J10): 50km (10 hex)
 
-TIMING ORDA (Day 19-26):
+TIMING ORDA (Day 19-25):
 - Day 19: Terrelton conquistata (J10)
-- Day 20: Squadre drow bruciano foresta (F05, G03)
-- Day 21: Piano attacco Cerchio Sacro (se PG non intervengono!)
-- Day 22-25: Consolidamento posizioni, incendi massivi
-- Day 26: Orda principale raggiunge Nimon's Gap (H10 est)
+- Day 20: Orda principale prende Nimon's Gap (H10 est); squadre drow bruciano foresta (F05, G03)
+- Day 21-24: Consolidamento posizioni, incendi massivi
+- Day 25: Piano attacco Cerchio Sacro (se PG non intervengono!)
 
 MISSIONI SECONDARIE DISPONIBILI (HEX):
 - C07 + D08 + G06: Sabotare campi drow (riduce forze orda -90 combattenti)
 - G03: Salvare sopravvissuti Emberhold (20 civili nascosti)
-- E10 → H10: Scorta rifugiati a Nimon's Gap (rallenta avanzata orda)
+- E10 → Rethmar: Scorta rifugiati (Nimon's Gap è caduta il Giorno 20)
 ```
 
 ---
 
-## ARRIVO AL CERCHIO SACRO (Day 20 Sera, ore 18:00)
+## ARRIVO AL CERCHIO SACRO (Day 24 Sera, ore 18:00)
+
+`[CANONE — DM 2026-12-26, R-382]` Nimon's Gap cade il Giorno 20; il rito del Cerchio è la mattina del Giorno 25.
 
 ### Mappa Cerchio Sacro Dettagliata (60m diameter = 40×40 griglia 1.5m)
 
@@ -459,12 +460,12 @@ NEMICI ROUND 4 (Animated Trees):
 
 ---
 
-**Timer Check - End Day 20:**
+**Timer Check - End Day 24:**
 
 **Tempo Impiegato:**
 - Combattimento Treant: ~45 minuti
 - Purificazione (se fatta): +30 minuti
-- **Current Time:** 19:30-20:00 Day 20
+- **Current Time:** 19:30-20:00 Day 24
 
 **DM Read to Players:**
 > La notte cala. Sopra gli alberi, vedete bagliori rossi all'orizzonte - incendi lontani. Sentite, portate dal vento notturno, urla di guerra e drago ruggiti. L'orda avanza. E domani... il Cerchio dovrà essere difeso mentre Hella compie il rituale. Avete una notte per riposare. Usatela bene.

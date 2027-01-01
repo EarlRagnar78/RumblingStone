@@ -8566,3 +8566,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** la seconda fonte per i 36.
 - **Rimandi:** R-404.
 - **Numero:** MS-0681.
+
+### MS-0682 · 2026-12-31 · Il rito di Hella al Day 25, Nimon's Gap al Day 20
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-382
+- **Temi:** arc09 calendario rito cerchio sacro nimons gap giorno 25 giorno 20 orda
+- **Origine:** scelta del DM del 26/12 (rito Day 25, Nimon's Gap Day 20).
+- **Testo:** allineate le date in quattro file dell'arco 09: arrivo al Cerchio la sera del 24, rito la mattina del 25, forma elementale fino al 32, Nimon's Gap già caduta.
+- **Questioni aperte:** gli scontri prima dell'assedio non sono ancora tarati; il titolo del nodo dice 13°, ma il 31/12 il DM ha fissato il 14°. Il nodo resta aperto.
+- **Numero:** MS-0682.

@@ -211,7 +211,7 @@ I PG si separano il Giorno 22-23.
 
 ### 4.2 PATH-B — *Together sequenziale* (party unito, archi a tappe)
 
-Il party **resta unito**. Va a Sacred Forest per primo (Giorno 23-26 — rito + sub-quest Mother of Fungi). Poi va tutti insieme verso Dauth.
+Il party **resta unito**. Va a Sacred Forest per primo (Giorno 23-26: arrivo il 24, o il 23 con la scorciatoia di Tempestas; rito il 25 `[CANONE — DM 2026-12-26, R-382]`; sub-quest Mother of Fungi). Poi va tutti insieme verso Dauth.
 
 **Beneficio:**
 - **Hella ha supporto del party** per Mother of Fungi (encounter EL 11 più gestibile).

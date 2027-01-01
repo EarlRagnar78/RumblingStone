@@ -110,7 +110,7 @@ Lythiel resta a Hammerfist 24 ore. Dorme con Inathiel sui bastioni. La mattina d
 > **Tre vie per Hella:**
 
 #### Via A — Accetta il viaggio veloce di Tempestas
-- Arriva al Sacred Forest il Giorno 22 sera, riposo notturno, può iniziare il rituale il Giorno 23.
+- Arriva al Sacred Forest il Giorno 23. Il rituale resta il Giorno 25 `[CANONE — DM 2026-12-26, R-382]`.
 - **Costo:** vedi fonte autoritativa `Bestiario/png/Tempestas/Tempestas.md` §SHADOW WALK COME STILE DI VITA (–1 ai tiri 12h, +1 tick erosione mentale Tempestas).
 - **Beneficio:** salva tempo. Permette al party di non separarsi del tutto fino al Giorno 22.
 

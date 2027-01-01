@@ -1,5 +1,5 @@
 # ARCO POST-HAMMERFIST - PARTE 1C: RITUALE TRASFORMAZIONE COMPLETO
-## Day 21 Mattina | 3 Fasi Rituali + 3 Ondate Drow | Scale Complete
+## Day 25 Mattina | 3 Fasi Rituali + 3 Ondate Drow | Scale Complete
 
 ---
 
@@ -169,9 +169,11 @@ SPECIALITÀ:
 
 ---
 
-## PARTE 1C: RITUALE TRASFORMAZIONE ELEMENTALE (Day 21)
+## PARTE 1C: RITUALE TRASFORMAZIONE ELEMENTALE (Day 25)
 
-### Setup Mattina Day 21 (ore 08:00)
+### Setup Mattina Day 25 (ore 08:00)
+
+`[CANONE — DM 2026-12-26, R-382]` Il rito è al Giorno 25; Nimon's Gap è caduta il Giorno 20.
 
 **After Long Rest:**
 - PG recovery completo (HP, spells, abilities)
@@ -724,7 +726,7 @@ Il martello non ha poteri suoi: Borin ferma il Wyrmlord con le regole.
 
 ---
 
-## COMPLETAMENTO RITUALE (Round 45 - ore 08:45 Day 21)
+## COMPLETAMENTO RITUALE (Round 45 - ore 08:45 Day 25)
 
 **Se Hella sopravvive tutte 3 fasi:**
 
@@ -818,7 +820,7 @@ Il martello non ha poteri suoi: Borin ferma il Wyrmlord con le regole.
   - *Command Plants* (DC 22) - 3/day
 
 **Limitazioni:**
-- Durata: 7 giorni totali (fino Day 28)
+- Durata: 7 giorni totali (fino Day 32)
 - Se cade a 0 HP: Revert forma normale (perde tutti bonus, 10 min unconscious)
 - Non può wild shape in altre forme (bloccato forma elementale)
 - Vulnerabile *Dispel Magic* potente (CL check DC 25 rimuove trasformazione)
@@ -990,7 +992,7 @@ DIMENSIONI TOTALI MAPPA: 40 colonne × 40 righe = 60 m × 60 m, la stessa radura
 - ✅ Intel completo campi drow (può sabotare pre-battaglia)
 - ✅ +100 reputation druidi/natura factions (aiuto battaglia finale)
 
-**Timeline:** Day 21 completato (4 giorni remaining prima Nimon's Gap cade)
+**Timeline:** Day 25 completato (Nimon's Gap è già caduta, il Day 20)
 
 ---
 
@@ -1019,21 +1021,21 @@ DIMENSIONI TOTALI MAPPA: 40 colonne × 40 righe = 60 m × 60 m, la stessa radura
 
 - ❌ Rituale fallisce
 - ❌ Hella 6d6 danni permanenti (-36 max HP!)
-- ❌ Cerchio distrutto (drow bruciano tutto Day 22)
+- ❌ Cerchio distrutto (drow bruciano tutto Day 26)
 - ❌ NO benefici battaglia finale
 
 ---
 
-## TIMER UPDATE - End Day 21
+## TIMER UPDATE - End Day 25
 
 **Tempo Totale Quest Hella:**
-- Day 20: Viaggio + Treant (10 ore)
-- Day 21: Rituale (3 ore)
-- **COMPLETED:** Day 21 ore 09:00
+- Day 24: Viaggio + Treant (10 ore)
+- Day 25: Rituale (3 ore)
+- **COMPLETED:** Day 25 ore 09:00
 
 **Remaining Time to Rethmar:**
-- Day 21 → Day 42 = **21 giorni!**
-- Ma Nimon's Gap cade Day 26 (5 giorni!) se non aiutato
+- Day 25 → Day 42 = **17 giorni!**
+- Nimon's Gap è già caduta (Day 20)
 
 **PG Choices Now:**
 1. **Return Rethmar** (prep defenses, 3 giorni viaggio)
@@ -1043,7 +1045,7 @@ DIMENSIONI TOTALI MAPPA: 40 colonne × 40 righe = 60 m × 60 m, la stessa radura
 
 **DM Pressure Message:**
 
-> Messaggero elfico arriva galoppo: "Hella! Trasformazione... incredibile! Ma... urgente! Nimon's Gap... mura deboli... cadono 5 giorni! Rethmar chiede aiuto! E... c'è altro. Torre invisibile apparsa Old North Road. Warlock... il tuo Ring... risponde?"
+> Messaggero elfico arriva galoppo: "Hella! Trasformazione... incredibile! Ma... urgente! Nimon's Gap... le mura non hanno retto... è caduta! Rethmar chiede aiuto! E... c'è altro. Torre invisibile apparsa Old North Road. Warlock... il tuo Ring... risponde?"
 
 **→ Hook per Quest 2 Warlock (Torre Invisibile)**
 

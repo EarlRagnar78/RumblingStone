@@ -96,13 +96,13 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-265: scontro 1A di Hammerfist, EL degli scout nella versione dura e via i 3.6… | ✅ EL ricalcolati: 9,4 con il sergente di A.4, 9,75 con quello di A.4-bis; i pregen non guadagnano PX (sì del DM) |
 | 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-421: le tabelle dei GS dei mostri e dei draghi in `monsters.md` si generano d… | ✅ `build_tabella_gs.py --check` allineata; nessuna scheda o arco usava i valori sbagliati (ricerca nel testo) |
 | 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-346: posa del cartiglio di nuovo rapida e marca di provenienza tolta dal cart… | ✅ `validate_maps.py` da 408 s a 97 s, nessun timeout alzato |
-| 2026-12-31 | … | R-292: le regole mancanti diventano dodici nodi ordinati per difficoltà (R-397…… | 🟡 Solo nodi e documenti, nessun dato dei plugin cambia; ADR in proposta |
-| 2026-12-31 | … | R-434: le errata ufficiali 3.5 entrano nei dati con un passo ripetibile | 🟡 correzioni da 0 a 16 su 16; restano errata PF1e, dominio Ocean, Dimensional Lock |
+| 2026-12-31 | … | R-422…R-433: nodi per l'ARC-09 approvato dal DM il 30/12 (rito e debito, anello… | ✅ dodici nodi scritti e aperti; il testo di gioco entra con le PR dei singoli nodi |
+| 2026-12-31 | … | R-382 (resta aperto): il rito del Cerchio Sacro è il Day 25 e Nimon's Gap cade… | 🟡 date allineate; la taratura sul livello del gruppo resta da fare |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 338 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 681 voci, l'ultima MS-0681 del 2027-01-01 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 682 voci, l'ultima MS-0682 del 2026-12-31 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

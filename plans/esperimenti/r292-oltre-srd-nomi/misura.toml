@@ -1,7 +1,8 @@
 # plans/esperimenti/r292-oltre-srd-nomi/misura.toml: il 3.5 oltre l'SRD contato per nome
 #
 # GENERATO da conta_per_nome.py su dnd.arkalseif.info (copia statica di D&D Tools).
-# `voci` = voci della lista del sito per quell'edizione o manuale; `nel_repo` = quante hanno il nome nei dati.
+# `voci` = voci della lista del sito per quell'edizione o manuale; `nel_repo` = quante hanno il nome nei dati,
+# confermato; `da_confermare` = quante lo hanno da una fonte sola (la terza cifra per manuale).
 # Solo conti e titoli di manuali; nessun nome di regola.
 
 ["talenti.adventures-35--11"]
@@ -38,15 +39,18 @@ nel_repo = 26
 
 ["incantesimi.eberron-35--3"]
 voci = 200
-nel_repo = 52
+nel_repo = 106
+da_confermare = 94
 
 ["incantesimi.forgotten-realms-35--4"]
 voci = 354
-nel_repo = 228
+nel_repo = 308
+da_confermare = 46
 
 ["incantesimi.supplementals-35--5"]
 voci = 2919
-nel_repo = 2869
+nel_repo = 2883
+da_confermare = 36
 
 ["classi.adventures-35--11"]
 voci = 12
@@ -165,47 +169,47 @@ nel_repo = 0
 "core-35--1|Dungeon Master's Guide v.3.5" = [1, 1]
 "core-35--1|Player's Handbook v.3.5" = [605, 605]
 "dragonlance--9|Dragonlance Campaign Setting" = [26, 26]
-"eberron-35--3|Dragonmarked" = [23, 1]
-"eberron-35--3|Dragons of Eberron" = [1, 0]
-"eberron-35--3|Eberron Campaign Setting" = [52, 48]
-"eberron-35--3|Faiths of Eberron" = [8, 1]
-"eberron-35--3|Magic of Eberron" = [44, 0]
-"eberron-35--3|Races of Eberron" = [38, 2]
-"eberron-35--3|Secrets of Sarlona" = [11, 0]
-"eberron-35--3|Shadows of the Last War" = [1, 0]
-"eberron-35--3|Sharn: City of Towers" = [3, 0]
-"eberron-35--3|The Forge of War" = [19, 0]
-"forgotten-realms-35--4|Anauroch: The Empire of Shade" = [3, 0]
-"forgotten-realms-35--4|Champions of Ruin" = [36, 29]
-"forgotten-realms-35--4|Champions of Valor" = [33, 16]
-"forgotten-realms-35--4|City of Splendors: Waterdeep" = [23, 21]
-"forgotten-realms-35--4|Dragons of Faerûn" = [25, 1]
-"forgotten-realms-35--4|Expedition to Undermountain" = [5, 4]
+"eberron-35--3|Dragonmarked" = [23, 1, 22]
+"eberron-35--3|Dragons of Eberron" = [1, 0, 1]
+"eberron-35--3|Eberron Campaign Setting" = [52, 51, 1]
+"eberron-35--3|Faiths of Eberron" = [8, 3, 5]
+"eberron-35--3|Magic of Eberron" = [44, 43, 1]
+"eberron-35--3|Races of Eberron" = [38, 7, 31]
+"eberron-35--3|Secrets of Sarlona" = [11, 0, 11]
+"eberron-35--3|Shadows of the Last War" = [1, 0, 1]
+"eberron-35--3|Sharn: City of Towers" = [3, 1, 2]
+"eberron-35--3|The Forge of War" = [19, 0, 19]
+"forgotten-realms-35--4|Anauroch: The Empire of Shade" = [3, 0, 3]
+"forgotten-realms-35--4|Champions of Ruin" = [36, 34, 2]
+"forgotten-realms-35--4|Champions of Valor" = [33, 32, 1]
+"forgotten-realms-35--4|City of Splendors: Waterdeep" = [23, 21, 2]
+"forgotten-realms-35--4|Dragons of Faerûn" = [25, 1, 24]
+"forgotten-realms-35--4|Expedition to Undermountain" = [5, 4, 1]
 "forgotten-realms-35--4|Lost Empires of Faerûn" = [23, 23]
-"forgotten-realms-35--4|Player's Guide to Faerûn" = [89, 60]
-"forgotten-realms-35--4|Power of Faerûn" = [1, 0]
-"forgotten-realms-35--4|Serpent Kingdoms" = [14, 4]
-"forgotten-realms-35--4|Shining South" = [33, 4]
+"forgotten-realms-35--4|Player's Guide to Faerûn" = [89, 89]
+"forgotten-realms-35--4|Power of Faerûn" = [1, 0, 1]
+"forgotten-realms-35--4|Serpent Kingdoms" = [14, 5, 9]
+"forgotten-realms-35--4|Shining South" = [33, 33]
 "forgotten-realms-35--4|The Twilight Tomb" = [1, 1]
-"forgotten-realms-35--4|Unapproachable East" = [23, 21]
-"forgotten-realms-35--4|Underdark" = [45, 44]
+"forgotten-realms-35--4|Unapproachable East" = [23, 21, 2]
+"forgotten-realms-35--4|Underdark" = [45, 44, 1]
 "supplementals-35--5|Book of Exalted Deeds" = [121, 121]
 "supplementals-35--5|CityScape" = [8, 8]
-"supplementals-35--5|Complete Adventurer" = [70, 69]
-"supplementals-35--5|Complete Arcane" = [149, 147]
+"supplementals-35--5|Complete Adventurer" = [70, 70]
+"supplementals-35--5|Complete Arcane" = [149, 148, 1]
 "supplementals-35--5|Complete Champion" = [52, 52]
 "supplementals-35--5|Complete Divine" = [128, 128]
-"supplementals-35--5|Complete Mage" = [132, 124]
+"supplementals-35--5|Complete Mage" = [132, 125, 7]
 "supplementals-35--5|Complete Scoundrel" = [28, 28]
 "supplementals-35--5|Complete Warrior" = [8, 8]
 "supplementals-35--5|Draconomicon" = [59, 59]
-"supplementals-35--5|Dragon Compendium" = [12, 6]
+"supplementals-35--5|Dragon Compendium" = [12, 12]
 "supplementals-35--5|Dragon Magic" = [42, 42]
 "supplementals-35--5|Drow of the Underdark" = [14, 14]
-"supplementals-35--5|Exemplars of Evil" = [11, 1]
+"supplementals-35--5|Exemplars of Evil" = [11, 1, 10]
 "supplementals-35--5|Expanded Psionics Handbook" = [71, 71]
-"supplementals-35--5|Fiendish Codex I: Hordes of the Abyss" = [21, 10]
-"supplementals-35--5|Fiendish Codex II: Tyrants of the Nine Hells" = [23, 19]
+"supplementals-35--5|Fiendish Codex I: Hordes of the Abyss" = [21, 10, 11]
+"supplementals-35--5|Fiendish Codex II: Tyrants of the Nine Hells" = [23, 22, 1]
 "supplementals-35--5|Frostburn" = [101, 101]
 "supplementals-35--5|Heroes of Battle" = [23, 23]
 "supplementals-35--5|Heroes of Horror" = [30, 30]
@@ -217,17 +221,17 @@ nel_repo = 0
 "supplementals-35--5|Monster Manual IV" = [1, 1]
 "supplementals-35--5|Monster Manual V" = [1, 1]
 "supplementals-35--5|Planar Handbook" = [75, 75]
-"supplementals-35--5|Player's Handbook II" = [125, 124]
+"supplementals-35--5|Player's Handbook II" = [125, 124, 1]
 "supplementals-35--5|Races of Destiny" = [28, 28]
 "supplementals-35--5|Races of Stone" = [7, 7]
 "supplementals-35--5|Races of the Dragon" = [35, 35]
 "supplementals-35--5|Races of the Wild" = [9, 9]
 "supplementals-35--5|Sandstorm" = [68, 68]
-"supplementals-35--5|Spell Compendium" = [1001, 997]
+"supplementals-35--5|Spell Compendium" = [1001, 999, 2]
 "supplementals-35--5|Stormwrack" = [45, 45]
-"supplementals-35--5|Tome of Battle: The Book of Nine Swords" = [207, 206]
+"supplementals-35--5|Tome of Battle: The Book of Nine Swords" = [207, 206, 1]
 "supplementals-35--5|Tome of Magic" = [23, 23]
-"supplementals-35--5|Unearthed Arcana" = [2, 0]
+"supplementals-35--5|Unearthed Arcana" = [2, 0, 2]
 "supplementals-35--5|Weapons of Legacy" = [5, 5]
 
 [classi_per_manuale]

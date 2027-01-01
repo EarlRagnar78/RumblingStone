@@ -107,7 +107,7 @@ def _incantesimi_per_sistema() -> "dict[str, set[str]]":
         return {LR.norma(n) for g in gruppi for livelli in g.values() for voci in livelli.values() for n in voci}
     d35 = S.dati("dnd35", "creature.liste_incantesimi")
     srd = nomi([d35.get("liste", {}), d35.get("domini", {})])
-    man = nomi([d35.get("liste_manuali", {}), d35.get("domini_manuali", {})])
+    man = nomi([d35.get(k, {}) for k in ("liste_manuali", "domini_manuali", "liste_nomi", "domini_nomi")])
     out["srd35"], out["dnd35"] = srd, man - srd
     dpf = S.dati("pf1e", "creature.liste_incantesimi")
     out["pf1e"] = nomi([dpf.get("liste", {}), dpf.get("domini", {})])

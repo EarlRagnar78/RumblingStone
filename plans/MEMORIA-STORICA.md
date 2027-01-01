@@ -8482,3 +8482,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** volume di tavole di ARC-08 in attesa del parere di Jfs; `08_La Battaglia Di Hammerfist/immagini/01.webp` ha le bande nere dentro il file; nessun avviso se la direttiva non è seguita da un'immagine.
 - **Rimandi:** R-396, MS-0673, docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md.
 - **Numero:** MS-0675.
+
+### MS-0676 · 2026-12-31 · R-402: gli incantesimi 3.5 oltre l'SRD, per nome
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** ADR-0204
+- **Nodo:** R-402
+- **Temi:** incantesimi oltre srd nomi manuali fonte secondaria da confermare verifica scheda
+- **Origine:** «completale» di Jfs del 31/12; «da confermare» = non verificabile (coordinatore).
+- **Testo:** solo nomi, manuale, pagina e livelli, mai testo. Ogni riga dice fonti e stato. I livelli che vengono dal solo sito non fanno violazioni.
+- **Misura:** nomi mancanti da 324 a 0 su 4.105; 3.929 confermati, 176 da confermare.
+- **Questioni aperte:** la seconda fonte per i 175 da confermare.
+- **Rimandi:** R-402.
+- **Numero:** MS-0676.

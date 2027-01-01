@@ -1,0 +1,787 @@
+# sistemi/dnd35/dati/liste_incantesimi_nomi.toml — incantesimi 3.5 che mancavano per nome (R-402)
+# Generato da plans/esperimenti/incantesimi-35-2026-11-12/estrai_liste_nomi.py. Non si scrive a mano.
+# Solo nome, manuale, scuola e livello per classe o dominio; mai il testo (ADR-0126).
+# 318 incantesimi: 143 confermati da due fonti, 175 solo da dnd.arkalseif.info (fonte secondaria, da confermare); 47 senza livello.
+
+[liste_nomi."artificer"]
+"1" = ["Ablative Armor", "Entangling Dragonmark", "Indisputable Possession", "Knight Unburdened", "Metamagic Scroll", "Natural Weapon Augmentation, Personal", "Pending Potion", "Summon Marked Homunculus"]
+"2" = ["Construct Essence, Lesser", "Elemental Prod", "Ignite Dragonmark", "Lucky Blade", "Natural Weapon Augmentation, Lesser", "Ray of Retaliation", "Reinforce Construct", "Suppress Dragonmark", "Swift Ready", "Unseen Crafter"]
+"3" = ["Adamantine Weapon", "Blast Rod", "Dragonmarked Weapon", "Humanoid Essence, Lesser", "Lucky Cape", "Spell Snare"]
+"4" = ["Censure Elementals", "Concurrent Infusions", "Humanoid Essence", "Natural Weapon Augmentation"]
+"5" = ["Construct Essence", "Dominate Living Construct", "Dragonmarked Weapon, Greater", "Inflict Light Damage, Mass", "Repair Light Damage, Mass", "Slaying Arrow"]
+"6" = ["Construct Essence, Mass Lesser", "Humanoid Essence, Greater", "Inflict Moderate Damage, Mass", "Natural Weapon Augmentation, Greater", "Repair Moderate Damage, Mass", "Spell Snare, Greater"]
+
+[liste_nomi."assassin"]
+"1" = ["Alibi", "Critical Strike", "Mask Aberrant Dragonmark"]
+"2" = ["Swift Ready"]
+"3" = ["Blunt Natural Weapons"]
+"4" = ["Fracturing Weapon", "Mordenkainen's Trusted Bloodhound"]
+
+[liste_nomi."bard"]
+"1" = ["Alibi", "Ancient Knowledge", "Critical Strike", "Distracting Shadows", "Hidden Ward", "Instant of Power", "Mask Aberrant Dragonmark", "Sea Legs", "Transference", "Treacherous Weapon"]
+"2" = ["Beckoning Call", "Clothier's Closet", "Dancing Dragonmark", "Dimension Leap", "Flexform", "Fool's Gold", "Insidious Insight", "Misrepresent Alignment", "Ray of Retaliation", "Swift Ready", "Tvash-prull's Bonefiddle", "Unseen Crafter", "Vision of Entropy"]
+"3" = ["Blunt Natural Weapons", "Compel Breath", "Cone of Euphoria", "Crown of Courage", "Dragonblood Affinity", "Otto's Imperative Ambulation", "Phantasmal Injury", "Stiffen", "Summon Living Dragonmark"]
+"4" = ["Diminish Breath Weapon", "Inner Beauty", "Insidious Suggestion", "Melf's Slumber Arrows", "Pacification", "Phantasmal Wasting", "Taunt Dragon", "Watchful Ancestors"]
+"5" = ["Channeled Sound Blast", "Dragonmark Demesne", "Glimpse of Eternity", "Improved Blink", "Spell Haven", "Unfettered Heroism"]
+"6" = ["Glimpse of the Prophecy", "Soul Link"]
+
+[liste_nomi."blackguard"]
+"1" = ["Devastating Smite", "Knight Unburdened"]
+"4" = ["Chromatic Ray", "Fracturing Weapon", "Manifest Death", "Shadow of the Dark Queen"]
+
+[liste_nomi."cleric"]
+"1" = ["Detect Dragonmark", "Detect Manifest Zone", "Devastating Smite", "Exorcism", "Protection from Winged Flyers", "Protective Interposition", "Sea Legs", "Touch of Jorasco", "Transference"]
+"2" = ["Dispel Fog", "Expose the Dead", "Fortify Dragonmark", "Fortify Metal or Stone", "Gaze Screen", "Holy Fire", "Ignite Dragonmark", "Lava Missile", "Magic Weapon, Legion's", "Razorscales", "Rock Catch", "Sense Weakness", "Shared Healing", "Sun Bolt", "Undead Eyes", "Unseen Crafter"]
+"3" = ["Cursed Dragonmark", "Dragonmarked Weapon", "Entropic Shield, Mass", "Furnace Within", "Humanoid Essence, Lesser", "Infallible Servant", "Irian's Light", "Misrepresent Alignment", "Redirect Spell", "Revelation", "Rockburst", "Soldiers of Sanctity", "Stand Firm", "Sticks and Stones", "Stiffen", "Summon Living Dragonmark", "Venomfire", "Willing Sacrifice"]
+"4" = ["Abate Dracorage", "Aggravate Dracorage", "Alliance Undone", "Dragon Blight", "Embrace of Endless Day", "Fang Trap", "Runic Marker", "Venom Bolt", "Wall of Pain", "Watchful Ancestors"]
+"5" = ["Banish Dragonmark", "Bind to Hell", "Chromatic Ray", "Crown of Courage", "Dragonmarked Weapon, Greater", "Extract Gift", "Fracturing Weapon", "Humanoid Essence", "Lava Splash", "Light of Xymor", "Manifest Death", "Manifest Life", "Orb of Dancing Death", "Pacification", "Platinum Ray", "Scry Trap", "Shadow of the Dark Queen", "Spell Haven", "Stone Storm", "Stonefire", "Undying Aura"]
+"6" = ["Dragonmark Symbol", "Fiery Vision", "Fleshbound", "Glimpse of the Prophecy", "Magic Weapon, Greater Legion's", "Semblance of Life", "Whirl of Fangs"]
+"7" = ["Humanoid Essence, Greater", "Intensify Manifest Zone", "Leech Undeath", "Lifebound", "Stone Trap"]
+"8" = ["Abyssal Frenzy", "Antidragon Aura, Greater", "Embrace the Dark Chaos", "Golem Immunity", "Illusion Purge", "Shun the Dark Chaos"]
+"9" = ["Erupt"]
+
+[liste_nomi."consecrated harrier"]
+"1" = ["Enrage Animals", "Extend Shifting", "Instant of Power", "Ride of the Valenar", "Shifter Prowess", "Skunk Scent"]
+"2" = ["Dispel Fog", "Dragonmarked Weapon", "Leap Into Animal", "Predator's Cry", "Razorscales", "Reachwalker's Wariness", "Rock Catch"]
+"3" = ["Brittleskin", "Jump, Mass", "Wild Instincts"]
+"4" = ["Aspect of the Werebeast", "Dragonmarked Weapon, Greater", "Mark of the Wild", "Venomfire"]
+
+[liste_nomi."druid"]
+"1" = ["Darsson's Cooling Breeze", "Detect Abberation", "Enrage Animals", "Extend Shifting", "Instant of Power", "Protection from Winged Flyers", "Ride of the Valenar", "Shifter Prowess", "Skunk Scent", "Transference"]
+"2" = ["Dispel Fog", "Gaze Screen", "Ignite Dragonmark", "Lava Missile", "Leap Into Animal", "Predator's Cry", "Razorscales", "Reachwalker's Wariness", "Rockburst", "Wild Instincts", "Zone of Natural Purity"]
+"3" = ["Brittleskin", "Coral Growth", "Enhanced Shifting", "Jump, Mass", "Venomfire", "Wind's Favor"]
+"4" = ["Aspect of the Werebeast", "Cone of Euphoria", "Friendly Fire", "Infallible Servant", "Lava Splash", "Nature's Wrath", "Phantasmal Wasting", "Raptor Cloud"]
+"5" = ["Mark of the Wild", "Revelation"]
+"6" = ["Rusting Fog", "Shuffle"]
+"7" = ["Explosive Pinecone", "Intensify Manifest Zone", "Return to Nature"]
+
+[liste_nomi."duskblade"]
+"2" = ["Swift Ready"]
+"4" = ["Fracturing Weapon"]
+
+[liste_nomi."hexblade"]
+"1" = ["Treacherous Weapon"]
+"2" = ["Alliance Undone", "Swift Ready"]
+"3" = ["Fracturing Weapon"]
+
+[liste_nomi."paladin"]
+"1" = ["Detect Manifest Zone", "Devastating Smite", "Exorcism", "Knight Unburdened", "Protection from Winged Flyers", "Protective Interposition"]
+"2" = ["Dragonmarked Weapon", "Expose the Dead", "Fortify Dragonmark", "Magic Weapon, Legion's", "Smite of Sacred Fire"]
+"3" = ["Holy Fire", "Redirect Spell", "Soldiers of Sanctity", "Stand Firm"]
+"4" = ["Crown of Courage", "Dragonmarked Weapon, Greater", "Embrace of Endless Day", "Fracturing Weapon", "Light of Xymor", "Manifest Life", "Taunt Dragon"]
+
+[liste_nomi."ranger"]
+"1" = ["Enrage Animals", "Extend Shifting", "Instant of Power", "Ride of the Valenar", "Shifter Prowess", "Skunk Scent"]
+"2" = ["Dispel Fog", "Dragonmarked Weapon", "Leap Into Animal", "Predator's Cry", "Razorscales", "Reachwalker's Wariness", "Rock Catch"]
+"3" = ["Brittleskin", "Jump, Mass", "Wild Instincts"]
+"4" = ["Aspect of the Werebeast", "Dragonmarked Weapon, Greater", "Mark of the Wild", "Venomfire"]
+
+[liste_nomi."sanctified"]
+"1" = ["Vision of Punishment"]
+"3" = ["Create Lantern Archon"]
+"4" = ["Animate With the Spirit", "Celestial Fortress", "Holy Fire Shield"]
+"6" = ["Benign Projection"]
+
+[liste_nomi."sorcerer"]
+"1" = ["Alibi", "Ancient Knowledge", "Arcane Sensitivity", "Critical Strike", "Darsson's Cooling Breeze", "Detect Dragonmark", "Detect Manifest Zone", "Distracting Shadows", "Dragonmark Shield", "Entangling Dragonmark", "Extend Shifting", "Hidden Ward", "Mask Aberrant Dragonmark", "Protection from Winged Flyers", "Sea Legs", "Shifter Prowess", "Strength of the True Form", "Summon Marked Homunculus", "Transference", "Treacherous Weapon", "Unfailing Terrain"]
+"2" = ["Clothier's Closet", "Construct Essence, Lesser", "Darsson's Chilling Chamber", "Darsson's Fiery Furnace", "Dimension Leap", "Dispel Fog", "Dream Lock", "Expose the Dead", "Fool's Gold", "Force Hammer", "Fortify Dragonmark", "Fortify Metal or Stone", "Furnace Within", "Gaze Screen", "Ignite Dragonmark", "Insidious Insight", "Magic Weapon, Legion's", "Mindburn", "Misrepresent Alignment", "Ray of Retaliation", "Razorscales", "Sense Weakness", "Speaking Stones", "Suffer the Flesh", "Sun Bolt", "Suppress Dragonmark", "Undead Eyes", "Unseen Crafter", "Vision of Entropy"]
+"3" = ["Arcane Maul", "Arcane Seal", "Blunt Natural Weapons", "Brittleskin", "Compel Breath", "Dragonblood Affinity", "Dragonmark Whip", "Dragonmarked Weapon", "Dream Spirit", "Dweomer Vortex", "Flexform", "Improved Mage Armor", "Infallible Servant", "Jump, Mass", "Khyber Trap", "Marked Pulse", "Pebble Wind", "Phantasmal Injury", "Rockburst", "Scattergloom", "Scorpion Tail", "Shockwave", "Sticks and Stones", "Sudden Aegis", "Summon Living Dragonmark", "Threesteel", "Trobriand's Crystalbrittle", "Willing Sacrifice"]
+"4" = ["Abate Dracorage", "Aggravate Dracorage", "Alliance Undone", "Cone of Euphoria", "Coral Growth", "Cursed Dragonmark", "Diminish Breath Weapon", "Dream Lock, Mass", "Fang Trap", "Friendly Fire", "Jhanifer's Deliquescence", "Lightning Fog", "Melf's Slumber Arrows", "Otiluke's Suppressing Field", "Raptor Cloud", "Revelation", "Sparkles", "Spell Fangs", "Spell Snare", "Stiffen", "Suspension", "Vecna's Malevolent Whisper", "Venom Bolt", "Wall of Pain", "Watchful Ancestors"]
+"5" = ["Banish Dragonmark", "Channeled Sound Blast", "Circlet of Enervation", "Construct Essence", "Daltim's Fiery Tentacles", "Dragonblood Spell-pact", "Dragonmark Demesne", "Dragonmarked Weapon, Greater", "Extract Gift", "Glimpse of Eternity", "Improved Blink", "Insidious Suggestion", "Involuntary Shapeshifting", "Magic Weapon, Greater Legion's", "Orb of Dancing Death", "Phantasmal Wasting", "Scry Trap", "Spell Haven", "Stone Storm", "Storm Touch", "Touch of Chaos", "Trait Removal", "Unfettered Heroism"]
+"6" = ["Construct Essence, Mass Lesser", "Control Elemental", "Dragoncall", "Dragonmark Symbol", "Dragonmark Whip, Greater", "Fleshbound", "Glimpse of the Prophecy", "Kyristan's Malevolent Tentacles", "Mineralize Warrior", "Mordenkainen's Trusted Bloodhound", "Overwhelming Revelations", "Shadowy Grappler", "Shuffle", "Spectral Dragon"]
+"7" = ["Ability Rip", "Gem Tracer", "Lifebound", "Otiluke's Greater Dispelling Screen", "Scalding Touch", "Solipsism", "Soul Link", "Spell Snare, Greater", "Stone Trap", "Stored Lightning Bolt", "Whirl of Fangs"]
+"8" = ["Embrace the Dark Chaos", "Golem Immunity", "Icy Claw", "Illusion Purge", "Leech Undeath", "Mystic Shield", "Shun the Dark Chaos"]
+"9" = ["Abyssal Rift", "Construct Essence, Greater", "Halaster's Scrying Cage", "Mycontil's Last Resort", "Tidal Wave"]
+
+[liste_nomi."spellthief"]
+"1" = ["Alibi", "Ancient Knowledge", "Arcane Sensitivity", "Critical Strike", "Detect Dragonmark", "Detect Manifest Zone", "Dragonmark Shield", "Entangling Dragonmark", "Extend Shifting", "Hidden Ward", "Mask Aberrant Dragonmark", "Protection from Winged Flyers", "Sea Legs", "Shifter Prowess", "Treacherous Weapon", "Unfailing Terrain"]
+"2" = ["Construct Essence, Lesser", "Dispel Fog", "Dream Lock", "Expose the Dead", "Fool's Gold", "Fortify Dragonmark", "Fortify Metal or Stone", "Gaze Screen", "Ignite Dragonmark", "Insidious Insight", "Magic Weapon, Legion's", "Mindburn", "Misrepresent Alignment", "Ray of Retaliation", "Razorscales", "Sense Weakness", "Speaking Stones", "Suffer the Flesh", "Suppress Dragonmark", "Vision of Entropy"]
+"3" = ["Arcane Seal", "Blunt Natural Weapons", "Brittleskin", "Compel Breath", "Dragonmark Whip", "Dragonmarked Weapon", "Dweomer Vortex", "Flexform", "Jump, Mass", "Khyber Trap", "Phantasmal Injury", "Scorpion Tail", "Sudden Aegis", "Threesteel", "Trobriand's Crystalbrittle"]
+"4" = ["Abate Dracorage", "Aggravate Dracorage", "Alliance Undone", "Cone of Euphoria", "Coral Growth", "Diminish Breath Weapon", "Dream Lock, Mass", "Fang Trap", "Friendly Fire", "Jhanifer's Deliquescence", "Melf's Slumber Arrows", "Otiluke's Suppressing Field", "Revelation", "Spell Snare", "Suspension", "Vecna's Malevolent Whisper"]
+
+[liste_nomi."swordsage"]
+"9" = ["Five-Shadow Creeping Ice Enervating Strike"]
+
+[liste_nomi."warlock"]
+"1" = ["Baleful Utterance"]
+
+[liste_nomi."wizard"]
+"1" = ["Alibi", "Ancient Knowledge", "Arcane Sensitivity", "Critical Strike", "Darsson's Cooling Breeze", "Detect Dragonmark", "Detect Manifest Zone", "Distracting Shadows", "Dragonmark Shield", "Entangling Dragonmark", "Extend Shifting", "Hidden Ward", "Mask Aberrant Dragonmark", "Protection from Winged Flyers", "Sea Legs", "Shifter Prowess", "Summon Marked Homunculus", "Transference", "Treacherous Weapon", "Unfailing Terrain"]
+"2" = ["Clothier's Closet", "Construct Essence, Lesser", "Darsson's Chilling Chamber", "Darsson's Fiery Furnace", "Dimension Leap", "Dispel Fog", "Dream Lock", "Expose the Dead", "Fool's Gold", "Force Hammer", "Fortify Dragonmark", "Fortify Metal or Stone", "Furnace Within", "Gaze Screen", "Ignite Dragonmark", "Insidious Insight", "Magic Weapon, Legion's", "Mindburn", "Misrepresent Alignment", "Ray of Retaliation", "Razorscales", "Sense Weakness", "Speaking Stones", "Suffer the Flesh", "Sun Bolt", "Suppress Dragonmark", "Undead Eyes", "Unseen Crafter", "Vision of Entropy"]
+"3" = ["Arcane Maul", "Arcane Seal", "Blunt Natural Weapons", "Brittleskin", "Compel Breath", "Dragonmark Whip", "Dragonmarked Weapon", "Dream Spirit", "Dweomer Vortex", "Flexform", "Improved Mage Armor", "Infallible Servant", "Jump, Mass", "Khyber Trap", "Marked Pulse", "Pebble Wind", "Phantasmal Injury", "Rockburst", "Scattergloom", "Scorpion Tail", "Shockwave", "Sticks and Stones", "Sudden Aegis", "Summon Living Dragonmark", "Threesteel", "Trobriand's Crystalbrittle", "Willing Sacrifice"]
+"4" = ["Abate Dracorage", "Aggravate Dracorage", "Alliance Undone", "Cone of Euphoria", "Coral Growth", "Cursed Dragonmark", "Diminish Breath Weapon", "Dream Lock, Mass", "Fang Trap", "Friendly Fire", "Jhanifer's Deliquescence", "Lightning Fog", "Melf's Slumber Arrows", "Otiluke's Suppressing Field", "Raptor Cloud", "Revelation", "Sparkles", "Spell Fangs", "Spell Snare", "Stiffen", "Suspension", "Vecna's Malevolent Whisper", "Venom Bolt", "Wall of Pain", "Watchful Ancestors"]
+"5" = ["Banish Dragonmark", "Channeled Sound Blast", "Circlet of Enervation", "Construct Essence", "Daltim's Fiery Tentacles", "Dragonmark Demesne", "Dragonmarked Weapon, Greater", "Extract Gift", "Glimpse of Eternity", "Improved Blink", "Insidious Suggestion", "Involuntary Shapeshifting", "Magic Weapon, Greater Legion's", "Orb of Dancing Death", "Phantasmal Wasting", "Scry Trap", "Spell Haven", "Stone Storm", "Storm Touch", "Touch of Chaos", "Trait Removal", "Unfettered Heroism"]
+"6" = ["Construct Essence, Mass Lesser", "Control Elemental", "Dragonmark Symbol", "Dragonmark Whip, Greater", "Fleshbound", "Glimpse of the Prophecy", "Kyristan's Malevolent Tentacles", "Mineralize Warrior", "Mordenkainen's Trusted Bloodhound", "Overwhelming Revelations", "Rary's Arcane Conversion", "Shadowy Grappler", "Shuffle", "Spectral Dragon"]
+"7" = ["Ability Rip", "Gem Tracer", "Lifebound", "Otiluke's Greater Dispelling Screen", "Scalding Touch", "Solipsism", "Soul Link", "Spell Snare, Greater", "Stone Trap", "Stored Lightning Bolt", "Whirl of Fangs"]
+"8" = ["Embrace the Dark Chaos", "Golem Immunity", "Icy Claw", "Illusion Purge", "Leech Undeath", "Mystic Shield", "Shun the Dark Chaos"]
+"9" = ["Abyssal Rift", "Construct Essence, Greater", "Halaster's Scrying Cage", "Mycontil's Last Resort", "Tidal Wave"]
+
+[domini_nomi."diabolic"]
+"3" = ["Devil's Ego"]
+"4" = ["Hellfire"]
+"7" = ["Hellfire Storm"]
+
+[domini_nomi."entropy"]
+"2" = ["Vision of Entropy"]
+"9" = ["Abyssal Rift"]
+
+[domini_nomi."fury"]
+"7" = ["Abyssal Frenzy"]
+"9" = ["Abyssal Frenzy, Mass"]
+
+[domini_nomi."revered ancestor"]
+"5" = ["Glimpse of Eternity"]
+
+[domini_nomi."temptation"]
+"2" = ["Beckoning Call"]
+"7" = ["Soul Link"]
+
+[domini_nomi."transformation"]
+"4" = ["Involuntary Shapeshifting"]
+"7" = ["Doppelganger Transformation"]
+
+[domini_nomi."truth"]
+"7" = ["Illusion Purge"]
+"9" = ["True Seeing, Mass"]
+
+[domini_nomi."warforged"]
+"2" = ["Construct Essence, Lesser"]
+"7" = ["Construct Essence, Mass Lesser"]
+"9" = ["Summon Warforged Champion"]
+
+[scuole_nomi]
+"Abate Dracorage" = "abjuration"
+"Ability Rip" = "transmutation"
+"Ablative Armor" = "abjuration"
+"Abyssal Frenzy" = "transmutation"
+"Abyssal Frenzy, Mass" = "transmutation"
+"Abyssal Rift" = "conjuration"
+"Adamantine Weapon" = "transmutation"
+"Aggravate Dracorage" = "enchantment"
+"Alibi" = "illusion"
+"Alliance Undone" = "transmutation"
+"Ancient Knowledge" = "divination"
+"Animate With the Spirit" = "conjuration"
+"Antidragon Aura, Greater" = "abjuration"
+"Arcane Maul" = "evocation"
+"Arcane Seal" = "abjuration"
+"Arcane Sensitivity" = "divination"
+"Aspect of the Werebeast" = "transmutation"
+"Auspicious Odds" = "evocation"
+"Auspicious Odds, Mass" = "evocation"
+"Baleful Utterance" = "evocation"
+"Banish Dragonmark" = "abjuration"
+"Battle Line" = "abjuration"
+"Battletide" = "transmutation"
+"Beckoning Call" = "enchantment"
+"Benign Projection" = "illusion"
+"Bind to Hell" = "conjuration"
+"Black Talon" = "necromancy"
+"Blast Rod" = "evocation"
+"Bloodspear" = "transmutation"
+"Blunt Natural Weapons" = "transmutation"
+"Brittleskin" = "transmutation"
+"Celestial Fortress" = "conjuration"
+"Censure Elementals" = "abjuration"
+"Channeled Sound Blast" = "evocation"
+"Chromatic Ray" = "evocation"
+"Circlet of Enervation" = "necromancy"
+"Citygate" = "transmutation"
+"Clothier's Closet" = "conjuration"
+"Compel Breath" = "enchantment"
+"Concurrent Infusions" = "transmutation"
+"Cone of Euphoria" = "enchantment"
+"Construct Essence" = "transmutation"
+"Construct Essence, Greater" = "transmutation"
+"Construct Essence, Lesser" = "transmutation"
+"Construct Essence, Mass Lesser" = "transmutation"
+"Control Elemental" = "enchantment"
+"Coral Growth" = "transmutation"
+"Create Lantern Archon" = "conjuration"
+"Critical Strike" = "divination"
+"Crown of Courage" = "enchantment"
+"Cursed Dragonmark" = "necromancy"
+"Daltim's Fiery Tentacles" = "conjuration"
+"Dancing Dragonmark" = "transmutation"
+"Darsson's Chilling Chamber" = "evocation"
+"Darsson's Cooling Breeze" = "evocation"
+"Darsson's Fiery Furnace" = "evocation"
+"Detect Abberation" = "divination"
+"Detect Dragonmark" = "divination"
+"Detect Manifest Zone" = "divination"
+"Devastating Smite" = "transmutation"
+"Devil's Ego" = "transmutation"
+"Dimension Leap" = "conjuration"
+"Diminish Breath Weapon" = "transmutation"
+"Disk of Solar Vengeance" = "evocation"
+"Dispel Fog" = "abjuration"
+"Dispel Silence" = "abjuration"
+"Distracting Shadows" = "evocation"
+"Dominate Living Construct" = "enchantment"
+"Doppelganger Transformation" = "transmutation"
+"Dragon Blight" = "evocation"
+"Dragonblood Affinity" = "transmutation"
+"Dragonblood Beast" = "transmutation"
+"Dragonblood Spell-pact" = "transmutation"
+"Dragoncall" = "enchantment"
+"Dragonmark Demesne" = "evocation"
+"Dragonmark Shield" = "abjuration"
+"Dragonmark Symbol" = "abjuration"
+"Dragonmark Whip" = "transmutation"
+"Dragonmark Whip, Greater" = "transmutation"
+"Dragonmarked Weapon" = "transmutation"
+"Dragonmarked Weapon, Greater" = "transmutation"
+"Dread Blast" = "necromancy"
+"Dream Lock" = "enchantment"
+"Dream Lock, Mass" = "enchantment"
+"Dream Spirit" = "conjuration"
+"Dweomer Vortex" = "abjuration"
+"Eilistraee's Moonfire" = "evocation"
+"Elemental Prod" = "abjuration"
+"Embrace of Endless Day" = "conjuration"
+"Embrace the Dark Chaos" = "transmutation"
+"Enhanced Shifting" = "transmutation"
+"Enrage Animals" = "enchantment"
+"Entangling Dragonmark" = "transmutation"
+"Entropic Shield, Mass" = "abjuration"
+"Erupt" = "transmutation"
+"Exorcism" = "abjuration"
+"Explosive Pinecone" = "transmutation"
+"Expose the Dead" = "divination"
+"Extend Shifting" = "transmutation"
+"Extract Gift" = "necromancy"
+"Fang Trap" = "abjuration"
+"Favor of Tymora" = "evocation"
+"Fiery Vision" = "evocation"
+"Fleeting Fortune" = "transmutation"
+"Fleshbound" = "abjuration"
+"Flexform" = "transmutation"
+"Fool's Gold" = "illusion"
+"Force Hammer" = "evocation"
+"Fortify Dragonmark" = "abjuration"
+"Fortify Metal or Stone" = "transmutation"
+"Fracturing Weapon" = "transmutation"
+"Friendly Fire" = "abjuration"
+"Furnace Within" = "evocation"
+"Gaze Screen" = "abjuration"
+"Gem Tracer" = "divination"
+"Glimpse of Eternity" = "enchantment"
+"Glimpse of the Prophecy" = "divination"
+"Golem Immunity" = "transmutation"
+"Halaster's Scrying Cage" = "abjuration"
+"Hellfire" = "evocation"
+"Hellfire Storm" = "evocation"
+"Hidden Ward" = "illusion"
+"Holy Fire" = "evocation"
+"Holy Fire Shield" = "evocation"
+"Humanoid Essence" = "transmutation"
+"Humanoid Essence, Greater" = "transmutation"
+"Humanoid Essence, Lesser" = "transmutation"
+"Icy Claw" = "conjuration"
+"Ignite Dragonmark" = "transmutation"
+"Illusion Purge" = "evocation"
+"Improved Blink" = "transmutation"
+"Improved Mage Armor" = "conjuration"
+"Indisputable Possession" = "conjuration"
+"Infallible Servant" = "necromancy"
+"Inflict Light Damage, Mass" = "transmutation"
+"Inflict Moderate Damage, Mass" = "transmutation"
+"Inner Beauty" = "transmutation"
+"Insidious Insight" = "divination"
+"Insidious Suggestion" = "enchantment"
+"Instant of Power" = "transmutation"
+"Intensify Manifest Zone" = "conjuration"
+"Involuntary Shapeshifting" = "transmutation"
+"Irian's Light" = "evocation"
+"Jhanifer's Deliquescence" = "transmutation"
+"Jump, Mass" = "transmutation"
+"Khyber Trap" = "abjuration"
+"Knight Unburdened" = "transmutation"
+"Kyristan's Malevolent Tentacles" = "necromancy"
+"Lava Missile" = "conjuration"
+"Lava Splash" = "conjuration"
+"Leap Into Animal" = "transmutation"
+"Leech Undeath" = "necromancy"
+"Lifebound" = "transmutation"
+"Light of Xymor" = "evocation"
+"Lightning Fog" = "conjuration"
+"Love Bite" = "evocation"
+"Lucky Blade" = "abjuration"
+"Lucky Cape" = "abjuration"
+"Mace of Odo" = "evocation"
+"Magic Weapon, Greater Legion's" = "transmutation"
+"Magic Weapon, Legion's" = "transmutation"
+"Manifest Death" = "necromancy"
+"Manifest Life" = "necromancy"
+"Mantle of the Slime Lord" = "abjuration"
+"Mark of the Wild" = "transmutation"
+"Marked Pulse" = "evocation"
+"Mask Aberrant Dragonmark" = "transmutation"
+"Melf's Slumber Arrows" = "enchantment"
+"Metamagic Scroll" = "transmutation"
+"Mindburn" = "enchantment"
+"Mineralize Warrior" = "transmutation"
+"Misrepresent Alignment" = "illusion"
+"Mold Touch" = "conjuration"
+"Moonweb" = "abjuration"
+"Mordenkainen's Trusted Bloodhound" = "conjuration"
+"Mycontil's Last Resort" = "evocation"
+"Mystic Lash" = "evocation"
+"Mystic Shield" = "abjuration"
+"Natural Weapon Augmentation" = "transmutation"
+"Natural Weapon Augmentation, Greater" = "transmutation"
+"Natural Weapon Augmentation, Lesser" = "transmutation"
+"Natural Weapon Augmentation, Personal" = "transmutation"
+"Nature's Wrath" = "evocation"
+"Orb of Dancing Death" = "necromancy"
+"Otiluke's Greater Dispelling Screen" = "abjuration"
+"Otiluke's Suppressing Field" = "abjuration"
+"Otto's Imperative Ambulation" = "enchantment"
+"Overwhelming Revelations" = "evocation"
+"Pacification" = "enchantment"
+"Pact of Martyrdom" = "necromancy"
+"Pebble Wind" = "evocation"
+"Pending Potion" = "transmutation"
+"Phantasmal Injury" = "illusion"
+"Phantasmal Wasting" = "illusion"
+"Platinum Ray" = "evocation"
+"Pocket Cave" = "conjuration"
+"Predator's Cry" = "necromancy"
+"Protection from Winged Flyers" = "abjuration"
+"Protective Interposition" = "conjuration"
+"Raptor Cloud" = "conjuration"
+"Ray of Retaliation" = "abjuration"
+"Razorscales" = "transmutation"
+"Reachwalker's Wariness" = "transmutation"
+"Redirect Spell" = "abjuration"
+"Reinforce Construct" = "transmutation"
+"Repair Critical Damage, Mass" = "transmutation"
+"Repair Light Damage, Mass" = "transmutation"
+"Repair Moderate Damage, Mass" = "transmutation"
+"Repair Serious Damage, Mass" = "transmutation"
+"Return to Nature" = "transmutation"
+"Revelation" = "divination"
+"Ride of the Valenar" = "transmutation"
+"Rock Catch" = "transmutation"
+"Rockburst" = "evocation"
+"Rosemantle" = "abjuration"
+"Runic Marker" = "conjuration"
+"Rusting Fog" = "transmutation"
+"Scalding Touch" = "evocation"
+"Scattergloom" = "evocation"
+"Scorpion Tail" = "transmutation"
+"Scry Trap" = "abjuration"
+"Sea Legs" = "transmutation"
+"Semblance of Life" = "necromancy"
+"Sense Weakness" = "divination"
+"Shadow of the Dark Queen" = "evocation"
+"Shadowy Grappler" = "illusion"
+"Shared Healing" = "conjuration"
+"Shield of Lathander" = "abjuration"
+"Shield of Lathander, Greater" = "abjuration"
+"Shifter Prowess" = "transmutation"
+"Shockwave" = "evocation"
+"Shuffle" = "conjuration"
+"Shun the Dark Chaos" = "abjuration"
+"Skull Eyes" = "transmutation"
+"Skull of Secrets" = "illusion"
+"Skunk Scent" = "conjuration"
+"Slaying Arrow" = "transmutation"
+"Slime Hurl" = "conjuration"
+"Smite of Sacred Fire" = "evocation"
+"Soldiers of Sanctity" = "evocation"
+"Solipsism" = "illusion"
+"Soul Link" = "necromancy"
+"Sparkles" = "conjuration"
+"Speaking Stones" = "transmutation"
+"Spectral Dragon" = "necromancy"
+"Spectral Stag" = "conjuration"
+"Spell Fangs" = "evocation"
+"Spell Haven" = "transmutation"
+"Spell Phylactery" = "transmutation"
+"Spell Shield" = "abjuration"
+"Spell Snare" = "abjuration"
+"Spell Snare, Greater" = "abjuration"
+"Spellmantle" = "abjuration"
+"Spellsong" = "transmutation"
+"Spellsong, Lesser" = "transmutation"
+"Stand Firm" = "transmutation"
+"Sticks and Stones" = "necromancy"
+"Stiffen" = "necromancy"
+"Stone Storm" = "evocation"
+"Stone Trap" = "transmutation"
+"Stone Walk" = "conjuration"
+"Stonefire" = "evocation"
+"Stored Lightning Bolt" = "evocation"
+"Storm Touch" = "evocation"
+"Stormvoice" = "evocation"
+"Strength of the Beast" = "transmutation"
+"Strength of the True Form" = "transmutation"
+"Sudden Aegis" = "abjuration"
+"Suffer the Flesh" = "transmutation"
+"Summon Living Dragonmark" = "conjuration"
+"Summon Marked Homunculus" = "conjuration"
+"Summon Warforged Champion" = "conjuration"
+"Sun Bolt" = "evocation"
+"Sunrise" = "evocation"
+"Suppress Dragonmark" = "abjuration"
+"Suspension" = "transmutation"
+"Susurrus of the City" = "divination"
+"Swift Ready" = "conjuration"
+"Sword and Hammer" = "evocation"
+"Sword and Hammer, Greater" = "evocation"
+"Taunt Dragon" = "enchantment"
+"Thorn Spray" = "transmutation"
+"Threesteel" = "transmutation"
+"Thunderstroke" = "evocation"
+"Tidal Wave" = "evocation"
+"Touch of Chaos" = "transmutation"
+"Touch of Jorasco" = "conjuration"
+"Trait Removal" = "transmutation"
+"Treacherous Weapon" = "transmutation"
+"Tree Healing" = "conjuration"
+"Triple Mask" = "illusion"
+"Trobriand's Crystalbrittle" = "transmutation"
+"True Seeing, Mass" = "divination"
+"Tvash-prull's Bonefiddle" = "necromancy"
+"Undead Eyes" = "necromancy"
+"Undeath After Death" = "necromancy"
+"Understand Device" = "divination"
+"Undying Aura" = "transmutation"
+"Unfailing Terrain" = "transmutation"
+"Unfettered Heroism" = "transmutation"
+"Unseen Crafter" = "conjuration"
+"Vecna's Malevolent Whisper" = "enchantment"
+"Venom Bolt" = "evocation"
+"Venomfire" = "transmutation"
+"Vision of Entropy" = "illusion"
+"Vision of Punishment" = "divination"
+"Wall of Moonlight" = "evocation"
+"Wall of Pain" = "necromancy"
+"Watchful Ancestors" = "conjuration"
+"Whirl of Fangs" = "evocation"
+"Wieldskill" = "divination"
+"Wild Instincts" = "divination"
+"Willing Sacrifice" = "necromancy"
+"Wind's Favor" = "transmutation"
+"Zone of Natural Purity" = "evocation"
+
+[voci_nomi]
+"Abate Dracorage" = { manuali = ["Dragons of Faerûn"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragons of Faerûn", pagina = 112 }] }
+"Ability Rip" = { manuali = ["Serpent Kingdoms"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina_assente = true }] }
+"Ablative Armor" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 93 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Abyssal Frenzy" = { manuali = ["Fiendish Codex I: Hordes of the Abyss"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Fiendish Codex I: Hordes of the Abyss", pagina_assente = true }] }
+"Abyssal Frenzy, Mass" = { manuali = ["Fiendish Codex I: Hordes of the Abyss"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Fiendish Codex I: Hordes of the Abyss", pagina_assente = true }] }
+"Abyssal Rift" = { manuali = ["Fiendish Codex I: Hordes of the Abyss"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Fiendish Codex I: Hordes of the Abyss", pagina_assente = true }] }
+"Adamantine Weapon" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 93 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Aggravate Dracorage" = { manuali = ["Dragons of Faerûn"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragons of Faerûn", pagina = 113 }] }
+"Alibi" = { manuali = ["Exemplars of Evil"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Exemplars of Evil", pagina = 27 }] }
+"Alliance Undone" = { manuali = ["Exemplars of Evil"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Exemplars of Evil", pagina = 27 }] }
+"Ancient Knowledge" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 94 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Animate With the Spirit" = { manuali = ["Champions of Valor"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Champions of Valor", pagina = 52 }, { da = "pcgen", manuale = "Champions Of Valor", pagina = 52 }] }
+"Antidragon Aura, Greater" = { manuali = ["Dragons of Faerûn"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragons of Faerûn", pagina = 113 }] }
+"Arcane Maul" = { manuali = ["Secrets of Sarlona"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 126 }] }
+"Arcane Seal" = { manuali = ["Sharn: City of Towers"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Sharn: City of Towers", pagina = 168 }, { da = "indice-crystal-keep", manuale = "DR344", pagina = 82 }] }
+"Arcane Sensitivity" = { manuali = ["Shining South"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Shining South", pagina_assente = true }, { da = "pcgen", manuale = "Shining South", pagina = 44 }] }
+"Aspect of the Werebeast" = { manuali = ["Races of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 183 }] }
+"Auspicious Odds" = { manuali = ["Unearthed Arcana"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Unearthed Arcana", pagina_assente = true }] }
+"Auspicious Odds, Mass" = { manuali = ["Unearthed Arcana"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Unearthed Arcana", pagina_assente = true }] }
+"Baleful Utterance" = { manuali = ["Complete Arcane"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Complete Arcane", pagina = 132 }, { da = "pcgen", manuale = "Complete Arcane", pagina = 132 }] }
+"Banish Dragonmark" = { manuali = ["Dragonmarked"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 148 }] }
+"Battle Line" = { manuali = ["Champions of Ruin"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Champions of Ruin", pagina = 28 }, { da = "pcgen", manuale = "Champions Of Ruin", pagina = 28 }] }
+"Battletide" = { manuali = ["Player's Guide to Faerûn"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina_assente = true }, { da = "pcgen", manuale = "Magic Of Faerun", pagina = 80 }, { da = "pcgen", manuale = "Players Guide To Faerun", pagina = 100 }] }
+"Beckoning Call" = { manuali = ["Fiendish Codex I: Hordes of the Abyss"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Fiendish Codex I: Hordes of the Abyss", pagina_assente = true }] }
+"Benign Projection" = { manuali = ["Champions of Valor"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Champions of Valor", pagina = 53 }, { da = "pcgen", manuale = "Champions Of Valor", pagina = 53 }] }
+"Bind to Hell" = { manuali = ["Fiendish Codex II: Tyrants of the Nine Hells"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Fiendish Codex II: Tyrants of the Nine Hells", pagina_assente = true }] }
+"Black Talon" = { manuali = ["Player's Guide to Faerûn"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina_assente = true }, { da = "pcgen", manuale = "Players Guide To Faerun", pagina = 100 }] }
+"Blast Rod" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 94 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Bloodspear" = { manuali = ["Champions of Ruin"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Champions of Ruin", pagina = 29 }, { da = "pcgen", manuale = "Champions Of Ruin", pagina = 29 }] }
+"Blunt Natural Weapons" = { manuali = ["Dragons of Faerûn"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragons of Faerûn", pagina = 113 }] }
+"Brittleskin" = { manuali = ["Shining South"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Shining South", pagina_assente = true }, { da = "pcgen", manuale = "Shining South", pagina = 44 }] }
+"Celestial Fortress" = { manuali = ["Champions of Valor"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Champions of Valor", pagina = 53 }, { da = "pcgen", manuale = "Champions Of Valor", pagina = 53 }] }
+"Censure Elementals" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 94 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Channeled Sound Blast" = { manuali = ["Complete Mage"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Complete Mage", pagina = 99 }] }
+"Chromatic Ray" = { manuali = ["Dragons of Faerûn"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragons of Faerûn", pagina = 113 }] }
+"Circlet of Enervation" = { manuali = ["Shining South"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Shining South", pagina_assente = true }, { da = "pcgen", manuale = "Shining South", pagina = 44 }] }
+"Citygate" = { manuali = ["Dragon Compendium"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Dragon Compendium", pagina_assente = true }, { da = "indice-crystal-keep", manuale = "DR317", pagina = 35 }] }
+"Clothier's Closet" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 94 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Compel Breath" = { manuali = ["Dragons of Faerûn"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragons of Faerûn", pagina = 114 }] }
+"Concurrent Infusions" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 94 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Cone of Euphoria" = { manuali = ["Dragons of Faerûn"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragons of Faerûn", pagina = 114 }] }
+"Construct Essence" = { manuali = ["Races of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 183 }] }
+"Construct Essence, Greater" = { manuali = ["Races of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 183 }] }
+"Construct Essence, Lesser" = { manuali = ["Faiths of Eberron", "Races of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 184 }, { da = "arkalseif", manuale = "Faiths of Eberron", pagina = 150 }] }
+"Construct Essence, Mass Lesser" = { manuali = ["Faiths of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Faiths of Eberron", pagina = 150 }] }
+"Control Elemental" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 95 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Coral Growth" = { manuali = ["Shining South"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Shining South", pagina_assente = true }, { da = "pcgen", manuale = "Shining South", pagina = 45 }] }
+"Create Lantern Archon" = { manuali = ["Champions of Valor"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Champions of Valor", pagina = 54 }, { da = "pcgen", manuale = "Champions Of Valor", pagina = 54 }] }
+"Critical Strike" = { manuali = ["Complete Adventurer", "Complete Mage", "Spell Compendium"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Complete Adventurer", pagina = 145 }, { da = "arkalseif", manuale = "Complete Mage", pagina = 100 }, { da = "arkalseif", manuale = "Spell Compendium", pagina = 56 }, { da = "indice-crystal-keep", manuale = "CAdv", pagina = 145 }] }
+"Crown of Courage" = { manuali = ["The Forge of War"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "The Forge of War", pagina = 113 }] }
+"Cursed Dragonmark" = { manuali = ["Dragonmarked"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 149 }] }
+"Daltim's Fiery Tentacles" = { manuali = ["Shining South"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Shining South", pagina_assente = true }, { da = "pcgen", manuale = "Shining South", pagina = 45 }] }
+"Dancing Dragonmark" = { manuali = ["Dragonmarked"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 149 }] }
+"Darsson's Chilling Chamber" = { manuali = ["Shining South"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Shining South", pagina_assente = true }, { da = "pcgen", manuale = "Shining South", pagina = 45 }] }
+"Darsson's Cooling Breeze" = { manuali = ["Shining South"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Shining South", pagina_assente = true }, { da = "pcgen", manuale = "Shining South", pagina = 45 }] }
+"Darsson's Fiery Furnace" = { manuali = ["Shining South"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Shining South", pagina_assente = true }, { da = "pcgen", manuale = "Shining South", pagina = 46 }] }
+"Detect Abberation" = { manuali = ["Eberron Campaign Setting"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Eberron Campaign Setting", pagina = 110 }] }
+"Detect Dragonmark" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 95 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Detect Manifest Zone" = { manuali = ["Faiths of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Faiths of Eberron", pagina = 150 }, { da = "indice-crystal-keep", manuale = "FoE", pagina = 150 }] }
+"Devastating Smite" = { manuali = ["The Forge of War"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "The Forge of War", pagina = 113 }] }
+"Devil's Ego" = { manuali = ["Fiendish Codex II: Tyrants of the Nine Hells"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Fiendish Codex II: Tyrants of the Nine Hells", pagina_assente = true }, { da = "pcgen", manuale = "Book Of Vile Darkness", pagina_assente = true }, { da = "pcgen", manuale = "Fiendish Codex Ii", pagina = 101 }] }
+"Dimension Leap" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 95 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Diminish Breath Weapon" = { manuali = ["Dragons of Faerûn"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragons of Faerûn", pagina = 114 }] }
+"Disk of Solar Vengeance" = { manuali = ["Champions of Valor"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Champions of Valor", pagina = 54 }, { da = "pcgen", manuale = "Champions Of Valor", pagina = 54 }] }
+"Dispel Fog" = { manuali = ["Shining South"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Shining South", pagina_assente = true }, { da = "pcgen", manuale = "Shining South", pagina = 46 }] }
+"Dispel Silence" = { manuali = ["Champions of Valor"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Champions of Valor", pagina = 54 }, { da = "pcgen", manuale = "Champions Of Valor", pagina = 54 }] }
+"Distracting Shadows" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 95 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Dominate Living Construct" = { manuali = ["Races of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 184 }] }
+"Doppelganger Transformation" = { manuali = ["Races of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 184 }] }
+"Dragon Blight" = { manuali = ["Dragons of Faerûn"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragons of Faerûn", pagina = 114 }] }
+"Dragonblood Affinity" = { manuali = ["Dragons of Faerûn"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragons of Faerûn", pagina = 114 }] }
+"Dragonblood Beast" = { manuali = ["Dragonmarked"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 149 }] }
+"Dragonblood Spell-pact" = { manuali = ["Dragons of Faerûn"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragons of Faerûn", pagina = 115 }] }
+"Dragoncall" = { manuali = ["Dragons of Faerûn"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragons of Faerûn", pagina = 115 }] }
+"Dragonmark Demesne" = { manuali = ["Dragonmarked"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 149 }] }
+"Dragonmark Shield" = { manuali = ["Dragonmarked"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 150 }] }
+"Dragonmark Symbol" = { manuali = ["Dragonmarked"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 150 }] }
+"Dragonmark Whip" = { manuali = ["Dragonmarked"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 150 }] }
+"Dragonmark Whip, Greater" = { manuali = ["Dragonmarked"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 151 }] }
+"Dragonmarked Weapon" = { manuali = ["Dragonmarked"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 151 }] }
+"Dragonmarked Weapon, Greater" = { manuali = ["Dragonmarked"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 151 }] }
+"Dread Blast" = { manuali = ["Player's Guide to Faerûn"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina_assente = true }, { da = "pcgen", manuale = "Players Guide To Faerun", pagina = 100 }] }
+"Dream Lock" = { manuali = ["Secrets of Sarlona"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 126 }] }
+"Dream Lock, Mass" = { manuali = ["Secrets of Sarlona"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 126 }] }
+"Dream Spirit" = { manuali = ["Secrets of Sarlona"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 126 }] }
+"Dweomer Vortex" = { manuali = ["Anauroch: The Empire of Shade"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Anauroch: The Empire of Shade", pagina = 141 }] }
+"Eilistraee's Moonfire" = { manuali = ["Champions of Valor"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Champions of Valor", pagina = 55 }, { da = "pcgen", manuale = "Champions Of Valor", pagina = 55 }] }
+"Elemental Prod" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 96 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Embrace of Endless Day" = { manuali = ["Faiths of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Faiths of Eberron", pagina = 150 }] }
+"Embrace the Dark Chaos" = { manuali = ["Fiendish Codex I: Hordes of the Abyss"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Fiendish Codex I: Hordes of the Abyss", pagina_assente = true }] }
+"Enhanced Shifting" = { manuali = ["Races of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 185 }] }
+"Enrage Animals" = { manuali = ["Champions of Ruin"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Champions of Ruin", pagina = 31 }] }
+"Entangling Dragonmark" = { manuali = ["Dragonmarked"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 151 }] }
+"Entropic Shield, Mass" = { manuali = ["Shining South"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Shining South", pagina_assente = true }, { da = "pcgen", manuale = "Shining South", pagina = 46 }] }
+"Erupt" = { manuali = ["Serpent Kingdoms"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina_assente = true }] }
+"Exorcism" = { manuali = ["Fiendish Codex I: Hordes of the Abyss"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Fiendish Codex I: Hordes of the Abyss", pagina_assente = true }] }
+"Explosive Pinecone" = { manuali = ["The Forge of War"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "The Forge of War", pagina = 113 }] }
+"Expose the Dead" = { manuali = ["Spell Compendium"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Spell Compendium", pagina = 96 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Extend Shifting" = { manuali = ["Races of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 185 }] }
+"Extract Gift" = { manuali = ["Fiendish Codex I: Hordes of the Abyss"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Fiendish Codex I: Hordes of the Abyss", pagina_assente = true }] }
+"Fang Trap" = { manuali = ["Serpent Kingdoms"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina_assente = true }] }
+"Favor of Tymora" = { manuali = ["Champions of Valor"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Champions of Valor", pagina = 55 }, { da = "pcgen", manuale = "Champions Of Valor", pagina = 55 }] }
+"Fiery Vision" = { manuali = ["Shining South"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Shining South", pagina_assente = true }, { da = "pcgen", manuale = "Shining South", pagina = 46 }] }
+"Five-Shadow Creeping Ice Enervating Strike" = { manuali = ["Tome of Battle: The Book of Nine Swords"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Tome of Battle: The Book of Nine Swords", pagina = 77 }] }
+"Fleeting Fortune" = { manuali = ["Champions of Valor"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Champions of Valor", pagina = 55 }, { da = "pcgen", manuale = "Champions Of Valor", pagina = 55 }] }
+"Fleshbound" = { manuali = ["Secrets of Sarlona"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 127 }] }
+"Flexform" = { manuali = ["Secrets of Sarlona"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 127 }] }
+"Fool's Gold" = { manuali = ["Power of Faerûn"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Power of Faerûn", pagina = 72 }] }
+"Force Hammer" = { manuali = ["Sharn: City of Towers"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Sharn: City of Towers", pagina = 168 }] }
+"Fortify Dragonmark" = { manuali = ["Dragonmarked"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 151 }] }
+"Fortify Metal or Stone" = { manuali = ["Secrets of Sarlona"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 127 }] }
+"Fracturing Weapon" = { manuali = ["The Forge of War"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "The Forge of War", pagina = 113 }] }
+"Friendly Fire" = { manuali = ["Exemplars of Evil"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Exemplars of Evil", pagina = 27 }] }
+"Furnace Within" = { manuali = ["Races of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 185 }] }
+"Gaze Screen" = { manuali = ["Dragons of Faerûn"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragons of Faerûn", pagina = 115 }] }
+"Gem Tracer" = { manuali = ["Dragons of Faerûn"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragons of Faerûn", pagina = 116 }] }
+"Glimpse of Eternity" = { manuali = ["Faiths of Eberron", "Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 96 }, { da = "arkalseif", manuale = "Faiths of Eberron", pagina = 151 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Glimpse of the Prophecy" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 96 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Golem Immunity" = { manuali = ["Races of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 186 }] }
+"Halaster's Scrying Cage" = { manuali = ["Expedition to Undermountain"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Expedition to Undermountain", pagina = 219 }] }
+"Hellfire" = { manuali = ["Fiendish Codex II: Tyrants of the Nine Hells"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Fiendish Codex II: Tyrants of the Nine Hells", pagina_assente = true }, { da = "pcgen", manuale = "Book Of Vile Darkness", pagina_assente = true }, { da = "pcgen", manuale = "Fiendish Codex Ii", pagina = 101 }] }
+"Hellfire Storm" = { manuali = ["Fiendish Codex II: Tyrants of the Nine Hells"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Fiendish Codex II: Tyrants of the Nine Hells", pagina_assente = true }, { da = "pcgen", manuale = "Book Of Vile Darkness", pagina_assente = true }, { da = "pcgen", manuale = "Fiendish Codex Ii", pagina = 101 }] }
+"Hidden Ward" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 96 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Holy Fire" = { manuali = ["The Forge of War"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "The Forge of War", pagina = 114 }] }
+"Holy Fire Shield" = { manuali = ["Champions of Valor"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Champions of Valor", pagina = 55 }, { da = "pcgen", manuale = "Champions Of Valor", pagina = 55 }] }
+"Humanoid Essence" = { manuali = ["Races of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 186 }] }
+"Humanoid Essence, Greater" = { manuali = ["Races of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 186 }] }
+"Humanoid Essence, Lesser" = { manuali = ["Races of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 187 }] }
+"Icy Claw" = { manuali = ["Dragons of Faerûn"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragons of Faerûn", pagina = 116 }] }
+"Ignite Dragonmark" = { manuali = ["Dragonmarked"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 152 }] }
+"Illusion Purge" = { manuali = ["Races of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 187 }, { da = "pcgen", manuale = "Races Of Eberron", pagina_assente = true }] }
+"Improved Blink" = { manuali = ["Unapproachable East"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Unapproachable East", pagina_assente = true }] }
+"Improved Mage Armor" = { manuali = ["Unapproachable East"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Unapproachable East", pagina_assente = true }] }
+"Indisputable Possession" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 97 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Infallible Servant" = { manuali = ["Exemplars of Evil"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Exemplars of Evil", pagina = 27 }] }
+"Inflict Light Damage, Mass" = { manuali = ["Races of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 187 }] }
+"Inflict Moderate Damage, Mass" = { manuali = ["Races of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 187 }] }
+"Inner Beauty" = { manuali = ["Fiendish Codex I: Hordes of the Abyss"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Fiendish Codex I: Hordes of the Abyss", pagina_assente = true }] }
+"Insidious Insight" = { manuali = ["Races of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 187 }] }
+"Insidious Suggestion" = { manuali = ["Races of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 187 }] }
+"Instant of Power" = { manuali = ["The Forge of War"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "The Forge of War", pagina = 114 }] }
+"Intensify Manifest Zone" = { manuali = ["Faiths of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Faiths of Eberron", pagina = 151 }] }
+"Involuntary Shapeshifting" = { manuali = ["Races of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 188 }] }
+"Irian's Light" = { manuali = ["Races of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 188 }] }
+"Jhanifer's Deliquescence" = { manuali = ["City of Splendors: Waterdeep"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "City of Splendors: Waterdeep", pagina = 155 }] }
+"Jump, Mass" = { manuali = ["Shining South"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Shining South", pagina_assente = true }, { da = "pcgen", manuale = "Shining South", pagina = 47 }] }
+"Khyber Trap" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 97 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Knight Unburdened" = { manuali = ["The Forge of War"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "The Forge of War", pagina = 114 }] }
+"Kyristan's Malevolent Tentacles" = { manuali = ["Shining South"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Shining South", pagina_assente = true }, { da = "pcgen", manuale = "Shining South", pagina = 47 }] }
+"Lava Missile" = { manuali = ["Serpent Kingdoms"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina_assente = true }] }
+"Lava Splash" = { manuali = ["Serpent Kingdoms"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina_assente = true }] }
+"Leap Into Animal" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 97 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Leech Undeath" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 97 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Lifebound" = { manuali = ["Secrets of Sarlona"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 128 }] }
+"Light of Xymor" = { manuali = ["Dragons of Faerûn"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragons of Faerûn", pagina = 116 }] }
+"Lightning Fog" = { manuali = ["Shining South"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Shining South", pagina_assente = true }, { da = "pcgen", manuale = "Shining South", pagina = 47 }] }
+"Love Bite" = { manuali = ["Champions of Valor"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Champions of Valor", pagina = 56 }, { da = "pcgen", manuale = "Champions Of Valor", pagina = 56 }] }
+"Lucky Blade" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 98 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Lucky Cape" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 98 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Mace of Odo" = { manuali = ["Player's Guide to Faerûn"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina_assente = true }, { da = "pcgen", manuale = "Magic Of Faerun", pagina = 106 }, { da = "pcgen", manuale = "Players Guide To Faerun", pagina = 106 }] }
+"Magic Weapon, Greater Legion's" = { manuali = ["Magic of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 97 }] }
+"Magic Weapon, Legion's" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 99 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Manifest Death" = { manuali = ["The Forge of War"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "The Forge of War", pagina = 114 }] }
+"Manifest Life" = { manuali = ["The Forge of War"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "The Forge of War", pagina = 115 }] }
+"Mantle of the Slime Lord" = { manuali = ["Champions of Ruin"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Champions of Ruin", pagina = 31 }, { da = "pcgen", manuale = "Champions Of Ruin", pagina = 31 }] }
+"Mark of the Wild" = { manuali = ["Dragonmarked"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 152 }] }
+"Marked Pulse" = { manuali = ["Dragonmarked"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 152 }] }
+"Mask Aberrant Dragonmark" = { manuali = ["Dragonmarked"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 152 }] }
+"Melf's Slumber Arrows" = { manuali = ["Complete Mage"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Complete Mage", pagina = 110 }] }
+"Metamagic Scroll" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 97 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Mindburn" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 99 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Mineralize Warrior" = { manuali = ["Underdark"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Underdark", pagina_assente = true }] }
+"Misrepresent Alignment" = { manuali = ["Races of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 188 }] }
+"Mold Touch" = { manuali = ["Player's Guide to Faerûn"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina_assente = true }, { da = "pcgen", manuale = "Players Guide To Faerun", pagina = 106 }] }
+"Moonweb" = { manuali = ["Player's Guide to Faerûn"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina_assente = true }, { da = "pcgen", manuale = "Players Guide To Faerun", pagina = 106 }] }
+"Mordenkainen's Trusted Bloodhound" = { manuali = ["Complete Mage"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Complete Mage", pagina = 111 }] }
+"Mycontil's Last Resort" = { manuali = ["Shining South"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Shining South", pagina_assente = true }, { da = "pcgen", manuale = "Shining South", pagina = 48 }] }
+"Mystic Lash" = { manuali = ["Player's Guide to Faerûn"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina_assente = true }, { da = "pcgen", manuale = "Magic Of Faerun", pagina = 109 }, { da = "pcgen", manuale = "Players Guide To Faerun", pagina = 106 }] }
+"Mystic Shield" = { manuali = ["Anauroch: The Empire of Shade"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Anauroch: The Empire of Shade", pagina = 141 }] }
+"Natural Weapon Augmentation" = { manuali = ["Races of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 188 }] }
+"Natural Weapon Augmentation, Greater" = { manuali = ["Races of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 188 }] }
+"Natural Weapon Augmentation, Lesser" = { manuali = ["Races of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 189 }] }
+"Natural Weapon Augmentation, Personal" = { manuali = ["Races of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 189 }] }
+"Nature's Wrath" = { manuali = ["Eberron Campaign Setting"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Eberron Campaign Setting", pagina = 114 }, { da = "pcgen", manuale = "Campaign", pagina = 114 }] }
+"Orb of Dancing Death" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 99 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Otiluke's Greater Dispelling Screen" = { manuali = ["Complete Arcane"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Complete Arcane", pagina = 117 }] }
+"Otiluke's Suppressing Field" = { manuali = ["Complete Mage"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Complete Mage", pagina = 112 }] }
+"Otto's Imperative Ambulation" = { manuali = ["Complete Mage"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Complete Mage", pagina = 112 }] }
+"Overwhelming Revelations" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 100 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Pacification" = { manuali = ["Dragons of Faerûn"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragons of Faerûn", pagina = 117 }] }
+"Pact of Martyrdom" = { manuali = ["Player's Guide to Faerûn"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina_assente = true }, { da = "pcgen", manuale = "Players Guide To Faerun", pagina = 108 }] }
+"Pebble Wind" = { manuali = ["Dragons of Faerûn"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragons of Faerûn", pagina = 117 }] }
+"Pending Potion" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 100 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Phantasmal Injury" = { manuali = ["Exemplars of Evil"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Exemplars of Evil", pagina = 28 }] }
+"Phantasmal Wasting" = { manuali = ["Exemplars of Evil"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Exemplars of Evil", pagina = 28 }] }
+"Platinum Ray" = { manuali = ["Dragons of Faerûn"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragons of Faerûn", pagina = 117 }] }
+"Pocket Cave" = { manuali = ["Champions of Ruin"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Champions of Ruin", pagina = 33 }, { da = "pcgen", manuale = "Champions Of Ruin", pagina = 33 }] }
+"Predator's Cry" = { manuali = ["The Forge of War"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "The Forge of War", pagina = 115 }] }
+"Protection from Winged Flyers" = { manuali = ["Shining South"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Shining South", pagina_assente = true }, { da = "pcgen", manuale = "Shining South", pagina = 48 }] }
+"Protective Interposition" = { manuali = ["The Forge of War"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "The Forge of War", pagina = 115 }] }
+"Raptor Cloud" = { manuali = ["Secrets of Sarlona"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 128 }] }
+"Rary's Arcane Conversion" = { manuali = ["Complete Mage"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Complete Mage", pagina = 114 }] }
+"Ray of Retaliation" = { manuali = ["Dragonmarked"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 153 }] }
+"Razorscales" = { manuali = ["Serpent Kingdoms"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina_assente = true }] }
+"Reachwalker's Wariness" = { manuali = ["Races of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 189 }] }
+"Redirect Spell" = { manuali = ["Shining South"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Shining South", pagina_assente = true }, { da = "pcgen", manuale = "Shining South", pagina = 48 }] }
+"Reinforce Construct" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 100 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Repair Critical Damage, Mass" = { manuali = ["Dragon Compendium"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Dragon Compendium", pagina_assente = true }, { da = "indice-crystal-keep", manuale = "DR317", pagina = 35 }] }
+"Repair Light Damage, Mass" = { manuali = ["Dragon Compendium", "Races of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Dragon Compendium", pagina_assente = true }, { da = "arkalseif", manuale = "Races of Eberron", pagina = 189 }, { da = "indice-crystal-keep", manuale = "DR317", pagina = 35 }] }
+"Repair Moderate Damage, Mass" = { manuali = ["Dragon Compendium", "Races of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Dragon Compendium", pagina_assente = true }, { da = "arkalseif", manuale = "Races of Eberron", pagina = 189 }, { da = "indice-crystal-keep", manuale = "DR317", pagina = 36 }] }
+"Repair Serious Damage, Mass" = { manuali = ["Dragon Compendium"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Dragon Compendium", pagina_assente = true }, { da = "indice-crystal-keep", manuale = "DR317", pagina = 36 }] }
+"Return to Nature" = { manuali = ["Eberron Campaign Setting"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Eberron Campaign Setting", pagina = 114 }, { da = "pcgen", manuale = "Campaign", pagina = 114 }] }
+"Revelation" = { manuali = ["Dragons of Faerûn"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragons of Faerûn", pagina = 117 }] }
+"Ride of the Valenar" = { manuali = ["Races of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 189 }] }
+"Rock Catch" = { manuali = ["Shining South"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Shining South", pagina_assente = true }, { da = "pcgen", manuale = "Shining South", pagina = 48 }] }
+"Rockburst" = { manuali = ["Shining South"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Shining South", pagina_assente = true }, { da = "pcgen", manuale = "Shining South", pagina = 48 }] }
+"Rosemantle" = { manuali = ["Player's Guide to Faerûn"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina_assente = true }, { da = "pcgen", manuale = "Magic Of Faerun", pagina = 114 }, { da = "pcgen", manuale = "Players Guide To Faerun", pagina = 109 }] }
+"Runic Marker" = { manuali = ["Champions of Valor"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Champions of Valor", pagina = 57 }] }
+"Rusting Fog" = { manuali = ["The Forge of War"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "The Forge of War", pagina = 115 }] }
+"Scalding Touch" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 100 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Scattergloom" = { manuali = ["Dragons of Faerûn"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragons of Faerûn", pagina = 118 }] }
+"Scorpion Tail" = { manuali = ["Races of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 190 }] }
+"Scry Trap" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 101 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Sea Legs" = { manuali = ["Shining South"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Shining South", pagina_assente = true }, { da = "pcgen", manuale = "Shining South", pagina = 49 }] }
+"Semblance of Life" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 101 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Sense Weakness" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 101 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Shadow of the Dark Queen" = { manuali = ["Dragons of Faerûn"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragons of Faerûn", pagina = 118 }] }
+"Shadowy Grappler" = { manuali = ["Spell Compendium"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Spell Compendium", pagina = 186 }] }
+"Shared Healing" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 101 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Shield of Lathander" = { manuali = ["Player's Guide to Faerûn"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina_assente = true }, { da = "pcgen", manuale = "Players Guide To Faerun", pagina = 110 }] }
+"Shield of Lathander, Greater" = { manuali = ["Player's Guide to Faerûn"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina_assente = true }, { da = "pcgen", manuale = "Players Guide To Faerun", pagina = 110 }] }
+"Shifter Prowess" = { manuali = ["Races of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 190 }] }
+"Shockwave" = { manuali = ["Sharn: City of Towers"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Sharn: City of Towers", pagina = 168 }] }
+"Shuffle" = { manuali = ["Shining South"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Shining South", pagina_assente = true }, { da = "pcgen", manuale = "Shining South", pagina = 49 }] }
+"Shun the Dark Chaos" = { manuali = ["Fiendish Codex I: Hordes of the Abyss"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Fiendish Codex I: Hordes of the Abyss", pagina_assente = true }] }
+"Skull Eyes" = { manuali = ["Player's Guide to Faerûn"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina_assente = true }, { da = "pcgen", manuale = "Players Guide To Faerun", pagina = 111 }] }
+"Skull of Secrets" = { manuali = ["Player's Guide to Faerûn"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina_assente = true }, { da = "pcgen", manuale = "Magic Of Faerun", pagina = 119 }, { da = "pcgen", manuale = "Players Guide To Faerun", pagina = 111 }] }
+"Skunk Scent" = { manuali = ["The Forge of War"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "The Forge of War", pagina = 116 }] }
+"Slaying Arrow" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 102 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Slime Hurl" = { manuali = ["Champions of Ruin"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Champions of Ruin", pagina = 35 }, { da = "pcgen", manuale = "Champions Of Ruin", pagina = 35 }] }
+"Smite of Sacred Fire" = { manuali = ["The Forge of War"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "The Forge of War", pagina = 116 }] }
+"Soldiers of Sanctity" = { manuali = ["The Forge of War"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "The Forge of War", pagina = 116 }] }
+"Solipsism" = { manuali = ["Spell Compendium"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Spell Compendium", pagina = 194 }] }
+"Soul Link" = { manuali = ["Fiendish Codex I: Hordes of the Abyss"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Fiendish Codex I: Hordes of the Abyss", pagina_assente = true }] }
+"Sparkles" = { manuali = ["Shining South"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Shining South", pagina_assente = true }, { da = "pcgen", manuale = "Shining South", pagina = 49 }] }
+"Speaking Stones" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 102 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Spectral Dragon" = { manuali = ["Dragons of Faerûn"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragons of Faerûn", pagina = 118 }] }
+"Spectral Stag" = { manuali = ["Player's Guide to Faerûn"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina_assente = true }, { da = "pcgen", manuale = "Magic Of Faerun", pagina = 120 }, { da = "pcgen", manuale = "Players Guide To Faerun", pagina = 112 }] }
+"Spell Fangs" = { manuali = ["Anauroch: The Empire of Shade"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Anauroch: The Empire of Shade", pagina = 141 }] }
+"Spell Haven" = { manuali = ["Dragonmarked"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 153 }] }
+"Spell Phylactery" = { manuali = ["Player's Guide to Faerûn"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina_assente = true }, { da = "pcgen", manuale = "Magic Of Faerun", pagina = 122 }, { da = "pcgen", manuale = "Players Guide To Faerun", pagina = 113 }] }
+"Spell Shield" = { manuali = ["Player's Guide to Faerûn"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina_assente = true }, { da = "pcgen", manuale = "Magic Of Faerun", pagina = 122 }, { da = "pcgen", manuale = "Players Guide To Faerun", pagina = 113 }] }
+"Spell Snare" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 102 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Spell Snare, Greater" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 102 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Spellmantle" = { manuali = ["Player's Guide to Faerûn"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina_assente = true }, { da = "pcgen", manuale = "Magic Of Faerun", pagina = 122 }, { da = "pcgen", manuale = "Players Guide To Faerun", pagina = 112 }] }
+"Spellsong" = { manuali = ["Champions of Valor"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Champions of Valor", pagina = 58 }, { da = "pcgen", manuale = "Champions Of Valor", pagina = 58 }] }
+"Spellsong, Lesser" = { manuali = ["Champions of Valor"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Champions of Valor", pagina = 58 }, { da = "pcgen", manuale = "Champions Of Valor", pagina = 58 }] }
+"Stand Firm" = { manuali = ["The Forge of War"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "The Forge of War", pagina = 117 }] }
+"Sticks and Stones" = { manuali = ["Shining South"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Shining South", pagina_assente = true }, { da = "pcgen", manuale = "Shining South", pagina = 49 }] }
+"Stiffen" = { manuali = ["Exemplars of Evil"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Exemplars of Evil", pagina = 28 }] }
+"Stone Storm" = { manuali = ["Secrets of Sarlona"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 129 }] }
+"Stone Trap" = { manuali = ["Shining South"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Shining South", pagina_assente = true }, { da = "pcgen", manuale = "Shining South", pagina = 49 }] }
+"Stone Walk" = { manuali = ["Player's Guide to Faerûn"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina_assente = true }, { da = "pcgen", manuale = "Magic Of Faerun", pagina = 124 }, { da = "pcgen", manuale = "Players Guide To Faerun", pagina = 113 }] }
+"Stonefire" = { manuali = ["Shining South"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Shining South", pagina_assente = true }, { da = "pcgen", manuale = "Shining South", pagina = 50 }] }
+"Stored Lightning Bolt" = { manuali = ["Secrets of Sarlona"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 129 }] }
+"Storm Touch" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 103 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Stormvoice" = { manuali = ["Champions of Valor"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Champions of Valor", pagina = 59 }, { da = "pcgen", manuale = "Champions Of Valor", pagina = 59 }] }
+"Strength of the Beast" = { manuali = ["Player's Guide to Faerûn"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina_assente = true }, { da = "pcgen", manuale = "Players Guide To Faerun", pagina = 114 }] }
+"Strength of the True Form" = { manuali = ["Dragons of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragons of Eberron", pagina = 15 }] }
+"Sudden Aegis" = { manuali = ["The Forge of War"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "The Forge of War", pagina = 117 }] }
+"Suffer the Flesh" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 103 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Summon Living Dragonmark" = { manuali = ["Dragonmarked"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 153 }] }
+"Summon Marked Homunculus" = { manuali = ["Dragonmarked"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 154 }] }
+"Summon Warforged Champion" = { manuali = ["Faiths of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Faiths of Eberron", pagina = 151 }] }
+"Sun Bolt" = { manuali = ["Shining South"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Shining South", pagina_assente = true }, { da = "pcgen", manuale = "Shining South", pagina = 51 }] }
+"Sunrise" = { manuali = ["Player's Guide to Faerûn"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina_assente = true }, { da = "pcgen", manuale = "Players Guide To Faerun", pagina = 114 }] }
+"Suppress Dragonmark" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 103 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Suspension" = { manuali = ["Shining South"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Shining South", pagina_assente = true }, { da = "pcgen", manuale = "Shining South", pagina = 51 }] }
+"Susurrus of the City" = { manuali = ["Dragon Compendium"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Dragon Compendium", pagina_assente = true }, { da = "indice-crystal-keep", manuale = "DR317", pagina = 36 }] }
+"Swift Ready" = { manuali = ["The Forge of War"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "The Forge of War", pagina = 117 }] }
+"Sword and Hammer" = { manuali = ["Player's Guide to Faerûn"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina_assente = true }, { da = "pcgen", manuale = "Players Guide To Faerun", pagina = 115 }] }
+"Sword and Hammer, Greater" = { manuali = ["Player's Guide to Faerûn"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina_assente = true }, { da = "pcgen", manuale = "Players Guide To Faerun", pagina = 115 }] }
+"Taunt Dragon" = { manuali = ["Dragonmarked"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 154 }] }
+"Thorn Spray" = { manuali = ["Player's Guide to Faerûn"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina_assente = true }, { da = "pcgen", manuale = "Players Guide To Faerun", pagina = 115 }] }
+"Threesteel" = { manuali = ["Dragons of Faerûn"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Dragons of Faerûn", pagina = 119 }] }
+"Thunderstroke" = { manuali = ["Champions of Valor"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Champions of Valor", pagina = 59 }, { da = "pcgen", manuale = "Champions Of Valor", pagina = 59 }] }
+"Tidal Wave" = { manuali = ["Shining South"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Shining South", pagina_assente = true }, { da = "pcgen", manuale = "Shining South", pagina = 51 }] }
+"Touch of Chaos" = { manuali = ["Exemplars of Evil"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Exemplars of Evil", pagina = 29 }] }
+"Touch of Jorasco" = { manuali = ["Races of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 190 }] }
+"Trait Removal" = { manuali = ["Serpent Kingdoms"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina_assente = true }] }
+"Transference" = { manuali = ["Player's Handbook II"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Player's Handbook II", pagina_assente = true }] }
+"Treacherous Weapon" = { manuali = ["Exemplars of Evil"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Exemplars of Evil", pagina = 29 }] }
+"Tree Healing" = { manuali = ["Player's Guide to Faerûn"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina_assente = true }, { da = "pcgen", manuale = "Players Guide To Faerun", pagina = 116 }] }
+"Triple Mask" = { manuali = ["Player's Guide to Faerûn"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina_assente = true }, { da = "pcgen", manuale = "Players Guide To Faerun", pagina = 116 }] }
+"Trobriand's Crystalbrittle" = { manuali = ["City of Splendors: Waterdeep"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "City of Splendors: Waterdeep", pagina = 157 }] }
+"True Seeing, Mass" = { manuali = ["Races of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 190 }, { da = "pcgen", manuale = "Races Of Eberron", pagina_assente = true }] }
+"Tvash-prull's Bonefiddle" = { manuali = ["Champions of Ruin"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Champions of Ruin", pagina = 36 }] }
+"Undead Eyes" = { manuali = ["Shadows of the Last War"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Shadows of the Last War", pagina = 20 }] }
+"Undeath After Death" = { manuali = ["Player's Guide to Faerûn"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina_assente = true }, { da = "pcgen", manuale = "Magic Of Faerun", pagina = 129 }, { da = "pcgen", manuale = "Players Guide To Faerun", pagina = 117 }] }
+"Understand Device" = { manuali = ["Player's Guide to Faerûn"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina_assente = true }, { da = "pcgen", manuale = "Magic Of Faerun", pagina = 130 }, { da = "pcgen", manuale = "Players Guide To Faerun", pagina = 117 }] }
+"Undying Aura" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 103 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Unfailing Terrain" = { manuali = ["The Forge of War"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "The Forge of War", pagina = 117 }] }
+"Unfettered Heroism" = { manuali = ["Races of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 190 }] }
+"Unseen Crafter" = { manuali = ["Races of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 191 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 191 }] }
+"Vecna's Malevolent Whisper" = { manuali = ["Complete Mage"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Complete Mage", pagina = 122 }] }
+"Venom Bolt" = { manuali = ["Serpent Kingdoms"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina_assente = true }] }
+"Venomfire" = { manuali = ["Serpent Kingdoms"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina_assente = true }, { da = "errata", manuale = "Serpent Kingdom", pagina = 158 }] }
+"Vision of Entropy" = { manuali = ["Fiendish Codex I: Hordes of the Abyss"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Fiendish Codex I: Hordes of the Abyss", pagina_assente = true }] }
+"Vision of Punishment" = { manuali = ["Champions of Valor"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Champions of Valor", pagina = 59 }, { da = "pcgen", manuale = "Champions Of Valor", pagina = 59 }] }
+"Wall of Moonlight" = { manuali = ["Player's Guide to Faerûn"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina_assente = true }, { da = "pcgen", manuale = "Players Guide To Faerun", pagina = 118 }] }
+"Wall of Pain" = { manuali = ["Shining South"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Shining South", pagina_assente = true }, { da = "pcgen", manuale = "Shining South", pagina = 51 }] }
+"Watchful Ancestors" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 103 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Whirl of Fangs" = { manuali = ["Serpent Kingdoms"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina_assente = true }] }
+"Wieldskill" = { manuali = ["Player's Guide to Faerûn"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina_assente = true }, { da = "pcgen", manuale = "Magic Of Faerun", pagina = 134 }, { da = "pcgen", manuale = "Players Guide To Faerun", pagina = 118 }] }
+"Wild Instincts" = { manuali = ["Races of Eberron"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 191 }] }
+"Willing Sacrifice" = { manuali = ["Exemplars of Evil"], stato = "fonte secondaria, da confermare", fonti = [{ da = "arkalseif", manuale = "Exemplars of Evil", pagina = 29 }] }
+"Wind's Favor" = { manuali = ["Magic of Eberron"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Magic of Eberron", pagina = 104 }, { da = "pcgen", manuale = "Magic Of Eberron", pagina_assente = true }] }
+"Zone of Natural Purity" = { manuali = ["Eberron Campaign Setting"], stato = "confermata", fonti = [{ da = "arkalseif", manuale = "Eberron Campaign Setting", pagina = 117 }, { da = "pcgen", manuale = "Campaign", pagina = 117 }] }

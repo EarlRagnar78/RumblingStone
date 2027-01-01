@@ -46,10 +46,25 @@ def _toml(nome: str) -> dict:
         return tomllib.load(fh)
 
 
+def _nomi_nuovi(file: str, tabella: str, confermati: bool) -> set:
+    """I nomi oltre l'SRD di un file, confermati o da confermare (R-402, R-403)."""
+    if not (DATI / file).exists():
+        return set()
+    return {n for n, v in _toml(file)[tabella].items() if (v["stato"] == "confermata") is confermati}
+
+
+def da_confermare() -> dict[str, set[str]]:
+    """I nomi che il repo ha da una fonte sola: non contano fra i confermati."""
+    noti = nomi_repo()
+    inc = {norm(n) for n in _nomi_nuovi("liste_incantesimi_nomi.toml", "voci_nomi", confermati=False)}
+    return {"incantesimi": inc - noti["incantesimi"]}
+
+
 def nomi_repo() -> dict[str, set[str]]:
     talenti = set(_toml("talenti.toml")["talenti"]) | set(_toml("talenti_manuali.toml")["talenti_manuali"])
     classi = set(_toml("classi_manuali.toml")["classi_manuali"]) | set(_toml("prestigio.toml")["prestigio"]) | set(BASE)
     inc = set(_toml("liste_incantesimi.toml")["scuole"]) | set(_toml("liste_incantesimi_dndtools.toml")["scuole_dndtools"])
+    inc |= _nomi_nuovi("liste_incantesimi_nomi.toml", "voci_nomi", confermati=True)  # R-402
     man = _toml("liste_incantesimi_manuali.toml")
     # `liste_prese` ha per chiave il nome di una classe o di una creatura, non di un incantesimo: non entra.
     for gruppo in ("liste_manuali", "domini_manuali"):
@@ -100,6 +115,7 @@ def voci(cartella: Path, lista: str):
 
 def misura(cartella: Path) -> dict:
     repo = nomi_repo()
+    dubbi = da_confermare()
     out: dict = {}
     for lista, chiave in LISTE.items():
         per_ed: dict = defaultdict(lambda: {"voci": 0, "nel_repo": 0})
@@ -108,9 +124,12 @@ def misura(cartella: Path) -> dict:
             if ed not in EDIZIONI_35:
                 continue
             dentro = norm(nome) in repo[chiave]
+            dubbio = norm(nome) in dubbi.get(chiave, ())
             for d in (per_ed[ed], per_libro[(ed, libro)]):
                 d["voci"] += 1
                 d["nel_repo"] += dentro
+                if dubbio:
+                    d["da_confermare"] = d.get("da_confermare", 0) + 1
         out[chiave] = {"edizioni": dict(per_ed), "libri": {f"{e}|{l}": v for (e, l), v in per_libro.items()}}
     return out
 
@@ -119,15 +138,19 @@ def scrivi_toml(m: dict) -> str:
     j = lambda s: json.dumps(s, ensure_ascii=False)
     out = ["# plans/esperimenti/r292-oltre-srd-nomi/misura.toml: il 3.5 oltre l'SRD contato per nome", "#",
            f"# GENERATO da conta_per_nome.py su {FONTE}.",
-           "# `voci` = voci della lista del sito per quell'edizione o manuale; `nel_repo` = quante hanno il nome nei dati.",
+           "# `voci` = voci della lista del sito per quell'edizione o manuale; `nel_repo` = quante hanno il nome nei dati,",
+           "# confermato; `da_confermare` = quante lo hanno da una fonte sola (la terza cifra per manuale).",
            "# Solo conti e titoli di manuali; nessun nome di regola.", ""]
     for chiave, r in m.items():
         for ed, v in sorted(r["edizioni"].items()):
-            out += [f"[{j(chiave + '.' + ed)}]", f"voci = {v['voci']}", f"nel_repo = {v['nel_repo']}", ""]
+            out += [f"[{j(chiave + '.' + ed)}]", f"voci = {v['voci']}", f"nel_repo = {v['nel_repo']}"]
+            if "da_confermare" in v:
+                out.append(f"da_confermare = {v['da_confermare']}")
+            out.append("")
     for chiave, r in m.items():
         out += [f"[{chiave}_per_manuale]"]
         for k, v in sorted(r["libri"].items()):
-            out.append(f"{j(k)} = [{v['voci']}, {v['nel_repo']}]")
+            out.append(f"{j(k)} = {[v[c] for c in ('voci', 'nel_repo', 'da_confermare') if c in v]}")
         out.append("")
     return "\n".join(out)
 
@@ -141,7 +164,9 @@ def main(argv: list[str]) -> int:
     for chiave, r in m.items():
         tot = sum(v["voci"] for v in r["edizioni"].values())
         dentro = sum(v["nel_repo"] for v in r["edizioni"].values())
-        print(f"{chiave:12} {tot:5} voci 3.5 · nel repo {dentro:5} · mancano {tot - dentro:5}")
+        dubbie = sum(v.get("da_confermare", 0) for v in r["edizioni"].values())
+        print(f"{chiave:12} {tot:5} voci 3.5 · confermate {dentro:5} · da confermare {dubbie:4} "
+              f"· mancano {tot - dentro - dubbie:5}")
         for ed, v in sorted(r["edizioni"].items()):
             print(f"   {ed:24} {v['voci']:5} · {v['nel_repo']:5}")
     testo = scrivi_toml(m)

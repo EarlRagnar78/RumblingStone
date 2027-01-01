@@ -2848,9 +2848,10 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: R-329 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 40 · Milestone: v1.7.0
   - Chiusura: difficoltà 4, per la v1.7.0. Entrano i soli nomi mancanti, con numeri solo dove una fonte consultabile li scrive, mai il testo. Quelli senza fonte restano dichiarati. Il lettore è quello che già legge la lista 3.5 del tipo.
   - Misura: `python3 -m pytest -q scripts/tests/test_35_per_nome.py`, Mancano 324 nomi: Eberron 148, Forgotten Realms 126, Supplementals 50. Conti del 21/12 (`plans/esperimenti/r292-oltre-srd-nomi/misura.toml`), non rimisurati il 30/12.
+  - Fatto il 31/12: conto rimisurato prima del lotto, 324 nomi mancanti su 4.105; dopo, 0 mancanti. 3.929 hanno il nome confermato e 176 vengono da una fonte sola, da confermare. In `liste_incantesimi_nomi.toml` 318 voci: 143 confermate, 175 da confermare. Un livello che viene dal solo sito non fa violazione: `verifica_scheda` lo mette fra i non verificabili col motivo.
   - Criteri:
-    - [ ] il conto è rimisurato prima del lotto e il numero va nella PR · `python3 -m pytest -q scripts/tests/test_35_per_nome.py`
-    - [ ] il divario del tipo e del gruppo cala e il lettore trova i nomi nuovi · `python3 -m pytest -q scripts/tests/test_oltre_srd_incantesimi.py`
+    - [x] il conto è rimisurato prima del lotto e il numero va nella PR · `python3 -m pytest -q scripts/tests/test_35_per_nome.py`
+    - [x] il divario del tipo e del gruppo cala e il lettore trova i nomi nuovi · `python3 -m pytest -q scripts/tests/test_oltre_srd_incantesimi.py`
 
 - [ ] **R-403** Oltre l'SRD, per nome: le classi che mancano
   - Padre: R-329 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 40 · Milestone: v1.7.0

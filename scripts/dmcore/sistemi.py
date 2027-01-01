@@ -213,6 +213,10 @@ def dichiarazioni_divergenti(root: "Path | None" = None) -> "list[tuple[str, str
     return fuori
 
 
+#: Il motivo che i verificatori scrivono quando un numero non si può usare per accusare.
+MOTIVO_FONTE_UNICA = "fonte secondaria unica, da confermare"
+
+
 def dati(id_: str, nome: str, root: "Path | None" = None) -> dict:
     """I dati TOML con cui `id_` copre `nome`, dopo l'eredità.
 

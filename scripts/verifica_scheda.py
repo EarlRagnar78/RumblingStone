@@ -55,6 +55,8 @@ Scopo
              («(B)», «(razziale)», «(dominio)», «(difetto)») (ADR-0126, lotto 4)
 
   Le regole sono quelle del plugin del sistema della scheda (`sistemi/<id>`).
+  Un livello di incantesimo che viene dal solo sito (righe di `*_nomi.toml`) non fa
+  mai una violazione: va fra i non verificabili col motivo (R-402).
   Un conto che il plugin non sa fare non compare: `non_verificabili` dice che
   cosa resta fuori e perché.
 
@@ -90,6 +92,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import verifica_talenti as VT  # noqa: E402
 from dmcore import lettura_creatura as L  # noqa: E402
 from dmcore import bonus as B  # noqa: E402
+from dmcore.sistemi import MOTIVO_FONTE_UNICA  # noqa: E402
 from dmcore.testo import senza_storia  # noqa: E402
 
 #: campo di conformita_statblocchi → riga della scheda dove cercarlo
@@ -728,8 +731,9 @@ def _liste(sistema: str) -> "tuple[dict, dict, dict, dict]":
         return out
     liste, domini = piatta(d.get("liste", {})), piatta(d.get("domini", {}))
     dai_manuali: dict = {}
-    # I manuali da PCGen, poi gli incantesimi che PCGen non ha e dndtools sì (R-214).
-    for gruppo in ("liste_manuali", "liste_dndtools"):
+    # I manuali da PCGen, poi quelli che PCGen non ha da dndtools (R-214) e quelli
+    # che mancavano ancora per nome (R-402).
+    for gruppo in ("liste_manuali", "liste_dndtools", "liste_nomi"):
         for chiave, voci in piatta(d.get(gruppo, {})).items():
             for k, liv in voci.items():
                 if k not in liste.setdefault(chiave, {}):
@@ -738,7 +742,7 @@ def _liste(sistema: str) -> "tuple[dict, dict, dict, dict]":
     # I domini dei manuali hanno un prefisso: valgono solo dove la scheda segna
     # l'incantesimo come di dominio. Senza il segno, un chierico prenderebbe per
     # buono qualunque incantesimo che uno dei 102 domini dei manuali concede.
-    for gruppo in ("domini_manuali", "domini_dndtools"):
+    for gruppo in ("domini_manuali", "domini_dndtools", "domini_nomi"):
         for chiave, voci in piatta(d.get(gruppo, {})).items():
             for k, liv in voci.items():
                 domini.setdefault("manuali:" + chiave, {}).setdefault(k, liv)
@@ -754,6 +758,22 @@ def _liste(sistema: str) -> "tuple[dict, dict, dict, dict]":
                 if k in dai_manuali.get(altra, ()):
                     dai_manuali.setdefault(chiave, set()).add(k)
     return liste, domini, nomi, dai_manuali
+
+
+@lru_cache(maxsize=None)
+def _solo_dal_sito(sistema: str) -> "frozenset[str]":
+    """Gli incantesimi che stanno soltanto in `liste_nomi` e `domini_nomi` (R-402): i loro
+    livelli per classe vengono dal solo sito, PCGen non ne dà nessuno."""
+    import lessico_regole as LR
+    from dmcore import sistemi as S
+    d = S.dati(sistema, "creature.liste_incantesimi")
+
+    def nomi_di(*gruppi: str) -> "set[str]":
+        return {LR.norma(n) for g in gruppi for livelli in d.get(g, {}).values()
+                for voci in livelli.values() for n in voci}
+    return frozenset(nomi_di("liste_nomi", "domini_nomi")
+                     - nomi_di("liste", "liste_manuali", "liste_dndtools", "domini", "domini_manuali",
+                               "domini_dndtools"))
 
 
 @lru_cache(maxsize=None)
@@ -883,8 +903,9 @@ def incantesimi(p: Path) -> "tuple[list[dict], list[dict]]":
             k = LR.norma(it[k]) if k in it else k
             if k not in nomi and _forma_srd(k) in nomi:
                 k = _forma_srd(k)
+            dal_sito = k in _solo_dal_sito(sistema)
             base = {"file": VT_rel(p), "riga": i + 1, "verifica": "incantesimi", "incantesimo": nome,
-                    "fonte": "prd" if sistema != "dnd35" else
+                    "fonte": "prd" if sistema != "dnd35" else "3.5 manuali (solo sito)" if dal_sito else
                     "3.5 manuali (PCGen)" if k in manuale else "srd"}
             if k not in nomi:
                 nv.append({**base, "regola": "incantesimo.nome", "atteso": None, "ha": None,
@@ -897,12 +918,14 @@ def incantesimi(p: Path) -> "tuple[list[dict], list[dict]]":
                 suo = da_dominio
             elif suo is not None and dominio and da_dominio is not None:
                 suo = min(suo, da_dominio)
+            # ciò che viene solo dal sito non accusa la scheda
+            dove, coda = (nv, f"; classe e livello da {MOTIVO_FONTE_UNICA}") if dal_sito else (viol, "")
             if suo is None:
-                viol.append({**base, "regola": "incantesimo.lista", "atteso": f"lista {classe}", "ha": "fuori lista",
-                             "testo": f"{nomi[k]} non è nella lista {classe}"})
+                dove.append({**base, "regola": "incantesimo.lista", "atteso": f"lista {classe}", "ha": "fuori lista",
+                             "testo": f"{nomi[k]} non è nella lista {classe}{coda}"})
             elif scritto < suo:
-                viol.append({**base, "regola": "incantesimo.livello", "atteso": suo, "ha": scritto,
-                             "testo": f"{nomi[k]} è di {suo}° livello per {classe}, la scheda lo scrive al {scritto}°"})
+                dove.append({**base, "regola": "incantesimo.livello", "atteso": suo, "ha": scritto,
+                             "testo": f"{nomi[k]} è di {suo}° livello per {classe}, la scheda lo scrive al {scritto}°{coda}"})
     return viol, nv
 
 

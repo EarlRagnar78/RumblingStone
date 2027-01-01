@@ -93,10 +93,14 @@ def raccogli(indici: Path, errata: Path) -> "dict[str, dict]":
     colonne = [_pdf(f, "-layout", "-x", "0", "-y", "0", "-W", "125", "-H", "1000")
                for f in sorted(indici.glob("*Classes*.pdf"))]
     with tempfile.TemporaryDirectory() as t:
+        totale = 0
         for z in sorted(errata.glob("*.zip")):
             with zipfile.ZipFile(z) as arch:
                 for n in arch.namelist():
                     if n.lower().endswith(".pdf") and "errata" in n.lower():
+                        totale += arch.getinfo(n).file_size           # le errata sono pochi MB in tutto
+                        if totale > 500_000_000:
+                            raise SystemExit(f"{z.name}: le errata estratte superano 500 MB")
                         (Path(t) / Path(n).name).write_bytes(arch.read(n))
         err = [(f.stem, _pdf(f)) for f in sorted(Path(t).glob("*.pdf"))]
     out: dict = {}

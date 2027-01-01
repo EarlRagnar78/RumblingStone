@@ -2850,6 +2850,7 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Chiusura: difficoltà 4, per la v1.7.0. Entrano i soli nomi mancanti, con numeri solo dove una fonte consultabile li scrive, mai il testo. Quelli senza fonte restano dichiarati. Il lettore è quello che già legge la lista 3.5 del tipo.
   - Misura: `python3 -m pytest -q scripts/tests/test_35_per_nome.py`, Mancano 324 nomi: Eberron 148, Forgotten Realms 126, Supplementals 50. Conti del 21/12 (`plans/esperimenti/r292-oltre-srd-nomi/misura.toml`), non rimisurati il 30/12.
   - Fatto il 31/12: conto rimisurato prima del lotto, 324 nomi mancanti su 4.105; dopo, 0 mancanti. 3.929 hanno il nome confermato e 176 vengono da una fonte sola, da confermare. In `liste_incantesimi_nomi.toml` 318 voci: 143 confermate, 175 da confermare. Un livello che viene dal solo sito non fa violazione: `verifica_scheda` lo mette fra i non verificabili col motivo.
+  - Corretto il 1/1 (MS-0678): il livello dal solo sito si guarda per classe e incantesimo, non solo per nome.
   - Criteri:
     - [x] il conto è rimisurato prima del lotto e il numero va nella PR · `python3 -m pytest -q scripts/tests/test_35_per_nome.py`
     - [x] il divario del tipo e del gruppo cala e il lettore trova i nomi nuovi · `python3 -m pytest -q scripts/tests/test_oltre_srd_incantesimi.py`

@@ -43,5 +43,26 @@ class Incantesimi(_ConScheda):
         self.assertEqual([x["regola"] for x in viol], ["incantesimo.livello"])
 
 
+class ProvenienzaPerClasse(_ConScheda):
+    """Rilievi sulla PR 1194: la provenienza si guarda per classe, non solo per nome."""
+
+    def _giudica(self, riga: str, classe: str):
+        return V.incantesimi(self._scheda(f"{classe} 12\n\n**Incantesimi preparati** ({classe})\n{riga}\n", "p.md"))
+
+    def test_un_livello_del_sito_non_accusa_anche_se_il_nome_sta_in_una_lista_vecchia(self):
+        # Ancient Knowledge: PCGen lo ha per altre classi, per lo spellthief lo scrive solo il sito
+        viol, nv = self._giudica("- 0°: *Ancient Knowledge*", "Spellthief")
+        self.assertEqual(viol, [])
+        self.assertTrue(any(x["regola"] == "incantesimo.livello" and MOTIVO in x["testo"] for x in nv), nv)
+    def test_una_classe_che_ha_il_livello_da_una_fonte_buona_non_lascia_zittire(self):
+        # classi combinate: spellthief lo ha dal solo sito, artificer da PCGen
+        self.assertTrue(V._dal_sito("dnd35", ["spellthief"], "ancient knowledge"))
+        self.assertFalse(V._dal_sito("dnd35", ["spellthief", "artificer"], "ancient knowledge"))
+
+    def test_nessuna_coppia_dal_sito_per_una_lista_che_non_la_eredita(self):
+        liste = V._liste("dnd35")[0]
+        self.assertEqual([p for p in V._coppie_dal_sito("dnd35") if p[1] not in liste.get(p[0], {})], [])
+
+
 if __name__ == "__main__":
     unittest.main()

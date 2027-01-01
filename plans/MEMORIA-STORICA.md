@@ -8510,3 +8510,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** il PDF del repo non ha TrimBox e BleedBox, che la versione accettata aveva; nessuna prova di stampa su carta; restano la veduta dalle mura e cinque ritratti di alleati.
 - **Rimandi:** R-396, MS-0675.
 - **Numero:** MS-0677.
+
+### MS-0678 · 2027-01-01 · R-402: la provenienza di un livello è per classe, non per nome
+
+- **Data:** 2027-01-01
+- **PR:** —
+- **ADR:** ADR-0204
+- **Nodo:** R-402
+- **Temi:** incantesimi fonte secondaria provenienza per classe verifica scheda rilievi bot sourcery
+- **Origine:** rilievi di Sourcery sulla PR #1194, arrivati dopo il merge; PR a sé decisa dal coordinatore.
+- **Testo:** un nome può stare in una lista di PCGen per una classe e avere dal solo sito il livello di un'altra: quel livello non fa violazione. Restano voluti: i nomi senza livello restano non verificabili; invocazioni e manovre stanno nelle liste come le scrive la fonte. Dal giro dopo i rilievi del bot si leggono prima che l'auto-merge scatti.
+- **Misura:** coppie classe e incantesimo che accusavano con un livello del solo sito: 2 (Ancient Knowledge e Critical Strike, spellthief), ora 0. Bestiario e moduli autonomi invariati.
+- **Questioni aperte:** «Detect Abberation» doppia il nome corretto «Detect Aberration» (refuso della fonte).
+- **Rimandi:** R-402, MS-0676.
+- **Numero:** MS-0678.

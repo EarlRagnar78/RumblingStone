@@ -14,6 +14,7 @@
 
 | Data | Piano | Lotto | Riferimento | Esito |
 |---|---|---|---|---|
+| 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-402: rilievi del bot sulla #1194, il livello che viene dal sito si guarda per classe | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0678 | 🟡 2 livelli da fonte sola non accusano più; 8 rilievi restano, col motivo nella PR |
 | 2026-12-31 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-402: nomi degli incantesimi 3.5 oltre l'SRD, con fonte, manuale e pagina | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0676 | 🟡 mancanti da 324 a 0; 176 da una fonte sola, da confermare |
 | 2026-12-31 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-401: requisiti di prestigio che sono un nome, letti da verifica_scheda | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0674 | 🟡 requisiti non ridotti da 875 a 813; restano divinità e lingue a scelta, tipi di creatura e alternative |
 | 2026-12-31 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-396: ritratto di Dana (primo dei sei alleati) e i sette mezzi busti dei cattivi, confermati dal DM (il capitano con un ritaglio nuovo) | MS-0673 | 🟡 alleati ritratti 1 su 6, mezzi busti a canone 7 su 7 |

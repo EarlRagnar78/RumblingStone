@@ -26,8 +26,10 @@ from __future__ import annotations
 import html
 import importlib.util
 import json
+import os
 import re
 import subprocess
+import tempfile
 import sys
 import tomllib
 from pathlib import Path
@@ -109,7 +111,10 @@ def mancanti(cartella: Path) -> "list[tuple[str, str, str]]":
 
 
 def _slug(percorso: str) -> str:
-    return percorso.split("/")[-2]
+    s = percorso.split("/")[-2]
+    if "\\" in s or s in ("", ".", ".."):        # diventa un nome di file nella cache
+        raise SystemExit(f"percorso inatteso nella lista: {percorso!r}")
+    return s
 
 
 def pagina(cartella: Path, slug: str) -> str:
@@ -230,7 +235,10 @@ def scrivi(voci: dict, classi_note: "set[str]") -> str:
 def scarica(cartella: Path) -> None:
     def prendi(url: str, dest: Path) -> None:
         if not dest.exists() or not dest.stat().st_size:
-            subprocess.run(["curl", "-sS", "--retry", "3", "-m", "60", "-o", str(dest), url], check=False)
+            r = subprocess.run(["curl", "-sS", "-f", "--retry", "3", "-m", "60", "-o", str(dest), url], check=False)
+            if r.returncode:
+                dest.unlink(missing_ok=True)          # niente pagine a metà nella cache
+                raise SystemExit(f"download fallito ({r.returncode}): {url}")
     (cartella / "pagine").mkdir(parents=True, exist_ok=True)
     prendi(SITO + "index.html", cartella / "spells.1.html")
     prima = (cartella / "spells.1.html").read_text(encoding="utf-8", errors="replace")
@@ -256,7 +264,11 @@ def main(argv: "list[str]") -> int:
         ok = ESCE.exists() and ESCE.read_text(encoding="utf-8") == testo
         print("✓ aggiornato" if ok else "✗ da rigenerare")
         return 0 if ok else 1
-    ESCE.write_text(testo, encoding="utf-8")
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=ESCE.parent, suffix=".bozza",
+                                     delete=False) as bozza:       # il file pubblicato si cambia in un colpo
+        bozza.write(testo)
+    os.chmod(bozza.name, 0o644)
+    Path(bozza.name).replace(ESCE)
     print(testo.splitlines()[3])
     return 0
 

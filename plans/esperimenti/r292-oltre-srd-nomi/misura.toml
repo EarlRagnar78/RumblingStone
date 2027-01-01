@@ -20,7 +20,8 @@ da_confermare = 1
 
 ["talenti.eberron-35--3"]
 voci = 356
-nel_repo = 121
+nel_repo = 220
+da_confermare = 136
 
 ["talenti.forgotten-realms-35--4"]
 voci = 292
@@ -29,7 +30,7 @@ da_confermare = 35
 
 ["talenti.supplementals-35--5"]
 voci = 1982
-nel_repo = 1701
+nel_repo = 1702
 
 ["incantesimi.core-35--1"]
 voci = 606
@@ -104,17 +105,17 @@ nel_repo = 0
 "core-35--1|Monster Manual v.3.5" = [13, 13]
 "core-35--1|Player's Handbook v.3.5" = [109, 109]
 "dragonlance--9|Dragonlance Campaign Setting" = [13, 12, 1]
-"eberron-35--3|Dragonmarked" = [59, 1]
-"eberron-35--3|Dragons of Eberron" = [3, 0]
-"eberron-35--3|Eberron Campaign Setting" = [80, 72]
-"eberron-35--3|Eyes of the Lich Queen" = [2, 0]
-"eberron-35--3|Faiths of Eberron" = [19, 2]
+"eberron-35--3|Dragonmarked" = [59, 1, 58]
+"eberron-35--3|Dragons of Eberron" = [3, 0, 3]
+"eberron-35--3|Eberron Campaign Setting" = [80, 73, 7]
+"eberron-35--3|Eyes of the Lich Queen" = [2, 0, 2]
+"eberron-35--3|Faiths of Eberron" = [19, 16, 3]
 "eberron-35--3|Magic of Eberron" = [30, 30]
-"eberron-35--3|Player's Guide to Eberron" = [55, 1]
-"eberron-35--3|Races of Eberron" = [64, 11]
-"eberron-35--3|Secrets of Sarlona" = [29, 4]
-"eberron-35--3|Secrets of Xen'drik" = [10, 0]
-"eberron-35--3|Sharn: City of Towers" = [5, 0]
+"eberron-35--3|Player's Guide to Eberron" = [55, 28, 27]
+"eberron-35--3|Races of Eberron" = [64, 61, 3]
+"eberron-35--3|Secrets of Sarlona" = [29, 5, 24]
+"eberron-35--3|Secrets of Xen'drik" = [10, 1, 9]
+"eberron-35--3|Sharn: City of Towers" = [5, 5]
 "forgotten-realms-35--4|Champions of Ruin" = [45, 45]
 "forgotten-realms-35--4|Champions of Valor" = [30, 28, 2]
 "forgotten-realms-35--4|City of Splendors: Waterdeep" = [6, 5, 1]
@@ -157,7 +158,7 @@ nel_repo = 0
 "supplementals-35--5|Magic of Incarnum" = [62, 42]
 "supplementals-35--5|Miniatures Handbook" = [32, 16]
 "supplementals-35--5|Monster Manual II" = [9, 9]
-"supplementals-35--5|Monster Manual III" = [19, 18]
+"supplementals-35--5|Monster Manual III" = [19, 19]
 "supplementals-35--5|Monster Manual IV" = [13, 11]
 "supplementals-35--5|Monster Manual V" = [18, 14]
 "supplementals-35--5|Planar Handbook" = [32, 20]

@@ -2877,9 +2877,10 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: R-329 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 30 · Milestone: v1.8.0
   - Chiusura: difficoltà 4, per la v1.8.0. Entrano i soli nomi mancanti, con numeri solo dove una fonte consultabile li scrive, mai il testo. Un lotto per il solo Eberron. Il lettore è quello che già legge la lista 3.5 del tipo.
   - Misura: `python3 -m pytest -q scripts/tests/test_35_per_nome.py`, Mancano 235 nomi. Conti del 21/12 (`plans/esperimenti/r292-oltre-srd-nomi/misura.toml`), non rimisurati il 30/12.
+  - Fatto il 1/1: conto rimisurato prima del lotto, 235 nomi di Eberron mancanti su 356; dopo, 0 (220 confermati, 136 da confermare). In `talenti_nomi.toml` 233 righe nuove: 97 confermate da due fonti, 136 dal solo sito. Un requisito del solo sito non fa violazione; quelli che i dati PCGen scrivono uguali (`confermati_pcgen`) sì.
   - Criteri:
-    - [ ] il conto è rimisurato prima del lotto e il numero va nella PR · `python3 -m pytest -q scripts/tests/test_35_per_nome.py`
-    - [ ] il divario del tipo e del gruppo cala e il lettore trova i nomi nuovi · `python3 -m pytest -q scripts/tests/test_oltre_srd_talenti_eberron.py`
+    - [x] il conto è rimisurato prima del lotto e il numero va nella PR · `python3 -m pytest -q scripts/tests/test_35_per_nome.py`
+    - [x] il divario del tipo e del gruppo cala e il lettore trova i nomi nuovi · `python3 -m pytest -q scripts/tests/test_oltre_srd_talenti_eberron.py`
 
 - [ ] **R-406** Oltre l'SRD, per nome: i talenti dei Supplementals
   - Padre: R-329 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 40 · Milestone: v1.8.0

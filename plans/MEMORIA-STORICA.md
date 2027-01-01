@@ -8578,3 +8578,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** allineate le date in quattro file dell'arco 09: arrivo al Cerchio la sera del 24, rito la mattina del 25, forma elementale fino al 32, Nimon's Gap già caduta.
 - **Questioni aperte:** gli scontri prima dell'assedio non sono ancora tarati; il titolo del nodo dice 13°, ma il 31/12 il DM ha fissato il 14°. Il nodo resta aperto.
 - **Numero:** MS-0682.
+
+### MS-0683 · 2027-01-01 · R-405: i talenti di Eberron, per nome
+
+- **Data:** 2027-01-01
+- **PR:** —
+- **ADR:** ADR-0204
+- **Nodo:** R-405
+- **Temi:** talenti eberron oltre srd nomi pcgen requisiti fonte secondaria indice tabelle rientrate
+- **Origine:** «completale» di Jfs del 31/12; «da confermare» = non verificabile (coordinatore).
+- **Testo:** solo nomi, manuale, pagina e requisiti fatti di numeri e nomi, mai testo. Un requisito del solo sito non fa violazione. L'indice dei talenti ora legge anche le tabelle rientrate.
+- **Misura:** nomi di Eberron mancanti da 235 a 0 su 356; 233 righe nuove, 97 confermate e 136 da confermare.
+- **Questioni aperte:** la seconda fonte per i 136.
+- **Rimandi:** R-405.
+- **Numero:** MS-0683.

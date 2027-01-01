@@ -74,27 +74,33 @@ def chiave_nome(nome: str) -> str:
 
 
 def indice_talenti(testo: str) -> "dict[str, list[tuple[str, int]]]":
-    """Le prime due colonne dell'indice dei talenti: il nome a margine (anche su due righe,
-    la seconda rientrata di due spazi), poi il tipo fra quadre e «(PH2 p80)»."""
+    """Le prime due colonne dell'indice dei talenti. Una voce è il nome al rientro k-1, le
+    eventuali righe di seguito e il «[Tipo]» al rientro k (le tabelle per razza rientrano
+    di più); poi «(PH2 p80)». Le righe più rientrate sono dell'altra colonna."""
+    righe = testo.splitlines()
+    rientro = [len(r) - len(r.lstrip()) for r in righe]
+    voci: list = []          # (riga del nome, nome)
+    for i, riga in enumerate(righe):
+        if not riga.lstrip().startswith("["):
+            continue
+        k, seguito = rientro[i], []
+        for j in range(i - 1, max(i - 12, -1), -1):
+            pezzo = re.split(r"\s{2,}", righe[j].strip())[0]
+            if not pezzo or rientro[j] > k:
+                continue
+            if rientro[j] == k and pezzo[0] not in "([":
+                seguito.insert(0, pezzo)
+                continue
+            if rientro[j] == k - 1 and pezzo[0].isupper():
+                voci.append((j, " ".join([pezzo, *seguito])))
+            break
     out: dict = {}
-    nome, aperto = "", False
-
-    def chiudi(refs: "list[tuple[str, int]]") -> None:
-        if nome and refs:
-            out.setdefault(chiave_nome(nome), []).extend(x for x in refs if x not in out.get(chiave_nome(nome), []))
-
-    refs: list = []
-    for riga in testo.splitlines():
-        primo = re.match(r" ?([A-Z][^\[\]]*?)(?:\s{2,}|$)", riga)
-        if primo:
-            chiudi(refs)
-            nome, aperto, refs = primo.group(1), True, []
-        elif aperto and (seguito := re.match(r"  ([^\s\[(].*?)(?:\s{2,}|$)", riga)):
-            nome += " " + seguito.group(1)
-        if "[" in riga:
-            aperto = False
-        refs += [(m.group(1), int(m.group(2))) for m in re.finditer(r"\(([A-Z][A-Za-z0-9]{1,6})\s*p(\d+)\)", riga)]
-    chiudi(refs)
+    for n, (inizio, nome) in enumerate(voci):
+        fine = voci[n + 1][0] if n + 1 < len(voci) else len(righe)
+        for m in re.finditer(r"\(([A-Z][A-Za-z0-9]{1,6})\s*p(\d+)\)", "\n".join(righe[inizio:min(fine, inizio + 16)])):
+            lista = out.setdefault(chiave_nome(nome), [])
+            if (m.group(1), int(m.group(2))) not in lista:
+                lista.append((m.group(1), int(m.group(2))))
     return out
 
 

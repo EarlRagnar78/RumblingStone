@@ -14,6 +14,7 @@
 
 | Data | Piano | Lotto | Riferimento | Esito |
 |---|---|---|---|---|
+| 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-405: nomi dei talenti di Eberron | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0683 | 🟡 mancanti da 235 a 0; 136 da una fonte sola, i loro requisiti non fanno violazioni |
 | 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-404: nomi dei talenti dei Forgotten Realms e di Dragonlance | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0681 | 🟡 mancanti da 59 a 0; 36 da una fonte sola, i loro requisiti non fanno violazioni |
 | 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-445: legenda, rotte e titolo della MAPPA 5 allineati al testo, sergente sul Bestiario, orchi all'Apparizione su Volontà CD 25 in Guida e Atlante | MS-0680 | 🟡 82 SVG allineati; resta al DM la distanza dello schieramento (30 m nel canone, 12 m sulla mappa) |
 | 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-403: nomi delle classi 3.5 oltre l'SRD, con fonte, manuale e pagina | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0679 | 🟡 mancanti da 250 a 0; 240 classi su 248 da una fonte sola, i loro numeri non entrano nei conti |

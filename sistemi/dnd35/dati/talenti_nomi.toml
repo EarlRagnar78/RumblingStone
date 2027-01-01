@@ -1,8 +1,76 @@
-# sistemi/dnd35/dati/talenti_nomi.toml — talenti 3.5 che mancavano per nome (R-404)
+# sistemi/dnd35/dati/talenti_nomi.toml — talenti 3.5 che mancavano per nome (R-404, R-405)
 # Generato da plans/esperimenti/talenti-manuali-35-2026-11-12/estrai_talenti_nomi.py. Non si scrive a mano.
 # Solo nome, manuale, pagina e requisiti fatti di numeri e nomi; mai il testo (ADR-0126).
 # `altri` = quanti requisiti a parole restano sul manuale; `non_scritti` = la fonte non ne scrive.
-# 59 talenti: 23 confermati da due fonti, 36 solo da dnd.arkalseif.info (fonte secondaria, da confermare).
+# 292 talenti: 120 confermati da due fonti, 172 solo da dnd.arkalseif.info (fonte secondaria, da confermare).
+
+[talenti_nomi."Aberrant Dragonmark Gift"]
+libro = "3.5 Player's Guide to Eberron"
+talenti = ["Aberrant Dragonmark"]
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 49 }, { da = "indice-crystal-keep", manuale = "PGE", pagina = 49 }]
+
+[talenti_nomi."Aberrant Dragonmark Mystery"]
+libro = "3.5 Player's Guide to Eberron"
+gradi = { "concentration" = 6 }
+talenti = ["Aberrant Dragonmark"]
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 49 }, { da = "indice-crystal-keep", manuale = "PGE", pagina = 49 }]
+
+[talenti_nomi."Aberrant Dragonmark Vigor"]
+libro = "3.5 Player's Guide to Eberron"
+talenti = ["Aberrant Dragonmark"]
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 49 }, { da = "indice-crystal-keep", manuale = "PGE", pagina = 49 }]
+
+[talenti_nomi."Action Healing"]
+libro = "3.5 Faiths of Eberron"
+capacita = ["lay on hands"]
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Faiths of Eberron", pagina = 145 }, { da = "indice-crystal-keep", manuale = "FoE", pagina = 145 }]
+
+[talenti_nomi."Aerenal Arcanist"]
+libro = "3.5 Player's Guide to Eberron"
+altri = 2
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 20 }, { da = "indice-crystal-keep", manuale = "PGE", pagina = 20 }]
+
+[talenti_nomi."Aerenal Beastmaster"]
+libro = "3.5 Races of Eberron"
+altri = 3
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 105 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 105 }]
+
+[talenti_nomi."Aerenal Half-Life"]
+libro = "3.5 Player's Guide to Eberron"
+altri = 2
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 20 }, { da = "indice-crystal-keep", manuale = "PGE", pagina = 20 }]
+
+[talenti_nomi."Aereni Focus"]
+libro = "3.5 Player's Guide to Eberron"
+altri = 3
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 20 }, { da = "indice-crystal-keep", manuale = "PGE", pagina = 20 }]
+
+[talenti_nomi."Alternate Form"]
+libro = "3.5 Dragons of Eberron"
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragons of Eberron", pagina = 15 }]
+
+[talenti_nomi."Ancestral Guidance"]
+libro = "3.5 Races of Eberron"
+altri = 2
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 105 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 105 }]
+
+[talenti_nomi."Ancestral Whispers"]
+libro = "3.5 Faiths of Eberron"
+capacita = ["turn or rebuke creatures"]
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Faiths of Eberron", pagina = 145 }, { da = "indice-crystal-keep", manuale = "FoE", pagina = 145 }]
 
 [talenti_nomi."Ankheg Tribe Ambush"]
 libro = "3.5 Shining South"
@@ -23,6 +91,34 @@ altri = 1
 stato = "fonte secondaria, da confermare"
 fonti = [{ da = "arkalseif", manuale = "Lost Empires of Faerûn", pagina = 6 }]
 
+[talenti_nomi."Ascetic Psion"]
+libro = "3.5 Secrets of Sarlona"
+car = { "Sag" = 13 }
+talenti = ["Improved Unarmed Strike", "Narrow Mind"]
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 115 }]
+
+[talenti_nomi."Ashbound Mark"]
+libro = "3.5 Dragonmarked"
+talenti = ["Ashbound"]
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 135 }]
+
+[talenti_nomi."Attune Magical Weapon"]
+libro = "3.5 Eberron Campaign Setting"
+lic = 5
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Eberron Campaign Setting", pagina = 50 }]
+
+[talenti_nomi."Bane of Argonnessen"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 135 }]
+
 [talenti_nomi."Bane of Infidels"]
 libro = "3.5 Power of Faerûn"
 altri = 1
@@ -35,17 +131,112 @@ altri = 1
 stato = "fonte secondaria, da confermare"
 fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina = 144 }]
 
+[talenti_nomi."Battlebred"]
+libro = "3.5 Player's Guide to Eberron"
+bab = 6
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 122 }]
+
+[talenti_nomi."Battleshifter Training"]
+libro = "3.5 Races of Eberron"
+bab = 6
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 116 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 116 }]
+
+[talenti_nomi."Beasthide"]
+libro = "3.5 Eberron Campaign Setting"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Eberron Campaign Setting", pagina = 20 }]
+
+[talenti_nomi."Binding Brand"]
+libro = "3.5 Player's Guide to Eberron"
+non_scritti = true
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 36 }, { da = "indice-crystal-keep", manuale = "PGE", pagina = 36 }]
+
+[talenti_nomi."Bladebearer of Valenar"]
+libro = "3.5 Player's Guide to Eberron"
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 141 }]
+
+[talenti_nomi."Bladebearer of the Valenar"]
+libro = "3.5 Races of Eberron"
+altri = 2
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 107 }, { da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 141 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 107 }]
+
+[talenti_nomi."Blessed of Vulkoor"]
+libro = "3.5 Secrets of Xen'drik"
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Xen'drik", pagina_assente = true }]
+
 [talenti_nomi."Body Pouch"]
 libro = "3.5 Serpent Kingdoms"
 altri = 1
 stato = "fonte secondaria, da confermare"
 fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina = 144 }]
 
+[talenti_nomi."Boomerang Daze"]
+libro = "3.5 Races of Eberron"
+bab = 4
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 108 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 108 }]
+
+[talenti_nomi."Boomerang Ricochet"]
+libro = "3.5 Races of Eberron"
+car = { "Des" = 13 }
+bab = 4
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 108 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 108 }]
+
+[talenti_nomi."Breath Control"]
+libro = "3.5 Secrets of Sarlona"
+car = { "Cos" = 13, "Sag" = 13 }
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 115 }, { da = "indice-crystal-keep", manuale = "DR333", pagina = 88 }]
+
+[talenti_nomi."Breath of Siberys"]
+libro = "3.5 Dragonmarked"
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 135 }]
+
 [talenti_nomi."Breath of Unlife"]
 libro = "3.5 Dragons of Faerûn"
 altri = 3
 stato = "fonte secondaria, da confermare"
 fonti = [{ da = "arkalseif", manuale = "Dragons of Faerûn", pagina = 47 }]
+
+[talenti_nomi."Brute Fighting"]
+libro = "3.5 Races of Eberron"
+car = { "For" = 13 }
+bab = 3
+talenti = ["Power Attack"]
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 116 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 118 }]
+
+[talenti_nomi."Call of the Undying"]
+libro = "3.5 Races of Eberron"
+altri = 3
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 108 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 108 }]
+
+[talenti_nomi."Cannith Forgecraft"]
+libro = "3.5 Dragonmarked"
+altri = 4
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 135 }]
+
+[talenti_nomi."Ceremonial Empowerment"]
+libro = "3.5 Faiths of Eberron"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Faiths of Eberron", pagina = 145 }]
 
 [talenti_nomi."Chameleon Hide"]
 libro = "3.5 Serpent Kingdoms"
@@ -74,6 +265,12 @@ altri = 1
 stato = "fonte secondaria, da confermare"
 fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina = 145 }]
 
+[talenti_nomi."Child of the Swamps"]
+libro = "3.5 Player's Guide to Eberron"
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 119 }, { da = "indice-crystal-keep", manuale = "PGE", pagina = 119 }]
+
 [talenti_nomi."Chosen Weapon Specialization"]
 libro = "3.5 Player's Guide to Faerûn"
 talenti = ["Epic Prowess"]
@@ -81,11 +278,42 @@ altri = 2
 stato = "confermata"
 fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina = 135 }, { da = "indice-crystal-keep", manuale = "PGF", pagina = 135 }]
 
+[talenti_nomi."Chosen of the Deathless"]
+libro = "3.5 Player's Guide to Eberron"
+altri = 3
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 122 }]
+
+[talenti_nomi."Cliffwalk"]
+libro = "3.5 Eberron Campaign Setting"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Eberron Campaign Setting", pagina = 20 }]
+
 [talenti_nomi."Cobra Head"]
 libro = "3.5 Serpent Kingdoms"
 altri = 1
 stato = "fonte secondaria, da confermare"
 fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina = 145 }]
+
+[talenti_nomi."Cold Iron Tracery"]
+libro = "3.5 Races of Eberron"
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 119 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 119 }]
+
+[talenti_nomi."Construct Grafter"]
+libro = "3.5 Faiths of Eberron"
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Faiths of Eberron", pagina = 145 }]
+
+[talenti_nomi."Construct Lock"]
+libro = "3.5 Races of Eberron"
+bab = 2
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 119 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 119 }]
 
 [talenti_nomi."Cormanthyran Moon Magic"]
 libro = "3.5 Lost Empires of Faerûn"
@@ -103,12 +331,62 @@ confermati_pcgen = ["lic", "gradi"]
 stato = "confermata"
 fonti = [{ da = "arkalseif", manuale = "Lost Empires of Faerûn", pagina = 8 }, { da = "pcgen", manuale = "Lost Empires Of Faerun", pagina = 8 }]
 
+[talenti_nomi."Dancing with Shadows"]
+libro = "3.5 Races of Eberron"
+bab = 4
+talenti = ["Path of Shadows"]
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 117 }]
+
+[talenti_nomi."Darguun Mauler"]
+libro = "3.5 Races of Eberron"
+altri = 2
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 108 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 108 }]
+
 [talenti_nomi."Deadly Spittle"]
 libro = "3.5 Serpent Kingdoms"
 talenti = ["Spit Venom"]
 altri = 2
 stato = "fonte secondaria, da confermare"
 fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina = 145 }]
+
+[talenti_nomi."Dinosaur Hunter"]
+libro = "3.5 Races of Eberron"
+gradi = { "knowledge (nature)" = 1, "survival" = 1 }
+altri = 2
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 108 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 108 }]
+
+[talenti_nomi."Dinosaur Wrangler"]
+libro = "3.5 Races of Eberron"
+gradi = { "handle animal" = 1 }
+altri = 2
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 108 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 108 }]
+
+[talenti_nomi."Disturbing Visage"]
+libro = "3.5 Races of Eberron"
+gradi = { "bluff" = 6 }
+talenti = ["Quick Change"]
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 117 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 117 }]
+
+[talenti_nomi."Divine Alacrity"]
+libro = "3.5 Faiths of Eberron"
+capacita = ["turn or rebuke creatures"]
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Faiths of Eberron", pagina = 145 }, { da = "indice-crystal-keep", manuale = "FoE", pagina = 145 }]
+
+[talenti_nomi."Divine Countermagic"]
+libro = "3.5 Faiths of Eberron"
+capacita = ["turn or rebuke creatures"]
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Faiths of Eberron", pagina = 146 }, { da = "indice-crystal-keep", manuale = "FoE", pagina = 146 }]
 
 [talenti_nomi."Divine Spell Penetration"]
 libro = "3.5 Player's Guide to Faerûn"
@@ -117,6 +395,203 @@ talenti = ["Improved Alignment Based Casting"]
 altri = 3
 stato = "confermata"
 fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina = 135 }, { da = "indice-crystal-keep", manuale = "PGF", pagina = 135 }]
+
+[talenti_nomi."Divine Warrior"]
+libro = "3.5 Faiths of Eberron"
+capacita = ["turn or rebuke creatures"]
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Faiths of Eberron", pagina = 146 }, { da = "indice-crystal-keep", manuale = "FoE", pagina = 146 }]
+
+[talenti_nomi."Dragon Ward"]
+libro = "3.5 Eyes of the Lich Queen"
+talenti = ["Aberrant Dragonmark", "Least Dragonmark"]
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Eyes of the Lich Queen", pagina = 11 }]
+
+[talenti_nomi."Dragon's Insight"]
+libro = "3.5 Player's Guide to Eberron"
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 48 }, { da = "indice-crystal-keep", manuale = "PGE", pagina = 48 }]
+
+[talenti_nomi."Dragonmark Adept"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 138 }]
+
+[talenti_nomi."Dragonmark Battlestrike"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 138 }]
+
+[talenti_nomi."Dragonmark Fist"]
+libro = "3.5 Dragonmarked"
+talenti = ["Improved Unarmed Strike"]
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 138 }]
+
+[talenti_nomi."Dragonmark Luck"]
+libro = "3.5 Eyes of the Lich Queen"
+talenti = ["Aberrant Dragonmark", "Least Dragonmark"]
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Eyes of the Lich Queen", pagina = 11 }]
+
+[talenti_nomi."Dragonmark Mastery"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 138 }]
+
+[talenti_nomi."Dragonmark Prodigy"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 138 }]
+
+[talenti_nomi."Dragonmark Rage"]
+libro = "3.5 Dragonmarked"
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 138 }]
+
+[talenti_nomi."Dragonmark Smite"]
+libro = "3.5 Dragonmarked"
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 139 }]
+
+[talenti_nomi."Dragonmark Spellturning"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 139 }]
+
+[talenti_nomi."Dragonmark Visionary"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 139 }]
+
+[talenti_nomi."Dragonmarked Summoner"]
+libro = "3.5 Dragonmarked"
+talenti = ["Spell Focus"]
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 139 }]
+
+[talenti_nomi."Dream Scion"]
+libro = "3.5 Secrets of Sarlona"
+gradi = { "knowledge (arcana)" = 3, "knowledge (psionics)" = 3, "knowledge (the planes)" = 3 }
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 116 }]
+
+[talenti_nomi."Dream of Contact"]
+libro = "3.5 Secrets of Sarlona"
+talenti = ["Dream Scion"]
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 115 }]
+
+[talenti_nomi."Dream of Insight"]
+libro = "3.5 Secrets of Sarlona"
+talenti = ["Dream Scion"]
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 116 }]
+
+[talenti_nomi."Dream of Instinct"]
+libro = "3.5 Secrets of Sarlona"
+talenti = ["Dream Scion"]
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 116 }]
+
+[talenti_nomi."Dream of Perception"]
+libro = "3.5 Secrets of Sarlona"
+talenti = ["Dream Scion"]
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina_assente = true }]
+
+[talenti_nomi."Dream of Strength"]
+libro = "3.5 Secrets of Sarlona"
+talenti = ["Dream Scion"]
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 116 }]
+
+[talenti_nomi."Dream of the Moment"]
+libro = "3.5 Secrets of Sarlona"
+talenti = ["Dream Scion"]
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 116 }]
+
+[talenti_nomi."Dreamsight Elite"]
+libro = "3.5 Races of Eberron"
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 113 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 113 }]
+
+[talenti_nomi."Drow Scorpion Warrior"]
+libro = "3.5 Secrets of Xen'drik"
+bab = 4
+talenti = ["Drow Skirmisher"]
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Xen'drik", pagina = 134 }]
+
+[talenti_nomi."Drow Skirmisher"]
+libro = "3.5 Races of Eberron"
+altri = 2
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 109 }, { da = "arkalseif", manuale = "Secrets of Xen'drik", pagina = 134 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 109 }]
+
+[talenti_nomi."Du'ulora Ancestor"]
+libro = "3.5 Player's Guide to Eberron"
+car = { "Cos" = 13 }
+altri = 2
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 83 }, { da = "indice-crystal-keep", manuale = "PEG", pagina = 83 }]
+
+[talenti_nomi."Earthquake Stomp"]
+libro = "3.5 Secrets of Xen'drik"
+car = { "For" = 25 }
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Xen'drik", pagina = 134 }]
+
+[talenti_nomi."Echoing Spell"]
+libro = "3.5 Secrets of Xen'drik"
+gradi = { "spellcraft" = 12 }
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Xen'drik", pagina = 134 }]
+
+[talenti_nomi."Edgewalker Sentinel"]
+libro = "3.5 Secrets of Sarlona"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 117 }]
+
+[talenti_nomi."Elder Giant Magic"]
+libro = "3.5 Secrets of Xen'drik"
+gradi = { "spellcraft" = 9 }
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Xen'drik", pagina = 135 }]
+
+[talenti_nomi."Eldritch Dragonbane"]
+libro = "3.5 Dragonmarked"
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 139 }]
+
+[talenti_nomi."Eldritch Mark"]
+libro = "3.5 Dragonmarked"
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 139 }]
 
 [talenti_nomi."Enhance Effect"]
 libro = "3.5 Player's Guide to Faerûn"
@@ -142,6 +617,13 @@ altri = 2
 stato = "confermata"
 fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina = 135 }, { da = "indice-crystal-keep", manuale = "PGF", pagina = 135 }]
 
+[talenti_nomi."Evokers Mark"]
+libro = "3.5 Dragonmarked"
+talenti = ["Spell Focus"]
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 140 }]
+
 [talenti_nomi."Exotic Armour Proficiency (Heavy)"]
 libro = "3.5 Underdark"
 altri = 2
@@ -160,6 +642,12 @@ altri = 2
 stato = "fonte secondaria, da confermare"
 fonti = [{ da = "arkalseif", manuale = "Underdark", pagina = 25 }]
 
+[talenti_nomi."Eye of Medani"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 140 }]
+
 [talenti_nomi."Familiar Concentration"]
 libro = "3.5 Lost Empires of Faerûn"
 lic = 9
@@ -167,6 +655,26 @@ talenti = ["Improved Familiar"]
 confermati_pcgen = ["lic", "talenti"]
 stato = "confermata"
 fonti = [{ da = "arkalseif", manuale = "Lost Empires of Faerûn", pagina = 8 }, { da = "pcgen", manuale = "Lost Empires Of Faerun", pagina = 8 }]
+
+[talenti_nomi."Feral Mark"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 140 }]
+
+[talenti_nomi."Filth Eater"]
+libro = "3.5 Sharn: City of Towers"
+non_scritti = true
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Sharn: City of Towers", pagina = 157 }, { da = "indice-crystal-keep", manuale = "Sharn", pagina = 157 }]
+
+[talenti_nomi."Flying Tiger"]
+libro = "3.5 Secrets of Sarlona"
+car = { "Des" = 15 }
+bab = 1
+talenti = ["Exotic Weapon Proficiency", "Weapon Focus", "Two-Weapon Fighting"]
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 117 }]
 
 [talenti_nomi."Follower of the Scaly Way"]
 libro = "3.5 Dragons of Faerûn"
@@ -180,6 +688,44 @@ altri = 1
 stato = "fonte secondaria, da confermare"
 fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina = 145 }]
 
+[talenti_nomi."Frantic Rage"]
+libro = "3.5 Faiths of Eberron"
+capacita = ["rage"]
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Faiths of Eberron", pagina = 147 }, { da = "indice-crystal-keep", manuale = "FoE", pagina = 147 }]
+
+[talenti_nomi."Friends of the Tribes"]
+libro = "3.5 Player's Guide to Eberron"
+non_scritti = true
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 75 }]
+
+[talenti_nomi."Galifaran Scholar"]
+libro = "3.5 Player's Guide to Eberron"
+gradi = { "knowledge (history)" = 4 }
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 77 }, { da = "indice-crystal-keep", manuale = "PGE", pagina = 77 }]
+
+[talenti_nomi."Gatekeepers Mark"]
+libro = "3.5 Dragonmarked"
+talenti = ["Gatekeeper Initiate"]
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 140 }]
+
+[talenti_nomi."Gestalt Might"]
+libro = "3.5 Secrets of Sarlona"
+non_scritti = true
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 117 }]
+
+[talenti_nomi."Giant Banemagic"]
+libro = "3.5 Secrets of Xen'drik"
+non_scritti = true
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Xen'drik", pagina = 135 }]
+
 [talenti_nomi."Godsight"]
 libro = "3.5 Lost Empires of Faerûn"
 car = { "Car" = 13 }
@@ -188,6 +734,18 @@ confermati_pcgen = ["car"]
 stato = "confermata"
 fonti = [{ da = "arkalseif", manuale = "Lost Empires of Faerûn", pagina = 8 }, { da = "pcgen", manuale = "Lost Empires Of Faerun", pagina = 8 }]
 
+[talenti_nomi."Gorebrute Elite"]
+libro = "3.5 Races of Eberron"
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 114 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 114 }]
+
+[talenti_nomi."Grace of Ghallanda"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 140 }]
+
 [talenti_nomi."Graft Yuan-Ti Flesh"]
 libro = "3.5 Serpent Kingdoms"
 gradi = { "heal" = 10 }
@@ -195,11 +753,32 @@ altri = 1
 stato = "fonte secondaria, da confermare"
 fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina = 146 }]
 
+[talenti_nomi."Greater Aberrant Dragonmark"]
+libro = "3.5 Dragonmarked"
+talenti = ["Lesser Aberrant Dragonmark"]
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 140 }]
+
 [talenti_nomi."Greenbound Summoning"]
 libro = "3.5 Lost Empires of Faerûn"
 altri = 1
 stato = "fonte secondaria, da confermare"
 fonti = [{ da = "arkalseif", manuale = "Lost Empires of Faerûn", pagina = 8 }]
+
+[talenti_nomi."Greensingers Mark"]
+libro = "3.5 Dragonmarked"
+talenti = ["Greensinger Initiate"]
+capacita = ["wild shape"]
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 141 }]
+
+[talenti_nomi."Half-Dragon Form"]
+libro = "3.5 Dragons of Eberron"
+altri = 3
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragons of Eberron", pagina = 15 }]
 
 [talenti_nomi."Halruuan Adept"]
 libro = "3.5 Shining South"
@@ -207,11 +786,68 @@ altri = 1
 stato = "fonte secondaria, da confermare"
 fonti = [{ da = "arkalseif", manuale = "Shining South", pagina = 20 }]
 
+[talenti_nomi."Hashalaq Ancestor"]
+libro = "3.5 Player's Guide to Eberron"
+car = { "Car" = 13 }
+altri = 2
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 83 }, { da = "indice-crystal-keep", manuale = "PEG", pagina = 83 }]
+
+[talenti_nomi."Hazing Strike"]
+libro = "3.5 Secrets of Sarlona"
+car = { "Des" = 13, "Sag" = 13 }
+bab = 2
+talenti = ["Improved Unarmed Strike", "Stunning Fist"]
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 117 }]
+
+[talenti_nomi."Healing Strike"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 141 }]
+
+[talenti_nomi."Heart of Siberys"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 141 }]
+
 [talenti_nomi."Heretic of the Faith"]
 libro = "3.5 Power of Faerûn"
 altri = 3
 stato = "fonte secondaria, da confermare"
 fonti = [{ da = "arkalseif", manuale = "Power of Faerûn", pagina = 46 }]
+
+[talenti_nomi."Heroic Channeling"]
+libro = "3.5 Faiths of Eberron"
+capacita = ["turn or rebuke creatures"]
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Faiths of Eberron", pagina = 147 }, { da = "indice-crystal-keep", manuale = "FoE", pagina = 147 }]
+
+[talenti_nomi."Heroic Devotion"]
+libro = "3.5 Faiths of Eberron"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Faiths of Eberron", pagina = 147 }]
+
+[talenti_nomi."Heroic Metamagic"]
+libro = "3.5 Races of Eberron"
+altri = 2
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 109 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 111 }]
+
+[talenti_nomi."Hidden Strength"]
+libro = "3.5 Dragons of Eberron"
+altri = 3
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragons of Eberron", pagina = 15 }]
+
+[talenti_nomi."Hunters Mark"]
+libro = "3.5 Dragonmarked"
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 141 }]
 
 [talenti_nomi."Improved Cooperative Metamagic"]
 libro = "3.5 Player's Guide to Faerûn"
@@ -220,6 +856,26 @@ talenti = ["Silent Spell", "Still Spell", "Quicken Spell"]
 altri = 1
 stato = "confermata"
 fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina = 136 }, { da = "indice-crystal-keep", manuale = "PGF", pagina = 136 }]
+
+[talenti_nomi."Improved Draconic Aura"]
+libro = "3.5 Dragonmarked"
+talenti = ["Draconic Aura"]
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 141 }]
+
+[talenti_nomi."Improved Flight Item"]
+libro = "3.5 Sharn: City of Towers"
+gradi = { "knowledge (the planes)" = 6 }
+talenti = ["Craft Wondrous Item"]
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Sharn: City of Towers", pagina = 157 }, { da = "indice-crystal-keep", manuale = "Sharn", pagina = 157 }]
+
+[talenti_nomi."Improved Resiliency"]
+libro = "3.5 Races of Eberron"
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 119 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 119 }]
 
 [talenti_nomi."Improved Snatch Spell"]
 libro = "3.5 Player's Guide to Faerûn"
@@ -242,6 +898,12 @@ talenti = ["Precise Shot", "Spit Venom"]
 altri = 2
 stato = "fonte secondaria, da confermare"
 fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina = 146 }]
+
+[talenti_nomi."Indomitable Discipline"]
+libro = "3.5 Player's Guide to Eberron"
+altri = 4
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 86 }]
 
 [talenti_nomi."Initiate of Amaunator"]
 libro = "3.5 Power of Faerûn"
@@ -270,6 +932,19 @@ altri = 1
 stato = "fonte secondaria, da confermare"
 fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina = 136 }]
 
+[talenti_nomi."Insidious Terror"]
+libro = "3.5 Secrets of Sarlona"
+talenti = ["Quori Dread"]
+altri = 3
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 117 }]
+
+[talenti_nomi."Ironwood Body"]
+libro = "3.5 Races of Eberron"
+altri = 2
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 119 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 119 }]
+
 [talenti_nomi."Item Reprieve"]
 libro = "3.5 Lost Empires of Faerûn"
 talenti = ["Spell Reprieve"]
@@ -277,6 +952,12 @@ altri = 1
 confermati_pcgen = ["talenti"]
 stato = "confermata"
 fonti = [{ da = "arkalseif", manuale = "Lost Empires of Faerûn", pagina = 8 }, { da = "pcgen", manuale = "Lost Empires Of Faerun", pagina = 8 }]
+
+[talenti_nomi."Jaws of Death"]
+libro = "3.5 Races of Eberron"
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 119 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 119 }]
 
 [talenti_nomi."Jergal's Pact"]
 libro = "3.5 Lost Empires of Faerûn"
@@ -293,6 +974,25 @@ altri = 1
 stato = "fonte secondaria, da confermare"
 fonti = [{ da = "arkalseif", manuale = "City of Splendors: Waterdeep", pagina = 145 }]
 
+[talenti_nomi."Jungle Veteran"]
+libro = "3.5 Secrets of Xen'drik"
+non_scritti = true
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Xen'drik", pagina = 135 }]
+
+[talenti_nomi."Kalashtar Mindlink"]
+libro = "3.5 Secrets of Sarlona"
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 117 }]
+
+[talenti_nomi."Kalashtar Thoughtshifter"]
+libro = "3.5 Races of Eberron"
+bab = 4
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 118 }]
+
 [talenti_nomi."Knight of Tyr's Holy Judgment"]
 libro = "3.5 Champions of Valor"
 car = { "Int" = 13 }
@@ -300,12 +1000,300 @@ altri = 1
 stato = "fonte secondaria, da confermare"
 fonti = [{ da = "arkalseif", manuale = "Champions of Valor", pagina = 32 }]
 
+[talenti_nomi."Lesser Aberrant Dragonmark"]
+libro = "3.5 Dragonmarked"
+talenti = ["Aberrant Dragonmark"]
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 141 }]
+
+[talenti_nomi."Longstride"]
+libro = "3.5 Eberron Campaign Setting"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Eberron Campaign Setting", pagina = 20 }]
+
+[talenti_nomi."Longtooth"]
+libro = "3.5 Eberron Campaign Setting"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Eberron Campaign Setting", pagina = 20 }]
+
+[talenti_nomi."Longtooth Elite"]
+libro = "3.5 Races of Eberron"
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 114 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 114 }]
+
+[talenti_nomi."Lucid Channeling"]
+libro = "3.5 Faiths of Eberron"
+car = { "Car" = 13, "Sag" = 13 }
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Faiths of Eberron", pagina = 147 }, { da = "indice-crystal-keep", manuale = "FoE", pagina = 147 }]
+
+[talenti_nomi."Manifest Druid"]
+libro = "3.5 Player's Guide to Eberron"
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 122 }]
+
+[talenti_nomi."Manifest Flight"]
+libro = "3.5 Sharn: City of Towers"
+gradi = { "knowledge (the planes)" = 4 }
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Sharn: City of Towers", pagina = 157 }, { da = "indice-crystal-keep", manuale = "Sharn", pagina = 157 }]
+
+[talenti_nomi."Manifest Leap"]
+libro = "3.5 Sharn: City of Towers"
+gradi = { "jump" = 6, "knowledge (the planes)" = 3 }
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Sharn: City of Towers", pagina = 157 }, { da = "indice-crystal-keep", manuale = "Sharn", pagina = 157 }]
+
+[talenti_nomi."Manticore's Sting"]
+libro = "3.5 Dragonmarked"
+car = { "Des" = 17 }
+bab = 6
+talenti = ["Quick Draw"]
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 44 }]
+
+[talenti_nomi."Mark of Deflection"]
+libro = "3.5 Dragonmarked"
+altri = 3
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 142 }]
+
+[talenti_nomi."Mark of Destiny"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 142 }]
+
+[talenti_nomi."Mark of Madness"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 142 }]
+
+[talenti_nomi."Mark of Purity"]
+libro = "3.5 Dragonmarked"
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 142 }]
+
+[talenti_nomi."Mark of Resilience"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 142 }]
+
+[talenti_nomi."Mark of Stars"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 142 }]
+
+[talenti_nomi."Mark of Truth"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 142 }]
+
+[talenti_nomi."Mark of Twelve Moons"]
+libro = "3.5 Dragonmarked"
+altri = 3
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 142 }]
+
+[talenti_nomi."Mark of Vengeance"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 143 }]
+
+[talenti_nomi."Mark of Vermin"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 143 }]
+
+[talenti_nomi."Mark of Xoriat"]
+libro = "3.5 Dragonmarked"
+talenti = ["Mark of Madness"]
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 143 }]
+
+[talenti_nomi."Mark of the Dauntless"]
+libro = "3.5 Dragonmarked"
+altri = 4
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 142 }]
+
+[talenti_nomi."Mark of the Recovery"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 142 }]
+
+[talenti_nomi."Mark of the Wilderness"]
+libro = "3.5 Dragonmarked"
+talenti = ["Warden Initiate"]
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 143 }]
+
+[talenti_nomi."Master Linguist"]
+libro = "3.5 Races of Eberron"
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 109 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 111 }]
+
+[talenti_nomi."Master of Wards"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 143 }]
+
+[talenti_nomi."Mastery of Chaos and Order"]
+libro = "3.5 Player's Guide to Eberron"
+gradi = { "knowledge (the planes)" = 2, "spellcraft" = 6 }
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 125 }]
+
+[talenti_nomi."Mastery of Day and Night"]
+libro = "3.5 Player's Guide to Eberron"
+gradi = { "knowledge (the planes)" = 2, "spellcraft" = 6 }
+talenti = ["Maximize Spell"]
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 125 }]
+
+[talenti_nomi."Mastery of Dreams"]
+libro = "3.5 Player's Guide to Eberron"
+gradi = { "knowledge (the planes)" = 4 }
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 125 }]
+
+[talenti_nomi."Mastery of Faerie Enchantment"]
+libro = "3.5 Player's Guide to Eberron"
+gradi = { "knowledge (the planes)" = 2, "spellcraft" = 6 }
+talenti = ["Extend Spell"]
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 125 }]
+
+[talenti_nomi."Mastery of Ice and Fire"]
+libro = "3.5 Player's Guide to Eberron"
+gradi = { "knowledge (the planes)" = 2, "spellcraft" = 4 }
+talenti = ["Enlarge Spell"]
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 126 }]
+
+[talenti_nomi."Mastery of Madness"]
+libro = "3.5 Player's Guide to Eberron"
+gradi = { "knowledge (the planes)" = 2, "spellcraft" = 9 }
+talenti = ["Iron Will"]
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 126 }]
+
+[talenti_nomi."Mastery of Twilight Denizens"]
+libro = "3.5 Player's Guide to Eberron"
+gradi = { "knowledge (the planes)" = 2, "spellcraft" = 4 }
+talenti = ["Extend Spell"]
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 126 }]
+
+[talenti_nomi."Mastery of Twisted Shadow"]
+libro = "3.5 Player's Guide to Eberron"
+gradi = { "knowledge (the planes)" = 2, "spellcraft" = 4 }
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 126 }]
+
+[talenti_nomi."Mastery of the Azure Sky"]
+libro = "3.5 Player's Guide to Eberron"
+gradi = { "knowledge (the planes)" = 2, "spellcraft" = 6 }
+talenti = ["Extend Spell"]
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 125 }]
+
+[talenti_nomi."Mastery of the Battleground"]
+libro = "3.5 Player's Guide to Eberron"
+gradi = { "knowledge (the planes)" = 2, "spellcraft" = 6 }
+talenti = ["Extend Spell"]
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 125 }]
+
+[talenti_nomi."Mastery of the Dead"]
+libro = "3.5 Player's Guide to Eberron"
+gradi = { "knowledge (the planes)" = 6, "spellcraft" = 12 }
+talenti = ["Spell Focus"]
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 125 }]
+
+[talenti_nomi."Mastery of the Mists"]
+libro = "3.5 Player's Guide to Eberron"
+gradi = { "knowledge (the planes)" = 6, "spellcraft" = 12 }
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 126 }]
+
+[talenti_nomi."Mastery of the Silver Void"]
+libro = "3.5 Player's Guide to Eberron"
+gradi = { "knowledge (the planes)" = 6, "spellcraft" = 12 }
+talenti = ["Quicken Spell"]
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 126 }]
+
+[talenti_nomi."Mighty Dragonmark"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 143 }]
+
+[talenti_nomi."Mind Mask"]
+libro = "3.5 Secrets of Sarlona"
+non_scritti = true
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 117 }]
+
+[talenti_nomi."Monk's Spade Mind Blade"]
+libro = "3.5 Secrets of Sarlona"
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 118 }]
+
+[talenti_nomi."Mountain Stance"]
+libro = "3.5 Secrets of Sarlona"
+car = { "Sag" = 13 }
+gradi = { "balance" = 5, "concentration" = 2 }
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 118 }]
+
+[talenti_nomi."Mror Stalwart"]
+libro = "3.5 Races of Eberron"
+altri = 5
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 109 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 109 }]
+
 [talenti_nomi."Multilingual"]
 libro = "3.5 Lost Empires of Faerûn"
 car = { "Int" = 15 }
 confermati_pcgen = ["car"]
 stato = "confermata"
 fonti = [{ da = "arkalseif", manuale = "Lost Empires of Faerûn", pagina = 8 }, { da = "pcgen", manuale = "Lost Empires Of Faerun", pagina = 8 }]
+
+[talenti_nomi."Mutable Body"]
+libro = "3.5 Races of Eberron"
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 110 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 110 }]
+
+[talenti_nomi."Mysterious Magic"]
+libro = "3.5 Secrets of Xen'drik"
+non_scritti = true
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Xen'drik", pagina = 135 }]
 
 [talenti_nomi."Netherese Battle Curse"]
 libro = "3.5 Lost Empires of Faerûn"
@@ -316,6 +1304,50 @@ capacita = ["cast arcane spells"]
 confermati_pcgen = ["lic", "gradi", "talenti"]
 stato = "confermata"
 fonti = [{ da = "arkalseif", manuale = "Lost Empires of Faerûn", pagina = 8 }, { da = "pcgen", manuale = "Lost Empires Of Faerun", pagina = 8 }]
+
+[talenti_nomi."Nightborn Dragonmark"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 143 }]
+
+[talenti_nomi."Nightbringer Initiate"]
+libro = "3.5 Faiths of Eberron"
+altri = 2
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Faiths of Eberron", pagina = 147 }, { da = "indice-crystal-keep", manuale = "FoE", pagina = 147 }]
+
+[talenti_nomi."Orien Battle Stride"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 143 }]
+
+[talenti_nomi."Overload Metabolism"]
+libro = "3.5 Player's Guide to Eberron"
+car = { "Cos" = 13, "For" = 13 }
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 151 }, { da = "indice-crystal-keep", manuale = "PGE", pagina = 151 }]
+
+[talenti_nomi."Path of Shadows"]
+libro = "3.5 Races of Eberron"
+altri = 2
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 110 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 110 }]
+
+[talenti_nomi."Perfect Reflection"]
+libro = "3.5 Player's Guide to Eberron"
+car = { "Car" = 15, "Sag" = 13 }
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 25 }, { da = "indice-crystal-keep", manuale = "PGE", pagina = 25 }]
+
+[talenti_nomi."Persona Immersion"]
+libro = "3.5 Races of Eberron"
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 110 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 110 }]
 
 [talenti_nomi."Petrification Immunity"]
 libro = "3.5 Serpent Kingdoms"
@@ -329,11 +1361,32 @@ altri = 1
 stato = "fonte secondaria, da confermare"
 fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina = 147 }]
 
+[talenti_nomi."Pole Master"]
+libro = "3.5 Secrets of Sarlona"
+bab = 1
+talenti = ["Weapon Focus"]
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 118 }]
+
 [talenti_nomi."Prophet of the Divine"]
 libro = "3.5 Power of Faerûn"
 altri = 5
 stato = "fonte secondaria, da confermare"
 fonti = [{ da = "arkalseif", manuale = "Power of Faerûn", pagina = 49 }]
+
+[talenti_nomi."Protective Mark"]
+libro = "3.5 Dragonmarked"
+altri = 3
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 143 }]
+
+[talenti_nomi."Psychic Warfare"]
+libro = "3.5 Secrets of Sarlona"
+gradi = { "concentration" = 6 }
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 118 }]
 
 [talenti_nomi."Puff Torso"]
 libro = "3.5 Serpent Kingdoms"
@@ -341,11 +1394,124 @@ altri = 1
 stato = "fonte secondaria, da confermare"
 fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina = 147 }]
 
+[talenti_nomi."Quill of Sivis"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 144 }]
+
+[talenti_nomi."Quori Dread"]
+libro = "3.5 Secrets of Sarlona"
+altri = 3
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 118 }]
+
+[talenti_nomi."Racial Emulation"]
+libro = "3.5 Races of Eberron"
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 110 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 110 }]
+
+[talenti_nomi."Ragewild Fighting"]
+libro = "3.5 Races of Eberron"
+bab = 6
+talenti = ["Power Attack"]
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 118 }]
+
+[talenti_nomi."Razorclaw"]
+libro = "3.5 Eberron Campaign Setting"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Eberron Campaign Setting", pagina = 20 }]
+
+[talenti_nomi."Razorclaw Elite"]
+libro = "3.5 Races of Eberron"
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 114 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 114 }]
+
+[talenti_nomi."Reactive Shifting"]
+libro = "3.5 Races of Eberron"
+talenti = ["Improved Initiative"]
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 115 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 115 }]
+
+[talenti_nomi."Recognize Imposter"]
+libro = "3.5 Eberron Campaign Setting"
+gradi = { "sense motive" = 3, "spot" = 3 }
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Eberron Campaign Setting", pagina = 58 }, { da = "indice-crystal-keep", manuale = "Eb", pagina = 58 }]
+
+[talenti_nomi."Relic Hunter"]
+libro = "3.5 Races of Eberron"
+gradi = { "appraise" = 1, "knowledge (history)" = 1 }
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 111 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 111 }]
+
+[talenti_nomi."Rending Claws"]
+libro = "3.5 Secrets of Xen'drik"
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Xen'drik", pagina = 135 }]
+
+[talenti_nomi."Repel Outsiders"]
+libro = "3.5 Secrets of Sarlona"
+talenti = ["Edgewalker Sentinel"]
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 118 }]
+
+[talenti_nomi."Ritual of Arcane Opposition"]
+libro = "3.5 Player's Guide to Eberron"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 60 }]
+
+[talenti_nomi."Ritual of Blight's Embrace"]
+libro = "3.5 Player's Guide to Eberron"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 60 }]
+
+[talenti_nomi."Ritual of the Timeless Soul"]
+libro = "3.5 Player's Guide to Eberron"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 60 }]
+
+[talenti_nomi."Ritual of the Woodland Bond"]
+libro = "3.5 Player's Guide to Eberron"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 60 }]
+
 [talenti_nomi."Rulership"]
 libro = "3.5 Power of Faerûn"
 altri = 2
 stato = "fonte secondaria, da confermare"
 fonti = [{ da = "arkalseif", manuale = "Power of Faerûn", pagina = 158 }]
+
+[talenti_nomi."Sacred Resilience"]
+libro = "3.5 Faiths of Eberron"
+capacita = ["turn or rebuke creatures"]
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Faiths of Eberron", pagina = 147 }, { da = "indice-crystal-keep", manuale = "FoE", pagina = 147 }]
+
+[talenti_nomi."Second Slam"]
+libro = "3.5 Races of Eberron"
+bab = 6
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 120 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 120 }]
+
+[talenti_nomi."Sentinel Stance"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 144 }]
 
 [talenti_nomi."Servant of a Dragon Ascendant"]
 libro = "3.5 Dragons of Faerûn"
@@ -361,6 +1527,119 @@ confermati_pcgen = ["classe"]
 stato = "confermata"
 fonti = [{ da = "arkalseif", manuale = "Lost Empires of Faerûn", pagina = 9 }, { da = "pcgen", manuale = "Lost Empires Of Faerun", pagina = 9 }]
 
+[talenti_nomi."Shadow Marches Warmonger"]
+libro = "3.5 Races of Eberron"
+altri = 2
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 111 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 111 }]
+
+[talenti_nomi."Shaped Splash"]
+libro = "3.5 Races of Eberron"
+car = { "Des" = 13 }
+bab = 1
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 111 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 111 }]
+
+[talenti_nomi."Shield of Blades"]
+libro = "3.5 Player's Guide to Eberron"
+talenti = ["Combat Expertise", "Dodge", "Exotic Weapon Proficiency", "Two-Weapon Fighting", "Weapon Focus"]
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 141 }]
+
+[talenti_nomi."Shield of Deneith"]
+libro = "3.5 Player's Guide to Eberron"
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 48 }, { da = "indice-crystal-keep", manuale = "PGE", pagina = 48 }]
+
+[talenti_nomi."Shield of Siberys"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 144 }]
+
+[talenti_nomi."Shield of Thought"]
+libro = "3.5 Races of Eberron"
+altri = 2
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 113 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 113 }]
+
+[talenti_nomi."Shifter Acrobatics"]
+libro = "3.5 Player's Guide to Eberron"
+gradi = { "jump" = 4, "tumble" = 4 }
+talenti = ["Longstride"]
+altri = 2
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 135 }, { da = "indice-crystal-keep", manuale = "PGE", pagina = 135 }]
+
+[talenti_nomi."Shifter Agility"]
+libro = "3.5 Races of Eberron"
+talenti = ["Longstride"]
+altri = 2
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 115 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 115 }]
+
+[talenti_nomi."Shifter Instincts"]
+libro = "3.5 Races of Eberron"
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 115 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 115 }]
+
+[talenti_nomi."Shifter Magnetism"]
+libro = "3.5 Player's Guide to Eberron"
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 135 }, { da = "indice-crystal-keep", manuale = "PGE", pagina = 135 }]
+
+[talenti_nomi."Shifter Savagery"]
+libro = "3.5 Races of Eberron"
+bab = 6
+talenti = ["Longtooth"]
+altri = 3
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 115 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 115 }]
+
+[talenti_nomi."Shifter Stamina"]
+libro = "3.5 Races of Eberron"
+talenti = ["Endurance"]
+altri = 3
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 115 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 115 }]
+
+[talenti_nomi."Shifter Stealth"]
+libro = "3.5 Player's Guide to Eberron"
+gradi = { "hide" = 4, "move silently" = 4 }
+altri = 3
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 135 }, { da = "indice-crystal-keep", manuale = "PGE", pagina = 135 }]
+
+[talenti_nomi."Ship Savvy"]
+libro = "3.5 Races of Eberron"
+gradi = { "balance" = 5 }
+altri = 3
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 112 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 112 }]
+
+[talenti_nomi."Shocking Fist"]
+libro = "3.5 Player's Guide to Eberron"
+bab = 3
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 151 }, { da = "indice-crystal-keep", manuale = "PGE", pagina = 151 }]
+
+[talenti_nomi."Silver Tracery"]
+libro = "3.5 Races of Eberron"
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 120 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 120 }]
+
+[talenti_nomi."Soulblade Warrior"]
+libro = "3.5 Races of Eberron"
+altri = 2
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 112 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 112 }]
+
 [talenti_nomi."Spectacular Death Throes"]
 libro = "3.5 Dragonlance Campaign Setting"
 altri = 1
@@ -375,11 +1654,83 @@ confermati_pcgen = ["gradi"]
 stato = "confermata"
 fonti = [{ da = "arkalseif", manuale = "Lost Empires of Faerûn", pagina = 9 }, { da = "pcgen", manuale = "Lost Empires Of Faerun", pagina = 9 }]
 
+[talenti_nomi."Spiked Body"]
+libro = "3.5 Races of Eberron"
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 120 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 120 }]
+
+[talenti_nomi."Spirit of the Stallion"]
+libro = "3.5 Player's Guide to Eberron"
+talenti = ["Mounted Combat"]
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 141 }]
+
 [talenti_nomi."Spit Venom"]
 libro = "3.5 Serpent Kingdoms"
 altri = 1
 stato = "confermata"
 fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina = 147 }, { da = "indice-crystal-keep", manuale = "DR313", pagina = 91 }]
+
+[talenti_nomi."Stable Footing"]
+libro = "3.5 Races of Eberron"
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 112 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 112 }]
+
+[talenti_nomi."Stone Breaker"]
+libro = "3.5 Secrets of Sarlona"
+car = { "Des" = 15, "For" = 13 }
+bab = 1
+talenti = ["Improved Sunder", "Power Attack", "Two-Weapon Fighting", "Weapon Focus"]
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 118 }]
+
+[talenti_nomi."Stormrider"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 144 }]
+
+[talenti_nomi."Storms Riposte"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 144 }]
+
+[talenti_nomi."Stunning Master"]
+libro = "3.5 Secrets of Sarlona"
+car = { "Sag" = 15 }
+bab = 4
+talenti = ["Improved Unarmed Strike", "Stunning Fist"]
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 119 }]
+
+[talenti_nomi."Sudden Willow Strike"]
+libro = "3.5 Player's Guide to Eberron"
+car = { "Des" = 13, "Sag" = 13 }
+talenti = ["Improved Unarmed Strike", "Stunning Fist", "Weapon Focus"]
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 109 }, { da = "indice-crystal-keep", manuale = "PGE", pagina = 109 }]
+
+[talenti_nomi."Swarm's Embrace"]
+libro = "3.5 Sharn: City of Towers"
+talenti = ["Child of Winter"]
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Sharn: City of Towers", pagina = 158 }, { da = "indice-crystal-keep", manuale = "Sharn", pagina = 158 }]
+
+[talenti_nomi."Swiftness of Orien"]
+libro = "3.5 Player's Guide to Eberron"
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 48 }, { da = "indice-crystal-keep", manuale = "PGE", pagina = 48 }]
+
+[talenti_nomi."Swiftwing Elite"]
+libro = "3.5 Races of Eberron"
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 116 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 116 }]
 
 [talenti_nomi."Tail Rattle"]
 libro = "3.5 Serpent Kingdoms"
@@ -387,12 +1738,63 @@ altri = 1
 stato = "fonte secondaria, da confermare"
 fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina = 147 }]
 
+[talenti_nomi."Talenta Dinosaur Bond"]
+libro = "3.5 Player's Guide to Eberron"
+gradi = { "ride" = 6 }
+talenti = ["Mounted Combat"]
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 75 }, { da = "indice-crystal-keep", manuale = "PGE", pagina = 75 }]
+
+[talenti_nomi."Talenta Drifter"]
+libro = "3.5 Player's Guide to Eberron"
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 75 }, { da = "indice-crystal-keep", manuale = "PGE", pagina = 75 }]
+
+[talenti_nomi."Talenta Warrior"]
+libro = "3.5 Races of Eberron"
+altri = 2
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 112 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 112 }]
+
+[talenti_nomi."Touch of Captivation"]
+libro = "3.5 Player's Guide to Eberron"
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 35 }, { da = "indice-crystal-keep", manuale = "PGE", pagina = 35 }]
+
+[talenti_nomi."Touch of Deception"]
+libro = "3.5 Player's Guide to Eberron"
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 35 }, { da = "indice-crystal-keep", manuale = "PGE", pagina = 35 }]
+
+[talenti_nomi."Touch of Silver"]
+libro = "3.5 Faiths of Eberron"
+capacita = ["lay on hands", "turn or rebuke creatures"]
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Faiths of Eberron", pagina = 148 }, { da = "indice-crystal-keep", manuale = "FoE", pagina = 148 }]
+
+[talenti_nomi."Touch of Summoning"]
+libro = "3.5 Player's Guide to Eberron"
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 35 }, { da = "indice-crystal-keep", manuale = "PGE", pagina = 35 }]
+
 [talenti_nomi."Transdimensional Breath"]
 libro = "3.5 Dragons of Faerûn"
 car = { "Car" = 13 }
 altri = 2
 stato = "fonte secondaria, da confermare"
 fonti = [{ da = "arkalseif", manuale = "Dragons of Faerûn", pagina = 50 }]
+
+[talenti_nomi."Trap Warden"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 144 }]
 
 [talenti_nomi."Trapmaster"]
 libro = "3.5 Lost Empires of Faerûn"
@@ -402,6 +1804,94 @@ confermati_pcgen = ["car"]
 stato = "confermata"
 fonti = [{ da = "arkalseif", manuale = "Lost Empires of Faerûn", pagina = 9 }, { da = "pcgen", manuale = "Lost Empires Of Faerun", pagina = 9 }]
 
+[talenti_nomi."Truedive Elite"]
+libro = "3.5 Races of Eberron"
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 116 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 116 }]
+
+[talenti_nomi."Umbral Mark"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 144 }]
+
+[talenti_nomi."Unarmored Body"]
+libro = "3.5 Races of Eberron"
+altri = 2
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 120 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 120 }]
+
+[talenti_nomi."Unlock Dragonmark"]
+libro = "3.5 Dragonmarked"
+altri = 3
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 144 }]
+
+[talenti_nomi."Unnatural Enemy"]
+libro = "3.5 Player's Guide to Eberron"
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 86 }]
+
+[talenti_nomi."Unyielding Bond of Soul"]
+libro = "3.5 Faiths of Eberron"
+non_scritti = true
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Faiths of Eberron", pagina = 148 }, { da = "indice-crystal-keep", manuale = "FoE", pagina = 148 }]
+
+[talenti_nomi."Valenar Trample"]
+libro = "3.5 Player's Guide to Eberron"
+talenti = ["Mounted Combat"]
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 141 }]
+
+[talenti_nomi."Ward of Khyber"]
+libro = "3.5 Dragonmarked"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 145 }]
+
+[talenti_nomi."White Scorpion Strike"]
+libro = "3.5 Races of Eberron"
+altri = 2
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 112 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 112 }]
+
+[talenti_nomi."Wildhunt"]
+libro = "3.5 Eberron Campaign Setting"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Eberron Campaign Setting", pagina = 20 }]
+
+[talenti_nomi."Wildhunt Elite"]
+libro = "3.5 Races of Eberron"
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Races of Eberron", pagina = 116 }, { da = "indice-crystal-keep", manuale = "RoE", pagina = 116 }]
+
+[talenti_nomi."Wind and Fire"]
+libro = "3.5 Secrets of Sarlona"
+car = { "For" = 13 }
+bab = 4
+talenti = ["Exotic Weapon Proficiency", "Two-Weapon Fighting", "Weapon Focus"]
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Secrets of Sarlona", pagina = 119 }]
+
+[talenti_nomi."Winters Mark"]
+libro = "3.5 Dragonmarked"
+talenti = ["Child of Winter"]
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonmarked", pagina = 145 }]
+
+[talenti_nomi."Worldly Focus"]
+libro = "3.5 Faiths of Eberron"
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Faiths of Eberron", pagina = 148 }, { da = "indice-crystal-keep", manuale = "FoE", pagina = 147 }]
+
 [talenti_nomi."Wounding Spell"]
 libro = "3.5 Lost Empires of Faerûn"
 gradi = { "knowledge (history)" = 4 }
@@ -409,3 +1899,9 @@ talenti = ["Empower Spell"]
 confermati_pcgen = ["gradi", "talenti"]
 stato = "confermata"
 fonti = [{ da = "arkalseif", manuale = "Lost Empires of Faerûn", pagina = 9 }, { da = "pcgen", manuale = "Lost Empires Of Faerun", pagina = 9 }]
+
+[talenti_nomi."Wrest Possession"]
+libro = "3.5 Faiths of Eberron"
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Faiths of Eberron", pagina = 148 }, { da = "indice-crystal-keep", manuale = "FoE", pagina = 148 }]

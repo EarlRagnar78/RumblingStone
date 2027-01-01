@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""estrai_talenti_nomi.py — i talenti 3.5 che mancavano per nome (R-404).
+"""estrai_talenti_nomi.py — i talenti 3.5 che mancavano per nome (R-404, R-405).
 
 Chi manca lo dice il conto di R-292 (`conta_per_nome.py`): le voci 3.5 della lista dei
 talenti di dnd.arkalseif.info il cui nome non sta fra i talenti dell'SRD o di
@@ -35,7 +35,7 @@ DATI = ROOT / "sistemi" / "dnd35" / "dati"
 ESCE = DATI / "talenti_nomi.toml"
 SITO = "https://dnd.arkalseif.info/feats/"
 #: i gruppi di manuali già entrati, un nodo per volta
-EDIZIONI = ("forgotten-realms-35--4", "dragonlance--9")
+EDIZIONI = ("forgotten-realms-35--4", "dragonlance--9", "eberron-35--3")
 CLASSI = {"barbarian", "bard", "cleric", "druid", "fighter", "monk", "paladin", "ranger", "rogue",
           "sorcerer", "wizard", "character"}
 
@@ -227,9 +227,22 @@ def _toml(x) -> str:
     return json.dumps(x, ensure_ascii=False)
 
 
+def pulisci(voci: dict) -> dict:
+    """Nomi senza caratteri di controllo (li porta la lista del sito) e talenti richiesti scritti
+    come la voce che li dichiara: il confronto con la scheda è alla lettera."""
+    voci = {re.sub(r"[\x00-\x1f\x7f]", "", n): v for n, v in voci.items()}
+    norm = _conta().norm
+    nomi = {norm(n): n for n in [*repo().values(), *voci]}
+    for v in voci.values():
+        if v.get("talenti"):
+            v["talenti"] = list(dict.fromkeys(nomi.get(norm(t), t) for t in v["talenti"]))
+    return voci
+
+
 def scrivi(voci: dict) -> str:
+    voci = pulisci(voci)
     dubbi = sum(RS.stato(v["fonti"]) == RS.DA_CONFERMARE for v in voci.values())
-    righe = ["# sistemi/dnd35/dati/talenti_nomi.toml — talenti 3.5 che mancavano per nome (R-404)",
+    righe = ["# sistemi/dnd35/dati/talenti_nomi.toml — talenti 3.5 che mancavano per nome (R-404, R-405)",
              "# Generato da plans/esperimenti/talenti-manuali-35-2026-11-12/estrai_talenti_nomi.py. Non si scrive a mano.",
              "# Solo nome, manuale, pagina e requisiti fatti di numeri e nomi; mai il testo (ADR-0126).",
              "# `altri` = quanti requisiti a parole restano sul manuale; `non_scritti` = la fonte non ne scrive.",

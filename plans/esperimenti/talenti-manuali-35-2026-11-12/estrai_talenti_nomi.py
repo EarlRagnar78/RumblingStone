@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""estrai_talenti_nomi.py — i talenti 3.5 che mancavano per nome (R-404, R-405).
+"""estrai_talenti_nomi.py — i talenti 3.5 che mancavano per nome (R-404–R-406).
 
 Chi manca lo dice il conto di R-292 (`conta_per_nome.py`): le voci 3.5 della lista dei
 talenti di dnd.arkalseif.info il cui nome non sta fra i talenti dell'SRD o di
@@ -7,6 +7,7 @@ talenti di dnd.arkalseif.info il cui nome non sta fra i talenti dell'SRD o di
 pagina e i requisiti fatti di numeri e nomi (caratteristiche, BAB, livelli, gradi,
 talenti, capacità note). Il requisito a parole si **conta** (`altri`), non si copia; la
 pagina che non scrive requisiti dà `non_scritti`, che non vuol dire «nessun requisito».
+Di Unearthed Arcana entra il solo nome (`solo_nome`).
 Ogni riga porta `fonti` e `stato`: la sola copia del sito è «da confermare»
 (`riscontri.py`, con l'indice di Crystal Keep, e PCGen se gli si dà il clone).
 
@@ -35,7 +36,9 @@ DATI = ROOT / "sistemi" / "dnd35" / "dati"
 ESCE = DATI / "talenti_nomi.toml"
 SITO = "https://dnd.arkalseif.info/feats/"
 #: i gruppi di manuali già entrati, un nodo per volta
-EDIZIONI = ("forgotten-realms-35--4", "dragonlance--9", "eberron-35--3")
+EDIZIONI = ("forgotten-realms-35--4", "dragonlance--9", "eberron-35--3", "supplementals-35--5")
+#: manuali di cui entra il solo nome (R-406)
+SOLO_NOME = {"Unearthed Arcana"}
 CLASSI = {"barbarian", "bard", "cleric", "druid", "fighter", "monk", "paladin", "ranger", "rogue",
           "sorcerer", "wizard", "character"}
 
@@ -198,6 +201,8 @@ def raccogli(cartella: Path, pagine: Path, clone: "Path | None") -> "dict[str, d
             raise SystemExit(f"manca la pagina del talento: {f.name} (lancia «scarica»)")
         numeri = leggi_pagina(f.read_text(encoding="utf-8", errors="replace"), noti)
         stampata = numeri.pop("pagina", None)
+        if libro in SOLO_NOME:
+            numeri = {"solo_nome": True}
         pulito = nome.replace("’", "'")
         v = out.setdefault(norm(nome), {"nome": pulito, "libro": libro, "fonti": [],
                                         **{k: x for k, x in numeri.items()}})
@@ -217,7 +222,7 @@ def indice_nomi(cartella: Path) -> "list[tuple[str, str, str]]":
     return [v for v in c.voci(cartella, "feats") if v[1] in c.EDIZIONI_35]
 
 
-ORDINE = ("car", "bab", "lic", "classe", "gradi", "talenti", "capacita", "altri", "non_scritti",
+ORDINE = ("car", "bab", "lic", "classe", "gradi", "talenti", "capacita", "altri", "non_scritti", "solo_nome",
           "confermati_pcgen")
 
 
@@ -242,7 +247,7 @@ def pulisci(voci: dict) -> dict:
 def scrivi(voci: dict) -> str:
     voci = pulisci(voci)
     dubbi = sum(RS.stato(v["fonti"]) == RS.DA_CONFERMARE for v in voci.values())
-    righe = ["# sistemi/dnd35/dati/talenti_nomi.toml — talenti 3.5 che mancavano per nome (R-404, R-405)",
+    righe = ["# sistemi/dnd35/dati/talenti_nomi.toml — talenti 3.5 che mancavano per nome (R-404–R-406)",
              "# Generato da plans/esperimenti/talenti-manuali-35-2026-11-12/estrai_talenti_nomi.py. Non si scrive a mano.",
              "# Solo nome, manuale, pagina e requisiti fatti di numeri e nomi; mai il testo (ADR-0126).",
              "# `altri` = quanti requisiti a parole restano sul manuale; `non_scritti` = la fonte non ne scrive.",

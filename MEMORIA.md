@@ -92,17 +92,17 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2027-01-01 | … | R-445: legenda, rotte e titolo della MAPPA 5 allineati al testo, sergente sul B… | 🟡 82 SVG allineati; resta al DM la distanza dello schieramento (30 m nel canone, 12 m sulla mappa) |
 | 2027-01-01 | … | R-404: nomi dei talenti dei Forgotten Realms e di Dragonlance | 🟡 mancanti da 59 a 0; 36 da una fonte sola, i loro requisiti non fanno violazioni |
 | 2027-01-01 | … | R-405: nomi dei talenti di Eberron | 🟡 mancanti da 235 a 0; 136 da una fonte sola, i loro requisiti non fanno violazioni |
+| 2027-01-01 | … | R-406: nomi dei talenti dei Supplementals | 🟡 mancanti da 280 a 0; 216 da una fonte sola, i loro requisiti non fanno violazioni |
 | 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-396: regola mista per le immagini grandi (doppia pagina se la piega non tocca… | ✅ scelta di Jfs del 31/12; test dei booklet e del fregio verdi; il volume di tavole resta da approvare |
 | 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-265: i pregen partono dal 14° pulito (91.000 PX dopo il salto del Rubino) e n… | ✅ scelta del DM del 31/12, sostituisce il 15° al primo riposo; 🟡 ARC-09 lo allinea un altro lotto e il registro del ramo di gruppo aspetta il DM |
 | 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-265: scontro 1A di Hammerfist, EL degli scout nella versione dura e via i 3.6… | ✅ EL ricalcolati: 9,4 con il sergente di A.4, 9,75 con quello di A.4-bis; i pregen non guadagnano PX (sì del DM) |
 | 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-421: le tabelle dei GS dei mostri e dei draghi in `monsters.md` si generano d… | ✅ `build_tabella_gs.py --check` allineata; nessuna scheda o arco usava i valori sbagliati (ricerca nel testo) |
 | 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-346: posa del cartiglio di nuovo rapida e marca di provenienza tolta dal cart… | ✅ `validate_maps.py` da 408 s a 97 s, nessun timeout alzato |
-| 2026-12-31 | … | R-422…R-433: nodi per l'ARC-09 approvato dal DM il 30/12 (rito e debito, anello… | ✅ dodici nodi scritti e aperti; il testo di gioco entra con le PR dei singoli nodi |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 338 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 684 voci, l'ultima MS-0684 del 2026-12-31 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 685 voci, l'ultima MS-0685 del 2027-01-01 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

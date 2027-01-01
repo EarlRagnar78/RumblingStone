@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""riscontri.py — le fonti riga per riga dei nomi oltre l'SRD (R-402, R-403, R-404).
+"""riscontri.py — le fonti riga per riga dei nomi oltre l'SRD (R-402–R-406).
 
 Una riga con la sola copia di D&D Tools (dnd.arkalseif.info) è una «fonte secondaria,
 da confermare». La conferma una seconda fonte: PCGen, l'indice di Crystal Keep o
@@ -181,7 +181,7 @@ def raccogli(indici: Path, errata: Path) -> "dict[str, dict]":
 
 
 def scrivi(dati: dict) -> str:
-    righe = ["# riscontri_nomi.toml — seconde fonti dei nomi oltre l'SRD (R-402, R-403, R-404)",
+    righe = ["# riscontri_nomi.toml — seconde fonti dei nomi oltre l'SRD (R-402–R-406)",
              "# Generato da riscontri.py dagli indici di Crystal Keep e dalle errata ufficiali. Non si scrive a mano.",
              "# Solo nome, manuale e pagina; mai il testo (ADR-0126)."]
     for chiave in sorted(dati):

@@ -70,6 +70,8 @@ def _aperti(v: dict) -> dict:
         altro.append(f"{v['altri']} requisiti sul manuale ({v['libro']})")
     if v.get("non_scritti"):
         altro.append(f"requisiti non scritti dalla fonte ({v['libro']})")
+    if v.get("solo_nome"):
+        altro.append(f"entrato per solo nome ({v['libro']})")
     return {**v, "altro": altro} if altro else v
 
 

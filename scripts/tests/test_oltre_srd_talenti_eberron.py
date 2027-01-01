@@ -57,7 +57,7 @@ class Eberron(unittest.TestCase):
 
     def test_nessuna_riga_porta_il_testo_dei_requisiti(self):
         ammessi = {"libro", "car", "bab", "lic", "classe", "gradi", "talenti", "capacita", "altri",
-                   "non_scritti", "stato", "fonti", "confermati_pcgen"}
+                   "non_scritti", "solo_nome", "stato", "fonti", "confermati_pcgen"}
         for nome, v in _voci().items():
             self.assertLessEqual(set(v), ammessi, nome)
 

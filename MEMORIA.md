@@ -86,6 +86,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 
 | Data | Piano | Lotto | Esito |
 |---|---|---|---|
+| 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-396: regola mista per le immagini grandi (doppia pagina se la piega non tocca… | ✅ scelta di Jfs del 31/12; test dei booklet e del fregio verdi; il volume di tavole resta da approvare |
 | 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-265: i pregen partono dal 14° pulito (91.000 PX dopo il salto del Rubino) e n… | ✅ scelta del DM del 31/12, sostituisce il 15° al primo riposo; 🟡 ARC-09 lo allinea un altro lotto e il registro del ramo di gruppo aspetta il DM |
 | 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-265: scontro 1A di Hammerfist, EL degli scout nella versione dura e via i 3.6… | ✅ EL ricalcolati: 9,4 con il sergente di A.4, 9,75 con quello di A.4-bis; i pregen non guadagnano PX (sì del DM) |
 | 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-421: le tabelle dei GS dei mostri e dei draghi in `monsters.md` si generano d… | ✅ `build_tabella_gs.py --check` allineata; nessuna scheda o arco usava i valori sbagliati (ricerca nel testo) |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-31 | … | R-435: nomi italiani 3.5 dei mostri, solo coppie univoche riviste a mano, con l… | 🟡 mostri nel lessico da 31 a 91; restano 3 coppie dubbie, 48 gruppi non univoci e le classi di prestigio senza abbinamento inglese |
 | 2026-12-31 | … | R-397: tratti, archetipi, trappole e domini PF1e riconciliati col PRD | 🟡 tratti senza numero da 82 a 66, tutti motivati; frammenti di livello da 46 a 0; quali numeri dei tratti contano come bonus resta da rileggere |
 | 2026-12-31 | … | R-437: master DEF indipendenti dal sistema di regole (compositore e cancello su… | 🟡 DEF-3 diviso per la sola 3.5; PF1e da provare, DEF-1 e DEF-2 da convertire |
-| 2026-12-31 | … | R-398: oggetti magici epici, progressioni di prestigio epiche, errata ELH | 🟡 oggetti da 0 a 120, progressioni da 0 a 21; Create Living Vault e due contraddizioni della fonte restano dichiarate |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 338 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 674 voci, l'ultima MS-0674 del 2026-12-31 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 675 voci, l'ultima MS-0675 del 2026-12-31 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

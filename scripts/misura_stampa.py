@@ -288,7 +288,8 @@ def pagine_senza_pie(manifest: dict, pdf: Path, formato: str = "a4") -> list[int
     """Le pagine dalla 2 in poi senza il piè di pagina del tema (ADR-0197).
 
     La prima è l'eccezione: non deve averlo (`pie_in_prima_pagina`).
-    Restano fuori per scelta l'A5, che non ha il fregio, e i booklet fatti solo
+    Restano fuori per scelta le tavole, cioè le pagine che sono tutta immagine
+    (regola mista, 31/12), l'A5, che non ha il fregio, e i booklet fatti solo
     di schede o di carte, che hanno un modello loro."""
     capitoli = manifest.get("chapters", [])
     if formato == "a5" or (capitoli and all(c.get("layout") in ("schede", "carte") for c in capitoli)):
@@ -297,12 +298,27 @@ def pagine_senza_pie(manifest: dict, pdf: Path, formato: str = "a4") -> list[int
     senza = []
     with pymupdf.open(pdf) as doc:
         for n, pagina in enumerate(doc, 1):
-            if n > 1 and not any(
+            if n > 1 and not _tavola(pagina) and not any(
                     d.get("color") and tuple(round(c * 255) for c in d["color"]) == ORO_PIE
                     and d["rect"].y0 > pagina.rect.height - 70 and d["rect"].width > 200
                     for d in pagina.get_drawings()):
                 senza.append(n)
     return senza
+
+
+def _tavola(pagina) -> bool:
+    """La pagina è coperta per intero da un'immagine (`#tavola` del tema)
+    e non porta testo: una pagina con testo sopra un'immagine piena non è una tavola."""
+    if pagina.get_text().strip():
+        return False
+    foglio = pagina.rect
+    for info in pagina.get_image_info():
+        x0, y0, x1, y1 = info["bbox"]
+        largo = min(x1, foglio.width) - max(x0, 0)
+        alto = min(y1, foglio.height) - max(y0, 0)
+        if largo > 0.98 * foglio.width and alto > 0.98 * foglio.height:
+            return True
+    return False
 
 
 def pie_in_prima_pagina(doc) -> list[str]:
@@ -379,7 +395,8 @@ def misura_pdf(pdf: Path, schede: list[dict], formato: str = "a4") -> dict:
             # Il foglio allargato della smarginatura: un'immagine che ne esce
             # perde in stampa la parte di fuori (il ritratto di Vatore, ARC-07).
             foglio = area + (-SMARGINATURA_PT, -SMARGINATURA_PT, SMARGINATURA_PT, SMARGINATURA_PT)
-            if not foglio.contains(r):
+            # Una tavola esce dal foglio apposta: la doppia pagina è larga due fogli.
+            if not foglio.contains(r) and not _tavola(pagina):
                 tagliate.append((n, round(max(area.y0 - r.y0, r.y1 - area.y1, area.x0 - r.x0, r.x1 - area.x1))))
             dpi = min(im["width"] / (r.width / 72), im["height"] / (r.height / 72))
             # Typst rasterizza i filtri degli SVG (ombre, sfocature della

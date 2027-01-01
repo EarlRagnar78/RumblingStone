@@ -8468,3 +8468,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** divinità escluse o qualsiasi, lingue a scelta, tipi di creatura; errata PgtF p. 132 (talento).
 - **Rimandi:** R-401.
 - **Numero:** MS-0674.
+
+### MS-0675 · 2026-12-31 · R-396: regola mista per le immagini grandi
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-396
+- **Temi:** impaginazione immagini tavola doppia pagina ruotata piega stampa typst
+- **Origine:** card «Adotto questa impaginazione per le immagini grandi?», risposta di Jfs del 31/12: «Regola mista».
+- **Testo:** la direttiva `<!-- tavola: pagina|doppia|ruotata -->` prima di un'immagine la stampa senza piè né fregio; la doppia pagina si usa solo se la piega non tocca il soggetto, altrimenti la pagina è ruotata. La scelta fra le due la fa chi scrive il master.
+- **Misura:** 140 test dei booklet e del fregio passati; una prova di 8 pagine guardata a vista; nessun booklet esistente usa ancora la direttiva.
+- **Questioni aperte:** volume di tavole di ARC-08 in attesa del parere di Jfs; `08_La Battaglia Di Hammerfist/immagini/01.webp` ha le bande nere dentro il file; nessun avviso se la direttiva non è seguita da un'immagine.
+- **Rimandi:** R-396, MS-0673, docs/reference/RIFERIMENTO-STANDARD-DI-STAMPA.md.
+- **Numero:** MS-0675.

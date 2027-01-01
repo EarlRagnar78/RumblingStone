@@ -1248,6 +1248,7 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
   - Chiusura: Jfs approva le vedute di un'orda di circa 900 creature in marcia verso Hammerfist, senza accampamento (al massimo fuochi), e la disposizione e le mappe dell'orda usate per disegnarle dicono la stessa cosa.
   - Misura: non verificabile: l'approvazione è di Jfs. Il 31/12 Jfs ha approvato la veduta larga di notte e il cannocchiale sul cavaliere, entrate in `08_La Battaglia Di Hammerfist/immagini/`; la veduta di giorno è in un nuovo giro e il nodo resta aperto.
   - Limiti: la resa è su Kaggle, un lancio ogni 4 ore per tutto il progetto; nei prompt nessun titolo, nome o disegno riconoscibile del film citato da Jfs, che vale solo come effetto di massa.
+  - Stato 31/12: le immagini grandi seguono la «regola mista» scelta da Jfs (MS-0675); il volume di tavole di ARC-08 aspetta il parere di Jfs, e il nodo resta aperto.
   - Criteri:
     - [ ] a. disposizione dell'orda in marcia, senza accampamento, controllata sul master e sulle mappe di ARC-08 · `non verificabile: confronto di lettura con il master`
     - [ ] b. mappe tattiche dell'orda rifatte dove dicono accampamento o una disposizione diversa · `non verificabile: scelta di Jfs sulla mappa`

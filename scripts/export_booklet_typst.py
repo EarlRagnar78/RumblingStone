@@ -175,8 +175,12 @@ def _svg_di_stampa(f: Path) -> Path:
     return copia
 
 
-def figura(alt: str, src: str, base: Path, pagina: bool = False) -> str:
+def figura(alt: str, src: str, base: Path, pagina: bool = False, tavola: str = "") -> str:
     """`![alt](src)` → `#figura(...)`, con l'avviso se il file non c'è.
+
+    Con `tavola` (da `<!-- tavola: pagina|doppia|ruotata -->`) esce
+    `#tavola(percorso, modo)`, a tutta pagina; un SVG resta una figura, perché
+    `misura_stampa` non lo vede come immagine.
 
     Prima di questa funzione la sintassi cadeva nella regola dei link e
     l'immagine finiva stampata come **il testo dell'alt preceduto da `!`**:
@@ -199,6 +203,13 @@ def figura(alt: str, src: str, base: Path, pagina: bool = False) -> str:
         # correggere.
         print(f"  ⚠ immagine fuori dalla radice del repo, non stampabile: {src}", file=sys.stderr)
         return ""
+    if tavola and f.suffix.lower() == ".svg":
+        print(f"  ⚠ tavola ignorata, serve un'immagine raster: {src}", file=sys.stderr)
+    elif tavola:
+        voci = [json.dumps(dentro, ensure_ascii=False), json.dumps(tavola)]
+        if alt.strip():
+            voci.append(f"alt: {json.dumps(alt, ensure_ascii=False)}")
+        return "#tavola(" + ", ".join(voci) + ")"
     d = dimensioni(f)
     larga = bool(d) and d[0] >= d[1] * 1.25
     voci = [json.dumps(dentro, ensure_ascii=False)]
@@ -490,7 +501,7 @@ _COMMENTO = re.compile(r"<!--.*?-->", re.S)
 #: il salto di pagina scritto in HTML: in stampa è un salto, non testo
 _SALTO_HTML = re.compile(
     r'^<div style="page-break-(?:before|after):\s*always;?"></div>[ \t]*$', re.M)
-_DIRETTIVA = re.compile(r"<!--\s*(pagina:\s*una-colonna|/pagina|nuova-pagina|foglio-nuovo|indice-mappe|colonne:\s*[0-9. ]+|tabella:\s*(?:larga|colonna|numeri|intera))\s*-->")
+_DIRETTIVA = re.compile(r"<!--\s*(pagina:\s*una-colonna|/pagina|nuova-pagina|foglio-nuovo|indice-mappe|colonne:\s*[0-9. ]+|tabella:\s*(?:larga|colonna|numeri|intera)|tavola:\s*(?:pagina|doppia|ruotata))\s*-->")
 
 # Una griglia a spaziatura fissa (mappa ASCII, schema, statblocco preformattato)
 # che va a capo non è più una mappa: è una fila di simboli. Nel volume della
@@ -680,6 +691,7 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False,
     pesi_tabella: list[str] = []
     grandi = False                 # `<!-- tabella: numeri -->`
     intera = False                 # `<!-- tabella: intera -->`
+    tavola = ""                    # `<!-- tavola: ... -->`, per la prossima immagine
     presenta = ""                  # la riga che presenta la tabella che viene
     i = 0
 
@@ -721,6 +733,8 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False,
                 grandi = True
             elif d.group(1).endswith("intera"):
                 intera = True
+            elif d.group(1).startswith("tavola"):
+                tavola = d.group(1).split(":", 1)[1].strip()
             elif d.group(1).startswith("tabella"):
                 # vale per la prima tabella che segue: `larga` la fa scavalcare
                 # le due colonne, `colonna` la tiene dentro anche se la misura
@@ -909,13 +923,18 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False,
             continue
 
         m_img = _IMG.fullmatch(ln.strip())
+        if tavola and m_img is None and ln.strip() and not ln.strip().startswith("<!--"):
+            print(f"  ⚠ `tavola: {tavola}` senza un'immagine subito sotto: ignorata", file=sys.stderr)
+            tavola = ""
         if m_img is not None and base is not None:
-            if not aperte and e_mappa(m_img.group(1), m_img.group(2)) \
+            if not tavola and not aperte and e_mappa(m_img.group(1), m_img.group(2)) \
                     and not _orizzontale(base / m_img.group(2)):
                 # Una mappa orizzontale scavalca già le due colonne; una
                 # verticale, in una colonna da 8 cm, non si legge.
                 _su_a4()
-            fig = figura(m_img.group(1), m_img.group(2), base, pagina=aperte > 0)
+            fig = figura(m_img.group(1), m_img.group(2), base, pagina=aperte > 0,
+                         tavola=tavola)
+            tavola = ""
             if fig:
                 out.append(fig)
             i += 1

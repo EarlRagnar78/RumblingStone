@@ -794,6 +794,30 @@
   }
 }
 
+// Tavola: un'immagine grande che ha le pagine sue, senza margini né piè
+// (regola mista, card del DM del 31/12). `doppia` comincia da una pagina pari,
+// così le due metà si guardano; la sceglie l'autore quando la piega non tocca
+// il soggetto, altrimenti `ruotata`. L'immagine riempie il foglio e perde ai
+// bordi quel che eccede le sue proporzioni.
+#let tavola(percorso, modo, alt: none) = {
+  if modo == "doppia" { pagebreak(to: "even", weak: true) }
+  set page(margin: 0pt, header: none, footer: none, foreground: none, columns: 1)
+  context {
+    let (w, h) = (page.width, page.height)
+    if modo == "doppia" {
+      for meta in (0, 1) {
+        if meta == 1 { pagebreak() }
+        place(top + left, dx: -w * meta, image(percorso, width: 2 * w, height: h, fit: "cover", alt: alt))
+      }
+    } else if modo == "ruotata" {
+      place(top + left, rotate(-90deg, reflow: true,
+        image(percorso, width: h, height: w, fit: "cover", alt: alt)))
+    } else {
+      place(top + left, image(percorso, width: w, height: h, fit: "cover", alt: alt))
+    }
+  }
+}
+
 #let figura(percorso, didascalia: none, larga: false, pagina: false, alt: none) = {
   // `pagina`: l'immagine sta su un foglio a una colonna (appendici, mappe) e
   // non deve superarne l'altezza, didascalia compresa.

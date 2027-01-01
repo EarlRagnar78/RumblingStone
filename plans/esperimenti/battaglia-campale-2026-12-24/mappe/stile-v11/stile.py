@@ -35,7 +35,7 @@ INK, LIGHT, PAPER = "#2a1d12", "#f6eccd", "#efe4c4"
 RED, BLUE, GREEN, PURP = "#9b2f22", "#2f5577", "#3f6b2e", "#4b2d5c"
 WATER, WOOD, BANK, ROAD, TREE = "#6f97b0", "#b58b55", "#cdbf96", "#d8cfb2", "#3f5f2c"
 GUADO, CIOTTOLO, ROCCIA, PEDATA = "#b8d6e8", "#cfc6b4", "#b9a77e", "#e9e2c8"
-CREDITO = "Icone: game-icons.net, CC BY 3.0"
+CREDITO = "Icone: Lorc, Delapouite, sbed, Skoll, Carl Olsen, Caro Asercion · game-icons.net, CC BY 3.0 · ricolorate"
 
 
 # ---------- primitive SVG ----------
@@ -517,5 +517,6 @@ def esporta(svg, base, dpi=150):
     open(base + ".pdf", "wb").write(doc.convert_to_pdf())
     doc[0].get_pixmap(dpi=dpi).save(base + ".png")
     Image.open(base + ".png").convert("L").save(base + "-grigio.png")
+    doc.close()
     os.remove(tmp)
     return base

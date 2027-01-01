@@ -21,3 +21,4 @@ def test_le_sei_mappe_si_generano(tmp_path):
     for nome in ATTESE:
         for suffisso in (".png", "-grigio.png", ".pdf"):
             assert (tmp_path / (nome + suffisso)).stat().st_size > 10_000, nome + suffisso
+    assert len({(tmp_path / (n + ".png")).read_bytes() for n in ATTESE}) == len(ATTESE)

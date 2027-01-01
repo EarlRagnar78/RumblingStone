@@ -2,7 +2,7 @@
 """Un solo generatore per le mappe di battaglia campale, con un dato per mappa.
 
 Uso: python3 -I genera-mappe.py [ponte|A|B ...]   (senza argomenti: tutte)
-Uscite accanto a questo file: mappa-ponte, mappa-A-scala, mappa-B-guado: .png, -grigio.png, .pdf
+Uscite in ../uscita/stile-v11/ (o in RS_MAPPE_USCITA): mappa-ponte, mappa-A-scala, mappa-B-guado: .png, -grigio.png, .pdf
 Il ponte (chiave «ponte») esce come la v11: stesse coordinate, stessa testata con i 18 caduti.
 
 Ogni mappa è una lista di elementi (tipo, argomenti) che la libreria stile.py disegna.
@@ -312,6 +312,10 @@ def genera(mappa):
 
 if __name__ == "__main__":
     scelte = sys.argv[1:]
+    note = [m["chiave"].lower() for m in MAPPE]
+    ignote = [c for c in scelte if c.lower() not in note]
+    if ignote:
+        sys.exit("mappa sconosciuta: " + ", ".join(ignote) + " (valide: " + " ".join(m["chiave"] for m in MAPPE) + ")")
     for m in MAPPE:
         if scelte and m["chiave"].lower() not in [c.lower() for c in scelte]:
             continue

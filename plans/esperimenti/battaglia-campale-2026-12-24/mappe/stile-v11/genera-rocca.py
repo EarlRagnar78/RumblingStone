@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """La mappa della rocca per l'assedio (ARC08-18): quattro settori, nello stile delle mappe campali.
 
-Uso: python3 -I genera-rocca.py  ->  mappa-rocca.png, -grigio.png, .pdf accanto a questo file.
+Uso: python3 -I genera-rocca.py  ->  mappa-rocca.png, -grigio.png, .pdf in ../uscita/stile-v11/ (o in RS_MAPPE_USCITA).
 Numeri da ARC08-18: fronte (§1), PFU dei reparti (§11), tacche e balista (§7, §7-bis), morale (§6).
 Solo quello che sanno i giocatori: niente breccia del Muro Est, niente percorsi dell'orda.
 """

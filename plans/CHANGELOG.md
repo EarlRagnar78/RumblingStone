@@ -14,6 +14,7 @@
 
 | Data | Piano | Lotto | Riferimento | Esito |
 |---|---|---|---|---|
+| 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-373 (resta aperto): autori delle icone sulle mappe v11 e rilievi di Sourcery | `esperimenti/battaglia-campale-2026-12-24/mappe/stile-v11/` · MS-0690 | 🟡 sei autori nominati sui fogli e nel file di attribuzione; confronto su copia non ufficiale |
 | 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-446 (resta aperto): registro delle versioni e dati obbligatori delle schede eroe | [ADR-0209](adr/ADR-0209-ogni-versione-ha-un-codice-e-una-riga-nel-registro.md) · MS-0689 | 🟡 registro con 77 righe e controllo in CI, liste dei sei eroi; rapporto settimanale spento, due dati in sospeso da Jfs |
 | 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-373 (resta aperto): lo stile di mappa v11 della battaglia campale | `esperimenti/battaglia-campale-2026-12-24/mappe/stile-v11/` · MS-0688 | 🟡 sei mappe generate dal solo repo, uguali a quelle del 25/12; i libretti montano ancora lo stile precedente |
 | 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-407: capacità dei cammini e oggetti mitici di PF1e, per nome e numeri | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0687 | 🟡 339 capacità e 104 oggetti; i bonus in prosa restano fuori |

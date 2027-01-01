@@ -8675,3 +8675,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** codice della base; conferma del +4 e della regola di «Difendere» per l'eroe, che nelle fonti non c'è; se il +4 resta fuori anche da S5; rapporto settimanale, spento; passo nell'audit del lunedì.
 - **Rimandi:** R-446; `docs/how-to/GUIDA-LAVORO-IN-CORSO.md` §6.
 - **Numero:** MS-0689.
+
+### MS-0690 · 2027-01-01 · R-373: gli autori delle icone sulle mappe v11
+
+- **Data:** 2027-01-01
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-373
+- **Temi:** game-icons CC BY attribuzione autori mappe campali v11 sourcery
+- **Origine:** rilievo di Sourcery sulla PR 1206 e richiesta del coordinatore dell'1/1.
+- **Testo:** la riga in fondo ai fogli e `ATTRIBUZIONE.md` nominano Lorc, Delapouite, sbed, Skoll, Carl Olsen e Caro Asercion. Corretti anche la chiusura del documento in `esporta`, i selettori sconosciuti, la prova sulle sei mappe distinte e due docstring.
+- **Misura:** 14 disegni su 14 coincidono con le cartelle autore di `game-icons-transparent` 1.0.2, copia non ufficiale sul registro npm; le pagine di game-icons.net non sono state aperte (sito bloccato dalla rete). Su main nessun altro foglio con icone senza autore nominato nel repo.
+- **Questioni aperte:** il colophon dei volumi, quando si sceglie uno stemma alternativo CC BY, va controllato a parte.
+- **Rimandi:** R-373, MS-0688.
+- **Numero:** MS-0690.

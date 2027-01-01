@@ -10924,6 +10924,220 @@
       "docs": []
     },
     {
+      "id": "registro_versioni",
+      "path": "scripts/registro_versioni.py",
+      "category": "G-orchestration-governance",
+      "language": "python",
+      "invocation": "python3 scripts/registro_versioni.py [--check|--check-coda|--porta-coda|--senza-riga|--rapporto [--forza]]",
+      "summary": "Il registro delle versioni (R-446), accanto a lavoro_in_corso.py: una riga per versione in plans/registro-versioni.json con codice unico (NOME vN o S<n>), stato, sì di Jfs col link al messaggio, su main con la PR, percorso, thread, prossimo passo e, facoltativa, la lista dei dati obbligatori. Genera plans/REGISTRO-VERSIONI.md con in testa tre conteggi (approvate e non su main, aspettano Jfs, rischiano di perdersi). --porta-coda porta nel registro i file di /mnt/project-files/registro-versioni-coda/ (un JSON per thread). --senza-riga elenca PR in bozza, rami origin senza PR, rami locali non spinti di questo contenitore, cartelle condivise e bundle senza riga. --rapporto è il passo del lunedì, spento finché rapporto_settimanale non è true (--forza lo stampa una volta).",
+      "use_case": "«Quali versioni ho approvato che non sono su main, cosa aspetta me e cosa rischia di perdersi?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [
+        "git"
+      ],
+      "external_deps": [],
+      "args": [
+        {
+          "name": "--check",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Registro valido e pagina allineata, offline; esce 1."
+        },
+        {
+          "name": "--check-coda",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "La forma dei file in coda; esce 1."
+        },
+        {
+          "name": "--porta-coda",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Porta la coda nel registro e rigenera la pagina; non scrive niente se la coda ha difetti."
+        },
+        {
+          "name": "--senza-riga",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Elenca ciò che esiste e non ha una riga."
+        },
+        {
+          "name": "--rapporto",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Il rapporto settimanale; spento di default, non scrive."
+        },
+        {
+          "name": "--forza",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Con --rapporto: stampalo anche se è spento."
+        },
+        {
+          "name": "--coda",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "La cartella della coda (default /mnt/project-files/registro-versioni-coda)."
+        },
+        {
+          "name": "--mnt",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "La cartella condivisa dei thread (default /mnt/project-files)."
+        },
+        {
+          "name": "--giorni",
+          "type": "int",
+          "required": false,
+          "default": 14,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Cartelle condivise con data negli ultimi N giorni; 0 = tutte."
+        },
+        {
+          "name": "--pr-json",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "PR aperte da file invece della rete."
+        },
+        {
+          "name": "--offline",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Niente rete: le PR non si leggono."
+        },
+        {
+          "name": "--fetch",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Con --senza-riga o --rapporto: prima scarica i rami di origin."
+        },
+        {
+          "name": "--json",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Con --senza-riga: uscita JSON."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "plans/registro-versioni.json",
+          "kind": "json",
+          "required": true,
+          "schema": null
+        },
+        {
+          "path": "/mnt/project-files/registro-versioni-coda/",
+          "kind": "directory",
+          "required": false,
+          "schema": null
+        },
+        {
+          "path": "plans/lavoro-in-corso.json",
+          "kind": "json",
+          "required": false,
+          "schema": null
+        },
+        {
+          "path": "/mnt/project-files/*/",
+          "kind": "directory",
+          "required": false,
+          "schema": null
+        }
+      ],
+      "outputs": [
+        {
+          "path": "plans/REGISTRO-VERSIONI.md",
+          "kind": "markdown",
+          "overwrites": true,
+          "generated_header": true,
+          "schema": null
+        },
+        {
+          "path": "plans/registro-versioni.json",
+          "kind": "json",
+          "overwrites": true,
+          "generated_header": false,
+          "schema": null
+        },
+        {
+          "path": "<stdout>",
+          "kind": "text",
+          "overwrites": false,
+          "generated_header": false,
+          "schema": null
+        }
+      ],
+      "exit_codes": {
+        "0": "ok, o rapporto spento",
+        "1": "registro o coda malformati, o pagina da rigenerare",
+        "2": "uso errato"
+      },
+      "determinism": {
+        "deterministic": false,
+        "seed_flag": null,
+        "notes": "--check e la pagina dipendono solo dal registro; --senza-riga e --rapporto da rete, clone e macchina."
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": true,
+        "notes": "Senza opzioni scrive la pagina; --porta-coda scrive anche il registro. Rete: le PR dalla REST di GitHub con --senza-riga e --rapporto (salvo --offline o --pr-json) e git fetch con --fetch.",
+        "mcp_scrittura": [
+          "--porta-coda",
+          "--fetch"
+        ]
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": "python scripts/registro_versioni.py --check",
+      "tests": [
+        "scripts/tests/test_registro_versioni.py"
+      ],
+      "docs": [
+        "scripts/README-automation.md",
+        "docs/how-to/GUIDA-LAVORO-IN-CORSO.md"
+      ]
+    },
+    {
       "id": "gruppo_nuovo",
       "path": "scripts/gruppo_nuovo.py",
       "category": "G-orchestration-governance",
@@ -16289,6 +16503,125 @@
       "ci_smoke": "python3 scripts/verifica_copie_pregen.py",
       "tests": [
         "scripts/tests/test_verifica_copie_pregen.py"
+      ],
+      "docs": [
+        "scripts/README-automation.md"
+      ]
+    },
+    {
+      "id": "verifica_dati_scheda",
+      "path": "scripts/verifica_dati_scheda.py",
+      "category": "C-post-session-canon",
+      "language": "python",
+      "invocation": "python3 scripts/verifica_dati_scheda.py",
+      "summary": "I dati e le regole di una scheda eroe, per contesto (hammerfist o prove), contro la lista in docs/reference/dati-obbligatori/: un dato sparito boccia la scheda nuova, salvo un [[tolto]] con il perche' e il messaggio cmsg_ che lo approva. Con --base controlla sha256 e lista e avvisa dei numeri della base spariti. Con --mutazioni misura quante righe e numeri tolti vede. Legge PDF (pdftotext) o .txt; non giudica leggibilita' ne' regole.",
+      "use_case": "«La scheda rifatta ha ancora tutto quello che aveva quella di partenza?»",
+      "stability": "beta",
+      "stdlib_only": true,
+      "external_bins": [
+        "python3",
+        "pdftotext"
+      ],
+      "external_deps": [],
+      "args": [
+        {
+          "name": "lista",
+          "type": "path",
+          "required": true,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Lista TOML dei dati obbligatori."
+        },
+        {
+          "name": "nuova",
+          "type": "path",
+          "required": true,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Scheda da controllare (.pdf o .txt)."
+        },
+        {
+          "name": "--contesto",
+          "type": "str",
+          "required": true,
+          "default": null,
+          "choices": [
+            "hammerfist",
+            "prove"
+          ],
+          "repeatable": false,
+          "desc": "Dove si usa la scheda."
+        },
+        {
+          "name": "--tutto-base",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Ogni frase e numero della sezione della base deve esserci (richiede --base)."
+        },
+        {
+          "name": "--mutazioni",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Misura di copertura: toglie righe e numeri uno alla volta."
+        },
+        {
+          "name": "--forma",
+          "type": "bool",
+          "required": false,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Pretendi anche la forma (riquadri, scudetto, ritratto): schede nate dalla S26."
+        },
+        {
+          "name": "--base",
+          "type": "path",
+          "required": false,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "desc": "Foglio di partenza della lista (.pdf o .txt)."
+        }
+      ],
+      "inputs": [
+        {
+          "path": "docs/reference/dati-obbligatori/",
+          "kind": "directory",
+          "required": true,
+          "schema": null
+        }
+      ],
+      "outputs": [],
+      "exit_codes": {
+        "0": "tutti i dati ci sono",
+        "1": "manca un dato, o un tolto o la base non valgono",
+        "2": "errore d'uso"
+      },
+      "determinism": {
+        "deterministic": true,
+        "seed_flag": null,
+        "notes": ""
+      },
+      "side_effects": {
+        "writes_canon": false,
+        "git_commit": false,
+        "network": false,
+        "notes": ""
+      },
+      "idempotent": true,
+      "consumes_schema": null,
+      "produces_schema": null,
+      "ci_smoke": null,
+      "tests": [
+        "scripts/tests/test_verifica_dati_scheda.py"
       ],
       "docs": [
         "scripts/README-automation.md"

@@ -19,6 +19,7 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 
 ### Aggiunto
 
+- Ogni versione di una scheda, mappa o libretto ha un codice e una riga in `plans/REGISTRO-VERSIONI.md`, con in testa ciò che è approvato e non è su main; le schede eroe rifatte si controllano contro l'elenco dei dati obbligatori con `verifica_dati_scheda.py` (R-446, ADR-0209). Il rapporto settimanale c'è ed è spento.
 - Immagini e mappe nuove partono da una base approvata: registro unico in `docs/reference/basi-approvate.toml`, procedura e prove in GUIDA-IMMAGINI §9 (R-440, ADR-0207 proposta).
 - Un master DEF si può scrivere in due parti, la storia senza numeri di sistema e un file di regole per edizione: `componenti.py --componi` compone il volume, `--storie` (in CI) controlla che la storia non porti numeri e che ogni edizione risponda a tutti i richiami (ADR-0208). Il primo è la terza serata di ARC-08 (DEF-3), in `08_La Battaglia Di Hammerfist/diviso/`, per ora solo 3.5.
 - Il manifest di un booklet accetta `"controlli_stampa": true`: tabelle da tre colonne a tutta pagina, «Read-aloud» stampato in italiano, e il PDF non esce con un titolo solo in fondo a pagina o una nota di lavoro. Nessun volume del repo la accende ancora.

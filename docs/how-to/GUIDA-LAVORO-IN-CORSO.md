@@ -135,3 +135,62 @@ Registro e pagina si portano su `main` con una PR, come ogni file del repo.
 | un ramo che c'è non compare | il clone non lo conosce | `--fetch` |
 | «PR non lette» in testa | rete giù o limite della REST | si riprova, o si esporta con `gh pr list --json number,title,headRefName,isDraft,updatedAt,url,body > prs.json` e si passa `--pr-json prs.json` |
 | una cartella vecchia sembra recente | la data è l'mtime del filesystem | si giudica dal titolo del LEGGIMI, non dalla data |
+
+## 6. Il registro delle versioni
+
+La pagina dei filoni dice dove sta il lavoro. Per indicare una singola versione
+(una scheda, una mappa, un libretto) si usa il suo codice, in
+[`plans/REGISTRO-VERSIONI.md`](../../plans/REGISTRO-VERSIONI.md), generata da
+[`plans/registro-versioni.json`](../../plans/registro-versioni.json).
+
+**Chi scrive.** Il thread che mostra o salva una versione scrive la riga nello
+stesso turno; il thread che riceve la risposta di Jfs la registra. Il codice è
+`NOME vN` o, per le schede dell'eroe, `S<n>`, e non si riusa. Il sì richiede
+l'id `cmsg_` del messaggio o della card; una lettura di un agente conta come no.
+Prima di chiudere il turno la bozza va in `/mnt/project-files` o in un ramo
+spinto.
+
+**La coda.** Un file per thread in `/mnt/project-files/registro-versioni-coda/`,
+col nome che dà `python3 scripts/memoria_coda.py --nome "Titolo"` ed
+estensione `.json`:
+
+```json
+{"voci": [
+  {"codice": "S24", "che_cosa": "scheda dell'eroe, forma a riquadri", "data": "2027-01-02",
+   "stato": "mostrata", "approvata_da_jfs": false, "su_main": false,
+   "percorso": "cartella/scheda.pdf", "thread": "Titolo del thread", "prossimo": "risposta di Jfs"},
+  {"codice": "S24", "aggiorna": true, "quando": "2027-01-03", "stato": "approvata",
+   "approvata_da_jfs": true, "link": "cmsg_…"}
+]}
+```
+
+Campi facoltativi: `link`, `pr`, `thread_id`, `alias`, `nota`, `aspetta_jfs`,
+`a_rischio`, `dati_obbligatori` (un `.toml` di
+`docs/reference/dati-obbligatori/`, o una lista, controllati con
+`verifica_dati_scheda.py` prima di mostrare la versione che la sostituisce)
+e `forma` (`true` sulle schede `S26` e successive che hanno dati obbligatori:
+per loro il controllo si lancia con `--forma`, che pretende anche riquadri,
+scudetto e ritratto).
+
+```bash
+python3 scripts/registro_versioni.py --check-coda   # la forma della coda
+python3 scripts/registro_versioni.py --porta-coda   # coda nel registro e pagina, poi una PR
+python3 scripts/registro_versioni.py --check        # lo stesso controllo della CI
+python3 scripts/registro_versioni.py --senza-riga   # ciò che esiste e non ha una riga (circa 40 s)
+```
+
+**Il passo del lunedì.** Il prompt della routine «Audit settimanale PR e
+decisioni» sta fuori dal repo. Il passo da aggiungervi è questo: in sola
+lettura, lancia
+
+```bash
+python3 scripts/registro_versioni.py --rapporto --fetch
+```
+
+e riporta l'uscita. Il rapporto è **spento**: finché Jfs non dice di sì stampa
+solo la riga che lo dice. Si accende con `"rapporto_settimanale": true` nel
+registro (una PR) e si spegne rimettendo `false`; `--forza` lo stampa una volta.
+Le card senza risposta non le legge nessuno script: le guarda chi fa l'audit.
+
+**Cosa non vede.** I contenitori degli altri thread; i file della cartella
+condivisa oltre il nome di cartelle e bundle; se un id `cmsg_` è davvero un sì.

@@ -98,6 +98,7 @@
 ## Prossimi passaggi (volutamente in bianco — si riempiono al tavolo / su decisione DM)
 
 ### PIANO-RIPRESA-ORCHESTRATA
+- ⬜ _(2027-01-01, R-446, ADR-0209: registro delle versioni e controllo dei dati obbligatori delle schede eroe; restano a Jfs i due dati in sospeso e il rapporto settimanale, spento; MS-0689)_
 - ⬜ _(2027-01-01, R-445: legenda della MAPPA 5 allineata al testo; resta al DM la distanza dello schieramento; MS-0680)_
 - ⬜ _(2026-12-31, R-440, ADR-0207 proposta: registro unico delle basi approvate di immagini e mappe; foglio confermato il 31/12; restano le categorie senza base e il controllo `basi_approvate.py --check`)_
 - ⬜ _(2026-12-30, ADR-0204 proposta: le regole mancanti entrano a release con un elenco chiuso, nodi R-397…R-408 e release v1.7.0 e v1.8.0 nel registro; restano a Jfs l'ok e R-322, MS-0648)_

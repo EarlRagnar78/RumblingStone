@@ -244,6 +244,10 @@ argomenti = ["json", "check", "limite", "oggi", "piano"]
 argomenti = ["check"]
 richiesti = ["check"]
 
+[registro_versioni]
+argomenti = ["check"]
+richiesti = ["check"]
+
 [contenuti_nei_rami]
 argomenti = ["check", "json", "base"]
 

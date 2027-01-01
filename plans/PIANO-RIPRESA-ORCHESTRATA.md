@@ -1675,6 +1675,18 @@ I piani che ne hanno già uno restano dov'erano: R-008, R-049, R-056, R-071, R-0
     - [ ] i tre comportamenti hanno i loro test · `python3 -m pytest -q scripts/tests -k composizione`
     - [ ] la voce è chiusa come adottata · `grep -A12 'generatore-lotto-k' plans/adozioni-in-attesa.json | grep -q '"stato": "adottata"'`
 
+- [ ] **R-446** Ogni versione ha un codice e una riga, e una scheda rifatta non perde dati
+  - Padre: F · Canale: unstable · Resp: `sviluppatore`, poi `autore-documenti` · Dip: — · Dal: 2027-01-01 · Fonte: Jfs 1/1/2027 (cmsg_019sykApdKEBBe8D8NJyiFEGApaiCN3zvYhjRspu5zM8x3), ADR-0209 · Budget: 20 · Milestone: continuo · Collocato-da: hook C-a00e57bc
+  - Chiusura: il registro `plans/registro-versioni.json` e la sua pagina sono su main con il controllo in CI; `--senza-riga` elenca ciò che non ha una riga; le liste dei dati obbligatori dei sei eroi bocciano una scheda che perde un dato. Jfs ha risposto sui due dati in sospeso (+4 di Resistere, «Difendere») e sul rapporto settimanale, che resta spento senza il suo sì.
+  - Misura: `python3 scripts/registro_versioni.py --check`. Il 1/1, prima del nodo, non c'erano né registro né codici; al caricamento iniziale 77 righe, 13 approvate e non su main.
+  - Criteri:
+    - [x] a. il registro è valido e la pagina allineata · `python3 scripts/registro_versioni.py --check`
+    - [x] b. registro, coda, elenco di ciò che manca e rapporto spento hanno i test · `python3 -m pytest -q scripts/tests/test_registro_versioni.py`
+    - [x] c. il controllo dei dati ha i test e le liste vere sono ben formate · `python3 -m pytest -q scripts/tests/test_verifica_dati_scheda.py`
+    - [x] d. il controllo del registro gira in CI · `grep -q 'registro_versioni.py --check' .github/workflows/ci.yml`
+    - [ ] e. Jfs conferma i due dati in sospeso di `regole.toml` · `non verificabile: la conferma è di Jfs`
+    - [ ] f. Jfs decide sul rapporto settimanale e, col sì, il passo entra nell'audit del lunedì · `non verificabile: la scelta è di Jfs e il prompt della routine sta fuori dal repo`
+
 ## 9. Ondata G · Questo piano e la sua misura
 
 - [x] **R-090** Scrivere il piano, ADR-0161 e `scripts/piano_ripresa.py`, in una PR in bozza

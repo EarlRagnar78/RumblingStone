@@ -4,13 +4,13 @@
 # repo resta acceso e le uscite sono identiche a prima (`python3 scripts/tests/cattura_uscite_tool.py`).
 nome = "github"
 versione = "0.1.0"
-descrizione = "Milestone, corse, rami, note di rilascio, lavoro in corso e distribuzione su GitHub."
+descrizione = "Milestone, corse, rami, note di rilascio, lavoro in corso, registro delle versioni e distribuzione su GitHub."
 canale = "unstable"
 modulo = "plugin.py"
 capacita = ["github.lettura", "github.distribuzione"]
 
 # I tool del manifest che appartengono a questo plugin. Gli id sono quelli di scripts/tools.manifest.json.
-strumenti = ["milestone_pr", "milestone_pronte", "piano_corse", "rami_git", "release_notes", "lavoro_in_corso", "distribuzione_dry_run", "distribuzione_allinea"]
+strumenti = ["milestone_pr", "milestone_pronte", "piano_corse", "rami_git", "release_notes", "lavoro_in_corso", "registro_versioni", "distribuzione_dry_run", "distribuzione_allinea"]
 
 [[dipendenze_esterne]]
 nome = "gh"

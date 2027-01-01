@@ -96,13 +96,13 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2027-01-01 | … | R-424 (resta aperto): l'anello nello Zaino reclamato dal doppelganger al Torneo… | 🟡 traccia e statblocco del sicario (GS 13) scritti, rimando dalla Torre, correzioni dalla lettura a freddo (il giocatore solo per il box); restano il collaudo… |
 | 2027-01-01 | … | R-407: capacità dei cammini e oggetti mitici di PF1e, per nome e numeri | 🟡 339 capacità e 104 oggetti; i bonus in prosa restano fuori |
 | 2027-01-01 | … | R-373 (resta aperto): lo stile di mappa v11 della battaglia campale | 🟡 sei mappe generate dal solo repo, uguali a quelle del 25/12; i libretti montano ancora lo stile precedente |
+| 2027-01-01 | … | R-446 (resta aperto): registro delle versioni e dati obbligatori delle schede e… | 🟡 registro con 77 righe e controllo in CI, liste dei sei eroi; rapporto settimanale spento, due dati in sospeso da Jfs |
 | 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-396: regola mista per le immagini grandi (doppia pagina se la piega non tocca… | ✅ scelta di Jfs del 31/12; test dei booklet e del fregio verdi; il volume di tavole resta da approvare |
-| 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-265: i pregen partono dal 14° pulito (91.000 PX dopo il salto del Rubino) e n… | ✅ scelta del DM del 31/12, sostituisce il 15° al primo riposo; 🟡 ARC-09 lo allinea un altro lotto e il registro del ramo di gruppo aspetta il DM |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 338 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 688 voci, l'ultima MS-0688 del 2027-01-01 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 689 voci, l'ultima MS-0689 del 2027-01-01 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

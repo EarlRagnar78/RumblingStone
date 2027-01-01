@@ -1778,6 +1778,62 @@
       "deterministic": true
     },
     {
+      "name": "verifica_dati_scheda",
+      "description": "«La scheda rifatta ha ancora tutto quello che aveva quella di partenza?»\n\nI dati e le regole di una scheda eroe, per contesto (hammerfist o prove), contro la lista in docs/reference/dati-obbligatori/: un dato sparito boccia la scheda nuova, salvo un [[tolto]] con il perche' e il messaggio cmsg_ che lo approva. Con --base controlla sha256 e lista e avvisa dei numeri della base spariti. Con --mutazioni misura quante righe e numeri tolti vede. Legge PDF (pdftotext) o .txt; non giudica leggibilita' ne' regole.",
+      "use_case": "«La scheda rifatta ha ancora tutto quello che aveva quella di partenza?»",
+      "invocation": "python3 scripts/verifica_dati_scheda.py",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lista": {
+            "type": "string",
+            "description": "Lista TOML dei dati obbligatori."
+          },
+          "nuova": {
+            "type": "string",
+            "description": "Scheda da controllare (.pdf o .txt)."
+          },
+          "contesto": {
+            "type": "string",
+            "description": "Dove si usa la scheda.",
+            "enum": [
+              "hammerfist",
+              "prove"
+            ]
+          },
+          "tutto-base": {
+            "type": "boolean",
+            "description": "Ogni frase e numero della sezione della base deve esserci (richiede --base)."
+          },
+          "mutazioni": {
+            "type": "boolean",
+            "description": "Misura di copertura: toglie righe e numeri uno alla volta."
+          },
+          "forma": {
+            "type": "boolean",
+            "description": "Pretendi anche la forma (riquadri, scudetto, ritratto): schede nate dalla S26."
+          },
+          "base": {
+            "type": "string",
+            "description": "Foglio di partenza della lista (.pdf o .txt)."
+          }
+        },
+        "required": [
+          "lista",
+          "nuova",
+          "contesto"
+        ],
+        "additionalProperties": false
+      },
+      "outputs": [],
+      "exit_codes": {
+        "0": "tutti i dati ci sono",
+        "1": "manca un dato, o un tolto o la base non valgono",
+        "2": "errore d'uso"
+      },
+      "deterministic": true
+    },
+    {
       "name": "build_booklet_html",
       "description": "«Voglio il materiale di stasera in un libretto che sembri un manuale vero: come lo impagino?»\n\nBooklet in stile 'pergamena Homebrewery' (stile canonico, ADR-0013) da manifest JSON di capitoli markdown: HTML autonomo (SVG inline, raster data-URI) e/o sorgente Homebrewery V3 .hb.md per il self-hosted/Docker; i .md restano i master (ADR-0003).",
       "use_case": "«Voglio il materiale di stasera in un libretto che sembri un manuale vero: come lo impagino?»",
@@ -6205,6 +6261,82 @@
         "2": "registro malformato"
       },
       "deterministic": true
+    },
+    {
+      "name": "registro_versioni",
+      "description": "«Quali versioni ho approvato che non sono su main, cosa aspetta me e cosa rischia di perdersi?»\n\nIl registro delle versioni (R-446), accanto a lavoro_in_corso.py: una riga per versione in plans/registro-versioni.json con codice unico (NOME vN o S<n>), stato, sì di Jfs col link al messaggio, su main con la PR, percorso, thread, prossimo passo e, facoltativa, la lista dei dati obbligatori. Genera plans/REGISTRO-VERSIONI.md con in testa tre conteggi (approvate e non su main, aspettano Jfs, rischiano di perdersi). --porta-coda porta nel registro i file di /mnt/project-files/registro-versioni-coda/ (un JSON per thread). --senza-riga elenca PR in bozza, rami origin senza PR, rami locali non spinti di questo contenitore, cartelle condivise e bundle senza riga. --rapporto è il passo del lunedì, spento finché rapporto_settimanale non è true (--forza lo stampa una volta).",
+      "use_case": "«Quali versioni ho approvato che non sono su main, cosa aspetta me e cosa rischia di perdersi?»",
+      "invocation": "python3 scripts/registro_versioni.py [--check|--check-coda|--porta-coda|--senza-riga|--rapporto [--forza]]",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "check": {
+            "type": "boolean",
+            "description": "Registro valido e pagina allineata, offline; esce 1."
+          },
+          "check-coda": {
+            "type": "boolean",
+            "description": "La forma dei file in coda; esce 1."
+          },
+          "porta-coda": {
+            "type": "boolean",
+            "description": "Porta la coda nel registro e rigenera la pagina; non scrive niente se la coda ha difetti."
+          },
+          "senza-riga": {
+            "type": "boolean",
+            "description": "Elenca ciò che esiste e non ha una riga."
+          },
+          "rapporto": {
+            "type": "boolean",
+            "description": "Il rapporto settimanale; spento di default, non scrive."
+          },
+          "forza": {
+            "type": "boolean",
+            "description": "Con --rapporto: stampalo anche se è spento."
+          },
+          "coda": {
+            "type": "string",
+            "description": "La cartella della coda (default /mnt/project-files/registro-versioni-coda)."
+          },
+          "mnt": {
+            "type": "string",
+            "description": "La cartella condivisa dei thread (default /mnt/project-files)."
+          },
+          "giorni": {
+            "type": "integer",
+            "description": "Cartelle condivise con data negli ultimi N giorni; 0 = tutte."
+          },
+          "pr-json": {
+            "type": "string",
+            "description": "PR aperte da file invece della rete."
+          },
+          "offline": {
+            "type": "boolean",
+            "description": "Niente rete: le PR non si leggono."
+          },
+          "fetch": {
+            "type": "boolean",
+            "description": "Con --senza-riga o --rapporto: prima scarica i rami di origin."
+          },
+          "json": {
+            "type": "boolean",
+            "description": "Con --senza-riga: uscita JSON."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputs": [
+        "plans/REGISTRO-VERSIONI.md",
+        "plans/registro-versioni.json",
+        "<stdout>"
+      ],
+      "exit_codes": {
+        "0": "ok, o rapporto spento",
+        "1": "registro o coda malformati, o pagina da rigenerare",
+        "2": "uso errato"
+      },
+      "deterministic": false
     },
     {
       "name": "regola_consulta",

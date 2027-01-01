@@ -1,0 +1,243 @@
+# Dati e regole uguali per ogni eroe. Fonti: il libretto ARC08-18 e il fascicolo
+# delle prove (foglio 07). Il foglio 18 non è fonte di niente.
+
+# Le voci con tipo = "forma" e gli [[a_vista]] si pretendono solo con --forma,
+# dalle schede nate dalla S26 (R-446); le altre voci sono dati di gioco.
+# FORMA: base = la scheda del reparto (dell'armata). Jfs, 1/1/2027:
+# cmsg_019sykApdKEBBe8D8NJyiFEGLeEzdDytCiWvmUh5dkfWbs e
+# cmsg_019sykApdKEBBe8D8NJyiFEGT67MDAQTeTEoh8ZBTYvedQ.
+# Fogli in /mnt/project-files/:
+#   battaglia-campale/da-stampare-6-gennaio/prima-italiano-31-dicembre/09-battaglia-mulino.pdf
+#     (sha256 9ecb401c4eefe0e7fe13d0396e1e2781c9b778313a3b1148e608a04a38f34cb6; Attacco e Difesa in alto)
+#   campale-chiarezza-2026-12-31/manuale/scheda-esempio.pdf (S5; bonus in colonna, non in alto)
+# Non va data a --tutto-base: è la forma, non i dati dell'eroe.
+
+[[dato]]
+id = "dadi-d20"
+contesto = "comune"
+fonte = "ARC08-18 libretto §1; 07-battaglia-regole-duello.pdf p1"
+nome = "I dadi sono d20"
+cerca = '\bd20\b|dadi? da venti'
+
+[[dato]]
+id = "rosso-attacca"
+contesto = "comune"
+fonte = "ARC08-18 libretto §1; 07-battaglia-regole-duello.pdf p2"
+nome = "Il dado rosso attacca"
+cerca = 'rosso\b[^.]{0,40}?attacc|rosso per colpire|attaccare[^.]{0,30}?d20 rosso'
+
+[[dato]]
+id = "bianco-difende"
+contesto = "comune"
+fonte = "ARC08-18 libretto §1; 07-battaglia-regole-duello.pdf p2"
+nome = "Il dado bianco difende"
+cerca = 'bianco\b[^.]{0,40}?(difend|difes)'
+
+[[dato]]
+id = "una-azione"
+contesto = "comune"
+fonte = "ARC08-18 libretto §5; 07-battaglia-regole-duello.pdf p3"
+nome = "Una sola azione (gesto) a round"
+cerca = 'una sola per round|a ogni round fai un gesto|ognuno ne fa una per round|una di queste cose|una sola azione'
+
+[[dato]]
+id = "emergenza-al-posto"
+contesto = "comune"
+fonte = "ARC08-18 libretto §5; 07-battaglia-regole-duello.pdf p4"
+nome = "L'urgenza prende il posto dell'azione"
+cerca = '(emergenza|urgenza)[^.]{0,80}?(rinunci|al posto)|andar\w+ è l.azione|andare[^.]{0,40}al posto dell.azione|chi va non (ne )?fa'
+
+[[dato]]
+id = "non-di-fila"
+contesto = "comune"
+fonte = "ARC08-18 libretto §5; 07-battaglia-regole-duello.pdf p3"
+nome = "Incitare/comandare: non due round di fila"
+cerca = '(comandare|incitare|incita)\b[^•]{0,200}?\b(mai|non)( per)? due round di fila'
+
+[[dato]]
+id = "duello-sulla-mappa"
+contesto = "comune"
+fonte = "ARC08-18 libretto §5; 07-battaglia-regole-duello.pdf p5"
+nome = "La sfida è un duello sulla mappa"
+cerca = 'duello sulla mappa|mappa del duello|duello[^.]{0,30}mappa|foglio del duello|si gioca il duello'
+
+[[dato]]
+id = "ferita-meno-2"
+contesto = "comune"
+fonte = "ARC08-18 libretto §5; 07-battaglia-regole-duello.pdf p4"
+nome = "Eroe ferito: -2 se combatte nel round dopo"
+cerca = '(?<!punti )\bferit[oa]\b[^•]{0,120}?(togliete 2\b|-2\b)'
+
+[[dato]]
+id = "d-incitare-2"
+contesto = "hammerfist"
+fonte = "ARC08-18 libretto §5"
+nome = "Comandare/Incitare: +2 ai dadi dei reparti"
+cerca = '(comandare|incitare)\b[^.]{0,80}?(\+ ?2\b|sommano 2\b)'
+
+[[dato]]
+id = "d-non-colpisci"
+contesto = "hammerfist"
+fonte = "ARC08-18 libretto §5"
+nome = "Chi comanda non colpisce"
+cerca = '(comandare|incitare)\b[^•]{0,40}?non colpisc'
+
+[[dato]]
+id = "d-terzo-reparto"
+contesto = "hammerfist"
+fonte = "ARC08-18 libretto §5"
+nome = "Comandare vale anche per il terzo reparto"
+cerca = '(comandare|incitare)\b[^•]{0,200}?terzo reparto|anche un terzo'
+
+[[dato]]
+id = "d-sfidare-quando"
+contesto = "hammerfist"
+fonte = "ARC08-18 libretto §5"
+nome = "Sfidare: con un comandante nemico nel settore o annunciato"
+cerca = 'comandante nemico[^.]{0,80}?(DM lo annuncia|urgenza)'
+
+[[dato]]
+id = "d-unirsi-duello"
+contesto = "hammerfist"
+fonte = "ARC08-18 libretto §5"
+nome = "Un altro eroe può unirsi al duello"
+cerca = 'unir\w+ al duello'
+
+[[dato]]
+id = "d-unirsi-tacche"
+contesto = "hammerfist"
+fonte = "ARC08-18 libretto §5"
+nome = "Il settore lasciato può prendere tacche"
+cerca = '(lasci\w*)[^.]{0,60}?prendere tacche'
+
+[[dato]]
+id = "d-niente-nani"
+contesto = "hammerfist"
+fonte = "ARC08-18 libretto §11"
+nome = "In Combattere il +1 dei nani non vale"
+cerca = '\+1 dei nani( qui)? non vale|\+1 dei nani[^.]{0,80}non si aggiunge|senza il \+1 dei nani|non nel gesto Combat|gesto Combattere non si aggiunge'
+
+[[dato]]
+id = "d-eroe-8"
+contesto = "hammerfist"
+fonte = "ARC08-18 libretto §5"
+nome = "Punto eroe: +8 prima di tirare"
+cerca = '\+8[^.]{0,30}?prima'
+
+[[dato]]
+id = "d-eroe-4"
+contesto = "hammerfist"
+fonte = "ARC08-18 libretto §5"
+nome = "Punto eroe: +4 dopo"
+cerca = '\+4[^.]{0,30}?dopo'
+
+[[dato]]
+id = "d-eroe-ritiro"
+contesto = "hammerfist"
+fonte = "ARC08-18 libretto §5"
+nome = "Punto eroe: oppure ritiri e tieni il secondo"
+cerca = 'ripeti il tiro|tirate di nuovo|ritir\w+[^.]{0,30}secondo'
+
+[[dato]]
+id = "d-eroe-limite"
+contesto = "hammerfist"
+fonte = "ARC08-18 libretto §5"
+nome = "Quanti punti eroe (uno per assedio, al massimo uno a round)"
+cerca = 'uno( a testa)? per tutto l.assedio|al massimo uno( per round)?'
+
+[[dato]]
+id = "d-eroe-dm"
+contesto = "hammerfist"
+fonte = "ARC08-18 libretto §5"
+nome = "Gli eroi mossi dal DM non spendono il punto"
+cerca = 'mossi dal DM non( lo)? spendono'
+
+[[dato]]
+id = "d-eroe-3d6"
+contesto = "hammerfist"
+fonte = "ARC08-18 libretto §5"
+nome = "Eroe colpito: 3d6 danni"
+cerca = '3d6 danni'
+
+[[dato]]
+id = "p-incitare-4"
+contesto = "prove"
+fonte = "07-battaglia-regole-duello.pdf p3"
+nome = "Incitare: +4 ai dadi dei reparti"
+cerca = 'incita\w+\b[^.]{0,100}?(sommano 4\b|aggiungono 4\b|\+ ?4\b|4 in più)'
+
+[[dato]]
+id = "p-incitare-settore"
+contesto = "prove"
+fonte = "07-battaglia-regole-duello.pdf p3"
+nome = "Incitare vale per i reparti del proprio settore"
+cerca = 'solo (quelli|ai reparti) del vostro settore|reparti del vostro settore|due reparti del \w+|tutti e due i reparti'
+
+[[dato]]
+id = "p-resistere-4"
+contesto = "prove"
+fonte = "07-battaglia-regole-duello.pdf p3"
+nome = "Reparto che resiste: l'eroe che combatte somma 4"
+cerca = 'resist\w+[^.]{0,60}?(altri 4\b|\+ ?4\b)|(altri 4|\+4)[^.]{0,40}resist'
+
+[[dato]]
+id = "p-sfida-scorzanera"
+contesto = "prove"
+fonte = "07-battaglia-regole-duello.pdf p4"
+nome = "Sfida al capitano Scorzanera"
+cerca = 'capitano scorzanera|sfidare il capitano|duello col capitano'
+
+[[dato]]
+id = "attacco-in-alto"
+contesto = "comune"
+tipo = "forma"
+fonte = "Jfs, 1/1/2027: la scheda dell'eroe nello stile della scheda dell'armata"
+nome = "Riquadro ATTACCO col bonus"
+cerca = '(?-i:\bATTACCO\b)'
+
+[[dato]]
+id = "difesa-in-alto"
+contesto = "comune"
+tipo = "forma"
+fonte = "Jfs, 1/1/2027: la scheda dell'eroe nello stile della scheda dell'armata"
+nome = "Riquadro DIFESA col bonus"
+cerca = '(?-i:\bDIFESA\b)'
+
+[[dato]]
+id = "azione-combattere"
+contesto = "comune"
+fonte = "Jfs, 1/1/2027: la scheda dell'eroe nello stile della scheda dell'armata"
+nome = "Azione Combattere"
+cerca = '\bcombattere\b'
+
+[[dato]]
+id = "azione-difendere"
+contesto = "comune"
+fonte = "Jfs, 1/1/2027: la scheda dell'eroe nello stile della scheda dell'armata"
+nome = "Difendere: sulla scheda è l'ordine Resistere al reparto"
+cerca = '\b(difendere|resistere)\b'
+
+[[dato]]
+id = "azione-comandare"
+contesto = "comune"
+fonte = "Jfs, 1/1/2027: la scheda dell'eroe nello stile della scheda dell'armata"
+nome = "Azione Comandare"
+cerca = '\bcomandare\b'
+
+[[a_vista]]
+nome = "Scudetto del PG accanto al nome"
+
+[[a_vista]]
+nome = "Arte piccola (ritratto dell'eroe)"
+
+[[a_vista]]
+nome = "ATTACCO e DIFESA sono in alto, col numero dell'eroe"
+
+# Non è un taglio deciso: col sì di Jfs diventa un [[tolto]] col suo cmsg_, e va tolto anche da S5.
+[[sospeso]]
+dato = "p-resistere-4"
+perche = "perso senza decisione, misurato dopo, consigliato lasciarlo fuori, decide Jfs; campale-chiarezza-2026-12-31/report/prove/res4.txt righe 1 e 2"
+
+[[sospeso]]
+dato = "azione-difendere"
+perche = "per ora nessuna regola nuova: Difendere e l'ordine Resistere al reparto; se Jfs intende un'azione dell'eroe a parte, si progetta e si misura"

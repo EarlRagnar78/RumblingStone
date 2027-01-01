@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 MANIFEST = Path(__file__).resolve().parents[2] / "scripts" / "tools.manifest.json"
-STRUMENTI = ("milestone_pr", "milestone_pronte", "piano_corse", "rami_git", "release_notes", "lavoro_in_corso", "distribuzione_dry_run", "distribuzione_allinea")
+STRUMENTI = ("milestone_pr", "milestone_pronte", "piano_corse", "rami_git", "release_notes", "lavoro_in_corso", "registro_versioni", "distribuzione_dry_run", "distribuzione_allinea")
 
 
 def dm_verifica():

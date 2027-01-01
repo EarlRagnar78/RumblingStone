@@ -219,6 +219,7 @@
   "scripts/validate_state.py": 83.1,
   "scripts/validate_tipografia.py": 74.6,
   "scripts/varianti_stampa.py": 24.2,
+  "scripts/verifica_dati_scheda.py": 92.9,
   "scripts/verifica_px.py": 97.1,
   "scripts/verifica_rimandi.py": 96.4,
   "scripts/verifica_scheda.py": 95.4,

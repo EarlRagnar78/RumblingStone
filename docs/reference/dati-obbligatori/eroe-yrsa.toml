@@ -1,0 +1,278 @@
+# Dati e regole della scheda di Yrsa (scripts/verifica_dati_scheda.py).
+# Fonti: il foglio «Battaglia campale» approvato e la scheda completa nello
+# stesso PDF, il fascicolo delle prove (foglio 07). Il foglio 18 non è fonte.
+# approvazione copre i dati tratti da quel PDF (Jfs, 25/12 20:18 UTC); il PDF su
+# disco è stato rigenerato circa 80 secondi dopo. Per le prove manca.
+# Un dato si toglie solo con [[tolto]]: dato, perche, approvato (cmsg_).
+
+[scheda]
+id = "yrsa"
+codice = "S2"
+base = "arc08-6-gennaio/SCHEDE-DA-STAMPARE/giocatori/ARC08-GIOCATORE-YRSA-STAMPA.pdf"
+sha256 = "1e824c9ec03a0a67ee630a0db7d0ed5079fda52e89d9c19aefea9af3e675dc1a"
+approvazione = "cmsg_019sykApdKEBBe8D8NJyiFEGEpzZGcic3NRoaL2aQQCyUy"
+approvazione_prove = "manca"
+include = ["regole.toml"]
+inizio = 'Scheda · Yrsa\b|Battaglia campale · Yrsa\b|\bYRSA(\s+PORTASTENDARDO\b|\s+·)'
+fine = '\b(HARBEK|DARA|NALA|BORIN|RAGNHILD)\s+(PORTASTENDARDO|CHIERICO|RANGER|BARDO|GUERRIERO|MAGA)\b'
+testata = 'Eroi (di Hammerfist|per le prove)[^\n]*'
+ignora = 'Foglio \d+, pagina \d+'
+
+[[dato]]
+id = "settore"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-YRSA-STAMPA.pdf p7"
+nome = "Il settore: il cancello"
+cerca = '(settore|assedio[^.]{0,30}) ?,? ?il cancello|il cancello, con due reparti'
+
+[[dato]]
+id = "reparti"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-YRSA-STAMPA.pdf p7"
+nome = "Due reparti di Guardia del Cancello"
+cerca = 'due( reparti)?( di)? Guardia'
+
+[[dato]]
+id = "rep-au"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-YRSA-STAMPA.pdf p7"
+nome = "AU (attacco) del reparto 11"
+cerca = '(\bAU|attacco) ?:? ?11\b|d20 ?\+ ?11\b'
+
+[[dato]]
+id = "rep-du"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-YRSA-STAMPA.pdf p7"
+nome = "DU (difesa) del reparto 22"
+cerca = '(\bDU|difesa) ?:? ?22\b|d20 ?\+ ?22\b'
+
+[[dato]]
+id = "rep-pfu"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-YRSA-STAMPA.pdf p7"
+nome = "12 soldati (PFU) per reparto"
+cerca = '\bPFU ?:? ?12\b|\b12 soldati'
+
+[[dato]]
+id = "nemici"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-YRSA-STAMPA.pdf p7"
+nome = "Il primo giorno fino a 3 reparti nemici"
+cerca = '(giorno 1|primo giorno)[^.]{0,40}?fino a 3|fino a 3 schiere'
+
+[[dato]]
+id = "rep-distrutto"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-YRSA-STAMPA.pdf p7"
+nome = "A zero soldati il reparto è distrutto"
+cerca = 'a zero il reparto è distrutto|reparto distrutto'
+
+[[dato]]
+id = "rep-contro-du"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-YRSA-STAMPA.pdf p7"
+nome = "L'attacco si confronta con la difesa del nemico"
+cerca = 'contro la DU|per colpirli'
+
+[[dato]]
+id = "rep-22"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-YRSA-STAMPA.pdf p7"
+nome = "Ci si difende contro 22 + l'attacco del nemico"
+cerca = '22 ?\+ ?l.(attacco|AU)'
+
+[[dato]]
+id = "rep-tabella"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-YRSA-STAMPA.pdf p7"
+nome = "La colonna del rosso: quanti soldati cadono"
+cerca = 'colonna del rosso|totale rosso'
+
+[[dato]]
+id = "rep-round10"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-YRSA-STAMPA.pdf p7"
+nome = "Un round di battaglia vale dieci di combattimento"
+cerca = 'round di battaglia vale dieci round'
+
+[[dato]]
+id = "spezzare-giorno"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-YRSA-STAMPA.pdf p7"
+nome = "Spezzare la carica: una volta al giorno"
+cerca = 'spezzare la carica[^.]{0,80}?una volta al giorno'
+
+[[dato]]
+id = "spezzare-ordine"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-YRSA-STAMPA.pdf p7"
+nome = "Spezzare la carica: al posto dell'ordine"
+cerca = 'spezzare la carica[^.]{0,80}?al posto dell.ordine'
+
+[[dato]]
+id = "spezzare-1d4"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-YRSA-STAMPA.pdf p7"
+nome = "Spezzare la carica: gli orchi davanti perdono 1d4"
+cerca = 'd.orchi[^.]{0,40}?perde 1d4'
+
+[[dato]]
+id = "spezzare-senza-tiro"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-YRSA-STAMPA.pdf p7"
+nome = "Spezzare la carica: senza tiro"
+cerca = 'perde 1d4[^.]{0,40}?senza tiro'
+
+[[dato]]
+id = "spezzare-niente-rosso"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-YRSA-STAMPA.pdf p7"
+nome = "Chi spezza la carica non tira il rosso"
+cerca = 'reparto non tira il rosso'
+
+[[dato]]
+id = "borin"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-YRSA-STAMPA.pdf p7"
+nome = "I reparti sono di Borin: li guida Yrsa se nessuno lo gioca"
+cerca = 'borin[^.]{0,50}nessuno|nessuno gioca borin'
+
+[[dato]]
+id = "sfida-potere"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-YRSA-STAMPA.pdf p7"
+nome = "Il potere Sfida si usa nel duello"
+cerca = '\bsfida\b[^.]{0,30}?\bduello\b|duello col comandante.{0,250}?\bsfida \(4 volte'
+
+[[dato]]
+id = "stendardo"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-YRSA-STAMPA.pdf p7"
+nome = "Lo stendardo è già dentro Comandare"
+cerca = 'stendardo[^.]{0,30}?(già|dentro)'
+
+[[dato]]
+id = "tattico"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-YRSA-STAMPA.pdf p7"
+nome = "Tattico non vale nella battaglia dei reparti"
+cerca = 'tattico[^.]{0,40}?dura meno di un round'
+
+[[dato]]
+id = "strategia"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-YRSA-STAMPA.pdf p7"
+nome = "Strategia non vale nella battaglia dei reparti"
+cerca = 'strategia[^.]{0,40}?dura meno di un round'
+
+[[dato]]
+id = "pf"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-YRSA-STAMPA.pdf p1-3 (scheda completa)"
+nome = "Punti ferita 114"
+cerca = '(punti ferita|\bPF\b) ?:? ?114\b|Velocità 114 32\b|sprovvista PF 32 13 31 114\b'
+
+[[dato]]
+id = "ca"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-YRSA-STAMPA.pdf p1-3 (scheda completa)"
+nome = "Difesa (CA) 32"
+cerca = '\bdifesa\b( ?\(CA\))?[^.]{0,40}?\b32\b|\bCA\b ?:? ?32\b|Velocità 114 32\b|sprovvista PF 32 13 31 114\b'
+
+[[dato]]
+id = "ca-contatto"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-YRSA-STAMPA.pdf p1-3 (scheda completa)"
+nome = "CA di contatto 13 e alla sprovvista 31"
+cerca = 'Velocità 114 32 13 31\b|sprovvista PF 32 13 31 114\b|contatto 13[^.]{0,40}?sprovvista 31\b'
+
+[[dato]]
+id = "ts"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-YRSA-STAMPA.pdf p1-3 (scheda completa)"
+nome = "Tiri salvezza +14 +8 +10"
+cerca = 'Tempra Riflessi Volontà( BMC DMC)? \+14 \+8 \+10\b|TS[^.]{0,40}?\+14[ /]+\+8[ /]+\+10\b'
+
+[[dato]]
+id = "iniziativa"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-YRSA-STAMPA.pdf p1-3 (scheda completa)"
+nome = "Iniziativa +5"
+cerca = 'iniziativa ?:? ?\+ ?5\b|\+5 \d+ m · 6 q'
+
+[[dato]]
+id = "movimento"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-YRSA-STAMPA.pdf p1-3 (scheda completa)"
+nome = "Movimento 6 quadretti"
+cerca = 'movimento ?:? ?6 (quadretti|caselle)|\+5 \d+ m · 6 q|Velocità In quadretti \(1,5 m\) \d+ ?m 6\b'
+
+[[dato]]
+id = "attacco"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-YRSA-STAMPA.pdf p1-3 (scheda completa)"
+nome = "Attacchi (ascia)"
+cerca = '\+23 ?[,/] ?\+18 ?[,/]( [^•]{0,60}?)? ?\+13\b'
+
+[[dato]]
+id = "danni"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-YRSA-STAMPA.pdf p1-3 (scheda completa)"
+nome = "Danni (ascia)"
+cerca = '1d10\+10\b'
+
+[[dato]]
+id = "combattere"
+contesto = "comune"
+fonte = "ARC08-GIOCATORE-YRSA-STAMPA.pdf p7; ARC08-18 §11"
+nome = "Combattere: rosso +23"
+cerca = 'combattere\b[^.]{0,80}?(\+ ?23\b|d20 ?\+ ?23\b)'
+
+[[dato]]
+id = "combattere-arma"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-YRSA-STAMPA.pdf p7"
+nome = "Combattere si fa con l'arma (ascia)"
+cerca = 'combattere\b[^.]{0,160}?\bascia\b'
+
+[[dato]]
+id = "pf-prova"
+contesto = "prove"
+fonte = "07-battaglia-regole-duello.pdf p5"
+nome = "Punti ferita 114"
+cerca = '(punti ferita|\bPF\b) ?:? ?114\b'
+
+[[dato]]
+id = "difesa-prova"
+contesto = "prove"
+fonte = "07-battaglia-regole-duello.pdf p5"
+nome = "Difesa 32"
+cerca = '\bdifesa\b( ?\(CA\))?[^.]{0,40}?\b32\b'
+
+[[dato]]
+id = "iniziativa-prova"
+contesto = "prove"
+fonte = "07-battaglia-regole-duello.pdf p5"
+nome = "Iniziativa +5"
+cerca = 'iniziativa[^.]{0,60}?(\+ ?5\b|sommate 5\b)'
+
+[[dato]]
+id = "movimento-prova"
+contesto = "prove"
+fonte = "07-battaglia-regole-duello.pdf p5"
+nome = "Movimento 6"
+cerca = 'movimento ?:? ?6\b'
+
+[[dato]]
+id = "attacco-prova"
+contesto = "prove"
+fonte = "07-battaglia-regole-duello.pdf p5"
+nome = "Attacchi nel duello (ascia)"
+cerca = '\+23, ?\+18, ?\+13|\+23 ?/ ?\+18 ?/ ?\+13|ascia[^•]{0,80}\+23[^•]{0,40}\+18[^•]{0,40}\+13'
+
+[[dato]]
+id = "danni-prova"
+contesto = "prove"
+fonte = "07-battaglia-regole-duello.pdf p5"
+nome = "Danni nel duello 15"
+cerca = '(ogni colpo fa|danni( di ogni colpo)?) ?:? ?15\b'

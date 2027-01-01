@@ -8660,3 +8660,18 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** passare i libretti a queste mappe.
 - **Rimandi:** R-373, MS-0633.
 - **Numero:** MS-0688.
+
+### MS-0689 · 2027-01-01 · R-446: registro delle versioni e dati obbligatori delle schede eroe
+
+- **Data:** 2027-01-01
+- **PR:** —
+- **ADR:** ADR-0209
+- **Nodo:** R-446
+- **Temi:** registro versioni codici bozze approvate non su main schede eroe dati obbligatori campale +4 resistere difendere coda rapporto settimanale
+- **Origine:** Jfs 1/1 (rapporto di ciò che è in bozza e un modo per indicare le versioni; sì allo schema coi controlli, cmsg_019sykApdKEBBe8D8NJyiFEGApaiCN3zvYhjRspu5zM8x3); code dei thread del registro e delle bozze perse; collocazione C-a00e57bc (proposta ondata I, nodo messo in F).
+- **Testo:** le schede campali hanno perso dati perché nelle istruzioni non c'erano base approvata né elenco dei dati, le richieste di taglio avevano un tetto di parole, le misure premiavano il togliere e il lavoro era fuori da git. Controllo aggiunto: `verifica_dati_scheda.py`, liste dei sei eroi ricavate da fonti indipendenti dal foglio 18, con prova di cancellazione, `--base`/`--tutto-base` e `[[sospeso]]`. Base di forma indicata da Jfs: la scheda del reparto (cmsg_019sykApdKEBBe8D8NJyiFEGT67MDAQTeTEoh8ZBTYvedQ). Il +4 del reparto che resiste non l'aveva tolto nessuna decisione: si è perso nel passaggio al d6. «Difendere» sulla scheda è l'ordine Resistere al reparto, senza regola nuova (scelta del coordinatore, reversibile, come una azione a round e il ritorno di urgenza e duello sulla scheda). Il registro è `registro_versioni.py`, accanto a `lavoro_in_corso.py`, con coda in JSON; prima versione e inventario in `/mnt/project-files/registro-bozze-2027-01-01/`.
+- **Dati e forma:** le liste separano i dati di gioco, obbligatori per ogni scheda, dagli elementi di forma, chiesti solo alle schede dalla S26 (`forma` nel registro, `--forma`). Al foglio del 25/12 mancano la ferita -2 e i 3d6 per tutti e sei, e il tiro salvezza per Ragnhild.
+- **Misura:** col foglio approvato del 25/12 (cmsg_019sykApdKEBBe8D8NJyiFEGEpzZGcic3NRoaL2aQQCyUy) in PDF intero: Yrsa 50/52, Harbek 50/52, Dara 48/50, Nala 46/48, Borin 48/50, Ragnhild 40/43 con le liste di allora (testa 6354af08). Con le liste del ramo, che chiedono anche la forma nuova, lo stesso foglio è bocciato: in `hammerfist` Yrsa 52/57, Harbek 52/57, Dara 50/55, Nala 48/53, Borin 50/55, Ragnhild 43/48. Registro: 77 righe, 13 approvate e non su main. Col +4, «sempre Resistere» nel mulino passa da 75,1 a 82,4 (res4.txt righe 1-2).
+- **Questioni aperte:** codice della base; conferma del +4 e della regola di «Difendere» per l'eroe, che nelle fonti non c'è; se il +4 resta fuori anche da S5; rapporto settimanale, spento; passo nell'audit del lunedì.
+- **Rimandi:** R-446; `docs/how-to/GUIDA-LAVORO-IN-CORSO.md` §6.
+- **Numero:** MS-0689.

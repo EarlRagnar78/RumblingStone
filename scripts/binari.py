@@ -110,6 +110,11 @@ def _opz(nome: str, a_cosa_serve: str, installa: str, ripiego: str) -> Binario:
 #: Gli altri eseguibili che il repo sa usare. Erano sparsi fra la lista dentro
 #: `dm.py doctor`, i campi `external_bins` del manifest e la tabella della guida.
 OPZIONALI = (
+    _opz("pdftotext", "`verifica_dati_scheda.py`, che legge il testo di una scheda in PDF",
+         "  Debian/Ubuntu  sudo apt install poppler-utils\n"
+         "  Fedora         sudo dnf install poppler-utils\n"
+         "  macOS          brew install poppler",
+         "senza, il controllo legge solo schede e basi in .txt."),
     _opz("git", "clonare, versionare, il branch di gruppo (ADR-0007)",
          "  Debian/Ubuntu  sudo apt install git\n"
          "  Fedora         sudo dnf install git\n"

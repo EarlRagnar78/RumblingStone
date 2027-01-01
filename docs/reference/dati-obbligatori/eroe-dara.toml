@@ -1,0 +1,271 @@
+# Dati e regole della scheda di Dara (scripts/verifica_dati_scheda.py).
+# Fonti: il foglio «Battaglia campale» approvato e la scheda completa nello
+# stesso PDF, il fascicolo delle prove (foglio 07). Il foglio 18 non è fonte.
+# approvazione copre i dati tratti da quel PDF (Jfs, 25/12 20:18 UTC); il PDF su
+# disco è stato rigenerato circa 80 secondi dopo. Per le prove manca.
+# Un dato si toglie solo con [[tolto]]: dato, perche, approvato (cmsg_).
+
+[scheda]
+id = "dara"
+codice = "S2"
+base = "arc08-6-gennaio/SCHEDE-DA-STAMPARE/giocatori/ARC08-GIOCATORE-DARA-STAMPA.pdf"
+sha256 = "f613cb22e6b7239f2f01f66401c28ce14997032182f07e4fd9704ca3a1dc6184"
+approvazione = "cmsg_019sykApdKEBBe8D8NJyiFEGEpzZGcic3NRoaL2aQQCyUy"
+approvazione_prove = "manca"
+include = ["regole.toml"]
+inizio = 'Scheda · Dara\b|Battaglia campale · Dara\b|\bDARA(\s+RANGER\b|\s+·)'
+fine = '\b(YRSA|HARBEK|NALA|BORIN|RAGNHILD)\s+(PORTASTENDARDO|CHIERICO|RANGER|BARDO|GUERRIERO|MAGA)\b'
+testata = 'Eroi (di Hammerfist|per le prove)[^\n]*'
+ignora = 'Foglio \d+, pagina \d+'
+
+[[dato]]
+id = "settore"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-DARA-STAMPA.pdf p7"
+nome = "Il settore: la torre ovest"
+cerca = '(settore|assedio[^.]{0,30}) ?,? ?la torre ovest|la torre ovest, con due reparti'
+
+[[dato]]
+id = "reparti"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-DARA-STAMPA.pdf p7"
+nome = "Due reparti di balestrieri"
+cerca = 'due( reparti)?( di)? balestrieri'
+
+[[dato]]
+id = "rep-au"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-DARA-STAMPA.pdf p7"
+nome = "AU (attacco) del reparto 9"
+cerca = '(\bAU|attacco) ?:? ?9\b|d20 ?\+ ?9\b'
+
+[[dato]]
+id = "rep-du"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-DARA-STAMPA.pdf p7"
+nome = "DU (difesa) del reparto 18"
+cerca = '(\bDU|difesa) ?:? ?18\b|d20 ?\+ ?18\b'
+
+[[dato]]
+id = "rep-pfu"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-DARA-STAMPA.pdf p7"
+nome = "9 soldati (PFU) per reparto"
+cerca = '\bPFU ?:? ?9\b|\b9 soldati'
+
+[[dato]]
+id = "nemici"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-DARA-STAMPA.pdf p7"
+nome = "Il primo giorno fino a 2 reparti nemici"
+cerca = '(giorno 1|primo giorno)[^.]{0,40}?fino a 2|fino a 2 schiere'
+
+[[dato]]
+id = "rep-distrutto"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-DARA-STAMPA.pdf p7"
+nome = "A zero soldati il reparto è distrutto"
+cerca = 'a zero il reparto è distrutto|reparto distrutto'
+
+[[dato]]
+id = "rep-contro-du"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-DARA-STAMPA.pdf p7"
+nome = "L'attacco si confronta con la difesa del nemico"
+cerca = 'contro la DU|per colpirli'
+
+[[dato]]
+id = "rep-22"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-DARA-STAMPA.pdf p7"
+nome = "Ci si difende contro 22 + l'attacco del nemico"
+cerca = '22 ?\+ ?l.(attacco|AU)'
+
+[[dato]]
+id = "rep-tabella"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-DARA-STAMPA.pdf p7"
+nome = "La colonna del rosso: quanti soldati cadono"
+cerca = 'colonna del rosso|totale rosso'
+
+[[dato]]
+id = "rep-round10"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-DARA-STAMPA.pdf p7"
+nome = "Un round di battaglia vale dieci di combattimento"
+cerca = 'round di battaglia vale dieci round'
+
+[[dato]]
+id = "balista"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-DARA-STAMPA.pdf p7"
+nome = "La balista: ogni round d20 +10, anche se sei via"
+cerca = 'balista[^•]{0,120}?d20 \+ ?10\b'
+
+[[dato]]
+id = "torri-piu-1"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-DARA-STAMPA.pdf p7"
+nome = "Sulle torri +1 al rosso e al bianco"
+cerca = 'sulle torri \+1'
+
+[[dato]]
+id = "fuoco-copertura"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-DARA-STAMPA.pdf p7"
+nome = "Fuoco di copertura: +2 al bianco di un altro reparto"
+cerca = 'fuoco di copertura[^.]{0,100}?\+2'
+
+[[dato]]
+id = "comb-orchi"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-DARA-STAMPA.pdf p7"
+nome = "Combattere +24 contro gli orchi"
+cerca = '\+24[^.]{0,30}?orchi'
+
+[[dato]]
+id = "comb-settori"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-DARA-STAMPA.pdf p7"
+nome = "Può tirare anche su Cancello e Mura, non sulla Torre Est"
+cerca = 'cancello o (alle |delle )?mura[^.]{0,60}?(non alla torre est|torre est non)|torre est non puoi'
+
+[[dato]]
+id = "grazia-22"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-DARA-STAMPA.pdf p7"
+nome = "Grazia del gatto: +22, contro gli orchi +26"
+cerca = 'grazia del gatto.{0,200}?\+22.{0,60}?\+26'
+
+[[dato]]
+id = "grazia-durata"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-DARA-STAMPA.pdf p7"
+nome = "Grazia del gatto dura 5 round"
+cerca = 'grazia del gatto.{0,80}?(5|cinque) round'
+
+[[dato]]
+id = "comando-balestrieri"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-DARA-STAMPA.pdf p7"
+nome = "Comando Balestrieri nella battaglia vale come Comandare"
+cerca = 'comando bale(strieri)?.{0,250}?vale come'
+
+[[dato]]
+id = "p-dara-settori"
+contesto = "prove"
+fonte = "07-battaglia-regole-duello.pdf p3"
+nome = "Dara può combattere anche nell'altro settore"
+cerca = 'anche nell.altro( settore)?'
+
+[[dato]]
+id = "pf"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-DARA-STAMPA.pdf p1-3 (scheda completa)"
+nome = "Punti ferita 102"
+cerca = '(punti ferita|\bPF\b) ?:? ?102\b|Velocità 102 20\b|sprovvista PF 20 14 16 102\b'
+
+[[dato]]
+id = "ca"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-DARA-STAMPA.pdf p1-3 (scheda completa)"
+nome = "Difesa (CA) 20"
+cerca = '\bdifesa\b( ?\(CA\))?[^.]{0,40}?\b20\b|\bCA\b ?:? ?20\b|Velocità 102 20\b|sprovvista PF 20 14 16 102\b'
+
+[[dato]]
+id = "ca-contatto"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-DARA-STAMPA.pdf p1-3 (scheda completa)"
+nome = "CA di contatto 14 e alla sprovvista 16"
+cerca = 'Velocità 102 20 14 16\b|sprovvista PF 20 14 16 102\b|contatto 14[^.]{0,40}?sprovvista 16\b'
+
+[[dato]]
+id = "ts"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-DARA-STAMPA.pdf p1-3 (scheda completa)"
+nome = "Tiri salvezza +14 +11 +5"
+cerca = 'Tempra Riflessi Volontà( BMC DMC)? \+14 \+11 \+5\b|TS[^.]{0,40}?\+14[ /]+\+11[ /]+\+5\b'
+
+[[dato]]
+id = "iniziativa"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-DARA-STAMPA.pdf p1-3 (scheda completa)"
+nome = "Iniziativa +4"
+cerca = 'iniziativa ?:? ?\+ ?4\b|\+4 \d+ m · 4 q'
+
+[[dato]]
+id = "movimento"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-DARA-STAMPA.pdf p1-3 (scheda completa)"
+nome = "Movimento 4 quadretti"
+cerca = 'movimento ?:? ?4 (quadretti|caselle)|\+4 \d+ m · 4 q|Velocità In quadretti \(1,5 m\) \d+ ?m 4\b'
+
+[[dato]]
+id = "attacco"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-DARA-STAMPA.pdf p1-3 (scheda completa)"
+nome = "Attacchi (arco)"
+cerca = '\+20 ?/ ?\+15 ?/( [^•]{0,60}?)? ?\+10\b'
+
+[[dato]]
+id = "danni"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-DARA-STAMPA.pdf p1-3 (scheda completa)"
+nome = "Danni (arco)"
+cerca = '1d8\+6\b'
+
+[[dato]]
+id = "combattere"
+contesto = "comune"
+fonte = "ARC08-GIOCATORE-DARA-STAMPA.pdf p7; ARC08-18 §11"
+nome = "Combattere: rosso +20"
+cerca = 'combattere\b[^.]{0,80}?(\+ ?20\b|d20 ?\+ ?20\b)'
+
+[[dato]]
+id = "combattere-arma"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-DARA-STAMPA.pdf p7"
+nome = "Combattere si fa con l'arma (arco)"
+cerca = 'combattere\b[^.]{0,160}?\barco\b'
+
+[[dato]]
+id = "pf-prova"
+contesto = "prove"
+fonte = "07-battaglia-regole-duello.pdf p5"
+nome = "Punti ferita 102"
+cerca = '(punti ferita|\bPF\b) ?:? ?102\b'
+
+[[dato]]
+id = "difesa-prova"
+contesto = "prove"
+fonte = "07-battaglia-regole-duello.pdf p5"
+nome = "Difesa 20"
+cerca = '\bdifesa\b( ?\(CA\))?[^.]{0,40}?\b20\b'
+
+[[dato]]
+id = "iniziativa-prova"
+contesto = "prove"
+fonte = "07-battaglia-regole-duello.pdf p5"
+nome = "Iniziativa +4"
+cerca = 'iniziativa[^.]{0,60}?(\+ ?4\b|sommate 4\b)'
+
+[[dato]]
+id = "movimento-prova"
+contesto = "prove"
+fonte = "07-battaglia-regole-duello.pdf p5"
+nome = "Movimento 4"
+cerca = 'movimento ?:? ?4\b'
+
+[[dato]]
+id = "attacco-prova"
+contesto = "prove"
+fonte = "07-battaglia-regole-duello.pdf p5"
+nome = "Attacchi nel duello (arco)"
+cerca = '\+18[^•]{0,40}\+18[^•]{0,40}\+13[^•]{0,40}\+8\b'
+
+[[dato]]
+id = "danni-prova"
+contesto = "prove"
+fonte = "07-battaglia-regole-duello.pdf p5"
+nome = "Danni nel duello 10"
+cerca = '(ogni colpo fa|danni( di ogni colpo)?) ?:? ?10\b'

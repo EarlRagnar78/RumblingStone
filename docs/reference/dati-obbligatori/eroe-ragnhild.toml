@@ -1,0 +1,173 @@
+# Dati e regole della scheda di Ragnhild (scripts/verifica_dati_scheda.py).
+# Fonti: il foglio «Battaglia campale» approvato e la scheda completa nello
+# stesso PDF, il fascicolo delle prove (foglio 07). Il foglio 18 non è fonte.
+# approvazione copre i dati tratti da quel PDF (Jfs, 25/12 20:18 UTC); il PDF su
+# disco è stato rigenerato circa 80 secondi dopo. Per le prove manca.
+# Un dato si toglie solo con [[tolto]]: dato, perche, approvato (cmsg_).
+
+[scheda]
+id = "ragnhild"
+codice = "S2"
+base = "arc08-6-gennaio/SCHEDE-DA-STAMPARE/dm/ARC08-GIOCATORE-RAGNHILD-STAMPA.pdf"
+sha256 = "6e41fd0498f662de47182e29982b1be4a96c511d17d2e80211b77999c1e36e19"
+approvazione = "cmsg_019sykApdKEBBe8D8NJyiFEGEpzZGcic3NRoaL2aQQCyUy"
+approvazione_prove = "manca"
+include = ["regole.toml"]
+inizio = 'Scheda · Ragnhild\b|Battaglia campale · Ragnhild\b|\bRAGNHILD(\s+MAGA\b|\s+·)'
+fine = '\b(YRSA|HARBEK|DARA|NALA|BORIN)\s+(PORTASTENDARDO|CHIERICO|RANGER|BARDO|GUERRIERO|MAGA)\b'
+testata = 'Eroi (di Hammerfist|per le prove)[^\n]*'
+ignora = 'Foglio \d+, pagina \d+'
+
+[[dato]]
+id = "rep-distrutto"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-RAGNHILD-STAMPA.pdf p7"
+nome = "A zero soldati il reparto è distrutto"
+cerca = 'a zero il reparto è distrutto|reparto distrutto'
+
+[[dato]]
+id = "rep-contro-du"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-RAGNHILD-STAMPA.pdf p7"
+nome = "L'attacco si confronta con la difesa del nemico"
+cerca = 'contro la DU|per colpirli'
+
+[[dato]]
+id = "rep-22"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-RAGNHILD-STAMPA.pdf p7"
+nome = "Ci si difende contro 22 + l'attacco del nemico"
+cerca = '22 ?\+ ?l.(attacco|AU)'
+
+[[dato]]
+id = "rep-tabella"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-RAGNHILD-STAMPA.pdf p7"
+nome = "La colonna del rosso: quanti soldati cadono"
+cerca = 'colonna del rosso|totale rosso'
+
+[[dato]]
+id = "rep-round10"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-RAGNHILD-STAMPA.pdf p7"
+nome = "Un round di battaglia vale dieci di combattimento"
+cerca = 'round di battaglia vale dieci round'
+
+[[dato]]
+id = "senza-reparto"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-RAGNHILD-STAMPA.pdf p7"
+nome = "Nessun reparto suo: subentra dove manca qualcuno"
+cerca = 'nessun(o)? (reparto vostro|tuo)'
+
+[[dato]]
+id = "subentro-mura"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-RAGNHILD-STAMPA.pdf p7"
+nome = "Subentra: Mura senza Harbek, Torre Est senza Nala, Cancello senza Borin e Yrsa"
+cerca = 'mura[^.]{0,40}harbek.{0,120}torre est[^.]{0,40}nala.{0,200}cancello[^.]{0,40}borin'
+
+[[dato]]
+id = "inc-gesto"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-RAGNHILD-STAMPA.pdf p7"
+nome = "I suoi incantesimi migliori sono un'azione a sé"
+cerca = 'incantesim\w+[^.]{0,60}?(gesti a sé|al posto di combattere)'
+
+[[dato]]
+id = "inc-area"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-RAGNHILD-STAMPA.pdf p7"
+nome = "Incantesimo d'area: 1d4+1 soldati"
+cerca = '1d4\+1'
+
+[[dato]]
+id = "inc-cd"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-RAGNHILD-STAMPA.pdf p7"
+nome = "CD della palla di fuoco ritardata 26"
+cerca = 'ritardata.{0,60}?CD 26'
+
+[[dato]]
+id = "eroe-richiama"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-RAGNHILD-STAMPA.pdf p7"
+nome = "Il punto eroe può richiamare l'incantesimo"
+cerca = 'richiamare l.incantesimo|riprendete l.incantesimo|riavere l.incantesimo'
+
+[[dato]]
+id = "inc-salvezza"
+contesto = "hammerfist"
+fonte = "ARC08-18 libretto §5"
+nome = "Tiro salvezza del nemico: d20+4 contro la CD, se riesce metà"
+cerca = 'd20 ?\+ ?4 contro la CD'
+
+[[dato]]
+id = "pf"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-RAGNHILD-STAMPA.pdf p1-3 (scheda completa)"
+nome = "Punti ferita 84"
+cerca = '(punti ferita|\bPF\b) ?:? ?84\b|Velocità 84 18\b|sprovvista PF 18 14 16 84\b'
+
+[[dato]]
+id = "ca"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-RAGNHILD-STAMPA.pdf p1-3 (scheda completa)"
+nome = "Difesa (CA) 18"
+cerca = '\bdifesa\b( ?\(CA\))?[^.]{0,40}?\b18\b|\bCA\b ?:? ?18\b|Velocità 84 18\b|sprovvista PF 18 14 16 84\b'
+
+[[dato]]
+id = "ca-contatto"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-RAGNHILD-STAMPA.pdf p1-3 (scheda completa)"
+nome = "CA di contatto 14 e alla sprovvista 16"
+cerca = 'Velocità 84 18 14 16\b|sprovvista PF 18 14 16 84\b|contatto 14[^.]{0,40}?sprovvista 16\b'
+
+[[dato]]
+id = "ts"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-RAGNHILD-STAMPA.pdf p1-3 (scheda completa)"
+nome = "Tiri salvezza +11 +9 +14"
+cerca = 'Tempra Riflessi Volontà( BMC DMC)? \+11 \+9 \+14\b|TS[^.]{0,40}?\+11[ /]+\+9[ /]+\+14\b'
+
+[[dato]]
+id = "iniziativa"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-RAGNHILD-STAMPA.pdf p1-3 (scheda completa)"
+nome = "Iniziativa +6"
+cerca = 'iniziativa ?:? ?\+ ?6\b|\+6 \d+ m · 4 q'
+
+[[dato]]
+id = "movimento"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-RAGNHILD-STAMPA.pdf p1-3 (scheda completa)"
+nome = "Movimento 4 quadretti"
+cerca = 'movimento ?:? ?4 (quadretti|caselle)|\+6 \d+ m · 4 q|Velocità In quadretti \(1,5 m\) \d+ ?m 4\b'
+
+[[dato]]
+id = "attacco"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-RAGNHILD-STAMPA.pdf p1-3 (scheda completa)"
+nome = "Attacchi (bastone)"
+cerca = '\+5 ?/ ?\+0\b'
+
+[[dato]]
+id = "danni"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-RAGNHILD-STAMPA.pdf p1-3 (scheda completa)"
+nome = "Danni (bastone)"
+cerca = '1d6[−-]1\b'
+
+[[dato]]
+id = "combattere"
+contesto = "comune"
+fonte = "ARC08-GIOCATORE-RAGNHILD-STAMPA.pdf p7; ARC08-18 §11"
+nome = "Combattere: rosso +5"
+cerca = 'combattere\b[^.]{0,80}?(\+ ?5\b|d20 ?\+ ?5\b)'
+
+[[dato]]
+id = "combattere-arma"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-RAGNHILD-STAMPA.pdf p7"
+nome = "Combattere si fa con l'arma (bastone)"
+cerca = 'combattere\b[^.]{0,160}?\bbastone\b'

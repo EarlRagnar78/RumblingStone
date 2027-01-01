@@ -142,6 +142,11 @@ jobs:
       - name: Registro del lavoro in corso (lavoro_in_corso.py --check)
         run: python scripts/lavoro_in_corso.py --check
 
+      # Il registro delle versioni (R-446): codici unici, sì col link, stati noti,
+      # liste dei dati che esistono e pagina rigenerata. Offline.
+      - name: Registro delle versioni (registro_versioni.py --check)
+        run: python scripts/registro_versioni.py --check
+
       # Le frasi vere del DM raggiungono le skill obbligatorie (L8, ORCHESTRAZIONE §4):
       # a cricchetto, fallisce se le omissioni superano il tetto di casi.json
       - name: Skill routing (instradamento_skill.py --check)

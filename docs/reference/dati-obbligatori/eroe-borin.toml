@@ -1,0 +1,222 @@
+# Dati e regole della scheda di Borin (scripts/verifica_dati_scheda.py).
+# Fonti: il foglio «Battaglia campale» approvato e la scheda completa nello
+# stesso PDF, il fascicolo delle prove (foglio 07). Il foglio 18 non è fonte.
+# approvazione copre i dati tratti da quel PDF (Jfs, 25/12 20:18 UTC); il PDF su
+# disco è stato rigenerato circa 80 secondi dopo. Per le prove manca.
+# Un dato si toglie solo con [[tolto]]: dato, perche, approvato (cmsg_).
+
+[scheda]
+id = "borin"
+codice = "S2"
+base = "arc08-6-gennaio/SCHEDE-DA-STAMPARE/dm/ARC08-GIOCATORE-BORIN-STAMPA.pdf"
+sha256 = "7cbbf2a97aa6b6a60c061a21f9116b2254475516dc684339a65ce923a6462426"
+approvazione = "cmsg_019sykApdKEBBe8D8NJyiFEGEpzZGcic3NRoaL2aQQCyUy"
+approvazione_prove = "manca"
+include = ["regole.toml"]
+inizio = 'Scheda · Borin\b|Battaglia campale · Borin\b|\bBORIN(\s+GUERRIERO\b|\s+·)'
+fine = '\b(YRSA|HARBEK|DARA|NALA|RAGNHILD)\s+(PORTASTENDARDO|CHIERICO|RANGER|BARDO|GUERRIERO|MAGA)\b'
+testata = 'Eroi (di Hammerfist|per le prove)[^\n]*'
+ignora = 'Foglio \d+, pagina \d+'
+
+[[dato]]
+id = "settore"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-BORIN-STAMPA.pdf p5"
+nome = "Il settore: il cancello"
+cerca = '(settore|assedio[^.]{0,30}) ?,? ?il cancello|il cancello, con due reparti'
+
+[[dato]]
+id = "reparti"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-BORIN-STAMPA.pdf p5"
+nome = "Due reparti di Guardia del Cancello"
+cerca = 'due( reparti)?( di)? Guardia'
+
+[[dato]]
+id = "rep-au"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-BORIN-STAMPA.pdf p5"
+nome = "AU (attacco) del reparto 11"
+cerca = '(\bAU|attacco) ?:? ?11\b|d20 ?\+ ?11\b'
+
+[[dato]]
+id = "rep-du"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-BORIN-STAMPA.pdf p5"
+nome = "DU (difesa) del reparto 22"
+cerca = '(\bDU|difesa) ?:? ?22\b|d20 ?\+ ?22\b'
+
+[[dato]]
+id = "rep-pfu"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-BORIN-STAMPA.pdf p5"
+nome = "12 soldati (PFU) per reparto"
+cerca = '\bPFU ?:? ?12\b|\b12 soldati'
+
+[[dato]]
+id = "nemici"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-BORIN-STAMPA.pdf p5"
+nome = "Il primo giorno fino a 3 reparti nemici"
+cerca = '(giorno 1|primo giorno)[^.]{0,40}?fino a 3|fino a 3 schiere'
+
+[[dato]]
+id = "rep-distrutto"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-BORIN-STAMPA.pdf p5"
+nome = "A zero soldati il reparto è distrutto"
+cerca = 'a zero il reparto è distrutto|reparto distrutto'
+
+[[dato]]
+id = "rep-contro-du"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-BORIN-STAMPA.pdf p5"
+nome = "L'attacco si confronta con la difesa del nemico"
+cerca = 'contro la DU|per colpirli'
+
+[[dato]]
+id = "rep-22"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-BORIN-STAMPA.pdf p5"
+nome = "Ci si difende contro 22 + l'attacco del nemico"
+cerca = '22 ?\+ ?l.(attacco|AU)'
+
+[[dato]]
+id = "rep-tabella"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-BORIN-STAMPA.pdf p5"
+nome = "La colonna del rosso: quanti soldati cadono"
+cerca = 'colonna del rosso|totale rosso'
+
+[[dato]]
+id = "rep-round10"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-BORIN-STAMPA.pdf p5"
+nome = "Un round di battaglia vale dieci di combattimento"
+cerca = 'round di battaglia vale dieci round'
+
+[[dato]]
+id = "spezzare-giorno"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-BORIN-STAMPA.pdf p5"
+nome = "Spezzare la carica: una volta al giorno"
+cerca = 'spezzare la carica[^.]{0,80}?una volta al giorno'
+
+[[dato]]
+id = "spezzare-ordine"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-BORIN-STAMPA.pdf p5"
+nome = "Spezzare la carica: al posto dell'ordine"
+cerca = 'spezzare la carica[^.]{0,80}?al posto dell.ordine'
+
+[[dato]]
+id = "spezzare-1d4"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-BORIN-STAMPA.pdf p5"
+nome = "Spezzare la carica: gli orchi davanti perdono 1d4"
+cerca = 'd.orchi[^.]{0,40}?perde 1d4'
+
+[[dato]]
+id = "spezzare-senza-tiro"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-BORIN-STAMPA.pdf p5"
+nome = "Spezzare la carica: senza tiro"
+cerca = 'perde 1d4[^.]{0,40}?senza tiro'
+
+[[dato]]
+id = "spezzare-niente-rosso"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-BORIN-STAMPA.pdf p5"
+nome = "Chi spezza la carica non tira il rosso"
+cerca = 'reparto non tira il rosso'
+
+[[dato]]
+id = "yrsa-li-guida"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-BORIN-STAMPA.pdf p5"
+nome = "Se nessuno gioca Borin i reparti li guida Yrsa"
+cerca = 'li (guida|guida) yrsa|guida Yrsa'
+
+[[dato]]
+id = "postura"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-BORIN-STAMPA.pdf p5"
+nome = "Postura Difensiva: Combattere +22"
+cerca = '\+22[^.]{0,60}?postura|postura[^.]{0,60}?\+22'
+
+[[dato]]
+id = "presenza"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-BORIN-STAMPA.pdf p5"
+nome = "Presenza Comandante è già dentro Comandare"
+cerca = 'presenza comandante[^.]{0,40}?dentro'
+
+[[dato]]
+id = "pf"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-BORIN-STAMPA.pdf p1-3 (scheda completa)"
+nome = "Punti ferita 142"
+cerca = '(punti ferita|\bPF\b) ?:? ?142\b|Velocità 142 26\b|sprovvista PF 26 13 26 142\b'
+
+[[dato]]
+id = "ca"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-BORIN-STAMPA.pdf p1-3 (scheda completa)"
+nome = "Difesa (CA) 26"
+cerca = '\bdifesa\b( ?\(CA\))?[^.]{0,40}?\b26\b|\bCA\b ?:? ?26\b|Velocità 142 26\b|sprovvista PF 26 13 26 142\b'
+
+[[dato]]
+id = "ca-contatto"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-BORIN-STAMPA.pdf p1-3 (scheda completa)"
+nome = "CA di contatto 13 e alla sprovvista 26"
+cerca = 'Velocità 142 26 13 26\b|sprovvista PF 26 13 26 142\b|contatto 13[^.]{0,40}?sprovvista 26\b'
+
+[[dato]]
+id = "ts"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-BORIN-STAMPA.pdf p1-3 (scheda completa)"
+nome = "Tiri salvezza +15 +5 +8"
+cerca = 'Tempra Riflessi Volontà( BMC DMC)? \+15 \+5 \+8\b|TS[^.]{0,40}?\+15[ /]+\+5[ /]+\+8\b'
+
+[[dato]]
+id = "iniziativa"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-BORIN-STAMPA.pdf p1-3 (scheda completa)"
+nome = "Iniziativa +1"
+cerca = 'iniziativa ?:? ?\+ ?1\b|\+1 \d+ m · 4 q'
+
+[[dato]]
+id = "movimento"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-BORIN-STAMPA.pdf p1-3 (scheda completa)"
+nome = "Movimento 4 quadretti"
+cerca = 'movimento ?:? ?4 (quadretti|caselle)|\+1 \d+ m · 4 q|Velocità In quadretti \(1,5 m\) \d+ ?m 4\b'
+
+[[dato]]
+id = "attacco"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-BORIN-STAMPA.pdf p1-3 (scheda completa)"
+nome = "Attacchi (martello)"
+cerca = '\+21 ?/ ?\+16 ?/( [^•]{0,90}?)? ?\+11\b'
+
+[[dato]]
+id = "danni"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-BORIN-STAMPA.pdf p1-3 (scheda completa)"
+nome = "Danni (martello)"
+cerca = '1d8\+9\b'
+
+[[dato]]
+id = "combattere"
+contesto = "comune"
+fonte = "ARC08-GIOCATORE-BORIN-STAMPA.pdf p5; ARC08-18 §11"
+nome = "Combattere: rosso +21"
+cerca = 'combattere\b[^.]{0,80}?(\+ ?21\b|d20 ?\+ ?21\b)'
+
+[[dato]]
+id = "combattere-arma"
+contesto = "hammerfist"
+fonte = "ARC08-GIOCATORE-BORIN-STAMPA.pdf p5"
+nome = "Combattere si fa con l'arma (martello)"
+cerca = 'combattere\b[^.]{0,160}?\bmartello\b'

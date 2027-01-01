@@ -679,6 +679,7 @@ GIT_CHE_SCRIVE = {
     "campaign_branch": ["ensure"],
     "contenuti_nei_rami": ["--fetch"],
     "lavoro_in_corso": ["--fetch"],
+    "registro_versioni": ["--fetch"],
     "sincronia_giocato": ["--aggiorna"],
     "memoria_custode": [],   # gitio solo in lettura; specchia, archivia, redigi vietati
     "instradamento_agenti": [],   # sincronia_giocato --avviso: non aggiorna

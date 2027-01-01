@@ -100,6 +100,7 @@
 ### PIANO-RIPRESA-ORCHESTRATA
 - ⬜ _(2027-01-01, R-446, ADR-0209: registro delle versioni e controllo dei dati obbligatori delle schede eroe; restano a Jfs i due dati in sospeso e il rapporto settimanale, spento; MS-0689)_
 - ⬜ _(2027-01-01, R-445: legenda della MAPPA 5 allineata al testo; resta al DM la distanza dello schieramento; MS-0680)_
+- ⬜ _(2027-01-01, R-268: mappe delle gallerie di Zeth; le copie derivate dopo il sì aspettano il DM; MS-0692)_
 - ⬜ _(2026-12-31, R-440, ADR-0207 proposta: registro unico delle basi approvate di immagini e mappe; foglio confermato il 31/12; restano le categorie senza base e il controllo `basi_approvate.py --check`)_
 - ⬜ _(2026-12-30, ADR-0204 proposta: le regole mancanti entrano a release con un elenco chiuso, nodi R-397…R-408 e release v1.7.0 e v1.8.0 nel registro; restano a Jfs l'ok e R-322, MS-0648)_
 - ⬜ _(2026-12-26, R-383: S7 non ferma più il riallineo del ramo di gruppo sulla data del dossier e la memoria indica le voci del gruppo; restano il merge su main e la rigenerazione di `MEMORIA.md` sul ramo di gruppo; MS-0638)_

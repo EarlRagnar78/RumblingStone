@@ -841,7 +841,7 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
   - Criteri:
     - [ ] la Scena 5 ha la pozza sotto la Torre Est · `grep -q "pozza sotto la Torre Est" "08_La Battaglia Di Hammerfist/ARC08-DEF-2-TRE-GIORNI-DI-SANGUE.md"`
     - [ ] il master passa i controlli di modulo · `python3 scripts/validate_modules.py`
-    - [ ] le mappe HF-6 delle gallerie sono rifatte · `non verificabile: aspettano l'approvazione del DM`
+    - [ ] le mappe HF-6 delle gallerie sono rifatte · `test -f "08_La Battaglia Di Hammerfist/Mappe/gallerie-mine/tavole/approvate-26-12/gallerie-1-insieme.svg"`
 
 - [ ] **R-274** `stato_scena`: lo schema dello stato di una scena e il verificatore, condivisi con ARC-08
   - Padre: R-234 · Canale: unstable · Resp: `sviluppatore` con `cartografo`, poi `autore-documenti` · Dip: nessuna · Dal: 2026-12-16 · Fonte: richiesta di Jfs del 16/12; `docs/audit/ricerca-tavolo-del-dm.md` · Budget: 40 · Thread: Progettare la UX del DM separata dal motore · Milestone: v1.6.0

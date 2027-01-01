@@ -14,6 +14,7 @@
 
 | Data | Piano | Lotto | Riferimento | Esito |
 |---|---|---|---|---|
+| 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-268: le mappe delle gallerie di Zeth (HF-6), griglia e fogli disegnati | MS-0692 | 🟡 disegno approvato il 26/12; le copie DM e giocatori derivate dopo il sì aspettano il DM |
 | 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-245 (resta aperto): Azarr Kul a GS 18, archetipo Gigante nel motore, ADR-0122 e ADR-0128 accettati | [ADR-0122](adr/ADR-0122-il-volume-segue-lo-schema-degli-adventure-path.md) · [ADR-0128](adr/ADR-0128-ogni-scheda-dichiara-taglia-spazio-e-portata.md) · MS-0691 | 🟡 il blocco 2 passa; restano aperti i blocchi 1 e 3 e 20 voci sul GS senza fonte |
 | 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-373 (resta aperto): autori delle icone sulle mappe v11 e rilievi di Sourcery | `esperimenti/battaglia-campale-2026-12-24/mappe/stile-v11/` · MS-0690 | 🟡 sei autori nominati sui fogli e nel file di attribuzione; confronto su copia non ufficiale |
 | 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-446 (resta aperto): registro delle versioni e dati obbligatori delle schede eroe | [ADR-0209](adr/ADR-0209-ogni-versione-ha-un-codice-e-una-riga-nel-registro.md) · MS-0689 | 🟡 registro con 77 righe e controllo in CI, liste dei sei eroi; rapporto settimanale spento, due dati in sospeso da Jfs |

@@ -1,0 +1,405 @@
+{
+  "schema_version": "1.0",
+  "title": "GALLERIE 1 DI 4: Zeth-A in pianta, frattura e fenditura",
+  "scale_m_per_square": 1.5,
+  "units_in": "squares",
+  "map_size": [
+    48,
+    9
+  ],
+  "base_terrain": "⛰",
+  "tipo": "tattica",
+  "ambiente": "caverna",
+  "north": "N",
+  "regions": [
+    {
+      "terrain": "🟫",
+      "rect": [
+        0,
+        1,
+        3,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        12,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        38,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        1,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        12,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        38,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        3,
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        12,
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        25,
+        3,
+        6,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        38,
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "🟫",
+      "rect": [
+        4,
+        4,
+        1,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        5,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        12,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        14,
+        4,
+        3,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        23,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        30,
+        4,
+        3,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        36,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        38,
+        4,
+        1,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        39,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        45,
+        4,
+        1,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        6,
+        5,
+        6,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        12,
+        5,
+        1,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        13,
+        5,
+        7,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        21,
+        5,
+        4,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        31,
+        5,
+        6,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        41,
+        5,
+        5,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        8,
+        6,
+        4,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        18,
+        6,
+        5,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        43,
+        6,
+        2,
+        1
+      ]
+    }
+  ],
+  "structures": [
+    {
+      "type": "🪨",
+      "at": [
+        4,
+        3
+      ]
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        29,
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        16,
+        4,
+        1,
+        1
+      ]
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        30,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        16,
+        5,
+        3,
+        1
+      ]
+    },
+    {
+      "type": "🪜",
+      "at": [
+        24,
+        5
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "type": "🕳",
+      "at": [
+        19,
+        5
+      ],
+      "label": "fenditura 1,5 m",
+      "codice": "fenditura-zeth-a",
+      "effect": "Saltare CD 5 con la rincorsa, CD 10 da fermo; caduta 2d6; risalire Scalare CD 15"
+    },
+    {
+      "type": "🕳",
+      "at": [
+        19,
+        6
+      ],
+      "label": "fenditura 1,5 m",
+      "codice": "fenditura-zeth-a",
+      "effect": "Saltare CD 5 con la rincorsa, CD 10 da fermo; caduta 2d6; risalire Scalare CD 15"
+    },
+    {
+      "type": "🕳",
+      "at": [
+        20,
+        6
+      ],
+      "label": "fenditura 1,5 m",
+      "codice": "fenditura-zeth-a",
+      "effect": "Saltare CD 5 con la rincorsa, CD 10 da fermo; caduta 2d6; risalire Scalare CD 15"
+    }
+  ],
+  "sale": [
+    {
+      "at": [
+        24,
+        5
+      ],
+      "verso": "S"
+    }
+  ],
+  "tattiche": [
+    "La fenditura taglia la galleria: saltare CD 5 con la rincorsa, CD 10 da fermo; caduta 2d6; risalire Scalare CD 15.",
+    "La strettoia (un quadretto) si attraversa spremendosi: -4 a colpire e CA, due quadretti di movimento per quadretto."
+  ],
+  "evoluzione": [
+    {
+      "stato": "A (iniziale)",
+      "trigger": "-",
+      "griglia": "com'e' disegnata",
+      "effetto": "-"
+    },
+    {
+      "stato": "Crollo parziale",
+      "trigger": "esplosione o colpo forte al soffitto",
+      "griglia": "calcinacci in piu' sul tratto 16-18",
+      "effetto": "terreno difficile sul tratto"
+    }
+  ],
+  "note_dm": [
+    "Lo Zeth-A e' vecchio (372): galleria curva e irregolare. I rami dei nani sono squadrati e arrivano alle torri. La sezione non e' una griglia: resta uno schema a parte."
+  ],
+  "luogo": "Zeth-A, galleria antica sotto Hammerfist",
+  "quota": "−21 m ; quota della galleria, INFERRED",
+  "dislivello": "−9 m ; sotto il ramo nuovo ovest, INFERRED",
+  "nomi_in_legenda": {
+    "🪨": "Calcinacci (terreno difficile), in E4 la strettoia di un quadretto",
+    "🕳": "Fenditura 1,5 m, fonda 6 m",
+    "🪜": "Pozzo centrale: scala giu' allo Zeth-B"
+  },
+  "deroghe": [
+    {
+      "codice": "zone/separate",
+      "motivo": "la fenditura 1,5 m taglia lo Zeth-A di proposito: il passaggio e' un salto (schizzo DM, foglio 1)"
+    }
+  ]
+}

@@ -1,0 +1,606 @@
+{
+  "schema_version": "1.0",
+  "title": "GALLERIE 2 DI 4: sotto la Torre Ovest",
+  "scale_m_per_square": 1.5,
+  "units_in": "squares",
+  "map_size": [
+    40,
+    30
+  ],
+  "base_terrain": "⛰",
+  "tipo": "tattica",
+  "ambiente": "caverna",
+  "north": "N",
+  "regions": [
+    {
+      "terrain": "⬜",
+      "rect": [
+        10,
+        4,
+        10,
+        1
+      ]
+    },
+    {
+      "terrain": "🟨",
+      "rect": [
+        20,
+        4,
+        10,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        10,
+        5,
+        10,
+        1
+      ]
+    },
+    {
+      "terrain": "🟨",
+      "rect": [
+        20,
+        5,
+        10,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        10,
+        6,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        10,
+        7,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        10,
+        8,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        10,
+        9,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        10,
+        10,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        10,
+        11,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        10,
+        12,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        10,
+        13,
+        9,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        10,
+        14,
+        9,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        17,
+        15,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        17,
+        16,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        17,
+        17,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        17,
+        18,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        17,
+        19,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        17,
+        20,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "⬜",
+      "rect": [
+        17,
+        21,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        28,
+        21,
+        6,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        16,
+        22,
+        5,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        26,
+        22,
+        12,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        4,
+        23,
+        5,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        14,
+        23,
+        9,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        24,
+        23,
+        5,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        34,
+        23,
+        4,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        2,
+        24,
+        14,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        20,
+        24,
+        7,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        0,
+        25,
+        4,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        8,
+        25,
+        6,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        23,
+        25,
+        2,
+        1
+      ]
+    },
+    {
+      "terrain": "🟤",
+      "rect": [
+        0,
+        26,
+        2,
+        1
+      ]
+    }
+  ],
+  "structures": [
+    {
+      "type": "🪜",
+      "at": [
+        27,
+        4
+      ]
+    },
+    {
+      "type": "🪵",
+      "at": [
+        28,
+        4
+      ]
+    },
+    {
+      "type": "🪵",
+      "at": [
+        28,
+        5
+      ]
+    },
+    {
+      "type": "🪵",
+      "at": [
+        22,
+        5
+      ]
+    },
+    {
+      "type": "🪜",
+      "rect": [
+        10,
+        7,
+        2,
+        6
+      ]
+    },
+    {
+      "type": "🪜",
+      "rect": [
+        12,
+        13,
+        5,
+        2
+      ]
+    },
+    {
+      "type": "🪜",
+      "rect": [
+        17,
+        16,
+        2,
+        6
+      ]
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        4,
+        24,
+        3,
+        1
+      ]
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        27,
+        22,
+        3,
+        1
+      ]
+    },
+    {
+      "type": "🪨",
+      "rect": [
+        27,
+        23,
+        2,
+        1
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "type": "🕳",
+      "at": [
+        23,
+        24
+      ],
+      "label": "fenditura 1,5 m",
+      "codice": "fenditura-zeth-a",
+      "effect": "Saltare CD 5 con la rincorsa, CD 10 da fermo; caduta 2d6; risalire Scalare CD 15"
+    },
+    {
+      "type": "🕳",
+      "at": [
+        24,
+        23
+      ],
+      "label": "fenditura 1,5 m",
+      "codice": "fenditura-zeth-a",
+      "effect": "Saltare CD 5 con la rincorsa, CD 10 da fermo; caduta 2d6; risalire Scalare CD 15"
+    },
+    {
+      "type": "🕳",
+      "at": [
+        24,
+        24
+      ],
+      "label": "fenditura 1,5 m",
+      "codice": "fenditura-zeth-a",
+      "effect": "Saltare CD 5 con la rincorsa, CD 10 da fermo; caduta 2d6; risalire Scalare CD 15"
+    },
+    {
+      "type": "🕳",
+      "at": [
+        23,
+        25
+      ],
+      "label": "fenditura 1,5 m",
+      "codice": "fenditura-zeth-a",
+      "effect": "Saltare CD 5 con la rincorsa, CD 10 da fermo; caduta 2d6; risalire Scalare CD 15"
+    },
+    {
+      "type": "🕳",
+      "at": [
+        24,
+        25
+      ],
+      "label": "fenditura 1,5 m",
+      "codice": "fenditura-zeth-a",
+      "effect": "Saltare CD 5 con la rincorsa, CD 10 da fermo; caduta 2d6; risalire Scalare CD 15"
+    },
+    {
+      "type": "💀",
+      "rect": [
+        20,
+        4,
+        2,
+        2
+      ],
+      "label": "soffitto instabile",
+      "codice": "crollo-ovest",
+      "effect": "Puntello marcio: azione di movimento; crollo 3d6 su U-W 5-6, Riflessi CD 15 annulla"
+    },
+    {
+      "type": "💀",
+      "at": [
+        22,
+        4
+      ],
+      "label": "soffitto instabile",
+      "codice": "crollo-ovest",
+      "effect": "Puntello marcio: azione di movimento; crollo 3d6 su U-W 5-6, Riflessi CD 15 annulla"
+    }
+  ],
+  "units": [
+    {
+      "faction": "Nemici",
+      "name": "Ogre",
+      "token": "🟣",
+      "area": {
+        "rect": [
+          20,
+          4,
+          2,
+          2
+        ]
+      },
+      "quantity": 1,
+      "cr": "INFERRED"
+    },
+    {
+      "faction": "Nemici",
+      "name": "Hobgoblin guastatore",
+      "token": "🔴",
+      "at": [
+        18,
+        4
+      ],
+      "quantity": 1
+    },
+    {
+      "faction": "Nemici",
+      "name": "Hobgoblin guastatore",
+      "token": "🔴",
+      "at": [
+        17,
+        5
+      ],
+      "quantity": 1
+    },
+    {
+      "faction": "Nemici",
+      "name": "Hobgoblin guastatore",
+      "token": "🔴",
+      "at": [
+        16,
+        4
+      ],
+      "quantity": 1
+    }
+  ],
+  "sale": [
+    {
+      "rect": [
+        10,
+        7,
+        2,
+        6
+      ],
+      "verso": "N",
+      "quota_da": "-13 m",
+      "quota_a": "-9 m"
+    },
+    {
+      "rect": [
+        12,
+        13,
+        5,
+        2
+      ],
+      "verso": "O",
+      "quota_da": "-17 m",
+      "quota_a": "-13 m"
+    },
+    {
+      "rect": [
+        17,
+        16,
+        2,
+        6
+      ],
+      "verso": "N",
+      "quota_da": "-21 m",
+      "quota_a": "-17 m"
+    },
+    {
+      "at": [
+        27,
+        4
+      ],
+      "verso": "N"
+    }
+  ],
+  "tattiche": [
+    "Galleria del gruppo: soffitto instabile sopra l'ogre (U5-W6); il crollo non seppellisce ma taglia la galleria.",
+    "L'ogre, grande, occupa la camera (U5-V6) a sette quadretti dai puntelli; i tre hobgoblin guastatori cercano di abbattere il puntello marcio (W6)."
+  ],
+  "evoluzione": [
+    {
+      "stato": "A (iniziale)",
+      "trigger": "-",
+      "griglia": "com'e' disegnata",
+      "effetto": "-"
+    },
+    {
+      "stato": "Puntello abbattuto",
+      "trigger": "Forza CD 20 riuscita",
+      "griglia": "zona U5-W6 segnata come crollo",
+      "effetto": "Riflessi CD 15 o 3d6"
+    }
+  ],
+  "note_dm": [
+    "Tre scalinate, quote INFERRED: -9, -13, -17, -21 m. Il gomito taglia la vista: l'arco non passa l'angolo."
+  ],
+  "luogo": "Sotto la Torre Ovest, camera e ramo dei nani",
+  "quota": "-9 m ; camera Ovest, INFERRED",
+  "dislivello": "-21 m ; Zeth-A sotto la torre, INFERRED",
+  "nomi_in_legenda": {
+    "🪵": "Puntello di legno vecchio",
+    "🪜": "Scala a gradini, quota in metri",
+    "💀": "Soffitto instabile: zona di crollo",
+    "🟨": "Scavo di stanotte, roccia chiara",
+    "🕳": "Fenditura 1,5 m, fonda 6 m"
+  },
+  "taglie": [
+    {
+      "at": [
+        20,
+        4
+      ],
+      "taglia": "grande"
+    }
+  ],
+  "deroghe": [
+    {
+      "codice": "zone/separate",
+      "motivo": "la fenditura 1,5 m taglia la galleria di Zeth di proposito: il passaggio e' un salto (disegno approvato, foglio 2)"
+    }
+  ]
+}

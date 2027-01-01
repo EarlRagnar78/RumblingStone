@@ -2173,9 +2173,9 @@ decidere dentro la notte non conta.
   6°), che la Sessione 1 può aver ucciso o fatto fuggire. Numeri in
   Appendice A.12.
 
-**Mappe:** mappa in arrivo<!-- apparato --> (R-268)<!-- /apparato -->. Fino ad allora le gallerie si giocano coi
-nomi e con la tabella «La strada»; le misure delle griglie vecchie sono nel
-primo punto dei Dati per il DM.
+**Mappe:** quattro fogli delle gallerie (HF-6), per il DM e per i giocatori<!-- apparato --> in
+[`Mappe/gallerie-mine/tavole/`](Mappe/gallerie-mine/tavole/README.md) (R-268)<!-- /apparato -->. Le misure delle
+griglie vecchie sono nel primo punto dei Dati per il DM.
 
 <!-- storico -->
 *Fino al 2026-12-16 (terzo giro) la scena metteva le camere di mina sul G3,

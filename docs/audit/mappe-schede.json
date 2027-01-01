@@ -2,7 +2,7 @@
   "_cos_e": "Le pedine delle mappe contro le schede (scripts/misura_mappe_schede.py). In prova: --check esce 1 se «collegate» scende o le altre salgono.",
   "totale": {
     "collegate": 41,
-    "nominate": 183,
+    "nominate": 193,
     "rotte": 0,
     "taglie_discordi": 0,
     "senza_scala": 0
@@ -235,6 +235,48 @@
     "08_La Battaglia Di Hammerfist/Mappe/fortezza-json/HF-H3-1-cortile-sfondato.json": {
       "collegate": 0,
       "nominate": 10,
+      "rotte": 0,
+      "taglie_discordi": 0,
+      "senza_scala": 0
+    },
+    "08_La Battaglia Di Hammerfist/Mappe/fortezza-json/HF-M4A-danni.json": {
+      "collegate": 0,
+      "nominate": 0,
+      "rotte": 0,
+      "taglie_discordi": 0,
+      "senza_scala": 0
+    },
+    "08_La Battaglia Di Hammerfist/Mappe/fortezza-json/HF-M4B-danni.json": {
+      "collegate": 0,
+      "nominate": 0,
+      "rotte": 0,
+      "taglie_discordi": 0,
+      "senza_scala": 0
+    },
+    "08_La Battaglia Di Hammerfist/Mappe/fortezza-json/HF-M4C-danni.json": {
+      "collegate": 0,
+      "nominate": 0,
+      "rotte": 0,
+      "taglie_discordi": 0,
+      "senza_scala": 0
+    },
+    "08_La Battaglia Di Hammerfist/Mappe/gallerie-mine/GAL-F2-TORRE-OVEST.json": {
+      "collegate": 0,
+      "nominate": 4,
+      "rotte": 0,
+      "taglie_discordi": 0,
+      "senza_scala": 0
+    },
+    "08_La Battaglia Di Hammerfist/Mappe/gallerie-mine/GAL-F3-TORRE-EST.json": {
+      "collegate": 0,
+      "nominate": 4,
+      "rotte": 0,
+      "taglie_discordi": 0,
+      "senza_scala": 0
+    },
+    "08_La Battaglia Di Hammerfist/Mappe/gallerie-mine/GAL-F4-ZETH-B.json": {
+      "collegate": 0,
+      "nominate": 2,
       "rotte": 0,
       "taglie_discordi": 0,
       "senza_scala": 0

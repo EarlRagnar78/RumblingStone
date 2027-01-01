@@ -57,7 +57,8 @@ def da_confermare() -> dict[str, set[str]]:
     """I nomi che il repo ha da una fonte sola: non contano fra i confermati."""
     noti = nomi_repo()
     inc = {norm(n) for n in _nomi_nuovi("liste_incantesimi_nomi.toml", "voci_nomi", confermati=False)}
-    return {"incantesimi": inc - noti["incantesimi"]}
+    cl = {norm(n) for n in _nomi_nuovi("classi_nomi.toml", "classi_nomi", confermati=False)}
+    return {"incantesimi": inc - noti["incantesimi"], "classi": cl - noti["classi"]}
 
 
 def nomi_repo() -> dict[str, set[str]]:
@@ -71,6 +72,7 @@ def nomi_repo() -> dict[str, set[str]]:
         for per_livello in man[gruppo].values():
             for nomi in per_livello.values():
                 inc |= set(nomi)
+    classi |= _nomi_nuovi("classi_nomi.toml", "classi_nomi", confermati=True)  # R-403
     mostri = set(_toml("creature_base.toml")["creature_base"]) | set(_toml("creature_base_dndtools.toml")["creature_base_dndtools"])
     return {"mostri": {norm(n) for n in mostri}, "talenti": {norm(n) for n in talenti}, "incantesimi": {norm(n) for n in inc}, "classi": {norm(n) for n in classi}}
 

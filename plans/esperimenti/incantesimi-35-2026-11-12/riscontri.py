@@ -73,19 +73,29 @@ def cerca_errata(nome: str, testo: str) -> "list[int]":
     return sorted({int(m.group(1)) for m in re.finditer(rx, testo.replace("’", "'"))})
 
 
+def stesso_manuale(sigla: str, manuale: str) -> bool:
+    """La sigla dell'indice può indicare quel manuale: le sue lettere vi compaiono in ordine,
+    dalla prima. Una sigla della rivista (DRnnn) è la prima stampa di un nome ripreso dopo."""
+    if re.fullmatch(r"DR\d+", sigla):
+        return True
+    pieno = iter(re.sub(r"[^a-z]", "", manuale.lower()))
+    lettere = sigla.lower()
+    return re.sub(r"[^a-z]", "", manuale.lower()).startswith(lettere[:1]) and all(x in pieno for x in lettere)
+
+
 def _pdf(file: Path, *opzioni: str) -> str:
     r = subprocess.run(["pdftotext", *opzioni, str(file), "-"], capture_output=True, check=True)
     return r.stdout.decode("utf-8", errors="replace")
 
 
-def _dubbie(file: str, tabella: str) -> "list[str]":
-    """I nomi di una tabella che hanno, di loro, la sola copia del sito."""
+def _dubbie(file: str, tabella: str) -> "dict[str, list[str]]":
+    """I nomi di una tabella che hanno, di loro, la sola copia del sito, coi manuali del sito."""
     f = DATI / file
     if not f.exists():
-        return []
+        return {}
     voci = tomllib.loads(f.read_text(encoding="utf-8"))[tabella]
-    return sorted(n for n, v in voci.items()
-                  if {x["da"] for x in v.get("fonti", [])} <= {"arkalseif", "indice-crystal-keep", "errata"})
+    return {n: [x["manuale"] for x in v.get("fonti", []) if x["da"] == "arkalseif"] for n, v in sorted(voci.items())
+            if {x["da"] for x in v.get("fonti", [])} <= {"arkalseif", "indice-crystal-keep", "errata"}}
 
 
 def raccogli(indici: Path, errata: Path) -> "dict[str, dict]":
@@ -105,7 +115,7 @@ def raccogli(indici: Path, errata: Path) -> "dict[str, dict]":
         err = [(f.stem, _pdf(f)) for f in sorted(Path(t).glob("*.pdf"))]
     out: dict = {}
     for file, tabella, chiave in TABELLE:
-        for nome in _dubbie(file, tabella):
+        for nome, manuali in _dubbie(file, tabella).items():
             trovate: list = []
             if chiave == "incantesimi":
                 for testo in testi.values():
@@ -116,7 +126,8 @@ def raccogli(indici: Path, errata: Path) -> "dict[str, dict]":
                                 for p in cerca_errata(nome, testo)]
             else:
                 for testo in colonne:
-                    trovate += [("indice-crystal-keep", m, p) for m, p in cerca_classe(nome, testo)]
+                    trovate += [("indice-crystal-keep", m, p) for m, p in cerca_classe(nome, testo)
+                                if any(stesso_manuale(m, x) for x in manuali)]
             if trovate:
                 out.setdefault(chiave, {})[nome] = [fonte(*x) for x in sorted(set(trovate))]
     return out

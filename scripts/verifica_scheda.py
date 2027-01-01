@@ -55,6 +55,9 @@ Scopo
              («(B)», «(razziale)», «(dominio)», «(difetto)») (ADR-0126, lotto 4)
 
   Le regole sono quelle del plugin del sistema della scheda (`sistemi/<id>`).
+  Un numero o un livello che viene dal solo sito (righe di `*_nomi.toml`, salvo
+  ciò che PCGen conferma) non fa mai una violazione: va fra i non verificabili
+  col motivo (R-402–R-404).
   Un livello di incantesimo che viene dal solo sito (righe di `*_nomi.toml`) non fa
   mai una violazione: va fra i non verificabili col motivo (R-402).
   Un conto che il plugin non sa fare non compare: `non_verificabili` dice che
@@ -92,7 +95,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import verifica_talenti as VT  # noqa: E402
 from dmcore import lettura_creatura as L  # noqa: E402
 from dmcore import bonus as B  # noqa: E402
-from dmcore.sistemi import MOTIVO_FONTE_UNICA  # noqa: E402
+from dmcore.sistemi import (MOTIVO_FONTE_UNICA, classe_da_confermare, classi_fuori_srd,  # noqa: E402
+                            numeri_confermati)
 from dmcore.testo import senza_storia  # noqa: E402
 
 #: campo di conformita_statblocchi → riga della scheda dove cercarlo
@@ -163,6 +167,15 @@ def _potenziamento_a_mani_nude(testo: str, mischia: str) -> int:
     return int(m.group(1))
 
 
+def _classi_dubbie(s: "L.Scheda", sistema: str) -> "list[str]":
+    """Le classi con un livello, nel tipo o nel titolo, i cui numeri vengono da una fonte sola."""
+    if sistema != "dnd35":
+        return []
+    testo = f"{s.tipo or ''}\n{s.testo.split(chr(10), 1)[0]}"
+    return [f"{n} {m.group(1)}" for n in L.T._DATI.get("classi_nomi", {}) if classe_da_confermare(L.T._DATI, n)
+            and (m := re.search(rf"(?<![\w-]){re.escape(n)}\s+(\d{{1,2}})\b", testo, re.I))]
+
+
 def numeri(p: Path) -> "tuple[list[dict], list[dict]]":
     """(violazioni, non verificabili) dei numeri di una scheda."""
     import conformita_statblocchi as C
@@ -182,6 +195,11 @@ def numeri(p: Path) -> "tuple[list[dict], list[dict]]":
         nv.append({"file": g["file"], "riga": None, "verifica": "numeri", "regola": "lettura",
                    "testo": "dadi vita o caratteristiche non leggibili: nessun conto parte", "fonte": "srd"})
     prestigio = _prestigio_dichiarato(L.senza_note(s.testo), s.tipo, VT.sistema_di(p, s.testo))
+    dubbie = _classi_dubbie(s, VT.sistema_di(p, s.testo))
+    perche_dubbie = f"{', '.join(dubbie)}: dado vita, BAB e tiri salvezza da {MOTIVO_FONTE_UNICA}"
+    if dubbie:
+        nv.append({"file": g["file"], "riga": _riga(s.testo, "tipo"), "verifica": "numeri",
+                   "regola": "numero.classe", "testo": perche_dubbie + ": non si contano", "fonte": "3.5 manuali"})
     for campo, (scritto, atteso, scarto) in g["scarti"].items():
         if isinstance(scarto, int) and scarto and (
                 scarto == prestigio.get(campo)
@@ -206,6 +224,8 @@ def numeri(p: Path) -> "tuple[list[dict], list[dict]]":
             voce["nota"] = "scheda a dossier: la lettura dei numeri non è collaudata su questo formato"
         elif ignote:
             voce["nota"] = "classi che la lettura non conosce: " + ", ".join(ignote)
+        if dubbie and campo != "iniziativa":   # l'iniziativa non dipende dalla classe
+            voce["nota"] = perche_dubbie
         if g["template"]:
             voce["nota"] = f"lo scarto si spiega col template {g['template']}"
         if campo in g["come_la_fonte"]:
@@ -257,9 +277,11 @@ def _classi_it() -> "dict[str, str]":
 
 def _punti_di_classe(regole: dict, classe: str) -> "int | None":
     v = regole.get("classi", {}).get(classe)
-    if v is None:   # le classi dei manuali 3.5 fuori SRD (classi_manuali.toml)
-        m = regole.get("classi_manuali", {}).get(classe) or {}
-        return None if "punti" in (m.get("diverge") or ()) else m.get("punti")
+    if v is None:   # le classi 3.5 fuori SRD (classi_manuali.toml e classi_nomi.toml)
+        m = classi_fuori_srd(regole).get(classe) or {}
+        if "punti" in (m.get("diverge") or ()) or not numeri_confermati(m, "punti"):
+            return None
+        return m.get("punti")
     return v.get("gradi") if isinstance(v, dict) else v
 
 
@@ -519,7 +541,10 @@ def _abilita_di_una_scheda(p: Path, testo: str, riga0: int, dal_nome: str) -> "t
     car = {k: v for k, v in s.attributi.items() if isinstance(v, int)}
     dv = sum(g.n for g in s.gruppi)
     livelli = f.get("livelli") or {k: v for k, v in L.livelli_di_classe(s).items()}
-    ignote = f.get("classi_ignote") or []
+    ignote = list(f.get("classi_ignote") or [])
+    # senza riga dei talenti la lettura non le nomina: le classi da fonte sola si dicono lo stesso
+    gia = {x.lower() for x in ignote} | {f"{c} {n}".lower() for c, n in livelli.items()}
+    ignote += [x for x in _classi_dubbie(s, sistema) if x.lower() not in gia]
     base = {"file": rel, "riga": n_riga, "verifica": "abilita",
             "fonte": "srd" if sistema == "dnd35" else f"{sistema} prd"}
     if not dv or "Int" not in car:
@@ -641,8 +666,10 @@ def _abilita_di_una_scheda(p: Path, testo: str, riga0: int, dal_nome: str) -> "t
                                   + (f", aggiunti {pen} di penalità di {da_armatura}" if pen else "")
                                   + f"), il massimo è {massimo}"})
     if sconosciute:
+        dubbie = [x for x in sconosciute if classe_da_confermare(L.T._DATI, x.rpartition(" ")[0])]
         nv.append({**base, "regola": "gradi.punti", "testo": "punti abilità non calcolabili: "
-                   + ", ".join(sconosciute) + " fuori dalle regole del plugin"})
+                   + ", ".join(sconosciute) + " fuori dalle regole del plugin"
+                   + (f"; {', '.join(dubbie)}: punti abilità per livello da {MOTIVO_FONTE_UNICA}" if dubbie else "")})
         nv += [{**v, "nota": "classi che la lettura non conosce: il massimo può essere più alto"} for v in viol]
         return [], nv
     if lette and somma > punti:
@@ -818,7 +845,7 @@ def _classi_dei_manuali(sistema: str) -> "list[tuple[re.Pattern, str]]":
     except S.ErroreSistemi:
         return []
     srd = set(CLASSI_INCANTATRICI.values())
-    it = {k: v.get("it") for k, v in (L.T._DATI.get("classi_manuali") or {}).items()} if sistema == "dnd35" else {}
+    it = {k: v.get("it") for k, v in classi_fuori_srd(L.T._DATI).items()} if sistema == "dnd35" else {}
     out = []
     for nome in sorted(liste, key=len, reverse=True):
         if nome in srd or len(nome) < 5 or not re.fullmatch(r"[a-z' -]+", nome):
@@ -1290,7 +1317,7 @@ def prestigio(p: Path) -> "tuple[list[dict], list[dict]]":
         dati = None
     costruzione = S.dati(sistema, "creature.costruzione")
     di_prestigio = {**costruzione.get("prestigio", {}),
-                    **{k: v for k, v in costruzione.get("classi_manuali", {}).items() if v.get("prestigio")}}
+                    **{k: v for k, v in classi_fuori_srd(costruzione).items() if v.get("prestigio")}}
     viol, nv = [], []
     dichiarati = _nomi_dichiarati(s.testo)
     linguaggi_it = {k.lower(): v for k, v in (costruzione.get("linguaggi") or {}).get("nomi", {}).items()}

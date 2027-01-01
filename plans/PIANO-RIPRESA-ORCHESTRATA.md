@@ -2859,9 +2859,10 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: R-329 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 40 · Milestone: v1.7.0
   - Chiusura: difficoltà 4, per la v1.7.0. Entrano i soli nomi mancanti, con numeri solo dove una fonte consultabile li scrive, mai il testo. Quelle senza fonte restano dichiarate. Il lettore è quello che già legge la lista 3.5 del tipo.
   - Misura: `python3 -m pytest -q scripts/tests/test_35_per_nome.py`, Mancano 250 nomi: Supplementals 105, Forgotten Realms 69, Eberron 52, adventures 12, Core 11, Dragonlance 1. Conti del 21/12 (`plans/esperimenti/r292-oltre-srd-nomi/misura.toml`), non rimisurati il 30/12.
+  - Fatto il 31/12: conto rimisurato prima del lotto, 250 nomi mancanti su 760; dopo, 0 mancanti. 518 hanno il nome confermato e 242 restano da confermare. In `classi_nomi.toml` 248 classi: 8 confermate da due fonti, 240 dal solo sito, 39 senza numeri. Dado vita, BAB, tiri salvezza e punti abilità che vengono dal solo sito non entrano nei conti: i verificatori li danno come non verificabili, col motivo.
   - Criteri:
-    - [ ] il conto è rimisurato prima del lotto e il numero va nella PR · `python3 -m pytest -q scripts/tests/test_35_per_nome.py`
-    - [ ] il divario del tipo e del gruppo cala e il lettore trova i nomi nuovi · `python3 -m pytest -q scripts/tests/test_oltre_srd_classi.py`
+    - [x] il conto è rimisurato prima del lotto e il numero va nella PR · `python3 -m pytest -q scripts/tests/test_35_per_nome.py`
+    - [x] il divario del tipo e del gruppo cala e il lettore trova i nomi nuovi · `python3 -m pytest -q scripts/tests/test_oltre_srd_classi.py`
 
 - [ ] **R-404** Oltre l'SRD, per nome: i talenti dei Forgotten Realms e di Dragonlance
   - Padre: R-329 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12 (colmare le regole a poco a poco, per difficoltà crescente), ADR-0204 · Budget: 20 · Milestone: v1.7.0

@@ -51,6 +51,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from dmcore import lettura_creatura as L  # noqa: E402
 from dmcore import talenti as T  # noqa: E402
+from dmcore.sistemi import MOTIVO_FONTE_UNICA, classe_da_confermare  # noqa: E402
 
 #: La riga dei talenti: «**Talenti:** …», «Feats: …», «- Talenti: …».
 RIGA = re.compile(r"^\W*(?:Talenti|Feats)\W*?(?:\*\*\s*)?(?::|：|\*\*)\**\s*(.+)$", re.I)
@@ -613,6 +614,8 @@ def verifica(f: dict) -> "tuple[list[dict], list[dict]]":
             if senza_classe:
                 voce["nota"] = ("classi che la lettura non conosce: " + ", ".join(ignote) if ignote else
                                 "la scheda non dichiara le classi nel tipo né nel titolo")
+                if any(classe_da_confermare(L.T._DATI, x.rpartition(" ")[0]) for x in ignote):
+                    voce["nota"] += f" (numeri della classe da {MOTIVO_FONTE_UNICA})"
             if T.dati(sis)["talenti"].get(en, {}).get("diverge") and v["regola"] not in NON_VERIFICABILI:
                 # PCGen e la tabella del manuale non danno gli stessi prerequisiti (ADR-0124 §6)
                 nv.append({**voce, "nota": "le due fonti del manuale divergono su questo talento: rileggere sul libro"})

@@ -30,6 +30,7 @@ import re
 from dataclasses import dataclass
 
 from dmcore import tabelle as T
+from dmcore.sistemi import classi_fuori_srd, numeri_confermati
 
 __all__ = ["TS", "Gruppo", "ABBREVIAZIONI", "PRESTIGIO", "DADO_DI_CLASSE",
            "NOMI_DI_CLASSE", "CLASSE_LIVELLO", "classe", "ts_base_di", "ts_base",
@@ -55,7 +56,8 @@ _PIGRE = ("PRESTIGIO", "DADO_DI_CLASSE", "NOMI_DI_CLASSE", "CLASSE_LIVELLO", "MA
 
 def manuale_affidabile(v: dict) -> bool:
     """Una classe dei manuali i cui numeri si possono usare per un conto."""
-    return ({"dv", "bab", "ts_buoni"} <= set(v) and not v.get("diverge")
+    return ({"dv", "bab", "ts_buoni"} <= set(v) and numeri_confermati(v, "dv", "bab", "ts_buoni")
+            and not v.get("diverge")
             and not v.get("ts_medi") and not v.get("bab_irregolare"))
 
 
@@ -73,7 +75,7 @@ def _derivate() -> dict:
     #: entrano solo quelle con dado, BAB e tiri salvezza regolari e su cui le
     #: fonti non divergono; un nome dell'SRD vince sempre. Le altre restano
     #: sconosciute, cioè «non verificabili» per chi controlla.
-    for k, v in T._DATI.get("classi_manuali", {}).items():
+    for k, v in classi_fuori_srd(T._DATI).items():
         # «Red Wizard 7», «Sun Soul Monk 3»: finché il nome finisce con una classe
         # dell'SRD la scheda si legge come prima (quella classe), per non cambiare
         # il livello d'incantatore delle schede che già si leggevano.

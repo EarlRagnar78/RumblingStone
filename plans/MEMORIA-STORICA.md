@@ -8524,3 +8524,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** «Detect Abberation» doppia il nome corretto «Detect Aberration» (refuso della fonte).
 - **Rimandi:** R-402, MS-0676.
 - **Numero:** MS-0678.
+
+### MS-0679 · 2026-12-31 · R-403: le classi 3.5 oltre l'SRD, per nome
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** ADR-0204
+- **Nodo:** R-403
+- **Temi:** classi prestigio oltre srd nomi manuali fonte secondaria da confermare dado vita bab tiri salvezza
+- **Origine:** «completale» di Jfs del 31/12; «da confermare» = non verificabile (coordinatore).
+- **Testo:** solo nomi, manuale, pagina e i numeri che la fonte scrive, mai testo. I numeri che vengono dal solo sito non entrano nei conti e non fanno violazioni; PCGen non conferma nessun numero di classe.
+- **Misura:** nomi mancanti da 250 a 0 su 760; 518 confermati, 242 da confermare.
+- **Questioni aperte:** la seconda fonte per i numeri di 240 classi.
+- **Rimandi:** R-403.
+- **Numero:** MS-0679.

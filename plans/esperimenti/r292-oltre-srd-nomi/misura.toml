@@ -55,26 +55,32 @@ da_confermare = 36
 ["classi.adventures-35--11"]
 voci = 12
 nel_repo = 0
+da_confermare = 12
 
 ["classi.core-35--1"]
 voci = 43
-nel_repo = 32
+nel_repo = 38
+da_confermare = 5
 
 ["classi.dragonlance--9"]
 voci = 17
 nel_repo = 16
+da_confermare = 1
 
 ["classi.eberron-35--3"]
 voci = 75
 nel_repo = 23
+da_confermare = 52
 
 ["classi.forgotten-realms-35--4"]
 voci = 127
-nel_repo = 58
+nel_repo = 59
+da_confermare = 68
 
 ["classi.supplementals-35--5"]
 voci = 486
-nel_repo = 381
+nel_repo = 382
+da_confermare = 104
 
 ["mostri.core-35--1"]
 voci = 18
@@ -235,71 +241,71 @@ nel_repo = 0
 "supplementals-35--5|Weapons of Legacy" = [5, 5]
 
 [classi_per_manuale]
-"adventures-35--11|Expedition to Castle Ravenloft" = [5, 0]
-"adventures-35--11|Expedition to the Demonweb Pits" = [3, 0]
-"adventures-35--11|The Shattered Gates of Slaughtergarde" = [4, 0]
-"core-35--1|Dungeon Master's Guide v.3.5" = [32, 21]
+"adventures-35--11|Expedition to Castle Ravenloft" = [5, 0, 5]
+"adventures-35--11|Expedition to the Demonweb Pits" = [3, 0, 3]
+"adventures-35--11|The Shattered Gates of Slaughtergarde" = [4, 0, 4]
+"core-35--1|Dungeon Master's Guide v.3.5" = [32, 27, 5]
 "core-35--1|Player's Handbook v.3.5" = [11, 11]
-"dragonlance--9|Dragonlance Campaign Setting" = [17, 16]
-"eberron-35--3|Dragonmarked" = [12, 0]
-"eberron-35--3|Eberron Campaign Setting" = [21, 20]
-"eberron-35--3|Explorer's Handbook" = [3, 0]
-"eberron-35--3|Faiths of Eberron" = [5, 0]
-"eberron-35--3|Five Nations" = [5, 0]
-"eberron-35--3|Magic of Eberron" = [9, 3]
-"eberron-35--3|Player's Guide to Eberron" = [3, 0]
-"eberron-35--3|Races of Eberron" = [8, 0]
-"eberron-35--3|Secrets of Sarlona" = [2, 0]
-"eberron-35--3|Secrets of Xen'drik" = [3, 0]
-"eberron-35--3|Sharn: City of Towers" = [4, 0]
-"forgotten-realms-35--4|Champions of Ruin" = [6, 3]
-"forgotten-realms-35--4|Champions of Valor" = [28, 3]
+"dragonlance--9|Dragonlance Campaign Setting" = [17, 16, 1]
+"eberron-35--3|Dragonmarked" = [12, 0, 12]
+"eberron-35--3|Eberron Campaign Setting" = [21, 20, 1]
+"eberron-35--3|Explorer's Handbook" = [3, 0, 3]
+"eberron-35--3|Faiths of Eberron" = [5, 0, 5]
+"eberron-35--3|Five Nations" = [5, 0, 5]
+"eberron-35--3|Magic of Eberron" = [9, 3, 6]
+"eberron-35--3|Player's Guide to Eberron" = [3, 0, 3]
+"eberron-35--3|Races of Eberron" = [8, 0, 8]
+"eberron-35--3|Secrets of Sarlona" = [2, 0, 2]
+"eberron-35--3|Secrets of Xen'drik" = [3, 0, 3]
+"eberron-35--3|Sharn: City of Towers" = [4, 0, 4]
+"forgotten-realms-35--4|Champions of Ruin" = [6, 3, 3]
+"forgotten-realms-35--4|Champions of Valor" = [28, 3, 25]
 "forgotten-realms-35--4|City of Splendors: Waterdeep" = [4, 4]
-"forgotten-realms-35--4|Dragons of Faerûn" = [1, 0]
-"forgotten-realms-35--4|Lost Empires of Faerûn" = [5, 4]
-"forgotten-realms-35--4|Player's Guide to Faerûn" = [40, 20]
-"forgotten-realms-35--4|Power of Faerûn" = [2, 0]
-"forgotten-realms-35--4|Serpent Kingdoms" = [6, 0]
-"forgotten-realms-35--4|Shining South" = [11, 0]
+"forgotten-realms-35--4|Dragons of Faerûn" = [1, 0, 1]
+"forgotten-realms-35--4|Lost Empires of Faerûn" = [5, 4, 1]
+"forgotten-realms-35--4|Player's Guide to Faerûn" = [40, 21, 19]
+"forgotten-realms-35--4|Power of Faerûn" = [2, 0, 2]
+"forgotten-realms-35--4|Serpent Kingdoms" = [6, 0, 6]
+"forgotten-realms-35--4|Shining South" = [11, 0, 11]
 "forgotten-realms-35--4|Unapproachable East" = [12, 12]
 "forgotten-realms-35--4|Underdark" = [12, 12]
-"supplementals-35--5|Book of Exalted Deeds" = [22, 21]
+"supplementals-35--5|Book of Exalted Deeds" = [22, 21, 1]
 "supplementals-35--5|CityScape" = [3, 3]
 "supplementals-35--5|Complete Adventurer" = [29, 29]
 "supplementals-35--5|Complete Arcane" = [22, 22]
 "supplementals-35--5|Complete Champion" = [11, 11]
 "supplementals-35--5|Complete Divine" = [31, 31]
 "supplementals-35--5|Complete Mage" = [11, 11]
-"supplementals-35--5|Complete Psionic" = [17, 11]
+"supplementals-35--5|Complete Psionic" = [17, 12, 5]
 "supplementals-35--5|Complete Scoundrel" = [13, 13]
-"supplementals-35--5|Complete Warrior" = [41, 39]
+"supplementals-35--5|Complete Warrior" = [41, 39, 2]
 "supplementals-35--5|Draconomicon" = [18, 18]
 "supplementals-35--5|Dragon Compendium" = [17, 17]
 "supplementals-35--5|Dragon Magic" = [8, 8]
 "supplementals-35--5|Drow of the Underdark" = [7, 7]
 "supplementals-35--5|Dungeonscape" = [4, 4]
-"supplementals-35--5|Expanded Psionics Handbook" = [13, 11]
+"supplementals-35--5|Expanded Psionics Handbook" = [13, 11, 2]
 "supplementals-35--5|Fiendish Codex II: Tyrants of the Nine Hells" = [4, 4]
-"supplementals-35--5|Frostburn" = [10, 2]
-"supplementals-35--5|Heroes of Battle" = [4, 1]
+"supplementals-35--5|Frostburn" = [10, 2, 8]
+"supplementals-35--5|Heroes of Battle" = [4, 1, 3]
 "supplementals-35--5|Heroes of Horror" = [8, 8]
 "supplementals-35--5|Libris Mortis: The Book of Undead" = [11, 11]
-"supplementals-35--5|Lords of Madness" = [8, 4]
-"supplementals-35--5|Magic of Incarnum" = [13, 10]
+"supplementals-35--5|Lords of Madness" = [8, 4, 4]
+"supplementals-35--5|Magic of Incarnum" = [13, 10, 3]
 "supplementals-35--5|Miniatures Handbook" = [11, 11]
-"supplementals-35--5|Planar Handbook" = [9, 0]
-"supplementals-35--5|Player's Handbook II" = [5, 4]
-"supplementals-35--5|Races of Destiny" = [7, 0]
-"supplementals-35--5|Races of Stone" = [15, 0]
+"supplementals-35--5|Planar Handbook" = [9, 0, 9]
+"supplementals-35--5|Player's Handbook II" = [5, 4, 1]
+"supplementals-35--5|Races of Destiny" = [7, 0, 7]
+"supplementals-35--5|Races of Stone" = [15, 0, 15]
 "supplementals-35--5|Races of the Dragon" = [5, 5]
 "supplementals-35--5|Races of the Wild" = [8, 8]
 "supplementals-35--5|Sandstorm" = [12, 12]
-"supplementals-35--5|Stormwrack" = [7, 2]
+"supplementals-35--5|Stormwrack" = [7, 2, 5]
 "supplementals-35--5|Tome of Battle: The Book of Nine Swords" = [11, 11]
-"supplementals-35--5|Tome of Magic" = [18, 13]
-"supplementals-35--5|Unearthed Arcana" = [50, 17]
+"supplementals-35--5|Tome of Magic" = [18, 13, 5]
+"supplementals-35--5|Unearthed Arcana" = [50, 17, 33]
 "supplementals-35--5|Weapons of Legacy" = [1, 1]
-"supplementals-35--5|Web 3.5" = [2, 1]
+"supplementals-35--5|Web 3.5" = [2, 1, 1]
 
 [mostri_per_manuale]
 "core-35--1|Monster Manual v.3.5" = [18, 17]

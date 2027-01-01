@@ -234,6 +234,29 @@ def dati(id_: str, nome: str, root: "Path | None" = None) -> dict:
     return out
 
 
+def numeri_confermati(v: dict, *chiavi: str) -> bool:
+    """I numeri `chiavi` di una riga dei dati possono fare una violazione?
+
+    Le righe con uno `stato` (`*_nomi.toml`, R-402–R-406) hanno i numeri dal solo
+    sito: la seconda fonte conferma nome, manuale e pagina. Vale solo ciò che PCGen
+    conferma (`confermati_pcgen`). Le righe senza `stato` vengono da altre fonti."""
+    return "stato" not in v or set(chiavi) <= set(v.get("confermati_pcgen", ()))
+
+
+def classe_da_confermare(dati: dict, nome: str) -> bool:
+    """`nome` è una classe i cui numeri stanno solo in `classi_nomi.toml`, non confermati?"""
+    k = nome.strip().lower()
+    v = dati.get("classi_nomi", {}).get(k)
+    return (v is not None and k not in dati.get("classi_manuali", {})
+            and not numeri_confermati(v, "dv", "bab", "ts_buoni", "punti"))
+
+
+def classi_fuori_srd(dati: dict) -> dict:
+    """Le classi 3.5 fuori SRD di un sistema: `classi_nomi.toml` (R-403), e sopra
+    `classi_manuali.toml`, che vince sullo stesso nome."""
+    return {**dati.get("classi_nomi", {}), **dati.get("classi_manuali", {})}
+
+
 @dataclass(frozen=True)
 class Regole:
     """Il contesto esplicito di un sistema (F2 di ADR-0112).

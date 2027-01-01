@@ -1,18 +1,41 @@
-"""Decisione su R-402: un livello che viene da una fonte
-secondaria sola (righe di `*_nomi.toml`) non fa una violazione."""
+"""Decisione su R-402/R-403/R-404: un numero o un livello che viene da una fonte
+secondaria sola (righe di `*_nomi.toml`) non fa una violazione, a meno che PCGen
+confermi quel numero. Un caso per verificatore."""
 from __future__ import annotations
 
+import io
+import json
+import re
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import verifica_scheda as V  # noqa: E402
+from dmcore import progressione as P  # noqa: E402
 
 MOTIVO = "fonte secondaria unica, da confermare"
+
+#: Bone Knight sta solo in classi_nomi.toml: dado, BAB, TS e punti abilità dal solo sito.
+SCHEDA = """# prova-cr5
+
+```statblocco
+gs: 5
+tipo: Medium humanoid (human), Bone Knight 5
+taglia: Media
+pf: 32
+pf-dado: 5d10+5
+ts: Temp +9, Rifl +1, Vol +1
+iniziativa: +0
+attributi: For 10 Des 10 Cos 12 Int 10 Sag 10 Car 10
+```
+
+**Statistiche** For 10, Des 10, Cos 12, Int 10, Sag 10, Car 10 · BAB +5; Lotta +5 · **Talenti** Tempra Possente · **Abilità** Intimidire +12, Cavalcare +12, Addestrare Animali +12, Osservare +12, Ascoltare +12, Saltare +12
+"""
 
 
 class _ConScheda(unittest.TestCase):
@@ -22,6 +45,43 @@ class _ConScheda(unittest.TestCase):
         p = Path(t.name) / nome
         p.write_text(testo, encoding="utf-8")
         return p
+
+
+class Progressione(_ConScheda):
+    def test_una_classe_da_una_fonte_sola_non_da_dado_ne_bab(self):
+        self.assertIsNone(P.classe("bone knight"))
+        self.assertNotIn("bone knight", P.DADO_DI_CLASSE)
+
+    def test_i_numeri_confermati_da_pcgen_restano(self):
+        voce = {"dv": 10, "bab": 1.0, "ts_buoni": [], "stato": "confermata"}
+        self.assertFalse(P.manuale_affidabile(voce))
+        self.assertTrue(P.manuale_affidabile({**voce, "confermati_pcgen": ["bab", "dv", "ts_buoni"]}))
+
+    def test_i_numeri_della_scheda_non_sono_violazioni_e_il_motivo_si_legge(self):
+        viol, nv = V.numeri(self._scheda(SCHEDA))
+        self.assertEqual(viol, [])
+        self.assertTrue(any(MOTIVO in (x["testo"] + x.get("nota", "")) and "bone knight" in
+                            (x["testo"] + x.get("nota", "")).lower() for x in nv), nv)
+
+    def test_un_errore_che_la_classe_non_tocca_resta_violazione(self):
+        scheda = re.sub(r" · \*\*Talenti\*\*[^·\n]*", "", SCHEDA).replace("iniziativa: +0", "iniziativa: +7")
+        viol, _ = V.numeri(self._scheda(scheda))
+        self.assertEqual([x["regola"] for x in viol], ["numero.iniziativa"])
+
+
+class Scheda(_ConScheda):
+    def test_nessuna_violazione_dall_intera_scheda(self):
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            rc = V.main([str(self._scheda(SCHEDA)), "--json", "--check"])
+        self.assertEqual((rc, json.loads(buf.getvalue())["violazioni"]), (0, []))
+
+
+class Abilita(_ConScheda):
+    def test_i_punti_abilita_da_una_fonte_sola_non_sono_una_violazione(self):
+        viol, nv = V.abilita(self._scheda(SCHEDA))
+        self.assertEqual(viol, [])
+        self.assertTrue(any(x["regola"] == "gradi.punti" and MOTIVO in x["testo"] for x in nv), nv)
 
 
 class Incantesimi(_ConScheda):

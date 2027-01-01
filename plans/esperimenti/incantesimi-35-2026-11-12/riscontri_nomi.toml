@@ -2,6 +2,16 @@
 # Generato da riscontri.py dagli indici di Crystal Keep e dalle errata ufficiali. Non si scrive a mano.
 # Solo nome, manuale e pagina; mai il testo (ADR-0126).
 
+[classi]
+"cognition thief" = [{ da = "indice-crystal-keep", manuale = "PGF", pagina = 174 }]
+"epic barbarian" = [{ da = "indice-crystal-keep", manuale = "DMG", pagina = 207 }]
+"epic bard" = [{ da = "indice-crystal-keep", manuale = "DMG", pagina = 207 }]
+"epic cleric" = [{ da = "indice-crystal-keep", manuale = "DMG", pagina = 208 }]
+"epic druid" = [{ da = "indice-crystal-keep", manuale = "DMG", pagina = 208 }]
+"epic fighter" = [{ da = "indice-crystal-keep", manuale = "DMG", pagina = 208 }]
+"epic monk" = [{ da = "indice-crystal-keep", manuale = "DMG", pagina = 208 }]
+"erudite (variant psion)" = [{ da = "indice-crystal-keep", manuale = "DR319", pagina = 46 }]
+
 [incantesimi]
 "Arcane Seal" = [{ da = "indice-crystal-keep", manuale = "DR344", pagina = 82 }]
 "Citygate" = [{ da = "indice-crystal-keep", manuale = "DR317", pagina = 35 }]

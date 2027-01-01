@@ -14,6 +14,7 @@
 
 | Data | Piano | Lotto | Riferimento | Esito |
 |---|---|---|---|---|
+| 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-406: quattro nomi di talento col refuso della fonte | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0694 | 🟢 572 righe a 569; nessun nome resta senza |
 | 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-346: metri delle fucine di Hammerfist, dell'Altare di Terros e di Dauth C2 ed E sui cartigli, e la nota di DEF-2 sulle quote di Zeth aggiornata | ARC-07 M7-D/E/F, camera centrale, PF-1; ARC-09 DAUTH-C2, DAUTH-E; ARC08-DEF-2 · MS-0693 | ✅ `validate_maps.py` verde, scelta delegata dal DM |
 | 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-268: le mappe delle gallerie di Zeth (HF-6), griglia e fogli disegnati | MS-0692 | 🟡 disegno approvato il 26/12; le copie DM e giocatori derivate dopo il sì aspettano il DM |
 | 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-245 (resta aperto): Azarr Kul a GS 18, archetipo Gigante nel motore, ADR-0122 e ADR-0128 accettati | [ADR-0122](adr/ADR-0122-il-volume-segue-lo-schema-degli-adventure-path.md) · [ADR-0128](adr/ADR-0128-ogni-scheda-dichiara-taglia-spazio-e-portata.md) · MS-0691 | 🟡 il blocco 2 passa; restano aperti i blocchi 1 e 3 e 20 voci sul GS senza fonte |

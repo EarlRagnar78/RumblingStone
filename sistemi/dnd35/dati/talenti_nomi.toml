@@ -2,7 +2,7 @@
 # Generato da plans/esperimenti/talenti-manuali-35-2026-11-12/estrai_talenti_nomi.py. Non si scrive a mano.
 # Solo nome, manuale, pagina e requisiti fatti di numeri e nomi; mai il testo (ADR-0126).
 # `altri` = quanti requisiti a parole restano sul manuale; `non_scritti` = la fonte non ne scrive.
-# 572 talenti: 184 confermati da due fonti, 388 solo da dnd.arkalseif.info (fonte secondaria, da confermare).
+# 569 talenti: 184 confermati da due fonti, 385 solo da dnd.arkalseif.info (fonte secondaria, da confermare).
 
 [talenti_nomi."Aberrant Dragonmark Gift"]
 libro = "3.5 Player's Guide to Eberron"
@@ -23,7 +23,7 @@ talenti = ["Aberrant Dragonmark"]
 stato = "confermata"
 fonti = [{ da = "arkalseif", manuale = "Player's Guide to Eberron", pagina = 49 }, { da = "indice-crystal-keep", manuale = "PGE", pagina = 49 }]
 
-[talenti_nomi."Ability Enchancer"]
+[talenti_nomi."Ability Enhancer"]
 libro = "3.5 Dragon Compendium"
 talenti = ["Spell Focus"]
 stato = "fonte secondaria, da confermare"
@@ -1757,17 +1757,11 @@ altri = 1
 stato = "confermata"
 fonti = [{ da = "arkalseif", manuale = "Complete Adventurer", pagina = 192 }, { da = "indice-crystal-keep", manuale = "CAdv", pagina = 192 }]
 
-[talenti_nomi."Inatenttive"]
-libro = "3.5 Unearthed Arcana"
-solo_nome = true
-stato = "fonte secondaria, da confermare"
-fonti = [{ da = "arkalseif", manuale = "Unearthed Arcana", pagina = 88 }]
-
 [talenti_nomi."Inattentive"]
 libro = "3.5 Unearthed Arcana"
 solo_nome = true
 stato = "fonte secondaria, da confermare"
-fonti = [{ da = "arkalseif", manuale = "Unearthed Arcana", pagina = 91 }]
+fonti = [{ da = "arkalseif", manuale = "Unearthed Arcana", pagina = 91 }, { da = "arkalseif", manuale = "Unearthed Arcana", pagina = 88 }]
 
 [talenti_nomi."Indomitable Discipline"]
 libro = "3.5 Player's Guide to Eberron"
@@ -3586,12 +3580,6 @@ gradi = { "jump" = 4 }
 stato = "confermata"
 fonti = [{ da = "arkalseif", manuale = "Dragon Compendium", pagina_assente = true }, { da = "indice-crystal-keep", manuale = "DR331", pagina = 28 }]
 
-[talenti_nomi."Vow of Decadance"]
-libro = "3.5 Drow of the Underdark"
-talenti = ["Unspeakable Vow"]
-stato = "fonte secondaria, da confermare"
-fonti = [{ da = "arkalseif", manuale = "Drow of the Underdark", pagina = 55 }]
-
 [talenti_nomi."Vulnerable"]
 libro = "3.5 Unearthed Arcana"
 solo_nome = true
@@ -3633,12 +3621,6 @@ libro = "3.5 Unearthed Arcana"
 solo_nome = true
 stato = "fonte secondaria, da confermare"
 fonti = [{ da = "arkalseif", manuale = "Unearthed Arcana", pagina = 96 }]
-
-[talenti_nomi."Weapon Group (Slings and Thrown Weapon"]
-libro = "3.5 Unearthed Arcana"
-solo_nome = true
-stato = "fonte secondaria, da confermare"
-fonti = [{ da = "arkalseif", manuale = "Unearthed Arcana", pagina = 97 }]
 
 [talenti_nomi."Whip Climber"]
 libro = "3.5 Complete Scoundrel"

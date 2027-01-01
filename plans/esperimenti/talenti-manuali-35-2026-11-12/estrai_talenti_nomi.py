@@ -99,7 +99,8 @@ def indice(cartella: Path) -> "dict[tuple[str, str, str], str]":
             pagina = re.search(r'href="([^"]+)"', celle[0])
             libro = re.search(r'href="[^"]*rulebooks/([^/"]+)/[^/"]+/[^"]*"[^>]*>([^<]*)', riga)
             if pagina and libro:
-                out[(nome, libro.group(1), html.unescape(libro.group(2)).strip())] = pagina.group(1)
+                nome = _conta().REFUSI.get(nome, nome)
+                out.setdefault((nome, libro.group(1), html.unescape(libro.group(2)).strip()), pagina.group(1))
     return out
 
 
@@ -236,8 +237,17 @@ def pulisci(voci: dict) -> dict:
     """Nomi senza caratteri di controllo (li porta la lista del sito) e talenti richiesti scritti
     come la voce che li dichiara: il confronto con la scheda è alla lettera."""
     voci = {re.sub(r"[\x00-\x1f\x7f]", "", n): v for n, v in voci.items()}
-    norm = _conta().norm
-    nomi = {norm(n): n for n in [*repo().values(), *voci]}
+    c = _conta()
+    norm, gia = c.norm, repo()
+    for sbagliato, giusto in c.REFUSI.items():
+        v = voci.pop(sbagliato, None)
+        if v is None or norm(giusto) in gia:
+            continue
+        if giusto in voci:
+            voci[giusto]["fonti"] += [f for f in v["fonti"] if f not in voci[giusto]["fonti"]]
+        else:
+            voci[giusto] = v
+    nomi = {norm(n): n for n in [*gia.values(), *voci]}
     for v in voci.values():
         if v.get("talenti"):
             v["talenti"] = list(dict.fromkeys(nomi.get(norm(t), t) for t in v["talenti"]))

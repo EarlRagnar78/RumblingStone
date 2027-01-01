@@ -35,6 +35,11 @@ FONTE = "dnd.arkalseif.info (copia statica di D&D Tools)"
 BASE = ("barbarian", "bard", "cleric", "druid", "fighter", "monk", "paladin", "ranger", "rogue", "sorcerer", "wizard",
         "adept", "aristocrat", "commoner", "expert", "warrior")
 
+#: refusi della lista del sito, scritti come li scrivono l'indice di Crystal Keep o i dati PCGen
+REFUSI = {"Ability Enchancer": "Ability Enhancer", "Inatenttive": "Inattentive",
+          "Vow of Decadance": "Vow of Decadence",
+          "Weapon Group (Slings and Thrown Weapon": "Weapon Group (Slings and Thrown Weapons)"}
+
 
 def norm(t: str) -> str:
     t = unicodedata.normalize("NFKD", html.unescape(t)).encode("ascii", "ignore").decode().lower()
@@ -104,7 +109,7 @@ def voci(cartella: Path, lista: str):
             if len(libro) > 1:
                 raise SystemExit(f"la riga «{nome}» della pagina {p} di {lista} ha {len(libro)} link di manuale: il formato e' cambiato")
             if nome and libro:
-                righe.append((nome, libro[0][0], libro[0][1]))
+                righe.append((REFUSI.get(nome, nome), libro[0][0], libro[0][1]))
         if not righe:
             raise SystemExit(f"la pagina {p} della lista {lista} non ha voci: {f.name}")
         if p == 1:

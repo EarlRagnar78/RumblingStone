@@ -8729,3 +8729,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Testo:** fucine M7-D/E/F 25, 50 e 75 m sotto il cortile (595, 570, 545 m s.l.m.), uguali nel 372 e nel 1372; Altare di Terros 30 m dal fondo della sfera; Dauth C2 6 m sotto il chiostro; Dauth E 3 m (botola al condotto). Vincoli usati: Cuore 150 m sotto il cortile con volta di 40 m, baratro di 60 m del ponte 3Y, gallerie di Zeth e torri di ARC08-DEF-2. Scartati per le fucine 10 e 15 m (le torri non ci stanno), 20 m (la fenditura buca il livello di sotto) e 30 m (il fondo del ponte 3Y finirebbe al pari del Cuore).
 - **Questioni aperte:** fra il −3 e il Cuore restano 75 m di discesa senza scale scritte.
 - **Numero:** MS-0693, provvisorio fino all'unione su main.
+
+### MS-0694 · 2027-01-01 · R-406: i refusi della fonte nei nomi dei talenti
+
+- **Data:** 2027-01-01
+- **PR:** —
+- **ADR:** ADR-0204
+- **Nodo:** R-406
+- **Temi:** talenti refusi arkalseif unearthed arcana nomi doppi crystal keep
+- **Origine:** rilievo di Sourcery sulla PR 1203.
+- **Testo:** quattro nomi scritti male dalla lista del sito si correggono con la tabella `REFUSI` di `conta_per_nome.py`, letta dal conto e dall'estrattore. «Ability Enhancer» è confermato dall'indice di Crystal Keep; le altre grafie stanno nei dati PCGen o nella lista stessa.
+- **Misura:** righe di `talenti_nomi.toml` da 572 a 569 (due erano doppioni dei dati PCGen, una della riga giusta); nomi senza voce: 0, come prima.
+- **Questioni aperte:** «Inattentive» tiene due pagine del sito (88 e 91): può essere un tratto e un difetto con lo stesso nome, da vedere sul manuale.
+- **Rimandi:** R-406.
+- **Numero:** MS-0694.

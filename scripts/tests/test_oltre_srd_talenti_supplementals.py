@@ -30,6 +30,14 @@ class Supplementals(unittest.TestCase):
             if chiave.startswith("talenti."):
                 self.assertEqual(v["nel_repo"] + v.get("da_confermare", 0), v["voci"], chiave)
 
+    def test_i_refusi_della_fonte_non_sono_talenti(self):
+        from dmcore import talenti as T
+        for sbagliato, giusto in (("Ability Enchancer", "Ability Enhancer"), ("Inatenttive", "Inattentive"),
+                                  ("Vow of Decadance", "Vow of Decadence"),
+                                  ("Weapon Group (Slings and Thrown Weapon", "Weapon Group (Slings and Thrown Weapons)")):
+            self.assertNotIn(sbagliato, T.dati("dnd35")["talenti"])
+            self.assertIn(giusto, T.dati("dnd35")["talenti"])
+
     def test_il_lettore_trova_ogni_nome_e_il_generatore_non_li_sceglie(self):
         from dmcore import talenti as T
         with open(DATI, "rb") as f:

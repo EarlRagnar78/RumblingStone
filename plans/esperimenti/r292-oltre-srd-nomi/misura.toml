@@ -29,9 +29,9 @@ nel_repo = 257
 da_confermare = 35
 
 ["talenti.supplementals-35--5"]
-voci = 1982
-nel_repo = 1766
-da_confermare = 216
+voci = 1981
+nel_repo = 1768
+da_confermare = 213
 
 ["incantesimi.core-35--1"]
 voci = 606
@@ -142,7 +142,7 @@ nel_repo = 0
 "supplementals-35--5|Draconomicon" = [67, 67]
 "supplementals-35--5|Dragon Compendium" = [74, 49, 25]
 "supplementals-35--5|Dragon Magic" = [36, 36]
-"supplementals-35--5|Drow of the Underdark" = [57, 55, 2]
+"supplementals-35--5|Drow of the Underdark" = [57, 56, 1]
 "supplementals-35--5|Dungeon Master's Guide II" = [6, 6]
 "supplementals-35--5|Dungeonscape" = [10, 10]
 "supplementals-35--5|Elder Evils" = [25, 10, 15]
@@ -172,7 +172,7 @@ nel_repo = 0
 "supplementals-35--5|Stormwrack" = [24, 24]
 "supplementals-35--5|Tome of Battle: The Book of Nine Swords" = [38, 38]
 "supplementals-35--5|Tome of Magic" = [56, 54, 2]
-"supplementals-35--5|Unearthed Arcana" = [95, 39, 56]
+"supplementals-35--5|Unearthed Arcana" = [94, 40, 54]
 "supplementals-35--5|Weapons of Legacy" = [10, 10]
 
 [incantesimi_per_manuale]

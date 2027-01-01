@@ -614,4 +614,5 @@
 <text x="704.7" y="954" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Rocce/macerie</text>
 <use href="#pr_debris" x="678.7" y="958" width="20" height="20"/>
 <text x="704.7" y="973" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Detriti e travi crollate</text>
+<g class="cartiglio-quota"><rect x="50" y="86" width="250.14" height="46.2" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="175.07" y="104.01" font-size="15.66" font-weight="bold" text-anchor="middle" fill="#241c10">gallerie di Zeth, 570 m s.l.m.</text><text x="175.07" y="123.58" font-size="15.66" font-weight="bold" text-anchor="middle" fill="#241c10">−50 m sotto il cortile</text></g>
 </svg>

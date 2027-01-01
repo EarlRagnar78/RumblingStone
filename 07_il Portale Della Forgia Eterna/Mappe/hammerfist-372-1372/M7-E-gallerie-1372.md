@@ -37,6 +37,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 
 @north N
 @tipo tattica caverna
+@quota 570 m ; s.l.m., le gallerie di Zeth
+@dislivello −50 m ; sotto il cortile (livello 0) [CANONE — DM 2026-12-31, scelta delegata: 25 m per livello]
 @deroga percorso/solo-nel-pericolo ; il varco dei tre 🔴 e' sbarrato dal glifo ⚡ (Runa di Zeth, 4d8 su chi non e' nano): la runa custodisce il passaggio ed e' voluta
 @collega AA02 ; M7-D-livello-1-1372.md Z20
 @collega AA22 ; M7-F-fucina-grande-1372.md O02

@@ -8717,3 +8717,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** il DM non ha rivisto le copie derivate; CD 12 contro 14-15 sulla scalinata; l'ogre spremuto nello Zeth-A; la corda coi nodi senza simbolo.
 - **Rimandi:** R-268, MS-0645.
 - **Numero:** MS-0692.
+
+### MS-0693 · 2026-12-31 · Metri delle fucine di Hammerfist, di Terros e di Dauth sui cartigli
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-346
+- **Temi:** arc07 hammerfist fucine quote cartigli terros altare dauth cisterna mura zeth mina
+- **Origine:** il DM il 30/12 ha delegato la scelta («scegli la quota più ragionevole che fa quadrare anche le altre mappe» per le fucine, «scegli tu» per Terros e Dauth). Cifre approvate dal coordinatore.
+- **Testo:** fucine M7-D/E/F 25, 50 e 75 m sotto il cortile (595, 570, 545 m s.l.m.), uguali nel 372 e nel 1372; Altare di Terros 30 m dal fondo della sfera; Dauth C2 6 m sotto il chiostro; Dauth E 3 m (botola al condotto). Vincoli usati: Cuore 150 m sotto il cortile con volta di 40 m, baratro di 60 m del ponte 3Y, gallerie di Zeth e torri di ARC08-DEF-2. Scartati per le fucine 10 e 15 m (le torri non ci stanno), 20 m (la fenditura buca il livello di sotto) e 30 m (il fondo del ponte 3Y finirebbe al pari del Cuore).
+- **Questioni aperte:** fra il −3 e il Cuore restano 75 m di discesa senza scale scritte.
+- **Numero:** MS-0693, provvisorio fino all'unione su main.

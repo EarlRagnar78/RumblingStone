@@ -21,7 +21,8 @@ COLONNE:  A B C D E F G H
 
 @north N
 @tipo tattica interni
-@collega G02 ; fuori mappa ; la botola scende al condotto di scolo sotto le mura, da dove è entrata la cellula e da dove fugge
+@cartellino G02 ; condotto di scolo | −3 m
+@collega G02 ; fuori mappa ; la botola scende al condotto di scolo sotto le mura, da dove è entrata la cellula e da dove fugge; scende di 3 m [CANONE — DM 2026-12-31, scelta delegata]
 @collega E02 ; fuori mappa ; il camminamento nord, da cui si sente raspare, non ha una griglia
 @mark 1 ; B6 ; Sabotatore con la chiave (Ladro 7)
 @mark 2 ; D6 ; Guerriero drow (drow-fighter3-cr4); in alternativa un deathlock-cr8 (GS 4)

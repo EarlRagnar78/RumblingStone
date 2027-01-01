@@ -36,6 +36,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 
 @north N
 @tipo tattica interni
+@quota 595 m ; s.l.m., il corridoio della fucina
+@dislivello −25 m ; sotto il cortile (livello 0) [CANONE — DM 2026-12-31, scelta delegata: 25 m per livello]
 @collega Z20 ; M7-E-gallerie-1372.md AA02
 @collega C15 ; fuori mappa ; il livello 0 (sala del consiglio e corridoio principale) non ha una griglia tattica: M7-S lo mostra in sezione
 @mark 1 ; S17 ; Orchi che saccheggiano la fucina (stati C e D) (GS ½)

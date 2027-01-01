@@ -27,6 +27,7 @@ Il tag e il rilascio li crea il workflow Release (ADR-0100).
 
 ### Cambiato
 
+- Mappe: i cartigli delle quote dicono quanti metri. Le fucine di Hammerfist stanno a 25, 50 e 75 m sotto il cortile (piante M7-D, M7-E, M7-F, nel 372 e nel 1372), l'Altare di Terros a 30 m dal fondo della sfera, il cunicolo di Dauth C2 6 m sotto il chiostro e la botola di Dauth E a 3 m.
 - In stampa una scheda che sta in una colonna non si divide più fra colonne o pagine, e l'esportazione si ferma se succede. Restano fuori dal controllo le schede larghe o alte quasi una colonna.
 - Una tabella con la testata vuota stampa senza riga d'intestazione, e l'etichetta «MAPPA 5 REVISED» esce in stampa come «MAPPA 5».
 

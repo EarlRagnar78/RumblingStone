@@ -325,4 +325,5 @@
 <text x="490" y="955" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Muretto / copertura bassa (+4 CA)</text>
 <use href="#pr_table" x="464" y="959" width="20" height="20"/>
 <text x="490" y="974" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Tavolo e sedie</text>
+<g class="cartiglio-quota"><rect x="190" y="422" width="228.52" height="44.25" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="304.26" y="439.25" font-size="15" font-weight="bold" text-anchor="middle" fill="#241c10">fucina grande, 545 m s.l.m.</text><text x="304.26" y="458" font-size="15" font-weight="bold" text-anchor="middle" fill="#241c10">−75 m sotto il cortile</text></g>
 </svg>

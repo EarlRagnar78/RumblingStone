@@ -9,6 +9,7 @@
   ],
   "base_terrain": "🌫",
   "north": "N",
+  "dislivello": "+30 m ; dal fondo della sfera [CANONE — DM 2026-12-31, scelta delegata]",
   "regions": [
     {
       "terrain": "🟩",

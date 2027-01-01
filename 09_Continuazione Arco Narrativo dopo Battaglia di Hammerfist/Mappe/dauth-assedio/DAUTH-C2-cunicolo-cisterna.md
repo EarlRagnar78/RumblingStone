@@ -21,6 +21,7 @@ COLONNE:  A B C D E
 
 @north N
 @tipo tattica interni
+@dislivello −6 m ; sotto il chiostro [CANONE — DM 2026-12-31, scelta delegata]
 @collega C02 ; DAUTH-C1-chiostro-ospedale.md E06
 @mark 1 ; B5 ; Violet Fungus (SRD), solo se le cisterne sono guaste (GS 3)
 @mark 2 ; D6 ; Violet Fungus (SRD), solo se le cisterne sono guaste (GS 3)

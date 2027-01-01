@@ -9,6 +9,7 @@
   ],
   "base_terrain": "⬜",
   "north": "N",
+  "dislivello": "+1,5 m ; dais, sul pavimento della sala",
   "regions": [
     {
       "terrain": "🏰",

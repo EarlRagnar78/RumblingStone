@@ -286,4 +286,5 @@
 <text x="490" y="904" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Pilastro / mithral</text>
 <use href="#pr_table" x="464" y="908" width="20" height="20"/>
 <text x="490" y="923" font-size="10.5" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="normal">Tavolo e sedie</text>
+<g class="cartiglio-quota"><rect x="498" y="394" width="228.52" height="44.25" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="612.26" y="411.25" font-size="15" font-weight="bold" text-anchor="middle" fill="#241c10">fucina grande, 545 m s.l.m.</text><text x="612.26" y="430" font-size="15" font-weight="bold" text-anchor="middle" fill="#241c10">−75 m sotto il cortile</text></g>
 </svg>

@@ -61,6 +61,7 @@ LEGENDA · 🏰 roccia viva · ⬜ pavimento lavorato · 🟪 pilastro di mithra
 ══════════════════════════════════════════════════════════════════
 @north N
 @tipo tattica interni
+@dislivello +1,5 m ; dais, sul pavimento della sala
 @mark 1 ; I9 ; Belkram sul trono (Grande, I09-J10)
 ```
 

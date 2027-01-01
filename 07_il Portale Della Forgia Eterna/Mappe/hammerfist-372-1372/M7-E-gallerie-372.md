@@ -37,6 +37,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD AE AF 
 
 @north N
 @tipo tattica caverna
+@quota 570 m ; s.l.m., le gallerie di Zeth
+@dislivello −50 m ; sotto il cortile (livello 0) [CANONE — DM 2026-12-31, scelta delegata: 25 m per livello]
 @collega AA02 ; M7-D-livello-1-372.md Z20
 @collega AA22 ; M7-F-fucina-grande-372.md O02
 @mark 1 ; K10 ; Mastro Costruttore Zeth, col gesso e il martelletto

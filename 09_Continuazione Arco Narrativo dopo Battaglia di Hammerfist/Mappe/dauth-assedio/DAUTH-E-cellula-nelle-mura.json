@@ -10,6 +10,7 @@
  ],
  "base_terrain": "🏰",
  "north": "N",
+  "cartellini": ["G02 ; condotto di scolo | −3 m"],
  "regions": [
   {
    "terrain": "⬜",
@@ -66,7 +67,7 @@
     1
    ],
    "label": "Botola in fondo al corridoio cieco",
-   "collega": "fuori mappa ; la botola scende al condotto di scolo sotto le mura, da dove è entrata la cellula e da dove fugge"
+   "collega": "fuori mappa ; la botola scende al condotto di scolo sotto le mura, da dove è entrata la cellula e da dove fugge; scende di 3 m [CANONE — DM 2026-12-31, scelta delegata]"
   },
   {
    "type": "🔼",

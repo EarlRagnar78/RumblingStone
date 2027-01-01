@@ -35,6 +35,8 @@ COLONNE:  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC AD
 
 @north N
 @tipo tattica interni
+@quota 545 m ; s.l.m., la fucina grande
+@dislivello −75 m ; sotto il cortile (livello 0) [CANONE — DM 2026-12-31, scelta delegata: 25 m per livello]
 @collega O02 ; M7-E-gallerie-372.md AA22
 @mark 1 ; P5 ; Fabbri al lavoro per l'alba
 ```

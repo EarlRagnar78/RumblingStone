@@ -357,6 +357,7 @@ vista sul Piano oscuro fuori; aria pura dentro. Acustica: ogni colpo è un tuono
 @north N
 @taglia K8 ; Enorme
 @tipo tattica interni
+@dislivello +30 m ; dal fondo della sfera [CANONE — DM 2026-12-31, scelta delegata]
 ```
 - **Tipo / scala**: tattica BOSS, sfera Ø 60 m. **Terros l'Antico, CR 15, 348 pf**.
 - **Terreno & altitudini**: **ZERO-G** ovunque (🌫️) tranne l'**Altare** centrale

@@ -131,4 +131,5 @@
 <use href="#pr_table" x="46" y="627" width="18" height="18"/>
 <text x="73" y="640" font-size="11" fill="#3b2e1e">🪑 — Tavolo e sedie</text>
 <!-- fonte: DAUTH-E-cellula-nelle-mura.md · SVG generato da scripts/render_map_svg.py (stile pergamena) · non modificare a mano -->
+<g class="cartiglio-quota"><path d="M228 252L228 122" stroke="#241c10" stroke-width="2.5"/><circle cx="228" cy="122" r="7" fill="#241c10"/><rect x="78" y="252" width="174.6" height="44.25" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="165.3" y="269.25" font-size="15" font-weight="bold" text-anchor="middle" fill="#241c10">condotto di scolo</text><text x="165.3" y="288" font-size="15" font-weight="bold" text-anchor="middle" fill="#241c10">−3 m</text></g>
 </svg>

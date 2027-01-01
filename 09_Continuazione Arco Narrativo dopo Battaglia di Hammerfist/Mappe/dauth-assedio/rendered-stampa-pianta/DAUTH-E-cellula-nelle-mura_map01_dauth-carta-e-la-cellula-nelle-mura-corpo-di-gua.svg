@@ -90,4 +90,5 @@
 <text x="380" y="300.3" font-size="11.3" text-anchor="middle" fill="#2e2316" font-weight="normal" font-style="normal">6</text>
 <text x="408" y="300.3" font-size="11.3" text-anchor="middle" fill="#2e2316" font-weight="normal" font-style="normal">7,5</text>
 <text x="422" y="289" font-size="11.3" text-anchor="start" fill="#2e2316" font-weight="normal" font-style="italic">metri</text>
+<g class="cartiglio-quota"><path d="M450 220L450 90" stroke="#241c10" stroke-width="2.5"/><circle cx="450" cy="90" r="7" fill="#241c10"/><rect x="300" y="220" width="174.6" height="44.25" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="387.3" y="237.25" font-size="15" font-weight="bold" text-anchor="middle" fill="#241c10">condotto di scolo</text><text x="387.3" y="256" font-size="15" font-weight="bold" text-anchor="middle" fill="#241c10">−3 m</text></g>
 </svg>

@@ -10,6 +10,8 @@
  ],
  "base_terrain": "🏰",
  "north": "N",
+  "quota": "595 m ; s.l.m., il corridoio della fucina",
+  "dislivello": "−25 m ; sotto il cortile (livello 0) [CANONE — DM 2026-12-31, scelta delegata: 25 m per livello]",
  "regions": [
   {
    "terrain": "⬜",

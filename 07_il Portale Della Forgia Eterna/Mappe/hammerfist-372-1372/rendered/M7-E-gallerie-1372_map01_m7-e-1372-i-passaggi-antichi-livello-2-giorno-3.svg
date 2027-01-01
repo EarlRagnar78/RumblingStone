@@ -222,4 +222,5 @@
 <use href="#pr_pit" x="522.0" y="1032" width="18" height="18"/>
 <text x="549.0" y="1045" font-size="11" fill="#3b2e1e">🕳 — Voragine / buco</text>
 <!-- fonte: M7-E-gallerie-1372.md · SVG generato da scripts/render_map_svg.py (stile pergamena) · non modificare a mano -->
+<g class="cartiglio-quota"><rect x="50" y="84" width="250.14" height="46.2" rx="6" fill="#f3ead2" stroke="#241c10" stroke-width="2"/><text x="175.07" y="102.01" font-size="15.66" font-weight="bold" text-anchor="middle" fill="#241c10">gallerie di Zeth, 570 m s.l.m.</text><text x="175.07" y="121.58" font-size="15.66" font-weight="bold" text-anchor="middle" fill="#241c10">−50 m sotto il cortile</text></g>
 </svg>

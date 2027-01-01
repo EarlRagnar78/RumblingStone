@@ -86,9 +86,10 @@ LEGENDA · ⛰️ roccia · 🔔 campane · 🗼 torri · 🚪 porte · la posti
 
 - **Tipo**: sezione schematica, solo per il DM. Non è una griglia di
   combattimento: le griglie sono M7-B, M7-D, M7-E e M7-F.
-- **I livelli**: sotto la montagna le quote non sono scritte in nessun master,
-  quindi la sezione dà l'ordine e non i metri. Le misure delle sale vengono
-  dalle griglie. In superficie le ha fissate il DM `[CANONE — DM 2026-10-22]`: la piana
+- **I livelli**: sono a 25 m l'uno dall'altro: il −1 sta 25 m sotto il
+  cortile, il −2 a 50 m, il −3 a 75 m `[CANONE — DM 2026-12-31, scelta
+  delegata]`. Il disegno resta non in scala e le misure delle sale vengono
+  dalle griglie. In superficie le quote le ha fissate il DM `[CANONE — DM 2026-10-22]`: la piana
   dell'orda a 0, la spianata degli arieti a +80, porta e cortile (il livello 0
   di questa sezione) a +100, la torre nord a +120. Il profilo è sotto la
   pianta di M7-A, nell'[Atlante](ARC07-MAPPE-DEFINITIVO.md).

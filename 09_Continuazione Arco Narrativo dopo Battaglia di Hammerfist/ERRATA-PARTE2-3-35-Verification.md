@@ -79,7 +79,7 @@ lista di buff pre-cast con **durate esplicite** e **2 effetti a innesco**. CR sa
 ### Blocco corretto (SRD 3.5)
 
 ```
-**Azarr Kul — Alto Wyrmlord di Tiamat (versione B5, CR 17)**
+**Azarr Kul — Alto Wyrmlord di Tiamat (versione B5, CR 18)**
 - Taglia/Tipo: Medio Umanoide (hobgoblin, mezzodrago blu)
 - DV: Chierico 12 / Guerriero 4 (12d8 + 4d10 + 64 Cos ; pf ~155)  [era 14d8, ~119]
 - Iniziativa: +1
@@ -89,7 +89,7 @@ lista di buff pre-cast con **durate esplicite** e **2 effetti a innesco**. CR sa
        → durante *righteous might*: taglia Grande, CA 27 (−1 taglia, +2 nat), contatto 13
 - BAB / Lotta: +13 / +18 (Str 20 ; +19 sotto righteous might, taglia Grande)
 - TS: Temp +15, Rif +7, Vol +15  [+2 dai livelli di chierico in più]
-- Caratteristiche: For 20, Des 12, Cos 18, Int 12, Sag 22 (pietra ioun sfera blu, +2), Car 16  [fino al 2026-11-19 Sag 20: le CD sotto erano già quelle di Sag 22, come la scheda viva `Bestiario/villain/Azarr_Kul/azarr-kul-final-cr17.md`; scelta del DM sulla card del 2026-11-19]
+- Caratteristiche: For 20, Des 12, Cos 18, Int 12, Sag 22 (pietra ioun sfera blu, +2), Car 16  [fino al 2026-11-19 Sag 20: le CD sotto erano già quelle di Sag 22, come la scheda viva `Bestiario/villain/Azarr_Kul/azarr-kul-final-cr18.md`; scelta del DM sulla card del 2026-11-19]
 
 **Attacco:**
 - Spadone sacrificale +2 +21/+16/+11 (2d6+9, 19-20/×2; +2d6 vs buoni)
@@ -218,7 +218,7 @@ Fonte tabella esiti: `Bestiario/villain/Sethrax_il_Velato/Sethrax.md`. In scena 
 
 ## 6. CATCH DI COERENZA (trovato durante la verifica — fuori 3.5 ma importante)
 
-`Bestiario/villain/Azarr_Kul/azarr-kul-final-cr17.md` (riga Summary)
+`Bestiario/villain/Azarr_Kul/azarr-kul-final-cr18.md` (riga Summary)
 diceva ancora **"mounts Tyrgarun"** — **contraddice D11 v2 e la sessione A7**
 (Azarr Kul **NON** cavalca Tyrgarun; il drago è terrore dei cieli separato,
 inchiodato dal Mythal). **Corretto in place** (vedi §7). Anche il CR del file
@@ -261,7 +261,7 @@ place quando si tocca il file, o si tengono come **checklist di verifica al tavo
 2. `Arco-Post-Hammerfist-P2B-Torneo-STATBLOCCHI-COMPLETO.md` — CA contatto/colto, raffica monaci, RI.
 3. `Arco-Post-Hammerfist-P2A-Torre-PARTE4-STATBLOCCHI-Zalkatar.md` — RI non cumulativa, azioni 3.5.
 4. `Arco-Post-Hammerfist-P3-BATTAGLIA-FINALE-STATBLOCCHI-EPICI.md` — ✅ Azarr Kul fatto; Erinni/Avatar note.
-5. `Bestiario/villain/Azarr_Kul/azarr-kul-final-cr17.md` — ✅ Tyrgarun coerenza fatta.
+5. `Bestiario/villain/Azarr_Kul/azarr-kul-final-cr18.md` — ✅ Tyrgarun coerenza fatta.
 
 ---
 

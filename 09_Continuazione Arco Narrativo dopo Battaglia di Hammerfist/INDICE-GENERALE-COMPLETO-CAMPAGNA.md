@@ -24,7 +24,7 @@ File dedicati in `Bestiario/villain/` e `Bestiario/png/`. Ogni cartella contiene
 |---|---|---|---|---|
 | **Il Collezionista (Rakshasa)** | `Bestiario/villain/Il_Collezionista_Rakshasa/Il_Collezionista_Rakshasa.md` | 17–19 | Shadow mastermind; manipola Varis, Sal, Sonjak | 5/8 |
 | **Salvatore "Sal" / Vatore** | `Bestiario/villain/Salvatore/Salvatore.md` | 14 | Spia temporale; mercante del deserto; fornitore statue vive | 0/6 |
-| **Azarr Kul** | `Bestiario/villain/Azarr_Kul/Azarr_Kul/Azarr_Kul.md` | 15 | Alto Wyrmlord di Tiamat; boss Fase 3 Rethmar (combatte a terra — Tyrgarun è un incontro separato, non una cavalcatura, D11 v2) | 9/18 |
+| **Azarr Kul** | `Bestiario/villain/Azarr_Kul/Azarr_Kul/Azarr_Kul.md` | 18 | Alto Wyrmlord di Tiamat; boss Fase 3 Rethmar (combatte a terra — Tyrgarun è un incontro separato, non una cavalcatura, D11 v2) | 9/18 |
 | **Sonjak / Matrona Sajak** | `Bestiario/villain/Sonjak/Sonjak.md` | 13 | Matrona Drow, comanda forze sotterranee; datore di lavoro di Sal | 4/8 |
 | **Conte Valerius** | `Bestiario/villain/Conte_Valerius/Conte_Valerius/Conte_Valerius.md` | 6/14★ | Villain politico; finanzia la Mano Rossa; non si batte in combat | 2/8 |
 | **Maestro Varis "Seta-Argento"** | `Bestiario/png/Varis_Seta_Argento/Varis_Seta_Argento.md` | 6 | Broker urbano Rethmar; anello della catena statue vive | — |
@@ -150,7 +150,7 @@ File dedicati in `Bestiario/villain/` e `Bestiario/png/`. Ogni cartella contiene
 |---|---|
 | `Quest 1 – Druida Hellas: Il Cerchio Sacro della Foresta.md` | ⚠️ storico/deprecato — Versione originale quest |
 | `ERRATA-PARTE1-Quest-Hellas-35-Verification.md` | Correzioni 3.5 SRD — stat blocks, action economy (bonus action→swift), Touch/FF AC, BAB/Grapple |
-| `ERRATA-PARTE2-3-35-Verification.md` | Verifica 3.5 di P2A/P2B/LHESPER/P3 + **upscale del boss finale** (Azarr Kul → Chierico 12/Guerriero 4, CR 17); attacchi naturali Regiarix, taglia Saarvith, catch coerenza Tyrgarun |
+| `ERRATA-PARTE2-3-35-Verification.md` | Verifica 3.5 di P2A/P2B/LHESPER/P3 + **upscale del boss finale** (Azarr Kul → Chierico 12/Guerriero 4, CR 18); attacchi naturali Regiarix, taglia Saarvith, catch coerenza Tyrgarun |
 | `Arco-Post-Hammerfist-TESORO-WBL-AUDIT.md` | **Audit tesoro (WBL 3.5)** — distribuzione ~380k mo eq. per incontro (Lhesper hoard, Torre, Torneo, Rethmar); corregge il gap ~8× dell'INDICE §Loot |
 | `Arco-Post-Hammerfist-BANCHI-E-MERCATI.md` | **I banchi**: dove si compra, si vende e si baratta (Cerchio, Dauth, Torre, campi drow, recinti di loxo e centauri, Rethmar, Channathgate, Sal, il Collezionista), con prezzi SRD, quantità, limiti d'acquisto e casse; §9 le monete antiche |
 | `Arco-Post-Hammerfist-LOCANDE.md` | **Le locande**: dove si dorme a Dauth, Rethmar e Channathgate quartiere per quartiere, coi prezzi a notte, le stanze libere e cosa si sente al bancone |
@@ -430,7 +430,7 @@ Consiglio saltata. Split-party solo come variante.
 | File | Tipo |
 |---|---|
 | `Arco-Post-Hammerfist-P3-BATTAGLIA-FINALE-RETHMAR-STRUTTURA.md` | Overview completa 5 fasi |
-| `Arco-Post-Hammerfist-P3-BATTAGLIA-FINALE-STATBLOCCHI-EPICI.md` | Stat blocks epici (Azarr Kul CR 15, Avatar Tiamat CR 17, Erinni, Arcimaghi, Ghostlord ally, 300 nani, Githyanki Knights) |
+| `Arco-Post-Hammerfist-P3-BATTAGLIA-FINALE-STATBLOCCHI-EPICI.md` | Stat blocks epici (Azarr Kul CR 18, Avatar Tiamat CR 17, Erinni, Arcimaghi, Ghostlord ally, 300 nani, Githyanki Knights) |
 | `Arco-Post-Hammerfist-P3-BATTAGLIA-FINALE-ESITI-CONSEGUENZE.md` | Sistema VP, esiti A–F, conseguenze PG, epilogo |
 | `Arco-Post-Hammerfist-P3-BATTAGLIA-FINALE-MYTHAL-FOCUS-PG-SCENA-EROICA.md` | Scene eroiche PG-specifiche durante Mythal (+ §8 varianti per stato PG, C4) |
 | `Arco-Post-Hammerfist-P3-BATTAGLIA-FINALE-EVENT-DECK.md` | **⭐ Il Mazzo Eventi (C7)** — 14 carte-crisi giocabili dal Day 40 al Day 45, la battaglia a scene scelte dai PG (D13). Motore in STRUTTURA §9 (C1) |
@@ -491,7 +491,7 @@ Consiglio saltata. Split-party solo come variante.
 
 **Contenuti:**
 
-- **Azarr Kul** appare (CR 15 Cleric 10/Fighter 4, hobgoblin mezzo-drago blu), combatte **a terra**
+- **Azarr Kul** appare (CR 18 Cleric 12/Fighter 4, hobgoblin mezzo-drago blu), combatte **a terra**
 - **Tyrgarun**, drago blu molto vecchio (CR 19), NON è una sua cavalcatura (D11 v2): è il terrore dei cieli della Fase 1 (hazard di bombardamento), poi minaccia aerea a orologeria in Fase 2-3, e viene inchiodato a terra dal Mythal solo in Fase 4 — incontro separato, vedi `Arco-Post-Hammerfist-P3-BATTAGLIA-FINALE-RETHMAR-STRUTTURA.md` §6
 - Final Boss Battle multi-phase epic:
   - Sotto-fase A: Avvicinamento, Azarr Kul + guardia scelta (CR 16)

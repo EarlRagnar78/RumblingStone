@@ -8,16 +8,16 @@ Adatta leggermente pf o incantesimi alla potenza reale del tuo gruppo.
 
 ---
 
-## 1. Azarr Kul – Warpriest di Tiamat (versione finale, CR 17)
+## 1. Azarr Kul – Warpriest di Tiamat (versione finale, CR 18)
 
 > **⚠️ Aggiornato B5 (ERRATA-PARTE2-3):** upscale strutturale da
 > Chierico 10/Guerriero 4 (~119 pf, CR 15) a **Chierico 12/Guerriero 4 (156 pf,
-> CR 17)**, con lista buff pre-cast e 2 effetti a innesco. Dettaglio, tabella buff e inneschi:
+> CR 18)**, con lista buff pre-cast e 2 effetti a innesco. Dettaglio, tabella buff e inneschi:
 > `ERRATA-PARTE2-3-35-Verification.md` §1. **NON cavalca Tyrgarun** (D11 v2): il
 > drago è terrore dei cieli separato, inchiodato dal Mythal in Fase 4. La **scena**
 > con l'Avatar di Tiamat (§2) resta **CR 18** — i CR non si sommano.
 > I conti di questo blocco sono rifatti sull'SRD 3.5 e coincidono con la scheda del
-> Bestiario (`Bestiario/villain/Azarr_Kul/azarr-kul-final-cr17.md`), che è la fonte
+> Bestiario (`Bestiario/villain/Azarr_Kul/azarr-kul-final-cr18.md`), che è la fonte
 > dei numeri; dove l'ERRATA scrive valori diversi, valgono questi.
 
 Basato su Azarr Kul di Red Hand of Doom, potenziato per lo scontro finale.[web:55][web:108]

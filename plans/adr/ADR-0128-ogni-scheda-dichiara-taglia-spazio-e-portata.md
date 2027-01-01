@@ -1,6 +1,6 @@
 # ADR-0128 — Ogni scheda dichiara taglia, spazio e portata
 
-**Stato**: proposta (2026-11-10)
+**Stato**: accettata (2026-12-31, Jfs: «3 si con la consigliata», cmsg_019sykApdKEBBe8D8NJyiFEGVwQEpop3ySFyPEFzp3Sqvm; proposta il 2026-11-10)
 **Data**: 2026-11-10
 **Decisione-fonte**: il DM (Jfs), 2026-11-10, nel thread dello standard del volume: «tutte le schede non hanno né taglia né portata, ed è necessario per sapere quanti quadretti occupano e quanto minacciano»; da controllare contro i migliori AP, correggere in tutti i booklet, far leggere a playtester, DM e developer, e vedere se entra come standard.
 **Rapporti**: emenda [ADR-0105](ADR-0105-ogni-creatura-esce-nello-stesso-riquadro.md) (il riquadro unico) e la riga dell'incontro di [ADR-0122](ADR-0122-il-volume-segue-lo-schema-degli-adventure-path.md); i dati stanno nel plugin della famiglia d20 ([ADR-0111](ADR-0111-il-sistema-di-gioco-e-un-plugin-di-dati.md)).

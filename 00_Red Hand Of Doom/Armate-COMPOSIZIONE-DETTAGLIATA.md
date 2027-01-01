@@ -345,7 +345,7 @@ Tutti marcati `[CANONE — DM 2026-05-05]`; fonte AP RHoD + SRD/MM/FRCS.
 | Zarim (Illithid luogotenente) | 12 | `Bestiario/villain/Zarim/zarim-illithid-luogotenente-cr12.md` | 09 P2B Torneo |
 | Xal'thor (Illithid Commander) | 14 | `Bestiario/villain/Xal_thor/xal-thor-illithid-commander-cr14.md` | 09 P2B Day 3 |
 | Ondata Giganti — mass wave | 15 | `Bestiario/mostri/ondata-giganti-fanteria-cr15.md` | 09 Fase 1-3 |
-| Azarr Kul (finale) | 17 | `Bestiario/villain/Azarr_Kul/azarr-kul-final-cr17.md` | 09 Fase 3 |
+| Azarr Kul (finale) | 18 | `Bestiario/villain/Azarr_Kul/azarr-kul-final-cr18.md` | 09 Fase 3 |
 | Avatar di Tiamat | 17 | `Bestiario/villain/Avatar_Tiamat/avatar-tiamat-cr17.md` | 09 Fase 3 climax |
 
 ### 16b. Ghostlord Branch (Undead Aberration)
@@ -402,7 +402,7 @@ Tutti marcati `[CANONE — DM 2026-05-05]`; fonte AP RHoD + SRD/MM/FRCS.
 | 09 P3 Fase 1 | Mano Rossa assault §1-4, Abithriax §5, Razorfiend §6 |
 | 09 P3 Fase 2 | Ghostlord §14, Ritualisti (warpriest §4) |
 | 09 P3 Fase 3 | Azarr Kul §7, Razorfiend §6 (green/white) |
-| 09 P3 Fase 4 | Boss epici + Mythal + §16a-d (Azarr Kul CR15, Tiamat CR17, Rakshasa CR18) |
+| 09 P3 Fase 4 | Boss epici + Mythal + §16a-d (Azarr Kul CR18, Tiamat CR17, Rakshasa CR18) |
 
 ---
 

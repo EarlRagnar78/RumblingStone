@@ -1,10 +1,10 @@
-# azarr-kul-final-cr17 [CANONE — DM 2026-05-05]
+# azarr-kul-final-cr18 [CANONE — DM 2026-05-05]
 
-**Faction**: red-hand | **Role**: boss-warpriest-dragonrider | **Environment**: any | **CR**: 17
+**Faction**: red-hand | **Role**: boss-warpriest | **Environment**: any | **CR**: 18
 
 ```statblocco
-gs: 17
-tipo: Medium dragon (augmented humanoid, goblinoid), Chierico 12 / Guerriero 4, LM
+gs: 18
+tipo: Medium dragon (augmented humanoid, goblinoid), hobgoblin mezzodrago blu, Chierico 12 / Guerriero 4, LM
 taglia: Media
 spazio: 1,5 m
 portata: 1,5 m
@@ -19,7 +19,7 @@ attributi: For 20 Des 12 Cos 20 Int 12 Sag 22 Car 16
 attacchi:
   - Mischia spadone sacrilego +2 +21/+16/+11 (2d6+11, 19-20/×2, +2d6 contro i buoni)
 voci:
-  - GS 17, la versione B5 dell'ERRATA-PARTE2-3
+  - GS 18; i numeri sono la versione B5 dell'ERRATA-PARTE2-3
   - Pre-buff completo (Grande): CA 36, pf 186, spadone +28/+23/+18/+13 (3d6+19), RD 6/bene
   - Incantatore di livello 14 (chierico 12, SAG +6); al giorno 6/7+1/6+1/5+1/4+1/4+1/3+1; CD 16 + livello
   - Soffio 1/giorno (SRD) o ogni 1d4 round (dono di Tiamat): linea 18 m di elettricità, 6d8, Rifl CD 23
@@ -63,14 +63,14 @@ Medium dragon (augmented humanoid, goblinoid): hobgoblin mezzodrago blu, **Chier
 - **Mezzodrago blu**: immunità a elettricità, sonno e paralisi; scurovisione 18 m, visione crepuscolare.
 
 
-Benchmark: PF T1-1 riga 17: CA 31 sotto (−1; pre-buff 36 sopra) / pf 156 sotto (pre-buff 186, contro 270) / attacco +21 sotto (pre-buff +28 sopra) / danno pieno pre-buff ~118 sopra (90) / CD 22 sotto (24) / TS buono +19 in linea (20). Per l'SRD un hobgoblin mezzodrago di 16 livelli vale GS 18 (16 + 2 del modello); i numeri lo tengono fra 16 e 17.
+Benchmark: PF T1-1 riga 17: CA 31 sotto (−1; pre-buff 36 sopra) / pf 156 sotto (pre-buff 186, contro 270) / attacco +21 sotto (pre-buff +28 sopra) / danno pieno pre-buff ~118 sopra (90) / CD 22 sotto (24) / TS buono +19 in linea (20). Per l'SRD un hobgoblin mezzodrago di 16 livelli vale GS 18 (16 + 2 del modello), e dal 31/12/2026 la scheda dichiara 18 per scelta del DM; al benchmark PF i numeri, invariati, restano fra 16 e 17.
 
 Notes: Alto Wyrmlord di Tiamat, boss della Fase 3 a Rethmar (arco 09). Combatte a terra e NON cavalca Tyrgarun (D11 v2). Dossier: `Azarr_Kul/Azarr_Kul.md`.
 
 - Scale HP/AC/attacks by ±10% to tune difficulty at the table.
 - AP canon names preserved; mechanics derived from SRD/MM/FRCS only, the non-SRD pieces marked.
 
-Boost log: adozione della versione B5 di ERRATA-PARTE2-3 (livelli di classe) con conti rifatti sull'SRD — GS 15 → 17 — il blocco generato a 82 pf era sotto di due GS per un boss finale.
+Boost log: adozione della versione B5 di ERRATA-PARTE2-3 (livelli di classe) con conti rifatti sull'SRD — GS 15 → 17 — il blocco generato a 82 pf era sotto di due GS per un boss finale. GS 17 → 18 il 2026-12-31: regola SRD del mezzodrago (+2), scelta del DM; numeri di gioco invariati.
 
 > <!-- storico -->
 > Versione superata (blocco generato dai parametri della scheda, ADR-0034, chierico 15 senza guerriero).

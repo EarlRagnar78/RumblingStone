@@ -2055,9 +2055,13 @@ def grado_di_sfida(p: Path) -> "tuple[list[dict], list[dict]]":
     with contextlib.redirect_stderr(io.StringIO()):
         blocchi = list(C._recinti_del_master(s.testo))
     trovata = _base_del_blocco(s.testo, blocchi[0]["sb"], len(blocchi) == 1, sistema, dal_titolo=True) if blocchi else None
-    if trovata is None and blocchi and "undead" in (blocchi[0]["sb"].tipo or "").lower():     # la base dichiarata accanto a un modello, che qui sa applicare il suo grado
-        trovata = _base_del_blocco(s.testo, blocchi[0]["sb"], len(blocchi) == 1, sistema, col_modello=True)
     dove = " ".join((s.tipo or "", righe[0] if righe else "", p.stem.replace("-", " ")))
+    # la base dichiarata accanto a un modello, che qui sa applicare il suo grado: i non morti, e chi dichiara
+    # nel `tipo` un archetipo noto (R-245, «archetipo Gigante»)
+    noto = GS.modello_noto(dove, tabella)
+    if trovata is None and blocchi and ("undead" in (blocchi[0]["sb"].tipo or "").lower()
+                                        or (noto is not None and noto[0] == "giant")):
+        trovata = _base_del_blocco(s.testo, blocchi[0]["sb"], len(blocchi) == 1, sistema, col_modello=True)
     voce = trovata[1] if trovata else None
     if voce is None and dv_razziali > 1:
         # per il grado di sfida basta il nome: lo confermano il tipo e, in `GS.atteso`, i dadi vita razziali

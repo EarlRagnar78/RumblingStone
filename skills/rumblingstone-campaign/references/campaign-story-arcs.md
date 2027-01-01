@@ -121,7 +121,7 @@ Battle of Rethmar (Arc 09-P3, 5 Phases):
     Phase 0: Night of the Drow (temple sabotage — Sonjak/Il Collezionista faction)
     Phase 1: Siege (horde + Giants + Githyanki + drow; multiple dragon colors)
     Phase 2: Draconic ritualists (10-round Avatar of Tiamat summoning)
-    Phase 3: Azarr Kul (CR 15, fights on foot) — Tyrgarun (Very Old Blue Dragon CR 19) is a separate encounter, grounded only once the Phase 4 Mythal completes (D11 v2)
+    Phase 3: Azarr Kul (CR 18, fights on foot) — Tyrgarun (Very Old Blue Dragon CR 19) is a separate encounter, grounded only once the Phase 4 Mythal completes (D11 v2)
     Phase 4: Circle of Eight Mythal (7 rounds) + animated city statues
 ```
 

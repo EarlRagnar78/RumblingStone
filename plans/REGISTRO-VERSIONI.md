@@ -3,7 +3,7 @@
 
 # Registro delle versioni
 
-- **13** approvate e non su main
+- **11** approvate e non su main
 - **23** aspettano Jfs
 - **6** rischiano di perdersi
 
@@ -26,8 +26,6 @@ non c'è.
 | **GIORNO32 v1** | ARC-09: il Giorno 32 in due serate | 2026-12-30 | approvata | sì (`cmsg_019sykApdKEBBe8D8NJyiFEGXRVxR8Fm99uBNJUzCZyyRA`) | no | conseguenze-2026-12-26/ | Conseguenze | PR del suo nodo |
 | **ARC09-SCELTE v1** | ARC-09: Rihan 12°, Avatar 19, Azarr com'è, altre scelte. Su main solo in parte | 2026-12-31 | approvata | sì (`cmsg_019sykApdKEBBe8D8NJyiFEGQYHJf9nJ3YAYsnj7iGnCP2`) | no | conseguenze-2026-12-26/SCELTE-ARC09.md | Conseguenze | serie di PR |
 | **FUCINE-QUOTE v1** | Profondità delle fucine, Altare, Dauth | 2026-12-31 | approvata | sì (`cmsg_019sykApdKEBBe8D8NJyiFEGE9WHgWYo5EJEYydvzTqGXY`) | no | quote-mappe/fucine-quote.bundle | Chiudere RENDER-MAPPE | aprire la PR |
-| **ADR-VOLUME v1** | ADR-0122 e ADR-0128 (volume del DM, taglia sulle schede) | 2026-12-31 | approvata | sì (`cmsg_019sykApdKEBBe8D8NJyiFEGVwQEpop3ySFyPEFzp3Sqvm`) | no | ramo locale claude/r245 | Mettere in ordine | spingere il ramo (vedi C) |
-| **AZARR-GS18 v1** | Azarr Kul a GS 18 e gli scontri di ARC-09 tarati sul 14° livello | 2026-12-31 | approvata | sì (`cmsg_019sykApdKEBBe8D8NJyiFEGJqw3LfinnmebBLr32yB4V7`) | no | ramo locale claude/r245 (copia in ordine-repo-2026-12-30/rami/) | Mettere in ordine | PR al via del coordinatore |
 | **S26** | Scheda dell'eroe campale: base approvata, forma congelata<br>dati: `docs/reference/dati-obbligatori/eroe-yrsa.toml`<br>dati: `docs/reference/dati-obbligatori/eroe-harbek.toml`<br>dati: `docs/reference/dati-obbligatori/eroe-dara.toml`<br>dati: `docs/reference/dati-obbligatori/eroe-nala.toml`<br>dati: `docs/reference/dati-obbligatori/eroe-borin.toml`<br>dati: `docs/reference/dati-obbligatori/eroe-ragnhild.toml`<br>con la forma (`--forma`) | 2027-01-01 | approvata | sì (`cmsg_019sykApdKEBBe8D8NJyiFEGA4z1TAcn6MGZMo6AYgCjj9`) | no | campale-chiarezza-2026-12-31/libretto-v2/s26-hammerfist.pdf e s26-prove.pdf | Chiarezza campale | controllare e correggere i dati, integrare gesti e capacità dalle schede complete |
 
 ## Aspettano Jfs
@@ -72,6 +70,8 @@ non c'è.
 | **MAPPE-CAMPALI v11** | Lo stile delle mappe della campale | 2026-12-25 | approvata | sì (`cmsg_019sykApdKEBBe8D8NJyiFEGFE4cjQ5mzK2fdEem9Rb43U`) | sì (#1206) | battaglia-campale/mappe-nuove/v11/ e stile/ | Manuale campale | nessuno: è su main |
 | **MAPPE-SCRITTE v1** | Altre mappe di ARC-08: solo scritte più leggibili. La regola delle sole scritte è richiesta di Jfs; il sì alle 12 mappe fatte è una lettura del coordinatore | 2026-12-25 | mostrata | no | no | simboli-mappe/r339-patch/, r376/ | Chiudere RENDER-MAPPE | PR o scarto |
 | **SONJAK-ANIME v1** | ARC-09: Xilthra, la missione delle anime | 2026-12-30 | mostrata | no | no | conseguenze-2026-12-26/SONJAK-DUE-PADRONE.md, ANIME-DI-LOLTH.md | Conseguenze | PR del suo nodo |
+| **ADR-VOLUME v1** | ADR-0122 e ADR-0128 (volume del DM, taglia sulle schede) | 2026-12-31 | approvata | sì (`cmsg_019sykApdKEBBe8D8NJyiFEGVwQEpop3ySFyPEFzp3Sqvm`) | sì (#1209) | plans/adr/ADR-0122-il-volume-segue-lo-schema-degli-adventure-path.md | Mettere in ordine | nessuno: è su main |
+| **AZARR-GS18 v1** | Azarr Kul a GS 18 e gli scontri di ARC-09 tarati sul 14° livello | 2026-12-31 | approvata | sì (`cmsg_019sykApdKEBBe8D8NJyiFEGJqw3LfinnmebBLr32yB4V7`) | sì (#1209) | Bestiario/villain/Azarr_Kul/azarr-kul-final-cr18.md | Mettere in ordine | nessuno: è su main |
 | **STAMPA-6GEN v2** | Pacchetto del 6/1 con l'ondata, 89 fogli | 2026-12-31 | mostrata | no | no | battaglia-campale/da-stampare-6-gennaio/ | Manuale campale | scelta vecchio/nuovo |
 | **STAMPA-6GEN v1** | Pacchetto precedente, riserva | 2026-12-25 | bozza | no | no | battaglia-campale/da-stampare-6-gennaio/versione-25-dicembre/, congelati-per-il-6-gennaio/ | Manuale campale | tenere |
 | **REGOLE-CAMPALE v3** | Regole nuove coi dadi, manuale IT/EN | 2026-12-31 | bozza | no | no | campale-chiarezza-2026-12-31/manuale/ | Chiarezza campale | dopo la scheda |

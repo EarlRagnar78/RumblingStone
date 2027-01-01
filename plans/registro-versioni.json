@@ -189,12 +189,13 @@
       "stato": "approvata",
       "approvata_da_jfs": true,
       "link": "cmsg_019sykApdKEBBe8D8NJyiFEGVwQEpop3ySFyPEFzp3Sqvm",
-      "su_main": false,
-      "percorso": "ramo locale claude/r245",
+      "su_main": true,
+      "percorso": "plans/adr/ADR-0122-il-volume-segue-lo-schema-degli-adventure-path.md",
       "thread": "Mettere in ordine",
       "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGWktbqDeNLMhQH6xsbf9skD",
-      "prossimo": "spingere il ramo (vedi C)",
-      "a_rischio": "Ramo locale claude/r245; copia in ordine-repo-2026-12-30/rami/rami-locali-2027-01-01.bundle. Lo salva «Mettere in ordine»"
+      "prossimo": "nessuno: è su main",
+      "a_rischio": "Ramo locale claude/r245; copia in ordine-repo-2026-12-30/rami/rami-locali-2027-01-01.bundle. Lo salva «Mettere in ordine»",
+      "pr": "#1209"
     },
     {
       "codice": "AZARR-GS18 v1",
@@ -203,12 +204,13 @@
       "stato": "approvata",
       "approvata_da_jfs": true,
       "link": "cmsg_019sykApdKEBBe8D8NJyiFEGJqw3LfinnmebBLr32yB4V7",
-      "su_main": false,
-      "percorso": "ramo locale claude/r245 (copia in ordine-repo-2026-12-30/rami/)",
+      "su_main": true,
+      "percorso": "Bestiario/villain/Azarr_Kul/azarr-kul-final-cr18.md",
       "thread": "Mettere in ordine",
       "thread_id": "cmsg_019sykApdKEBBe8D8NJyiFEGWktbqDeNLMhQH6xsbf9skD",
-      "prossimo": "PR al via del coordinatore",
-      "a_rischio": "Commit 2b4063ae nel ramo locale claude/r245; copia nello stesso bundle. Lo salva «Mettere in ordine»"
+      "prossimo": "nessuno: è su main",
+      "a_rischio": "Commit 2b4063ae nel ramo locale claude/r245; copia nello stesso bundle. Lo salva «Mettere in ordine»",
+      "pr": "#1209"
     },
     {
       "codice": "STAMPA-6GEN v2",

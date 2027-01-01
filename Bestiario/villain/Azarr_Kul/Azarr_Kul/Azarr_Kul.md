@@ -4,7 +4,7 @@
 
 
 ```statblocco
-gs: 17
+gs: 18
 taglia: Media
 spazio: 1,5 m
 portata: 1,5 m
@@ -21,8 +21,8 @@ velocita: 9 m
 **Status**: [DA SCRIVERE — la scheda non dice se è vivo, morto o fuggito: i rami sono in §Esiti possibili]
 **Location**: [DA SCRIVERE — la scheda non dice dove si trova adesso; compare nella Fase 0 sulle mura e combatte nella Fase 3 della Battaglia di Rethmar]
 **Motivation**: [DA SCRIVERE — nessuna riga dice cosa vuole oltre alla guerra; le sue battute sono in §Aspetto e voce]
-**CR**: 17 (versione B5) | **Race/Class**: Hobgoblin Mezzo-Drago Blu (drago Medio, umanoide aumentato); Chierico 12 / Guerriero 4 (16 DV, versione B5); Legale Malvagio
-**Key stats**: → `../azarr-kul-final-cr17.md` (statblocco gemello, cartella sopra: numeri, talenti, incantesimi, equipaggiamento e tattiche). Il riassunto è in §In combattimento.
+**CR**: 18 (versione B5) | **Race/Class**: Hobgoblin Mezzo-Drago Blu (drago Medio, umanoide aumentato); Chierico 12 / Guerriero 4 (16 DV, versione B5); Legale Malvagio
+**Key stats**: → `../azarr-kul-final-cr18.md` (statblocco gemello, cartella sopra: numeri, talenti, incantesimi, equipaggiamento e tattiche). Il riassunto è in §In combattimento.
 
 ---
 
@@ -56,7 +56,7 @@ Tyrgarun non è mai stato una cavalcatura di Azarr Kul (D11 v2). È il terrore d
 
 ## In combattimento
 
-Lo statblocco gemello è `../azarr-kul-final-cr17.md`, ed è la fonte dei numeri: la versione B5 (Chierico 12 / Guerriero 4) di `ERRATA-PARTE2-3-35-Verification.md` §1, coi conti rifatti sull'SRD.
+Lo statblocco gemello è `../azarr-kul-final-cr18.md`, ed è la fonte dei numeri: la versione B5 (Chierico 12 / Guerriero 4) di `ERRATA-PARTE2-3-35-Verification.md` §1, coi conti rifatti sull'SRD.
 
 In breve, per chi prepara la scena: **CA 31** (36 col pre-buff, taglia Grande), **156 pf** (186 col pre-buff), TS Temp +19, Rifl +8, Vol +17; spadone sacrilego +2 a +21/+16/+11 (2d6+11, +2d6 contro i buoni), che col pre-buff diventa +28/+23/+18/+13 (3d6+19). Incantesimi da chierico di 12° livello a livello incantatore 14, CD 16 + livello (*barriera di lame* e *ferire* CD 22). Soffio a linea di 18 m, 6d8 elettricità, Riflessi CD 23. Immune a elettricità, sonno e paralisi.
 
@@ -129,7 +129,7 @@ Se ridotto sotto 20 PF e non può completare il rituale, usa *harm* sulla creatu
 ## Fonti e canone
 
 - **Fonte originale:** Red Hand of Doom (upscalato per PG livello 13–15)
-- Statblocco gemello: `../azarr-kul-final-cr17.md`.
+- Statblocco gemello: `../azarr-kul-final-cr18.md`.
 
 > <!-- storico -->
 > era: Chierico 10 / Guerriero 4, pf 119 (10d8+4d10+56), CA 28, TS Temp +13, Rifl +7, Vol +13, Sag 18, soffio CD 20, scritti in questa scheda prima che la versione B5 diventasse quella giocata.

@@ -1807,7 +1807,7 @@ repo scritto con altre parole.
 - **Temi:** tattiche villain sethrax torneo azarr-kul ushgar ghaurush rethmar arc09 coerenza decisioni-dm simulazione
 - **Origine:** riga del 2026-11-17 «Tattiche di villain e PNG, ARC-09 lotto 4 (Sethrax, Azarr Kul, Ushgar)» in `plans/CHANGELOG.md`
 - **Testo:** il primo round di Sethrax dopo lo smascheramento era scritto in due modi: il Bestiario e lo statblocco completo lo fanno teletrasportare al piedistallo dell'Orbe con *Psionic Dimension Door* dopo *Mental Barrier*; PARTE3 lo faceva correre a piedi. PARTE3 stessa rimanda allo statblocco. Il DM ha scelto sulla card del 15/11 la consigliata: vale il Bestiario, e PARTE3 è allineata con una riga di storico. Nello stesso lotto Azarr Kul e Ushgar sono stati misurati sul motore comune: per tutti e due la tattica scritta è la migliore di tre e non cambia; Azarr Kul ha ora una riga su cosa sa dei PG (`[INFERRED]`). Ghaurush non si misura, perché il motore non ha muri né nebbie: le sue schede hanno già una tattica che tiene conto di Hella e dell'Anello di Artemis.
-- **Trovato nel repo:** `09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2B-Torneo-Tordek-PARTE3-Giorno3-Finale-e-Invasione.md` r.124 · `Bestiario/villain/Sethrax_il_Velato/Sethrax.md` (Round 1) · `Bestiario/villain/Azarr_Kul/azarr-kul-final-cr17.md` (Tattiche, Misura) · `Bestiario/villain/Ushgar_Occhio_Reso/ushgar-occhio-reso-cr13.md` (Tattiche, Misura) · `plans/esperimenti/tattiche-2026-11-15/profili_villain.py` (scontri `azarr-kul-rethmar`, `ushgar-carica`)
+- **Trovato nel repo:** `09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2B-Torneo-Tordek-PARTE3-Giorno3-Finale-e-Invasione.md` r.124 · `Bestiario/villain/Sethrax_il_Velato/Sethrax.md` (Round 1) · `Bestiario/villain/Azarr_Kul/azarr-kul-final-cr18.md` (Tattiche, Misura) · `Bestiario/villain/Ushgar_Occhio_Reso/ushgar-occhio-reso-cr13.md` (Tattiche, Misura) · `plans/esperimenti/tattiche-2026-11-15/profili_villain.py` (scontri `azarr-kul-rethmar`, `ushgar-carica`)
 - **Solo qui:** la scelta non è stata misurata col simulatore: nel primo round Sethrax non attacca il party, quindi il rischio per i PG non cambia. Il teletrasporto lo espone sul piedistallo a un attacco preparato, che è l'occasione di cattura su cui conta MS-0157 per Ozyrrandion. Numeri, 20.000 prove, seme 1372, PG della carta del 05/11. Azarr Kul (pre-buff, senza Avatar, erinni e luogotenenti, contingenza della parola del ritorno): con la tattica scritta Azarr Kul è ucciso nel 30% dei casi e almeno un PG muore nel 76%; aprendo con *ferire* su Thorik è ucciso nel 52% e un PG muore nel 75%; con *ferire* su Hella al round 2 un PG muore nell'80%, ma i PG finiscono con il 58% dei pf invece del 48%. Ushgar da solo muore sempre, in 1,8 round: un PG muore nel 5% degli scontri se punta Hella, nel 2% se punta Artemis in volo, nell'1% con l'Attacco Poderoso solo contro CA 22 o meno.
 
 ### MS-0159 · 2026-11-17 · I villain senza duello di ARC-09 completano lo schema
@@ -8689,3 +8689,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** il colophon dei volumi, quando si sceglie uno stemma alternativo CC BY, va controllato a parte.
 - **Rimandi:** R-373, MS-0688.
 - **Numero:** MS-0690.
+
+### MS-0691 · 2027-01-01 · R-245: Azarr Kul a GS 18, il gigante letto dal motore, ADR-0122 e ADR-0128 accettati
+
+- **Data:** 2027-01-01
+- **PR:** —
+- **ADR:** ADR-0122, ADR-0128
+- **Nodo:** R-245
+- **Temi:** grado di sfida Azarr Kul gigante bruto deforme githyanki warpriest schede non verificabili volume taglia
+- **Origine:** Jfs il 31/12: «3 si con la consigliata» (i due ADR) e «adotta questa linea» (14° livello e Azarr Kul a 18).
+- **Testo:** Azarr Kul passa da GS 17 a 18 e la scheda cambia nome. Il motore legge l'archetipo Gigante (un grado in più); classi dichiarate per githyanki, warpriest di Tiamat e Collezionista senza toccare PF, CA e attacchi delle schede del 6/1.
+- **Misura:** 131 schede, 0 violazioni; righe non verificabili da 71 (main) a 66, quelle sul GS da 26 a 20. Tre delle 66 vengono dalla scheda del doppelganger entrata su main (MS-0686).
+- **Questioni aperte:** i numeri di Azarr al benchmark PF valgono 16-17 e il 18 è l'etichetta di regola; 20 voci sul GS aspettano un manuale o una scelta.
+- **Rimandi:** R-245.
+- **Numero:** MS-0691.

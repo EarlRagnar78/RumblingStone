@@ -4,7 +4,7 @@
 
 ```statblocco
 gs: 16
-tipo: Large giant (ogre magi), LE
+tipo: Large giant (ogre mage), Stregone 8, LE
 taglia: Grande
 spazio: 3 m
 portata: 3 m

@@ -103,7 +103,7 @@ Compie **~60%** dell'Orda presente. Distribuzione tipica (scenario C):
 
 ### Fase 3 — Avatar di Tiamat & Azarr Kul
 
-- **Indipendente dai numeri**: Avatar (CR 17 base), Azarr Kul (CR 15 upscale), 2-4 erinni.
+- **Indipendente dai numeri**: Avatar (CR 17 base), Azarr Kul (CR 18 upscale), 2-4 erinni.
 - **Modificatore artefatto** (se Fase 0 fallita): +2 RI / +20 pf Avatar.
 
 ### Fase 4 — Circolo degli Otto & Statue-Golem

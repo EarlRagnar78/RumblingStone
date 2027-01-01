@@ -51,6 +51,6 @@ fonte: ricostruzione del repo su SRD 3.5, 2026-10-18
 - *PF1e*: nel PRD non ho trovato un abishai; con il template semplice *Advanced* la scheda sale a GS 12 (+2 a tutti i tiri e alle CD, CA +4, pf +28).
 
 Benchmark: PF T1-1 riga 11: CA 25 pari (25) / pf 147 sopra (145) / attacco +20 sopra (+19) / CD 20 pari (20) / TS buono +15 sopra (+14).
-Combinazioni ed EL: 2 abishai = EL 13; 4 abishai (la guardia del Fane secondo `…RETHMAR-STRUTTURA.md`) = EL 15; con Azarr Kul (GS 17) restano un rinforzo, non un incontro a parte.
+Combinazioni ed EL: 2 abishai = EL 13; 4 abishai (la guardia del Fane secondo `…RETHMAR-STRUTTURA.md`) = EL 15; con Azarr Kul (GS 18) restano un rinforzo, non un incontro a parte.
 Notes: guardia del Fane e scorta di Azarr Kul nella battaglia finale di ARC-09, accanto alle erinni (`09_…/Arco-Post-Hammerfist-P3-BATTAGLIA-FINALE-STATBLOCCHI-EPICI.md` §3, `…RETHMAR-STRUTTURA.md`, `…FASE3-AZARRKUL-AVATAR-TESTO.md`, `…FASE4-CIRCOLO-MYTHAL-STATUE-TESTO.md`).
 Boost log: 2026-10-18 — ricostruzione da zero su SRD 3.5 (esterno 14 DV) — GS 7 della stampa → 11 — guardia del Fane per PG di 13° (richiesta del DM: versione più forte).

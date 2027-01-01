@@ -1,6 +1,6 @@
 # ADR-0122 — Il volume segue lo schema degli Adventure Path, misurato sul PDF
 
-**Stato**: proposta (2026-11-10)
+**Stato**: accettata (2026-12-31, Jfs: «3 si con la consigliata», cmsg_019sykApdKEBBe8D8NJyiFEGVwQEpop3ySFyPEFzp3Sqvm; proposta il 2026-11-10)
 **Data**: 2026-11-10
 **Decisione-fonte**: il DM (Jfs), 2026-11-09, nel thread dell'audit: schema Paizo come base, con le schede in appendice come in *Red Hand of Doom*. Blocco 1-bis della roadmap. Il 2026-11-10: prima di togliere qualcosa dai booklet decide lui, con card che dicono dove va ogni contenuto; poi una versione del booklet centrata sulla serata.
 **Rapporti**: completa [ADR-0105](ADR-0105-ogni-creatura-esce-nello-stesso-riquadro.md) e [ADR-0106](ADR-0106-ogni-mappa-si-stampa-in-pianta.md) (lo standard della pagina) con lo standard del volume. Usa [ADR-0107](ADR-0107-chi-si-incontra-sta-nel-capitolo.md) per S5 e [ADR-0099](ADR-0099-la-piattaforma-ha-tre-canali-come-debian.md) per il canale. Segue la regola del DM «prima lo standard di fatto, la soluzione nostra solo se la misura lo boccia».

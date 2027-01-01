@@ -4,7 +4,7 @@
 
 ```statblocco
 gs: 11
-tipo: Medium humanoid, 11d8
+tipo: Medium humanoid (human), Chierico 11
 taglia: Media
 spazio: 1,5 m
 portata: 1,5 m

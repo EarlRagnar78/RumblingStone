@@ -30,6 +30,22 @@ def verifica(*nomi: str) -> dict:
     return json.loads(r.stdout)
 
 
+class TestGigante(unittest.TestCase):
+    """Archetipo Gigante del PF1e (monster-advancement.md, «Giant (CR +1)»)."""
+
+    def test_mezzorco_con_l_archetipo_vale_uno_in_piu(self):
+        dove = "Large humanoid (orc), mezzorco, archetipo Gigante"
+        self.assertEqual(uno(GS.atteso({"barbarian": 13}, 0, None, dove, T35)), 14)
+
+    def test_gigante_delle_pietre_con_l_archetipo(self):
+        base = {"gs": 8, "dv": 14, "tipo": "giant"}
+        e = GS.atteso({"barbarian": 2}, 14, base, "Huge giant (earth), archetipo Gigante", T35, dichiarata=True)
+        self.assertEqual((e["min"], e["max"]), (10, 11))
+
+    def test_il_tipo_giant_da_solo_non_e_l_archetipo(self):
+        self.assertIsNone(GS.modello("Huge giant (earth), CE", T35))
+
+
 class TestAvanzato(unittest.TestCase):
     def test_orco_avanzato_con_nove_livelli_da_pg_vale_dieci(self):
         self.assertEqual(uno(GS.atteso({"cleric": 9}, 0, None, "Medium humanoid (orc), orco avanzato", T35)), 10)

@@ -48,7 +48,7 @@ Scenario:
 
 Nemici consigliati:
 
-- Azarr Kul (CR 15, come stat epico).  
+- Azarr Kul (CR 18, come stat epico).  
 - 2 Erinni/Abishai (CR 9–11; abishai: `Bestiario/mostri/abishai-azzurro-mano-cr11.md`).  
 - 2 Gith Knight d’élite (CR 10) o 1 drago minore superstite.  
 

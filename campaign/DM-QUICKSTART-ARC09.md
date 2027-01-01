@@ -161,7 +161,7 @@ di tutte le fasi).
 | 38-39 | Hobgoblin Captains CR 8 visibili |
 | **43** (Giorno d'assedio 1) | **Rethmar Fase 1**: Abithriax CR 15 + Karruk + Ondata Giganti EL 15 |
 | **44** (Giorno d'assedio 2) | Fase 2: Warpriest ritualisti + Ghostlord non-morti. In parallelo il fronte della Cisterna (`10-stand-alone/Il Giardino di Sale e Calce/`, ADR-0164) |
-| **45** (Giorno d'assedio 3) | **Fase 3**: Azarr Kul CR 15 + Tyrgarun + Ondata ×2 |
+| **45** (Giorno d'assedio 3) | **Fase 3**: Azarr Kul CR 18 + Tyrgarun + Ondata ×2 |
 | Ritual 18/18 | **Avatar Tiamat CR 17** evocato (Fase 4 climax) |
 
 ---

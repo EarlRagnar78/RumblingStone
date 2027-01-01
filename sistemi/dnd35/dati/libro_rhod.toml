@@ -102,7 +102,7 @@ pagina = 115
 ricetta = "libro: 11 DV → scheda: 22 DV (+11 DV)"
 esito = { for = "potenziato", des = "torna", cos = "potenziato", int = "potenziato", sag = "potenziato", car = "potenziato", velocita = "torna", ca = "regola", livelli = "potenziato", gs = "potenziato", danno = "scarto" }
 
-[scheda."Bestiario/villain/Azarr_Kul/azarr-kul-final-cr17.md"]
+[scheda."Bestiario/villain/Azarr_Kul/azarr-kul-final-cr18.md"]
 libro = "High Wyrmlord Azarr Kul"
 pagina = 112
 ricetta = "libro: cleric 11 → scheda: cleric 12, fighter 4 (+5 livelli)"

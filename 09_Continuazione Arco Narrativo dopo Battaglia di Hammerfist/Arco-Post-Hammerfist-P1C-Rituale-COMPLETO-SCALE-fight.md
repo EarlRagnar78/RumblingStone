@@ -1,4 +1,6 @@
 Arco-Post-Hammerfist-P1C-Rituale-COMPLETO-SCALE.md
+
+> **Superato in parte** `[CANONE — DM 2026-12-30]`. Ondate, presenti e uso della magia al Cerchio: vedi `Arco-Post-Hammerfist-P1C-Debito-della-Radice-SCENA.md`.
 ==================================================
 
 # Parte 1C – Rituale di Hella e Tre Ondate Difensive  

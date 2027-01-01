@@ -60,6 +60,7 @@ ATTESI = {
     "00_corona_di_adamantio_i_rituali_descrizioni_interventi_divini.md": 1,
     "05_Bracieri_Gemelli_Scheda_PG_Completa.md": 1,
     "ARC07-DEF-4-VIAGGIO-MILLE-ANNI.md": 4,
+    "Arco-Post-Hammerfist-P1C-Debito-della-Radice-SCENA.md": 1,
 }
 
 

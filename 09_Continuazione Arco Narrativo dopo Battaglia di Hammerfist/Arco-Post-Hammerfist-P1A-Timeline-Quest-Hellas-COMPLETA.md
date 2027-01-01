@@ -121,6 +121,8 @@ Treant Corrotto (CR 11 – Treant modificato).[file:20]
 
 ## 3. Encounter 2 – Rituale di Trasformazione di Hella
 
+> **Superato** `[CANONE — DM 2026-12-30]`. Il rito si gioca sull'altare del Cerchio, da `Arco-Post-Hammerfist-P1C-Debito-della-Radice-SCENA.md`.
+
 ### Struttura del rituale (3 fasi – circa 1 ora)
 
 Il rituale è una prova estesa narrativa/meccanica, eseguita in un luogo sicuro poco distante dal Cerchio originario, dopo la sua purificazione parziale.[file:20]

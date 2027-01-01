@@ -1271,11 +1271,11 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
   - Chiusura: scena, visione della candela, zona senza magia, veleno e ondate stanno in `P1C-Debito-della-Radice-SCENA`; i due file P1C vecchi, la timeline P1A, il QUICKSTART §8.5 e le mappe non dicono il contrario; lo stato del debito va sul ramo di gruppo (`sincronizzatore-giocato`).
   - Misura: non verificabile: il testo già scritto è in un ramo locale e arriva con la PR del nodo; oggi manca gli statblocchi legali dei drow, PE e tesoro, la mappa con sette o otto pietre decisa, le conseguenze riportate in P1A e nello stato, la lettura a freddo e la scelta di Jfs sulla taratura.
   - Criteri:
-    - [ ] la scena c'è · `test -f "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Debito-della-Radice-SCENA.md"`
+    - [x] la scena c'è · `test -f "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Debito-della-Radice-SCENA.md"`
     - [ ] nessuna domanda aperta nelle pagine del nodo · `! grep -n "INFERRED" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Debito-della-Radice-SCENA.md"`
-    - [ ] i box passano il controllo di prosa · `python3 scripts/validate_prosa.py "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Debito-della-Radice-SCENA.md"`
+    - [x] i box passano il controllo di prosa · `python3 scripts/validate_prosa.py "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Debito-della-Radice-SCENA.md"`
     - [ ] mastini, assassino e Borin non sono più nelle ondate del Cerchio · `! grep -ni "mastin\|assassin\|Borin" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P1C-Rituale-COMPLETO-SCALE-fight.md"`
-    - [ ] statblocchi e moduli passano i controlli · `python3 scripts/validate_bestiario.py && python3 scripts/validate_modules.py`
+    - [x] statblocchi e moduli passano i controlli · `python3 scripts/validate_bestiario.py && python3 scripts/validate_modules.py`
     - [ ] lettura a freddo di un DM e di un giocatore senza rilievi rossi · `non verificabile: la prova è il rapporto di `lettore-a-freddo``
     - [ ] il materiale è su main · `non verificabile: la prova è il Visto del merge`
 

@@ -107,8 +107,9 @@ File dedicati in `Bestiario/villain/` e `Bestiario/png/`. Ogni cartella contiene
 
 | File | Tipo |
 |---|---|
-| `Arco-Post-Hammerfist-P1C-Rituale-COMPLETO-SCALE.md` | Testo principale + scale |
-| `Arco-Post-Hammerfist-P1C-Rituale-COMPLETO-SCALE-fight.md` | Dettagli combattimento |
+| `Arco-Post-Hammerfist-P1C-Debito-della-Radice-SCENA.md` | **La scena che si gioca**: rito, ondate, debito di Thorik |
+| `Arco-Post-Hammerfist-P1C-Rituale-COMPLETO-SCALE.md` | Superato in parte: restano mappe e scale |
+| `Arco-Post-Hammerfist-P1C-Rituale-COMPLETO-SCALE-fight.md` | Superato in parte: ondate e uso della magia non valgono |
 
 **Contenuti:**
 

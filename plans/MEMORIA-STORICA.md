@@ -8592,3 +8592,15 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** la seconda fonte per i 136.
 - **Rimandi:** R-405.
 - **Numero:** MS-0683.
+
+### MS-0684 · 2026-12-31 · Il rito al Cerchio Sacro e il debito di Thorik in un file solo
+
+- **Data:** 2026-12-31
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-423
+- **Temi:** arc09 rito cerchio sacro debito thorik custode lolth buio veleno artefatti
+- **Origine:** scelte del DM del 30/12 su prezzo, magia spenta, presenti, anello, esorcismo.
+- **Testo:** scena completa in P1C-Debito-della-Radice-SCENA; i file P1C e P1A vecchi portano l'avviso «superato»; il rito è la mattina del 25; il veleno CD 18 è dichiarato più forte dell'SRD; il muro del round 36 dice che cosa racchiude.
+- **Questioni aperte:** statblocchi dei drow, PE e tesoro, taratura di letalità non applicata, stato sul ramo di gruppo (eco E-07g col prezzo vecchio); quando si purifica il seme; se la luce del mattino pesa sui drow; che cosa interrompe il rito (proposta nel testo).
+- **Numero:** MS-0684.

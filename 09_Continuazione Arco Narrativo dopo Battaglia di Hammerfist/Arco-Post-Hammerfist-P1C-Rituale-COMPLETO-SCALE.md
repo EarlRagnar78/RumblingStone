@@ -1,6 +1,8 @@
 # ARCO POST-HAMMERFIST - PARTE 1C: RITUALE TRASFORMAZIONE COMPLETO
 ## Day 25 Mattina | 3 Fasi Rituali + 3 Ondate Drow | Scale Complete
 
+> **Superato in parte** `[CANONE — DM 2026-12-30]`. Il rito è al Giorno 25, al Cerchio ci sono solo i quattro PG, la magia si spegne e il debito di Thorik ha un altro prezzo: si gioca da `Arco-Post-Hammerfist-P1C-Debito-della-Radice-SCENA.md`. Di questo file restano mappe e scale: ondate, nemici, tattiche e tempi scritti qui non si giocano.
+
 ---
 
 ## ⚠️ CORREZIONE CONTESTO HAMMERFIST

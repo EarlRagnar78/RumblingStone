@@ -1,0 +1,411 @@
+# sistemi/dnd35/dati/talenti_nomi.toml — talenti 3.5 che mancavano per nome (R-404)
+# Generato da plans/esperimenti/talenti-manuali-35-2026-11-12/estrai_talenti_nomi.py. Non si scrive a mano.
+# Solo nome, manuale, pagina e requisiti fatti di numeri e nomi; mai il testo (ADR-0126).
+# `altri` = quanti requisiti a parole restano sul manuale; `non_scritti` = la fonte non ne scrive.
+# 59 talenti: 23 confermati da due fonti, 36 solo da dnd.arkalseif.info (fonte secondaria, da confermare).
+
+[talenti_nomi."Ankheg Tribe Ambush"]
+libro = "3.5 Shining South"
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Shining South", pagina = 19 }]
+
+[talenti_nomi."Arcane Manipulation"]
+libro = "3.5 Lost Empires of Faerûn"
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Lost Empires of Faerûn", pagina = 6 }, { da = "pcgen", manuale = "Lost Empires Of Faerun", pagina = 6 }]
+
+[talenti_nomi."Arcane Transfiguration"]
+libro = "3.5 Lost Empires of Faerûn"
+talenti = ["Item Reprieve", "Spell Reprieve"]
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Lost Empires of Faerûn", pagina = 6 }]
+
+[talenti_nomi."Bane of Infidels"]
+libro = "3.5 Power of Faerûn"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Power of Faerûn", pagina = 53 }]
+
+[talenti_nomi."Barbed Stinger"]
+libro = "3.5 Serpent Kingdoms"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina = 144 }]
+
+[talenti_nomi."Body Pouch"]
+libro = "3.5 Serpent Kingdoms"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina = 144 }]
+
+[talenti_nomi."Breath of Unlife"]
+libro = "3.5 Dragons of Faerûn"
+altri = 3
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragons of Faerûn", pagina = 47 }]
+
+[talenti_nomi."Chameleon Hide"]
+libro = "3.5 Serpent Kingdoms"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina = 144 }]
+
+[talenti_nomi."Channel Charge"]
+libro = "3.5 Lost Empires of Faerûn"
+gradi = { "use magic device" = 5 }
+altri = 1
+confermati_pcgen = ["gradi"]
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Lost Empires of Faerûn", pagina = 7 }, { da = "pcgen", manuale = "Lost Empires Of Faerun", pagina = 7 }]
+
+[talenti_nomi."Charm Immunity"]
+libro = "3.5 Serpent Kingdoms"
+talenti = ["Charm Resistance"]
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina = 145 }]
+
+[talenti_nomi."Charm Resistance"]
+libro = "3.5 Serpent Kingdoms"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina = 145 }]
+
+[talenti_nomi."Chosen Weapon Specialization"]
+libro = "3.5 Player's Guide to Faerûn"
+talenti = ["Epic Prowess"]
+altri = 2
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina = 135 }, { da = "indice-crystal-keep", manuale = "PGF", pagina = 135 }]
+
+[talenti_nomi."Cobra Head"]
+libro = "3.5 Serpent Kingdoms"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina = 145 }]
+
+[talenti_nomi."Cormanthyran Moon Magic"]
+libro = "3.5 Lost Empires of Faerûn"
+gradi = { "knowledge (history)" = 4 }
+altri = 1
+confermati_pcgen = ["gradi"]
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Lost Empires of Faerûn", pagina = 7 }, { da = "pcgen", manuale = "Lost Empires Of Faerun", pagina = 7 }]
+
+[talenti_nomi."Craft Scepter"]
+libro = "3.5 Lost Empires of Faerûn"
+lic = 9
+gradi = { "knowledge (history)" = 4 }
+confermati_pcgen = ["lic", "gradi"]
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Lost Empires of Faerûn", pagina = 8 }, { da = "pcgen", manuale = "Lost Empires Of Faerun", pagina = 8 }]
+
+[talenti_nomi."Deadly Spittle"]
+libro = "3.5 Serpent Kingdoms"
+talenti = ["Spit Venom"]
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina = 145 }]
+
+[talenti_nomi."Divine Spell Penetration"]
+libro = "3.5 Player's Guide to Faerûn"
+car = { "Sag" = 21 }
+talenti = ["Improved Alignment Based Casting"]
+altri = 3
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina = 135 }, { da = "indice-crystal-keep", manuale = "PGF", pagina = 135 }]
+
+[talenti_nomi."Enhance Effect"]
+libro = "3.5 Player's Guide to Faerûn"
+gradi = { "knowledge (arcana)" = 30, "spellcraft" = 30 }
+talenti = ["Skill Focus"]
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina = 135 }, { da = "indice-crystal-keep", manuale = "PGF", pagina = 135 }]
+
+[talenti_nomi."Epic Counterspell"]
+libro = "3.5 Player's Guide to Faerûn"
+gradi = { "spellcraft" = 30 }
+talenti = ["Improved Counterspell"]
+altri = 4
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina = 135 }, { da = "indice-crystal-keep", manuale = "PGF", pagina = 135 }]
+
+[talenti_nomi."Epic Devotion"]
+libro = "3.5 Player's Guide to Faerûn"
+car = { "Sag" = 21 }
+talenti = ["Iron Will"]
+altri = 2
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina = 135 }, { da = "indice-crystal-keep", manuale = "PGF", pagina = 135 }]
+
+[talenti_nomi."Exotic Armour Proficiency (Heavy)"]
+libro = "3.5 Underdark"
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Underdark", pagina = 25 }]
+
+[talenti_nomi."Exotic Armour Proficiency (Light)"]
+libro = "3.5 Underdark"
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Underdark", pagina = 25 }]
+
+[talenti_nomi."Exotic Armour Proficiency (Medium)"]
+libro = "3.5 Underdark"
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Underdark", pagina = 25 }]
+
+[talenti_nomi."Familiar Concentration"]
+libro = "3.5 Lost Empires of Faerûn"
+lic = 9
+talenti = ["Improved Familiar"]
+confermati_pcgen = ["lic", "talenti"]
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Lost Empires of Faerûn", pagina = 8 }, { da = "pcgen", manuale = "Lost Empires Of Faerun", pagina = 8 }]
+
+[talenti_nomi."Follower of the Scaly Way"]
+libro = "3.5 Dragons of Faerûn"
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragons of Faerûn", pagina = 57 }]
+
+[talenti_nomi."Forked Tongue"]
+libro = "3.5 Serpent Kingdoms"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina = 145 }]
+
+[talenti_nomi."Godsight"]
+libro = "3.5 Lost Empires of Faerûn"
+car = { "Car" = 13 }
+altri = 3
+confermati_pcgen = ["car"]
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Lost Empires of Faerûn", pagina = 8 }, { da = "pcgen", manuale = "Lost Empires Of Faerun", pagina = 8 }]
+
+[talenti_nomi."Graft Yuan-Ti Flesh"]
+libro = "3.5 Serpent Kingdoms"
+gradi = { "heal" = 10 }
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina = 146 }]
+
+[talenti_nomi."Greenbound Summoning"]
+libro = "3.5 Lost Empires of Faerûn"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Lost Empires of Faerûn", pagina = 8 }]
+
+[talenti_nomi."Halruuan Adept"]
+libro = "3.5 Shining South"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Shining South", pagina = 20 }]
+
+[talenti_nomi."Heretic of the Faith"]
+libro = "3.5 Power of Faerûn"
+altri = 3
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Power of Faerûn", pagina = 46 }]
+
+[talenti_nomi."Improved Cooperative Metamagic"]
+libro = "3.5 Player's Guide to Faerûn"
+gradi = { "spellcraft" = 30 }
+talenti = ["Silent Spell", "Still Spell", "Quicken Spell"]
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina = 136 }, { da = "indice-crystal-keep", manuale = "PGF", pagina = 136 }]
+
+[talenti_nomi."Improved Snatch Spell"]
+libro = "3.5 Player's Guide to Faerûn"
+gradi = { "knowledge (arcana)" = 40, "spellcraft" = 40 }
+talenti = ["Epic Skill Focus"]
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina = 136 }, { da = "indice-crystal-keep", manuale = "PGF", pagina = 136 }]
+
+[talenti_nomi."Improved Spellpool Access"]
+libro = "3.5 Player's Guide to Faerûn"
+gradi = { "knowledge (arcana)" = 30, "spellcraft" = 30 }
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina = 136 }, { da = "indice-crystal-keep", manuale = "PGF", pagina = 136 }]
+
+[talenti_nomi."Improved Spit"]
+libro = "3.5 Serpent Kingdoms"
+talenti = ["Precise Shot", "Spit Venom"]
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina = 146 }]
+
+[talenti_nomi."Initiate of Amaunator"]
+libro = "3.5 Power of Faerûn"
+talenti = ["Heretic of the Faith", "Servant of the Fallen"]
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Power of Faerûn", pagina = 58 }]
+
+[talenti_nomi."Initiate of Tchazzar"]
+libro = "3.5 Dragons of Faerûn"
+altri = 3
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragons of Faerûn", pagina = 92 }]
+
+[talenti_nomi."Initiate of the Holy Realm"]
+libro = "3.5 Champions of Valor"
+altri = 8
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Champions of Valor", pagina = 30 }]
+
+[talenti_nomi."Inscribe Epic Runes"]
+libro = "3.5 Player's Guide to Faerûn"
+car = { "Int" = 19 }
+talenti = ["Inscribe Rune"]
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Player's Guide to Faerûn", pagina = 136 }]
+
+[talenti_nomi."Item Reprieve"]
+libro = "3.5 Lost Empires of Faerûn"
+talenti = ["Spell Reprieve"]
+altri = 1
+confermati_pcgen = ["talenti"]
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Lost Empires of Faerûn", pagina = 8 }, { da = "pcgen", manuale = "Lost Empires Of Faerun", pagina = 8 }]
+
+[talenti_nomi."Jergal's Pact"]
+libro = "3.5 Lost Empires of Faerûn"
+gradi = { "knowledge (history)" = 4 }
+talenti = ["Great Fortitude"]
+confermati_pcgen = ["gradi", "talenti"]
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Lost Empires of Faerûn", pagina = 8 }, { da = "pcgen", manuale = "Lost Empires Of Faerun", pagina = 8 }]
+
+[talenti_nomi."Jester's Magic"]
+libro = "3.5 City of Splendors: Waterdeep"
+capacita = ["cast arcane spells"]
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "City of Splendors: Waterdeep", pagina = 145 }]
+
+[talenti_nomi."Knight of Tyr's Holy Judgment"]
+libro = "3.5 Champions of Valor"
+car = { "Int" = 13 }
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Champions of Valor", pagina = 32 }]
+
+[talenti_nomi."Multilingual"]
+libro = "3.5 Lost Empires of Faerûn"
+car = { "Int" = 15 }
+confermati_pcgen = ["car"]
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Lost Empires of Faerûn", pagina = 8 }, { da = "pcgen", manuale = "Lost Empires Of Faerun", pagina = 8 }]
+
+[talenti_nomi."Netherese Battle Curse"]
+libro = "3.5 Lost Empires of Faerûn"
+lic = 1
+gradi = { "knowledge (history)" = 4 }
+talenti = ["Power Attack"]
+capacita = ["cast arcane spells"]
+confermati_pcgen = ["lic", "gradi", "talenti"]
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Lost Empires of Faerûn", pagina = 8 }, { da = "pcgen", manuale = "Lost Empires Of Faerun", pagina = 8 }]
+
+[talenti_nomi."Petrification Immunity"]
+libro = "3.5 Serpent Kingdoms"
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina = 147 }]
+
+[talenti_nomi."Petrification Resistance"]
+libro = "3.5 Serpent Kingdoms"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina = 147 }]
+
+[talenti_nomi."Prophet of the Divine"]
+libro = "3.5 Power of Faerûn"
+altri = 5
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Power of Faerûn", pagina = 49 }]
+
+[talenti_nomi."Puff Torso"]
+libro = "3.5 Serpent Kingdoms"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina = 147 }]
+
+[talenti_nomi."Rulership"]
+libro = "3.5 Power of Faerûn"
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Power of Faerûn", pagina = 158 }]
+
+[talenti_nomi."Servant of a Dragon Ascendant"]
+libro = "3.5 Dragons of Faerûn"
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragons of Faerûn", pagina = 92 }]
+
+[talenti_nomi."Servant of the Fallen"]
+libro = "3.5 Lost Empires of Faerûn"
+classe = { "cleric" = 1 }
+altri = 5
+confermati_pcgen = ["classe"]
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Lost Empires of Faerûn", pagina = 9 }, { da = "pcgen", manuale = "Lost Empires Of Faerun", pagina = 9 }]
+
+[talenti_nomi."Spectacular Death Throes"]
+libro = "3.5 Dragonlance Campaign Setting"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragonlance Campaign Setting", pagina = 87 }]
+
+[talenti_nomi."Spell Reprieve"]
+libro = "3.5 Lost Empires of Faerûn"
+gradi = { "knowledge (history)" = 2 }
+altri = 1
+confermati_pcgen = ["gradi"]
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Lost Empires of Faerûn", pagina = 9 }, { da = "pcgen", manuale = "Lost Empires Of Faerun", pagina = 9 }]
+
+[talenti_nomi."Spit Venom"]
+libro = "3.5 Serpent Kingdoms"
+altri = 1
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina = 147 }, { da = "indice-crystal-keep", manuale = "DR313", pagina = 91 }]
+
+[talenti_nomi."Tail Rattle"]
+libro = "3.5 Serpent Kingdoms"
+altri = 1
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Serpent Kingdoms", pagina = 147 }]
+
+[talenti_nomi."Transdimensional Breath"]
+libro = "3.5 Dragons of Faerûn"
+car = { "Car" = 13 }
+altri = 2
+stato = "fonte secondaria, da confermare"
+fonti = [{ da = "arkalseif", manuale = "Dragons of Faerûn", pagina = 50 }]
+
+[talenti_nomi."Trapmaster"]
+libro = "3.5 Lost Empires of Faerûn"
+car = { "Int" = 13 }
+altri = 1
+confermati_pcgen = ["car"]
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Lost Empires of Faerûn", pagina = 9 }, { da = "pcgen", manuale = "Lost Empires Of Faerun", pagina = 9 }]
+
+[talenti_nomi."Wounding Spell"]
+libro = "3.5 Lost Empires of Faerûn"
+gradi = { "knowledge (history)" = 4 }
+talenti = ["Empower Spell"]
+confermati_pcgen = ["gradi", "talenti"]
+stato = "confermata"
+fonti = [{ da = "arkalseif", manuale = "Lost Empires of Faerûn", pagina = 9 }, { da = "pcgen", manuale = "Lost Empires Of Faerun", pagina = 9 }]

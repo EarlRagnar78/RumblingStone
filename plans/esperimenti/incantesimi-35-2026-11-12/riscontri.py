@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""riscontri.py — le fonti riga per riga dei nomi oltre l'SRD (R-402, R-403).
+"""riscontri.py — le fonti riga per riga dei nomi oltre l'SRD (R-402, R-403, R-404).
 
 Una riga con la sola copia di D&D Tools (dnd.arkalseif.info) è una «fonte secondaria,
 da confermare». La conferma una seconda fonte: PCGen, l'indice di Crystal Keep o
@@ -17,6 +17,7 @@ import subprocess
 import sys
 import tempfile
 import tomllib
+import unicodedata
 import zipfile
 from pathlib import Path
 
@@ -27,7 +28,8 @@ ESCE = QUI / "riscontri_nomi.toml"
 DA_CONFERMARE = "fonte secondaria, da confermare"
 #: le tabelle che hanno righe da riscontrare: file del repo, tabella, chiave di uscita
 TABELLE = (("liste_incantesimi_nomi.toml", "voci_nomi", "incantesimi"),
-           ("classi_nomi.toml", "classi_nomi", "classi"))
+           ("classi_nomi.toml", "classi_nomi", "classi"),
+           ("talenti_nomi.toml", "talenti_nomi", "talenti"))
 
 
 def fonte(da: str, manuale: str, pagina: "int | None") -> dict:
@@ -65,6 +67,35 @@ def cerca_classe(nome: str, testo: str) -> "list[tuple[str, int]]":
     rx = (rf"(?m)^[ \t]*{_nome(nome)}\s*(?:\((?!p\.)(?:[^()]|\([^()]*\)){{0,250}}\)\s*)?"
           r"\(([A-Z][A-Za-z0-9]{1,6})\s*p(\d+)\)")
     return sorted({(m.group(1), int(m.group(2))) for m in re.finditer(rx, testo.replace("’", "'"), re.I)})
+
+
+def chiave_nome(nome: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", nome).encode("ascii", "ignore").decode().lower())
+
+
+def indice_talenti(testo: str) -> "dict[str, list[tuple[str, int]]]":
+    """Le prime due colonne dell'indice dei talenti: il nome a margine (anche su due righe,
+    la seconda rientrata di due spazi), poi il tipo fra quadre e «(PH2 p80)»."""
+    out: dict = {}
+    nome, aperto = "", False
+
+    def chiudi(refs: "list[tuple[str, int]]") -> None:
+        if nome and refs:
+            out.setdefault(chiave_nome(nome), []).extend(x for x in refs if x not in out.get(chiave_nome(nome), []))
+
+    refs: list = []
+    for riga in testo.splitlines():
+        primo = re.match(r" ?([A-Z][^\[\]]*?)(?:\s{2,}|$)", riga)
+        if primo:
+            chiudi(refs)
+            nome, aperto, refs = primo.group(1), True, []
+        elif aperto and (seguito := re.match(r"  ([^\s\[(].*?)(?:\s{2,}|$)", riga)):
+            nome += " " + seguito.group(1)
+        if "[" in riga:
+            aperto = False
+        refs += [(m.group(1), int(m.group(2))) for m in re.finditer(r"\(([A-Z][A-Za-z0-9]{1,6})\s*p(\d+)\)", riga)]
+    chiudi(refs)
+    return out
 
 
 def cerca_errata(nome: str, testo: str) -> "list[int]":
@@ -113,6 +144,10 @@ def raccogli(indici: Path, errata: Path) -> "dict[str, dict]":
                             raise SystemExit(f"{z.name}: le errata estratte superano 500 MB")
                         (Path(t) / Path(n).name).write_bytes(arch.read(n))
         err = [(f.stem, _pdf(f)) for f in sorted(Path(t).glob("*.pdf"))]
+    talenti: dict = {}
+    interi = [_pdf(f, "-layout") for f in sorted(indici.glob("*Feats*.pdf"))]
+    for f in sorted(indici.glob("*Feats*.pdf")):
+        talenti.update(indice_talenti(_pdf(f, "-layout", "-x", "0", "-y", "0", "-W", "215", "-H", "1000")))
     out: dict = {}
     for file, tabella, chiave in TABELLE:
         for nome, manuali in _dubbie(file, tabella).items():
@@ -124,6 +159,12 @@ def raccogli(indici: Path, errata: Path) -> "dict[str, dict]":
                     libro = re.sub(r"_?Errata.*$", "", sigla, flags=re.I)
                     trovate += [("errata", re.sub(r"(?<=[a-z])(?=[A-Z])", " ", libro), p)
                                 for p in cerca_errata(nome, testo)]
+            elif chiave == "talenti":
+                refs = list(talenti.get(chiave_nome(nome), []))
+                for testo in interi:          # e le liste in coda, «Nome(PGF p135)»
+                    refs += cerca_incantesimo(nome, testo)
+                trovate += [("indice-crystal-keep", m, p) for m, p in refs
+                            if any(stesso_manuale(m, x) for x in manuali)]
             else:
                 for testo in colonne:
                     trovate += [("indice-crystal-keep", m, p) for m, p in cerca_classe(nome, testo)
@@ -134,7 +175,7 @@ def raccogli(indici: Path, errata: Path) -> "dict[str, dict]":
 
 
 def scrivi(dati: dict) -> str:
-    righe = ["# riscontri_nomi.toml — seconde fonti dei nomi oltre l'SRD (R-402, R-403)",
+    righe = ["# riscontri_nomi.toml — seconde fonti dei nomi oltre l'SRD (R-402, R-403, R-404)",
              "# Generato da riscontri.py dagli indici di Crystal Keep e dalle errata ufficiali. Non si scrive a mano.",
              "# Solo nome, manuale e pagina; mai il testo (ADR-0126)."]
     for chiave in sorted(dati):

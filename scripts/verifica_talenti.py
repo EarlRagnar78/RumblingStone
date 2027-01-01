@@ -51,7 +51,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from dmcore import lettura_creatura as L  # noqa: E402
 from dmcore import talenti as T  # noqa: E402
-from dmcore.sistemi import MOTIVO_FONTE_UNICA, classe_da_confermare  # noqa: E402
+from dmcore.sistemi import MOTIVO_FONTE_UNICA, classe_da_confermare, numeri_confermati  # noqa: E402
 
 #: La riga dei talenti: «**Talenti:** …», «Feats: …», «- Talenti: …».
 RIGA = re.compile(r"^\W*(?:Talenti|Feats)\W*?(?:\*\*\s*)?(?::|：|\*\*)\**\s*(.+)$", re.I)
@@ -619,6 +619,14 @@ def verifica(f: dict) -> "tuple[list[dict], list[dict]]":
             if T.dati(sis)["talenti"].get(en, {}).get("diverge") and v["regola"] not in NON_VERIFICABILI:
                 # PCGen e la tabella del manuale non danno gli stessi prerequisiti (ADR-0124 §6)
                 nv.append({**voce, "nota": "le due fonti del manuale divergono su questo talento: rileggere sul libro"})
+                continue
+            # R-404: i requisiti che vengono dal solo sito non accusano una scheda,
+            # nemmeno se la seconda fonte conferma nome, manuale e pagina
+            chiesto = v["regola"].split(".")[0]
+            chiesto = "talenti" if chiesto == "talento" else chiesto
+            if (v["regola"] not in NON_VERIFICABILI
+                    and not numeri_confermati(T.dati(sis)["talenti"].get(en, {}), chiesto)):
+                nv.append({**voce, "nota": f"requisito da {MOTIVO_FONTE_UNICA}: rileggere sul manuale"})
                 continue
             if v["regola"] == "altro" and pcgen and f.get("livelli") and not senza_classe:
                 esito = giudica_pcgen(str(v["atteso"]), pcgen, f["livelli"])

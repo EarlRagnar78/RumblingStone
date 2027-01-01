@@ -58,7 +58,8 @@ def da_confermare() -> dict[str, set[str]]:
     noti = nomi_repo()
     inc = {norm(n) for n in _nomi_nuovi("liste_incantesimi_nomi.toml", "voci_nomi", confermati=False)}
     cl = {norm(n) for n in _nomi_nuovi("classi_nomi.toml", "classi_nomi", confermati=False)}
-    return {"incantesimi": inc - noti["incantesimi"], "classi": cl - noti["classi"]}
+    ta = {norm(n) for n in _nomi_nuovi("talenti_nomi.toml", "talenti_nomi", confermati=False)}
+    return {"incantesimi": inc - noti["incantesimi"], "classi": cl - noti["classi"], "talenti": ta - noti["talenti"]}
 
 
 def nomi_repo() -> dict[str, set[str]]:
@@ -73,6 +74,7 @@ def nomi_repo() -> dict[str, set[str]]:
             for nomi in per_livello.values():
                 inc |= set(nomi)
     classi |= _nomi_nuovi("classi_nomi.toml", "classi_nomi", confermati=True)  # R-403
+    talenti |= _nomi_nuovi("talenti_nomi.toml", "talenti_nomi", confermati=True)  # R-404
     mostri = set(_toml("creature_base.toml")["creature_base"]) | set(_toml("creature_base_dndtools.toml")["creature_base_dndtools"])
     return {"mostri": {norm(n) for n in mostri}, "talenti": {norm(n) for n in talenti}, "incantesimi": {norm(n) for n in inc}, "classi": {norm(n) for n in classi}}
 

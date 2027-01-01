@@ -63,6 +63,16 @@ def _k(nome: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", nome.lower().replace("’", "'").replace("'", "")).strip()
 
 
+def _aperti(v: dict) -> dict:
+    """Una riga di `talenti_nomi.toml` coi requisiti non letti detti in `altro`."""
+    altro = []
+    if v.get("altri"):
+        altro.append(f"{v['altri']} requisiti sul manuale ({v['libro']})")
+    if v.get("non_scritti"):
+        altro.append(f"requisiti non scritti dalla fonte ({v['libro']})")
+    return {**v, "altro": altro} if altro else v
+
+
 @lru_cache(maxsize=None)
 def dati(sistema: str) -> dict:
     """I dati dei talenti del sistema. `talenti_manuali` (i manuali 3.5 fuori
@@ -72,6 +82,11 @@ def dati(sistema: str) -> dict:
     d = dict(_S.regole(sistema).dati("creature.talenti"))
     if d.get("talenti_manuali"):
         d["talenti"] = {**d.pop("talenti_manuali"), **d["talenti"]}
+    # R-404: i nomi che mancavano stanno sotto tutti; ciò che la fonte non scrive in chiaro
+    # resta un requisito `altro`, non verificabile: mai «senza requisiti»
+    nomi = d.pop("talenti_nomi", None)
+    if nomi:
+        d["talenti"] = {**{n: _aperti(v) for n, v in nomi.items()}, **d["talenti"]}
     # R-249: i nomi italiani dei talenti mitici («Acrobatico (Mitico)») stanno a parte, perché il lessico li esclude
     mitici = d.pop("talenti_mitici_it", None)
     if mitici:

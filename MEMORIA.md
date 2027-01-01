@@ -90,6 +90,7 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2027-01-01 | … | R-402: rilievi del bot sulla #1194, il livello che viene dal sito si guarda per… | 🟡 2 livelli da fonte sola non accusano più; 8 rilievi restano, col motivo nella PR |
 | 2027-01-01 | … | R-403: nomi delle classi 3.5 oltre l'SRD, con fonte, manuale e pagina | 🟡 mancanti da 250 a 0; 240 classi su 248 da una fonte sola, i loro numeri non entrano nei conti |
 | 2027-01-01 | … | R-445: legenda, rotte e titolo della MAPPA 5 allineati al testo, sergente sul B… | 🟡 82 SVG allineati; resta al DM la distanza dello schieramento (30 m nel canone, 12 m sulla mappa) |
+| 2027-01-01 | … | R-404: nomi dei talenti dei Forgotten Realms e di Dragonlance | 🟡 mancanti da 59 a 0; 36 da una fonte sola, i loro requisiti non fanno violazioni |
 | 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-396: regola mista per le immagini grandi (doppia pagina se la piega non tocca… | ✅ scelta di Jfs del 31/12; test dei booklet e del fregio verdi; il volume di tavole resta da approvare |
 | 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-265: i pregen partono dal 14° pulito (91.000 PX dopo il salto del Rubino) e n… | ✅ scelta del DM del 31/12, sostituisce il 15° al primo riposo; 🟡 ARC-09 lo allinea un altro lotto e il registro del ramo di gruppo aspetta il DM |
 | 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-265: scontro 1A di Hammerfist, EL degli scout nella versione dura e via i 3.6… | ✅ EL ricalcolati: 9,4 con il sergente di A.4, 9,75 con quello di A.4-bis; i pregen non guadagnano PX (sì del DM) |
@@ -97,12 +98,11 @@ Fonte: [`plans/CHANGELOG.md`](plans/CHANGELOG.md), una riga per lotto chiuso.
 | 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-346: posa del cartiglio di nuovo rapida e marca di provenienza tolta dal cart… | ✅ `validate_maps.py` da 408 s a 97 s, nessun timeout alzato |
 | 2026-12-31 | … | R-292: le regole mancanti diventano dodici nodi ordinati per difficoltà (R-397…… | 🟡 Solo nodi e documenti, nessun dato dei plugin cambia; ADR in proposta |
 | 2026-12-31 | … | R-434: le errata ufficiali 3.5 entrano nei dati con un passo ripetibile | 🟡 correzioni da 0 a 16 su 16; restano errata PF1e, dominio Ocean, Dimensional Lock |
-| 2026-12-31 | … | R-422…R-433: nodi per l'ARC-09 approvato dal DM il 30/12 (rito e debito, anello… | ✅ tredici nodi scritti e aperti; il testo di gioco entra con le PR dei singoli nodi |
 
 ## Le misure che si portano dietro
 
 - **Decisioni**: 0 aperte, 338 chiuse (`decisioni_dm.py`).
-- **Memoria storica**: 680 voci, l'ultima MS-0680 del 2027-01-01 (`memoria_storica.py`, ADR-0127).
+- **Memoria storica**: 681 voci, l'ultima MS-0681 del 2027-01-01 (`memoria_storica.py`, ADR-0127).
 - **Prosa**: 11 revisioni applicate, segnalazioni -28, MQM +2.52 punti (`ciclo_prosa.py registro`).
 
 ## Dove vive ogni cosa

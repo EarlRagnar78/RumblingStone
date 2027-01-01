@@ -8552,3 +8552,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** la distanza dello schieramento, al DM (proposta: tenere la mappa e scrivere 4,5-15 m).
 - **Rimandi:** R-445, MS-0042.
 - **Numero:** MS-0680.
+
+### MS-0681 · 2027-01-01 · R-404: i talenti dei Forgotten Realms e di Dragonlance, per nome
+
+- **Data:** 2027-01-01
+- **PR:** —
+- **ADR:** ADR-0204
+- **Nodo:** R-404
+- **Temi:** talenti forgotten realms dragonlance oltre srd nomi pcgen requisiti fonte secondaria
+- **Origine:** «completale» di Jfs del 31/12; «da confermare» = non verificabile (coordinatore).
+- **Testo:** solo nomi, manuale, pagina e requisiti fatti di numeri e nomi, mai testo. Un requisito del solo sito non fa violazione; vale quello che i tag PRE di PCGen scrivono uguale.
+- **Misura:** nomi mancanti da 59 a 0; 23 confermati, 36 da confermare.
+- **Questioni aperte:** la seconda fonte per i 36.
+- **Rimandi:** R-404.
+- **Numero:** MS-0681.

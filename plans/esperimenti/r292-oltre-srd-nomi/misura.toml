@@ -16,6 +16,7 @@ nel_repo = 136
 ["talenti.dragonlance--9"]
 voci = 13
 nel_repo = 12
+da_confermare = 1
 
 ["talenti.eberron-35--3"]
 voci = 356
@@ -23,11 +24,12 @@ nel_repo = 121
 
 ["talenti.forgotten-realms-35--4"]
 voci = 292
-nel_repo = 234
+nel_repo = 257
+da_confermare = 35
 
 ["talenti.supplementals-35--5"]
 voci = 1982
-nel_repo = 1700
+nel_repo = 1701
 
 ["incantesimi.core-35--1"]
 voci = 606
@@ -101,7 +103,7 @@ nel_repo = 0
 "core-35--1|Dungeon Master's Guide v.3.5" = [14, 14]
 "core-35--1|Monster Manual v.3.5" = [13, 13]
 "core-35--1|Player's Handbook v.3.5" = [109, 109]
-"dragonlance--9|Dragonlance Campaign Setting" = [13, 12]
+"dragonlance--9|Dragonlance Campaign Setting" = [13, 12, 1]
 "eberron-35--3|Dragonmarked" = [59, 1]
 "eberron-35--3|Dragons of Eberron" = [3, 0]
 "eberron-35--3|Eberron Campaign Setting" = [80, 72]
@@ -114,23 +116,23 @@ nel_repo = 0
 "eberron-35--3|Secrets of Xen'drik" = [10, 0]
 "eberron-35--3|Sharn: City of Towers" = [5, 0]
 "forgotten-realms-35--4|Champions of Ruin" = [45, 45]
-"forgotten-realms-35--4|Champions of Valor" = [30, 28]
-"forgotten-realms-35--4|City of Splendors: Waterdeep" = [6, 5]
-"forgotten-realms-35--4|Dragons of Faerûn" = [5, 0]
-"forgotten-realms-35--4|Lost Empires of Faerûn" = [16, 0]
-"forgotten-realms-35--4|Player's Guide to Faerûn" = [91, 82]
-"forgotten-realms-35--4|Power of Faerûn" = [5, 0]
-"forgotten-realms-35--4|Serpent Kingdoms" = [28, 13]
+"forgotten-realms-35--4|Champions of Valor" = [30, 28, 2]
+"forgotten-realms-35--4|City of Splendors: Waterdeep" = [6, 5, 1]
+"forgotten-realms-35--4|Dragons of Faerûn" = [5, 0, 5]
+"forgotten-realms-35--4|Lost Empires of Faerûn" = [16, 14, 2]
+"forgotten-realms-35--4|Player's Guide to Faerûn" = [91, 90, 1]
+"forgotten-realms-35--4|Power of Faerûn" = [5, 0, 5]
+"forgotten-realms-35--4|Serpent Kingdoms" = [28, 14, 14]
 "forgotten-realms-35--4|Shadowdale: The Scouring of the Land" = [4, 4]
-"forgotten-realms-35--4|Shining South" = [18, 16]
+"forgotten-realms-35--4|Shining South" = [18, 16, 2]
 "forgotten-realms-35--4|Unapproachable East" = [18, 18]
-"forgotten-realms-35--4|Underdark" = [26, 23]
+"forgotten-realms-35--4|Underdark" = [26, 23, 3]
 "supplementals-35--5|Book of Exalted Deeds" = [53, 53]
 "supplementals-35--5|CityScape" = [14, 14]
 "supplementals-35--5|Complete Adventurer" = [66, 63]
 "supplementals-35--5|Complete Arcane" = [75, 75]
 "supplementals-35--5|Complete Champion" = [42, 42]
-"supplementals-35--5|Complete Divine" = [56, 52]
+"supplementals-35--5|Complete Divine" = [56, 53]
 "supplementals-35--5|Complete Mage" = [65, 65]
 "supplementals-35--5|Complete Psionic" = [96, 93]
 "supplementals-35--5|Complete Scoundrel" = [98, 55]

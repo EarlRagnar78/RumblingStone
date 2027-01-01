@@ -1,4 +1,4 @@
-# riscontri_nomi.toml — seconde fonti dei nomi oltre l'SRD (R-402, R-403)
+# riscontri_nomi.toml — seconde fonti dei nomi oltre l'SRD (R-402, R-403, R-404)
 # Generato da riscontri.py dagli indici di Crystal Keep e dalle errata ufficiali. Non si scrive a mano.
 # Solo nome, manuale e pagina; mai il testo (ADR-0126).
 
@@ -24,3 +24,14 @@
 "Susurrus of the City" = [{ da = "indice-crystal-keep", manuale = "DR317", pagina = 36 }]
 "Unseen Crafter" = [{ da = "indice-crystal-keep", manuale = "RoE", pagina = 191 }]
 "Venomfire" = [{ da = "errata", manuale = "Serpent Kingdom", pagina = 158 }]
+
+[talenti]
+"Chosen Weapon Specialization" = [{ da = "indice-crystal-keep", manuale = "PGF", pagina = 135 }]
+"Divine Spell Penetration" = [{ da = "indice-crystal-keep", manuale = "PGF", pagina = 135 }]
+"Enhance Effect" = [{ da = "indice-crystal-keep", manuale = "PGF", pagina = 135 }]
+"Epic Counterspell" = [{ da = "indice-crystal-keep", manuale = "PGF", pagina = 135 }]
+"Epic Devotion" = [{ da = "indice-crystal-keep", manuale = "PGF", pagina = 135 }]
+"Improved Cooperative Metamagic" = [{ da = "indice-crystal-keep", manuale = "PGF", pagina = 136 }]
+"Improved Snatch Spell" = [{ da = "indice-crystal-keep", manuale = "PGF", pagina = 136 }]
+"Improved Spellpool Access" = [{ da = "indice-crystal-keep", manuale = "PGF", pagina = 136 }]
+"Spit Venom" = [{ da = "indice-crystal-keep", manuale = "DR313", pagina = 91 }]

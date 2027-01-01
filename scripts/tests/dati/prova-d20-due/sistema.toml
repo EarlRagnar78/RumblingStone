@@ -53,6 +53,7 @@ skill = []
 "regole.domini" = { non_supportato = "sistema di prova: nessun dato né codice per questa capacità (R-297)" }
 "regole.epico" = { non_supportato = "sistema di prova: nessun dato né codice per questa capacità (R-297)" }
 "regole.mitico" = { non_supportato = "sistema di prova: nessun dato né codice per questa capacità (R-297)" }
+"regole.varianti_classe" = { non_supportato = "sistema di prova: nessun dato né codice per questa capacità (R-297)" }
 "regole.tabelle_gioco" = { non_supportato = "sistema di prova: nessun dato né codice per questa capacità (R-297)" }
 "regole.trappole" = { non_supportato = "sistema di prova: nessun dato né codice per questa capacità (R-297)" }
 "regole.tratti" = { non_supportato = "sistema di prova: nessun dato né codice per questa capacità (R-297)" }

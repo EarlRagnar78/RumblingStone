@@ -41,6 +41,7 @@ skill = ["pathfinder-1e-srd"]
 "regole.domini" = { dati = ["sistemi/pf1e/dati/domini.toml"], nota = "PRD PF1e, 34 domini del chierico, 68 sottodomini e 13 domini del druido; generato da estrai_opzioni_classe.py; R-292 lotto 7, R-397" }
 "regole.epico" = { non_supportato = "il livello epico è del 3.5: il PF1e ha il mitico, in regole.mitico" }
 "regole.mitico" = { dati = ["sistemi/pf1e/dati/incantesimi_mitici.toml", "sistemi/pf1e/dati/mitico_cammini.toml"], nota = "PRD PF1e, Mythic Adventures: 276 versioni mitiche degli incantesimi (mythic_spell_details, estrai_mitico_epico.py; R-292 lotto 8), 339 capacità dei cammini, universali e di base e 104 oggetti mitici (estrai_mitico_cammini.py; R-407)" }
+"regole.varianti_classe" = { non_supportato = "le varianti di Unearthed Arcana sono del 3.5: il PF1e ha gli archetipi, in regole.archetipi" }
 "regole.tabelle_gioco" = { dati = ["sistemi/pf1e/dati/regole_gioco.toml", "sistemi/pf1e/dati/regole_prosa.toml"], nota = "PRD PF1e, Core Rulebook, Combat, Magic e Additional Rules (24 tabelle; lotto 9) e le regole in prosa di combattimento e magia come nomi e numeri (12 attacchi speciali, portate, durate, bersagli, tempi di lancio; R-325, estrai_regole_prosa_pf1e.py)" }
 "regole.abilita_usi" = { dati = ["sistemi/pf1e/dati/abilita_usi.toml"], nota = "PRD PF1e, Core Rulebook (26 abilità, 33 tabelle); generato da estrai_abilita_usi.py; R-292 lotto 10" }
 "fonti.regole" = { dati = ["sistemi/pf1e/dati/fonti.toml"], nota = "F1 di ADR-0112: repo, commit, licenza e sha256 delle fonti scaricate; li legge riscontro_srd.py" }

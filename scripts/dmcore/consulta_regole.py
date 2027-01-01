@@ -1,6 +1,6 @@
 """consulta_regole.py — la forma comune dei dati `regole.*` e la ricerca per nome (R-297).
 
-Le dodici capacità che R-292 ha riempito hanno dati di forme diverse: un dizionario
+Le tredici capacità di R-292 e R-408 hanno dati di forme diverse: un dizionario
 nome → valore (condizioni, PNG con livelli), una lista di dizionari con `nome`
 (trappole, archetipi…), una lista di sole stringhe (le condizioni dei sistemi minimi),
 un dizionario di liste (le regole di magia in prosa). Qui si riportano tutte a una
@@ -26,6 +26,7 @@ CAPACITA: dict[str, str] = {
     "domini": "regole.domini",
     "epico": "regole.epico",
     "mitico": "regole.mitico",
+    "varianti-classe": "regole.varianti_classe",
     "tabelle-gioco": "regole.tabelle_gioco",
     "abilita-usi": "regole.abilita_usi",
     "png-livelli": "creature.png_livelli",

@@ -975,7 +975,7 @@ def costruisci_parser() -> argparse.ArgumentParser:
                        help="consulta le regole nei dati dei sistemi, in sola lettura (R-297): "
                             "regola <capacità> [chiave] [--sistema S] [--json]; senza argomenti l'elenco")
     p.add_argument("capacita", nargs="?", help="condizioni, trappole, veleni-malattie, ambienti, archetipi, "
-                                              "tratti, domini, epico, mitico, tabelle-gioco, abilita-usi, png-livelli")
+                                              "tratti, domini, epico, mitico, varianti-classe, tabelle-gioco, abilita-usi, png-livelli")
     p.add_argument("chiave", nargs="?", help="il nome, senza maiuscole; parziale se univoco")
     p.add_argument("--sistema", help="dnd35, pf1e, dnd5e o pf2e (predefinito: quello di sistemi.toml)")
     p.add_argument("--json", action="store_true", help="uscita JSON")

@@ -34,9 +34,9 @@ def lancia(*argv: str) -> tuple[int, str, str]:
 
 
 class TestForma(unittest.TestCase):
-    def test_le_dodici_capacita_sono_nel_catalogo(self):
+    def test_le_tredici_capacita_sono_nel_catalogo(self):
         catalogo = tomllib.loads((ROOT / "sistemi" / "catalogo.toml").read_text(encoding="utf-8"))["capacita"]
-        self.assertEqual(len(c.CAPACITA), 12)
+        self.assertEqual(len(c.CAPACITA), 13)
         for breve, completo in c.CAPACITA.items():
             self.assertIn(completo, catalogo, breve)
 
@@ -83,7 +83,7 @@ class TestForma(unittest.TestCase):
 
 
 class TestComando(unittest.TestCase):
-    def test_senza_argomenti_elenca_le_dodici_capacita_e_i_sistemi(self):
+    def test_senza_argomenti_elenca_le_tredici_capacita_e_i_sistemi(self):
         rc, out, _ = lancia()
         self.assertEqual(rc, 0)
         for breve in c.CAPACITA:
@@ -275,7 +275,7 @@ class TestDmPassaDall_Esecutore(unittest.TestCase):
                            capture_output=True, text=True, cwd=ROOT)
         self.assertEqual(r.returncode, 0, r.stderr)
         d = json.loads(r.stdout)
-        self.assertEqual(len(d["capacita"]), 12)
+        self.assertEqual(len(d["capacita"]), 13)
         self.assertIn("dnd35", d["capacita"]["trappole"])
         self.assertNotIn("dnd5e", d["capacita"]["trappole"])
 

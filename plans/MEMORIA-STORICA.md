@@ -8743,3 +8743,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** «Inattentive» tiene due pagine del sito (88 e 91): può essere un tratto e un difetto con lo stesso nome, da vedere sul manuale.
 - **Rimandi:** R-406.
 - **Numero:** MS-0694.
+
+### MS-0695 · 2027-01-01 · R-408: le varianti di classe di Unearthed Arcana
+
+- **Data:** 2027-01-01
+- **PR:** —
+- **ADR:** ADR-0204, ADR-0126
+- **Nodo:** R-408
+- **Temi:** unearthed arcana varianti di classe opzioni spente pcgen
+- **Origine:** scelta di Jfs del 12/11 (varianti come opzioni spente); «completale» del 31/12.
+- **Testo:** 58 varianti dai dati PCGen entrano spente, con classe, pagina e privilegi; capacità nuova `regole.varianti_classe`. Le formule dei bonus non si estraggono.
+- **Misura:** capacità da nessuna voce a 58.
+- **Questioni aperte:** le varianti che PCGen non trascrive restano un limite.
+- **Rimandi:** R-408.
+- **Numero:** MS-0695.

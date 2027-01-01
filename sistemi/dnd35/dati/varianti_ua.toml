@@ -1,0 +1,504 @@
+# sistemi/dnd35/dati/varianti_ua.toml — le varianti di classe di Unearthed Arcana, opzioni SPENTE
+#
+# GENERATO da plans/esperimenti/r408-varianti-ua/estrai_varianti_ua.py dai dati PCGen 3.5
+# (BahamutDragon/pcgen@d353e9b, ua_abilities_class.lst), letti in sola lettura. Non si corregge a mano.
+# Solo nomi e numeri (R-408): nessun testo. Nessuno strumento le applica a una scheda.
+# Limiti: le formule dei bonus non si estraggono; dove PCGen non scrive la pagina, manca.
+# Le varianti che sono classi intere (cloistered cleric, thug, …) stanno in classi_manuali.toml
+# e classi_nomi.toml e qui non si ripetono.
+
+[[varianti_classe]]
+nome = "Ape"
+classe = "Barbarian"
+gruppo = "totem del barbaro"
+pagina = 48
+sostituisce = ["Uncanny Dodge", "Trap Sense", "Improved Uncanny Dodge", "Fast Movement"]
+concede = [{ nome = "Climb (Half)", livello = 1 }, { nome = "Climb (Full)", livello = 5 }, { nome = "Intimidate", livello = 2 }, { nome = "Power Attack", livello = 3 }]
+spenta = true
+
+[[varianti_classe]]
+nome = "Bear"
+classe = "Barbarian"
+gruppo = "totem del barbaro"
+pagina = 48
+sostituisce = ["Uncanny Dodge", "Trap Sense", "Improved Uncanny Dodge", "Fast Movement"]
+concede = [{ nome = "Toughness", livello = 1 }, { nome = "Improved Grapple", livello = 2 }, { nome = "Great Fortitude", livello = 3 }, { nome = "Grapple Bonus", livello = 5 }]
+spenta = true
+
+[[varianti_classe]]
+nome = "Boar"
+classe = "Barbarian"
+gruppo = "totem del barbaro"
+pagina = 48
+sostituisce = ["Uncanny Dodge", "Trap Sense", "Improved Uncanny Dodge", "Fast Movement"]
+concede = [{ nome = "Diehard", livello = 1 }, { nome = "Rage Duration", livello = 3 }, { nome = "Damage Reduction Bonus", livello = 7 }]
+spenta = true
+
+[[varianti_classe]]
+nome = "Dragon"
+classe = "Barbarian"
+gruppo = "totem del barbaro"
+pagina = 48
+sostituisce = ["Uncanny Dodge", "Trap Sense", "Improved Uncanny Dodge", "Fast Movement"]
+concede = [{ nome = "Blind-Fight", livello = 1 }, { nome = "Save Bonus", livello = 2 }, { nome = "Frightful Presence", livello = 5 }]
+spenta = true
+
+[[varianti_classe]]
+nome = "Eagle"
+classe = "Barbarian"
+gruppo = "totem del barbaro"
+pagina = 48
+sostituisce = ["Trap Sense", "Fast Movement"]
+concede = [{ nome = "Spot Bonus", livello = 1 }, { nome = "Lightning Reflexes", livello = 3 }]
+spenta = true
+
+[[varianti_classe]]
+nome = "Horse"
+classe = "Barbarian"
+gruppo = "totem del barbaro"
+pagina = 49
+sostituisce = ["Uncanny Dodge", "Trap Sense", "Improved Uncanny Dodge"]
+concede = [{ nome = "Run", livello = 2 }, { nome = "Skill Bonus", livello = 3 }, { nome = "Endurance", livello = 5 }]
+spenta = true
+
+[[varianti_classe]]
+nome = "Jaguar"
+classe = "Barbarian"
+gruppo = "totem del barbaro"
+pagina = 49
+spenta = true
+
+[[varianti_classe]]
+nome = "Lion"
+classe = "Barbarian"
+gruppo = "totem del barbaro"
+pagina = 49
+sostituisce = ["Uncanny Dodge", "Fast Movement", "Improved Uncanny Dodge"]
+concede = [{ nome = "Run", livello = 1 }, { nome = "Skill Bonus", livello = 2 }, { nome = "Bonus Damage", livello = 5 }]
+spenta = true
+
+[[varianti_classe]]
+nome = "Serpent"
+classe = "Barbarian"
+gruppo = "totem del barbaro"
+pagina = 49
+sostituisce = ["Uncanny Dodge", "Trap Sense", "Improved Uncanny Dodge", "Fast Movement"]
+concede = [{ nome = "Save Bonus", livello = 1 }, { nome = "Skill Bonus", livello = 2 }, { nome = "Improved Grapple", livello = 3 }, { nome = "Improved Initiative", livello = 5 }]
+spenta = true
+
+[[varianti_classe]]
+nome = "Wolf"
+classe = "Barbarian"
+gruppo = "totem del barbaro"
+pagina = 49
+sostituisce = ["Uncanny Dodge", "Trap Sense", "Improved Uncanny Dodge"]
+concede = [{ nome = "Improved Trip", livello = 2 }, { nome = "Track", livello = 5 }]
+spenta = true
+
+[[varianti_classe]]
+nome = "Hunter"
+classe = "Barbarian"
+gruppo = "ira del barbaro"
+pagina = 58
+sostituisce = ["Rage"]
+concede = [{ nome = "Archery", livello = 1 }, { nome = "Favored Enemy", livello = 1 }]
+spenta = true
+
+[[varianti_classe]]
+nome = "Whirling Frenzy"
+classe = "Barbarian"
+gruppo = "ira del barbaro"
+pagina = 66
+sostituisce = ["Rage", "Indomitable Will"]
+concede = [{ nome = "Whirling Frenzy", livello = 1 }]
+spenta = true
+
+[[varianti_classe]]
+nome = "Druid-like Bard"
+classe = "Bard"
+gruppo = "variante del bardo"
+pagina = 58
+sostituisce = ["Bardic Knowledge", "Inspire Courage", "Inspire Competence", "Inspire Greatness", "Inspire Heroics"]
+concede = [{ nome = "Animal Companion", livello = 1 }, { nome = "Nature Sense", livello = 1 }, { nome = "Wild Empathy", livello = 1 }, { nome = "Resist Nature's Lure", livello = 4 }]
+spenta = true
+
+[[varianti_classe]]
+nome = "Cobra Strike"
+classe = "Monk"
+gruppo = "stile di combattimento del monaco"
+pagina = 52
+concede = [{ nome = "Dodge", livello = 1 }, { nome = "Mobility", livello = 2 }, { nome = "Spring Attack", livello = 6 }]
+spenta = true
+
+[[varianti_classe]]
+nome = "Denying Stance"
+classe = "Monk"
+gruppo = "stile di combattimento del monaco"
+pagina = 52
+concede = [{ nome = "Improved Grapple", livello = 1 }, { nome = "Combat Reflexes", livello = 2 }, { nome = "Improved Disarm", livello = 6 }]
+spenta = true
+
+[[varianti_classe]]
+nome = "Hand and Foot"
+classe = "Monk"
+gruppo = "stile di combattimento del monaco"
+pagina = 52
+concede = [{ nome = "Stunning Fist", livello = 1 }, { nome = "Deflect Arrows", livello = 2 }, { nome = "Improved Trip", livello = 6 }]
+spenta = true
+
+[[varianti_classe]]
+nome = "Invisible Eye"
+classe = "Monk"
+gruppo = "stile di combattimento del monaco"
+pagina = 52
+concede = [{ nome = "Combat Reflexes", livello = 1 }, { nome = "Lightning Reflexes", livello = 2 }, { nome = "Blind-Fight", livello = 6 }]
+spenta = true
+
+[[varianti_classe]]
+nome = "Overwhelming Attack"
+classe = "Monk"
+gruppo = "stile di combattimento del monaco"
+pagina = 52
+concede = [{ nome = "Power Attack", livello = 1 }, { nome = "Improved Bull Rush", livello = 2 }, { nome = "Improved Overrun", livello = 6 }]
+spenta = true
+
+[[varianti_classe]]
+nome = "Passive Way"
+classe = "Monk"
+gruppo = "stile di combattimento del monaco"
+pagina = 52
+concede = [{ nome = "Combat Expertise", livello = 1 }, { nome = "Improved Trip", livello = 2 }, { nome = "Improved Feint", livello = 6 }]
+spenta = true
+
+[[varianti_classe]]
+nome = "Sleeping Tiger"
+classe = "Monk"
+gruppo = "stile di combattimento del monaco"
+pagina = 52
+concede = [{ nome = "Weapon Finesse", livello = 1 }, { nome = "Improved Initiative", livello = 2 }, { nome = "Improved Sunder", livello = 6 }]
+spenta = true
+
+[[varianti_classe]]
+nome = "Undying Way"
+classe = "Monk"
+gruppo = "stile di combattimento del monaco"
+pagina = 52
+concede = [{ nome = "Toughness", livello = 1 }, { nome = "Endurance", livello = 2 }, { nome = "Diehard", livello = 6 }]
+spenta = true
+
+[[varianti_classe]]
+nome = "Favored Enemy Barbarian"
+classe = "Barbarian"
+gruppo = "privilegio alternativo"
+sostituisce = ["Rage", "Greater Rage", "Indomitable Will", "Tireless Rage", "Mighty Rage"]
+concede = [{ nome = "Rapid Shot", livello = 1 }, { nome = "Manyshot", livello = 1 }, { nome = "Improved Precise Shot", livello = 1 }, { nome = "Archery", livello = 1 }, { nome = "Favored Enemy", livello = 1 }]
+spenta = true
+
+[[varianti_classe]]
+nome = "Animal Companion Bard"
+classe = "Bard"
+gruppo = "privilegio alternativo"
+sostituisce = ["Bardic Knowledge", "Inspire Courage", "Inspire Competence", "Inspire Greatness", "Inspire Heroics"]
+concede = [{ nome = "Animal Companion", livello = 1 }]
+spenta = true
+
+[[varianti_classe]]
+nome = "Smite Evil Cleric"
+classe = "Cleric"
+gruppo = "privilegio alternativo"
+sostituisce = ["Turn Undead"]
+concede = [{ nome = "Smite Evil", livello = 1 }]
+spenta = true
+
+[[varianti_classe]]
+nome = "Smite Good Cleric"
+classe = "Cleric"
+gruppo = "privilegio alternativo"
+sostituisce = ["Turn Undead"]
+concede = [{ nome = "Smite Good", livello = 1 }]
+spenta = true
+
+[[varianti_classe]]
+nome = "Monk AC Druid"
+classe = "Druid"
+gruppo = "privilegio alternativo"
+sostituisce = ["Armor Prof", "Shield Prof", "Wild Shape"]
+concede = [{ nome = "Track", livello = 2 }, { nome = "Swift Tracker", livello = 8 }]
+spenta = true
+
+[[varianti_classe]]
+nome = "Sneak Attack Fighter"
+classe = "Fighter"
+gruppo = "privilegio alternativo"
+sostituisce = ["Bonus Feats"]
+concede = [{ nome = "Sneak Attack", livello = 1 }]
+spenta = true
+
+[[varianti_classe]]
+nome = "Damage Reduction Monk"
+classe = "Monk"
+gruppo = "privilegio alternativo"
+sostituisce = ["Movement", "Bonus AC"]
+spenta = true
+
+[[varianti_classe]]
+nome = "Favored Enemy Paladin"
+classe = "Paladin"
+gruppo = "privilegio alternativo"
+sostituisce = ["Lay On Hands", "Turn Undead", "Remove Disease"]
+spenta = true
+
+[[varianti_classe]]
+nome = "Wild Shape Ranger"
+classe = "Ranger"
+gruppo = "privilegio alternativo"
+sostituisce = ["Combat Style", "Improved Combat Style", "Combat Style Mastery"]
+concede = [{ nome = "Wild Shape", livello = 5 }, { nome = "Fast Movement", livello = 1 }]
+spenta = true
+
+[[varianti_classe]]
+nome = "Fighter Feats Rogue"
+classe = "Rogue"
+gruppo = "privilegio alternativo"
+sostituisce = ["Sneak Attack"]
+spenta = true
+
+[[varianti_classe]]
+nome = "Animal Companion Sorcerer"
+classe = "Sorcerer"
+gruppo = "privilegio alternativo"
+sostituisce = ["Familiar"]
+concede = [{ nome = "Animal Companion", livello = 1 }]
+spenta = true
+
+[[varianti_classe]]
+nome = "Animal Companion Wizard"
+classe = "Wizard"
+gruppo = "privilegio alternativo"
+sostituisce = ["Familiar"]
+concede = [{ nome = "Animal Companion", livello = 1 }]
+spenta = true
+
+[[varianti_classe]]
+nome = "Fighter Bonus Feats Wizard"
+classe = "Wizard"
+gruppo = "privilegio alternativo"
+sostituisce = ["Scribe Scroll", "Bonus Feats"]
+spenta = true
+
+[[varianti_classe]]
+nome = "Resistance to Energy"
+classe = "Wizard"
+specialista = "Abjurer"
+gruppo = "specialista mago"
+pagina = 59
+sostituisce = ["Summon Familiar"]
+spenta = true
+
+[[varianti_classe]]
+nome = "Aura of Protection"
+classe = "Wizard"
+specialista = "Abjurer"
+gruppo = "specialista mago"
+pagina = 59
+sostituisce = ["Bonus Feats"]
+spenta = true
+
+[[varianti_classe]]
+nome = "Spontaneous Dispelling"
+classe = "Wizard"
+specialista = "Abjurer"
+gruppo = "specialista mago"
+pagina = 59
+sostituisce = ["Specialty Spell Slots"]
+spenta = true
+
+[[varianti_classe]]
+nome = "Rapid Summoning"
+classe = "Wizard"
+specialista = "Conjurer"
+gruppo = "specialista mago"
+pagina = 60
+sostituisce = ["Summon Familiar"]
+spenta = true
+
+[[varianti_classe]]
+nome = "Enhanced Summoning"
+classe = "Wizard"
+specialista = "Conjurer"
+gruppo = "specialista mago"
+pagina = 60
+sostituisce = ["Scribe Scroll", "Bonus Feats"]
+spenta = true
+
+[[varianti_classe]]
+nome = "Spontaneous Summoning"
+classe = "Wizard"
+specialista = "Conjurer"
+gruppo = "specialista mago"
+pagina = 60
+sostituisce = ["Specialty Spell Slots"]
+spenta = true
+
+[[varianti_classe]]
+nome = "Enhanced Awareness"
+classe = "Wizard"
+specialista = "Diviner"
+gruppo = "specialista mago"
+pagina = 60
+sostituisce = ["Summon Familiar"]
+spenta = true
+
+[[varianti_classe]]
+nome = "Diviner Bonus Feats"
+classe = "Wizard"
+specialista = "Diviner"
+gruppo = "specialista mago"
+pagina = 60
+sostituisce = ["Bonus Feats"]
+spenta = true
+
+[[varianti_classe]]
+nome = "Prescience"
+classe = "Wizard"
+specialista = "Diviner"
+gruppo = "specialista mago"
+pagina = 60
+sostituisce = ["Specialty Spell Slots"]
+spenta = true
+
+[[varianti_classe]]
+nome = "Cohort"
+classe = "Wizard"
+specialista = "Enchanter"
+gruppo = "specialista mago"
+pagina = 61
+sostituisce = ["Summon Familiar"]
+concede = [{ nome = "Special power", livello = 1 }]
+spenta = true
+
+[[varianti_classe]]
+nome = "Social Proficiency"
+classe = "Wizard"
+specialista = "Enchanter"
+gruppo = "specialista mago"
+pagina = 61
+sostituisce = ["Bonus Feats"]
+spenta = true
+
+[[varianti_classe]]
+nome = "Extended Enchantment"
+classe = "Wizard"
+specialista = "Enchanter"
+gruppo = "specialista mago"
+pagina = 61
+sostituisce = ["Specialty Spell Slots"]
+spenta = true
+
+[[varianti_classe]]
+nome = "Energy Affinity"
+classe = "Wizard"
+specialista = "Evoker"
+gruppo = "specialista mago"
+pagina = 62
+sostituisce = ["Summon Familiar"]
+spenta = true
+
+[[varianti_classe]]
+nome = "Energy Substitution"
+classe = "Wizard"
+specialista = "Evoker"
+gruppo = "specialista mago"
+pagina = 62
+sostituisce = ["Bonus Feats"]
+spenta = true
+
+[[varianti_classe]]
+nome = "Overcome Resistance"
+classe = "Wizard"
+specialista = "Evoker"
+gruppo = "specialista mago"
+pagina = 62
+sostituisce = ["Specialty Spell Slots"]
+spenta = true
+
+[[varianti_classe]]
+nome = "Chains of Disbelief"
+classe = "Wizard"
+specialista = "Illusionist"
+gruppo = "specialista mago"
+pagina = 63
+sostituisce = ["Summon Familiar"]
+spenta = true
+
+[[varianti_classe]]
+nome = "Shadow Shaper"
+classe = "Wizard"
+specialista = "Illusionist"
+gruppo = "specialista mago"
+pagina = 63
+sostituisce = ["Bonus Feats"]
+spenta = true
+
+[[varianti_classe]]
+nome = "Illusion Mastery"
+classe = "Wizard"
+specialista = "Illusionist"
+gruppo = "specialista mago"
+pagina = 63
+sostituisce = ["Specialty Spell Slots"]
+spenta = true
+
+[[varianti_classe]]
+nome = "Skeletal Minion"
+classe = "Wizard"
+specialista = "Necromancer"
+gruppo = "specialista mago"
+pagina = 63
+sostituisce = ["Summon Familiar"]
+spenta = true
+
+[[varianti_classe]]
+nome = "Undead Apotheosis"
+classe = "Wizard"
+specialista = "Necromancer"
+gruppo = "specialista mago"
+pagina = 63
+sostituisce = ["Bonus Feats"]
+spenta = true
+
+[[varianti_classe]]
+nome = "Enhanced Undead"
+classe = "Wizard"
+specialista = "Necromancer"
+gruppo = "specialista mago"
+pagina = 63
+sostituisce = ["Specialty Spell Slots"]
+spenta = true
+
+[[varianti_classe]]
+nome = "Enhance Attribute"
+classe = "Wizard"
+specialista = "Transmuter"
+gruppo = "specialista mago"
+pagina = 64
+sostituisce = ["Summon Familiar"]
+spenta = true
+
+[[varianti_classe]]
+nome = "Spell Versatility"
+classe = "Wizard"
+specialista = "Transmuter"
+gruppo = "specialista mago"
+pagina = 64
+sostituisce = ["Bonus Feats"]
+spenta = true
+
+[[varianti_classe]]
+nome = "Transmutable Memory"
+classe = "Wizard"
+specialista = "Transmuter"
+gruppo = "specialista mago"
+pagina = 64
+sostituisce = ["Specialty Spell Slots"]
+spenta = true

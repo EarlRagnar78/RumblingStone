@@ -37,7 +37,7 @@ PUBBLICO = {
     "creature.psionici": "entrambi", "bonus.cumulo": "entrambi", "stampa.etichette": "motore",
     "regole.condizioni": "entrambi", "regole.modelli": "DM", "regole.trappole": "DM", "regole.veleni_malattie": "DM",
     "regole.ambienti": "DM", "regole.archetipi": "PG", "regole.tratti": "PG", "regole.domini": "PG",
-    "regole.epico": "entrambi", "regole.mitico": "entrambi", "regole.tabelle_gioco": "entrambi",
+    "regole.epico": "entrambi", "regole.mitico": "entrambi", "regole.varianti_classe": "PG", "regole.tabelle_gioco": "entrambi",
     "regole.abilita_usi": "entrambi",
 }
 

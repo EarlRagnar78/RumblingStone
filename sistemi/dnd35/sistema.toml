@@ -41,6 +41,7 @@ skill = ["dnd-35-srd", "dnd-35-rules", "npc-villain-boosting"]
 "regole.domini" = { dati = ["sistemi/dnd35/dati/domini.toml"], nota = "SRD 3.5, Cleric Domains (22 domini, 9 incantesimi ciascuno); generato da estrai_domini_35.py; R-292 lotto 16" }
 "regole.epico" = { dati = ["sistemi/dnd35/dati/epico.toml"], nota = "SRD 3.5, Epic Spells e Epic Class Progressions (46 incantesimi, 24 semi, 15 classi); generato da estrai_mitico_epico.py; R-292 lotto 8" }
 "regole.mitico" = { non_supportato = "il mitico è di PF1e (Mythic Adventures): il 3.5 ha il livello epico, in regole.epico" }
+"regole.varianti_classe" = { dati = ["sistemi/dnd35/dati/varianti_ua.toml"], nota = "Unearthed Arcana dai dati PCGen 3.5, 58 varianti spente; generato da estrai_varianti_ua.py; R-408" }
 "regole.tabelle_gioco" = { dati = ["sistemi/dnd35/dati/regole_gioco.toml", "sistemi/dnd35/dati/regole_prosa.toml"], nota = "SRD 3.5, Combat I e II, Carrying Movement and Exploration, Magic Overview (25 tabelle; lotto 9) e le regole in prosa di combattimento e magia come nomi e numeri (13 attacchi speciali, portate, durate, bersagli; lotto 20, estrai_regole_prosa_35.py)" }
 "regole.abilita_usi" = { dati = ["sistemi/dnd35/dati/abilita_usi.toml"], nota = "SRD 3.5, Skills I e II (36 abilità, 40 tabelle di CD e modificatori); generato da estrai_abilita_usi.py; R-292 lotto 10" }
 "fonti.regole" = { dati = ["sistemi/dnd35/dati/fonti.toml"], nota = "F1 di ADR-0112: repo, commit, licenza e sha256 delle fonti scaricate; li legge riscontro_srd.py" }

@@ -45,8 +45,10 @@ class Dati(unittest.TestCase):
         modi = {n: S.capacita("pf1e", n).modo for n in cat}
         # Psionici e invocazioni sono del 3.5: il PF1e le dichiara non_supportate di
         # proposito (ADR-0126, lotto 9). R-177 (lotto 10) decide se il PF1e ha le sue. Il livello
-        # epico e' del 3.5 (il PF1e ha il mitico, `regole.mitico`): R-292, lotto 8.
-        dichiarate = {"creature.psionici", "creature.invocazioni", "regole.epico"}
+        # epico e' del 3.5 (il PF1e ha il mitico, `regole.mitico`): R-292, lotto 8. Le varianti di
+        # Unearthed Arcana sono del 3.5 (il PF1e ha gli archetipi): R-408.
+        dichiarate = {"creature.psionici", "creature.invocazioni", "regole.epico",
+                      "regole.varianti_classe"}
         self.assertEqual([n for n, m in modi.items() if m not in ("dati", "codice") and n not in dichiarate], [])
         for n in dichiarate:
             self.assertEqual(modi[n], "non_supportato", n)

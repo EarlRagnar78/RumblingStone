@@ -16974,7 +16974,7 @@
       "category": "G-orchestration-governance",
       "language": "python",
       "invocation": "python3 scripts/regola_consulta.py [CAPACITA [CHIAVE]] [--sistema dnd35|pf1e|dnd5e|pf2e] [--json]",
-      "summary": "Consulta in sola lettura le regole che i plugin di sistema hanno nei dati (R-297): condizioni, trappole, veleni e malattie, ambienti, archetipi, tratti, domini, epico, mitico, tabelle di gioco, abilità e CD, PNG con livelli. Senza argomenti elenca le dodici capacità e i sistemi che le hanno; con la capacità elenca i nomi; con la chiave stampa la voce (nome senza maiuscole, anche parziale se univoco; se ambiguo elenca i candidati). Dove il sistema non ha la capacità dice «non supportata» col motivo del plugin ed esce 3. Legge con dmcore.sistemi.dati, non scrive nulla. Dal DM: `python3 scripts/dm.py regola ...`, che passa dall'esecutore di R-235.",
+      "summary": "Consulta in sola lettura le regole che i plugin di sistema hanno nei dati (R-297): condizioni, trappole, veleni e malattie, ambienti, archetipi, tratti, domini, epico, mitico, varianti di classe, tabelle di gioco, abilità e CD, PNG con livelli. Senza argomenti elenca le tredici capacità e i sistemi che le hanno; con la capacità elenca i nomi; con la chiave stampa la voce (nome senza maiuscole, anche parziale se univoco; se ambiguo elenca i candidati). Dove il sistema non ha la capacità dice «non supportata» col motivo del plugin ed esce 3. Legge con dmcore.sistemi.dati, non scrive nulla. Dal DM: `python3 scripts/dm.py regola ...`, che passa dall'esecutore di R-235.",
       "use_case": "«Che cosa fa la condizione spaventato, quale CD ha questa trappola, quali poteri dà il dominio della Guerra, e in che sistema?»",
       "stability": "beta",
       "stdlib_only": true,
@@ -16995,6 +16995,7 @@
             "domini",
             "epico",
             "mitico",
+            "varianti-classe",
             "tabelle-gioco",
             "abilita-usi",
             "png-livelli"
@@ -17101,6 +17102,7 @@
           "regole.tabelle_gioco",
           "regole.trappole",
           "regole.tratti",
+          "regole.varianti_classe",
           "regole.veleni_malattie"
         ]
       }

@@ -14,6 +14,7 @@
 
 | Data | Piano | Lotto | Riferimento | Esito |
 |---|---|---|---|---|
+| 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-408: le varianti di classe di Unearthed Arcana come opzioni spente | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0695 | 🟡 58 varianti, spente; le formule dei bonus restano fuori |
 | 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-406: quattro nomi di talento col refuso della fonte | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0694 | 🟢 572 righe a 569; nessun nome resta senza |
 | 2026-12-31 | PIANO-RIPRESA-ORCHESTRATA | R-346: metri delle fucine di Hammerfist, dell'Altare di Terros e di Dauth C2 ed E sui cartigli, e la nota di DEF-2 sulle quote di Zeth aggiornata | ARC-07 M7-D/E/F, camera centrale, PF-1; ARC-09 DAUTH-C2, DAUTH-E; ARC08-DEF-2 · MS-0693 | ✅ `validate_maps.py` verde, scelta delegata dal DM |
 | 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-268: le mappe delle gallerie di Zeth (HF-6), griglia e fogli disegnati | MS-0692 | 🟡 disegno approvato il 26/12; le copie DM e giocatori derivate dopo il sì aspettano il DM |

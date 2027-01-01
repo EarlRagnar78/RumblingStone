@@ -48,5 +48,6 @@ skill = []
 "regole.domini" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
 "regole.epico" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
 "regole.mitico" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"regole.varianti_classe" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
 "regole.tabelle_gioco" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
 "regole.abilita_usi" = { dati = ["sistemi/pf2e/dati/abilita_usi.toml"], nota = "Archives of Nethys: 17 abilità di Player Core e 17 legacy di Core Rulebook con la caratteristica chiave, più il conto delle 16 d'avventura per fonte (Product Identity, senza nomi); generato da estrai_abilita_5x_pf2e.py; R-320 lotto 4" }

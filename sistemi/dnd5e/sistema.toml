@@ -48,5 +48,6 @@ skill = []
 "regole.domini" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
 "regole.epico" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
 "regole.mitico" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
+"regole.varianti_classe" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
 "regole.tabelle_gioco" = { non_supportato = "sistema minimo della prova R-298: nessun dato né codice per questa capacità" }
 "regole.abilita_usi" = { dati = ["sistemi/dnd5e/dati/abilita_usi.toml"], nota = "SRD 5.2.1 (CC-BY-4.0): 18 abilità con la caratteristica chiave, da dnd5eapi.co; generato da estrai_abilita_5x_pf2e.py; R-320 lotto 4" }

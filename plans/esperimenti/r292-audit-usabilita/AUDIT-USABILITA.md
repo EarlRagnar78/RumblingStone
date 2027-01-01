@@ -4,15 +4,15 @@ GENERATO da `plans/esperimenti/r292-audit-usabilita/audit_usabilita.py`. Non si 
 
 ## Sintesi
 
-- Capacità nel catalogo: 40. Con dati, codice o eredità in almeno un sistema: 40.
-- Con almeno uno strumento del manifest o un modulo del codice che la legge: 40. Senza nessuno: 0.
-- Dichiarate «non supportato» in un sistema e con dati nell'altro: 7 (`creature.png_livelli`, `creature.invocazioni`, `creature.psionici`, `regole.archetipi`, `regole.tratti`, `regole.epico`, `regole.mitico`).
+- Capacità nel catalogo: 41. Con dati, codice o eredità in almeno un sistema: 41.
+- Con almeno uno strumento del manifest o un modulo del codice che la legge: 41. Senza nessuno: 0.
+- Dichiarate «non supportato» in un sistema e con dati nell'altro: 8 (`creature.png_livelli`, `creature.invocazioni`, `creature.psionici`, `regole.archetipi`, `regole.tratti`, `regole.epico`, `regole.mitico`, `regole.varianti_classe`).
 
 ## Per chi serve
 
 | Pubblico | Capacità | Senza lettore |
 |---|---|---|
-| PG | 3 | 0 |
+| PG | 4 | 0 |
 | DM | 14 | 0 |
 | entrambi | 15 | 0 |
 | motore | 8 | 0 |
@@ -61,6 +61,7 @@ Lettura: ogni capacità con dati ha un lettore. Le dodici che prima non ne aveva
 | `regole.domini` | PG | dati | dati | `regola_consulta` | `dmcore/consulta_regole.py` |
 | `regole.epico` | entrambi | dati | non_supportato | `regola_consulta` | `dmcore/consulta_regole.py` |
 | `regole.mitico` | entrambi | non_supportato | dati | `regola_consulta` | `dmcore/consulta_regole.py` |
+| `regole.varianti_classe` | PG | dati | non_supportato | `regola_consulta` | `dmcore/consulta_regole.py` |
 | `regole.tabelle_gioco` | entrambi | dati | dati | `regola_consulta` | `dmcore/consulta_regole.py` |
 | `regole.abilita_usi` | entrambi | dati | dati | `regola_consulta` | `dmcore/consulta_regole.py` |
 

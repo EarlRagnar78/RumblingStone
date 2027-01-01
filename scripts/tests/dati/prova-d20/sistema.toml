@@ -33,6 +33,7 @@ skill = []
 "regole.domini" = { non_supportato = "come il 3.5: i domini non hanno ancora i dati" }
 "regole.epico" = { eredita = "dnd35", motivo = "stesso livello epico" }
 "regole.mitico" = { non_supportato = "come il 3.5: il mitico è solo del PF1e" }
+"regole.varianti_classe" = { eredita = "dnd35", motivo = "stesse varianti" }
 "regole.tabelle_gioco" = { eredita = "dnd35", motivo = "stesse tabelle" }
 "regole.abilita_usi" = { eredita = "dnd35", motivo = "stesse abilità" }
 "creature.incantatori" = { eredita = "dnd35", motivo = "stesse tabelle" }

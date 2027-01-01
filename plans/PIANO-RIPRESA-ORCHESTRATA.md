@@ -2917,8 +2917,9 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: scelta di Jfs del 12/11 (varianti di Unearthed Arcana come opzioni spente); richiesta di Jfs del 30/12; dati PCGen 3.5, clone in sola lettura, solo nomi e numeri (`plans/esperimenti/r292-pcgen-conti/`) · Budget: 40 · Milestone: v1.8.0
   - Chiusura: difficoltà 4. Le varianti che PCGen trascrive entrano spente, con il manuale, e un lettore le mostra; quelle che la fonte non ha restano un limite dichiarato. Le classi di Unearthed Arcana già in `classi_manuali.toml` non si duplicano.
   - Misura: `python3 scripts/sistemi.py --check`. Il 30/12 nessuna capacità copre le varianti di classe 3.5; il primo passo conta quante ne ha PCGen e il conto va nella PR.
+  - Fatto il 1/1: 58 varianti di classe da PCGen in `varianti_ua.toml`, tutte spente, con classe, pagina e privilegi sostituiti e concessi; `dm.py regola varianti-classe` le mostra (prima nessuna). Le varianti che sono classi intere restano in `classi_manuali` e `classi_nomi`; le formule dei bonus non si estraggono.
   - Criteri:
-    - [ ] le varianti sono nei dati, spente, e il lettore le mostra · `python3 -m pytest -q scripts/tests/test_varianti_ua.py`
+    - [x] le varianti sono nei dati, spente, e il lettore le mostra · `python3 -m pytest -q scripts/tests/test_varianti_ua.py`
 
 - [ ] **R-434** Errata e FAQ ufficiali di 3.5 e PF1e: elenco, confronto coi dati, schede che cambiano
   - Padre: R-292 · Canale: unstable · Resp: `regolista`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: domanda di Jfs del 30/12 (errata e FAQ nelle regole), ADR-0206 · Budget: 40 · Milestone: v1.3.0

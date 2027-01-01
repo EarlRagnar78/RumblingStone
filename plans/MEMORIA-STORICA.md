@@ -8646,3 +8646,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** i bonus scritti dentro la prosa.
 - **Rimandi:** R-407.
 - **Numero:** MS-0687.
+
+### MS-0688 · 2027-01-01 · R-373: lo stile di mappa v11 entra nel repo
+
+- **Data:** 2027-01-01
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-373
+- **Temi:** battaglia campale mappe stile v11 game-icons ritratti pregen
+- **Origine:** scelta di Jfs del 25/12 (stile della mappa v11 per tutte le battaglie campali); salvataggio chiesto dal coordinatore l'1/1.
+- **Testo:** in `mappe/stile-v11/` stanno la libreria di stile e i due generatori. Le icone usate sono copiate in `icone.json` (CC BY 3.0) e i ritratti si ritagliano da quelli del repo: le mappe escono senza scaricare niente. I generatori precedenti in `mappe/` restano, perché i libretti montano quelli.
+- **Misura:** sei mappe rigenerate, 0,00% di pixel diversi oltre soglia 40 dalle versioni del 25/12.
+- **Questioni aperte:** passare i libretti a queste mappe.
+- **Rimandi:** R-373, MS-0633.
+- **Numero:** MS-0688.

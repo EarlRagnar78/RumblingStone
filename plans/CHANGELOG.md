@@ -14,6 +14,7 @@
 
 | Data | Piano | Lotto | Riferimento | Esito |
 |---|---|---|---|---|
+| 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-373 (resta aperto): lo stile di mappa v11 della battaglia campale | `esperimenti/battaglia-campale-2026-12-24/mappe/stile-v11/` · MS-0688 | 🟡 sei mappe generate dal solo repo, uguali a quelle del 25/12; i libretti montano ancora lo stile precedente |
 | 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-407: capacità dei cammini e oggetti mitici di PF1e, per nome e numeri | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0687 | 🟡 339 capacità e 104 oggetti; i bonus in prosa restano fuori |
 | 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-424 (resta aperto): l'anello nello Zaino reclamato dal doppelganger al Torneo di Dauth | `P2B-Torneo-DAUTH-ANELLO-RECLAMATO.md`, `Bestiario/villain/doppelganger-sicario-cr13.md` · MS-0686 | 🟡 traccia e statblocco del sicario (GS 13) scritti, rimando dalla Torre, correzioni dalla lettura a freddo (il giocatore solo per il box); restano il collaudo al tavolo e le domande INFERRED della scheda |
 | 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-406: nomi dei talenti dei Supplementals | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0685 | 🟡 mancanti da 280 a 0; 216 da una fonte sola, i loro requisiti non fanno violazioni |

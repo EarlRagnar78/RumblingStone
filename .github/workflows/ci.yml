@@ -1153,8 +1153,9 @@ jobs:
 
       # R-366: il simulatore della battaglia campale di ARC-08, una prova per regola.
       # test_mappe.py qui si salta: reportlab non è fra le dipendenze (ADR-0037), le mappe si provano in locale.
+      # test_mappe_v11.py gira: chiede solo pymupdf e Pillow.
       - name: Test fuori da scripts/tests (simulatore della campale, R-366)
-        run: python -m pytest plans/esperimenti/battaglia-campale-2026-12-24/test_sim.py plans/esperimenti/battaglia-campale-2026-12-24/test_urgenze.py plans/esperimenti/battaglia-campale-2026-12-24/test_battaglia_media.py plans/esperimenti/battaglia-campale-2026-12-24/test_duello_capitano.py plans/esperimenti/battaglia-campale-2026-12-24/test_scaramucce_nuove.py plans/esperimenti/battaglia-campale-2026-12-24/test_mappe.py -q -o addopts=""
+        run: python -m pytest plans/esperimenti/battaglia-campale-2026-12-24/test_sim.py plans/esperimenti/battaglia-campale-2026-12-24/test_urgenze.py plans/esperimenti/battaglia-campale-2026-12-24/test_battaglia_media.py plans/esperimenti/battaglia-campale-2026-12-24/test_duello_capitano.py plans/esperimenti/battaglia-campale-2026-12-24/test_scaramucce_nuove.py plans/esperimenti/battaglia-campale-2026-12-24/test_mappe.py plans/esperimenti/battaglia-campale-2026-12-24/test_mappe_v11.py -q -o addopts=""
 
       # R-267: il simulatore del torrione (ARC-08, Scena 4), una prova per regola.
       - name: Test fuori da scripts/tests (simulatore del torrione, R-267)

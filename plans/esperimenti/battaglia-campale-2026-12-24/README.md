@@ -243,6 +243,8 @@ lettori simulati (`LETTORI-2026-12-25.md`) sta fuori dal repo, in
 - `mappe/`: i generatori del booklet delle mappe (ponte, mulino e granaio, duello, A, B, segnalini).
   Si lanciano in quest'ordine e scrivono in `mappe/uscita/`, fuori da git; `RS_MAPPE_USCITA` cambia cartella.
   Serve `reportlab`, che non è fra le dipendenze del repo (ADR-0037): senza, `test_mappe.py` si salta.
+- `mappe/stile-v11/`: lo stile di mappa scelto il 25/12 per tutte le battaglie campali, con le sei mappe
+  (ponte, scala, guado, mulino e granaio, duello, rocca) e il suo `README.md`; prova in `test_mappe_v11.py`.
 
 ```
 cd mappe && for f in genera-ponte genera-mulino-granaio genera-duello genera-segnalini \

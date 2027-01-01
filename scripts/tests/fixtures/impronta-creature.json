@@ -25785,6 +25785,195 @@
     ]
    }
   },
+  "Bestiario/villain/doppelganger-sicario-cr13.md": {
+   "controlla": [],
+   "genera": [
+    {
+     "Car": 10,
+     "Cos": 16,
+     "Des": 20,
+     "For": 16,
+     "Int": 7,
+     "Sag": 10
+    },
+    [
+     "array standard del Manuale del DM (PNG con classe)",
+     "variazione a seme fisso: Car +1, Int −1",
+     "un avanzamento ogni 4 livelli, contati sul GS 13 — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
+     "Des 20 **derivata dalla CA di contatto** — il vincolo batte l'array",
+     "Des 20 **ricavata dall'iniziativa** — il vincolo batte l'array",
+     "Cos 16 **ricavata da pf 95 su 14 DV** — il vincolo batte l'array"
+    ]
+   ],
+   "genera_senza_fonte": [
+    {
+     "Car": 10,
+     "Cos": 16,
+     "Des": 20,
+     "For": 16,
+     "Int": 7,
+     "Sag": 10
+    },
+    [
+     "array standard del Manuale del DM (PNG con classe)",
+     "variazione a seme fisso: Car +1, Int −1",
+     "un avanzamento ogni 4 livelli, contati sul GS 13 — surrogato dichiarato: i DV totali stanno nel campo `tipo` solo nell'8% dei file",
+     "Des 20 **derivata dalla CA di contatto** — il vincolo batte l'array",
+     "Des 20 **ricavata dall'iniziativa** — il vincolo batte l'array",
+     "Cos 16 **ricavata da pf 95 su 14 DV** — il vincolo batte l'array"
+    ]
+   ],
+   "giudica": {
+    "come_la_fonte": [],
+    "decisione": null,
+    "esito": {
+     "attacco": [
+      17,
+      17,
+      0
+     ],
+     "iniziativa": [
+      9,
+      9,
+      0
+     ]
+    },
+    "file": "Bestiario/villain/doppelganger-sicario-cr13.md",
+    "provenienza": "a mano",
+    "scarti": {},
+    "template": null,
+    "template_dichiarati": [],
+    "verificabile": true
+   },
+   "letture": {
+    "composizione": [
+     [
+      {
+       "bab": 0.75,
+       "buoni": [
+        "rifl"
+       ],
+       "dado": 6,
+       "n": 10,
+       "nome": "Rogue"
+      },
+      {
+       "bab": 0.75,
+       "buoni": [
+        "rifl"
+       ],
+       "dado": 6,
+       "n": 10,
+       "nome": "ladro"
+      }
+     ],
+     false
+    ],
+    "dadi_di_pf": [
+     [
+      4,
+      8
+     ],
+     [
+      10,
+      6
+     ]
+    ],
+    "dadi_vita": [
+     [
+      [
+       4,
+       8
+      ],
+      [
+       10,
+       6
+      ]
+     ],
+     42,
+     "pf-dado"
+    ],
+    "dalla_fonte": null,
+    "dalla_scheda": null,
+    "dv_totali": 14,
+    "iniziativa_ambigua": null,
+    "numeri_della_fonte": {},
+    "pf_dado_sospetto": null,
+    "pf_dado_sospetto_col_gs": null,
+    "provenienza": "a mano",
+    "senza_note": 5476,
+    "sestine_citate": [],
+    "taglia": 0,
+    "talenti": {
+     "Rifl": 1,
+     "Temp": 3,
+     "Vol": 1,
+     "init": 4
+    },
+    "template_dichiarati": [],
+    "tetti_dai_ts": {},
+    "vincoli": {
+     "cos_da_pf": [
+      16,
+      "ricavata da pf 95 su 14 DV"
+     ],
+     "des_da_iniziativa": [
+      20,
+      "ricavata dall'iniziativa"
+     ],
+     "des_vincolata": [
+      20,
+      "derivata dalla CA di contatto"
+     ],
+     "for_da_lotta": null
+    }
+   },
+   "pf_dado_corretto": null,
+   "pf_dado_corretto_forzato": null,
+   "scheda": {
+    "attributi": {
+     "Car": 16,
+     "Cos": 16,
+     "Des": 20,
+     "For": 10,
+     "Int": 12,
+     "Sag": 16
+    },
+    "bab": 11,
+    "composizione_nota": false,
+    "gruppi": [
+     {
+      "bab": 0.75,
+      "buoni": [
+       "rifl"
+      ],
+      "dado": 6,
+      "n": 10,
+      "nome": "Rogue"
+     },
+     {
+      "bab": 0.75,
+      "buoni": [
+       "rifl"
+      ],
+      "dado": 6,
+      "n": 10,
+      "nome": "ladro"
+     }
+    ],
+    "gs": 13.0,
+    "lotta": null,
+    "mischia": "pugnale +1 +17/+12/+7 (1d4+1, 19-20/x2; Arma Accurata) + attacco furtivo 5d6 (forma umanoide), lama unta",
+    "pf": 95,
+    "provenienza": "a mano",
+    "tipo": "Medium monstrous humanoid (shapechanger), Rogue 10 (ladro, classe associata) [INFERRED — domanda: ladro 10 o altra classe?; base: la traccia dice «ladro», la build è una scelta di questa scheda]",
+    "ts": [
+     10,
+     17,
+     11
+    ]
+   }
+  },
   "Bestiario/villain/draxoksus-shamano-draconico-cr8.md": {
    "controlla": [],
    "genera": [
@@ -45099,9 +45288,9 @@
    "decisioni_aperte": 0,
    "del_generatore": 0,
    "spiegati_da_template": 0,
-   "statblocchi": 122,
-   "tornano": 121,
-   "verificabili": 121
+   "statblocchi": 123,
+   "tornano": 122,
+   "verificabili": 122
   },
   "genera_attributi_controlla": [],
   "genera_attributi_proponi": [

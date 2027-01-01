@@ -261,11 +261,11 @@ Alla fine del round 45, a tutti, prima della Custode. Lo riconsacra Hella, a nom
 | La protezione dalla trasformazione forzata | **La perde**: senza anello non scatta nessun intervento contro la cerebromorfosi | La tiene |
 | Alla Torre | Zalkatar lo porta al dito | Come scritto oggi |
 
-**Terza strada: lo tiene nello zaino, come un oggetto maledetto.** Non lo porta e non lo perde. Dentro la zona spenta lo Zaino di Heward non ha il suo spazio magico (deduzione dalla regola dell'antimagia): l'anello sta in una sacca comune, a portata di mano. Fuori, chi lo vuole lo cerca: la traccia è in `Arco-Post-Hammerfist-P2B-Torneo-DAUTH-ANELLO-RECLAMATO.md` (file in arrivo col nodo R-424). Senza indossarlo, Artemis perde poteri e protezione come nella prima colonna.
+**Terza strada: lo tiene nello zaino, come un oggetto maledetto.** Non lo porta e non lo perde. Dentro la zona spenta lo Zaino di Heward non ha il suo spazio magico (deduzione dalla regola dell'antimagia): l'anello sta in una sacca comune, a portata di mano. Fuori, chi lo vuole lo cerca: la traccia è in `Arco-Post-Hammerfist-P2B-Torneo-DAUTH-ANELLO-RECLAMATO.md`. Senza indossarlo, Artemis perde poteri e protezione come nella prima colonna.
 
 **Se lo lascia: chi lo prende.** Se un compagno lo raccoglie, nelle sue mani non fa niente e continua a chiamare. Se resta a terra, un drow superstite lo porta a Sonjak, che lo vende a Zalkatar: i due già commerciano (scheda di Sonjak). Nessuno nella scena lo usa: ricompare **alla Torre Invisibile**.
 
-**Il segno prima.** Due notti dopo, un sogno gli fa capire che senza anello niente lo difende più dalla trasformazione: il box è in `Arco-Post-Hammerfist-P2B-Torneo-DAUTH-ANELLO-RECLAMATO.md` (file in arrivo col nodo R-424).
+**Il segno prima.** Due notti dopo, un sogno gli fa capire che senza anello niente lo difende più dalla trasformazione: il box è in `Arco-Post-Hammerfist-P2B-Torneo-DAUTH-ANELLO-RECLAMATO.md`.
 
 **Alla Torre.** Zalkatar usa contro di lui le ali, il Passo d'Ombra, l'Ombra di Mask e la Tempesta di Fuoco (8d6, Riflessi CD 20). Un oggetto non alza il GS secondo la 3.5, ma lo scontro diventa molto più duro (stima). Per non sterminare il gruppo: Tempesta una volta sola, invisibilità non al primo round.
 

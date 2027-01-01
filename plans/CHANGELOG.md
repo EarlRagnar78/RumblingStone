@@ -14,6 +14,7 @@
 
 | Data | Piano | Lotto | Riferimento | Esito |
 |---|---|---|---|---|
+| 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-424 (resta aperto): l'anello nello Zaino reclamato dal doppelganger al Torneo di Dauth | `P2B-Torneo-DAUTH-ANELLO-RECLAMATO.md`, `Bestiario/villain/doppelganger-sicario-cr13.md` · MS-0686 | 🟡 traccia e statblocco del sicario (GS 13) scritti, rimando dalla Torre, correzioni dalla lettura a freddo (il giocatore solo per il box); restano il collaudo al tavolo e le domande INFERRED della scheda |
 | 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-406: nomi dei talenti dei Supplementals | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0685 | 🟡 mancanti da 280 a 0; 216 da una fonte sola, i loro requisiti non fanno violazioni |
 | 2026-12-31 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-423 (resta aperto): il rito al Cerchio Sacro e il debito di Thorik in un file solo | `P1C-Debito-della-Radice-SCENA.md` · MS-0684 | 🟡 scena scritta e rivista; mancano statblocchi dei drow, PE e tesoro, taratura |
 | 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-405: nomi dei talenti di Eberron | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0683 | 🟡 mancanti da 235 a 0; 136 da una fonte sola, i loro requisiti non fanno violazioni |

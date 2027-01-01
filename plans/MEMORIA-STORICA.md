@@ -8618,3 +8618,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** la seconda fonte per i 216; nessuna riga nuova è confermata da PCGen sui requisiti.
 - **Rimandi:** R-406.
 - **Numero:** MS-0685.
+
+### MS-0686 · 2027-01-01 · L'anello nello Zaino e il colpo del doppelganger
+
+- **Data:** 2027-01-01
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-424
+- **Temi:** arc09 anello zaino doppelganger dauth zalkatar sonjak caccia artemis
+- **Origine:** scelte del DM del 30/12: zaino, doppelganger, legame coi drow, caccia senza anello.
+- **Testo:** traccia del DM con ascolto, colpo, difese e le fini; vale se Artemis tiene l'anello nello zaino e la Torre non è stata giocata; le probabilità usano i tiri salvezza delle schede di carta. Il sicario ha la sua scheda (`Bestiario/villain/doppelganger-sicario-cr13.md`, doppelganger SRD + Ladro 10 come classe associata, GS 13) e la Torre (PARTE4-FINALE) rimanda alla traccia.
+- **Misure:** Individuazione dei pensieri CD 20: 55% a scena, circa 9 su 10 in tre scene. Colpo contro CA 21 sprovvista 17 su 20; Artemis sviene circa 4 volte su 10. Veleno CD 18 come al Cerchio (non SRD), 1d4 ore di svenimento e 2d4 di Forza.
+- **Lettura a freddo:** fatta da `lettore-a-freddo` come DM; come giocatore solo sul box. I rilievi sono corretti nel testo.
+- **Questioni aperte:** nessun collaudo al tavolo; INFERRED nella scheda: la classe (Ladro 10, la traccia dice solo «ladro»; ladro 8 darebbe GS 11) e le tre abilità di Maestria delle abilità.
+- **Numero:** MS-0686.

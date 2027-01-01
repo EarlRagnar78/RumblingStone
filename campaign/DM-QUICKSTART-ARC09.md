@@ -130,7 +130,7 @@ di tutte le fasi).
 | P1 Hella | `P1A-Timeline-Quest-Hellas-*` + `P1B-Cerchio-Treant-*` + `P1C-Debito-della-Radice-SCENA` (la scena che si gioca; da `P1C-Rituale-*` solo mappe e scale) | Day 20-30 (finestra PG; P1B Day 22-28, P1C Day 25-30) |
 | P2 Lhesper | `P2-LHESPER-OVERVIEW.md` + `FASE1-4` + `ENCOUNTER-*` | Day 25-32 |
 | P2A Torre | `P2A-Torre-PARTE1-4` + `STATBLOCCHI` per livello | Day 28-35 |
-| P2B Torneo Dauth | `P2B-Torneo-PARTE1-3` + `OTTO-PORTE` + `BATTLE-STATS` | Day 25-34 (finestra); Torneo Day 30-32 (fixed) |
+| P2B Torneo Dauth | `P2B-Torneo-PARTE1-3` + `OTTO-PORTE` + `BATTLE-STATS` + `DAUTH-ANELLO-RECLAMATO` | Day 25-34 (finestra); Torneo Day 30-32 (fixed) |
 | P2C Mercante | `P2C-Salvatore-Mercante-TESTO.md` | Day 28-36 (subplot) |
 | P2D Palio di Channathgate | `P2D-PALIO-CHANNATHGATE-INTEGRAZIONE.md` (HUB) + `P2D-PALIO-DM-MASTER-REFERENCE.md` + `P2D-PALIO-GIORNO1..3-4` | Day 34-38 dopo il Torneo, gruppo unito (opzionale; deadline rinforzi Day 38 → Rethmar Day 43; distanza Dauth–Channathgate 2-3 giorni, INFERRED; i PG saltano la Seduta 2 del Consiglio, Day 33). Vince il **Drappellone = Matrice del Mythal** (Fase 4) e muove il voto del Consiglio |
 | P3 Ghostlord | `P3-Ghostlord-LICH-ALLEANZA-TESTO.md` + `STATBLOCCHI` + `MAPPE` | Day 28-35 |

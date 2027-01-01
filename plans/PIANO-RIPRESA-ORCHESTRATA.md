@@ -1282,12 +1282,12 @@ Estende ADR-0181: Foundry resta il tavolo, il ripiego locale ne ha una pagina mi
 - [ ] **R-424** L'anello nello Zaino viene reclamato dal doppelganger al Torneo di Dauth, con un colpo che si può giocare e smascherare
   - Padre: R-422 · Canale: unstable · Resp: `custode-canone`, `regolista`, `autore-prosa-gioco`, `lettore-a-freddo`, poi `autore-documenti` · Dip: — · Dal: 2026-12-30 · Fonte: Jfs 30/12 20:00Z (cmsg_019sykApdKEBBe8D8NJyiFEGAB3jXK71KhSR9nm5xj3Gnr) · Budget: 25 · Milestone: v1.6.0
   - Chiusura: `P2B-Torneo-DAUTH-ANELLO-RECLAMATO` ha ascolto, colpo, difese e le tre fini, con lo statblocco del doppelganger come build legale e il rimando dalla Torre.
-  - Misura: non verificabile: il testo già scritto è in un ramo locale e arriva con la PR del nodo; la caccia senza anello è scritta in ANELLO-RECLAMATO (sì di Jfs 30/12); oggi manca la lettura a freddo e il collaudo delle probabilità di ascolto.
+  - Misura: non verificabile: il testo già scritto è in un ramo locale e arriva con la PR del nodo; la caccia senza anello è scritta in ANELLO-RECLAMATO (sì di Jfs 30/12); la lettura a freddo è fatta (come giocatore solo sul box); oggi manca il collaudo al tavolo delle probabilità di ascolto e la risposta alle domande INFERRED della scheda.
   - Criteri:
-    - [ ] la traccia c'è · `test -f "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2B-Torneo-DAUTH-ANELLO-RECLAMATO.md"`
-    - [ ] il doppelganger ha il suo statblocco · `ls Bestiario/png/*[Dd]oppelganger* Bestiario/villain/*[Dd]oppelganger* Bestiario/mostri/*[Dd]oppelganger* 2>/dev/null | grep -q .`
-    - [ ] nessuna domanda aperta nelle pagine del nodo · `! grep -n "INFERRED" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2B-Torneo-DAUTH-ANELLO-RECLAMATO.md"`
-    - [ ] statblocchi e moduli passano i controlli · `python3 scripts/validate_bestiario.py && python3 scripts/validate_modules.py`
+    - [x] la traccia c'è · `test -f "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2B-Torneo-DAUTH-ANELLO-RECLAMATO.md"`
+    - [x] il doppelganger ha il suo statblocco · `ls Bestiario/png/*[Dd]oppelganger* Bestiario/villain/*[Dd]oppelganger* Bestiario/mostri/*[Dd]oppelganger* 2>/dev/null | grep -q .`
+    - [ ] nessuna domanda aperta nelle pagine del nodo · `! grep -n "INFERRED" "09_Continuazione Arco Narrativo dopo Battaglia di Hammerfist/Arco-Post-Hammerfist-P2B-Torneo-DAUTH-ANELLO-RECLAMATO.md" Bestiario/villain/doppelganger-sicario-cr13.md`
+    - [x] statblocchi e moduli passano i controlli · `python3 scripts/validate_bestiario.py && python3 scripts/validate_modules.py`
     - [ ] lettura a freddo di un DM e di un giocatore senza rilievi rossi · `non verificabile: la prova è il rapporto di `lettore-a-freddo``
     - [ ] il materiale è su main · `non verificabile: la prova è il Visto del merge`
 

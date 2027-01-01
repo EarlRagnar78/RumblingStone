@@ -358,7 +358,7 @@ class TestIBersagliNonSiCampionanoInSilenzio(unittest.TestCase):
             MC.espandi(["07_il Portale Della Forgia Eterna/QUESTO-NON-ESISTE-*.md"])
 
     def test_ogni_bersaglio_pesca_i_file_che_dice(self):
-        atteso = {"★ Palio di Channathgate": 15, "ARC-09 Torneo di Dauth": 22,
+        atteso = {"★ Palio di Channathgate": 15, "ARC-09 Torneo di Dauth": 23,
                   "ARC-09 Torre di Zalkatar": 12, "ARC-09 Battaglia Finale": 16,
                   "ARC-08 Hammerfist": 24}  # 16 dal 2026-10-21: ARC08-18 e ARC08-19, la battaglia campale; 17 con ARC08-DEF-1; 18 dal 2026-10-22 con ARC08-DEF-2; 21 dal 2026-12-24 con ARC08-05, 06 e 07, la scaramuccia di prova; 23 con ARC08-08 e 09, la battaglia media di prova; 24 dal 2027-01-01 con ARC08-20, il volume di tavole
         for nome, n in atteso.items():

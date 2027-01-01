@@ -8632,3 +8632,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Lettura a freddo:** fatta da `lettore-a-freddo` come DM; come giocatore solo sul box. I rilievi sono corretti nel testo.
 - **Questioni aperte:** nessun collaudo al tavolo; INFERRED nella scheda: la classe (Ladro 10, la traccia dice solo «ladro»; ladro 8 darebbe GS 11) e le tre abilità di Maestria delle abilità.
 - **Numero:** MS-0686.
+
+### MS-0687 · 2027-01-01 · R-407: il mitico di PF1e oltre gli incantesimi
+
+- **Data:** 2027-01-01
+- **PR:** —
+- **ADR:** ADR-0204, ADR-0126
+- **Nodo:** R-407
+- **Temi:** pf1e mitico cammini capacità oggetti mitici prd
+- **Origine:** «completale» di Jfs del 31/12.
+- **Testo:** le capacità mitiche (cammino e tier) e gli oggetti mitici entrano per nome e numeri da book-ma.db del PRD, mai il testo. Restano fuori le voci «ability» di mostri, talenti e regole dei mostri.
+- **Misura:** 339 capacità e 104 oggetti; il lettore `dm.py regola mitico --sistema pf1e` le mostra.
+- **Questioni aperte:** i bonus scritti dentro la prosa.
+- **Rimandi:** R-407.
+- **Numero:** MS-0687.

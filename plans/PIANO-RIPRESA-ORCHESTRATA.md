@@ -2895,8 +2895,9 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
   - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: richiesta di Jfs del 30/12; PRD PF1e, Mythic Adventures (`book-ma.db`, OGL) · Budget: 30 · Milestone: v1.5.0
   - Chiusura: difficoltà 2. Le capacità dei cammini e quelle universali entrano con nome, cammino e tier, gli oggetti mitici con nome e i numeri scritti. I bonus scritti dentro la prosa restano un limite.
   - Misura: `python3 scripts/dm.py regola mitico --sistema pf1e`. Il 30/12 il lettore dà solo gli incantesimi; la fonte ha 511 voci di tipo «ability» (non tutte di cammino) e 104 oggetti, di cui 2 già nominati nei dati. Il conto per cammino va nella PR.
+  - Fatto il 1/1: 339 capacità (di base 10, universali 29, Archmage 47, Champion 51, Guardian 49, Hierophant 46, Marshal 54, Trickster 53) e 104 oggetti mitici in `mitico_cammini.toml`, generati da `estrai_mitico_cammini.py` dal PRD. I bonus scritti dentro la prosa non si estraggono.
   - Criteri:
-    - [ ] capacità dei cammini e oggetti mitici sono nei dati e il lettore li mostra · `python3 -m pytest -q scripts/tests/test_mitico_cammini_pf1e.py`
+    - [x] capacità dei cammini e oggetti mitici sono nei dati e il lettore li mostra · `python3 -m pytest -q scripts/tests/test_mitico_cammini_pf1e.py`
 
 - [ ] **R-408** Le varianti di classe di Unearthed Arcana come opzioni spente, nomi e numeri
   - Padre: R-292 · Canale: unstable · Resp: `regolista` con `integratore-dm`, poi `autore-documenti` · Dip: R-292 · Dal: 2026-12-30 · Fonte: scelta di Jfs del 12/11 (varianti di Unearthed Arcana come opzioni spente); richiesta di Jfs del 30/12; dati PCGen 3.5, clone in sola lettura, solo nomi e numeri (`plans/esperimenti/r292-pcgen-conti/`) · Budget: 40 · Milestone: v1.8.0

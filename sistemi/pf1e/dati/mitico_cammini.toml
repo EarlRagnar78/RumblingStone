@@ -1,0 +1,2829 @@
+# sistemi/pf1e/dati/mitico_cammini.toml — capacità mitiche e oggetti mitici
+#
+# GENERATO da plans/esperimenti/r407-mitico-cammini/estrai_mitico_cammini.py da PRD PF1e, Mythic Adventures,
+# book-ma.db (devonjones/PSRD-Data@76ea4784, Open Game Content, OGL 1.0a). Non si corregge a mano.
+# Solo nome e numeri (R-407); i bonus scritti dentro la prosa non si estraggono.
+
+[[capacita_mitiche]]
+nome = "Hard to Kill"
+cammino = "base"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Mythic Power"
+cammino = "base"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Surge"
+cammino = "base"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Amazing Initiative"
+cammino = "base"
+tier = 2
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Recuperation"
+cammino = "base"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Mythic Saving Throws"
+cammino = "base"
+tier = 5
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Force of Will"
+cammino = "base"
+tier = 7
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Unstoppable"
+cammino = "base"
+tier = 8
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Immortal"
+cammino = "base"
+tier = 9
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Legendary Hero"
+cammino = "base"
+tier = 10
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Commune with Power"
+cammino = "universale"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Display of Charisma"
+cammino = "universale"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Display of Constitution"
+cammino = "universale"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Display of Dexterity"
+cammino = "universale"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Display of Intelligence"
+cammino = "universale"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Display of Strength"
+cammino = "universale"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Display of Wisdom"
+cammino = "universale"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Extra Mythic Feat"
+cammino = "universale"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Extra Mythic Power"
+cammino = "universale"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Legendary Item"
+cammino = "universale"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Longevity"
+cammino = "universale"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Mythic Craft"
+cammino = "universale"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Mythic Spellcasting"
+cammino = "universale"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Mythic Sustenance"
+cammino = "universale"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Pierce the Darkness"
+cammino = "universale"
+tier = 1
+tipo = "Spell-Like"
+
+[[capacita_mitiche]]
+nome = "Beyond Morality"
+cammino = "universale"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Divine Source"
+cammino = "universale"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Enhanced Ability"
+cammino = "universale"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Fearless"
+cammino = "universale"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Pure Body"
+cammino = "universale"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Pure Destiny"
+cammino = "universale"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Pure Senses"
+cammino = "universale"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Sleepless"
+cammino = "universale"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Ultimate Versatility"
+cammino = "universale"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Unchanging"
+cammino = "universale"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Farwalker"
+cammino = "universale"
+tier = 6
+tipo = "Spell-Like"
+
+[[capacita_mitiche]]
+nome = "Mythic Presence"
+cammino = "universale"
+tier = 6
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Mythic Sight"
+cammino = "universale"
+tier = 6
+tipo = "Spell-Like"
+
+[[capacita_mitiche]]
+nome = "Tongues"
+cammino = "universale"
+tier = 6
+tipo = "Spell-Like"
+
+[[capacita_mitiche]]
+nome = "Arcane Surge"
+cammino = "Archmage"
+scelta = "Archmage Arcana"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Mage Strike"
+cammino = "Archmage"
+scelta = "Archmage Arcana"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Wild Arcana"
+cammino = "Archmage"
+scelta = "Archmage Arcana"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "True Archmage"
+cammino = "Archmage"
+tier = 10
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Abundant Casting"
+cammino = "Archmage"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Arcane Endurance"
+cammino = "Archmage"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Bloodline Intensity"
+cammino = "Archmage"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Competent Caster"
+cammino = "Archmage"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Coupled Arcana"
+cammino = "Archmage"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Crafting Mastery"
+cammino = "Archmage"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Deep Understanding"
+cammino = "Archmage"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Eldritch Breach"
+cammino = "Archmage"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Elemental Bond"
+cammino = "Archmage"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Enduring Armor"
+cammino = "Archmage"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Energy Conversion"
+cammino = "Archmage"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Enhance Magic Items"
+cammino = "Archmage"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Flash of Omniscience"
+cammino = "Archmage"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Flexible Counterspell"
+cammino = "Archmage"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Flexible School"
+cammino = "Archmage"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Greater Familiar Link"
+cammino = "Archmage"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Harmonious Mage"
+cammino = "Archmage"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Mythic Bloodline"
+cammino = "Archmage"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Mythic Hexes"
+cammino = "Archmage"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Mythic School"
+cammino = "Archmage"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Perfect Preparation"
+cammino = "Archmage"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Rapid Preparation"
+cammino = "Archmage"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Resilient Arcana"
+cammino = "Archmage"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Sensory Link"
+cammino = "Archmage"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Shifting Mastery"
+cammino = "Archmage"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Speedy Summons"
+cammino = "Archmage"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Spellbane Counterstrike"
+cammino = "Archmage"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Telekinetic Master"
+cammino = "Archmage"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Throw Spell"
+cammino = "Archmage"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Arcane Metamastery"
+cammino = "Archmage"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Arcane Potency"
+cammino = "Archmage"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Bloodline Immunity"
+cammino = "Archmage"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Component Freedom"
+cammino = "Archmage"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Many Forms"
+cammino = "Archmage"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Mirror Dodge"
+cammino = "Archmage"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Mythic Spellpower"
+cammino = "Archmage"
+tier = 3
+tipo = "Spell-Like"
+
+[[capacita_mitiche]]
+nome = "Reverse Scrying"
+cammino = "Archmage"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Spell Sieve"
+cammino = "Archmage"
+tier = 3
+tipo = "Spell-Like"
+
+[[capacita_mitiche]]
+nome = "Tangible Illusion"
+cammino = "Archmage"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Channel Power"
+cammino = "Archmage"
+tier = 6
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Divine Knowledge"
+cammino = "Archmage"
+tier = 6
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Eldritch Reciprocation"
+cammino = "Archmage"
+tier = 6
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Sanctum"
+cammino = "Archmage"
+tier = 6
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Distant Barrage"
+cammino = "Champion"
+scelta = "Champion's Strike"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Fleet Charge"
+cammino = "Champion"
+scelta = "Champion's Strike"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Sudden Attack"
+cammino = "Champion"
+scelta = "Champion's Strike"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Legendary Champion"
+cammino = "Champion"
+tier = 10
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Aerial Assault"
+cammino = "Champion"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Always a Chance"
+cammino = "Champion"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Always Armed"
+cammino = "Champion"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Armor Master"
+cammino = "Champion"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Backlash"
+cammino = "Champion"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Blowback"
+cammino = "Champion"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Burst Through"
+cammino = "Champion"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Clean Blade"
+cammino = "Champion"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Climbing Master"
+cammino = "Champion"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Crusader"
+cammino = "Champion"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Devastating Smash"
+cammino = "Champion"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Endless Hatred"
+cammino = "Champion"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Ever Ready"
+cammino = "Champion"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Flash of Rage"
+cammino = "Champion"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Impossible Speed"
+cammino = "Champion"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Imprinting Hand"
+cammino = "Champion"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Lesson Learned"
+cammino = "Champion"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Limitless Range"
+cammino = "Champion"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Meat Shield"
+cammino = "Champion"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Mounted Maniac"
+cammino = "Champion"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Mythic Ki"
+cammino = "Champion"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Mythic Rage"
+cammino = "Champion"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Mythic Smite"
+cammino = "Champion"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Mythic Weapon Training"
+cammino = "Champion"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Punishing Blow"
+cammino = "Champion"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Sunder Storm"
+cammino = "Champion"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Swimming Master"
+cammino = "Champion"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Tear Apart"
+cammino = "Champion"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Titan's Bane"
+cammino = "Champion"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Uncanny Grapple"
+cammino = "Champion"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Wall Smasher"
+cammino = "Champion"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Destroyer"
+cammino = "Champion"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Elemental Fury"
+cammino = "Champion"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Fleet Warrior"
+cammino = "Champion"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Incredible Parry"
+cammino = "Champion"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Maneuver Expert"
+cammino = "Champion"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Maximized Critical"
+cammino = "Champion"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Penetrating Damage"
+cammino = "Champion"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Precision"
+cammino = "Champion"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Titan's Rage"
+cammino = "Champion"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "To the Death"
+cammino = "Champion"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Unstoppable Shot"
+cammino = "Champion"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Critical Master"
+cammino = "Champion"
+tier = 6
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Fistful of Daggers"
+cammino = "Champion"
+tier = 6
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Perfect Strike"
+cammino = "Champion"
+tier = 6
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Shatter Spells"
+cammino = "Champion"
+tier = 6
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Sweeping Strike"
+cammino = "Champion"
+tier = 6
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Absorb Blow"
+cammino = "Guardian"
+scelta = "Guardian's Call"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Beast's Fury"
+cammino = "Guardian"
+scelta = "Guardian's Call"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Sudden Block"
+cammino = "Guardian"
+scelta = "Guardian's Call"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "True Defender"
+cammino = "Guardian"
+tier = 10
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Adamantine Mind"
+cammino = "Guardian"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Additional Call"
+cammino = "Guardian"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Armor Master"
+cammino = "Guardian"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Armored Might"
+cammino = "Guardian"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Avenging Maneuver"
+cammino = "Guardian"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Borrow Elements"
+cammino = "Guardian"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Burst Through"
+cammino = "Guardian"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Draw Fire"
+cammino = "Guardian"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Empathic Healing"
+cammino = "Guardian"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Ever Ready"
+cammino = "Guardian"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Fast Healing"
+cammino = "Guardian"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Guardian's Shout"
+cammino = "Guardian"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Immovable"
+cammino = "Guardian"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Imprinting Hand"
+cammino = "Guardian"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Knowledgeable Guardian"
+cammino = "Guardian"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Lesson Learned"
+cammino = "Guardian"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Mythic Companion"
+cammino = "Guardian"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Mythic Mercy"
+cammino = "Guardian"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Pack Wild Shape"
+cammino = "Guardian"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Partial Transformation"
+cammino = "Guardian"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Quick Recovery"
+cammino = "Guardian"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Raise Animal"
+cammino = "Guardian"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Ranged Disarm"
+cammino = "Guardian"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Relentless Healing"
+cammino = "Guardian"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Retributive Reach"
+cammino = "Guardian"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Sacrificial Shield"
+cammino = "Guardian"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Supreme Tracker"
+cammino = "Guardian"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Cage Enemy"
+cammino = "Guardian"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Dimensional Grappler"
+cammino = "Guardian"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Drive Back"
+cammino = "Guardian"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Earth Protection"
+cammino = "Guardian"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Impervious Body"
+cammino = "Guardian"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Impervious Companion"
+cammino = "Guardian"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Incredible Parry"
+cammino = "Guardian"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Parry Spell"
+cammino = "Guardian"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Possess Companion"
+cammino = "Guardian"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Shrug It Off"
+cammino = "Guardian"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "To the Death"
+cammino = "Guardian"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Turn the Tables"
+cammino = "Guardian"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Cling to Life"
+cammino = "Guardian"
+tier = 6
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Companion Power"
+cammino = "Guardian"
+tier = 6
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Indomitable"
+cammino = "Guardian"
+tier = 6
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Invincible Stand"
+cammino = "Guardian"
+tier = 6
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Mythic Resolve"
+cammino = "Guardian"
+tier = 6
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Take the Hit"
+cammino = "Guardian"
+tier = 6
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Beast's Fury"
+cammino = "Hierophant"
+scelta = "Divine Surge"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Inspired Spell"
+cammino = "Hierophant"
+scelta = "Divine Surge"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Recalled Blessing"
+cammino = "Hierophant"
+scelta = "Divine Surge"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Divine Vessel"
+cammino = "Hierophant"
+tier = 10
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Alter Channel"
+cammino = "Hierophant"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Bleed Holy Power"
+cammino = "Hierophant"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Channel Shockwave"
+cammino = "Hierophant"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Contingent Channel Energy"
+cammino = "Hierophant"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Divine Countenance"
+cammino = "Hierophant"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Divine Guardian"
+cammino = "Hierophant"
+tier = 1
+tipo = "Spell-Like"
+
+[[capacita_mitiche]]
+nome = "Eldritch Breach"
+cammino = "Hierophant"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Empathic Healing"
+cammino = "Hierophant"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Enhance Magic Items"
+cammino = "Hierophant"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Faith's Reach"
+cammino = "Hierophant"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Flexible Counterspell"
+cammino = "Hierophant"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Heathen Slayer"
+cammino = "Hierophant"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Instrument of Faith"
+cammino = "Hierophant"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Inverted Spontaneous Casting"
+cammino = "Hierophant"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Mighty Summons"
+cammino = "Hierophant"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Mythic Companion"
+cammino = "Hierophant"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Mythic Domain"
+cammino = "Hierophant"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Mythic Wild Shape"
+cammino = "Hierophant"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Overflowing Grace"
+cammino = "Hierophant"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Pack Wild Shape"
+cammino = "Hierophant"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Plantbringer"
+cammino = "Hierophant"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Relentless Healing"
+cammino = "Hierophant"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Sustained by Faith"
+cammino = "Hierophant"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Symbol of the Holy"
+cammino = "Hierophant"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Tongue of the Land"
+cammino = "Hierophant"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Water of Life"
+cammino = "Hierophant"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Abundant Healing"
+cammino = "Hierophant"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Alignment Insight"
+cammino = "Hierophant"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Animal Friend"
+cammino = "Hierophant"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Blessed Companion"
+cammino = "Hierophant"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Divine Metamastery"
+cammino = "Hierophant"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Divine Potency"
+cammino = "Hierophant"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Domain Immunity"
+cammino = "Hierophant"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Enduring Blessing"
+cammino = "Hierophant"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Hand of Mercy"
+cammino = "Hierophant"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Hurling Vengeance"
+cammino = "Hierophant"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Life Current"
+cammino = "Hierophant"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Arcane Knowledge"
+cammino = "Hierophant"
+tier = 6
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Conduit of Divine Will"
+cammino = "Hierophant"
+tier = 6
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Overcome Curse"
+cammino = "Hierophant"
+tier = 6
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Servant of Balance"
+cammino = "Hierophant"
+tier = 6
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Undying Healer"
+cammino = "Hierophant"
+tier = 6
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Advance"
+cammino = "Marshal"
+scelta = "Marshal's Order"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Decisive Strike"
+cammino = "Marshal"
+scelta = "Marshal's Order"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Rally"
+cammino = "Marshal"
+scelta = "Marshal's Order"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Visionary Commander"
+cammino = "Marshal"
+tier = 10
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Additional Order"
+cammino = "Marshal"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Assured Skill"
+cammino = "Marshal"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Clarion Call"
+cammino = "Marshal"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Deadly Guidance"
+cammino = "Marshal"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Directed Assault"
+cammino = "Marshal"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Distracting Assailant"
+cammino = "Marshal"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Focus"
+cammino = "Marshal"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Granted Stride"
+cammino = "Marshal"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Greater Surge"
+cammino = "Marshal"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Helpful Rebuke"
+cammino = "Marshal"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Heroic Block"
+cammino = "Marshal"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Inspire Minions"
+cammino = "Marshal"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Inspired Defense"
+cammino = "Marshal"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Inspiring Surge"
+cammino = "Marshal"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Lend Power"
+cammino = "Marshal"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Lightning Performance"
+cammino = "Marshal"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Loyalty"
+cammino = "Marshal"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Menacing Presence"
+cammino = "Marshal"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Mythic Fascination"
+cammino = "Marshal"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Painful Gambit"
+cammino = "Marshal"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Perfect Aid"
+cammino = "Marshal"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Persuasive Countenance"
+cammino = "Marshal"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Press the Advantage"
+cammino = "Marshal"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Resurging Words"
+cammino = "Marshal"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Rise Up"
+cammino = "Marshal"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Shout of Defiance"
+cammino = "Marshal"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Smiting Aura"
+cammino = "Marshal"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Stand Tall"
+cammino = "Marshal"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Tactical Genius"
+cammino = "Marshal"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Unwavering Skill"
+cammino = "Marshal"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Aura of Perseverance"
+cammino = "Marshal"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Caster's Friend"
+cammino = "Marshal"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Commanding Presence"
+cammino = "Marshal"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Confidence"
+cammino = "Marshal"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Demagogue"
+cammino = "Marshal"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Dispel Fear"
+cammino = "Marshal"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Flexible Confidence"
+cammino = "Marshal"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Glorious Charge"
+cammino = "Marshal"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Master of Mercy"
+cammino = "Marshal"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Master of Shadows"
+cammino = "Marshal"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Mythic Bond"
+cammino = "Marshal"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Shared Alertness"
+cammino = "Marshal"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Shatter Resilience"
+cammino = "Marshal"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Words of Hope"
+cammino = "Marshal"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Beacon of Hope"
+cammino = "Marshal"
+tier = 6
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Castigate"
+cammino = "Marshal"
+tier = 6
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Fight On"
+cammino = "Marshal"
+tier = 6
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Inspiring Assault"
+cammino = "Marshal"
+tier = 6
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Surge of Inspiration"
+cammino = "Marshal"
+tier = 6
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Unswerving Loyalty"
+cammino = "Marshal"
+tier = 6
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Deadly Throw"
+cammino = "Trickster"
+scelta = "Trickster Attack"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Fleet Charge"
+cammino = "Trickster"
+scelta = "Trickster Attack"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Surprise Strike"
+cammino = "Trickster"
+scelta = "Trickster Attack"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Supreme Trickster"
+cammino = "Trickster"
+tier = 10
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Additional Trick"
+cammino = "Trickster"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Assured Drinker"
+cammino = "Trickster"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Assured Skill"
+cammino = "Trickster"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Astounding Disable"
+cammino = "Trickster"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Clown"
+cammino = "Trickster"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Combat Trickery"
+cammino = "Trickster"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Control the Mindless"
+cammino = "Trickster"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Crime Spree"
+cammino = "Trickster"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Deadly Dodge"
+cammino = "Trickster"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Defensive Move"
+cammino = "Trickster"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Enhance Magic Items"
+cammino = "Trickster"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Ghostly Performance"
+cammino = "Trickster"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Impeccable Balance"
+cammino = "Trickster"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Improbable Prestidigitation"
+cammino = "Trickster"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Inspire Minions"
+cammino = "Trickster"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Master Dilettante"
+cammino = "Trickster"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Master of Escape"
+cammino = "Trickster"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Nimble Glide"
+cammino = "Trickster"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "No One of Consequence"
+cammino = "Trickster"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Path Dabbling"
+cammino = "Trickster"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Persuasive Countenance"
+cammino = "Trickster"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Ranged Disable"
+cammino = "Trickster"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Ricochet"
+cammino = "Trickster"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Shadow Stealth"
+cammino = "Trickster"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Subtle Magic"
+cammino = "Trickster"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Supreme Stealth"
+cammino = "Trickster"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "This Might Just Work"
+cammino = "Trickster"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Thwart Detection"
+cammino = "Trickster"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Titan's Bane"
+cammino = "Trickster"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Transfer Magic"
+cammino = "Trickster"
+tier = 1
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Trap Taker"
+cammino = "Trickster"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Treacherous Critical"
+cammino = "Trickster"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Unwavering Skill"
+cammino = "Trickster"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Wall Run"
+cammino = "Trickster"
+tier = 1
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Combat Saboteur"
+cammino = "Trickster"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Critical Skill"
+cammino = "Trickster"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Fickle Attack"
+cammino = "Trickster"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Menacing Whisper"
+cammino = "Trickster"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Mirror Dodge"
+cammino = "Trickster"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Perfect Lie"
+cammino = "Trickster"
+tier = 3
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Perfect Mimic"
+cammino = "Trickster"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Sardonic Wit"
+cammino = "Trickster"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Vanishing Move"
+cammino = "Trickster"
+tier = 3
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Class Mimic"
+cammino = "Trickster"
+tier = 6
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Enduring Elixir"
+cammino = "Trickster"
+tier = 6
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Precision Critical"
+cammino = "Trickster"
+tier = 6
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Slayer's Cyclone"
+cammino = "Trickster"
+tier = 6
+tipo = "Extraordinary"
+
+[[capacita_mitiche]]
+nome = "Steal Power"
+cammino = "Trickster"
+tier = 6
+tipo = "Supernatural"
+
+[[capacita_mitiche]]
+nome = "Unending Performance"
+cammino = "Trickster"
+tier = 6
+tipo = "Supernatural"
+
+[[oggetti_mitici]]
+nome = "Deflecting"
+categoria = "capacità speciale di armatura e scudo"
+livello_incantatore = 13
+bonus_equivalente = 3
+
+[[oggetti_mitici]]
+nome = "Denying"
+categoria = "capacità speciale di armatura e scudo"
+livello_incantatore = 13
+bonus_equivalente = 4
+
+[[oggetti_mitici]]
+nome = "Resonating"
+categoria = "capacità speciale di armatura e scudo"
+livello_incantatore = 7
+bonus_equivalente = 1
+
+[[oggetti_mitici]]
+nome = "Bastion of the Inheritor"
+categoria = "armatura o scudo specifico"
+slot = "shield"
+livello_incantatore = 5
+prezzo_mo = 22170
+peso = "15 lbs."
+costo_mo = 11170
+
+[[oggetti_mitici]]
+nome = "Spiritwalk Armor"
+categoria = "armatura o scudo specifico"
+slot = "armor"
+livello_incantatore = 11
+prezzo_mo = 25160
+peso = "15 lbs."
+costo_mo = 12660
+
+[[oggetti_mitici]]
+nome = "Stalwart Breastplate"
+categoria = "armatura o scudo specifico"
+slot = "armor"
+livello_incantatore = 13
+prezzo_mo = 22350
+peso = "40 lbs."
+costo_mo = 11350
+
+[[oggetti_mitici]]
+nome = "Disjoining"
+categoria = "capacità speciale di arma"
+livello_incantatore = 7
+bonus_equivalente = 1
+
+[[oggetti_mitici]]
+nome = "Harvesting"
+categoria = "capacità speciale di arma"
+livello_incantatore = 9
+bonus_equivalente = 2
+
+[[oggetti_mitici]]
+nome = "Mythic Bane"
+categoria = "capacità speciale di arma"
+livello_incantatore = 8
+bonus_equivalente = 1
+
+[[oggetti_mitici]]
+nome = "Potent"
+categoria = "capacità speciale di arma"
+livello_incantatore = 12
+bonus_equivalente = 2
+
+[[oggetti_mitici]]
+nome = "Sacrosanct"
+categoria = "capacità speciale di arma"
+livello_incantatore = 8
+sovrapprezzo_mo = 5000
+
+[[oggetti_mitici]]
+nome = "Bow of Erastil"
+categoria = "arma specifica"
+livello_incantatore = 15
+prezzo_mo = 38000
+peso = "5 lbs."
+costo_mo = 19500
+
+[[oggetti_mitici]]
+nome = "Brutal Axe"
+categoria = "arma specifica"
+livello_incantatore = 11
+prezzo_mo = 21320
+peso = "12 lbs."
+costo_mo = 12320
+
+[[oggetti_mitici]]
+nome = "Chaos Hammer"
+categoria = "arma specifica"
+livello_incantatore = 9
+prezzo_mo = 38312
+peso = "10 lbs."
+costo_mo = 19312
+
+[[oggetti_mitici]]
+nome = "Dagger of a Thousand Bites"
+categoria = "arma specifica"
+livello_incantatore = 18
+prezzo_mo = 24502
+peso = "1/2 lb."
+costo_mo = 12502
+
+[[oggetti_mitici]]
+nome = "Dragonbreath Bow"
+categoria = "arma specifica"
+livello_incantatore = 14
+prezzo_mo = 50375
+peso = "3 lbs."
+costo_mo = 25375
+
+[[oggetti_mitici]]
+nome = "Fire Goddess's Blade"
+categoria = "arma specifica"
+livello_incantatore = 18
+prezzo_mo = 33315
+peso = "4 lbs."
+costo_mo = 16815
+
+[[oggetti_mitici]]
+nome = "Gun With No Name"
+categoria = "arma specifica"
+livello_incantatore = 9
+prezzo_mo = 98300
+peso = "5 lbs."
+costo_mo = 50800
+
+[[oggetti_mitici]]
+nome = "Pick of Stonecleaving"
+categoria = "arma specifica"
+livello_incantatore = 5
+prezzo_mo = 11308
+peso = "6 lbs."
+costo_mo = 7308
+
+[[oggetti_mitici]]
+nome = "Sacred Avenger"
+categoria = "arma specifica"
+livello_incantatore = 20
+prezzo_mo = 202630
+peso = "4 lbs."
+costo_mo = 102630
+
+[[oggetti_mitici]]
+nome = "Shadow Spike"
+categoria = "arma specifica"
+livello_incantatore = 12
+prezzo_mo = 96600
+peso = "4 lbs."
+costo_mo = 48600
+
+[[oggetti_mitici]]
+nome = "Shadow's Touch"
+categoria = "arma specifica"
+livello_incantatore = 13
+prezzo_mo = 102962
+peso = "1/2 lb."
+costo_mo = 51632
+
+[[oggetti_mitici]]
+nome = "Skirmishing Spear"
+categoria = "arma specifica"
+livello_incantatore = 7
+prezzo_mo = 19502
+peso = "6 lbs."
+costo_mo = 9902
+
+[[oggetti_mitici]]
+nome = "Spellbreaker"
+categoria = "arma specifica"
+livello_incantatore = 12
+prezzo_mo = 71600
+peso = "4 lbs."
+costo_mo = 36100
+
+[[oggetti_mitici]]
+nome = "Stormcaller"
+categoria = "arma specifica"
+livello_incantatore = 13
+prezzo_mo = 98302
+peso = "6 lbs."
+costo_mo = 49302
+
+[[oggetti_mitici]]
+nome = "Sword of Inner Fire"
+categoria = "arma specifica"
+livello_incantatore = 16
+prezzo_mo = 151315
+peso = "4 lbs."
+costo_mo = 75815
+
+[[oggetti_mitici]]
+nome = "Ambrosia"
+categoria = "oggetto meraviglioso"
+livello_incantatore = 18
+prezzo_mo = 10000
+peso = "1 lb."
+costo_mo = 5000
+
+[[oggetti_mitici]]
+nome = "Anchoring Belt"
+categoria = "oggetto meraviglioso"
+slot = "belt"
+livello_incantatore = 9
+prezzo_mo = 60000
+peso = "10 lbs."
+costo_mo = 30000
+
+[[oggetti_mitici]]
+nome = "Blind Helm"
+categoria = "oggetto meraviglioso"
+slot = "head"
+livello_incantatore = 13
+prezzo_mo = 85000
+peso = "3 lbs."
+costo_mo = 42500
+
+[[oggetti_mitici]]
+nome = "Book of Banishing"
+categoria = "oggetto meraviglioso"
+livello_incantatore = 18
+prezzo_mo = 50000
+peso = "2 lbs."
+costo_mo = 25000
+
+[[oggetti_mitici]]
+nome = "Book of Perfect Jokes"
+categoria = "oggetto meraviglioso"
+livello_incantatore = 8
+prezzo_mo = 27000
+peso = "1 lb."
+costo_mo = 13500
+
+[[oggetti_mitici]]
+nome = "Boots of Earth and Wind"
+categoria = "oggetto meraviglioso"
+slot = "feet"
+livello_incantatore = 9
+prezzo_mo = 20000
+peso = "3 lbs."
+costo_mo = 10000
+
+[[oggetti_mitici]]
+nome = "Bountiful Bottle"
+categoria = "oggetto meraviglioso"
+livello_incantatore = 6
+prezzo_mo = 4000
+peso = "1 lb."
+costo_mo = 2000
+
+[[oggetti_mitici]]
+nome = "Bracers of Might"
+categoria = "oggetto meraviglioso"
+slot = "wrists"
+livello_incantatore = 10
+prezzo_mo = 10000
+peso = "1/2 lb."
+costo_mo = 5000
+
+[[oggetti_mitici]]
+nome = "Bracers of the Shield Mates"
+categoria = "oggetto meraviglioso"
+slot = "wrists"
+livello_incantatore = 7
+prezzo_mo = 40000
+peso = "2 lbs."
+
+[[oggetti_mitici]]
+nome = "Canopic Jar"
+categoria = "oggetto meraviglioso"
+livello_incantatore = 13
+prezzo_mo = 24000
+peso = "2 lbs."
+costo_mo = 12000
+
+[[oggetti_mitici]]
+nome = "Cape of Free Will"
+categoria = "oggetto meraviglioso"
+slot = "shoulders"
+livello_incantatore = 7
+peso = "1 lb."
+
+[[oggetti_mitici]]
+nome = "Cayden's Cup"
+categoria = "oggetto meraviglioso"
+livello_incantatore = 5
+prezzo_mo = 16500
+peso = "1 lb."
+costo_mo = 8250
+
+[[oggetti_mitici]]
+nome = "Censer of Sanctuary"
+categoria = "oggetto meraviglioso"
+livello_incantatore = 3
+prezzo_mo = 18000
+peso = "2 lbs."
+costo_mo = 9000
+
+[[oggetti_mitici]]
+nome = "Chime of Disillusionment"
+categoria = "oggetto meraviglioso"
+livello_incantatore = 9
+prezzo_mo = 35000
+peso = "2 lbs."
+costo_mo = 17500
+
+[[oggetti_mitici]]
+nome = "Cloak of Quick Reflexes"
+categoria = "oggetto meraviglioso"
+
+[[oggetti_mitici]]
+nome = "Cloak of the Hunt"
+categoria = "oggetto meraviglioso"
+slot = "shoulders"
+livello_incantatore = 12
+prezzo_mo = 12000
+peso = "1 lb."
+costo_mo = 6000
+
+[[oggetti_mitici]]
+nome = "Cornucopia of Plenty"
+categoria = "oggetto meraviglioso"
+livello_incantatore = 11
+prezzo_mo = 35000
+peso = "5 lbs."
+costo_mo = 17500
+
+[[oggetti_mitici]]
+nome = "Death Warden's Bandolier"
+categoria = "oggetto meraviglioso"
+slot = "chest"
+livello_incantatore = 11
+prezzo_mo = 15000
+peso = "3 lbs."
+costo_mo = 7500
+
+[[oggetti_mitici]]
+nome = "Dolorous Rod"
+categoria = "oggetto meraviglioso"
+livello_incantatore = 10
+prezzo_mo = 120000
+peso = "5 lbs."
+costo_mo = 60000
+
+[[oggetti_mitici]]
+nome = "Everburning Lantern"
+categoria = "oggetto meraviglioso"
+livello_incantatore = 6
+prezzo_mo = 3000
+peso = "2 lbs."
+costo_mo = 1500
+
+[[oggetti_mitici]]
+nome = "Eye Orb"
+categoria = "oggetto meraviglioso"
+livello_incantatore = 9
+prezzo_mo = 80000
+peso = "1 lb."
+costo_mo = 40000
+
+[[oggetti_mitici]]
+nome = "Figurine of Wondrous Power, Basalt Dragon"
+categoria = "oggetto meraviglioso"
+livello_incantatore = 20
+prezzo_mo = 60000
+peso = "1 lb."
+costo_mo = 30000
+
+[[oggetti_mitici]]
+nome = "Gallows Rope"
+categoria = "oggetto meraviglioso"
+slot = "neck"
+livello_incantatore = 9
+prezzo_mo = 18000
+peso = "4 lbs."
+costo_mo = 9000
+
+[[oggetti_mitici]]
+nome = "Gloves of Distant Action"
+categoria = "oggetto meraviglioso"
+slot = "hands"
+livello_incantatore = 9
+prezzo_mo = 20000
+costo_mo = 10000
+
+[[oggetti_mitici]]
+nome = "Gloves of Spell Snaring"
+categoria = "oggetto meraviglioso"
+slot = "hands"
+livello_incantatore = 13
+prezzo_mo = 9000
+costo_mo = 4500
+
+[[oggetti_mitici]]
+nome = "Golden Holy Symbol"
+categoria = "oggetto meraviglioso"
+slot = "neck"
+livello_incantatore = 10
+prezzo_mo = 10000
+peso = "1 lb."
+costo_mo = 5000
+
+[[oggetti_mitici]]
+nome = "Headband of Sealed Thoughts"
+categoria = "oggetto meraviglioso"
+slot = "headband"
+livello_incantatore = 15
+prezzo_mo = 150000
+peso = "1 lb."
+costo_mo = 75000
+
+[[oggetti_mitici]]
+nome = "Helm of the Serpent King"
+categoria = "oggetto meraviglioso"
+slot = "head"
+livello_incantatore = 5
+prezzo_mo = 96000
+peso = "3 lbs."
+costo_mo = 48000
+
+[[oggetti_mitici]]
+nome = "Herbs of the Primal Beast"
+categoria = "oggetto meraviglioso"
+livello_incantatore = 7
+prezzo_mo = 1400
+peso = "1/2 lb."
+costo_mo = 700
+
+[[oggetti_mitici]]
+nome = "Immolation Cloak"
+categoria = "oggetto meraviglioso"
+slot = "shoulders"
+livello_incantatore = 6
+prezzo_mo = 65000
+peso = "1 lb."
+costo_mo = 32500
+
+[[oggetti_mitici]]
+nome = "Inescapable Gloves"
+categoria = "oggetto meraviglioso"
+slot = "hands"
+livello_incantatore = 7
+prezzo_mo = 9000
+peso = "1 lb."
+costo_mo = 4500
+
+[[oggetti_mitici]]
+nome = "Laurel Wreath"
+categoria = "oggetto meraviglioso"
+slot = "head"
+livello_incantatore = 5
+prezzo_mo = 19000
+peso = "1 lb."
+costo_mo = 9500
+
+[[oggetti_mitici]]
+nome = "Lyre of Storms"
+categoria = "oggetto meraviglioso"
+livello_incantatore = 7
+prezzo_mo = 65000
+peso = "5 lbs."
+costo_mo = 32500
+
+[[oggetti_mitici]]
+nome = "Mantle of the Faithful Vessel"
+categoria = "oggetto meraviglioso"
+slot = "chest"
+livello_incantatore = 3
+prezzo_mo = 10000
+peso = "2 lbs."
+costo_mo = 5000
+
+[[oggetti_mitici]]
+nome = "Mirroring Belt"
+categoria = "oggetto meraviglioso"
+slot = "belt"
+livello_incantatore = 6
+prezzo_mo = 36000
+peso = "2 lbs."
+costo_mo = 18000
+
+[[oggetti_mitici]]
+nome = "Mithral Rose"
+categoria = "oggetto meraviglioso"
+livello_incantatore = 5
+prezzo_mo = 9000
+costo_mo = 4500
+
+[[oggetti_mitici]]
+nome = "Monocle of Unveiled Auras"
+categoria = "oggetto meraviglioso"
+slot = "eyes"
+livello_incantatore = 5
+prezzo_mo = 12700
+costo_mo = 6350
+
+[[oggetti_mitici]]
+nome = "Moonstone Cat"
+categoria = "oggetto meraviglioso"
+livello_incantatore = 7
+prezzo_mo = 12000
+peso = "1 lb."
+costo_mo = 6000
+
+[[oggetti_mitici]]
+nome = "Necklace of Spectral Strikes"
+categoria = "oggetto meraviglioso"
+slot = "neck"
+livello_incantatore = 9
+prezzo_mo = 35500
+costo_mo = 17750
+
+[[oggetti_mitici]]
+nome = "Nectar of the Gods"
+categoria = "oggetto meraviglioso"
+livello_incantatore = 12
+prezzo_mo = 5000
+peso = "1 lb."
+costo_mo = 2500
+
+[[oggetti_mitici]]
+nome = "Pauldrons of Unflinching Fortitude"
+categoria = "oggetto meraviglioso"
+slot = "shoulders"
+livello_incantatore = 7
+peso = "1 lb."
+
+[[oggetti_mitici]]
+nome = "Penitent's Robes"
+categoria = "oggetto meraviglioso"
+slot = "body"
+livello_incantatore = 16
+prezzo_mo = 95000
+peso = "1 lb."
+costo_mo = 47500
+
+[[oggetti_mitici]]
+nome = "Phoenix Cloak"
+categoria = "oggetto meraviglioso"
+slot = "shoulders"
+livello_incantatore = 9
+prezzo_mo = 55000
+peso = "7 lbs."
+costo_mo = 27500
+
+[[oggetti_mitici]]
+nome = "Ring of Energy Dampening"
+categoria = "oggetto meraviglioso"
+slot = "ring"
+livello_incantatore = 10
+prezzo_mo = 31500
+costo_mo = 15750
+
+[[oggetti_mitici]]
+nome = "Ring of Transcendent Spells"
+categoria = "oggetto meraviglioso"
+slot = "ring"
+livello_incantatore = 13
+prezzo_mo = 30000
+costo_mo = 15000
+
+[[oggetti_mitici]]
+nome = "Root of the World Tree"
+categoria = "oggetto meraviglioso"
+
+[[oggetti_mitici]]
+nome = "Seven-League Boots"
+categoria = "oggetto meraviglioso"
+slot = "feet"
+livello_incantatore = 10
+prezzo_mo = 80000
+peso = "1 lb."
+costo_mo = 40000
+
+[[oggetti_mitici]]
+nome = "Stonefist Gloves"
+categoria = "oggetto meraviglioso"
+slot = "hands"
+livello_incantatore = 7
+prezzo_mo = 10000
+peso = "3 lbs."
+costo_mo = 5000
+
+[[oggetti_mitici]]
+nome = "Torc of Truespeech"
+categoria = "oggetto meraviglioso"
+slot = "neck"
+livello_incantatore = 5
+prezzo_mo = 60000
+peso = "2 lbs."
+costo_mo = 30000
+
+[[oggetti_mitici]]
+nome = "Aegis"
+categoria = "artefatto minore"
+slot = "shield"
+livello_incantatore = 15
+peso = "15 lbs."
+
+[[oggetti_mitici]]
+nome = "Black Iron Axe"
+categoria = "artefatto minore"
+livello_incantatore = 20
+peso = "12 lbs."
+
+[[oggetti_mitici]]
+nome = "Bullroarers of Outburst"
+categoria = "artefatto minore"
+livello_incantatore = 20
+peso = "5 lbs."
+
+[[oggetti_mitici]]
+nome = "Elemental Chain"
+categoria = "artefatto minore"
+livello_incantatore = 20
+peso = "3 lbs."
+
+[[oggetti_mitici]]
+nome = "Fleshhook of Mythic Sustenance"
+categoria = "artefatto minore"
+livello_incantatore = 20
+peso = "12 lbs."
+
+[[oggetti_mitici]]
+nome = "Fortune's Arrow"
+categoria = "artefatto minore"
+livello_incantatore = 15
+peso = "1/10 lb."
+
+[[oggetti_mitici]]
+nome = "Glabrezu Claw"
+categoria = "artefatto minore"
+livello_incantatore = 20
+peso = "5 lbs."
+
+[[oggetti_mitici]]
+nome = "Hermetic Flask"
+categoria = "artefatto minore"
+livello_incantatore = 20
+peso = "1 lb."
+
+[[oggetti_mitici]]
+nome = "Nexus Crystal"
+categoria = "artefatto minore"
+livello_incantatore = 18
+peso = "1 lb."
+
+[[oggetti_mitici]]
+nome = "Ring of Equilibrium"
+categoria = "artefatto minore"
+slot = "ring"
+livello_incantatore = 20
+
+[[oggetti_mitici]]
+nome = "Rod of Spell Sundering"
+categoria = "artefatto minore"
+livello_incantatore = 18
+peso = "4 lbs."
+
+[[oggetti_mitici]]
+nome = "Screaming Spear of the Sun"
+categoria = "artefatto minore"
+livello_incantatore = 20
+peso = "4 lbs."
+
+[[oggetti_mitici]]
+nome = "Staff of Eldritch Sovereignty"
+categoria = "artefatto minore"
+livello_incantatore = 20
+peso = "5 lbs."
+
+[[oggetti_mitici]]
+nome = "Sword of the Mists"
+categoria = "artefatto minore"
+livello_incantatore = 20
+peso = "12 lbs."
+
+[[oggetti_mitici]]
+nome = "Torc of the Heavens"
+categoria = "artefatto minore"
+slot = "neck"
+livello_incantatore = 20
+peso = "1 lb."
+
+[[oggetti_mitici]]
+nome = "Witherfang"
+categoria = "artefatto minore"
+livello_incantatore = 20
+peso = "2 lbs."
+
+[[oggetti_mitici]]
+nome = "Apocalypse Box"
+categoria = "artefatto maggiore"
+livello_incantatore = 25
+peso = "2 lbs."
+
+[[oggetti_mitici]]
+nome = "Diadem of Nod"
+categoria = "artefatto maggiore"
+slot = "headband"
+livello_incantatore = 20
+
+[[oggetti_mitici]]
+nome = "Emperor's Mammoth"
+categoria = "artefatto maggiore"
+livello_incantatore = 20
+peso = "8 tons"
+
+[[oggetti_mitici]]
+nome = "Frozen Heart of Cocytus"
+categoria = "artefatto maggiore"
+livello_incantatore = 15
+peso = "2 lbs."
+
+[[oggetti_mitici]]
+nome = "Legendsbane"
+categoria = "artefatto maggiore"
+livello_incantatore = 20
+peso = "1 lb."
+
+[[oggetti_mitici]]
+nome = "Netherworld Cauldron"
+categoria = "artefatto maggiore"
+livello_incantatore = 20
+peso = "1/2 ton"
+
+[[oggetti_mitici]]
+nome = "Nimbus of Radiant Truth"
+categoria = "artefatto maggiore"
+slot = "headband"
+livello_incantatore = 20
+
+[[oggetti_mitici]]
+nome = "Plaguebringer"
+categoria = "artefatto maggiore"
+livello_incantatore = 20
+
+[[oggetti_mitici]]
+nome = "Scepter of the Shining Lord"
+categoria = "artefatto maggiore"
+livello_incantatore = 20
+peso = "4 lbs."
+
+[[oggetti_mitici]]
+nome = "Shadowwraith Heart"
+categoria = "artefatto maggiore"
+livello_incantatore = 20
+peso = "3 lbs."
+
+[[oggetti_mitici]]
+nome = "Silver Maiden"
+categoria = "artefatto maggiore"
+livello_incantatore = 30
+peso = "500 tons"
+
+[[oggetti_mitici]]
+nome = "Tarnhelm"
+categoria = "artefatto maggiore"
+slot = "head"
+livello_incantatore = 20
+peso = "2 lbs."
+
+[[oggetti_mitici]]
+nome = "Trueforge"
+categoria = "artefatto maggiore"
+livello_incantatore = 25
+peso = "500 lbs."

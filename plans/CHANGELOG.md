@@ -14,6 +14,7 @@
 
 | Data | Piano | Lotto | Riferimento | Esito |
 |---|---|---|---|---|
+| 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-445: legenda, rotte e titolo della MAPPA 5 allineati al testo, sergente sul Bestiario, orchi all'Apparizione su Volontà CD 25 in Guida e Atlante | MS-0680 | 🟡 82 SVG allineati; resta al DM la distanza dello schieramento (30 m nel canone, 12 m sulla mappa) |
 | 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-403: nomi delle classi 3.5 oltre l'SRD, con fonte, manuale e pagina | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0679 | 🟡 mancanti da 250 a 0; 240 classi su 248 da una fonte sola, i loro numeri non entrano nei conti |
 | 2027-01-01 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-402: rilievi del bot sulla #1194, il livello che viene dal sito si guarda per classe | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0678 | 🟡 2 livelli da fonte sola non accusano più; 8 rilievi restano, col motivo nella PR |
 | 2026-12-31 | [PIANO-RIPRESA-ORCHESTRATA](PIANO-RIPRESA-ORCHESTRATA.md) | R-402: nomi degli incantesimi 3.5 oltre l'SRD, con fonte, manuale e pagina | [ADR-0204](adr/ADR-0204-le-regole-mancanti-si-colmano-a-release-con-un-elenco-chiuso.md) · MS-0676 | 🟡 mancanti da 324 a 0; 176 da una fonte sola, da confermare |

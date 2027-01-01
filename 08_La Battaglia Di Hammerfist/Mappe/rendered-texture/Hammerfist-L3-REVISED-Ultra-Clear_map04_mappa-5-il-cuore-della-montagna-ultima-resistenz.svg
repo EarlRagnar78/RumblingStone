@@ -31,7 +31,7 @@
 <rect width="1968" height="2279" fill="url(#vign)"/>
 <rect x="5" y="5" width="1958" height="2269" fill="none" stroke="#3b2e1e" stroke-width="0.8" opacity="0.8"/>
 <rect x="9" y="9" width="1950" height="2261" fill="none" stroke="#3b2e1e" stroke-width="2" opacity="0.85"/>
-<text x="46" y="34" font-size="19" font-weight="bold" fill="#3b2e1e" letter-spacing="0.5">MAPPA 5 REVISED: Il Cuore della Montagna (ultima resistenza)</text>
+<text x="46" y="34" font-size="19" font-weight="bold" fill="#3b2e1e" letter-spacing="0.5">MAPPA 5: Il Cuore della Montagna (ultima resistenza)</text>
 <text x="46" y="51" font-size="11" font-style="italic" fill="#7a6a50">67×53 quadretti · scala 1,5 m/quadretto</text>
 <rect x="41" y="75" width="1886" height="1494" fill="#e6d9b8" stroke="#3b2e1e" stroke-width="1.6"/>
 <g clip-path="url(#clipgrid)">
@@ -695,14 +695,14 @@
 <path d="M984 206L984 430L984 570" fill="none" stroke="#d62828" stroke-width="2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="984" cy="206" r="3.4" fill="#d62828" stroke="#ffffff" stroke-width="1"/>
 <path d="M984 570L980.5 563.94L987.5 563.94Z" fill="#d62828"/>
-<path d="M928 206L732 374L732 570" fill="none" stroke="#ffffff" stroke-width="3.6" opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M928 206L732 374L732 570" fill="none" stroke="#8c2fb8" stroke-width="2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M928 206L928 234L732 374L732 570" fill="none" stroke="#ffffff" stroke-width="3.6" opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M928 206L928 234L732 374L732 570" fill="none" stroke="#8c2fb8" stroke-width="2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="928" cy="206" r="3.4" fill="#8c2fb8" stroke="#ffffff" stroke-width="1"/>
 <path d="M732 570L728.5 563.94L735.5 563.94Z" fill="#8c2fb8"/>
-<path d="M1040 206L1236 374L1236 570" fill="none" stroke="#ffffff" stroke-width="3.6" opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1040 206L1236 374L1236 570" fill="none" stroke="#8c2fb8" stroke-width="2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="1040" cy="206" r="3.4" fill="#8c2fb8" stroke="#ffffff" stroke-width="1"/>
-<path d="M1236 570L1232.5 563.94L1239.5 563.94Z" fill="#8c2fb8"/>
+<path d="M1012 206L1012 234L1208 374L1208 570" fill="none" stroke="#ffffff" stroke-width="3.6" opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1012 206L1012 234L1208 374L1208 570" fill="none" stroke="#8c2fb8" stroke-width="2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1012" cy="206" r="3.4" fill="#8c2fb8" stroke="#ffffff" stroke-width="1"/>
+<path d="M1208 570L1204.5 563.94L1211.5 563.94Z" fill="#8c2fb8"/>
 <path d="M956 122L956 234L956 402L956 570" fill="none" stroke="#ffffff" stroke-width="3.6" opacity="0.55" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M956 122L956 234L956 402L956 570" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="956" cy="122" r="3.4" fill="#1a1a1a" stroke="#ffffff" stroke-width="1"/>
@@ -770,34 +770,34 @@
 <text x="68" y="1710" font-size="11" fill="#3b2e1e">AH23 — I 6 capi del centro</text>
 <circle cx="54" cy="1721" r="7" fill="#1a140a" stroke="#fff" stroke-width="1"/>
 <text x="54" y="1724.4" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">7</text>
-<text x="68" y="1725" font-size="11" fill="#3b2e1e">AH29 — Re Thorek XIII (8 PF, avvelenato: Guarigione CD 25 ogni round, al terzo fallimento muore)</text>
+<text x="68" y="1725" font-size="11" fill="#3b2e1e">AH29 — Re Thorek XIII (8 pf, avvelenato: Guarigione CD 25 ogni round, al terzo fallimento muore)</text>
 <circle cx="54" cy="1736" r="7" fill="#1a140a" stroke="#fff" stroke-width="1"/>
 <text x="54" y="1739.4" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">8</text>
-<text x="68" y="1740" font-size="11" fill="#3b2e1e">AG30 — Madre Dagmar Forgiapietra (Clr 14: 20 pf, un solo Muro di Pietra)</text>
+<text x="68" y="1740" font-size="11" fill="#3b2e1e">AG30 — Madre Dagmar Forgiapietra, detta Dana (chierica 12, cantante divina 3: 20 pf, un solo Muro di Pietra)</text>
 <circle cx="54" cy="1751" r="7" fill="#1a140a" stroke="#fff" stroke-width="1"/>
 <text x="54" y="1754.4" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">9</text>
-<text x="68" y="1755" font-size="11" fill="#3b2e1e">AK30 — Cantitrici della Pietra (se sopravvissute) (Clr/Brd 11)</text>
+<text x="68" y="1755" font-size="11" fill="#3b2e1e">AK30 — Cantitrici della Pietra (se sopravvissute: chieriche 8, barde 4)</text>
 <circle cx="54" cy="1766" r="7" fill="#1a140a" stroke="#fff" stroke-width="1"/>
 <text x="54" y="1769.4" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">10</text>
-<text x="68" y="1770" font-size="11" fill="#3b2e1e">AF29 — Borin Giuraferro (Ftr)</text>
+<text x="68" y="1770" font-size="11" fill="#3b2e1e">AF29 — Borin Giuraferro (guerriero)</text>
 <circle cx="54" cy="1781" r="7" fill="#1a140a" stroke="#fff" stroke-width="1"/>
 <text x="54" y="1784.4" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">11</text>
-<text x="68" y="1785" font-size="11" fill="#3b2e1e">BA27 — Dara Occhiolesto (Rgr)</text>
+<text x="68" y="1785" font-size="11" fill="#3b2e1e">BA27 — Dara Occhiolesto (ranger)</text>
 <circle cx="54" cy="1796" r="7" fill="#1a140a" stroke="#fff" stroke-width="1"/>
 <text x="54" y="1799.4" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">12</text>
-<text x="68" y="1800" font-size="11" fill="#3b2e1e">AI29 — Harbek Runaforte (Clr)</text>
+<text x="68" y="1800" font-size="11" fill="#3b2e1e">AI29 — Harbek Runaforte (chierico)</text>
 <circle cx="54" cy="1811" r="7" fill="#1a140a" stroke="#fff" stroke-width="1"/>
 <text x="54" y="1814.4" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">13</text>
-<text x="68" y="1815" font-size="11" fill="#3b2e1e">O27 — Nala Cantapietre (Brd)</text>
+<text x="68" y="1815" font-size="11" fill="#3b2e1e">O27 — Nala Cantapietre (barda)</text>
 <circle cx="54" cy="1826" r="7" fill="#1a140a" stroke="#fff" stroke-width="1"/>
 <text x="54" y="1829.4" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">14</text>
-<text x="68" y="1830" font-size="11" fill="#3b2e1e">AH2 — ONDATA 1 (round 3-4): Orchi Berserker (GS 1/2 (furia +4 For))</text>
+<text x="68" y="1830" font-size="11" fill="#3b2e1e">AH2 — ONDATA 1 (round 3-4): orchi berserker (GS 2, in ira +4 a Forza)</text>
 <circle cx="54" cy="1841" r="7" fill="#1a140a" stroke="#fff" stroke-width="1"/>
 <text x="54" y="1844.4" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">15</text>
-<text x="68" y="1845" font-size="11" fill="#3b2e1e">AH3 — ONDATA 2 (round 5-6): Hobgoblin + Sergente (GS 1/2-1)</text>
+<text x="68" y="1845" font-size="11" fill="#3b2e1e">AH3 — ONDATA 2 (round 5-6): hobgoblin (GS 2) e il loro sergente (GS 5)</text>
 <circle cx="54" cy="1856" r="7" fill="#1a140a" stroke="#fff" stroke-width="1"/>
 <text x="54" y="1859.4" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">16</text>
-<text x="68" y="1860" font-size="11" fill="#3b2e1e">AH4 — ONDATA 3 (round 7-8): Bugbear Assassini (GS 9, furtivo +4d6)</text>
+<text x="68" y="1860" font-size="11" fill="#3b2e1e">AH4 — ONDATA 3 (round 7-8): bugbear assassini (GS 9, furtivo +4d6)</text>
 <circle cx="54" cy="1871" r="7" fill="#1a140a" stroke="#fff" stroke-width="1"/>
 <text x="54" y="1874.4" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#fff">17</text>
 <text x="68" y="1875" font-size="11" fill="#3b2e1e">AH1 — GRIMJAW + Guardie Nere orog: corno al round 11, ingresso al round 12</text>
@@ -806,10 +806,10 @@
 <text x="70" y="1890" font-size="11" fill="#3b2e1e">Rotta d'assalto delle ondate (porta → schieramento): AH5 → AH13 → AH18</text>
 <line x1="46" y1="1901" x2="62" y2="1901" stroke="#8c2fb8" stroke-width="2" stroke-dasharray="6 3"/>
 <path d="M64 1901L59.67 1903.5L59.67 1898.5Z" fill="#8c2fb8"/>
-<text x="70" y="1905" font-size="11" fill="#3b2e1e">Ondata 3: bugbear in aggiramento ovest: AF5 → Y11 → Y18</text>
+<text x="70" y="1905" font-size="11" fill="#3b2e1e">Ondata 3: bugbear in aggiramento ovest: AF5 → AF6 → Y11 → Y18</text>
 <line x1="46" y1="1916" x2="62" y2="1916" stroke="#8c2fb8" stroke-width="2" stroke-dasharray="6 3"/>
 <path d="M64 1916L59.67 1918.5L59.67 1913.5Z" fill="#8c2fb8"/>
-<text x="70" y="1920" font-size="11" fill="#3b2e1e">Ondata 3: bugbear in aggiramento est: AJ5 → AQ11 → AQ18</text>
+<text x="70" y="1920" font-size="11" fill="#3b2e1e">Ondata 3: bugbear in aggiramento est: AI5 → AI6 → AP11 → AP18</text>
 <line x1="46" y1="1931" x2="62" y2="1931" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="6 3"/>
 <path d="M64 1931L59.67 1933.5L59.67 1928.5Z" fill="#1a1a1a"/>
 <text x="70" y="1935" font-size="11" fill="#3b2e1e">Grimjaw e le guardie (round 12): dalla porta al centro dello schieramento: AG2 → AG6 → AG12 → AG18</text>

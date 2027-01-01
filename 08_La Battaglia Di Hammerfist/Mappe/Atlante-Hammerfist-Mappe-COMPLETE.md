@@ -42,7 +42,7 @@ lettura narrativa, le immagini e i prompt, questo file è la fonte.
 | 10 | MAPPA 3X Ingresso Passaggi Antichi | a✅ b✅ c✅ (DEPRECATED) | Lotto-3 ✅ (DEPRECATED) | `Hammerfist-L3-REVISED-Ultra-Clear.md` (griglia, come H3-1) | **questo file** (narrativo) + L3-REVISED (griglia) |
 | 11 | MAPPA 3Y Il Ponte Sospeso | b✅ c✅ (DEPRECATED) — **mancava qui, migrata in A8** | — | `Hammerfist-L3-REVISED-Ultra-Clear.md` → MAPPA 3Y REVISED (33×27) | **questo file** (narrativo) + L3-REVISED (griglia) |
 | 12 | MAPPA 3Z Incrocio Silenzioso | b✅ c✅ (DEPRECATED; a❌ mancante) | Lotto-3 ✅ (DEPRECATED) | `Hammerfist-L3-REVISED-Ultra-Clear.md` → MAPPA 3Z REVISED (33×33) | **questo file** (narrativo) + L3-REVISED (griglia) |
-| 13 | MAPPA 5 Cuore della Montagna | a✅ b✅ c✅ (DEPRECATED) | Lotto-3 ✅ (DEPRECATED) | `Hammerfist-L3-REVISED-Ultra-Clear.md` → MAPPA 5 REVISED (67×53) | **questo file** (narrativo) + L3-REVISED (griglia) |
+| 13 | MAPPA 5 Cuore della Montagna | a✅ b✅ c✅ (DEPRECATED) | Lotto-3 ✅ (DEPRECATED) | `Hammerfist-L3-REVISED-Ultra-Clear.md` → MAPPA 5 (67×53) | **questo file** (narrativo) + L3-REVISED (griglia) |
 | 14 | MAPPA 4X Campo Battaglia Finale (laterale) | c✅ (DEPRECATED) | Lotto-3 ✅ (DEPRECATED) | `Hammerfist-L3-REVISED-Ultra-Clear.md` → MAPPA 4X REVISED (tabella quote) | **questo file** (narrativo/illustrazione) + L3-REVISED (quote) |
 | 15 | MAPPA 4 Battaglia Finale Aerea e Terrestre | a✅ b✅ c✅ (DEPRECATED) | Lotto-3 ✅ (DEPRECATED) | `Hammerfist-L3-REVISED-Ultra-Clear.md` → MAPPA 4 REVISED (60×68 + vista altitudini) | **questo file** (narrativo) + L3-REVISED (griglia) |
 
@@ -87,7 +87,7 @@ questo file resta il master narrativo (descrizioni, immagini, prompt).
 12. Mappa 3X - Ingresso Passaggi Antichi (griglia precisa: L3-REVISED, come H3-1)
 13. Mappa 3Y - Il Ponte Sospeso (griglia: L3-REVISED → MAPPA 3Y REVISED)
 14. Mappa 3Z - Incrocio Silenzioso (griglia: L3-REVISED → MAPPA 3Z REVISED)
-15. Mappa 5 - Cuore della Montagna (griglia: L3-REVISED → MAPPA 5 REVISED)
+15. Mappa 5 - Cuore della Montagna (griglia: L3-REVISED → MAPPA 5)
 
 ### 🏆 SESSIONE 4: LA TEMPESTA E LA VITTORIA FINALE (2 mappe)
 16. Mappa 4X - Campo Battaglia Finale (Vista Laterale) (quote: L3-REVISED → MAPPA 4X REVISED)
@@ -1002,7 +1002,7 @@ Multi-threat simultaneous:
 ---
 
 ### MAPPA 5: CUORE DELLA MONTAGNA
-**Griglia ultra-clear:** `Hammerfist-L3-REVISED-Ultra-Clear.md` → MAPPA 5 REVISED (67×53, 1,5 m)
+**Griglia ultra-clear:** `Hammerfist-L3-REVISED-Ultra-Clear.md` → MAPPA 5 (67×53, 1,5 m)
 **Immagine:** [159] `hammerfist-map5.png` — **reale (C3)**: `immagini/sala-interna-hammerfist.webp`
 
 **Tipo:** Sanctuary + Epic reveal  
@@ -1071,13 +1071,11 @@ Caverna naturale bellezza mozzafiato, cathedral-like grandezza. Soffitto 40m alt
 
 **Ondata 1 (Round 3-4, come la guida): 30 ORCHI BERSERKER**
 - Charge tunnel → altare (Reckless)
-- **Effetto Apparizione PG (round 9-10, su chi è ancora in campo):** TS Volontà CD 20 o spaventati per 10 round (guida, «Effetti dell'Apparizione»)
-  - Shaken: -2 all rolls (Morale broken)
-  - Panico: 5 flee back tunnel
+- **Effetto Apparizione PG (round 9-10, su chi è ancora in campo):** gli orchi tirano su Volontà CD 25: chi fallisce è in panico e fugge verso la porta, chi riesce resta scosso; hobgoblin e sergente non tirano, hanno −2 a tutti i tiri per 5 round (⚠ Non SRD); i bugbear non tirano e non hanno malus, dopo la luce cercano la fuga (⚠ Non SRD) `[CANONE — DM 2026-10-03, D38; DM 2026-10-19, D11; DM 2026-12-24]`
 
-**Ondata 2 (Round 5-6, come la guida): 20 HOBGOBLIN SERGENTI**
+**Ondata 2 (Round 5-6, come la guida): 20 HOBGOBLIN E IL LORO SERGENTE**
 - Disciplinati, advance formazioni shield wall
-- **Immune fear** (Trained veterans)
+- **Paura:** hanno paura come gli altri
 - Focus: Tenere nani engaged mentre ondata 3 arrives
 
 **Ondata 3 (Round 7-8, come la guida): 15 BUGBEAR ASSASSINI**
@@ -1086,7 +1084,7 @@ Caverna naturale bellezza mozzafiato, cathedral-like grandezza. Soffitto 40m alt
 - **Interrupted:** PG apparizione round 9-10 = Surprise reversed!
 
 **Ondata Finale (corno al round 11, ingresso al round 12): GRIMJAW + 10 OROG** `[CANONE — DM 2026-10-19, D11]`
-- Arriva quando i PG sono già in campo: entra dalla porta di mithral e punta l'altare (MAPPA 5 REVISED, stato F, ⚫ AH1 e la rotta nera). Guardie: `Bestiario/mostri/orog-guardia-nera-guerriero6-cr7.md`
+- Arriva quando i PG sono già in campo: entra dalla porta di mithral e punta l'altare (MAPPA 5, stato F, ⚫ AH1 e la rotta nera). Guardie: `Bestiario/mostri/orog-guardia-nera-guerriero6-cr7.md`
 - **Se Grimjaw vede situazione (PG arrived, morale swing):** 
   - Option A: Retreat strategic (Live fight another day)
   - Option B: Personal challenge Thorik (Arrogance)
@@ -1099,7 +1097,7 @@ Caverna naturale bellezza mozzafiato, cathedral-like grandezza. Soffitto 40m alt
 
 **Effetti Meccanici Immediati:**
 - **Nani:** cura 2d8 pf a tutti `[CANONE — DM 2026-10-18]`, immuni alla paura 1 ora; +4 di morale entro 30 m solo con l'Aura della Forgia Eterna di Thorik
-- **Nemici:** TS Volontà CD 20 o spaventati per 10 round (guida, «Effetti dell'Apparizione»)
+- **Nemici:** gli orchi tirano su Volontà CD 25: chi fallisce è in panico e fugge verso la porta, chi riesce resta scosso; hobgoblin e sergente non tirano, hanno −2 a tutti i tiri per 5 round (⚠ Non SRD); i bugbear non tirano e non hanno malus, dopo la luce cercano la fuga (⚠ Non SRD) `[CANONE — DM 2026-10-03, D38; DM 2026-10-19, D11; DM 2026-12-24]`
 - **PG:** Full HP, tutti buff attivi, surprise round vs nemici
 
 **Transizione:** Da PNG giocabili (Borin/Dara/Harbek/Nala) → Veri PG (Thorik/Tordek/Artemis/Hella)

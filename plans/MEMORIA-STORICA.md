@@ -8538,3 +8538,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** la seconda fonte per i numeri di 240 classi.
 - **Rimandi:** R-403.
 - **Numero:** MS-0679.
+
+### MS-0680 · 2027-01-01 · R-445: la legenda della MAPPA 5 dice ciò che dice il testo
+
+- **Data:** 2027-01-01
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-445
+- **Temi:** mappe arc08 cuore della montagna legenda sergente apparizione schieramento 30 m
+- **Origine:** differenze trovate dal lettore di DEF-3; coordinatore, 31/12.
+- **Testo:** allineati alla mappa livelli, GS, pf e rotte delle ondate; il titolo perde «REVISED». Il sergente dà +1 di morale entro 3 m, come la scheda del Bestiario. Gli orchi all'Apparizione tirano su Volontà CD 25 anche in Guida e Atlante (D38). Terreno e pedine non si toccano. Il «30 m» dello schieramento è la distanza del vecchio anello, passata allo schieramento il 30/10: non risulta un messaggio di Jfs col numero. Due bozze dello schieramento arretrato sono scartate: a 30 m i nani chiudono la porta, a 24 m i bugbear non arrivano al Re entro il round 9.
+- **Misura:** `validate_maps` 82 SVG allineati; un secondo conto sulla griglia dà, per la mappa approvata, 42-43,5 m dalla porta al Re per chi passa accanto ai nani, su 45.
+- **Questioni aperte:** la distanza dello schieramento, al DM (proposta: tenere la mappa e scrivere 4,5-15 m).
+- **Rimandi:** R-445, MS-0042.
+- **Numero:** MS-0680.

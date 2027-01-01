@@ -2940,6 +2940,15 @@ si misura da `Dal`, non dall'ultima attività: un nodo toccato ieri e aperto da 
     - [ ] f. la guida per rifare la pipeline in locale esiste e un lettore a freddo la segue fino a una mappa · `non verificabile: la prova la fa un lettore a freddo dopo la guida`
     - [ ] g. nessuna mappa dipinta e nessuna immagine esce dal repo senza `PROVENIENZA.txt` e senza il gate d'uscita di `rumblingstone-edizione` · `non verificabile: il gate lo passa chi consegna, con l'ok di Jfs`
 
+- [ ] **R-445** Legenda della MAPPA 5 allineata al testo
+  - Padre: E · Canale: unstable · Resp: `cartografo`, poi `custode-canone` e `regolista` · Dip: — · Dal: 2026-12-31 · Fonte: lettore di DEF-3 e coordinatore, 31/12 · Budget: 8 · Milestone: v1.6.0
+  - Chiusura: legenda, rotte e titolo della MAPPA 5 dicono ciò che dicono DEF-3, il Bestiario e le decisioni del DM; lo schieramento e il testo dicono la stessa distanza dall'altare.
+  - Misura: `non verificabile: confronto a mano fra legenda, DEF-3 e canone`; DEF-3 non è ancora su main. Sulla griglia la prima fila sta a 12 m dall'altare, il canone del 30/10 dice 30.
+  - Criteri:
+    - [x] a. il titolo della mappa non ha più «REVISED» · `! grep -q "MAPPA 5 REVISED" "08_La Battaglia Di Hammerfist/Mappe/Hammerfist-L3-REVISED-Ultra-Clear.md"`
+    - [x] b. il sergente dà +1 di morale entro 3 m, come nel Bestiario · `! grep -rq "Sergente fornisce +1 att" "08_La Battaglia Di Hammerfist"`
+    - [ ] c. il DM sceglie la distanza dello schieramento e il testo la segue · `non verificabile: la scelta è di Jfs`
+
 - [ ] **R-440** Ogni immagine e ogni mappa nuova parte da una base approvata: registro unico, prove e controllo
   - Padre: B · Canale: unstable · Resp: `art-director` con `cartografo`, poi `autore-documenti` · Dip: R-299 · Dal: 2026-12-31 · Fonte: Jfs 31/12 12:10 e 12:11 UTC (cmsg_019sykApdKEBBe8D8NJyiFEGF3zw77MZPzmNVa6aBF2xJ9, cmsg_019sykApdKEBBe8D8NJyiFEG4oza6GVGkLLXNup7wiHAyb) · Budget: 20 · Milestone: v1.6.0
   - Chiusura: `docs/reference/basi-approvate.toml` è il solo registro delle basi, una di riferimento per categoria; GUIDA-IMMAGINI §9 dà procedura e prove; `scripts/basi_approvate.py --check` blocca in CI un'immagine o una mappa nuova senza `base: <id>` né `senza base: <motivo>`; il plugin di R-299 legge il registro. Decisione in ADR-0207 (proposta).

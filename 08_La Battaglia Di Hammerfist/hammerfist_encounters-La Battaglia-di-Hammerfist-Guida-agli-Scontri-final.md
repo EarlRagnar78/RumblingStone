@@ -752,7 +752,7 @@ SECONDA ONDATA (Round 5-6)
 **TATTICHE HOBGOBLIN:**
 - **Formazione:** +2 CA quando almeno 2 alleati adiacenti
 - **Flanking Coordinato:** +2 att quando attaccano dai lati
-- **Comandante:** Sergente fornisce +1 att a tutti entro 6m
+- **Comandante:** il sergente dà +1 di morale agli hobgoblin adiacenti, entro 3 m `[CANONE — DM 2026-10-23: si allinea al Bestiario]`
 
 **SFIDE TATTICHE:**
 I PNG devono decidere se:
@@ -807,7 +807,7 @@ TERZA ONDATA - INFILTRAZIONE (Round 7-8)
 - Preparazione emotiva per assumere i Rumbling Stones
 
 **EFFETTI DELLA SFERA:**
-- Tutti i nemici nell'area: TS Volontà CD 20 o Spaventati
+- Nemici: gli orchi tirano su Volontà CD 25: chi fallisce è in panico e fugge verso la porta, chi riesce resta scosso; hobgoblin e sergente non tirano, hanno −2 a tutti i tiri per 5 round (⚠ Non SRD); i bugbear non tirano e non hanno malus, dopo la luce cercano la fuga (⚠ Non SRD) `[CANONE — DM 2026-10-03, D38; DM 2026-10-19, D11; DM 2026-12-24]`
 - Tutti gli alleati: Recuperano 2d8 PF e +6 morale (`[CANONE — DM 2026-10-18]`, come la scheda di Dana)
 - Area sacra: Effetto Consacration permanente
 

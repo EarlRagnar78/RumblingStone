@@ -185,3 +185,45 @@ ritratti/dana-forgiapietra.jpg · Google Gemini, modello non dichiarato · Termi
   seconda immagine (veste sopra la corazza), con la figura incappucciata ripresa dalla prima; prompt in campaign/ai-media-prompts/PROMPT-ADOTTATI.md
   sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
   sha256 del file nel repo ee5ec7ce5782f6af86ceff8eb70e820695aa61f8076e5b84c62bad6e1ec3680d
+
+COPIE PER LA TIPOGRAFIA (volume di tavole)
+hammerfist-s1-orda-di-giorno-stampa.jpg · derivata in locale da hammerfist-s1-orda-di-giorno.webp (stessi termini e stessa provenienza) · seed — · 2027-01-01 · Claude per Jfs
+  ingrandita con Real-ESRGAN x4plus (BSD-3, peso sha256 4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9d682f1) fino a 300 dpi, JPEG qualità 90
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del file nel repo 842d71b61763d78db9bf206ca0e7b788ccd34fc5a0a65ffae763096c6b38f6c3
+hammerfist-s1-cavaliere-sul-drago-stampa.jpg · derivata in locale da hammerfist-s1-cavaliere-sul-drago.webp (stessi termini e stessa provenienza) · seed — · 2027-01-01 · Claude per Jfs
+  ingrandita con Real-ESRGAN x4plus (BSD-3, peso sha256 4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9d682f1) fino a 300 dpi, JPEG qualità 90
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del file nel repo 78d80617a5c48e377c0c3e4deea0bdbd95b534dd2d14294b35b66af3e5d825d4
+hammerfist-s1-orda-di-notte-stampa.jpg · derivata in locale da hammerfist-s1-orda-di-notte.webp (stessi termini e stessa provenienza) · seed — · 2027-01-01 · Claude per Jfs
+  ingrandita con Real-ESRGAN x4plus (BSD-3, peso sha256 4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9d682f1) fino a 300 dpi, JPEG qualità 90; schiarita per la stampa (scelta di Jfs del 2027-01-01)
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del file nel repo bd7fb1c8027d9df669d9c6358b7c7d1c4bcd7820a5bfcaeef123676b6bdf3793
+ritratti/generale-grimjaw-stampa.jpg · derivata in locale da ritratti/generale-grimjaw.jpg (stessi termini e stessa provenienza) · seed — · 2027-01-01 · Claude per Jfs
+  ingrandita con Real-ESRGAN x4plus (BSD-3, peso sha256 4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9d682f1) fino a 300 dpi, JPEG qualità 90
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del file nel repo 8407495760b1d3d09ea7c9d7414006458ddadbb58528aa0b7f209f80875a4fbe
+ritratti/gorthak-il-trifronte-stampa.jpg · derivata in locale da ritratti/gorthak-il-trifronte.jpg (stessi termini e stessa provenienza) · seed — · 2027-01-01 · Claude per Jfs
+  ingrandita con Real-ESRGAN x4plus (BSD-3, peso sha256 4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9d682f1) fino a 300 dpi, JPEG qualità 90
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del file nel repo 1a89c84d6030b9ba37b141cbe788d138ea8cbacfae3946e7bbda3c1eef47d11e
+ritratti/capitano-hobgoblin-stampa.jpg · derivata in locale da ritratti/capitano-hobgoblin.jpg (stessi termini e stessa provenienza) · seed — · 2027-01-01 · Claude per Jfs
+  ingrandita con Real-ESRGAN x4plus (BSD-3, peso sha256 4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9d682f1) fino a 300 dpi, JPEG qualità 90
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del file nel repo 75052f0eb0dea0fa72842468faabf773b39536f7ecd4b5d5c70c1f17b5d18a0d
+ritratti/sergente-hobgoblin-stampa.jpg · derivata in locale da ritratti/sergente-hobgoblin.jpg (stessi termini e stessa provenienza) · seed — · 2027-01-01 · Claude per Jfs
+  ingrandita con Real-ESRGAN x4plus (BSD-3, peso sha256 4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9d682f1) fino a 300 dpi, JPEG qualità 90
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del file nel repo 3dc940106f2d2061e550431988f713c734a3b8797d4308269ffdd863c550988b
+ritratti/guardia-nera-stampa.jpg · derivata in locale da ritratti/guardia-nera.jpg (stessi termini e stessa provenienza) · seed — · 2027-01-01 · Claude per Jfs
+  ingrandita con Real-ESRGAN x4plus (BSD-3, peso sha256 4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9d682f1) fino a 300 dpi, JPEG qualità 90
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del file nel repo 4233e6c4fcbff56edee245ea0be05705c6d343ea72eb87112e64037bd7f382d9
+ritratti/orco-berserk-stampa.jpg · derivata in locale da ritratti/orco-berserk.jpg (stessi termini e stessa provenienza) · seed — · 2027-01-01 · Claude per Jfs
+  ingrandita con Real-ESRGAN x4plus (BSD-3, peso sha256 4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9d682f1) fino a 300 dpi, JPEG qualità 90
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del file nel repo 3aa8069581547d8390e617628c2535e9b8790b0ed94e74934a36501e780d7159
+ritratti/bugbear-assassino-stampa.jpg · derivata in locale da ritratti/bugbear-assassino.jpg (stessi termini e stessa provenienza) · seed — · 2027-01-01 · Claude per Jfs
+  ingrandita con Real-ESRGAN x4plus (BSD-3, peso sha256 4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9d682f1) fino a 300 dpi, JPEG qualità 90
+  sorgente digitale IPTC: compositeWithTrainedAlgorithmicMedia
+  sha256 del file nel repo 378a9ca3973deee7c989ef39d669d169db51f5865bcfac7635b07d07f7797e7b

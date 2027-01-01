@@ -70,6 +70,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import statistics
 import subprocess
@@ -290,9 +291,9 @@ def pagine_senza_pie(manifest: dict, pdf: Path, formato: str = "a4") -> list[int
     La prima è l'eccezione: non deve averlo (`pie_in_prima_pagina`).
     Restano fuori per scelta le tavole, cioè le pagine che sono tutta immagine
     (regola mista, 31/12), l'A5, che non ha il fregio, e i booklet fatti solo
-    di schede o di carte, che hanno un modello loro."""
+    di schede, di carte o di tavole, che hanno un modello loro."""
     capitoli = manifest.get("chapters", [])
-    if formato == "a5" or (capitoli and all(c.get("layout") in ("schede", "carte") for c in capitoli)):
+    if formato == "a5" or (capitoli and all(c.get("layout") in ("schede", "carte", "tavole") for c in capitoli)):
         return []
     import pymupdf
     senza = []
@@ -319,6 +320,21 @@ def _tavola(pagina) -> bool:
         if largo > 0.98 * foglio.width and alto > 0.98 * foglio.height:
             return True
     return False
+
+
+def _doppia(r, foglio) -> bool:
+    """Una doppia pagina (`#tavola` doppia): copre il foglio ed è larga più di
+    un foglio e mezzo. Esce di lato apposta, anche quando porta la didascalia."""
+    return (r.width > 1.5 * foglio.width
+            and r.x0 <= foglio.x0 + 1 and r.x1 >= foglio.x1 - 1
+            and r.y0 <= foglio.y0 + 1 and r.y1 >= foglio.y1 - 1)
+
+
+def _dpi(info: dict) -> float:
+    """I dpi lungo gli assi dell'immagine, non del riquadro: in una tavola
+    ruotata di 90° la larghezza in pixel corre in altezza sulla pagina."""
+    a, b, c, d = info["transform"][:4]
+    return min(info["width"] / (math.hypot(a, b) / 72), info["height"] / (math.hypot(c, d) / 72))
 
 
 def pie_in_prima_pagina(doc) -> list[str]:
@@ -396,18 +412,20 @@ def misura_pdf(pdf: Path, schede: list[dict], formato: str = "a4") -> dict:
             # perde in stampa la parte di fuori (il ritratto di Vatore, ARC-07).
             foglio = area + (-SMARGINATURA_PT, -SMARGINATURA_PT, SMARGINATURA_PT, SMARGINATURA_PT)
             # Una tavola esce dal foglio apposta: la doppia pagina è larga due fogli.
-            if not foglio.contains(r) and not _tavola(pagina):
+            if not foglio.contains(r) and not _tavola(pagina) and not _doppia(r, area):
                 tagliate.append((n, round(max(area.y0 - r.y0, r.y1 - area.y1, area.x0 - r.x0, r.x1 - area.x1))))
-            dpi = min(im["width"] / (r.width / 72), im["height"] / (r.height / 72))
+            # Arrotondati come li si riporta: 299,98 è un pixel di margine, non
+            # un'immagine sgranata.
+            dpi = round(_dpi(im))
             # Typst rasterizza i filtri degli SVG (ombre, sfocature della
             # pergamena) in uno strato a bassa risoluzione sopra l'immagine
             # vera: se allo stesso posto c'è già un'immagine a risoluzione
             # piena, lo strato è un effetto, non un'illustrazione sgranata.
             if dpi < DPI_MINIMI and not any(
                     altra is not im and _stesso_posto(r, ra)
-                    and min(altra["width"] / (ra.width / 72), altra["height"] / (ra.height / 72)) >= DPI_MINIMI
+                    and round(_dpi(altra)) >= DPI_MINIMI
                     for ra, altra in immagini):
-                immagini_basse.append((n, round(dpi), round(r.width / 72 * 2.54, 1)))
+                immagini_basse.append((n, dpi, round(r.width / 72 * 2.54, 1)))
             if r.width * r.height >= area.width * area.height / 4:
                 grande = True
             if r.width * r.height >= area.width * area.height / 10:

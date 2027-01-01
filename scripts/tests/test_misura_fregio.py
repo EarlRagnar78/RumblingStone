@@ -280,7 +280,8 @@ class TestCancelloDelPie(unittest.TestCase):
                 doc = TestFregioCompilato()._pdf(CORPO, modo)
                 doc.save(pdf)
                 self.assertEqual(misura_stampa.pagine_senza_pie(uno, pdf)[:3], attese[:len(doc) - 1], modo)
-                self.assertEqual(misura_stampa.pagine_senza_pie({"chapters": [{"layout": "carte"}]}, pdf), [])
+                for layout in ("carte", "tavole"):
+                    self.assertEqual(misura_stampa.pagine_senza_pie({"chapters": [{"layout": layout}]}, pdf), [])
         self.assertIn("pagine_senza_pie", misura_stampa.CON_TETTO)
 
     def test_testo_sopra_un_immagine_piena_non_e_una_tavola(self):

@@ -566,6 +566,70 @@ class TestTavola(unittest.TestCase):
     def test_la_direttiva_non_va_in_stampa(self):
         self.assertNotIn("tavola:", self._typ("pagina"))
 
+    def test_didascalia_giu_e_rifilo_arrivano_al_tema(self):
+        with tempfile.TemporaryDirectory(dir=REPO) as d:
+            self._png(Path(d) / "v.png")
+            out = md_to_typ("<!-- tavola: pagina | didascalia=L'orda | giu=3.5 -->\n\n![a](v.png)\n",
+                            base=Path(d), abbondanza=3)
+        for pezzo in ('didascalia: ', "L'orda", "giu: 3.5mm", "abbondanza: 3mm"):
+            self.assertIn(pezzo, out)
+
+    def test_giu_non_numerico_si_scarta(self):
+        out = self._typ("pagina | giu=alto")
+        self.assertIn("#tavola(", out)
+        self.assertNotIn("giu:", out)
+
+    def _disegna(self, chiamata: str, misure=(3000, 1000)):
+        """La prima pagina di una tavola, letta con PyMuPDF."""
+        import pymupdf
+        with tempfile.TemporaryDirectory(dir=REPO) as d:
+            cartella = Path(d)
+            (cartella / "v.svg").write_text(
+                '<svg xmlns="http://www.w3.org/2000/svg" width="{0}" height="{1}">'
+                '<rect width="{0}" height="{1}" fill="#963"/></svg>'.format(*misure),
+                encoding="utf-8")
+            rel = "/" + cartella.relative_to(REPO).as_posix()
+            (cartella / "p.typ").write_text(
+                '#import "/scripts/typst/tema-rumblingstone.typ": *\n'
+                + chiamata.format(img=f"{rel}/v.svg") + "\n", encoding="utf-8")
+            typst_motore.compila(
+                cartella / "p.typ", cartella / "p.pdf", root=REPO,
+                font=REPO / "scripts" / "fonts",
+                pacchetti=REPO / "scripts" / "typst" / "packages")
+            with pymupdf.open(cartella / "p.pdf") as doc:
+                pagina = doc[0]
+                return pagina.rect, pagina.search_for("DIDA"), pagina.get_pixmap(dpi=20)
+
+    @unittest.skipIf(not typst_motore.disponibile(), "typst non installato")
+    def test_la_didascalia_di_una_ruotata_alta_resta_nel_foglio(self):
+        foglio, scritte, _ = self._disegna('#tavola("{img}", "ruotata", didascalia: "DIDA")',
+                                           misure=(4000, 3000))
+        self.assertTrue(scritte and all(r in foglio for r in scritte), (foglio, scritte))
+
+    @unittest.skipIf(not typst_motore.disponibile(), "typst non installato")
+    def test_giu_su_un_immagine_bassa_non_lascia_strisce(self):
+        _, _, mappa = self._disegna('#tavola("{img}", "pagina", giu: 20mm)')
+        self.assertNotEqual(mappa.pixel(mappa.width // 2, 1), (255, 255, 255))
+
+    @unittest.skipIf(not typst_motore.disponibile(), "typst non installato")
+    def test_tavole_col_rifilo_compilate(self):
+        """doppia e `giu` col rifilo compilano e non aggiungono pagine."""
+        with tempfile.TemporaryDirectory(dir=REPO) as d:
+            cartella = Path(d)
+            self._png(cartella / "v.png")
+            rel = "/" + cartella.relative_to(REPO).as_posix()
+            (cartella / "p.typ").write_text(
+                '#import "/scripts/typst/tema-rumblingstone.typ": *\n'
+                f'#tavola("{rel}/v.png", "pagina", abbondanza: 3mm, giu: 3.5mm)\n'
+                f'#tavola("{rel}/v.png", "doppia", abbondanza: 3mm, didascalia: "x")\n'
+                '#context [#metadata((here().page(), page.width.mm(), page.height.mm())) <fine>]\n',
+                encoding="utf-8")
+            pagina, _, _ = typst_motore.valuta(
+                cartella / "p.typ", "query(<fine>).first().value", root=REPO,
+                font=REPO / "scripts" / "fonts",
+                pacchetti=REPO / "scripts" / "typst" / "packages")
+        self.assertEqual(int(pagina), 3)
+
     @unittest.skipIf(not typst_motore.disponibile(), "typst non installato")
     def test_pagine_compilate(self):
         """pagina e ruotata: una pagina loro; doppia: due, a partire da una pari."""

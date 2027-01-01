@@ -885,6 +885,40 @@
         "titoli_rovinati": 0,
         "parole_ripetute": 1758
       }
+    },
+    "08_La Battaglia Di Hammerfist/homebrew/ARC08-VOLUME-TAVOLE.manifest.json": {
+      "tetti": {
+        "testi_sotto_minimo": 0,
+        "fuori_margine": 0,
+        "immagini_sotto_300dpi": 0,
+        "schede_spezzate": 0,
+        "font_non_incorporati": 0,
+        "rimandi_sbagliati": 0,
+        "immagini_tagliate": 0,
+        "difetti_ordine": 0,
+        "pagine_senza_pie": 0,
+        "simboli_nei_titoli": 0,
+        "spunte_nel_testo": 0,
+        "icone_fuori_elenco": 0,
+        "pie_in_prima_pagina": 0,
+        "fiorellini": 0
+      },
+      "misura": {
+        "pagine": 11,
+        "corpo_mediano_pt": 13.0,
+        "corpo_minimo_pt": 13.0,
+        "schede": 0,
+        "pagine_con_immagine": 1.0,
+        "pagine_con_immagine_decimo": 1.0,
+        "parole": 16,
+        "quota_parole_ripetute": 0.0
+      },
+      "in_prova": {
+        "sigle_morte": 0,
+        "righe_brevi_incomplete": 0,
+        "titoli_rovinati": 0,
+        "parole_ripetute": 0
+      }
     }
   }
 }

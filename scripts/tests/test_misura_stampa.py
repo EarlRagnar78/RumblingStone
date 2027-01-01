@@ -184,6 +184,38 @@ class TestPdf(unittest.TestCase):
         self.assertEqual(v["immagini_tagliate"], 1)
         self.assertEqual(v["dettaglio"]["immagini_tagliate"][0][0], 1)
 
+    def _con_immagine(self, nome, px, rect, rotate=0):
+        doc = pymupdf.open()
+        pagina = doc.new_page(width=595.28, height=841.89)
+        png = pymupdf.Pixmap(pymupdf.csRGB, pymupdf.IRect(0, 0, *px), False)
+        png.clear_with(200)
+        pagina.insert_image(pymupdf.Rect(*rect), pixmap=png, rotate=rotate, keep_proportion=False)
+        pdf = self.cartella / nome
+        doc.save(pdf)
+        return ms.misura_pdf(pdf, [])
+
+    def test_i_dpi_di_un_immagine_ruotata_si_misurano_sui_suoi_assi(self):
+        """Le tavole ruotate del volume di ARC-08: 300 dpi veri letti come 170."""
+        v = self._con_immagine("ruotata.pdf", (2500, 1250), (50, 50, 350, 650), rotate=90)
+        self.assertEqual(v["immagini_sotto_300dpi"], 0)
+
+    def test_un_pixel_di_arrotondamento_non_e_sotto_300_dpi(self):
+        v = self._con_immagine("quasi.pdf", (999, 999), (0, 0, 240, 240))    # 299,7 dpi
+        self.assertEqual(v["immagini_sotto_300dpi"], 0)
+        v = self._con_immagine("sotto.pdf", (990, 990), (0, 0, 240, 240))    # 297 dpi
+        self.assertEqual(v["immagini_sotto_300dpi"], 1)
+
+    def test_una_doppia_pagina_con_didascalia_non_e_tagliata(self):
+        doc = pymupdf.open()
+        pagina = doc.new_page(width=595.28, height=841.89)
+        png = pymupdf.Pixmap(pymupdf.csRGB, pymupdf.IRect(0, 0, 800, 500), False)
+        png.clear_with(200)
+        pagina.insert_image(pymupdf.Rect(-150, 0, 1340, 842), pixmap=png, keep_proportion=False)
+        pagina.insert_text((60, 800), "Didascalia")
+        pdf = self.cartella / "doppia.pdf"
+        doc.save(pdf)
+        self.assertEqual(ms.misura_pdf(pdf, [])["immagini_tagliate"], 0)
+
     def test_la_pagina_pari_ha_l_interno_a_destra(self):
         area = pymupdf.Rect(0, 0, 595.28, 841.89)
         dispari, pari = ms.area_di_stampa(area, 1, "a4"), ms.area_di_stampa(area, 2, "a4")

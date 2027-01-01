@@ -175,11 +175,30 @@ def _svg_di_stampa(f: Path) -> Path:
     return copia
 
 
-def figura(alt: str, src: str, base: Path, pagina: bool = False, tavola: str = "") -> str:
+ABBONDANZA_TAVOLE = 3  # mm, il rifilo chiesto dalla tipografia
+
+
+def _tavola(direttiva: str) -> dict:
+    """`doppia | didascalia=Testo | giu=3.5` → modo e opzioni di `#tavola`."""
+    modo, *resto = (p.strip() for p in direttiva.split("|"))
+    voci = {"modo": modo}
+    for parte in resto:
+        chiave, _, valore = (x.strip() for x in parte.partition("="))
+        if chiave in ("didascalia", "giu") and valore and (
+                chiave != "giu" or re.fullmatch(r"-?\d+(\.\d+)?", valore)):
+            voci[chiave] = valore
+        else:
+            print(f"  ⚠ `tavola`: opzione non riconosciuta «{parte}»", file=sys.stderr)
+    return voci
+
+
+def figura(alt: str, src: str, base: Path, pagina: bool = False, tavola: str = "",
+           abbondanza: float = 0) -> str:
     """`![alt](src)` → `#figura(...)`, con l'avviso se il file non c'è.
 
-    Con `tavola` (da `<!-- tavola: pagina|doppia|ruotata -->`) esce
-    `#tavola(percorso, modo)`, a tutta pagina; un SVG resta una figura, perché
+    Con `tavola` (da `<!-- tavola: pagina|doppia|ruotata -->`, con le opzioni
+    `| didascalia=…` e `| giu=mm`) esce `#tavola(percorso, modo)`, a tutta
+    pagina, con `abbondanza` mm di rifilo nel volume di sole tavole; un SVG resta una figura, perché
     `misura_stampa` non lo vede come immagine.
 
     Prima di questa funzione la sintassi cadeva nella regola dei link e
@@ -206,9 +225,16 @@ def figura(alt: str, src: str, base: Path, pagina: bool = False, tavola: str = "
     if tavola and f.suffix.lower() == ".svg":
         print(f"  ⚠ tavola ignorata, serve un'immagine raster: {src}", file=sys.stderr)
     elif tavola:
-        voci = [json.dumps(dentro, ensure_ascii=False), json.dumps(tavola)]
+        op = _tavola(tavola)
+        voci = [json.dumps(dentro, ensure_ascii=False), json.dumps(op["modo"])]
         if alt.strip():
             voci.append(f"alt: {json.dumps(alt, ensure_ascii=False)}")
+        if "didascalia" in op:
+            voci.append(f"didascalia: {json.dumps(op['didascalia'], ensure_ascii=False)}")
+        if "giu" in op:
+            voci.append(f"giu: {float(op['giu'])}mm")
+        if abbondanza:
+            voci.append(f"abbondanza: {abbondanza}mm")
         return "#tavola(" + ", ".join(voci) + ")"
     d = dimensioni(f)
     larga = bool(d) and d[0] >= d[1] * 1.25
@@ -501,7 +527,7 @@ _COMMENTO = re.compile(r"<!--.*?-->", re.S)
 #: il salto di pagina scritto in HTML: in stampa è un salto, non testo
 _SALTO_HTML = re.compile(
     r'^<div style="page-break-(?:before|after):\s*always;?"></div>[ \t]*$', re.M)
-_DIRETTIVA = re.compile(r"<!--\s*(pagina:\s*una-colonna|/pagina|nuova-pagina|foglio-nuovo|indice-mappe|colonne:\s*[0-9. ]+|tabella:\s*(?:larga|colonna|numeri|intera)|tavola:\s*(?:pagina|doppia|ruotata))\s*-->")
+_DIRETTIVA = re.compile(r"<!--\s*(pagina:\s*una-colonna|/pagina|nuova-pagina|foglio-nuovo|indice-mappe|colonne:\s*[0-9. ]+|tabella:\s*(?:larga|colonna|numeri|intera)|tavola:\s*(?:pagina|doppia|ruotata)(?:\s*\|[^>]*?)?)\s*-->")
 
 # Una griglia a spaziatura fissa (mappa ASCII, schema, statblocco preformattato)
 # che va a capo non è più una mappa: è una fila di simboli. Nel volume della
@@ -646,7 +672,8 @@ def _spoglia_homebrewery(righe: list[str]) -> list[str]:
 
 
 def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False,
-              citate: frozenset[str] = frozenset()) -> str:
+              citate: frozenset[str] = frozenset(),
+              abbondanza: float = 0) -> str:
     """Il sottoinsieme di markdown che i master usano davvero → sorgente Typst.
 
     `base` accende le immagini (senza, restano testo: è il caso delle schede,
@@ -933,7 +960,7 @@ def md_to_typ(md: str, base: Path | None = None, capolettera: bool = False,
                 # verticale, in una colonna da 8 cm, non si legge.
                 _su_a4()
             fig = figura(m_img.group(1), m_img.group(2), base, pagina=aperte > 0,
-                         tavola=tavola)
+                         tavola=tavola, abbondanza=abbondanza)
             tavola = ""
             if fig:
                 out.append(fig)
@@ -1796,6 +1823,14 @@ def sorgente(man: dict, base: Path, tutti: bool, carta: str = "avorio",
                 continue
             if cap.get("layout") == "carte":
                 parti.append(carte(cap, base, f))
+                parti.append("")
+                continue
+            if cap.get("layout") == "tavole":
+                # solo tavole: niente pagina col titolo né «Chi si incontra»,
+                # e ogni pagina ha il suo rifilo per la stampa
+                md = leggi_per_la_stampa(f, nel_volume, cap.get("sezioni"))
+                corpo = md_to_typ(md, f.parent, abbondanza=ABBONDANZA_TAVOLE)
+                parti.append(re.sub(r"\A\s*=\s[^\n]*\n", "", corpo))
                 parti.append("")
                 continue
             fr = fregio_per(titolo, f, base, man.get("fregio"))

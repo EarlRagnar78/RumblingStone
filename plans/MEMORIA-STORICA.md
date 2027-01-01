@@ -8496,3 +8496,17 @@ Aggiunta del 5/12 (scelta di Jfs, 13:48 UTC): nel salto obliquo dei Bracieri l'a
 - **Questioni aperte:** la seconda fonte per i 175 da confermare.
 - **Rimandi:** R-402.
 - **Numero:** MS-0676.
+
+### MS-0677 · 2027-01-01 · R-396: volume di tavole dell'ARC-08
+
+- **Data:** 2027-01-01
+- **PR:** —
+- **ADR:** —
+- **Nodo:** R-396
+- **Temi:** volume tavole immagini tutta pagina stampa notte schiarita ruotata fasce
+- **Origine:** Jfs: «Ok va bene» alla domanda «il volume va bene, e tolgo i nomi?» (01:07 UTC) e card «Quale tavola della notte metto nel volume?», «Schiarita» (01:12 UTC).
+- **Testo:** il volume sta in `ARC08-20-VOLUME-TAVOLE.md` e riproduce quello accettato da Jfs, con la sola notte schiarita: Grimjaw a pagina 1, l'orda di giorno su due pagine, le tre vedute con la didascalia, senza pagina del titolo. Il generatore è stato corretto per arrivarci: layout `tavole` nel manifest (niente titolo di capitolo, 3 mm di rifilo), `didascalia=` e `giu=` nella direttiva, altezza delle verticali ricavata dalle proporzioni. Le dieci copie `-stampa.jpg` sono ingrandite con Real-ESRGAN x4plus per la tipografia e vanno aggiunte con `git add -f` perché `.gitignore` esclude i `.jpg`.
+- **Misura:** 11 pagine di 216×303 mm, PDF/UA-1 e PDF/A-2a, circa 16 MB con copie JPEG q90 (97 MB con copie webp, che typst ricodifica). I sorgenti veri sono a 160-195 dpi, le copie di stampa a 300. `test_booklets.py` e `validate_booklets.py` verdi. `misura_stampa` era rossa in CI perché leggeva i dpi delle tavole ruotate dal riquadro (169 invece di 300): ora li legge sugli assi dell'immagine, li arrotonda prima del confronto, non conta come tagliata una doppia con didascalia e non chiede il piè ai volumi di sole tavole. Il volume ha i tetti a zero in `docs/audit/stampa-booklet.json`.
+- **Questioni aperte:** il PDF del repo non ha TrimBox e BleedBox, che la versione accettata aveva; nessuna prova di stampa su carta; restano la veduta dalle mura e cinque ritratti di alleati.
+- **Rimandi:** R-396, MS-0675.
+- **Numero:** MS-0677.

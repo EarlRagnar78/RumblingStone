@@ -1,0 +1,21 @@
+{
+  "brand": "RUMBLING STONE · ARC-08",
+  "footer": "La Battaglia di Hammerfist",
+  "title": "Tavole dell'assedio",
+  "front_matter": false,
+  "colophon": {
+    "edizione": "Volume di tavole",
+    "versione": "v0.1",
+    "data": "2027-01-01",
+    "autori": "Il DM di RumblingStone, con immagini generate con l'AI",
+    "basato_su": "D&D 3.5 SRD (OGL 1.0a); adattamento privato di Red Hand of Doom (Wizards of the Coast, 2006)",
+    "licenza": "materiale del tavolo"
+  },
+  "chapters": [
+    {
+      "title": "Tavole dell'assedio",
+      "file": "../ARC08-20-VOLUME-TAVOLE.md",
+      "layout": "tavole"
+    }
+  ]
+}

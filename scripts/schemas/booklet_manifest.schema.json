@@ -210,9 +210,10 @@
             "type": "string",
             "enum": [
               "schede",
-              "carte"
+              "carte",
+              "tavole"
             ],
-            "description": "'schede': una pagina A4 per personaggio invece di un capitolo a colonne. 'carte': carte da tavolo 63 x 88 mm, nove per foglio A4 (file = regole della corsa). Catene: stampa."
+            "description": "'schede': una pagina A4 per personaggio invece di un capitolo a colonne. 'carte': carte da tavolo 63 x 88 mm, nove per foglio A4 (file = regole della corsa). 'tavole': solo immagini a tutta pagina col rifilo di 3 mm, senza pagina di titolo (`<!-- tavola: … -->`). Catene: stampa."
           },
           "contrade": {
             "type": "string",

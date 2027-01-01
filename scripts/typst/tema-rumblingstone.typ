@@ -799,21 +799,61 @@
 // così le due metà si guardano; la sceglie l'autore quando la piega non tocca
 // il soggetto, altrimenti `ruotata`. L'immagine riempie il foglio e perde ai
 // bordi quel che eccede le sue proporzioni.
-#let tavola(percorso, modo, alt: none) = {
+#let tavola(percorso, modo, alt: none, didascalia: none, abbondanza: 0mm, giu: 0mm) = {
   if modo == "doppia" { pagebreak(to: "even", weak: true) }
   set page(margin: 0pt, header: none, footer: none, foreground: none, columns: 1)
+  // col rifilo la pagina è l'A4 più l'abbondanza; il taglio lo leva la tipografia
+  set page(width: 210mm + 2 * abbondanza, height: 297mm + 2 * abbondanza) if abbondanza > 0mm
+  set text(hyphenate: false)
   context {
     let (w, h) = (page.width, page.height)
+    let scritta = if didascalia != none { text(font: "Libertinus Serif", size: 13pt, fill: white, didascalia) }
+    let targa = if didascalia != none {
+      place(bottom + left, dx: 13mm, dy: -13mm,
+        box(fill: rgb(0, 0, 0, 170), inset: 3mm, scritta))
+    }
     if modo == "doppia" {
+      // le due metà combaciano al taglio: ognuna avanza solo nel proprio rifilo
+      let utile = w - 2 * abbondanza
       for meta in (0, 1) {
         if meta == 1 { pagebreak() }
-        place(top + left, dx: -w * meta, image(percorso, width: 2 * w, height: h, fit: "cover", alt: alt))
+        // il riquadro parte dal bordo del foglio e sporge di due abbondanze:
+        // con `dx: abbondanza` restava una striscia bianca nel rifilo
+        place(top + left, dx: -utile * meta,
+          image(percorso, width: 2 * utile + 4 * abbondanza, height: h, fit: "cover", alt: alt))
+        if meta == 0 { targa }
       }
+    } else if modo == "ruotata" and didascalia != none {
+      // l'immagine tiene le sue proporzioni e la scritta sta sotto, sul fondo
+      let immagine = image(percorso, width: h, alt: alt)
+      let alta = measure(immagine).height
+      // un'immagine sotto il 3:2 arriva in fondo: la didascalia sale sopra di lei
+      let sotto = calc.min(alta + 10mm,
+        w - measure(block(width: h - 26mm, scritta)).height - 8mm)
+      place(top + left, rotate(-90deg, reflow: true,
+        block(width: h, height: w, fill: rgb("#14110f"), clip: true, {
+          place(top + left, immagine)
+          place(top + left, dx: 13mm, dy: sotto, scritta)
+        })))
     } else if modo == "ruotata" {
       place(top + left, rotate(-90deg, reflow: true,
         image(percorso, width: h, height: w, fit: "cover", alt: alt)))
     } else {
-      place(top + left, image(percorso, width: w, height: h, fit: "cover", alt: alt))
+      // `giu` abbassa il soggetto: se l'immagine è più alta del foglio si
+      // sposta quella intera, così in testa non resta una striscia scoperta
+      // `measure` di un'immagine con la sola larghezza la stringe al foglio:
+      // l'altezza vera si ricava dalle proporzioni del file
+      let naturale = measure(image(percorso))
+      let alta = w * (naturale.height / naturale.width)
+      if giu != 0mm and alta >= h + 2 * giu {
+        place(top + left, dy: (h - alta) / 2 + giu,
+          image(percorso, width: w, height: alta, alt: alt))
+      } else {
+        // allargata quanto serve, o `giu` lascerebbe una striscia vuota
+        place(top + left, dy: giu - calc.abs(giu),
+          image(percorso, width: w, height: h + 2 * calc.abs(giu), fit: "cover", alt: alt))
+      }
+      targa
     }
   }
 }
